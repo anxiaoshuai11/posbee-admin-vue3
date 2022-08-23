@@ -1,0 +1,34 @@
+import Vue from 'vue'
+import Vuex from 'vuex'
+import persistedState from 'vuex-persistedstate'
+
+// Modules
+import ecommerceStoreModule from '@/views/apps/e-commerce/eCommerceStoreModule'
+import app from './app'
+import appConfig from './app-config'
+import verticalMenu from './vertical-menu'
+import user from './user'
+import menu from './menu'
+import im from './im'
+
+Vue.use(Vuex)
+
+export default new Vuex.Store({
+  modules: {
+    app,
+    appConfig,
+    verticalMenu,
+    user,
+    menu,
+    im,
+    'app-ecommerce': ecommerceStoreModule,
+  },
+  strict: process.env.DEV,
+  // 配置
+  plugins: [
+    persistedState({
+      // 默认使用localStorage来固化数据，也可使用sessionStorage，配置一样
+      storage: window.sessionStorage,
+    }),
+  ],
+})

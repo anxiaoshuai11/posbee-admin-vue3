@@ -1,0 +1,24 @@
+export default {
+  namespaced: true,
+  state: {
+    userInfo: null,
+    merchantList: [],
+    timeZone: 0,
+  },
+  getters: {},
+  mutations: {
+    UPDATE_USERINFO(state, userInfo) {
+      state.userInfo = userInfo
+    },
+    UPDATE_MERCHANT_LIST(state, merchantList) {
+      state.merchantList = merchantList
+    },
+    UPDATE_LAST_MERCHANT(state, merchentId) {
+      state.userInfo.merchantId = merchentId
+    },
+    UPDATE_TIMEZONE(state, timeZone) {
+      state.timeZone = timeZone
+    },
+  },
+  actions: {},
+}

@@ -1,0 +1,207 @@
+<template>
+  <b-card>
+    <b-row>
+      <!-- User Info: Left col -->
+      <b-col
+        cols="21"
+        xl="6"
+        class="d-flex justify-content-between flex-column"
+      >
+        <!-- User Avatar & Action Buttons -->
+        <div class="d-flex justify-content-start">
+          <b-avatar
+            :src="userData.avatar"
+            :text="avatarText(userData.username)"
+            :variant="`light-${resolveUserRoleVariant(userData.role)}`"
+            size="104px"
+            rounded
+          />
+          <div class="d-flex flex-column ml-1">
+            <div class="mb-1">
+              <h4 class="mb-0">
+                {{ userData.username }}
+              </h4>
+              <span class="card-text">{{ userData.mobile }}</span>
+            </div>
+            <div class="d-flex flex-wrap">
+              <b-button
+                :to="{ name: 'apps-users-edit', params: { id: userData.id } }"
+                variant="primary"
+              >
+                Edit
+              </b-button>
+              <b-button
+                variant="outline-success"
+                class="ml-1"
+                @click="startChat"
+              >
+                Chat
+              </b-button>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Stats -->
+        <div class="d-flex align-items-center mt-2">
+          <div class="d-flex align-items-center mr-2">
+            <b-avatar variant="light-primary" rounded>
+              <feather-icon icon="MapPinIcon" size="18" />
+            </b-avatar>
+            <div class="ml-1">
+              <h5 class="mb-0">
+                {{ userData.visitNum }}
+              </h5>
+              <small>Visit Times</small>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center">
+            <b-avatar variant="light-success" rounded>
+              <feather-icon icon="MessageCircleIcon" size="18" />
+            </b-avatar>
+            <div class="ml-1">
+              <h5 class="mb-0">
+                {{ userData.smsOpen == '1' ? 'Yes' : 'No' }}
+              </h5>
+              <small>SMS Open</small>
+            </div>
+          </div>
+        </div>
+      </b-col>
+
+      <!-- Right Col: Table -->
+      <b-col cols="12" xl="6">
+        <table class="mt-2 mt-xl-0 w-100">
+          <tr>
+            <th class="pb-50">
+              <feather-icon icon="UserIcon" class="mr-75" />
+              <span class="font-weight-bold">Username</span>
+            </th>
+            <td class="pb-50">
+              {{ userData.username }}
+            </td>
+          </tr>
+          <tr>
+            <th class="pb-50">
+              <feather-icon icon="PhoneIcon" class="mr-75" />
+              <span class="font-weight-bold">Contact</span>
+            </th>
+            <td class="pb-50">
+              {{ userData.mobile }}
+            </td>
+          </tr>
+          <tr>
+            <th class="pb-50">
+              <feather-icon icon="StarIcon" class="mr-75" />
+              <span class="font-weight-bold">Birthday</span>
+            </th>
+            <td class="pb-50 text-capitalize">
+              {{ utc2currTime(userData.birthday) }}
+            </td>
+          </tr>
+          <tr>
+            <th class="pb-50">
+              <feather-icon icon="ClockIcon" class="mr-75" />
+              <span class="font-weight-bold">First Active Time</span>
+            </th>
+            <td class="pb-50 text-capitalize">
+              {{ userData.firstAct }}
+            </td>
+          </tr>
+          <tr>
+            <th class="pb-50">
+              <feather-icon icon="ClockIcon" class="mr-75" />
+              <span class="font-weight-bold">Last Active Time</span>
+            </th>
+            <td class="pb-50 text-capitalize">
+              {{ userData.lastAct }}
+            </td>
+          </tr>
+          <tr>
+            <th class="pb-50">
+              <feather-icon icon="TagIcon" class="mr-75" />
+              <span class="font-weight-bold">Tags</span>
+            </th>
+            <td class="pb-50">
+              <b-badge
+                v-for="(item, index) in userData.posbeeUserTagList"
+                :key="index"
+                style="margin-right: 5px"
+                variant="primary"
+              >
+                {{ item.tag }}
+              </b-badge>
+            </td>
+          </tr>
+        </table>
+      </b-col>
+    </b-row>
+  </b-card>
+</template>
+
+<script>
+import { BCard, BButton, BAvatar, BRow, BCol, BBadge } from 'bootstrap-vue'
+import { avatarText } from '@core/utils/filter'
+import useUsersList from '../users-list/useUsersList'
+
+export default {
+  components: {
+    BCard,
+    BButton,
+    BRow,
+    BCol,
+    BBadge,
+    BAvatar,
+  },
+  props: {
+    userData: {
+      type: Object,
+      required: true,
+    },
+  },
+  computed: {
+    utc2currTime() {
+      return (timestr) => {
+        if (!timestr) return ''
+        const date =
+          typeof timestr === 'number'
+            ? timestr
+            : new Date(timestr.replace(/-/g, '/')).getTime()
+        const { timeZone } = this.$store.state.user
+        return new Intl.DateTimeFormat('en-US', {
+          dateStyle: 'medium',
+        }).format(new Date(date + timeZone * 60 * 60 * 1000))
+      }
+    },
+  },
+  methods: {
+    startChat() {
+      const contact = {
+        content: '',
+        createTime: '',
+        headImg: '',
+        merchantId: this.$store.state.user.userInfo.merchantId,
+        unRead: 0,
+        userId: this.userData.id,
+        userMobile: this.userData.mobile,
+        username: this.userData.username,
+      }
+      const { contacts } = this.$store.state.im
+      if (!contacts.some((x) => x.userId == contact.userId)) {
+        this.$store.commit('im/UPDATE_CONTACTS', [contact, ...contacts])
+      }
+      this.$store.commit('im/UPDATE_CURR_CONTACT', contact.userId)
+      this.$router.push({ name: 'apps-chat' })
+    },
+  },
+  setup() {
+    const { resolveUserRoleVariant } = useUsersList()
+    return {
+      avatarText,
+      resolveUserRoleVariant,
+    }
+  },
+}
+</script>
+
+<style></style>

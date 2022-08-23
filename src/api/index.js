@@ -1,0 +1,99 @@
+// 引入axios
+import axios from 'axios'
+import store from '@/store'
+import router from '@/router'
+import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
+import Vue from 'vue'
+// 设置api前缀
+axios.defaults.baseURL =
+  process.env.NODE_ENV == 'production' ? '/api/' : '/api/'
+
+// 异常处理
+function errorHandler(error) {
+  Vue.prototype.$toast(
+    {
+      component: ToastificationContent,
+      props: {
+        title: 'Error',
+        icon: 'InfoIcon',
+        text: `${error}`,
+        variant: 'danger',
+      },
+    },
+    {
+      position: 'top-center',
+    }
+  )
+  // 弹窗提示错误信息
+  // message({
+  //   type: 'error',
+  //   message: error.message,
+  // })
+  return Promise.reject(error)
+}
+
+// 创建axio例
+const request = axios.create({
+  // 基本URL(纯MOCKJS情况下无效)
+  // baseURL: process.env.VUE_APP_API_BASE_URL,
+  // 请求超时时间
+  timeout: 30000,
+})
+
+// 设置请求拦截器
+request.interceptors.request.use((config) => {
+  // 获取本地token
+  if (store.state.user.userInfo) {
+    // 如果本地有TOEKN则携带
+    config.headers.token = store.state.user.userInfo.token
+  }
+  return config
+}, errorHandler)
+
+// 设置相应拦截器
+request.interceptors.response.use((response) => {
+  // 返回数据即可
+  const { data } = response
+  // 判断自定义状态码
+  let isError
+  switch (data.code) {
+    case 'success':
+      break
+    // case 4000:
+    //   isError = true;
+    //   break;
+    default:
+      isError = true
+      break
+  }
+  // 自定义状态码异常处理
+  if (isError) {
+    // 弹窗提示错误信息
+    // message({
+    //   type: 'error',
+    //   message: data.msg,
+    // })
+    Vue.prototype.$toast(
+      {
+        component: ToastificationContent,
+        props: {
+          title: 'Error',
+          icon: 'InfoIcon',
+          text: `${data.msg}`,
+          variant: 'danger',
+        },
+      },
+      {
+        position: 'top-center',
+      }
+    )
+
+    if (data.code === 'auth.token_has_exipred') {
+      router.push('/login')
+    }
+    return Promise.reject(data)
+  }
+  return Promise.resolve(data.data)
+}, errorHandler)
+
+export default request
