@@ -5,8 +5,8 @@ import router from '@/router'
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
 import Vue from 'vue'
 // 设置api前缀
-axios.defaults.baseURL =
-  process.env.NODE_ENV == 'production' ? '/api/' : '/api/'
+// axios.defaults.baseURL = process.env.NODE_ENV == 'production' ? '/api/' : '/api/'
+axios.defaults.baseURL = process.env.VUE_APP_BASE_API
 
 // 异常处理
 function errorHandler(error) {

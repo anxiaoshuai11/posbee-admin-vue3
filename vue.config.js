@@ -25,12 +25,13 @@ module.exports = {
       },
     },
     devServer: {
+      //0.0.0.0配置，可以让loaclhost与本机ip地址都能访问项目
       host: '0.0.0.0',
       port: '80',
       disableHostCheck: true,
       proxy: {
         '/api/': {
-          target: 'http://3.80.59.232:9080/',
+          target: process.env.VUE_APP_BASE_API,
           changeOrigin: true,
           secure: false,
           pathRewrite: { '^/api/': '/' },
