@@ -67,7 +67,6 @@ export default {
     UserViewUserPlanCard,
     UserViewUserTimelineCard,
     UserViewUserPermissionsCard,
-
     InvoiceList,
   },
   data() {

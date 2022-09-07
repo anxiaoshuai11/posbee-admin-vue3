@@ -92,6 +92,7 @@ import { required, email } from '@validations'
 import flatPickr from 'vue-flatpickr-component'
 import { ref } from '@vue/composition-api'
 import vSelect from 'vue-select'
+import {mapState} from 'vuex'
 
 export default {
   components: {
@@ -120,6 +121,9 @@ export default {
       },
     }
   },
+  computed: {
+    ...mapState('user',['userInfo'])
+  },
   methods: {
     resetForm() {
       this.form = {
@@ -136,6 +140,8 @@ export default {
           addCustomerBatch({
             mobileList: form.mobiles,
             tagList: form.tags,
+            //v1.0.1新增
+            merchantId: this.userInfo.merchantId,
           }).then((res) => {
             this.$router.replace({ name: 'apps-users-list' })
           })

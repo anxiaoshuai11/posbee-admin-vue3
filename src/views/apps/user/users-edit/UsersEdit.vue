@@ -173,7 +173,7 @@ import {
 } from 'bootstrap-vue'
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
 import { required, email } from '@validations'
-
+import {mapState} from 'vuex'
 import flatPickr from 'vue-flatpickr-component'
 import { ref } from '@vue/composition-api'
 import vSelect from 'vue-select'
@@ -209,12 +209,19 @@ export default {
       },
     }
   },
+  computed: {
+    ...mapState('user',['userInfo'])
+  },
   mounted() {
     this.getCustomerDetail()
   },
   methods: {
     getCustomerDetail() {
-      getCustomerDetail({ userId: this.$router.currentRoute.params.id }).then(
+      let params = {
+        userId: this.$router.currentRoute.params.id,
+        merchantId: this.userInfo.merchantId,
+      }
+      getCustomerDetail(params).then(
         (res) => {
           this.form.username = res.username
           this.form.mobile = res.mobile
@@ -235,6 +242,8 @@ export default {
             userName: this.form.username,
             tags: this.form.tags.join(','),
             sex: this.form.sex,
+            //v1.0.1新增
+            merchantId: this.userInfo.merchantId,
           }).then((res) => {
             this.$router.replace({ name: 'apps-users-list' })
           })

@@ -87,48 +87,52 @@
             cols="12"
             md="6"
             lg="4"
-          ><validation-provider
-            #default="{ errors }"
-            name="Contact Mobile"
-            vid="contactMobile"
-            rules="required"
           >
-            <b-form-group
-              label="ContactMobile"
-              label-for="contactMobile"
+            <validation-provider
+              #default="{ errors }"
+              name="Contact Mobile"
+              vid="contactMobile"
+              rules="required"
             >
-              <b-form-input
-                id="contactMobile"
-                v-model="form.contactMobile"
-                :class="errors.length > 0 ? 'is-invalid' : null"
-                placeholder="Contact Mobile"
-              />
-              <small class="text-danger">{{ errors[0] }}</small>
-            </b-form-group></validation-provider>
+              <b-form-group
+                label="ContactMobile"
+                label-for="contactMobile"
+              >
+                <b-form-input
+                  id="contactMobile"
+                  v-model="form.contactMobile"
+                  :class="errors.length > 0 ? 'is-invalid' : null"
+                  placeholder="Contact Mobile"
+                />
+                <small class="text-danger">{{ errors[0] }}</small>
+              </b-form-group>
+            </validation-provider>
           </b-col>
 
           <b-col
             cols="12"
             md="6"
             lg="4"
-          ><validation-provider
-            #default="{ errors }"
-            name="Address"
-            vid="address"
-            rules="required"
           >
-            <b-form-group
-              label="Address"
-              label-for="address"
+            <validation-provider
+              #default="{ errors }"
+              name="Address"
+              vid="address"
+              rules="required"
             >
-              <b-form-input
-                id="address"
-                v-model="form.address"
-                :class="errors.length > 0 ? 'is-invalid' : null"
-                placeholder="Address"
-              />
-              <small class="text-danger">{{ errors[0] }}</small>
-            </b-form-group></validation-provider>
+              <b-form-group
+                label="Address"
+                label-for="address"
+              >
+                <b-form-input
+                  id="address"
+                  v-model="form.address"
+                  :class="errors.length > 0 ? 'is-invalid' : null"
+                  placeholder="Address"
+                />
+                <small class="text-danger">{{ errors[0] }}</small>
+              </b-form-group>
+            </validation-provider>
           </b-col>
 
           <b-col
@@ -166,6 +170,56 @@
               </b-input-group>
 
             </b-form-group>
+          </b-col>
+          <b-col
+            cols="12"
+            md="6"
+            lg="4"
+          >
+            <validation-provider
+              #default="{ errors }"
+              name="SaleCode"
+              vid="saleCode"
+            >
+              <b-form-group
+                label="SaleCode"
+                label-for="saleCode"
+              >
+                <b-form-input
+                  id="saleCode"
+                  v-model="form.saleCode"
+                  :class="errors.length > 0 ? 'is-invalid' : null"
+                  placeholder="SaleCode"
+                />
+                <small class="text-danger">{{ errors[0] }}</small>
+              </b-form-group>
+            </validation-provider>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col
+            cols="12"
+            md="6"
+            lg="4"
+          >
+            <validation-provider
+              #default="{ errors }"
+              name="PlaceId"
+              vid="placeId"
+            >
+              <b-form-group
+                label="PlaceId"
+                label-for="placeId"
+              >
+                <b-form-input
+                  id="placeId"
+                  v-model="form.placeId"
+                  :class="errors.length > 0 ? 'is-invalid' : null"
+                  placeholder="PlaceId"
+                />
+                <small class="text-danger">{{ errors[0] }}</small>
+              </b-form-group>
+            </validation-provider>
           </b-col>
         </b-row>
 
@@ -239,25 +293,27 @@
             lg="8"
             md="12"
             sm="12"
-          ><b-list-group>
-            <b-list-group-item
-              v-for="(item,index) in form.businessTime"
-              :key="index"
-              class="d-flex justify-content-between align-items-center"
-            >
-              <span>{{ item.dayOfWeek }} {{ item.startTime }} - {{ item.endTime }}</span>
-              <span
-                class=""
-                style="cursor:pointer"
-                @click="removeItem(index)"
+          >
+            <b-list-group>
+              <b-list-group-item
+                v-for="(item,index) in form.businessTime"
+                :key="index"
+                class="d-flex justify-content-between align-items-center"
               >
+                <span>{{ item.dayOfWeek }} {{ item.startTime }} - {{ item.endTime }}</span>
+                <span
+                  class=""
+                  style="cursor:pointer"
+                  @click="removeItem(index)"
+                >
                 <feather-icon
                   icon="DeleteIcon"
                   size="20"
                 />
               </span>
-            </b-list-group-item>
-          </b-list-group></b-col>
+              </b-list-group-item>
+            </b-list-group>
+          </b-col>
         </b-row>
 
         <b-row class="mt-2">
@@ -286,215 +342,219 @@
 </template>
 
 <script>
-import AWS from 'aws-sdk'
-import { getAwsSts, getDict } from '@/api/modules/common'
-import { addMerchant, setLastMerchant, getMerchantList } from '@/api/modules/merchant'
-import {
-  BRow,
-  BCol,
-  BForm,
-  BFormGroup,
-  BFormTimepicker,
-  BInputGroupAppend,
-  BFormInput,
-  BListGroup,
-  BAvatar,
-  BInputGroup,
-  BFormTags,
-  BFormRadio,
-  BListGroupItem,
-  BFormRadioGroup,
-  BMedia,
-  BFormCheckboxGroup, BFormSelect,
-  BButton,
-} from 'bootstrap-vue'
-import { ValidationProvider, ValidationObserver } from 'vee-validate'
-import { required, email } from '@validations'
-
-import flatPickr from 'vue-flatpickr-component'
-import { ref } from '@vue/composition-api'
-import vSelect from 'vue-select'
-import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
-
-export default {
-  components: {
+  import AWS from 'aws-sdk'
+  import {getAwsSts, getDict} from '@/api/modules/common'
+  import {addMerchant, setLastMerchant, getMerchantList} from '@/api/modules/merchant'
+  import {
     BRow,
-    BInputGroupAppend,
-    BAvatar,
-    BInputGroup,
-    BFormSelect,
-    BListGroup,
-    BListGroupItem,
     BCol,
     BForm,
-    BFormTags,
     BFormGroup,
     BFormTimepicker,
-    BMedia,
-    flatPickr,
-    BFormRadio,
+    BInputGroupAppend,
     BFormInput,
-    vSelect,
+    BListGroup,
+    BAvatar,
+    BInputGroup,
+    BFormTags,
+    BFormRadio,
+    BListGroupItem,
     BFormRadioGroup,
-    BFormCheckboxGroup,
-    ValidationProvider,
-    ValidationObserver,
+    BMedia,
+    BFormCheckboxGroup, BFormSelect,
     BButton,
-  },
-  data() {
-    return {
-      form: {
-        logo: '',
-        merchantName: '',
-        address: '',
-        contactMobile: '',
-        timeZone: '',
-        tax: '',
-        businessTime: [],
-      },
-      businessTimeItem: {
-        dayOfWeek: '',
-        startTime: '',
-        endTime: '',
-      },
-      timezoneOptions: [],
-      weekDayOptions: [],
-    }
-  },
-  computed: {
-    addFlag() {
-      return !(this.businessTimeItem.dayOfWeek && this.businessTimeItem.startTime && this.businessTimeItem.endTime)
+  } from 'bootstrap-vue'
+  import {ValidationProvider, ValidationObserver} from 'vee-validate'
+  import {required, email} from '@validations'
+
+  import flatPickr from 'vue-flatpickr-component'
+  import {ref} from '@vue/composition-api'
+  import vSelect from 'vue-select'
+  import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
+
+  export default {
+    components: {
+      BRow,
+      BInputGroupAppend,
+      BAvatar,
+      BInputGroup,
+      BFormSelect,
+      BListGroup,
+      BListGroupItem,
+      BCol,
+      BForm,
+      BFormTags,
+      BFormGroup,
+      BFormTimepicker,
+      BMedia,
+      flatPickr,
+      BFormRadio,
+      BFormInput,
+      vSelect,
+      BFormRadioGroup,
+      BFormCheckboxGroup,
+      ValidationProvider,
+      ValidationObserver,
+      BButton,
     },
-  },
-  mounted() {
-    getDict({ code: 'TIME_ZONE' }).then(res => {
-      this.timezoneOptions = res.codeValue.map(x => ({ value: x.value, text: x.label }))
-    })
-    getDict({ code: 'BUSINESS_TIME' }).then(res => {
-      this.weekDayOptions = res.codeValue.map(x => ({ value: x.value, text: x.label }))
-    })
-  },
-  methods: {
-    removeItem(idx) {
-      this.form.businessTime.splice(idx, 1)
-    },
-    addBusinessTime() {
-      this.form.businessTime.push(this.businessTimeItem)
-      this.businessTimeItem = {
-        dayOfWeek: '',
-        startTime: '',
-        endTime: '',
+    data() {
+      return {
+        form: {
+          logo: '',
+          merchantName: '',
+          address: '',
+          contactMobile: '',
+          timeZone: '',
+          tax: '',
+          businessTime: [],
+          saleCode: '',
+          placeId: '',
+        },
+        businessTimeItem: {
+          dayOfWeek: '',
+          startTime: '',
+          endTime: '',
+        },
+        timezoneOptions: [],
+        weekDayOptions: [],
       }
     },
-    inputImageRenderer() {
-      const file = this.$refs.refInputEl.files[0]
-      getAwsSts().then(res => {
-        AWS.config.update({
-          region: 'us-east-2',
-          credentials: new AWS.Credentials(res.accessKeyId, res.secretAccessKey, res.sessionToken),
-        })
-        const s3 = new AWS.S3()
-
-        const fileSuffix = file.name.substr(file.name.lastIndexOf('.') + 1)
-        const key = `${new Date().getTime()}_${Math.random().toFixed(2)}.${fileSuffix}`
-        const params = {
-          Bucket: 'www.posbee.com', // 存储桶名称
-          Key: key, // 文件名，重名会覆盖
-          Body: file,
-        }
-        s3.upload(params, (err, data) => {
-          if (err) {
-            this.$toast(
-              {
-                component: ToastificationContent,
-                props: {
-                  title: 'Error',
-                  icon: 'InfoIcon',
-                  text: `${err}`,
-                  variant: 'danger',
-                },
-              },
-              {
-                position: 'top-center',
-              },
-            )
-          } else { this.form.logo = data.Location }
-        })
+    computed: {
+      addFlag() {
+        return !(this.businessTimeItem.dayOfWeek && this.businessTimeItem.startTime && this.businessTimeItem.endTime)
+      },
+    },
+    mounted() {
+      getDict({code: 'TIME_ZONE'}).then(res => {
+        this.timezoneOptions = res.codeValue.map(x => ({value: x.value, text: x.label}))
+      })
+      getDict({code: 'BUSINESS_TIME'}).then(res => {
+        this.weekDayOptions = res.codeValue.map(x => ({value: x.value, text: x.label}))
       })
     },
-    resetForm() {
-      this.form = {
-        logo: '',
-        merchantName: '',
-        address: '',
-        contactMobile: '',
-        timeZone: '',
-        tax: '',
-        businessTime: [],
-      }
-    },
-    addMerchant() {
-      this.$refs.addForm.validate().then(success => {
-        if (success) {
-          const form = JSON.parse(JSON.stringify(this.form))
-          form.businessTime = JSON.stringify(form.businessTime)
-          addMerchant(form).then(res => {
-            const merchantId = res.id
-            setLastMerchant({ merchantId }).then(_ => {
-              getMerchantList().then(list => {
-                this.$store.commit('user/UPDATE_LAST_MERCHANT', merchantId)
-                this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
-                this.$router.replace({ name: 'apps-merchant-list' })
+    methods: {
+      removeItem(idx) {
+        this.form.businessTime.splice(idx, 1)
+      },
+      addBusinessTime() {
+        this.form.businessTime.push(this.businessTimeItem)
+        this.businessTimeItem = {
+          dayOfWeek: '',
+          startTime: '',
+          endTime: '',
+        }
+      },
+      inputImageRenderer() {
+        const file = this.$refs.refInputEl.files[0]
+        getAwsSts().then(res => {
+          AWS.config.update({
+            region: 'us-east-2',
+            credentials: new AWS.Credentials(res.accessKeyId, res.secretAccessKey, res.sessionToken),
+          })
+          const s3 = new AWS.S3()
+
+          const fileSuffix = file.name.substr(file.name.lastIndexOf('.') + 1)
+          const key = `${new Date().getTime()}_${Math.random().toFixed(2)}.${fileSuffix}`
+          const params = {
+            Bucket: 'www.posbee.com', // 存储桶名称
+            Key: key, // 文件名，重名会覆盖
+            Body: file,
+          }
+          s3.upload(params, (err, data) => {
+            if (err) {
+              this.$toast(
+                {
+                  component: ToastificationContent,
+                  props: {
+                    title: 'Error',
+                    icon: 'InfoIcon',
+                    text: `${err}`,
+                    variant: 'danger',
+                  },
+                },
+                {
+                  position: 'top-center',
+                },
+              )
+            } else {
+              this.form.logo = data.Location
+            }
+          })
+        })
+      },
+      resetForm() {
+        this.form = {
+          logo: '',
+          merchantName: '',
+          address: '',
+          contactMobile: '',
+          timeZone: '',
+          tax: '',
+          businessTime: [],
+        }
+      },
+      addMerchant() {
+        this.$refs.addForm.validate().then(success => {
+          if (success) {
+            const form = JSON.parse(JSON.stringify(this.form))
+            form.businessTime = JSON.stringify(form.businessTime)
+            addMerchant(form).then(res => {
+              const merchantId = res.id
+              setLastMerchant({merchantId}).then(_ => {
+                getMerchantList().then(list => {
+                  this.$store.commit('user/UPDATE_LAST_MERCHANT', merchantId)
+                  this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
+                  this.$router.replace({name: 'apps-merchant-list'})
+                })
               })
             })
-          })
-        }
-      })
+          }
+        })
+      },
     },
-  },
-  // setup() {
-  //   const userDataInfo = ref({
-  //     dob: null,
-  //     mobile: '+6595895857',
-  //     website: 'https://rowboat.com/insititious/Angelo',
-  //     language: 'French',
-  //     gender: 'female',
-  //     contactOptions: ['Email', 'Message'],
-  //     addressLine1: 'A-65, Belvedere Streets',
-  //     addressLine2: '',
-  //     postcode: '',
-  //     city: 'New York',
-  //     state: '',
-  //     country: '',
-  //   })
+    // setup() {
+    //   const userDataInfo = ref({
+    //     dob: null,
+    //     mobile: '+6595895857',
+    //     website: 'https://rowboat.com/insititious/Angelo',
+    //     language: 'French',
+    //     gender: 'female',
+    //     contactOptions: ['Email', 'Message'],
+    //     addressLine1: 'A-65, Belvedere Streets',
+    //     addressLine2: '',
+    //     postcode: '',
+    //     city: 'New York',
+    //     state: '',
+    //     country: '',
+    //   })
 
-  //   const languageOptions = [
-  //     'English',
-  //     'Spanish',
-  //     'French',
-  //     'Russian',
-  //     'German',
-  //     'Arabic',
-  //     'Sanskrit',
-  //   ]
+    //   const languageOptions = [
+    //     'English',
+    //     'Spanish',
+    //     'French',
+    //     'Russian',
+    //     'German',
+    //     'Arabic',
+    //     'Sanskrit',
+    //   ]
 
-  //   const genderOptions = [
-  //     { text: 'Male', value: 'male' },
-  //     { text: 'Female', value: 'female' },
-  //   ]
+    //   const genderOptions = [
+    //     { text: 'Male', value: 'male' },
+    //     { text: 'Female', value: 'female' },
+    //   ]
 
-  //   const contactOptionsOptions = ['Email', 'Message', 'Phone']
+    //   const contactOptionsOptions = ['Email', 'Message', 'Phone']
 
-  //   return {
-  //     userDataInfo,
-  //     languageOptions,
-  //     genderOptions,
-  //     contactOptionsOptions,
-  //   }
-  // },
-}
+    //   return {
+    //     userDataInfo,
+    //     languageOptions,
+    //     genderOptions,
+    //     contactOptionsOptions,
+    //   }
+    // },
+  }
 </script>
 
 <style lang="scss">
-@import '@core/scss/vue/libs/vue-flatpicker.scss';
+  @import '@core/scss/vue/libs/vue-flatpicker.scss';
 </style>

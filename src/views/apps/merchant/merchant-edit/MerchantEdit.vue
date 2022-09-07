@@ -164,8 +164,31 @@
                   placeholder="Tax"
                 />
               </b-input-group>
-
             </b-form-group>
+          </b-col>
+          <b-col
+            cols="12"
+            md="6"
+            lg="4"
+          >
+            <validation-provider
+              #default="{ errors }"
+              name="PlaceId"
+              vid="placeId"
+            >
+              <b-form-group
+                label="PlaceId"
+                label-for="placeId"
+              >
+                <b-form-input
+                  id="placeId"
+                  v-model="form.placeId"
+                  :class="errors.length > 0 ? 'is-invalid' : null"
+                  placeholder="PlaceId"
+                />
+                <small class="text-danger">{{ errors[0] }}</small>
+              </b-form-group>
+            </validation-provider>
           </b-col>
         </b-row>
 
@@ -354,6 +377,7 @@ export default {
         merchantName: '',
         tax: '',
         timeZone: '',
+        placeId: '',
       },
       businessTimeItem: {
         dayOfWeek: '',
@@ -391,6 +415,7 @@ export default {
           merchantName: res.merchantName || '',
           tax: res.tax || '',
           timeZone: res.timeZone || '',
+          placeId: res.placeId || ''
         }
       })
     },

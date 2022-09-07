@@ -118,6 +118,15 @@
               </b-badge> -->
             </td>
           </tr>
+          <tr>
+            <th class="pb-50">
+              <feather-icon icon="UserIcon" class="mr-75" />
+              <span class="font-weight-bold">PlaceId</span>
+            </th>
+            <td class="pb-50 text-capitalize">
+              {{ userData.placeId }}
+            </td>
+          </tr>
         </table>
       </b-col>
     </b-row>

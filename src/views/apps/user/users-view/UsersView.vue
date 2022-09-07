@@ -54,6 +54,7 @@ import UserViewUserInfoCard from './UserViewUserInfoCard.vue'
 import UserViewUserPlanCard from './UserViewUserPlanCard.vue'
 import UserViewUserTimelineCard from './UserViewUserTimelineCard.vue'
 import UserViewUserPermissionsCard from './UserViewUserPermissionsCard.vue'
+import {mapState} from 'vuex'
 
 export default {
   components: {
@@ -73,12 +74,19 @@ export default {
   data() {
     return { userData: null }
   },
+  computed: {
+    ...mapState('user',['userInfo'])
+  },
   mounted() {
     this.getCustomerDetail()
   },
   methods: {
     getCustomerDetail() {
-      getCustomerDetail({ userId: router.currentRoute.params.id }).then(
+      let params = {
+        userId: this.$router.currentRoute.params.id,
+        merchantId: this.userInfo.merchantId,
+      }
+      getCustomerDetail(params).then(
         (res) => {
           this.userData = res
         }
