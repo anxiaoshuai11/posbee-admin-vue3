@@ -19,6 +19,9 @@ export default {
     UPDATE_TIMEZONE(state, timeZone) {
       state.timeZone = timeZone
     },
+    UPDATE_VIRTUALMOBILE(state, virtualMobile) {
+      state.userInfo.virtualMobile = virtualMobile
+    }
   },
   actions: {},
 }

@@ -371,6 +371,7 @@
   import {ref} from '@vue/composition-api'
   import vSelect from 'vue-select'
   import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
+  import {getMerchantDetail} from '@/api/modules/merchant'
 
   export default {
     components: {
@@ -505,6 +506,7 @@
             addMerchant(form).then(res => {
               this.alreadyCreated = false
               const merchantId = res.id
+              this.getMerchantDetailAjax(merchantId)
               setLastMerchant({merchantId}).then(_ => {
                 getMerchantList().then(list => {
                   this.$store.commit('user/UPDATE_LAST_MERCHANT', merchantId)
@@ -518,6 +520,14 @@
           }
         })
       },
+      //获取新的门店详情
+      async getMerchantDetailAjax(merchantId) {
+        const res = await getMerchantDetail({merchantId})
+        if (res) {
+          //跟新virtualMobile字段
+          this.$store.commit('user/UPDATE_VIRTUALMOBILE', res.businessMobile)
+        }
+      }
     },
     // setup() {
     //   const userDataInfo = ref({

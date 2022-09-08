@@ -91,10 +91,19 @@ export default {
         (x) => x.merchantName == this.merchantName
       ).merchantId
       setLastMerchant({ merchantId: newmerchantId }).then((_) => {
+        this.getMerchantDetailAjax(newmerchantId)
         this.$store.commit('user/UPDATE_LAST_MERCHANT', newmerchantId)
-        window.location.reload()
       })
     },
+    //获取新的门店详情
+    async getMerchantDetailAjax(merchantId) {
+      const res = await getMerchantDetail({merchantId})
+      if (res) {
+        //跟新virtualMobile字段
+        this.$store.commit('user/UPDATE_VIRTUALMOBILE', res.businessMobile)
+        window.location.reload()
+      }
+    }
   },
   // setup() {
   //   const searchAndBookmarkDataPages = ref(searchAndBookmarkData.pages)
