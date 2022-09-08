@@ -53,7 +53,15 @@ export default {
   },
   computed: {
     merchantList() {
-      return this.$store.state.user.merchantList.map((x) => x.merchantName)
+      //新增完店铺之后，切换成新增的店铺
+      const {merchantList, userInfo} = this.$store.state.user
+      if (merchantList.length > 0) {
+        let obj = merchantList.find(item => item.merchantId === userInfo?.merchantId)
+        if (obj) {
+          this.merchantName = obj.merchantName
+        }
+      }
+      return merchantList.map((x) => x.merchantName)
     },
   },
   watch: {
@@ -71,7 +79,7 @@ export default {
       const { merchantList } = this.$store.state.user
       this.merchantId = this.$store.state.user.userInfo.merchantId
       const merchant = merchantList.find((x) => x.merchantId == this.merchantId)
-      this.merchantName = merchant.merchantName
+      this.merchantName = merchant?.merchantName
       getMerchantDetail({ merchantId: this.merchantId }).then((res) => {
         const { timeZone } = res
         this.$store.commit('user/UPDATE_TIMEZONE', timeZone)

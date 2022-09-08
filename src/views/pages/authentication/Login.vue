@@ -69,6 +69,7 @@
                     :state="errors.length > 0 ? false : null"
                     name="login-mobile"
                     placeholder="Mobile"
+                    onkeyup="value = value.replace(/[^\d]/g, '')"
                   />
                   <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>

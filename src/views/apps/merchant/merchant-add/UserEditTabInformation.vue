@@ -417,6 +417,8 @@
         },
         timezoneOptions: [],
         weekDayOptions: [],
+        //防止创建按钮多次被点击
+        alreadyCreated: false
       }
     },
     computed: {
@@ -495,10 +497,13 @@
       },
       addMerchant() {
         this.$refs.addForm.validate().then(success => {
-          if (success) {
+          if (success && !this.alreadyCreated) {
+            //防止生成多个一样的店铺
+            this.alreadyCreated = true
             const form = JSON.parse(JSON.stringify(this.form))
             form.businessTime = JSON.stringify(form.businessTime)
             addMerchant(form).then(res => {
+              this.alreadyCreated = false
               const merchantId = res.id
               setLastMerchant({merchantId}).then(_ => {
                 getMerchantList().then(list => {
@@ -507,6 +512,8 @@
                   this.$router.replace({name: 'apps-merchant-list'})
                 })
               })
+            }).catch(err => {
+              this.alreadyCreated = false
             })
           }
         })
