@@ -1,7 +1,7 @@
 const path = require('path')
 
 module.exports = {
-  publicPath: process.env.NODE_ENV == 'production' ? '/' : '/',
+  publicPath: process.env.BASE_URL,
   lintOnSave: false,
   css: {
     extract: true,
