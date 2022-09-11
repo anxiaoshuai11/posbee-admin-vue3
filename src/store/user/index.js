@@ -4,6 +4,8 @@ export default {
     userInfo: null,
     merchantList: [],
     timeZone: 0,
+    //短信的用量
+    sendSmsNum: 0
   },
   getters: {},
   mutations: {
@@ -21,6 +23,9 @@ export default {
     },
     UPDATE_VIRTUALMOBILE(state, virtualMobile) {
       state.userInfo.virtualMobile = virtualMobile
+    },
+    UPDATE_SENDSMSNUM(state, sendSmsNum){
+      state.sendSmsNum = sendSmsNum
     }
   },
   actions: {},

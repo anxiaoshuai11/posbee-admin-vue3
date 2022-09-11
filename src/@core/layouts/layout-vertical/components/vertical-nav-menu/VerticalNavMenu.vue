@@ -57,11 +57,10 @@
 
     <!-- Shadow -->
     <div :class="{ 'd-block': shallShadowBottom }" class="shadow-bottom" />
-
-    <!-- main menu content-->
+    <!--左侧菜单容器-->
     <vue-perfect-scrollbar
       :settings="perfectScrollbarSettings"
-      class="main-menu-content scroll-area"
+      class="main-menu-content scroll-area menu-wrp"
       tagname="ul"
       @ps-scroll-y="
         (evt) => {
@@ -69,12 +68,14 @@
         }
       "
     >
+      <!--菜单-->
       <vertical-nav-menu-items
         :items="navMenuItems"
         class="navigation navigation-main"
       />
+      <!--短信用量Dosage of SMS-->
+      <SmsProgress/>
     </vue-perfect-scrollbar>
-    <!-- /main menu content-->
   </div>
 </template>
 
@@ -87,13 +88,18 @@ import useAppConfig from '@core/app-config/useAppConfig'
 import { $themeConfig } from '@themeConfig'
 import VerticalNavMenuItems from './components/vertical-nav-menu-items/VerticalNavMenuItems.vue'
 import useVerticalNavMenu from './useVerticalNavMenu'
+import SmsProgress from './components/sms-progress/SmsProgress'
 
+/*
+* 左侧菜单栏
+* */
 export default {
   components: {
     VuePerfectScrollbar,
     VerticalNavMenuItems,
     BLink,
     BImg,
+    SmsProgress
   },
   props: {
     isVerticalMenuActive: {
@@ -164,4 +170,9 @@ export default {
 
 <style lang="scss">
 @import '~@core/scss/base/core/menu/menu-types/vertical-menu.scss';
+.menu-wrp{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 </style>
