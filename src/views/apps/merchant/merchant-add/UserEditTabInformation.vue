@@ -504,7 +504,7 @@
             const form = JSON.parse(JSON.stringify(this.form))
             form.businessTime = JSON.stringify(form.businessTime)
             addMerchant(form).then(res => {
-              this.alreadyCreated = false
+              // this.alreadyCreated = true
               const merchantId = res.id
               this.getMerchantDetailAjax(merchantId)
               setLastMerchant({merchantId}).then(_ => {
@@ -515,7 +515,7 @@
                 })
               })
             }).catch(err => {
-              this.alreadyCreated = false
+              // this.alreadyCreated = false
             })
           }
         })
