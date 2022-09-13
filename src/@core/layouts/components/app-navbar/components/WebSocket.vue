@@ -31,8 +31,8 @@
       initWebSocket() {
         if (!this.ws) {
           this.ws = new WebSocket(
-            // `wss://m.posbee.app/wss/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
-            `ws://52.14.35.121:9000/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
+            `wss://m.posbee.app/wss/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
+            // `ws://52.14.35.121:9000/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
           )
           this.ws.onopen = () => {
             console.log('websocket连接成功')
