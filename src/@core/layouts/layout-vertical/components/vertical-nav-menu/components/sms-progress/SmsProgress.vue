@@ -2,10 +2,11 @@
   <div class="sms">
     <div class="sms--title">
       <!--短信用量-->
-      <span>Dosage of SMS</span>
+      <span>Usage of SMS</span>
       <span>{{parseInt(SmsProgress)}}%</span>
     </div>
-    <el-tooltip effect="dark" content="当月短信用量：前三百条免费" placement="top">
+    <el-tooltip effect="dark" placement="top">
+      <div slot="content">当月短信用量：前三百条免费<br/>当前短信用量：{{sendSmsNum}}</div>
       <b-progress :value="SmsProgress" class="mb-2"></b-progress>
     </el-tooltip>
   </div>
