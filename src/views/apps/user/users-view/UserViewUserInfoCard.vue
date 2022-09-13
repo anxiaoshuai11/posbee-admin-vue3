@@ -25,7 +25,7 @@
             </div>
             <div class="d-flex flex-wrap">
               <b-button
-                :to="{ name: 'apps-users-edit', params: { id: userData.id } }"
+                :to="{ name: 'apps-users-edit', params: { id: userData.userId } }"
                 variant="primary"
               >
                 Edit

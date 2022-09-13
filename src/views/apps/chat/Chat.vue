@@ -13,7 +13,7 @@
         mqShallShowLeftSidebar =
           shallShowActiveChatContactSidebar =
           shallShowUserProfileSidebar =
-            false
+          false
       "
     />
 
@@ -132,9 +132,7 @@
       <chat-left-sidebar
         :chats-contacts="chatsContacts"
         :contacts="contacts"
-        :active-chat-contact-id="
-          activeChat.contact ? activeChat.contact.userId : null
-        "
+        :active-chat-contact-id="activeChat.contact ? activeChat.contact.userId : null"
         :shall-show-user-profile-sidebar.sync="shallShowUserProfileSidebar"
         :profile-user-data="profileUserData"
         :profile-user-minimal-data="profileUserDataMinimal"
@@ -219,17 +217,19 @@ export default {
       if (val) {
         const { contacts } = this.$store.state.im
         // 判断是不是新的联系人
-        const msgContact = contacts.find(
-          (x) => x.userMobile == val.fromMobile || x.userMobile == val.toMobile
-        )
+        const msgContact = contacts.find((x) => x.userMobile == val.fromMobile || x.userMobile == val.toMobile)
         if (!msgContact) {
           getContactList({
             merchantId: this.$store.state.user.userInfo.merchantId,
             pageNum: 1,
-            pageSize: 100,
+            pageSize: 1000,
             search: '',
           }).then((res) => {
             const contacts = res.records || []
+            //获取最新的消息，聊天框中显示
+            if (this.activeChat?.contact) {
+              this.openChatOfContact(this.activeChat.contact)
+            }
             this.$store.commit('im/UPDATE_CONTACTS', contacts)
           })
           getUnreadCnt({
@@ -240,10 +240,7 @@ export default {
         } else {
           const currContact = this.activeChat.contact
           if (currContact) {
-            if (
-              currContact.userMobile == val.fromMobile ||
-              currContact.userMobile == val.toMobile
-            ) {
+            if (currContact.userMobile == val.fromMobile || currContact.userMobile == val.toMobile) {
               this.activeChat.records.push(val)
               this.$nextTick(() => {
                 const scrollEl = this.$refs.refChatLogPS.$el
@@ -253,7 +250,7 @@ export default {
               getContactList({
                 merchantId: this.$store.state.user.userInfo.merchantId,
                 pageNum: 1,
-                pageSize: 100,
+                pageSize: 1000,
                 search: '',
               }).then((res) => {
                 const contacts = res.records || []
@@ -269,7 +266,7 @@ export default {
             getContactList({
               merchantId: this.$store.state.user.userInfo.merchantId,
               pageNum: 1,
-              pageSize: 100,
+              pageSize: 1000,
               search: '',
             }).then((res) => {
               const contacts = res.records || []
@@ -348,7 +345,7 @@ export default {
         merchantId: store.state.user.userInfo.merchantId,
         pageVO: {
           pageNum: 1,
-          pageSize: 300,
+          pageSize: 10000,
         },
         userId: contact.userId,
       }).then((res) => {

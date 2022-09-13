@@ -62,13 +62,11 @@ export default {
     BCol,
     BAlert,
     BLink,
-
     // Local Components
     UserViewUserInfoCard,
     UserViewUserPlanCard,
     UserViewUserTimelineCard,
     UserViewUserPermissionsCard,
-
     InvoiceList,
   },
   data() {
@@ -89,6 +87,7 @@ export default {
       getCustomerDetail(params).then(
         (res) => {
           this.userData = res
+          this.userData.userId = params.userId
         }
       )
     },

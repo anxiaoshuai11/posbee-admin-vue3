@@ -52,12 +52,6 @@ export default {
     //   required: true,
     // },
   },
-  watch: {
-    chatData(newVal) {
-      console.log('======',newVal)
-      console.log("===userInfo===", this.userInfo)
-    }
-  },
   computed: {
     utc2currTime() {
       return (timestr) => {
