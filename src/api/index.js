@@ -47,6 +47,10 @@ request.interceptors.request.use((config) => {
     // 如果本地有TOEKN则携带
     config.headers.token = store.state.user.userInfo.token
   }
+  //静默登录
+  if (store.state.user.visitToken) {
+    config.headers.visit = store.state.user.visitToken
+  }
   return config
 }, errorHandler)
 

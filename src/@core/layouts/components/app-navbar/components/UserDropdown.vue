@@ -15,6 +15,7 @@
       <!-- badge
         badge-variant="success" -->
       <b-avatar
+        v-if="!visitToken"
         size="40"
         :src="userData.headImg"
         variant="light-primary"
@@ -94,6 +95,7 @@ import { initialAbility } from '@/libs/acl/config'
 import useJwt from '@/auth/jwt/useJwt'
 import { avatarText } from '@core/utils/filter'
 import WebSocket from './WebSocket.vue'
+import {mapState} from 'vuex'
 
 export default {
   components: {
@@ -110,6 +112,7 @@ export default {
     }
   },
   computed: {
+    ...mapState('user', ['visitToken']),
     userData() {
       return this.$store.state.user.userInfo || {}
     },

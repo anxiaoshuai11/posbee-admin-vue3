@@ -176,7 +176,7 @@ export default {
     return {
       tableColumns: [
         { key: 'merchantName', label: 'Merchant Name' },
-        { key: 'concatMobile', label: 'Concat Mobile' },
+        { key: 'concatMobile', label: 'Contact Mobile' },
         { key: 'address', label: 'Address' },
         {
           key: 'level',

@@ -89,6 +89,7 @@ import { $themeConfig } from '@themeConfig'
 import VerticalNavMenuItems from './components/vertical-nav-menu-items/VerticalNavMenuItems.vue'
 import useVerticalNavMenu from './useVerticalNavMenu'
 import SmsProgress from './components/sms-progress/SmsProgress'
+import {mapState} from 'vuex'
 
 /*
 * 左侧菜单栏
@@ -112,8 +113,15 @@ export default {
     },
   },
   computed: {
+    ...mapState('user', ['visitToken']),
     navMenuItems() {
-      return this.$store.state.menu.meuns
+      return this.$store.state.menu.meuns.filter(item => {
+        //如果是静默登录，则不显示店铺列表
+        if (this.visitToken) {
+            return item.title !== 'Merchant'
+        }
+        return true
+      })
     },
   },
   setup(props) {

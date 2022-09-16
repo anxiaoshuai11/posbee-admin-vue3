@@ -25,6 +25,8 @@ const LayoutVertical = () => import('@/layouts/vertical/LayoutVertical.vue')
 const LayoutHorizontal = () =>
   import('@/layouts/horizontal/LayoutHorizontal.vue')
 const LayoutFull = () => import('@/layouts/full/LayoutFull.vue')
+import {parseURLParams} from './utils/URL'
+import { getMerchantList, getMerchantDetail } from '@/api/modules/merchant'
 
 export default {
   components: {
@@ -84,6 +86,9 @@ export default {
     const { isRTL } = $themeConfig.layout
     document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr')
   },
+  created() {
+    this.redirectPage()
+  },
   setup() {
     const { skin, skinClasses } = useAppConfig()
     const { enableScrollToTop } = $themeConfig.layout
@@ -115,5 +120,18 @@ export default {
       enableScrollToTop,
     }
   },
+  methods: {
+    //如果有visitToken，则说明是重管理后台跳转过来，直接静默登录
+    async redirectPage() {
+      const obj = await parseURLParams(location.href)
+      if (obj?.visit) {
+        this.$store.commit('user/UPDATE_VISIT_TOKEN',obj.visit)
+
+        const res = await getMerchantDetail({ merchantId: obj.id })
+        store.dispatch('user/silentLogin', res)
+        this.$router.replace('/')
+      }
+    }
+  }
 }
 </script>

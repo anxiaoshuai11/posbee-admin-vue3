@@ -1,6 +1,6 @@
 <template>
   <b-row>
-    <b-col cols="12">
+    <b-col cols="12" v-if="!visitToken">
       <v-select
         v-model="merchantName"
         style="width: 200px"
@@ -25,6 +25,7 @@ import {
 } from 'bootstrap-vue'
 import vSelect from 'vue-select'
 import VuePerfectScrollbar from 'vue-perfect-scrollbar'
+import {mapState} from 'vuex'
 import useAutoSuggest from '@core/components/app-auto-suggest/useAutoSuggest'
 import { ref, watch } from '@vue/composition-api'
 import router from '@/router'
@@ -52,6 +53,7 @@ export default {
     }
   },
   computed: {
+    ...mapState('user', ['visitToken']),
     merchantList() {
       //新增完店铺之后，切换成新增的店铺
       const {merchantList, userInfo} = this.$store.state.user
