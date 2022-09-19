@@ -127,9 +127,11 @@ export default {
       if (obj?.visit) {
         this.$store.commit('user/UPDATE_VISIT_TOKEN',obj.visit)
 
-        const res = await getMerchantDetail({ merchantId: obj.id })
+        const res = await getMerchantDetail({ merchantId: obj.merId })
         store.dispatch('user/silentLogin', res)
         this.$router.replace('/')
+      }else {
+        this.$store.commit('user/UPDATE_VISIT_TOKEN',null)
       }
     }
   }

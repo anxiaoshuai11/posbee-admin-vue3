@@ -4,7 +4,7 @@
     toggle-class="d-flex align-items-center dropdown-user-link"
     class="dropdown-user"
   >
-    <template #button-content>
+    <template #button-content v-if="!visitToken">
       <div class="d-sm-flex d-none user-nav">
         <p class="user-name font-weight-bolder mb-0">
           {{ userData.username }}
@@ -15,7 +15,6 @@
       <!-- badge
         badge-variant="success" -->
       <b-avatar
-        v-if="!visitToken"
         size="40"
         :src="userData.headImg"
         variant="light-primary"

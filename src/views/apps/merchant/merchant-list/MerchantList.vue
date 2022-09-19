@@ -95,10 +95,11 @@
                 class="align-middle text-body"
               />
             </template>
+            <!---->
             <b-dropdown-item
               :to="{
                 name: 'apps-merchant-view',
-                params: { id: data.item.merchantId },
+                query: { id: data.item.merchantId },
               }"
             >
               <feather-icon icon="FileTextIcon" />
@@ -195,7 +196,9 @@ export default {
       return this.$store.state.user.merchantList
     },
   },
-  methods: {},
+  methods: {
+
+  },
   // setup() {
   //   const USER_APP_STORE_MODULE_NAME = 'app-user'
 

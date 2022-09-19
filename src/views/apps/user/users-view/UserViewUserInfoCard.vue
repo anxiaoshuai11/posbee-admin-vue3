@@ -43,7 +43,7 @@
 
         <!-- User Stats -->
         <div class="d-flex align-items-center mt-2">
-          <div class="d-flex align-items-center mr-2">
+          <div class="d-flex align-items-center mr-2" @click="showVisitTable">
             <b-avatar variant="light-primary" rounded>
               <feather-icon icon="MapPinIcon" size="18" />
             </b-avatar>
@@ -136,11 +136,12 @@
         </table>
       </b-col>
     </b-row>
+    <!--<b-table striped hover :items="tableData"></b-table>-->
   </b-card>
 </template>
 
 <script>
-import { BCard, BButton, BAvatar, BRow, BCol, BBadge } from 'bootstrap-vue'
+import { BCard, BButton, BAvatar, BRow, BCol, BBadge, BTable } from 'bootstrap-vue'
 import { avatarText } from '@core/utils/filter'
 import useUsersList from '../users-list/useUsersList'
 
@@ -152,6 +153,7 @@ export default {
     BCol,
     BBadge,
     BAvatar,
+    BTable
   },
   props: {
     userData: {
@@ -193,12 +195,22 @@ export default {
       this.$store.commit('im/UPDATE_CURR_CONTACT', contact.userId)
       this.$router.push({ name: 'apps-chat' })
     },
+    //显示visit Times列表
+    showVisitTable() {
+
+    }
   },
   setup() {
     const { resolveUserRoleVariant } = useUsersList()
     return {
       avatarText,
       resolveUserRoleVariant,
+      tableData: [
+        { age: 40, first_name: 'Dickerson', last_name: 'Macdonald' },
+        { age: 21, first_name: 'Larsen', last_name: 'Shaw' },
+        { age: 89, first_name: 'Geneva', last_name: 'Wilson' },
+        { age: 38, first_name: 'Jami', last_name: 'Carney' }
+      ]
     }
   },
 }

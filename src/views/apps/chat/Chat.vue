@@ -340,7 +340,8 @@ export default {
     const chatInputMessage = ref('')
     const openChatOfContact = (contact) => {
       // Reset send message input value
-      chatInputMessage.value = ''
+      //20220916修复偶发无法发送消息的问题
+      // chatInputMessage.value = ''
       getChatRecord({
         merchantId: store.state.user.userInfo.merchantId,
         pageVO: {
@@ -388,8 +389,8 @@ export default {
       mqShallShowLeftSidebar.value = false
     }
     const sendMessage = () => {
+      console.log("======准备发送消息", chatInputMessage.value)
       if (!chatInputMessage.value) return
-
       sendMsg({
         context: chatInputMessage.value,
         merchantId: store.state.user.userInfo.merchantId,
@@ -414,7 +415,7 @@ export default {
           toMobile: activeChat.value.contact.userMobile,
           username: activeChat.value.contact.username,
         }
-
+        console.log("========66666")
         chatInputMessage.value = ''
 
         activeChat.value.records.push(msg)

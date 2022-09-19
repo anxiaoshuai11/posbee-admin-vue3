@@ -271,7 +271,7 @@ export default [
       import('@/views/apps/merchant/merchant-list/MerchantList.vue'),
   },
   {
-    path: '/apps/merchant/view/:id',
+    path: '/apps/merchant/view',
     name: 'apps-merchant-view',
     component: () =>
       import('@/views/apps/merchant/merchant-view/MerchantView.vue'),
