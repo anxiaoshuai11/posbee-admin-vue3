@@ -43,7 +43,7 @@
 
         <!-- User Stats -->
         <div class="d-flex align-items-center mt-2">
-          <div class="d-flex align-items-center mr-2" @click="showVisitTable">
+          <div class="d-flex align-items-center mr-2" @click="getVisitTimeListAjax(null)">
             <b-avatar variant="light-primary" rounded>
               <feather-icon icon="MapPinIcon" size="18" />
             </b-avatar>
@@ -136,14 +136,42 @@
         </table>
       </b-col>
     </b-row>
-    <!--<b-table striped hover :items="tableData"></b-table>-->
+    <div v-show="tableVisible">
+      <b-table
+        class="visit-times"
+        striped
+        hover
+        :fields="tableColumns"
+        :items="tableData"
+        primary-key="id"
+        show-empty
+        empty-text="No matching records found"
+      ></b-table>
+      <!-- Pagination -->
+      <Pagination
+        :tableData="tableData"
+        :total="total"
+        @pagination="getVisitTimeListAjax"
+      />
+    </div>
   </b-card>
 </template>
 
 <script>
-import { BCard, BButton, BAvatar, BRow, BCol, BBadge, BTable } from 'bootstrap-vue'
+import {
+  BCard,
+  BButton,
+  BAvatar,
+  BRow,
+  BCol,
+  BBadge,
+  BTable,
+  BPagination
+} from 'bootstrap-vue'
 import { avatarText } from '@core/utils/filter'
 import useUsersList from '../users-list/useUsersList'
+import {mapState, mapActions} from 'vuex'
+import Pagination from '@/components/Pagination/index'
 
 export default {
   components: {
@@ -153,7 +181,9 @@ export default {
     BCol,
     BBadge,
     BAvatar,
-    BTable
+    BTable,
+    BPagination,
+    Pagination
   },
   props: {
     userData: {
@@ -162,6 +192,7 @@ export default {
     },
   },
   computed: {
+    ...mapState('user', ['visitTimeObj']),
     utc2currTime() {
       return (timestr) => {
         if (!timestr) return ''
@@ -175,8 +206,15 @@ export default {
         }).format(new Date(date + timeZone * 60 * 60 * 1000))
       }
     },
+    tableData() {
+      return this.visitTimeObj.list || []
+    },
+    total() {
+      return this.visitTimeObj.total || 0
+    }
   },
   methods: {
+    ...mapActions('user', ['getVisitTimeList']),
     startChat() {
       const contact = {
         content: '',
@@ -196,8 +234,16 @@ export default {
       this.$router.push({ name: 'apps-chat' })
     },
     //显示visit Times列表
-    showVisitTable() {
-
+    getVisitTimeListAjax(val={}) {
+      let pagination = val || {pageNum: 1, pageSize: 5}
+      const {userInfo} = this.$store.state.user
+      this.getVisitTimeList({
+        ...pagination,
+        userId: this.userData.id,
+        merchantId: userInfo.merchantId
+      }).then(() => {
+        this.tableVisible = true
+      })
     }
   },
   setup() {
@@ -205,15 +251,21 @@ export default {
     return {
       avatarText,
       resolveUserRoleVariant,
-      tableData: [
-        { age: 40, first_name: 'Dickerson', last_name: 'Macdonald' },
-        { age: 21, first_name: 'Larsen', last_name: 'Shaw' },
-        { age: 89, first_name: 'Geneva', last_name: 'Wilson' },
-        { age: 38, first_name: 'Jami', last_name: 'Carney' }
-      ]
+      //是否显示table
+      tableVisible: false,
+      tableColumns: [
+        { key: 'username', label: 'Username' },
+        { key: 'birthday', label: 'Birthday' },
+        { key: 'mobile', label: 'Mobile' },
+        { key: 'startTime', label: 'Start Time' },
+      ],
     }
   },
 }
 </script>
 
-<style></style>
+<style>
+  .visit-times{
+    margin-top: 20px;
+  }
+</style>

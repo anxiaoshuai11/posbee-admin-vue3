@@ -61,3 +61,12 @@ export function sendResetPwdValidateCode(params) {
     params,
   })
 }
+
+//获取visitTimes、GET /user/checkin/detail
+export function getVisitTimeList(params) {
+  return request({
+    url: 'user/checkin/detail',
+    method: 'get',
+    params,
+  })
+}

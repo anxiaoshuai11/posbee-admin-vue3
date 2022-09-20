@@ -116,7 +116,7 @@ export default {
     ...mapState('user', ['visitToken', 'userInfo']),
     navMenuItems() {
       return this.$store.state.menu.meuns.filter(item => {
-        //如果是静默登录，则不显示店铺列表
+        //如果是静默登录，则直接显示店铺的详情页面
         if (this.visitToken && item.title === 'Merchant') {
           item.route = 'apps-merchant-view'
         }

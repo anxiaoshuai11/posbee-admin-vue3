@@ -52,8 +52,8 @@
                   @click="isAddNewUserSidebarActive = true"
                 >
                   <span class="text-nowrap">Add Customer</span>
-                </b-button></b-link
-              >
+                </b-button>
+              </b-link>
             </div>
           </b-col>
         </b-row>
