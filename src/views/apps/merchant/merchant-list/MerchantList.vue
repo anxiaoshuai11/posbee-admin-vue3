@@ -59,7 +59,7 @@
             <b-link
               :to="{
                 name: 'apps-merchant-view',
-                params: { id: data.item.merchantId },
+                query: { id: data.item.merchantId },
               }"
               class="font-weight-bold d-block text-nowrap"
             >

@@ -10,6 +10,7 @@ import verticalMenu from './vertical-menu'
 import user from './user'
 import menu from './menu'
 import im from './im'
+import merchant from './merchant/index'
 
 Vue.use(Vuex)
 
@@ -21,6 +22,7 @@ export default new Vuex.Store({
     user,
     menu,
     im,
+    merchant,
     'app-ecommerce': ecommerceStoreModule,
   },
   strict: process.env.DEV,

@@ -18,8 +18,8 @@
           ><span
             v-if="!form.logo"
             style="font-size:24px"
-          >logo</spans>
-          </span></b-avatar>
+          >logo</span>
+          </b-avatar>
         </template>
         <div class="d-flex flex-wrap">
           <b-button
@@ -32,7 +32,7 @@
               class="d-none"
               @input="inputImageRenderer"
             >
-            <span class="d-none d-sm-inline">Upload</span></span></span>
+            <span class="d-none d-sm-inline">Upload</span>
             <feather-icon
               icon="EditIcon"
               class="d-inline d-sm-none"
@@ -202,7 +202,6 @@
             Business Hours
           </h4>
         </div>
-
         <b-row>
           <b-col
             cols="12"
@@ -253,9 +252,44 @@
                 </b-button>
               </b-input-group-append>
             </b-input-group>
-
           </b-col>
         </b-row>
+        <!--高级设置-->
+        <div class="d-flex align-items-center mt-2" @click="moreSettingsFun">
+          <feather-icon class="more-settings" icon="SettingsIcon" size="19"/>
+          <h4 class="mb-0 ml-50 more-settings">More Settings</h4>
+          <feather-icon class="more-settings" :icon="settingsIconChange" size="19"/>
+        </div>
+        <b-row v-show="settingVisible">
+          <b-col
+            cols="12"
+            lg="6"
+            md="8"
+            sm="14"
+            class="mt-1"
+          >
+            <b-form-group
+              label="Birthday Content"
+              label-for="birthdayContent"
+            >
+              <b-input-group>
+                <b-form-input
+                  v-model="birContent"
+                  placeholder="Content"
+                />
+                <b-input-group-append>
+                  <b-button
+                    variant="primary"
+                    @click="saveBirContentBtn"
+                  >
+                    Save
+                  </b-button>
+                </b-input-group-append>
+              </b-input-group>
+            </b-form-group>
+          </b-col>
+        </b-row>
+
         <b-row class="mt-1">
           <b-col
             cols="12"
@@ -305,8 +339,8 @@
         </b-row>
       </b-form>
     </validation-observer>
-    </div>
-  </b-card></template>
+  </b-card>
+</template>
 
 <script>
 import AWS from 'aws-sdk'
@@ -339,6 +373,7 @@ import flatPickr from 'vue-flatpickr-component'
 import { ref } from '@vue/composition-api'
 import vSelect from 'vue-select'
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
+import {mapState, mapActions} from 'vuex'
 
 export default {
   components: {
@@ -379,6 +414,8 @@ export default {
         timeZone: '',
         placeId: '',
       },
+      //生日的短信文案
+      birContent: '',
       businessTimeItem: {
         dayOfWeek: '',
         startTime: '',
@@ -386,11 +423,17 @@ export default {
       },
       timezoneOptions: [],
       weekDayOptions: [],
+      //是否跟多设置
+      settingVisible: false
     }
   },
   computed: {
+    ...mapState('merchant', ['birthdayContent']),
     addFlag() {
       return !(this.businessTimeItem.dayOfWeek && this.businessTimeItem.startTime && this.businessTimeItem.endTime)
+    },
+    settingsIconChange() {
+      return this.settingVisible ? 'ChevronDownIcon' : 'ChevronUpIcon'
     },
   },
   mounted() {
@@ -404,6 +447,7 @@ export default {
     })
   },
   methods: {
+    ...mapActions('merchant', ['getBirthdayContent', 'updateBirthdayContent']),
     getMerchantDetail() {
       getMerchantDetail({ merchantId: this.$router.currentRoute.params.id }).then(res => {
         this.form = {
@@ -482,6 +526,28 @@ export default {
         }
       })
     },
+    //更多设置
+    moreSettingsFun() {
+      let merchantId = this.$router.currentRoute.params.id
+      this.getBirthdayContent(merchantId).then((res) => {
+        this.birContent = res.content
+        this.settingVisible = !this.settingVisible
+      })
+    },
+    //保存生日短信的内容
+    saveBirContentBtn(){
+      let params = {
+        content: this.birContent,
+        merchantId: this.$router.currentRoute.params.id
+      }
+      this.updateBirthdayContent(params).then(() => {
+        this.$message({
+          title: 'Success',
+          icon: 'SuccessIcon',
+          variant: 'success',
+        }, 'top-center')
+      })
+    }
   },
   // setup() {
   //   const userDataInfo = ref({
@@ -528,4 +594,7 @@ export default {
 
 <style lang="scss">
 @import '@core/scss/vue/libs/vue-flatpicker.scss';
+.more-settings{
+  cursor: pointer;
+}
 </style>

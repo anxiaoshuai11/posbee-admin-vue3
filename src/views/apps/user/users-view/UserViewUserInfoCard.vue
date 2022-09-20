@@ -43,7 +43,10 @@
 
         <!-- User Stats -->
         <div class="d-flex align-items-center mt-2">
-          <div class="d-flex align-items-center mr-2" @click="getVisitTimeListAjax(null)">
+          <div
+            class="d-flex align-items-center mr-2 visit-times-btn"
+            style="cursor: pointer"
+            @click="getVisitTimeListAjax(null)">
             <b-avatar variant="light-primary" rounded>
               <feather-icon icon="MapPinIcon" size="18" />
             </b-avatar>
@@ -138,7 +141,7 @@
     </b-row>
     <div v-show="tableVisible">
       <b-table
-        class="visit-times"
+        class="visit-times-table"
         striped
         hover
         :fields="tableColumns"
@@ -264,8 +267,11 @@ export default {
 }
 </script>
 
-<style>
-  .visit-times{
+<style lang="scss">
+  .visit-times-table{
     margin-top: 20px;
+  }
+  .visit-times-btn:hover{
+    background: rgba(121, 118, 134, 0.05);
   }
 </style>
