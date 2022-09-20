@@ -429,6 +429,7 @@ export default {
   },
   computed: {
     ...mapState('merchant', ['birthdayContent']),
+    ...mapState('user', ['visitToken']),
     addFlag() {
       return !(this.businessTimeItem.dayOfWeek && this.businessTimeItem.startTime && this.businessTimeItem.endTime)
     },
@@ -518,10 +519,16 @@ export default {
           const form = JSON.parse(JSON.stringify(this.form))
           form.businessTime = JSON.stringify(form.businessTime)
           updateMerchant(form).then(res => {
-            getMerchantList().then(list => {
-              this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
-              this.$router.replace({ name: 'apps-merchant-list' })
-            })
+            //静默登录不需要回到列表页面
+            if (this.visitToken) {
+                this.$router.go(-1)
+            }else {
+              //非静默登录
+              getMerchantList().then(list => {
+                this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
+                this.$router.replace({ name: 'apps-merchant-list' })
+              })
+            }
           })
         }
       })

@@ -260,6 +260,23 @@ export default [
       ],
     },
   },
+  {
+    path: '/apps/users/group',
+    name: 'apps-users-group',
+    component: () => import('@/views/apps/user/group-message/index.vue'),
+    meta: {
+      pageTitle: 'Customer',
+      breadcrumb: [
+        {
+          text: 'Customer',
+        },
+        {
+          text: 'Group Message',
+          active: true,
+        },
+      ],
+    },
+  },
 
   // *===============================================---*
   // *--------- MERCHANT ---- ---------------------------------------*

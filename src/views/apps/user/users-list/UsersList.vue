@@ -46,8 +46,16 @@
                 class="d-inline-block mr-1"
                 placeholder="Search..."
               /> -->
-              <b-link :to="{ name: 'apps-users-add' }"
-                ><b-button
+              <!--群发消息-->
+              <b-button
+                class="mr-2"
+                variant="primary"
+                @click="groupMsgBtn"
+              >
+                <span class="text-nowrap">Group message</span>
+              </b-button>
+              <b-link :to="{ name: 'apps-users-add' }">
+                <b-button
                   variant="primary"
                   @click="isAddNewUserSidebarActive = true"
                 >
@@ -330,6 +338,12 @@ export default {
         this.list = res.records
       })
     },
+    //群发消息
+    groupMsgBtn() {
+      this.$router.push({
+        path: '/apps/users/group'
+      })
+    }
   },
   // setup() {
   //   const USER_APP_STORE_MODULE_NAME = 'app-user'
