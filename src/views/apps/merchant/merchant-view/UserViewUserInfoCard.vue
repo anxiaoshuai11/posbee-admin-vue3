@@ -127,6 +127,15 @@
               {{ userData.placeId }}
             </td>
           </tr>
+          <tr>
+            <th class="pb-50">
+              <feather-icon icon="FileTextIcon" class="mr-75" />
+              <span class="font-weight-bold">Birthday Content</span>
+            </th>
+            <td class="pb-50 text-capitalize">
+              {{ birthdayContent }}
+            </td>
+          </tr>
         </table>
       </b-col>
     </b-row>
@@ -136,6 +145,8 @@
 <script>
 import { BCard, BButton, BAvatar, BRow, BCol, BBadge } from 'bootstrap-vue'
 import { avatarText } from '@core/utils/filter'
+import {mapState, mapActions} from 'vuex'
+import {parseURLParams} from '@/utils/URL'
 // import useUsersList from '../users-list/useUsersList'
 
 export default {
@@ -154,6 +165,8 @@ export default {
     },
   },
   computed: {
+    ...mapState('user', ['userInfo']),
+    ...mapState('merchant', ['birthdayContent']),
     businessTime() {
       if (this.userData.businessTime) {
         const businessTime = JSON.parse(this.userData.businessTime)
@@ -169,6 +182,19 @@ export default {
       // resolveUserRoleVariant,
     }
   },
+  mounted() {
+    parseURLParams(location.href).then(obj => {
+      if (obj?.id) {
+        let merchantId = obj.id
+        this.getBirthdayContent(merchantId)
+      }else {
+        this.getBirthdayContent(this.userInfo.merchantId)
+      }
+    })
+  },
+  methods: {
+    ...mapActions('merchant', ['getBirthdayContent']),
+  }
 }
 </script>
 

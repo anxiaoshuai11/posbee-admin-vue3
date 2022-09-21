@@ -8,7 +8,8 @@
         </template>
       </b-tab>
       <el-tag
-        class="mr-1"
+        class="mr-1 mb-1"
+        size="small"
         v-for="(tag, index) in showCustomer"
         :key="tag.userId"
         closable

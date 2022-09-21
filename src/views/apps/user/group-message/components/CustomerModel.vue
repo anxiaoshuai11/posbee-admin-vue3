@@ -7,42 +7,41 @@
     @hide="hideFun"
     @ok="okFun"
     >
-    <b-form-group label="">
-      <b-form-checkbox-group
-        id="checkbox-group-2"
-        v-model="selectedArr"
-        name="flavour-2"
-        @change=""
-      >
-        <b-table
-          ref="refUserListTable"
-          sticky-header
-          :items="tableData"
-          responsive
-          :fields="tableColumns"
-          primary-key="id"
-          show-empty
-          empty-text="No matching records found"
+    <b-table
+      ref="refUserListTable"
+      sticky-header
+      :items="tableData"
+      responsive
+      :fields="tableColumns"
+      primary-key="id"
+      show-empty
+      empty-text="No matching records found"
+    >
+      <template v-slot:head(check)="data">
+        <b-form-checkbox  v-model="isCheckAll" @change="checkAllFun"></b-form-checkbox>
+      </template>
+      <template #cell(check)="data">
+        <b-form-checkbox-group
+          v-model="selectedArr"
+          @change=""
         >
-          <template #cell(check)="data">
-            <b-form-checkbox :value="data.item.userId"></b-form-checkbox>
+          <b-form-checkbox :value="data.item.userId"></b-form-checkbox>
+        </b-form-checkbox-group>
+      </template>
+      <!-- Column: User -->
+      <template #cell(username)="data">
+        <b-media vertical-align="center" style="align-items: center">
+          <template #aside>
+            <b-avatar
+              size="32"
+              :src="data.item.avatar"
+              variant="light-primary"
+            />
           </template>
-          <!-- Column: User -->
-          <template #cell(username)="data">
-            <b-media vertical-align="center" style="align-items: center">
-              <template #aside>
-                <b-avatar
-                  size="32"
-                  :src="data.item.avatar"
-                  variant="light-primary"
-                />
-              </template>
-              <span>{{ data.item.username }}</span>
-            </b-media>
-          </template>
-        </b-table>
-      </b-form-checkbox-group>
-    </b-form-group>
+          <span>{{ data.item.username }}</span>
+        </b-media>
+      </template>
+    </b-table>
   </b-modal>
 </template>
 
@@ -85,18 +84,21 @@
           { key: 'mobile', label: 'Mobile' },
         ],
         //选中的顾客
-        selectedArr: []
+        selectedArr: [],
+        //全部选中
+        isCheckAll: false
       }
     },
     computed: {
       ...mapState('user', ['userInfo', 'allCustomerObj']),
       tableData() {
         return this.allCustomerObj.records || []
-      }
+      },
     },
     watch: {
       value(newVal) {
         if (newVal) {
+          this.isCheckAll = this.selectedArr.length === this.allCustomerObj.records?.length
           this.$refs['customerModal'].show()
         }else {
           this.$refs['customerModal'].hide()
@@ -134,6 +136,15 @@
       },
       okFun(){
         this.$emit('ok', this.selectedArr)
+      },
+      checkAllFun(val) {
+        if (val) {
+          this.selectedArr = this.allCustomerObj.records.map(item => {
+            return item.userId
+          })
+        }else {
+          this.selectedArr = []
+        }
       }
     }
   }
