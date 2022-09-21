@@ -128,7 +128,8 @@
                 placeholder="Address"
               />
               <small class="text-danger">{{ errors[0] }}</small>
-            </b-form-group></validation-provider>
+            </b-form-group>
+          </validation-provider>
           </b-col>
 
           <b-col
@@ -548,11 +549,7 @@ export default {
         merchantId: this.$router.currentRoute.params.id
       }
       this.updateBirthdayContent(params).then(() => {
-        this.$message({
-          title: 'Success',
-          icon: 'SuccessIcon',
-          variant: 'success',
-        }, 'top-center')
+        this.$message.success()
       })
     }
   },

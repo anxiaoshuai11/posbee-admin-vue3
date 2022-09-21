@@ -24,7 +24,8 @@ import '@/libs/tour'
 import '@/@fake-db/db'
 
 //引入toast提示
-import './utils/toast'
+import './utils/message'
+import './utils/element'
 
 // BSV Plugin Registration
 Vue.use(ToastPlugin)

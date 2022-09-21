@@ -70,3 +70,12 @@ export function getVisitTimeList(params) {
     params,
   })
 }
+
+//批量发送短信POST /sms/send/batch
+export function batchSend(data) {
+  return request({
+    url: 'sms/send/batch',
+    method: 'post',
+    data,
+  })
+}

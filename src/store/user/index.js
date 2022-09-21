@@ -1,4 +1,5 @@
-import {getVisitTimeList} from '@/api/modules/user'
+import {getVisitTimeList, batchSend} from '@/api/modules/user'
+import { getCustomerList } from '@/api/modules/customer'
 
 export default {
   namespaced: true,
@@ -11,7 +12,9 @@ export default {
     //静默登录
     visitToken: null,
     //访问时间
-    visitTimeObj: {}
+    visitTimeObj: {},
+    //所有的顾客，用于多选群发消息
+    allCustomerObj: {}
   },
   getters: {},
   mutations: {
@@ -38,6 +41,9 @@ export default {
     },
     UPDATA_VISITTIME_LIST(state, visitTimeObj){
       state.visitTimeObj = visitTimeObj
+    },
+    UPDATE_ALL_CUSTOMER_OBJ(state, allCustomerObj) {
+      state.allCustomerObj = allCustomerObj
     }
   },
   actions: {
@@ -60,6 +66,28 @@ export default {
         }else {
           reject()
         }
+      })
+    },
+    //获取所有的Customer
+    getAllCustomer({commit}, params) {
+      return new Promise(async (resolve, reject) => {
+        const res = await getCustomerList(params)
+        if (res) {
+          commit('UPDATE_ALL_CUSTOMER_OBJ', res)
+          resolve()
+        }else {
+          reject()
+        }
+      })
+    },
+    //批量发送短信
+    batchSend({commit}, params) {
+      return new Promise((resolve, reject) => {
+        batchSend(params).then(() => {
+          resolve()
+        },() => {
+          reject()
+        })
       })
     }
   },
