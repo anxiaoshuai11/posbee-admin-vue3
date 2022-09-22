@@ -15,6 +15,9 @@
     mounted() {
       this.initWebSocket()
     },
+    beforeDestroy() {
+      clearInterval(this.timmer)
+    },
     methods: {
       startHeartBeat() {
         if (this.timmer) {

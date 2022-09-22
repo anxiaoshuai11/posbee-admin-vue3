@@ -130,8 +130,6 @@ export default {
         const res = await getMerchantDetail({ merchantId: obj.merId })
         store.dispatch('user/silentLogin', res)
         this.$router.replace('/')
-      }else {
-        this.$store.commit('user/UPDATE_VISIT_TOKEN',null)
       }
     }
   }

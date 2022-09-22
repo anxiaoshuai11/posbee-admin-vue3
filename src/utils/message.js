@@ -20,7 +20,6 @@ Vue.prototype.$message = {
     )
   },
   success: function (text='', position='top-center') {
-    console.log("====进入到message")
     Vue.prototype.$toast(
       {
         component: ToastificationContent,

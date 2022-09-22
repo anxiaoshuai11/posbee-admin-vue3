@@ -44,13 +44,15 @@ const router = new VueRouter({
 })
 
 router.beforeEach((to, _, next) => {
+  const {user} = store.state
   if (noAuthRoute.includes(to.name)) {
     next()
-  } else if (store.state.user.userInfo) {
-    if (
-      !store.state.user.userInfo.merchantId &&
-      to.name != 'apps-merchant-add'
-    ) {
+  }else if (user.userInfo) {
+    //没有token，没有visitToken，并且不在登录页面，则回到登录页面
+    if (!user.userInfo.token && !user.visitToken && to.name !== 'auth-login') {
+      next({ name: 'auth-login' })
+    }
+    if (!user.userInfo.merchantId && to.name !== 'apps-merchant-add') {
       next({ name: 'apps-merchant-add' })
     } else {
       next()
