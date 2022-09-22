@@ -3,6 +3,7 @@
     ref="customerModal"
     id="customer-modal"
     title="Customer"
+    centered
     no-close-on-backdrop
     @hide="hideFun"
     @ok="okFun"
@@ -97,8 +98,13 @@
     },
     watch: {
       value(newVal) {
+        const {allCustomerObj} = this
         if (newVal) {
-          this.isCheckAll = this.selectedArr.length === this.allCustomerObj.records?.length
+          if (allCustomerObj.records?.length > 0) {
+            this.isCheckAll = this.selectedArr.length === allCustomerObj.records?.length
+          }else {
+            this.isCheckAll = false
+          }
           this.$refs['customerModal'].show()
         }else {
           this.$refs['customerModal'].hide()

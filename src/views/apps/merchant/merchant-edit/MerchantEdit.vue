@@ -282,11 +282,32 @@
                   <b-button
                     variant="primary"
                     @click="saveBirContentBtn"
+                    :disabled="!birContent"
                   >
                     Save
                   </b-button>
                 </b-input-group-append>
               </b-input-group>
+            </b-form-group>
+          </b-col>
+        </b-row>
+        <b-row v-show="settingVisible">
+          <b-col
+            cols="12"
+            lg="6"
+            md="8"
+            sm="14"
+          >
+            <b-form-group
+              label="Birthday Content Push"
+              label-for="openPush"
+            >
+              <b-form-checkbox
+                v-model="openPush"
+                name="check-button"
+                @change="openPushChangeFun"
+                switch>
+              </b-form-checkbox>
             </b-form-group>
           </b-col>
         </b-row>
@@ -366,6 +387,7 @@ import {
   BMedia,
   BFormCheckboxGroup, BFormSelect,
   BButton,
+  BFormCheckbox
 } from 'bootstrap-vue'
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
 import { required, email } from '@validations'
@@ -401,6 +423,7 @@ export default {
     ValidationProvider,
     ValidationObserver,
     BButton,
+    BFormCheckbox
   },
   data() {
     return {
@@ -417,6 +440,8 @@ export default {
       },
       //生日的短信文案
       birContent: '',
+      //是否开启生日短信的推送
+      openPush: 0,
       businessTimeItem: {
         dayOfWeek: '',
         startTime: '',
@@ -425,7 +450,7 @@ export default {
       timezoneOptions: [],
       weekDayOptions: [],
       //是否跟多设置
-      settingVisible: false
+      settingVisible: false,
     }
   },
   computed: {
@@ -494,20 +519,7 @@ export default {
         }
         s3.upload(params, (err, data) => {
           if (err) {
-            this.$toast(
-              {
-                component: ToastificationContent,
-                props: {
-                  title: 'Error',
-                  icon: 'InfoIcon',
-                  text: `${err}`,
-                  variant: 'danger',
-                },
-              },
-              {
-                position: 'top-center',
-              },
-            )
+            this.$message.error(err)
           } else {
             this.form.logo = data.Location
           }
@@ -539,6 +551,8 @@ export default {
       let merchantId = this.$router.currentRoute.params.id
       this.getBirthdayContent(merchantId).then((res) => {
         this.birContent = res.content
+        //0->关闭 1->开启
+        this.openPush = res.openPush === 1
         this.settingVisible = !this.settingVisible
       })
     },
@@ -549,6 +563,18 @@ export default {
         merchantId: this.$router.currentRoute.params.id
       }
       this.updateBirthdayContent(params).then(() => {
+        this.$message.success()
+      })
+    },
+    //是否开启生日消息的推送
+    openPushChangeFun() {
+      let params = {
+        merchantId: this.$router.currentRoute.params.id,
+        //0->关闭 1->开启
+        openPush: this.openPush ? 1 : 0
+      }
+      this.updateBirthdayContent(params).then(() => {
+        console.log("===执行了===")
         this.$message.success()
       })
     }

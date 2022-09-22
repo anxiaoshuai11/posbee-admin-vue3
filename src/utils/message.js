@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
 
+//消息提示
 Vue.prototype.$message = {
   show: function ({title, icon, text, variant}, position) {
     Vue.prototype.$toast(
@@ -18,7 +19,8 @@ Vue.prototype.$message = {
       }
     )
   },
-  success: function ({text}, position) {
+  success: function (text='', position='top-center') {
+    console.log("====进入到message")
     Vue.prototype.$toast(
       {
         component: ToastificationContent,
@@ -30,11 +32,11 @@ Vue.prototype.$message = {
         },
       },
       {
-        position: position || 'top-center',
+        position: position,
       }
     )
   },
-  error: function ({text}, position) {
+  error: function (text='', position='top-center') {
     Vue.prototype.$toast(
       {
         component: ToastificationContent,
@@ -48,7 +50,7 @@ Vue.prototype.$message = {
         },
       },
       {
-        position: position || 'top-center',
+        position: position,
       }
     )
   }
