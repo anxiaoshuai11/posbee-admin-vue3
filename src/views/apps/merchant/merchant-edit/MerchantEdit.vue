@@ -548,6 +548,11 @@ export default {
     },
     //更多设置
     moreSettingsFun() {
+      //如果是关闭，则不调用接口
+      if (this.settingVisible) {
+        this.settingVisible = false
+        return
+      }
       let merchantId = this.$router.currentRoute.params.id
       this.getBirthdayContent(merchantId).then((res) => {
         this.birContent = res.content
@@ -574,7 +579,6 @@ export default {
         openPush: this.openPush ? 1 : 0
       }
       this.updateBirthdayContent(params).then(() => {
-        console.log("===执行了===")
         this.$message.success()
       })
     }
