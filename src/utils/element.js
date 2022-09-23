@@ -5,7 +5,6 @@ import {
   Tag
 } from 'element-ui';
 
-Vue.use(Pagination);
-Vue.use(Dialog);
-Vue.use(Tag);
-
+Vue.component(Pagination.name, Pagination);
+Vue.component(Dialog.name, Dialog);
+Vue.component(Tag.name, Tag);

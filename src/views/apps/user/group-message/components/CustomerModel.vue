@@ -19,7 +19,7 @@
       empty-text="No matching records found"
     >
       <template v-slot:head(check)="data">
-        <b-form-checkbox  v-model="isCheckAll" @change="checkAllFun"></b-form-checkbox>
+        <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="data">
         <b-form-checkbox-group
@@ -87,7 +87,7 @@
         //选中的顾客
         selectedArr: [],
         //全部选中
-        isCheckAll: false
+        // isCheckAll: false
       }
     },
     computed: {
@@ -95,16 +95,27 @@
       tableData() {
         return this.allCustomerObj.records || []
       },
+      isCheckAll: {
+        get() {
+          //弹窗显示
+          const {allCustomerObj, selectedArr} = this
+          if (allCustomerObj.records?.length > 0) {
+            return selectedArr.length === allCustomerObj.records?.length
+          }
+          return false
+        },
+        set(val) {
+          if (val) {
+            this.selectedArr = this.allCustomerObj.records.map(item => {
+              return item.userId
+            })
+          }
+        }
+      }
     },
     watch: {
       value(newVal) {
-        const {allCustomerObj} = this
         if (newVal) {
-          if (allCustomerObj.records?.length > 0) {
-            this.isCheckAll = this.selectedArr.length === allCustomerObj.records?.length
-          }else {
-            this.isCheckAll = false
-          }
           this.$refs['customerModal'].show()
         }else {
           this.$refs['customerModal'].hide()
@@ -123,7 +134,7 @@
           merchantId: this.userInfo.merchantId,
           pageVO: {
           pageNum: 1,
-            pageSize: 10000,
+            pageSize: 99999,
         }
       }
       if (params.isOpenSms === 'All') {
@@ -143,12 +154,9 @@
       okFun(){
         this.$emit('ok', this.selectedArr)
       },
-      checkAllFun(val) {
-        if (val) {
-          this.selectedArr = this.allCustomerObj.records.map(item => {
-            return item.userId
-          })
-        }else {
+      checkAllChange(val) {
+        //取消全选的时候清除selectedArr
+        if (!val) {
           this.selectedArr = []
         }
       }

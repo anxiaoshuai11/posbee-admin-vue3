@@ -55,35 +55,13 @@
 </template>
 
 <script>
-  import {
-    BTab,
-    BTabs,
-    BCard,
-    BAlert,
-    BLink,
-    BFormTextarea,
-    BFormGroup,
-    BFormInput,
-    BForm,
-    BButton,
-  } from 'bootstrap-vue'
   import { ValidationProvider, ValidationObserver } from 'vee-validate'
   import CustomerModel from './components/CustomerModel'
   import {mapState, mapActions} from 'vuex'
 
   export default {
     components: {
-      BTab,
-      BTabs,
-      BCard,
-      BAlert,
-      BLink,
-      BFormTextarea,
-      BFormGroup,
-      BFormInput,
-      BForm,
       ValidationProvider,
-      BButton,
       CustomerModel,
     },
     data() {

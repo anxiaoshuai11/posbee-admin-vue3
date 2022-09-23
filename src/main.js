@@ -27,6 +27,9 @@ import '@/@fake-db/db'
 import './utils/message'
 import './utils/element'
 
+//全局引入bootstrap-vue
+import './utils/bootstrap'
+
 // BSV Plugin Registration
 Vue.use(ToastPlugin)
 Vue.use(ModalPlugin)
