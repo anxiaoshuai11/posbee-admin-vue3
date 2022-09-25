@@ -9,7 +9,6 @@
         <p class="user-name font-weight-bolder mb-0">
           {{ userData.username }}
         </p>
-        <web-socket />
         <!-- <span class="user-status">{{ userData.role }}</span> -->
       </div>
       <!-- badge
@@ -23,6 +22,7 @@
         <feather-icon v-if="!userData.headImg" icon="UserIcon" size="22" />
       </b-avatar>
     </template>
+    <web-socket />
 
     <!-- <b-dropdown-item
       :to="{ name: 'pages-profile' }"
