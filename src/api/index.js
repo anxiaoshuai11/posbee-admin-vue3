@@ -59,16 +59,9 @@ request.interceptors.response.use((response) => {
   // 返回数据即可
   const { data } = response
   // 判断自定义状态码
-  let isError
-  switch (data.code) {
-    case 'success':
-      break
-    // case 4000:
-    //   isError = true;
-    //   break;
-    default:
-      isError = true
-      break
+  let isError = true
+  if (String(data.code) === '200') {
+    isError = false
   }
   // 自定义状态码异常处理
   if (isError) {

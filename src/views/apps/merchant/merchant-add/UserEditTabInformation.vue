@@ -32,7 +32,7 @@
               class="d-none"
               @input="inputImageRenderer"
             >
-            <span class="d-none d-sm-inline">Upload</span></span></span>
+            <span class="d-none d-sm-inline">Upload</span>
             <feather-icon
               icon="EditIcon"
               class="d-inline d-sm-none"
@@ -465,20 +465,7 @@
           }
           s3.upload(params, (err, data) => {
             if (err) {
-              this.$toast(
-                {
-                  component: ToastificationContent,
-                  props: {
-                    title: 'Error',
-                    icon: 'InfoIcon',
-                    text: `${err}`,
-                    variant: 'danger',
-                  },
-                },
-                {
-                  position: 'top-center',
-                },
-              )
+              this.$message.error(err)
             } else {
               this.form.logo = data.Location
             }

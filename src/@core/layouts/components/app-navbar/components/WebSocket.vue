@@ -25,18 +25,17 @@
         }
 
         this.timmer = setInterval(() => {
-          console.log(`${new Date()}:::startHeartBeat`)
-          this.ws.send(
-            JSON.stringify({msg: `${new Date()}:::client send heart beat`})
-          )
+          // console.log(`${new Date()}:::startHeartBeat`)
+          this.ws.send(JSON.stringify({msg: `${new Date()}:::client send heart beat`}))
         }, 3000)
       },
       initWebSocket() {
+        let wssUrl = `wss://m.posbee.app/wss/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
+        if (process.env.NODE_ENV !== 'production') {
+          wssUrl = `ws://3.137.110.102:9000/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
+        }
         if (!this.ws) {
-          this.ws = new WebSocket(
-            `wss://m.posbee.app/wss/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
-            // `ws://52.14.35.121:9000/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
-          )
+          this.ws = new WebSocket(wssUrl)
           this.ws.onopen = () => {
             console.log('websocket连接成功')
             getContactList({

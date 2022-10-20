@@ -214,54 +214,44 @@ export default {
       }
     },
     newMessage(val) {
-      if (val) {
-        const { contacts } = this.$store.state.im
-        // 判断是不是新的联系人
-        const msgContact = contacts.find((x) => x.userMobile == val.fromMobile || x.userMobile == val.toMobile)
-        if (!msgContact) {
-          getContactList({
-            merchantId: this.$store.state.user.userInfo.merchantId,
-            pageNum: 1,
-            pageSize: 1000,
-            search: '',
-          }).then((res) => {
-            const contacts = res.records || []
-            //获取最新的消息，聊天框中显示
-            if (this.activeChat?.contact) {
-              this.openChatOfContact(this.activeChat.contact)
-            }
-            this.$store.commit('im/UPDATE_CONTACTS', contacts)
-          })
-          getUnreadCnt({
-            merchantId: this.$store.state.user.userInfo.merchantId,
-          }).then((res) => {
-            this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
-          })
-        } else {
-          const currContact = this.activeChat.contact
-          if (currContact) {
-            if (currContact.userMobile == val.fromMobile || currContact.userMobile == val.toMobile) {
-              this.activeChat.records.push(val)
-              this.$nextTick(() => {
-                const scrollEl = this.$refs.refChatLogPS.$el
-                scrollEl.scrollTop = scrollEl.scrollHeight
-              })
-            } else {
-              getContactList({
-                merchantId: this.$store.state.user.userInfo.merchantId,
-                pageNum: 1,
-                pageSize: 1000,
-                search: '',
-              }).then((res) => {
-                const contacts = res.records || []
-                this.$store.commit('im/UPDATE_CONTACTS', contacts)
-              })
-              getUnreadCnt({
-                merchantId: this.$store.state.user.userInfo.merchantId,
-              }).then((res) => {
-                this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
-              })
-            }
+      if (!val) {
+          return
+      }
+      const { contacts } = this.$store.state.im
+      // 判断是不是新的联系人
+      const msgContact = contacts.find((x) => x.userMobile == val.fromMobile || x.userMobile == val.toMobile)
+
+      if (!msgContact) {
+        //新的联系人
+        getContactList({
+          merchantId: this.$store.state.user.userInfo.merchantId,
+          pageNum: 1,
+          pageSize: 1000,
+          search: '',
+        }).then((res) => {
+          const contacts = res.records || []
+          //获取最新的消息，聊天框中显示
+          // console.log("this.activeChat===", this.activeChat.contact)
+          if (this.activeChat?.contact) {
+            this.openChatOfContact(this.activeChat.contact)
+          }
+          this.$store.commit('im/UPDATE_CONTACTS', contacts)
+        })
+        getUnreadCnt({
+          merchantId: this.$store.state.user.userInfo.merchantId,
+        }).then((res) => {
+          this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
+        })
+      } else {
+        const currContact = this.activeChat.contact
+        // console.log("====currContact", currContact)//undefined
+        if (currContact) {
+          if (currContact.userMobile == val.fromMobile || currContact.userMobile == val.toMobile) {
+            this.activeChat.records.push(val)
+            this.$nextTick(() => {
+              const scrollEl = this.$refs.refChatLogPS.$el
+              scrollEl.scrollTop = scrollEl.scrollHeight
+            })
           } else {
             getContactList({
               merchantId: this.$store.state.user.userInfo.merchantId,
@@ -278,9 +268,24 @@ export default {
               this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
             })
           }
+        } else {
+          getContactList({
+            merchantId: this.$store.state.user.userInfo.merchantId,
+            pageNum: 1,
+            pageSize: 1000,
+            search: '',
+          }).then((res) => {
+            const contacts = res.records || []
+            this.$store.commit('im/UPDATE_CONTACTS', contacts)
+          })
+          getUnreadCnt({
+            merchantId: this.$store.state.user.userInfo.merchantId,
+          }).then((res) => {
+            this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
+          })
         }
-        this.$store.commit('im/SET_NEW_MESSAGE', null)
       }
+      this.$store.commit('im/SET_NEW_MESSAGE', null)
     },
   },
   mounted() {

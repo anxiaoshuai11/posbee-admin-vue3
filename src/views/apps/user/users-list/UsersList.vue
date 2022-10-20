@@ -295,7 +295,7 @@ export default {
       return this.queryParams.isOpenSms
     },
     dataMeta() {
-      const localItemsCount = this.list.length
+      const localItemsCount = this.list?.length
       return {
         from:
           this.queryParams.pageVO.pageSize *
@@ -335,7 +335,8 @@ export default {
       }
       getCustomerList(params).then((res) => {
         this.totalUsers = res.total
-        this.list = res.records
+        // this.list = res.records
+        this.list = res.list
       })
     },
     //群发消息
