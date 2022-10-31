@@ -22,7 +22,7 @@ Vue.use(VueRouter)
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password']
 
 const router = new VueRouter({
-  mode: 'hash',
+  mode: 'history',
   base: process.env.BASE_URL,
   scrollBehavior() {
     return { x: 0, y: 0 }
