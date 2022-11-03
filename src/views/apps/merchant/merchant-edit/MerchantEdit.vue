@@ -513,7 +513,7 @@ export default {
         const fileSuffix = file.name.substr(file.name.lastIndexOf('.') + 1)
         const key = `${new Date().getTime()}_${Math.random().toFixed(2)}.${fileSuffix}`
         const params = {
-          Bucket: 'www.posbee.com', // 存储桶名称
+          Bucket: 'www.posbee.com/avatar', // 存储桶名称
           Key: key, // 文件名，重名会覆盖
           Body: file,
         }
