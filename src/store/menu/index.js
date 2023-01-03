@@ -28,6 +28,21 @@ export default {
         route: 'apps-feedback-list',
         icon: 'InfoIcon',
       },
+      {
+        title: '等位&预约',
+        icon: 'HomeIcon',
+        // tagVariant: 'light-warning',
+        children: [
+          {
+            title: '等位管理',
+            route: 'wait',
+          },
+          {
+            title: '预约管理',
+            route: 'pre',
+          },
+        ],
+      },
     ],
   },
   getters: {},
