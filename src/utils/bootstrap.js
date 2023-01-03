@@ -5,6 +5,7 @@ import {
   BTab,
   BTabs,
   BCard,
+  BCardText,
   BAlert,
   BLink,
   BFormTextarea,
@@ -12,7 +13,11 @@ import {
   BFormInput,
   BForm,
   BButton,
-  BFormTags
+  BFormTags,
+  BDropdown,
+  BDropdownItem,
+  BTable,
+  BModal
 } from 'bootstrap-vue'
 
 
@@ -21,6 +26,7 @@ Vue.component('b-col', BCol);
 Vue.component('b-tab', BTab);
 Vue.component('b-tabs', BTabs);
 Vue.component('b-card', BCard);
+Vue.component('b-card-text', BCard);
 Vue.component('b-alert', BAlert);
 Vue.component('b-link', BLink);
 Vue.component('b-form-textarea', BFormTextarea);
@@ -29,3 +35,7 @@ Vue.component('b-form-input', BFormInput);
 Vue.component('b-form', BForm);
 Vue.component('b-button', BButton);
 Vue.component('b-form-tags', BFormTags);
+Vue.component('b-dropdown', BDropdown);
+Vue.component('b-dropdown-item', BDropdownItem);
+Vue.component('b-table', BTable );
+Vue.component('b-modal', BModal );
