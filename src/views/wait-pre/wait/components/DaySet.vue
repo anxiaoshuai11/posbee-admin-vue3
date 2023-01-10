@@ -1,29 +1,25 @@
 <template>
   <div>
     <div class="color333">每天</div>
-    <el-time-picker
-      v-model="value1"
-      value-format="hh:mm AM/PM"
-      :picker-options="{
-        format: 'hh:mm A'
-      }"
-      placeholder="任意时间点">
-    </el-time-picker>
+    <TimePicker v-model="time"></TimePicker>
   </div>
 </template>
 
 <script>
-
+  import TimePicker from '@/components/TimePicker/TimePicker'
   export default {
+    components: {
+      TimePicker
+    },
     data() {
       return{
-        value1: ''
+        time: '',
       }
     }
   }
 
 </script>
 
-<style>
-
+<style lang="scss" scoped>
+  @import '@core/scss/vue/libs/vue-flatpicker.scss';
 </style>

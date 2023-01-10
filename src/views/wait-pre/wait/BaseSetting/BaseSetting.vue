@@ -79,7 +79,6 @@
 </script>
 
 <style lang="scss" scoped>
-  @import '@core/scss/vue/libs/vue-select.scss';
   .base {
     width: 100%;
   }

@@ -26,12 +26,12 @@ import '@/libs/tour'
 // Axios Mock Adapter
 import '@/@fake-db/db'
 
+//全局引入bootstrap-vue
+import './utils/bootstrap'
+
 //引入toast提示
 import './utils/message'
 import './utils/element'
-
-//全局引入bootstrap-vue
-import './utils/bootstrap'
 
 // BSV Plugin Registration
 Vue.use(ToastPlugin)
