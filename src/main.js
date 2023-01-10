@@ -7,6 +7,9 @@ import router from './router'
 import store from './store'
 import App from './App.vue'
 
+//element的全局主题
+import './assets/scss/element/variables.scss'
+
 // Global Components
 import './global-components'
 

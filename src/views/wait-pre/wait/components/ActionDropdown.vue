@@ -9,9 +9,9 @@
       <template #button-content>
         <span>更多</span>
       </template>
-      <b-dropdown-item>
+      <b-dropdown-item  @click="detailBtn">
         <!--<feather-icon icon="FileTextIcon"/>-->
-        <span class="align-middle ml-50" @click="detailBtn">查看详情</span>
+        <span class="align-middle ml-50">查看详情</span>
       </b-dropdown-item>
       <b-dropdown-item>
         <span class="align-middle ml-50">编辑备注</span>
