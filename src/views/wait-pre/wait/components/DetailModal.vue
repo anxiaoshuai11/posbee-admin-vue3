@@ -41,8 +41,8 @@
         <div class="itemWrp">
           <div class="itemWrp-title">等待/预估时长</div>
           <div class="itemWrp-text flex-column">
-            <div>01 时 45 分 33 秒</div>
-            <div>10-20 分钟</div>
+            <div class="itemWrp-text-main">01 时 45 分 33 秒</div>
+            <div class="itemWrp-text-remark">10-20 分钟</div>
           </div>
         </div>
         <div class="itemWrp">
@@ -93,16 +93,8 @@
         </div>
       </div>
     </div>
-    <div slot="footer" class="dialog-footer">
-      <el-button class="closeBtn"  @click="visible = false">关闭</el-button>
-      <!--<b-button-->
-        <!--v-ripple.400="'rgba(113, 102, 240, 0.15)'"-->
-        <!--variant="outline-primary"-->
-        <!--class="closeBtn"-->
-
-      <!--&gt;-->
-        <!--关闭-->
-      <!--</b-button>-->
+    <div slot="footer">
+      <b-button class="closeBtn w-95 cancel-btn"  variant="outline-primary" @click="visible = false">关闭</b-button>
     </div>
   </el-dialog>
 </template>
@@ -112,7 +104,7 @@
   export default {
     data() {
       return {
-        visible: true
+        visible: false
       }
     }
   }
@@ -176,6 +168,12 @@
             color: #333333;
             line-height: 24px;
             font-weight: 400;
+            &-main{
+              color: #333333 !important;
+            }
+            &-remark{
+              color: #999999;
+            }
             &-tag{
               padding: 4px 15px;
               border-radius: 20px;
@@ -201,20 +199,8 @@
   }
 
   .closeBtn {
-    width: 95px;
-    height: 36px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     font-size: 14px;
-    border: 1px solid #E6E6E6;
-    border-radius: 4px;
     margin-bottom: 80px;
-  }
-  .dialog-footer{
-    width: 100%;
-    display: flex;
-    justify-content: center;
   }
   .title{
     font-size: 24px;

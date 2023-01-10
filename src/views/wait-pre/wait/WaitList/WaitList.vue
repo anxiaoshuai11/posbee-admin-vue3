@@ -1,7 +1,6 @@
 <template>
-  <div class="wait">
-    <WaitTabs></WaitTabs>
-    <b-form class="wait--searchWrp">
+  <div class="waitList">
+    <b-form class="waitList--searchWrp">
       <b-row>
         <b-col cols="12" md="4">
           <b-form-group
@@ -10,10 +9,7 @@
             label="客户信息"
             label-for="input-default"
           >
-            <b-form-input
-              id="input-default"
-              placeholder="请输入客户名称/电话"
-            />
+            <b-form-input placeholder="请输入客户名称/电话"/>
           </b-form-group>
         </b-col>
         <b-col cols="12" md="4">
@@ -58,7 +54,7 @@
             label-for="input-default"
           >
             <el-date-picker
-              v-model="from.picker"
+              v-model="datePicker"
               type="datetimerange"
               align="right"
               start-placeholder="开始日期"
@@ -71,16 +67,17 @@
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
+            class="w-95"
           >
             查询
           </b-button>
-         <b-button class="resetBtn"  variant="outline-primary">重置</b-button>
+          <b-button class="resetBtn w-95 cancel-btn" variant="outline-primary">重置</b-button>
         </b-col>
       </b-row>
     </b-form>
-    <!--table-->
-    <div class="wait--tableCard">
-      <div class="wait--tableCard--header">
+    <!--table容器-->
+    <div class="waitList--tableCard mt-1">
+      <div class="waitList--tableCard--header">
         <b-tabs>
           <b-tab
             :title="item.title"
@@ -90,39 +87,23 @@
             :key="index">
           </b-tab>
         </b-tabs>
-        <TableHeader></TableHeader>
+        <TableSet></TableSet>
       </div>
-      <b-table
-        responsive="sm"
-        :items="tableData"
-        :fields="tableColumns"
-        show-empty
-        empty-text="No matching records found"
-      >
-        <!-- Column: Actions -->
-        <template #cell(actions)="data">
-          <ActionDropdown @detailBtn="openDetailDialog"></ActionDropdown>
-        </template>
-      </b-table>
+      <Table></Table>
     </div>
-    <DetailModel ref="DetailModel"></DetailModel>
   </div>
 </template>
 
 <script>
-  import WaitTabs from './components/WaitTabs'
+  import Table from '../components/Table'
+  import TableSet from '../components/TableSet'
   import vSelect from 'vue-select'
-  import TableHeader from './components/TableHeader'
-  import ActionDropdown from './components/ActionDropdown'
-  import DetailModel from './components/DetailModal'
 
   export default {
     components: {
-      WaitTabs,
+      Table,
+      TableSet,
       vSelect,
-      TableHeader,
-      ActionDropdown,
-      DetailModel
     },
     data() {
       this.statusOption = [
@@ -138,9 +119,7 @@
         {title: '已过期', active: false},
       ]
       return {
-        from: {
-          picker: [],
-        },
+        datePicker: [],
         status: {title: '所有状态'},
         source: {title: '所有渠道'},
         sourceOption: [
@@ -152,75 +131,44 @@
           {title: '已过号', active: false},
           {title: '已取消', active: false},
         ],
-        tableColumns: [
-          { key: 'username', label: '客户信息' },
-          { key: 'mobile', label: '桌位信息' },
-          { key: 'visitNum', label: '到店时间' },
-          {
-            key: 'firstActive',
-            label: '等待/预估时长',
-          },
-          {
-            key: 'lastActive',
-            label: '订单状态',
-          },
-          { key: 'actions' },
-        ],
-        tableData: [
-          {
-            username: 40, mobile: 'Dickerson', visitNum: 'Macdonald', lastActive: 'Job',
-          }
-        ],
       }
-    },
-    mounted() {
-
     },
     methods: {
       changeTableTab(index) {
         this.statusTabs = this.statusTabs.map((item, i) => {
           item.active = false
-          if(index === i) {
+          if (index === i) {
             item.active = true
           }
         })
-      },
-      openDetailDialog() {
-        this.$refs['DetailModel'].visible = true
-      },
-      closeDetailDialog() {
-        this.$refs['DetailModel'].visible = false
       }
     }
   }
 
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   @import '@core/scss/vue/libs/vue-select.scss';
-  @import '@/assets/scss/common';
 
   ::v-deep.app-content {
     padding: 0;
   }
 
-  .wait-content {
-    background-color: #F5F5F5;
-  }
-
-  .wait {
+  .waitList {
     width: 100%;
+
     &--searchWrp {
       width: 100%;
       padding: 32px 24px;
       background-color: #ffffff;
     }
-    &--tableCard{
+
+    &--tableCard {
       width: 100%;
-      margin-top: 10px;
       background-color: #ffffff;
-      padding-top: 24px;
-      &--header{
+      padding: 20px 0;
+
+      &--header {
         width: 100%;
         display: flex;
         justify-content: space-between;
@@ -230,15 +178,7 @@
     }
   }
 
-  .active {
-    background-color: #ffffff;
-    color: #695AFF;
-  }
-
-  .resetBtn{
+  .resetBtn {
     margin-left: 20px;
-    background-color: #ffffff;
-    border: 1px solid #E6E6E6 !important;
-    color: #000000;
   }
 </style>

@@ -11,7 +11,7 @@ import store from '@/store'
 // } from '@/auth/utils'
 import apps from './routes/apps'
 import dashboard from './routes/dashboard'
-import uiElements from './routes/ui-elements/index'
+// import uiElements from './routes/ui-elements/index'
 import pages from './routes/pages'
 import chartsMaps from './routes/charts-maps'
 import formsTable from './routes/forms-tables'
@@ -35,7 +35,7 @@ const router = new VueRouter({
     ...pages,
     ...chartsMaps,
     ...formsTable,
-    ...uiElements,
+    // ...uiElements,
     ...others,
     ...waitPre,
     {

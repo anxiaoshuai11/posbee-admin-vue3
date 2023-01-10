@@ -1,0 +1,95 @@
+<template>
+  <div>
+    <b-table
+      responsive="sm"
+      :items="tableData"
+      :fields="tableColumns"
+      show-empty
+      empty-text="No matching records found"
+    >
+      <template #cell(userInfo)="{item}">
+        <div class="color333">李磊</div>
+        <div class="color999">1363121212</div>
+      </template>
+      <template #cell(tableInfo)="{item}">
+        <div class="color333">A3(5)</div>
+        <div class="color333">5号桌</div>
+      </template>
+      <template #cell(arrivalTime)="{item}">
+        <div class="color333">07:58:11 PM</div>
+        <div class="color999">2022-12-31</div>
+      </template>
+      <template #cell(waitTime)="{item}">
+        <div class="color333">01 时45 分33 秒</div>
+        <div style="color: #999999">10-20分钟</div>
+      </template>
+      <template #cell(orderStatus)="{item}">
+        <div class="color333">已入座</div>
+        <div class="color999">部分到达</div>
+      </template>
+      <template #cell(source)="{item}">
+        <div class="color333">门店取号</div>
+      </template>
+      <template #cell(remark)="{item}">
+        <div class="color333">客户: 随风倒十分发士大夫的</div>
+        <div class="color333">商户: 傻傻的发呆士大夫十分是</div>
+      </template>
+      <template #cell(actions)="data">
+        <ActionDropdown @detailBtn="openDetailDialog"></ActionDropdown>
+      </template>
+    </b-table>
+    <Pagination
+      :tableData="tableData"
+      :totalRows="totalRows"
+      @pagination=""
+    />
+    <DetailModel ref="DetailModel"></DetailModel>
+  </div>
+</template>
+
+<script>
+  import DetailModel from './DetailModal'
+  import ActionDropdown from './ActionDropdown'
+  import Pagination from '@/components/Pagination/index.vue'
+
+  export default {
+    components: {
+      DetailModel,
+      ActionDropdown,
+      Pagination
+    },
+    data() {
+      return {
+        perPage: 5,
+        currentPage: 1,
+        totalRows: 1,
+        tableColumns: [
+          { key: 'userInfo', label: '客户信息' },
+          { key: 'tableInfo', label: '桌位信息' },
+          { key: 'arrivalTime', label: '到店时间' },
+          {key: 'waitTime', label: '等待/预估时长'},
+          {key: 'orderStatus', label: '订单状态'},
+          {key: 'source', label: '来源渠道'},
+          {key: 'remark', label: '备注'},
+          { key: 'actions' , label: '操作'},
+        ],
+        tableData: [
+          {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
+        ]
+      }
+    },
+    methods: {
+      openDetailDialog() {
+        this.$refs['DetailModel'].visible = true
+      },
+      closeDetailDialog() {
+        this.$refs['DetailModel'].visible = false
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+
+</style>

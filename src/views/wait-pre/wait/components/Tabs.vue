@@ -3,13 +3,13 @@
     <div class="header--tabs">
       <div
         class="header--tabs-item"
-        :class="item.active ? 'active' : ''"
+        :class="item.active ? 'tab-active' : ''"
         @click="changeTab(index)"
         :key="index"
         v-for="(item, index) in tabsArr">{{item.title}}
       </div>
     </div>
-    <b-button class="header-urlBtn" variant="outline-primary">等位URL</b-button>
+    <b-button class="ml-auto mr-0" size="sm" variant="primary">等位URL</b-button>
   </div>
 </template>
 
@@ -32,6 +32,7 @@
           item.active = false
           if (index === i) {
             item.active = true
+            this.$emit('change', index)
           }
           return item
         })
@@ -41,12 +42,11 @@
 
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .header{
   width: 100%;
   display: flex;
   align-items: center;
-  /*justify-content: space-between;*/
   flex-wrap: nowrap;
   overflow: auto;
 
@@ -58,7 +58,7 @@
       display: flex;
       justify-content: center;
       align-content: center;
-      font-size: 12px;
+      font-size: 14px;
 
       &:nth-child(n + 2) {
         margin-left: 4px;
@@ -69,17 +69,9 @@
       }
     }
   }
-  &-urlBtn{
-    width: 80px;
-    height: 28px;
-    font-size: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0;
-    margin-left: auto;
-    margin-right: 0;
-    margin-bottom: 6px;
-  }
+}
+.tab-active {
+  background-color: #ffffff;
+  color: #695AFF;
 }
 </style>

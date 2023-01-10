@@ -17,9 +17,10 @@ import {
   BDropdown,
   BDropdownItem,
   BTable,
-  BModal
+  BModal,
+  BPagination,
+  BFormCheckbox
 } from 'bootstrap-vue'
-
 
 Vue.component('b-row', BRow);
 Vue.component('b-col', BCol);
@@ -39,3 +40,5 @@ Vue.component('b-dropdown', BDropdown);
 Vue.component('b-dropdown-item', BDropdownItem);
 Vue.component('b-table', BTable );
 Vue.component('b-modal', BModal );
+Vue.component('b-pagination', BPagination);
+Vue.component('b-form-checkbox', BFormCheckbox);

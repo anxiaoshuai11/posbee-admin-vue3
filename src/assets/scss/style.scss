@@ -4,3 +4,29 @@ NOTE:
 ------
 PLACE HERE YOUR OWN SCSS CODES AND IF NEEDED, OVERRIDE THE STYLES FROM THE OTHER STYLESHEETS.
 WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BETTER LIKE THIS.  */
+
+/*宽度*/
+.w-95{
+  width: 95px;
+}
+
+.default-card{
+  width: 100%;
+  background-color: #FFFFFF;
+}
+
+/*颜色*/
+.color333{
+  color: #333333;
+}
+.color999{
+  color: #999999;
+}
+
+/*关闭按钮*/
+.cancel-btn{
+  background-color: #ffffff;
+  border: 1px solid #E6E6E6 !important;
+  color: #000000;
+}
+

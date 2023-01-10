@@ -1,7 +1,8 @@
 <template>
   <div class="mx-2 mt-2">
-    <b-row >
+    <b-row>
       <b-col
+        v-if="showEntries"
         cols="12"
         sm="6"
         class="d-flex align-items-center justify-content-center justify-content-sm-start"
@@ -13,12 +14,13 @@
       <!-- Pagination -->
       <b-col
         cols="12"
-        sm="6"
+        :sm="showEntries ? 6 : 12"
         class="d-flex align-items-center justify-content-center justify-content-sm-end"
       >
+        <div class="mr-2 font-small-3 font-small-4">总共{{totalRows}}个项目</div>
         <b-pagination
           v-model="pagination.pageNum"
-          :total-rows="total"
+          :total-rows="totalRows"
           :per-page="pagination.pageSize"
           first-number
           last-number
@@ -39,25 +41,19 @@
 </template>
 
 <script>
-  import {
-    BPagination,
-    BRow,
-    BCol
-  } from 'bootstrap-vue'
   export default {
-    components: {
-      BRow,
-      BCol,
-      BPagination
-    },
     props: {
       tableData: {
         type: Array,
         default: () => {}
       },
-      total: {
+      totalRows: {
         type: [String, Number],
         default: () => {}
+      },
+      showEntries: {
+        type: Boolean,
+        default: false
       }
     },
     data() {
@@ -80,7 +76,7 @@
             this.pagination.pageSize *
             (this.pagination.pageNum - 1) +
             localItemsCount,
-          of: this.total,
+          of: this.totalRows,
         }
       }
     },
