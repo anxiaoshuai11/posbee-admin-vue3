@@ -48,13 +48,19 @@
         </b-col>
       </b-row>
       <b-row>
-        <b-col cols="12" md="12" lg="7">
+        <b-col sm="12" md="12" lg="7">
           <DaySet v-show="limitTmeType.type === 'day'" @change="daySetChange"></DaySet>
           <WeekSet v-show="limitTmeType.type === 'week'" @change="weekSetChange"></WeekSet>
         </b-col>
       </b-row>
       <div class="mt-2 font-small-2 color999">*设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单</div>
       <b-button class="w-95 mt-4"  variant="primary" @click="saveLimitTime">保存</b-button>
+    </div>
+    <!--客户等待时长区间设置-->
+    <div class="default-card mt-1 p-4">
+      <div class="color333 font-weight-bolder">客户等待时长区间设置</div>
+      <Interval @change="intervalChange"></Interval>
+      <b-button class="w-95 mt-2"  variant="primary" @click="saveLimitTime">保存</b-button>
     </div>
   </div>
 </template>
@@ -63,12 +69,14 @@
   import vSelect from 'vue-select'
   import DaySet from '../components/DaySet'
   import WeekSet from '../components/WeekSet'
+  import Interval from  '../components/Interval'
 
   export default {
     components: {
       vSelect,
       DaySet,
-      WeekSet
+      WeekSet,
+      Interval
     },
     data() {
       this.limitTimeTypeOption = [
@@ -81,7 +89,9 @@
         //按天设置
         daySetTimeArr: [],
         //按周设置
-        weekSetTimeArr: []
+        weekSetTimeArr: [],
+        //客户等待时长区间
+        intervalArr: []
       }
     },
     methods: {
@@ -94,6 +104,9 @@
       },
       weekSetChange(val) {
         this.weekSetTimeArr = val
+      },
+      intervalChange(val) {
+        this.intervalArr = val
       }
     }
   }

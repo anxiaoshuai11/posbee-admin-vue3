@@ -7,7 +7,7 @@
          <b-button
            class="cancel-btn all-btn d-flex align-items-center justify-content-center mr-2"
            variant="outline-primary"
-           @click="visible = false">
+           @click="applyToAll(weekIndex)">
            <span class="color333 font-small-4">应用到全部</span>
          </b-button>
          <b-form-checkbox
@@ -105,11 +105,17 @@
     },
     methods: {
       addBtn(weekIndex, index) {
-        // this.$set(this.weekTime, weekIndex)
         this.weekTime[weekIndex].timeArr.splice(index, 0,   {startTime: '11:00', endTime: '23:00'})
       },
       deleteBtn(weekIndex, index) {
         this.weekTime[weekIndex].timeArr = this.weekTime[weekIndex].timeArr.filter((item, i) => index !== i)
+      },
+      applyToAll(weekIndex) {
+        let arr = this.weekTime[weekIndex].timeArr
+        this.weekTime = this.weekTime.map(item => {
+          item.timeArr = arr
+          return item
+        })
       }
     }
   }

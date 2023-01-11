@@ -11,6 +11,7 @@ import {
   BFormTextarea,
   BFormGroup,
   BFormInput,
+  BInputGroup,
   BForm,
   BButton,
   BFormTags,
@@ -33,6 +34,7 @@ Vue.component('b-link', BLink);
 Vue.component('b-form-textarea', BFormTextarea);
 Vue.component('b-form-group', BFormGroup);
 Vue.component('b-form-input', BFormInput);
+Vue.component('b-input-group', BInputGroup);
 Vue.component('b-form', BForm);
 Vue.component('b-button', BButton);
 Vue.component('b-form-tags', BFormTags);
