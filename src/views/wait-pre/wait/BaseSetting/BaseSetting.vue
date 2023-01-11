@@ -49,8 +49,8 @@
       </b-row>
       <b-row>
         <b-col sm="12" md="12" lg="7">
-          <DaySet v-show="limitTmeType.type === 'day'" @change="daySetChange"></DaySet>
-          <WeekSet v-show="limitTmeType.type === 'week'" @change="weekSetChange"></WeekSet>
+          <DaySet ref="DaySet" v-show="limitTmeType.type === 'day'" @change="daySetChange"></DaySet>
+          <WeekSet ref="WeekSet" v-show="limitTmeType.type === 'week'" @change="weekSetChange"></WeekSet>
         </b-col>
       </b-row>
       <div class="mt-2 font-small-2 color999">*设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单</div>
@@ -59,8 +59,8 @@
     <!--客户等待时长区间设置-->
     <div class="default-card mt-1 p-4">
       <div class="color333 font-weight-bolder">客户等待时长区间设置</div>
-      <Interval @change="intervalChange"></Interval>
-      <b-button class="w-95 mt-2"  variant="primary" @click="saveLimitTime">保存</b-button>
+      <IntervalSet @change="intervalChange"></IntervalSet>
+      <b-button class="w-95 mt-2"  variant="primary" @click="">保存</b-button>
     </div>
   </div>
 </template>
@@ -69,14 +69,14 @@
   import vSelect from 'vue-select'
   import DaySet from '../components/DaySet'
   import WeekSet from '../components/WeekSet'
-  import Interval from  '../components/Interval'
+  import IntervalSet from  '../components/IntervalSet'
 
   export default {
     components: {
       vSelect,
       DaySet,
       WeekSet,
-      Interval
+      IntervalSet
     },
     data() {
       this.limitTimeTypeOption = [
@@ -96,7 +96,19 @@
     },
     methods: {
       saveLimitTime() {
-
+        if(this.limitTmeType.type === 'day') {
+          this.$refs['DaySet'].checkFrom().then(res => {
+            console.log('===校验通过了DaySet', res)
+          }).catch(error =>  {
+            console.log('===失败DaySet', error)
+          })
+        }else if(this.limitTmeType.type === 'week') {
+          this.$refs['WeekSet'].checkFrom().then(res => {
+            console.log('===校验WeekSet通过了', res)
+          }).catch(error =>  {
+            console.log('===失败WeekSet', error)
+          })
+        }
       },
       //按天设置的的时间发生变化
       daySetChange(val) {

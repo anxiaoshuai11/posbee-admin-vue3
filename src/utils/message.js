@@ -40,16 +40,14 @@ Vue.prototype.$message = {
       {
         component: ToastificationContent,
         props: {
-          props: {
-            title: 'Error',
-            icon: 'InfoIcon',
-            text: text,
-            variant: 'danger',
-          },
+          title: 'Error',
+          icon: 'InfoIcon',
+          text: text,
+          variant: 'danger',
         },
       },
       {
-        position: position,
+        position: 'top-center',
       }
     )
   }

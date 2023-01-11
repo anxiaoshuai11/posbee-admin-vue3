@@ -10,6 +10,9 @@ import App from './App.vue'
 //element的全局主题
 import './assets/scss/element/variables.scss'
 
+//引入toast提示
+import './utils/message'
+
 // Global Components
 import './global-components'
 
@@ -29,8 +32,7 @@ import '@/@fake-db/db'
 //全局引入bootstrap-vue
 import './utils/bootstrap'
 
-//引入toast提示
-import './utils/message'
+//全局引入element
 import './utils/element'
 
 // BSV Plugin Registration
