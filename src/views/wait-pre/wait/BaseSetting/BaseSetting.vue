@@ -47,11 +47,14 @@
           />
         </b-col>
       </b-row>
-      <b-row class="mt-2">
-        <b-col cols="12" md="8">
-          <DaySet></DaySet>
+      <b-row>
+        <b-col cols="12" md="12" lg="7">
+          <DaySet v-show="limitTmeType.type === 'day'" @change="daySetChange"></DaySet>
+          <WeekSet v-show="limitTmeType.type === 'week'" @change="weekSetChange"></WeekSet>
         </b-col>
       </b-row>
+      <div class="mt-2 font-small-2 color999">*设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单</div>
+      <b-button class="w-95 mt-4"  variant="primary" @click="saveLimitTime">保存</b-button>
     </div>
   </div>
 </template>
@@ -59,10 +62,13 @@
 <script>
   import vSelect from 'vue-select'
   import DaySet from '../components/DaySet'
+  import WeekSet from '../components/WeekSet'
+
   export default {
     components: {
       vSelect,
-      DaySet
+      DaySet,
+      WeekSet
     },
     data() {
       this.limitTimeTypeOption = [
@@ -71,7 +77,23 @@
       ]
       return {
         waitSwitch: true,
-        limitTmeType: {type: 'day', title: '按天设置', active: true}
+        limitTmeType: {type: 'day', title: '按天设置', active: true},
+        //按天设置
+        daySetTimeArr: [],
+        //按周设置
+        weekSetTimeArr: []
+      }
+    },
+    methods: {
+      saveLimitTime() {
+
+      },
+      //按天设置的的时间发生变化
+      daySetChange(val) {
+        this. daySetTimeArr =  val
+      },
+      weekSetChange(val) {
+        this.weekSetTimeArr = val
       }
     }
   }

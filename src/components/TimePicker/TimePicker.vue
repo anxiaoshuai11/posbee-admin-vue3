@@ -37,8 +37,13 @@
       timePicker(newVal) {
         this.$emit('input', newVal)
       },
-      value(newVal) {
-        this.timePicker = newVal
+      value: {
+        handler(newVal) {
+          if(newVal) {
+            this.timePicker = newVal
+          }
+        },
+        immediate: true
       }
     }
   }
