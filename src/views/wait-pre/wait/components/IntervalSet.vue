@@ -11,7 +11,7 @@
           append="分钟"
           class="input-group-merge"
         >
-          <b-form-input v-model="item.start" placeholder="时长"/>
+          <b-form-input type="number" v-model="item.start" placeholder="时长"/>
         </b-input-group>
         <span class="ml-2 mr-2">—</span>
         <b-input-group
@@ -19,7 +19,7 @@
           append="分钟"
           class="input-group-merge"
         >
-          <b-form-input v-model="item.end" placeholder="时长"/>
+          <b-form-input type="number" v-model="item.end" placeholder="时长"/>
         </b-input-group>
       </div>
       <div class="interval--close ml-2 mr-0 ml-auto" @click="deleteIntervalBtn(index)">
@@ -48,8 +48,12 @@
       }
     },
     watch: {
-      intervalArr(newVal) {
-        this.$emit('change', newVal)
+      intervalArr: {
+        handler(newVal) {
+          console.log('===大师傅大师傅',newVal)
+          this.$emit('change', newVal)
+        },
+        deep: true
       }
     },
     methods: {
@@ -97,7 +101,7 @@
       },
       deleteIntervalBtn(index) {
         this.intervalArr = this.intervalArr.filter((item,i) => index !== i)
-      }
+      },
     }
   }
 

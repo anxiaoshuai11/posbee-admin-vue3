@@ -50,6 +50,9 @@
           let today = dateFormate(new Date(), 'yyyy/MM/dd')
           //保存开始时间和结束时间的时间戳，用于判断时间段重叠
           let intervalArr = []
+          if(this.timeArr.length  === 1) {
+            return resolve(error)
+          }
           //是否都满足条件
           error.check = this.timeArr.every(item => {
             let startStamp = new Date(`${today} ${item.startTime}`).getTime()
@@ -77,9 +80,12 @@
               if(obj.endStamp > startStamp && obj.endStamp < endStamp) {
                 return true
               }
+              //存两个相同的对象
+              if(startStamp === obj.startStamp && endStamp ===  obj.endStamp) {
+                return true
+              }
             })
             intervalArr.push({startStamp, endStamp})
-
             //时间重叠了
             if(isOverlap) {
               error.msg = `时间设置出现时间重叠，请检查。`

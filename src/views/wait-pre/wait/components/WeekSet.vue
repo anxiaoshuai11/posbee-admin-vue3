@@ -151,6 +151,10 @@
                 if(obj.endStamp > startStamp && obj.endStamp < endStamp) {
                   return true
                 }
+                //存两个相同的对象
+                if(startStamp === obj.startStamp && endStamp ===  obj.endStamp) {
+                  return true
+                }
               })
               intervalArr.push({startStamp, endStamp})
 
