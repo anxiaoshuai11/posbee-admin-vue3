@@ -163,11 +163,11 @@
             })
           })
           error.check = checkArr.every(check => check)
-          if(!error.check && error.msg) {
+          if(error.check) {
+            resolve(error)
+          }else {
             reject(error)
             this.$message.error(error.msg)
-          }else {
-            resolve(error)
           }
         })
       },

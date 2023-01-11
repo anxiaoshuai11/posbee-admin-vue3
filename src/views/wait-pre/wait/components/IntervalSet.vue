@@ -53,6 +53,45 @@
       }
     },
     methods: {
+      checkFrom() {
+        let error = {
+          check: true,
+          msg: ''
+        }
+        return new Promise((resolve, reject) => {
+          if(this.intervalArr.length === 1) {
+            return resolve(error)
+          }
+          let contrastArr = []
+          let isError = this.intervalArr.some((item, index) => {
+            if(index === 0) {
+              contrastArr.push(item)
+              return false
+            }
+            //查找是否有相同的对象
+            let hasIndex = contrastArr.findIndex(obj => {
+              if(item.start === obj.start && item.end === obj.end){
+                error.msg = '等位时长区间出现重复，请检查。'
+                return true
+              }
+              return false
+            })
+            //有相同的对象
+            if(hasIndex !== -1) {
+              return true
+            }else {
+              contrastArr.push(item)
+            }
+          })
+          error.check = !isError
+          if(error.check) {
+            resolve(error)
+          }else {
+            reject(error)
+            this.$message.error(error.msg)
+          }
+        })
+      },
       addIntervalFun() {
           this.intervalArr.push({start: 1, end: 20})
       },

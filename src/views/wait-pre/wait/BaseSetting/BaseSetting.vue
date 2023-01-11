@@ -54,13 +54,13 @@
         </b-col>
       </b-row>
       <div class="mt-2 font-small-2 color999">*设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单</div>
-      <b-button class="w-95 mt-4"  variant="primary" @click="saveLimitTime">保存</b-button>
+      <b-button class="w-95 mt-4"  variant="primary" @click="saveLimitTimeBtn">保存</b-button>
     </div>
     <!--客户等待时长区间设置-->
     <div class="default-card mt-1 p-4">
       <div class="color333 font-weight-bolder">客户等待时长区间设置</div>
-      <IntervalSet @change="intervalChange"></IntervalSet>
-      <b-button class="w-95 mt-2"  variant="primary" @click="">保存</b-button>
+      <IntervalSet ref="IntervalSet" @change="intervalChange"></IntervalSet>
+      <b-button class="w-95 mt-2"  variant="primary" @click="saveIntervalBtn">保存</b-button>
     </div>
   </div>
 </template>
@@ -95,7 +95,7 @@
       }
     },
     methods: {
-      saveLimitTime() {
+      saveLimitTimeBtn() {
         if(this.limitTmeType.type === 'day') {
           this.$refs['DaySet'].checkFrom().then(res => {
             console.log('===校验通过了DaySet', res)
@@ -109,6 +109,13 @@
             console.log('===失败WeekSet', error)
           })
         }
+      },
+      saveIntervalBtn() {
+        this.$refs['IntervalSet'].checkFrom().then(res => {
+          console.log('===等位时长校验成功', res)
+        }).catch(error => {
+          console.log('===等位时长校验失败', error)
+        })
       },
       //按天设置的的时间发生变化
       daySetChange(val) {
