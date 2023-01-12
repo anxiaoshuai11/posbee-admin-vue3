@@ -23,7 +23,7 @@
         </b-input-group>
       </div>
       <div class="interval--close ml-2 mr-0 ml-auto" @click="deleteIntervalBtn(index)">
-        <img src="../../../../assets/wait-pre/icon_close.png" alt="">
+        <img src="../../../../assets/wait-pre/icon-close.png" alt="">
       </div>
     </div>
     <b-button

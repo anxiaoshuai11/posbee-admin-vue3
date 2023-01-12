@@ -3,22 +3,26 @@
     <Tabs @change="changeTab"></Tabs>
     <WaitList v-show="tabIndex === 0"></WaitList>
     <BaseSetting v-show="tabIndex === 1"></BaseSetting>
+    <SMS v-show="tabIndex === 2"></SMS>
   </div>
 </template>
 
 <script>
   import Tabs from './components/Tabs'
-  import WaitList from './WaitList/WaitList'
-  import BaseSetting from './BaseSetting/BaseSetting'
+  import WaitList from './wait-list/WaitList'
+  import BaseSetting from './base-setting/BaseSetting'
+  import SMS from './SMS/SMS'
+
   export default {
     components: {
       Tabs,
       WaitList,
-      BaseSetting
+      BaseSetting,
+      SMS
     },
     data() {
       return {
-        tabIndex: 1
+        tabIndex: 2
       }
     },
     mounted() {
