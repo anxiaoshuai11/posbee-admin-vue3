@@ -95,8 +95,8 @@
 </template>
 
 <script>
-  import Table from '../components/Table'
-  import TableSet from '../components/TableSet'
+  import Table from './components/Table'
+  import TableSet from './components/TableSet'
   import vSelect from 'vue-select'
 
   export default {

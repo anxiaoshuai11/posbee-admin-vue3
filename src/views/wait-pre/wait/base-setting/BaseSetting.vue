@@ -67,9 +67,9 @@
 
 <script>
   import vSelect from 'vue-select'
-  import DaySet from '../components/DaySet'
-  import WeekSet from '../components/WeekSet'
-  import IntervalSet from  '../components/IntervalSet'
+  import DaySet from './components/DaySet'
+  import WeekSet from './components/WeekSet'
+  import IntervalSet from './components/IntervalSet'
 
   export default {
     components: {

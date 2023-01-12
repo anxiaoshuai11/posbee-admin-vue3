@@ -6,20 +6,21 @@
         class="editor--contentWrp"
         v-html="editorHTML"
         contentEditable
+        placeholder="输入短信内容，可混合插入变量"
         @input="editorHTMLChange"
         @click="editorClickFun"
         @keyup="getCursorPosition"
         @blur="blurFun">
 
       </div>
-      <div class="editor--previewWrp pl-4 pr-4 pt-4">
+      <div class="editor--previewWrp pl-40 pr-40 pt-40">
         <div class="color999">短信预览</div>
-        <div class="mt-2 color333">{{previewText}}</div>
+        <div class="mt-20 color333">{{previewText}}</div>
       </div>
     </div>
-    <div class="editor--variableWrp mt-2  d-flex align-items-center">
-      <span class="mr-2">插入变量</span>
-      <div class="tag mr-1" v-for="(item, index) in variableArr" :key="index" @click="addVariableFun(item)">
+    <div class="editor--variableWrp mt-20  d-flex align-items-center">
+      <span class="mr-20 font-weight-bolder color333">插入变量</span>
+      <div class="tag mr-10" v-for="(item, index) in variableArr" :key="index" @click="addVariableFun(item)">
         <span>{{item.text}}</span>
       </div>
     </div>
@@ -130,28 +131,28 @@
 .editor{
   width: 100%;
   border: 1px solid #E6E6E6;
-  padding: 22px 40px;
-  height: 280px;
-  border-radius: 4px;
+  padding: 1.57rem 2.85rem;
+  height: 20rem;
+  border-radius: 0.28rem;
   box-sizing: border-box;
   &--contentWrp{
     width: 50%;
     height: 100%;
-    line-height: 40px;
+    line-height: 2.85rem;
     ::v-deep .editor-variable{
-      line-height: 24px;
+      line-height: 1.71rem;
       display: inline-block;
-      padding: 0px 6px 0px 6px;
+      padding: 0 0.42rem 0 0.42rem;
       background-color: #e3dcfd;
-      border-radius: 4px;
-      font-size: 12px;
+      border-radius: 0.28rem;
+      font-size: 0.85rem;
       color: #695AFF;
-      margin: 0 10px;
+      margin: 0 0.71rem;
       .iconClose{
-        width: 14px;
-        height: 14px;
+        width: 1rem;
+        height: 1rem;
         margin-right: 0;
-        margin-left: 5px;
+        margin-left: 0.42rem;
         cursor: pointer;
       }
     }
@@ -163,18 +164,21 @@
   }
   &--variableWrp{
       .tag{
-        padding: 3px 7px;
+        padding: 0.21rem 0.5rem;
         background-color: #e3dcfd;
-        border-radius: 4px;
+        border-radius: 0.28rem;
         cursor: pointer;
         span{
-          font-size: 12px;
+          font-size: 0.85rem;
           color: #695AFF;
         }
       }
   }
 }
-
+.editor--contentWrp:empty::before {
+  content: attr(placeholder);
+  color: #999999;
+}
 [contenteditable] {
   outline: 0px solid transparent;
 }
