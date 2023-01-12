@@ -1,104 +1,73 @@
 <template>
   <div>
     <!--排队取号成功后，自动发送该信息-->
-    <div class="default-card p-40">
-      <div class="d-flex align-items-center mb-20">
-        <div class="font-small-4 font-weight-bolder color333 mr-20">排队取号成功后，自动发送该信息</div>
-        <b-form-checkbox
-          :checked="smsSwitch"
-          name="check-button"
-          switch
-          inline
-        >
-        </b-form-checkbox>
-      </div>
-      <SmsEditor></SmsEditor>
-      <b-button class="w-95 mt-40" variant="primary" @click="saveGetNumBtn">保存</b-button>
-    </div>
+    <SmsTemplate
+      id="takeNum"
+      :defaultSwitch="true"
+      title="排队取号成功后，自动发送该信息"
+      @saveBtn="takeNumSaveBtn"
+      @switchChange="">
+    </SmsTemplate>
     <!--等位过号，自动发送该信息-->
-    <div class="default-card p-40 mt-12">
-      <div class="d-flex align-items-center mb-20 font-small-4">
-        <div class="font-small-4 font-weight-bolder color333 mr-20">等位过号，自动发送该信息</div>
-        <b-form-checkbox
-          :checked="smsSwitch"
-          name="check-button"
-          switch
-          inline
-        >
-        </b-form-checkbox>
-      </div>
-      <SmsEditor></SmsEditor>
-      <b-button class="w-95 mt-40" variant="primary" @click="saveGetNumBtn">保存</b-button>
-    </div>
+    <SmsTemplate
+      id="waitPass"
+      :defaultSwitch="false"
+      title="等位过号，自动发送该信息"
+      @saveBtn="waitPassSaveBtn"
+      @switchChange="">
+    </SmsTemplate>
     <!--客户取消等位订单，自动发送该信息-->
-    <div class="default-card p-40 mt-12">
-      <div class="d-flex align-items-center mb-20 font-small-4">
-        <div class="font-small-4 font-weight-bolder color333 mr-20">客户取消等位订单，自动发送该信息</div>
-        <b-form-checkbox
-          :checked="smsSwitch"
-          name="check-button"
-          switch
-          inline
-        >
-        </b-form-checkbox>
-      </div>
-      <SmsEditor></SmsEditor>
-      <b-button class="w-95 mt-40" variant="primary" @click="saveGetNumBtn">保存</b-button>
-    </div>
+    <SmsTemplate
+      id="customerCancel"
+      :defaultSwitch="false"
+      title="客户取消等位订单，自动发送该信息"
+      @saveBtn="customerCancelSaveBtn"
+      @switchChange="">
+    </SmsTemplate>
+
     <!--商家删除等位订单，自动发送该信息-->
-    <div class="default-card p-40 mt-12">
-      <div class="d-flex align-items-center mb-20 font-small-4">
-        <div class="font-small-4 font-weight-bolder color333 mr-20">商家删除等位订单，自动发送该信息</div>
-        <b-form-checkbox
-          :checked="smsSwitch"
-          name="check-button"
-          switch
-          inline
-        >
-        </b-form-checkbox>
-      </div>
-      <SmsEditor></SmsEditor>
-      <b-button class="w-95 mt-40" variant="primary" @click="saveGetNumBtn">保存</b-button>
-    </div>
+    <SmsTemplate
+      id="merchantDelete"
+      :defaultSwitch="false"
+      title="商家删除等位订单，自动发送该信息"
+      @saveBtn="merchantDeleteSaveBtn"
+      @switchChange="">
+    </SmsTemplate>
+
     <!--已签到，自动发送该信息-->
-    <div class="default-card p-40 mt-12">
-      <div class="d-flex align-items-center mb-20 font-small-4">
-        <div class="font-small-4 font-weight-bolder color333 mr-20">已签到，自动发送该信息</div>
-        <b-form-checkbox
-          :checked="smsSwitch"
-          name="check-button"
-          switch
-          inline
-        >
-        </b-form-checkbox>
-      </div>
-      <SmsEditor></SmsEditor>
-      <b-button class="w-95 mt-40" variant="primary" @click="saveGetNumBtn">保存</b-button>
-    </div>
+    <SmsTemplate
+      id="signIn"
+      :defaultSwitch="false"
+      title="已签到，自动发送该信息"
+      @saveBtn="signInSaveBtn"
+      @switchChange="">
+    </SmsTemplate>
+
     <!--已入座，自动发送该信息-->
-    <div class="default-card p-40 mt-12">
-      <div class="d-flex align-items-center mb-20 font-small-4">
-        <div class="font-small-4 font-weight-bolder color333 mr-20">已入座，自动发送该信息</div>
-        <b-form-checkbox
-          :checked="smsSwitch"
-          name="check-button"
-          switch
-          inline
-        >
-        </b-form-checkbox>
-      </div>
-      <SmsEditor></SmsEditor>
-      <b-button class="w-95 mt-40" variant="primary" @click="saveGetNumBtn">保存</b-button>
-    </div>
+    <SmsTemplate
+      id="seat"
+      :defaultSwitch="false"
+      title="已入座，自动发送该信息"
+      @saveBtn="seatSaveBtn"
+      @switchChange="">
+    </SmsTemplate>
+    <!--已入座，自动发送该信息-->
+    <SmsTemplate
+      id="seatTime"
+      :defaultSwitch="false"
+      title="入座一段时间后，自动发送该信息"
+      @saveBtn="seatTimeSaveBtn"
+      @switchChange="">
+    </SmsTemplate>
   </div>
 </template>
 
 <script>
-  import SmsEditor from '@/components/SmsEditor/SmsEditor'
+  import SmsTemplate from '@/components/SmsTemplate/SmsTemplate'
 
   export default {
     components: {
-      SmsEditor
+      SmsTemplate
     },
     data() {
       return {
@@ -107,7 +76,25 @@
     },
     methods: {
       //排队取号短信模板
-      saveGetNumBtn() {
+      takeNumSaveBtn(val) {
+        console.log("-----va", val)
+      },
+      waitPassSaveBtn(val) {
+
+      },
+      customerCancelSaveBtn(val) {
+
+      },
+      merchantDeleteSaveBtn(val) {
+
+      },
+      signInSaveBtn(val) {
+
+      },
+      seatSaveBtn(val) {
+
+      },
+      seatTimeSaveBtn(val) {
 
       }
     }

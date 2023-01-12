@@ -7,7 +7,6 @@
         v-html="editorHTML"
         contentEditable
         placeholder="输入短信内容，可混合插入变量"
-        @input="editorHTMLChange"
         @click="editorClickFun"
         @keyup="getCursorPosition"
         @blur="blurFun">
@@ -29,12 +28,6 @@
 
 <script>
   export default {
-    props: {
-      value: {
-        type: String,
-        default: () => {}
-      }
-    },
     data() {
       return {
         editorHTML: '',
@@ -55,7 +48,8 @@
         return this.variableText.map(item => {
           return {
             text: item,
-            html: `<div contentEditable="false" class="editor-variable">${item}<img data-text="${item}" data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`
+            baseHTML: `<div contentEditable="false" class="editor-variable">${item}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`,
+            firstHTML: `<div contentEditable="false" class="editor-variable no-ml">${item}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`
           }
         })
       }
@@ -64,19 +58,18 @@
       editorHTML:{
         handler(newVal) {
           this.previewText = this.HTMLtoText(newVal)
-          this.HTMLtoSubmitText(newVal)
-          this.$emit('input', newVal)
+          this.submitText = this.HTMLtoSubmitText(newVal)
+          let obj = {
+            editorHTML: this.editorHTML,
+            previewText: this.previewText,
+            submitText: this.submitText
+          }
+          this.$emit('change', obj)
         },
         deep: true
       },
-      value(newVal) {
-        this.editorHTML = newVal
-      }
     },
     methods: {
-      editorHTMLChange(val) {
-
-      },
       blurFun() {
         this.editorHTML = this.$refs['contentWrp'].innerHTML
       },
@@ -84,14 +77,17 @@
         this.$nextTick(() => {
           setTimeout(() => {
             const {editorHTML, cursor} = this
+
             let beforeText = String(cursor.textContent).substring(0, cursor.position)
             let afterText = String(cursor.textContent).substring(cursor.position)
-            //格式：亲爱的${用户名字}，你好
-            // let newSubmitText = beforeText + '${' + item.text + '}' + afterText
-            let newText = beforeText + item.html + afterText
+            let newText = ''
+            if(cursor.position === 0) {
+              newText = beforeText + item.firstHTML + afterText
+            }else {
+              newText = beforeText + item.baseHTML + afterText
+            }
 
             this.editorHTML = String(editorHTML).replace(cursor.textContent, newText)
-            // this.submitText =  String(editorHTML).replace(cursor.textContent, newSubmitText)
           }, 50)
         })
       },
@@ -119,6 +115,7 @@
         return input.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<[^>]+?>/g,'').replace(/\s+/g,' ').replace(/ /g,' ').replace(/>/g,' ');
       },
       HTMLtoSubmitText(HTML) {
+        //格式：亲爱的${用户名字}，你好
         let input = HTML
         return input.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<img[^>]+?>/g,'').replace(/<div[^>]+?>/g,'${').replace(/<\/div>/g,'}')
       }
@@ -155,6 +152,9 @@
         margin-left: 0.42rem;
         cursor: pointer;
       }
+    }
+    ::v-deep .no-ml{
+      margin-left: 0;
     }
   }
   &--previewWrp{
