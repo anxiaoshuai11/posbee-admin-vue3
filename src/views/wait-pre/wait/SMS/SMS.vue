@@ -103,10 +103,5 @@
 </script>
 
 <style lang="scss" scoped>
-  .tag {
-    display: inline-block;
-    width: 100px;
-    height: 30px;
-    background-color: #bfa;
-  }
+
 </style>
