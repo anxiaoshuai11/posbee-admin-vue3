@@ -15,6 +15,13 @@
 
 <script>
   export default {
+    props: {
+      //默认的选中
+      activeIndex: {
+        type: [String, Number],
+        default: 0
+      }
+    },
     data() {
       return {
         tabsArr: [
@@ -25,6 +32,14 @@
           {title: '人数规模设置', active: false},
         ]
       }
+    },
+    watch: {
+      activeIndex: {
+        handler(newVal) {
+          this.changeTab(newVal)
+        },
+        immediate: true
+      },
     },
     methods: {
       changeTab(index) {

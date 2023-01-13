@@ -1,0 +1,142 @@
+<template>
+  <div class="default-card p-40 mt-12">
+    <div class="font-small-4 font-weight-bolder color333">发送短信选项设置</div>
+    <div class="mt-8 color999">* 该功能应用于门店iPad端的等位模块的发送信息功能</div>
+    <div class="msgContent p-20 mt-20">
+      <!--消息发送方式选项-->
+      <div class="d-flex align-items-center">
+        <div class="msgContent-modelTitle d-flex align-items-center justify-content-end">
+          <span class="color333">消息发送方式选项</span>
+        </div>
+        <div
+          class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
+          :class="item.active ? 'msgActive' : ''"
+          v-for="(item, index) in msgModel" :key="index"
+          @click="modelBtnChange(item.model)"
+        >{{item.text}}
+        </div>
+      </div>
+      <!--餐桌准备时长选项-->
+      <div class="d-flex align-items-center mt-20">
+        <div class="msgContent-modelTitle d-flex align-items-center justify-content-end">
+          <span class="color333">餐桌准备时长选项</span>
+          <div class="tip ml-8"></div>
+        </div>
+        <div
+          class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
+          :class="item.active ? 'msgActive' : ''"
+          v-for="(item, index) in timeModel" :key="index"
+          @click="timeBtnChange(item.text)"
+        >{{item.text}}{{item.unit}}
+        </div>
+      </div>
+      <!--其他选项-->
+      <div class="d-flex align-items-center mt-20">
+        <div class="msgContent-modelTitle d-flex align-items-center justify-content-end">
+          <span class="color333">其他选项</span>
+        </div>
+        <div
+          class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
+          :class="item.active ? 'msgActive' : ''"
+          v-for="(item, index) in otherModel" :key="index"
+          @click="otherBtnChange(item.text)"
+        >{{item.text}}{{item.unit}}
+        </div>
+      </div>
+    </div>
+    <div class="mt-2">
+      <b-button class="w-95" variant="primary" @click="saveBtn">保存</b-button>
+    </div>
+  </div>
+</template>
+
+<script>
+
+  export default {
+    data() {
+      return {
+        //消息发送方式选项
+        msgModel: [
+          {type: '高级版准备就绪', model: 'twoWay', text: '双向短信', active: false},
+          {type: '餐桌准备就绪', model: 'oneWay', text: '短信', active: false},
+          {type: '实时聊天', model: 'chat', text: '实时消息', active: false},
+        ],
+        timeModel: [
+          {text: 5, unit: '分钟', active: false},
+          {text: 10, unit: '分钟', active: false},
+          {text: 20, unit: '分钟', active: false},
+          {text: 30, unit: '分钟', active: false},
+        ],
+        otherModel: [
+          {text: '重发邀请', unit: '', active: false},
+          {text: '需要更多时间', unit: '', active: false},
+        ]
+      }
+    },
+    methods: {
+      modelBtnChange(model) {
+        this.msgModel = this.msgModel.map(item => {
+          if (item.model === model) {
+            item.active = !item.active
+          }
+          return item
+        })
+      },
+      timeBtnChange(text) {
+        this.timeModel = this.timeModel.map(item => {
+          if (text === item.text) {
+            item.active = !item.active
+          }
+          return item
+        })
+      },
+      otherBtnChange(text) {
+        this.otherModel = this.otherModel.map(item => {
+          if (text === item.text) {
+            item.active = !item.active
+          }
+          return item
+        })
+      },
+      saveBtn() {
+
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+  .tip {
+    width: 1.17rem;
+    height: 1.17rem;
+    background-color: #D9D9D9;
+  }
+
+  .msgContent {
+    display: inline-block;
+    background-color: #F5F5FA;
+    border-radius: 0.28rem;
+
+    &-btn {
+      width: 6.71rem;
+      height: 2rem;
+      border-radius: 0.28rem;
+      color: #999999;
+      border: 1px solid #E6E6E6;
+      background-color: #ffffff;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    &-modelTitle {
+      width: 10.35rem;
+    }
+  }
+
+  .msgActive {
+    background-color: #31C989;
+    color: #ffffff;
+    border: none;
+  }
+</style>

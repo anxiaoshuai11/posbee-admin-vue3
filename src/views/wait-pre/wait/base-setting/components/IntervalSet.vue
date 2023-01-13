@@ -7,17 +7,15 @@
     >
       <div class="d-flex align-items-center">
         <b-input-group
-          style="width: 113px"
           append="分钟"
-          class="input-group-merge"
+          class="input-group-merge w-113"
         >
           <b-form-input type="number" v-model="item.start" placeholder="时长"/>
         </b-input-group>
         <span class="ml-2 mr-2">—</span>
         <b-input-group
-          style="width: 113px"
           append="分钟"
-          class="input-group-merge"
+          class="input-group-merge w-113"
         >
           <b-form-input type="number" v-model="item.end" placeholder="时长"/>
         </b-input-group>

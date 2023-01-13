@@ -3,6 +3,7 @@
     <!--排队取号成功后，自动发送该信息-->
     <SmsTemplate
       id="takeNum"
+      class="mt-20"
       :defaultSwitch="true"
       title="排队取号成功后，自动发送该信息"
       @saveBtn="takeNumSaveBtn"

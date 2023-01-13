@@ -1,8 +1,9 @@
 <template>
-  <div class="default-card p-40">
+  <div class="default-card p-40" :style="cardStyle">
     <div class="d-flex align-items-center mb-20">
-      <div class="font-small-4 font-weight-bolder color333 mr-20">排队取号成功后，自动发送该信息</div>
+      <div class="font-small-4 font-weight-bolder color333 mr-20">{{title}}</div>
       <b-form-checkbox
+        v-show="showSwitch"
         v-model="switchChecked"
         name="check-button"
         switch
@@ -11,7 +12,7 @@
       </b-form-checkbox>
     </div>
     <SmsEditor @change="editorChangeFun"></SmsEditor>
-    <b-button class="w-95 mt-40" variant="primary" @click="saveFun">保存</b-button>
+    <b-button v-show="showSaveBtn" class="w-95 mt-40" variant="primary" @click="saveFun">保存</b-button>
   </div>
 </template>
 
@@ -30,6 +31,16 @@
         type: String,
         default: ''
       },
+      //是否显示switch
+      showSwitch: {
+        type: Boolean,
+        default: true
+      },
+      //是否显示保存按钮
+      showSaveBtn: {
+        type: Boolean,
+        default: true
+      },
       defaultSwitch: {
         type: Boolean,
         default: false
@@ -41,6 +52,15 @@
         SMS: {}
       }
     },
+    computed: {
+      cardStyle() {
+        let obj = {
+          paddingBottom: 0,
+          paddingTop: 0
+        }
+        return this.showSaveBtn ? {} : obj
+      }
+    },
     watch: {
       switchChecked(newVal) {
         this.$emit('switchChange', {id: this.id, newVal})
@@ -50,6 +70,12 @@
           this.switchChecked = newVal
         },
         immediate: true
+      },
+      SMS: {
+        handler(newVal) {
+          this.$emit('change', newVal)
+        },
+        deep: true,
       }
     },
     methods: {
