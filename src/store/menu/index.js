@@ -3,6 +3,11 @@ export default {
   state: {
     meuns: [
       {
+        title: '主页',
+        icon: 'HomeIcon',
+        route: 'home',
+      },
+      {
         title: 'Customer',
         icon: 'UserIcon',
         route: 'apps-users-list',

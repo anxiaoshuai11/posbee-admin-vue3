@@ -6,7 +6,7 @@ export default [
     meta: {
       resource: 'WAIT',
       action: 'read',
-      contentClass: 'wait-content',
+      contentClass: 'content-f5f5f',
     },
   },
 ]

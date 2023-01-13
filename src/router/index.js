@@ -17,6 +17,7 @@ import chartsMaps from './routes/charts-maps'
 import formsTable from './routes/forms-tables'
 import others from './routes/others'
 import waitPre from './routes/wait-pre'
+import home from './routes/home'
 
 Vue.use(VueRouter)
 
@@ -37,6 +38,9 @@ const router = new VueRouter({
     ...formsTable,
     // ...uiElements,
     ...others,
+    //主页
+    ...home,
+    //等位和预约
     ...waitPre,
     {
       path: '*',
