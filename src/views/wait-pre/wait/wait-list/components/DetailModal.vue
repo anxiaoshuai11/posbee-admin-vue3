@@ -116,7 +116,7 @@
     &--header {
       width: 100%;
       padding: 0 10%;
-      margin-top: 40px;
+      margin-top: 2.85rem;
       display: flex;
       &--item{
         width: 33%;
@@ -136,7 +136,7 @@
     }
     &--contentWrp{
       width: 100%;
-      margin-top: 20px;
+      margin-top: 1.42rem;
       padding: 0 11%;
       &--content{
         width: 100%;
@@ -154,19 +154,19 @@
             justify-content: flex-end;
             align-items: center;
             border-right:1px solid #e6e6e6;
-            padding: 12px 16px 12px 0;
+            padding: 0.85rem 1.14rem 0.85rem 0;
             color: #999999;
-            font-size: 14px;
-            line-height: 24px;
+            font-size: 1rem;
+            line-height: 1.71rem;
             font-weight: 400;
           }
           &-text{
             display: flex;
             justify-content: flex-start;
             align-items: center;
-            padding: 12px 0 12px 20px;
+            padding: 0.85rem 0 0.85rem 1.42rem;
             color: #333333;
-            line-height: 24px;
+            line-height: 1.71rem;
             font-weight: 400;
             &-main{
               color: #333333 !important;
@@ -175,11 +175,11 @@
               color: #999999;
             }
             &-tag{
-              padding: 4px 15px;
-              border-radius: 20px;
+              padding: 0.28rem 1rem;
+              border-radius: 1.42rem;
               background-color: #695AFF;
-              font-size: 12px;
-              line-height: 17px;
+              font-size:  0.85rem;
+              line-height: 1.21rem;
               color: #FFFFFF;
             }
           }
@@ -199,11 +199,11 @@
   }
 
   .closeBtn {
-    font-size: 14px;
-    margin-bottom: 80px;
+    font-size: 1rem;
+    margin-bottom: 4.28rem;
   }
   .title{
-    font-size: 24px;
+    font-size: 1.71rem;
     font-weight: 400;
     color: #333333;
     text-align: center;

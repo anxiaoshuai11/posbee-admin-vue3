@@ -20,7 +20,7 @@
       <div class="d-flex align-items-center mt-20">
         <div class="msgContent-modelTitle d-flex align-items-center justify-content-end">
           <span class="color333">餐桌准备时长选项</span>
-          <div class="tip ml-8"></div>
+          <div id="popover-time-tip" class="tip ml-8"></div>
         </div>
         <div
           class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
@@ -47,6 +47,14 @@
     <div class="mt-2">
       <b-button class="w-95" variant="primary" @click="saveBtn">保存</b-button>
     </div>
+    <!-- popover -->
+    <b-popover
+      target="popover-time-tip"
+      triggers="hover"
+      placement="top"
+    >
+      <span>*提醒客户餐桌还需要多长时间准备。</span>
+    </b-popover>
   </div>
 </template>
 
@@ -70,7 +78,7 @@
         otherModel: [
           {text: '重发邀请', unit: '', active: false},
           {text: '需要更多时间', unit: '', active: false},
-        ]
+        ],
       }
     },
     methods: {
