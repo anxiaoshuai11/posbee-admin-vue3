@@ -5,6 +5,7 @@
     <BaseSetting v-show="tabIndex === 1"></BaseSetting>
     <SMS v-show="tabIndex === 2"></SMS>
     <SendMsg v-show="tabIndex === 3"></SendMsg>
+    <People v-show="tabIndex === 4"></People>
   </div>
 </template>
 
@@ -14,6 +15,7 @@
   import BaseSetting from './base-setting/BaseSetting'
   import SMS from './SMS/SMS'
   import SendMsg from './send-msg/SendMsg'
+  import People from './people/People'
 
   export default {
     components: {
@@ -21,11 +23,12 @@
       WaitList,
       BaseSetting,
       SMS,
-      SendMsg
+      SendMsg,
+      People
     },
     data() {
       return {
-        tabIndex: 3
+        tabIndex: 4
       }
     },
     mounted() {

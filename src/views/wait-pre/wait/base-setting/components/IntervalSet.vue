@@ -8,14 +8,14 @@
       <div class="d-flex align-items-center">
         <b-input-group
           append="分钟"
-          class="input-group-merge w-113"
+          class="input-group-merge w-112"
         >
           <b-form-input type="number" v-model="item.start" placeholder="时长"/>
         </b-input-group>
         <span class="ml-2 mr-2">—</span>
         <b-input-group
           append="分钟"
-          class="input-group-merge w-113"
+          class="input-group-merge w-112"
         >
           <b-form-input type="number" v-model="item.end" placeholder="时长"/>
         </b-input-group>
