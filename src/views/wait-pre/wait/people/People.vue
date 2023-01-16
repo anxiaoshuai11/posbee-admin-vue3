@@ -33,7 +33,6 @@
       <b-button class="w-95" variant="primary" @click="saveBtn">保存</b-button>
     </div>
     <Modal
-      id="people-confirm"
       v-model="confirmVisible"
       confirm
       @confirm=""

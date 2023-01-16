@@ -6,13 +6,15 @@
     centered
   >
     <template v-slot:modal-header>
-      <div class="font-weight-bolder color333">{{modalTitle}}</div>
-      <img class="close-btn" src="../../assets/image/modal/icon-close.svg" @click="$emit('cancel')" alt="">
+      <div class="d-flex w-100 justify-content-between align-items-center">
+        <div class="font-weight-bolder color333">{{modalTitle}}</div>
+        <img class="close-btn" src="../../assets/image/modal/icon-close.svg" @click="$emit('cancel')" alt="">
+      </div>
     </template>
-    <div class="mt-8 mb-28">
+    <div class="mt-8 mb-28" v-if="confirm">
       是否确认要删除该人数规模？
     </div>
-    <slot></slot>
+    <slot v-if="!confirm"></slot>
     <template v-slot:modal-footer>
       <div v-if="confirm">
         <b-button
@@ -38,7 +40,7 @@
         </b-button>
         <b-button
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-          variant="danger"
+          variant="primary"
           class="w-95"
           @click="$emit('confirm')"
         >修改
@@ -58,7 +60,7 @@
       },
       id: {
         type: String,
-        default: 'modal'
+        default: ''
       },
       ref: {
         type: String,

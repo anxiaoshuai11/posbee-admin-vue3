@@ -9,7 +9,7 @@
       <template #button-content>
         <span>更多</span>
       </template>
-      <b-dropdown-item v-b-modal.wait-detail-modal @click="detailBtn">
+      <b-dropdown-item  @click="$emit('detailBtn')">
         <!--<feather-icon icon="FileTextIcon"/>-->
         <span class="align-middle ml-50">查看详情</span>
       </b-dropdown-item>
@@ -39,9 +39,7 @@
 
   export default {
     methods: {
-      detailBtn() {
-        // this.$emit('detailBtn')
-      }
+
     }
   }
 

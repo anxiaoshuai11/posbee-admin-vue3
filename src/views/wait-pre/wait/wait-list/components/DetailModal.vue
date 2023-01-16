@@ -1,10 +1,8 @@
 <template>
-  <b-modal
-    id="wait-detail-modal"
-    centered
-    title="等位详情页"
-    ok-only
-    ok-title="Accept"
+  <Modal
+    v-model="visible"
+    @confirm=""
+    @cancel="visible = false"
   >
    <!-- <template v-slot:modal-header>
       dsfdsfd
@@ -100,20 +98,15 @@
     <div slot="footer">
       <b-button class="closeBtn w-95 cancel-btn"  variant="outline-primary" @click="visible = false">关闭</b-button>
     </div>
-  </b-modal>
-<!--  <el-dialog
-    class="detail"
-    title=""
-    :visible.sync="visible"
-    width="59%"
-    center>
-
-  </el-dialog>-->
+  </Modal>
 </template>
 
 <script>
-
+  import Modal from '@/components/Modal/Modal'
   export default {
+    components: {
+      Modal
+    },
     data() {
       return {
         visible: false
