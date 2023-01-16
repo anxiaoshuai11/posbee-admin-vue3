@@ -25,10 +25,10 @@
        <div class="ml-2 mr-2">—</div>
        <TimePicker v-model="item.endTime"></TimePicker>
        <div class="weekSet--item-btn ml-5" @click="addBtn(weekIndex, index)">
-         <img src="../../../../../assets/wait-pre/icon-add.png" alt="">
+         <img src="../../../../../assets/images/wait-pre/icon-add.png" alt="">
        </div>
        <div class="weekSet--item-btn ml-2" @click="deleteBtn(weekIndex, index)" v-show="week.timeArr.length > 1">
-         <img src="../../../../../assets/wait-pre/icon-close.png" alt="">
+         <img src="../../../../../assets/images/wait-pre/icon-close.png" alt="">
        </div>
      </div>
    </div>
