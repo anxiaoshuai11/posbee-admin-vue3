@@ -1,6 +1,6 @@
 <template>
   <div class="wait">
-    <Tabs @change="changeTab" :activeIndex="tabIndex"></Tabs>
+    <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex"></Tabs>
     <WaitList v-show="tabIndex === 0"></WaitList>
     <BaseSetting v-show="tabIndex === 1"></BaseSetting>
     <SMS v-show="tabIndex === 2"></SMS>
@@ -10,7 +10,7 @@
 </template>
 
 <script>
-  import Tabs from './components/Tabs'
+  import Tabs from '@/components/Tabs/Tabs'
   import WaitList from './wait-list/WaitList'
   import BaseSetting from './base-setting/BaseSetting'
   import SMS from './SMS/SMS'
@@ -28,7 +28,14 @@
     },
     data() {
       return {
-        tabIndex: 4
+        tabIndex: 0,
+        tabsArr: [
+          {title: '等位列表'},
+          {title: '基础设置'},
+          {title: 'SMS信息设置'},
+          {title: '手动发送信息设置'},
+          {title: '人数规模设置'},
+        ]
       }
     },
     mounted() {

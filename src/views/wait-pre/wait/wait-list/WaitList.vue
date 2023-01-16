@@ -4,8 +4,6 @@
       <b-row>
         <b-col cols="12" md="4">
           <b-form-group
-            label-cols="4"
-            label-cols-lg="2"
             label="客户信息"
             label-for="input-default"
           >
@@ -14,8 +12,6 @@
         </b-col>
         <b-col cols="12" md="4">
           <b-form-group
-            label-cols="4"
-            label-cols-lg="2"
             label="订单状态"
             label-for="input-default"
           >
@@ -30,8 +26,6 @@
         </b-col>
         <b-col cols="12" md="4">
           <b-form-group
-            label-cols="4"
-            label-cols-lg="2"
             label="来源渠道"
             label-for="input-default"
           >
@@ -48,8 +42,6 @@
       <b-row>
         <b-col cols="12" md="4">
           <b-form-group
-            label-cols="4"
-            label-cols-lg="2"
             label="到店时间"
             label-for="input-default"
           >
@@ -63,7 +55,7 @@
             </el-date-picker>
           </b-form-group>
         </b-col>
-        <b-col cols="12" md="2">
+        <b-col cols="12" md="2" class="d-flex align-items-center">
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"

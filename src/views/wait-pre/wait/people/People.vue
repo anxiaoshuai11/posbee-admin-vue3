@@ -22,7 +22,7 @@
             <span class="pl-16 pr-16">—</span>
             <b-form-input type="number" class="w-112" v-model="item.maxNum" placeholder="人数范围"/>
           </div>
-          <b-button class="p-0 ml-40" variant="flat-danger" @click="deleteScaleFun(index)">删除</b-button>
+          <b-button class="p-0 ml-40" variant="flat-danger"  @click="deleteScaleFun(index)">删除</b-button>
         </div>
       </div>
     </div>
@@ -32,19 +32,30 @@
     <div class="mt-40">
       <b-button class="w-95" variant="primary" @click="saveBtn">保存</b-button>
     </div>
+    <Modal
+      id="people-confirm"
+      v-model="confirmVisible"
+      confirm
+      @confirm=""
+      @cancel="confirmVisible = false">
+    </Modal>
   </div>
 </template>
 
 <script>
-
+  import Modal from '@/components/Modal/Modal'
   export default {
+    components: {
+      Modal
+    },
     data() {
       return{
         peopleArr: [
           {name: 'small', scale: 'A', minNum: 1, maxNum: 2},
           {name: 'medium', scale: 'B', minNum: 3, maxNum: 4},
           {name: 'large', scale: 'C', minNum: 6, maxNum: 8},
-        ]
+        ],
+        confirmVisible: false
       }
     },
     methods: {
@@ -59,11 +70,12 @@
         })
       },
       deleteScaleFun(index) {
-        this.peopleArr = this.peopleArr.filter((item, i) =>  {
-          if(index !==  i) {
-            return item
-          }
-        })
+        this.confirmVisible = true
+        // this.peopleArr = this.peopleArr.filter((item, i) =>  {
+        //   if(index !==  i) {
+        //     return item
+        //   }
+        // })
       },
       saveBtn() {
 

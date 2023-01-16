@@ -1,18 +1,22 @@
 <template>
-  <el-dialog
-    class="detail"
-    title=""
-    :visible.sync="visible"
-    width="59%"
-    center>
+  <b-modal
+    id="wait-detail-modal"
+    centered
+    title="等位详情页"
+    ok-only
+    ok-title="Accept"
+  >
+   <!-- <template v-slot:modal-header>
+      dsfdsfd
+    </template>-->
     <div class="title">等位详情页</div>
     <div class="detail--header">
       <div class="detail--header--item fontBold">仓山万达</div>
       <div class="detail--header--item">
-       <div>
-         <div class="fontBold">李雷</div>
-         <div>(+1)13212332</div>
-       </div>
+        <div>
+          <div class="fontBold">李雷</div>
+          <div>(+1)13212332</div>
+        </div>
       </div>
       <div class="detail--header--item">
         <div>
@@ -96,7 +100,15 @@
     <div slot="footer">
       <b-button class="closeBtn w-95 cancel-btn"  variant="outline-primary" @click="visible = false">关闭</b-button>
     </div>
-  </el-dialog>
+  </b-modal>
+<!--  <el-dialog
+    class="detail"
+    title=""
+    :visible.sync="visible"
+    width="59%"
+    center>
+
+  </el-dialog>-->
 </template>
 
 <script>

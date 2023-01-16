@@ -1,0 +1,114 @@
+<template>
+  <b-modal
+    :id="id"
+    :ref="ref"
+    v-model="visible"
+    centered
+  >
+    <template v-slot:modal-header>
+      <div class="font-weight-bolder color333">{{modalTitle}}</div>
+      <img class="close-btn" src="../../assets/image/modal/icon-close.svg" @click="$emit('cancel')" alt="">
+    </template>
+    <div class="mt-8 mb-28">
+      是否确认要删除该人数规模？
+    </div>
+    <slot></slot>
+    <template v-slot:modal-footer>
+      <div v-if="confirm">
+        <b-button
+          class="resetBtn w-95 cancel-btn mr-20"
+          variant="outline-primary"
+          @click="$emit('cancel')"
+        >取消
+        </b-button>
+        <b-button
+          v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+          variant="danger"
+          class="w-95"
+          @click="$emit('confirm')"
+        >确认
+        </b-button>
+      </div>
+      <div v-if="!confirm">
+        <b-button
+          class="resetBtn w-95 cancel-btn mr-20"
+          variant="outline-primary"
+          @click="$emit('cancel')"
+        >关闭
+        </b-button>
+        <b-button
+          v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+          variant="danger"
+          class="w-95"
+          @click="$emit('confirm')"
+        >修改
+        </b-button>
+      </div>
+    </template>
+  </b-modal>
+</template>
+
+<script>
+
+  export default {
+    props: {
+      title: {
+        type: String,
+        default: () => {}
+      },
+      id: {
+        type: String,
+        default: 'modal'
+      },
+      ref: {
+        type: String,
+        default: ''
+      },
+      //是否是确认弹窗
+      confirm: {
+        type: Boolean,
+        default: false
+      },
+      value: {
+        type: Boolean,
+        default: false
+      }
+    },
+    data() {
+      return{
+        visible: false
+      }
+    },
+    computed: {
+      modalTitle() {
+        if(this.title) {
+          return this.title
+        }
+        if(this.confirm) {
+          return '确认提示'
+        }
+        return ''
+      }
+    },
+    watch: {
+      value: {
+        handler(newVal) {
+          this.visible = newVal
+        },
+        immediate: true
+      },
+      visible(newVal) {
+        this.$emit('input', newVal)
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+  .close-btn{
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+  }
+</style>
