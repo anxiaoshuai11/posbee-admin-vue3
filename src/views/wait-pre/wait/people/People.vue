@@ -34,8 +34,8 @@
     </div>
     <Modal
       v-model="confirmVisible"
-      confirm
-      @confirm=""
+      modalType="confirm"
+      @confirm="confirmFun"
       @cancel="confirmVisible = false">
     </Modal>
   </div>
@@ -54,27 +54,36 @@
           {name: 'medium', scale: 'B', minNum: 3, maxNum: 4},
           {name: 'large', scale: 'C', minNum: 6, maxNum: 8},
         ],
-        confirmVisible: false
+        confirmVisible: false,
+        curIndex: 0
       }
     },
     methods: {
       addScaleFun() {
         const {peopleArr} = this
-        let lastObj = this.peopleArr[peopleArr.length  - 1]
-        this.peopleArr.push({
+        let obj = {
           name: '',
           scale: '',
-          minNum: lastObj.maxNum ? lastObj.maxNum + 1 : '',
+          minNum: '',
           maxNum: ''
+        }
+        if(this.peopleArr.length > 0) {
+          let lastObj = this.peopleArr[peopleArr.length  - 1]
+          obj.minNum = Number(lastObj.maxNum) ? Number(lastObj.maxNum) + 1 : ''
+        }
+        this.peopleArr.push(obj)
+      },
+      confirmFun() {
+        this.peopleArr = this.peopleArr.filter((item, i) =>  {
+          if(this.curIndex !==  i) {
+            return item
+          }
         })
+        this.confirmVisible = false
       },
       deleteScaleFun(index) {
+        this.curIndex = index
         this.confirmVisible = true
-        // this.peopleArr = this.peopleArr.filter((item, i) =>  {
-        //   if(index !==  i) {
-        //     return item
-        //   }
-        // })
       },
       saveBtn() {
 

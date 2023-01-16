@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-table
-      responsive="sm"
+      responsive="lg"
       :items="tableData"
       :fields="tableColumns"
       show-empty
@@ -12,8 +12,10 @@
         <div class="color999">1363121212</div>
       </template>
       <template #cell(tableInfo)="{item}">
-        <div class="color333">A3(5)</div>
-        <div class="color333">5号桌</div>
+        <div>
+          <div class="color333">A3(5)</div>
+          <div class="color333">5号桌</div>
+        </div>
       </template>
       <template #cell(arrivalTime)="{item}">
         <div class="color333">07:58:11 PM</div>
@@ -31,8 +33,10 @@
         <div class="color333">门店取号</div>
       </template>
       <template #cell(remark)="{item}">
-        <div class="color333">客户: 随风倒十分发士大夫的</div>
-        <div class="color333">商户: 傻傻的发呆士大夫十分是</div>
+        <div>
+          <div class="color333">客户: 随风倒十分发士大夫的</div>
+          <div class="color333">商户: 傻傻的发呆士大夫十分是</div>
+        </div>
       </template>
       <template #cell(actions)="data">
         <ActionDropdown @detailBtn="openDetailDialog"></ActionDropdown>

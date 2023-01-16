@@ -1,9 +1,9 @@
 <template>
   <b-modal
     :id="id"
-    :ref="ref"
     v-model="visible"
     centered
+    size="lg"
   >
     <template v-slot:modal-header>
       <div class="d-flex w-100 justify-content-between align-items-center">
@@ -11,12 +11,12 @@
         <img class="close-btn" src="../../assets/image/modal/icon-close.svg" @click="$emit('cancel')" alt="">
       </div>
     </template>
-    <div class="mt-8 mb-28" v-if="confirm">
+    <div class="mt-8 mb-28" v-if="modalType === 'confirm'">
       是否确认要删除该人数规模？
     </div>
-    <slot v-if="!confirm"></slot>
+    <slot v-if="modalType !== 'confirm'"></slot>
     <template v-slot:modal-footer>
-      <div v-if="confirm">
+      <div v-if="modalType === 'confirm'">
         <b-button
           class="resetBtn w-95 cancel-btn mr-20"
           variant="outline-primary"
@@ -31,7 +31,7 @@
         >确认
         </b-button>
       </div>
-      <div v-if="!confirm">
+      <div v-if="modalType === 'default'">
         <b-button
           class="resetBtn w-95 cancel-btn mr-20"
           variant="outline-primary"
@@ -44,6 +44,14 @@
           class="w-95"
           @click="$emit('confirm')"
         >修改
+        </b-button>
+      </div>
+      <div v-if="modalType === 'detail'" class="w-100 d-flex justify-content-center">
+        <b-button
+          class="resetBtn w-95 cancel-btn mr-20"
+          variant="outline-primary"
+          @click="$emit('cancel')"
+        >关闭
         </b-button>
       </div>
     </template>
@@ -62,14 +70,11 @@
         type: String,
         default: ''
       },
-      ref: {
-        type: String,
-        default: ''
-      },
+
       //是否是确认弹窗
-      confirm: {
-        type: Boolean,
-        default: false
+      modalType: {
+        type: String,
+        default: 'default'
       },
       value: {
         type: Boolean,
@@ -86,11 +91,11 @@
         if(this.title) {
           return this.title
         }
-        if(this.confirm) {
+        if(this.modalType === 'confirm') {
           return '确认提示'
         }
         return ''
-      }
+      },
     },
     watch: {
       value: {

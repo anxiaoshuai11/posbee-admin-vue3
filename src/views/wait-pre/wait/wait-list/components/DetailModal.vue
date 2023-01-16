@@ -1,6 +1,7 @@
 <template>
   <Modal
     v-model="visible"
+    modalType="detail"
     @confirm=""
     @cancel="visible = false"
   >
