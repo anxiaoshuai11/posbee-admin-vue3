@@ -34,6 +34,7 @@
     </div>
     <Modal
       v-model="confirmVisible"
+      content=" 是否确认要删除该人数规模？"
       modalType="confirm"
       @confirm="confirmFun"
       @cancel="confirmVisible = false">

@@ -12,7 +12,7 @@
       </div>
     </template>
     <div class="mt-8 mb-28" v-if="modalType === 'confirm'">
-      是否确认要删除该人数规模？
+      {{content}}
     </div>
     <slot v-if="modalType !== 'confirm'"></slot>
     <template v-slot:modal-footer>
@@ -31,27 +31,21 @@
         >确认
         </b-button>
       </div>
-      <div v-if="modalType === 'default'">
+      <div>
         <b-button
+          v-if="showCancelBtn"
           class="resetBtn w-95 cancel-btn mr-20"
           variant="outline-primary"
           @click="$emit('cancel')"
         >关闭
         </b-button>
         <b-button
+          v-if="modalType === 'default'"
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
           variant="primary"
           class="w-95"
           @click="$emit('confirm')"
         >修改
-        </b-button>
-      </div>
-      <div v-if="modalType === 'detail'" class="w-100 d-flex justify-content-center">
-        <b-button
-          class="resetBtn w-95 cancel-btn mr-20"
-          variant="outline-primary"
-          @click="$emit('cancel')"
-        >关闭
         </b-button>
       </div>
     </template>
@@ -76,6 +70,10 @@
         type: String,
         default: 'default'
       },
+      content: {
+        type: String,
+        default: ''
+      },
       value: {
         type: Boolean,
         default: false
@@ -96,6 +94,13 @@
         }
         return ''
       },
+      showCancelBtn() {
+        const {modalType} = this
+        if(modalType === 'default' || modalType === 'detail') {
+          return true
+        }
+        return false
+      }
     },
     watch: {
       value: {

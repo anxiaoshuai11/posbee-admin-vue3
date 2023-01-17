@@ -1,7 +1,8 @@
 <template>
   <div>
     <b-table
-      responsive="sm"
+      class="position-relative"
+      responsive="lg"
       :items="tableData"
       :fields="tableColumns"
       show-empty
@@ -12,29 +13,39 @@
         <div class="color999">1363121212</div>
       </template>
       <template #cell(tableInfo)="{item}">
-        <div class="color333">A3(5)</div>
-        <div class="color333">5号桌</div>
+        <div class="ws-noWrp">
+          <div class="color333">A3(5)</div>
+          <div class="color333">5号桌</div>
+        </div>
       </template>
       <template #cell(arrivalTime)="{item}">
-        <div class="color333">07:58:11 PM</div>
-        <div class="color999">2022-12-31</div>
+        <div class="ws-noWrp">
+          <div class="color333">07:58:11 PM</div>
+          <div class="color999">2022-12-31</div>
+        </div>
       </template>
       <template #cell(submitTime)="{item}">
-        <div class="color333">01 时45 分33 秒</div>
-        <div style="color: #999999">10-20分钟</div>
+        <div class="ws-noWrp">
+          <div class="color333">01 时45 分33 秒</div>
+          <div style="color: #999999">10-20分钟</div>
+        </div>
       </template>
       <template #cell(orderStatus)="{item}">
-        <div class="color333">已入座</div>
-        <div class="color999">部分到达</div>
+        <div class="ws-noWrp">
+          <div class="color333">已入座</div>
+          <div class="color999">部分到达</div>
+        </div>
       </template>
       <template #cell(source)="{item}">
-        <div class="color333">门店取号</div>
+        <div class="color333 ws-noWrp">门店取号</div>
       </template>
       <template #cell(remark)="{item}">
-        <div class="color333">客户: 随风倒十分发士大夫的</div>
-        <div class="color333">商户: 傻傻的发呆士大夫十分是</div>
+        <div class="ws-noWrp">
+          <div class="color333">客户: 随风倒十分发士大夫的</div>
+          <div class="color333">商户: 傻傻的发呆士大夫十分是</div>
+        </div>
       </template>
-      <template #cell(actions)="data">
+      <template #cell(actions)="data" class="ws-noWrp">
         <ActionDropdown @detailBtn="openDetailDialog"></ActionDropdown>
       </template>
     </b-table>

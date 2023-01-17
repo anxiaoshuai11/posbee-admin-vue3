@@ -79,9 +79,9 @@
             :key="index">
           </b-tab>
         </b-tabs>
-        <TableSet></TableSet>
+        <TableSet :defaultColumns="defaultColumns" @change="tableHeaderChange"></TableSet>
       </div>
-      <Table></Table>
+      <Table :tableColumns="tableColumns"></Table>
     </div>
   </div>
 </template>
@@ -123,7 +123,21 @@
           {title: '已过号', active: false},
           {title: '已取消', active: false},
         ],
+        tableColumns: [
+          {key: 'userInfo', label: '客户信息', active: true},
+          {key: 'tableInfo', label: '桌位信息',active: true },
+          {key: 'arrivalTime', label: '到店时间', active: true },
+          {key: 'waitTime', label: '等待/预估时长', active: true},
+          {key: 'orderStatus', label: '订单状态', active: true},
+          {key: 'source', label: '来源渠道', active: true},
+          {key: 'remark', label: '备注', active: true},
+          {key: 'actions' , label: '操作'},
+        ],
+        defaultColumns: []
       }
+    },
+    mounted() {
+      this.defaultColumns =  this.tableColumns
     },
     methods: {
       changeTableTab(index) {
@@ -134,6 +148,10 @@
           }
           return item
         })
+      },
+      //表头改变了
+      tableHeaderChange(val) {
+        this.tableColumns = val
       }
     }
   }

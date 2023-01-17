@@ -12,18 +12,21 @@ import {
   BFormGroup,
   BFormInput,
   BInputGroup,
+  BInputGroupAppend,
+  BInputGroupPrepend,
   BForm,
   BButton,
   BFormTags,
   BDropdown,
   BDropdownItem,
+  BDropdownDivider,
   BTable,
   BModal,
   BPagination,
   BFormCheckbox,
   BPopover,
   BAvatar,
-  BMedia
+  BMedia,
 } from 'bootstrap-vue'
 import Ripple from 'vue-ripple-directive'
 
@@ -41,11 +44,14 @@ Vue.component('b-form-textarea', BFormTextarea);
 Vue.component('b-form-group', BFormGroup);
 Vue.component('b-form-input', BFormInput);
 Vue.component('b-input-group', BInputGroup);
+Vue.component('b-input-group-append', BInputGroupAppend);
+Vue.component('b-input-group-prepend', BInputGroupPrepend);
 Vue.component('b-form', BForm);
 Vue.component('b-button', BButton);
 Vue.component('b-form-tags', BFormTags);
 Vue.component('b-dropdown', BDropdown);
 Vue.component('b-dropdown-item', BDropdownItem);
+Vue.component('b-dropdown-divider', BDropdownDivider);
 Vue.component('b-table', BTable );
 Vue.component('b-modal', BModal );
 Vue.component('b-pagination', BPagination);

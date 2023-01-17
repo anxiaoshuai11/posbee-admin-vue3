@@ -1,15 +1,11 @@
 <template>
-  <b-modal
-    id="wait-detail-modal"
-    centered
+  <Modal
+    v-model="visible"
+    modalType="detail"
     title="等位详情页"
-    ok-only
-    ok-title="Accept"
+    @confirm=""
+    @cancel="visible = false"
   >
-   <!-- <template v-slot:modal-header>
-      dsfdsfd
-    </template>-->
-    <div class="title">等位详情页</div>
     <div class="detail--header">
       <div class="detail--header--item fontBold">仓山万达</div>
       <div class="detail--header--item">
@@ -43,7 +39,7 @@
           </div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">等待/预估时长</div>
+          <div class="itemWrp-title">提交时间</div>
           <div class="itemWrp-text flex-column">
             <div class="itemWrp-text-main">01 时 45 分 33 秒</div>
             <div class="itemWrp-text-remark">10-20 分钟</div>
@@ -82,7 +78,7 @@
           <div class="itemWrp-text">—</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">恢复等位时间</div>
+          <div class="itemWrp-title">恢复预约时间</div>
           <div class="itemWrp-text">—</div>
         </div>
         <div class="itemWrp">
@@ -100,20 +96,15 @@
     <div slot="footer">
       <b-button class="closeBtn w-95 cancel-btn"  variant="outline-primary" @click="visible = false">关闭</b-button>
     </div>
-  </b-modal>
-<!--  <el-dialog
-    class="detail"
-    title=""
-    :visible.sync="visible"
-    width="59%"
-    center>
-
-  </el-dialog>-->
+  </Modal>
 </template>
 
 <script>
-
+  import Modal from '@/components/Modal/Modal'
   export default {
+    components: {
+      Modal
+    },
     data() {
       return {
         visible: false
@@ -213,11 +204,5 @@
   .closeBtn {
     font-size: 1rem;
     margin-bottom: 4.28rem;
-  }
-  .title{
-    font-size: 1.71rem;
-    font-weight: 400;
-    color: #333333;
-    text-align: center;
   }
 </style>

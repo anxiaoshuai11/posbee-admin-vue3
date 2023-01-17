@@ -2,13 +2,10 @@
   <Modal
     v-model="visible"
     modalType="detail"
+    title="等位详情页"
     @confirm=""
     @cancel="visible = false"
   >
-   <!-- <template v-slot:modal-header>
-      dsfdsfd
-    </template>-->
-    <div class="title">等位详情页</div>
     <div class="detail--header">
       <div class="detail--header--item fontBold">仓山万达</div>
       <div class="detail--header--item">
@@ -207,11 +204,5 @@
   .closeBtn {
     font-size: 1rem;
     margin-bottom: 4.28rem;
-  }
-  .title{
-    font-size: 1.71rem;
-    font-weight: 400;
-    color: #333333;
-    text-align: center;
   }
 </style>
