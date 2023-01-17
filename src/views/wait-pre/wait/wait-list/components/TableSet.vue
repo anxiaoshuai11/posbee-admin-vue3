@@ -10,6 +10,7 @@
     </template>
     <div style="width: 300px">
       <div class="d-flex justify-content-center font-weight-bolder pt-8 pb-8">表头设置</div>
+      <!--分割线-->
       <b-dropdown-divider />
       <div class="mt-16 mb-16 pl-2 pr-2">
         <b-input-group>

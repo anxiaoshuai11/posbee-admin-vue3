@@ -3,7 +3,7 @@
     :append="appendVal"
     :class="classStr"
   >
-    <b-form-input type="number" v-model="inputVal" placeholder="时长"/>
+    <b-form-input type="number" v-model="inputVal" :placeholder="placeholder"/>
   </b-input-group>
 </template>
 
@@ -22,6 +22,10 @@
       classArr: {
         type: Array,
         default: () => {}
+      },
+      placeholder: {
+        type: String,
+        default: '时长'
       }
     },
     data() {

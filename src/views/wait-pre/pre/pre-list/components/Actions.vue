@@ -48,7 +48,7 @@
           <!--预估就餐时长-->
           <b-form-group
             label="预估就餐时长">
-            <MinInput appendVal="分钟" v-model="from.mins"></MinInput>
+            <AppendInput appendVal="分钟" v-model="from.mins"></AppendInput>
           </b-form-group>
           <!--商家备注-->
           <b-form-group
@@ -67,17 +67,17 @@
 <script>
   import Modal from '@/components/Modal/Modal'
   import flatPickr from 'vue-flatpickr-component'
-  import MinInput from '@/components/MinInput/MinInput'
+  import AppendInput from '@/components/AppendInput/AppendInput'
 
   export default {
     components: {
       Modal,
       flatPickr,
-      MinInput
+      AppendInput
     },
     data() {
       return {
-        visible: true,
+        visible: false,
         sourceArr: [
           {text: '线上预约', active: true},
           {text: '门店预约', active: false},

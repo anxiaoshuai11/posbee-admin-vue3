@@ -248,8 +248,14 @@ WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BET
   display: inline-block;
 }
 
-//不换行
+//不换行(主要是给table用)
 .ws-noWrp{
   white-space: nowrap;
+}
+//分割线
+.line{
+  width: 100%;
+  height: 1px;
+  background-color: #E6E6E6;
 }
 

@@ -14,7 +14,7 @@
       </div>
     </div>
     <!--等位就餐人数限制（线上）-->
-    <div class="default-card mt-1 p-4">
+    <div class="default-card mt-12 p-4">
       <div class="color333 font-weight-bolder">等位就餐人数限制（线上）</div>
       <div class="d-flex align-items-center mt-2">
         <span class="color333 mr-1">人数</span>
@@ -34,7 +34,7 @@
       <b-button class="w-95 mt-4"  variant="primary" @click="">保存</b-button>
     </div>
     <!--添加等位时间限制（线上）-->
-    <div class="default-card mt-1 p-4">
+    <div class="default-card mt-12 p-4">
       <div class="color333 font-weight-bolder">添加等位时间限制（线上）</div>
       <b-row class="mt-2">
         <b-col cols="12" md="2">
@@ -48,7 +48,7 @@
         </b-col>
       </b-row>
       <b-row>
-        <b-col sm="12" md="12" lg="7">
+        <b-col sm="12" md="12" lg="8">
           <DaySet ref="DaySet" v-show="limitTmeType.type === 'day'" @change="daySetChange"></DaySet>
           <WeekSet ref="WeekSet" v-show="limitTmeType.type === 'week'" @change="weekSetChange"></WeekSet>
         </b-col>
@@ -57,7 +57,7 @@
       <b-button class="w-95 mt-4"  variant="primary" @click="saveLimitTimeBtn">保存</b-button>
     </div>
     <!--客户等待时长区间设置-->
-    <div class="default-card mt-1 p-4">
+    <div class="default-card mt-12 p-4">
       <div class="color333 font-weight-bolder">客户等待时长区间设置</div>
       <IntervalSet ref="IntervalSet" @change="intervalChange"></IntervalSet>
       <b-button class="w-95 mt-2"  variant="primary" @click="saveIntervalBtn">保存</b-button>

@@ -1,7 +1,7 @@
 <template>
   <div class="daySet mt-2">
-    <div class="color333 font-small-4">每天</div>
     <div class="daySet--item mt-1 d-flex align-items-center" v-for="(item, index) in timeArr" :key="index">
+      <div class="color333 font-small-4 mr-20">每天</div>
       <TimePicker v-model="item.startTime"></TimePicker>
       <div class="ml-2 mr-2">—</div>
       <TimePicker v-model="item.endTime"></TimePicker>
