@@ -22,7 +22,8 @@ import {
   BPagination,
   BFormCheckbox,
   BPopover,
-  BAvatar
+  BAvatar,
+  BMedia
 } from 'bootstrap-vue'
 import Ripple from 'vue-ripple-directive'
 
@@ -51,3 +52,4 @@ Vue.component('b-pagination', BPagination);
 Vue.component('b-form-checkbox', BFormCheckbox);
 Vue.component('b-popover', BPopover);
 Vue.component('b-avatar', BAvatar);
+Vue.component('b-media', BMedia);

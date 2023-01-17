@@ -40,7 +40,7 @@
         </b-col>
       </b-row>
       <b-row>
-        <b-col cols="12" lg="5" md="7">
+        <b-col cols="12" lg="4" md="7">
           <b-form-group
             label="到店时间"
             label-for="input-default"
@@ -55,7 +55,7 @@
             </el-date-picker>
           </b-form-group>
         </b-col>
-        <b-col cols="12" lg="4" md="4" class="d-flex align-items-center">
+        <b-col cols="12" lg="3" md="4" class="d-flex align-items-center">
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
@@ -132,6 +132,7 @@
           if (index === i) {
             item.active = true
           }
+          return item
         })
       }
     }

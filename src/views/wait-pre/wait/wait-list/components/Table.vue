@@ -1,10 +1,12 @@
 <template>
   <div>
     <b-table
-      responsive="lg"
+      class="position-relative"
       :items="tableData"
+      responsive="lg"
       :fields="tableColumns"
       show-empty
+      primary-key="id"
       empty-text="No matching records found"
     >
       <template #cell(userInfo)="{item}">
@@ -12,10 +14,8 @@
         <div class="color999">1363121212</div>
       </template>
       <template #cell(tableInfo)="{item}">
-        <div>
-          <div class="color333">A3(5)</div>
-          <div class="color333">5号桌</div>
-        </div>
+        <div class="color333">A3(5)</div>
+        <div class="color333">5号桌</div>
       </template>
       <template #cell(arrivalTime)="{item}">
         <div class="color333">07:58:11 PM</div>
