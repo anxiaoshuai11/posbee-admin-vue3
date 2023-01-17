@@ -6,10 +6,10 @@
     @confirm=""
     @cancel="visible = false"
   >
-    <b-form>
-      <!--来源渠道-->
-      <b-row>
-        <b-col cols="12">
+    <b-row class="justify-content-center">
+      <b-col lg="6" md="12" sm="12">
+        <b-form>
+          <!--来源渠道-->
           <b-form-group label="来源渠道">
             <div class="d-flex">
               <div
@@ -21,11 +21,7 @@
               </div>
             </div>
           </b-form-group>
-        </b-col>
-      </b-row>
-      <!--到店时间-->
-      <b-row class="d-flex align-items-center">
-        <b-col lg="6" md="10" sm="12">
+          <!--到店时间-->
           <b-form-group label="到店时间">
             <flat-pickr
               v-model="arrive.date"
@@ -33,52 +29,28 @@
               class="form-control"
             />
           </b-form-group>
-        </b-col>
-      </b-row>
-      <!--客户名称-->
-      <b-row class="d-flex align-items-center">
-        <b-col lg="6" md="10" sm="12">
+          <!--客户名称-->
           <b-form-group label="客户名称">
             <b-form-input placeholder="客户名称"/>
           </b-form-group>
-        </b-col>
-      </b-row>
-      <!--就餐人数-->
-      <b-row class="d-flex align-items-center">
-        <b-col lg="6" md="10" sm="12">
+          <!--就餐人数-->
           <b-form-group label="就餐人数">
             <b-form-input type="number" placeholder="就餐人数"/>
           </b-form-group>
-        </b-col>
-      </b-row>
-      <!--客户电话-->
-      <b-row class="d-flex align-items-center">
-        <b-col lg="6" md="10" sm="12">
+          <!--客户电话-->
           <b-form-group label="客户电话">
             <b-form-input placeholder="客户电话"/>
           </b-form-group>
-        </b-col>
-      </b-row>
-      <!--桌号-->
-      <b-row class="d-flex align-items-center">
-        <b-col lg="6" md="10" sm="12">
+          <!--桌号-->
           <b-form-group label="桌号">
             <b-form-input placeholder="客户电话"/>
           </b-form-group>
-        </b-col>
-      </b-row>
-      <!--预估就餐时长-->
-      <b-row class="d-flex align-items-center">
-        <b-col lg="6" md="10" sm="12">
+          <!--预估就餐时长-->
           <b-form-group
             label="预估就餐时长">
             <MinInput appendVal="分钟" v-model="from.mins"></MinInput>
           </b-form-group>
-        </b-col>
-      </b-row>
-      <!--商家备注-->
-      <b-row class="d-flex align-items-center">
-        <b-col lg="6" md="10" sm="12">
+          <!--商家备注-->
           <b-form-group
             label="商家备注">
             <b-form-textarea
@@ -86,9 +58,9 @@
               rows="3"
             />
           </b-form-group>
-        </b-col>
-      </b-row>
-    </b-form>
+        </b-form>
+      </b-col>
+    </b-row>
   </Modal>
 </template>
 
@@ -122,7 +94,12 @@
           enableTime: true,
           // dateFormat: 'U',//data变成时间戳
           altFormat: 'Y-m-d h:i K',	//选择时显示的时间
-          dateFormat: 'Y-m-d h:i K'
+          dateFormat: 'Y-m-d h:i K',
+          defaultDate: Date.now(),
+          disable:[{from:'2020-01-25',to:'2020-01-30'}],
+          static: true,
+          // allowInput: true,
+          // altInput: true
         }
       }
     },
