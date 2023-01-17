@@ -7,6 +7,7 @@
     </Tabs>
     <PreList v-show="tabIndex === 0"></PreList>
     <BaseSetting v-show="tabIndex === 1"></BaseSetting>
+    <SMS v-show="tabIndex === 2"></SMS>
   </div>
 </template>
 
@@ -14,16 +15,18 @@
   import Tabs from '@/components/Tabs/Tabs'
   import PreList from './pre-list/PreList'
   import BaseSetting from './base-setting/BaseSetting'
+  import SMS from './SMS/SMS'
 
   export default {
     components: {
       Tabs,
       PreList,
-      BaseSetting
+      BaseSetting,
+      SMS
     },
     data() {
       return {
-        tabIndex: 1,
+        tabIndex: 2,
         tabsArr: [
           {title: '预约列表'},
           {title: '基础设置'},
