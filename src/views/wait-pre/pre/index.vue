@@ -1,6 +1,10 @@
 <template>
   <div>
-    <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex"></Tabs>
+    <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex">
+      <div slot="right" class="ml-auto mr-0">
+        <b-button class="" size="sm" variant="primary">预约URL</b-button>
+      </div>
+    </Tabs>
     <PreList v-show="tabIndex === 0"></PreList>
   </div>
 </template>

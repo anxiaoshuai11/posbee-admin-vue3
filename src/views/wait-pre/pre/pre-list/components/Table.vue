@@ -46,7 +46,7 @@
         </div>
       </template>
       <template #cell(actions)="data" class="ws-noWrp">
-        <ActionDropdown @detailBtn="openDetailDialog"></ActionDropdown>
+        <ActionDropdown @actionsBtn="actionsBtn"></ActionDropdown>
       </template>
     </b-table>
     <Pagination
@@ -54,7 +54,10 @@
       :totalRows="totalRows"
       @pagination=""
     />
+    <!--详情-->
     <DetailModel ref="DetailModel"></DetailModel>
+    <!--添加和编辑-->
+    <Actions ref="Actions"></Actions>
   </div>
 </template>
 
@@ -62,12 +65,14 @@
   import DetailModel from './DetailModal'
   import ActionDropdown from './ActionDropdown'
   import Pagination from '@/components/Pagination/index.vue'
+  import Actions from '../components/Actions'
 
   export default {
     components: {
       DetailModel,
       ActionDropdown,
-      Pagination
+      Pagination,
+      Actions
     },
     data() {
       return {
@@ -90,8 +95,12 @@
       }
     },
     methods: {
-      openDetailDialog() {
-        this.$refs['DetailModel'].visible = true
+      actionsBtn(obj) {
+        if(obj.type === 'detail') {
+          this.$refs['DetailModel'].visible = true
+        }else if (obj.type === 'add') {
+          this.$refs['Actions'].visible = true
+        }
       },
       closeDetailDialog() {
         this.$refs['DetailModel'].visible = false

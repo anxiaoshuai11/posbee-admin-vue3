@@ -9,7 +9,7 @@
         v-for="(item, index) in tabsArr">{{item.title}}
       </div>
     </div>
-    <b-button class="ml-auto mr-0" size="sm" variant="primary">等位URL</b-button>
+    <slot name="right"></slot>
   </div>
 </template>
 

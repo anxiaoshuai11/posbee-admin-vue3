@@ -29,7 +29,7 @@
         inline: true,
         static: true
       }
-      return{
+      return {
         timePicker: ''
       }
     },
@@ -39,7 +39,7 @@
       },
       value: {
         handler(newVal) {
-          if(newVal) {
+          if (newVal) {
             this.timePicker = newVal
           }
         },
@@ -52,17 +52,23 @@
 
 <style lang="scss" scoped>
   @import '@core/scss/vue/libs/vue-select.scss';
-  .time-pickr{
+
+  .time-pickr {
     display: none;
   }
-  ::v-deep{
-  .flatpickr-input{
-    display: none;
-  }
-  .flatpickr-calendar{
-    box-shadow: none !important;
-    -webkit-box-shadow: none !important;
-    top: 0;
-  }
+
+  ::v-deep {
+    .flatpickr-input {
+      display: none;
+    }
+
+    .flatpickr-calendar {
+      box-shadow: none !important;
+      -webkit-box-shadow: none !important;
+      top: 0;
+    }
+    [dir] .flatpickr-calendar.hasTime .flatpickr-time {
+      border-top: 1px solid #bfa !important;
+    }
   }
 </style>

@@ -2,6 +2,7 @@
   <b-modal
     :id="id"
     v-model="visible"
+    :no-close-on-backdrop="noCloseOnBackdrop"
     centered
     size="lg"
   >
@@ -45,7 +46,7 @@
           variant="primary"
           class="w-95"
           @click="$emit('confirm')"
-        >修改
+        >保存
         </b-button>
       </div>
     </template>
@@ -65,7 +66,7 @@
         default: ''
       },
 
-      //是否是确认弹窗
+      //是否是确认弹窗：confirm/detail
       modalType: {
         type: String,
         default: 'default'
@@ -73,6 +74,11 @@
       content: {
         type: String,
         default: ''
+      },
+      //通过单击背景禁用关闭模式的功能
+      noCloseOnBackdrop: {
+        type: Boolean,
+        default: false
       },
       value: {
         type: Boolean,

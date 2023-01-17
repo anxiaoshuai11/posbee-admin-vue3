@@ -1,6 +1,10 @@
 <template>
   <div class="wait">
-    <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex"></Tabs>
+    <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex">
+      <div slot="right" class="ml-auto mr-0">
+        <b-button class="" size="sm" variant="primary">等位URL</b-button>
+      </div>
+    </Tabs>
     <WaitList v-show="tabIndex === 0"></WaitList>
     <BaseSetting v-show="tabIndex === 1"></BaseSetting>
     <SMS v-show="tabIndex === 2"></SMS>

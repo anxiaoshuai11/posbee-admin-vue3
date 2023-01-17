@@ -48,7 +48,6 @@
     watch: {
       intervalArr: {
         handler(newVal) {
-          console.log('===大师傅大师傅',newVal)
           this.$emit('change', newVal)
         },
         deep: true
