@@ -64,14 +64,12 @@
 <script>
   import DetailModel from './DetailModal'
   import ActionDropdown from './ActionDropdown'
-  import Pagination from '@/components/Pagination/index.vue'
   import Actions from '../components/Actions'
 
   export default {
     components: {
       DetailModel,
       ActionDropdown,
-      Pagination,
       Actions
     },
     data() {

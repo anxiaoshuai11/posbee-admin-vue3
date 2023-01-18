@@ -8,7 +8,7 @@
             <span class="color333">你好，</span>
             <span class="color333 font-weight-bolder font-medium-4">李白</span>
           </div>
-          <b-button variant="flat-primary" class="p-0 mt-8">修改</b-button>
+          <b-button variant="flat-primary" class="p-0 mt-8" @click="editNameFun">修改</b-button>
         </div>
       </div>
       <div class="d-flex align-items-center mt-40">
@@ -28,18 +28,24 @@
       </div>
     </div>
     <PasswordModal ref="PasswordModal"></PasswordModal>
+    <NameModal ref="NameModal"></NameModal>
   </div>
 </template>
 
 <script>
   import PasswordModal from './components/PasswordModal'
+  import NameModal from './components/NameModal'
   export default {
     components: {
-      PasswordModal
+      PasswordModal,
+      NameModal
     },
     methods: {
       editPasswordFun() {
         this.$refs['PasswordModal'].visible = true
+      },
+      editNameFun() {
+        this.$refs['NameModal'].visible = true
       }
     }
   }

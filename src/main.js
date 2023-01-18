@@ -32,8 +32,13 @@ import '@/@fake-db/db'
 //全局引入bootstrap-vue
 import './utils/bootstrap'
 
+///全局引入表单校验组件
+import './utils/form'
+
 //全局引入element
 import './utils/element'
+//全局引入自定义组件
+import './utils/MyComponents'
 
 // BSV Plugin Registration
 Vue.use(ToastPlugin)

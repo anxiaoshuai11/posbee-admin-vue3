@@ -11,11 +11,8 @@
 </template>
 
 <script>
-  import AppendInput from '@/components/AppendInput/AppendInput'
   export default {
-    components: {
-      AppendInput
-    }
+
   }
 
 </script>

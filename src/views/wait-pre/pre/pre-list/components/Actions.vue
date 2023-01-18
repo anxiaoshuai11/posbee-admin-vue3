@@ -64,16 +64,12 @@
 </template>
 
 <script>
-  import Modal from '@/components/Modal/Modal'
   import flatPickr from 'vue-flatpickr-component'
-  import AppendInput from '@/components/AppendInput/AppendInput'
   import CheckBtn from '@/components/CheckBtn/CheckBtn'
 
   export default {
     components: {
-      Modal,
       flatPickr,
-      AppendInput,
       CheckBtn
     },
     data() {

@@ -43,11 +43,7 @@
 </template>
 
 <script>
-  import Modal from '@/components/Modal/Modal'
   export default {
-    components: {
-      Modal
-    },
     data() {
       return{
         peopleArr: [

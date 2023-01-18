@@ -70,12 +70,10 @@
 
 <script>
   import vSelect from 'vue-select'
-  import AppendInput from '@/components/AppendInput/AppendInput'
 
   export default {
     components: {
       vSelect,
-      AppendInput
     },
     data() {
 

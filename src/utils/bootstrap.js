@@ -28,10 +28,10 @@ import {
   BAvatar,
   BMedia,
   BFormRadio,
-  BFormRadioGroup
+  BFormRadioGroup,
+  BFormInvalidFeedback
 } from 'bootstrap-vue'
 import Ripple from 'vue-ripple-directive'
-
 Vue.directive('ripple', Ripple);
 
 Vue.component('b-row', BRow);
@@ -63,3 +63,7 @@ Vue.component('b-avatar', BAvatar);
 Vue.component('b-media', BMedia);
 Vue.component('b-form-radio', BFormRadio);
 Vue.component('b-form-radio-group', BFormRadioGroup);
+Vue.component('b-form-invalid-feedback', BFormInvalidFeedback);
+
+
+

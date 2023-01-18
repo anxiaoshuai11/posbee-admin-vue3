@@ -62,13 +62,11 @@
 <script>
   import DetailModel from './DetailModal'
   import ActionDropdown from './ActionDropdown'
-  import Pagination from '@/components/Pagination/index.vue'
 
   export default {
     components: {
       DetailModel,
       ActionDropdown,
-      Pagination
     },
     props: {
       tableColumns: {

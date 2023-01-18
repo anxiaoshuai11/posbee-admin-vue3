@@ -1,0 +1,15 @@
+//全局引入自定义组件
+import Vue from 'vue'
+import AppendInput from '@/components/AppendInput/AppendInput'
+import Modal from '@/components/Modal/Modal'
+import Pagination from '@/components/Pagination/index.vue'
+import SmsTemplate from '@/components/SmsTemplate/SmsTemplate.vue'
+import CheckBtn from '@/components/CheckBtn/CheckBtn.vue'
+import SmsEditor from '@/components/SmsEditor/SmsEditor.vue'
+
+Vue.component('AppendInput',AppendInput)
+Vue.component('Modal',Modal)
+Vue.component('Pagination',Pagination)
+Vue.component('SmsTemplate',SmsTemplate)
+Vue.component('CheckBtn',CheckBtn)
+Vue.component('SmsEditor',SmsEditor)
