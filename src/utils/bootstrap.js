@@ -27,6 +27,8 @@ import {
   BPopover,
   BAvatar,
   BMedia,
+  BFormRadio,
+  BFormRadioGroup
 } from 'bootstrap-vue'
 import Ripple from 'vue-ripple-directive'
 
@@ -59,3 +61,5 @@ Vue.component('b-form-checkbox', BFormCheckbox);
 Vue.component('b-popover', BPopover);
 Vue.component('b-avatar', BAvatar);
 Vue.component('b-media', BMedia);
+Vue.component('b-form-radio', BFormRadio);
+Vue.component('b-form-radio-group', BFormRadioGroup);

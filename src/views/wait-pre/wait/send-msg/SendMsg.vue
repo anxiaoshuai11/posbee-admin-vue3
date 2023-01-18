@@ -25,10 +25,11 @@
     >
     </SmsTemplate>
     <!--一下为一个 模块-->
-    <div class="card mt-20">
+    <div class="default-card p-40 mt-12">
       <!--餐桌准备就绪-双向消息，发送该消息-->
       <SmsTemplate
         id="twoWay"
+        noPadding
         :showSaveBtn="false"
         :defaultSwitch="false"
         :showSwitch="false"
@@ -40,6 +41,7 @@
       <SmsTemplate
         id="confirm"
         class="mt-40"
+        noPadding
         :showSaveBtn="false"
         :defaultSwitch="false"
         :showSwitch="false"
@@ -51,6 +53,7 @@
       <SmsTemplate
         id="cancel"
         class="mt-40"
+        noPadding
         :showSaveBtn="false"
         :defaultSwitch="false"
         :showSwitch="false"
@@ -101,10 +104,6 @@
 </script>
 
 <style lang="scss" scoped>
-  .card{
-    padding: 2.85rem 0;
-    background-color: #ffffff;
-  }
 
   ::v-deep .input-group-text {
     color: #999999;

@@ -1,6 +1,6 @@
 <template>
-  <div class="default-card p-40" :style="cardStyle">
-    <div class="d-flex align-items-center mb-20">
+  <div class="default-card" :class="cardClass">
+    <div class="d-flex align-items-center mb-20" v-if="title">
       <div class="font-small-4 font-weight-bolder color333 mr-20">{{title}}</div>
       <b-form-checkbox
         v-show="showSwitch"
@@ -11,6 +11,8 @@
       >
       </b-form-checkbox>
     </div>
+    <!--插槽-->
+    <slot name="top"></slot>
     <SmsEditor @change="editorChangeFun"></SmsEditor>
     <b-button v-show="showSaveBtn" class="w-95 mt-40" variant="primary" @click="saveFun">保存</b-button>
   </div>
@@ -30,6 +32,11 @@
       title: {
         type: String,
         default: ''
+      },
+      //是否需要padding
+      noPadding: {
+        type: Boolean,
+        default: false
       },
       //是否显示switch
       showSwitch: {
@@ -53,12 +60,14 @@
       }
     },
     computed: {
-      cardStyle() {
-        let obj = {
-          paddingBottom: 0,
-          paddingTop: 0
+      cardClass() {
+        if(this.noPadding) {
+          return ''
         }
-        return this.showSaveBtn ? {} : obj
+        if(!this.showSaveBtn) {
+          return 'pl-40 pr-40'
+        }
+        return 'p-40'
       }
     },
     watch: {

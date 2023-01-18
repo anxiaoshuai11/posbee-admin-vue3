@@ -12,13 +12,12 @@
           <!--来源渠道-->
           <b-form-group label="来源渠道">
             <div class="d-flex">
-              <div
-                class="source pt-8 pb-8 pl-16 pr-16 font-small-2 color999"
-                :class="item.active ? 'source-active' : ''"
+              <CheckBtn
+                :active="item.active"
                 @click="sourceChange(index)"
                 v-for="(item, index) in sourceArr" :key="index">
                 {{item.text}}
-              </div>
+              </CheckBtn>
             </div>
           </b-form-group>
           <!--到店时间-->
@@ -68,12 +67,14 @@
   import Modal from '@/components/Modal/Modal'
   import flatPickr from 'vue-flatpickr-component'
   import AppendInput from '@/components/AppendInput/AppendInput'
+  import CheckBtn from '@/components/CheckBtn/CheckBtn'
 
   export default {
     components: {
       Modal,
       flatPickr,
-      AppendInput
+      AppendInput,
+      CheckBtn
     },
     data() {
       return {
@@ -120,21 +121,6 @@
 
 <style lang="scss" scoped>
   @import '@core/scss/vue/libs/vue-flatpicker.scss';
-
-  .source {
-    border: 1px solid #E6E6E6;
-    border-radius: 0.28rem;
-    cursor: pointer;
-    padding-top: 0.42rem;
-    padding-bottom: 0.42rem;
-    margin-right: 1.14rem;
-  }
-
-  .source-active {
-    background-color: #31C989;
-    color: #ffffff;
-    border: none;
-  }
 
   ::v-deep .input-group-text {
     color: #999999;
