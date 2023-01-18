@@ -6,7 +6,7 @@
     @confirm=""
     @cancel="visible = false"
   >
-    <b-row class="justify-content-center">
+    <b-row class="justify-content-center mb-20">
       <b-col lg="6" md="12" sm="12">
         <b-form>
           <!--来源渠道-->

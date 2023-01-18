@@ -15,6 +15,7 @@ import pages from './routes/pages'
 import formsTable from './routes/forms-tables'
 import waitPre from './routes/wait-pre'
 import home from './routes/home'
+import system from './routes/system'
 
 Vue.use(VueRouter)
 
@@ -36,6 +37,8 @@ const router = new VueRouter({
     ...home,
     //等位和预约
     ...waitPre,
+    //系统管理
+    ...system,
     {
       path: '*',
       redirect: 'error-404',

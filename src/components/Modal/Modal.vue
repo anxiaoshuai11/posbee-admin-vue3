@@ -4,7 +4,7 @@
     v-model="visible"
     :no-close-on-backdrop="noCloseOnBackdrop"
     centered
-    size="lg"
+    :size="size"
   >
     <template v-slot:modal-header>
       <div class="d-flex w-100 justify-content-between align-items-center">
@@ -79,6 +79,11 @@
       noCloseOnBackdrop: {
         type: Boolean,
         default: false
+      },
+      //modal的尺寸
+      size: {
+        type: String,
+        default: 'lg'
       },
       value: {
         type: Boolean,

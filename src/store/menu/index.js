@@ -48,6 +48,21 @@ export default {
           },
         ],
       },
+      {
+        title: '系统管理',
+        icon: 'HomeIcon',
+        // tagVariant: 'light-warning',
+        children: [
+          {
+            title: '账号中心',
+            route: 'account',
+          },
+          {
+            title: '设置管理',
+            route: 'setting',
+          },
+        ],
+      },
     ],
   },
   getters: {},

@@ -1,0 +1,54 @@
+<template>
+  <div>
+    <div class="default-card p-40">
+      <div class="d-flex">
+        <img class="edit-img" src="../../../../assets/image/account/edit.png" alt="">
+        <div class="pt-8 ml-28">
+          <div>
+            <span class="color333">你好，</span>
+            <span class="color333 font-weight-bolder font-medium-4">李白</span>
+          </div>
+          <b-button variant="flat-primary" class="p-0 mt-8">修改</b-button>
+        </div>
+      </div>
+      <div class="d-flex align-items-center mt-40">
+        <span class="color999">邮箱</span>
+        <span class="ml-20 color333">zbs@zbspos.com</span>
+        <b-button variant="flat-primary" class="p-0 ml-40">修改</b-button>
+      </div>
+      <div class="d-flex align-items-center mt-40">
+        <span class="color999">手机</span>
+        <span class="ml-20 color333">zbs@zbspos.com</span>
+        <b-button variant="flat-primary" class="p-0 ml-40">修改</b-button>
+      </div>
+      <div class="d-flex align-items-center mt-40">
+        <span class="color999">密码</span>
+        <span class="ml-20 color333">zbs@zbspos.com</span>
+        <b-button variant="flat-primary" class="p-0 ml-40" @click="editPasswordFun">修改</b-button>
+      </div>
+    </div>
+    <PasswordModal ref="PasswordModal"></PasswordModal>
+  </div>
+</template>
+
+<script>
+  import PasswordModal from './components/PasswordModal'
+  export default {
+    components: {
+      PasswordModal
+    },
+    methods: {
+      editPasswordFun() {
+        this.$refs['PasswordModal'].visible = true
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+.edit-img{
+  width: 5.71rem;
+  height: 5.71rem;
+}
+</style>
