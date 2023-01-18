@@ -46,7 +46,7 @@
           variant="primary"
           class="w-95"
           @click="$emit('confirm')"
-        >保存
+        >{{confirmText}}
         </b-button>
       </div>
     </template>
@@ -84,6 +84,11 @@
       size: {
         type: String,
         default: 'lg'
+      },
+      //确认按钮的文案
+      confirmText: {
+        type: String,
+        default: '保存'
       },
       value: {
         type: Boolean,

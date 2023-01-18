@@ -19,7 +19,7 @@
       <div class="d-flex align-items-center mt-40">
         <span class="color999">手机</span>
         <span class="ml-20 color333">zbs@zbspos.com</span>
-        <b-button variant="flat-primary" class="p-0 ml-40">修改</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-40" @click="editPhoneFun">修改</b-button>
       </div>
       <div class="d-flex align-items-center mt-40">
         <span class="color999">密码</span>
@@ -29,16 +29,19 @@
     </div>
     <PasswordModal ref="PasswordModal"></PasswordModal>
     <NameModal ref="NameModal"></NameModal>
+    <PhoneModal ref="PhoneModal"></PhoneModal>
   </div>
 </template>
 
 <script>
   import PasswordModal from './components/PasswordModal'
   import NameModal from './components/NameModal'
+  import PhoneModal from './components/PhoneModal'
   export default {
     components: {
       PasswordModal,
-      NameModal
+      NameModal,
+      PhoneModal
     },
     methods: {
       editPasswordFun() {
@@ -46,6 +49,9 @@
       },
       editNameFun() {
         this.$refs['NameModal'].visible = true
+      },
+      editPhoneFun() {
+        this.$refs['PhoneModal'].visible = true
       }
     }
   }

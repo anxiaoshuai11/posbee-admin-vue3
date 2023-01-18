@@ -11,21 +11,19 @@
       ref="nameRules"
       tag="form"
     >
-      <b-form>
-        <b-row class="mb-20">
-          <b-col lg="12" md="12" sm="12">
-            <b-form-group label="名称">
-              <validation-provider
-                #default="{ errors }"
-                name="名称"
-                rules="required"
-              >
-                <AppendInput type="text" rules="required|name" placeholder="名称" isForm v-model="name" :class="['w-100']" :appendVal="appendVal"></AppendInput>
-              </validation-provider>
-            </b-form-group>
-          </b-col>
-        </b-row>
-      </b-form>
+      <b-row class="mb-20">
+        <b-col lg="12" md="12" sm="12">
+          <b-form-group label="名称">
+            <validation-provider
+              #default="{ errors }"
+              name="名称"
+              rules="required"
+            >
+              <AppendInput type="text" rules="required|name" placeholder="名称" isForm v-model="name" :classArr="['w-100']" :appendVal="appendVal"></AppendInput>
+            </validation-provider>
+          </b-form-group>
+        </b-col>
+      </b-row>
     </validation-observer>
   </Modal>
 </template>
@@ -36,7 +34,7 @@
   export default {
     data() {
       return {
-        visible: true,
+        visible: false,
         name: ''
       }
     },
@@ -48,7 +46,7 @@
     created() {
       this.$extend('name', {
           validate(value) {
-            return value.length < 5
+            return value.length <= 40
           },
           message: '最多40个字'
       })

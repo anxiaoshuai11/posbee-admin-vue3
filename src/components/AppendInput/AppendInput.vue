@@ -1,21 +1,31 @@
 <template>
   <div>
-    <div :class="" class="position-relative" v-if="isForm">
-      <validation-provider
-        #default="{ errors }"
-        name="名称"
-        :rules="rules"
+    <validation-provider
+      v-if="isForm"
+      #default="{ errors }"
+      name="名称"
+      vid="name"
+      :rules="rules"
+    >
+      <!--解决校验和group-append同时使用样式问题-->
+      <!--errors.length > 0 ? 'is-invalid' : null-->
+      <b-input-group
+        class="input-group-merge"
+        :class="setInputGroupClass(errors)"
       >
         <b-form-input
-          style="padding-right: 4.2rem"
-          :type="type"
           v-model="inputVal"
-          :state="errors.length > 0 ? false:null"
-          :placeholder="placeholder"/>
-        <small class="text-danger">{{ errors[0] }}</small>
-        <div class="append d-flex justify-content-center align-items-center" v-if="!errors[0]">{{appendVal}}</div>
-      </validation-provider>
-    </div>
+          class="form-control-merge"
+          type="text"
+          :state="errors.length > 0 ? false : null"
+          :placeholder="placeholder"
+        />
+        <b-input-group-append is-text>
+          {{appendVal}}
+        </b-input-group-append>
+      </b-input-group>
+      <small class="text-danger">{{ errors[0] }}</small>
+    </validation-provider>
     <b-input-group
       v-if="!isForm"
       :append="appendVal"
@@ -44,8 +54,7 @@
       },
       classArr: {
         type: Array,
-        default: () => {
-        }
+        default: () => {}
       },
       placeholder: {
         type: String,
@@ -70,11 +79,11 @@
     computed: {
       classStr() {
         if (this.classArr?.length) {
-          let str = ''
+          let text = ''
           this.classArr.map(item => {
-            str = str + item
+            text = `${text} ${item}`
           })
-          return str
+          return text
         }
         return 'input-group-merge w-112'
       }
@@ -89,20 +98,32 @@
         },
         immediate: true
       }
+    },
+    methods: {
+      setInputGroupClass(errors) {
+        let text = ''
+        this.classArr.map(item => {
+          text = `${text} ${item}`
+        })
+        if(errors.length > 0) {
+          text = `${text} is-invalid`
+        }
+        return text
+      }
     }
   }
 
 </script>
 
 <style lang="scss" scoped>
-  .append {
+/*  .append {
     width: 4.2rem;
-    /*height: 100%;*/
+    !*height: 100%;*!
     position: absolute;
     top: 0;
     bottom: 0;
     right: 0;
-  }
+  }*/
 
   ::v-deep .input-group-text {
     color: #999999;
