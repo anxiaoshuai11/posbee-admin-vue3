@@ -87,10 +87,10 @@
               <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
                 <b-input-group-prepend>
                   <b-dropdown
-                    text="US +1"
+                    :text="areaCode"
                     variant="outline-primary"
                   >
-                    <b-dropdown-item>US +1</b-dropdown-item>
+                    <b-dropdown-item @click="">US +1</b-dropdown-item>
                   </b-dropdown>
                 </b-input-group-prepend>
                 <b-form-input v-model="newMobile" placeholder="新手机号码" />
@@ -148,6 +148,8 @@
       return {
         visible: false,
         codeBtnDisabled: false,
+        //电话的区号
+        areaCode: 'US +1',
         countDown: 60,
         codeBtnText: '获取验证码',
         //当前的进度
@@ -237,7 +239,5 @@
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep .input-group-text {
-    color: #999999;
-  }
+
 </style>

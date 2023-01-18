@@ -1,0 +1,224 @@
+<template>
+  <Modal
+    v-model="visible"
+    title="修改邮箱"
+    noCloseOnBackdrop
+    size="md"
+    :confirmText="confirmText"
+    @confirm="submitFun"
+    @cancel="visible = false"
+  >
+    <validation-observer
+      v-show="pageStatus === 1"
+      ref="oldEmailRules"
+      tag="form"
+    >
+      <b-row>
+        <b-col lg="12" md="12" sm="12">
+          <b-form-group label="原邮箱 ">
+            <b-input-group>
+              <b-form-input disabled v-model="oldEmail" placeholder="原邮箱" />
+            </b-input-group>
+          </b-form-group>
+        </b-col>
+      </b-row>
+      <b-row class="mb-20">
+        <b-col lg="12" md="12" sm="12">
+          <b-form-group label="验证码">
+            <validation-provider
+              #default="{ errors }"
+              name="验证码"
+              vid="validateCode"
+              rules="required"
+            >
+              <b-input-group
+                class="input-group-merge"
+                :class="errors.length > 0 ? 'is-invalid' : null"
+              >
+                <b-form-input
+                  v-model="validateCode"
+                  :state="errors.length > 0 ? false : null"
+                  class="form-control-merge"
+                  name="validate-code"
+                  placeholder="验证码"
+                />
+                <b-input-group-append>
+                  <b-button
+                    style="width: 8.5rem"
+                    variant="primary"
+                    :disabled="codeBtnDisabled"
+                    @click="sendValidateCodeFun"
+                  >
+                    {{ codeBtnText }}
+                  </b-button>
+                </b-input-group-append>
+              </b-input-group>
+              <small class="text-danger">{{ errors[0] }}</small>
+            </validation-provider>
+          </b-form-group>
+        </b-col>
+      </b-row>
+    </validation-observer>
+
+    <!--新手机号码-->
+    <validation-observer
+      v-show="pageStatus === 2"
+      ref="newEmailRules"
+      tag="form"
+    >
+      <b-row>
+        <b-col lg="12" md="12" sm="12">
+          <b-form-group label="新邮箱">
+            <validation-provider
+              #default="{ errors }"
+              name="新邮箱"
+              vid="newEmail"
+              rules="required"
+            >
+              <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
+                <b-form-input v-model="newEmail" placeholder="新邮箱" />
+              </b-input-group>
+              <small class="text-danger">{{ errors[0] }}</small>
+            </validation-provider>
+          </b-form-group>
+        </b-col>
+      </b-row>
+      <b-row class="mb-20">
+        <b-col lg="12" md="12" sm="12">
+          <b-form-group label="验证码">
+            <validation-provider
+              #default="{ errors }"
+              name="验证码"
+              vid="validateCode"
+              rules="required"
+            >
+              <b-input-group
+                class="input-group-merge"
+                :class="errors.length > 0 ? 'is-invalid' : null"
+              >
+                <b-form-input
+                  v-model="validateCode"
+                  :state="errors.length > 0 ? false : null"
+                  class="form-control-merge"
+                  name="validate-code"
+                  placeholder="验证码"
+                />
+                <b-input-group-append>
+                  <b-button
+                    style="width: 8.5rem"
+                    variant="primary"
+                    :disabled="codeBtnDisabled"
+                    @click="sendValidateCodeFun"
+                  >
+                    {{ codeBtnText }}
+                  </b-button>
+                </b-input-group-append>
+              </b-input-group>
+              <small class="text-danger">{{ errors[0] }}</small>
+            </validation-provider>
+          </b-form-group>
+        </b-col>
+      </b-row>
+    </validation-observer>
+  </Modal>
+</template>
+
+<script>
+  import {required, email} from '@validations'
+
+  export default {
+    data() {
+      return {
+        visible: false,
+        codeBtnDisabled: false,
+        countDown: 60,
+        codeBtnText: '获取验证码',
+        //当前的进度
+        pageStatus: 1,
+        //当前的验证码
+        validateCode: '',
+        //旧的手机号
+        oldEmail: '',
+        //新手机号码
+        newEmail: ''
+      }
+    },
+    computed: {
+      confirmText() {
+        return this.pageStatus === 1 ? '下一步' : '保存'
+      }
+    },
+    watch: {
+      codeBtnDisabled(newVal) {
+        if(!newVal) {
+          return
+        }
+        clearInterval(this.countDownInterval)
+        this.countDownInterval = setInterval(() => {
+          if(this.countDown <= 0) {
+            clearInterval(this.countDownInterval)
+            this.codeBtnText = '获取验证码'
+            return
+          }
+          this.countDown = this.countDown - 1
+          this.codeBtnText = `${this.countDown} S`
+        }, 1000)
+      },
+      pageStatus(newVal) {
+        clearInterval(this.countDownInterval)
+        this.newEmail = ''
+        this.countDown = 60
+        this.codeBtnText = '获取验证码'
+        this.validateCode =  ''
+        this.codeBtnDisabled = false
+      },
+      visible(newVal) {
+        if(!newVal) {
+          this.$nextTick(() => {
+            Object.assign(this.$data, this.$options.data())
+          })
+        }
+      }
+    },
+    created() {
+      this.$extend('name', {
+        validate(value) {
+          return value.length < 5
+        },
+        message: '最多40个字'
+      })
+    },
+    methods: {
+      submitFun() {
+        if(this.pageStatus === 1) {
+          this.$refs['oldEmailRules'].validate().then(success => {
+            if (!success) {
+              return
+            }
+            this.pageStatus = 2
+          })
+        }else {
+          this.$refs['newEmailRules'].validate().then(success => {
+            if (!success) {
+              return
+            }
+
+          })
+        }
+      },
+      sendValidateCodeFun() {
+        if(!this.codeBtnDisabled) {
+          clearInterval(this.countDownInterval)
+          this.countDown = 60
+          this.codeBtnDisabled = true
+          this.codeBtnText = `${this.countDown} S`
+        }
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+
+</style>
