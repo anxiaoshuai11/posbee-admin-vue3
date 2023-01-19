@@ -93,9 +93,9 @@
         </div>
       </div>
     </div>
-    <div slot="footer">
+<!--    <div slot="footer">
       <b-button class="closeBtn w-95 cancel-btn"  variant="outline-primary" @click="visible = false">关闭</b-button>
-    </div>
+    </div>-->
   </Modal>
 </template>
 

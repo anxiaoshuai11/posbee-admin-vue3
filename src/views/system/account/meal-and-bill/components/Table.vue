@@ -1,34 +1,49 @@
 <template>
-  <div class="default-card p-40 mt-12">
-    <div class="d-flex justify-content-between">
-      <LineTitle title="账单记录"></LineTitle>
-      <b-button variant="primary" size="sm" @click="">账单邮箱设置</b-button>
+  <div class="default-card pb-40 mt-12">
+    <div class="p-40">
+      <div class="d-flex justify-content-between">
+        <LineTitle title="账单记录"></LineTitle>
+        <b-button variant="primary" size="sm" @click="">账单邮箱设置</b-button>
+      </div>
+      <b-row class="mt-20">
+        <b-col lg="4" md="6" sm="12">
+          <b-form-group label="订单号" label-for="input-default">
+            <b-form-input placeholder="请输入内容"/>
+          </b-form-group>
+        </b-col>
+        <b-col lg="4" md="6" sm="12">
+          <b-form-group label="付款时间" label-for="input-default">
+            <el-date-picker
+              v-model="paymentTime"
+              type="datetimerange"
+              align="right"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              :default-time="['12:00:00', '08:00:00']">
+            </el-date-picker>
+          </b-form-group>
+        </b-col>
+        <b-col lg="4" md="6" sm="12">
+          <b-form-group label="生效时间" label-for="input-default">
+            <el-date-picker
+              v-model="paymentTime"
+              type="datetimerange"
+              align="right"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              :default-time="['12:00:00', '08:00:00']">
+            </el-date-picker>
+          </b-form-group>
+        </b-col>
+      </b-row>
+      <b-row>
+        <b-col cols="12">
+          <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-95">查询</b-button>
+          <b-button class="resetBtn w-95 cancel-btn ml-20" variant="outline-primary">重置</b-button>
+        </b-col>
+      </b-row>
     </div>
-    <b-row class="mt-20">
-      <b-col lg="4" md="6" sm="12">
-        <b-form-group label="订单号" label-for="input-default">
-          <b-form-input placeholder="请输入内容"/>
-        </b-form-group>
-      </b-col>
-      <b-col lg="4" md="6" sm="12">
-        <b-form-group label="付款时间" label-for="input-default">
-          <b-form-input placeholder="请输入内容"/>
-        </b-form-group>
-      </b-col>
-      <b-col lg="4" md="6" sm="12">
-        <b-form-group label="生效时间" label-for="input-default">
-          <b-form-input placeholder="请输入内容"/>
-        </b-form-group>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col cols="12">
-        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-95">查询</b-button>
-        <b-button class="resetBtn w-95 cancel-btn ml-20" variant="outline-primary">重置</b-button>
-      </b-col>
-    </b-row>
     <b-table
-      class="mt-40"
       responsive="lg"
       :items="tableData"
       :fields="tableColumns"
@@ -73,7 +88,9 @@
         </div>
       </template>
       <template #cell(actions)="data" class="ws-noWrp">
-
+        <b-button variant="flat-primary" class="p-0" @click="detailModalFun">详情</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-16" @click="">下载账单</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-16" @click="">发至邮箱</b-button>
       </template>
     </b-table>
     <Pagination
@@ -81,12 +98,16 @@
       :totalRows="totalRows"
       @pagination=""
     />
+    <DetailModal ref="DetailModal"/>
   </div>
 </template>
 
 <script>
-
+  import DetailModal from './DetailModal'
   export default {
+    components: {
+      DetailModal
+    },
     data() {
       return {
         perPage: 5,
@@ -104,7 +125,13 @@
         ],
         tableData: [
           {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
-        ]
+        ],
+        paymentTime: ''
+      }
+    },
+    methods: {
+      detailModalFun() {
+        this.$refs['DetailModal'].visible = true
       }
     }
   }
