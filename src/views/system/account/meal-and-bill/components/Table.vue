@@ -3,7 +3,7 @@
     <div class="p-40">
       <div class="d-flex justify-content-between">
         <LineTitle title="账单记录"></LineTitle>
-        <b-button variant="primary" size="sm" @click="">账单邮箱设置</b-button>
+        <b-button variant="primary" size="sm" @click="$refs['EmailSetModal'].visible = true">账单邮箱设置</b-button>
       </div>
       <b-row class="mt-20">
         <b-col lg="4" md="6" sm="12">
@@ -99,14 +99,18 @@
       @pagination=""
     />
     <DetailModal ref="DetailModal"/>
+    <EmailSetModal ref="EmailSetModal" />
   </div>
 </template>
 
 <script>
   import DetailModal from './DetailModal'
+  import EmailSetModal from './EmailSetModal'
+
   export default {
     components: {
-      DetailModal
+      DetailModal,
+      EmailSetModal
     },
     data() {
       return {
