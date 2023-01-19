@@ -9,4 +9,14 @@ export default [
       contentClass: 'content-f5f5f',
     },
   },
+  {
+    path: '/setting',
+    name: 'setting',
+    component: () => import('@/views/system/setting/index.vue'),
+    meta: {
+      resource: 'setting',
+      action: 'read',
+      contentClass: 'content-f5f5f',
+    },
+  },
 ]

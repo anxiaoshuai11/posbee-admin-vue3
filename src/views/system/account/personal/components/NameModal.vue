@@ -19,7 +19,7 @@
               name="名称"
               rules="required"
             >
-              <AppendInput type="text" rules="required|name" placeholder="名称" isForm v-model="name" :classArr="['w-100']" :appendVal="appendVal"></AppendInput>
+              <AppendInput type="text" rules="required" placeholder="名称" isForm v-model="name" :classArr="['w-100']" :appendVal="appendVal"></AppendInput>
             </validation-provider>
           </b-form-group>
         </b-col>
@@ -43,13 +43,22 @@
         return `${this.name.length}/40`
       }
     },
+    watch: {
+      name(newVal) {
+        this.$nextTick(() => {
+          if(newVal.length > 40){
+            this.name = newVal.substring(0, 40)
+          }
+        })
+      }
+    },
     created() {
-      this.$extend('name', {
-          validate(value) {
-            return value.length <= 40
-          },
-          message: '最多40个字'
-      })
+      // this.$extend('name', {
+      //     validate(value) {
+      //       return value.length <= 40
+      //     },
+      //     message: '最多40个字'
+      // })
     },
     methods: {
       submitFun() {

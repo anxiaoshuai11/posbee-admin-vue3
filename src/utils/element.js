@@ -5,7 +5,8 @@ import {
   Tag,
   DatePicker,
   TimePicker,
-  Button
+  Button,
+  ColorPicker
 } from 'element-ui';
 
 Vue.component(Pagination.name, Pagination);
@@ -14,3 +15,4 @@ Vue.component(Tag.name, Tag);
 Vue.component(DatePicker.name, DatePicker);
 Vue.component(TimePicker.name, TimePicker);
 Vue.component(Button.name, Button);
+Vue.component(ColorPicker.name, ColorPicker);

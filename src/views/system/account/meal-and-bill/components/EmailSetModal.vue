@@ -27,14 +27,11 @@
   export default {
     data() {
       return {
-        visible: true,
+        visible: false,
         emailArr: [
           {email: ''}
         ]
       }
-    },
-    created() {
-
     },
     methods: {
       submitFun() {
