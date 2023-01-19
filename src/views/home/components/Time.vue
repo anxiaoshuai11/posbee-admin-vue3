@@ -62,7 +62,7 @@
     padding-top: 5.71rem;
     padding-bottom: 5.71rem;
     box-sizing: border-box;
-    background-image: url("../../../assets/images/home/time_bg.png");
+    background-image: url("../../../assets/image/home/time_bg.png");
     background-position: right bottom;
     background-repeat: no-repeat;
 

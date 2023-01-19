@@ -25,7 +25,7 @@
           first-number
           last-number
           pills
-          class="mb-0 mt-1 mt-sm-0"
+          class="mb-0 mt-1 mt-sm-0 mr-16"
         >
           <!-- prev-class="prev-item"
           next-class="next-item"-->
