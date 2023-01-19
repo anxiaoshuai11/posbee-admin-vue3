@@ -1,15 +1,15 @@
 <template>
   <div>
     <div class="default-card p-40">
-      <b-button variant="primary" size="sm" @click="$refs['AddTagManage'].visible = true">添加标签类别</b-button>
-      <div class="w-100 bgFAFAFF pt-32 pl-32 pr-40 pb-32">
+      <b-button class="mb-32" variant="primary" size="sm" @click="$refs['AddTagManage'].visible = true">添加标签类别</b-button>
+      <div class="w-100 bgFAFAFF pt-32 pl-32 pr-40 pb-32 mb-12" v-for="(item, index) in categoryArr" :key="index">
         <div class="d-flex justify-content-between">
-          <div class="color333">过敏类标签</div>
+          <div class="color333">{{item.category}}</div>
           <div>
-            <b-button variant="flat-primary" class="p-0" @click="">添加选项</b-button>
-            <b-button variant="flat-primary" class="p-0 ml-20" @click="">编辑</b-button>
-            <b-button variant="flat-primary" class="p-0 ml-20" @click="">上移</b-button>
-            <b-button variant="flat-primary" class="p-0 ml-20" @click="">下移</b-button>
+            <b-button variant="flat-primary" class="p-0" @click="tagFun(item, true)">添加选项</b-button>
+            <b-button variant="flat-primary" class="p-0 ml-20" @click="tagFun(item, false)">编辑</b-button>
+            <b-button v-if="index > 0" variant="flat-primary" class="p-0 ml-20" @click="moveTopFun(index)">上移</b-button>
+            <b-button v-if="index < categoryArr.length - 1" variant="flat-primary" class="p-0 ml-20" @click="moveBottomFun(index)">下移</b-button>
           </div>
         </div>
         <div class="d-flex mt-30">
@@ -24,7 +24,7 @@
         </div>
       </div>
     </div>
-    <AddTagManage ref="AddTagManage"/>
+    <AddTagManage ref="AddTagManage" :disableCategory="disableCategory" :categoryText="categoryText"/>
   </div>
 </template>
 
@@ -34,7 +34,23 @@
     components: {
       AddTagManage
     },
+    data() {
+      return {
+        categoryArr: [
+          {category: '过敏类标签'},
+          {category: '过敏类标签222'},
+          {category: '过敏类标签2666'},
+        ],
+        disableCategory: false,
+        categoryText: ''
+      }
+    },
     methods: {
+      tagFun(item, disableCategory=false){
+        this.disableCategory = disableCategory
+        this.categoryText = item.category
+        this.$refs['AddTagManage'].visible = true
+      },
       //hex转rgba
       hex2Rgba(bgColor, alpha = 0.1) {
         let color = bgColor.slice(1); // 去掉'#'号
@@ -48,6 +64,32 @@
       },
       setTagBg(bgColor) {
         return `background-color: ${this.hex2Rgba(bgColor)};`
+      },
+      moveTopFun(index) {
+        let curTag = this.categoryArr[index]
+        let preTag = this.categoryArr[index - 1]
+        this.categoryArr = this.categoryArr.map((item, i) => {
+          if(index - 1 === i){
+            item = curTag
+          }
+          if(index === i) {
+            item = preTag
+          }
+          return item
+        })
+      },
+      moveBottomFun(index) {
+        let curTag = this.categoryArr[index]
+        let nextTag = this.categoryArr[index + 1]
+        this.categoryArr = this.categoryArr.map((item, i) => {
+          if(index === i) {
+            item = nextTag
+          }
+          if(index + 1 === i){
+            item = curTag
+          }
+          return item
+        })
       }
     }
   }

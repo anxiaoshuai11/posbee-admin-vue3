@@ -8,7 +8,7 @@
     @cancel="visible = false"
   >
     <validation-observer
-      ref="nameRules"
+      ref="tagRules"
       tag="form"
     >
       <b-row class="mb-20">
@@ -21,7 +21,7 @@
               rules="required"
             >
               <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
-                <b-form-input v-model="classification" placeholder="请输入分类名称" />
+                <b-form-input v-model="category" :disabled="disableCategory" placeholder="请输入分类名称" />
               </b-input-group>
               <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -80,15 +80,25 @@
   import {required, email} from '@validations'
 
   export default {
+    props: {
+      disableCategory: {
+        type: Boolean,
+        default: false
+      },
+      categoryText: {
+        type: String,
+        default: ''
+      }
+    },
     data() {
       return {
-        visible: true,
-        classification: '',
+        visible: false,
+        category: '',
         tagArr: [
           {tag: ''}
         ],
         //标签颜色
-        tagColor: '#695AFF'
+        tagColor: '#695AFF',
       }
     },
     computed: {
@@ -97,25 +107,23 @@
       }
     },
     watch: {
-      classification(newVal){
+      category(newVal){
         this.$nextTick(() => {
           if(newVal.length > 30){
-            this.classification = newVal.substring(0, 30)
+            this.category = newVal.substring(0, 30)
           }
         })
+      },
+      categoryText(newVal) {
+        this.category = newVal
       }
     },
     created() {
-      this.$extend('name', {
-        validate(value) {
-          return value.length <= 40
-        },
-        message: '最多40个字'
-      })
+
     },
     methods: {
       submitFun() {
-        this.$refs['nameRules'].validate().then(success => {
+        this.$refs['tagRules'].validate().then(success => {
           if (!success) {
             return
           }
