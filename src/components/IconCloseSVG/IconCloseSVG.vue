@@ -21,12 +21,21 @@
       size: {
         type: [String, Number],
         default: '12'
+      },
+      deleteBtn: {
+        type: Function,
+        default: () => {}
       }
-    }
+    },
   }
 
 </script>
 
-<style>
-
+<style lang="scss" scoped>
+  svg{
+    cursor: pointer;
+    &:hover{
+      transform: scale(1.3);
+    }
+  }
 </style>

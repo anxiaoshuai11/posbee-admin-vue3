@@ -100,15 +100,15 @@
     data() {
       this.statusOption = [
         {title: '所有状态'},
-        {title: '等位中', active: false},
-        {title: '预约中', active: false},
-        {title: '已签到', active: false},
-        {title: '已入座', active: false},
-        {title: '已过号', active: false},
-        {title: '已取消', active: false},
-        {title: '已删除', active: false},
-        {title: '已完成', active: false},
-        {title: '已过期', active: false},
+        {title: '等位中'},
+        {title: '预约中'},
+        {title: '已签到'},
+        {title: '已入座'},
+        {title: '已过号'},
+        {title: '已取消'},
+        {title: '已删除'},
+        {title: '已完成'},
+        {title: '已过期'},
       ]
       return {
         datePicker: [],

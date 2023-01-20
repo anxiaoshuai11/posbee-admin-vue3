@@ -3,7 +3,7 @@
     v-model="visible"
     title="新建标签分类"
     noCloseOnBackdrop
-    size="md"
+    size="lg"
     @confirm="submitFun"
     @cancel="visible = false"
   >
@@ -184,12 +184,18 @@
       height: 1.14rem;
       margin-left: 8%;
       cursor: pointer;
+      &:hover{
+        transform: scale(1.3);
+      }
     }
     &-close{
       width: 1.14rem;
       height: 1.14rem;
       margin-left: 8%;
       cursor: pointer;
+      &:hover{
+        transform: scale(1.3);
+      }
     }
   }
   .moveImg{
@@ -197,5 +203,8 @@
     height: 0.78rem;
     margin: 0;
     cursor: pointer;
+    &:hover{
+      transform: scale(1.3);
+    }
   }
 </style>

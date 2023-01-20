@@ -15,7 +15,9 @@
         <div class="d-flex mt-30">
           <div class="tag d-flex align-items-center mr-16" :style="setTagBg('#FF3A3A')">
             <span class="mr-8 font-small-2" style="color: #FF3A3A">鱼类</span>
-            <IconCloseSVG size="12" fill="#FF3A3A"></IconCloseSVG>
+            <div @click="deleteTagFun(item)">
+              <IconCloseSVG size="12" fill="#FF3A3A"></IconCloseSVG>
+            </div>
           </div>
           <div class="tag d-flex align-items-center mr-16" :style="setTagBg('#FF3A3A')">
             <span class="mr-8 font-small-2" style="color: #FF3A3A">鱼类</span>
@@ -25,11 +27,20 @@
       </div>
     </div>
     <AddTagManage ref="AddTagManage" :disableCategory="disableCategory" :categoryText="categoryText"/>
+    <Modal
+      v-model="confirmVisible"
+      :content="deleteTip"
+      size="md"
+      modalType="confirm"
+      @confirm="confirmFun"
+      @cancel="confirmVisible = false">
+    </Modal>
   </div>
 </template>
 
 <script>
   import AddTagManage from './components/AddTagModal'
+
   export default {
     components: {
       AddTagManage
@@ -42,7 +53,14 @@
           {category: '过敏类标签2666'},
         ],
         disableCategory: false,
-        categoryText: ''
+        categoryText: '',
+        confirmVisible: false,
+        curTagObj: {}
+      }
+    },
+    computed: {
+      deleteTip() {
+        return `是否删除“----”选项`
       }
     },
     methods: {
@@ -90,6 +108,14 @@
           }
           return item
         })
+      },
+      confirmFun() {
+
+      },
+      deleteTagFun(item) {
+        console.log("====", item)
+        // this.curTagObj = item
+        this.confirmVisible = true
       }
     }
   }
