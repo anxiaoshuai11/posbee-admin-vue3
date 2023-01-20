@@ -1,6 +1,10 @@
 <template>
   <div>
-    <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex"></Tabs>
+    <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex">
+      <div slot="right" class="ml-auto mr-0">
+        <b-button class="" size="sm" variant="primary">新建设备</b-button>
+      </div>
+    </Tabs>
     <TagManage v-show="tabIndex === 0"></TagManage>
     <Device v-show="tabIndex === 1"></Device>
   </div>

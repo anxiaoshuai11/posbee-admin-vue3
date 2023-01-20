@@ -108,7 +108,7 @@
       pagination: {
         handler(newVal, oldVal) {
           if (newVal.pageNum) {
-            this.$emit('pagination',this.pagination)
+            this.$emit('pagination', this.pagination)
           }
         },
         deep: true

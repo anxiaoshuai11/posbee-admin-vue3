@@ -76,8 +76,6 @@
     },
     data() {
       return {
-        perPage: 5,
-        currentPage: 1,
         totalRows: 1,
         /*tableColumns: [
           { key: 'userInfo', label: '客户信息' },

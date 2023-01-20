@@ -1,47 +1,63 @@
 <template>
-  <div class="default-card p-40">
-    <b-row>
-      <b-col cols="12" lg="3" md="4">
-        <b-form-group
-          label="设备信息"
-          label-for="input-default"
-        >
-          <b-form-input v-model="form.deviceInfo" placeholder="请输入客户名称/电话"/>
-        </b-form-group>
-      </b-col>
-      <b-col cols="12" lg="3" md="4">
-        <b-form-group
-          label="使用状态"
-          label-for="input-default"
-        >
-          <v-select
-            v-model="form.status"
-            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-            label="title"
-            :options="statusOption"
-            :clearable="false"
-          />
-        </b-form-group>
-      </b-col>
-    </b-row>
+  <div>
+    <div class="default-card pl-40 pt-40 pr-40 pb-28">
+      <b-row>
+        <b-col cols="12" lg="3" md="4">
+          <b-form-group
+            label="设备信息"
+            label-for="input-default"
+          >
+            <b-form-input v-model="form.deviceInfo" placeholder="请输入客户名称/电话"/>
+          </b-form-group>
+        </b-col>
+        <b-col cols="12" lg="3" md="4">
+          <b-form-group
+            label="使用状态"
+            label-for="input-default"
+          >
+            <v-select
+              v-model="form.status"
+              :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+              label="title"
+              :options="statusOption"
+              :clearable="false"
+            />
+          </b-form-group>
+        </b-col>
+        <b-col cols="12" lg="3" md="4" class="d-flex align-items-center">
+          <b-button
+            v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+            variant="primary"
+            class="w-95"
+          >
+            查询
+          </b-button>
+          <b-button class="resetBtn w-95 cancel-btn ml-20" variant="outline-primary">重置</b-button>
+        </b-col>
+      </b-row>
+    </div>
+    <Table></Table>
   </div>
 </template>
 
 <script>
   import vSelect from 'vue-select'
+  import Table from './components/Table'
   export default {
     components: {
-      vSelect
+      vSelect,
+      Table
     },
     data() {
       this.statusOption = [
         {title: '所有状态'},
-        {title: '等位中'},
+        {title: '未配对'},
+        {title: '已配对'},
       ]
       return {
         form: {
           deviceInfo: '',
-          status: ''
+          status: {title: '所有状态'}
         }
       }
     }
