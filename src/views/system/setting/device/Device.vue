@@ -37,16 +37,20 @@
       </b-row>
     </div>
     <Table></Table>
+    <AddDeviceModal ref="AddDeviceModal"></AddDeviceModal>
   </div>
 </template>
 
 <script>
   import vSelect from 'vue-select'
   import Table from './components/Table'
+  import AddDeviceModal from './components/AddDeviceModal'
+
   export default {
     components: {
       vSelect,
-      Table
+      Table,
+      AddDeviceModal
     },
     data() {
       this.statusOption = [
@@ -59,6 +63,11 @@
           deviceInfo: '',
           status: {title: '所有状态'}
         }
+      }
+    },
+    methods: {
+      AddDeviceModalFun() {
+        this.$refs['AddDeviceModal'].visible = true
       }
     }
   }

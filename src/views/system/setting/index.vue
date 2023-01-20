@@ -1,12 +1,12 @@
 <template>
   <div>
     <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex">
-      <div slot="right" class="ml-auto mr-0">
-        <b-button class="" size="sm" variant="primary">新建设备</b-button>
+      <div slot="right" class="ml-auto mr-0" v-show="tabIndex === 1">
+        <b-button class="" size="sm" variant="primary" @click="$refs['Device'].AddDeviceModalFun()">新建设备</b-button>
       </div>
     </Tabs>
     <TagManage v-show="tabIndex === 0"></TagManage>
-    <Device v-show="tabIndex === 1"></Device>
+    <Device v-show="tabIndex === 1" ref="Device"></Device>
   </div>
 </template>
 

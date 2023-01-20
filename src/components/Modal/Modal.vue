@@ -44,7 +44,7 @@
           v-if="modalType === 'default'"
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
           variant="primary"
-          class="w-95"
+          class="ws-noWrp pl-32 pr-32"
           @click="$emit('confirm')"
         >{{confirmText}}
         </b-button>

@@ -39,14 +39,18 @@
       :totalRows="totalRows"
       @pagination=""
     />
+    <AddDeviceModal></AddDeviceModal>
   </div>
 </template>
 
 <script>
   import ActionDropdown from './ActionDropdown'
+  import AddDeviceModal from './AddDeviceModal'
+
   export default {
     components: {
-      ActionDropdown
+      ActionDropdown,
+      AddDeviceModal
     },
     data() {
       return {
