@@ -30,8 +30,8 @@
       <template #cell(remark)="{item}">
         <div class="color333 ws-noWrp">已入座</div>
       </template>
-      <template #cell(actions)="data">
-        <ActionDropdown @detailBtn=""></ActionDropdown>
+      <template #cell(actions)="{item}">
+        <ActionDropdown @click="(res) => actionFun(res, item)"></ActionDropdown>
       </template>
     </b-table>
     <Pagination
@@ -39,18 +39,15 @@
       :totalRows="totalRows"
       @pagination=""
     />
-    <AddDeviceModal></AddDeviceModal>
   </div>
 </template>
 
 <script>
   import ActionDropdown from './ActionDropdown'
-  import AddDeviceModal from './AddDeviceModal'
 
   export default {
     components: {
       ActionDropdown,
-      AddDeviceModal
     },
     data() {
       return {
@@ -67,6 +64,14 @@
           {key: 'actions' , label: '操作'},
         ],
       }
+    },
+    methods: {
+      actionFun(res, item) {
+        this.$parent.EditDeviceModalFun()
+        if(res.type === 'editBtn') {
+
+        }
+      },
     }
   }
 

@@ -38,6 +38,7 @@
     </div>
     <Table></Table>
     <AddDeviceModal ref="AddDeviceModal"></AddDeviceModal>
+    <EditDeviceModal ref="EditDeviceModal"></EditDeviceModal>
   </div>
 </template>
 
@@ -45,12 +46,14 @@
   import vSelect from 'vue-select'
   import Table from './components/Table'
   import AddDeviceModal from './components/AddDeviceModal'
+  import EditDeviceModal from './components/EditDeviceModal'
 
   export default {
     components: {
       vSelect,
       Table,
-      AddDeviceModal
+      AddDeviceModal,
+      EditDeviceModal
     },
     data() {
       this.statusOption = [
@@ -68,6 +71,9 @@
     methods: {
       AddDeviceModalFun() {
         this.$refs['AddDeviceModal'].visible = true
+      },
+      EditDeviceModalFun() {
+        this.$refs['EditDeviceModal'].visible = true
       }
     }
   }

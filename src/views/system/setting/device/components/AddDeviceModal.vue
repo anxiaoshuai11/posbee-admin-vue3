@@ -25,7 +25,7 @@
                 >
                   <AppendInput
                     type="text"
-                    v-model="form.deviceName"
+                    v-model="deviceForm.deviceName"
                     rules="required"
                     placeholder="必填，设备名称用于设备。例:收银台专用"
                     isForm
@@ -45,7 +45,7 @@
                   rules="required"
                 >
                   <v-select
-                    v-model="form.deviceType"
+                    v-model="deviceForm.deviceType"
                     :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                     label="title"
                     :options="deviceTypeArr"
@@ -64,10 +64,10 @@
                   rules="required"
                 >
                   <b-form-textarea
-                    v-model="form.remark"
+                    v-model="deviceForm.remark"
                     id="textarea-default"
                     placeholder="输入备注"
-                    rows="4"
+                    rows="3"
                   />
                 </validation-provider>
               </b-form-group>
@@ -95,11 +95,88 @@
       <b-col lg="7" md="12" sm="12">
         <div class="color333 mb-12 font-weight-bolder">下载POS App</div>
         <div class="qrcodeWrp p-20">
-          <div class="qrcode"></div>
-          <div>
-            <div>请选择您的设备类型</div>
-
+          <div class="code"></div>
+          <div class="ml-40">
+            <div class="color333">请选择您的设备类型</div>
+            <div class="d-flex mt-12 mb-12">
+              <b-form-radio
+                class="mr-20"
+                v-for="(item, index) in systemTypeArr"
+                :key="index"
+                v-model="systemType"
+                :name="item.text"
+                :value="item.value"
+              >
+                {{item.text}}
+              </b-form-radio>
+            </div>
+            <div class="remark" v-show="systemType === 'ios'">
+              <div class="color999">方式1: 使用苹果设备扫码安装</div>
+              <div class="color999">方式2: TestLight搜索Posbee POS下载</div>
+            </div>
+            <div class="remark" v-show="systemType === 'android'">
+              <div class="color999">方式1: 使用安卓设备扫码安装</div>
+              <div class="mt-12">
+                <span class="color999">方式2: </span>
+                <a style="text-decoration:underline; color: #695AFF;" href="https://www.pgyer.com/manager/dashboard/app/7b44964fa278abf04588fb7cbdba6967">下载安装包</a>
+              </div>
+            </div>
           </div>
+        </div>
+        <div class="color333 mb-12 mt-12 font-weight-bolder">发送设备码</div>
+        <div class="deviceWrp p-12">
+          <div class="color999 mb-20">您可以选择 邮件/手机短信 将设备码发送给设备的相关人员</div>
+          <validation-observer
+            ref="deviceRules"
+            tag="form"
+          >
+            <b-row>
+              <b-col lg="12" md="12" sm="12">
+                <b-form-group label="邮箱">
+                  <validation-provider
+                    #default="{ errors }"
+                    name="邮箱"
+                    rules="required"
+                  >
+                    <b-form-input
+                      id="email"
+                      trim
+                      v-model="sendFrom.email"
+                      placeholder="输入接收设备码的邮箱地址"
+                    />
+                  </validation-provider>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col lg="12" md="12" sm="12">
+                <b-form-group label="手机号">
+                  <validation-provider
+                    #default="{ errors }"
+                    name="手机号"
+                    rules="required"
+                  >
+                    <b-input-group>
+                      <b-input-group-prepend>
+                        <b-dropdown
+                          text="US +1"
+                          variant="outline-primary"
+                        >
+                          <b-dropdown-item>US +1</b-dropdown-item>
+                        </b-dropdown>
+                      </b-input-group-prepend>
+                      <b-form-input v-model="sendFrom.mobile" type="number" trim placeholder="输入接收设备码的手机号码" />
+                    </b-input-group>
+                  </validation-provider>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-button class="mt-4 pl-28 pr-28"  variant="primary" @click="">发送设备码</b-button>
+              </b-col>
+            </b-row>
+          </validation-observer>
         </div>
       </b-col>
     </b-row>
@@ -110,6 +187,7 @@
   import 'vue-form-wizard/dist/vue-form-wizard.min.css'
   import { FormWizard, TabContent } from 'vue-form-wizard'
   import vSelect from 'vue-select'
+  import {required, email} from '@validations'
 
   export default {
     components: {
@@ -122,15 +200,24 @@
         {title: 'POS'},
         {title: '便携POS'},
       ]
+      this.systemTypeArr = [
+        {text: 'IOS设备', value: 'ios'},
+        {text: '安卓设备', value: 'android'},
+      ]
       return {
-        visible: true,
-        form: {
+        visible: false,
+        deviceForm: {
           deviceName: '',
           deviceType: {title: 'POS'},
           remark: ''
         },
+        sendFrom: {
+          email: '',
+          mobile: ''
+        },
         //当前的步骤
-        step: 2
+        step: 2,
+        systemType: 'ios'
       }
     },
     computed: {
@@ -138,8 +225,8 @@
         return `${this.form.deviceName.length}/30`
       },
       confirmText() {
-        return '下一步，生成设备码'
-      }
+        return this.step === 2 ? '保存' : '下一步，生成设备码'
+      },
     },
     watch: {
       'form.deviceName' (newVal) {
@@ -192,10 +279,16 @@
   }
   .qrcodeWrp{
     background-color: #FAFBFF;
+    border-radius: 0.28rem;
+    display: flex;
     .code{
       width: 8rem;
       height: 8rem;
       background-color: #E6E6E6;
     }
+  }
+  .deviceWrp{
+    background-color: #FAFBFF;
+    border-radius: 0.28rem;
   }
 </style>
