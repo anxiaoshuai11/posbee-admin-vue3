@@ -38,6 +38,12 @@
 <script>
 
   export default {
+    props: {
+      value: {
+        type: Array,
+        default: () => []
+      }
+    },
     data() {
       return{
         intervalArr: [
@@ -48,9 +54,12 @@
     watch: {
       intervalArr: {
         handler(newVal) {
-          this.$emit('change', newVal)
+          this.$emit('input', newVal)
         },
         deep: true
+      },
+      value(newVal) {
+        this.intervalArr = newVal
       }
     },
     methods: {

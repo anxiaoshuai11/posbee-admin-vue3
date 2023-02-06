@@ -23,24 +23,37 @@
         </b-input-group>
       </div>
 
-      <div
-        class="item pl-2 pr-2 pt-8 pb-8 d-flex justify-content-between"
-        @click="checkedFun(item)"
-        v-for="(item, index) in filterColumns"
-        :key="index">
-        <div class="d-flex align-items-center">
-          <feather-icon icon="ListIcon" size="24"/>
-          <span class="align-middle ml-50">{{item.label}}</span>
+      <draggable
+        v-model="filterColumns"
+        group="site"
+        animation="300"
+        dragClass="dragClass"
+        ghostClass="ghostClass"
+        chosenClass="chosenClass"
+        @start="onStart"
+        @end="onEnd">
+        <div
+          class="item pl-2 pr-2 pt-8 pb-8 d-flex justify-content-between"
+          @click="checkedFun(item)"
+          v-for="(item, index) in filterColumns"
+          :key="index">
+          <div class="d-flex align-items-center">
+            <feather-icon icon="ListIcon" size="24"/>
+            <span class="align-middle ml-50">{{item.label}}</span>
+          </div>
+          <img v-show="item.active" class="item-checked" src="../../../../../assets/image/wait-pre/icon-checked.svg" alt="">
         </div>
-        <img v-show="item.active" class="item-checked" src="../../../../../assets/image/wait-pre/icon-checked.svg" alt="">
-      </div>
+      </draggable>
     </div>
   </b-dropdown>
 </template>
 
 <script>
-
+  import draggable from 'vuedraggable'
   export default {
+    components: {
+      draggable
+    },
     props: {
       defaultColumns: {
         type: Array,
@@ -52,7 +65,8 @@
         //去除'操作'列表之后的数组
         columnsArr: [],
         filterColumns: [],
-        search: ''
+        search: '',
+        isDrag: false
       }
     },
     computed: {
@@ -100,6 +114,16 @@
             label: '操作'
           })
         }
+        this.$emit('change', arr)
+      },
+      onStart() {
+
+      },
+      onEnd(val) {
+        let temp = this.columnsArr[val.oldIndex]
+        let arr = this.columnsArr.filter((item, index) => index !== val.oldIndex)
+        arr.splice(val.newIndex, 0, temp)
+        this.columnsArr = arr
         this.$emit('change', arr)
       }
     }
