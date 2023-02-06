@@ -8,6 +8,7 @@
     @confirm="submitFun"
     @cancel="visible = false"
   >
+    <Step :stepArr="stepArr"></Step>
     <!--步骤1-->
     <b-row class="d-flex justify-content-center" v-if="step === 1">
       <b-col lg="6" md="12" sm="12">
@@ -18,21 +19,15 @@
           <b-row>
             <b-col lg="12" md="12" sm="12">
               <b-form-group label="设备名称">
-                <validation-provider
-                  #default="{ errors }"
-                  name="设备名称"
+                <AppendInput
+                  type="text"
+                  v-model="deviceForm.deviceName"
                   rules="required"
-                >
-                  <AppendInput
-                    type="text"
-                    v-model="deviceForm.deviceName"
-                    rules="required"
-                    placeholder="必填，设备名称用于设备。例:收银台专用"
-                    isForm
-                    :classArr="['w-100']"
-                    :appendVal="appendVal">
-                  </AppendInput>
-                </validation-provider>
+                  placeholder="必填，设备名称用于设备。例:收银台专用"
+                  isForm
+                  :classArr="['w-100']"
+                  :appendVal="appendVal">
+                </AppendInput>
               </b-form-group>
             </b-col>
           </b-row>
@@ -67,7 +62,7 @@
                     v-model="deviceForm.remark"
                     id="textarea-default"
                     placeholder="输入备注"
-                    rows="3"
+                    rows="4"
                   />
                 </validation-provider>
               </b-form-group>
@@ -184,16 +179,15 @@
 </template>
 
 <script>
-  import 'vue-form-wizard/dist/vue-form-wizard.min.css'
-  import { FormWizard, TabContent } from 'vue-form-wizard'
   import vSelect from 'vue-select'
-  import {required, email} from '@validations'
+  import AppendInput from '@/components/AppendInput/AppendInput'
+  import Step from '@/components/Step/Step'
 
   export default {
     components: {
       vSelect,
-      FormWizard,
-      TabContent
+      Step,
+      AppendInput
     },
     data() {
       this.deviceTypeArr = [
@@ -205,7 +199,7 @@
         {text: '安卓设备', value: 'android'},
       ]
       return {
-        visible: false,
+        visible: true,
         deviceForm: {
           deviceName: '',
           deviceType: {title: 'POS'},
@@ -217,22 +211,27 @@
         },
         //当前的步骤
         step: 2,
-        systemType: 'ios'
+        systemType: 'ios',
+        stepArr: [
+          {step: 1, title: '新建设备'},
+          {step: 2, title: '生成设备码'},
+        ]
       }
     },
     computed: {
       appendVal() {
-        return `${this.form.deviceName.length}/30`
+        const {deviceName} = this.deviceForm
+        return `${deviceName?.length}/30`
       },
       confirmText() {
         return this.step === 2 ? '保存' : '下一步，生成设备码'
       },
     },
     watch: {
-      'form.deviceName' (newVal) {
+      'deviceForm.deviceName' (newVal) {
         if(newVal.length > 30) {
           this.$nextTick(() => {
-            this.form.deviceName = newVal.substring(0, 30)
+            this.deviceForm.deviceName = newVal.substring(0, 30)
           })
         }
       }

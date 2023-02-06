@@ -31,14 +31,15 @@ const router = new VueRouter({
     { path: '/', redirect: { name: 'apps-users-list' } },
     ...apps,
     ...dashboard,
-    ...pages,
     ...formsTable,
+    ...pages,
     //主页
     ...home,
     //等位和预约
     ...waitPre,
     //系统管理
     ...system,
+
     {
       path: '*',
       redirect: 'error-404',

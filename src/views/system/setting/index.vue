@@ -38,6 +38,6 @@
   }
 </script>
 
-<style lang="scss" scoped>
-
+<style lang="scss">
+  @import '@core/scss/vue/libs/vue-wizard.scss';
 </style>

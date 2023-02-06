@@ -68,7 +68,7 @@
     methods: {
       actionFun(res, item) {
         this.$parent.EditDeviceModalFun()
-        if(res.type === 'editBtn') {
+        if(item.type === 'editBtn') {
 
         }
       },

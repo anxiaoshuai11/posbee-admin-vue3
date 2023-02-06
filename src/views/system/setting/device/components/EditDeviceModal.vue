@@ -18,19 +18,15 @@
           <b-row>
             <b-col lg="12" md="12" sm="12">
               <b-form-group label="设备名称">
-                <validation-provider
-                  #default="{ errors }"
-                  name="设备名称"
+                <AppendInput
+                  type="text"
+                  v-model="deviceForm.deviceName"
                   rules="required"
-                >
-                  <b-form-input
-                    id="deviceName"
-                    trim
-                    v-model="deviceForm.deviceName"
-                    placeholder="设备名称"
-                  />
-                  <small class="text-danger">{{ errors[0] }}</small>
-                </validation-provider>
+                  placeholder="必填，设备名称用于设备。例:收银台专用"
+                  isForm
+                  :classArr="['w-100']"
+                  :appendVal="appendVal">
+                </AppendInput>
               </b-form-group>
             </b-col>
           </b-row>
@@ -165,15 +161,11 @@
 </template>
 
 <script>
-  import 'vue-form-wizard/dist/vue-form-wizard.min.css'
-  import { FormWizard, TabContent } from 'vue-form-wizard'
   import vSelect from 'vue-select'
 
   export default {
     components: {
       vSelect,
-      FormWizard,
-      TabContent
     },
     data() {
       this.deviceTypeArr = [
@@ -185,7 +177,7 @@
         {text: '安卓设备', value: 'android'},
       ]
       return {
-        visible: true,
+        visible: false,
         deviceForm: {
           deviceName: '',
           deviceType: {title: 'POS'},
@@ -200,14 +192,15 @@
     },
     computed: {
       appendVal() {
-        return `${this.form.deviceName.length}/30`
+        const {deviceName} = this.deviceForm
+        return `${deviceName?.length}/30`
       },
     },
     watch: {
-      'form.deviceName' (newVal) {
+      'deviceForm.deviceName' (newVal) {
         if(newVal.length > 30) {
           this.$nextTick(() => {
-            this.form.deviceName = newVal.substring(0, 30)
+            this.deviceForm.deviceName = newVal.substring(0, 30)
           })
         }
       }
