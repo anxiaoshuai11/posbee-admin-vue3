@@ -7,7 +7,7 @@
             label="客户信息"
             label-for="input-default"
           >
-            <b-form-input placeholder="请输入客户名称/电话"/>
+            <b-form-input v-model="kewords" placeholder="请输入客户名称/电话"/>
           </b-form-group>
         </b-col>
         <b-col cols="12" md="4">
@@ -16,10 +16,10 @@
             label-for="input-default"
           >
             <v-select
-              v-model="status"
+              v-model="orderStatus"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-              label="title"
-              :options="statusOption"
+              label="label"
+              :options="orderStatusOption"
               :clearable="false"
             />
           </b-form-group>
@@ -32,7 +32,7 @@
             <v-select
               v-model="source"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-              label="title"
+              label="label"
               :options="sourceOption"
               :clearable="false"
             />
@@ -60,10 +60,15 @@
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-95"
+            @click="getWaitList"
           >
             查询
           </b-button>
-          <b-button class="resetBtn w-95 cancel-btn" variant="outline-primary">重置</b-button>
+          <b-button
+            class="resetBtn w-95 cancel-btn"
+            @click="resetSearchBtn"
+            variant="outline-primary">重置
+          </b-button>
         </b-col>
       </b-row>
     </b-form>
@@ -81,7 +86,7 @@
         </b-tabs>
         <TableSet :defaultColumns="defaultColumns" @change="tableHeaderChange"></TableSet>
       </div>
-      <Table :tableColumns="tableColumns"></Table>
+      <Table :tableColumns="tableColumns"  :tableData="tableData"></Table>
     </div>
   </div>
 </template>
@@ -90,6 +95,8 @@
   import Table from './components/Table'
   import TableSet from './components/TableSet'
   import vSelect from 'vue-select'
+  import {get_wait_status_list, get_common_dictionary} from '@/api/modules/wait'
+  import {mapState} from 'vuex'
 
   export default {
     components: {
@@ -98,25 +105,16 @@
       vSelect,
     },
     data() {
-      this.statusOption = [
-        {title: '所有状态'},
-        {title: '等位中'},
-        {title: '预约中'},
-        {title: '已签到'},
-        {title: '已入座'},
-        {title: '已过号'},
-        {title: '已取消'},
-        {title: '已删除'},
-        {title: '已完成'},
-        {title: '已过期'},
-      ]
       return {
         datePicker: [],
-        status: {title: '所有状态'},
-        source: {title: '所有渠道'},
-        sourceOption: [
-          {title: '所有渠道'}
-        ],
+        orderStatus: {label: '所有状态'},
+        source: {label: '所有渠道'},
+        //关键词搜索
+        kewords: '',
+        //渠道
+        sourceOption: [],
+        //订单状态
+        orderStatusOption: [],
         statusTabs: [
           {title: '全部记录', active: true},
           {title: '等位中', active: false},
@@ -133,11 +131,25 @@
           {key: 'remark', label: '备注', active: true},
           {key: 'actions' , label: '操作'},
         ],
+        tableData: [],
         defaultColumns: []
+      }
+    },
+    computed: {
+      ...mapState('user', ['userInfo']),
+      joinType() {
+        let obj = this.sourceOption.find(item => item.label === this.source.label)
+        return obj ? obj.value : ''
+      },
+      status() {
+        let obj = this.orderStatusOption.find(item => item.label === this.orderStatus.label)
+        return obj ? obj.value : ''
       }
     },
     mounted() {
       this.defaultColumns =  this.tableColumns
+      this.getWaitList()
+      this.getSelectOptions()
     },
     methods: {
       changeTableTab(index) {
@@ -152,6 +164,44 @@
       //表头改变了
       tableHeaderChange(val) {
         this.tableColumns = val
+      },
+      async getWaitList() {
+        let params = {
+          merchantId: this.userInfo.merchantId,
+          status: this.status,
+          joinType: this.joinType
+        }
+        const res = await get_wait_status_list(params)
+        if(res) {
+          this.tableData = res
+        }
+      },
+      getSelectOptions() {
+        //等位状态
+        get_common_dictionary({code: 'WAITLIST_STATUS'}).then(({codeValue}) => {
+          if(codeValue) {
+            this.orderStatusOption = codeValue
+            this.orderStatusOption.unshift({
+              label: '所有状态',
+              value: ''
+            })
+          }
+        })
+        //加入类型
+        get_common_dictionary({code: 'WAITLIST_JOIN_TYPE'}).then(({codeValue}) => {
+          if(codeValue) {
+            this.sourceOption = codeValue
+            this.sourceOption.unshift({
+              label: '所有渠道',
+              value: ''
+            })
+          }
+        })
+      },
+      resetSearchBtn() {
+        this.orderStatus = this.$options.data().orderStatus
+        this.source = this.$options.data().source
+        this.kewords = ''
       }
     }
   }

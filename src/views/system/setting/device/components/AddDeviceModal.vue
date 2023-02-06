@@ -3,12 +3,11 @@
     v-model="visible"
     title="新建设备"
     noCloseOnBackdrop
-    size="lg"
     :confirmText="confirmText"
     @confirm="submitFun"
     @cancel="visible = false"
+    class="add-device-modal"
   >
-    <Step :stepArr="stepArr"></Step>
     <!--步骤1-->
     <b-row class="d-flex justify-content-center" v-if="step === 1">
       <b-col lg="6" md="12" sm="12">
@@ -181,12 +180,10 @@
 <script>
   import vSelect from 'vue-select'
   import AppendInput from '@/components/AppendInput/AppendInput'
-  import Step from '@/components/Step/Step'
 
   export default {
     components: {
       vSelect,
-      Step,
       AppendInput
     },
     data() {
@@ -290,4 +287,5 @@
     background-color: #FAFBFF;
     border-radius: 0.28rem;
   }
+
 </style>

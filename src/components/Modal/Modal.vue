@@ -133,10 +133,15 @@
 
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
   .close-btn{
     width: 2rem;
     height: 2rem;
     cursor: pointer;
   }
+/*  @media (min-width: 992px) {
+    .modal-dialog {
+      max-width: 1000px;
+    }
+  }*/
 </style>

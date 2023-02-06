@@ -72,24 +72,15 @@
       tableColumns: {
         type: Array,
         default: () => {}
+      },
+      tableData: {
+        type: Array,
+        default: () => {}
       }
     },
     data() {
       return {
-        totalRows: 1,
-        /*tableColumns: [
-          { key: 'userInfo', label: '客户信息' },
-          { key: 'tableInfo', label: '桌位信息' },
-          { key: 'arrivalTime', label: '到店时间' },
-          {key: 'waitTime', label: '等待/预估时长'},
-          {key: 'orderStatus', label: '订单状态'},
-          {key: 'source', label: '来源渠道'},
-          {key: 'remark', label: '备注'},
-          {key: 'actions' , label: '操作'},
-        ],*/
-        tableData: [
-          {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
-        ],
+        totalRows: 0
       }
     },
     methods: {
