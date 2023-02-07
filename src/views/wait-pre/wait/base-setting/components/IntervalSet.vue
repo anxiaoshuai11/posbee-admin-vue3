@@ -46,9 +46,7 @@
     },
     data() {
       return{
-        intervalArr: [
-          {start: 1, end: 20}
-        ]
+        intervalArr: []
       }
     },
     watch: {
@@ -58,8 +56,11 @@
         },
         deep: true
       },
-      value(newVal) {
-        this.intervalArr = newVal
+      value: {
+        handler(newVal) {
+          this.intervalArr = newVal
+        },
+        immediate: true
       }
     },
     methods: {

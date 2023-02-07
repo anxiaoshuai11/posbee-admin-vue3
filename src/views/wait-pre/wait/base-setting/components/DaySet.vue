@@ -23,19 +23,29 @@
     components: {
       TimePicker
     },
+    props: {
+      value: {
+        type: Array,
+        default: () => []
+      }
+    },
     data() {
       return{
-        timeArr: [
-          {startTime: '11:00', endTime: '23:00'},
-        ]
+        timeArr: []
       }
     },
     watch: {
       timeArr: {
         handler(newVal) {
-          this.$emit('change', newVal)
+          this.$emit('input', newVal)
         },
         deep: true
+      },
+      value: {
+        handler(newVal) {
+          this.timeArr = newVal
+        },
+        immediate: true
       }
     },
     methods: {

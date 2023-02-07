@@ -52,12 +52,12 @@
       </b-row>
       <b-row>
         <b-col sm="12" md="12" lg="8">
-          <DaySet ref="DaySet" v-show="limitTmeType.type === 'day'" @change="daySetChange"></DaySet>
-          <WeekSet ref="WeekSet" v-show="limitTmeType.type === 'week'" @change="weekSetChange"></WeekSet>
+          <DaySet ref="DaySet" v-model="daySetTimeArr" v-show="limitTmeType.type === 'day'"></DaySet>
+          <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'"></WeekSet>
         </b-col>
       </b-row>
       <div class="mt-2 font-small-2 color999">*设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单</div>
-      <b-button class="w-95 mt-4" variant="primary" @click="saveLimitTimeBtn">保存</b-button>
+      <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">保存</b-button>
     </div>
     <!--客户等待时长区间设置-->
     <div class="default-card mt-12 p-4">
@@ -73,13 +73,15 @@
   import DaySet from './components/DaySet'
   import WeekSet from './components/WeekSet'
   import IntervalSet from './components/IntervalSet'
+  import {dateFormate} from '@/utils/time'
   import {mapState} from 'vuex'
   import {
     get_wait_base_setting,
     set_wait_online_open,
     set_people_limit,
     set_wait_timer,
-    get_wait_timer
+    get_wait_timer,
+    merchant_business
   } from '@/api/modules/wait'
 
   export default {
@@ -91,8 +93,8 @@
     },
     data() {
       this.limitTimeTypeOption = [
-        {type: 'day', title: '按天设置', active: true},
-        {type: 'week', title: '按周设置', active: false},
+        {type: 'day', title: '按天设置',availableType: 1, active: true},
+        {type: 'week', title: '按周设置',availableType: 2, active: false},
       ]
       return {
         waitSwitch: false,
@@ -100,13 +102,81 @@
           minNum: '',
           maxNum: ''
         },
-        limitTmeType: {type: 'day', title: '按天设置', active: true},
+        limitTmeType:  {type: 'day', title: '按天设置',availableType: 1, active: true},
         //按天设置
-        daySetTimeArr: [],
+        daySetTimeArr: [
+          {startTime: '11:00', endTime: '23:00'},
+        ],
         //按周设置
-        weekSetTimeArr: [],
+        weekSetTimeArr: [
+          {
+            title: '星期一',
+            dateOfWeek: 'Mon',
+            dayNum: 1,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期二',
+            dateOfWeek: 'Tue',
+            dayNum: 2,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期三',
+            dateOfWeek: 'Wed',
+            dayNum: 3,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期四',
+            dateOfWeek: 'Thur',
+            dayNum: 4,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期五',
+            dateOfWeek: 'Fri',
+            dayNum: 5,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期六',
+            dateOfWeek: 'Sat',
+            dayNum: 6,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期日',
+            dateOfWeek: 'Sun',
+            dayNum: 7,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+        ],
         //客户等待时长区间
-        intervalArr: []
+        intervalArr: [
+          {start: 1, end: 20}
+        ]
       }
     },
     computed: {
@@ -116,20 +186,83 @@
       this.getWaitSetting()
     },
     methods: {
-      saveLimitTimeBtn() {
+      saveBusinessBtn() {
+        let baseParams = {
+          availableType: this.limitTmeType.availableType,
+          merchantId: this.userInfo.merchantId,
+          // reservationInterval
+          type: 2,
+        }
+        let today = dateFormate(new Date(), 'yyyy/MM/dd')
         if (this.limitTmeType.type === 'day') {
+
           this.$refs['DaySet'].checkFrom().then(res => {
-            console.log('===校验通过了DaySet', res)
+            this.dayBusiness(baseParams, today)
           }).catch(error => {
-            console.log('===失败DaySet', error)
+            console.log('按天设置校验失败', error)
           })
+
         } else if (this.limitTmeType.type === 'week') {
+
           this.$refs['WeekSet'].checkFrom().then(res => {
-            console.log('===校验WeekSet通过了', res)
+            this.weekBusiness(baseParams, today)
           }).catch(error => {
             console.log('===失败WeekSet', error)
           })
         }
+      },
+      //保存按天设置
+      dayBusiness(baseParams, today) {
+        const {daySetTimeArr} = this
+        let businessTimeList = daySetTimeArr.map(item => {
+          let startTime = new Date(`${today} ${item.startTime}`).getTime()
+          let endTime = new Date(`${today} ${item.endTime}`).getTime()
+          return {
+            dateOfWeek: '',
+            dayNum: 0,
+            enable: 1,
+            startTime,
+            endTime
+          }
+        })
+        let params = {
+          ...baseParams,
+          updateBusinessTime: {
+            businessTimeList
+          }
+        }
+        merchant_business(params).then(res => {
+            this.$message.success()
+        })
+      },
+      //保存按周设置
+      weekBusiness(baseParams, today) {
+        const {weekSetTimeArr} = this
+        let businessTimeList = []
+        console.log('===weekSetTimeArr===', this.weekSetTimeArr)
+        weekSetTimeArr.map(obj => {
+          obj.timeArr.map(item => {
+            let startTime = new Date(`${today} ${item.startTime}`).getTime()
+            let endTime = new Date(`${today} ${item.endTime}`).getTime()
+
+            businessTimeList.push({
+              dateOfWeek: obj.dateOfWeek,
+              dayNum: obj.dayNum,
+              enable: obj.enable ? 1 : 0,
+              startTime,
+              endTime
+            })
+          })
+        })
+        let params = {
+          ...baseParams,
+          updateBusinessTime: {
+            businessTimeList
+          }
+        }
+        merchant_business(params).then(res => {
+          this.$message.success()
+        })
       },
       saveIntervalBtn() {
         this.$refs['IntervalSet'].checkFrom().then(obj => {
@@ -151,31 +284,47 @@
           console.log('===等位时长校验失败', error)
         })
       },
-      //按天设置的的时间发生变化
-      daySetChange(val) {
-        this.daySetTimeArr = val
-      },
-      weekSetChange(val) {
-        this.weekSetTimeArr = val
-      },
-      // intervalChange(val) {
-      //   this.intervalArr = val
-      // },
       //获取页面配置
       async getWaitSetting() {
         let params = {
           merchantId: this.userInfo.merchantId
         }
         get_wait_base_setting(params).then(res => {
-          if (res) {
-            if (res.onlineWaitlistOpen && res.padWaitlistOpen) {
-              this.waitSwitch = true
-            }
-            this.peopleLimit.minNum = res.minNum
-            this.peopleLimit.maxNum = res.maxNum
+          if(!res) {
+            return
+          }
+          if (res.onlineWaitlistOpen && res.padWaitlistOpen) {
+            this.waitSwitch = true
+          }
+          this.peopleLimit.minNum = res.minNum
+          this.peopleLimit.maxNum = res.maxNum
+          //按天
+          if(res.dayAvailableTimeVO?.length) {
+            this.daySetTimeArr = res.dayAvailableTimeVO?.map(item => {
+              let startTime = dateFormate(new Date(item.startTime), 'hh:mm')
+              let endTime = dateFormate(new Date(item.endTime), 'hh:mm')
+
+              return{
+                startTime,
+                endTime,
+              }
+            })
+          }
+
+          //按周
+          if(res.weekSetTimeArr?.length) {
+            this.weekSetTimeArr = res.weekSetTimeArr?.map(item => {
+              let startTime = dateFormate(new Date(item.startTime), 'hh:mm')
+              let endTime = dateFormate(new Date(item.endTime), 'hh:mm')
+
+              return{
+                startTime,
+                endTime,
+              }
+            })
           }
         })
-        //客户等待时长区间
+        //获取客户等待时长区间配置
         get_wait_timer(params).then(res => {
           this.intervalArr = JSON.parse(res)
         })

@@ -11,7 +11,7 @@
            <span class="color333 font-small-4">应用到全部</span>
          </b-button>
          <b-form-checkbox
-           :checked="week.switch"
+           :checked="week.enable"
            name="check-button"
            switch
            inline
@@ -42,67 +42,29 @@
     components: {
       TimePicker
     },
+    props: {
+      value: {
+        type: Array,
+        default: () => []
+      }
+    },
     data() {
       return{
-        weekTime: [
-          {
-            title: '星期一',
-            switch: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: '星期二',
-            switch: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: '星期三',
-            switch: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: '星期四',
-            switch: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: '星期五',
-            switch: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: '星期六',
-            switch: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: '星期日',
-            switch: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-        ]
+        weekTime: []
       }
     },
     watch: {
       weekTime: {
         handler(newVal) {
-          this.$emit('change', newVal)
+          this.$emit('input', newVal)
         },
         deep: true
+      },
+      value: {
+        handler(newVal) {
+          this.weekTime = newVal
+        },
+        immediate: true
       }
     },
     methods: {
@@ -116,7 +78,7 @@
           //当天
           let today = dateFormate(new Date(), 'yyyy/MM/dd')
           //开启的都需要校验
-          let needCheckArr = this.weekTime.filter(item => item.switch)
+          let needCheckArr = this.weekTime.filter(item => item.enable)
 
           //是否都满足条件
           let checkArr = needCheckArr.map(week => {
@@ -189,7 +151,7 @@
         })
       },
       weekSwitchChange(val, weekIndex) {
-        this.weekTime[weekIndex].switch = val
+        this.weekTime[weekIndex].enable = val
       }
     }
   }

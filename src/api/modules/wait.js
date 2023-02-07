@@ -64,4 +64,13 @@ export function set_wait_timer(data) {
   })
 }
 
+//保存设置营业时间 /merchant/business
+export function merchant_business(data) {
+  return request({
+    url: '/merchant/business',
+    method: 'put',
+    data,
+  })
+}
+
 
