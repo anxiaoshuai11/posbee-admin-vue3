@@ -5,6 +5,7 @@
       id="takeNum"
       :defaultSwitch="takeNumSwitch"
       title="排队取号成功后，自动发送该信息"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'invite_url']"
       @saveBtn="(val) => saveBtn(val, 'takeNum')"
       @switchChange="(val) => switchChange(val, 'takeNum')">
     </SmsTemplate>
@@ -13,6 +14,7 @@
       id="waitPass"
       :defaultSwitch="waitPassSwitch"
       title="等位过号，自动发送该信息"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'invite_url']"
       @saveBtn="(val) => saveBtn(val, 'waitPass')"
       @switchChange="(val) => switchChange(val, 'waitPass')">
     </SmsTemplate>
@@ -21,6 +23,7 @@
       id="customerCancel"
       :defaultSwitch="customerCancelSwitch"
       title="客户取消等位订单，自动发送该信息"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'customerCancel')"
       @switchChange="(val) => switchChange(val, 'customerCancel')">
     </SmsTemplate>
@@ -30,6 +33,7 @@
       id="merchantDelete"
       :defaultSwitch="merchantDeleteSwitch"
       title="商家删除等位订单，自动发送该信息"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'merchantDelete')"
       @switchChange="(val) => switchChange(val, 'merchantDelete')">
     </SmsTemplate>
@@ -39,6 +43,7 @@
       id="signIn"
       :defaultSwitch="signInSwitch"
       title="已签到，自动发送该信息"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'signIn')"
       @switchChange="(val) => switchChange(val, 'signIn')">
     </SmsTemplate>
@@ -48,6 +53,7 @@
       id="seat"
       :defaultSwitch="seatSwitch"
       title="已入座，自动发送该信息"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'table_num']"
       @saveBtn="(val) => saveBtn(val, 'seat')"
       @switchChange="(val) => switchChange(val, 'seat')">
     </SmsTemplate>
@@ -56,6 +62,7 @@
       id="seatTime"
       :defaultSwitch="seatTimeSwitch"
       title="入座一段时间后，自动发送该信息"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'table_num']"
       @saveBtn="(val) => saveBtn(val, 'seatTime')"
       @switchChange="(val) => switchChange(val, 'seat')">
     </SmsTemplate>

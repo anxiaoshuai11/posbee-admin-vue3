@@ -28,6 +28,13 @@
 
 <script>
   export default {
+    props: {
+      //插入变量
+      variable: {
+        type: Array,
+        default: () => []
+      }
+    },
     data() {
       return {
         editorHTML: '',
@@ -36,10 +43,10 @@
         //提交的文本
         submitText: '',
         variableText: [
-          {key: 'merchant_name', text: '客户名称'},
-          {key: 'customer_name', text: '门店名称'},
-          {key: 'invite_url', text: '等位号码'},
-          {key: 'wait_num', text: '等位URL'},
+          // {key: 'merchant_name', text: '客户名称'},
+          // {key: 'customer_name', text: '门店名称'},
+          // {key: 'invite_url', text: '等位号码'},
+          // {key: 'wait_num', text: '等位URL'},
         ],
         //光标的位置
         cursor: {
@@ -73,6 +80,14 @@
         },
         deep: true
       },
+      variable: {
+        handler(newVal) {
+          if(newVal?.length) {
+            this.variableText = newVal
+          }
+        },
+        immediate: true
+      }
     },
     methods: {
       blurFun() {

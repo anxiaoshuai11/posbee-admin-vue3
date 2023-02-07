@@ -73,6 +73,8 @@ export function merchant_business(data) {
   })
 }
 
+//========SMS信息设置================
+
 //获取系统发送短息内容 /wait/sms/invite
 export function all_wait_sms(data) {
   return request({
@@ -81,8 +83,6 @@ export function all_wait_sms(data) {
     data,
   })
 }
-
-//========SMS信息设置======
 
 //邀请短信开启/wait/sms/invite/enable/{merchantId}
 export function wait_sms_invite(merchantId) {
@@ -197,3 +197,42 @@ export function wait_sms_feedback_content(data) {
     data
   })
 }
+
+//========手动发送短信设置================
+
+//获取手动发送短信设置/wait/sms/notice
+export function wait_sms_notice(params) {
+  return request({
+    url: `wait/sms/notice`,
+    method: 'get',
+    params
+  })
+}
+
+//设置餐桌剩余n桌提示 /wait/setting/remind/table
+export function wait_remind_table(data) {
+  return request({
+    url: `wait/setting/remind/table`,
+    method: 'post',
+    data
+  })
+}
+
+//自动过号（没有回复）
+export function wait_remind_expire_noreply(data) {
+  return request({
+    url: `merchant/setting/expire/reply`,
+    method: 'post',
+    data
+  })
+}
+
+//自动过号（回复后）/wait/setting/remind/expire/checkin
+export function wait_remind_expire_reply(data) {
+  return request({
+    url: `wait/setting/remind/expire/checkin`,
+    method: 'post',
+    data
+  })
+}
+

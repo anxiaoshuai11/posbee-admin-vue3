@@ -81,6 +81,9 @@
   import BaseSet from './components/BaseSet'
   import MsgBtnSet from './components/MsgBtnSet'
   import SmsTemplate from '@/components/SmsTemplate/SmsTemplate'
+  import {
+    wait_sms_notice
+  } from '@/api/modules/wait'
 
   export default {
     components: {
@@ -97,7 +100,11 @@
 
     },
     methods: {
+      getWaitNotice() {
+        wait_sms_notice().then(() => {
 
+        })
+      }
     }
   }
 

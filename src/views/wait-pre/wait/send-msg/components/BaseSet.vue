@@ -5,22 +5,23 @@
       <div class="color333">当前面等待的剩余桌数为</div>
       <b-input-group
         style="width: 113px"
-        append="分钟"
+        append="桌"
         class="input-group-merge ml-16 mr-16"
       >
-        <b-form-input type="number" v-model="waitTableFrom.table"  placeholder="时长"/>
+        <b-form-input type="number" v-model="waitTableFrom.num"  placeholder="时长"/>
       </b-input-group>
       <div class="mr-20 color333">，开始发送餐桌准备就绪提醒短信</div>
       <b-form-checkbox
-        v-model="waitTableFrom.switchChecked"
+        v-model="waitTableFrom.enable"
         name="check-button"
         switch
         inline
       >
       </b-form-checkbox>
     </div>
+    <b-button class="w-95" variant="primary" @click="tableNumSave">保存</b-button>
     <!--自动过号（没有回复）-->
-    <div class="d-flex align-items-center mb-20 mt-20">
+    <div class="d-flex align-items-center mb-20 mt-40">
       <div class="color333">自动过号（没有回复）</div>
       <div id="popover-noReplay" class="tip"></div>
       <b-input-group
@@ -28,18 +29,19 @@
         append="分钟"
         class="input-group-merge ml-16 mr-16"
       >
-        <b-form-input type="number" v-model="replyFrom.time"  placeholder="时长"/>
+        <b-form-input type="number" v-model="noReplyFrom.num"  placeholder="时长"/>
       </b-input-group>
       <b-form-checkbox
-        v-model="replyFrom.switchChecked"
+        v-model="noReplyFrom.enable"
         name="check-button"
         switch
         inline
       >
       </b-form-checkbox>
     </div>
+    <b-button class="w-95" variant="primary" @click="noReplySave">保存</b-button>
     <!--自动过号（回复后）-->
-    <div class="d-flex align-items-center mb-20 mt-20">
+    <div class="d-flex align-items-center mb-20 mt-40">
       <div class="color333">自动过号（回复后）</div>
       <div id="popover-replay" class="tip"></div>
       <b-input-group
@@ -47,17 +49,17 @@
         append="分钟"
         class="input-group-merge ml-16 mr-16"
       >
-        <b-form-input type="number" v-model="noReplyFrom.time"  placeholder="时长"/>
+        <b-form-input type="number" v-model="replyFrom.num"  placeholder="时长"/>
       </b-input-group>
       <b-form-checkbox
-        v-model="noReplyFrom.switchChecked"
+        v-model="replyFrom.enable"
         name="check-button"
         switch
         inline
       >
       </b-form-checkbox>
     </div>
-    <b-button class="w-95 mt-2" variant="primary" @click="saveBtn">保存</b-button>
+    <b-button class="w-95" variant="primary" @click="replySave">保存</b-button>
     <!-- popover -->
     <b-popover
       target="popover-noReplay"
@@ -78,27 +80,69 @@
 </template>
 
 <script>
-
+  import {
+    wait_remind_table,
+    wait_remind_expire_reply,
+    wait_remind_expire_noreply
+  } from '@/api/modules/wait'
+  import {mapState} from 'vuex'
   export default {
     data() {
       return {
         waitTableFrom: {
-          switchChecked: false,
-          table: 0
-        },
-        replyFrom: {
-          switchChecked: false,
-          time: 1
+          enable: false,
+          num: 0
         },
         noReplyFrom: {
-          switchChecked: false,
-          time: 1
+          enable: false,
+          num: 1
+        },
+        replyFrom: {
+          enable: false,
+          num: 1
         },
       }
     },
-    methods: {
-      saveBtn() {
+    created() {
 
+    },
+    computed:{
+      ...mapState('user', ['userInfo'])
+    },
+    methods: {
+      tableNumSave() {
+        const {waitTableFrom, userInfo} = this
+        let params = {
+          merchantId: userInfo.merchantId,
+          enable: waitTableFrom.enable ? 1 : 0,
+          num: waitTableFrom.num
+        }
+        wait_remind_table(params).then(() => {
+          this.$message.success()
+        })
+      },
+      noReplySave() {
+        const {noReplyFrom, userInfo} = this
+        let params = {
+          merchantId: userInfo.merchantId,
+          enable: noReplyFrom.enable ? 1 : 0,
+          num: noReplyFrom.num
+        }
+        wait_remind_expire_noreply(params).then(() => {
+          this.$message.success()
+        })
+      },
+      //自动过号（回复后）
+      replySave() {
+        const {replyFrom, userInfo} = this
+        let params = {
+          merchantId: userInfo.merchantId,
+          enable: replyFrom.enable ? 1 : 0,
+          num: replyFrom.num
+        }
+        wait_remind_expire_reply(params).then(() => {
+          this.$message.success()
+        })
       },
     }
   }

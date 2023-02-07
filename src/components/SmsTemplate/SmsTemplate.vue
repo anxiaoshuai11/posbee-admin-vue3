@@ -14,7 +14,7 @@
     </div>
     <!--插槽-->
     <slot name="top"></slot>
-    <SmsEditor @change="editorChangeFun"></SmsEditor>
+    <SmsEditor @change="editorChangeFun" :variable="variableArr"></SmsEditor>
     <b-button v-show="showSaveBtn" class="w-95 mt-40" variant="primary" @click="saveFun">保存</b-button>
   </div>
 </template>
@@ -29,6 +29,11 @@
       id: {
         type: String,
         default: ''
+      },
+      //插入变量的数组
+      defaultVariable: {
+        type: Array,
+        default: () => []
       },
       title: {
         type: String,
@@ -55,9 +60,18 @@
       }
     },
     data() {
+      this.allVariable = [
+        {key: 'merchant_name', text: '客户名称'},
+        {key: 'customer_name', text: '门店名称'},
+        {key: 'wait_num', text: '等位号码'},
+        {key: 'invite_url', text: '等位URL'},
+        {key: 'feedback_url', text: '反馈URL'},
+        {key: 'table_num', text: '桌号'},
+      ]
       return{
         switchChecked: false,
-        SMS: {}
+        SMS: {},
+        variableArr: []
       }
     },
     computed: {
@@ -69,9 +83,18 @@
           return 'pl-40 pr-40'
         }
         return 'p-40'
-      }
+      },
     },
     watch: {
+      defaultVariable: {
+        handler(newVal){
+          this.variableArr = newVal?.map(item => {
+            let obj = this.allVariable.find(obj => item === obj.key)
+            return obj
+          })
+        },
+        immediate: true
+      },
       defaultSwitch: {
         handler(newVal) {
           this.switchChecked = newVal
