@@ -5,47 +5,47 @@
     <div class="msgContent p-20 mt-20">
       <!--消息发送方式选项-->
       <div class="d-flex align-items-center">
-        <div class="msgContent-modelTitle d-flex align-items-center justify-content-end">
+        <div class="msgContent-modeTitle d-flex align-items-center justify-content-end">
           <span class="color333">消息发送方式选项</span>
         </div>
         <div
           class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
           :class="item.active ? 'msgActive' : ''"
-          v-for="(item, index) in msgModel" :key="index"
-          @click="modelBtnChange(item.model)"
+          v-for="(item, index) in msgmode" :key="index"
+          @click="modeBtnChange(item.mode)"
         >{{item.text}}
         </div>
       </div>
       <!--餐桌准备时长选项-->
       <div class="d-flex align-items-center mt-20">
-        <div class="msgContent-modelTitle d-flex align-items-center justify-content-end">
+        <div class="msgContent-modeTitle d-flex align-items-center justify-content-end">
           <span class="color333">餐桌准备时长选项</span>
           <div id="popover-time-tip" class="tip ml-8"></div>
         </div>
         <div
           class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
           :class="item.active ? 'msgActive' : ''"
-          v-for="(item, index) in timeModel" :key="index"
+          v-for="(item, index) in timemode" :key="index"
           @click="timeBtnChange(item.text)"
         >{{item.text}}{{item.unit}}
         </div>
       </div>
       <!--其他选项-->
       <div class="d-flex align-items-center mt-20">
-        <div class="msgContent-modelTitle d-flex align-items-center justify-content-end">
+        <div class="msgContent-modeTitle d-flex align-items-center justify-content-end">
           <span class="color333">其他选项</span>
         </div>
         <div
           class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
           :class="item.active ? 'msgActive' : ''"
-          v-for="(item, index) in otherModel" :key="index"
+          v-for="(item, index) in othermode" :key="index"
           @click="otherBtnChange(item.text)"
         >{{item.text}}{{item.unit}}
         </div>
       </div>
     </div>
     <div class="mt-2">
-      <b-button class="w-95" variant="primary" @click="saveBtn">保存</b-button>
+      <b-button class="w-95" variant="primary" @click="SMSsave">保存</b-button>
     </div>
     <!-- popover -->
     <b-popover
@@ -59,39 +59,47 @@
 </template>
 
 <script>
+  import {
+    set_notice_button,
+    wait_option_remind
+  } from '@/api/modules/wait'
+  import {mapState} from 'vuex'
 
   export default {
     data() {
       return {
         //消息发送方式选项
-        msgModel: [
-          {type: '高级版准备就绪', model: 'twoWay', text: '双向短信', active: false},
-          {type: '餐桌准备就绪', model: 'oneWay', text: '短信', active: false},
-          {type: '实时聊天', model: 'chat', text: '实时消息', active: false},
+        msgmode: [
+          {type: '高级版准备就绪', mode: 'twoWay', text: '双向短信', active: false},
+          {type: '餐桌准备就绪', mode: 'oneWay', text: '短信', active: false},
+          {type: '实时聊天', mode: 'chat', text: '实时消息', active: false},
         ],
-        timeModel: [
-          {text: 5, unit: '分钟', active: false},
-          {text: 10, unit: '分钟', active: false},
-          {text: 20, unit: '分钟', active: false},
-          {text: 30, unit: '分钟', active: false},
+        timemode: [
+          {mode: '5', text: 5, unit: '分钟', active: false},
+          {mode: '10', text: 10, unit: '分钟', active: false},
+          {mode: '20', text: 20, unit: '分钟', active: false},
+          {mode: '30', text: 30, unit: '分钟', active: false},
         ],
-        otherModel: [
-          {text: '重发邀请', unit: '', active: false},
-          {text: '需要更多时间', unit: '', active: false},
+        othermode: [
+          {mode: 'ReInvite', text: '重发邀请', unit: '', active: false},
+          {mode: 'moreTime',text: '需要更多时间', unit: '', active: false},
         ],
       }
     },
+    computed: {
+      ...mapState('user', ['userInfo'])
+    },
     methods: {
-      modelBtnChange(model) {
-        this.msgModel = this.msgModel.map(item => {
-          if (item.model === model) {
+      modeBtnChange(mode) {
+        this.msgmode = this.msgmode.map(item => {
+          if (item.mode === mode) {
             item.active = !item.active
           }
           return item
         })
       },
       timeBtnChange(text) {
-        this.timeModel = this.timeModel.map(item => {
+        this.timemode = this.timemode.map(item => {
           if (text === item.text) {
             item.active = !item.active
           }
@@ -99,15 +107,50 @@
         })
       },
       otherBtnChange(text) {
-        this.otherModel = this.otherModel.map(item => {
+        this.othermode = this.othermode.map(item => {
           if (text === item.text) {
             item.active = !item.active
           }
           return item
         })
       },
-      saveBtn() {
+      SMSsave() {
+        //消息发送方式选项
+        const notice = new Promise((resolve, reject) => {
+          let msgActive = this.msgmode.filter(item => item.active)
+          let msg = msgActive.map(item => {
+            return {
+              type: item.type,
+              list: [
+                {mode: item.mode, text: item.text}
+              ]
+            }
+          })
+          set_notice_button({
+            merchantId: this.userInfo.merchantId,
+            buttonSetting: JSON.stringify(msg)
+          }).then(() => resolve())
+            .catch(() => reject())
+        })
 
+        //餐桌准备时长选项
+        const remind = new Promise((resolve, reject) => {
+          let timeActive = this.timemode.filter(item => item.active)
+          let otherActive = this.othermode.filter(item => item.active)
+          let arr = JSON.parse(JSON.stringify([...timeActive, ...otherActive]))
+          arr = arr.map(item => {
+            delete item.active
+            return item
+          })
+          wait_option_remind({
+            merchantId: this.userInfo.merchantId,
+            buttonSetting: JSON.stringify(arr)
+          }).then(() => resolve())
+            .catch(() => reject())
+        })
+        Promise.all([notice, remind]).then(() => {
+          this.$message.success()
+        })
       }
     }
   }
@@ -137,7 +180,7 @@
       font-size: 0.85rem;
     }
 
-    &-modelTitle {
+    &-modeTitle {
       width: 10.35rem;
     }
   }

@@ -58,10 +58,11 @@
     computed: {
       variableArr() {
         return this.variableText.map(item => {
+          let text = item?.text || ''
           return {
-            text: item.text,
-            baseHTML: `<div contentEditable="false" class="editor-variable">${item.text}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`,
-            firstHTML: `<div contentEditable="false" class="editor-variable no-ml">${item.text}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`
+            text,
+            baseHTML: `<div contentEditable="false" class="editor-variable">${text}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`,
+            firstHTML: `<div contentEditable="false" class="editor-variable no-ml">${text}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`
           }
         })
       }

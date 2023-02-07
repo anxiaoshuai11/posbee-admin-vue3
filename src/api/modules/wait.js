@@ -236,6 +236,15 @@ export function wait_remind_expire_reply(data) {
   })
 }
 
+//设置通知button /wait/setting/option/notice
+export function set_notice_button(data) {
+  return request({
+    url: `wait/setting/option/notice`,
+    method: 'post',
+    data
+  })
+}
+
 //设置时间提醒/wait/setting/option/remind
 export function wait_option_remind(data) {
   return request({
