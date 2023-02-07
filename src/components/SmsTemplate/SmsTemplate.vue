@@ -65,8 +65,8 @@
         {key: 'customer_name', text: '门店名称'},
         {key: 'wait_num', text: '等位号码'},
         {key: 'invite_url', text: '等位URL'},
-        {key: 'feedback_url', text: '反馈URL'},
-        {key: 'table_num', text: '桌号'},
+        {key: '', text: '反馈URL'},
+        {key: '', text: '桌号'},
       ]
       return{
         switchChecked: false,

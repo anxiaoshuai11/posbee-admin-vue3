@@ -236,3 +236,11 @@ export function wait_remind_expire_reply(data) {
   })
 }
 
+//设置时间提醒/wait/setting/option/remind
+export function wait_option_remind(data) {
+  return request({
+    url: `wait/setting/option/remind`,
+    method: 'post',
+    data
+  })
+}
