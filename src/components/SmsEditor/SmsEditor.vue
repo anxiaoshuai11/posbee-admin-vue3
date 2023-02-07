@@ -35,7 +35,12 @@
         previewText: '',
         //提交的文本
         submitText: '',
-        variableText: ['客户名称', '门店名称', '等位号码', '等位URL'],
+        variableText: [
+          {key: 'merchant_name', text: '客户名称'},
+          {key: 'customer_name', text: '门店名称'},
+          {key: 'invite_url', text: '等位号码'},
+          {key: 'wait_num', text: '等位URL'},
+        ],
         //光标的位置
         cursor: {
           position: 0,
@@ -47,9 +52,9 @@
       variableArr() {
         return this.variableText.map(item => {
           return {
-            text: item,
-            baseHTML: `<div contentEditable="false" class="editor-variable">${item}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`,
-            firstHTML: `<div contentEditable="false" class="editor-variable no-ml">${item}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`
+            text: item.text,
+            baseHTML: `<div contentEditable="false" class="editor-variable">${item.text}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`,
+            firstHTML: `<div contentEditable="false" class="editor-variable no-ml">${item.text}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`
           }
         })
       }
@@ -116,8 +121,11 @@
       },
       HTMLtoSubmitText(HTML) {
         //格式：亲爱的${用户名字}，你好
-        let input = HTML
-        return input.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<img[^>]+?>/g,'').replace(/<div[^>]+?>/g,'${').replace(/<\/div>/g,'}')
+        let input = HTML.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<img[^>]+?>/g,'').replace(/<div[^>]+?>/g,'${').replace(/<\/div>/g,'}')
+        this.variableText.forEach(item => {
+          input = input.replace(item.text, item.key)
+        })
+        return input
       }
     }
   }

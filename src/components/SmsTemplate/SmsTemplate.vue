@@ -8,6 +8,7 @@
         name="check-button"
         switch
         inline
+        @change="switchChange"
       >
       </b-form-checkbox>
     </div>
@@ -71,9 +72,6 @@
       }
     },
     watch: {
-      switchChecked(newVal) {
-        this.$emit('switchChange', {id: this.id, newVal})
-      },
       defaultSwitch: {
         handler(newVal) {
           this.switchChecked = newVal
@@ -94,6 +92,9 @@
       },
       editorChangeFun(val) {
         this.SMS = val
+      },
+      switchChange(val) {
+        this.$emit('switchChange', {id: this.id, switch: val})
       }
     }
   }

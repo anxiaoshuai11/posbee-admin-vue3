@@ -32,7 +32,7 @@
     },
     data() {
       return {
-        tabIndex: 1,
+        tabIndex: 2,
         tabsArr: [
           {title: '等位列表'},
           {title: '基础设置'},

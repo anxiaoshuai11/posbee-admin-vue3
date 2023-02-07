@@ -67,10 +67,133 @@ export function set_wait_timer(data) {
 //保存设置营业时间 /merchant/business
 export function merchant_business(data) {
   return request({
-    url: '/merchant/business',
+    url: 'merchant/business',
     method: 'put',
     data,
   })
 }
 
+//获取系统发送短息内容 /wait/sms/invite
+export function all_wait_sms(data) {
+  return request({
+    url: 'wait/sms/invite',
+    method: 'get',
+    data,
+  })
+}
 
+//========SMS信息设置======
+
+//邀请短信开启/wait/sms/invite/enable/{merchantId}
+export function wait_sms_invite(merchantId) {
+  return request({
+    url: `wait/sms/invite/enable/${merchantId}`,
+    method: 'put',
+  })
+}
+//邀请短信文案/wait/sms/invite/content/{merchantId}
+export function wait_sms_invite_content(data) {
+  return request({
+    url: `wait/sms/invite/content/${data.merchantId}`,
+    method: 'put',
+    data
+  })
+}
+
+//过号短信开启/wait/sms/noshow/enable/{merchantId}
+export function wait_sms_noshow(merchantId) {
+  return request({
+    url: `wait/sms/noshow/enable/${merchantId}`,
+    method: 'put',
+  })
+}
+
+//过号短信文案/wait/sms/noshow/content
+export function wait_sms_noshow_content(data) {
+  return request({
+    url: `wait/sms/noshow/content`,
+    method: 'put',
+    data
+  })
+}
+//客户取消等位订单开关/wait/sms/left/enable/{merchantId}
+export function wait_sms_leave_enable(merchantId) {
+  return request({
+    url: `wait/sms/left/enable/${merchantId}`,
+    method: 'put',
+  })
+}
+
+//客户取消等位短信/wait/sms/left/content
+export function wait_sms_leave_content(data) {
+  return request({
+    url: `wait/sms/left/content`,
+    method: 'put',
+    data
+  })
+}
+//商家删除等位订单开关/wait/sms/admin/cancel/enable/{merchantId}
+export function wait_sms_admin_cancel_enable(merchantId) {
+  return request({
+    url: `wait/sms/left/enable/${merchantId}`,
+    method: 'put',
+  })
+}
+//商家删除等位文案/wait/sms/admin/cancel/content
+export function wait_sms_admin_cancel_content(data) {
+  return request({
+    url: `wait/sms/admin/cancel/content`,
+    method: 'put',
+    data
+  })
+}
+
+//已签到，自动发送该信息开关/wait/sms/checkin/enable/{merchantId}
+export function wait_sms_checkin_enable(merchantId) {
+  return request({
+    url: `wait/sms/checkin/enable/${merchantId}`,
+    method: 'put',
+  })
+}
+
+//已签到，自动发送该信息文案/wait/sms/checkin/content
+export function wait_sms_checkin_content(data) {
+  return request({
+    url: `wait/sms/checkin/content`,
+    method: 'put',
+    data
+  })
+}
+
+//已入座，自动发送该信息开关/wait/sms/seat/{merchantId}
+export function wait_sms_seat_enable(merchantId) {
+  return request({
+    url: `wait/sms/seat/${merchantId}`,
+    method: 'put',
+  })
+}
+
+//已入座，自动发送该信息开关/wait/sms/seat/content
+export function wait_sms_seat_content(data) {
+  return request({
+    url: `wait/sms/seat/content`,
+    method: 'put',
+    data
+  })
+}
+//入座一段时间后，自动发送该信息开关 /wait/sms/feedback/{merchantId}
+export function wait_sms_feedback_enable(merchantId) {
+  return request({
+    url: `wait/sms/feedback${merchantId}`,
+    method: 'put',
+  })
+}
+
+//入座一段时间后，自动发送该信息文案/wait/sms/feedback/content
+export function wait_sms_feedback_content(data) {
+  return request({
+    url: `wait/sms/feedback/content`,
+    method: 'put',
+    data
+  })
+}
