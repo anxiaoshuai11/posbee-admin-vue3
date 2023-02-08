@@ -61,8 +61,8 @@
           let text = item?.text || ''
           return {
             text,
-            baseHTML: `<div contentEditable="false" class="editor-variable">${text}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`,
-            firstHTML: `<div contentEditable="false" class="editor-variable no-ml">${text}<img data-delete="true" class="iconClose" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-h5-admin/wait-pre/icon-variable-delete.png" alt=""></div>`
+            baseHTML: `<div contentEditable="false" class="editor-variable">${text}<span data-delete="true" class="iconClose">X</span></div>`,
+            firstHTML: `<div contentEditable="false" class="editor-variable no-ml">${text}<span data-delete="true" class="iconClose">X</span></div>`
           }
         })
       }
@@ -132,14 +132,14 @@
       },
       //html转文本
       HTMLtoText(HTML) {
-        let input = HTML
-        return input.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<[^>]+?>/g,'').replace(/\s+/g,' ').replace(/ /g,' ').replace(/>/g,' ');
+        // return HTML.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<span[^>]+?>X<\/span>/g,'').replace(/<[^>]+?>/g,'').replace(/\s+/g,' ').replace(/ /g,' ').replace(/>/g,' ');
+        return HTML.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<span[^>]+?>X<\/span>/g,'').replace(/<div[^>]+?>/g,' { ').replace(/<\/div>/g,' } ')
       },
       HTMLtoSubmitText(HTML) {
         //格式：亲爱的${用户名字}，你好
-        let input = HTML.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<img[^>]+?>/g,'').replace(/<div[^>]+?>/g,'${').replace(/<\/div>/g,'}')
+        let input = HTML.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<span[^>]+?>X<\/span>/g,'').replace(/<div[^>]+?>/g,'${').replace(/<\/div>/g,'}')
         this.variableText.forEach(item => {
-          input = input.replace(item.text, item.key)
+          input = input.replaceAll(item.text, item.key)
         })
         return input
       }
@@ -175,6 +175,7 @@
         margin-right: 0;
         margin-left: 0.42rem;
         cursor: pointer;
+        font-weight: bold;
       }
     }
     ::v-deep .no-ml{

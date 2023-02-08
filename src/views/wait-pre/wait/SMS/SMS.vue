@@ -43,7 +43,7 @@
       id="signIn"
       :defaultSwitch="signInSwitch"
       title="已签到，自动发送该信息"
-      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'feedback_url']"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'signIn')"
       @switchChange="(val) => switchChange(val, 'signIn')">
     </SmsTemplate>
@@ -53,7 +53,7 @@
       id="seat"
       :defaultSwitch="seatSwitch"
       title="已入座，自动发送该信息"
-      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'table_num']"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'seat')"
       @switchChange="(val) => switchChange(val, 'seat')">
     </SmsTemplate>
@@ -62,7 +62,7 @@
       id="seatTime"
       :defaultSwitch="seatTimeSwitch"
       title="入座一段时间后，自动发送该信息"
-      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'table_num']"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'seatTime')"
       @switchChange="(val) => switchChange(val, 'seat')">
     </SmsTemplate>
@@ -118,6 +118,7 @@
         if(!val.submitText.trim()) {
           return
         }
+        console.log('====val===', val)
         let params = {
           merchantId: this.userInfo.merchantId,
           text: val.submitText || ''
@@ -208,7 +209,7 @@
       //059123163339  3米3
       getWaitSMSinvite() {
         const {merchantId} = this.userInfo
-        all_wait_sms(merchantId).then(res => {
+        all_wait_sms({merchantId}).then(res => {
 
         }).catch(err => {
 

@@ -65,12 +65,19 @@
         {key: 'customer_name', text: '门店名称'},
         {key: 'wait_num', text: '等位号码'},
         {key: 'invite_url', text: '等位URL'},
-        {key: '1', text: '反馈URL'},
-        {key: '2', text: '桌号'},
-        {key: '3', text: '就餐人数'},
-        {key: '4', text: '时间'},
-        {key: '5', text: '自动过号时间'},
-        {key: '6', text: '预约到店时间'},
+        {key: 'feedback_url', text: '反馈URL'},
+        // {key: 'wait_num', text: '桌号'},
+        {key: 'people_num', text: '就餐人数'},
+        {key: 'time', text: '时间'},
+        {key: 'noshow_time', text: '自动过号时间'},
+        //以下为预约的
+        {key: 'reservation_time', text: '预约到店时间'},
+        {key: 'notice_url', text: '预约URL'},
+        {key: 'customer_num', text: '预约人数'},
+        {key: 'merchant_name', text: '客户名称'},
+        {key: 'customer_name', text: '门店名称'},
+        {key: 'customer_num', text: '预约人数'},
+        {key: 'time', text: '提醒时间'}
       ]
       return{
         switchChecked: false,

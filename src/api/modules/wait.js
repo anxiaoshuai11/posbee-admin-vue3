@@ -76,11 +76,11 @@ export function merchant_business(data) {
 //========SMS信息设置================
 
 //获取系统发送短息内容 /wait/sms/invite
-export function all_wait_sms(data) {
+export function all_wait_sms(params) {
   return request({
     url: 'wait/sms/invite',
     method: 'get',
-    data,
+    params,
   })
 }
 
@@ -218,10 +218,10 @@ export function wait_remind_table(data) {
   })
 }
 
-//自动过号（没有回复）
+//自动过号（没有回复）/wait/setting/remind/expire/noreply
 export function wait_remind_expire_noreply(data) {
   return request({
-    url: `merchant/setting/expire/reply`,
+    url: `wait/setting/remind/expire/noreply`,
     method: 'post',
     data
   })
@@ -250,6 +250,59 @@ export function wait_option_remind(data) {
   return request({
     url: `wait/setting/option/remind`,
     method: 'post',
+    data
+  })
+}
+
+//选择时间选项，将发送消息提醒客户餐桌还需要多长时间准备 /wait/sms/remind/time
+export function wait_remind_time(data) {
+  return request({
+    url: `wait/sms/remind/time`,
+    method: 'put',
+    data
+  })
+}
+
+//餐桌准备就绪-单向短信，发送该消息/wait/sms/one/way
+export function wait_sms_one_way(data) {
+  return request({
+    url: `wait/sms/one/way`,
+    method: 'put',
+    data
+  })
+}
+
+//餐桌准备就绪-双向消息，发送该消息/wait/sms/two/way
+export function wait_sms_two_way(data) {
+  return request({
+    url: `wait/sms/two/way`,
+    method: 'put',
+    data
+  })
+}
+
+//-客户回复确认（点击1），发送该消息-/wait/sms/two/confirm
+export function wait_sms_two_confirm(data) {
+  return request({
+    url: `wait/sms/two/confirm`,
+    method: 'put',
+    data
+  })
+}
+//客户回复取消（点击0），发送该消息/wait/sms/two/confirm
+export function wait_sms_two_cancel(data) {
+  return request({
+    url: `wait/sms/two/cancel`,
+    method: 'put',
+    data
+  })
+}
+
+//餐桌准备需要更多时间，发送该消息/wait/sms/more/time
+export function wait_sms_more_time(data) {
+  return request({
+    url: `wait/sms/more/time`,
+    method: 'put',
     data
   })
 }
