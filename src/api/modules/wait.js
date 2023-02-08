@@ -1,9 +1,9 @@
 import request from '../index'
 
 //获取等位的
-export function get_wait_status_list(params) {
+export function get_wait_list(params) {
   return request({
-    url: 'wait/status/list',
+    url: 'wait/status/list/total',
     method: 'get',
     params,
   })

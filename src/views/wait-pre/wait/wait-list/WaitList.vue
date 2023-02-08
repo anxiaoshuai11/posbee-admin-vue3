@@ -51,6 +51,7 @@
               align="right"
               start-placeholder="开始日期"
               end-placeholder="结束日期"
+              format="yyyy-MM-dd hh:mm:ss A"
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </b-form-group>
@@ -86,7 +87,13 @@
         </b-tabs>
         <TableSet :defaultColumns="defaultColumns" @change="tableHeaderChange"></TableSet>
       </div>
-      <Table :tableColumns="tableColumns"  :tableData="tableData"></Table>
+      <Table
+          :tableColumns="tableColumns"
+          :tableData="tableData"
+          :totalRows="totalRows"
+          :orderStatusOption="orderStatusOption"
+          :sourceOption="sourceOption">
+      </Table>
     </div>
   </div>
 </template>
@@ -95,7 +102,10 @@
   import Table from './components/Table'
   import TableSet from './components/TableSet'
   import vSelect from 'vue-select'
-  import {get_wait_status_list, get_common_dictionary} from '@/api/modules/wait'
+  import {
+    get_wait_list,
+    get_common_dictionary
+  } from '@/api/modules/wait'
   import {mapState} from 'vuex'
 
   export default {
@@ -107,6 +117,7 @@
     data() {
       return {
         datePicker: [],
+        totalRows: 0,
         orderStatus: {label: '所有状态'},
         source: {label: '所有渠道'},
         //关键词搜索
@@ -124,7 +135,7 @@
         tableColumns: [
           {key: 'userInfo', label: '客户信息', active: true},
           {key: 'tableInfo', label: '桌位信息',active: true },
-          {key: 'arrivalTime', label: '到店时间', active: true },
+          {key: 'arrivalTime', label: '提交时间', active: true },
           {key: 'waitTime', label: '等待/预估时长', active: true},
           {key: 'orderStatus', label: '订单状态', active: true},
           {key: 'source', label: '来源渠道', active: true},
@@ -132,7 +143,11 @@
           {key: 'actions' , label: '操作'},
         ],
         tableData: [],
-        defaultColumns: []
+        defaultColumns: [],
+        page: {
+          pageSize: 20,
+          pageNum: 1
+        }
       }
     },
     computed: {
@@ -143,7 +158,13 @@
       },
       status() {
         let obj = this.orderStatusOption.find(item => item.label === this.orderStatus.label)
-        return obj ? obj.value : ''
+        return obj ? obj.value : '1,2,3,4,,5,6,7,8,9'
+      },
+      startTime() {
+        return this.datePicker[0]?.getTime()
+      },
+      endTime() {
+        return this.datePicker[1]?.getTime()
       }
     },
     mounted() {
@@ -165,16 +186,21 @@
       tableHeaderChange(val) {
         this.tableColumns = val
       },
-      async getWaitList() {
+      getWaitList() {
         let params = {
           merchantId: this.userInfo.merchantId,
           status: this.status,
-          joinType: this.joinType
+          joinType: this.joinType,
+          //排序，1是倒叙
+          sortType: 2,
+          ...this.page
         }
-        const res = await get_wait_status_list(params)
-        if(res) {
-          this.tableData = res
-        }
+        get_wait_list(params).then(res => {
+          if(res) {
+            this.tableData = res.list
+            this.totalRows = res.total || 0
+          }
+        })
       },
       getSelectOptions() {
         //等位状态

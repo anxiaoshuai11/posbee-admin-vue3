@@ -11,43 +11,42 @@
     >
       <template #cell(userInfo)="{item}">
         <div class="ws-noWrp">
-          <div class="color333">李磊</div>
-          <div class="color999">1363121212</div>
+          <div class="color333">{{item.customerName}}</div>
+          <div class="color999">{{item.mobile}}</div>
         </div>
       </template>
       <template #cell(tableInfo)="{item}">
         <div class="ws-noWrp">
-          <div class="color333">A3(5)</div>
-          <div class="color333">5号桌</div>
+          <div class="color333">{{setTableInfo(item)}}</div>
+          <!--<div class="color333">5号桌</div>-->
         </div>
       </template>
       <template #cell(arrivalTime)="{item}">
         <div class="ws-noWrp">
-          <div class="color333">07:58:11 PM</div>
-          <div class="color999">2022-12-31</div>
+          <div class="color333">{{setCreatTime(item).hhss}}</div>
+          <div class="color999">{{setCreatTime(item).year}}</div>
         </div>
       </template>
       <template #cell(waitTime)="{item}">
-        <div class="color333">01 时45 分33 秒</div>
-        <div style="color: #999999">10-20分钟</div>
+        <div class="color333">{{startTimeReduceFun(item).reduce}}</div>
+        <div style="color: #999999">{{startTimeReduceFun(item).text}}</div>
       </template>
       <template #cell(orderStatus)="{item}">
        <div class="ws-noWrp">
-         <div class="color333">已入座</div>
-         <div class="color999">部分到达</div>
+         <div class="color333">{{setOrderStatus(item)}}</div>
+         <!--<div class="color999">部分到达</div>-->
        </div>
       </template>
       <template #cell(source)="{item}">
-        <div class="color333 ws-noWrp">门店取号</div>
+        <div class="color333 ws-noWrp">{{setSource(item)}}</div>
       </template>
       <template #cell(remark)="{item}">
-        <div class="ws-noWrp">
-          <div class="color333">客户: 随风倒十分发士大夫的</div>
-          <div class="color333">商户: 傻傻的发呆士大夫十分是</div>
+        <div class="ws-noWrp" v-if="item.remark">
+          <div class="color333">商户: {{item.remark}}</div>
         </div>
       </template>
-      <template #cell(actions)="data">
-        <ActionDropdown @detailBtn="openDetailDialog"></ActionDropdown>
+      <template #cell(actions)="{item}">
+        <ActionDropdown @action="actionFun" :item="item"></ActionDropdown>
       </template>
     </b-table>
     <Pagination
@@ -56,16 +55,23 @@
       @pagination=""
     />
     <DetailModel ref="DetailModel"></DetailModel>
+    <RemarkModal ref="RemarkModal"></RemarkModal>
+    <ArrivalModal ref="ArrivalModal"></ArrivalModal>
   </div>
 </template>
 
 <script>
   import DetailModel from './DetailModal'
+  import RemarkModal from './RemarkModal'
+  import ArrivalModal from './ArrivalModal'
   import ActionDropdown from './ActionDropdown'
+  import {formatAMPM , dateFormate, formatSeconds} from '@/utils/time'
 
   export default {
     components: {
       DetailModel,
+      RemarkModal,
+      ArrivalModal,
       ActionDropdown,
     },
     props: {
@@ -76,19 +82,86 @@
       tableData: {
         type: Array,
         default: () => {}
+      },
+      totalRows: {
+        type: [Number, String],
+        default: 0
+      },
+      sourceOption: {
+        type: Array,
+        default: () => []
+      },
+      orderStatusOption: {
+        type: Array,
+        default: () => []
       }
     },
     data() {
       return {
-        totalRows: 0
+
       }
     },
     methods: {
-      openDetailDialog() {
-        this.$refs['DetailModel'].visible = true
+      actionFun(btn, row) {
+        const {type} = btn
+        if(type === 'seat') {
+
+        }else if(type === 'detail') {
+          this.$refs['DetailModel'].visible = true
+        }else if (type === 'remark') {
+          this.$refs['RemarkModal'].visible = true
+        }else if(type === 'arrivalState') {
+          this.$refs['ArrivalModal'].visible = true
+        }else if(type === 'waitTime') {
+
+        }else if (type === 'signIn') {
+
+        }else if (type === 'finish') {
+
+        }else if (type === 'restore') {
+
+        }else if (type === 'signOver') {
+
+        }else if (type === 'delete') {
+
+        }
       },
       closeDetailDialog() {
         this.$refs['DetailModel'].visible = false
+      },
+      setTableInfo(item) {
+        if(!item.ticketNum && !item.customerNum) {
+          return '-'
+        }
+        return `${item.ticketNum || '-'} (${item.customerNum || '-'})`
+      },
+      setCreatTime(item) {
+        return {
+          hhss: formatAMPM(new Date(item.createTime), 'hh:mm:ss'),
+          year: dateFormate(new Date(item.createTime), 'yyyy-MM-dd'),
+        }
+      },
+      startTimeReduceFun(item) {
+        let obj = {
+          reduce: '',
+          text: ''
+        }
+        if(item.timerStartTime){
+          let startTime = {...JSON.parse(item.timerStartTime)}
+          let mm = (Date.now() - startTime.startTime) / 1000
+          obj.reduce = formatSeconds(mm)
+          let option = {...JSON.parse(item.timeStart)}
+          obj.text = option.text
+        }
+        return obj
+      },
+      setSource(item) {
+        let obj = this.sourceOption?.find(obj => item.joinType == obj.value)
+        return obj ? obj.label : '-'
+      },
+      setOrderStatus(item) {
+        let obj = this.orderStatusOption?.find(obj => item.status == obj.value)
+        return obj ? obj.label : '-'
       }
     }
   }

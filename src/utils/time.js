@@ -24,3 +24,78 @@ export function getweekday(date) {
   let week = weekArray[new Date(date).getDay()]
   return week
 }
+//时间格式化：12h制
+export function formatAMPM (now,formate) {
+  now = now || new Date();
+  let y = now.getFullYear();
+  let m = now.getMonth() + 1;
+  let d = now.getDate();
+  let h = now.getHours();
+  let mm = now.getMinutes();
+  let s = now.getSeconds();
+  let str;
+  if(h>=12) {
+    if(h > 12) {
+      h -= 12;
+    }
+    str = " PM";
+  }else{
+    if (h == 0) {
+      h = 12;
+    }
+    str = " AM";
+  }
+  h = h < 10 ? "0" + h : h;
+  d = d < 10 ? "0" + d : d;
+  m = m < 10 ? "0" + m : m;
+  mm = mm < 10 ? "0" + mm : mm;
+  s = s < 10 ? "0" + s : s;
+  let xy = ''
+  if(formate === 'hh:mm')  {
+    xy = `${h}:${mm}`
+  }else if(formate === 'hh:mm:ss') {
+    xy = `${h}:${mm}:${s}`
+  }else{
+    xy = `${y}/${m}/${d} ${h}:${mm}`
+  }
+  xy += str;
+  return xy
+}
+/**
+ * 格式化秒
+ * @param int  value 总秒数
+ * @return string result 格式化后的字符串
+ */
+function formatSeconds(value) {
+  var theTime = parseInt(value);// 需要转换的时间秒
+  var theTime1 = 0;// 分
+  var theTime2 = 0;// 小时
+  var theTime3 = 0;// 天
+  if(theTime > 60) {
+    theTime1 = parseInt(theTime/60);
+    theTime = parseInt(theTime%60);
+    if(theTime1 > 60) {
+      theTime2 = parseInt(theTime1/60);
+      theTime1 = parseInt(theTime1%60);
+      if(theTime2 > 24){
+        //大于24小时
+        theTime3 = parseInt(theTime2/24);
+        theTime2 = parseInt(theTime2%24);
+      }
+    }
+  }
+  var result = '';
+  if(theTime > 0){
+    result = ""+parseInt(theTime)+"秒";
+  }
+  if(theTime1 > 0) {
+    result = ""+parseInt(theTime1)+"分"+result;
+  }
+  if(theTime2 > 0) {
+    result = ""+parseInt(theTime2)+"时"+result;
+  }
+  if(theTime3 > 0) {
+    result = ""+parseInt(theTime3)+"天"+result;
+  }
+  return result;
+}
