@@ -10,11 +10,11 @@
         <div class="d-flex">
           <!--人数规模名称-->
           <div class="scale--inputWrp">
-            <b-form-input type="text" class="w-112" v-model="item.name" placeholder="人数规模名称"/>
+            <b-form-input type="text" class="w-112" v-model="item.tableName" placeholder="人数规模名称"/>
           </div>
           <!--规模前缀-->
           <div class="scale--inputWrp">
-            <b-form-input type="text" class="w-112" v-model="item.scale" placeholder="规模前缀"/>
+            <b-form-input type="text" class="w-112" v-model="item.serialName" placeholder="规模前缀"/>
           </div>
           <!--人数范围-->
           <div class="scale--inputWrp d-flex align-items-center">
@@ -43,24 +43,44 @@
 </template>
 
 <script>
+  import {
+    wait_setting_party,
+    get_wait_setting_party
+  } from '@/api/modules/wait'
+  import {mapState} from 'vuex'
   export default {
     data() {
       return{
         peopleArr: [
-          {name: 'small', scale: 'A', minNum: 1, maxNum: 2},
-          {name: 'medium', scale: 'B', minNum: 3, maxNum: 4},
-          {name: 'large', scale: 'C', minNum: 6, maxNum: 8},
+          {tableName: 'small', serialName: 'A', minNum: 1, maxNum: 2},
+          {tableName: 'medium', serialName: 'B', minNum: 3, maxNum: 4},
+          {tableName: 'large', serialName: 'C', minNum: 6, maxNum: 8},
         ],
         confirmVisible: false,
-        curIndex: 0
+        curIndex: 0,
+        //如果是新增的话不需要传PartyTypeId
+        hasPartyTypeId: false
       }
+    },
+    computed: {
+      ...mapState('user', ['userInfo'])
+    },
+    mounted()  {
+      get_wait_setting_party({
+        merchantId: this.userInfo.merchantId
+      }).then((res) => {
+          if(res?.length) {
+            this.peopleArr = res
+            this.hasPartyTypeId = true
+          }
+      })
     },
     methods: {
       addScaleFun() {
         const {peopleArr} = this
         let obj = {
-          name: '',
-          scale: '',
+          tableName: '',
+          serialName: '',
           minNum: '',
           maxNum: ''
         }
@@ -83,7 +103,15 @@
         this.confirmVisible = true
       },
       saveBtn() {
-
+        let params = {
+          merchantId: this.userInfo.merchantId,
+          partyTypeList: [
+            ...this.peopleArr
+          ]
+        }
+        wait_setting_party(params).then(() => {
+          this.$message.success()
+        })
       }
     }
   }

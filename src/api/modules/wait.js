@@ -224,7 +224,7 @@ export function wait_remind_expire_noreply(data) {
     url: `wait/setting/remind/expire/noreply`,
     method: 'post',
     data
-  })
+  })/wait/setting/party
 }
 
 //自动过号（回复后）/wait/setting/remind/expire/checkin
@@ -304,5 +304,23 @@ export function wait_sms_more_time(data) {
     url: `wait/sms/more/time`,
     method: 'put',
     data
+  })
+}
+
+//设置桌号类型 /wait/setting/party
+export function wait_setting_party(data) {
+  return request({
+    url: `wait/setting/party`,
+    method: 'post',
+    data
+  })
+}
+
+//获取桌号类型 /wait/setting/party
+export function get_wait_setting_party(params) {
+  return request({
+    url: `wait/setting/party`,
+    method: 'get',
+    params
   })
 }
