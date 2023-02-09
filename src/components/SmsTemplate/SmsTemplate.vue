@@ -11,10 +11,11 @@
         @change="switchChange"
       >
       </b-form-checkbox>
+      <slot name="switch-left"></slot>
     </div>
     <!--插槽-->
     <slot name="top"></slot>
-    <SmsEditor @change="editorChangeFun" :variable="variableArr"></SmsEditor>
+    <SmsEditor @change="editorChangeFun" :variable="variableArr" :previewRemark="previewRemark"></SmsEditor>
     <b-button v-show="showSaveBtn" class="w-95 mt-40" variant="primary" @click="saveFun">保存</b-button>
   </div>
 </template>
@@ -57,6 +58,10 @@
       defaultSwitch: {
         type: Boolean,
         default: false
+      },
+      previewRemark: {
+        type: String,
+        default: ''
       }
     },
     data() {

@@ -12,6 +12,7 @@
     <!--等位过号，自动发送该信息-->
     <SmsTemplate
       id="waitPass"
+      class="mt-12"
       :defaultSwitch="waitPassSwitch"
       title="等位过号，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'invite_url']"
@@ -21,6 +22,7 @@
     <!--客户取消等位订单，自动发送该信息-->
     <SmsTemplate
       id="customerCancel"
+      class="mt-12"
       :defaultSwitch="customerCancelSwitch"
       title="客户取消等位订单，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
@@ -31,6 +33,7 @@
     <!--商家删除等位订单，自动发送该信息-->
     <SmsTemplate
       id="merchantDelete"
+      class="mt-12"
       :defaultSwitch="merchantDeleteSwitch"
       title="商家删除等位订单，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
@@ -41,6 +44,7 @@
     <!--已签到，自动发送该信息-->
     <SmsTemplate
       id="signIn"
+      class="mt-12"
       :defaultSwitch="signInSwitch"
       title="已签到，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
@@ -51,6 +55,7 @@
     <!--已入座，自动发送该信息-->
     <SmsTemplate
       id="seat"
+      class="mt-12"
       :defaultSwitch="seatSwitch"
       title="已入座，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
@@ -60,11 +65,17 @@
     <!--已入座，自动发送该信息-->
     <SmsTemplate
       id="seatTime"
+      class="mt-12"
       :defaultSwitch="seatTimeSwitch"
-      title="入座一段时间后，自动发送该信息"
+      title="入座后，发送邀请评分信息"
+      previewRemark="Plz txt a number from 0~5"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'seatTime')"
       @switchChange="(val) => switchChange(val, 'seat')">
+      <div slot="switch-left" class="d-flex align-items-center ml-40">
+        <span>入座后等待多久发送：</span>
+        <AppendInput v-model="feedbackTime" appendVal="分钟" placeholder="分钟"></AppendInput>
+      </div>
     </SmsTemplate>
   </div>
 </template>
@@ -104,7 +115,9 @@
         merchantDeleteSwitch: false,
         signInSwitch: false,
         seatSwitch: false,
-        seatTimeSwitch: false
+        seatTimeSwitch: false,
+        //入座后等待多久发送
+        feedbackTime: ''
       }
     },
     computed: {
@@ -118,7 +131,6 @@
         if(!val.submitText.trim()) {
           return
         }
-        console.log('====val===', val)
         let params = {
           merchantId: this.userInfo.merchantId,
           text: val.submitText || ''
@@ -152,7 +164,7 @@
         }else if(type === 'seatTime') {
           params = {
             ...params,
-            feedbackTime: Date.now()
+            feedbackTime: this.feedbackTime
           }
           wait_sms_feedback_content(params).then(() => {
             this.$message.success()

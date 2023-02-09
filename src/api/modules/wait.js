@@ -324,3 +324,21 @@ export function get_wait_setting_party(params) {
     params
   })
 }
+
+//获取等位详情wait/merchant/detail
+export function get_wait_detail(params) {
+  return request({
+    url: `wait/merchant/detail`,
+    method: 'get',
+    params
+  })
+}
+
+//编辑等位的备注/wait/remark
+export function update_wait_remark(params) {
+  return request({
+    url: `wait/remark`,
+    method: 'get',
+    params
+  })
+}

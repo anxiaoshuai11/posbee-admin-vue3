@@ -16,7 +16,12 @@ export default {
     //所有的顾客，用于多选群发消息
     allCustomerObj: {}
   },
-  getters: {},
+  getters: {
+    merchantName(state) {
+      let obj = state.merchantList.find(item => item.merchantId === state.userInfo.merchantId)
+      return obj ? obj.merchantName : ''
+    }
+  },
   mutations: {
     UPDATE_USERINFO(state, userInfo) {
       state.userInfo = userInfo

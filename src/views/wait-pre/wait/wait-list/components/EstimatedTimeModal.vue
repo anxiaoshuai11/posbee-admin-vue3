@@ -1,0 +1,64 @@
+<template>
+  <Modal
+    v-model="visible"
+    noCloseOnBackdrop
+    title="预估时长"
+    size="md"
+    @confirm=""
+    @cancel="visible = false"
+  >
+    <b-row class="mb-40 mt-40">
+      <b-col class="d-flex justify-content-center">
+        <div class="arrival d-flex justify-content-center align-items-center"
+             :class="item.active ? 'arrival-active' : ''"
+             @click="arrivalClick(index)"
+             v-for="(item, index) in arrivalArr" :key="index">{{item.text}}</div>
+      </b-col>
+    </b-row>
+  </Modal>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        visible: false,
+        arrivalArr: [
+          {status: '6', text: '全部到达', active: false},
+          {status: '5', text: '部分到达', active: false},
+          {status: '1', text: '未到达', active: false},
+        ]
+      }
+    },
+    methods: {
+      arrivalClick(index) {
+        this.arrivalArr = this.arrivalArr.map((item, i) => {
+          item.active = false
+          if(index === i) {
+            item.active = true
+          }
+          return item
+        })
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+  .arrival{
+    width: 7rem;
+    height: 3.5rem;
+    border: 1px solid #E6E6E6;
+    border-radius: 0.28rem;
+    cursor: pointer;
+  }
+  .arrival ~ .arrival{
+    margin-left: 1rem;
+  }
+  .arrival-active{
+    background-color: #31C989;
+    border: 1px solid #31C989;
+    color: #ffffff;
+  }
+</style>

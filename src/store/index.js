@@ -11,6 +11,7 @@ import user from './user'
 import menu from './menu'
 import im from './im'
 import merchant from './merchant/index'
+import wait from './wait/index'
 
 Vue.use(Vuex)
 
@@ -23,6 +24,7 @@ export default new Vuex.Store({
     menu,
     im,
     merchant,
+    wait,
     'app-ecommerce': ecommerceStoreModule,
   },
   strict: process.env.DEV,

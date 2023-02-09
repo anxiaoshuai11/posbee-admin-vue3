@@ -47,8 +47,8 @@
 
 <style lang="scss" scoped>
  .arrival{
-    width: 8rem;
-    height: 4rem;
+    width: 35%;
+    height: 3.5rem;
     border: 1px solid #E6E6E6;
     border-radius: 0.28rem;
     cursor: pointer;

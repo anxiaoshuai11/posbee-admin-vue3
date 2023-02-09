@@ -14,7 +14,10 @@
       </div>
       <div class="editor--previewWrp pl-40 pr-40 pt-40">
         <div class="color999">短信预览</div>
-        <div class="mt-20 color333">{{previewText}}</div>
+        <div class="mt-20 color333">
+          <div>{{previewText}}</div>
+          <div v-if="previewRemark && previewText">{{previewRemark}}</div>
+        </div>
       </div>
     </div>
     <div class="editor--variableWrp mt-20  d-flex align-items-center">
@@ -33,6 +36,10 @@
       variable: {
         type: Array,
         default: () => []
+      },
+      previewRemark: {
+        type: String,
+        default: ''
       }
     },
     data() {

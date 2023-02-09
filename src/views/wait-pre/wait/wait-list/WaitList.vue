@@ -91,7 +91,6 @@
           :tableColumns="tableColumns"
           :tableData="tableData"
           :totalRows="totalRows"
-          :orderStatusOption="orderStatusOption"
           :sourceOption="sourceOption">
       </Table>
     </div>
@@ -207,6 +206,8 @@
         get_common_dictionary({code: 'WAITLIST_STATUS'}).then(({codeValue}) => {
           if(codeValue) {
             this.orderStatusOption = codeValue
+            //保存订单状态的配置
+            this.$store.commit('wait/SET_ORDER_STATUS_OPTION', codeValue)
             this.orderStatusOption.unshift({
               label: '所有状态',
               value: ''
@@ -217,6 +218,8 @@
         get_common_dictionary({code: 'WAITLIST_JOIN_TYPE'}).then(({codeValue}) => {
           if(codeValue) {
             this.sourceOption = codeValue
+            //保存来源渠道
+            this.$store.commit('wait/SET_SOURCE_OPTION', codeValue)
             this.sourceOption.unshift({
               label: '所有渠道',
               value: ''

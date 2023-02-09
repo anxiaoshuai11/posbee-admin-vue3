@@ -7,51 +7,47 @@
     @cancel="visible = false"
   >
     <div class="detail--header">
-      <div class="detail--header--item fontBold">仓山万达</div>
+      <div class="detail--header--item fontBold">{{merchantName}}</div>
       <div class="detail--header--item">
         <div>
-          <div class="fontBold">李雷</div>
-          <div>(+1)13212332</div>
+          <div class="fontBold">{{detail.customerName}}</div>
+          <div>{{detail.mobile}}</div>
         </div>
       </div>
       <div class="detail--header--item">
         <div>
-          <div class="fontBold">A2(3)</div>
-          <div>5号桌</div>
+          <div class="fontBold">{{detail.ticketNum}}({{detail.customerNum}})</div>
+          <!--<div>5号桌</div>-->
         </div>
       </div>
     </div>
-    <div class="detail--contentWrp">
+    <div class="detail--contentWrp mb-40">
       <div class="detail--contentWrp--content">
         <div class="itemWrp">
           <div class="itemWrp-title">订单状态</div>
-          <div class="itemWrp-text">等位中给</div>
+          <div class="itemWrp-text">{{orderStatus}}</div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">订单单号</div>
-          <div class="itemWrp-text">122212121121 </div>
+          <div class="itemWrp-text">{{detail.tId}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">到店时间</div>
+          <div class="itemWrp-title">提交时间</div>
           <div class="itemWrp-text flex-column">
-            <div>07:58:11  PM </div>
-            <div>2022-12-31</div>
+            <div class="color333">{{setTime(detail.createTime).hhss}}</div>
+            <div class="color999">{{setTime(detail.createTime).year}}</div>
           </div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">等待/预估时长</div>
           <div class="itemWrp-text flex-column">
-            <div class="itemWrp-text-main">01 时 45 分 33 秒</div>
-            <div class="itemWrp-text-remark">10-20 分钟</div>
+            <div class="color333">{{startTimeReduceFun(detail).reduce}}</div>
+            <div style="color: #999999">{{startTimeReduceFun(detail).text}}</div>
           </div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">来源渠道</div>
-          <div class="itemWrp-text">线上取号</div>
-        </div>
-        <div class="itemWrp">
-          <div class="itemWrp-title">到店方式</div>
-          <div class="itemWrp-text">自主到店</div>
+          <div class="itemWrp-text">{{source}}</div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">到达状态</div>
@@ -62,33 +58,34 @@
           <div class="itemWrp-text">等位订单</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">客户备注</div>
-          <div class="itemWrp-text">不要辣</div>
-        </div>
-        <div class="itemWrp">
           <div class="itemWrp-title">商家备注</div>
           <div class="itemWrp-text">客户要自带酒水</div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">签到时间</div>
-          <div class="itemWrp-text">—</div>
+          <div class="itemWrp-text flex-column">
+            <div class="color333">{{setTime(detail.checkinTime).hhss}}</div>
+            <div class="color999">{{setTime(detail.checkinTime).year}}</div>
+          </div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">过号时间</div>
-          <div class="itemWrp-text">—</div>
+          <div class="itemWrp-text flex-column">
+            <div class="color333">{{setTime(detail.noShowTime).hhss}}</div>
+            <div class="color999">{{setTime(detail.noShowTime).year}}</div>
+          </div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">恢复等位时间</div>
-          <div class="itemWrp-text">—</div>
-        </div>
-        <div class="itemWrp">
-          <div class="itemWrp-title"></div>
-          <div class="itemWrp-text"></div>
+          <div class="itemWrp-text flex-column">
+            <div class="color333">{{setTime(detail.ReJoinTime).hhss}}</div>
+            <div class="color999">{{setTime(detail.ReJoinTime).year}}</div>
+          </div>
         </div>
         <div class="itemWrp" style="width: 100%;">
           <div class="itemWrp-title" style="width: 15%;">标签</div>
           <div class="itemWrp-text">
-            <div class="itemWrp-text-tag">New</div>
+            <div class="itemWrp-text-tag" v-for="(item, index) in detail.userTagDTOList" :key="index">{{item.tagName}}</div>
           </div>
         </div>
       </div>
@@ -100,11 +97,69 @@
 </template>
 
 <script>
+  import {get_wait_detail} from '@/api/modules/wait'
+  import {formatAMPM , dateFormate, formatSeconds} from '@/utils/time'
+  import {mapState, mapGetters} from 'vuex'
   export default {
+    props: {
+      waitId: {
+        type: [Number, String],
+        default: ''
+      }
+    },
     data() {
       return {
-        visible: false
+        visible: false,
+        detail: {},
+
       }
+    },
+    computed: {
+      ...mapState('user', ['userInfo', 'merchantList']),
+      ...mapState('wait', ['orderStatusOption', 'sourceOption']),
+      ...mapGetters('user', ['merchantName']),
+      orderStatus() {
+        const {detail, orderStatusOption} = this
+        let obj = orderStatusOption.find(item => item.value == detail.status)
+        return obj ? obj.label : ''
+      },
+      source() {
+        const {detail, sourceOption} = this
+        let obj = sourceOption.find(item => item.value == detail.status)
+        return obj ? obj.label : ''
+      }
+    },
+    watch: {
+      waitId(newVal) {
+        get_wait_detail({
+          merchantId:  this.userInfo.merchantId,
+          waitId: newVal
+        }).then(res => {
+          this.detail = res
+        })
+      }
+    },
+    methods: {
+      setTime(time) {
+        return {
+          hhss: formatAMPM(new Date(time), 'hh:mm:ss'),
+          year: dateFormate(new Date(time), 'yyyy-MM-dd'),
+        }
+      },
+      startTimeReduceFun(item) {
+        let obj = {
+          reduce: '',
+          text: ''
+        }
+        if(item.timerStartTime){
+          let startObj = {...JSON.parse(item.timerStartTime)}
+          let mm = (Date.now() - startObj.startTime) / 1000
+          obj.reduce = formatSeconds(mm)
+          let option = {...JSON.parse(item.timeStart)}
+          obj.text = option.text
+        }
+        return obj
+      },
     }
   }
 
@@ -136,7 +191,6 @@
     &--contentWrp{
       width: 100%;
       margin-top: 1.42rem;
-      padding: 0 11%;
       &--content{
         width: 100%;
         display: flex;

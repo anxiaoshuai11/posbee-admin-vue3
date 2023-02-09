@@ -54,9 +54,10 @@
       :totalRows="totalRows"
       @pagination=""
     />
-    <DetailModel ref="DetailModel"></DetailModel>
+    <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
     <RemarkModal ref="RemarkModal"></RemarkModal>
     <ArrivalModal ref="ArrivalModal"></ArrivalModal>
+    <EstimatedTimeModal ref="EstimatedTimeModal"></EstimatedTimeModal>
   </div>
 </template>
 
@@ -64,7 +65,9 @@
   import DetailModel from './DetailModal'
   import RemarkModal from './RemarkModal'
   import ArrivalModal from './ArrivalModal'
+  import EstimatedTimeModal from './EstimatedTimeModal'
   import ActionDropdown from './ActionDropdown'
+  import {mapState} from 'vuex'
   import {formatAMPM , dateFormate, formatSeconds} from '@/utils/time'
 
   export default {
@@ -72,6 +75,7 @@
       DetailModel,
       RemarkModal,
       ArrivalModal,
+      EstimatedTimeModal,
       ActionDropdown,
     },
     props: {
@@ -91,18 +95,20 @@
         type: Array,
         default: () => []
       },
-      orderStatusOption: {
-        type: Array,
-        default: () => []
-      }
     },
     data() {
       return {
-
+        //点击时的当前列表信息
+        curItem: {}
       }
+    },
+    computed: {
+      ...mapState('wait', ['orderStatusOption'])
     },
     methods: {
       actionFun(btn, row) {
+        this.curItem = row
+        console.log("====this", this.curItem)
         const {type} = btn
         if(type === 'seat') {
 
@@ -113,7 +119,7 @@
         }else if(type === 'arrivalState') {
           this.$refs['ArrivalModal'].visible = true
         }else if(type === 'waitTime') {
-
+          this.$refs['EstimatedTimeModal'].visible = true
         }else if (type === 'signIn') {
 
         }else if (type === 'finish') {
@@ -147,8 +153,8 @@
           text: ''
         }
         if(item.timerStartTime){
-          let startTime = {...JSON.parse(item.timerStartTime)}
-          let mm = (Date.now() - startTime.startTime) / 1000
+          let startObj = {...JSON.parse(item.timerStartTime)}
+          let mm = (Date.now() - startObj.startTime) / 1000
           obj.reduce = formatSeconds(mm)
           let option = {...JSON.parse(item.timeStart)}
           obj.text = option.text
