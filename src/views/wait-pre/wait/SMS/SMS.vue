@@ -26,7 +26,7 @@
       id="customerCancel"
       class="mt-12"
       :defaultSwitch="customerCancelSwitch"
-      :defaultHTML="SMSsetting.adminCancelEnSmsHtml"
+      :defaultHTML="SMSsetting.leftEnSmsHtml"
       title="客户取消等位订单，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'customerCancel')"
@@ -233,7 +233,7 @@
         all_wait_sms({
           merchantId: this.userInfo.merchantId
         }).then(res => {
-          this.SMSsetting = res.waitlistInviteSmsHtmlVO
+          this.SMSsetting = res.waitlistInviteSmsHtmlVO || {}
           this.takeNumSwitch = res.inviteEnable === 1
           this.waitPassSwitch = res.noShowEnable  === 1
           this.customerCancelSwitch = res.adminCancelEnable === 1

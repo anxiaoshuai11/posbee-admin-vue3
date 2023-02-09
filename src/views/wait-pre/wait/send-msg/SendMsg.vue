@@ -8,7 +8,7 @@
     <SmsTemplate
       class="mt-12"
       id="prepareTime"
-      :defaultSwitch="false"
+      :defaultHTML="SMSsetting.remindEnSmsHtml"
       :showSwitch="false"
       title="选择时间选项，将发送消息提醒客户餐桌还需要多长时间准备"
       :defaultVariable="['merchant_name', 'customer_name', 'people_num', 'time']"
@@ -19,7 +19,7 @@
     <SmsTemplate
       class="mt-12"
       id="oneWay"
-      :defaultSwitch="false"
+      :defaultHTML="SMSsetting.oneWayEnSmsHtml"
       :showSwitch="false"
       title="餐桌准备就绪-单向短信，发送该消息。（应用于播音、单向短信）"
       :defaultVariable="['merchant_name', 'customer_name', 'people_num']"
@@ -33,6 +33,7 @@
         id="twoWay"
         noPadding
         :showSaveBtn="false"
+        :defaultHTML="SMSsetting.twoWayEnSmsHtml"
         :defaultSwitch="false"
         :showSwitch="false"
         title="餐桌准备就绪-双向消息，发送该消息"
@@ -45,6 +46,7 @@
         id="confirm"
         class="mt-40"
         noPadding
+        :defaultHTML="SMSsetting.twoWayConfirmEnSmsHtml"
         :showSaveBtn="false"
         :defaultSwitch="false"
         :showSwitch="false"
@@ -58,6 +60,7 @@
         id="cancel"
         class="mt-40"
         noPadding
+        :defaultHTML="SMSsetting.twoWayCancelEnSmsHtml"
         :showSaveBtn="false"
         :defaultSwitch="false"
         :showSwitch="false"
@@ -74,6 +77,7 @@
       class="mt-12"
       id="moreTime"
       :defaultSwitch="false"
+      :defaultHTML="SMSsetting.moreTimeEnSmsHtml"
       :showSwitch="false"
       title="餐桌准备需要更多时间，发送该消息"
       :defaultVariable="['merchant_name', 'customer_name', 'people_num']"
@@ -110,7 +114,9 @@
         confirmObj: {},
         cancelObj: {},
         baseSet: {},
-        msgBtnSet: {}
+        msgBtnSet: {},
+        //保存html
+        SMSsetting: {}
       }
     },
     computed: {
@@ -144,6 +150,7 @@
             noticeOption,
             remindTimeOption
           }
+          this.SMSsetting = res.waitlistNoticeSmsHtmlVO || {}
         })
       },
       saveBtn(val, type) {
@@ -152,7 +159,8 @@
         }
         let params = {
           merchantId: this.userInfo.merchantId,
-          text: val.submitText || ''
+          text: val.submitText || '',
+          htmlText: val.editorHTML
         }
         if(type === 'prepareTime') {
           wait_remind_time(params).then(() => {
@@ -181,7 +189,8 @@
         const twoWay = new Promise((resolve, reject) => {
           wait_sms_two_way({
             merchantId: this.userInfo.merchantId,
-            text: this.twoWayObj.submitText || ''
+            text: this.twoWayObj.submitText || '',
+            htmlText: this.twoWayObj.editorHTML
           }).then(() => {
             resolve()
           }).catch(() => {
@@ -191,7 +200,8 @@
         const confirm  = new Promise((resolve, reject) => {
           wait_sms_two_confirm({
             merchantId: this.userInfo.merchantId,
-            text: this.confirmObj.submitText || ''
+            text: this.confirmObj.submitText || '',
+            htmlText: this.confirmObj.editorHTML
           }).then(() => {
             resolve()
           }).catch(() => {
@@ -201,7 +211,8 @@
         const cancel = new Promise((resolve, reject) => {
           wait_sms_two_cancel({
             merchantId: this.userInfo.merchantId,
-            text: this.cancelObj.submitText || ''
+            text: this.cancelObj.submitText || '',
+            htmlText: this.cancelObj.editorHTML
           }).then(() => {
             resolve()
           }).catch(() => {

@@ -97,13 +97,35 @@
     },
     watch: {
       msgBtnSet(newVal) {
-          if(!newVal) {
-            return
-          }
-          // console.log("==newVal.noticeOption===", newVal.noticeOption)
-          // newVal.noticeOption.map(item => {
-          //
-          // })
+        if(newVal?.noticeOption){
+          let notice = []
+          JSON.parse(newVal.noticeOption).map(item => {
+            item.list.map(obj => {
+              notice.push(obj)
+            })
+          })
+          this.msgmode = this.msgmode.map(item => {
+            if(notice.some(obj => obj.mode === item.mode)) {
+              item.active = true
+            }
+            return item
+          })
+        }
+        if(newVal?.remindTimeOption) {
+          let remind =  JSON.parse(newVal.remindTimeOption)
+          this.timemode = this.timemode.map(item => {
+            if(remind.some(obj => obj.mode === item.mode)) {
+              item.active = true
+            }
+            return item
+          })
+          this.othermode = this.othermode.map(item => {
+            if(remind.some(obj => obj.mode === item.mode)) {
+              item.active = true
+            }
+            return item
+          })
+        }
       }
     },
     methods: {
