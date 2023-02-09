@@ -61,7 +61,7 @@
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-95"
-            @click="getWaitList"
+            @click="queryList"
           >
             查询
           </b-button>
@@ -126,10 +126,11 @@
         //订单状态
         orderStatusOption: [],
         statusTabs: [
-          {title: '全部记录', active: true},
-          {title: '等位中', active: false},
-          {title: '已过号', active: false},
-          {title: '已取消', active: false},
+          {status: '', title: '全部记录', active: true},
+          {status: '1', title: '等位中', active: false},
+          {status: '4', title: '已入座', active: false},
+          {status: '3,10', title: '已过号', active: false},
+          {status: '2', title: '已取消', active: false},
         ],
         tableColumns: [
           {key: 'userInfo', label: '客户信息', active: true},
@@ -143,8 +144,8 @@
         ],
         tableData: [],
         defaultColumns: [],
-        page: {
-          pageSize: 20,
+        pagination: {
+          pageSize: 10,
           pageNum: 1
         }
       }
@@ -160,10 +161,16 @@
         return obj?.value || '1,2,3,4,,5,6,7,8,9'
       },
       startTime() {
-        return this.datePicker[0]?.getTime()
+        if(this.datePicker?.length) {
+          return this.datePicker[0]?.getTime()
+        }
+        return ''
       },
       endTime() {
-        return this.datePicker[1]?.getTime()
+        if(this.datePicker?.length) {
+          return this.datePicker[1]?.getTime()
+        }
+        return ''
       }
     },
     mounted() {
@@ -171,7 +178,10 @@
       this.getWaitList()
       this.getSelectOptions()
       //全局定义更新等位列表的方法
-      this.$bus.$on('updateWaitList', () => {
+      this.$bus.$on('updateWaitList', (pagination) => {
+        if(pagination) {
+          this.pagination = pagination
+        }
         this.getWaitList()
       });
     },
@@ -181,22 +191,43 @@
           item.active = false
           if (index === i) {
             item.active = true
+            this.pagination.pageNum = 1
+            this.getWaitList(item.status)
           }
           return item
         })
+      },
+      //查询列表
+      queryList() {
+        //查询状态的tabs是否包含其中,实现联动
+        let obj = this.statusTabs.some(item => item.status === this.status)
+        if(obj) {
+          this.statusTabs = this.statusTabs.map(item => {
+            item.active = item.status === this.status
+            return item
+          })
+        }else {
+          this.statusTabs = this.statusTabs.map((item, index) => {
+            item.active = index === 0
+            return item
+          })
+        }
+        this.getWaitList()
       },
       //表头改变了
       tableHeaderChange(val) {
         this.tableColumns = val
       },
-      getWaitList() {
+      getWaitList(status) {
         let params = {
           merchantId: this.userInfo.merchantId,
-          status: this.status,
+          status: status ? status : this.status,
           joinType: this.joinType,
           //排序，1是倒叙
           sortType: 2,
-          ...this.page
+          startTime: this.startTime,
+          endTime: this.endTime,
+          ...this.pagination
         }
         get_wait_list(params).then(res => {
           if(res) {

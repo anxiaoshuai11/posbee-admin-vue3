@@ -9,7 +9,7 @@
     <template v-slot:modal-header>
       <div class="d-flex w-100 justify-content-between align-items-center">
         <div class="font-weight-bolder color333">{{modalTitle}}</div>
-        <img class="close-btn" src="../../assets/image/modal/icon-close.svg" @click="$emit('cancel')" alt="">
+        <img class="close-btn" src="../../assets/image/modal/icon-close.svg" @click="cancelBtn" alt="">
       </div>
     </template>
     <div class="mt-8 mb-28" v-if="modalType === 'confirm'">
