@@ -29,7 +29,7 @@
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">订单单号</div>
-          <div class="itemWrp-text">{{detail.tId}}</div>
+          <div class="itemWrp-text">{{detail.tid}}</div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">提交时间</div>
@@ -78,8 +78,8 @@
         <div class="itemWrp">
           <div class="itemWrp-title">恢复等位时间</div>
           <div class="itemWrp-text flex-column">
-            <div class="color333">{{setTime(detail.ReJoinTime).hhss}}</div>
-            <div class="color999">{{setTime(detail.ReJoinTime).year}}</div>
+            <div class="color333">{{setTime(detail.reJoinTime).hhss}}</div>
+            <div class="color999">{{setTime(detail.reJoinTime).year}}</div>
           </div>
         </div>
         <div class="itemWrp" style="width: 100%;">

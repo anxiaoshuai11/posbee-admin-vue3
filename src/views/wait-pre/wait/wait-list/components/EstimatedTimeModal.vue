@@ -4,40 +4,84 @@
     noCloseOnBackdrop
     title="预估时长"
     size="md"
-    @confirm=""
+    @confirm="confirmBtn"
     @cancel="visible = false"
   >
-    <b-row class="mb-40 mt-40">
-      <b-col class="d-flex justify-content-center">
-        <div class="arrival d-flex justify-content-center align-items-center"
+    <b-row class="mb-40 mt-20 d-flex justify-content-center">
+      <b-col lg="10" md="10" sm="10" class="d-flex flex-wrap">
+        <div class="arrival d-flex justify-content-center align-items-center mt-24 "
              :class="item.active ? 'arrival-active' : ''"
              @click="arrivalClick(index)"
-             v-for="(item, index) in arrivalArr" :key="index">{{item.text}}</div>
+             v-for="(item, index) in timeOptions" :key="index">{{item.text}}</div>
       </b-col>
     </b-row>
   </Modal>
 </template>
 
 <script>
+  import {
+    get_setting_timer,
+    wait_timer_again
+  } from '@/api/modules/wait'
+  import {mapState} from 'vuex'
   export default {
+    props: {
+      curItem: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return {
         visible: false,
-        arrivalArr: [
-          {status: '6', text: '全部到达', active: false},
-          {status: '5', text: '部分到达', active: false},
-          {status: '1', text: '未到达', active: false},
-        ]
+        timeOptions: []
       }
+    },
+    computed: {
+      ...mapState('user', ['userInfo'])
+    },
+    watch: {
+      curItem(newVal) {
+        let timeStart = JSON.parse(newVal.timeStart)
+        this.timeOptions = this.timeOptions.map(item => {
+          item.active = false
+          if(item.id === timeStart?.id) {
+            item.active = true
+          }
+          return item
+        })
+      }
+    },
+    mounted() {
+      get_setting_timer({
+        merchantId: this.userInfo.merchantId
+      }).then(res => {
+        let arr = JSON.parse(res) || []
+        this.timeOptions = arr.map(item => {
+          item.active = false
+          return item
+        })
+      })
     },
     methods: {
       arrivalClick(index) {
-        this.arrivalArr = this.arrivalArr.map((item, i) => {
+        this.timeOptions = this.timeOptions.map((item, i) => {
           item.active = false
           if(index === i) {
             item.active = true
           }
           return item
+        })
+      },
+      confirmBtn() {
+        let timeStart = this.timeOptions.find(item => item.active)
+        wait_timer_again({
+          waitId: this.curItem.waitId,
+          merchantId: this.userInfo.merchantId,
+          timeStart
+        }).then(() => {
+          this.visible = false
+          this.$message.success()
         })
       }
     }
@@ -47,14 +91,15 @@
 
 <style lang="scss" scoped>
   .arrival{
-    width: 7rem;
+    width: 8rem;
     height: 3.5rem;
     border: 1px solid #E6E6E6;
     border-radius: 0.28rem;
     cursor: pointer;
+    margin-right: 1rem;
   }
   .arrival ~ .arrival{
-    margin-left: 1rem;
+
   }
   .arrival-active{
     background-color: #31C989;

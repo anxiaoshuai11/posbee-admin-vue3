@@ -335,10 +335,37 @@ export function get_wait_detail(params) {
 }
 
 //编辑等位的备注/wait/remark
-export function update_wait_remark(params) {
+export function update_wait_remark(data) {
   return request({
     url: `wait/remark`,
-    method: 'get',
-    params
+    method: 'put',
+    data
+  })
+}
+
+//设置等位的状态/wait/status
+export function update_wait_status(data) {
+  return request({
+    url: `wait/status`,
+    method: 'put',
+    data
+  })
+}
+
+//获取计时器设置/wait/setting/timer
+export function get_setting_timer(params) {
+  return request({
+    url: 'wait/setting/timer',
+    method: 'GET',
+    params,
+    debug: false
+  })
+}
+//重新计时/wait/timer
+export function wait_timer_again(data) {
+  return request({
+    url: `wait/timer`,
+    method: 'PUT',
+    data,
   })
 }

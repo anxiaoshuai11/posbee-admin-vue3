@@ -157,7 +157,7 @@
       },
       status() {
         let obj = this.orderStatusOption.find(item => item.label === this.orderStatus.label)
-        return obj ? obj.value : '1,2,3,4,,5,6,7,8,9'
+        return obj?.value || '1,2,3,4,,5,6,7,8,9'
       },
       startTime() {
         return this.datePicker[0]?.getTime()
@@ -170,6 +170,10 @@
       this.defaultColumns =  this.tableColumns
       this.getWaitList()
       this.getSelectOptions()
+      //全局定义更新等位列表的方法
+      this.$bus.$on('updateWaitList', () => {
+        this.getWaitList()
+      });
     },
     methods: {
       changeTableTab(index) {

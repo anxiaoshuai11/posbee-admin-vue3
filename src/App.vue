@@ -5,6 +5,13 @@
     </component>
 
     <scroll-to-top v-if="enableScrollToTop" />
+    <Modal
+      v-model="visible"
+      :content="content"
+      size="md"
+      modalType="confirm"
+      @cancel="cancelCallback"
+      @confirm="confirmCallback"></Modal>
   </div>
 </template>
 
@@ -27,6 +34,7 @@ const LayoutHorizontal = () =>
 const LayoutFull = () => import('@/layouts/full/LayoutFull.vue')
 import {parseURLParams} from './utils/URL'
 import { getMerchantList, getMerchantDetail } from '@/api/modules/merchant'
+import Modal from './components/Modal/Modal'
 
 export default {
   components: {
@@ -34,7 +42,7 @@ export default {
     LayoutHorizontal,
     LayoutVertical,
     LayoutFull,
-
+    Modal,
     ScrollToTop,
   },
   // ! We can move this computed: layout & contentLayoutType once we get to use Vue 3
@@ -89,6 +97,15 @@ export default {
   created() {
     this.redirectPage()
   },
+  mounted() {
+    //定义全局的确认弹窗
+    this.$bus.$on('confirmModal', ({visible,content, confirmCallback, cancelCallback}) => {
+      this.visible = visible
+      this.content = content
+      this.confirmCallback = confirmCallback
+      this.cancelCallback = cancelCallback
+    })
+  },
   setup() {
     const { skin, skinClasses } = useAppConfig()
     const { enableScrollToTop } = $themeConfig.layout
@@ -118,6 +135,11 @@ export default {
     return {
       skinClasses,
       enableScrollToTop,
+      //确认弹窗
+      content: '',
+      visible: false,
+      confirmCallback: () => {},
+      cancelCallback: () => {}
     }
   },
   methods: {
@@ -131,7 +153,7 @@ export default {
         store.dispatch('user/silentLogin', res)
         this.$router.replace('/')
       }
-    }
+    },
   }
 }
 </script>

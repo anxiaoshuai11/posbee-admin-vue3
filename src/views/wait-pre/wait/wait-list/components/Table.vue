@@ -55,9 +55,9 @@
       @pagination=""
     />
     <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
-    <RemarkModal ref="RemarkModal"></RemarkModal>
+    <RemarkModal ref="RemarkModal" :curItem="curItem"></RemarkModal>
     <ArrivalModal ref="ArrivalModal"></ArrivalModal>
-    <EstimatedTimeModal ref="EstimatedTimeModal"></EstimatedTimeModal>
+    <EstimatedTimeModal ref="EstimatedTimeModal" :curItem="curItem"></EstimatedTimeModal>
   </div>
 </template>
 
@@ -68,7 +68,14 @@
   import EstimatedTimeModal from './EstimatedTimeModal'
   import ActionDropdown from './ActionDropdown'
   import {mapState} from 'vuex'
-  import {formatAMPM , dateFormate, formatSeconds} from '@/utils/time'
+  import {
+    formatAMPM,
+    dateFormate,
+    formatSeconds
+  } from '@/utils/time'
+  import {
+    update_wait_status
+  } from '@/api/modules/wait'
 
   export default {
     components: {
@@ -99,11 +106,15 @@
     data() {
       return {
         //点击时的当前列表信息
-        curItem: {}
+        curItem: {},
       }
     },
     computed: {
-      ...mapState('wait', ['orderStatusOption'])
+      ...mapState('wait', ['orderStatusOption']),
+      ...mapState('user', ['userInfo'])
+    },
+    mounted(){
+
     },
     methods: {
       actionFun(btn, row) {
@@ -111,7 +122,13 @@
         console.log("====this", this.curItem)
         const {type} = btn
         if(type === 'seat') {
-
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: `确认入座 ${row.customerName} 吗？`,
+            confirmCallback: () => {
+              this.updateStatus(4)
+            },
+          })
         }else if(type === 'detail') {
           this.$refs['DetailModel'].visible = true
         }else if (type === 'remark') {
@@ -131,6 +148,17 @@
         }else if (type === 'delete') {
 
         }
+      },
+      updateStatus(status) {
+        let params = {
+          status,
+          waitId: this.curItem?.waitId
+        }
+        update_wait_status(params).then(res => {
+          this.$bus.$emit('updateWaitList')
+          this.$bus.$emit('confirmModal', {visible: false})
+          this.$message.success()
+        })
       },
       closeDetailDialog() {
         this.$refs['DetailModel'].visible = false
@@ -156,6 +184,8 @@
           let startObj = {...JSON.parse(item.timerStartTime)}
           let mm = (Date.now() - startObj.startTime) / 1000
           obj.reduce = formatSeconds(mm)
+        }
+        if(item.timeStart) {
           let option = {...JSON.parse(item.timeStart)}
           obj.text = option.text
         }

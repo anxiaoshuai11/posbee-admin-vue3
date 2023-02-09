@@ -21,7 +21,7 @@
         <b-button
           class="resetBtn w-95 cancel-btn mr-20"
           variant="outline-primary"
-          @click="$emit('cancel')"
+          @click="cancelBtn"
         >取消
         </b-button>
         <b-button
@@ -127,6 +127,12 @@
       },
       visible(newVal) {
         this.$emit('input', newVal)
+      }
+    },
+    methods: {
+      cancelBtn() {
+        this.$emit('cancel')
+        this.visible = false
       }
     }
   }

@@ -1,7 +1,7 @@
 <template>
   <div class="ws-noWrp">
-    <span class="seatBtn" v-if="showDetailBtn">详情</span>
-    <span class="seatBtn" v-if="!showDetailBtn">入座</span>
+    <span class="seatBtn" v-if="showDetailBtn" @click="handleClick({type: 'detail', text: '详情'})">详情</span>
+    <span class="seatBtn" v-if="!showDetailBtn" @click="handleClick({type: 'seat', text: '入座'})">入座</span>
     <b-dropdown
       variant="link"
       no-caret

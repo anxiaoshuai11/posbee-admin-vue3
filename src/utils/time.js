@@ -66,7 +66,7 @@ export function formatAMPM (now,formate) {
  * @param int  value 总秒数
  * @return string result 格式化后的字符串
  */
-function formatSeconds(value) {
+export function formatSeconds(value) {
   var theTime = parseInt(value);// 需要转换的时间秒
   var theTime1 = 0;// 分
   var theTime2 = 0;// 小时
