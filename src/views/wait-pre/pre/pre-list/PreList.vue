@@ -83,7 +83,6 @@
       </div>
       <Table></Table>
     </div>
-
   </div>
 </template>
 

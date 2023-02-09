@@ -83,11 +83,13 @@
         <AppendInput v-model="feedbackTime" appendVal="分钟" placeholder="分钟"></AppendInput>
       </div>
     </SmsTemplate>
+    <SideNavigation></SideNavigation>
   </div>
 </template>
 
 <script>
   import SmsTemplate from '@/components/SmsTemplate/SmsTemplate'
+  import SideNavigation from '@/components/SideNavigation/SideNavigation'
   import {mapState} from 'vuex'
   import {
     all_wait_sms,
@@ -110,7 +112,8 @@
 
   export default {
     components: {
-      SmsTemplate
+      SmsTemplate,
+      SideNavigation
     },
     data() {
       return {

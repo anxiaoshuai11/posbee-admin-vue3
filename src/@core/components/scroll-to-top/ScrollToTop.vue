@@ -1,10 +1,21 @@
 <template>
   <div
-    class="btn-scroll-to-top"
+    class="btn-scroll-to-top d-flex flex-column"
     :class="{'show': y > 250}"
   >
     <!-- We have wrapper because ripple effect give position relative to this absolute positioned btn -->
     <!-- Hence due to that our btn get lost -->
+    <b-button
+      v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+      variant="primary"
+      class="btn-icon mb-20"
+      @click.stop="openSide"
+    >
+      <feather-icon
+        icon="AlignLeftIcon"
+        size="16"
+      />
+    </b-button>
     <b-button
       v-ripple.400="'rgba(255, 255, 255, 0.15)'"
       variant="primary"
@@ -41,10 +52,13 @@ export default {
         behavior: 'smooth',
       })
     }
-
     return { y, scrollToTop }
   },
-
+  methods: {
+    openSide() {
+      this.$bus.$emit('openSlideNav')
+    }
+  }
 }
 </script>
 
