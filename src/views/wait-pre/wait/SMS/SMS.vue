@@ -4,6 +4,7 @@
     <SmsTemplate
       id="takeNum"
       :defaultSwitch="takeNumSwitch"
+      :defaultHTML="SMSsetting.inviteEnSmsHtml"
       title="排队取号成功后，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'invite_url']"
       @saveBtn="(val) => saveBtn(val, 'takeNum')"
@@ -14,6 +15,7 @@
       id="waitPass"
       class="mt-12"
       :defaultSwitch="waitPassSwitch"
+      :defaultHTML="SMSsetting.noShowEnSmsHtml"
       title="等位过号，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'invite_url']"
       @saveBtn="(val) => saveBtn(val, 'waitPass')"
@@ -24,6 +26,7 @@
       id="customerCancel"
       class="mt-12"
       :defaultSwitch="customerCancelSwitch"
+      :defaultHTML="SMSsetting.adminCancelEnSmsHtml"
       title="客户取消等位订单，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'customerCancel')"
@@ -46,6 +49,7 @@
       id="signIn"
       class="mt-12"
       :defaultSwitch="signInSwitch"
+      :defaultHTML="SMSsetting.checkinEnSmsHtml"
       title="已签到，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'signIn')"
@@ -57,16 +61,18 @@
       id="seat"
       class="mt-12"
       :defaultSwitch="seatSwitch"
+      :defaultHTML="SMSsetting.seatEnSmsHtml"
       title="已入座，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'seat')"
       @switchChange="(val) => switchChange(val, 'seat')">
     </SmsTemplate>
-    <!--已入座，自动发送该信息-->
+    <!--入座后，发送邀请评分信息-->
     <SmsTemplate
       id="seatTime"
       class="mt-12"
       :defaultSwitch="seatTimeSwitch"
+      :defaultHTML="SMSsetting.shortEnSmsHtml"
       title="入座后，发送邀请评分信息"
       previewRemark="Plz txt a number from 0~5"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
@@ -117,7 +123,9 @@
         seatSwitch: false,
         seatTimeSwitch: false,
         //入座后等待多久发送
-        feedbackTime: ''
+        feedbackTime: '',
+        //服务的获取的页面配置
+        SMSsetting: {}
       }
     },
     computed: {
@@ -133,7 +141,8 @@
         }
         let params = {
           merchantId: this.userInfo.merchantId,
-          text: val.submitText || ''
+          text: val.submitText || '',
+          htmlText: val.editorHTML
         }
         if(type === 'takeNum') {
           //排队取号成功后，自动发送该信息
@@ -221,7 +230,17 @@
       //059123163339  3米3
       getWaitSMSinvite() {
         const {merchantId} = this.userInfo
-        all_wait_sms({merchantId}).then(res => {
+        all_wait_sms({
+          merchantId: this.userInfo.merchantId
+        }).then(res => {
+          this.SMSsetting = res.waitlistInviteSmsHtmlVO
+          this.takeNumSwitch = res.inviteEnable === 1
+          this.waitPassSwitch = res.noShowEnable  === 1
+          this.customerCancelSwitch = res.adminCancelEnable === 1
+          this.signInSwitch = res.checkInEnable === 1
+          this.seatSwitch = res.seatEnable === 1
+          this.seatTimeSwitch = res.feedbackEnable === 1
+          this.feedbackTime = String(res.feedbackTime)
 
         }).catch(err => {
 

@@ -15,7 +15,12 @@
     </div>
     <!--插槽-->
     <slot name="top"></slot>
-    <SmsEditor @change="editorChangeFun" :variable="variableArr" :previewRemark="previewRemark"></SmsEditor>
+    <SmsEditor
+      :defaultHTML="defaultHTML"
+      @change="editorChangeFun"
+      :variable="variableArr"
+      :previewRemark="previewRemark">
+    </SmsEditor>
     <b-button v-show="showSaveBtn" class="w-95 mt-40" variant="primary" @click="saveFun">保存</b-button>
   </div>
 </template>
@@ -60,6 +65,10 @@
         default: false
       },
       previewRemark: {
+        type: String,
+        default: ''
+      },
+      defaultHTML: {
         type: String,
         default: ''
       }

@@ -40,6 +40,11 @@
       previewRemark: {
         type: String,
         default: ''
+      },
+      //默认的短信文案 内容HTML
+      defaultHTML: {
+        type: String,
+        default: ''
       }
     },
     data() {
@@ -75,6 +80,11 @@
       }
     },
     watch: {
+      defaultHTML(newVal) {
+        if(newVal) {
+          this.editorHTML = newVal
+        }
+      },
       editorHTML:{
         handler(newVal) {
           this.previewText = this.HTMLtoText(newVal)

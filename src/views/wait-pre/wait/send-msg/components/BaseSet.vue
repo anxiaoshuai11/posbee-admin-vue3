@@ -87,6 +87,12 @@
   } from '@/api/modules/wait'
   import {mapState} from 'vuex'
   export default {
+    props: {
+      baseSet: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return {
         waitTableFrom: {
@@ -103,11 +109,20 @@
         },
       }
     },
-    created() {
-
-    },
     computed:{
       ...mapState('user', ['userInfo'])
+    },
+    watch: {
+      baseSet(newVal) {
+        this.noReplyFrom = {
+          enable: newVal.autoNoReplyNoShowEnable === 1,
+          num: String(newVal.autoNoReplyNoShowTime)
+        }
+        this.replyFrom = {
+          enable: newVal.autoAfterReplyNoShowEnable === 1,
+          num: String(newVal.autoAfterReplyNoShowTime)
+        }
+      }
     },
     methods: {
       tableNumSave() {

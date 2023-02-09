@@ -224,7 +224,7 @@ export function wait_remind_expire_noreply(data) {
     url: `wait/setting/remind/expire/noreply`,
     method: 'post',
     data
-  })/wait/setting/party
+  })
 }
 
 //自动过号（回复后）/wait/setting/remind/expire/checkin

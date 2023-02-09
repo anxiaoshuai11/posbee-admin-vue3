@@ -66,6 +66,12 @@
   import {mapState} from 'vuex'
 
   export default {
+    props: {
+      msgBtnSet: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return {
         //消息发送方式选项
@@ -88,6 +94,17 @@
     },
     computed: {
       ...mapState('user', ['userInfo'])
+    },
+    watch: {
+      msgBtnSet(newVal) {
+          if(!newVal) {
+            return
+          }
+          // console.log("==newVal.noticeOption===", newVal.noticeOption)
+          // newVal.noticeOption.map(item => {
+          //
+          // })
+      }
     },
     methods: {
       modeBtnChange(mode) {

@@ -1,9 +1,9 @@
 <template>
   <div>
     <!--基础设置-->
-    <BaseSet></BaseSet>
+    <BaseSet :baseSet="baseSet"></BaseSet>
     <!--发送短信选项设置-->
-    <MsgBtnSet></MsgBtnSet>
+    <MsgBtnSet :msgBtnSet="msgBtnSet"></MsgBtnSet>
     <!--选择时间选项，将发送消息提醒客户餐桌还需要多长时间准备-->
     <SmsTemplate
       class="mt-12"
@@ -108,16 +108,42 @@
       return {
         twoWayObj: {},
         confirmObj: {},
-        cancelObj: {}
+        cancelObj: {},
+        baseSet: {},
+        msgBtnSet: {}
       }
     },
     computed: {
       ...mapState('user', ['userInfo'])
     },
+    mounted() {
+      this.getWaitNotice()
+    },
     methods: {
       getWaitNotice() {
-        wait_sms_notice().then(() => {
-
+        wait_sms_notice({
+          merchantId: this.userInfo.merchantId
+        }).then((res) => {
+          const {
+            autoAfterReplyNoShowEnable,
+            autoAfterReplyNoShowTime,
+            autoNoReplyNoShowEnable,
+            autoNoReplyNoShowTime,
+            noticeOption,
+            remindTimeOption
+          } = res
+          //基础设置
+          this.baseSet = {
+            autoAfterReplyNoShowEnable,
+            autoAfterReplyNoShowTime,
+            autoNoReplyNoShowEnable,
+            autoNoReplyNoShowTime,
+          }
+          //短信选项设置
+          this.msgBtnSet = {
+            noticeOption,
+            remindTimeOption
+          }
         })
       },
       saveBtn(val, type) {
