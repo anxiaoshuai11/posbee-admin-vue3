@@ -5,7 +5,7 @@ export default {
     //保存订单状态的配置
     orderStatusOption: {},
     //来源渠道
-    sourceOption: {}
+    sourceOption: {},
   },
   getters: {},
   mutations: {

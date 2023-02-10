@@ -114,6 +114,10 @@
     },
     watch: {
       baseSet(newVal) {
+        this.waitTableFrom = {
+          enable: newVal.remindTableReadyEnable === 1,
+          num: String(newVal.remindTableReadyNum)
+        }
         this.noReplyFrom = {
           enable: newVal.autoNoReplyNoShowEnable === 1,
           num: String(newVal.autoNoReplyNoShowTime)

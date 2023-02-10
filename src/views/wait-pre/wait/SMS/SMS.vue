@@ -38,6 +38,7 @@
       id="merchantDelete"
       class="mt-12"
       :defaultSwitch="merchantDeleteSwitch"
+      :defaultHTML="SMSsetting.adminCancelEnSmsHtml"
       title="商家删除等位订单，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'merchantDelete')"
@@ -232,19 +233,18 @@
       },
       //059123163339  3米3
       getWaitSMSinvite() {
-        const {merchantId} = this.userInfo
         all_wait_sms({
           merchantId: this.userInfo.merchantId
         }).then(res => {
           this.SMSsetting = res.waitlistInviteSmsHtmlVO || {}
           this.takeNumSwitch = res.inviteEnable === 1
           this.waitPassSwitch = res.noShowEnable  === 1
-          this.customerCancelSwitch = res.adminCancelEnable === 1
+          this.customerCancelSwitch = res.leftEnable  === 1
+          this.merchantDeleteSwitch = res.adminCancelEnable  === 1
           this.signInSwitch = res.checkInEnable === 1
           this.seatSwitch = res.seatEnable === 1
           this.seatTimeSwitch = res.feedbackEnable === 1
           this.feedbackTime = String(res.feedbackTime)
-
         }).catch(err => {
 
         })

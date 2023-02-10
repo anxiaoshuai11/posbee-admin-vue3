@@ -22,8 +22,8 @@
       </b-row>
       <b-row>
         <b-col sm="12" md="12" lg="8">
-          <DaySet ref="DaySet" v-show="limitTmeType.type === 'day'" @change="daySetChange"></DaySet>
-          <WeekSet ref="WeekSet" v-show="limitTmeType.type === 'week'" @change="weekSetChange"></WeekSet>
+          <DaySet ref="DaySet" v-model="daySetTimeArr" v-show="limitTmeType.type === 'day'" @change="daySetChange"></DaySet>
+          <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'" @change="weekSetChange"></WeekSet>
         </b-col>
       </b-row>
       <div class="d-flex align-items-center mt-20">
@@ -39,7 +39,7 @@
         />
         <div>展示一个</div>
       </div>
-      <b-button class="w-95 mt-4"  variant="primary" @click="saveLimitTimeBtn">保存</b-button>
+      <b-button class="w-95 mt-4"  variant="primary" @click="saveBusinessBtn">保存</b-button>
     </div>
   </div>
 </template>
@@ -51,6 +51,10 @@
   import DaySet from './components/DaySet'
   import WeekSet from './components/WeekSet'
   import vSelect from 'vue-select'
+  import {mapState} from 'vuex'
+  import {dateFormate} from '@/utils/time'
+  import {merchant_business} from '@/api/modules/wait'
+
 
   export default {
     components: {
@@ -63,17 +67,17 @@
     },
     data() {
       this.limitTimeTypeOption = [
-        {type: 'day', title: '按天设置', active: true},
-        {type: 'week', title: '按周设置', active: false},
+        {type: 'day', title: '按天设置',availableType: 1, active: true},
+        {type: 'week', title: '按周设置',availableType: 2, active: false},
       ]
       this.intervalOption = [
-        {title: '15分钟'},
-        {title: '30分钟'},
-        {title: '60分钟'},
+        {title: '15分钟', value: 15},
+        {title: '30分钟', value: 30},
+        {title: '60分钟', value: 60},
       ]
       return {
         waitSwitch: true,
-        limitTmeType: {type: 'day', title: '按天设置', active: true},
+        limitTmeType:  {type: 'day', title: '按天设置',availableType: 1, active: true},
         //按天设置
         daySetTimeArr: [
           {startTime: '11:00', endTime: '23:00'},
@@ -144,8 +148,11 @@
             ],
           },
         ],
-        interval:  {title: '15分钟'}
+        interval: {title: '15分钟', value: 15}
       }
+    },
+    computed: {
+      ...mapState('user', ['userInfo'])
     },
     methods: {
       //按天设置的的时间发生变化
@@ -155,20 +162,82 @@
       weekSetChange(val) {
         this.weekSetTimeArr = val
       },
-      saveLimitTimeBtn() {
+      saveBusinessBtn() {
+        let baseParams = {
+          availableType: this.limitTmeType.availableType,
+          merchantId: this.userInfo.merchantId,
+          // reservationInterval
+          type: 2,
+        }
+        let today = dateFormate(new Date(), 'yyyy/MM/dd')
+
         if(this.limitTmeType.type === 'day') {
           this.$refs['DaySet'].checkFrom().then(res => {
-            console.log('===校验通过了DaySet', res)
+            this.dayBusiness(baseParams, today)
           }).catch(error =>  {
-            console.log('===失败DaySet', error)
+            console.log('按天设置校验失败', error)
           })
         }else if(this.limitTmeType.type === 'week') {
           this.$refs['WeekSet'].checkFrom().then(res => {
-            console.log('===校验WeekSet通过了', res)
+            this.weekBusiness(baseParams, today)
           }).catch(error =>  {
-            console.log('===失败WeekSet', error)
+            console.log('按周设置校验失败', error)
           })
         }
+      },
+      //保存按天设置
+      dayBusiness(baseParams, today) {
+        const {daySetTimeArr} = this
+        let businessTimeList = daySetTimeArr.map(item => {
+          let startTime = new Date(`${today} ${item.startTime}`).getTime()
+          let endTime = new Date(`${today} ${item.endTime}`).getTime()
+          return {
+            dateOfWeek: item.dateOfWeek,
+            dayNum: 0,
+            enable: 1,
+            startTime,
+            endTime
+          }
+        })
+        let params = {
+          ...baseParams,
+          reservationInterval: this.interval?.value,
+          updateBusinessTime: {
+            businessTimeList
+          }
+        }
+        merchant_business(params).then(res => {
+          this.$message.success()
+        })
+      },
+      //保存按周设置
+      weekBusiness(baseParams, today) {
+        const {weekSetTimeArr} = this
+        let businessTimeList = []
+        weekSetTimeArr.map(obj => {
+          obj.timeArr.map(item => {
+            let startTime = new Date(`${today} ${item.startTime}`).getTime()
+            let endTime = new Date(`${today} ${item.endTime}`).getTime()
+
+            businessTimeList.push({
+              dateOfWeek: obj.dateOfWeek,
+              dayNum: obj.dayNum,
+              enable: obj.enable ? 1 : 0,
+              startTime,
+              endTime
+            })
+          })
+        })
+        let params = {
+          ...baseParams,
+          reservationInterval: this.interval?.value,
+          updateBusinessTime: {
+            businessTimeList
+          }
+        }
+        merchant_business(params).then(res => {
+          this.$message.success()
+        })
       },
     }
   }

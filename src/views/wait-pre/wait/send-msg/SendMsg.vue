@@ -136,10 +136,14 @@
             autoNoReplyNoShowEnable,
             autoNoReplyNoShowTime,
             noticeOption,
-            remindTimeOption
+            remindTimeOption,
+            remindTableReadyNum,
+            remindTableReadyEnable,
           } = res
           //基础设置
           this.baseSet = {
+            remindTableReadyNum,
+            remindTableReadyEnable,
             autoAfterReplyNoShowEnable,
             autoAfterReplyNoShowTime,
             autoNoReplyNoShowEnable,

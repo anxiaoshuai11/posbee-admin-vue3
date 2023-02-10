@@ -207,7 +207,7 @@
           this.$refs['WeekSet'].checkFrom().then(res => {
             this.weekBusiness(baseParams, today)
           }).catch(error => {
-            console.log('===失败WeekSet', error)
+            console.log('按周设置校验失败', error)
           })
         }
       },
@@ -218,7 +218,7 @@
           let startTime = new Date(`${today} ${item.startTime}`).getTime()
           let endTime = new Date(`${today} ${item.endTime}`).getTime()
           return {
-            dateOfWeek: '',
+            dateOfWeek: item.dateOfWeek,
             dayNum: 0,
             enable: 1,
             startTime,
@@ -239,7 +239,6 @@
       weekBusiness(baseParams, today) {
         const {weekSetTimeArr} = this
         let businessTimeList = []
-        console.log('===weekSetTimeArr===', this.weekSetTimeArr)
         weekSetTimeArr.map(obj => {
           obj.timeArr.map(item => {
             let startTime = new Date(`${today} ${item.startTime}`).getTime()
