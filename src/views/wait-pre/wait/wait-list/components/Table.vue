@@ -119,7 +119,6 @@
     methods: {
       actionFun(btn, row) {
         this.curItem = row
-        console.log("====this", this.curItem)
         const {type} = btn
         let ticketNum = row.ticketNum ||  '-'
 

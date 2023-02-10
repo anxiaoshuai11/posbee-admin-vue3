@@ -4,10 +4,11 @@
     <div class="d-flex align-items-center">
       <div class="mr-12 color333">在线预约功能开关</div>
       <b-form-checkbox
-        :checked="baseFrom.onlinePreSwitch"
+        :checked="onlinePreSwitch"
         name="check-button"
         switch
         inline
+        @change="onlinePreChange"
       >
       </b-form-checkbox>
     </div>
@@ -19,10 +20,11 @@
         <div class="d-flex align-items-center">
           <div class="mr-12 color333">预约短信验证</div>
           <b-form-checkbox
-            :checked="baseFrom.onlinePreSwitch"
+            :checked="authenticationSwitch"
             name="check-button"
             switch
             inline
+            @change="authenticationChange"
           >
           </b-form-checkbox>
         </div>
@@ -33,10 +35,11 @@
         <div class="d-flex align-items-center">
           <div class="mr-12 color333">预约备注功能</div>
           <b-form-checkbox
-            :checked="baseFrom.onlinePreSwitch"
+            :checked="remarkSwitch"
             name="check-button"
             switch
             inline
+            @change="remarkChange"
           >
           </b-form-checkbox>
         </div>
@@ -54,41 +57,97 @@
         :options="preOption"
         :clearable="false"
       />
-      <b-button class="w-95 ml-20"  variant="primary" @click="">保存</b-button>
+      <b-button class="w-95 ml-20"  variant="primary" @click="preShowSave">保存</b-button>
     </div>
     <div class="mt-12 color999 font-small-2">*仅适用于门店IPad端</div>
     <!--每天一个手机号允许预约的次数-->
     <div class="d-flex align-items-center mt-40">
       <div class="color333 mr-16">每天一个手机号允许预约的次数</div>
-      <AppendInput appendVal="次" placeholder="次数"></AppendInput>
-      <b-button class="w-95 ml-20"  variant="primary" @click="">保存</b-button>
+      <AppendInput v-model="limitNum" appendVal="次" placeholder="次数"></AppendInput>
+      <b-button class="w-95 ml-20"  variant="primary" @click="limitNumSave">保存</b-button>
     </div>
     <div class="mt-12 color999 font-small-2">*仅适用于客户预约界面</div>
-    <b-button class="w-95 mt-40"  variant="primary" @click="">保存</b-button>
   </div>
 </template>
 
 <script>
   import vSelect from 'vue-select'
+  import {mapState} from 'vuex'
+  import {
+    set_online_enable,
+    set_online_verify_enable,
+    set_online_remark_enable,
+    set_show_reservation_enable,
+    set_online_mobile_limit
+  } from '@/api/modules/pre'
 
   export default {
     components: {
       vSelect,
     },
     data() {
-
       return {
-        baseFrom: {
-          onlinePreSwitch: false,
-
-        },
+        onlinePreSwitch: false,
+        authenticationSwitch: false,
+        remarkSwitch: false,
+        limitNum: '',
         preOption: [
-          {title: '不展示'},
-          {title: '15分钟'},
-          {title: '30分钟'},
-          {title: '60分钟'},
+          {title: '不展示', value: 0},
+          {title: '15分钟', value: 15},
+          {title: '30分钟', value: 30},
+          {title: '60分钟', value: 60},
         ],
-        preShow: {title: '不展示'}
+        preShow: {title: '不展示', value: 0}
+      }
+    },
+    computed: {
+      ...mapState('user', ['userInfo'])
+    },
+    methods: {
+      onlinePreChange(val) {
+        const {merchantId} = this.userInfo
+        set_online_enable(merchantId).then(() => {
+          this.$message.success()
+        }).catch(() => {
+          this.onlinePreSwitch = !this.onlinePreSwitch
+        })
+      },
+      authenticationChange(val) {
+        const {merchantId} = this.userInfo
+        set_online_verify_enable(merchantId).then(() => {
+          this.$message.success()
+        }).catch(() => {
+          this.authenticationSwitch = !this.authenticationSwitch
+        })
+      },
+      remarkChange() {
+        const {merchantId} = this.userInfo
+        set_online_remark_enable(merchantId).then(() => {
+          this.$message.success()
+        }).catch(() => {
+          this.remarkSwitch = !this.remarkSwitch
+        })
+      },
+      preShowSave() {
+        const {preShow} = this
+        let obj = this.preOption.find(item => item.value === preShow.value)
+        set_show_reservation_enable({
+          merchantId: this.userInfo.merchantId,
+          time: obj.value,
+        }).then(() => {
+          this.$message.success()
+        })
+      },
+      limitNumSave() {
+        if(!this.limitNum.trim()) {
+          return
+        }
+        set_online_mobile_limit({
+          merchantId: this.userInfo.merchantId,
+          limitNum: this.limitNum,
+        }).then(() => {
+          this.$message.success()
+        })
       }
     }
   }
