@@ -40,8 +40,8 @@
     },
     methods: {
       peopleSave() {
-        const {from} = this
-        if(!from.minNum.trim() && !from.maxNum.trim()){
+        const {form} = this
+        if(!form.minNum && !form.maxNum){
           return
         }
         set_online_people_limit({

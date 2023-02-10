@@ -8,7 +8,7 @@
     <DayNumSet></DayNumSet>
     <!--预约到店时间限制-->
     <div class="default-card mt-12 p-4">
-      <div class="color333 font-weight-bolder">添加等位时间限制（线上）</div>
+      <div class="color333 font-weight-bolder">预约时间限制（线上）</div>
       <b-row class="mt-2">
         <b-col cols="12" md="2">
           <v-select
@@ -75,9 +75,75 @@
         waitSwitch: true,
         limitTmeType: {type: 'day', title: '按天设置', active: true},
         //按天设置
-        daySetTimeArr: [],
+        daySetTimeArr: [
+          {startTime: '11:00', endTime: '23:00'},
+        ],
         //按周设置
-        weekSetTimeArr: [],
+        weekSetTimeArr: [
+          {
+            title: '星期一',
+            dateOfWeek: 'Mon',
+            dayNum: 1,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期二',
+            dateOfWeek: 'Tue',
+            dayNum: 2,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期三',
+            dateOfWeek: 'Wed',
+            dayNum: 3,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期四',
+            dateOfWeek: 'Thur',
+            dayNum: 4,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期五',
+            dateOfWeek: 'Fri',
+            dayNum: 5,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期六',
+            dateOfWeek: 'Sat',
+            dayNum: 6,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: '星期日',
+            dateOfWeek: 'Sun',
+            dayNum: 7,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+        ],
         interval:  {title: '15分钟'}
       }
     },
