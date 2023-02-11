@@ -3,55 +3,71 @@
     <!--预约成功后，自动发送该信息-->
     <SmsTemplate
       id="addAuto"
-      :defaultSwitch="false"
+      :defaultSwitch="addAutoSwitch"
       title="预约成功后，自动发送该信息"
-      @saveBtn=""
-      @switchChange="">
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      @saveBtn="(val) => saveBtn(val, 'addAuto')"
+      @switchChange="(val) => switchChangeFun(val, 'addAuto')">
     </SmsTemplate>
     <!--修改预约内容，自动发送该信息-->
     <SmsTemplate
       id="editAuto"
       class="mt-12"
-      :defaultSwitch="false"
+      :defaultSwitch="editAutoSwitch"
       title="修改预约内容，自动发送该信息"
-      @saveBtn=""
-      @switchChange="">
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      @saveBtn="(val) => saveBtn(val, 'editAuto')"
+      @switchChange="(val) => switchChangeFun(val, 'editAuto')">
     </SmsTemplate>
     <!--商家取消预约订单，自动发送该信息-->
     <SmsTemplate
       id="merchantCancelAuto"
       class="mt-12"
-      :defaultSwitch="false"
+      :defaultSwitch="merchantCancelSwitch"
       title="商家取消预约订单，自动发送该信息"
-      @saveBtn=""
-      @switchChange="">
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      @saveBtn="(val) => saveBtn(val, 'merchantCancelAuto')"
+      @switchChange="(val) => switchChangeFun(val, 'merchantCancelAuto')">
     </SmsTemplate>
     <!--客户取消预约订单，自动发送该信息-->
     <SmsTemplate
       id="customerCancelAuto"
       class="mt-12"
-      :defaultSwitch="false"
+      :defaultSwitch="customerCancelAutoSwitch"
       title="客户取消预约订单，自动发送该信息"
-      @saveBtn=""
-      @switchChange="">
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      @saveBtn="(val) => saveBtn(val, 'customerCancelAuto')"
+      @switchChange="(val) => switchChangeFun(val, 'customerCancelAuto')">
     </SmsTemplate>
     <!--商家删除预约订单，自动发送该信息-->
     <SmsTemplate
       id="merchantDeleteAuto"
       class="mt-12"
-      :defaultSwitch="false"
+      :defaultSwitch="merchantDeleteAutoSwitch"
       title="商家删除预约订单，自动发送该信息"
-      @saveBtn=""
-      @switchChange="">
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      @saveBtn="(val) => saveBtn(val, 'merchantDeleteAuto')"
+      @switchChange="(val) => switchChangeFun(val, 'merchantDeleteAuto')">
     </SmsTemplate>
     <!--已入座，自动发送该信息-->
     <SmsTemplate
       id="seatAuto"
       class="mt-12"
-      :defaultSwitch="false"
+      :defaultSwitch="seatAutoSwitch"
       title="已入座，自动发送该信息"
-      @saveBtn=""
-      @switchChange="">
+      :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
+      @saveBtn="(val) => saveBtn(val, 'seatAuto')"
+      @switchChange="(val) => switchChangeFun(val, 'seatAuto')">
+    </SmsTemplate>
+    <!--入座一段时间后，自动发送该信息-->
+    <SmsTemplate
+      id="seatAfter"
+      class="mt-12"
+      :defaultSwitch="seatAfterSwitch"
+      title="入座一段时间后，自动发送该信息"
+      :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
+      @saveBtn="(val) => saveBtn(val, 'seatAfter')"
+      @switchChange="(val) => switchChangeFun(val, 'seatAfter')">
     </SmsTemplate>
     <!--提醒已预约的客户准时到店-->
     <div class="default-card mt-12 p-40">
@@ -93,7 +109,7 @@
         v-show="SMStype === 1"
         id="oneWay"
         noPadding
-        @saveBtn=""
+        :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
         @switchChange="">
       </SmsTemplate>
       <!--双向短信-->
@@ -102,6 +118,7 @@
           id="twoWay"
           noPadding
           :showSaveBtn="false"
+          :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
           @saveBtn=""
           @switchChange="">
         </SmsTemplate>
@@ -110,6 +127,7 @@
           class="mt-40"
           noPadding
           :showSaveBtn="false"
+          :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
           @saveBtn=""
           @switchChange="">
           <div slot="top" class="mb-20  color333">客户回复确认（点击1），发送该消息</div>
@@ -119,11 +137,12 @@
           class="mt-40"
           noPadding
           :showSaveBtn="false"
+          :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
           @saveBtn=""
           @switchChange="">
           <div slot="top" class="mb-20  color333">客户回复取消（点击0），发送该消息</div>
         </SmsTemplate>
-        <b-button class="w-95 mt-40"  variant="primary" @click="">保存</b-button>
+        <b-button class="w-95 mt-40"  variant="primary" @click="remindSave">保存</b-button>
       </div>
     </div>
     <!--预约的时间已到点，发送该消息-->
@@ -132,6 +151,7 @@
       class="mt-12"
       :defaultSwitch="false"
       title="预约的时间已到点，发送该消息"
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn=""
       @switchChange="">
     </SmsTemplate>
@@ -141,6 +161,24 @@
 <script>
   import SmsTemplate from '@/components/SmsTemplate/SmsTemplate'
   import CheckBtn from '@/components/CheckBtn/CheckBtn'
+  import {mapState} from 'vuex'
+  import {
+    reservation_confirm_enable,
+    reservation_confirm_content,
+    reservation_change_enable,
+    reservation_change_content,
+    reservation_admin_cancel_enable,
+    reservation_admin_cancel_content,
+    reservation_customer_cancel_enable,
+    reservation_customer_cancel_content,
+    reservation_admin_delete_enable,
+    reservation_admin_delete_content,
+    reservation_seated_enable,
+    reservation_seated_content,
+    reservation_feedback_enable,
+    reservation_feedback_content,
+    reservation_remind_setting
+  } from '@/api/modules/pre'
 
   export default {
     components: {
@@ -149,26 +187,31 @@
     },
     data() {
       return {
-        smsSwitch: true,
+        addAutoSwitch: false,
+        editAutoSwitch: false,
+        merchantCancelSwitch: false,
+        customerCancelAutoSwitch: false,
+        merchantDeleteAutoSwitch: false,
+        seatAfterSwitch: false,
+        seatAutoSwitch: false,
         //发送信息的时间点
         sendInfoTimerArr: [
-          {text: '提前15分钟', active: false},
-          {text: '提前1小时', active: false},
-          {text: '提前6小时', active: false},
-          {text: '提前24小时', active: false},
+          {text: '提前15分钟', value: 15, active: false},
+          {text: '提前1小时', value: 60, active: false},
+          {text: '提前6小时', value: 360, active: false},
+          {text: '提前24小时',value: 1440, active: false},
         ],
-        SMStype: 2,
+        SMStype: 1,
         SMStypeArr: [
           {text: '单向短信', value: 1, type: 'oneWay'},
           {text: '双向短信', value: 2, type: 'twoWay'},
         ]
       }
     },
+    computed: {
+      ...mapState('user', ['userInfo'])
+    },
     methods: {
-      //排队取号短信模板
-      takeNumSaveBtn(val) {
-        console.log("-----va", val)
-      },
       //发送信息时间点
       sendInfoChange(index) {
         this.sendInfoTimerArr = this.sendInfoTimerArr.map((item, i) => {
@@ -176,6 +219,141 @@
             item.active = !item.active
           }
           return item
+        })
+      },
+      switchChangeFun(val, type) {
+        const {merchantId} = this.userInfo
+        if(type === 'addAuto') {
+
+          reservation_confirm_enable(merchantId).then(() => {
+            this.$message.success()
+          }).catch(() => {
+            this.addAutoSwitch = !this.addAutoSwitch
+          })
+
+        }else if(type === 'editAuto'){
+
+          reservation_change_enable(merchantId).then(() => {
+            this.$message.success()
+          }).catch(() => {
+            this.editAutoSwitch = !this.editAutoSwitch
+          })
+
+        }else if(type === 'merchantCancelAuto')  {
+
+          reservation_admin_cancel_enable(merchantId).then(() => {
+            this.$message.success()
+          }).catch(() => {
+            this.merchantCancelSwitch = !this.merchantCancelSwitch
+          })
+
+        }else if (type === 'customerCancelAuto') {
+
+          reservation_customer_cancel_enable(merchantId).then(() => {
+            this.$message.success()
+          }).catch(() => {
+            this.customerCancelAutoSwitch = !this.customerCancelAutoSwitch
+          })
+
+        }else if(type === 'merchantDeleteAuto') {
+
+          reservation_admin_delete_enable(merchantId).then(() => {
+            this.$message.success()
+          }).catch(() => {
+            this.merchantDeleteAutoSwitch = !this.merchantDeleteAutoSwitch
+          })
+
+        }else if (type === 'seatAuto') {
+
+          reservation_seated_enable(merchantId).then(() => {
+            this.$message.success()
+          }).catch(() => {
+            this.seatAutoSwitch = !this.seatAutoSwitch
+          })
+
+        }else if(type === 'seatAfter') {
+
+          reservation_feedback_enable(merchantId).then(() =>  {
+            this.$message.success()
+          }).catch(() => {
+            this.seatAfterSwitch = !this.seatAfterSwitch
+          })
+
+        }
+      },
+      saveBtn(val, type) {
+        const {merchantId} = this.userInfo
+        let params = {
+          merchantId,
+          text: val.submitText || '',
+          htmlText: val.editorHTML
+        }
+        if(type === 'addAuto') {
+          reservation_confirm_content(params).then(() => {
+            this.$message.success()
+          })
+        }else if (type === 'editAuto') {
+          reservation_change_content(params).then(() => {
+            this.$message.success()
+          })
+        }else if (type === 'merchantCancelAuto') {
+          reservation_admin_cancel_content(params).then(() => {
+            this.$message.success()
+          })
+        }else if (type === 'customerCancelAuto') {
+          reservation_customer_cancel_content(params).then(() => {
+            this.$message.success()
+          })
+        }else if (type === 'merchantDeleteAuto') {
+          reservation_admin_delete_content(params).then(() => {
+            this.$message.success()
+          })
+        }else if (type === 'seatAuto') {
+          reservation_seated_content(params).then(() => {
+            this.$message.success()
+          })
+        }else if (type === 'seatAfter') {
+          reservation_feedback_content(params).then(() => {
+            this.$message.success()
+          })
+        }
+      },
+      remindSave() {
+        let advanceFifteenMin = 0
+        let advanceOneHour = 0
+        let advanceSixHour = 0
+        let advanceOneDay = 0
+        this.sendInfoTimerArr.map(item => {
+          if(item.value === 15 && item.active) {
+            advanceFifteenMin = 1
+          }
+          if(item.value === 60 && item.active) {
+            advanceOneHour = 1
+          }
+          if(item.value === 360 && item.active) {
+            advanceSixHour = 1
+          }
+          if(item.value === 1440 && item.active) {
+            advanceOneDay = 1
+          }
+        })
+        let params = {
+          //提前15分钟提醒开启
+          advanceFifteenMin,
+          //提前1小时提醒开启
+          advanceOneHour,
+          //提前6小时提醒开启
+          advanceSixHour,
+          //提前1天提醒开启
+          advanceOneDay,
+          //单向短信文案
+          autoOneWayRemindEnSms: '',
+          autoOneWayRemindEnHtmlSms: '',
+          //1->单向短信 2->双向短信
+          autoRemindType: this.SMStype
+        }
+        reservation_remind_setting(params).then(() => {
+
         })
       }
     }

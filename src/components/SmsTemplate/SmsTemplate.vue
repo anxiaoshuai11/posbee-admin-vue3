@@ -85,7 +85,7 @@
         {key: 'time', text: '时间'},
         {key: 'noshow_time', text: '自动过号时间'},
         //以下为预约的
-        {key: 'reservation_time', text: '预约到店时间'},
+        {key: 'reservation_time', text: '预约时间'},
         {key: 'notice_url', text: '预约URL'},
         {key: 'customer_num', text: '预约人数'},
         {key: 'merchant_name', text: '客户名称'},

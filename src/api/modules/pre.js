@@ -59,3 +59,135 @@ export function set_online_available_limit(data) {
     data
   })
 }
+
+//===============SMS信息设置=================
+
+//预约成功后，自动发送该信息/reservation/setting/confirm/{merchantId}
+export function reservation_confirm_enable(merchantId) {
+  return request({
+    url: `reservation/setting/confirm/${merchantId}`,
+    method: 'put'
+  })
+}
+
+//预约成功后的确认文案/reservation/setting/confirm/content
+export function reservation_confirm_content(data) {
+  return request({
+    url: `reservation/setting/confirm/content`,
+    method: 'put',
+    data
+  })
+}
+
+//修改预约信息开关/reservation/setting/change/{merchantId}
+export function reservation_change_enable(merchantId) {
+  return request({
+    url: `reservation/setting/change/${merchantId}`,
+    method: 'put'
+  })
+}
+//修改预约信息/reservation/setting/change/content
+export function reservation_change_content(data) {
+  return request({
+    url: `reservation/setting/change/content`,
+    method: 'put',
+    data
+  })
+}
+
+//商家取消预约开关/reservation/setting/admin/cancel/{merchantId}
+export function reservation_admin_cancel_enable(merchantId) {
+  return request({
+    url: `reservation/setting/admin/cancel/${merchantId}`,
+    method: 'put'
+  })
+}
+
+//商家取消预约短信/reservation/setting/admin/cancel/content
+export function reservation_admin_cancel_content(data) {
+  return request({
+    url: `reservation/setting/admin/cancel/content`,
+    method: 'put',
+    data
+  })
+}
+//客户取消发送短信开关/reservation/setting/guest/cancel/{merchantId}
+export function reservation_customer_cancel_enable(merchantId) {
+  return request({
+    url: `reservation/setting/guest/cancel/${merchantId}`,
+    method: 'put'
+  })
+}
+//客户取消发送短信文案/reservation/setting/guest/cancel/content
+export function reservation_customer_cancel_content(data) {
+  return request({
+    url: `reservation/setting/guest/cancel/content`,
+    method: 'put',
+    data
+  })
+}
+
+//商家删除短信开关/reservation/setting/delete/{merchantId}
+export function reservation_admin_delete_enable(merchantId) {
+  return request({
+    url: `reservation/setting/delete/${merchantId}`,
+    method: 'put'
+  })
+}
+
+//商家删除短信文案/reservation/setting/delete/content
+export function reservation_admin_delete_content(data) {
+  return request({
+    url: `reservation/setting/delete/content`,
+    method: 'put',
+    data
+  })
+}
+
+//已入座，自动发送该信息/reservation/setting/seat/{merchantId}
+export function reservation_seated_enable(merchantId) {
+  return request({
+    url: `reservation/setting/seat/${merchantId}`,
+    method: 'put'
+  })
+}
+
+//已入座文案/reservation/setting/seat/content
+export function reservation_seated_content(data) {
+  return request({
+    url: `reservation/setting/seat/content`,
+    method: 'put',
+    data
+  })
+}
+
+//入座一段时间后/reservation/setting/feedback/{merchantId}
+export function reservation_feedback_enable(merchantId) {
+  return request({
+    url: `reservation/setting/feedback/${merchantId}`,
+    method: 'put'
+  })
+}
+
+//入座一段时间后文案/reservation/setting/feedback/content
+export function reservation_feedback_content(data) {
+  return request({
+    url: `reservation/setting/feedback/content`,
+    method: 'put',
+    data
+  })
+}
+
+//自动发送提醒设置/reservation/setting/atuo/remind/content
+export function reservation_remind_setting(data) {
+  return request({
+    url: `reservation/setting/atuo/remind/content`,
+    method: 'put',
+    data
+  })
+}
+
+
+
+
+
