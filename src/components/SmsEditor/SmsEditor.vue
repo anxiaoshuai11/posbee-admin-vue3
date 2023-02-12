@@ -30,6 +30,8 @@
 </template>
 
 <script>
+  //https://blog.csdn.net/qq_43173415/article/details/113772693
+  //https://www.codenong.com/s1190000023633980/
   export default {
     props: {
       //插入变量
@@ -74,7 +76,6 @@
           return {
             text,
             baseHTML: `<div contentEditable="false" class="editor-variable">${text}<span data-delete="true" class="iconClose">X</span></div>`,
-            firstHTML: `<div contentEditable="false" class="editor-variable no-ml">${text}<span data-delete="true" class="iconClose">X</span></div>`
           }
         })
       }
@@ -115,17 +116,15 @@
         this.$nextTick(() => {
           setTimeout(() => {
             const {editorHTML, cursor} = this
-
-            let beforeText = String(cursor.textContent).substring(0, cursor.position)
-            let afterText = String(cursor.textContent).substring(cursor.position)
-            let newText = ''
-            if(cursor.position === 0) {
-              newText = beforeText + item.firstHTML + afterText
+            if(this.cursor.position === 1 && this.cursor.textContent.length === 1) {
+              this.editorHTML =  this.editorHTML + item.baseHTML
             }else {
-              newText = beforeText + item.baseHTML + afterText
-            }
+              let beforeText = String(cursor.textContent).substring(0, cursor.position)
+              let afterText = String(cursor.textContent).substring(cursor.position)
+              let newText = beforeText + item.baseHTML + afterText
 
-            this.editorHTML = String(editorHTML).replace(cursor.textContent, newText)
+              this.editorHTML = String(editorHTML).replace(cursor.textContent, newText)
+            }
           }, 50)
         })
       },
@@ -142,7 +141,14 @@
       getCursorPosition () {
         const sel = document.getSelection();
         sel.modify("extend", "backward", "paragraphboundary");
-        const pos = sel.toString().length;
+        let pos = sel.toString().length;
+        //解决光标消失问题
+        if(pos === 0) {
+          this.$refs['contentWrp'].appendChild(document.createTextNode('\u200b'))
+          this.$nextTick(() => {
+            this.getCursorPosition()
+          })
+        }
         if (sel.anchorNode != undefined) sel.collapseToEnd();
         this.cursor.textContent = sel.focusNode.textContent
         this.cursor.position = pos
@@ -177,6 +183,8 @@
     width: 50%;
     height: 100%;
     line-height: 2.85rem;
+    -webkit-user-modify: read-write-plaintext-only;
+    word-break: break-all;
     ::v-deep .editor-variable{
       line-height: 1.71rem;
       display: inline-block;
@@ -185,7 +193,7 @@
       border-radius: 0.28rem;
       font-size: 0.85rem;
       color: #695AFF;
-      margin: 0 0.71rem;
+      margin: 0 0.41rem;
       .iconClose{
         width: 1rem;
         height: 1rem;
