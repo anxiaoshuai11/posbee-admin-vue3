@@ -131,6 +131,9 @@
     },
     watch: {
       waitId(newVal) {
+        if(!this.visible){
+          return
+        }
         get_wait_detail({
           merchantId:  this.userInfo.merchantId,
           waitId: newVal

@@ -53,6 +53,15 @@ export function update_reservation(data) {
 
 
 //========基础设置============
+//获取基础设置/reservation/setting/base/setting
+export function get_base_setting(params) {
+  return request({
+    url: `reservation/setting/base/setting`,
+    method: 'get',
+    params
+  })
+}
+
 //在线预约开关/reservation/setting/online/enable/{merchantId}
 export function set_online_enable(merchantId) {
   return request({

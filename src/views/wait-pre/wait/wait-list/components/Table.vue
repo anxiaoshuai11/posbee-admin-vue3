@@ -56,7 +56,7 @@
     />
     <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
     <RemarkModal ref="RemarkModal" :curItem="curItem"></RemarkModal>
-    <ArrivalModal ref="ArrivalModal"></ArrivalModal>
+    <ArrivalModal ref="ArrivalModal" :status="curItem.status" @confirm="updateStatus"></ArrivalModal>
     <EstimatedTimeModal ref="EstimatedTimeModal" :curItem="curItem"></EstimatedTimeModal>
   </div>
 </template>

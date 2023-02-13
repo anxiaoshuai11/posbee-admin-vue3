@@ -4,7 +4,7 @@
     noCloseOnBackdrop
     title="到达状态"
     size="md"
-    @confirm=""
+    @confirm="confirm"
     @cancel="visible = false"
   >
     <b-row class="mb-40 mt-40">
@@ -21,6 +21,12 @@
 <script>
   //到达状态选择弹窗
   export default {
+    props: {
+      status: {
+        type: [String, Number],
+        default: ''
+      }
+    },
     data() {
       return {
         visible: false,
@@ -29,6 +35,17 @@
           {status: '5', text: '部分到达', active: false},
           {status: '1', text: '未到达', active: false},
         ]
+      }
+    },
+    watch:  {
+      status(newVal) {
+        this.arrivalArr = this.arrivalArr.map(item => {
+          item.active = false
+          if(item.status == newVal) {
+            item.active = true
+          }
+          return item
+        })
       }
     },
     methods: {
@@ -40,6 +57,10 @@
           }
           return item
         })
+      },
+      confirm(){
+        let obj = this.arrivalArr.find(item => item.active)
+        this.$emit('confirm', obj.status)
       }
     }
   }

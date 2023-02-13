@@ -27,6 +27,12 @@
   import {set_online_people_limit} from '@/api/modules/pre'
   import {mapState} from 'vuex'
   export default {
+    props: {
+      baseSetting: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return {
         form: {
@@ -37,6 +43,14 @@
     },
     computed: {
       ...mapState('user', ['userInfo'])
+    },
+    watch: {
+      baseSetting(newVal) {
+        this.form = {
+          minNum: newVal.maxNum,
+          maxNum: newVal.maxNum
+        }
+      }
     },
     methods: {
       peopleSave() {

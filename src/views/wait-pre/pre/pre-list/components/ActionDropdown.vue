@@ -69,6 +69,13 @@
         let curBtnArr = statusBtn[this.item.status]
         return this.allBtn.filter(btn => {
           if(curBtnArr.some(type => type === btn.type)) {
+            //如果第一个按钮显示了入座，更多中就不显示
+            if(this.showSeatBtn && btn.type === 'seat') {
+              return false
+            }
+            if(!this.showSeatBtn && btn.type === 'detail') {
+              return false
+            }
             return true
           }
           return false

@@ -1,7 +1,7 @@
 <template>
   <div class="ws-noWrp">
-    <span class="seatBtn" v-if="showDetailBtn" @click="handleClick({type: 'detail', text: '详情'})">详情</span>
-    <span class="seatBtn" v-if="!showDetailBtn" @click="handleClick({type: 'seat', text: '入座'})">入座</span>
+    <span class="seatBtn" v-if="!showSeatBtn" @click="handleClick({type: 'detail', text: '详情'})">详情</span>
+    <span class="seatBtn" v-if="showSeatBtn" @click="handleClick({type: 'seat', text: '入座'})">入座</span>
     <b-dropdown
       variant="link"
       no-caret
@@ -33,51 +33,61 @@
           {type: 'seat', text: '入座'},
           {type: 'detail', text: '查看详情'},
           {type: 'remark', text: '编辑备注'},
-          {type: 'arrivalState', text: '到达状态'},
+          {type: 'arrivalState', text: '调整到达状态'},
           {type: 'waitTime', text: '预估等待时长'},
           {type: 'signIn', text: '签到'},
           {type: 'finish', text: '完成'},
           {type: 'restore', text: '恢复等位'},
           {type: 'signOver', text: '过号'},
           {type: 'delete', text: '删除'},
-        ]
+        ],
+        statusBtn: {
+          //申请中
+          1: ['seat', 'detail', 'remark', 'arrivalState', 'waitTime', 'signOver', 'delete'],
+          //已取消
+          2: ['detail', 'remark','arrivalState','restore'],
+          //手动过号
+          3: ['detail', 'remark', 'arrivalState', 'restore', 'delete'],
+          //自动过号
+          10: ['detail', 'remark', 'arrivalState', 'restore', 'delete'],
+          //已入座
+          4: ['detail', 'remark', 'arrivalState', 'finish', 'restore', 'delete'],
+          //部分到达
+          5: ['seat', 'detail', 'remark', 'arrivalState', 'waitTime', 'signOver', 'delete'],
+          //全部到达
+          6: ['seat', 'detail', 'remark', 'arrivalState', 'waitTime', 'signOver', 'delete'],
+          //准备入座
+          7: ['seat', 'detail', 'remark', 'arrivalState', 'waitTime', 'signOver', 'delete'],
+          //已结束
+          8: ['detail', 'remark', 'arrivalState'],
+          //已删除
+          9: ['detail', 'remark', 'arrivalState', 'restore'],
+        }
       }
     },
     computed: {
       otherBtn() {
-        const {item} = this
-        // let signOver = [2, 3, 4, 7, 8, 9, 10]
-        let seat = [1, 2,  10, 5, 6, 7]
-        return this.allBtn.filter(obj => {
-          const {type} = obj
-          let arr = ['remark', 'arrivalState', 'waitTime', 'delete']
-          if(arr.some(type => type === obj.type)) {
-            return true
-          }
-          if(type === 'seat' && this.showDetailBtn && seat.some(status => status == item.status)){
-            return true
-          }
-          if(type === 'detail' && !this.showDetailBtn){
-            return true
-          }
-          if(type === 'signIn' && item.status === 1) {
-            return true
-          }
-          if(type === 'signOver' && item.status === 1) {
-            return true
-          }
-          if(type === 'finish' && item.status === 4) {
-            return true
-          }
-          if(type === 'restore' && item.status !== 1) {
+        const {statusBtn} = this
+        let curBtnArr = statusBtn[this.item.status]
+        return this.allBtn.filter(btn => {
+          if(curBtnArr.some(type => type === btn.type)) {
+            //如果第一个按钮显示了入座，更多中就不显示
+            if(this.showSeatBtn && btn.type === 'seat') {
+              return false
+            }
+            //如果第一个按钮显示了详情，更多中就不显示
+            if(!this.showSeatBtn && btn.type === 'detail') {
+              return false
+            }
             return true
           }
           return false
         })
       },
-      showDetailBtn() {
+      showSeatBtn() {
         const {item} = this
-        return item.status === 4 || item.status === 8
+        let showSeat = [1, 5, 6, 7]
+        return showSeat.some(status => status === item.status)
       }
     },
     methods: {

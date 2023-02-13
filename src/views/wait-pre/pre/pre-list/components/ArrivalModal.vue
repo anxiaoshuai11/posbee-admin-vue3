@@ -31,8 +31,8 @@
       return {
         visible: false,
         arrivalArr: [
-          {status: '5', text: '全部到达', active: false},
-          {status: '4', text: '部分到达', active: false},
+          {status: '6', text: '全部到达', active: false},
+          {status: '5', text: '部分到达', active: false},
           {status: '1', text: '未到达', active: false},
         ]
       }

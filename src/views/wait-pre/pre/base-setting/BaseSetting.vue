@@ -1,11 +1,11 @@
 <template>
   <div>
     <!--预约基础设置-->
-    <BaseSet></BaseSet>
+    <BaseSet :baseSetting="reservationBaseSetting"></BaseSet>
     <!--预约就餐人数限制-->
-    <PeopleSet></PeopleSet>
+    <PeopleSet :baseSetting="reservationBaseSetting"></PeopleSet>
     <!--预约时间限制-->
-    <DayNumSet></DayNumSet>
+    <DayNumSet :baseSetting="reservationBaseSetting"></DayNumSet>
     <!--预约到店时间限制-->
     <div class="default-card mt-12 p-4">
       <div class="color333 font-weight-bolder">预约时间限制（线上）</div>
@@ -54,7 +54,7 @@
   import {mapState} from 'vuex'
   import {dateFormate} from '@/utils/time'
   import {merchant_business} from '@/api/modules/wait'
-
+  import {get_base_setting} from '../../../../api/modules/pre'
 
   export default {
     components: {
@@ -67,8 +67,8 @@
     },
     data() {
       this.limitTimeTypeOption = [
-        {type: 'day', title: '按天设置',availableType: 1, active: true},
-        {type: 'week', title: '按周设置',availableType: 2, active: false},
+        {type: 'day', title: '按天设置',availableType: 1},
+        {type: 'week', title: '按周设置',availableType: 2},
       ]
       this.intervalOption = [
         {title: '15分钟', value: 15},
@@ -77,7 +77,7 @@
       ]
       return {
         waitSwitch: true,
-        limitTmeType:  {type: 'day', title: '按天设置',availableType: 1, active: true},
+        limitTmeType:  {type: 'day', title: '按天设置',availableType: 1},
         //按天设置
         daySetTimeArr: [
           {startTime: '11:00', endTime: '23:00'},
@@ -148,16 +148,54 @@
             ],
           },
         ],
-        interval: {title: '15分钟', value: 15}
+        interval: {title: '15分钟', value: 15},
+        //预约基础设置
+        reservationBaseSetting: {},
       }
     },
     computed: {
       ...mapState('user', ['userInfo'])
     },
+    mounted() {
+      this.getBaseSetting()
+    },
     methods: {
+      getBaseSetting() {
+        //获取页面配置
+        get_base_setting({merchantId: this.userInfo.merchantId}).then((res) => {
+          const {reservationBaseSetting,dayAvailableTimeVO, weekAvailableTimeVO} = res
+          this.reservationBaseSetting = reservationBaseSetting
+          this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === reservationBaseSetting.availableByType)
+
+          //按天
+          if (dayAvailableTimeVO?.length) {
+            this.daySetTimeArr = dayAvailableTimeVO?.map(item => {
+              let startTime = dateFormate(new Date(item.startTime), 'hh:mm')
+              let endTime = dateFormate(new Date(item.endTime), 'hh:mm')
+
+              return{
+                startTime,
+                endTime,
+              }
+            })
+            //按周
+            // if(weekAvailableTimeVO?.length) {
+            //   let timeArr = weekAvailableTimeVO?.map(item => {
+            //     let startTime = dateFormate(new Date(item.startTime), 'hh:mm')
+            //     let endTime = dateFormate(new Date(item.endTime), 'hh:mm')
+            //
+            //     return{
+            //       startTime,
+            //       endTime,
+            //     }
+            //   })
+            // }
+          }
+        })
+      },
       //按天设置的的时间发生变化
       daySetChange(val) {
-        this. daySetTimeArr =  val
+        this.daySetTimeArr =  val
       },
       weekSetChange(val) {
         this.weekSetTimeArr = val
@@ -167,7 +205,8 @@
           availableType: this.limitTmeType.availableType,
           merchantId: this.userInfo.merchantId,
           // reservationInterval
-          type: 2,
+          //1->营业时间 2->等位 3->预约 4->网络点餐
+          type: 3,
         }
         let today = dateFormate(new Date(), 'yyyy/MM/dd')
 

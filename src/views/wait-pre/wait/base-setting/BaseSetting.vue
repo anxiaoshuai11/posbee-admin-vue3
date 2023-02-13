@@ -292,14 +292,15 @@
           if(!res) {
             return
           }
-          if (res.onlineWaitlistOpen && res.padWaitlistOpen) {
+          const {onlineWaitlistOpen,padWaitlistOpen,dayAvailableTimeVO, weekAvailableTimeVO} = res
+          if (onlineWaitlistOpen && padWaitlistOpen) {
             this.waitSwitch = true
           }
           this.peopleLimit.minNum = res.minNum
           this.peopleLimit.maxNum = res.maxNum
           //按天
-          if(res.dayAvailableTimeVO?.length) {
-            this.daySetTimeArr = res.dayAvailableTimeVO?.map(item => {
+          if(dayAvailableTimeVO?.length) {
+            this.daySetTimeArr = dayAvailableTimeVO?.map(item => {
               let startTime = dateFormate(new Date(item.startTime), 'hh:mm')
               let endTime = dateFormate(new Date(item.endTime), 'hh:mm')
 
@@ -311,8 +312,8 @@
           }
 
           //按周
-          if(res.weekSetTimeArr?.length) {
-            this.weekSetTimeArr = res.weekSetTimeArr?.map(item => {
+          if(weekAvailableTimeVO?.length) {
+            this.weekSetTimeArr = weekAvailableTimeVO?.map(item => {
               let startTime = dateFormate(new Date(item.startTime), 'hh:mm')
               let endTime = dateFormate(new Date(item.endTime), 'hh:mm')
 

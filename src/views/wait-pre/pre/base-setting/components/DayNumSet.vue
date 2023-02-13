@@ -14,6 +14,12 @@
   import {set_online_available_limit} from '@/api/modules/pre'
   import {mapState} from 'vuex'
   export default {
+    props: {
+      baseSetting: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return{
         availableDay: ''
@@ -21,6 +27,11 @@
     },
     computed: {
       ...mapState('user', ['userInfo'])
+    },
+    watch: {
+      baseSetting(newVal) {
+        this.availableDay = newVal.advanceReservationNum
+      }
     },
     methods: {
       limitSave() {

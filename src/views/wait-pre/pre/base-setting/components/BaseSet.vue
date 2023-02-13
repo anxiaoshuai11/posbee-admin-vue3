@@ -4,7 +4,7 @@
     <div class="d-flex align-items-center">
       <div class="mr-12 color333">在线预约功能开关</div>
       <b-form-checkbox
-        :checked="onlinePreSwitch"
+        :checked="onlineEnable"
         name="check-button"
         switch
         inline
@@ -20,7 +20,7 @@
         <div class="d-flex align-items-center">
           <div class="mr-12 color333">预约短信验证</div>
           <b-form-checkbox
-            :checked="authenticationSwitch"
+            :checked="onlineVerifyEnable"
             name="check-button"
             switch
             inline
@@ -35,7 +35,7 @@
         <div class="d-flex align-items-center">
           <div class="mr-12 color333">预约备注功能</div>
           <b-form-checkbox
-            :checked="remarkSwitch"
+            :checked="onlineRemarkEnable"
             name="check-button"
             switch
             inline
@@ -85,11 +85,17 @@
     components: {
       vSelect,
     },
+    props: {
+      baseSetting: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return {
-        onlinePreSwitch: false,
-        authenticationSwitch: false,
-        remarkSwitch: false,
+        onlineEnable: false,
+        onlineVerifyEnable: false,
+        onlineRemarkEnable: false,
         limitNum: '',
         preOption: [
           {title: '不展示', value: 0},
@@ -103,13 +109,24 @@
     computed: {
       ...mapState('user', ['userInfo'])
     },
+    watch: {
+      baseSetting(newVal) {
+        this.onlineEnable = newVal.onlineEnable === 1
+        this.onlineRemarkEnable = newVal.onlineRemarkEnable === 1
+        this.onlineVerifyEnable = newVal.onlineVerifyEnable === 1
+        //防止showReservation为null
+        newVal.showReservation = newVal.showReservation || 0
+        this.preShow = this.preOption.find(item => item.value === newVal.showReservation)
+        this.limitNum = newVal.mobileLimitNum ? String(newVal.mobileLimitNum) : ''
+      }
+    },
     methods: {
       onlinePreChange(val) {
         const {merchantId} = this.userInfo
         set_online_enable(merchantId).then(() => {
           this.$message.success()
         }).catch(() => {
-          this.onlinePreSwitch = !this.onlinePreSwitch
+          this.onlineEnable = !this.onlineEnable
         })
       },
       authenticationChange(val) {
@@ -117,7 +134,7 @@
         set_online_verify_enable(merchantId).then(() => {
           this.$message.success()
         }).catch(() => {
-          this.authenticationSwitch = !this.authenticationSwitch
+          this.onlineVerifyEnable = !this.onlineVerifyEnable
         })
       },
       remarkChange() {
@@ -125,7 +142,7 @@
         set_online_remark_enable(merchantId).then(() => {
           this.$message.success()
         }).catch(() => {
-          this.remarkSwitch = !this.remarkSwitch
+          this.onlineRemarkEnable = !this.onlineRemarkEnable
         })
       },
       preShowSave() {
