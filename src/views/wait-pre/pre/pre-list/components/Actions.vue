@@ -68,7 +68,7 @@
   import flatPickr from 'vue-flatpickr-component'
   import CheckBtn from '@/components/CheckBtn/CheckBtn'
   import {mapState} from 'vuex'
-  import {add_new_pre} from '@/api/modules/pre'
+  import {add_new_pre, get_reservation_detail, update_reservation} from '@/api/modules/pre'
   import {timeStamp} from '@/utils/time'
   export default {
     components: {
@@ -79,6 +79,10 @@
       actionType: {
         type: String,
         default: 'add'
+      },
+      rid: {
+        type: [String, Number],
+        default: ''
       }
     },
     data() {
@@ -113,6 +117,18 @@
     computed: {
       ...mapState('user', ['userInfo'])
     },
+    watch: {
+      rid(newVal) {
+        if(this.actionType === 'add') {
+          return
+        }
+        get_reservation_detail({rId: newVal}).then((res) => {
+          for (let key in res){
+            this.form[key] = res[key] || ''
+          }
+        })
+      }
+    },
     methods: {
       sourceChange(index) {
         this.sourceArr = this.sourceArr.map((item, i) => {
@@ -137,8 +153,21 @@
         if(this.actionType === 'add') {
           params.openSmsPush = 1
           params.username = form.customerName
+          this.addNewPreFun(params)
+        }else {
+          params.customerName = form.username
+          params.rid = this.rid
+          this.editPreFun(params)
         }
+      },
+      addNewPreFun(params) {
         add_new_pre(params).then(() => {
+          this.visible = false
+          this.$message.success()
+        })
+      },
+      editPreFun(params) {
+        update_reservation(params).then(() => {
           this.visible = false
           this.$message.success()
         })

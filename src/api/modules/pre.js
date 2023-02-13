@@ -34,6 +34,22 @@ export function send_reservation_sms_remind(data) {
     data,
   })
 }
+//获取预约详情/reservation/detail
+export function get_reservation_detail(params) {
+  return request({
+    url: `reservation/detail`,
+    method: 'get',
+    params,
+  })
+}
+//修改预约详情/reservation
+export function update_reservation(data) {
+  return request({
+    url: `reservation`,
+    method: 'put',
+    data,
+  })
+}
 
 
 //========基础设置============

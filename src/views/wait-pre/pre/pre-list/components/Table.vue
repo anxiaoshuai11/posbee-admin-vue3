@@ -57,7 +57,7 @@
       @pagination="(val) => $bus.$emit('updateWaitList', val)"
     />
     <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
-    <ActionModel ref="ActionModel" :actionType="actionType" :curItem="curItem"></ActionModel>
+    <ActionModel ref="ActionModel" :actionType="actionType" :rid="curItem.rid"></ActionModel>
     <RemarkModal ref="RemarkModal" :curItem="curItem"></RemarkModal>
     <ArrivalModal ref="ArrivalModal" :status="curItem.status" @confirm="updateStatus"></ArrivalModal>
     <!--<EstimatedTimeModal ref="EstimatedTimeModal" :curItem="curItem"></EstimatedTimeModal>-->

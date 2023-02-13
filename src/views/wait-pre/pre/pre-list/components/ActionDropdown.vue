@@ -1,7 +1,7 @@
 <template>
   <div class="ws-noWrp">
-    <span class="seatBtn" v-if="showDetailBtn" @click="handleClick({type: 'detail', text: '详情'})">详情</span>
-    <span class="seatBtn" v-if="!showDetailBtn" @click="handleClick({type: 'seat', text: '入座'})">入座</span>
+    <span class="seatBtn" v-if="!showSeatBtn" @click="handleClick({type: 'detail', text: '详情'})">详情</span>
+    <span class="seatBtn" v-if="showSeatBtn" @click="handleClick({type: 'seat', text: '入座'})">入座</span>
     <b-dropdown
       variant="link"
       no-caret
@@ -74,9 +74,10 @@
           return false
         })
       },
-      showDetailBtn() {
+      showSeatBtn() {
         const {item} = this
-        return item.status === 4 || item.status === 8
+        let showSeat = [1, 4,5,8]
+        return showSeat.some(status => item.status == status)
       }
     },
     methods: {
