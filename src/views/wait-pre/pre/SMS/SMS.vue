@@ -76,6 +76,7 @@
         <div class="mr-20 color333">提前提醒已预约客户准时到店，发送给该消息</div>
         <b-form-checkbox
           name="check-button"
+          v-model="remindSwitch"
           switch
           inline
         >
@@ -109,8 +110,9 @@
         v-show="SMStype === 1"
         id="oneWay"
         noPadding
+        :showSaveBtn="false"
         :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
-        @switchChange="">
+        @change="oneWayChange">
       </SmsTemplate>
       <!--双向短信-->
       <div v-show="SMStype === 2">
@@ -119,8 +121,7 @@
           noPadding
           :showSaveBtn="false"
           :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
-          @saveBtn=""
-          @switchChange="">
+          @change="twoWayChange">
         </SmsTemplate>
         <SmsTemplate
           id="ok"
@@ -128,8 +129,7 @@
           noPadding
           :showSaveBtn="false"
           :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
-          @saveBtn=""
-          @switchChange="">
+          @change="twoWayCanfirmChange">
           <div slot="top" class="mb-20  color333">客户回复确认（点击1），发送该消息</div>
         </SmsTemplate>
         <SmsTemplate
@@ -138,22 +138,22 @@
           noPadding
           :showSaveBtn="false"
           :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
-          @saveBtn=""
-          @switchChange="">
+          @change="twoWayCancelChange">
           <div slot="top" class="mb-20  color333">客户回复取消（点击0），发送该消息</div>
         </SmsTemplate>
-        <b-button class="w-95 mt-40"  variant="primary" @click="remindSave">保存</b-button>
       </div>
+      <b-button class="w-95 mt-40"  variant="primary" @click="remindSaveBtn">保存</b-button>
     </div>
     <!--预约的时间已到点，发送该消息-->
     <SmsTemplate
       id="arrivalPoint"
       class="mt-12"
+      :showSwitch="false"
       :defaultSwitch="false"
       title="预约的时间已到点，发送该消息"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
-      @saveBtn=""
-      @switchChange="">
+      @saveBtn="ontimeSave"
+      >
     </SmsTemplate>
   </div>
 </template>
@@ -177,7 +177,8 @@
     reservation_seated_content,
     reservation_feedback_enable,
     reservation_feedback_content,
-    reservation_remind_setting
+    reservation_remind_setting,
+    reservation_ontime_content
   } from '@/api/modules/pre'
 
   export default {
@@ -202,6 +203,12 @@
           {text: '提前24小时',value: 1440, active: false},
         ],
         SMStype: 1,
+        remindSwitch: false,
+        //单向短信
+        oneWay: {},
+        twoWay: {},
+        twoWayConfirm: {},
+        twoWayCancel: {},
         SMStypeArr: [
           {text: '单向短信', value: 1, type: 'oneWay'},
           {text: '双向短信', value: 2, type: 'twoWay'},
@@ -318,25 +325,61 @@
           })
         }
       },
-      remindSave() {
+      oneWayChange(val) {
+        this.oneWay = val
+      },
+      twoWayChange(val) {
+        this.twoWay = val
+      },
+      twoWayCanfirmChange(val) {
+        this.twoWayConfirm = val
+      },
+      twoWayCancelChange(val) {
+        this.twoWayCancel = val
+      },
+      remindSaveBtn() {
         let advanceFifteenMin = 0
         let advanceOneHour = 0
         let advanceSixHour = 0
         let advanceOneDay = 0
-        this.sendInfoTimerArr.map(item => {
-          if(item.value === 15 && item.active) {
-            advanceFifteenMin = 1
+        if(this.remindSwitch) {
+          this.sendInfoTimerArr.map(item => {
+            if(item.value === 15 && item.active) {
+              advanceFifteenMin = 1
+            }
+            if(item.value === 60 && item.active) {
+              advanceOneHour = 1
+            }
+            if(item.value === 360 && item.active) {
+              advanceSixHour = 1
+            }
+            if(item.value === 1440 && item.active) {
+              advanceOneDay = 1
+            }
+          })
+        }
+
+        let textObj = {}
+        //双向短信
+        if(this.SMStype === 2) {
+          textObj = {
+            //双向短信
+            autoTwoWayRemindEnHtmlSms: this.twoWay.editorHTML,
+            autoTwoWayRemindEnSms: this.twoWay.submitText,
+            //双向短信取消文案
+            twoWayCancelEnHtmlSms: this.twoWayCancel.editorHTML,
+            twoWayCancelEnSms: this.twoWayCancel.submitText,
+            //双向短信确认文案
+            twoWayConfirmEnHtmlSms: this.twoWayConfirm.editorHTML,
+            twoWayConfirmEnSms: this.twoWayConfirm.submitText
           }
-          if(item.value === 60 && item.active) {
-            advanceOneHour = 1
+        }else {
+          //单向短息
+          textObj = {
+            autoOneWayRemindEnSms: this.oneWay.submitText,
+            autoOneWayRemindEnHtmlSms: this.oneWay.editorHTML,
           }
-          if(item.value === 360 && item.active) {
-            advanceSixHour = 1
-          }
-          if(item.value === 1440 && item.active) {
-            advanceOneDay = 1
-          }
-        })
+        }
         let params = {
           //提前15分钟提醒开启
           advanceFifteenMin,
@@ -346,14 +389,25 @@
           advanceSixHour,
           //提前1天提醒开启
           advanceOneDay,
-          //单向短信文案
-          autoOneWayRemindEnSms: '',
-          autoOneWayRemindEnHtmlSms: '',
+          //短信文案
+          ...textObj,
           //1->单向短信 2->双向短信
-          autoRemindType: this.SMStype
+          autoRemindType: this.SMStype,
+          merchantId: this.userInfo.merchantId,
         }
         reservation_remind_setting(params).then(() => {
-
+          this.$message.success()
+        })
+      },
+      ontimeSave(val) {
+        const {merchantId} = this.userInfo
+        let params = {
+          merchantId,
+          text: val.submitText || '',
+          htmlText: val.editorHTML
+        }
+        reservation_ontime_content(params).then(() => {
+          this.$message.success()
         })
       }
     }

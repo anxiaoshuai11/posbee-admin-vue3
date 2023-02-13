@@ -187,6 +187,16 @@ export function reservation_remind_setting(data) {
   })
 }
 
+//预约的时间已到点/reservation/setting/ontime/content
+export function reservation_ontime_content(data) {
+  return request({
+    url: `reservation/setting/ontime/content`,
+    method: 'put',
+    data
+  })
+}
+
+
 
 
 

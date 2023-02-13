@@ -139,14 +139,15 @@
       },
       //获取光标的位置
       getCursorPosition () {
-        const sel = document.getSelection();
+        let sel = document.getSelection();
         sel.modify("extend", "backward", "paragraphboundary");
         let pos = sel.toString().length;
         //解决光标消失问题
         if(pos === 0) {
           this.$refs['contentWrp'].appendChild(document.createTextNode('\u200b'))
           this.$nextTick(() => {
-            this.getCursorPosition()
+            sel = document.getSelection()
+            pos = sel.toString().length
           })
         }
         if (sel.anchorNode != undefined) sel.collapseToEnd();
