@@ -54,7 +54,7 @@
     <Pagination
       :tableData="tableData"
       :totalRows="totalRows"
-      @pagination="(val) => $bus.$emit('updateWaitList', val)"
+      @pagination="(val) => $bus.$emit('updatePreList', val)"
     />
     <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
     <ActionModel ref="ActionModel" :actionType="actionType" :rid="curItem.rid"></ActionModel>

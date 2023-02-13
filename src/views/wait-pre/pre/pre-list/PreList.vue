@@ -60,10 +60,15 @@
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-95"
+            @click="queryList"
           >
             查询
           </b-button>
-          <b-button class="resetBtn w-95 cancel-btn" variant="outline-primary">重置</b-button>
+          <b-button
+            class="resetBtn w-95 cancel-btn"
+            variant="outline-primary"
+            @click="resetSearchBtn">重置
+          </b-button>
         </b-col>
       </b-row>
     </b-form>
@@ -111,17 +116,17 @@
         source: {label: '所有渠道', value: ''},
         sourceOption: [],
         statusTabs: [
-          {title: '全部记录', active: true},
-          {title: '预约中', active: false},
-          {title: '已入座', active: false},
-          {title: '已过号', active: false},
-          {title: '已取消', active: false},
+          {status: '1,2,3,4,,5,6,7,8', title: '全部记录', active: true},
+          {status: '1', title: '预约中', active: false},
+          {status: '6', title: '已入座', active: false},
+          {status: '', title: '已过号', active: false},
+          {status: '2,3', title: '已取消', active: false},
         ],
         orderStatusOption: [],
         tableColumns: [
           { key: 'userInfo', label: '客户信息', active: true},
           { key: 'tableInfo', label: '预约信息', active: true},
-          { key: 'reservationTime', label: '预约时间', active: true },
+          { key: 'reservationTime', label: '预约时间', active: true},
           { key: 'creatTime', label: '提交时间', active: true},
           {key: 'orderStatus', label: '订单状态', active: true},
           {key: 'source', label: '来源渠道', active: true},
@@ -145,7 +150,7 @@
       },
       status() {
         let obj = this.orderStatusOption.find(item => item.label === this.orderStatus.label)
-        return obj?.value || '1,2,3,4,,5,6,7,8,9'
+        return obj?.value || '1,2,3,4,,5,6,7,8'
       },
       startTime() {
         if(this.datePicker?.length) {
@@ -178,7 +183,10 @@
           item.active = false
           if (index === i) {
             item.active = true
+            this.pagination.pageNum = 1
+            this.getPreList(item.status)
           }
+          return item
         })
       },
       getOption() {
@@ -212,12 +220,12 @@
       tableHeaderChange(val) {
         this.tableColumns = val
       },
-      getPreList() {
+      getPreList(status) {
         let params = {
           merchantId: this.userInfo.merchantId,
           status: status ? status : this.status,
           joinType: this.joinType,
-          //1预约时间降序，2预约时间升序，3创建时间 降序， 4创建时间 升序
+          //1预约时间降序，2预约时间升序，3创建时间 降序， 4创建时间升序
           sort: 1,
           startTime: this.startTime,
           endTime: this.endTime,
@@ -232,6 +240,26 @@
             this.totalRows = reservationVOList.total || 0
           }
         })
+      },
+      queryList() {
+        //查询状态的tabs是否包含其中,实现联动
+        let obj = this.statusTabs.some(item => item.status === this.status)
+        if(obj) {
+          this.statusTabs = this.statusTabs.map(item => {
+            item.active = item.status === this.status
+            return item
+          })
+        }else {
+          this.statusTabs = this.statusTabs.map((item, index) => {
+            item.active = index === 0
+            return item
+          })
+        }
+        this.getPreList()
+      },
+      resetSearchBtn() {
+        this.orderStatus = this.$options.data().orderStatus
+        this.source = this.$options.data().source
       }
     }
   }

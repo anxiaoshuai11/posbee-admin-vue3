@@ -124,7 +124,11 @@
         }
         get_reservation_detail({rId: newVal}).then((res) => {
           for (let key in res){
-            this.form[key] = res[key] || ''
+            if(key === 'useTime'){
+              this.form[key] = res[key] ? String(res[key]) : ''
+            }else {
+              this.form[key] = res[key] || ''
+            }
           }
         })
       }
@@ -164,12 +168,14 @@
         add_new_pre(params).then(() => {
           this.visible = false
           this.$message.success()
+          this.$bus.$emit('updatePreList', {pageSize: 20, pageNum: 1})
         })
       },
       editPreFun(params) {
         update_reservation(params).then(() => {
           this.visible = false
           this.$message.success()
+          this.$bus.$emit('updatePreList')
         })
       }
     }
