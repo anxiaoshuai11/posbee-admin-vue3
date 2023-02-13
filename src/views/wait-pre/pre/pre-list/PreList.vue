@@ -18,8 +18,8 @@
             <v-select
               v-model="status"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-              label="title"
-              :options="statusOption"
+              label="label"
+              :options="orderStatusOption"
               :clearable="false"
             />
           </b-form-group>
@@ -32,8 +32,8 @@
             <v-select
               v-model="source"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-              label="title"
-              :options="sourceOption"
+              label="label"
+              :options="sourceOptionArr"
               :clearable="false"
             />
           </b-form-group>
@@ -79,17 +79,21 @@
             :key="index">
           </b-tab>
         </b-tabs>
-        <TableSet></TableSet>
+        <TableSet :defaultColumns="defaultColumns" @change="tableHeaderChange"></TableSet>
       </div>
-      <Table></Table>
+      <Table
+        :tableColumns="tableColumns"
+      ></Table>
     </div>
   </div>
 </template>
 
 <script>
   import Table from './components/Table'
-  import TableSet from './components/TableSet'
+  import TableSet from '@/components/TableSet/TableSet'
   import vSelect from 'vue-select'
+  import {mapState} from 'vuex'
+  import {get_common_dictionary}  from '@/api/modules/wait'
 
   export default {
     components: {
@@ -98,25 +102,11 @@
       vSelect,
     },
     data() {
-      this.statusOption = [
-        {title: '所有状态'},
-        {title: '等位中', active: false},
-        {title: '预约中', active: false},
-        {title: '已签到', active: false},
-        {title: '已入座', active: false},
-        {title: '已过号', active: false},
-        {title: '已取消', active: false},
-        {title: '已删除', active: false},
-        {title: '已完成', active: false},
-        {title: '已过期', active: false},
-      ]
       return {
         datePicker: [],
-        status: {title: '所有状态'},
-        source: {title: '所有渠道'},
-        sourceOption: [
-          {title: '所有渠道'}
-        ],
+        status: {label: '所有状态', value: ''},
+        source: {label: '所有渠道', value: ''},
+        sourceOptionArr: [],
         statusTabs: [
           {title: '全部记录', active: true},
           {title: '预约中', active: false},
@@ -124,7 +114,60 @@
           {title: '已过号', active: false},
           {title: '已取消', active: false},
         ],
+        orderStatusOption: [],
+        tableColumns: [
+          { key: 'userInfo', label: '客户信息', active: true},
+          { key: 'tableInfo', label: '预约信息', active: true},
+          { key: 'arrivalTime', label: '预约时间', active: true },
+          { key: 'submitTime', label: '提交时间', active: true},
+          {key: 'orderStatus', label: '订单状态', active: true},
+          {key: 'source', label: '来源渠道', active: true},
+          {key: 'remark', label: '备注', active: true},
+          { key: 'actions' , label: '操作'},
+        ],
+        tableData: [],
+        defaultColumns: [],
+        pagination: {
+          pageSize: 10,
+          pageNum: 1
+        }
       }
+    },
+    computed: {
+      ...mapState('wait', ['sourceOption']),
+      ...mapState('user', ['userInfo']),
+      joinType() {
+        let obj = this.sourceOption.find(item => item.label === this.source.label)
+        return obj ? obj.value : ''
+      },
+      status() {
+        let obj = this.orderStatusOption.find(item => item.label === this.orderStatus.label)
+        return obj?.value || '1,2,3,4,,5,6,7,8,9'
+      },
+      startTime() {
+        if(this.datePicker?.length) {
+          return this.datePicker[0]?.getTime()
+        }
+        return ''
+      },
+      endTime() {
+        if(this.datePicker?.length) {
+          return this.datePicker[1]?.getTime()
+        }
+        return ''
+      }
+    },
+    watch: {
+      sourceOption: {
+        handler(newVal) {
+          this.sourceOptionArr = [...newVal]
+        },
+        immediate: true
+      }
+    },
+    mounted() {
+      this.defaultColumns =  this.tableColumns
+      this.getOption()
     },
     methods: {
       changeTableTab(index) {
@@ -134,7 +177,26 @@
             item.active = true
           }
         })
-      }
+      },
+      getOption() {
+        //订单状态
+        get_common_dictionary({code: 'RESERVATION_STATUS'}).then((res) => {
+          let arr =  [...res.codeValue].map(item  => {
+            item.active = false
+            return item
+          })
+          arr.unshift({
+            label: '所有状态',
+            value: ''
+          })
+          this.orderStatusOption = arr
+          this.$store.commit('pre/SET_ORDER_STATUS_OPTION', arr)
+        })
+      },
+      //表头改变了
+      tableHeaderChange(val) {
+        this.tableColumns = val
+      },
     }
   }
 

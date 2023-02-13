@@ -12,6 +12,7 @@ export function get_wait_list(params) {
 //获取搜索的下拉框/common/dictionary
 //加入类型：WAITLIST_JOIN_TYPE
 // 等位状态：WAITLIST_STATUS
+//预约的订单状态：RESERVATION_STATUS
 export function get_common_dictionary(params) {
   return request({
     url: 'common/dictionary',

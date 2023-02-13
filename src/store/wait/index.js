@@ -3,9 +3,9 @@ export default {
   namespaced: true,
   state: {
     //保存订单状态的配置
-    orderStatusOption: {},
+    orderStatusOption: [],
     //来源渠道
-    sourceOption: {}
+    sourceOption: []
   },
   getters: {},
   mutations: {

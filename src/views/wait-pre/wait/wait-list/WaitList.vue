@@ -99,7 +99,7 @@
 
 <script>
   import Table from './components/Table'
-  import TableSet from './components/TableSet'
+  import TableSet from '@/components/TableSet/TableSet'
   import vSelect from 'vue-select'
   import {
     get_wait_list,

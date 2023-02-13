@@ -1,5 +1,17 @@
 import request from '../index'
 
+//=========预约列表===============
+//获取预约列表
+export function get_pre_list(data) {
+  return request({
+    url: `reservation/history/list`,
+    method: 'post',
+    data
+  })
+}
+
+
+//========基础设置============
 //在线预约开关/reservation/setting/online/enable/{merchantId}
 export function set_online_enable(merchantId) {
   return request({

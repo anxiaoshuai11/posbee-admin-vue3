@@ -88,11 +88,11 @@
     props: {
       tableColumns: {
         type: Array,
-        default: () => {}
+        default: () => []
       },
       tableData: {
         type: Array,
-        default: () => {}
+        default: () => []
       },
       totalRows: {
         type: [Number, String],

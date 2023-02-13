@@ -41,7 +41,7 @@
             <feather-icon icon="ListIcon" size="24"/>
             <span class="align-middle ml-50">{{item.label}}</span>
           </div>
-          <img v-show="item.active" class="item-checked" src="../../../../../assets/image/wait-pre/icon-checked.svg" alt="">
+          <img v-show="item.active" class="item-checked" src="../../assets/image/wait-pre/icon-checked.svg" alt="">
         </div>
       </draggable>
     </div>
@@ -132,14 +132,14 @@
 </script>
 
 <style lang="scss" scoped>
-.item{
-  width: 100%;
-  &:hover{
-    background-color: #f0ebfc;
+  .item{
+    width: 100%;
+    &:hover{
+      background-color: #f0ebfc;
+    }
+    &-checked{
+      width: 1.71rem;
+      height: 1.71rem;
+    }
   }
-  &-checked{
-    width: 1.71rem;
-    height: 1.71rem;
-  }
-}
 </style>

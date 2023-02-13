@@ -2,106 +2,233 @@
   <div>
     <b-table
       class="position-relative"
-      responsive="lg"
       :items="tableData"
+      responsive="lg"
       :fields="tableColumns"
       show-empty
+      primary-key="id"
       empty-text="No matching records found"
     >
       <template #cell(userInfo)="{item}">
-        <div class="color333">李磊</div>
-        <div class="color999">1363121212</div>
+        <div class="ws-noWrp">
+          <div class="color333">{{item.customerName}}</div>
+          <div class="color999">{{item.mobile}}</div>
+        </div>
       </template>
       <template #cell(tableInfo)="{item}">
         <div class="ws-noWrp">
-          <div class="color333">A3(5)</div>
-          <div class="color333">5号桌</div>
+          <div class="color333">{{setTableInfo(item)}}</div>
+          <!--<div class="color333">5号桌</div>-->
         </div>
       </template>
       <template #cell(arrivalTime)="{item}">
         <div class="ws-noWrp">
-          <div class="color333">07:58:11 PM</div>
-          <div class="color999">2022-12-31</div>
+          <div class="color333">{{setCreatTime(item).hhss}}</div>
+          <div class="color999">{{setCreatTime(item).year}}</div>
         </div>
       </template>
-      <template #cell(submitTime)="{item}">
-        <div class="ws-noWrp">
-          <div class="color333">01 时45 分33 秒</div>
-          <div style="color: #999999">10-20分钟</div>
-        </div>
+      <template #cell(waitTime)="{item}">
+        <div class="color333">{{startTimeReduceFun(item).reduce}}</div>
+        <div style="color: #999999">{{startTimeReduceFun(item).text}}</div>
       </template>
       <template #cell(orderStatus)="{item}">
-        <div class="ws-noWrp">
-          <div class="color333">已入座</div>
-          <div class="color999">部分到达</div>
-        </div>
+       <div class="ws-noWrp">
+         <div class="color333">{{setOrderStatus(item)}}</div>
+         <!--<div class="color999">部分到达</div>-->
+       </div>
       </template>
       <template #cell(source)="{item}">
-        <div class="color333 ws-noWrp">门店取号</div>
+        <div class="color333 ws-noWrp">{{setSource(item)}}</div>
       </template>
       <template #cell(remark)="{item}">
-        <div class="ws-noWrp">
-          <div class="color333">客户: 随风倒十分发士大夫的</div>
-          <div class="color333">商户: 傻傻的发呆士大夫十分是</div>
+        <div class="ws-noWrp" v-if="item.remark">
+          <div class="color333">商户: {{item.remark}}</div>
         </div>
       </template>
-      <template #cell(actions)="data" class="ws-noWrp">
-        <ActionDropdown @actionsBtn="actionsBtn"></ActionDropdown>
+      <template #cell(actions)="{item}">
+        <ActionDropdown @action="actionFun" :item="item"></ActionDropdown>
       </template>
     </b-table>
     <Pagination
       :tableData="tableData"
       :totalRows="totalRows"
-      @pagination=""
+      @pagination="(val) => $bus.$emit('updateWaitList', val)"
     />
-    <!--详情-->
-    <DetailModel ref="DetailModel"></DetailModel>
-    <!--添加和编辑-->
-    <Actions ref="Actions"></Actions>
+    <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
+    <!--<RemarkModal ref="RemarkModal" :curItem="curItem"></RemarkModal>-->
+    <!--<ArrivalModal ref="ArrivalModal"></ArrivalModal>-->
+    <!--<EstimatedTimeModal ref="EstimatedTimeModal" :curItem="curItem"></EstimatedTimeModal>-->
   </div>
 </template>
 
 <script>
   import DetailModel from './DetailModal'
+  // import RemarkModal from './RemarkModal'
+  // import ArrivalModal from './ArrivalModal'
+  // import EstimatedTimeModal from './EstimatedTimeModal'
   import ActionDropdown from './ActionDropdown'
-  import Actions from '../components/Actions'
+  import {mapState} from 'vuex'
+  import {
+    formatAMPM,
+    dateFormate,
+    formatSeconds
+  } from '@/utils/time'
+  import {
+    update_wait_status
+  } from '@/api/modules/wait'
 
   export default {
     components: {
       DetailModel,
+      // RemarkModal,
+      // ArrivalModal,
+      // EstimatedTimeModal,
       ActionDropdown,
-      Actions
+    },
+    props: {
+      tableColumns: {
+        type: Array,
+        default: () => []
+      },
+      tableData: {
+        type: Array,
+        default: () => []
+      },
+      totalRows: {
+        type: [Number, String],
+        default: 0
+      },
+      sourceOption: {
+        type: Array,
+        default: () => []
+      },
     },
     data() {
       return {
-        perPage: 5,
-        currentPage: 1,
-        totalRows: 1,
-        tableColumns: [
-          { key: 'userInfo', label: '客户信息' },
-          { key: 'tableInfo', label: '桌位信息' },
-          { key: 'arrivalTime', label: '到店时间' },
-          { key: 'submitTime', label: '提交时间' },
-          {key: 'orderStatus', label: '订单状态'},
-          {key: 'source', label: '来源渠道'},
-          {key: 'remark', label: '备注'},
-          { key: 'actions' , label: '操作'},
-        ],
-        tableData: [
-          {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
-        ]
+        //点击时的当前列表信息
+        curItem: {},
       }
     },
+    computed: {
+      ...mapState('wait', ['orderStatusOption']),
+      ...mapState('user', ['userInfo'])
+    },
+    mounted(){
+
+    },
     methods: {
-      actionsBtn(obj) {
-        if(obj.type === 'detail') {
+      actionFun(btn, row) {
+        this.curItem = row
+        const {type} = btn
+        let ticketNum = row.ticketNum ||  '-'
+
+        if(type === 'seat') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: `${row.customerName}(${ticketNum}) 确认入座吗？`,
+            confirmCallback: () => {
+              this.updateStatus(4)
+            },
+          })
+        }else if(type === 'detail') {
           this.$refs['DetailModel'].visible = true
-        }else if (obj.type === 'add') {
-          this.$refs['Actions'].visible = true
+        }else if (type === 'remark') {
+          this.$refs['RemarkModal'].visible = true
+        }else if(type === 'arrivalState') {
+          this.$refs['ArrivalModal'].visible = true
+        }else if(type === 'waitTime') {
+          this.$refs['EstimatedTimeModal'].visible = true
+        }else if (type === 'signIn') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: `${row.customerName}(${ticketNum}) 是否确认签到？`,
+            confirmCallback: () => {
+              this.updateStatus(7)
+            },
+          })
+        }else if (type === 'finish') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: `${row.customerName}(${ticketNum}) 是否确认已就餐完成？`,
+            confirmCallback: () => {
+              this.updateStatus(8)
+            },
+          })
+        }else if (type === 'restore') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: `${row.customerName}(${ticketNum}) 是否确认恢复等位？`,
+            confirmCallback: () => {
+              this.updateStatus(1)
+            },
+          })
+        }else if (type === 'signOver') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: `${row.customerName}(${ticketNum}) 是否确认过号？`,
+            confirmCallback: () => {
+              this.updateStatus(3)
+            },
+          })
+        }else if (type === 'delete') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: `${row.customerName}(${ticketNum}) 是否确认删除？`,
+            confirmCallback: () => {
+              this.updateStatus(9)
+            },
+          })
         }
+      },
+      updateStatus(status) {
+        let params = {
+          status,
+          waitId: this.curItem?.waitId
+        }
+        update_wait_status(params).then(res => {
+          this.$bus.$emit('updateWaitList')
+          this.$bus.$emit('confirmModal', {visible: false})
+          this.$message.success()
+        })
       },
       closeDetailDialog() {
         this.$refs['DetailModel'].visible = false
+      },
+      setTableInfo(item) {
+        if(!item.ticketNum && !item.customerNum) {
+          return '-'
+        }
+        return `${item.ticketNum || '-'} (${item.customerNum || '-'})`
+      },
+      setCreatTime(item) {
+        return {
+          hhss: formatAMPM(new Date(item.createTime), 'hh:mm:ss'),
+          year: dateFormate(new Date(item.createTime), 'yyyy-MM-dd'),
+        }
+      },
+      startTimeReduceFun(item) {
+        let obj = {
+          reduce: '',
+          text: ''
+        }
+        if(item.timerStartTime){
+          let startObj = {...JSON.parse(item.timerStartTime)}
+          let mm = (Date.now() - startObj.startTime) / 1000
+          obj.reduce = formatSeconds(mm)
+        }
+        if(item.timeStart) {
+          let option = {...JSON.parse(item.timeStart)}
+          obj.text = option.text
+        }
+        return obj
+      },
+      setSource(item) {
+        let obj = this.sourceOption?.find(obj => item.joinType == obj.value)
+        return obj ? obj.label : '-'
+      },
+      setOrderStatus(item) {
+        let obj = this.orderStatusOption?.find(obj => item.status == obj.value)
+        return obj ? obj.label : '-'
       }
     }
   }
