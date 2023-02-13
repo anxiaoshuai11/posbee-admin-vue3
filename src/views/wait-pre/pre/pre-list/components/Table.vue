@@ -21,15 +21,17 @@
           <!--<div class="color333">5号桌</div>-->
         </div>
       </template>
-      <template #cell(arrivalTime)="{item}">
+      <template #cell(reservationTime)="{item}">
         <div class="ws-noWrp">
-          <div class="color333">{{setCreatTime(item).hhss}}</div>
-          <div class="color999">{{setCreatTime(item).year}}</div>
+          <div class="color333">{{setTime(item.reservationTime).hhss}}</div>
+          <div class="color999">{{setTime(item.reservationTime).year}}</div>
         </div>
       </template>
-      <template #cell(waitTime)="{item}">
-        <div class="color333">{{startTimeReduceFun(item).reduce}}</div>
-        <div style="color: #999999">{{startTimeReduceFun(item).text}}</div>
+      <template #cell(creatTime)="{item}">
+        <div class="ws-noWrp">
+          <div class="color333">{{setTime(item.createTime).hhss}}</div>
+          <div class="color999">{{setTime(item.createTime).year}}</div>
+        </div>
       </template>
       <template #cell(orderStatus)="{item}">
        <div class="ws-noWrp">
@@ -42,7 +44,7 @@
       </template>
       <template #cell(remark)="{item}">
         <div class="ws-noWrp" v-if="item.remark">
-          <div class="color333">商户: {{item.remark}}</div>
+          <div class="color333">{{item.remark}}</div>
         </div>
       </template>
       <template #cell(actions)="{item}">
@@ -55,16 +57,18 @@
       @pagination="(val) => $bus.$emit('updateWaitList', val)"
     />
     <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
-    <!--<RemarkModal ref="RemarkModal" :curItem="curItem"></RemarkModal>-->
-    <!--<ArrivalModal ref="ArrivalModal"></ArrivalModal>-->
+    <ActionModel ref="ActionModel" :actionType="actionType" :curItem="curItem"></ActionModel>
+    <RemarkModal ref="RemarkModal" :curItem="curItem"></RemarkModal>
+    <ArrivalModal ref="ArrivalModal" :status="curItem.status" @confirm="updateStatus"></ArrivalModal>
     <!--<EstimatedTimeModal ref="EstimatedTimeModal" :curItem="curItem"></EstimatedTimeModal>-->
   </div>
 </template>
 
 <script>
   import DetailModel from './DetailModal'
-  // import RemarkModal from './RemarkModal'
-  // import ArrivalModal from './ArrivalModal'
+  import ActionModel from './Actions'
+  import RemarkModal from '@/components/RemarkModal/RemarkModal'
+  import ArrivalModal from './ArrivalModal'
   // import EstimatedTimeModal from './EstimatedTimeModal'
   import ActionDropdown from './ActionDropdown'
   import {mapState} from 'vuex'
@@ -76,12 +80,17 @@
   import {
     update_wait_status
   } from '@/api/modules/wait'
+  import {
+    update_reservation_status,
+    send_reservation_sms_remind
+  } from '@/api/modules/pre'
 
   export default {
     components: {
       DetailModel,
-      // RemarkModal,
-      // ArrivalModal,
+      ActionModel,
+      RemarkModal,
+      ArrivalModal,
       // EstimatedTimeModal,
       ActionDropdown,
     },
@@ -98,19 +107,17 @@
         type: [Number, String],
         default: 0
       },
-      sourceOption: {
-        type: Array,
-        default: () => []
-      },
     },
     data() {
       return {
         //点击时的当前列表信息
         curItem: {},
+        //action弹窗的类型
+        actionType: 'add'
       }
     },
     computed: {
-      ...mapState('wait', ['orderStatusOption']),
+      ...mapState('pre', ['orderStatusOption', 'sourceOption']),
       ...mapState('user', ['userInfo'])
     },
     mounted(){
@@ -127,7 +134,7 @@
             visible: true,
             content: `${row.customerName}(${ticketNum}) 确认入座吗？`,
             confirmCallback: () => {
-              this.updateStatus(4)
+              this.updateStatus(6)
             },
           })
         }else if(type === 'detail') {
@@ -137,23 +144,23 @@
         }else if(type === 'arrivalState') {
           this.$refs['ArrivalModal'].visible = true
         }else if(type === 'waitTime') {
-          this.$refs['EstimatedTimeModal'].visible = true
+          // this.$refs['EstimatedTimeModal'].visible = true
         }else if (type === 'signIn') {
           this.$bus.$emit('confirmModal', {
             visible: true,
             content: `${row.customerName}(${ticketNum}) 是否确认签到？`,
             confirmCallback: () => {
-              this.updateStatus(7)
-            },
-          })
-        }else if (type === 'finish') {
-          this.$bus.$emit('confirmModal', {
-            visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认已就餐完成？`,
-            confirmCallback: () => {
               this.updateStatus(8)
             },
           })
+        }else if (type === 'finish') {
+          // this.$bus.$emit('confirmModal', {
+          //   visible: true,
+          //   content: `${row.customerName}(${ticketNum}) 是否确认已就餐完成？`,
+          //   confirmCallback: () => {
+          //     this.updateStatus(8)
+          //   },
+          // })
         }else if (type === 'restore') {
           this.$bus.$emit('confirmModal', {
             visible: true,
@@ -162,20 +169,41 @@
               this.updateStatus(1)
             },
           })
-        }else if (type === 'signOver') {
-          this.$bus.$emit('confirmModal', {
-            visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认过号？`,
-            confirmCallback: () => {
-              this.updateStatus(3)
-            },
-          })
         }else if (type === 'delete') {
+
           this.$bus.$emit('confirmModal', {
             visible: true,
             content: `${row.customerName}(${ticketNum}) 是否确认删除？`,
             confirmCallback: () => {
-              this.updateStatus(9)
+              this.updateStatus(7)
+            },
+          })
+
+        }else if (type === 'addPre') {
+          this.actionType = 'add'
+          this.$refs['ActionModel'].visible = true
+        }else if (type === 'editPre') {
+
+          this.actionType = 'edit'
+          this.$refs['ActionModel'].visible = true
+
+        }else if (type === 'remindTime') {
+
+          let params = {
+            merchantId: this.userInfo.merchantId,
+            rid: this.curItem.rid,
+            time: 10
+          }
+          send_reservation_sms_remind(params).then(() => {
+            this.$message.success()
+          })
+
+        }else if(type === 'cancel') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: `${row.customerName}(${ticketNum}) 是否确认取消？`,
+            confirmCallback: () => {
+              this.updateStatus(2)
             },
           })
         }
@@ -183,11 +211,12 @@
       updateStatus(status) {
         let params = {
           status,
-          waitId: this.curItem?.waitId
+          rid: this.curItem.rid
         }
-        update_wait_status(params).then(res => {
-          this.$bus.$emit('updateWaitList')
+        update_reservation_status(params).then(res => {
+          this.$bus.$emit('updatePreList')
           this.$bus.$emit('confirmModal', {visible: false})
+          this.$refs['ArrivalModal'].visible = false
           this.$message.success()
         })
       },
@@ -200,27 +229,11 @@
         }
         return `${item.ticketNum || '-'} (${item.customerNum || '-'})`
       },
-      setCreatTime(item) {
+      setTime(time) {
         return {
-          hhss: formatAMPM(new Date(item.createTime), 'hh:mm:ss'),
-          year: dateFormate(new Date(item.createTime), 'yyyy-MM-dd'),
+          hhss: formatAMPM(new Date(time), 'hh:mm:ss'),
+          year: dateFormate(new Date(time), 'yyyy-MM-dd'),
         }
-      },
-      startTimeReduceFun(item) {
-        let obj = {
-          reduce: '',
-          text: ''
-        }
-        if(item.timerStartTime){
-          let startObj = {...JSON.parse(item.timerStartTime)}
-          let mm = (Date.now() - startObj.startTime) / 1000
-          obj.reduce = formatSeconds(mm)
-        }
-        if(item.timeStart) {
-          let option = {...JSON.parse(item.timeStart)}
-          obj.text = option.text
-        }
-        return obj
       },
       setSource(item) {
         let obj = this.sourceOption?.find(obj => item.joinType == obj.value)

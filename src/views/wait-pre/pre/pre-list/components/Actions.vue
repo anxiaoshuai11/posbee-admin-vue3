@@ -3,7 +3,7 @@
     v-model="visible"
     title="新建预约"
     noCloseOnBackdrop
-    @confirm=""
+    @confirm="confirmFun"
     @cancel="visible = false"
   >
     <b-row class="justify-content-center mb-20">
@@ -23,36 +23,37 @@
           <!--到店时间-->
           <b-form-group label="到店时间">
             <flat-pickr
-              v-model="arrive.date"
+              v-model="form.reservationTime"
               :config="pickerConfig"
               class="form-control"
             />
           </b-form-group>
           <!--客户名称-->
           <b-form-group label="客户名称">
-            <b-form-input placeholder="客户名称"/>
+            <b-form-input v-model="form.customerName" placeholder="客户名称"/>
           </b-form-group>
           <!--就餐人数-->
           <b-form-group label="就餐人数">
-            <b-form-input type="number" placeholder="就餐人数"/>
+            <b-form-input v-model="form.customerNum" type="number" placeholder="就餐人数"/>
           </b-form-group>
           <!--客户电话-->
           <b-form-group label="客户电话">
-            <b-form-input placeholder="客户电话"/>
+            <b-form-input v-model="form.mobile" type="number" placeholder="客户电话"/>
           </b-form-group>
           <!--桌号-->
-          <b-form-group label="桌号">
-            <b-form-input placeholder="客户电话"/>
+          <b-form-group label="餐桌类型">
+            <b-form-input v-model="form.tableName" placeholder="餐桌类型"/>
           </b-form-group>
           <!--预估就餐时长-->
           <b-form-group
-            label="预估就餐时长">
-            <AppendInput appendVal="分钟" v-model="from.mins"></AppendInput>
+            label="就餐时长">
+            <AppendInput appendVal="分钟" v-model="form.useTime"></AppendInput>
           </b-form-group>
           <!--商家备注-->
           <b-form-group
             label="商家备注">
             <b-form-textarea
+              v-model="form.remark"
               placeholder="商家备注"
               rows="3"
             />
@@ -66,11 +67,19 @@
 <script>
   import flatPickr from 'vue-flatpickr-component'
   import CheckBtn from '@/components/CheckBtn/CheckBtn'
-
+  import {mapState} from 'vuex'
+  import {add_new_pre} from '@/api/modules/pre'
+  import {timeStamp} from '@/utils/time'
   export default {
     components: {
       flatPickr,
       CheckBtn
+    },
+    props: {
+      actionType: {
+        type: String,
+        default: 'add'
+      }
     },
     data() {
       return {
@@ -79,13 +88,14 @@
           {text: '线上预约', active: true},
           {text: '门店预约', active: false},
         ],
-        arrive: {
-          date: '',
-          time: ''
-        },
-        from: {
+        form: {
+          reservationTime: Date.now(),
           customerName: '',
-          mins: ''
+          customerNum: '',
+          mobile: '',
+          tableName: '',
+          remark: '',
+          useTime: ''
         },
         pickerConfig: {
           enableTime: true,
@@ -100,6 +110,9 @@
         }
       }
     },
+    computed: {
+      ...mapState('user', ['userInfo'])
+    },
     methods: {
       sourceChange(index) {
         this.sourceArr = this.sourceArr.map((item, i) => {
@@ -108,6 +121,26 @@
             item.active = true
           }
           return item
+        })
+      },
+      confirmFun() {
+        const {form} = this
+        let params = {
+          mobile: form.mobile,
+          merchantId: this.userInfo.merchantId,
+          customerNum: form.customerNum,
+          remark: form.remark,
+          reservationTime: typeof form.reservationTime === 'number' ? form.reservationTime : timeStamp(form.reservationTime),
+          tableName: form.tableName,
+          useTime: form.useTime || 0
+        }
+        if(this.actionType === 'add') {
+          params.openSmsPush = 1
+          params.username = form.customerName
+        }
+        add_new_pre(params).then(() => {
+          this.visible = false
+          this.$message.success()
         })
       }
     }

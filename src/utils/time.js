@@ -1,3 +1,9 @@
+
+//将字符串时间2022-11-28 08:59:23转为时间戳
+export function timeStamp(val) {
+  return  new Date(String(val).replace(/-/g, '/')).getTime()
+}
+
 //格式化时间戳 yyyy-MM-dd hh:mm:ss
 export function dateFormate(date, formate) {
   const dic = {

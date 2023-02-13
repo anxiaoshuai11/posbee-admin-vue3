@@ -42,7 +42,7 @@
       </template>
       <template #cell(remark)="{item}">
         <div class="ws-noWrp" v-if="item.remark">
-          <div class="color333">商户: {{item.remark}}</div>
+          <div class="color333">{{item.remark}}</div>
         </div>
       </template>
       <template #cell(actions)="{item}">
@@ -63,7 +63,7 @@
 
 <script>
   import DetailModel from './DetailModal'
-  import RemarkModal from './RemarkModal'
+  import RemarkModal from '@/components/RemarkModal/RemarkModal'
   import ArrivalModal from './ArrivalModal'
   import EstimatedTimeModal from './EstimatedTimeModal'
   import ActionDropdown from './ActionDropdown'

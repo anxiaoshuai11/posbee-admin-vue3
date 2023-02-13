@@ -16,7 +16,7 @@
             label-for="input-default"
           >
             <v-select
-              v-model="status"
+              v-model="orderStatus"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
               label="label"
               :options="orderStatusOption"
@@ -33,7 +33,7 @@
               v-model="source"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
               label="label"
-              :options="sourceOptionArr"
+              :options="sourceOption"
               :clearable="false"
             />
           </b-form-group>
@@ -83,6 +83,8 @@
       </div>
       <Table
         :tableColumns="tableColumns"
+        :tableData="tableData"
+        :totalRows="totalRows"
       ></Table>
     </div>
   </div>
@@ -94,6 +96,7 @@
   import vSelect from 'vue-select'
   import {mapState} from 'vuex'
   import {get_common_dictionary}  from '@/api/modules/wait'
+  import {get_pre_list} from '@/api/modules/pre'
 
   export default {
     components: {
@@ -104,9 +107,9 @@
     data() {
       return {
         datePicker: [],
-        status: {label: '所有状态', value: ''},
+        orderStatus: {label: '所有状态', value: ''},
         source: {label: '所有渠道', value: ''},
-        sourceOptionArr: [],
+        sourceOption: [],
         statusTabs: [
           {title: '全部记录', active: true},
           {title: '预约中', active: false},
@@ -118,8 +121,8 @@
         tableColumns: [
           { key: 'userInfo', label: '客户信息', active: true},
           { key: 'tableInfo', label: '预约信息', active: true},
-          { key: 'arrivalTime', label: '预约时间', active: true },
-          { key: 'submitTime', label: '提交时间', active: true},
+          { key: 'reservationTime', label: '预约时间', active: true },
+          { key: 'creatTime', label: '提交时间', active: true},
           {key: 'orderStatus', label: '订单状态', active: true},
           {key: 'source', label: '来源渠道', active: true},
           {key: 'remark', label: '备注', active: true},
@@ -130,11 +133,11 @@
         pagination: {
           pageSize: 10,
           pageNum: 1
-        }
+        },
+        totalRows: 0
       }
     },
     computed: {
-      ...mapState('wait', ['sourceOption']),
       ...mapState('user', ['userInfo']),
       joinType() {
         let obj = this.sourceOption.find(item => item.label === this.source.label)
@@ -157,17 +160,17 @@
         return ''
       }
     },
-    watch: {
-      sourceOption: {
-        handler(newVal) {
-          this.sourceOptionArr = [...newVal]
-        },
-        immediate: true
-      }
-    },
     mounted() {
       this.defaultColumns =  this.tableColumns
       this.getOption()
+      this.getPreList()
+      //全局定义更新等位列表的方法
+      this.$bus.$on('updatePreList', (pagination) => {
+        if(pagination) {
+          this.pagination = pagination
+        }
+        this.getPreList()
+      });
     },
     methods: {
       changeTableTab(index) {
@@ -192,11 +195,44 @@
           this.orderStatusOption = arr
           this.$store.commit('pre/SET_ORDER_STATUS_OPTION', arr)
         })
+        //来源渠道
+        get_common_dictionary({code: 'WAITLIST_JOIN_TYPE'}).then(({codeValue}) => {
+          if(codeValue) {
+            this.sourceOption = codeValue
+            //保存来源渠道
+            this.$store.commit('pre/SET_SOURCE_OPTION', codeValue)
+            this.sourceOption.unshift({
+              label: '所有渠道',
+              value: ''
+            })
+          }
+        })
       },
       //表头改变了
       tableHeaderChange(val) {
         this.tableColumns = val
       },
+      getPreList() {
+        let params = {
+          merchantId: this.userInfo.merchantId,
+          status: status ? status : this.status,
+          joinType: this.joinType,
+          //1预约时间降序，2预约时间升序，3创建时间 降序， 4创建时间 升序
+          sort: 1,
+          startTime: this.startTime,
+          endTime: this.endTime,
+          pageVO: {
+            ...this.pagination
+          }
+        }
+        get_pre_list(params).then(res => {
+          const {reservationVOList} = res
+          if(reservationVOList) {
+            this.tableData = reservationVOList.list
+            this.totalRows = reservationVOList.total || 0
+          }
+        })
+      }
     }
   }
 

@@ -32,44 +32,43 @@
         allBtn: [
           {type: 'seat', text: '入座'},
           {type: 'detail', text: '查看详情'},
+          {type: 'addPre', text: '新建预约'},
+          {type: 'editPre', text: '编辑预约'},
           {type: 'remark', text: '编辑备注'},
-          {type: 'arrivalState', text: '到达状态'},
-          {type: 'waitTime', text: '预估等待时长'},
           {type: 'signIn', text: '签到'},
+          {type: 'arrivalState', text: '到达状态'},
+          {type: 'remindTime', text: '就餐到时提醒'},
+          {type: 'cancel', text: '取消'},
           {type: 'finish', text: '完成'},
-          {type: 'restore', text: '恢复等位'},
-          {type: 'signOver', text: '过号'},
+          {type: 'restore', text: '恢复预约'},
           {type: 'delete', text: '删除'},
-        ]
+        ],
+        statusBtn: {
+          //预约中
+          1: ['seat', 'detail', 'addPre', 'editPre', 'remark','arrivalState', 'remindTime', 'cancel', 'signIn', 'delete'],
+          //商家取消
+          2: ['detail', 'addPre', 'editPre', 'remark', 'arrivalState','restore'],
+          //客户取消
+          3: ['detail', 'addPre', 'editPre', 'remark', 'arrivalState','restore'],
+          //部分到达
+          4: ['seat', 'detail', 'addPre', 'editPre', 'remark','arrivalState', 'remindTime', 'cancel', 'signIn', 'delete'],
+          //全部到达
+          5: ['seat', 'detail', 'addPre', 'editPre', 'remark','arrivalState', 'remindTime', 'cancel', 'signIn', 'delete'],
+          //已入座
+          6: ['detail', 'addPre', 'editPre', 'remark', 'arrivalState', 'finish', 'restore', 'delete'],
+          //已删除
+          7: ['detail', 'addPre', 'editPre', 'remark', 'arrivalState', 'restore'],
+          //准备入座
+          8: ['detail', 'addPre', 'editPre', 'remark', 'arrivalState']
+        }
       }
     },
     computed: {
       otherBtn() {
-        const {item} = this
-        // let signOver = [2, 3, 4, 7, 8, 9, 10]
-        let seat = [1, 2,  10, 5, 6, 7]
-        return this.allBtn.filter(obj => {
-          const {type} = obj
-          let arr = ['remark', 'arrivalState', 'waitTime', 'delete']
-          if(arr.some(type => type === obj.type)) {
-            return true
-          }
-          if(type === 'seat' && this.showDetailBtn && seat.some(status => status == item.status)){
-            return true
-          }
-          if(type === 'detail' && !this.showDetailBtn){
-            return true
-          }
-          if(type === 'signIn' && item.status === 1) {
-            return true
-          }
-          if(type === 'signOver' && item.status === 1) {
-            return true
-          }
-          if(type === 'finish' && item.status === 4) {
-            return true
-          }
-          if(type === 'restore' && item.status !== 1) {
+        const {statusBtn} = this
+        let curBtnArr = statusBtn[this.item.status]
+        return this.allBtn.filter(btn => {
+          if(curBtnArr.some(type => type === btn.type)) {
             return true
           }
           return false

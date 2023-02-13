@@ -19,6 +19,7 @@
 </template>
 
 <script>
+  //到达状态选择弹窗
   export default {
     data() {
       return {

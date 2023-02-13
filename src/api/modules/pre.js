@@ -9,6 +9,31 @@ export function get_pre_list(data) {
     data
   })
 }
+//添加预约reservation/add
+export function add_new_pre(data) {
+  return request({
+    url: `reservation/add`,
+    method: 'post',
+    data
+  })
+}
+
+//修改预约状态/reservation/status
+export function update_reservation_status(data) {
+  return request({
+    url: `reservation/status`,
+    method: 'put',
+    data
+  })
+}
+//发送预约提醒/reservation/sms/remind
+export function send_reservation_sms_remind(data) {
+  return request({
+    url: `reservation/sms/remind`,
+    method: 'post',
+    data,
+  })
+}
 
 
 //========基础设置============
