@@ -5,6 +5,7 @@
       id="addAuto"
       :defaultSwitch="addAutoSwitch"
       title="预约成功后，自动发送该信息"
+      :defaultHTML="SMSsetting.confirmEnSms"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'addAuto')"
       @switchChange="(val) => switchChangeFun(val, 'addAuto')">
@@ -14,6 +15,7 @@
       id="editAuto"
       class="mt-12"
       :defaultSwitch="editAutoSwitch"
+      :defaultHTML="SMSsetting.changeEneSms"
       title="修改预约内容，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'editAuto')"
@@ -24,6 +26,7 @@
       id="merchantCancelAuto"
       class="mt-12"
       :defaultSwitch="merchantCancelSwitch"
+      :defaultHTML="SMSsetting.cancelAdminEnSms"
       title="商家取消预约订单，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'merchantCancelAuto')"
@@ -34,6 +37,7 @@
       id="customerCancelAuto"
       class="mt-12"
       :defaultSwitch="customerCancelAutoSwitch"
+      :defaultHTML="SMSsetting.cancelGuestEnSms"
       title="客户取消预约订单，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'customerCancelAuto')"
@@ -44,6 +48,7 @@
       id="merchantDeleteAuto"
       class="mt-12"
       :defaultSwitch="merchantDeleteAutoSwitch"
+      :defaultHTML="SMSsetting.deleteEnSms"
       title="商家删除预约订单，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'merchantDeleteAuto')"
@@ -54,6 +59,7 @@
       id="seatAuto"
       class="mt-12"
       :defaultSwitch="seatAutoSwitch"
+      :defaultHTML="SMSsetting.seatEnSms"
       title="已入座，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'seatAuto')"
@@ -64,6 +70,7 @@
       id="seatAfter"
       class="mt-12"
       :defaultSwitch="seatAfterSwitch"
+      :defaultHTML="SMSsetting.seatEnSms"
       title="入座一段时间后，自动发送该信息"
       :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'seatAfter')"
@@ -110,6 +117,7 @@
         v-show="SMStype === 1"
         id="oneWay"
         noPadding
+        :defaultHTML="autoRemindHtml.autoOneWayRemindEnSms"
         :showSaveBtn="false"
         :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
         @change="oneWayChange">
@@ -120,6 +128,7 @@
           id="twoWay"
           noPadding
           :showSaveBtn="false"
+          :defaultHTML="autoRemindHtml.autoTwoWayRemindEnSms"
           :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
           @change="twoWayChange">
         </SmsTemplate>
@@ -128,6 +137,7 @@
           class="mt-40"
           noPadding
           :showSaveBtn="false"
+          :defaultHTML="autoRemindHtml.twoWayConfirmEnSms"
           :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
           @change="twoWayCanfirmChange">
           <div slot="top" class="mb-20  color333">客户回复确认（点击1），发送该消息</div>
@@ -137,6 +147,7 @@
           class="mt-40"
           noPadding
           :showSaveBtn="false"
+          :defaultHTML="autoRemindHtml.twoWayCancelEnSms"
           :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
           @change="twoWayCancelChange">
           <div slot="top" class="mb-20  color333">客户回复取消（点击0），发送该消息</div>
@@ -150,10 +161,22 @@
       class="mt-12"
       :showSwitch="false"
       :defaultSwitch="false"
+      :defaultHTML="SMSsetting.tableReadyEnSms"
       title="预约的时间已到点，发送该消息"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="ontimeSave"
       >
+    </SmsTemplate>
+    <!--有回复时，自动发送该信息-->
+    <SmsTemplate
+      id="replyPre"
+      class="mt-12"
+      :showSwitch="false"
+      :defaultHTML="reservationSmsHtmlVO.feedbackSecondEnSms"
+      title="有回复时，自动发送该信息"
+      :defaultVariable="['feedback_url']"
+      @saveBtn="(val) => saveBtn(val, 'replyPre')"
+      @switchChange="(val) => switchChange(val, 'replyPre')">
     </SmsTemplate>
   </div>
 </template>
@@ -178,7 +201,9 @@
     reservation_feedback_enable,
     reservation_feedback_content,
     reservation_remind_setting,
-    reservation_ontime_content
+    reservation_ontime_content,
+    get_reservation_sms,
+    reservation_feedback_second_content
   } from '@/api/modules/pre'
 
   export default {
@@ -195,6 +220,8 @@
         merchantDeleteAutoSwitch: false,
         seatAfterSwitch: false,
         seatAutoSwitch: false,
+        SMSsetting: {},
+        autoRemindSettingVO: {},
         //发送信息的时间点
         sendInfoTimerArr: [
           {text: '提前15分钟', value: 15, active: false},
@@ -216,9 +243,52 @@
       }
     },
     computed: {
-      ...mapState('user', ['userInfo'])
+      ...mapState('user', ['userInfo']),
+      //提醒已预约的客户准时到店
+      autoRemindHtml() {
+        return this.SMSsetting?.autoRemindHtml || {}
+      },
+      reservationSmsHtmlVO() {
+        return this.SMSsetting?.reservationSmsHtmlVO || {}
+      }
+    },
+    mounted() {
+      //获取页面配置
+      this.getPageSetting()
     },
     methods: {
+      getPageSetting() {
+        get_reservation_sms({merchantId: this.userInfo.merchantId}).then((res) => {
+          const {autoRemindSettingVO} = res
+          this.SMSsetting =  res
+          this.addAutoSwitch = res.confirmEnable === 1
+          this.editAutoSwitch =  res.changeSmsEnable === 1
+          this.merchantCancelSwitch = res.adminCancelEnable === 1
+          this.customerCancelAutoSwitch = res.guestCancelEnable === 1
+          this.merchantDeleteAutoSwitch = res.deleteSmsEnable === 1
+          this.seatAfterSwitch = res.enableSeatSms === 1
+          this.seatAutoSwitch = res.feedbackEnable === 1
+          //是否开启自动提醒短信 0->关闭 1->开启
+          this.remindSwitch = autoRemindSettingVO.autoRemindEnable === 1
+          //1->单向短信 2->双向短信
+          this.SMStype = autoRemindSettingVO.autoRemindType
+          this.sendInfoTimerArr = this.sendInfoTimerArr.map(item => {
+            if(item.value === 15) {
+              item.active = autoRemindSettingVO.advanceFifteenMin === 1
+            }
+            if(item.value === 60) {
+              item.active = autoRemindSettingVO.advanceOneHour === 1
+            }
+            if(item.value === 360) {
+              item.active = autoRemindSettingVO.advanceSixHour === 1
+            }
+            if(item.active === 1440) {
+              item.active = autoRemindSettingVO.advanceOneDay === 1
+            }
+            return item
+          })
+        })
+      },
       //发送信息时间点
       sendInfoChange(index) {
         this.sendInfoTimerArr = this.sendInfoTimerArr.map((item, i) => {
@@ -323,6 +393,10 @@
           reservation_feedback_content(params).then(() => {
             this.$message.success()
           })
+        }else if(type === 'replyPre') {
+          reservation_feedback_second_content(params).then(() => {
+            this.$message.success()
+          })
         }
       },
       oneWayChange(val) {
@@ -389,6 +463,7 @@
           advanceSixHour,
           //提前1天提醒开启
           advanceOneDay,
+          autoRemindEnable: this.remindSwitch ? 1 : 0,
           //短信文案
           ...textObj,
           //1->单向短信 2->双向短信

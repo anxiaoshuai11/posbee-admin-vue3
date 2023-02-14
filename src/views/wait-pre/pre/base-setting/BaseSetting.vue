@@ -88,7 +88,7 @@
             title: '星期一',
             dateOfWeek: 'Mon',
             dayNum: 1,
-            enable: true,
+            status: true,
             timeArr: [
               {startTime: '11:00', endTime: '23:00'}
             ],
@@ -97,7 +97,7 @@
             title: '星期二',
             dateOfWeek: 'Tue',
             dayNum: 2,
-            enable: true,
+            status: true,
             timeArr: [
               {startTime: '11:00', endTime: '23:00'}
             ],
@@ -106,7 +106,7 @@
             title: '星期三',
             dateOfWeek: 'Wed',
             dayNum: 3,
-            enable: true,
+            status: true,
             timeArr: [
               {startTime: '11:00', endTime: '23:00'}
             ],
@@ -115,7 +115,7 @@
             title: '星期四',
             dateOfWeek: 'Thur',
             dayNum: 4,
-            enable: true,
+            status: true,
             timeArr: [
               {startTime: '11:00', endTime: '23:00'}
             ],
@@ -124,7 +124,7 @@
             title: '星期五',
             dateOfWeek: 'Fri',
             dayNum: 5,
-            enable: true,
+            status: true,
             timeArr: [
               {startTime: '11:00', endTime: '23:00'}
             ],
@@ -133,7 +133,7 @@
             title: '星期六',
             dateOfWeek: 'Sat',
             dayNum: 6,
-            enable: true,
+            status: true,
             timeArr: [
               {startTime: '11:00', endTime: '23:00'}
             ],
@@ -142,7 +142,7 @@
             title: '星期日',
             dateOfWeek: 'Sun',
             dayNum: 7,
-            enable: true,
+            status: true,
             timeArr: [
               {startTime: '11:00', endTime: '23:00'}
             ],
@@ -179,17 +179,22 @@
               }
             })
             //按周
-            // if(weekAvailableTimeVO?.length) {
-            //   let timeArr = weekAvailableTimeVO?.map(item => {
-            //     let startTime = dateFormate(new Date(item.startTime), 'hh:mm')
-            //     let endTime = dateFormate(new Date(item.endTime), 'hh:mm')
-            //
-            //     return{
-            //       startTime,
-            //       endTime,
-            //     }
-            //   })
-            // }
+            if(weekAvailableTimeVO?.length) {
+              let weekAvailableTime = weekAvailableTimeVO?.map(item => {
+                item.startTime = dateFormate(new Date(item.startTime), 'hh:mm')
+                item.endTime = dateFormate(new Date(item.endTime), 'hh:mm')
+                return item
+              })
+              this.weekSetTimeArr = [
+                {title: '星期一',  dateOfWeek: 'Mon', dayNum: 1, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 1)},
+                {title: '星期二',  dateOfWeek: 'Tue', dayNum: 2, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 2)},
+                {title: '星期三',  dateOfWeek: 'Wed', dayNum: 3, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 3)},
+                {title: '星期四',  dateOfWeek: 'Thur', dayNum: 4, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 4)},
+                {title: '星期五',  dateOfWeek: 'Fri', dayNum: 5, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 5)},
+                {title: '星期六',  dateOfWeek: 'Sat', dayNum: 6, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 6)},
+                {title: '星期日',  dateOfWeek: 'Sun', dayNum: 7, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 7)},
+              ]
+            }
           }
         })
       },
@@ -233,7 +238,7 @@
           return {
             dateOfWeek: item.dateOfWeek,
             dayNum: 0,
-            enable: 1,
+            // enable: 1,
             startTime,
             endTime
           }
@@ -261,7 +266,7 @@
             businessTimeList.push({
               dateOfWeek: obj.dateOfWeek,
               dayNum: obj.dayNum,
-              enable: obj.enable ? 1 : 0,
+              status: obj.status ? 1 : 0,
               startTime,
               endTime
             })

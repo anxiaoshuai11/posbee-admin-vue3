@@ -199,6 +199,15 @@ export function wait_sms_feedback_content(data) {
   })
 }
 
+//有回复时，自动发送该信息/wait/sms/feedback/second/content
+export function wait_sms_feedback_second_content(data) {
+  return request({
+    url: `wait/sms/feedback/second/content`,
+    method: 'put',
+    data
+  })
+}
+
 //========手动发送短信设置================
 
 //获取手动发送短信设置/wait/sms/notice

@@ -84,6 +84,17 @@
         <AppendInput v-model="feedbackTime" appendVal="分钟" placeholder="分钟"></AppendInput>
       </div>
     </SmsTemplate>
+    <!--有回复时，自动发送该信息-->
+    <SmsTemplate
+      id="reply"
+      class="mt-12"
+      :showSwitch="false"
+      :defaultHTML="SMSsetting.feedbackSecondEnSmsHtml"
+      title="有回复时，自动发送该信息"
+      :defaultVariable="['feedback_url']"
+      @saveBtn="(val) => saveBtn(val, 'reply')"
+      @switchChange="(val) => switchChange(val, 'reply')">
+    </SmsTemplate>
     <SideNavigation></SideNavigation>
   </div>
 </template>
@@ -108,7 +119,8 @@
     wait_sms_seat_content,
     wait_sms_feedback,
     wait_sms_feedback_enable,
-    wait_sms_feedback_content
+    wait_sms_feedback_content,
+    wait_sms_feedback_second_content
 } from '@/api/modules/wait'
 
   export default {
@@ -182,6 +194,11 @@
           wait_sms_feedback_content(params).then(() => {
             this.$message.success()
           })
+        }else if (type === 'reply') {
+
+          wait_sms_feedback_second_content(params).then(() => {
+            this.$message.success()
+          })
         }
       },
       //开关
@@ -237,6 +254,7 @@
           merchantId: this.userInfo.merchantId
         }).then(res => {
           this.SMSsetting = res.waitlistInviteSmsHtmlVO || {}
+          console.log("this.SMSsetting==", this.SMSsetting)
           this.takeNumSwitch = res.inviteEnable === 1
           this.waitPassSwitch = res.noShowEnable  === 1
           this.customerCancelSwitch = res.leftEnable  === 1

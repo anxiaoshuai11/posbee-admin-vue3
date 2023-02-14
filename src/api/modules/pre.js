@@ -124,6 +124,15 @@ export function set_online_available_limit(data) {
 
 //===============SMS信息设置=================
 
+//获取预约SMS信息页面配置/reservation/setting/sms
+export function get_reservation_sms(params) {
+  return request({
+    url: `reservation/setting/sms`,
+    method: 'get',
+    params
+  })
+}
+
 //预约成功后，自动发送该信息/reservation/setting/confirm/{merchantId}
 export function reservation_confirm_enable(merchantId) {
   return request({
@@ -258,8 +267,13 @@ export function reservation_ontime_content(data) {
   })
 }
 
-
-
-
+//有回复时，自动发送该信息/reservation/setting/feedback/second/content/
+export function reservation_feedback_second_content(data) {
+  return request({
+    url: `reservation/setting/feedback/second/content`,
+    method: 'put',
+    data
+  })
+}
 
 
