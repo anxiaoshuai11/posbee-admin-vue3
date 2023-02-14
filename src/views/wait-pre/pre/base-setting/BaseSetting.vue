@@ -203,6 +203,9 @@
                   endTime
                 }
               })
+              if(week.timeArr.length === 0){
+                week.timeArr = [{startTime: '11:00', endTime: '23:00'}]
+              }
               return week
             })
           }
