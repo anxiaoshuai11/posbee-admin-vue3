@@ -55,7 +55,7 @@
       @pagination="(val) => $bus.$emit('updateWaitList', val)"
     />
     <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
-    <RemarkModal ref="RemarkModal" :curItem="curItem"></RemarkModal>
+    <RemarkModal ref="RemarkModal" :curItem="curItem" @confirm="remarkSubmit"></RemarkModal>
     <ArrivalModal ref="ArrivalModal" :status="curItem.status" @confirm="updateStatus"></ArrivalModal>
     <EstimatedTimeModal ref="EstimatedTimeModal" :curItem="curItem"></EstimatedTimeModal>
   </div>
@@ -74,7 +74,8 @@
     formatSeconds
   } from '@/utils/time'
   import {
-    update_wait_status
+    update_wait_status,
+    update_wait_remark
   } from '@/api/modules/wait'
 
   export default {
@@ -229,6 +230,17 @@
       setOrderStatus(item) {
         let obj = this.orderStatusOption?.find(obj => item.status == obj.value)
         return obj ? obj.label : '-'
+      },
+      remarkSubmit(remark) {
+        update_wait_remark({
+          remark,
+          waitId: this.curItem.waitId
+        }).then(() => {
+          this.$refs['RemarkModal'].visible = false
+          this.$message.success()
+          //更新
+          this.$bus.$emit('updateWaitList')
+        })
       }
     }
   }

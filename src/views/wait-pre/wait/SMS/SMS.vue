@@ -254,7 +254,6 @@
           merchantId: this.userInfo.merchantId
         }).then(res => {
           this.SMSsetting = res.waitlistInviteSmsHtmlVO || {}
-          console.log("this.SMSsetting==", this.SMSsetting)
           this.takeNumSwitch = res.inviteEnable === 1
           this.waitPassSwitch = res.noShowEnable  === 1
           this.customerCancelSwitch = res.leftEnable  === 1

@@ -21,7 +21,7 @@
               rules="required"
             >
               <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
-                <b-form-input v-model="category" :disabled="disableCategory" placeholder="请输入分类名称" />
+                <b-form-input v-model="categoryName" :disabled="disableCategory" placeholder="请输入分类名称" />
               </b-input-group>
               <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -78,6 +78,9 @@
 
 <script>
   import {required, email} from '@validations'
+  import  {
+    creat_tag_category
+  } from '@/api/modules/setting'
 
   export default {
     props: {
@@ -93,7 +96,7 @@
     data() {
       return {
         visible: false,
-        category: '',
+        categoryName: '',
         tagArr: [
           {tag: ''}
         ],
@@ -110,12 +113,12 @@
       category(newVal){
         this.$nextTick(() => {
           if(newVal.length > 30){
-            this.category = newVal.substring(0, 30)
+            this.categoryName = newVal.substring(0, 30)
           }
         })
       },
       categoryText(newVal) {
-        this.category = newVal
+        this.categoryName = newVal
       }
     },
     created() {
@@ -127,10 +130,14 @@
           if (!success) {
             return
           }
-          //标签大类中，子选项个数限制为20个，超过20个，点击新建或者保存按钮，提示：单个标签分类中，标签选项不能超过20个，请检查。
-          if(this.tagArr.length > 20){
-            this.$message.error('单个标签分类中，标签选项不能超过20个，请检查')
+          let params = {
+            categoryName: this.categoryName,
+            color: '',
+            merchantId: this.userInfo.merchantId
           }
+          creat_tag_category(params).then(res => {
+
+          })
         })
       },
       addNewTagFun() {

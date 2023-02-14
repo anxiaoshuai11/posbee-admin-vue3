@@ -4,7 +4,7 @@
     noCloseOnBackdrop
     title="编辑备注"
     size="md"
-    @confirm="confirmBtn"
+    @confirm="$emit('confirm', remark)"
     @cancel="visible = false"
   >
     <b-row class="mb-20">
@@ -23,7 +23,6 @@
 </template>
 
 <script>
-  import {update_wait_remark} from '@/api/modules/wait'
   export default {
     props: {
       curItem: {
@@ -43,18 +42,7 @@
       }
     },
     methods: {
-      confirmBtn() {
-        const {remark, curItem} = this
-        update_wait_remark({
-          remark,
-          waitId: curItem.waitId
-        }).then(() => {
-          this.visible = false
-          this.$message.success()
-          //更新等位列表
-          this.$bus.$emit('updateWaitList')
-        })
-      }
+
     }
   }
 

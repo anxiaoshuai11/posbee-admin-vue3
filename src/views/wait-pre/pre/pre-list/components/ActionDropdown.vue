@@ -45,21 +45,21 @@
         ],
         statusBtn: {
           //预约中
-          1: ['seat', 'detail', 'addPre', 'editPre', 'remark','arrivalState', 'remindTime', 'cancel', 'signIn', 'delete'],
+          1: ['seat', 'detail', 'editPre', 'remark','arrivalState', 'remindTime', 'cancel', 'signIn', 'delete'],
           //商家取消
-          2: ['detail', 'addPre', 'editPre', 'remark', 'arrivalState','restore'],
+          2: ['detail', 'editPre', 'remark', 'arrivalState','restore'],
           //客户取消
-          3: ['detail', 'addPre', 'editPre', 'remark', 'arrivalState','restore'],
+          3: ['detail', 'editPre', 'remark', 'arrivalState','restore'],
           //部分到达
-          4: ['seat', 'detail', 'addPre', 'editPre', 'remark','arrivalState', 'remindTime', 'cancel', 'signIn', 'delete'],
+          4: ['seat', 'detail', 'editPre', 'remark','arrivalState', 'remindTime', 'cancel', 'signIn', 'delete'],
           //全部到达
-          5: ['seat', 'detail', 'addPre', 'editPre', 'remark','arrivalState', 'remindTime', 'cancel', 'signIn', 'delete'],
+          5: ['seat', 'detail', 'editPre', 'remark','arrivalState', 'remindTime', 'cancel', 'signIn', 'delete'],
           //已入座
-          6: ['detail', 'addPre', 'editPre', 'remark', 'arrivalState', 'finish', 'restore', 'delete'],
+          6: ['detail', 'editPre', 'remark', 'arrivalState', 'finish', 'restore', 'delete'],
           //已删除
-          7: ['detail', 'addPre', 'editPre', 'remark', 'arrivalState', 'restore'],
+          7: ['detail', 'editPre', 'remark', 'arrivalState', 'restore'],
           //准备入座
-          8: ['detail', 'addPre', 'editPre', 'remark', 'arrivalState']
+          8: ['detail', 'editPre', 'remark', 'arrivalState']
         }
       }
     },

@@ -1,10 +1,10 @@
 <template>
   <div>
     <div class="default-card p-40">
-      <b-button class="mb-32" variant="primary" size="sm" @click="$refs['AddTagManage'].visible = true">添加标签类别</b-button>
+      <b-button class="mb-32" variant="primary" size="sm" @click="$refs['ActionTagModal'].visible = true">添加标签类别</b-button>
       <div class="w-100 bgFAFAFF pt-32 pl-32 pr-40 pb-32 mb-12" v-for="(item, index) in categoryArr" :key="index">
         <div class="d-flex justify-content-between">
-          <div class="color333">{{item.category}}</div>
+          <div class="color333">{{item.categoryName}}</div>
           <div>
             <b-button variant="flat-primary" class="p-0" @click="tagFun(item, true)">添加选项</b-button>
             <b-button variant="flat-primary" class="p-0 ml-20" @click="tagFun(item, false)">编辑</b-button>
@@ -13,20 +13,19 @@
           </div>
         </div>
         <div class="d-flex mt-30">
-          <div class="tag d-flex align-items-center mr-16" :style="setTagBg('#FF3A3A')">
-            <span class="mr-8 font-small-2" style="color: #FF3A3A">鱼类</span>
+          <div class="tag d-flex align-items-center mr-16" :style="setTagBg(item.color)">
+            <span class="mr-8 font-small-2" :style="`color: ${item.color}`">鱼类</span>
             <div @click="deleteTagFun(item)">
-              <IconCloseSVG size="12" fill="#FF3A3A"></IconCloseSVG>
+              <IconCloseSVG size="12" :fill="item.color"></IconCloseSVG>
             </div>
-          </div>
-          <div class="tag d-flex align-items-center mr-16" :style="setTagBg('#FF3A3A')">
-            <span class="mr-8 font-small-2" style="color: #FF3A3A">鱼类</span>
-            <IconCloseSVG size="12" fill="#FF3A3A"></IconCloseSVG>
           </div>
         </div>
       </div>
     </div>
-    <AddTagManage ref="AddTagManage" :disableCategory="disableCategory" :categoryText="categoryText"/>
+    <ActionTagModal
+      ref="ActionTagModal"
+      :disableCategory="disableCategory"
+      :categoryText="categoryText"/>
     <Modal
       v-model="confirmVisible"
       :content="deleteTip"
@@ -39,18 +38,20 @@
 </template>
 
 <script>
-  import AddTagManage from './components/AddTagModal'
+  import ActionTagModal from './components/ActionTagModal'
+  import {mapState} from 'vuex'
+  import {
+    get_tag_category
+  } from '@/api/modules/setting'
 
   export default {
     components: {
-      AddTagManage
+      ActionTagModal
     },
     data() {
       return {
         categoryArr: [
-          {category: '过敏类标签'},
-          {category: '过敏类标签222'},
-          {category: '过敏类标签2666'},
+          // {categoryName: '过敏类标签'},
         ],
         disableCategory: false,
         categoryText: '',
@@ -59,15 +60,24 @@
       }
     },
     computed: {
+      ...mapState('user', ['userInfo']),
       deleteTip() {
         return `是否删除“----”选项`
       }
+    },
+    mounted() {
+      get_tag_category({
+        merchantId: this.userInfo.merchantId
+      }).then(res => {
+        this.categoryArr = res
+        console.log("===res", res)
+      })
     },
     methods: {
       tagFun(item, disableCategory=false){
         this.disableCategory = disableCategory
         this.categoryText = item.category
-        this.$refs['AddTagManage'].visible = true
+        this.$refs['ActionTagModal'].visible = true
       },
       //hex转rgba
       hex2Rgba(bgColor, alpha = 0.1) {

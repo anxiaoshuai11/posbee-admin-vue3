@@ -276,4 +276,12 @@ export function reservation_feedback_second_content(data) {
   })
 }
 
+//修改备注/reservation/remark
+export function reservation_update_remark(data) {
+  return request({
+    url: `reservation/remark`,
+    method: 'put',
+    data,
+  })
+}
 

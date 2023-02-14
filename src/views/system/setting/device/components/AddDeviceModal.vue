@@ -196,7 +196,7 @@
         {text: '安卓设备', value: 'android'},
       ]
       return {
-        visible: true,
+        visible: false,
         deviceForm: {
           deviceName: '',
           deviceType: {title: 'POS'},

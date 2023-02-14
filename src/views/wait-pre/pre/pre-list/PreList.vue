@@ -7,7 +7,7 @@
             label="客户信息"
             label-for="input-default"
           >
-            <b-form-input placeholder="请输入客户名称/电话"/>
+            <b-form-input v-model="keyword" placeholder="请输入客户名称/电话"/>
           </b-form-group>
         </b-col>
         <b-col cols="12" md="4">
@@ -112,6 +112,7 @@
     data() {
       return {
         datePicker: [],
+        keyword: '',
         orderStatus: {label: '所有状态', value: ''},
         source: {label: '所有渠道', value: ''},
         sourceOption: [],
@@ -223,6 +224,7 @@
       getPreList(status) {
         let params = {
           merchantId: this.userInfo.merchantId,
+          keyword: this.keyword,
           status: status ? status : this.status,
           joinType: this.joinType,
           //1预约时间降序，2预约时间升序，3创建时间 降序， 4创建时间升序

@@ -22,8 +22,8 @@
       </b-row>
       <b-row>
         <b-col sm="12" md="12" lg="8">
-          <DaySet ref="DaySet" v-model="daySetTimeArr" v-show="limitTmeType.type === 'day'" @change="daySetChange"></DaySet>
-          <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'" @change="weekSetChange"></WeekSet>
+          <DaySet ref="DaySet" v-model="daySetTimeArr" v-show="limitTmeType.type === 'day'"></DaySet>
+          <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'"></WeekSet>
         </b-col>
       </b-row>
       <div class="d-flex align-items-center mt-20">
@@ -178,32 +178,35 @@
                 endTime,
               }
             })
-            //按周
-            if(weekAvailableTimeVO?.length) {
-              let weekAvailableTime = weekAvailableTimeVO?.map(item => {
-                item.startTime = dateFormate(new Date(item.startTime), 'hh:mm')
-                item.endTime = dateFormate(new Date(item.endTime), 'hh:mm')
-                return item
+          }
+          //按周
+          if(weekAvailableTimeVO) {
+            let weekSetTimeArr = [
+              {title: '星期一',  dateOfWeek: 'Mon', dayNum: 1, status: false, timeArr: []},
+              {title: '星期二',  dateOfWeek: 'Tue', dayNum: 2, status: false, timeArr: []},
+              {title: '星期三',  dateOfWeek: 'Wed', dayNum: 3, status: false, timeArr: []},
+              {title: '星期四',  dateOfWeek: 'Thur', dayNum: 4, status: false, timeArr: []},
+              {title: '星期五',  dateOfWeek: 'Fri', dayNum: 5, status: false, timeArr: []},
+              {title: '星期六',  dateOfWeek: 'Sat', dayNum: 6, status: false, timeArr: []},
+              {title: '星期日',  dateOfWeek: 'Sun', dayNum: 7, status: false, timeArr: []},
+            ]
+            this.weekSetTimeArr = weekSetTimeArr.map(week => {
+              //weekAvailableTimeVO[week.dayNum]获取当前的星期对应的数据
+              //判断是否开启
+              week.status = weekAvailableTimeVO[week.dayNum][0]?.status === 1
+              //时间的数组
+              week.timeArr = weekAvailableTimeVO[week.dayNum]?.map(obj => {
+                let startTime = dateFormate(new Date(obj.startTime), 'hh:mm')
+                let endTime = dateFormate(new Date(obj.endTime), 'hh:mm')
+                return {
+                  startTime,
+                  endTime
+                }
               })
-              this.weekSetTimeArr = [
-                {title: '星期一',  dateOfWeek: 'Mon', dayNum: 1, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 1)},
-                {title: '星期二',  dateOfWeek: 'Tue', dayNum: 2, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 2)},
-                {title: '星期三',  dateOfWeek: 'Wed', dayNum: 3, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 3)},
-                {title: '星期四',  dateOfWeek: 'Thur', dayNum: 4, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 4)},
-                {title: '星期五',  dateOfWeek: 'Fri', dayNum: 5, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 5)},
-                {title: '星期六',  dateOfWeek: 'Sat', dayNum: 6, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 6)},
-                {title: '星期日',  dateOfWeek: 'Sun', dayNum: 7, status: false, timeArr: weekAvailableTime.filter(item => item.dayNum === 7)},
-              ]
-            }
+              return week
+            })
           }
         })
-      },
-      //按天设置的的时间发生变化
-      daySetChange(val) {
-        this.daySetTimeArr =  val
-      },
-      weekSetChange(val) {
-        this.weekSetTimeArr = val
       },
       saveBusinessBtn() {
         let baseParams = {

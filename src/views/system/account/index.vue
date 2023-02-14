@@ -18,7 +18,7 @@
     },
     data() {
       return {
-        tabIndex: 1,
+        tabIndex: 0,
         tabsArr: [
           {title: '个人资料'},
           {title: '套餐&账单'},

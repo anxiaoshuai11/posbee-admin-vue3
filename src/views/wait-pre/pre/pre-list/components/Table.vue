@@ -58,7 +58,7 @@
     />
     <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
     <ActionModel ref="ActionModel" :actionType="actionType" :rid="curItem.rid"></ActionModel>
-    <RemarkModal ref="RemarkModal" :curItem="curItem"></RemarkModal>
+    <RemarkModal ref="RemarkModal" :curItem="curItem" @confirm="remarkSubmit"></RemarkModal>
     <ArrivalModal ref="ArrivalModal" :status="curItem.status" @confirm="updateStatus"></ArrivalModal>
     <!--<EstimatedTimeModal ref="EstimatedTimeModal" :curItem="curItem"></EstimatedTimeModal>-->
   </div>
@@ -82,7 +82,8 @@
   } from '@/api/modules/wait'
   import {
     update_reservation_status,
-    send_reservation_sms_remind
+    send_reservation_sms_remind,
+    reservation_update_remark
   } from '@/api/modules/pre'
 
   export default {
@@ -242,6 +243,17 @@
       setOrderStatus(item) {
         let obj = this.orderStatusOption?.find(obj => item.status == obj.value)
         return obj ? obj.label : '-'
+      },
+      //修改备注
+      remarkSubmit(remark) {
+        reservation_update_remark({
+          remark,
+          rid: this.curItem.rid
+        }).then(() => {
+          this.$message.success()
+          this.$refs['RemarkModal'].visible = false
+          this.$bus.$emit('updatePreList')
+        })
       }
     }
   }

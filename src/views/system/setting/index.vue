@@ -23,7 +23,7 @@
     },
     data() {
       return {
-        tabIndex: 1,
+        tabIndex: 0,
         tabsArr: [
           {title: '标签设置'},
           {title: '设备管理'},

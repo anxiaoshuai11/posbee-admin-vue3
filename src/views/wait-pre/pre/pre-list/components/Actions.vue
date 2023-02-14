@@ -12,12 +12,13 @@
           <!--来源渠道-->
           <b-form-group label="来源渠道">
             <div class="d-flex">
-              <CheckBtn
+             <!-- <CheckBtn
                 :active="item.active"
                 @click="sourceChange(index)"
                 v-for="(item, index) in sourceArr" :key="index">
-                {{item.text}}
-              </CheckBtn>
+                {{item.label}}
+              </CheckBtn>-->
+              {{curSource.label}}
             </div>
           </b-form-group>
           <!--到店时间-->
@@ -68,7 +69,11 @@
   import flatPickr from 'vue-flatpickr-component'
   import CheckBtn from '@/components/CheckBtn/CheckBtn'
   import {mapState} from 'vuex'
-  import {add_new_pre, get_reservation_detail, update_reservation} from '@/api/modules/pre'
+  import {
+    add_new_pre,
+    get_reservation_detail,
+    update_reservation
+  } from '@/api/modules/pre'
   import {timeStamp} from '@/utils/time'
   export default {
     components: {
@@ -88,10 +93,8 @@
     data() {
       return {
         visible: false,
-        sourceArr: [
-          {text: '线上预约', active: true},
-          {text: '门店预约', active: false},
-        ],
+        //当前的来源渠道
+        curSource: {},
         form: {
           reservationTime: Date.now(),
           customerName: '',
@@ -115,7 +118,8 @@
       }
     },
     computed: {
-      ...mapState('user', ['userInfo'])
+      ...mapState('user', ['userInfo']),
+      ...mapState('pre', ['sourceOption'])
     },
     watch: {
       rid(newVal) {
@@ -130,19 +134,20 @@
               this.form[key] = res[key] || ''
             }
           }
+          this.curSource = this.sourceOption.find(item => item.value == res.joinType)
         })
       }
     },
     methods: {
-      sourceChange(index) {
-        this.sourceArr = this.sourceArr.map((item, i) => {
-          item.active = false
-          if (index === i) {
-            item.active = true
-          }
-          return item
-        })
-      },
+      // sourceChange(index) {
+      //   this.sourceArr = this.sourceArr.map((item, i) => {
+      //     item.active = false
+      //     if (index === i) {
+      //       item.active = true
+      //     }
+      //     return item
+      //   })
+      // },
       confirmFun() {
         const {form} = this
         let params = {
