@@ -7,7 +7,7 @@
             label="设备信息"
             label-for="input-default"
           >
-            <b-form-input v-model="form.deviceInfo" placeholder="请输入客户名称/电话"/>
+            <b-form-input v-model="form.keyword" placeholder="请输入客户名称/电话"/>
           </b-form-group>
         </b-col>
         <b-col cols="12" lg="3" md="4">
@@ -18,7 +18,7 @@
             <v-select
               v-model="form.status"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-              label="title"
+              label="label"
               :options="statusOption"
               :clearable="false"
             />
@@ -29,10 +29,16 @@
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-95"
+            @click="queryList"
           >
             查询
           </b-button>
-          <b-button class="resetBtn w-95 cancel-btn ml-20" variant="outline-primary">重置</b-button>
+          <b-button
+            class="resetBtn w-95 cancel-btn ml-20"
+            @click="resetForm"
+            variant="outline-primary">
+            重置
+          </b-button>
         </b-col>
       </b-row>
     </div>
@@ -61,16 +67,17 @@
     },
     data() {
       this.statusOption = [
-        {title: '所有状态'},
-        {title: '未配对'},
-        {title: '已配对'},
+        {label: '所有状态', value: ''},
+        {label: '未配对', value: 0},
+        {label: '已配对', value: 1},
       ]
       return {
         form: {
-          deviceInfo: '',
-          status: {title: '所有状态'}
+          keyword: '',
+          status: {label: '所有状态', value: ''}
         },
         tableData: [],
+        totalRows: 0,
         pagination: {
           pageSize: 10,
           pageNum: 1
@@ -78,7 +85,11 @@
       }
     },
     computed: {
-      ...mapState('user', ['userInfo'])
+      ...mapState('user', ['userInfo']),
+      deviceStatus() {
+        let obj = this.statusOption.find(item => item.value === this.form.status.value)
+        return obj ? obj.value : ''
+      }
     },
     mounted() {
       this.getDeviceList()
@@ -89,11 +100,24 @@
     methods: {
       getDeviceList() {
         device_list({
-          keyword: '',
-          merchantId: this.userInfo.merchantId
+          keyword: this.form.keyword,
+          merchantId: this.userInfo.merchantId,
+          status: this.deviceStatus,
+          ...this.pagination
         }).then((res) => {
-          this.tableData =  res
+          this.tableData = res.list
+          this.totalRows = res.total
         })
+      },
+      queryList() {
+        this.pagination.pageNum = 1
+        this.getDeviceList()
+      },
+      resetForm() {
+        this.form = {
+          keyword: '',
+          status: {label: '所有状态', value: ''}
+        }
       },
       AddDeviceModalFun() {
         this.$refs['AddDeviceModal'].visible = true

@@ -9,25 +9,7 @@
       primary-key="id"
       empty-text="No matching records found"
     >
-      <template #cell(userInfo)="{item}">
-        <div class="color333 ws-noWrp">已入座</div>
-      </template>
-      <template #cell(tableInfo)="{item}">
-        <div class="color333 ws-noWrp">已入座</div>
-      </template>
-      <template #cell(arrivalTime)="{item}">
-        <div class="color333 ws-noWrp">已入座</div>
-      </template>
-      <template #cell(waitTime)="{item}">
-        <div class="color333 ws-noWrp">已入座</div>
-      </template>
-      <template #cell(orderStatus)="{item}">
-        <div class="color333 ws-noWrp">已入座</div>
-      </template>
-      <template #cell(source)="{item}">
-        <div class="color333 ws-noWrp">门店取号</div>
-      </template>
-      <template #cell(remark)="{item}">
+      <template #cell(deviceType)="{item}">
         <div class="color333 ws-noWrp">已入座</div>
       </template>
       <template #cell(actions)="{item}">
@@ -50,23 +32,26 @@
       ActionDropdown,
     },
     props: {
-      // tableData: {
-      //   type: Array,
-      //   default: () => []
-      // }
+      tableData: {
+        type: Array,
+        default: () => []
+      },
+      totalRows: {
+        type: [String, Number],
+        default: 0
+      }
     },
     data() {
       return {
-        totalRows: 1,
         tableData: [
           {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
         ],
         tableColumns: [
-          {key: 'userInfo', label: '设备名称'},
-          {key: 'tableInfo', label: '设备类型'},
-          {key: 'arrivalTime', label: '设备码'},
-          {key: 'waitTime', label: '使用状态'},
-          {key: 'orderStatus', label: '备注'},
+          {key: 'deviceName', label: '设备名称'},
+          {key: 'deviceType', label: '设备类型'},
+          {key: 'deviceCode', label: '设备码'},
+          {key: 'isBind', label: '使用状态'},
+          {key: 'remark', label: '备注'},
           {key: 'actions' , label: '操作'},
         ],
       }

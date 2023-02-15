@@ -8,20 +8,16 @@
     @cancel="visible = false"
     class="add-device-modal"
   >
-    <b-row class="d-flex justify-content-center mb-40">
+    <b-row class="d-flex justify-content-center mb-40 mt-20">
       <b-col lg="5" md="4">
-        <el-steps :active="stepsActive" finish-status="success" align-center>
-          <el-step>
-            <span slot="description">新建设备</span>
-          </el-step>
-          <el-step>
-            <span slot="description">生成设备码</span>
-          </el-step>
+        <el-steps :active="stepsActive" align-center>
+          <el-step title="新建设备"></el-step>
+          <el-step title="生成设备码"></el-step>
         </el-steps>
       </b-col>
     </b-row>
     <!--步骤1-->
-    <b-row class="d-flex justify-content-center" v-if="step === 1">
+    <b-row class="d-flex justify-content-center" v-if="stepsActive === 1">
       <b-col lg="6" md="12" sm="12">
         <validation-observer
           ref="deviceRules"
@@ -53,7 +49,7 @@
                   <v-select
                     v-model="deviceForm.deviceType"
                     :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                    label="title"
+                    label="label"
                     :options="deviceTypeArr"
                     :clearable="false"
                   />
@@ -64,18 +60,12 @@
           <b-row class="mb-20">
             <b-col lg="12" md="12" sm="12">
               <b-form-group label="备注">
-                <validation-provider
-                  #default="{ errors }"
-                  name="备注"
-                  rules="required"
-                >
-                  <b-form-textarea
-                    v-model="deviceForm.remark"
-                    id="textarea-default"
-                    placeholder="输入备注"
-                    rows="4"
-                  />
-                </validation-provider>
+                <b-form-textarea
+                  v-model="deviceForm.remark"
+                  id="textarea-default"
+                  placeholder="输入备注"
+                  rows="4"
+                />
               </b-form-group>
             </b-col>
           </b-row>
@@ -83,7 +73,7 @@
       </b-col>
     </b-row>
     <!--步骤2-->
-    <b-row v-if="step === 2">
+    <b-row v-if="stepsActive === 2">
       <b-col lg="5" md="12" sm="12">
         <div class="device-img"></div>
         <div class="color333 mb-8 mt-20 font-weight-bolder">设备新建成功</div>
@@ -95,7 +85,7 @@
         </div>
         <div style="margin-top: 5.71rem">
           <div class="color333 font-weight-bolder mb-12">设备码</div>
-          <div class="codeWrp font-weight-bolder d-inline-block">SAAKET</div>
+          <div class="codeWrp font-weight-bolder d-inline-block">{{deviceInfo.deviceCode}}</div>
         </div>
       </b-col>
       <b-col lg="7" md="12" sm="12">
@@ -118,13 +108,13 @@
             </div>
             <div class="remark" v-show="systemType === 'ios'">
               <div class="color999">方式1: 使用苹果设备扫码安装</div>
-              <div class="color999">方式2: TestLight搜索Posbee POS下载</div>
+              <div class="color999">方式2: App Store 搜索 POSBEE POS 下载</div>
             </div>
             <div class="remark" v-show="systemType === 'android'">
               <div class="color999">方式1: 使用安卓设备扫码安装</div>
               <div class="mt-12">
                 <span class="color999">方式2: </span>
-                <a style="text-decoration:underline; color: #695AFF;" href="https://www.pgyer.com/manager/dashboard/app/7b44964fa278abf04588fb7cbdba6967">下载安装包</a>
+                <a style="text-decoration:underline; color: #695AFF;" href="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-store/download/POSBEE_Business.apk">下载安装包</a>
               </div>
             </div>
           </div>
@@ -192,6 +182,10 @@
 <script>
   import vSelect from 'vue-select'
   import AppendInput from '@/components/AppendInput/AppendInput'
+  import {mapState} from 'vuex'
+  import {
+    creat_device
+  } from '@/api/modules/setting'
 
   export default {
     components: {
@@ -199,10 +193,10 @@
       AppendInput
     },
     data() {
-      this.deviceTypeArr = [
-        {title: 'POS'},
-        {title: '便携POS'},
-      ]
+      // this.deviceTypeArr = [
+      //   {label: 'POS', value: 2},
+      //   {label: '便携POS', value: 1},
+      // ]
       this.systemTypeArr = [
         {text: 'IOS设备', value: 'ios'},
         {text: '安卓设备', value: 'android'},
@@ -211,7 +205,7 @@
         visible: false,
         deviceForm: {
           deviceName: '',
-          deviceType: {title: 'POS'},
+          deviceType: {label: 'POS', value: 2},
           remark: ''
         },
         sendFrom: {
@@ -219,23 +213,28 @@
           mobile: ''
         },
         //当前的步骤
-        step: 2,
+        stepsActive:1,
         systemType: 'ios',
-        stepArr: [
-          {step: 1, title: '新建设备'},
-          {step: 2, title: '生成设备码'},
-        ],
-        stepsActive: 0
+        //新建设备返回的信息包含设备码
+        deviceInfo: {},
+        deviceTypeArr: []
       }
     },
     computed: {
+      ...mapState('user', ['userInfo']),
+      ...mapState('device', ['deviceTypeOption']),
       appendVal() {
         const {deviceName} = this.deviceForm
         return `${deviceName?.length}/30`
       },
       confirmText() {
-        return this.step === 2 ? '保存' : '下一步，生成设备码'
+        return this.stepsActive === 2 ? '完成' : '下一步，生成设备码'
       },
+      deviceType() {
+        const {deviceForm, deviceTypeArr} = this
+        let obj = deviceTypeArr.find(item => item.value === deviceForm.deviceType.value)
+        return obj.value
+      }
     },
     watch: {
       'deviceForm.deviceName' (newVal) {
@@ -244,16 +243,37 @@
             this.deviceForm.deviceName = newVal.substring(0, 30)
           })
         }
+      },
+      visible() {
+        console.log('===执行了======')
+        console.log('====this.', this.$store.state.device)
       }
+    },
+    mounted() {
+
     },
     methods: {
       submitFun() {
+        if(this.stepsActive === 2) {
+          this.visible = false
+         return
+        }
         this.$refs['deviceRules'].validate().then(success => {
-          if (success) {
-
-          } else {
-
+          if(!success){
+            return
           }
+          this.stepsActive = 2
+          const {deviceForm} = this
+          let params = {
+            deviceName: deviceForm.deviceName,
+            deviceType: this.deviceType,
+            merchantId: this.userInfo.merchantId,
+            remark: deviceForm.remark
+          }
+          creat_device(params).then((res) => {
+            this.deviceInfo = res
+            this.$message.success()
+          })
         })
       },
       // validationForm() {

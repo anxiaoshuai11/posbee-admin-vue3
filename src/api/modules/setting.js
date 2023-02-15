@@ -64,4 +64,11 @@ export function device_list(params) {
     params,
   })
 }
-
+//创建设备/device
+export function creat_device(data) {
+  return request({
+    url: 'device',
+    method: 'post',
+    data,
+  })
+}
