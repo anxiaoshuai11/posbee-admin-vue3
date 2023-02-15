@@ -22,7 +22,7 @@
     <Pagination
       :tableData="tableData"
       :totalRows="totalRows"
-      @pagination=""
+      @pagination="(val) => $bus.$emit('updateDeviceList', val)"
     />
   </div>
 </template>
@@ -30,6 +30,7 @@
 <script>
   import ActionDropdown from './ActionDropdown'
   import {mapState} from 'vuex'
+  import {delete_device} from '@/api/modules/setting'
 
   export default {
     components: {
@@ -73,9 +74,31 @@
         return obj ? obj.label : ''
       },
       actionFun(action, row) {
-        if(action.type === 'editBtn') {
+        const {type} = action
+        if(type === 'editBtn') {
+
           this.$bus.$emit('editDeviceModal', row)
+
+        }else if (type === 'deleteBtn') {
+          this.deleteDevice(row)
         }
+      },
+      deleteDevice(row) {
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: `是否要删除该设备？`,
+          confirmCallback: () => {
+            let params = {
+              merchantDeviceId: row.merchantDeviceId,
+              merchantId: row.merchantId
+            }
+            delete_device(params).then(() => {
+              this.$bus.$emit('confirmModal', {visible: false})
+              this.$bus.$emit('updateDeviceList')
+              this.$message.success()
+            })
+          },
+        })
       },
       isBindFun(isBind) {
         let obj = this.userStatusOptions.find(obj => obj.value === isBind)

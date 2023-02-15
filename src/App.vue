@@ -102,8 +102,12 @@ export default {
     this.$bus.$on('confirmModal', ({visible,content, confirmCallback, cancelCallback}) => {
       this.visible = visible
       this.content = content
-      this.confirmCallback = confirmCallback
-      this.cancelCallback = cancelCallback
+      if(confirmCallback) {
+        this.confirmCallback = confirmCallback
+      }
+      if(cancelCallback) {
+        this.cancelCallback = cancelCallback
+      }
     })
   },
   setup() {
@@ -139,7 +143,7 @@ export default {
       content: '',
       visible: false,
       confirmCallback: () => {},
-      cancelCallback: () => {}
+      cancelCallback: () => {},
     }
   },
   methods: {

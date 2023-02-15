@@ -42,7 +42,7 @@
         </b-col>
       </b-row>
     </div>
-    <Table :tableData="tableData"></Table>
+    <Table :tableData="tableData" :totalRows="totalRows"></Table>
     <AddDeviceModal ref="AddDeviceModal"></AddDeviceModal>
     <EditDeviceModal></EditDeviceModal>
   </div>
@@ -89,10 +89,12 @@
     },
     mounted() {
       this.getDeviceList()
-      this.$bus.$on('updateDeviceList', () => {
+      this.$bus.$on('updateDeviceList', (pagination) => {
+        if(pagination) {
+          this.pagination = pagination
+        }
         this.getDeviceList()
       })
-
     },
     methods: {
       getDeviceList() {

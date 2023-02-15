@@ -82,3 +82,11 @@ export function update_device(data) {
   })
 }
 
+//删除设备/device
+export function delete_device(params) {
+  return request({
+    url: 'device',
+    method: 'delete',
+    params,
+  })
+}
