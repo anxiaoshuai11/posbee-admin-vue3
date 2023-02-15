@@ -10,10 +10,13 @@
       empty-text="No matching records found"
     >
       <template #cell(deviceType)="{item}">
-        <div class="color333 ws-noWrp">已入座</div>
+        <div class="color333 ws-noWrp">{{deviceTypeFun(item)}}</div>
+      </template>
+      <template #cell(isBind)="{item}">
+        <div class="color333 ws-noWrp">{{isBindFun(item.isBind)}}</div>
       </template>
       <template #cell(actions)="{item}">
-        <ActionDropdown @click="(res) => actionFun(res, item)"></ActionDropdown>
+        <ActionDropdown @click="(action) => actionFun(action, item)"></ActionDropdown>
       </template>
     </b-table>
     <Pagination
@@ -26,6 +29,7 @@
 
 <script>
   import ActionDropdown from './ActionDropdown'
+  import {mapState} from 'vuex'
 
   export default {
     components: {
@@ -56,13 +60,27 @@
         ],
       }
     },
+    computed: {
+      ...mapState('device', ['deviceTypeOption', 'userStatusOptions']),
+    },
     methods: {
-      actionFun(res, item) {
-        this.$parent.EditDeviceModalFun()
-        if(item.type === 'editBtn') {
-
+      deviceTypeFun(item){
+        //已配对的不显示
+        if(item.isBind === 1) {
+          return ''
+        }
+        let obj = this.deviceTypeOption.find(obj => obj.value == item.deviceType)
+        return obj ? obj.label : ''
+      },
+      actionFun(action, row) {
+        if(action.type === 'editBtn') {
+          this.$bus.$emit('editDeviceModal', row)
         }
       },
+      isBindFun(isBind) {
+        let obj = this.userStatusOptions.find(obj => obj.value === isBind)
+        return obj ? obj.label : ''
+      }
     }
   }
 

@@ -12,7 +12,7 @@
       ref="deviceRules"
       tag="form"
     >
-      <b-row>
+      <b-row :class="bRowClass">
         <b-col lg="5" md="12" sm="12">
           <div class="color333 font-weight-bolder mb-20">设备信息</div>
           <b-row>
@@ -33,47 +33,35 @@
           <b-row>
             <b-col lg="12" md="12" sm="12">
               <b-form-group label="设备类型">
-                <validation-provider
-                  #default="{ errors }"
-                  name="设备类型"
-                  rules="required"
-                >
-                  <v-select
-                    v-model="deviceForm.deviceType"
-                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                    label="title"
-                    :options="deviceTypeArr"
-                    :clearable="false"
-                    disabled
-                  />
-                </validation-provider>
+                <v-select
+                  v-model="deviceForm.deviceType"
+                  :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                  label="label"
+                  :options="deviceTypeOption"
+                  :clearable="false"
+                  disabled
+                />
               </b-form-group>
             </b-col>
           </b-row>
           <b-row class="mb-20">
             <b-col lg="12" md="12" sm="12">
               <b-form-group label="备注">
-                <validation-provider
-                  #default="{ errors }"
-                  name="备注"
-                  rules="required"
-                >
-                  <b-form-textarea
-                    v-model="deviceForm.remark"
-                    id="textarea-default"
-                    placeholder="输入备注"
-                    rows="3"
-                  />
-                </validation-provider>
+                <b-form-textarea
+                  v-model="deviceForm.remark"
+                  id="textarea-default"
+                  placeholder="输入备注"
+                  rows="3"
+                />
               </b-form-group>
             </b-col>
           </b-row>
-          <div class="mt-40">
+          <div class="mt-40" v-if="isBind === 0">
             <div class="color333 font-weight-bolder mb-12">设备码</div>
             <div class="codeWrp font-weight-bolder d-inline-block">SAAKET</div>
           </div>
         </b-col>
-        <b-col lg="7" md="12" sm="12">
+        <b-col lg="7" md="12" sm="12" v-if="isBind === 0">
           <div class="color333 mb-12 font-weight-bolder">下载POS App</div>
           <div class="qrcodeWrp p-20">
             <div class="code"></div>
@@ -82,10 +70,10 @@
               <div class="d-flex mt-12 mb-12">
                 <b-form-radio
                   class="mr-20"
-                  v-for="(item, index) in systemTypeArr"
+                  v-for="(item, index) in systemTypeOption"
                   :key="index"
                   v-model="systemType"
-                  :name="item.text"
+                  :name="item.label"
                   :value="item.value"
                 >
                   {{item.text}}
@@ -110,41 +98,29 @@
             <b-row>
               <b-col lg="12" md="12" sm="12">
                 <b-form-group label="邮箱">
-                  <validation-provider
-                    #default="{ errors }"
-                    name="邮箱"
-                    rules="required"
-                  >
-                    <b-form-input
-                      id="email"
-                      trim
-                      v-model="sendFrom.email"
-                      placeholder="输入接收设备码的邮箱地址"
-                    />
-                  </validation-provider>
+                  <b-form-input
+                    id="email"
+                    trim
+                    v-model="sendFrom.email"
+                    placeholder="输入接收设备码的邮箱地址"
+                  />
                 </b-form-group>
               </b-col>
             </b-row>
             <b-row>
               <b-col lg="12" md="12" sm="12">
                 <b-form-group label="手机号">
-                  <validation-provider
-                    #default="{ errors }"
-                    name="手机号"
-                    rules="required"
-                  >
-                    <b-input-group>
-                      <b-input-group-prepend>
-                        <b-dropdown
-                          text="US +1"
-                          variant="outline-primary"
-                        >
-                          <b-dropdown-item>US +1</b-dropdown-item>
-                        </b-dropdown>
-                      </b-input-group-prepend>
-                      <b-form-input v-model="sendFrom.mobile" type="number" trim placeholder="输入接收设备码的手机号码" />
-                    </b-input-group>
-                  </validation-provider>
+                  <b-input-group>
+                    <b-input-group-prepend>
+                      <b-dropdown
+                        text="US +1"
+                        variant="outline-primary"
+                      >
+                        <b-dropdown-item>US +1</b-dropdown-item>
+                      </b-dropdown>
+                    </b-input-group-prepend>
+                    <b-form-input v-model="sendFrom.mobile" type="number" trim placeholder="输入接收设备码的手机号码" />
+                  </b-input-group>
                 </b-form-group>
               </b-col>
             </b-row>
@@ -162,39 +138,41 @@
 
 <script>
   import vSelect from 'vue-select'
+  import {mapState} from 'vuex'
+  import {update_device} from '@/api/modules/setting'
 
   export default {
     components: {
       vSelect,
     },
     data() {
-      this.deviceTypeArr = [
-        {title: 'POS'},
-        {title: '便携POS'},
-      ]
-      this.systemTypeArr = [
-        {text: 'IOS设备', value: 'ios'},
-        {text: '安卓设备', value: 'android'},
-      ]
       return {
         visible: false,
         deviceForm: {
           deviceName: '',
-          deviceType: {title: 'POS'},
+          deviceType:{label: 'POS', value: 2},
           remark: ''
         },
         sendFrom: {
           email: '',
           mobile: ''
         },
-        systemType: 'ios'
+        systemType: 'ios',
+        //是否已经绑定
+        isBind: 0,
+        merchantDeviceId: ''
       }
     },
     computed: {
+      ...mapState('user', ['userInfo']),
+      ...mapState('device', ['systemTypeOption', 'deviceTypeOption']),
       appendVal() {
         const {deviceName} = this.deviceForm
         return `${deviceName?.length}/30`
       },
+      bRowClass() {
+        return this.isBind === 1 ? 'd-flex justify-content-center' : ''
+      }
     },
     watch: {
       'deviceForm.deviceName' (newVal) {
@@ -205,27 +183,39 @@
         }
       }
     },
+    mounted() {
+      //编辑
+      this.$bus.$on('editDeviceModal', (row) => {
+        this.isBind = row.isBind
+        this.merchantDeviceId = row.merchantDeviceId
+        this.deviceForm.deviceName = row.deviceName
+        this.deviceForm.remark = row.remark
+        this.deviceForm.deviceType = this.deviceTypeOption.find(obj => obj.value === row.deviceType)
+
+        this.visible = true
+      })
+    },
     methods: {
       submitFun() {
         this.$refs['deviceRules'].validate().then(success => {
-          if (success) {
-
-          } else {
-
+          console.log("====sussss",success)
+          if(!success){
+            return
           }
+          const {deviceForm} = this
+          let params = {
+            deviceName: deviceForm.deviceName,
+            merchantDeviceId: this.merchantDeviceId,
+            merchantId: this.userInfo.merchantId,
+            remark: deviceForm.remark
+          }
+          update_device(params).then(() => {
+            this.visible = false
+            this.$bus.$emit('updateDeviceList')
+            this.$message.success()
+          })
         })
       },
-      // validationForm() {
-      //   return new Promise((resolve, reject) => {
-      //     this.$refs.accountRules.validate().then(success => {
-      //       if (success) {
-      //         resolve(true)
-      //       } else {
-      //         reject()
-      //       }
-      //     })
-      //   })
-      // },
     }
   }
 

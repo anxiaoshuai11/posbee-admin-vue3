@@ -1,6 +1,6 @@
 <template>
   <div>
-    <b-button variant="flat-primary" class="p-0" @click="$emit('click')">编辑</b-button>
+    <b-button variant="flat-primary" class="p-0" @click="$emit('click', {type: 'editBtn'})">编辑</b-button>
     <b-dropdown
       variant="link"
       no-caret
@@ -25,7 +25,6 @@
         btnArr: [
           {type: 'deleteBtn', text: '删除'},
           {type: 'rescindBtn', text: '解除绑定'},
-          {type: 'addBtn', text: '新建设备'},
         ]
       }
     },

@@ -50,7 +50,7 @@
                     v-model="deviceForm.deviceType"
                     :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                     label="label"
-                    :options="deviceTypeArr"
+                    :options="deviceTypeOption"
                     :clearable="false"
                   />
                 </validation-provider>
@@ -97,10 +97,10 @@
             <div class="d-flex mt-12 mb-12">
               <b-form-radio
                 class="mr-20"
-                v-for="(item, index) in systemTypeArr"
+                v-for="(item, index) in systemTypeOption"
                 :key="index"
                 v-model="systemType"
-                :name="item.text"
+                :name="item.label"
                 :value="item.value"
               >
                 {{item.text}}
@@ -193,14 +193,6 @@
       AppendInput
     },
     data() {
-      // this.deviceTypeArr = [
-      //   {label: 'POS', value: 2},
-      //   {label: '便携POS', value: 1},
-      // ]
-      this.systemTypeArr = [
-        {text: 'IOS设备', value: 'ios'},
-        {text: '安卓设备', value: 'android'},
-      ]
       return {
         visible: false,
         deviceForm: {
@@ -217,12 +209,11 @@
         systemType: 'ios',
         //新建设备返回的信息包含设备码
         deviceInfo: {},
-        deviceTypeArr: []
       }
     },
     computed: {
       ...mapState('user', ['userInfo']),
-      ...mapState('device', ['deviceTypeOption']),
+      ...mapState('device', ['deviceTypeOption', 'systemTypeOption']),
       appendVal() {
         const {deviceName} = this.deviceForm
         return `${deviceName?.length}/30`
@@ -231,8 +222,8 @@
         return this.stepsActive === 2 ? '完成' : '下一步，生成设备码'
       },
       deviceType() {
-        const {deviceForm, deviceTypeArr} = this
-        let obj = deviceTypeArr.find(item => item.value === deviceForm.deviceType.value)
+        const {deviceForm, deviceTypeOption} = this
+        let obj = deviceTypeOption.find(item => item.value === deviceForm.deviceType.value)
         return obj.value
       }
     },
@@ -244,9 +235,10 @@
           })
         }
       },
-      visible() {
-        console.log('===执行了======')
-        console.log('====this.', this.$store.state.device)
+      visible(newVal) {
+        if(!newVal) {
+          Object.assign(this.$data, this.$options.data())
+        }
       }
     },
     mounted() {
@@ -272,21 +264,11 @@
           }
           creat_device(params).then((res) => {
             this.deviceInfo = res
+            this.$bus.$emit('updateDeviceList')
             this.$message.success()
           })
         })
       },
-      // validationForm() {
-      //   return new Promise((resolve, reject) => {
-      //     this.$refs.accountRules.validate().then(success => {
-      //       if (success) {
-      //         resolve(true)
-      //       } else {
-      //         reject()
-      //       }
-      //     })
-      //   })
-      // },
     }
   }
 

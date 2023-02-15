@@ -7,7 +7,7 @@
             label="设备信息"
             label-for="input-default"
           >
-            <b-form-input v-model="form.keyword" placeholder="请输入客户名称/电话"/>
+            <b-form-input v-model="form.keyword" placeholder="请输入设备名称/设备码"/>
           </b-form-group>
         </b-col>
         <b-col cols="12" lg="3" md="4">
@@ -19,7 +19,7 @@
               v-model="form.status"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
               label="label"
-              :options="statusOption"
+              :options="userStatusOptions"
               :clearable="false"
             />
           </b-form-group>
@@ -44,7 +44,7 @@
     </div>
     <Table :tableData="tableData"></Table>
     <AddDeviceModal ref="AddDeviceModal"></AddDeviceModal>
-    <EditDeviceModal ref="EditDeviceModal"></EditDeviceModal>
+    <EditDeviceModal></EditDeviceModal>
   </div>
 </template>
 
@@ -66,11 +66,6 @@
       EditDeviceModal
     },
     data() {
-      this.statusOption = [
-        {label: '所有状态', value: ''},
-        {label: '未配对', value: 0},
-        {label: '已配对', value: 1},
-      ]
       return {
         form: {
           keyword: '',
@@ -86,8 +81,9 @@
     },
     computed: {
       ...mapState('user', ['userInfo']),
+      ...mapState('device', ['userStatusOptions']),
       deviceStatus() {
-        let obj = this.statusOption.find(item => item.value === this.form.status.value)
+        let obj = this.userStatusOptions.find(item => item.value === this.form.status.value)
         return obj ? obj.value : ''
       }
     },
@@ -96,6 +92,7 @@
       this.$bus.$on('updateDeviceList', () => {
         this.getDeviceList()
       })
+
     },
     methods: {
       getDeviceList() {
@@ -122,9 +119,6 @@
       AddDeviceModalFun() {
         this.$refs['AddDeviceModal'].visible = true
       },
-      EditDeviceModalFun() {
-        this.$refs['EditDeviceModal'].visible = true
-      }
     }
   }
 

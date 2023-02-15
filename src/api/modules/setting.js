@@ -72,3 +72,13 @@ export function creat_device(data) {
     data,
   })
 }
+
+//编辑设备/device
+export function update_device(data) {
+  return request({
+    url: 'device',
+    method: 'put',
+    data,
+  })
+}
+
