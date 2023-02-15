@@ -3,9 +3,18 @@ import request from '../index'
 
 //========标签设置 ===========
 //创建标签分类/merchant/tag/category
+// export function creat_tag_category(data) {
+//   return request({
+//     url: 'merchant/tag/category',
+//     method: 'post',
+//     data,
+//   })
+// }
+
+//创建标签和分类/merchant/tag/category/both
 export function creat_tag_category(data) {
   return request({
-    url: 'merchant/tag/category',
+    url: 'merchant/tag/category/both',
     method: 'post',
     data,
   })
@@ -19,3 +28,40 @@ export function get_tag_category(params) {
     params,
   })
 }
+//删除标签/merchant/tag
+export function delete_tag(params) {
+  return request({
+    url: 'merchant/tag',
+    method: 'delete',
+    params,
+  })
+}
+
+//修改大类和标签/merchant/tag/category/
+export function edit_category_tag(data) {
+  return request({
+    url: 'merchant/tag/category',
+    method: 'put',
+    data,
+  })
+}
+//设置标签分类排序/merchant/tag/category/sort
+export function category_sort(data) {
+  return request({
+    url: 'merchant/tag/category/sort',
+    method: 'post',
+    data,
+  })
+}
+
+//======设备管理=========
+
+//设备列表/device/list
+export function device_list(params) {
+  return request({
+    url: 'device/list',
+    method: 'get',
+    params,
+  })
+}
+

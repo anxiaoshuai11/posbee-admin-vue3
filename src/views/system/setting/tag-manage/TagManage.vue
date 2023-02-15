@@ -1,39 +1,41 @@
 <template>
   <div>
     <div class="default-card p-40">
-      <b-button class="mb-32" variant="primary" size="sm" @click="$refs['ActionTagModal'].visible = true">添加标签类别</b-button>
+      <b-button class="mb-32" variant="primary" size="sm" @click="addNewCategoryFun">添加标签类别</b-button>
       <div class="w-100 bgFAFAFF pt-32 pl-32 pr-40 pb-32 mb-12" v-for="(item, index) in categoryArr" :key="index">
         <div class="d-flex justify-content-between">
           <div class="color333">{{item.categoryName}}</div>
           <div>
             <b-button variant="flat-primary" class="p-0" @click="tagFun(item, true)">添加选项</b-button>
             <b-button variant="flat-primary" class="p-0 ml-20" @click="tagFun(item, false)">编辑</b-button>
-            <b-button v-if="index > 0" variant="flat-primary" class="p-0 ml-20" @click="moveTopFun(index)">上移</b-button>
-            <b-button v-if="index < categoryArr.length - 1" variant="flat-primary" class="p-0 ml-20" @click="moveBottomFun(index)">下移</b-button>
+            <b-button v-if="index > 1" variant="flat-primary" class="p-0 ml-20" @click="moveTopFun(index)">上移</b-button>
+            <b-button v-if="showMoveBottom(item, index)" variant="flat-primary" class="p-0 ml-20" @click="moveBottomFun(index)">下移</b-button>
           </div>
         </div>
-        <div class="d-flex mt-30">
-          <div class="tag d-flex align-items-center mr-16" :style="setTagBg(item.color)">
-            <span class="mr-8 font-small-2" :style="`color: ${item.color}`">鱼类</span>
-            <div @click="deleteTagFun(item)">
+        <draggable
+          v-model="item.tagList"
+          class="d-flex mt-30"
+          group="site"
+          animation="300"
+          dragClass="dragClass"
+          ghostClass="ghostClass"
+          chosenClass="chosenClass"
+          @start="onStart"
+          @end="(val) => onEnd(val, item)"
+        >
+          <div class="tag d-flex align-items-center mr-16" :style="setTagBg(item.color)" v-for="(tag, index) in item.tagList" :key="index">
+            <span class="mr-8 font-small-2" :style="`color: ${item.color}`">{{tag.tagName}}</span>
+            <div @click="deleteTagFun(tag)">
               <IconCloseSVG size="12" :fill="item.color"></IconCloseSVG>
             </div>
           </div>
-        </div>
+        </draggable>
       </div>
     </div>
     <ActionTagModal
       ref="ActionTagModal"
       :disableCategory="disableCategory"
-      :categoryText="categoryText"/>
-    <Modal
-      v-model="confirmVisible"
-      :content="deleteTip"
-      size="md"
-      modalType="confirm"
-      @confirm="confirmFun"
-      @cancel="confirmVisible = false">
-    </Modal>
+      :curCategory="curCategory"/>
   </div>
 </template>
 
@@ -41,12 +43,17 @@
   import ActionTagModal from './components/ActionTagModal'
   import {mapState} from 'vuex'
   import {
-    get_tag_category
+    get_tag_category,
+    delete_tag,
+    category_sort,
+    edit_category_tag
   } from '@/api/modules/setting'
+  import draggable from 'vuedraggable'
 
   export default {
     components: {
-      ActionTagModal
+      ActionTagModal,
+      draggable
     },
     data() {
       return {
@@ -54,29 +61,41 @@
           // {categoryName: '过敏类标签'},
         ],
         disableCategory: false,
-        categoryText: '',
-        confirmVisible: false,
-        curTagObj: {}
+        //当前的标签类
+        curCategory: {},
+        //排序失败的时候回复原来数据
+        oldCategoryArr: []
       }
     },
     computed: {
-      ...mapState('user', ['userInfo']),
-      deleteTip() {
-        return `是否删除“----”选项`
-      }
+      ...mapState('user', ['userInfo'])
     },
     mounted() {
-      get_tag_category({
-        merchantId: this.userInfo.merchantId
-      }).then(res => {
-        this.categoryArr = res
-        console.log("===res", res)
+      this.getTagCategoryList()
+      this.$bus.$on('updateTagCategoryList', () => {
+        this.getTagCategoryList()
       })
     },
     methods: {
+      showMoveBottom(item, index) {
+        if(!item.categoryId) {
+          return false
+        }
+        return index < this.categoryArr.length - 1
+      },
+      getTagCategoryList() {
+        get_tag_category({
+          merchantId: this.userInfo.merchantId
+        }).then(res => {
+          this.categoryArr = res.map(item  => {
+            item.tagList = item?.tagList || []
+            return item
+          })
+        })
+      },
       tagFun(item, disableCategory=false){
         this.disableCategory = disableCategory
-        this.categoryText = item.category
+        this.curCategory = item
         this.$refs['ActionTagModal'].visible = true
       },
       //hex转rgba
@@ -94,6 +113,7 @@
         return `background-color: ${this.hex2Rgba(bgColor)};`
       },
       moveTopFun(index) {
+        this.oldCategoryArr = this.categoryArr
         let curTag = this.categoryArr[index]
         let preTag = this.categoryArr[index - 1]
         this.categoryArr = this.categoryArr.map((item, i) => {
@@ -105,8 +125,10 @@
           }
           return item
         })
+        this.categorySortChange()
       },
       moveBottomFun(index) {
+        this.oldCategoryArr = this.categoryArr
         let curTag = this.categoryArr[index]
         let nextTag = this.categoryArr[index + 1]
         this.categoryArr = this.categoryArr.map((item, i) => {
@@ -118,14 +140,73 @@
           }
           return item
         })
+        this.categorySortChange()
+      },
+      categorySortChange() {
+        //默认的大类default不需要排序
+        let needSort = this.categoryArr.filter(item => {
+          return item.categoryId
+        })
+        let sorts = needSort.map((item, index) => {
+          return {
+            id: item.categoryId || '',
+            sort: index + 1
+          }
+        })
+        category_sort({sorts}).then(() => {
+          this.$message.success()
+        }).catch(() => {
+          this.categoryArr = this.oldCategoryArr
+        })
       },
       confirmFun() {
 
       },
-      deleteTagFun(item) {
-        console.log("====", item)
-        // this.curTagObj = item
-        this.confirmVisible = true
+      deleteTagFun(tag) {
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: `是否删除“${tag.tagName}”选项`,
+          confirmCallback: () => {
+            delete_tag({
+              merchantId: this.userInfo.merchantId,
+              tagId: tag.tagId
+            }).then(() => {
+              this.getTagCategoryList()
+              this.$bus.$emit('confirmModal', {visible: false})
+              this.$message.success()
+            })
+          },
+        })
+      },
+      addNewCategoryFun() {
+        this.disableCategory = false
+        this.curCategory = {}
+        this.$refs['ActionTagModal'].visible = true
+      },
+      onStart() {
+
+      },
+      onEnd(val, item) {
+        const {tagList, categoryId, color, categoryName, merchantId} = item
+        console.log("===item==item===", item)
+        //编辑
+        let params = {
+          categoryName,
+          color,
+          categoryId,
+          merchantId,
+          tagInfoList: [
+            ...tagList.map((item, index) => {
+              item.sort = index + 1
+              return item
+            })
+          ]
+        }
+        edit_category_tag(params).then(() => {
+          this.$message.success()
+        }).catch(() => {
+          this.getTagCategoryList()
+        })
       }
     }
   }
@@ -136,6 +217,7 @@
   .tag{
     padding: 0.28rem 0.57rem;
     border-radius: 0.28rem;
+    cursor: pointer;
     span{
       line-height: 1.28rem;
     }

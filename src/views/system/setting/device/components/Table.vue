@@ -49,6 +49,12 @@
     components: {
       ActionDropdown,
     },
+    props: {
+      // tableData: {
+      //   type: Array,
+      //   default: () => []
+      // }
+    },
     data() {
       return {
         totalRows: 1,

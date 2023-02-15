@@ -8,6 +8,18 @@
     @cancel="visible = false"
     class="add-device-modal"
   >
+    <b-row class="d-flex justify-content-center mb-40">
+      <b-col lg="5" md="4">
+        <el-steps :active="stepsActive" finish-status="success" align-center>
+          <el-step>
+            <span slot="description">新建设备</span>
+          </el-step>
+          <el-step>
+            <span slot="description">生成设备码</span>
+          </el-step>
+        </el-steps>
+      </b-col>
+    </b-row>
     <!--步骤1-->
     <b-row class="d-flex justify-content-center" v-if="step === 1">
       <b-col lg="6" md="12" sm="12">
@@ -212,7 +224,8 @@
         stepArr: [
           {step: 1, title: '新建设备'},
           {step: 2, title: '生成设备码'},
-        ]
+        ],
+        stepsActive: 0
       }
     },
     computed: {
@@ -287,5 +300,4 @@
     background-color: #FAFBFF;
     border-radius: 0.28rem;
   }
-
 </style>

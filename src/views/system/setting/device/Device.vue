@@ -36,7 +36,7 @@
         </b-col>
       </b-row>
     </div>
-    <Table></Table>
+    <Table :tableData="tableData"></Table>
     <AddDeviceModal ref="AddDeviceModal"></AddDeviceModal>
     <EditDeviceModal ref="EditDeviceModal"></EditDeviceModal>
   </div>
@@ -47,6 +47,10 @@
   import Table from './components/Table'
   import AddDeviceModal from './components/AddDeviceModal'
   import EditDeviceModal from './components/EditDeviceModal'
+  import {mapState} from 'vuex'
+  import {
+    device_list
+  } from '@/api/modules/setting'
 
   export default {
     components: {
@@ -65,10 +69,32 @@
         form: {
           deviceInfo: '',
           status: {title: '所有状态'}
-        }
+        },
+        tableData: [],
+        pagination: {
+          pageSize: 10,
+          pageNum: 1
+        },
       }
     },
+    computed: {
+      ...mapState('user', ['userInfo'])
+    },
+    mounted() {
+      this.getDeviceList()
+      this.$bus.$on('updateDeviceList', () => {
+        this.getDeviceList()
+      })
+    },
     methods: {
+      getDeviceList() {
+        device_list({
+          keyword: '',
+          merchantId: this.userInfo.merchantId
+        }).then((res) => {
+          this.tableData =  res
+        })
+      },
       AddDeviceModalFun() {
         this.$refs['AddDeviceModal'].visible = true
       },

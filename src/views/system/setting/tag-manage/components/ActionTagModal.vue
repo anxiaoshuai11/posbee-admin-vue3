@@ -1,7 +1,7 @@
 <template>
   <Modal
     v-model="visible"
-    title="新建标签分类"
+    :title="modalTitle"
     noCloseOnBackdrop
     size="lg"
     @confirm="submitFun"
@@ -27,9 +27,9 @@
             </validation-provider>
           </b-form-group>
           <b-form-group label="标签选项">
-            <div v-for="(item, index) in tagArr" :key="index" class="d-flex align-items-center mb-16">
+            <div v-for="(item, index) in tagList" :key="index" class="d-flex align-items-center mb-16">
               <div class="tag d-flex align-items-center" style="width: 80%">
-                <b-form-input v-model="item.tag" placeholder="标签" />
+                <b-form-input v-model="item.tagName" placeholder="标签" />
                 <img class="tag-add" src="../../../../../assets/image/common/icon-add.svg" alt="" @click="addNewTagFun">
                 <img class="tag-close" src="../../../../../assets/image/common/icon-close.svg" @click="deleteTagFun(index)" alt="">
               </div>
@@ -47,7 +47,7 @@
               <div class="ml-16">
                 <img
                   class="moveImg"
-                  v-if="index === tagArr.length - 1"
+                  v-if="index === tagList.length - 1"
                   src="../../../../../assets/image/common/icon-disable-move-bottom.svg" alt="">
                 <img
                   class="moveImg"
@@ -78,8 +78,10 @@
 
 <script>
   import {required, email} from '@validations'
+  import {mapState} from 'vuex'
   import  {
-    creat_tag_category
+    creat_tag_category,
+    edit_category_tag,
   } from '@/api/modules/setting'
 
   export default {
@@ -88,25 +90,29 @@
         type: Boolean,
         default: false
       },
-      categoryText: {
-        type: String,
-        default: ''
-      }
+      curCategory: {
+        type: Object,
+        default: () => {}
+      },
     },
     data() {
       return {
         visible: false,
         categoryName: '',
-        tagArr: [
-          {tag: ''}
+        tagList: [
+          {tagName: ''}
         ],
         //标签颜色
         tagColor: '#695AFF',
       }
     },
     computed: {
+      ...mapState('user', ['userInfo']),
       appendVal() {
         return `${this.name.length}/40`
+      },
+      modalTitle() {
+        return this.curCategory.categoryName ? '编辑标签分类' : '新建标签分类'
       }
     },
     watch: {
@@ -117,8 +123,18 @@
           }
         })
       },
-      categoryText(newVal) {
-        this.categoryName = newVal
+      curCategory(newVal) {
+
+      },
+      visible(newVal) {
+        if(newVal) {
+          const {curCategory} = this
+          this.tagList = curCategory.tagList?.length > 0 ? curCategory.tagList : [ {tagName: ''}]
+          this.categoryName = curCategory?.categoryName
+
+        }else {
+          Object.assign(this.$data, this.$options.data())
+        }
       }
     },
     created() {
@@ -132,29 +148,54 @@
           }
           let params = {
             categoryName: this.categoryName,
-            color: '',
+            color: this.tagColor,
             merchantId: this.userInfo.merchantId
           }
-          creat_tag_category(params).then(res => {
-
-          })
+          //编辑
+          if(this.curCategory.categoryName){
+            params.categoryId = this.curCategory.categoryId || ''
+            params.tagInfoList = [
+              ...this.tagList.map((item, index) => {
+                item.sort = index + 1
+                item.tagId = item.tagId || ''
+                return item
+              })
+            ]
+            edit_category_tag(params).then(() => {
+              this.visible = false
+              this.$bus.$emit('updateTagCategoryList')
+              this.$message.success()
+            })
+          }else {
+            //添加
+            params.tagList = [
+              ...this.tagList.map(item => {
+                return item.tagName
+              })
+            ]
+            creat_tag_category(params).then(() => {
+              this.visible = false
+              this.$bus.$emit('updateTagCategoryList')
+              this.$message.success()
+            })
+          }
         })
       },
       addNewTagFun() {
-        this.tagArr.push({tag: ''})
+        this.tagList.push({tagName: ''})
       },
       deleteTagFun(index) {
-        if(this.tagArr.length === 1) {
+        if(this.tagList.length === 1) {
           return
         }
         if(index) {
-          this.tagArr = this.tagArr.filter((item, i) => index !== i)
+          this.tagList = this.tagList?.filter((item, i) => index !== i)
         }
       },
       moveTopFun(index) {
-        let curTag = this.tagArr[index]
-        let preTag = this.tagArr[index - 1]
-        this.tagArr = this.tagArr.map((item, i) => {
+        let curTag = this.tagList[index]
+        let preTag = this.tagList[index - 1]
+        this.tagList = this.tagList.map((item, i) => {
           if(index - 1 === i){
             item = curTag
           }
@@ -165,9 +206,9 @@
         })
       },
       moveBottomFun(index) {
-        let curTag = this.tagArr[index]
-        let nextTag = this.tagArr[index + 1]
-        this.tagArr = this.tagArr.map((item, i) => {
+        let curTag = this.tagList[index]
+        let nextTag = this.tagList[index + 1]
+        this.tagList = this.tagList.map((item, i) => {
           if(index === i) {
             item = nextTag
           }
