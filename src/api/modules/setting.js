@@ -90,3 +90,11 @@ export function delete_device(params) {
     params,
   })
 }
+//解绑设备/device/unbind
+export function unbind_device(data) {
+  return request({
+    url: 'device/unbind',
+    method: 'post',
+    data,
+  })
+}

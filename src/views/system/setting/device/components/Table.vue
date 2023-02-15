@@ -16,7 +16,7 @@
         <div class="color333 ws-noWrp">{{isBindFun(item.isBind)}}</div>
       </template>
       <template #cell(actions)="{item}">
-        <ActionDropdown @click="(action) => actionFun(action, item)"></ActionDropdown>
+        <ActionDropdown :isBind="item.isBind" @click="(action) => actionFun(action, item)"></ActionDropdown>
       </template>
     </b-table>
     <Pagination
@@ -30,7 +30,7 @@
 <script>
   import ActionDropdown from './ActionDropdown'
   import {mapState} from 'vuex'
-  import {delete_device} from '@/api/modules/setting'
+  import {delete_device, unbind_device} from '@/api/modules/setting'
 
   export default {
     components: {
@@ -81,6 +81,8 @@
 
         }else if (type === 'deleteBtn') {
           this.deleteDevice(row)
+        }else if (type === 'unbindBtn') {
+          this.unbindDevice(row)
         }
       },
       deleteDevice(row) {
@@ -93,6 +95,22 @@
               merchantId: row.merchantId
             }
             delete_device(params).then(() => {
+              this.$bus.$emit('confirmModal', {visible: false})
+              this.$bus.$emit('updateDeviceList')
+              this.$message.success()
+            })
+          },
+        })
+      },
+      unbindDevice(row) {
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: `是否解除绑定该设备？`,
+          confirmCallback: () => {
+            unbind_device({
+              merchantDeviceId: row.merchantDeviceId,
+              merchantId: row.merchantId
+            }).then(() => {
               this.$bus.$emit('confirmModal', {visible: false})
               this.$bus.$emit('updateDeviceList')
               this.$message.success()
