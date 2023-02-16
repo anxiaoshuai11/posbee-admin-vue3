@@ -83,11 +83,15 @@ export default {
       const merchant = merchantList.find((x) => x.merchantId == this.merchantId)
       this.merchantName = merchant?.merchantName
       getMerchantDetail({ merchantId: this.merchantId }).then((res) => {
+
         console.log("页面刚刚进来时候调用了merchant/detail接口")
+
         const { timeZone, sendSmsNum } = res
         this.$store.commit('user/UPDATE_TIMEZONE', timeZone)
         //短信用量
         this.$store.commit('user/UPDATE_SENDSMSNUM', sendSmsNum)
+        //保存店铺详情
+        this.$store.commit('user/SET_MERCHANT_DETAIL', res)
       })
     },
     toggleMerchant() {
@@ -97,7 +101,7 @@ export default {
       ).merchantId
       setLastMerchant({ merchantId: newmerchantId }).then((_) => {
         this.getMerchantDetailAjax(newmerchantId)
-        this.$store.commit('user/UPDATE_LAST_MERCHANT', newmerchantId)
+        this.$store.commit('user/UPDATE_USERINFO', {merchantId: newmerchantId})
       })
     },
     //获取新的门店详情

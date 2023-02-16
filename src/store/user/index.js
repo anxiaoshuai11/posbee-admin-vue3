@@ -14,7 +14,9 @@ export default {
     //访问时间
     visitTimeObj: {},
     //所有的顾客，用于多选群发消息
-    allCustomerObj: {}
+    allCustomerObj: {},
+    //门店详情
+    merchantDetail: {},
   },
   getters: {
     merchantName(state) {
@@ -30,9 +32,6 @@ export default {
     },
     UPDATE_MERCHANT_LIST(state, merchantList) {
       state.merchantList = merchantList
-    },
-    UPDATE_LAST_MERCHANT(state, merchantId) {
-      state.userInfo.merchantId = merchantId
     },
     UPDATE_TIMEZONE(state, timeZone) {
       state.timeZone = timeZone
@@ -51,6 +50,9 @@ export default {
     },
     UPDATE_ALL_CUSTOMER_OBJ(state, allCustomerObj) {
       state.allCustomerObj = allCustomerObj
+    },
+    SET_MERCHANT_DETAIL(state, merchantDetail) {
+      state.merchantDetail = merchantDetail
     }
   },
   actions: {
@@ -60,8 +62,10 @@ export default {
       commit('UPDATE_TIMEZONE', info.timeZone)
       //短信用量
       commit('UPDATE_SENDSMSNUM', info.sendSmsNum)
-      commit('UPDATE_LAST_MERCHANT', info.merchantId)
+      commit('UPDATE_USERINFO', {merchantId: info.merchantId})
       commit('UPDATE_VIRTUALMOBILE', info.businessMobile)
+      //保存店铺详情
+      commit('SET_MERCHANT_DETAIL', info)
     },
     //获取visits time
     getVisitTimeList({commit}, params) {

@@ -496,7 +496,7 @@
               this.getMerchantDetailAjax(merchantId)
               setLastMerchant({merchantId}).then(_ => {
                 getMerchantList().then(list => {
-                  this.$store.commit('user/UPDATE_LAST_MERCHANT', merchantId)
+                  this.$store.commit('user/UPDATE_USERINFO', {merchantId})
                   this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
                   this.$router.replace({name: 'apps-merchant-list'})
                 })

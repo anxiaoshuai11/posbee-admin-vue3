@@ -44,12 +44,12 @@ export function formatAMPM (now,formate) {
     if(h > 12) {
       h -= 12;
     }
-    str = " PM";
+    str = String(formate).includes('a') ? " pm" : " PM"
   }else{
     if (h == 0) {
       h = 12;
     }
-    str = " AM";
+    str = String(formate).includes('a') ? " am" : " AM"
   }
   h = h < 10 ? "0" + h : h;
   d = d < 10 ? "0" + d : d;
@@ -57,11 +57,12 @@ export function formatAMPM (now,formate) {
   mm = mm < 10 ? "0" + mm : mm;
   s = s < 10 ? "0" + s : s;
   let xy = ''
-  if(formate === 'hh:mm')  {
-    xy = `${h}:${mm}`
-  }else if(formate === 'hh:mm:ss') {
+
+  if(String(formate).includes('hh:mm:ss')) {
     xy = `${h}:${mm}:${s}`
-  }else{
+  }else if (String(formate).includes('hh:mm')) {
+    xy = `${h}:${mm}`
+  }else {
     xy = `${y}/${m}/${d} ${h}:${mm}`
   }
   xy += str;

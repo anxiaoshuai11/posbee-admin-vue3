@@ -195,6 +195,7 @@
 
 <script>
 import { sendRegisterValidateCode, userRegister } from '@/api/modules/user'
+import md5 from 'js-md5'
 /* eslint-disable global-require */
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
 import VuexyLogo from '@core/layouts/components/Logo.vue'
@@ -295,7 +296,7 @@ export default {
         if (success) {
           userRegister({
             mobile: this.mobile,
-            password: this.password,
+            password: md5(this.password + process.env.VUE_APP_PSW_KEY),
             username: this.username,
             ver: this.validateCode,
           }).then((res) => {

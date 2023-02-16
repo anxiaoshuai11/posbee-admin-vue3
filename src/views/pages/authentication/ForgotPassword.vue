@@ -163,6 +163,7 @@
 
 <script>
 import { resetPwd, sendResetPwdValidateCode } from '@/api/modules/user'
+import md5 from 'js-md5'
 /* eslint-disable global-require */
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
 import { togglePasswordVisibility } from '@core/mixins/ui/forms'
@@ -258,7 +259,7 @@ export default {
         if (success) {
           resetPwd({
             mobile: this.mobile,
-            password: this.password,
+            password: md5(this.password + process.env.VUE_APP_PSW_KEY),
             ver: this.validateCode,
           }).then((res) => {
             this.$toast(

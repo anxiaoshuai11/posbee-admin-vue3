@@ -1,7 +1,7 @@
 <template>
   <div class="pb-24 h-100">
     <div class="cardWrp d-flex flex-column align-items-center">
-      <div class="cardWrp-title color333 font-weight-bolder">你好，用户名称</div>
+      <div class="cardWrp-title color333 font-weight-bolder">你好，{{userInfo.username}}</div>
       <div class="timeWrp mt-30 d-flex">
         <div class="wrapper">{{timeObj.hours}}</div>
         <div class="timeWrp--roundWrp mr-12 ml-12">
@@ -25,6 +25,7 @@
 
 <script>
   import {getweekday, dateFormate} from '@/utils/time'
+  import {mapState} from 'vuex'
 
   export default {
     data() {
@@ -37,6 +38,9 @@
           seconds: '00'
         }
       }
+    },
+    computed: {
+      ...mapState('user', ['userInfo'])
     },
     mounted() {
       let date = new Date()
