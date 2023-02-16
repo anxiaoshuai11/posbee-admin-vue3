@@ -2,52 +2,52 @@
   <Modal
     v-model="visible"
     modalType="detail"
-    title="等位详情页"
+    title="预约详情页"
     @confirm=""
     @cancel="visible = false"
   >
     <div class="detail--header">
-      <div class="detail--header--item fontBold">仓山万达</div>
+      <div class="detail--header--item fontBold">{{merchantName}}</div>
       <div class="detail--header--item">
         <div>
-          <div class="fontBold">李雷</div>
-          <div>(+1)13212332</div>
+          <div class="fontBold">{{curItem.customerName}}</div>
+          <div>{{curItem.mobile}}</div>
         </div>
       </div>
       <div class="detail--header--item">
         <div>
-          <div class="fontBold">A2(3)</div>
-          <div>5号桌</div>
+          <div class="fontBold">{{curItem.tableName || '-'}}({{curItem.customerNum}})</div>
+          <!--<div>5号桌</div>-->
         </div>
       </div>
     </div>
-    <div class="detail--contentWrp">
+    <div class="detail--contentWrp mb-40">
       <div class="detail--contentWrp--content">
         <div class="itemWrp">
           <div class="itemWrp-title">订单状态</div>
-          <div class="itemWrp-text">等位中给</div>
+          <div class="itemWrp-text">{{orderStatus}}</div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">订单单号</div>
-          <div class="itemWrp-text">122212121121 </div>
+          <div class="itemWrp-text">{{curItem.rid}}</div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">到店时间</div>
           <div class="itemWrp-text flex-column">
-            <div>07:58:11  PM </div>
-            <div>2022-12-31</div>
+            <div class="color333">{{setTime(curItem.reservationTime).hhss}}</div>
+            <div class="color999">{{setTime(curItem.reservationTime).year}}</div>
           </div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">提交时间</div>
           <div class="itemWrp-text flex-column">
-            <div class="itemWrp-text-main">01 时 45 分 33 秒</div>
-            <div class="itemWrp-text-remark">10-20 分钟</div>
+            <div class="color333">{{setTime(curItem.createTime).hhss}}</div>
+            <div class="color999">{{setTime(curItem.createTime).year}}</div>
           </div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">来源渠道</div>
-          <div class="itemWrp-text">线上取号</div>
+          <div class="itemWrp-text">{{source}}</div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">到店方式</div>
@@ -55,19 +55,11 @@
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">到达状态</div>
-          <div class="itemWrp-text">全部到达</div>
+          <div class="itemWrp-text">{{arrivalState}}</div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">订单类型</div>
-          <div class="itemWrp-text">等位订单</div>
-        </div>
-        <div class="itemWrp">
-          <div class="itemWrp-title">客户备注</div>
-          <div class="itemWrp-text">不要辣</div>
-        </div>
-        <div class="itemWrp">
-          <div class="itemWrp-title">商家备注</div>
-          <div class="itemWrp-text">客户要自带酒水</div>
+          <div class="itemWrp-text">预约订单</div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">签到时间</div>
@@ -85,26 +77,77 @@
           <div class="itemWrp-title"></div>
           <div class="itemWrp-text"></div>
         </div>
-        <div class="itemWrp" style="width: 100%;">
+        <div class="itemWrp w-100">
+          <div class="itemWrp-title" style="width: 15%;">备注</div>
+          <div class="itemWrp-text">{{curItem.remark}}</div>
+        </div>
+        <div class="itemWrp w-100">
           <div class="itemWrp-title" style="width: 15%;">标签</div>
           <div class="itemWrp-text">
-            <div class="itemWrp-text-tag">New</div>
+            <div class="itemWrp-text-tag" v-for="(item, index) in curItem.userTagDTOList" :key="index">{{item.tagName}}</div>
           </div>
         </div>
       </div>
     </div>
-<!--    <div slot="footer">
-      <b-button class="closeBtn w-95 cancel-btn"  variant="outline-primary" @click="visible = false">关闭</b-button>
-    </div>-->
   </Modal>
 </template>
 
 <script>
+  import {get_reservation_detail} from '@/api/modules/pre'
+  import {mapState, mapGetters} from 'vuex'
+  import {formatAMPM , dateFormate, formatSeconds} from '@/utils/time'
   export default {
+    props: {
+      rid: {
+        type: [Number, String],
+        default: ''
+      }
+    },
     data() {
       return {
-        visible: false
+        visible: false,
+        curItem: {}
       }
+    },
+    computed: {
+      ...mapGetters('user', ['merchantName']),
+      ...mapState('pre', ['orderStatusOption', 'sourceOption', 'arrivalStateOption']),
+      orderStatus() {
+        const {curItem, orderStatusOption} = this
+        let obj = orderStatusOption.find(item => item.value == curItem.status)
+        return obj ? obj.label : ''
+      },
+      source() {
+        const {curItem, sourceOption} = this
+        let obj = sourceOption.find(item => item.value == curItem.joinType)
+        return obj ? obj.label : ''
+      },
+      arrivalState() {
+        const {curItem, arrivalStateOption} = this
+        let obj = arrivalStateOption.find(item => item.value == curItem.status)
+        return obj ? obj.label : '—'
+      }
+    },
+    watch: {
+      visible(newVal) {
+        if(newVal && this.rid) {
+          get_reservation_detail({rId: this.rid}).then((res) => {
+            console.log("===re=s", res)
+            this.curItem = res
+          })
+        }
+      }
+    },
+    methods: {
+      setTime(time) {
+        if(!time) {
+          return '—'
+        }
+        return {
+          hhss: formatAMPM(new Date(time), 'hh:mm:ss'),
+          year: dateFormate(new Date(time), 'yyyy-MM-dd'),
+        }
+      },
     }
   }
 
@@ -114,7 +157,6 @@
   .detail{
     &--header {
       width: 100%;
-      padding: 0 10%;
       margin-top: 2.85rem;
       display: flex;
       &--item{
@@ -136,7 +178,6 @@
     &--contentWrp{
       width: 100%;
       margin-top: 1.42rem;
-      padding: 0 11%;
       &--content{
         width: 100%;
         display: flex;

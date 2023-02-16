@@ -75,14 +75,14 @@
             <div class="color999">{{setTime(detail.noShowTime).year}}</div>
           </div>
         </div>
-        <div class="itemWrp">
-          <div class="itemWrp-title">恢复等位时间</div>
+        <div class="itemWrp w-100">
+          <div class="itemWrp-title" style="width: 15%;">恢复等位时间</div>
           <div class="itemWrp-text flex-column">
             <div class="color333">{{setTime(detail.reJoinTime).hhss}}</div>
             <div class="color999">{{setTime(detail.reJoinTime).year}}</div>
           </div>
         </div>
-        <div class="itemWrp" style="width: 100%;">
+        <div class="itemWrp w-100">
           <div class="itemWrp-title" style="width: 15%;">标签</div>
           <div class="itemWrp-text">
             <div class="itemWrp-text-tag" v-for="(item, index) in detail.userTagDTOList" :key="index">{{item.tagName}}</div>
@@ -125,7 +125,7 @@
       },
       source() {
         const {detail, sourceOption} = this
-        let obj = sourceOption.find(item => item.value == detail.status)
+        let obj = sourceOption.find(item => item.value == detail.joinType)
         return obj ? obj.label : ''
       }
     },
@@ -144,6 +144,9 @@
     },
     methods: {
       setTime(time) {
+        if(!time) {
+          return '—'
+        }
         return {
           hhss: formatAMPM(new Date(time), 'hh:mm:ss'),
           year: dateFormate(new Date(time), 'yyyy-MM-dd'),

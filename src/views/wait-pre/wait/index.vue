@@ -2,7 +2,7 @@
   <div class="wait">
     <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex">
       <div slot="right" class="ml-auto mr-0">
-        <b-button class="" size="sm" variant="primary">等位URL</b-button>
+        <b-button size="sm" variant="primary" @click="copyFun">等位URL</b-button>
       </div>
     </Tabs>
     <WaitList v-show="tabIndex === 0"></WaitList>
@@ -20,6 +20,8 @@
   import SMS from './SMS/SMS'
   import SendMsg from './send-msg/SendMsg'
   import People from './people/People'
+  import {copyText} from '@/utils/copy'
+  import {mapState} from 'vuex'
 
   export default {
     components: {
@@ -42,12 +44,21 @@
         ]
       }
     },
-    mounted() {
-
+    computed: {
+      ...mapState('user', ['merchantDetail'])
     },
     methods: {
       changeTab(val) {
         this.tabIndex = val
+      },
+      copyFun() {
+        copyText({
+          content: `${location.origin}/checkin/wait/mid-${this.merchantDetail.mid}`
+        }).then(() => {
+          this.$message.success('复制预约网址成功！')
+        }).catch(() => {
+          this.$message.error('复制预约网址失败，请重试！')
+        })
       }
     }
   }

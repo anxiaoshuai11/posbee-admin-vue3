@@ -56,7 +56,7 @@
       :totalRows="totalRows"
       @pagination="(val) => $bus.$emit('updatePreList', val)"
     />
-    <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
+    <DetailModel ref="DetailModel" :rid="curItem.rid"></DetailModel>
     <ActionModel ref="ActionModel" :actionType="actionType" :rid="curItem.rid"></ActionModel>
     <RemarkModal ref="RemarkModal" :curItem="curItem" @confirm="remarkSubmit"></RemarkModal>
     <ArrivalModal ref="ArrivalModal" :status="curItem.status" @confirm="updateStatus"></ArrivalModal>

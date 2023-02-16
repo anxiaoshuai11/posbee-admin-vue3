@@ -3,9 +3,15 @@ export default {
   namespaced: true,
   state: {
     //保存订单状态的配置
-    orderStatusOption: {},
+    orderStatusOption: [],
     //来源渠道
-    sourceOption: {},
+    sourceOption: [],
+    //到达状态
+    arrivalStateOption: [
+      {label: '未到达', value: 1},
+      {label: '部分到达', value: 4},
+      {label: '全部到达', value: 5},
+    ]
   },
   getters: {},
   mutations: {

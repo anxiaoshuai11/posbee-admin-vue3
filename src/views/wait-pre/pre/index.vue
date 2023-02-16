@@ -2,7 +2,7 @@
   <div>
     <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex">
       <div slot="right" class="ml-auto mr-0">
-        <b-button class="" size="sm" variant="primary">预约URL</b-button>
+        <b-button class="" size="sm" variant="primary" @click="copyFun">预约URL</b-button>
       </div>
     </Tabs>
     <PreList v-show="tabIndex === 0"></PreList>
@@ -16,6 +16,8 @@
   import PreList from './pre-list/PreList'
   import BaseSetting from './base-setting/BaseSetting'
   import SMS from './SMS/SMS'
+  import {copyText} from '@/utils/copy'
+  import {mapState} from 'vuex'
 
   export default {
     components: {
@@ -34,9 +36,21 @@
         ]
       }
     },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
     methods: {
       changeTab(val) {
         this.tabIndex = val
+      },
+      copyFun() {
+        copyText({
+          content: `${location.origin}/#/pages/reservation?mid=${this.merchantDetail.mid}`
+        }).then(() => {
+          this.$message.success('复制等位网址成功！')
+        }).catch(() => {
+          this.$message.error('复制等位网址失败，请重试！')
+        })
       }
     }
   }
