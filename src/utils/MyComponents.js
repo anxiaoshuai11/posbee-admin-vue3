@@ -8,6 +8,7 @@ import CheckBtn from '@/components/CheckBtn/CheckBtn.vue'
 import SmsEditor from '@/components/SmsEditor/SmsEditor.vue'
 import LineTitle from '@/components/LineTitle/LineTitle.vue'
 import IconCloseSVG from '@/components/IconCloseSVG/IconCloseSVG.vue'
+import SideNavigation from '@/components/SideNavigation/SideNavigation'
 
 Vue.component('AppendInput',AppendInput)
 Vue.component('Modal',Modal)
@@ -17,3 +18,4 @@ Vue.component('CheckBtn',CheckBtn)
 Vue.component('SmsEditor',SmsEditor)
 Vue.component('LineTitle',LineTitle)
 Vue.component('IconCloseSVG',IconCloseSVG)
+Vue.component('SideNavigation',SideNavigation)

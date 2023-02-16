@@ -104,14 +104,13 @@
       @saveBtn="(val) => saveBtn(val, 'reply')"
       @switchChange="(val) => switchChange(val, 'reply')">
     </SmsTemplate>
-    <SideNavigation :activeId="activeId"></SideNavigation>
+    <SideNavigation :positionId="positionId" :positionArr="positionArr"></SideNavigation>
   </div>
 </template>
 
 <script>
-  import SmsTemplate from '@/components/SmsTemplate/SmsTemplate'
-  import SideNavigation from '@/components/SideNavigation/SideNavigation'
   import {mapState} from 'vuex'
+  import {pagePosition} from '@/mixins/pagePosition'
   import {
     all_wait_sms,
     wait_sms_invite,
@@ -133,10 +132,7 @@
 } from '@/api/modules/wait'
 
   export default {
-    components: {
-      SmsTemplate,
-      SideNavigation
-    },
+    mixins: [pagePosition],
     data() {
       return {
         smsSwitch: true,
@@ -151,7 +147,17 @@
         feedbackTime: '',
         //服务的获取的页面配置
         SMSsetting: {},
-        activeId: ''
+        positionId: '',
+        positionArr: [
+          {id: 'takeNum', label: '排队取号消息', active: false},
+          {id: 'waitPass', label: '等位过号消息',active: false},
+          {id: 'customerCancel', label: '客户取消等位',active: false},
+          {id: 'merchantDelete', label: '商家删除等位',active: false},
+          {id: 'signIn', label: '已签到消息',active: false},
+          {id: 'seat', label: '已入座消息',active: false},
+          {id: 'seatTime', label: '入座后消息',active: false},
+          {id: 'reply', label: '有回复时消息', active: false},
+        ]
       }
     },
     computed: {
@@ -162,14 +168,7 @@
     },
     mounted() {
       let positionDom = document.querySelectorAll('.smsPosition')
-      const observer = new IntersectionObserver((item) => {
-        item.forEach((entry) => {
-          if(entry.isIntersecting) {
-            this.activeId = entry.target.id
-          }
-        })
-      },{rootMargin: '-80px 0% -160px 0%'})
-      Array.from(positionDom, item => observer.observe(item))
+      this.setPagePositionFun(positionDom)
     },
     methods: {
       saveBtn(val, type) {

@@ -1,12 +1,13 @@
 <template>
   <div>
     <!--基础设置-->
-    <BaseSet :baseSet="baseSet"></BaseSet>
+    <BaseSet id="BaseSet" class="waitMsgPosition" :baseSet="baseSet"></BaseSet>
     <!--发送短信选项设置-->
-    <MsgBtnSet :msgBtnSet="msgBtnSet"></MsgBtnSet>
+    <MsgBtnSet id="MsgBtnSet" class="waitMsgPosition" :msgBtnSet="msgBtnSet"></MsgBtnSet>
     <!--选择时间选项，将发送消息提醒客户餐桌还需要多长时间准备-->
     <SmsTemplate
-      class="mt-12"
+      id="prepareTime"
+      class="mt-12 waitMsgPosition"
       smsId="prepareTime"
       :defaultHTML="SMSsetting.remindEnSmsHtml"
       :showSwitch="false"
@@ -17,7 +18,8 @@
     </SmsTemplate>
     <!--餐桌准备就绪-单向短信，发送该消息。（应用于播音、单向短信）-->
     <SmsTemplate
-      class="mt-12"
+      id="oneWay"
+      class="mt-12 waitMsgPosition"
       smsId="oneWay"
       :defaultHTML="SMSsetting.oneWayEnSmsHtml"
       :showSwitch="false"
@@ -30,6 +32,8 @@
     <div class="default-card p-40 mt-12">
       <!--餐桌准备就绪-双向消息，发送该消息-->
       <SmsTemplate
+        id="twoWay"
+        class="waitMsgPosition"
         smsId="twoWay"
         noPadding
         :showSaveBtn="false"
@@ -43,8 +47,9 @@
       </SmsTemplate>
       <!--客户回复确认（点击1），发送该消息-->
       <SmsTemplate
+        id="confirm"
         smsId="confirm"
-        class="mt-40"
+        class="mt-40 "
         noPadding
         :defaultHTML="SMSsetting.twoWayConfirmEnSmsHtml"
         :showSaveBtn="false"
@@ -57,6 +62,7 @@
       </SmsTemplate>
       <!--客户回复取消（点击0），发送该消息-->
       <SmsTemplate
+        id="cancel"
         smsId="cancel"
         class="mt-40"
         noPadding
@@ -74,7 +80,8 @@
       </div>
     </div>
     <SmsTemplate
-      class="mt-12"
+      id="moreTime"
+      class="mt-12 waitMsgPosition"
       smsId="moreTime"
       :defaultSwitch="false"
       :defaultHTML="SMSsetting.moreTimeEnSmsHtml"
@@ -84,13 +91,14 @@
       @saveBtn="(val) => saveBtn(val, 'moreTime')"
     >
     </SmsTemplate>
+    <SideNavigation :positionId="positionId" :positionArr="positionArr"></SideNavigation>
   </div>
 </template>
 
 <script>
   import BaseSet from './components/BaseSet'
   import MsgBtnSet from './components/MsgBtnSet'
-  import SmsTemplate from '@/components/SmsTemplate/SmsTemplate'
+
   import {mapState} from 'vuex'
   import {
     wait_sms_notice,
@@ -101,13 +109,14 @@
     wait_sms_two_cancel,
     wait_sms_more_time
   } from '@/api/modules/wait'
+  import {pagePosition} from '@/mixins/pagePosition'
 
   export default {
     components: {
       MsgBtnSet,
       BaseSet,
-      SmsTemplate
     },
+    mixins: [pagePosition],
     data() {
       return {
         twoWayObj: {},
@@ -116,7 +125,18 @@
         baseSet: {},
         msgBtnSet: {},
         //保存html
-        SMSsetting: {}
+        SMSsetting: {},
+        positionId: '',
+        positionArr: [
+          {id: 'BaseSet', label: '基础设置', active: false},
+          {id: 'MsgBtnSet', label: '发送短信选项设置', active: false},
+          {id: 'prepareTime', label: '短信信息设置', active: false},
+          {id: '', label: '发送方式选择', active: false},
+          {id: 'prepareTime', label: '选择时间', secondTitle: true, active: false},
+          {id: 'oneWay', label: '广播&单向短信', secondTitle: true, active: false},
+          {id: 'twoWay', label: '双向短信', secondTitle: true, active: false},
+          {id: 'moreTime', label: '更多时间准备', secondTitle: true, active: false},
+        ]
       }
     },
     computed: {
@@ -124,6 +144,8 @@
     },
     mounted() {
       this.getWaitNotice()
+      let positionDom = document.querySelectorAll('.waitMsgPosition')
+      this.setPagePositionFun(positionDom)
     },
     methods: {
       getWaitNotice() {

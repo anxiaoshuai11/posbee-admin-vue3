@@ -2,7 +2,9 @@
   <div>
     <!--预约成功后，自动发送该信息-->
     <SmsTemplate
+      id="addAuto"
       smsId="addAuto"
+      class="smsPrePos"
       :defaultSwitch="addAutoSwitch"
       title="预约成功后，自动发送该信息"
       :defaultHTML="SMSsetting.confirmEnSms"
@@ -12,8 +14,9 @@
     </SmsTemplate>
     <!--修改预约内容，自动发送该信息-->
     <SmsTemplate
+      id="editAuto"
       smsId="editAuto"
-      class="mt-12"
+      class="mt-12 smsPrePos"
       :defaultSwitch="editAutoSwitch"
       :defaultHTML="SMSsetting.changeEneSms"
       title="修改预约内容，自动发送该信息"
@@ -23,8 +26,9 @@
     </SmsTemplate>
     <!--商家取消预约订单，自动发送该信息-->
     <SmsTemplate
+      id="merchantCancelAuto"
       smsId="merchantCancelAuto"
-      class="mt-12"
+      class="mt-12 smsPrePos"
       :defaultSwitch="merchantCancelSwitch"
       :defaultHTML="SMSsetting.cancelAdminEnSms"
       title="商家取消预约订单，自动发送该信息"
@@ -34,8 +38,9 @@
     </SmsTemplate>
     <!--客户取消预约订单，自动发送该信息-->
     <SmsTemplate
+      id="customerCancelAuto"
       smsId="customerCancelAuto"
-      class="mt-12"
+      class="mt-12 smsPrePos"
       :defaultSwitch="customerCancelAutoSwitch"
       :defaultHTML="SMSsetting.cancelGuestEnSms"
       title="客户取消预约订单，自动发送该信息"
@@ -45,8 +50,9 @@
     </SmsTemplate>
     <!--商家删除预约订单，自动发送该信息-->
     <SmsTemplate
+      id="merchantDeleteAuto"
       smsId="merchantDeleteAuto"
-      class="mt-12"
+      class="mt-12 smsPrePos"
       :defaultSwitch="merchantDeleteAutoSwitch"
       :defaultHTML="SMSsetting.deleteEnSms"
       title="商家删除预约订单，自动发送该信息"
@@ -56,8 +62,9 @@
     </SmsTemplate>
     <!--已入座，自动发送该信息-->
     <SmsTemplate
+      id="seatAuto"
       smsId="seatAuto"
-      class="mt-12"
+      class="mt-12 smsPrePos"
       :defaultSwitch="seatAutoSwitch"
       :defaultHTML="SMSsetting.seatEnSms"
       title="已入座，自动发送该信息"
@@ -67,8 +74,9 @@
     </SmsTemplate>
     <!--入座一段时间后，自动发送该信息-->
     <SmsTemplate
+      id="seatAfter"
       smsId="seatAfter"
-      class="mt-12"
+      class="mt-12 smsPrePos"
       :defaultSwitch="seatAfterSwitch"
       :defaultHTML="SMSsetting.seatEnSms"
       title="入座一段时间后，自动发送该信息"
@@ -76,8 +84,21 @@
       @saveBtn="(val) => saveBtn(val, 'seatAfter')"
       @switchChange="(val) => switchChangeFun(val, 'seatAfter')">
     </SmsTemplate>
+    <!--预约的时间已到点，发送该消息-->
+    <SmsTemplate
+      id="arrivalPoint"
+      smsId="arrivalPoint"
+      class="mt-12 smsPrePos"
+      :showSwitch="false"
+      :defaultSwitch="false"
+      :defaultHTML="SMSsetting.tableReadyEnSms"
+      title="预约的时间已到点，发送该消息"
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      @saveBtn="ontimeSave"
+      >
+    </SmsTemplate>
     <!--提醒已预约的客户准时到店-->
-    <div class="default-card mt-12 p-40">
+    <div id="onTime" class="default-card mt-12 p-40 smsPrePos">
       <div class="font-small-4 font-weight-bolder color333 mb-20">提醒已预约的客户准时到店</div>
       <div class="d-flex align-items-center mb-20">
         <div class="mr-20 color333">提前提醒已预约客户准时到店，发送给该消息</div>
@@ -114,6 +135,7 @@
       </div>
       <!--单项短信-->
       <SmsTemplate
+        id="oneWay"
         v-show="SMStype === 1"
         smsId="oneWay"
         noPadding
@@ -125,6 +147,7 @@
       <!--双向短信-->
       <div v-show="SMStype === 2">
         <SmsTemplate
+          id="twoWay"
           smsId="twoWay"
           noPadding
           :showSaveBtn="false"
@@ -133,6 +156,7 @@
           @change="twoWayChange">
         </SmsTemplate>
         <SmsTemplate
+          id="ok"
           smsId="ok"
           class="mt-40"
           noPadding
@@ -144,6 +168,7 @@
         </SmsTemplate>
         <SmsTemplate
           id="cancel"
+          smsId="cancel"
           class="mt-40"
           noPadding
           :showSaveBtn="false"
@@ -155,22 +180,11 @@
       </div>
       <b-button class="w-95 mt-40"  variant="primary" @click="remindSaveBtn">保存</b-button>
     </div>
-    <!--预约的时间已到点，发送该消息-->
-    <SmsTemplate
-      smsId="arrivalPoint"
-      class="mt-12"
-      :showSwitch="false"
-      :defaultSwitch="false"
-      :defaultHTML="SMSsetting.tableReadyEnSms"
-      title="预约的时间已到点，发送该消息"
-      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
-      @saveBtn="ontimeSave"
-      >
-    </SmsTemplate>
     <!--有回复时，自动发送该信息-->
     <SmsTemplate
+      id="replyPre"
       smsId="replyPre"
-      class="mt-12"
+      class="mt-12 smsPrePos"
       :showSwitch="false"
       :defaultHTML="reservationSmsHtmlVO.feedbackSecondEnSms"
       title="有回复时，自动发送该信息"
@@ -178,11 +192,11 @@
       @saveBtn="(val) => saveBtn(val, 'replyPre')"
       @switchChange="(val) => switchChange(val, 'replyPre')">
     </SmsTemplate>
+    <SideNavigation :positionId="positionId" :positionArr="positionArr"></SideNavigation>
   </div>
 </template>
 
 <script>
-  import SmsTemplate from '@/components/SmsTemplate/SmsTemplate'
   import CheckBtn from '@/components/CheckBtn/CheckBtn'
   import {mapState} from 'vuex'
   import {
@@ -205,12 +219,13 @@
     get_reservation_sms,
     reservation_feedback_second_content
   } from '@/api/modules/pre'
+  import {pagePosition} from '@/mixins/pagePosition'
 
   export default {
     components: {
-      SmsTemplate,
       CheckBtn
     },
+    mixins: [pagePosition],
     data() {
       return {
         addAutoSwitch: false,
@@ -239,7 +254,22 @@
         SMStypeArr: [
           {text: '单向短信', value: 1, type: 'oneWay'},
           {text: '双向短信', value: 2, type: 'twoWay'},
-        ]
+        ],
+        positionId: '',
+        positionArr: [
+          {id: 'addAuto', label: '预约成功信息', active: false},
+          {id: 'editAuto', label: '修改预约信息', active: false},
+          {id: 'merchantCancelAuto', label: '商家取消预约', active: false},
+          {id: 'customerCancelAuto', label: '客户取消预约', active: false},
+          {id: 'merchantDeleteAuto', label: '商家删除预约', active: false},
+          {id: 'seatAuto', label: '已入座信息', active: false},
+          {id: 'seatAfter', label: '入座一段时间后', active: false},
+
+          {id: '', label: '预约就餐提醒', active: false},
+          {id: 'arrivalPoint', label: '预约提前提醒',secondTitle: true, active: false},
+          {id: 'onTime', label: '预约到点提醒',secondTitle: true, active: false},
+          {id: 'replyPre', label: '有回复时', active: false},
+        ],
       }
     },
     computed: {
@@ -255,6 +285,8 @@
     mounted() {
       //获取页面配置
       this.getPageSetting()
+      let positionDom = document.querySelectorAll('.smsPrePos')
+      this.setPagePositionFun(positionDom)
     },
     methods: {
       getPageSetting() {

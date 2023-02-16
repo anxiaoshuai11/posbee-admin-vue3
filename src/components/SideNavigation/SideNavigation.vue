@@ -11,7 +11,9 @@
         class="position color333 mb-16"
         :class="item.active ? 'position-active' : ''"
         @click.stop="scrollToFun(index)"
-        >{{item.label}}
+        >
+        <div v-if="item.secondTitle" class="secondTitle">{{item.label}}</div>
+        <div v-else>{{item.label}}</div>
       </div>
     </a>
   </div>
@@ -21,24 +23,22 @@
 export default {
   props: {
     //高亮的id
-    activeId: {
+    positionId: {
       type: String,
       default: ''
+    },
+    positionArr: {
+      type: Array,
+      default: () => []
     }
   },
   data() {
     return {
       isCustomizerOpen: true,
       position: [
-        {id: 'takeNum', label: '排队取号消息', active: false},
-        {id: 'waitPass', label: '等位过号消息',active: false},
-        {id: 'customerCancel', label: '客户取消等位',active: false},
-        {id: 'merchantDelete', label: '商家删除等位',active: false},
-        {id: 'signIn', label: '已签到消息',active: false},
-        {id: 'seat', label: '已入座消息',active: false},
-        {id: 'seatTime', label: '入座后消息',active: false},
-        {id: 'reply', label: '有回复时消息',active: false},
-      ]
+        // {id: 'takeNum', label: '排队取号消息', active: false},
+      ],
+      isScroll: false
     }
   },
   mounted() {
@@ -50,7 +50,10 @@ export default {
     // })
   },
   watch: {
-    activeId(newVal) {
+    positionId(newVal) {
+      if(this.scrollTo) {
+        return
+      }
       this.position = this.position.map(item => {
         item.active = false
         if(item.id === newVal) {
@@ -58,6 +61,12 @@ export default {
         }
         return item
       })
+    },
+    positionArr: {
+      handler(newVal) {
+        this.position = newVal
+      },
+      immediate: true
     }
   },
   methods: {
@@ -65,8 +74,12 @@ export default {
       this.position = this.position.map((obj, i) => {
         obj.active = false
         if(index === i) {
+          this.scrollTo = true
+          setTimeout(() => {
+            this.scrollTo = false
+          }, 500)
           let ele = document.getElementById(obj.id)
-          window.scrollTo({ top: ele.offsetTop - 80, behavior: "smooth" });
+          window.scrollTo({ top: ele.offsetTop - 100, behavior: "smooth" });
           obj.active = true
         }
         return obj
@@ -91,5 +104,8 @@ export default {
   }
   .position-active{
     color: #695AFF;
+  }
+  .secondTitle{
+    padding-left: 1.1rem;
   }
 </style>
