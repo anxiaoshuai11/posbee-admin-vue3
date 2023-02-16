@@ -9,7 +9,6 @@ export const pagePosition = {
       const observer = new IntersectionObserver((item) => {
         item.forEach((entry) => {
           if(entry.isIntersecting) {
-            console.log('entry.target.id', entry.target.id)
             this.positionId = entry.target.id
           }
         })
