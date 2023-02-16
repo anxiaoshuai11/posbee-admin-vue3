@@ -146,10 +146,9 @@
             return
           }
           const {form} = this
-          // let key = 'beemdhh'
           edit_password({
-            newPassword: form.newPassword,
-            oldPassword: form.oldPassword
+            oldPassword: form.oldPassword,
+            newPassword: md5(form.newPassword + process.env.VUE_APP_PSW_KEY)
           }).then(() => {
             this.visible = false
             this.$message.success()

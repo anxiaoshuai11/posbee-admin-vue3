@@ -48,9 +48,9 @@
     },
     data() {
       return {
-        tableData: [
-          {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
-        ],
+        // tableData: [
+        //   {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
+        // ],
         tableColumns: [
           {key: 'deviceName', label: '设备名称'},
           {key: 'deviceType', label: '设备类型'},
