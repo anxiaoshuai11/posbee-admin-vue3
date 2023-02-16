@@ -4,67 +4,98 @@
     title="修改密码"
     noCloseOnBackdrop
     size="md"
-    @confirm=""
+    @confirm="submit"
     @cancel="visible = false"
   >
-     <b-row class="mb-20">
-       <b-col lg="12" md="12" sm="12">
+    <validation-observer
+      ref="passwordRules"
+      tag="form"
+    >
+      <b-row class="mb-20">
+        <b-col lg="12" md="12" sm="12">
           <b-form>
-            <b-form-group label="旧密码">
-              <b-input-group class="input-group-merge">
-                <b-form-input
-                  id="old-psw"
-                  :type="oldType"
-                  placeholder="Your Password"
-                />
-                <b-input-group-append is-text>
-                  <feather-icon
-                    :icon="oldPasswordIcon"
-                    class="cursor-pointer"
-                    @click="oldPasswordVisibility"
+            <validation-provider
+              #default="{ errors }"
+              name="oldPsw"
+              rules="required"
+            >
+              <b-form-group label="旧密码">
+                <b-input-group class="input-group-merge">
+                  <b-form-input
+                    id="old-psw"
+                    v-model="form.oldPassword"
+                    :type="oldType"
+                    placeholder="Your Password"
                   />
-                </b-input-group-append>
-              </b-input-group>
-            </b-form-group>
-            <b-form-group label="新密码">
-              <b-input-group class="input-group-merge">
-                <b-form-input
-                  id="new-psw"
-                  :type="confirmType"
-                  placeholder="Your Password"
-                />
-                <b-input-group-append is-text>
-                  <feather-icon
-                    :icon="newPasswordIcon"
-                    class="cursor-pointer"
-                    @click="newPasswordVisibility"
+                  <b-input-group-append is-text>
+                    <feather-icon
+                      :icon="oldPasswordIcon"
+                      class="cursor-pointer"
+                      @click="oldPasswordVisibility"
+                    />
+                  </b-input-group-append>
+                </b-input-group>
+                <small class="text-danger">{{ errors[0] }}</small>
+              </b-form-group>
+            </validation-provider>
+            <validation-provider
+              #default="{ errors }"
+              name="newPsw"
+              rules="required"
+            >
+              <b-form-group label="新密码">
+                <b-input-group class="input-group-merge">
+                  <b-form-input
+                    id="new-psw"
+                    v-model="form.newPassword"
+                    :type="newType"
+                    placeholder="Your Password"
                   />
-                </b-input-group-append>
-              </b-input-group>
-            </b-form-group>
-            <b-form-group label="新密码">
-              <b-input-group class="input-group-merge">
-                <b-form-input
-                  id="confirm-psw"
-                  :type="confirmType"
-                  placeholder="Your Password"
-                />
-                <b-input-group-append is-text>
-                  <feather-icon
-                    :icon="newPasswordIcon"
-                    class="cursor-pointer"
-                    @click="confirmPasswordVisibility"
+                  <b-input-group-append is-text>
+                    <feather-icon
+                      :icon="newPasswordIcon"
+                      class="cursor-pointer"
+                      @click="newPasswordVisibility"
+                    />
+                  </b-input-group-append>
+                </b-input-group>
+                <small class="text-danger">{{ errors[0] }}</small>
+              </b-form-group>
+            </validation-provider>
+            <validation-provider
+              #default="{ errors }"
+              name="confirmPsw"
+              rules="required|confirmPsw"
+            >
+              <b-form-group label="确认密码">
+                <b-input-group class="input-group-merge">
+                  <b-form-input
+                    id="confirm-psw"
+                    v-model="form.confirmPassword"
+                    :type="confirmType"
+                    placeholder="Your Password"
                   />
-                </b-input-group-append>
-              </b-input-group>
-            </b-form-group>
+                  <b-input-group-append is-text>
+                    <feather-icon
+                      :icon="confirmPasswordIcon"
+                      class="cursor-pointer"
+                      @click="confirmPasswordVisibility"
+                    />
+                  </b-input-group-append>
+                </b-input-group>
+                <small class="text-danger">{{ errors[0] }}</small>
+              </b-form-group>
+            </validation-provider>
           </b-form>
-       </b-col>
-     </b-row>
+        </b-col>
+      </b-row>
+    </validation-observer>
   </Modal>
 </template>
 
 <script>
+  import {edit_password} from '@/api/modules/account'
+  import md5 from 'js-md5'
 
   export default {
     data() {
@@ -74,7 +105,9 @@
         newType: 'password',
         confirmType: 'password',
         form: {
-
+          oldPassword: '',
+          newPassword: '',
+          confirmPassword: ''
         }
       }
     },
@@ -84,7 +117,18 @@
       },
       newPasswordIcon() {
         return this.newType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
+      },
+      confirmPasswordIcon() {
+        return this.confirmType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
       }
+    },
+    mounted() {
+      this.$extend('confirmPsw', {
+          validate: (value) => {
+            return value === this.form.newPassword
+          },
+          message: '两次密码不一致'
+      })
     },
     methods: {
       oldPasswordVisibility() {
@@ -96,6 +140,22 @@
       confirmPasswordVisibility() {
         this.confirmType = this.confirmType === 'password' ? 'text' : 'password'
       },
+      submit() {
+        this.$refs['passwordRules'].validate().then(success => {
+          if(!success){
+            return
+          }
+          const {form} = this
+          // let key = 'beemdhh'
+          edit_password({
+            newPassword: form.newPassword,
+            oldPassword: form.oldPassword
+          }).then(() => {
+            this.visible = false
+            this.$message.success()
+          })
+        })
+      }
     }
   }
 

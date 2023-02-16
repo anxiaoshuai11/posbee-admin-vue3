@@ -23,7 +23,7 @@
       </div>
       <div class="d-flex align-items-center mt-40">
         <span class="color999">密码</span>
-        <span class="ml-20 color333">zbs@zbspos.com</span>
+        <span class="ml-20 color333" style="position: relative; top: 0.2rem;">* * * * * * * *</span>
         <b-button variant="flat-primary" class="p-0 ml-40" @click="editPasswordFun">修改</b-button>
       </div>
     </div>
