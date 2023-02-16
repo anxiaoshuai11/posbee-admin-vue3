@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-button variant="flat-primary" class="p-0" @click="$emit('click', {type: 'editBtn'})">编辑</b-button>
-    <b-button v-if="isBind === 0" variant="flat-primary" class="p-0 ml-12" @click="$emit('click', {type: 'deleteBtn'})">删除</b-button>
+    <b-button v-if="isBind === 0" variant="flat-primary" class="p-0 ml-20" @click="$emit('click', {type: 'deleteBtn'})">删除</b-button>
     <b-dropdown
       v-if="isBind === 1"
       variant="link"

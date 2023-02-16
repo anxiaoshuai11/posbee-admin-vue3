@@ -19,7 +19,15 @@
               name="名称"
               rules="required"
             >
-              <AppendInput type="text" rules="required" placeholder="名称" isForm v-model="name" :classArr="['w-100']" :appendVal="appendVal"></AppendInput>
+              <AppendInput
+                type="text"
+                rules="required"
+                placeholder="名称"
+                isForm
+                v-model="username"
+                :classArr="['w-100']"
+                :appendVal="appendVal">
+              </AppendInput>
             </validation-provider>
           </b-form-group>
         </b-col>
@@ -30,26 +38,34 @@
 
 <script>
   import {required, email} from '@validations'
+  import {edit_username} from '@/api/modules/account'
+  import {mapState} from 'vuex'
 
   export default {
     data() {
       return {
         visible: false,
-        name: ''
+        username: ''
       }
     },
     computed: {
+      ...mapState('user', ['userInfo']),
       appendVal() {
-        return `${this.name.length}/40`
+        return `${this.username.length}/40`
       }
     },
     watch: {
-      name(newVal) {
+      username(newVal) {
         this.$nextTick(() => {
           if(newVal.length > 40){
-            this.name = newVal.substring(0, 40)
+            this.username = newVal.substring(0, 40)
           }
         })
+      },
+      visible(newVal) {
+        if(newVal){
+          this.username = this.userInfo.username
+        }
       }
     },
     created() {
@@ -63,12 +79,15 @@
     methods: {
       submitFun() {
         this.$refs['nameRules'].validate().then(success => {
-          console.log("==校验-===", success)
-          if (success) {
-
-          } else {
-
+          if (!success) {
+            return
           }
+          const {username} = this
+          edit_username({username}).then(() => {
+            this.visible = false
+            this.$store.commit('user/UPDATE_USERINFO', {username: this.username})
+            this.$message.success()
+          })
         })
       }
     }

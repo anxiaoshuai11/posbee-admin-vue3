@@ -6,7 +6,7 @@
         <div class="pt-8 ml-28">
           <div>
             <span class="color333">你好，</span>
-            <span class="color333 font-weight-bolder font-medium-4">李白</span>
+            <span class="color333 font-weight-bolder font-medium-4">{{userInfo.username}}</span>
           </div>
           <b-button variant="flat-primary" class="p-0 mt-8" @click="editNameFun">修改</b-button>
         </div>
@@ -39,6 +39,8 @@
   import NameModal from './components/NameModal'
   import PhoneModal from './components/PhoneModal'
   import EmailModal from './components/EmailModal'
+  import {mapState} from 'vuex'
+
   export default {
     components: {
       PasswordModal,
@@ -46,11 +48,15 @@
       PhoneModal,
       EmailModal
     },
+    computed: {
+      ...mapState('user', ['userInfo'])
+    },
     methods: {
       editPasswordFun() {
         this.$refs['PasswordModal'].visible = true
       },
       editNameFun() {
+
         this.$refs['NameModal'].visible = true
       },
       editPhoneFun() {

@@ -24,7 +24,9 @@ export default {
   },
   mutations: {
     UPDATE_USERINFO(state, userInfo) {
-      state.userInfo = userInfo
+      for(let key in userInfo) {
+        state.userInfo[key] = userInfo[key]
+      }
     },
     UPDATE_MERCHANT_LIST(state, merchantList) {
       state.merchantList = merchantList
