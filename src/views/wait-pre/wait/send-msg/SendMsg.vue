@@ -7,7 +7,7 @@
     <!--选择时间选项，将发送消息提醒客户餐桌还需要多长时间准备-->
     <SmsTemplate
       class="mt-12"
-      id="prepareTime"
+      smsId="prepareTime"
       :defaultHTML="SMSsetting.remindEnSmsHtml"
       :showSwitch="false"
       title="选择时间选项，将发送消息提醒客户餐桌还需要多长时间准备"
@@ -18,7 +18,7 @@
     <!--餐桌准备就绪-单向短信，发送该消息。（应用于播音、单向短信）-->
     <SmsTemplate
       class="mt-12"
-      id="oneWay"
+      smsId="oneWay"
       :defaultHTML="SMSsetting.oneWayEnSmsHtml"
       :showSwitch="false"
       title="餐桌准备就绪-单向短信，发送该消息。（应用于播音、单向短信）"
@@ -30,7 +30,7 @@
     <div class="default-card p-40 mt-12">
       <!--餐桌准备就绪-双向消息，发送该消息-->
       <SmsTemplate
-        id="twoWay"
+        smsId="twoWay"
         noPadding
         :showSaveBtn="false"
         :defaultHTML="SMSsetting.twoWayEnSmsHtml"
@@ -43,7 +43,7 @@
       </SmsTemplate>
       <!--客户回复确认（点击1），发送该消息-->
       <SmsTemplate
-        id="confirm"
+        smsId="confirm"
         class="mt-40"
         noPadding
         :defaultHTML="SMSsetting.twoWayConfirmEnSmsHtml"
@@ -57,7 +57,7 @@
       </SmsTemplate>
       <!--客户回复取消（点击0），发送该消息-->
       <SmsTemplate
-        id="cancel"
+        smsId="cancel"
         class="mt-40"
         noPadding
         :defaultHTML="SMSsetting.twoWayCancelEnSmsHtml"
@@ -75,7 +75,7 @@
     </div>
     <SmsTemplate
       class="mt-12"
-      id="moreTime"
+      smsId="moreTime"
       :defaultSwitch="false"
       :defaultHTML="SMSsetting.moreTimeEnSmsHtml"
       :showSwitch="false"

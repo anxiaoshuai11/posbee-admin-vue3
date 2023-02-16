@@ -2,7 +2,7 @@
   <div>
     <!--预约成功后，自动发送该信息-->
     <SmsTemplate
-      id="addAuto"
+      smsId="addAuto"
       :defaultSwitch="addAutoSwitch"
       title="预约成功后，自动发送该信息"
       :defaultHTML="SMSsetting.confirmEnSms"
@@ -12,7 +12,7 @@
     </SmsTemplate>
     <!--修改预约内容，自动发送该信息-->
     <SmsTemplate
-      id="editAuto"
+      smsId="editAuto"
       class="mt-12"
       :defaultSwitch="editAutoSwitch"
       :defaultHTML="SMSsetting.changeEneSms"
@@ -23,7 +23,7 @@
     </SmsTemplate>
     <!--商家取消预约订单，自动发送该信息-->
     <SmsTemplate
-      id="merchantCancelAuto"
+      smsId="merchantCancelAuto"
       class="mt-12"
       :defaultSwitch="merchantCancelSwitch"
       :defaultHTML="SMSsetting.cancelAdminEnSms"
@@ -34,7 +34,7 @@
     </SmsTemplate>
     <!--客户取消预约订单，自动发送该信息-->
     <SmsTemplate
-      id="customerCancelAuto"
+      smsId="customerCancelAuto"
       class="mt-12"
       :defaultSwitch="customerCancelAutoSwitch"
       :defaultHTML="SMSsetting.cancelGuestEnSms"
@@ -45,7 +45,7 @@
     </SmsTemplate>
     <!--商家删除预约订单，自动发送该信息-->
     <SmsTemplate
-      id="merchantDeleteAuto"
+      smsId="merchantDeleteAuto"
       class="mt-12"
       :defaultSwitch="merchantDeleteAutoSwitch"
       :defaultHTML="SMSsetting.deleteEnSms"
@@ -56,7 +56,7 @@
     </SmsTemplate>
     <!--已入座，自动发送该信息-->
     <SmsTemplate
-      id="seatAuto"
+      smsId="seatAuto"
       class="mt-12"
       :defaultSwitch="seatAutoSwitch"
       :defaultHTML="SMSsetting.seatEnSms"
@@ -67,7 +67,7 @@
     </SmsTemplate>
     <!--入座一段时间后，自动发送该信息-->
     <SmsTemplate
-      id="seatAfter"
+      smsId="seatAfter"
       class="mt-12"
       :defaultSwitch="seatAfterSwitch"
       :defaultHTML="SMSsetting.seatEnSms"
@@ -115,7 +115,7 @@
       <!--单项短信-->
       <SmsTemplate
         v-show="SMStype === 1"
-        id="oneWay"
+        smsId="oneWay"
         noPadding
         :defaultHTML="autoRemindHtml.autoOneWayRemindEnSms"
         :showSaveBtn="false"
@@ -125,7 +125,7 @@
       <!--双向短信-->
       <div v-show="SMStype === 2">
         <SmsTemplate
-          id="twoWay"
+          smsId="twoWay"
           noPadding
           :showSaveBtn="false"
           :defaultHTML="autoRemindHtml.autoTwoWayRemindEnSms"
@@ -133,7 +133,7 @@
           @change="twoWayChange">
         </SmsTemplate>
         <SmsTemplate
-          id="ok"
+          smsId="ok"
           class="mt-40"
           noPadding
           :showSaveBtn="false"
@@ -157,7 +157,7 @@
     </div>
     <!--预约的时间已到点，发送该消息-->
     <SmsTemplate
-      id="arrivalPoint"
+      smsId="arrivalPoint"
       class="mt-12"
       :showSwitch="false"
       :defaultSwitch="false"
@@ -169,7 +169,7 @@
     </SmsTemplate>
     <!--有回复时，自动发送该信息-->
     <SmsTemplate
-      id="replyPre"
+      smsId="replyPre"
       class="mt-12"
       :showSwitch="false"
       :defaultHTML="reservationSmsHtmlVO.feedbackSecondEnSms"

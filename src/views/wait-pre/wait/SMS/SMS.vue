@@ -3,6 +3,8 @@
     <!--排队取号成功后，自动发送该信息-->
     <SmsTemplate
       id="takeNum"
+      smsId="takeNum"
+      class="smsPosition"
       :defaultSwitch="takeNumSwitch"
       :defaultHTML="SMSsetting.inviteEnSmsHtml"
       title="排队取号成功后，自动发送该信息"
@@ -13,7 +15,8 @@
     <!--等位过号，自动发送该信息-->
     <SmsTemplate
       id="waitPass"
-      class="mt-12"
+      smsId="waitPass"
+      class="mt-12 smsPosition"
       :defaultSwitch="waitPassSwitch"
       :defaultHTML="SMSsetting.noShowEnSmsHtml"
       title="等位过号，自动发送该信息"
@@ -24,7 +27,8 @@
     <!--客户取消等位订单，自动发送该信息-->
     <SmsTemplate
       id="customerCancel"
-      class="mt-12"
+      smsId="customerCancel"
+      class="mt-12 smsPosition"
       :defaultSwitch="customerCancelSwitch"
       :defaultHTML="SMSsetting.leftEnSmsHtml"
       title="客户取消等位订单，自动发送该信息"
@@ -36,7 +40,8 @@
     <!--商家删除等位订单，自动发送该信息-->
     <SmsTemplate
       id="merchantDelete"
-      class="mt-12"
+      smsId="merchantDelete"
+      class="mt-12 smsPosition"
       :defaultSwitch="merchantDeleteSwitch"
       :defaultHTML="SMSsetting.adminCancelEnSmsHtml"
       title="商家删除等位订单，自动发送该信息"
@@ -48,7 +53,8 @@
     <!--已签到，自动发送该信息-->
     <SmsTemplate
       id="signIn"
-      class="mt-12"
+      smsId="signIn"
+      class="mt-12 smsPosition"
       :defaultSwitch="signInSwitch"
       :defaultHTML="SMSsetting.checkinEnSmsHtml"
       title="已签到，自动发送该信息"
@@ -60,7 +66,8 @@
     <!--已入座，自动发送该信息-->
     <SmsTemplate
       id="seat"
-      class="mt-12"
+      smsId="seat"
+      class="mt-12 smsPosition"
       :defaultSwitch="seatSwitch"
       :defaultHTML="SMSsetting.seatEnSmsHtml"
       title="已入座，自动发送该信息"
@@ -71,7 +78,8 @@
     <!--入座后，发送邀请评分信息-->
     <SmsTemplate
       id="seatTime"
-      class="mt-12"
+      smsId="seatTime"
+      class="mt-12 smsPosition"
       :defaultSwitch="seatTimeSwitch"
       :defaultHTML="SMSsetting.shortEnSmsHtml"
       title="入座后，发送邀请评分信息"
@@ -87,7 +95,8 @@
     <!--有回复时，自动发送该信息-->
     <SmsTemplate
       id="reply"
-      class="mt-12"
+      smsId="reply"
+      class="mt-12 smsPosition"
       :showSwitch="false"
       :defaultHTML="SMSsetting.feedbackSecondEnSmsHtml"
       title="有回复时，自动发送该信息"
@@ -95,7 +104,7 @@
       @saveBtn="(val) => saveBtn(val, 'reply')"
       @switchChange="(val) => switchChange(val, 'reply')">
     </SmsTemplate>
-    <SideNavigation></SideNavigation>
+    <SideNavigation :activeId="activeId"></SideNavigation>
   </div>
 </template>
 
@@ -141,7 +150,8 @@
         //入座后等待多久发送
         feedbackTime: '',
         //服务的获取的页面配置
-        SMSsetting: {}
+        SMSsetting: {},
+        activeId: ''
       }
     },
     computed: {
@@ -149,6 +159,17 @@
     },
     created() {
       this.getWaitSMSinvite()
+    },
+    mounted() {
+      let positionDom = document.querySelectorAll('.smsPosition')
+      const observer = new IntersectionObserver((item) => {
+        item.forEach((entry) => {
+          if(entry.isIntersecting) {
+            this.activeId = entry.target.id
+          }
+        })
+      },{rootMargin: '-80px 0% -160px 0%'})
+      Array.from(positionDom, item => observer.observe(item))
     },
     methods: {
       saveBtn(val, type) {

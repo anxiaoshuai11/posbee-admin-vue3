@@ -32,7 +32,7 @@
       SmsEditor
     },
     props: {
-      id: {
+      smsId: {
         type: String,
         default: ''
       },
@@ -135,14 +135,14 @@
     },
     methods: {
       saveFun() {
-        const {id, switchChecked} = this
-        this.$emit('saveBtn', {id, switchChecked, ...this.SMS})
+        const {smsId, switchChecked} = this
+        this.$emit('saveBtn', {smsId, switchChecked, ...this.SMS})
       },
       editorChangeFun(val) {
         this.SMS = val
       },
       switchChange(val) {
-        this.$emit('switchChange', {id: this.id, switch: val})
+        this.$emit('switchChange', {smsId: this.smsId, switch: val})
       }
     }
   }

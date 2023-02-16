@@ -5,30 +5,39 @@
     @click.stop
   >
     <div class="color999 mb-16">目录</div>
-    <div
-      class="position color333 mb-16"
-      :class="item.active ? 'position-active' : ''"
-      @click.stop="scrollToFun(index)"
-      v-for="(item, index) in position"
-      :key="index">{{item.label}}
-    </div>
+    <a href="javascript:void(0);"  v-for="(item, index) in position" :key="index">
+      <div
+        ref="position"
+        class="position color333 mb-16"
+        :class="item.active ? 'position-active' : ''"
+        @click.stop="scrollToFun(index)"
+        >{{item.label}}
+      </div>
+    </a>
   </div>
 </template>
 
 <script>
 export default {
+  props: {
+    //高亮的id
+    activeId: {
+      type: String,
+      default: ''
+    }
+  },
   data() {
     return {
       isCustomizerOpen: true,
       position: [
-        {id: '', label: '排队取号消息', active: false},
-        {id: '', label: '等位过号消息',active: false},
-        {id: '', label: '客户取消等位',active: false},
-        {id: '', label: '商家删除等位',active: false},
-        {id: '', label: '已签到消息',active: false},
-        {id: '', label: '已入座消息',active: false},
-        {id: '', label: '入座后消息',active: false},
-        {id: '', label: '有回复时消息',active: false},
+        {id: 'takeNum', label: '排队取号消息', active: false},
+        {id: 'waitPass', label: '等位过号消息',active: false},
+        {id: 'customerCancel', label: '客户取消等位',active: false},
+        {id: 'merchantDelete', label: '商家删除等位',active: false},
+        {id: 'signIn', label: '已签到消息',active: false},
+        {id: 'seat', label: '已入座消息',active: false},
+        {id: 'seatTime', label: '入座后消息',active: false},
+        {id: 'reply', label: '有回复时消息',active: false},
       ]
     }
   },
@@ -36,15 +45,28 @@ export default {
     this.$bus.$on('openSlideNav', () => {
       this.isCustomizerOpen = true
     })
-    document.addEventListener('click', () => {
-      this.isCustomizerOpen = false
-    })
+    // document.addEventListener('click', () => {
+    //   this.isCustomizerOpen = false
+    // })
+  },
+  watch: {
+    activeId(newVal) {
+      this.position = this.position.map(item => {
+        item.active = false
+        if(item.id === newVal) {
+          item.active = true
+        }
+        return item
+      })
+    }
   },
   methods: {
     scrollToFun(index) {
       this.position = this.position.map((obj, i) => {
         obj.active = false
         if(index === i) {
+          let ele = document.getElementById(obj.id)
+          window.scrollTo({ top: ele.offsetTop - 80, behavior: "smooth" });
           obj.active = true
         }
         return obj
