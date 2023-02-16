@@ -1,6 +1,6 @@
 <template>
   <div class="pb-24">
-    <div class="default-card pt-40 pr-52 pb-40 pl-40">
+    <div class="default-card pt-40 pr-52 pb-40 pl-40" style="min-height: 22rem">
       <div class="d-flex justify-content-between">
         <div class="d-flex align-items-center">
           <b-avatar
@@ -60,28 +60,28 @@
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
-      //营业时间
-      // businessTimeList() {
-      //   return this.merchantDetail.businessTimeList
-      // }
     },
     watch: {
-      merchantDetail(newVal) {
-        const {businessTimeList} = newVal
-        for (let key in businessTimeList) {
-          let week = this.weekArr.find(obj => obj.dayNum === Number(key))
-          let business = `${week.label}: `
+      merchantDetail: {
+        handler(newVal) {
+          const {businessTimeList} = newVal
+          this.businessTimeList = []
+          for (let key in businessTimeList) {
+            let week = this.weekArr.find(obj => obj.dayNum === Number(key))
+            let business = `${week.label}: `
 
-          businessTimeList[key].map((obj, index) => {
-            let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
-            if(index === 0) {
-              business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
-            }else {
-              business = ` / ${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
-            }
-          })
-          this.businessTimeList.push(business)
-        }
+            businessTimeList[key].map((obj, index) => {
+              let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
+              if(index === 0) {
+                business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
+              }else {
+                business = ` / ${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
+              }
+            })
+            this.businessTimeList.push(business)
+          }
+        },
+        immediate: true
       }
     },
     methods: {

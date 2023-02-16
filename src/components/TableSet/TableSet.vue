@@ -50,6 +50,12 @@
 
 <script>
   import draggable from 'vuedraggable'
+  import {
+    get_table_header,
+    update_table_header
+  } from '@/api/modules/tableSet'
+  import {mapState} from 'vuex'
+
   export default {
     components: {
       draggable
@@ -58,9 +64,15 @@
       defaultColumns: {
         type: Array,
         default: () => {}
+      },
+      //表头的类型服务类型 1-》等位 2-》预约
+      headerType: {
+        type: [Number, String],
+        default: ''
       }
     },
     data() {
+      this.actionObj = {key: 'actions', label: '操作'}
       return{
         //去除'操作'列表之后的数组
         columnsArr: [],
@@ -70,6 +82,7 @@
       }
     },
     computed: {
+      ...mapState('user', ['userInfo']),
       actions() {
         return this.defaultColumns.some(item => item.key === 'actions')
       }
@@ -80,11 +93,39 @@
           let arr = newVal.filter(item => item.key !== 'actions')
           this.filterColumns = JSON.parse(JSON.stringify(arr))
           this.columnsArr = JSON.parse(JSON.stringify(arr))
+
+          if(!this.headerType) {
+            return
+          }
+          get_table_header({
+            merchantId: this.userInfo.merchantId,
+            type: this.headerType
+          }).then((res) => {
+            if(res) {
+              let columns = JSON.parse(res)
+              this.columnsArr = JSON.parse(JSON.stringify(columns))
+              this.filterColumns = JSON.parse(JSON.stringify(columns))
+              this.$nextTick(() => {
+                this.$emit('change', [...columns, {...this.actionObj}])
+              })
+            }else {
+              this.updateTableHeader()
+            }
+          })
         },
-        immediate: true
+        // immediate: true
       }
     },
     methods: {
+      updateTableHeader() {
+        update_table_header({
+          htmlJson: JSON.stringify(this.columnsArr),
+          merchantId: this.userInfo.merchantId,
+          type: this.headerType
+        }).then(() => {
+
+        })
+      },
       searchFun() {
         if(!this.search.trim()) {
           this.filterColumns = [...this.columnsArr]
@@ -107,12 +148,10 @@
         })
 
         let arr = this.columnsArr.filter(item => item.active)
+        this.updateTableHeader()
         //判断原来传进来的数组中是否含有actions
         if(this.actions) {
-          arr.push({
-            key: 'actions',
-            label: '操作'
-          })
+          arr.push(this.actionObj)
         }
         this.$emit('change', arr)
       },
@@ -124,7 +163,13 @@
         let arr = this.columnsArr.filter((item, index) => index !== val.oldIndex)
         arr.splice(val.newIndex, 0, temp)
         this.columnsArr = arr
-        this.$emit('change', arr)
+
+        if(!arr.some(item => item.key === 'actions')) {
+          this.$emit('change', [...arr, {...this.actionObj}])
+        }else {
+          this.$emit('change', [...arr])
+        }
+        this.updateTableHeader()
       }
     }
   }

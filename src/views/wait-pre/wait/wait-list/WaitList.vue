@@ -85,7 +85,11 @@
             :key="index">
           </b-tab>
         </b-tabs>
-        <TableSet :defaultColumns="defaultColumns" @change="tableHeaderChange"></TableSet>
+        <TableSet
+          :headerType="1"
+          :defaultColumns="defaultColumns"
+          @change="tableHeaderChange">
+        </TableSet>
       </div>
       <Table
           :tableColumns="tableColumns"
