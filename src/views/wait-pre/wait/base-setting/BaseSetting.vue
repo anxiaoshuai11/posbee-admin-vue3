@@ -1,9 +1,11 @@
 <template>
   <div class="base">
     <div class="default-card p-4">
-      <div class="font-small-4 font-weight-bolder color333">等位开关设置</div>
+      <!--等位开关设置-->
+      <div class="font-small-4 font-weight-bolder color333">{{$t('waitSwitchSetting')}}</div>
       <div class="mt-2 d-flex color333 flex-start">
-        <span class="mr-1">在线等位功能开关</span>
+        <!--在线等位功能开关-->
+        <span class="mr-1">{{$t('onlineAllelicSwitch')}}</span>
         <b-form-checkbox
           v-model="waitSwitch"
           name="check-button"
@@ -16,29 +18,32 @@
     </div>
     <!--等位就餐人数限制（线上）-->
     <div class="default-card mt-12 p-4">
-      <div class="color333 font-weight-bolder">等位就餐人数限制（线上）</div>
+      <div class="color333 font-weight-bolder">{{$t('onlineTableLimit')}}</div>
       <div class="d-flex align-items-center mt-2">
-        <span class="color333 mr-1">人数</span>
+        <!--人数-->
+        <span class="color333 mr-1">{{$t('numPeople')}}</span>
         <b-form-input
           v-model="peopleLimit.minNum"
           type="number"
           style="width: 113px"
-          placeholder="最小人数"
+          :placeholder="$t('minNumPeople')"
         />
-        <span class="color333 mr-1 ml-1">至</span>
+        <!--至-->
+        <span class="color333 mr-1 ml-1">{{$t('to')}}</span>
         <b-form-input
           v-model="peopleLimit.maxNum"
           type="number"
           style="width: 113px"
-          placeholder="最大人数"
+          :placeholder="$t('maxNumPeople')"
         />
       </div>
-      <div class="mt-2 font-small-2 color999">*设置成功后，在线排队取号页面的就餐人数选项就会根据以上配置展示。门店IPad、后台不受限制</div>
-      <b-button class="w-95 mt-4" variant="primary" @click="savePeopleLimitBtn">保存</b-button>
+      <!--设置成功后，在线排队取号页面的就餐人数选项就会根据以上配置展示。门店IPad、后台不受限制-->
+      <div class="mt-2 font-small-2 color999">*{{$t('peopleRemark')}}</div>
+      <b-button class="w-95 mt-4" variant="primary" @click="savePeopleLimitBtn">{{$t('save')}}</b-button>
     </div>
     <!--添加等位时间限制（线上）-->
     <div class="default-card mt-12 p-4">
-      <div class="color333 font-weight-bolder">添加等位时间限制（线上）</div>
+      <div class="color333 font-weight-bolder">{{$t('addWaitingTimeLimit')}}</div>
       <b-row class="mt-2">
         <b-col cols="12" lg="3" md="4">
           <v-select
@@ -56,14 +61,17 @@
           <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'"></WeekSet>
         </b-col>
       </b-row>
-      <div class="mt-2 font-small-2 color999">*设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单</div>
-      <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">保存</b-button>
+      <!--设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单-->
+      <div class="mt-2 font-small-2 color999">*{{$t('waitLimitRemark')}}</div>
+      <!--保存-->
+      <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">{{$t('save')}}</b-button>
     </div>
     <!--客户等待时长区间设置-->
     <div class="default-card mt-12 p-4">
-      <div class="color333 font-weight-bolder">客户等待时长区间设置</div>
+      <div class="color333 font-weight-bolder">{{$t('customerWaitSetting')}}</div>
       <IntervalSet v-model="intervalArr" ref="IntervalSet"></IntervalSet>
-      <b-button class="w-95 mt-2" variant="primary" @click="saveIntervalBtn">保存</b-button>
+      <!--保存-->
+      <b-button class="w-95 mt-2" variant="primary" @click="saveIntervalBtn">{{$t('save')}}</b-button>
     </div>
   </div>
 </template>
@@ -93,8 +101,10 @@
     },
     data() {
       this.limitTimeTypeOption = [
-        {type: 'day', title: '按天设置',availableType: 1, active: true},
-        {type: 'week', title: '按周设置',availableType: 2, active: false},
+        //按天设置
+        {type: 'day', title: this.$t('dailySetting'),availableType: 1, active: true},
+        //按周设置
+        {type: 'week', title: this.$t('weeklySetting'),availableType: 2, active: false},
       ]
       return {
         waitSwitch: false,
@@ -102,7 +112,7 @@
           minNum: '',
           maxNum: ''
         },
-        limitTmeType:  {type: 'day', title: '按天设置',availableType: 1, active: true},
+        limitTmeType:  {type: 'day', title: this.$t('dailySetting'),availableType: 1, active: true},
         //按天设置
         daySetTimeArr: [
           {startTime: '11:00', endTime: '23:00'},
@@ -110,7 +120,7 @@
         //按周设置
         weekSetTimeArr: [
           {
-            title: '星期一',
+            title: this.$t('Monday'),
             dateOfWeek: 'Mon',
             dayNum: 1,
             enable: true,
@@ -119,7 +129,7 @@
             ],
           },
           {
-            title: '星期二',
+            title: this.$t('Tuesday'),
             dateOfWeek: 'Tue',
             dayNum: 2,
             enable: true,
@@ -128,7 +138,7 @@
             ],
           },
           {
-            title: '星期三',
+            title: this.$t('Wednesday'),
             dateOfWeek: 'Wed',
             dayNum: 3,
             enable: true,
@@ -137,7 +147,7 @@
             ],
           },
           {
-            title: '星期四',
+            title: this.$t('Thursday'),
             dateOfWeek: 'Thur',
             dayNum: 4,
             enable: true,
@@ -146,7 +156,7 @@
             ],
           },
           {
-            title: '星期五',
+            title: this.$t('Friday'),
             dateOfWeek: 'Fri',
             dayNum: 5,
             enable: true,
@@ -155,7 +165,7 @@
             ],
           },
           {
-            title: '星期六',
+            title: this.$t('Saturday'),
             dateOfWeek: 'Sat',
             dayNum: 6,
             enable: true,
@@ -164,7 +174,7 @@
             ],
           },
           {
-            title: '星期日',
+            title: this.$t('Sunday'),
             dateOfWeek: 'Sun',
             dayNum: 7,
             enable: true,
@@ -280,7 +290,7 @@
             this.$message.success()
           })
         }).catch(error => {
-          console.log('===等位时长校验失败', error)
+          console.log('等位时长校验失败', error)
         })
       },
       //获取页面配置
@@ -316,13 +326,13 @@
           //按周
           if(weekAvailableTimeVO) {
             let weekSetTimeArr = [
-              {title: '星期一',  dateOfWeek: 'Mon', dayNum: 1, status: false, timeArr: []},
-              {title: '星期二',  dateOfWeek: 'Tue', dayNum: 2, status: false, timeArr: []},
-              {title: '星期三',  dateOfWeek: 'Wed', dayNum: 3, status: false, timeArr: []},
-              {title: '星期四',  dateOfWeek: 'Thur', dayNum: 4, status: false, timeArr: []},
-              {title: '星期五',  dateOfWeek: 'Fri', dayNum: 5, status: false, timeArr: []},
-              {title: '星期六',  dateOfWeek: 'Sat', dayNum: 6, status: false, timeArr: []},
-              {title: '星期日',  dateOfWeek: 'Sun', dayNum: 7, status: false, timeArr: []},
+              {title: this.$t('Monday'),  dateOfWeek: 'Mon', dayNum: 1, status: false, timeArr: []},
+              {title: this.$t('Tuesday'),  dateOfWeek: 'Tue', dayNum: 2, status: false, timeArr: []},
+              {title: this.$t('Wednesday'),  dateOfWeek: 'Wed', dayNum: 3, status: false, timeArr: []},
+              {title: this.$t('Thursday'),  dateOfWeek: 'Thur', dayNum: 4, status: false, timeArr: []},
+              {title: this.$t('Friday'),  dateOfWeek: 'Fri', dayNum: 5, status: false, timeArr: []},
+              {title: this.$t('Saturday'),  dateOfWeek: 'Sat', dayNum: 6, status: false, timeArr: []},
+              {title: this.$t('Sunday'),  dateOfWeek: 'Sun', dayNum: 7, status: false, timeArr: []},
             ]
             this.weekSetTimeArr = weekSetTimeArr.map(week => {
               //weekAvailableTimeVO[week.dayNum]获取当前的星期对应的数据

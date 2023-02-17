@@ -7,7 +7,7 @@
       class="smsPosition"
       :defaultSwitch="takeNumSwitch"
       :defaultHTML="SMSsetting.inviteEnSmsHtml"
-      title="排队取号成功后，自动发送该信息"
+      :title="$t('template.takeNum')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'invite_url']"
       @saveBtn="(val) => saveBtn(val, 'takeNum')"
       @switchChange="(val) => switchChange(val, 'takeNum')">
@@ -19,7 +19,7 @@
       class="mt-12 smsPosition"
       :defaultSwitch="waitPassSwitch"
       :defaultHTML="SMSsetting.noShowEnSmsHtml"
-      title="等位过号，自动发送该信息"
+      :title="$t('template.waitPass')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'invite_url']"
       @saveBtn="(val) => saveBtn(val, 'waitPass')"
       @switchChange="(val) => switchChange(val, 'waitPass')">
@@ -31,7 +31,7 @@
       class="mt-12 smsPosition"
       :defaultSwitch="customerCancelSwitch"
       :defaultHTML="SMSsetting.leftEnSmsHtml"
-      title="客户取消等位订单，自动发送该信息"
+      :title="$t('template.customerCancel')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'customerCancel')"
       @switchChange="(val) => switchChange(val, 'customerCancel')">
@@ -44,7 +44,7 @@
       class="mt-12 smsPosition"
       :defaultSwitch="merchantDeleteSwitch"
       :defaultHTML="SMSsetting.adminCancelEnSmsHtml"
-      title="商家删除等位订单，自动发送该信息"
+      :title="$t('template.merchantDelete')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'merchantDelete')"
       @switchChange="(val) => switchChange(val, 'merchantDelete')">
@@ -57,7 +57,7 @@
       class="mt-12 smsPosition"
       :defaultSwitch="signInSwitch"
       :defaultHTML="SMSsetting.checkinEnSmsHtml"
-      title="已签到，自动发送该信息"
+      :title="$t('template.signIn')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'signIn')"
       @switchChange="(val) => switchChange(val, 'signIn')">
@@ -70,7 +70,7 @@
       class="mt-12 smsPosition"
       :defaultSwitch="seatSwitch"
       :defaultHTML="SMSsetting.seatEnSmsHtml"
-      title="已入座，自动发送该信息"
+      :title="$t('template.seat')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'seat')"
       @switchChange="(val) => switchChange(val, 'seat')">
@@ -82,14 +82,15 @@
       class="mt-12 smsPosition"
       :defaultSwitch="seatTimeSwitch"
       :defaultHTML="SMSsetting.shortEnSmsHtml"
-      title="入座后，发送邀请评分信息"
+      :title="$t('template.seatTime')"
       previewRemark="Plz txt a number from 0~5"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'seatTime')"
       @switchChange="(val) => switchChange(val, 'seat')">
       <div slot="switch-left" class="d-flex align-items-center ml-40">
-        <span>入座后等待多久发送：</span>
-        <AppendInput v-model="feedbackTime" appendVal="分钟" placeholder="分钟"></AppendInput>
+        <!--入座后等待多久发送-->
+        <span>{{$t('seatTemplateSendTime')}}：</span>
+        <AppendInput v-model="feedbackTime" :appendVal="$t('minutes')" :placeholder="$t('minutes')"></AppendInput>
       </div>
     </SmsTemplate>
     <!--有回复时，自动发送该信息-->
@@ -99,7 +100,7 @@
       class="mt-12 smsPosition"
       :showSwitch="false"
       :defaultHTML="SMSsetting.feedbackSecondEnSmsHtml"
-      title="有回复时，自动发送该信息"
+      :title="$t('template.reply')"
       :defaultVariable="['feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'reply')"
       @switchChange="(val) => switchChange(val, 'reply')">
@@ -149,14 +150,22 @@
         SMSsetting: {},
         positionId: '',
         positionArr: [
-          {id: 'takeNum', label: '排队取号消息', active: false},
-          {id: 'waitPass', label: '等位过号消息',active: false},
-          {id: 'customerCancel', label: '客户取消等位',active: false},
-          {id: 'merchantDelete', label: '商家删除等位',active: false},
-          {id: 'signIn', label: '已签到消息',active: false},
-          {id: 'seat', label: '已入座消息',active: false},
-          {id: 'seatTime', label: '入座后消息',active: false},
-          {id: 'reply', label: '有回复时消息', active: false},
+          //排队取号消息
+          {id: 'takeNum', label: this.$t('takeNum'), active: false},
+          //等位过号消息
+          {id: 'waitPass', label: this.$t('waitPass'),active: false},
+          //客户取消等位
+          {id: 'customerCancel', label: this.$t('customerCancel'),active: false},
+          //商家删除等位
+          {id: 'merchantDelete', label: this.$t('merchantDelete'),active: false},
+          //已签到消息
+          {id: 'signIn', label: this.$t('signIn'),active: false},
+          //已入座消息
+          {id: 'seat', label: this.$t('seat'),active: false},
+          //入座后消息
+          {id: 'seatTime', label: this.$t('seatTime'),active: false},
+          //有回复时消息
+          {id: 'reply', label: this.$t('reply'), active: false},
         ]
       }
     },

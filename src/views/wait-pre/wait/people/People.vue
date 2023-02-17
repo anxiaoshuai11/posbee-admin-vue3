@@ -1,40 +1,51 @@
 <template>
   <div class="default-card p-4">
     <div class="header  d-flex mb-20">
-      <div>人数规模名称</div>
-      <div>规模前缀</div>
-      <div>人数范围</div>
+      <!--人数规模名称-->
+      <div>{{$t('namePopulationSize')}}</div>
+      <!--规模前缀-->
+      <div>{{$t('scalePrefix')}}</div>
+      <!--人数范围-->
+      <div>{{$t('numberRange')}}</div>
     </div>
     <div class="setWrp" v-for="(item, index) in peopleArr" :key="index">
       <div class="scale pt-16 pr-28 pb-16 pl-20 bgF5F5FA">
         <div class="d-flex">
           <!--人数规模名称-->
           <div class="scale--inputWrp">
-            <b-form-input type="text" class="w-112" v-model="item.tableName" placeholder="人数规模名称"/>
+            <!--人数规模名称-->
+            <b-form-input type="text" class="w-112" v-model="item.tableName" :placeholder="$t('namePopulationSize')"/>
           </div>
           <!--规模前缀-->
           <div class="scale--inputWrp">
-            <b-form-input type="text" class="w-112" v-model="item.serialName" placeholder="规模前缀"/>
+            <!--规模前缀-->
+            <b-form-input type="text" class="w-112" v-model="item.serialName" :placeholder="$t('scalePrefix')"/>
           </div>
           <!--人数范围-->
           <div class="scale--inputWrp d-flex align-items-center">
-            <b-form-input type="number" class="w-112" v-model="item.minNum" placeholder="人数范围"/>
+            <!--人数范围-->
+            <b-form-input type="number" class="w-112" v-model="item.minNum" :placeholder="$t('numberRange')"/>
             <span class="pl-16 pr-16">—</span>
-            <b-form-input type="number" class="w-112" v-model="item.maxNum" placeholder="人数范围"/>
+            <!--人数范围-->
+            <b-form-input type="number" class="w-112" v-model="item.maxNum" :placeholder="$t('numberRange')"/>
           </div>
-          <b-button class="p-0 ml-40" variant="flat-danger"  @click="deleteScaleFun(index)">删除</b-button>
+          <!--删除-->
+          <b-button class="p-0 ml-40" variant="flat-danger"  @click="deleteScaleFun(index)">{{$t('delete')}}</b-button>
         </div>
       </div>
     </div>
     <div class="mt-20">
-      <b-button class="p-0" variant="flat-primary"  @click="addScaleFun">+ 新增规模</b-button>
+      <!--新增规模-->
+      <b-button class="p-0" variant="flat-primary"  @click="addScaleFun">+ {{$t('newScale')}}</b-button>
     </div>
     <div class="mt-40">
-      <b-button class="w-95" variant="primary" @click="saveBtn">保存</b-button>
+      <!--保存-->
+      <b-button class="w-95" variant="primary" @click="saveBtn">{{$t('save')}}</b-button>
     </div>
+    <!--是否确认要删除该人数规模-->
     <Modal
       v-model="confirmVisible"
-      content=" 是否确认要删除该人数规模？"
+      :content="$t('confirm.deleteNumberRange')"
       modalType="confirm"
       @confirm="confirmFun"
       @cancel="confirmVisible = false">

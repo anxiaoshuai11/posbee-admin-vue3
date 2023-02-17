@@ -1,7 +1,9 @@
 <template>
   <div class="default-card p-40 mt-12">
-    <div class="font-small-4 font-weight-bolder color333">发送短信选项设置</div>
-    <div class="mt-8 color999">* 该功能应用于门店iPad端的等位模块的发送信息功能</div>
+    <!--发送短信选项设置-->
+    <div class="font-small-4 font-weight-bolder color333">{{$t('position.MsgBtnSet')}}</div>
+    <!--该功能应用于门店iPad端的等位模块的发送信息功能-->
+    <div class="mt-8 color999">* {{$t('msgBtnRemark')}}</div>
     <div class="msgContent p-20 mt-20">
       <!--消息发送方式选项-->
       <div class="d-flex align-items-center">
@@ -19,7 +21,7 @@
       <!--餐桌准备时长选项-->
       <div class="d-flex align-items-center mt-20">
         <div class="msgContent-modeTitle d-flex align-items-center justify-content-end">
-          <span class="color333">餐桌准备时长选项</span>
+          <span class="color333">{{$t('tableTimeOption')}}</span>
           <div id="popover-time-tip" class="tip ml-8"></div>
         </div>
         <div
@@ -33,7 +35,7 @@
       <!--其他选项-->
       <div class="d-flex align-items-center mt-20">
         <div class="msgContent-modeTitle d-flex align-items-center justify-content-end">
-          <span class="color333">其他选项</span>
+          <span class="color333">{{$t('otherOption')}}</span>
         </div>
         <div
           class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
@@ -45,7 +47,8 @@
       </div>
     </div>
     <div class="mt-2">
-      <b-button class="w-95" variant="primary" @click="SMSsave">保存</b-button>
+      <!--保存-->
+      <b-button class="w-95" variant="primary" @click="SMSsave">{{$t('save')}}</b-button>
     </div>
     <!-- popover -->
     <b-popover
@@ -53,7 +56,8 @@
       triggers="hover"
       placement="top"
     >
-      <span>*提醒客户餐桌还需要多长时间准备。</span>
+      <!--提醒客户餐桌还需要多长时间准备-->
+      <span>*{{$t('remindCustomersTimeRemark')}}</span>
     </b-popover>
   </div>
 </template>
@@ -76,19 +80,24 @@
       return {
         //消息发送方式选项
         msgmode: [
-          {type: '高级版准备就绪', mode: 'twoWay', text: '双向短信', active: false},
-          {type: '餐桌准备就绪', mode: 'oneWay', text: '短信', active: false},
-          {type: '实时聊天', mode: 'chat', text: '实时消息', active: false},
+          //高级版准备就绪
+          {type: '高级版准备就绪', mode: 'twoWay', text: this.$t('twowaySMS'), active: false},
+          //餐桌准备就绪
+          {type: '餐桌准备就绪', mode: 'oneWay', text: this.$t('SMS'), active: false},
+          //实时聊天
+          {type: '实时聊天', mode: 'chat', text: this.$t('realTimeChat'), active: false},
         ],
         timemode: [
-          {mode: '5', text: 5, unit: '分钟', active: false},
-          {mode: '10', text: 10, unit: '分钟', active: false},
-          {mode: '20', text: 20, unit: '分钟', active: false},
-          {mode: '30', text: 30, unit: '分钟', active: false},
+          {mode: '5', text: 5, unit: this.$t('minutes'), active: false},
+          {mode: '10', text: 10, unit: this.$t('minutes'), active: false},
+          {mode: '20', text: 20, unit: this.$t('minutes'), active: false},
+          {mode: '30', text: 30, unit: this.$t('minutes'), active: false},
         ],
         othermode: [
-          {mode: 'ReInvite', text: '重发邀请', unit: '', active: false},
-          {mode: 'moreTime',text: '需要更多时间', unit: '', active: false},
+          //重发邀请
+          {mode: 'ReInvite', text: this.$t('resendInvitation'), unit: '', active: false},
+          //需要更多时间
+          {mode: 'moreTime',text: this.$t('needMoreTime'), unit: '', active: false},
         ],
       }
     },

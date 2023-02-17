@@ -8,7 +8,7 @@
     <DayNumSet :baseSetting="reservationBaseSetting"></DayNumSet>
     <!--预约到店时间限制-->
     <div class="default-card mt-12 p-4">
-      <div class="color333 font-weight-bolder">预约时间限制（线上）</div>
+      <div class="color333 font-weight-bolder">{{$t('onlineAppointmentTimeLimit')}}</div>
       <b-row class="mt-2">
         <b-col cols="12" md="2">
           <v-select
@@ -27,7 +27,8 @@
         </b-col>
       </b-row>
       <div class="d-flex align-items-center mt-20">
-        <div>*客户可预约时间选项为：从开始时间开始每间隔</div>
+        <!--客户可预约时间选项为：从开始时间开始每间隔-->
+        <div>*{{$t('optionsBookingTimeRemark')}}</div>
         <v-select
           class="mr-16 ml-16"
           style="width: 110px"
@@ -37,9 +38,11 @@
           :options="intervalOption"
           :clearable="false"
         />
-        <div>展示一个</div>
+        <!--展示一个-->
+        <div>{{$t('showOne')}}</div>
       </div>
-      <b-button class="w-95 mt-4"  variant="primary" @click="saveBusinessBtn">保存</b-button>
+      <!--保存-->
+      <b-button class="w-95 mt-4"  variant="primary" @click="saveBusinessBtn">{{$t('save')}}</b-button>
     </div>
   </div>
 </template>
@@ -67,17 +70,22 @@
     },
     data() {
       this.limitTimeTypeOption = [
-        {type: 'day', title: '按天设置',availableType: 1},
-        {type: 'week', title: '按周设置',availableType: 2},
+        //按天设置
+        {type: 'day', title: this.$t('dailySetting'),availableType: 1},
+        //按周设置
+        {type: 'week', title: this.$t('weeklySetting'),availableType: 2},
       ]
       this.intervalOption = [
-        {title: '15分钟', value: 15},
-        {title: '30分钟', value: 30},
-        {title: '60分钟', value: 60},
+        //15分钟
+        {title: `15${this.$t('minutes')}`, value: 15},
+        //30分钟
+        {title: `30${this.$t('minutes')}`, value: 30},
+        //60分钟
+        {title: `60${this.$t('minutes')}`, value: 60},
       ]
       return {
         waitSwitch: true,
-        limitTmeType:  {type: 'day', title: '按天设置',availableType: 1},
+        limitTmeType:  {type: 'day', title: this.$t('dailySetting'),availableType: 1},
         //按天设置
         daySetTimeArr: [
           {startTime: '11:00', endTime: '23:00'},
@@ -85,7 +93,7 @@
         //按周设置
         weekSetTimeArr: [
           {
-            title: '星期一',
+            title: this.$t('Monday'),
             dateOfWeek: 'Mon',
             dayNum: 1,
             status: true,
@@ -94,7 +102,7 @@
             ],
           },
           {
-            title: '星期二',
+            title: this.$t('Tuesday'),
             dateOfWeek: 'Tue',
             dayNum: 2,
             status: true,
@@ -103,7 +111,7 @@
             ],
           },
           {
-            title: '星期三',
+            title: this.$t('Wednesday'),
             dateOfWeek: 'Wed',
             dayNum: 3,
             status: true,
@@ -112,7 +120,7 @@
             ],
           },
           {
-            title: '星期四',
+            title: this.$t('Thursday'),
             dateOfWeek: 'Thur',
             dayNum: 4,
             status: true,
@@ -121,7 +129,7 @@
             ],
           },
           {
-            title: '星期五',
+            title: this.$t('Friday'),
             dateOfWeek: 'Fri',
             dayNum: 5,
             status: true,
@@ -130,7 +138,7 @@
             ],
           },
           {
-            title: '星期六',
+            title: this.$t('Saturday'),
             dateOfWeek: 'Sat',
             dayNum: 6,
             status: true,
@@ -139,7 +147,7 @@
             ],
           },
           {
-            title: '星期日',
+            title: this.$t('Sunday'),
             dateOfWeek: 'Sun',
             dayNum: 7,
             status: true,
@@ -148,7 +156,7 @@
             ],
           },
         ],
-        interval: {title: '15分钟', value: 15},
+        interval:  {title: `15${this.$t('minutes')}`, value: 15},
         //预约基础设置
         reservationBaseSetting: {},
       }
@@ -182,13 +190,13 @@
           //按周
           if(weekAvailableTimeVO) {
             let weekSetTimeArr = [
-              {title: '星期一',  dateOfWeek: 'Mon', dayNum: 1, status: false, timeArr: []},
-              {title: '星期二',  dateOfWeek: 'Tue', dayNum: 2, status: false, timeArr: []},
-              {title: '星期三',  dateOfWeek: 'Wed', dayNum: 3, status: false, timeArr: []},
-              {title: '星期四',  dateOfWeek: 'Thur', dayNum: 4, status: false, timeArr: []},
-              {title: '星期五',  dateOfWeek: 'Fri', dayNum: 5, status: false, timeArr: []},
-              {title: '星期六',  dateOfWeek: 'Sat', dayNum: 6, status: false, timeArr: []},
-              {title: '星期日',  dateOfWeek: 'Sun', dayNum: 7, status: false, timeArr: []},
+              {title: this.$t('Monday'),  dateOfWeek: 'Mon', dayNum: 1, status: false, timeArr: []},
+              {title: this.$t('Tuesday'),  dateOfWeek: 'Tue', dayNum: 2, status: false, timeArr: []},
+              {title: this.$t('Wednesday'),  dateOfWeek: 'Wed', dayNum: 3, status: false, timeArr: []},
+              {title: this.$t('Thursday'),  dateOfWeek: 'Thur', dayNum: 4, status: false, timeArr: []},
+              {title: this.$t('Friday'),  dateOfWeek: 'Fri', dayNum: 5, status: false, timeArr: []},
+              {title: this.$t('Saturday'),  dateOfWeek: 'Sat', dayNum: 6, status: false, timeArr: []},
+              {title: this.$t('Sunday'),  dateOfWeek: 'Sun', dayNum: 7, status: false, timeArr: []},
             ]
             this.weekSetTimeArr = weekSetTimeArr.map(week => {
               //weekAvailableTimeVO[week.dayNum]获取当前的星期对应的数据

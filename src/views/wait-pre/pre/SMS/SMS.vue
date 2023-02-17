@@ -6,7 +6,7 @@
       smsId="addAuto"
       class="smsPrePos"
       :defaultSwitch="addAutoSwitch"
-      title="预约成功后，自动发送该信息"
+      :title="$t('template.addAuto')"
       :defaultHTML="SMSsetting.confirmEnSms"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'addAuto')"
@@ -19,7 +19,7 @@
       class="mt-12 smsPrePos"
       :defaultSwitch="editAutoSwitch"
       :defaultHTML="SMSsetting.changeEneSms"
-      title="修改预约内容，自动发送该信息"
+      :title="$t('template.editAuto')"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'editAuto')"
       @switchChange="(val) => switchChangeFun(val, 'editAuto')">
@@ -31,7 +31,7 @@
       class="mt-12 smsPrePos"
       :defaultSwitch="merchantCancelSwitch"
       :defaultHTML="SMSsetting.cancelAdminEnSms"
-      title="商家取消预约订单，自动发送该信息"
+      :title="$t('template.merchantCancelAuto')"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'merchantCancelAuto')"
       @switchChange="(val) => switchChangeFun(val, 'merchantCancelAuto')">
@@ -43,7 +43,7 @@
       class="mt-12 smsPrePos"
       :defaultSwitch="customerCancelAutoSwitch"
       :defaultHTML="SMSsetting.cancelGuestEnSms"
-      title="客户取消预约订单，自动发送该信息"
+      :title="$t('template.customerCancelAuto')"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'customerCancelAuto')"
       @switchChange="(val) => switchChangeFun(val, 'customerCancelAuto')">
@@ -55,7 +55,7 @@
       class="mt-12 smsPrePos"
       :defaultSwitch="merchantDeleteAutoSwitch"
       :defaultHTML="SMSsetting.deleteEnSms"
-      title="商家删除预约订单，自动发送该信息"
+      :title="$t('template.merchantDeleteAuto')"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'merchantDeleteAuto')"
       @switchChange="(val) => switchChangeFun(val, 'merchantDeleteAuto')">
@@ -67,7 +67,7 @@
       class="mt-12 smsPrePos"
       :defaultSwitch="seatAutoSwitch"
       :defaultHTML="SMSsetting.seatEnSms"
-      title="已入座，自动发送该信息"
+      :title="$t('template.seatAuto')"
       :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'seatAuto')"
       @switchChange="(val) => switchChangeFun(val, 'seatAuto')">
@@ -79,7 +79,7 @@
       class="mt-12 smsPrePos"
       :defaultSwitch="seatAfterSwitch"
       :defaultHTML="SMSsetting.seatEnSms"
-      title="入座一段时间后，自动发送该信息"
+      :title="$t('template.seatAfter')"
       :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'seatAfter')"
       @switchChange="(val) => switchChangeFun(val, 'seatAfter')">
@@ -92,16 +92,17 @@
       :showSwitch="false"
       :defaultSwitch="false"
       :defaultHTML="SMSsetting.tableReadyEnSms"
-      title="预约的时间已到点，发送该消息"
+      :title="$t('template.arrivalPoint')"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
       @saveBtn="ontimeSave"
       >
     </SmsTemplate>
     <!--提醒已预约的客户准时到店-->
     <div id="onTime" class="default-card mt-12 p-40 smsPrePos">
-      <div class="font-small-4 font-weight-bolder color333 mb-20">提醒已预约的客户准时到店</div>
+      <div class="font-small-4 font-weight-bolder color333 mb-20">{{$t('remindOnTime')}}</div>
       <div class="d-flex align-items-center mb-20">
-        <div class="mr-20 color333">提前提醒已预约客户准时到店，发送给该消息</div>
+        <!--提前提醒已预约客户准时到店，发送给该消息-->
+        <div class="mr-20 color333">{{$t('advanceWarning')}}</div>
         <b-form-checkbox
           name="check-button"
           v-model="remindSwitch"
@@ -112,7 +113,7 @@
       </div>
       <!--发送信息时间点-->
       <div class="d-flex align-items-center mb-40">
-        <div class="mr-16 color333">发送信息时间点</div>
+        <div class="mr-16 color333">{{$t('sendMsgTime')}}</div>
         <CheckBtn
           :active="item.active"
           @click="sendInfoChange(index)"
@@ -155,6 +156,7 @@
           :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
           @change="twoWayChange">
         </SmsTemplate>
+        <!--客户回复确认（点击1），发送该消息-->
         <SmsTemplate
           id="ok"
           smsId="ok"
@@ -164,21 +166,23 @@
           :defaultHTML="autoRemindHtml.twoWayConfirmEnSms"
           :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
           @change="twoWayCanfirmChange">
-          <div slot="top" class="mb-20  color333">客户回复确认（点击1），发送该消息</div>
+          <div slot="top" class="mb-20  color333">{{$t('template.ok')}}</div>
         </SmsTemplate>
+        <!--客户回复取消（点击0），发送该消息-->
         <SmsTemplate
-          id="cancel"
-          smsId="cancel"
+          id="cancelPre"
+          smsId="cancelPre"
           class="mt-40"
           noPadding
           :showSaveBtn="false"
           :defaultHTML="autoRemindHtml.twoWayCancelEnSms"
           :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
           @change="twoWayCancelChange">
-          <div slot="top" class="mb-20  color333">客户回复取消（点击0），发送该消息</div>
+          <div slot="top" class="mb-20  color333">{{$t('template.cancelPre')}}</div>
         </SmsTemplate>
       </div>
-      <b-button class="w-95 mt-40"  variant="primary" @click="remindSaveBtn">保存</b-button>
+      <!--保存-->
+      <b-button class="w-95 mt-40"  variant="primary" @click="remindSaveBtn">{{$t('save')}}</b-button>
     </div>
     <!--有回复时，自动发送该信息-->
     <SmsTemplate
@@ -187,7 +191,7 @@
       class="mt-12 smsPrePos"
       :showSwitch="false"
       :defaultHTML="reservationSmsHtmlVO.feedbackSecondEnSms"
-      title="有回复时，自动发送该信息"
+      :title="$t('template.replyPre')"
       :defaultVariable="['feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'replyPre')"
       @switchChange="(val) => switchChange(val, 'replyPre')">
@@ -239,9 +243,13 @@
         autoRemindSettingVO: {},
         //发送信息的时间点
         sendInfoTimerArr: [
+          //提前15分钟
           {text: '提前15分钟', value: 15, active: false},
+          //提前1小时
           {text: '提前1小时', value: 60, active: false},
+          //提前6小时
           {text: '提前6小时', value: 360, active: false},
+          //提前24小时
           {text: '提前24小时',value: 1440, active: false},
         ],
         SMStype: 1,
@@ -252,23 +260,35 @@
         twoWayConfirm: {},
         twoWayCancel: {},
         SMStypeArr: [
+          //单向短信
           {text: '单向短信', value: 1, type: 'oneWay'},
+          //双向短信
           {text: '双向短信', value: 2, type: 'twoWay'},
         ],
         positionId: '',
         positionArr: [
-          {id: 'addAuto', label: '预约成功信息', active: false},
-          {id: 'editAuto', label: '修改预约信息', active: false},
-          {id: 'merchantCancelAuto', label: '商家取消预约', active: false},
-          {id: 'customerCancelAuto', label: '客户取消预约', active: false},
-          {id: 'merchantDeleteAuto', label: '商家删除预约', active: false},
-          {id: 'seatAuto', label: '已入座信息', active: false},
-          {id: 'seatAfter', label: '入座一段时间后', active: false},
-
-          {id: '', label: '预约就餐提醒', active: false},
-          {id: 'arrivalPoint', label: '预约提前提醒',secondTitle: true, active: false},
-          {id: 'onTime', label: '预约到点提醒',secondTitle: true, active: false},
-          {id: 'replyPre', label: '有回复时', active: false},
+          //预约成功信息
+          {id: 'addAuto', label:this.$t('position.addAuto'), active: false},
+          //修改预约信息
+          {id: 'editAuto', label:this.$t('position.editAuto'), active: false},
+          //商家取消预约
+          {id: 'merchantCancelAuto', label:this.$t('position.merchantCancelAuto'), active: false},
+          //客户取消预约
+          {id: 'customerCancelAuto', label:this.$t('position.customerCancelAuto'), active: false},
+          //商家删除预约
+          {id: 'merchantDeleteAuto', label:this.$t('position.merchantDeleteAuto'), active: false},
+          //已入座信息
+          {id: 'seatAuto', label: this.$t('position.seatAuto'), active: false},
+          //入座一段时间后
+          {id: 'seatAfter', label: this.$t('position.seatAfter'), active: false},
+          //预约就餐提醒
+          {id: '', label: this.$t('position.remindTime'), active: false},
+          //预约提前提醒
+          {id: 'arrivalPoint', label: this.$t('position.arrivalPoint'),secondTitle: true, active: false},
+          //预约到点提醒
+          {id: 'onTime', label: this.$t('position.onTime'),secondTitle: true, active: false},
+          //有回复时
+          {id: 'replyPre', label: this.$t('position.replyPre'), active: false},
         ],
       }
     },

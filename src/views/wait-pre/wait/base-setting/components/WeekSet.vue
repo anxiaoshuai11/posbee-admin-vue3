@@ -8,7 +8,8 @@
            class="cancel-btn all-btn d-flex align-items-center justify-content-center mr-2"
            variant="outline-primary"
            @click="applyToAll(weekIndex)">
-           <span class="color333 font-small-4">应用到全部</span>
+           <!--应用到全部-->
+           <span class="color333 font-small-4">{{$t('applyAll')}}</span>
          </b-button>
          <b-form-checkbox
            :checked="week.enable"
@@ -91,7 +92,8 @@
 
               //判断开始时间不能大于结束时间
               if(startStamp > endStamp) {
-                error.msg = `【${week.title}】单条时间段的设置中，结束时间不得早于开始时间，请检查。`
+                //单条时间段的设置中，结束时间不得早于开始时间，请检查。
+                error.msg = `【${week.title}】${this.$t('startTimeError')}`
                 return false
               }
 
@@ -122,7 +124,8 @@
 
               //时间重叠了
               if(isOverlap) {
-                error.msg = `【${week.title}】中时间设置出现时间重叠，请检查。`
+                //中时间设置出现时间重叠，请检查。
+                error.msg = `【${week.title}】${this.$t('timeOverlap')}`
                 return false
               }
               return true

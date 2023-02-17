@@ -2,7 +2,8 @@
   <div>
     <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex">
       <div slot="right" class="ml-auto mr-0">
-        <b-button class="" size="sm" variant="primary" @click="copyFun">预约URL</b-button>
+        <!--预约URL-->
+        <b-button class="" size="sm" variant="primary" @click="copyFun">{{$t('reservationURL')}}</b-button>
       </div>
     </Tabs>
     <PreList v-show="tabIndex === 0"></PreList>
@@ -30,9 +31,12 @@
       return {
         tabIndex: 0,
         tabsArr: [
-          {title: '预约列表'},
-          {title: '基础设置'},
-          {title: 'SMS信息设置'},
+          //预约列表
+          {title: this.$t('reservationList')},
+          //基础设置
+          {title: this.$t('position.BaseSet')},
+          //SMS信息设置
+          {title: this.$t('smsInfoSet')},
         ]
       }
     },
@@ -47,9 +51,10 @@
         copyText({
           content: `${location.origin}/#/pages/reservation?mid=${this.merchantDetail.mid}`
         }).then(() => {
-          this.$message.success('复制等位网址成功！')
+          //复制等位网址成功！
+          this.$message.success(this.$t('copyReservationUrlSuccess'))
         }).catch(() => {
-          this.$message.error('复制等位网址失败，请重试！')
+          this.$message.error('copyReservationUrlError')
         })
       }
     }

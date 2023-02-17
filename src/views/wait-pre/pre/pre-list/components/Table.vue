@@ -133,7 +133,8 @@
         if(type === 'seat') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 确认入座吗？`,
+            //是否确认入座
+            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.seat')}`,
             confirmCallback: () => {
               this.updateStatus(6)
             },
@@ -149,7 +150,8 @@
         }else if (type === 'signIn') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认签到？`,
+            //是否确认签到
+            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.signIn')}`,
             confirmCallback: () => {
               this.updateStatus(8)
             },
@@ -165,7 +167,8 @@
         }else if (type === 'restore') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认恢复等位？`,
+            //是否确认恢复等位
+            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.restoreReservation')}`,
             confirmCallback: () => {
               this.updateStatus(1)
             },
@@ -174,7 +177,7 @@
 
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认删除？`,
+            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.delete')}`,
             confirmCallback: () => {
               this.updateStatus(7)
             },
@@ -202,7 +205,8 @@
         }else if(type === 'cancel') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认取消？`,
+            //是否确认取消
+            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.cancel')}`,
             confirmCallback: () => {
               this.updateStatus(2)
             },

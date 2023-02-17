@@ -1,16 +1,20 @@
 <template>
   <div class="default-card p-40">
-    <div class="font-small-4 font-weight-bolder color333">基础设置</div>
+    <!--基础设置-->
+    <div class="font-small-4 font-weight-bolder color333">{{$t('position.BaseSet')}}</div>
     <div class="d-flex align-items-center mb-20 mt-20">
-      <div class="color333">当前面等待的剩余桌数为</div>
+      <!--当前面等待的剩余桌数为-->
+      <div class="color333">{{$t('prepareTheTable')}}</div>
+      <!--桌-->
       <b-input-group
         style="width: 113px"
-        append="桌"
+        :append="$t('table')"
         class="input-group-merge ml-16 mr-16"
       >
-        <b-form-input type="number" v-model="waitTableFrom.num"  placeholder="时长"/>
+        <b-form-input type="number" v-model="waitTableFrom.num"  :placeholder="$t('duration')"/>
       </b-input-group>
-      <div class="mr-20 color333">，开始发送餐桌准备就绪提醒短信</div>
+      <!--开始发送餐桌准备就绪提醒短信-->
+      <div class="mr-20 color333">，{{$t('startSeatText')}}</div>
       <b-form-checkbox
         v-model="waitTableFrom.enable"
         name="check-button"
@@ -19,17 +23,20 @@
       >
       </b-form-checkbox>
     </div>
-    <b-button class="w-95" variant="primary" @click="tableNumSave">保存</b-button>
+    <!--保存-->
+    <b-button class="w-95" variant="primary" @click="tableNumSave">{{$t('save')}}</b-button>
     <!--自动过号（没有回复）-->
     <div class="d-flex align-items-center mb-20 mt-40">
-      <div class="color333">自动过号（没有回复）</div>
+      <div class="color333">{{$t('automaticPassNoReply')}}</div>
       <div id="popover-noReplay" class="tip"></div>
+      <!--分钟-->
       <b-input-group
         style="width: 113px"
-        append="分钟"
+        :append="$t('minutes')"
         class="input-group-merge ml-16 mr-16"
       >
-        <b-form-input type="number" v-model="noReplyFrom.num"  placeholder="时长"/>
+        <!--时长-->
+        <b-form-input type="number" v-model="noReplyFrom.num"  :placeholder="$t('duration')"/>
       </b-input-group>
       <b-form-checkbox
         v-model="noReplyFrom.enable"
@@ -39,17 +46,20 @@
       >
       </b-form-checkbox>
     </div>
-    <b-button class="w-95" variant="primary" @click="noReplySave">保存</b-button>
+    <!--保存-->
+    <b-button class="w-95" variant="primary" @click="noReplySave">{{$t('save')}}</b-button>
     <!--自动过号（回复后）-->
     <div class="d-flex align-items-center mb-20 mt-40">
-      <div class="color333">自动过号（回复后）</div>
+      <div class="color333">{{$t('automaticPassReply')}}</div>
       <div id="popover-replay" class="tip"></div>
+      <!--分钟-->
       <b-input-group
         style="width: 113px"
-        append="分钟"
+        :append="$t('minutes')"
         class="input-group-merge ml-16 mr-16"
       >
-        <b-form-input type="number" v-model="replyFrom.num"  placeholder="时长"/>
+        <!--时长-->
+        <b-form-input type="number" v-model="replyFrom.num"  :placeholder="$t('duration')"/>
       </b-input-group>
       <b-form-checkbox
         v-model="replyFrom.enable"
@@ -59,14 +69,16 @@
       >
       </b-form-checkbox>
     </div>
-    <b-button class="w-95" variant="primary" @click="replySave">保存</b-button>
+    <!--保存-->
+    <b-button class="w-95" variant="primary" @click="replySave">{{$t('save')}}</b-button>
     <!-- popover -->
     <b-popover
       target="popover-noReplay"
       triggers="hover"
       placement="top"
     >
-      <span>*发送餐桌准备就绪双向短信后，如果客户没有回复，则在几分钟时间 后自动过号。</span>
+      <!--发送餐桌准备就绪双向短信后，如果客户没有回复，则在几分钟时间 后自动过号。-->
+      <span>*{{$t('noReplayPopover')}}</span>
     </b-popover>
     <!-- popover -->
     <b-popover
@@ -74,7 +86,8 @@
       triggers="hover"
       placement="top"
     >
-      <span>*发送餐桌准备就绪双向短信后，如果客户有回复，则将在回复后的几分钟之后自动过号。</span>
+      <!--发送餐桌准备就绪双向短信后，如果客户有回复，则将在回复后的几分钟之后自动过号。-->
+      <span>*{{$t('replayPopover')}}</span>
     </b-popover>
   </div>
 </template>

@@ -1,7 +1,8 @@
 <template>
+  <!--新建预约-->
   <Modal
     v-model="visible"
-    title="新建预约"
+    :title="$t('newReservation')"
     noCloseOnBackdrop
     @confirm="confirmFun"
     @cancel="visible = false"
@@ -10,7 +11,7 @@
       <b-col lg="6" md="12" sm="12">
         <b-form>
           <!--来源渠道-->
-          <b-form-group label="来源渠道">
+          <b-form-group :label="$t('source')">
             <div class="d-flex">
              <!-- <CheckBtn
                 :active="item.active"
@@ -22,7 +23,7 @@
             </div>
           </b-form-group>
           <!--到店时间-->
-          <b-form-group label="到店时间">
+          <b-form-group :label="$t('arrivalTime')">
             <flat-pickr
               v-model="form.reservationTime"
               :config="pickerConfig"
@@ -30,32 +31,32 @@
             />
           </b-form-group>
           <!--客户名称-->
-          <b-form-group label="客户名称">
-            <b-form-input v-model="form.customerName" placeholder="客户名称"/>
+          <b-form-group :label="$t('customerName')">
+            <b-form-input v-model="form.customerName" :placeholder="$t('customerName')"/>
           </b-form-group>
           <!--就餐人数-->
-          <b-form-group label="就餐人数">
-            <b-form-input v-model="form.customerNum" type="number" placeholder="就餐人数"/>
+          <b-form-group :label="$t('numberDiners')">
+            <b-form-input v-model="form.customerNum" type="number" :placeholder="$t('numberDiners')"/>
           </b-form-group>
           <!--客户电话-->
-          <b-form-group label="客户电话">
-            <b-form-input v-model="form.mobile" type="number" placeholder="客户电话"/>
+          <b-form-group :label="$t('customerTelephone')">
+            <b-form-input v-model="form.mobile" type="number" :placeholder="$t('customerTelephone')"/>
           </b-form-group>
           <!--桌号-->
-          <b-form-group label="餐桌类型">
-            <b-form-input v-model="form.tableName" placeholder="餐桌类型"/>
+          <b-form-group :label="$t('tableType')">
+            <b-form-input v-model="form.tableName" :placeholder="$t('tableType')"/>
           </b-form-group>
           <!--预估就餐时长-->
           <b-form-group
-            label="就餐时长">
-            <AppendInput appendVal="分钟" v-model="form.useTime"></AppendInput>
+            :label="$t('mealTime')">
+            <AppendInput :appendVal="$t('minutes')" v-model="form.useTime"></AppendInput>
           </b-form-group>
-          <!--商家备注-->
+          <!--备注-->
           <b-form-group
-            label="商家备注">
+            :label="$t('remark')">
             <b-form-textarea
               v-model="form.remark"
-              placeholder="商家备注"
+              :placeholder="$t('remark')"
               rows="3"
             />
           </b-form-group>

@@ -1,8 +1,9 @@
 <template>
+  <!--预约详情页-->
   <Modal
     v-model="visible"
     modalType="detail"
-    title="预约详情页"
+    :title="$t('bookingDetails')"
     @confirm=""
     @cancel="visible = false"
   >
@@ -24,52 +25,63 @@
     <div class="detail--contentWrp mb-40">
       <div class="detail--contentWrp--content">
         <div class="itemWrp">
-          <div class="itemWrp-title">订单状态</div>
+          <!--订单状态-->
+          <div class="itemWrp-title">{{$t('orderStatus')}}</div>
           <div class="itemWrp-text">{{orderStatus}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">订单单号</div>
+          <!--订单单号-->
+          <div class="itemWrp-title">{{$t('orderNumber')}}</div>
           <div class="itemWrp-text">{{curItem.rid}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">到店时间</div>
+          <!--到店时间-->
+          <div class="itemWrp-title">{{$t('arrivalTime')}}</div>
           <div class="itemWrp-text flex-column">
             <div class="color333">{{setTime(curItem.reservationTime).hhss}}</div>
             <div class="color999">{{setTime(curItem.reservationTime).year}}</div>
           </div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">提交时间</div>
+          <!--提交时间-->
+          <div class="itemWrp-title">{{$t('creatTime')}}</div>
           <div class="itemWrp-text flex-column">
             <div class="color333">{{setTime(curItem.createTime).hhss}}</div>
             <div class="color999">{{setTime(curItem.createTime).year}}</div>
           </div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">来源渠道</div>
+          <!--来源渠道-->
+          <div class="itemWrp-title">{{$t('source')}}</div>
           <div class="itemWrp-text">{{source}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">到店方式</div>
-          <div class="itemWrp-text">自主到店</div>
+          <!--到店方式-->
+          <div class="itemWrp-title">{{$t('inStoreMode')}}</div>
+          <div class="itemWrp-text">{{$t('independentArrival')}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">到达状态</div>
+          <!--到达状态-->
+          <div class="itemWrp-title">{{$t('arrivalState')}}</div>
           <div class="itemWrp-text">{{arrivalState}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">订单类型</div>
-          <div class="itemWrp-text">预约订单</div>
+          <!--订单类型-->
+          <div class="itemWrp-title">{{$t('orderType')}}</div>
+          <!--预约订单-->
+          <div class="itemWrp-text">{{$t('reservationOrder')}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">签到时间</div>
+          <!--签到时间-->
+          <div class="itemWrp-title">{{$t('checkInTime')}}</div>
           <div class="itemWrp-text flex-column">
             <div class="color333">{{setTime(curItem.preSeatTime).hhss}}</div>
             <div class="color999">{{setTime(curItem.preSeatTime).year}}</div>
           </div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">过号时间</div>
+          <!--过号时间-->
+          <div class="itemWrp-title">{{$t('signOverTime')}}</div>
           <div class="itemWrp-text flex-column" v-if="curItem.cancelTime">
             <div class="color333">{{setTime(curItem.cancelTime).hhss}}</div>
             <div class="color999">{{setTime(curItem.cancelTime).year}}</div>
@@ -77,19 +89,25 @@
           <div class="itemWrp-text" v-if="!curItem.cancelTime">—</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">恢复预约时间</div>
-          <div class="itemWrp-text">—</div>
+          <!--恢复预约时间-->
+          <div class="itemWrp-title">{{$t('restoreReservationTime')}}</div>
+          <div class="itemWrp-text flex-column">
+            <div class="color333">{{setTime(curItem.reJoinTime).hhss}}</div>
+            <div class="color999">{{setTime(curItem.reJoinTime).year}}</div>
+          </div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title"></div>
           <div class="itemWrp-text"></div>
         </div>
         <div class="itemWrp w-100">
-          <div class="itemWrp-title" style="width: 15%;">备注</div>
+          <!--备注-->
+          <div class="itemWrp-title" style="width: 15%;">{{$t('remark')}}</div>
           <div class="itemWrp-text">{{curItem.remark}}</div>
         </div>
         <div class="itemWrp w-100">
-          <div class="itemWrp-title" style="width: 15%;">标签</div>
+          <!--标签-->
+          <div class="itemWrp-title" style="width: 15%;">{{$t('tag')}}</div>
           <div class="itemWrp-text">
             <div class="itemWrp-text-tag" v-for="(item, index) in curItem.userTagDTOList" :key="index">{{item.tagName}}</div>
           </div>

@@ -1,7 +1,8 @@
 <template>
   <div class="daySet mt-2">
     <div class="daySet--item mt-1 d-flex align-items-center" v-for="(item, index) in timeArr" :key="index">
-      <div class="color333 font-small-4 mr-20">每天</div>
+      <!--每天-->
+      <div class="color333 font-small-4 mr-20">{{$t('everyDay')}}</div>
       <TimePicker v-model="item.startTime"></TimePicker>
       <div class="ml-2 mr-2">—</div>
       <TimePicker v-model="item.endTime"></TimePicker>
@@ -69,7 +70,8 @@
             let endStamp = new Date(`${today} ${item.endTime}`).getTime()
             //判断开始时间不能大于结束时间
             if(startStamp > endStamp) {
-              error.msg = `单条时间段的设置中，结束时间不得早于开始时间，请检查`
+              //单条时间段的设置中，结束时间不得早于开始时间，请检查
+              error.msg = this.$t('startTimeError')
               return false
             }
             //判断时间段是否重叠
@@ -98,7 +100,7 @@
             intervalArr.push({startStamp, endStamp})
             //时间重叠了
             if(isOverlap) {
-              error.msg = `时间设置出现时间重叠，请检查。`
+              error.msg = this.$t('timeSettingsProcedure')
               return false
             }
             return true

@@ -38,7 +38,6 @@ export default {
       position: [
         // {id: 'takeNum', label: '排队取号消息', active: false},
       ],
-      isScroll: false
     }
   },
   mounted() {
@@ -51,9 +50,6 @@ export default {
   },
   watch: {
     positionId(newVal) {
-      if(this.scrollTo) {
-        return
-      }
       this.position = this.position.map(item => {
         item.active = false
         if(item.id === newVal) {
@@ -74,10 +70,6 @@ export default {
       this.position = this.position.map((obj, i) => {
         obj.active = false
         if(index === i) {
-          this.scrollTo = true
-          setTimeout(() => {
-            this.scrollTo = false
-          }, 500)
           let ele = document.getElementById(obj.id)
           window.scrollTo({ top: ele.offsetTop - 100, behavior: "smooth" });
           obj.active = true

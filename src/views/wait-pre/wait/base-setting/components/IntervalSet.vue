@@ -6,18 +6,22 @@
          :key="index"
     >
       <div class="d-flex align-items-center">
+        <!--分钟-->
         <b-input-group
-          append="分钟"
+          :append="$t('minutes')"
           class="input-group-merge w-112"
         >
-          <b-form-input type="number" v-model="item.start" placeholder="时长"/>
+          <!--时长-->
+          <b-form-input type="number" v-model="item.start" :placeholder="$t('duration')"/>
         </b-input-group>
         <span class="ml-2 mr-2">—</span>
+        <!--分钟-->
         <b-input-group
-          append="分钟"
+          :append="$t('minutes')"
           class="input-group-merge w-112"
         >
-          <b-form-input type="number" v-model="item.end" placeholder="时长"/>
+          <!--时长-->
+          <b-form-input type="number" v-model="item.end" :placeholder="$t('duration')"/>
         </b-input-group>
       </div>
       <div class="interval--close ml-2 mr-0 ml-auto" @click="deleteIntervalBtn(index)">
@@ -30,7 +34,7 @@
       class="mt-2 p-0"
       @click="addIntervalFun"
     >
-      + 添加时长区间
+      + {{$t('addTimeInterval')}}
     </b-button>
   </div>
 </template>
@@ -82,7 +86,8 @@
             //查找是否有相同的对象
             let hasIndex = contrastArr.findIndex(obj => {
               if(item.start === obj.start && item.end === obj.end){
-                error.msg = '等位时长区间出现重复，请检查。'
+                //等位时长区间出现重复，请检查。
+                error.msg = this.$t('durationIntervalRepeated')
                 return true
               }
               return false

@@ -3,16 +3,18 @@
     <b-form class="preList--searchWrp">
       <b-row>
         <b-col cols="12" md="4">
+          <!--客户信息-->
           <b-form-group
-            label="客户信息"
+            :label="$t('customerInfo')"
             label-for="input-default"
           >
             <b-form-input v-model="keyword" placeholder="请输入客户名称/电话"/>
           </b-form-group>
         </b-col>
         <b-col cols="12" md="4">
+          <!--订单状态-->
           <b-form-group
-            label="订单状态"
+            :label="$t('orderStatus')"
             label-for="input-default"
           >
             <v-select
@@ -25,8 +27,9 @@
           </b-form-group>
         </b-col>
         <b-col cols="12" md="4">
+          <!--来源渠道-->
           <b-form-group
-            label="来源渠道"
+            :label="$t('source')"
             label-for="input-default"
           >
             <v-select
@@ -41,33 +44,37 @@
       </b-row>
       <b-row>
         <b-col cols="12" lg="4" md="7">
+          <!--到店时间-->
           <b-form-group
-            label="到店时间"
+            :label="$t('arrivalTime')"
             label-for="input-default"
           >
+            <!--开始日期 /结束日期 -->
             <el-date-picker
               v-model="datePicker"
               type="datetimerange"
               align="right"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
+              :start-placeholder="$t('startDate')"
+              :end-placeholder="$t('endDate')"
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </b-form-group>
         </b-col>
         <b-col cols="12" lg="3" md="4" class="d-flex align-items-center">
+          <!--查询-->
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-95"
             @click="queryList"
           >
-            查询
+            {{$t('query')}}
           </b-button>
+          <!--重置-->
           <b-button
             class="resetBtn w-95 cancel-btn"
             variant="outline-primary"
-            @click="resetSearchBtn">重置
+            @click="resetSearchBtn"> {{$t('reset')}}
           </b-button>
         </b-col>
       </b-row>
@@ -117,26 +124,39 @@
       return {
         datePicker: [],
         keyword: '',
-        orderStatus: {label: '所有状态', value: ''},
-        source: {label: '所有渠道', value: ''},
+        orderStatus: {label: this.$t('allStates'), value: ''},
+        source: {label: this.$t('allSource'), value: ''},
         sourceOption: [],
         statusTabs: [
-          {status: '1,2,3,4,,5,6,7,8', title: '全部记录', active: true},
-          {status: '1', title: '预约中', active: false},
-          {status: '6', title: '已入座', active: false},
-          {status: '', title: '已过号', active: false},
-          {status: '2,3', title: '已取消', active: false},
+          //全部记录
+          {status: '1,2,3,4,,5,6,7,8', title: this.$t('totalRecord'), active: true},
+          //预约中
+          {status: '1', title: this.$t('inAdvance'), active: false},
+          //已入座
+          {status: '6', title: this.$t('seated'), active: false},
+          //已过号
+          {status: '', title: this.$t('expiredNumber'), active: false},
+          //已取消
+          {status: '2,3', title: this.$t('cancelled'), active: false},
         ],
         orderStatusOption: [],
         tableColumns: [
-          { key: 'userInfo', label: '客户信息', active: true},
-          { key: 'tableInfo', label: '预约信息', active: true},
-          { key: 'reservationTime', label: '预约时间', active: true},
-          { key: 'creatTime', label: '提交时间', active: true},
-          {key: 'orderStatus', label: '订单状态', active: true},
-          {key: 'source', label: '来源渠道', active: true},
-          {key: 'remark', label: '备注', active: true},
-          { key: 'actions' , label: '操作'},
+          //客户信息
+          { key: 'userInfo', label: this.$t('customerInfo'), active: true},
+          //预约信息
+          { key: 'tableInfo', label: this.$t('reservationInfo'), active: true},
+          //预约时间
+          { key: 'reservationTime', label: this.$t('reservationTime'), active: true},
+          //提交时间
+          { key: 'creatTime', label: this.$t('creatTime'), active: true},
+          //订单状态
+          {key: 'orderStatus', label: this.$t('orderStatus'), active: true},
+          //来源渠道
+          {key: 'source', label: this.$t('source'), active: true},
+          //备注
+          {key: 'remark', label:this.$t('remark'), active: true},
+          //操作
+          { key: 'actions' , label:this.$t('actions')},
         ],
         tableData: [],
         defaultColumns: [],
@@ -201,8 +221,9 @@
             item.active = false
             return item
           })
+          //所有状态
           arr.unshift({
-            label: '所有状态',
+            label: this.$t('allStates'),
             value: ''
           })
           this.orderStatusOption = arr
@@ -214,8 +235,9 @@
             this.sourceOption = codeValue
             //保存来源渠道
             this.$store.commit('pre/SET_SOURCE_OPTION', codeValue)
+            //所有渠道
             this.sourceOption.unshift({
-              label: '所有渠道',
+              label: this.$t('allSource'),
               value: ''
             })
           }

@@ -1,14 +1,17 @@
 <template>
   <div class="ws-noWrp">
-    <span class="seatBtn" v-if="!showSeatBtn" @click="handleClick({type: 'detail', text: '详情'})">详情</span>
-    <span class="seatBtn" v-if="showSeatBtn" @click="handleClick({type: 'seat', text: '入座'})">入座</span>
+    <!--详情-->
+    <span class="seatBtn" v-if="!showSeatBtn" @click="handleClick({type: 'detail', text: '详情'})">{{$t('details')}}</span>
+    <!--入座-->
+    <span class="seatBtn" v-if="showSeatBtn" @click="handleClick({type: 'seat', text: '入座'})">{{$t('seat')}}</span>
     <b-dropdown
       variant="link"
       no-caret
       :right="$store.state.appConfig.isRTL"
     >
       <template #button-content>
-        <span>更多</span>
+        <!--更多-->
+        <span>{{$t('more')}}</span>
       </template>
       <b-dropdown-item  @click="handleClick(btn)" v-for="(btn, index) in otherBtn" :key="index">
         <!--<feather-icon icon="FileTextIcon"/>-->
@@ -30,18 +33,30 @@
     data() {
       return {
         allBtn: [
-          {type: 'seat', text: '入座'},
-          {type: 'detail', text: '查看详情'},
-          {type: 'addPre', text: '新建预约'},
-          {type: 'editPre', text: '编辑预约'},
-          {type: 'remark', text: '编辑备注'},
-          {type: 'signIn', text: '签到'},
-          {type: 'arrivalState', text: '到达状态'},
-          {type: 'remindTime', text: '就餐到时提醒'},
-          {type: 'cancel', text: '取消'},
-          {type: 'finish', text: '完成'},
-          {type: 'restore', text: '恢复预约'},
-          {type: 'delete', text: '删除'},
+          //入座
+          {type: 'seat', text: this.$t('seat')},
+          //查看详情
+          {type: 'detail', text: this.$t('viewDetails')},
+          //新建预约
+          {type: 'addPre', text: this.$t('newReservation')},
+          //编辑预约
+          {type: 'editPre', text: this.$t('editReservation')},
+          //编辑备注
+          {type: 'remark', text: this.$t('editRemark')},
+          //签到
+          {type: 'signIn', text: this.$t('signIn')},
+          //到达状态
+          {type: 'arrivalState', text:this.$t('arrivalState') },
+          //就餐到时提醒
+          {type: 'remindTime', text: this.$t('remindMealArrives')},
+          //取消
+          {type: 'cancel', text: this.$t('cancel')},
+          //完成
+          {type: 'finish', text: this.$t('finish')},
+          //恢复预约
+          {type: 'restore', text: this.$t('restoreTime')},
+          //删除
+          {type: 'delete', text: this.$t('delete')},
         ],
         statusBtn: {
           //预约中

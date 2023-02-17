@@ -1,8 +1,10 @@
 <template>
   <div class="default-card p-40">
-    <div class="color333 mb-20 font-weight-bolder">预约基础设置</div>
+    <!--预约基础设置-->
+    <div class="color333 mb-20 font-weight-bolder">{{$t('reservationBaseSet')}}</div>
     <div class="d-flex align-items-center">
-      <div class="mr-12 color333">在线预约功能开关</div>
+      <!--在线预约功能开关-->
+      <div class="mr-12 color333">{{$t('onlineReservationSwitch')}}</div>
       <b-form-checkbox
         :checked="onlineEnable"
         name="check-button"
@@ -18,7 +20,7 @@
       <!--预约短信验证-->
       <b-col lg="2" md="4" sm="12">
         <div class="d-flex align-items-center">
-          <div class="mr-12 color333">预约短信验证</div>
+          <div class="mr-12 color333">{{$t('reservationSMSver')}}</div>
           <b-form-checkbox
             :checked="onlineVerifyEnable"
             name="check-button"
@@ -28,12 +30,13 @@
           >
           </b-form-checkbox>
         </div>
-        <div class="color999 font-small-2 mt-12">*仅适用于客户预约界面</div>
+        <!--仅适用于客户预约界面-->
+        <div class="color999 font-small-2 mt-12">*{{$t('onlyCustomerPre')}}</div>
       </b-col>
       <!--预约备注功能-->
       <b-col lg="2" md=4 sm="12">
         <div class="d-flex align-items-center">
-          <div class="mr-12 color333">预约备注功能</div>
+          <div class="mr-12 color333">{{$t('reservationRemarkFun')}}</div>
           <b-form-checkbox
             :checked="onlineRemarkEnable"
             name="check-button"
@@ -43,12 +46,14 @@
           >
           </b-form-checkbox>
         </div>
-        <div class="color999 font-small-2 mt-12">*仅适用于客户预约界面</div>
+        <!--仅适用于客户预约界面-->
+        <div class="color999 font-small-2 mt-12">*{{$t('onlyCustomerPre')}}</div>
       </b-col>
     </b-row>
     <!--在等位列表页，提前多久展示临近的预约信息-->
     <div class="d-flex align-items-center mt-40">
-      <div class="color333 mr-16">在等位列表页，提前多久展示临近的预约信息</div>
+      <!--在等位列表页，提前多久展示临近的预约信息-->
+      <div class="color333 mr-16">{{$t('longTimeShow')}}</div>
       <v-select
         style="width: 170px"
         v-model="preShow"
@@ -57,16 +62,20 @@
         :options="preOption"
         :clearable="false"
       />
-      <b-button class="w-95 ml-20"  variant="primary" @click="preShowSave">保存</b-button>
+      <!--保存-->
+      <b-button class="w-95 ml-20"  variant="primary" @click="preShowSave">{{$t('save')}}</b-button>
     </div>
-    <div class="mt-12 color999 font-small-2">*仅适用于门店IPad端</div>
+    <!--仅适用于门店IPad端-->
+    <div class="mt-12 color999 font-small-2">*{{$t('storeIPadOnly')}}</div>
     <!--每天一个手机号允许预约的次数-->
     <div class="d-flex align-items-center mt-40">
-      <div class="color333 mr-16">每天一个手机号允许预约的次数</div>
-      <AppendInput v-model="limitNum" appendVal="次" placeholder="次数"></AppendInput>
-      <b-button class="w-95 ml-20"  variant="primary" @click="limitNumSave">保存</b-button>
+      <div class="color333 mr-16">{{$t('mobilePreNum')}}</div>
+      <AppendInput v-model="limitNum" :appendVal="$t('time')" :placeholder="$t('frequency')"></AppendInput>
+      <!--保存-->
+      <b-button class="w-95 ml-20"  variant="primary" @click="limitNumSave">{{$t('save')}}</b-button>
     </div>
-    <div class="mt-12 color999 font-small-2">*仅适用于客户预约界面</div>
+    <!--仅适用于客户预约界面-->
+    <div class="mt-12 color999 font-small-2">*{{$t('onlyCustomerPre')}}</div>
   </div>
 </template>
 
@@ -98,12 +107,16 @@
         onlineRemarkEnable: false,
         limitNum: '',
         preOption: [
-          {title: '不展示', value: 0},
-          {title: '15分钟', value: 15},
-          {title: '30分钟', value: 30},
-          {title: '60分钟', value: 60},
+          //不展示
+          {title: this.$t('notShow'), value: 0},
+          //15分钟
+          {title: `15${this.$t('minutes')}`, value: 15},
+          //30分钟
+          {title: `30${this.$t('minutes')}`, value: 30},
+          //60分钟
+          {title: `30${this.$t('minutes')}`, value: 60},
         ],
-        preShow: {title: '不展示', value: 0}
+        preShow: {title: this.$t('notShow'), value: 0}
       }
     },
     computed: {

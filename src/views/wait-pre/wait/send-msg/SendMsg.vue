@@ -11,7 +11,7 @@
       smsId="prepareTime"
       :defaultHTML="SMSsetting.remindEnSmsHtml"
       :showSwitch="false"
-      title="选择时间选项，将发送消息提醒客户餐桌还需要多长时间准备"
+      :title="$t('template.prepareTime')"
       :defaultVariable="['merchant_name', 'customer_name', 'people_num', 'time']"
       @saveBtn="(val) => saveBtn(val, 'prepareTime')"
       >
@@ -23,7 +23,7 @@
       smsId="oneWay"
       :defaultHTML="SMSsetting.oneWayEnSmsHtml"
       :showSwitch="false"
-      title="餐桌准备就绪-单向短信，发送该消息。（应用于播音、单向短信）"
+      :title="$t('template.oneWay')"
       :defaultVariable="['merchant_name', 'customer_name', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'oneWay')"
     >
@@ -40,7 +40,7 @@
         :defaultHTML="SMSsetting.twoWayEnSmsHtml"
         :defaultSwitch="false"
         :showSwitch="false"
-        title="餐桌准备就绪-双向消息，发送该消息"
+        :title="$t('template.twoWay')"
         :defaultVariable="['merchant_name', 'customer_name', 'people_num', 'noshow_time']"
         @change="twoWayEdit"
       >
@@ -55,7 +55,7 @@
         :showSaveBtn="false"
         :defaultSwitch="false"
         :showSwitch="false"
-        title="客户回复确认（点击1），发送该消息"
+        :title="$t('template.confirm')"
         :defaultVariable="['merchant_name', 'customer_name', 'people_num']"
         @change="confirmEdit"
       >
@@ -70,15 +70,17 @@
         :showSaveBtn="false"
         :defaultSwitch="false"
         :showSwitch="false"
-        title="客户回复取消（点击0），发送该消息"
+        :title="$t('template.cancel')"
         :defaultVariable="['merchant_name', 'customer_name', 'people_num']"
         @change="cancelEdit"
       >
       </SmsTemplate>
       <div class="mt-40 pl-40">
-        <b-button class="w-95" variant="primary" @click="waySaveBtn">保存</b-button>
+        <!--保存-->
+        <b-button class="w-95" variant="primary" @click="waySaveBtn">{{$t('save')}}</b-button>
       </div>
     </div>
+    <!--餐桌准备需要更多时间，发送该消息-->
     <SmsTemplate
       id="moreTime"
       class="mt-12 waitMsgPosition"
@@ -86,7 +88,7 @@
       :defaultSwitch="false"
       :defaultHTML="SMSsetting.moreTimeEnSmsHtml"
       :showSwitch="false"
-      title="餐桌准备需要更多时间，发送该消息"
+      :title="$t('template.moreTime')"
       :defaultVariable="['merchant_name', 'customer_name', 'people_num']"
       @saveBtn="(val) => saveBtn(val, 'moreTime')"
     >
@@ -128,14 +130,20 @@
         SMSsetting: {},
         positionId: '',
         positionArr: [
-          {id: 'BaseSet', label: '基础设置', active: false},
-          {id: 'MsgBtnSet', label: '发送短信选项设置', active: false},
-          {id: 'prepareTime', label: '短信信息设置', active: false},
-          {id: '', label: '发送方式选择', active: false},
-          {id: 'prepareTime', label: '选择时间', secondTitle: true, active: false},
-          {id: 'oneWay', label: '广播&单向短信', secondTitle: true, active: false},
-          {id: 'twoWay', label: '双向短信', secondTitle: true, active: false},
-          {id: 'moreTime', label: '更多时间准备', secondTitle: true, active: false},
+          //基础设置
+          {id: 'BaseSet', label: this.$t('position.BaseSet'), active: false},
+          //发送短信选项设置
+          {id: 'MsgBtnSet', label: this.$t('position.MsgBtnSet'), active: false},
+          //发送方式选择
+          {id: '', label: this.$t('position.sendMode'), active: false},
+          //选择时间
+          {id: 'prepareTime', label: this.$t('position.prepareTime'), secondTitle: true, active: false},
+          //广播&单向短信
+          {id: 'oneWay', label: this.$t('position.oneWay'), secondTitle: true, active: false},
+          //双向短信
+          {id: 'twoWay', label: this.$t('position.twoWay'), secondTitle: true, active: false},
+          //更多时间准备
+          {id: 'moreTime', label: this.$t('position.moreTime'), secondTitle: true, active: false},
         ]
       }
     },
