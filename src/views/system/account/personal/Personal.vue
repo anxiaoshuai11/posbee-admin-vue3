@@ -13,7 +13,7 @@
       </div>
       <div class="d-flex align-items-center mt-40">
         <span class="color999">邮箱</span>
-        <span class="ml-20 color333">{{userInfo.mobile}}</span>
+        <span class="ml-20 color333"></span>
         <b-button variant="flat-primary" class="p-0 ml-40" @click="editEmailFun">修改</b-button>
       </div>
       <div class="d-flex align-items-center mt-40">

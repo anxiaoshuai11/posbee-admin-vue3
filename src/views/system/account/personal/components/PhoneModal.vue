@@ -45,7 +45,7 @@
                 :class="errors.length > 0 ? 'is-invalid' : null"
               >
                 <b-form-input
-                  v-model="validateCode"
+                  v-model="oldValidateCode"
                   :state="errors.length > 0 ? false : null"
                   class="form-control-merge"
                   name="validate-code"
@@ -114,7 +114,7 @@
                 :class="errors.length > 0 ? 'is-invalid' : null"
               >
                 <b-form-input
-                  v-model="validateCode"
+                  v-model="newValidateCode"
                   :state="errors.length > 0 ? false : null"
                   class="form-control-merge"
                   name="validate-code"
@@ -142,6 +142,13 @@
 
 <script>
   import {required, email} from '@validations'
+  import {
+    send_oldMobile_sms,
+    check_verify_reset,
+    send_newMobile_sms,
+    reset_mobile
+  } from '@/api/modules/account'
+  import {mapState} from 'vuex'
 
   export default {
     data() {
@@ -155,7 +162,8 @@
         //当前的进度
         pageStatus: 1,
         //当前的验证码
-        validateCode: '',
+        oldValidateCode: '',
+        newValidateCode: '',
         //旧的手机号
         oldMobile: '',
         //新手机号码
@@ -163,6 +171,7 @@
       }
     },
     computed: {
+      ...mapState('user', ['userInfo']),
       confirmText() {
         return this.pageStatus === 1 ? '下一步' : '保存'
       }
@@ -192,6 +201,7 @@
         this.codeBtnDisabled = false
       },
       visible(newVal) {
+        this.oldMobile = this.userInfo.mobile
         if(!newVal) {
           this.$nextTick(() => {
             Object.assign(this.$data, this.$options.data())
@@ -214,23 +224,43 @@
             if (!success) {
               return
             }
-            this.pageStatus = 2
+            check_verify_reset({
+              verifyCode: this.oldValidateCode
+            }).then(() => {
+              this.pageStatus = 2
+              this.codeBtnDisabled = false
+            })
           })
         }else {
           this.$refs['newPhoneRules'].validate().then(success => {
             if (!success) {
               return
             }
-
+            reset_mobile({
+              mobile: this.newMobile,
+              verifyCode: this.newValidateCode
+            }).then(() => {
+              this.visible = false
+              this.$message.success()
+            })
           })
         }
       },
       sendValidateCodeFun() {
-        if(!this.codeBtnDisabled) {
-          clearInterval(this.countDownInterval)
-          this.countDown = 60
-          this.codeBtnDisabled = true
-          this.codeBtnText = `${this.countDown} S`
+        if(this.codeBtnDisabled) {
+          return
+        }
+        clearInterval(this.countDownInterval)
+        this.countDown = 60
+        this.codeBtnDisabled = true
+        this.codeBtnText = `${this.countDown} S`
+
+        if(this.pageStatus === 1) {
+          send_oldMobile_sms().then(() => {})
+        }else {
+          send_newMobile_sms({
+            mobile: this.newMobile
+          }).then(() => {})
         }
       }
     }
