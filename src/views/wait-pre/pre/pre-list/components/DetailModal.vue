@@ -73,7 +73,7 @@
         </div>
         <div class="itemWrp">
           <!--签到时间-->
-          <div class="itemWrp-title">{{$t('checkInTime')}}</div>
+          <div class="itemWrp-title">{{$t('signInTime')}}</div>
           <div class="itemWrp-text flex-column">
             <div class="color333">{{setTime(curItem.preSeatTime).hhss}}</div>
             <div class="color999">{{setTime(curItem.preSeatTime).year}}</div>

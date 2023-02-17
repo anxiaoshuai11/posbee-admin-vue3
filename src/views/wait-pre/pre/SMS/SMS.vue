@@ -67,7 +67,7 @@
       class="mt-12 smsPrePos"
       :defaultSwitch="seatAutoSwitch"
       :defaultHTML="SMSsetting.seatEnSms"
-      :title="$t('template.seatAuto')"
+      :title="$t('template.seat')"
       :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'seatAuto')"
       @switchChange="(val) => switchChangeFun(val, 'seatAuto')">
@@ -79,7 +79,7 @@
       class="mt-12 smsPrePos"
       :defaultSwitch="seatAfterSwitch"
       :defaultHTML="SMSsetting.seatEnSms"
-      :title="$t('template.seatAfter')"
+      :title="$t('template.seat')"
       :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'seatAfter')"
       @switchChange="(val) => switchChangeFun(val, 'seatAfter')">
@@ -166,7 +166,7 @@
           :defaultHTML="autoRemindHtml.twoWayConfirmEnSms"
           :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
           @change="twoWayCanfirmChange">
-          <div slot="top" class="mb-20  color333">{{$t('template.ok')}}</div>
+          <div slot="top" class="mb-20  color333">{{$t('template.confirm')}}</div>
         </SmsTemplate>
         <!--客户回复取消（点击0），发送该消息-->
         <SmsTemplate
@@ -178,7 +178,7 @@
           :defaultHTML="autoRemindHtml.twoWayCancelEnSms"
           :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
           @change="twoWayCancelChange">
-          <div slot="top" class="mb-20  color333">{{$t('template.cancelPre')}}</div>
+          <div slot="top" class="mb-20  color333">{{$t('template.cancel')}}</div>
         </SmsTemplate>
       </div>
       <!--保存-->
@@ -191,7 +191,7 @@
       class="mt-12 smsPrePos"
       :showSwitch="false"
       :defaultHTML="reservationSmsHtmlVO.feedbackSecondEnSms"
-      :title="$t('template.replyPre')"
+      :title="$t('template.reply')"
       :defaultVariable="['feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'replyPre')"
       @switchChange="(val) => switchChange(val, 'replyPre')">
@@ -288,7 +288,7 @@
           //预约到点提醒
           {id: 'onTime', label: this.$t('position.onTime'),secondTitle: true, active: false},
           //有回复时
-          {id: 'replyPre', label: this.$t('position.replyPre'), active: false},
+          {id: 'replyPre', label: this.$t('position.reply'), active: false},
         ],
       }
     },

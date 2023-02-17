@@ -50,29 +50,14 @@ export default {
     const locales = [
       {
         locale: 'en',
-        img: require('@/assets/images/flags/en.png'),
+        img: require('@/assets/image/lang/en.png'),
         name: 'English',
       },
       {
         locale: 'zh-hans',
-        img: require('@/assets/images/flags/china.png'),
+        img: require('@/assets/image/lang/china.png'),
         name: '简体中文',
       },
-      /*{
-        locale: 'fr',
-        img: require('@/assets/images/flags/fr.png'),
-        name: 'French',
-      },
-      {
-        locale: 'de',
-        img: require('@/assets/images/flags/de.png'),
-        name: 'German',
-      },
-      {
-        locale: 'pt',
-        img: require('@/assets/images/flags/pt.png'),
-        name: 'Portuguese',
-      },*/
     ]
     /* eslint-disable global-require */
 
