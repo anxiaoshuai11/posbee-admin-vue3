@@ -5,26 +5,28 @@
         <img class="edit-img" src="../../../../assets/image/account/edit.png" alt="">
         <div class="pt-8 ml-28">
           <div>
-            <span class="color333">你好，</span>
+            <!--你好-->
+            <span class="color333">{{$t('hello')}}，</span>
             <span class="color333 font-weight-bolder font-medium-4">{{userInfo.username}}</span>
           </div>
-          <b-button variant="flat-primary" class="p-0 mt-8" @click="editNameFun">修改</b-button>
+          <!--修改-->
+          <b-button variant="flat-primary" class="p-0 mt-8" @click="editNameFun">{{$t('edit')}}</b-button>
         </div>
       </div>
       <div class="d-flex align-items-center mt-40">
         <span class="color999">邮箱</span>
         <span class="ml-20 color333"></span>
-        <b-button variant="flat-primary" class="p-0 ml-40" @click="editEmailFun">修改</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-40" @click="editEmailFun">{{$t('edit')}}</b-button>
       </div>
       <div class="d-flex align-items-center mt-40">
         <span class="color999">手机</span>
         <span class="ml-20 color333">{{userInfo.mobile}}</span>
-        <b-button variant="flat-primary" class="p-0 ml-40" @click="editPhoneFun">修改</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-40" @click="editPhoneFun">{{$t('edit')}}</b-button>
       </div>
       <div class="d-flex align-items-center mt-40">
         <span class="color999">密码</span>
         <span class="ml-20 color333" style="position: relative; top: 0.2rem;">* * * * * * * *</span>
-        <b-button variant="flat-primary" class="p-0 ml-40" @click="editPasswordFun">修改</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-40" @click="editPasswordFun">{{$t('edit')}}</b-button>
       </div>
     </div>
     <PasswordModal ref="PasswordModal"></PasswordModal>

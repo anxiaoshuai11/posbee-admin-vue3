@@ -13,23 +13,28 @@
     >
       <b-row class="mb-20">
         <b-col lg="12" md="12" sm="12">
-          <b-form-group label="标签分类">
+          <!--标签分类-->
+          <b-form-group :label="$t('labelClassification')">
             <validation-provider
               #default="{ errors }"
-              name="标签分类"
+              name="tagName"
               vid="classification"
               rules="required"
             >
               <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
-                <b-form-input v-model="categoryName" :disabled="disableCategory" placeholder="请输入分类名称" />
+                <b-form-input
+                  v-model="categoryName"
+                  :disabled="disableCategory"
+                  :placeholder="$t('enterCategoryName')"/>
               </b-input-group>
               <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
           </b-form-group>
-          <b-form-group label="标签选项">
+          <!--标签选项-->
+          <b-form-group :label="$t('tagOption')">
             <div v-for="(item, index) in tagList" :key="index" class="d-flex align-items-center mb-16">
               <div class="tag d-flex align-items-center" style="width: 80%">
-                <b-form-input v-model="item.tagName" placeholder="标签" />
+                <b-form-input v-model="item.tagName" :placeholder="$t('tag')" />
                 <img class="tag-add" src="../../../../../assets/image/common/icon-add.svg" alt="" @click="addNewTagFun">
                 <img class="tag-close" src="../../../../../assets/image/common/icon-close.svg" @click="deleteTagFun(index)" alt="">
               </div>
@@ -57,10 +62,11 @@
               </div>
             </div>
           </b-form-group>
-          <b-form-group label="标签框颜色">
+          <!--标签框颜色-->
+          <b-form-group :label="$t('labelFrameColor')">
             <validation-provider
               #default="{ errors }"
-              name="标签框颜色"
+              name="labelFrameColor"
               vid="color"
               rules="required"
             >
@@ -112,7 +118,8 @@
         return `${this.name.length}/40`
       },
       modalTitle() {
-        return this.curCategory.categoryName ? '编辑标签分类' : '新建标签分类'
+        //编辑标签分类/新建标签分类
+        return this.curCategory.categoryName ? this.$t('editTagClassification') : this.$t('addTagClassification')
       }
     },
     watch: {

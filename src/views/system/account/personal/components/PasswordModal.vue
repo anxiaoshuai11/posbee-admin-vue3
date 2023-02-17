@@ -1,4 +1,5 @@
 <template>
+  <!--修改密码-->
   <Modal
     v-model="visible"
     title="修改密码"
@@ -19,7 +20,8 @@
               name="oldPsw"
               rules="required"
             >
-              <b-form-group label="旧密码">
+              <!--旧密码-->
+              <b-form-group :label="$t('oldPassword')">
                 <b-input-group class="input-group-merge">
                   <b-form-input
                     id="old-psw"
@@ -43,7 +45,8 @@
               name="newPsw"
               rules="required"
             >
-              <b-form-group label="新密码">
+              <!--新密码-->
+              <b-form-group :label="$t('newPassword')">
                 <b-input-group class="input-group-merge">
                   <b-form-input
                     id="new-psw"
@@ -67,7 +70,8 @@
               name="confirmPsw"
               rules="required|confirmPsw"
             >
-              <b-form-group label="确认密码">
+              <!--确认密码-->
+              <b-form-group :label="$t('confirmPassword')">
                 <b-input-group class="input-group-merge">
                   <b-form-input
                     id="confirm-psw"
@@ -127,7 +131,8 @@
           validate: (value) => {
             return value === this.form.newPassword
           },
-          message: '两次密码不一致'
+          //两次密码不一致
+          message: this.$t('twoPswNotMatch')
       })
     },
     methods: {

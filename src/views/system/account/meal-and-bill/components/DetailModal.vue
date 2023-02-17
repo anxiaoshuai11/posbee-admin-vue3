@@ -1,4 +1,5 @@
 <template>
+  <!--账单详情-->
   <Modal
     v-model="visible"
     modalType="detail"
@@ -11,10 +12,12 @@
         <div class="font-weight-bolder mb-24 mt-24">仓山万达旗舰店M0001</div>
         <div class="detail--content">
           <div class="itemWrp">
+            <!--套餐名称-->
             <div class="itemWrp-title">套餐名称</div>
             <div class="itemWrp-text">等位中给</div>
           </div>
           <div class="itemWrp">
+            <!--有效期-->
             <div class="itemWrp-title">有效期</div>
             <div class="itemWrp-text">2022-12-12 至 2023-12-12 </div>
           </div>

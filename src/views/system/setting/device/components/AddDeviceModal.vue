@@ -1,7 +1,8 @@
 <template>
+  <!--新建设备-->
   <Modal
     v-model="visible"
-    title="新建设备"
+    :title="$t('addEquipment')"
     noCloseOnBackdrop
     :confirmText="confirmText"
     @confirm="submitFun"
@@ -11,8 +12,10 @@
     <b-row class="d-flex justify-content-center mb-40 mt-20">
       <b-col lg="5" md="4">
         <el-steps :active="stepsActive" align-center>
-          <el-step title="新建设备"></el-step>
-          <el-step title="生成设备码"></el-step>
+          <!--新建设备-->
+          <el-step :title="$t('addEquipment')"></el-step>
+          <!--生成设备码-->
+          <el-step :title="$t('generatingDeviceCode')"></el-step>
         </el-steps>
       </b-col>
     </b-row>
@@ -25,12 +28,12 @@
         >
           <b-row>
             <b-col lg="12" md="12" sm="12">
-              <b-form-group label="设备名称">
+              <b-form-group :label="$t('deviceName')">
                 <AppendInput
                   type="text"
                   v-model="deviceForm.deviceName"
                   rules="required"
-                  placeholder="必填，设备名称用于设备。例:收银台专用"
+                  :placeholder="$t('placeholder.deviceInputRequired')"
                   isForm
                   :classArr="['w-100']"
                   :appendVal="appendVal">
@@ -40,7 +43,7 @@
           </b-row>
           <b-row>
             <b-col lg="12" md="12" sm="12">
-              <b-form-group label="设备类型">
+              <b-form-group :label="$t('deviceType')">
                 <validation-provider
                   #default="{ errors }"
                   name="设备类型"
@@ -59,11 +62,11 @@
           </b-row>
           <b-row class="mb-20">
             <b-col lg="12" md="12" sm="12">
-              <b-form-group label="备注">
+              <b-form-group :label="$t('remark')">
                 <b-form-textarea
                   v-model="deviceForm.remark"
                   id="textarea-default"
-                  placeholder="输入备注"
+                  :placeholder="$t('remark')"
                   rows="4"
                 />
               </b-form-group>
@@ -76,24 +79,32 @@
     <b-row v-if="stepsActive === 2">
       <b-col lg="5" md="12" sm="12">
         <div class="device-img"></div>
-        <div class="color333 mb-8 mt-20 font-weight-bolder">设备新建成功</div>
-        <div class="color999 font-small-2">请按照以下流程完成绑定操作</div>
+        <!--设备新建成功-->
+        <div class="color333 mb-8 mt-20 font-weight-bolder">{{$t('deviceCreatedSuccess')}}</div>
+        <!--请按照以下流程完成绑定操作-->
+        <div class="color999 font-small-2">{{$t('bindTip')}}</div>
         <div class="mt-20">
-          <div class="color333">1、下载POS App</div>
-          <div class="color333">2、安装POS App</div>
-          <div class="color333">3、启动POS App，根据引导 绑定设备码</div>
+          <!--1、下载POS App-->
+          <div class="color333">1、{{$t('downloadApp')}}</div>
+          <!--2、安装POS App-->
+          <div class="color333">2、{{$t('installApp')}}</div>
+          <!--3、启动POS App，根据引导 绑定设备码-->
+          <div class="color333">3、{{$t('startApp')}}</div>
         </div>
         <div style="margin-top: 5.71rem">
-          <div class="color333 font-weight-bolder mb-12">设备码</div>
+          <!--设备码-->
+          <div class="color333 font-weight-bolder mb-12">{{$t('deviceCode')}}</div>
           <div class="codeWrp font-weight-bolder d-inline-block">{{deviceInfo.deviceCode}}</div>
         </div>
       </b-col>
       <b-col lg="7" md="12" sm="12">
-        <div class="color333 mb-12 font-weight-bolder">下载POS App</div>
+        <!--下载POS App-->
+        <div class="color333 mb-12 font-weight-bolder">{{$t('downloadApp')}}</div>
         <div class="qrcodeWrp p-20">
           <div class="code"></div>
           <div class="ml-40">
-            <div class="color333">请选择您的设备类型</div>
+            <!--请选择您的设备类型-->
+            <div class="color333">{{$t('selectDeviceType')}}</div>
             <div class="d-flex mt-12 mb-12">
               <b-form-radio
                 class="mr-20"
@@ -107,38 +118,47 @@
               </b-form-radio>
             </div>
             <div class="remark" v-show="systemType === 'ios'">
-              <div class="color999">方式1: 使用苹果设备扫码安装</div>
-              <div class="color999">方式2: App Store 搜索 POSBEE POS 下载</div>
+              <!--方式1: 使用苹果设备扫码安装-->
+              <div class="color999">{{$t('deviceIOSmodeOne')}}</div>
+              <!--方式2: App Store 搜索 POSBEE POS 下载-->
+              <div class="color999">{{$t('deviceIOSmodeTwo')}}</div>
             </div>
             <div class="remark" v-show="systemType === 'android'">
-              <div class="color999">方式1: 使用安卓设备扫码安装</div>
+              <!--方式1: 使用安卓设备扫码安装-->
+              <div class="color999">{{$t('deviceAndroidModeOne')}}</div>
               <div class="mt-12">
-                <span class="color999">方式2: </span>
-                <a style="text-decoration:underline; color: #695AFF;" href="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-store/download/POSBEE_Business.apk">下载安装包</a>
+                <!--方式2: -->
+                <span class="color999">{{$t('deviceAndroidModeTwo')}}</span>
+                <!--下载安装包-->
+                <a style="text-decoration:underline; color: #695AFF;" href="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-store/download/POSBEE_Business.apk">{{$t('downloadPackage')}}</a>
               </div>
             </div>
           </div>
         </div>
-        <div class="color333 mb-12 mt-12 font-weight-bolder">发送设备码</div>
+        <!--发送设备码-->
+        <div class="color333 mb-12 mt-12 font-weight-bolder">{{$t('sendDeviceCode')}}</div>
         <div class="deviceWrp p-12">
-          <div class="color999 mb-20">您可以选择 邮件/手机短信 将设备码发送给设备的相关人员</div>
+          <!--您可以选择 邮件/手机短信 将设备码发送给设备的相关人员-->
+          <div class="color999 mb-20">{{$t('sendDeviceCodeRemark')}}</div>
           <validation-observer
             ref="deviceRules"
             tag="form"
           >
             <b-row>
               <b-col lg="12" md="12" sm="12">
-                <b-form-group label="邮箱">
+                <!--邮箱-->
+                <b-form-group :label="$t('email')">
                   <validation-provider
                     #default="{ errors }"
                     name="邮箱"
                     rules="required"
                   >
+                    <!--输入接收设备码的邮箱地址-->
                     <b-form-input
                       id="email"
                       trim
                       v-model="sendFrom.email"
-                      placeholder="输入接收设备码的邮箱地址"
+                      :placeholder="$t('placeholder.enterEmail')"
                     />
                   </validation-provider>
                 </b-form-group>
@@ -146,10 +166,11 @@
             </b-row>
             <b-row>
               <b-col lg="12" md="12" sm="12">
-                <b-form-group label="手机号">
+                <!--手机号-->
+                <b-form-group :label="$t('mobile')">
                   <validation-provider
                     #default="{ errors }"
-                    name="手机号"
+                    name="mobile"
                     rules="required"
                   >
                     <b-input-group>
@@ -161,7 +182,8 @@
                           <b-dropdown-item>US +1</b-dropdown-item>
                         </b-dropdown>
                       </b-input-group-prepend>
-                      <b-form-input v-model="sendFrom.mobile" type="number" trim placeholder="输入接收设备码的手机号码" />
+                      <!--输入接收设备码的手机号码-->
+                      <b-form-input v-model="sendFrom.mobile" type="number" trim :placeholder="$t('enterDeviceCodeMobile')" />
                     </b-input-group>
                   </validation-provider>
                 </b-form-group>
@@ -169,7 +191,8 @@
             </b-row>
             <b-row>
               <b-col>
-                <b-button class="mt-4 pl-28 pr-28"  variant="primary" @click="">发送设备码</b-button>
+                <!--发送设备码-->
+                <b-button class="mt-4 pl-28 pr-28"  variant="primary" @click="">{{$t('sendDeviceCode')}}</b-button>
               </b-col>
             </b-row>
           </validation-observer>
@@ -219,7 +242,8 @@
         return `${deviceName?.length}/30`
       },
       confirmText() {
-        return this.stepsActive === 2 ? '完成' : '下一步，生成设备码'
+        //完成/下一步，生成设备码
+        return this.stepsActive === 2 ? this.$t('finish') : this.$t('nextStepCreatDeviceCode')
       },
       deviceType() {
         const {deviceForm, deviceTypeOption} = this

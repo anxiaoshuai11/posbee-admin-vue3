@@ -1,7 +1,8 @@
 <template>
+  <!--修改邮箱-->
   <Modal
     v-model="visible"
-    title="修改邮箱"
+    :title="$t('editEmail')"
     noCloseOnBackdrop
     size="md"
     :confirmText="confirmText"
@@ -15,16 +16,18 @@
     >
       <b-row>
         <b-col lg="12" md="12" sm="12">
-          <b-form-group label="原邮箱 ">
+          <!--原邮箱-->
+          <b-form-group :label="$t('originalEmail')">
             <b-input-group>
-              <b-form-input disabled v-model="oldEmail" placeholder="原邮箱" />
+              <b-form-input disabled v-model="oldEmail" :placeholder="$t('originalEmail')" />
             </b-input-group>
           </b-form-group>
         </b-col>
       </b-row>
       <b-row class="mb-20">
         <b-col lg="12" md="12" sm="12">
-          <b-form-group label="验证码">
+          <!--验证码-->
+          <b-form-group :label="$t('verificationCode')">
             <validation-provider
               #default="{ errors }"
               name="验证码"
@@ -40,7 +43,7 @@
                   :state="errors.length > 0 ? false : null"
                   class="form-control-merge"
                   name="validate-code"
-                  placeholder="验证码"
+                  :placeholder="$t('verificationCode')"
                 />
                 <b-input-group-append>
                   <b-button
@@ -68,15 +71,16 @@
     >
       <b-row>
         <b-col lg="12" md="12" sm="12">
-          <b-form-group label="新邮箱">
+          <!--新邮箱-->
+          <b-form-group :label="$t('newMailbox')">
             <validation-provider
               #default="{ errors }"
-              name="新邮箱"
+              name="newMailbox"
               vid="newEmail"
               rules="required"
             >
               <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
-                <b-form-input v-model="newEmail" placeholder="新邮箱" />
+                <b-form-input v-model="newEmail" :placeholder="$t('newMailbox')" />
               </b-input-group>
               <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -85,10 +89,10 @@
       </b-row>
       <b-row class="mb-20">
         <b-col lg="12" md="12" sm="12">
-          <b-form-group label="验证码">
+          <b-form-group :label="$t('verificationCode')">
             <validation-provider
               #default="{ errors }"
-              name="验证码"
+              name="verificationCode"
               vid="validateCode"
               rules="required"
             >
@@ -101,7 +105,7 @@
                   :state="errors.length > 0 ? false : null"
                   class="form-control-merge"
                   name="validate-code"
-                  placeholder="验证码"
+                  :placeholder="$t('verificationCode')"
                 />
                 <b-input-group-append>
                   <b-button
@@ -132,7 +136,7 @@
         visible: false,
         codeBtnDisabled: false,
         countDown: 60,
-        codeBtnText: '获取验证码',
+        codeBtnText: this.$t('getVerCode'),
         //当前的进度
         pageStatus: 1,
         //当前的验证码
@@ -145,7 +149,8 @@
     },
     computed: {
       confirmText() {
-        return this.pageStatus === 1 ? '下一步' : '保存'
+        //下一步 / 保存
+        return this.pageStatus === 1 ? this.$t('nextStep') : this.$t('save')
       }
     },
     watch: {
@@ -157,7 +162,8 @@
         this.countDownInterval = setInterval(() => {
           if(this.countDown <= 0) {
             clearInterval(this.countDownInterval)
-            this.codeBtnText = '获取验证码'
+            // 获取验证码
+            this.codeBtnText = this.$t('getVerCode')
             return
           }
           this.countDown = this.countDown - 1
@@ -168,7 +174,8 @@
         clearInterval(this.countDownInterval)
         this.newEmail = ''
         this.countDown = 60
-        this.codeBtnText = '获取验证码'
+        //获取验证码
+        this.codeBtnText = this.$t('getVerCode')
         this.validateCode =  ''
         this.codeBtnDisabled = false
       },
@@ -181,12 +188,13 @@
       }
     },
     created() {
-      this.$extend('name', {
-        validate(value) {
-          return value.length < 5
-        },
-        message: '最多40个字'
-      })
+      // this.$extend('name', {
+      //   validate(value) {
+      //     return value.length < 5
+      //   },
+      //   //最多40个字
+      //   message: '最多40个字'
+      // })
     },
     methods: {
       submitFun() {

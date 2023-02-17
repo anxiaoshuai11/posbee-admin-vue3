@@ -1,7 +1,8 @@
 <template>
+  <!--修改名称-->
   <Modal
     v-model="visible"
-    title="修改名称"
+    :title="$t('editName')"
     noCloseOnBackdrop
     size="md"
     @confirm="submitFun"
@@ -13,16 +14,17 @@
     >
       <b-row class="mb-20">
         <b-col lg="12" md="12" sm="12">
-          <b-form-group label="名称">
+          <!--名称-->
+          <b-form-group :label="$t('name')">
             <validation-provider
               #default="{ errors }"
-              name="名称"
+              name="name"
               rules="required"
             >
               <AppendInput
                 type="text"
                 rules="required"
-                placeholder="名称"
+                :placeholder="$t('name')"
                 isForm
                 v-model="username"
                 :classArr="['w-100']"

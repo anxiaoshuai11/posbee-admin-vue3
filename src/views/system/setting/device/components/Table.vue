@@ -52,12 +52,18 @@
         //   {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
         // ],
         tableColumns: [
-          {key: 'deviceName', label: '设备名称'},
-          {key: 'deviceType', label: '设备类型'},
-          {key: 'deviceCode', label: '设备码'},
-          {key: 'isBind', label: '使用状态'},
-          {key: 'remark', label: '备注'},
-          {key: 'actions' , label: '操作'},
+          //设备名称
+          {key: 'deviceName', label: this.$t('deviceName')},
+          //设备类型
+          {key: 'deviceType', label: this.$t('deviceType')},
+          //设备码
+          {key: 'deviceCode', label:this.$t('deviceCode')},
+          //使用状态
+          {key: 'isBind', label: this.$t('userStatus')},
+          //备注
+          {key: 'remark', label: this.$t('remark')},
+          //操作
+          {key: 'actions' , label: this.$t('actions')},
         ],
       }
     },
@@ -88,7 +94,8 @@
       deleteDevice(row) {
         this.$bus.$emit('confirmModal', {
           visible: true,
-          content: `是否要删除该设备？`,
+          //是否要删除该设备
+          content: this.$t('confirm.deleteDevice'),
           confirmCallback: () => {
             let params = {
               merchantDeviceId: row.merchantDeviceId,
@@ -105,7 +112,8 @@
       unbindDevice(row) {
         this.$bus.$emit('confirmModal', {
           visible: true,
-          content: `是否解除绑定该设备？`,
+          //是否解除绑定该设备
+          content: this.$t('confirm.unbindDevice'),
           confirmCallback: () => {
             unbind_device({
               merchantDeviceId: row.merchantDeviceId,

@@ -20,8 +20,10 @@
       return {
         tabIndex: 0,
         tabsArr: [
-          {title: '个人资料'},
-          {title: '套餐&账单'},
+          //个人资料
+          {title: this.$t('personalData')},
+          //套餐&账单
+          {title: this.$t('packageAndBill')},
         ]
       }
     },

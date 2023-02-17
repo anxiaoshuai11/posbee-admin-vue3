@@ -3,16 +3,18 @@
     <div class="default-card pl-40 pt-40 pr-40 pb-28">
       <b-row>
         <b-col cols="12" lg="3" md="4">
+          <!--设备信息-->
           <b-form-group
-            label="设备信息"
+            :label="$t('deviceInfo')"
             label-for="input-default"
           >
-            <b-form-input v-model="form.keyword" placeholder="请输入设备名称/设备码"/>
+            <b-form-input v-model="form.keyword" :placeholder="$t('placeholder.enterDeviceCode')"/>
           </b-form-group>
         </b-col>
         <b-col cols="12" lg="3" md="4">
+          <!--使用状态-->
           <b-form-group
-            label="使用状态"
+            :label="$t('userStatus')"
             label-for="input-default"
           >
             <v-select
@@ -25,19 +27,21 @@
           </b-form-group>
         </b-col>
         <b-col cols="12" lg="3" md="4" class="d-flex align-items-center">
+          <!--查询-->
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-95"
             @click="queryList"
           >
-            查询
+            {{$t('query')}}
           </b-button>
+          <!--重置-->
           <b-button
             class="resetBtn w-95 cancel-btn ml-20"
             @click="resetForm"
             variant="outline-primary">
-            重置
+            {{$t('reset')}}
           </b-button>
         </b-col>
       </b-row>
@@ -69,7 +73,7 @@
       return {
         form: {
           keyword: '',
-          status: {label: '所有状态', value: ''}
+          status: {label: this.$t('allStates'), value: ''}
         },
         tableData: [],
         totalRows: 0,
@@ -115,7 +119,7 @@
       resetForm() {
         this.form = {
           keyword: '',
-          status: {label: '所有状态', value: ''}
+          status: {label: this.$t('allStates'), value: ''}
         }
       },
       AddDeviceModalFun() {
