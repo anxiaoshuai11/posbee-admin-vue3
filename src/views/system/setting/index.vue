@@ -2,7 +2,13 @@
   <div>
     <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex">
       <div slot="right" class="ml-auto mr-0" v-show="tabIndex === 1">
-        <b-button class="" size="sm" variant="primary" @click="$refs['Device'].AddDeviceModalFun()">新建设备</b-button>
+        <!--新建设备-->
+        <b-button
+          size="sm"
+          variant="primary"
+          @click="$refs['Device'].AddDeviceModalFun()">
+          {{$t('addEquipment')}}
+        </b-button>
       </div>
     </Tabs>
     <TagManage v-show="tabIndex === 0"></TagManage>
@@ -25,8 +31,10 @@
       return {
         tabIndex: 0,
         tabsArr: [
-          {title: '标签设置'},
-          {title: '设备管理'},
+          //标签设置
+          {title: this.$t('tagSetting')},
+          //设备管理
+          {title: this.$t('deviceSetting')},
         ]
       }
     },

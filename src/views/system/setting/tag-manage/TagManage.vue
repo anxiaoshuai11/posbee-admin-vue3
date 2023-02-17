@@ -2,19 +2,19 @@
   <div>
     <div class="default-card p-40">
       <!--添加标签类别-->
-      <b-button class="mb-32" variant="primary" size="sm" @click="addNewCategoryFun">添加标签类别</b-button>
+      <b-button class="mb-32" variant="primary" size="sm" @click="addNewCategoryFun">{{$t('addTagCategory')}}</b-button>
       <div class="w-100 bgFAFAFF pt-32 pl-32 pr-40 pb-32 mb-12" v-for="(item, index) in categoryArr" :key="index">
         <div class="d-flex justify-content-between">
           <div class="color333">{{item.categoryName}}</div>
           <div>
             <!--添加选项-->
-            <b-button variant="flat-primary" class="p-0" @click="tagFun(item, true)">添加选项</b-button>
+            <b-button variant="flat-primary" class="p-0" @click="tagFun(item, true)">{{$t('addOption')}}</b-button>
             <!--编辑-->
-            <b-button variant="flat-primary" class="p-0 ml-20" @click="tagFun(item, false)">编辑</b-button>
+            <b-button variant="flat-primary" class="p-0 ml-20" @click="tagFun(item, false)">{{$t('edit')}}</b-button>
             <!--上移-->
-            <b-button v-if="index > 1" variant="flat-primary" class="p-0 ml-20" @click="moveTopFun(index)">上移</b-button>
+            <b-button v-if="index > 1" variant="flat-primary" class="p-0 ml-20" @click="moveTopFun(index)">{{$t('moveUp')}}</b-button>
             <!--下移-->
-            <b-button v-if="showMoveBottom(item, index)" variant="flat-primary" class="p-0 ml-20" @click="moveBottomFun(index)">下移</b-button>
+            <b-button v-if="showMoveBottom(item, index)" variant="flat-primary" class="p-0 ml-20" @click="moveBottomFun(index)">{{$t('moveDown')}}</b-button>
           </div>
         </div>
         <draggable
@@ -170,7 +170,8 @@
       deleteTagFun(tag) {
         this.$bus.$emit('confirmModal', {
           visible: true,
-          content: `是否删除“${tag.tagName}”选项`,
+          //`是否删除“${tag.tagName}”选项`,
+          content: this.langReplace(this.$t('confirm.deleteTag'), tag.tagName),
           confirmCallback: () => {
             delete_tag({
               merchantId: this.userInfo.merchantId,
@@ -193,7 +194,6 @@
       },
       onEnd(val, item) {
         const {tagList, categoryId, color, categoryName, merchantId} = item
-        console.log("===item==item===", item)
         //编辑
         let params = {
           categoryName,

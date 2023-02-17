@@ -40,6 +40,8 @@ import './utils/element'
 //全局引入自定义组件
 import './utils/MyComponents'
 
+import './utils/tools'
+
 // BSV Plugin Registration
 Vue.use(ToastPlugin)
 Vue.use(ModalPlugin)
