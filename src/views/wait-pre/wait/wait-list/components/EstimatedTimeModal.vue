@@ -1,8 +1,9 @@
 <template>
+  <!--预估时长-->
   <Modal
     v-model="visible"
     noCloseOnBackdrop
-    title="预估时长"
+    :title="$t('estimatedTime')"
     size="md"
     @confirm="confirmBtn"
     @cancel="visible = false"

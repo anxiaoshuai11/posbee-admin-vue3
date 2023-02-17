@@ -1,7 +1,7 @@
 <template>
   <div class="pb-24 h-100">
     <div class="cardWrp d-flex flex-column align-items-center">
-      <div class="cardWrp-title color333 font-weight-bolder">你好，{{userInfo.username}}</div>
+      <div class="cardWrp-title color333 font-weight-bolder">{{$t('hello')}}，{{userInfo.username}}</div>
       <div class="timeWrp mt-30 d-flex">
         <div class="wrapper">{{timeObj.hours}}</div>
         <div class="timeWrp--roundWrp mr-12 ml-12">
@@ -16,8 +16,8 @@
         <div class="wrapper">{{timeObj.seconds}}</div>
       </div>
       <div class="mt-24">
-        <span class="color333">星期{{timeObj.week}}</span>
-        <span class="color333 ml-24">2022-12-12</span>
+        <span class="color333">{{setWeekText(timeObj.week)}}</span>
+        <span class="color333 ml-24">{{timeObj.day}}</span>
       </div>
     </div>
   </div>
@@ -29,6 +29,15 @@
 
   export default {
     data() {
+      this.weekArr = [
+        {week: '一', label: this.$t('Monday')},
+        {week: '二', label: this.$t('Tuesday')},
+        {week: '三', label: this.$t('Wednesday')},
+        {week: '四', label: this.$t('Thursday')},
+        {week: '五', label: this.$t('Friday')},
+        {week: '六', label: this.$t('Saturday')},
+        {week: '日', label: this.$t('Sunday')},
+      ]
       return{
         timeObj: {
           week: '',
@@ -53,6 +62,12 @@
         this.timeObj.min = dateFormate(new Date(), 'mm')
         this.timeObj.seconds = dateFormate(new Date(), 'ss')
       }, 1000)
+    },
+    methods: {
+      setWeekText(week) {
+        let obj = this.weekArr.find(obj => week  === obj.week)
+        return obj ? obj.label : ''
+      }
     }
   }
 

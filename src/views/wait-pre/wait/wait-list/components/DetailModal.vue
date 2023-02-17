@@ -1,4 +1,5 @@
 <template>
+  <!--等位详情页-->
   <Modal
     v-model="visible"
     modalType="detail"
@@ -24,66 +25,80 @@
     <div class="detail--contentWrp mb-40">
       <div class="detail--contentWrp--content">
         <div class="itemWrp">
-          <div class="itemWrp-title">订单状态</div>
+          <!--订单状态-->
+          <div class="itemWrp-title">{{$t('orderStatus')}}</div>
           <div class="itemWrp-text">{{orderStatus}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">订单单号</div>
+          <!--订单单号-->
+          <div class="itemWrp-title">{{$t('orderNumber')}}</div>
           <div class="itemWrp-text">{{detail.tid}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">提交时间</div>
+          <!--提交时间-->
+          <div class="itemWrp-title">{{$t('creatTime')}}</div>
           <div class="itemWrp-text flex-column">
             <div class="color333">{{setTime(detail.createTime).hhss}}</div>
             <div class="color999">{{setTime(detail.createTime).year}}</div>
           </div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">等待/预估时长</div>
+          <!--等待/预估时长-->
+          <div class="itemWrp-title">{{$t('waitEstimatedTime')}}</div>
           <div class="itemWrp-text flex-column">
             <div class="color333">{{startTimeReduceFun(detail).reduce}}</div>
             <div style="color: #999999">{{startTimeReduceFun(detail).text}}</div>
           </div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">来源渠道</div>
+          <!--来源渠道-->
+          <div class="itemWrp-title">{{$t('source')}}</div>
           <div class="itemWrp-text">{{source}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">到达状态</div>
-          <div class="itemWrp-text">全部到达</div>
+          <!--到达状态-->
+          <div class="itemWrp-title">{{$t('arrivalState')}}</div>
+          <!--全部到达-->
+          <div class="itemWrp-text">{{$t('allArrive')}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">订单类型</div>
-          <div class="itemWrp-text">等位订单</div>
+          <!--订单类型-->
+          <div class="itemWrp-title">{{$t('orderType')}}</div>
+          <!--等位订单-->
+          <div class="itemWrp-text">{{$t('waitOrder')}}</div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">商家备注</div>
-          <div class="itemWrp-text">客户要自带酒水</div>
+          <!--恢复等位时间-->
+          <div class="itemWrp-title">{{$t('recoveryEquivocationTime')}}</div>
+          <div class="itemWrp-text flex-column">
+            <div class="color333">{{setTime(detail.reJoinTime).hhss}}</div>
+            <div class="color999">{{setTime(detail.reJoinTime).year}}</div>
+          </div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">签到时间</div>
+          <!--签到时间-->
+          <div class="itemWrp-title">{{$t('signInTime')}}</div>
           <div class="itemWrp-text flex-column">
             <div class="color333">{{setTime(detail.checkinTime).hhss}}</div>
             <div class="color999">{{setTime(detail.checkinTime).year}}</div>
           </div>
         </div>
         <div class="itemWrp">
-          <div class="itemWrp-title">过号时间</div>
+          <!--过号时间-->
+          <div class="itemWrp-title">{{$t('signOverTime')}}</div>
           <div class="itemWrp-text flex-column">
             <div class="color333">{{setTime(detail.noShowTime).hhss}}</div>
             <div class="color999">{{setTime(detail.noShowTime).year}}</div>
           </div>
         </div>
         <div class="itemWrp w-100">
-          <div class="itemWrp-title" style="width: 15%;">恢复等位时间</div>
-          <div class="itemWrp-text flex-column">
-            <div class="color333">{{setTime(detail.reJoinTime).hhss}}</div>
-            <div class="color999">{{setTime(detail.reJoinTime).year}}</div>
-          </div>
+          <!--备注-->
+          <div class="itemWrp-title" style="width: 15%;">{{$t('remark')}}</div>
+          <div class="itemWrp-text">{{detail.remark}}</div>
         </div>
         <div class="itemWrp w-100">
-          <div class="itemWrp-title" style="width: 15%;">标签</div>
+          <!--标签-->
+          <div class="itemWrp-title" style="width: 15%;">{{$t('tag')}}</div>
           <div class="itemWrp-text">
             <div class="itemWrp-text-tag" v-for="(item, index) in detail.userTagDTOList" :key="index">{{item.tagName}}</div>
           </div>
@@ -91,7 +106,8 @@
       </div>
     </div>
     <div slot="footer">
-      <b-button class="closeBtn w-95 cancel-btn"  variant="outline-primary" @click="visible = false">关闭</b-button>
+      <!--关闭-->
+      <b-button class="closeBtn w-95 cancel-btn"  variant="outline-primary" @click="visible = false">{{$t('closeBtn')}}</b-button>
     </div>
   </Modal>
 </template>
@@ -111,7 +127,6 @@
       return {
         visible: false,
         detail: {},
-
       }
     },
     computed: {

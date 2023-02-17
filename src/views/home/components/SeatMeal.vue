@@ -4,14 +4,18 @@
       <b-col lg="4" sm="12">
         <div class="p-40">
           <div class="d-flex">
-            <div class="row-title color999 mr-20">套餐名称</div>
-            <div class="meal-tag pl-8 pr-8 color695AFF d-flex align-items-center">基础套餐</div>
+            <!--套餐名称-->
+            <div class="row-title color999 mr-20">{{$t('packageName')}}</div>
+            <!--基础套餐-->
+            <div class="meal-tag pl-8 pr-8 color695AFF d-flex align-items-center">{{$t('basePackage')}}</div>
           </div>
           <div class="mt-20 d-flex">
-            <div class="row-title color999 mr-20">有效期</div>
+            <!--有效期-->
+            <div class="row-title color999 mr-20">{{$t('validityPeriod')}}</div>
             <div class="color333">2022-12-12 至 2023-12-12</div>
           </div>
-          <b-button style="margin-left: 6.1rem" class="w-95 mt-20"  variant="primary" @click="">去升级</b-button>
+          <!--去升级-->
+          <b-button style="margin-left: 6.1rem" class="w-95 mt-20"  variant="primary" @click="">{{$t('toUpgrade')}}</b-button>
         </div>
         <div style="margin-top: 5.71rem">
           <img src="../../../assets/image/home/seat-meal-bg.png" alt="">

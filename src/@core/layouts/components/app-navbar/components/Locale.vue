@@ -54,6 +54,11 @@ export default {
         name: 'English',
       },
       {
+        locale: 'zh-hans',
+        img: require('@/assets/images/flags/china.png'),
+        name: '简体中文',
+      },
+      /*{
         locale: 'fr',
         img: require('@/assets/images/flags/fr.png'),
         name: 'French',
@@ -67,7 +72,7 @@ export default {
         locale: 'pt',
         img: require('@/assets/images/flags/pt.png'),
         name: 'Portuguese',
-      },
+      },*/
     ]
     /* eslint-disable global-require */
 

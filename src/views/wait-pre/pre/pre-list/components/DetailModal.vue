@@ -63,11 +63,18 @@
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">签到时间</div>
-          <div class="itemWrp-text">—</div>
+          <div class="itemWrp-text flex-column">
+            <div class="color333">{{setTime(curItem.preSeatTime).hhss}}</div>
+            <div class="color999">{{setTime(curItem.preSeatTime).year}}</div>
+          </div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">过号时间</div>
-          <div class="itemWrp-text">—</div>
+          <div class="itemWrp-text flex-column" v-if="curItem.cancelTime">
+            <div class="color333">{{setTime(curItem.cancelTime).hhss}}</div>
+            <div class="color999">{{setTime(curItem.cancelTime).year}}</div>
+          </div>
+          <div class="itemWrp-text" v-if="!curItem.cancelTime">—</div>
         </div>
         <div class="itemWrp">
           <div class="itemWrp-title">恢复预约时间</div>
@@ -132,7 +139,6 @@
       visible(newVal) {
         if(newVal && this.rid) {
           get_reservation_detail({rId: this.rid}).then((res) => {
-            console.log("===re=s", res)
             this.curItem = res
           })
         }

@@ -1,8 +1,9 @@
 <template>
+  <!--到达状态-->
   <Modal
     v-model="visible"
     noCloseOnBackdrop
-    title="到达状态"
+    :title="$t('arrivalState')"
     size="md"
     @confirm="confirm"
     @cancel="visible = false"
@@ -31,9 +32,12 @@
       return {
         visible: false,
         arrivalArr: [
-          {status: '6', text: '全部到达', active: false},
-          {status: '5', text: '部分到达', active: false},
-          {status: '1', text: '未到达', active: false},
+          //全部到达
+          {status: '6', text: this.$t('allArrive'), active: false},
+          //部分到达
+          {status: '5', text: this.$t('partArrive'), active: false},
+          //未到达
+          {status: '1', text: this.$t('notArrived'), active: false},
         ]
       }
     },

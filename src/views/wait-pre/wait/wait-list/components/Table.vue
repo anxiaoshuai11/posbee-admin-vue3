@@ -126,7 +126,8 @@
         if(type === 'seat') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 确认入座吗？`,
+            //是否确认入座？
+            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.seat')}`,
             confirmCallback: () => {
               this.updateStatus(4)
             },
@@ -142,7 +143,8 @@
         }else if (type === 'signIn') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认签到？`,
+            //是否确认签到？
+            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.signIn')}`,
             confirmCallback: () => {
               this.updateStatus(7)
             },
@@ -150,7 +152,8 @@
         }else if (type === 'finish') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认已就餐完成？`,
+            //是否确认已就餐完成？
+            content: `${row.customerName}(${ticketNum})  ${this.$t('confirm.mealFinished')}`,
             confirmCallback: () => {
               this.updateStatus(8)
             },
@@ -158,7 +161,8 @@
         }else if (type === 'restore') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认恢复等位？`,
+            // 是否确认恢复等位？
+            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.restoreAlleles')}`,
             confirmCallback: () => {
               this.updateStatus(1)
             },
@@ -166,7 +170,8 @@
         }else if (type === 'signOver') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认过号？`,
+            //是否确认过号？
+            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.signOver')}`,
             confirmCallback: () => {
               this.updateStatus(3)
             },
@@ -174,7 +179,8 @@
         }else if (type === 'delete') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) 是否确认删除？`,
+            //是否确认删除？
+            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.delete')}`,
             confirmCallback: () => {
               this.updateStatus(9)
             },

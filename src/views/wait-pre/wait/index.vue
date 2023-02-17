@@ -2,7 +2,8 @@
   <div class="wait">
     <Tabs :tabData="tabsArr" @change="changeTab" :activeIndex="tabIndex">
       <div slot="right" class="ml-auto mr-0">
-        <b-button size="sm" variant="primary" @click="copyFun">等位URL</b-button>
+        <!--等位URL-->
+        <b-button size="sm" variant="primary" @click="copyFun">{{$t('waitUrl')}}</b-button>
       </div>
     </Tabs>
     <WaitList v-show="tabIndex === 0"></WaitList>
@@ -36,11 +37,16 @@
       return {
         tabIndex: 0,
         tabsArr: [
-          {title: '等位列表'},
-          {title: '基础设置'},
-          {title: 'SMS信息设置'},
-          {title: '手动发送信息设置'},
-          {title: '人数规模设置'},
+          //等位列表
+          {title: this.$t('waitList')},
+          //基础设置
+          {title: this.$t('baseSetting')},
+          //SMS信息设置
+          {title: this.$t('smsInfoSet')},
+          //手动发送信息设置
+          {title: this.$t('manualTransmission')},
+          //人数规模设置
+          {title: this.$t('populationSize')},
         ]
       }
     },
@@ -55,9 +61,11 @@
         copyText({
           content: `${location.origin}/checkin/wait/mid-${this.merchantDetail.mid}`
         }).then(() => {
-          this.$message.success('复制预约网址成功！')
+          //复制预约网址成功！
+          this.$message.success(this.$t('copyWaitUrlSuccess'))
         }).catch(() => {
-          this.$message.error('复制预约网址失败，请重试！')
+          //复制预约网址失败，请重试！
+          this.$message.error(this.$t('copyWaitUrlError'))
         })
       }
     }

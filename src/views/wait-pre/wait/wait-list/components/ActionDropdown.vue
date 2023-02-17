@@ -1,14 +1,17 @@
 <template>
   <div class="ws-noWrp">
-    <span class="seatBtn" v-if="!showSeatBtn" @click="handleClick({type: 'detail', text: '详情'})">详情</span>
-    <span class="seatBtn" v-if="showSeatBtn" @click="handleClick({type: 'seat', text: '入座'})">入座</span>
+    <!--详情-->
+    <span class="seatBtn" v-if="!showSeatBtn" @click="handleClick({type: 'detail', text: '详情'})">{{$t('details')}}</span>
+    <!--入座-->
+    <span class="seatBtn" v-if="showSeatBtn" @click="handleClick({type: 'seat', text: '入座'})">{{$t('seat')}}</span>
     <b-dropdown
       variant="link"
       no-caret
       :right="$store.state.appConfig.isRTL"
     >
       <template #button-content>
-        <span>更多</span>
+        <!--更多-->
+        <span>{{$t('more')}}</span>
       </template>
       <b-dropdown-item  @click="handleClick(btn)" v-for="(btn, index) in otherBtn" :key="index">
         <!--<feather-icon icon="FileTextIcon"/>-->
@@ -30,16 +33,26 @@
     data() {
       return {
         allBtn: [
-          {type: 'seat', text: '入座'},
-          {type: 'detail', text: '查看详情'},
-          {type: 'remark', text: '编辑备注'},
-          {type: 'arrivalState', text: '调整到达状态'},
-          {type: 'waitTime', text: '预估等待时长'},
-          {type: 'signIn', text: '签到'},
-          {type: 'finish', text: '完成'},
-          {type: 'restore', text: '恢复等位'},
-          {type: 'signOver', text: '过号'},
-          {type: 'delete', text: '删除'},
+          //入座
+          {type: 'seat', text: this.$t('seat')},
+          //查看详情
+          {type: 'detail', text: this.$t('viewDetails')},
+          //编辑备注
+          {type: 'remark', text: this.$t('editRemark')},
+          //调整到达状态
+          {type: 'arrivalState', text: this.$t('adjustArrivalState')},
+          //预估等待时长
+          {type: 'waitTime', text: this.$t('estimatedWaitTime')},
+          //签到
+          {type: 'signIn', text: this.$t('signIn')},
+          //完成
+          {type: 'finish', text: this.$t('finish')},
+          //恢复等位
+          {type: 'restore', text: this.$t('recoveryAllele')},
+          //过号
+          {type: 'signOver', text: this.$t('signOver')},
+          //删除
+          {type: 'delete', text: this.$t('delete')},
         ],
         statusBtn: {
           //申请中

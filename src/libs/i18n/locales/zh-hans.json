@@ -1,0 +1,93 @@
+{
+  "goToEdit": "前往编辑",
+  "businessHours": "营业时间",
+  "packageName": "套餐名称",
+  "basePackage": "基础套餐",
+  "validityPeriod": "有效期",
+  "toUpgrade": "去升级",
+  "hello": "你好",
+  "waitUrl": "等位URL",
+  "waitList": "等位列表",
+  "baseSetting": "基础设置",
+  "smsInfoSet": "SMS信息设置",
+  "manualTransmission": "手动发送信息设置",
+  "populationSize": "人数规模设置",
+  "details": "详情",
+  "seat": "入座",
+  "more": "更多",
+  "viewDetails": "查看详情",
+  "editRemark": "编辑备注",
+  "adjustArrivalState": "调整到达状态",
+  "estimatedWaitTime": "预估等待时长",
+  "signIn": "签到",
+  "finish": "完成",
+  "recoveryAllele": "恢复等位",
+  "signOver": "过号",
+  "delete": "删除",
+  "arrivalState": "到达状态",
+  "allArrive": "全部到达",
+  "partArrive": "部分到达",
+  "notArrived": "未到达",
+  "waitDetail": "等位详情页",
+  "orderStatus": "订单状态",
+  "orderNumber": "订单单号",
+  "creatTime": "提交时间",
+  "waitEstimatedTime": "等待/预估时长",
+  "estimatedTime": "预估时长",
+  "source": "来源渠道",
+  "orderType": "订单类型",
+  "waitOrder": "等位订单",
+  "recoveryEquivocationTime": "恢复等位时间",
+  "signInTime": "签到时间",
+  "signOverTime": "过号时间",
+  "remark": "备注",
+  "tag": "标签",
+  "customerInfo": "客户信息",
+  "arrivalTime": "到店时间",
+  "startDate": "开始日期",
+  "endDate": "结束日期",
+  "allStates": "所有状态",
+  "allSource": "所有渠道",
+  "totalRecord": "全部记录",
+  "neutral": "等位中",
+  "seated": "已入座",
+  "expiredNumber": "已过号",
+  "cancelled": "已取消",
+  "tableInfo": "桌位信息",
+  "actions": "操作",
+
+
+  "placeholder": {
+    "nameAndMobile": "请输入客户名称/电话"
+  },
+
+
+  "confirm": {
+    "seat": "是否确认入座？",
+    "signIn": "是否确认签到？",
+    "mealFinished": "是否确认已就餐完成？",
+    "restoreAlleles": "是否确认恢复等位？",
+    "signOver": "是否确认过号？",
+    "delete": "是否确认删除？"
+  },
+
+
+
+  "copyWaitUrlSuccess": "复制等位网址成功！",
+  "copyWaitUrlError": "复制等位网址失败，请重试！",
+
+
+  "closeBtn": "关闭",
+  "query": "查询",
+  "reset": "重置",
+
+
+
+  "Monday": "星期一",
+  "Tuesday": "星期二",
+  "Wednesday": "星期三",
+  "Thursday": "星期四",
+  "Friday": "星期五",
+  "Saturday": "星期六",
+  "Sunday": "星期日"
+}

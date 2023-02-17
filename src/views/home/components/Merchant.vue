@@ -18,13 +18,14 @@
           </div>
         </div>
         <div class="d-flex align-items-center">
+          <!--前往编辑-->
           <b-button
             v-ripple.400="'rgba(113, 102, 240, 0.15)'"
             variant="flat-primary"
             class="p-0"
             @click="toEditMerchant"
           >
-            前往编辑
+            {{$t('goToEdit')}}
           </b-button>
           <div class="icon"></div>
         </div>
@@ -32,7 +33,7 @@
 
       <!--营业时间-->
       <div class="mt-40">
-        <div class="font-weight-bolder color333">营业时间</div>
+        <div class="font-weight-bolder color333">{{$t('businessHours')}}</div>
         <div class="mt-16 color999" v-for="(item, index) in businessTimeList" :key="index">{{item}}</div>
       </div>
     </div>
@@ -46,13 +47,20 @@
   export default {
     data() {
       this.weekArr = [
-        {dayNum: 1, label: '星期一'},
-        {dayNum: 2, label: '星期二'},
-        {dayNum: 3, label: '星期三'},
-        {dayNum: 4, label: '星期四'},
-        {dayNum: 5, label: '星期五'},
-        {dayNum: 6, label: '星期六'},
-        {dayNum: 7, label: '星期日'},
+        //星期一
+        {dayNum: 1, label: this.$t('Monday')},
+        //星期二
+        {dayNum: 2, label: this.$t('Tuesday')},
+        //星期三
+        {dayNum: 3, label: this.$t('Wednesday')},
+        //星期四
+        {dayNum: 4, label: this.$t('Thursday')},
+        //星期五
+        {dayNum: 5, label: this.$t('Friday')},
+        //星期六
+        {dayNum: 6, label: this.$t('Saturday')},
+        //星期日
+        {dayNum: 7, label: this.$t('Sunday')},
       ]
       return {
         businessTimeList: []
