@@ -17,7 +17,7 @@
     <b-dropdown-item
       v-for="localeObj in locales"
       :key="localeObj.locale"
-      @click="$i18n.locale = localeObj.locale"
+      @click="changeI18Fun(localeObj)"
     >
       <b-img
         :src="localeObj.img"
@@ -65,6 +65,13 @@ export default {
       locales,
     }
   },
+  methods:{
+    changeI18Fun(localeObj){
+      localStorage.setItem('lang', localeObj.locale)
+      this.$i18n.locale = localeObj.locale
+      this.$router.go(0)
+    }
+  }
 }
 </script>
 

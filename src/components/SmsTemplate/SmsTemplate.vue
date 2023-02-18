@@ -11,7 +11,6 @@
         @change="switchChange"
       >
       </b-form-checkbox>
-      <slot name="switch-left"></slot>
     </div>
     <!--插槽-->
     <slot name="top"></slot>

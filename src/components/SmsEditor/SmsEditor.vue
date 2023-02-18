@@ -1,26 +1,30 @@
 <template>
   <div>
-    <div class="editor d-flex">
-      <div
-        ref="contentWrp"
-        class="editor--contentWrp"
-        v-html="editorHTML"
-        contentEditable
-        :placeholder="$t('placeholder.smsTemplate')"
-        @click="editorClickFun"
-        @keyup="getCursorPosition"
-        @blur="blurFun">
-
-      </div>
-      <div class="editor--previewWrp pl-40 pr-40 pt-40">
-        <!--短信预览-->
-        <div class="color999">{{$t('SMSpreview')}}</div>
-        <div class="mt-20 color333">
-          <div>{{previewText}}</div>
-          <div v-if="previewRemark && previewText">{{previewRemark}}</div>
+    <b-row class="editor p-20">
+      <b-col lg="6" md="12">
+        <div
+          ref="contentWrp"
+          class="editor--contentWrp"
+          v-html="editorHTML"
+          contentEditable
+          :placeholder="$t('placeholder.smsTemplate')"
+          @click="editorClickFun"
+          @keyup="getCursorPosition"
+          @blur="blurFun">
         </div>
-      </div>
-    </div>
+      </b-col>
+      <b-col lg="6" md="12">
+        <div class="editor--previewWrp p-3">
+          <!--短信预览-->
+          <div class="color999">{{$t('SMSpreview')}}</div>
+          <div class="mt-20 color333">
+            <div>{{previewText}}</div>
+            <div v-if="previewRemark && previewText">{{previewRemark}}</div>
+          </div>
+        </div>
+      </b-col>
+    </b-row>
+
     <div class="editor--variableWrp mt-20  d-flex align-items-center">
       <!--插入变量-->
       <span class="mr-20 font-weight-bolder color333">{{$t('insertVariable')}}</span>
@@ -178,12 +182,12 @@
 .editor{
   width: 100%;
   border: 1px solid #E6E6E6;
-  padding: 1.57rem 2.85rem;
-  height: 20rem;
+  /*padding: 1.57rem 2.85rem;*/
+  min-height: 20rem;
   border-radius: 0.28rem;
   box-sizing: border-box;
   &--contentWrp{
-    width: 50%;
+    /*width: 50%;*/
     height: 100%;
     line-height: 2.85rem;
     -webkit-user-modify: read-write-plaintext-only;
@@ -211,7 +215,7 @@
     }
   }
   &--previewWrp{
-    width: 50%;
+    /*width: 50%;*/
     height: 100%;
     background-color: #FAFAFA;
   }
@@ -235,4 +239,9 @@
 [contenteditable] {
   outline: 0px solid transparent;
 }
+  @media screen and (max-width: 960px){
+    .editor{
+      min-height: 35rem;
+    }
+  }
 </style>

@@ -82,15 +82,21 @@
       class="mt-12 smsPosition"
       :defaultSwitch="seatTimeSwitch"
       :defaultHTML="SMSsetting.shortEnSmsHtml"
-      :title="$t('template.seatTime')"
       previewRemark="Plz txt a number from 0~5"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'seatTime')"
       @switchChange="(val) => switchChange(val, 'seat')">
-      <div slot="switch-left" class="d-flex align-items-center ml-40">
-        <!--入座后等待多久发送-->
-        <span>{{$t('seatTemplateSendTime')}}：</span>
-        <AppendInput v-model="feedbackTime" :appendVal="$t('minutes')" :placeholder="$t('minutes')"></AppendInput>
+      <div slot="top">
+        <b-row class="mb-1">
+          <b-col lg="5" md="12" class="d-flex align-items-center">
+            <div class="font-small-4 font-weight-bolder color333">{{$t('template.seatTime')}}</div>
+          </b-col>
+          <b-col lg="7" md="12" class="d-flex align-items-center">
+            <!--入座后等待多久发送-->
+            <span class="mr-8">{{$t('seatTemplateSendTime')}}</span>
+            <AppendInput v-model="feedbackTime" :appendVal="$t('minutes')" :placeholder="$t('minutes')"></AppendInput>
+          </b-col>
+        </b-row>
       </div>
     </SmsTemplate>
     <!--有回复时，自动发送该信息-->

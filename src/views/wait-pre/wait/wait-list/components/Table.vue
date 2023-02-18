@@ -40,11 +40,6 @@
       <template #cell(source)="{item}">
         <div class="color333 ws-noWrp">{{setSource(item)}}</div>
       </template>
-      <template #cell(remark)="{item}">
-        <div class="ws-noWrp" v-if="item.remark">
-          <div class="color333">{{item.remark}}</div>
-        </div>
-      </template>
       <template #cell(actions)="{item}">
         <ActionDropdown @action="actionFun" :item="item"></ActionDropdown>
       </template>

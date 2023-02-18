@@ -65,7 +65,7 @@
   "cancelled": "已取消",
   "tableInfo": "桌位信息",
   "actions": "操作",
-  "seatTemplateSendTime": "入座后等待多久发送",
+  "seatTemplateSendTime": "入座后等待多久发送：",
   "minutes": "分钟",
   "msgBtnRemark": "该功能应用于门店iPad端的等位模块的发送信息功能",
   "msgSendModeOption": "消息发送方式选项",
