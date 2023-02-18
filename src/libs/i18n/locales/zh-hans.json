@@ -1,4 +1,13 @@
 {
+  "home": "主页",
+  "waitAndReservation": "等位&预约",
+  "waitManagement": "等位管理",
+  "preManagement": "预约管理",
+  "systemManagement": "系统管理",
+  "accountCenter": "账号中心",
+  "settingManagement": "设置管理",
+
+
   "goToEdit": "前往编辑",
   "businessHours": "营业时间",
   "packageName": "套餐名称",

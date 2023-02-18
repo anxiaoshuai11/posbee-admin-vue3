@@ -1,3 +1,4 @@
+
 export default {
   namespaced: true,
   state: {
@@ -6,6 +7,7 @@ export default {
         title: '主页',
         icon: 'HomeIcon',
         route: 'home',
+        i18nKey: 'home'
       },
       {
         title: 'Customer',
@@ -35,31 +37,37 @@ export default {
       },
       {
         title: '等位&预约',
+        i18nKey: 'waitAndReservation',
         icon: 'HomeIcon',
         // tagVariant: 'light-warning',
         children: [
           {
             title: '等位管理',
             route: 'wait',
+            i18nKey: 'waitManagement'
           },
           {
             title: '预约管理',
             route: 'pre',
+            i18nKey: 'preManagement'
           },
         ],
       },
       {
         title: '系统管理',
+        i18nKey: 'systemManagement',
         icon: 'HomeIcon',
         // tagVariant: 'light-warning',
         children: [
           {
             title: '账号中心',
             route: 'account',
+            i18nKey: 'accountCenter',
           },
           {
             title: '设置管理',
             route: 'setting',
+            i18nKey: 'settingManagement',
           },
         ],
       },

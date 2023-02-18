@@ -1,4 +1,13 @@
 {
+  "home": "Dashboard",
+  "waitAndReservation": "Waitlist & Reservation",
+  "waitManagement": "Waitlist",
+  "preManagement": "Reservation",
+  "systemManagement": "System Management",
+  "accountCenter": "Account Settings",
+  "settingManagement": "System Settings",
+
+
   "goToEdit": "Edit",
   "businessHours": "Business Hours",
   "packageName": "Free Plan, VIP Plan",
