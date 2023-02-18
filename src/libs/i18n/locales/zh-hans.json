@@ -206,7 +206,7 @@
     "merchantCancelAuto": "商家取消预约订单，自动发送该信息",
     "customerCancelAuto": "客户取消预约订单，自动发送该信息",
     "merchantDeleteAuto": "商家删除预约订单，自动发送该信息",
-    "arrivalPoint": "预约的时间已到点，发送该消息",
+    "arrivalPoint": "预约的时间已到点，发送该消息"
   },
 
   "position": {
@@ -235,7 +235,7 @@
     "seatAfter": "入座一段时间后",
     "remindTime": "预约就餐提醒",
     "arrivalPoint": "预约提前提醒",
-    "onTime": "预约到点提醒",
+    "onTime": "预约到点提醒"
   },
 
 
