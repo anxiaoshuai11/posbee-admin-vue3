@@ -8,17 +8,6 @@
     <b-button
       v-ripple.400="'rgba(255, 255, 255, 0.15)'"
       variant="primary"
-      class="btn-icon mb-20"
-      @click.stop="openSide"
-    >
-      <feather-icon
-        icon="AlignLeftIcon"
-        size="16"
-      />
-    </b-button>
-    <b-button
-      v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-      variant="primary"
       class="btn-icon"
       @click="scrollToTop"
     >
@@ -55,9 +44,7 @@ export default {
     return { y, scrollToTop }
   },
   methods: {
-    openSide() {
-      this.$bus.$emit('openSlideNav')
-    }
+
   }
 }
 </script>
@@ -65,7 +52,7 @@ export default {
 <style lang="scss" scoped>
 .btn-scroll-to-top {
   position: fixed;
-    bottom: 5%;
+    bottom: 4rem;
     right: 30px;
     z-index: 99;
 

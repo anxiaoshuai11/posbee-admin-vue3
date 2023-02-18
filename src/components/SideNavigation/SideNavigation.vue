@@ -1,21 +1,35 @@
 <template>
-  <div
-    class="customizer d-none d-md-block pl-32 pt-32"
-    :class="{'open': isCustomizerOpen}"
-    @click.stop
-  >
-    <div class="color999 mb-16">目录</div>
-    <a href="javascript:void(0);"  v-for="(item, index) in position" :key="index">
-      <div
-        ref="position"
-        class="position color333 mb-16"
-        :class="item.active ? 'position-active' : ''"
-        @click.stop="scrollToFun(index)"
+  <div @click.stop>
+    <div
+      class="customizer d-none d-md-block pl-32 pt-32"
+      :class="{'open': isCustomizerOpen}"
+    >
+      <div class="color999 mb-16">目录</div>
+      <a href="javascript:void(0);"  v-for="(item, index) in position" :key="index">
+        <div
+          ref="position"
+          class="position color333 mb-16"
+          :class="item.active ? 'position-active' : ''"
+          @click.stop="scrollToFun(index)"
         >
-        <div v-if="item.secondTitle" class="secondTitle">{{item.label}}</div>
-        <div v-else>{{item.label}}</div>
-      </div>
-    </a>
+          <div v-if="item.secondTitle" class="secondTitle">{{item.label}}</div>
+          <div v-else>{{item.label}}</div>
+        </div>
+      </a>
+    </div>
+    <div class="flex-btn">
+      <b-button
+        v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+        variant="primary"
+        class="btn-icon"
+        @click.stop="openSlideNav"
+      >
+        <feather-icon
+          icon="AlignLeftIcon"
+          size="16"
+        />
+      </b-button>
+    </div>
   </div>
 </template>
 
@@ -34,19 +48,16 @@ export default {
   },
   data() {
     return {
-      isCustomizerOpen: true,
+      isCustomizerOpen: false,
       position: [
         // {id: 'takeNum', label: '排队取号消息', active: false},
       ],
     }
   },
   mounted() {
-    this.$bus.$on('openSlideNav', () => {
-      this.isCustomizerOpen = true
+    document.body.addEventListener('click', () => {
+      this.isCustomizerOpen = false
     })
-    // document.addEventListener('click', () => {
-    //   this.isCustomizerOpen = false
-    // })
   },
   watch: {
     positionId(newVal) {
@@ -66,6 +77,9 @@ export default {
     }
   },
   methods: {
+    openSlideNav() {
+      this.isCustomizerOpen = true
+    },
     scrollToFun(index) {
       this.position = this.position.map((obj, i) => {
         obj.active = false
@@ -99,5 +113,11 @@ export default {
   }
   .secondTitle{
     padding-left: 1.1rem;
+  }
+  .flex-btn{
+    position: fixed;
+    bottom: 8rem;
+    right: 30px;
+    z-index: 99;
   }
 </style>
