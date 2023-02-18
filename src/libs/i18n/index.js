@@ -15,7 +15,7 @@ function loadLocaleMessages() {
   return messages
 }
 export default new VueI18n({
-  locale: 'zh-hans',
-  fallbackLocale: 'zh-hans',
+  locale: 'en',
+  fallbackLocale: 'en',
   messages: loadLocaleMessages(),
 })

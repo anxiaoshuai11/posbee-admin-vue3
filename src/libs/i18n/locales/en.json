@@ -183,6 +183,13 @@
   "sendDeviceCode": "发送设备码",
   "sendDeviceCodeRemark": "您可以选择 邮件/手机短信 将设备码发送给设备的相关人员",
   "email": "Email Address",
+  "labelFrameColor": "Label Frame Color",
+  "editTagClassification": "编辑标签分类",
+  "addTagClassification": "New Label Category",
+  "tagOption": "Label Options",
+
+
+
 
 
   "template": {
@@ -239,24 +246,19 @@
 
 
   "placeholder": {
-    "nameAndMobile": "请输入客户名称/电话",
+    "nameAndMobile": "Search for customer's name or phone number",
     "deviceInputRequired": "必填，设备名称用于设备。例:收银台专用",
     "enterEmail": "输入接收设备码的邮箱地址",
     "enterDeviceCodeMobile": "输入接收设备码的手机号码",
     "enterDeviceCode": "请输入设备名称/设备码",
-    "enterCategoryName": "请输入分类名称",
-    "tagOption": "标签选项",
-    "tag": "标签",
-    "labelFrameColor": "标签框颜色",
-    "editTagClassification": "编辑标签分类",
-    "addTagClassification": "新建标签分类"
+    "enterCategoryName": "请输入分类名称"
   },
 
 
   "confirm": {
     "seat": "是否确认入座？",
-    "signIn": "是否确认签到？",
-    "mealFinished": "是否确认已就餐完成？",
+    "signIn": "Confirm Check-In",
+    "mealFinished": "Confirmation the meal is completed?",
     "restoreAlleles": "是否确认恢复等位？",
     "restoreReservation": "是否确认恢复预约？",
     "signOver": "是否确认过号？",
@@ -265,7 +267,7 @@
     "cancel": "是否确认取消？",
     "deleteDevice": "是否要删除该设备？",
     "unbindDevice": "是否解除绑定该设备？",
-    "deleteTag": "是否删除 “{tagName}” 选项"
+    "deleteTag": "Is the \"{tagName}\" option deleted?"
   },
 
 
@@ -274,29 +276,29 @@
   "copyWaitUrlError": "复制等位网址失败，请重试！",
   "startTimeError": "单条时间段的设置中，结束时间不得早于开始时间，请检查。",
   "timeOverlap": "中时间设置出现时间重叠，请检查。",
-  "durationIntervalRepeated": "等位时长区间出现重复，请检查。",
+  "durationIntervalRepeated": "Duplicate Time Interval, Please Check",
   "timeSettingsProcedure": "时间设置出现时间重叠，请检查。",
-  "copyReservationUrlSuccess": "复制等位网址成功！",
-  "copyReservationUrlError": "复制等位网址失败，请重试！",
+  "copyReservationUrlSuccess": "复制预约网址成功！",
+  "copyReservationUrlError": "复制预约网址失败，请重试！",
 
 
-  "closeBtn": "关闭",
-  "query": "查询",
-  "reset": "重置",
-  "save": "保存",
-  "nextStep": "下一步",
-  "modify": "修改",
-  "edit": "编辑",
+  "closeBtn": "Cancel",
+  "query": "Search",
+  "reset": "Reset",
+  "save": "Save",
+  "nextStep": "Next",
+  "modify": "Edit",
+  "edit": "Edit",
   "nextStepCreatDeviceCode": "下一步，生成设备码",
   "moveUp": "上移",
   "moveDown": "下移",
 
 
-  "Monday": "星期一",
-  "Tuesday": "星期二",
-  "Wednesday": "星期三",
-  "Thursday": "星期四",
-  "Friday": "星期五",
-  "Saturday": "星期六",
-  "Sunday": "星期日"
+  "Monday": "Monday",
+  "Tuesday": "Tuesday",
+  "Wednesday": "Wednesday",
+  "Thursday": "Thursday",
+  "Friday": "Friday",
+  "Saturday": "Saturday",
+  "Sunday": "Sunday"
 }

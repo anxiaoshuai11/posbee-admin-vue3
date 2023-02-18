@@ -184,6 +184,11 @@
   "sendDeviceCode": "发送设备码",
   "sendDeviceCodeRemark": "您可以选择 邮件/手机短信 将设备码发送给设备的相关人员",
   "email": "邮箱",
+  "labelFrameColor": "标签框颜色",
+  "editTagClassification": "编辑标签分类",
+  "addTagClassification": "新建标签分类",
+  "tagOption": "标签选项",
+
 
 
   "template": {
@@ -245,12 +250,7 @@
     "enterEmail": "输入接收设备码的邮箱地址",
     "enterDeviceCodeMobile": "输入接收设备码的手机号码",
     "enterDeviceCode": "请输入设备名称/设备码",
-    "enterCategoryName": "请输入分类名称",
-    "tagOption": "标签选项",
-    "tag": "标签",
-    "labelFrameColor": "标签框颜色",
-    "editTagClassification": "编辑标签分类",
-    "addTagClassification": "新建标签分类"
+    "enterCategoryName": "请输入分类名称"
   },
 
 
