@@ -196,8 +196,15 @@
   "editTagClassification": "编辑标签分类",
   "addTagClassification": "New Label Category",
   "tagOption": "Label Options",
-
-
+  "SMSpreview": "Preview SMS",
+  "insertVariable": "Insert Variable",
+  "merchantName": "Location Name",
+  "waitNumber": "Waiting Number",
+  "feedbackURL": "反馈URL",
+  "dayTime": "时间",
+  "automaticTime": "自动过号时间",
+  "reservationPeople": "预约人数",
+  "reminderTime": "提醒时间",
 
 
 
@@ -260,7 +267,8 @@
     "enterEmail": "输入接收设备码的邮箱地址",
     "enterDeviceCodeMobile": "输入接收设备码的手机号码",
     "enterDeviceCode": "请输入设备名称/设备码",
-    "enterCategoryName": "请输入分类名称"
+    "enterCategoryName": "请输入分类名称",
+    "smsTemplate": "输入短信内容，可混合插入变量"
   },
 
 

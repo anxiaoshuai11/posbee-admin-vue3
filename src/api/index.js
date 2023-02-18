@@ -43,7 +43,7 @@ const request = axios.create({
 // 设置请求拦截器
 request.interceptors.request.use((config) => {
   //设置多语言
-  config.headers.lang = 'zh-hans'
+  config.headers.lang = Vue.prototype.$bus.$i18n.locale
   // 获取本地token
   if (store.state.user.userInfo) {
     // 如果本地有TOEKN则携带

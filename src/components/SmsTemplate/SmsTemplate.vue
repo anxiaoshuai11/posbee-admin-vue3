@@ -21,7 +21,14 @@
       :variable="variableArr"
       :previewRemark="previewRemark">
     </SmsEditor>
-    <b-button v-show="showSaveBtn" class="w-95 mt-40" variant="primary" @click="saveFun">保存</b-button>
+    <!--保存-->
+    <b-button
+      v-show="showSaveBtn"
+      class="w-95 mt-40"
+      variant="primary"
+      @click="saveFun">
+      {{$t('save')}}
+    </b-button>
   </div>
 </template>
 
@@ -75,23 +82,32 @@
     },
     data() {
       this.allVariable = [
-        {key: 'merchant_name', text: '客户名称'},
-        {key: 'customer_name', text: '门店名称'},
-        {key: 'wait_num', text: '等位号码'},
-        {key: 'invite_url', text: '等位URL'},
-        {key: 'feedback_url', text: '反馈URL'},
+        //客户名称
+        {key: 'customer_name', text: this.$t('customerName')},
+        //门店名称
+        {key: 'merchant_name', text: this.$t('merchantName')},
+        //等位号码
+        {key: 'wait_num', text: this.$t('waitNumber')},
+        //等位URL
+        {key: 'invite_url', text: this.$t('waitUrl')},
+        //反馈URL
+        {key: 'feedback_url', text: this.$t('feedbackURL')},
         // {key: 'wait_num', text: '桌号'},
-        {key: 'people_num', text: '就餐人数'},
-        {key: 'time', text: '时间'},
-        {key: 'noshow_time', text: '自动过号时间'},
+        //就餐人数
+        {key: 'people_num', text: this.$t('numberDiners')},
+        //时间
+        {key: 'time', text: this.$t('dayTime')},
+        //自动过号时间
+        {key: 'noshow_time', text: this.$t('automaticTime')},
         //以下为预约的
-        {key: 'reservation_time', text: '预约时间'},
-        {key: 'notice_url', text: '预约URL'},
-        {key: 'customer_num', text: '预约人数'},
-        {key: 'merchant_name', text: '客户名称'},
-        {key: 'customer_name', text: '门店名称'},
-        {key: 'customer_num', text: '预约人数'},
-        {key: 'time', text: '提醒时间'}
+        //预约时间
+        {key: 'reservation_time', text: this.$t('reservationTime')},
+        //预约URL
+        {key: 'notice_url', text: this.$t('reservationURL')},
+        //预约人数
+        {key: 'customer_num', text: this.$t('reservationPeople')},
+        //提醒时间
+        {key: 'time', text: this.$t('reminderTime')}
       ]
       return{
         switchChecked: false,

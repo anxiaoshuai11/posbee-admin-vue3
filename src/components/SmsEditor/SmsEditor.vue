@@ -6,14 +6,15 @@
         class="editor--contentWrp"
         v-html="editorHTML"
         contentEditable
-        placeholder="输入短信内容，可混合插入变量"
+        :placeholder="$t('placeholder.smsTemplate')"
         @click="editorClickFun"
         @keyup="getCursorPosition"
         @blur="blurFun">
 
       </div>
       <div class="editor--previewWrp pl-40 pr-40 pt-40">
-        <div class="color999">短信预览</div>
+        <!--短信预览-->
+        <div class="color999">{{$t('SMSpreview')}}</div>
         <div class="mt-20 color333">
           <div>{{previewText}}</div>
           <div v-if="previewRemark && previewText">{{previewRemark}}</div>
@@ -21,7 +22,8 @@
       </div>
     </div>
     <div class="editor--variableWrp mt-20  d-flex align-items-center">
-      <span class="mr-20 font-weight-bolder color333">插入变量</span>
+      <!--插入变量-->
+      <span class="mr-20 font-weight-bolder color333">{{$t('insertVariable')}}</span>
       <div class="tag mr-10" v-for="(item, index) in variableArr" :key="index" @click="addVariableFun(item)">
         <span>{{item.text}}</span>
       </div>
