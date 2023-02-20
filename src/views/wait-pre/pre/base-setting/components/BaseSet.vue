@@ -31,7 +31,7 @@
           </b-form-checkbox>
         </div>
         <!--仅适用于客户预约界面-->
-        <div class="color999 font-small-2 mt-12">*{{$t('onlyCustomerPre')}}</div>
+        <div class="color999 font-small-2 mt-12">{{$t('onlyCustomerPre')}}</div>
       </b-col>
       <!--预约备注功能-->
       <b-col lg="2" md=4 sm="12">
@@ -47,7 +47,7 @@
           </b-form-checkbox>
         </div>
         <!--仅适用于客户预约界面-->
-        <div class="color999 font-small-2 mt-12">*{{$t('onlyCustomerPre')}}</div>
+        <div class="color999 font-small-2 mt-12">{{$t('onlyCustomerPre')}}</div>
       </b-col>
     </b-row>
     <!--在等位列表页，提前多久展示临近的预约信息-->
@@ -66,7 +66,7 @@
       <b-button class="w-95 ml-20"  variant="primary" @click="preShowSave">{{$t('save')}}</b-button>
     </div>
     <!--仅适用于门店IPad端-->
-    <div class="mt-12 color999 font-small-2">*{{$t('storeIPadOnly')}}</div>
+    <div class="mt-12 color999 font-small-2">{{$t('storeIPadOnly')}}</div>
     <!--每天一个手机号允许预约的次数-->
     <div class="d-flex align-items-center mt-40">
       <div class="color333 mr-16">{{$t('mobilePreNum')}}</div>
@@ -75,7 +75,7 @@
       <b-button class="w-95 ml-20"  variant="primary" @click="limitNumSave">{{$t('save')}}</b-button>
     </div>
     <!--仅适用于客户预约界面-->
-    <div class="mt-12 color999 font-small-2">*{{$t('onlyCustomerPre')}}</div>
+    <div class="mt-12 color999 font-small-2">{{$t('onlyCustomerPre')}}</div>
   </div>
 </template>
 

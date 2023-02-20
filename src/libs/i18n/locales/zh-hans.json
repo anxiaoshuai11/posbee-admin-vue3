@@ -96,9 +96,9 @@
   "minNumPeople": "最小人数",
   "maxNumPeople": "最大人数",
   "to": "至",
-  "peopleRemark": "设置成功后，在线排队取号页面的就餐人数选项就会根据以上配置展示。门店IPad、后台不受限制",
+  "peopleRemark": "* 设置成功后，在线排队取号页面的就餐人数选项就会根据以上配置展示。门店IPad、后台不受限制",
   "addWaitingTimeLimit": "添加等位时间限制（线上）",
-  "waitLimitRemark": "设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单",
+  "waitLimitRemark": "* 设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单",
   "customerWaitSetting": "客户等待时长区间设置",
   "dailySetting": "按天设置",
   "weeklySetting": "按周设置",
@@ -130,7 +130,7 @@
   "remindMealArrives": "就餐到时提醒",
   "onlineAppointmentTimeLimit": "预约时间限制（线上）",
   "appointmentTimeLimit": "预约时间限制",
-  "optionsBookingTimeRemark": "客户可预约时间选项为：从开始时间开始每间隔",
+  "optionsBookingTimeRemark": "* 客户可预约时间选项为：从开始时间开始每间隔",
   "showOne": "展示一个",
   "reservationsLimited": "预约就餐人数限制",
   "dayNum": "天数",
@@ -138,10 +138,10 @@
   "reservationBaseSet": "预约基础设置",
   "onlineReservationSwitch": "在线预约功能开关",
   "reservationSMSver": "预约短信验证",
-  "onlyCustomerPre": "仅适用于客户预约界面",
+  "onlyCustomerPre": "* 仅适用于客户预约界面",
   "reservationRemarkFun": "预约备注功能",
   "longTimeShow": "在等位列表页，提前多久展示临近的预约信息",
-  "storeIPadOnly": "仅适用于门店IPad端",
+  "storeIPadOnly": "* 仅适用于门店IPad端",
   "mobilePreNum": "每天一个手机号允许预约的次数",
   "time":"次",
   "frequency": "次数",
@@ -207,6 +207,18 @@
   "reservationPeople": "预约人数",
   "reminderTime": "提醒时间",
   "directory": "目录",
+  "billingRecord": "账单记录",
+  "billingEmailSetup": "账单邮箱设置",
+  "paymentTime": "付款时间",
+  "effectiveTime": "生效时间",
+  "totalRowsText": "总共 {totalRows} 个项目",
+  "10pieces": "10条/页",
+  "25pieces": "25条/页",
+  "50pieces": "50条/页",
+  "100pieces": "100条/页",
+  "lookForward": "敬请期待~",
+  "packageDetails": "套餐详情",
+
 
 
   "template": {
@@ -269,7 +281,8 @@
     "enterDeviceCodeMobile": "输入接收设备码的手机号码",
     "enterDeviceCode": "请输入设备名称/设备码",
     "enterCategoryName": "请输入分类名称",
-    "smsTemplate": "输入短信内容，可混合插入变量"
+    "smsTemplate": "输入短信内容，可混合插入变量",
+    "enterContent": "请输入内容"
   },
 
 
@@ -310,6 +323,8 @@
   "nextStepCreatDeviceCode": "下一步，生成设备码",
   "moveUp": "上移",
   "moveDown": "下移",
+  "downloadBill": "下载账单",
+  "sendEmail": "发至邮箱",
 
 
   "Monday": "星期一",

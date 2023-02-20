@@ -206,6 +206,17 @@
   "reservationPeople": "预约人数",
   "reminderTime": "提醒时间",
   "directory": "目录",
+  "billingRecord": "Billing History",
+  "billingEmailSetup": "Billing Email Settings",
+  "paymentTime": "Payment date",
+  "effectiveTime": "Effective date",
+  "totalRowsText": "总共 {totalRows} 个项目",
+  "10pieces": "10条/页",
+  "25pieces": "25条/页",
+  "50pieces": "50条/页",
+  "100pieces": "100条/页",
+  "lookForward": "敬请期待~",
+  "packageDetails": "套餐详情",
 
 
 
@@ -269,7 +280,8 @@
     "enterDeviceCodeMobile": "输入接收设备码的手机号码",
     "enterDeviceCode": "请输入设备名称/设备码",
     "enterCategoryName": "请输入分类名称",
-    "smsTemplate": "输入短信内容，可混合插入变量"
+    "smsTemplate": "输入短信内容，可混合插入变量",
+    "enterContent": "请输入内容"
   },
 
 
@@ -310,6 +322,8 @@
   "nextStepCreatDeviceCode": "下一步，生成设备码",
   "moveUp": "上移",
   "moveDown": "下移",
+  "downloadBill": "Download Statement",
+  "sendEmail": "发至邮箱",
 
 
   "Monday": "Monday",

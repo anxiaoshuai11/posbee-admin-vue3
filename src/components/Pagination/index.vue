@@ -17,7 +17,8 @@
         :sm="showEntries ? 6 : 12"
         class="d-flex align-items-center justify-content-center justify-content-sm-end"
       >
-        <div class="mr-2 font-small-3 font-small-4 color999">总共{{totalRows}}个项目</div>
+        <!--总共{{totalRows}}个项目总共{{totalRows}}个项目-->
+        <div class="mr-2 font-small-3 font-small-4 color999">{{totalRowsText}}</div>
         <b-pagination
           v-model="pagination.pageNum"
           :total-rows="totalRows"
@@ -74,16 +75,24 @@
           pageNum: 1,
           pageSize: 10
         },
+        //10条/页
         curPageSize: '10条/页',
         pageOptions: [
-          {text: '10条/页', value: 10},
-          {text: '25条/页', value: 25},
-          {text: '50条/页', value: 50},
-          {text: '100条/页', value: 100},
+          //10条/页
+          {text: this.$t('10pieces'), value: 10},
+          //25条/页
+          {text: this.$t('25pieces'), value: 25},
+          //50条/页
+          {text: this.$t('50pieces'), value: 50},
+          //100条/页
+          {text: this.$t('100pieces'), value: 100},
         ]
       }
     },
     computed: {
+      totalRowsText() {
+        return this.langReplace(this.$t('totalRowsText'), String(this.totalRows))
+      },
       dataMeta() {
         const localItemsCount = this.tableData.length
         return {

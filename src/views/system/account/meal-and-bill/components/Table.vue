@@ -2,35 +2,45 @@
   <div class="default-card pb-40 mt-12">
     <div class="p-40">
       <div class="d-flex justify-content-between">
-        <LineTitle title="账单记录"></LineTitle>
-        <b-button variant="primary" size="sm" @click="$refs['EmailSetModal'].visible = true">账单邮箱设置</b-button>
+        <!--账单记录-->
+        <LineTitle :title="$t('billingRecord')"></LineTitle>
+        <b-button
+          variant="primary"
+          size="sm"
+          @click="$bus.$emit('underDevelopment')">
+          {{$t('billingEmailSetup')}}
+        </b-button>
       </div>
       <b-row class="mt-20">
         <b-col lg="4" md="6" sm="12">
-          <b-form-group label="订单号" label-for="input-default">
-            <b-form-input placeholder="请输入内容"/>
+          <!--订单号-->
+          <b-form-group :label="$t('orderNumber')" label-for="input-default">
+            <b-form-input :placeholder="$t('placeholder.enterContent')"/>
           </b-form-group>
         </b-col>
         <b-col lg="4" md="6" sm="12">
-          <b-form-group label="付款时间" label-for="input-default">
+          <!--付款时间-->
+          <b-form-group :label="$t('paymentTime')" label-for="input-default">
+            <!--开始日期 / 结束日期 -->
             <el-date-picker
               v-model="paymentTime"
               type="datetimerange"
               align="right"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
+              :start-placeholder="$t('startDate')"
+              :end-placeholder="$t('endDate')"
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </b-form-group>
         </b-col>
         <b-col lg="4" md="6" sm="12">
-          <b-form-group label="生效时间" label-for="input-default">
+          <!--生效时间-->
+          <b-form-group :label="$t('effectiveTime')" label-for="input-default">
             <el-date-picker
               v-model="paymentTime"
               type="datetimerange"
               align="right"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
+              :start-placeholder="$t('startDate')"
+              :end-placeholder="$t('endDate')"
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </b-form-group>
@@ -38,8 +48,18 @@
       </b-row>
       <b-row>
         <b-col cols="12">
-          <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-95">查询</b-button>
-          <b-button class="resetBtn w-95 cancel-btn ml-20" variant="outline-primary">重置</b-button>
+          <!--查询-->
+          <b-button
+            v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+            variant="primary"
+            class="w-95"
+            @click="$bus.$emit('underDevelopment')">{{$t('query')}}
+          </b-button>
+          <!--重置-->
+          <b-button
+            class="resetBtn w-95 cancel-btn ml-20"
+            variant="outline-primary" @click="">{{$t('reset')}}
+          </b-button>
         </b-col>
       </b-row>
     </div>
@@ -88,9 +108,12 @@
         </div>
       </template>
       <template #cell(actions)="data" class="ws-noWrp">
-        <b-button variant="flat-primary" class="p-0" @click="detailModalFun">详情</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-16" @click="">下载账单</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-16" @click="">发至邮箱</b-button>
+        <!--详情-->
+        <b-button variant="flat-primary" class="p-0" @click="detailModalFun">{{$t('details')}}</b-button>
+        <!--下载账单-->
+        <b-button variant="flat-primary" class="p-0 ml-16" @click="">{{$t('downloadBill')}}</b-button>
+        <!--发至邮箱-->
+        <b-button variant="flat-primary" class="p-0 ml-16" @click="">{{$t('sendEmail')}}</b-button>
       </template>
     </b-table>
     <Pagination
@@ -118,17 +141,25 @@
         currentPage: 1,
         totalRows: 1,
         tableColumns: [
-          { key: 'userInfo', label: '客户信息' },
-          { key: 'tableInfo', label: '桌位信息' },
-          { key: 'arrivalTime', label: '到店时间' },
-          { key: 'submitTime', label: '提交时间' },
-          {key: 'orderStatus', label: '订单状态'},
-          {key: 'source', label: '来源渠道'},
-          {key: 'remark', label: '备注'},
-          { key: 'actions' , label: '操作'},
+          //客户信息
+          { key: 'userInfo', label: this.$t('customerInfo') },
+          //桌位信息
+          { key: 'tableInfo', label: this.$t('tableInfo') },
+          //到店时间
+          { key: 'arrivalTime', label: this.$t('arrivalTime') },
+          //提交时间
+          { key: 'submitTime', label: this.$t('creatTime')},
+          //订单状态
+          {key: 'orderStatus', label: this},
+          //来源渠道
+          {key: 'source', label: this.$t('source')},
+          //备注
+          {key: 'remark', label: this.$t('remark')},
+          //操作
+          { key: 'actions' , label: this.$t('actions')},
         ],
         tableData: [
-          {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
+          // {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
         ],
         paymentTime: ''
       }

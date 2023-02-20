@@ -4,12 +4,16 @@
       <b-col class="d-flex align-items-center" lg="6" md="12" sm="12">
         <b-avatar
           size="4.57rem"
-          :src="require('@/assets/images/portrait/small/avatar-s-20.jpg')"
-        />
+          :src="merchantDetail.headImg"
+          variant="light-primary"
+          class="badge-minimal"
+        >
+          <feather-icon v-if="!merchantDetail.headImg" icon="UserIcon" size="40" />
+        </b-avatar>
         <div class="ml-16">
-          <div class="font-weight-bolder color333">仓山万达大丰收旗舰店</div>
-          <div class="mt-8 color999">+1 20492912999</div>
-          <div class="mt-8 color999">9999 Buford Hwy NE, Chamblee, GA 30342, USA</div>
+          <div class="font-weight-bolder color333">{{merchantDetail.merchantName}}</div>
+          <div class="mt-8 color999">{{merchantDetail.concatMobile}}</div>
+          <div class="mt-8 color999">{{merchantDetail.address}}</div>
         </div>
       </b-col>
       <b-col lg="6" md="12" sm="12">
@@ -17,17 +21,23 @@
           <div class="mealWrp--imageWrp">
             <img class="mealWrp--imageWrp-image" src="../../../../../assets/image/meal-and-bill/meal.png" alt="">
           </div>
-          <div class="mealWrp--infoWrp ml-20">
-            <div class="color333 font-weight-bolder">基础套餐</div>
-            <div class="mt-8 mb-8">2022-12-12 至 2023-12-12</div>
+          <div class=" ml-20">
+            <!--基础套餐-->
+            <div class="color333 font-weight-bolder">{{$t('basePackage')}}</div>
+            <!--<div class="mt-8 mb-8">2022-12-12 至 2023-12-12</div>-->
             <div>
-              <b-button variant="flat-warning" class="p-0 d-flex align-items-center" @click="">
-                <span>套餐详情</span>
+              <b-button variant="flat-warning" class="p-0 d-flex align-items-center" @click="$bus.$emit('underDevelopment')">
+                <!--套餐详情-->
+                <span>{{$t('packageDetails')}}</span>
                 <feather-icon icon="ChevronRightIcon" size="18"/>
               </b-button>
             </div>
           </div>
-          <b-button variant="warning" class="mt-auto mb-auto ml-auto" @click="">去升级</b-button>
+          <!--去升级-->
+          <b-button
+            variant="warning"
+            class="mt-auto mb-auto ml-auto"
+            @click="$bus.$emit('underDevelopment')">{{$t('toUpgrade')}}</b-button>
         </div>
       </b-col>
     </b-row>
@@ -35,9 +45,14 @@
 </template>
 
 <script>
-
+  import {mapState} from 'vuex'
   export default {
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
+    methods: {
 
+    }
   }
 
 </script>
@@ -60,9 +75,6 @@
       &-image{
         width: 2.28rem;
       }
-    }
-    &--infoWrp{
-
     }
   }
 

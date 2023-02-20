@@ -13,6 +13,16 @@
     components: {
       Merchant,
       Table
+    },
+    mounted() {
+      this.$bus.$on('underDevelopment', () => {
+        this.$message.show({
+          title: 'Info',
+          //敬请期待
+          text: this.$t('lookForward'),
+          variant: 'info'
+        })
+      })
     }
   }
 

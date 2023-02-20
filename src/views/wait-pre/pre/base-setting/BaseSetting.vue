@@ -28,7 +28,7 @@
       </b-row>
       <div class="d-flex align-items-center mt-20">
         <!--客户可预约时间选项为：从开始时间开始每间隔-->
-        <div>*{{$t('optionsBookingTimeRemark')}}</div>
+        <div>{{$t('optionsBookingTimeRemark')}}</div>
         <v-select
           class="mr-16 ml-16"
           style="width: 110px"
