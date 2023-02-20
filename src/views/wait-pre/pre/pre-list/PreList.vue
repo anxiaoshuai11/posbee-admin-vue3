@@ -270,7 +270,7 @@
         })
       },
       queryList() {
-        this.throttleFun(() => {
+        this.debounceFun(() => {
           console.log('====我是节流函数')
           //查询状态的tabs是否包含其中,实现联动
           let obj = this.statusTabs.some(item => item.status === this.status)
@@ -286,7 +286,7 @@
             })
           }
           this.getPreList()
-        })
+        })()
       },
       resetSearchBtn() {
         this.orderStatus = this.$options.data().orderStatus

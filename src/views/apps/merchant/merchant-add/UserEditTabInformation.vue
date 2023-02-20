@@ -486,7 +486,7 @@
           if(!success) {
             return
           }
-          this.throttleFun(() => {
+          this.debounceFun(() => {
             //防止生成多个一样的店铺
             const form = JSON.parse(JSON.stringify(this.form))
             form.businessTime = JSON.stringify(form.businessTime)
