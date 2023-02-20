@@ -12,7 +12,7 @@
            <span class="color333 font-small-4">{{$t('applyAll')}}</span>
          </b-button>
          <b-form-checkbox
-           :checked="week.switch"
+           :checked="week.status"
            name="check-button"
            switch
            inline
@@ -43,6 +43,12 @@
     components: {
       TimePicker
     },
+    props: {
+      value: {
+        type: Array,
+        default: () => []
+      }
+    },
     data() {
       return{
         weekTime: []
@@ -54,6 +60,12 @@
           this.$emit('change', newVal)
         },
         deep: true
+      },
+      value: {
+        handler(newVal) {
+          this.weekTime = newVal
+        },
+        immediate: true
       }
     },
     methods: {
@@ -67,7 +79,7 @@
           //当天
           let today = dateFormate(new Date(), 'yyyy/MM/dd')
           //开启的都需要校验
-          let needCheckArr = this.weekTime.filter(item => item.switch)
+          let needCheckArr = this.weekTime.filter(item => item.status)
 
           //是否都满足条件
           let checkArr = needCheckArr.map(week => {
@@ -141,7 +153,7 @@
         })
       },
       weekSwitchChange(val, weekIndex) {
-        this.weekTime[weekIndex].switch = val
+        this.weekTime[weekIndex].status = val
       }
     }
   }

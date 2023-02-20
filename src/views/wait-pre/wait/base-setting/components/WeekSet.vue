@@ -12,7 +12,7 @@
            <span class="color333 font-small-4">{{$t('applyAll')}}</span>
          </b-button>
          <b-form-checkbox
-           :checked="week.enable"
+           :checked="week.status"
            name="check-button"
            switch
            inline
@@ -79,7 +79,7 @@
           //当天
           let today = dateFormate(new Date(), 'yyyy/MM/dd')
           //开启的都需要校验
-          let needCheckArr = this.weekTime.filter(item => item.enable)
+          let needCheckArr = this.weekTime.filter(item => item.status)
 
           //是否都满足条件
           let checkArr = needCheckArr.map(week => {
@@ -154,7 +154,7 @@
         })
       },
       weekSwitchChange(val, weekIndex) {
-        this.weekTime[weekIndex].enable = val
+        this.weekTime[weekIndex].status = val
       }
     }
   }

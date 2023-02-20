@@ -2,7 +2,7 @@
   <b-nav-item-dropdown
     right
     toggle-class="d-flex align-items-center dropdown-user-link"
-    class="dropdown-user"
+    class="dropdown-user ml-1"
   >
     <template #button-content v-if="!visitToken">
       <div class="d-sm-flex d-none user-nav">

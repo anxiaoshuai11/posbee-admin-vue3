@@ -36,7 +36,7 @@
     },
     methods: {
       limitSave() {
-        if(!this.availableDay.trim()) {
+        if(!String(this.availableDay).trim()) {
           return
         }
         set_online_available_limit({

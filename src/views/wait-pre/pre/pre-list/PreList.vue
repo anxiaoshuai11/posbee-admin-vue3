@@ -8,7 +8,7 @@
             :label="$t('customerInfo')"
             label-for="input-default"
           >
-            <b-form-input v-model="keyword" placeholder="请输入客户名称/电话"/>
+            <b-form-input v-model="keyword" :placeholder="$t('placeholder.nameAndMobile')"/>
           </b-form-group>
         </b-col>
         <b-col cols="12" md="4">
@@ -43,7 +43,7 @@
         </b-col>
       </b-row>
       <b-row>
-        <b-col cols="12" lg="4" md="7">
+        <b-col lg="12" md="12" class="d-flex align-items-center flex-wrap">
           <!--到店时间-->
           <b-form-group
             :label="$t('arrivalTime')"
@@ -59,23 +59,23 @@
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </b-form-group>
-        </b-col>
-        <b-col cols="12" lg="3" md="4" class="d-flex align-items-center">
-          <!--查询-->
-          <b-button
-            v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-            variant="primary"
-            class="w-95"
-            @click="queryList"
-          >
-            {{$t('query')}}
-          </b-button>
-          <!--重置-->
-          <b-button
-            class="resetBtn w-95 cancel-btn"
-            variant="outline-primary"
-            @click="resetSearchBtn"> {{$t('reset')}}
-          </b-button>
+          <div class="ml-lg-4 ml-md-2 ml-sm-0">
+            <!--查询-->
+            <b-button
+              v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+              variant="primary"
+              class="w-95"
+              @click="queryList"
+            >
+              {{$t('query')}}
+            </b-button>
+            <!--重置-->
+            <b-button
+              class="resetBtn w-95 cancel-btn"
+              variant="outline-primary"
+              @click="resetSearchBtn"> {{$t('reset')}}
+            </b-button>
+          </div>
         </b-col>
       </b-row>
     </b-form>
@@ -270,20 +270,23 @@
         })
       },
       queryList() {
-        //查询状态的tabs是否包含其中,实现联动
-        let obj = this.statusTabs.some(item => item.status === this.status)
-        if(obj) {
-          this.statusTabs = this.statusTabs.map(item => {
-            item.active = item.status === this.status
-            return item
-          })
-        }else {
-          this.statusTabs = this.statusTabs.map((item, index) => {
-            item.active = index === 0
-            return item
-          })
-        }
-        this.getPreList()
+        this.throttleFun(() => {
+          console.log('====我是节流函数')
+          //查询状态的tabs是否包含其中,实现联动
+          let obj = this.statusTabs.some(item => item.status === this.status)
+          if(obj) {
+            this.statusTabs = this.statusTabs.map(item => {
+              item.active = item.status === this.status
+              return item
+            })
+          }else {
+            this.statusTabs = this.statusTabs.map((item, index) => {
+              item.active = index === 0
+              return item
+            })
+          }
+          this.getPreList()
+        })
       },
       resetSearchBtn() {
         this.orderStatus = this.$options.data().orderStatus
@@ -324,7 +327,9 @@
       }
     }
   }
-
+  ::v-deep .el-date-editor{
+    width: 450px;
+  }
   .resetBtn {
     margin-left: 20px;
   }

@@ -6,7 +6,8 @@
         style="width: 200px"
         :options="merchantList"
         :clearable="false"
-    /></b-col>
+       />
+    </b-col>
   </b-row>
 </template>
 

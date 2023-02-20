@@ -14,3 +14,27 @@ Vue.prototype.langReplace = function (text, variable) {
     return str
   }
 }
+
+//节流函数
+Vue.prototype.throttleFun = function (func, delay=3000) {
+  let timer = null
+  let startTime = Date.now()
+  return function () {
+    // 结束时间
+    let curTime = Date.now()
+    // 间隔时间 = 延迟的时间 - （结束时间戳 - 开始时间戳）
+    let interval = delay - (curTime - startTime)
+    let th = this
+    let args = arguments
+    clearTimeout(timer)
+    if (interval <= 0) {
+      // 证明可以触发了
+      func.apply(th, args)
+      // 重新计算开始时间
+      startTime = Date.now()
+    } else {
+      // 继续等待
+      timer = setTimeout(func, interval)
+    }
+  }
+}

@@ -29,7 +29,7 @@
       <!--插入变量-->
       <span class="mr-20 font-weight-bolder color333">{{$t('insertVariable')}}</span>
       <div class="tag mr-10" v-for="(item, index) in variableArr" :key="index" @click="addVariableFun(item)">
-        <span>{{item.text}}</span>
+        <span class="font-weight-bolder">{{item.text}}</span>
       </div>
     </div>
   </div>
@@ -212,6 +212,7 @@
       font-size: 0.85rem;
       color: #695AFF;
       margin: 0 0.41rem;
+      font-weight: bolder;
       .iconClose{
         width: 1rem;
         height: 1rem;

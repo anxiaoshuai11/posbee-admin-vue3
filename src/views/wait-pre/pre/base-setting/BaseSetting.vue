@@ -10,7 +10,7 @@
     <div class="default-card mt-12 p-4">
       <div class="color333 font-weight-bolder">{{$t('onlineAppointmentTimeLimit')}}</div>
       <b-row class="mt-2">
-        <b-col cols="12" md="2">
+        <b-col cols="12" lg="2" md="2">
           <v-select
             v-model="limitTmeType"
             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -26,12 +26,12 @@
           <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'"></WeekSet>
         </b-col>
       </b-row>
-      <div class="d-flex align-items-center mt-20">
+      <div class="d-flex align-items-center mt-20 flex-wrap">
         <!--客户可预约时间选项为：从开始时间开始每间隔-->
         <div>{{$t('optionsBookingTimeRemark')}}</div>
         <v-select
           class="mr-16 ml-16"
-          style="width: 110px"
+          style="width: 150px"
           v-model="interval"
           :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
           label="title"
@@ -216,6 +216,7 @@
               }
               return week
             })
+            console.log("==this.weekSetTimeArr", this.weekSetTimeArr)
           }
         })
       },
