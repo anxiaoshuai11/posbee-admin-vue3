@@ -10,32 +10,6 @@ export default {
         i18nKey: 'home'
       },
       {
-        title: 'Customer',
-        icon: 'UserIcon',
-        route: 'apps-users-list',
-      },
-      {
-        title: 'Chat',
-        route: 'apps-chat',
-        tag: '',
-        icon: 'MessageSquareIcon',
-      },
-      {
-        title: 'Merchant',
-        route: 'apps-merchant-list',
-        icon: 'MenuIcon',
-      },
-      {
-        title: 'CheckIn',
-        route: 'apps-checkin-list',
-        icon: 'MapPinIcon',
-      },
-      {
-        title: 'Feedback',
-        route: 'apps-feedback-list',
-        icon: 'InfoIcon',
-      },
-      {
         title: '等位&预约',
         i18nKey: 'waitAndReservation',
         icon: 'HomeIcon',
@@ -71,6 +45,32 @@ export default {
           },
         ],
       },
+      {
+        title: 'Customer',
+        icon: 'UserIcon',
+        route: 'apps-users-list',
+      },
+      {
+        title: 'Chat',
+        route: 'apps-chat',
+        tag: '',
+        icon: 'MessageSquareIcon',
+      },
+      {
+        title: 'Merchant',
+        route: 'apps-merchant-list',
+        icon: 'MenuIcon',
+      },
+      {
+        title: 'CheckIn',
+        route: 'apps-checkin-list',
+        icon: 'MapPinIcon',
+      },
+      {
+        title: 'Feedback',
+        route: 'apps-feedback-list',
+        icon: 'InfoIcon',
+      }
     ],
   },
   getters: {},

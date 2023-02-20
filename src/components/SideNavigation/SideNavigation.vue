@@ -4,7 +4,7 @@
       class="customizer d-none d-md-block pl-32 pt-32"
       :class="{'open': isCustomizerOpen}"
     >
-      <div class="color999 mb-16">目录</div>
+      <div class="color999 mb-16">{{$t('directory')}}</div>
       <a href="javascript:void(0);"  v-for="(item, index) in position" :key="index">
         <div
           ref="position"

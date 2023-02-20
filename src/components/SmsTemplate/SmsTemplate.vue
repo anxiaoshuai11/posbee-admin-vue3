@@ -82,31 +82,31 @@
     data() {
       this.allVariable = [
         //客户名称
-        {key: 'customer_name', text: this.$t('customerName')},
+        {key: 'customer_name', text: this.$t('customerName'), value: 'Lily'},
         //门店名称
-        {key: 'merchant_name', text: this.$t('merchantName')},
+        {key: 'merchant_name', text: this.$t('merchantName'), value: 'POSBEE'},
         //等位号码
-        {key: 'wait_num', text: this.$t('waitNumber')},
+        {key: 'wait_num', text: this.$t('waitNumber'), value: 'Axx'},
         //等位URL
-        {key: 'invite_url', text: this.$t('waitUrl')},
+        {key: 'invite_url', text: this.$t('waitUrl'), value: 'https://xxxxx'},
         //反馈URL
-        {key: 'feedback_url', text: this.$t('feedbackURL')},
+        {key: 'feedback_url', text: this.$t('feedbackURL'), value: 'https://xxxxx'},
         // {key: 'wait_num', text: '桌号'},
         //就餐人数
-        {key: 'people_num', text: this.$t('numberDiners')},
+        {key: 'people_num', text: this.$t('numberDiners'), value: 'xxx'},
         //时间
-        {key: 'time', text: this.$t('dayTime')},
+        {key: 'time', text: this.$t('dayTime'), isTime: true, value: 'xxxx-xx-xx xx:xx'},
         //自动过号时间
-        {key: 'noshow_time', text: this.$t('automaticTime')},
+        {key: 'noshow_time', text: this.$t('automaticTime'), isTime: true, value: 'xxxx-xx-xx xx:xx'},
         //以下为预约的
         //预约时间
-        {key: 'reservation_time', text: this.$t('reservationTime')},
+        {key: 'reservation_time', text: this.$t('reservationTime'),isTime: true, value: 'xxxx-xx-xx xx:xx'},
         //预约URL
-        {key: 'notice_url', text: this.$t('reservationURL')},
+        {key: 'notice_url', text: this.$t('reservationURL'), value: 'https://xxxxx'},
         //预约人数
-        {key: 'customer_num', text: this.$t('reservationPeople')},
+        {key: 'customer_num', text: this.$t('reservationPeople'), value: 'xxx'},
         //提醒时间
-        {key: 'time', text: this.$t('reminderTime')}
+        {key: 'time', text: this.$t('reminderTime'), isTime: true, value: 'xxxx-xx-xx xx:xx'}
       ]
       return{
         switchChecked: false,

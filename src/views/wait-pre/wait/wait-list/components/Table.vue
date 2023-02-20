@@ -21,7 +21,7 @@
           <!--<div class="color333">5号桌</div>-->
         </div>
       </template>
-      <template #cell(arrivalTime)="{item}">
+      <template #cell(creatTime)="{item}">
         <div class="ws-noWrp">
           <div class="color333">{{setCreatTime(item).hhss}}</div>
           <div class="color999">{{setCreatTime(item).year}}</div>

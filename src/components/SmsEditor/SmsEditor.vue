@@ -38,6 +38,7 @@
 <script>
   //https://blog.csdn.net/qq_43173415/article/details/113772693
   //https://www.codenong.com/s1190000023633980/
+  import {dateFormate} from '@/utils/time'
   export default {
     props: {
       //插入变量
@@ -108,7 +109,13 @@
       variable: {
         handler(newVal) {
           if(newVal?.length) {
-            this.variableText = newVal
+            let today = dateFormate(new Date(), 'yyyy-MM-dd')
+            this.variableText = newVal.map(item => {
+              if(item.isTime) {
+                item.value = `${today} hh:mm`
+              }
+              return item
+            })
           }
         },
         immediate: true
@@ -163,7 +170,11 @@
       //html转文本
       HTMLtoText(HTML) {
         // return HTML.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<span[^>]+?>X<\/span>/g,'').replace(/<[^>]+?>/g,'').replace(/\s+/g,' ').replace(/ /g,' ').replace(/>/g,' ');
-        return HTML.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<span[^>]+?>X<\/span>/g,'').replace(/<div[^>]+?>/g,' { ').replace(/<\/div>/g,' } ')
+        let input = HTML.replace(/<(style|script|iframe)[^>]*?>[\s\S]+?<\/\1\s*>/gi,'').replace(/<span[^>]+?>X<\/span>/g,'').replace(/<div[^>]+?>/g,' ').replace(/<\/div>/g,' ')
+        this.variableText.forEach(item => {
+          input = input.replaceAll(item.text, item.value)
+        })
+        return input
       },
       HTMLtoSubmitText(HTML) {
         //格式：亲爱的${用户名字}，你好

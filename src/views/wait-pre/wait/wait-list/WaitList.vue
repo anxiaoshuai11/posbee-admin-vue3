@@ -156,7 +156,7 @@
           //桌位信息
           {key: 'tableInfo', label: this.$t('tableInfo'),active: true },
           //提交时间
-          {key: 'arrivalTime', label: this.$t('creatTime'), active: true },
+          {key: 'creatTime', label: this.$t('creatTime'), sortable: true, active: true},
           //等待/预估时长
           {key: 'waitTime', label: this.$t('waitEstimatedTime'), active: true},
           //订单状态
