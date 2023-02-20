@@ -150,7 +150,7 @@
           //提交时间
           { key: 'submitTime', label: this.$t('creatTime')},
           //订单状态
-          {key: 'orderStatus', label: this},
+          {key: 'orderStatus', label: this.$t('orderStatus')},
           //来源渠道
           {key: 'source', label: this.$t('source')},
           //备注

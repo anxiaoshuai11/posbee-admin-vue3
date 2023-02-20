@@ -9,13 +9,13 @@
       primary-key="id"
       empty-text="No matching records found"
     >
-      <template #cell(userInfo)="{item}">
+      <template #cell(customerInfo)="{item}">
         <div class="ws-noWrp">
           <div class="color333">{{item.customerName}}</div>
           <div class="color999">{{item.mobile}}</div>
         </div>
       </template>
-      <template #cell(tableInfo)="{item}">
+      <template #cell(reservationInfo)="{item}">
         <div class="ws-noWrp">
           <div class="color333">{{setTableInfo(item)}}</div>
           <!--<div class="color333">5号桌</div>-->

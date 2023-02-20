@@ -9,7 +9,7 @@
       <feather-icon icon="SettingsIcon"  size="24"/>
     </template>
     <div style="width: 300px">
-      <div class="d-flex justify-content-center font-weight-bolder pt-8 pb-8">表头设置</div>
+      <div class="d-flex justify-content-center font-weight-bolder pt-8 pb-8">{{$t('tableHeaderSet')}}</div>
       <!--分割线-->
       <b-dropdown-divider />
       <div class="mt-16 mb-16 pl-2 pr-2">
@@ -72,7 +72,7 @@
       }
     },
     data() {
-      this.actionObj = {key: 'actions', label: '操作'}
+      this.actionObj = {key: 'actions', label: '操作', i18Label: 'actions'}
       return{
         //去除'操作'列表之后的数组
         columnsArr: [],
@@ -91,8 +91,12 @@
       defaultColumns: {
         handler(newVal) {
           let arr = newVal.filter(item => item.key !== 'actions')
-          this.filterColumns = JSON.parse(JSON.stringify(arr))
+          arr = arr.map(item => {
+            item.label = this.$t(item.i18Label)
+            return item
+          })
           this.columnsArr = JSON.parse(JSON.stringify(arr))
+          this.filterColumns = JSON.parse(JSON.stringify(arr))
 
           if(!this.headerType) {
             return
@@ -102,7 +106,10 @@
             type: this.headerType
           }).then((res) => {
             if(res) {
-              let columns = JSON.parse(res)
+              let columns = JSON.parse(res).map(item => {
+                item.label = this.$t(item.i18Label)
+                return item
+              })
               this.columnsArr = JSON.parse(JSON.stringify(columns))
               this.filterColumns = JSON.parse(JSON.stringify(columns))
               this.$nextTick(() => {

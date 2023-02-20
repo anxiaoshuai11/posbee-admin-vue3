@@ -8,11 +8,11 @@
         <Time></Time>
       </b-col>
     </b-row>
-    <b-row>
+    <!--<b-row>
       <b-col cols="12" lg="12" sm="12">
         <SeatMeal></SeatMeal>
       </b-col>
-    </b-row>
+    </b-row>-->
   </div>
 </template>
 

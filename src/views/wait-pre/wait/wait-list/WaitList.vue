@@ -152,21 +152,21 @@
         ],
         tableColumns: [
           //客户信息
-          {key: 'userInfo', label: this.$t('customerInfo'), active: true},
+          {key: 'userInfo', label: '客户信息',i18Label: 'customerInfo', active: true},
           //桌位信息
-          {key: 'tableInfo', label: this.$t('tableInfo'),active: true },
+          {key: 'tableInfo', label: '桌位信息',i18Label: 'tableInfo',active: true },
           //提交时间
-          {key: 'creatTime', label: this.$t('creatTime'), sortable: true, active: true},
+          {key: 'creatTime', label: '提交时间',i18Label: 'creatTime', sortable: true, active: true},
           //等待/预估时长
-          {key: 'waitTime', label: this.$t('waitEstimatedTime'), active: true},
+          {key: 'waitTime', label: '等待/预估时长',i18Label: 'waitEstimatedTime', active: true},
           //订单状态
-          {key: 'orderStatus', label: this.$t('orderStatus'), active: true},
+          {key: 'orderStatus', label: '订单状态',i18Label: 'orderStatus', active: true},
           //来源渠道
-          {key: 'source', label: this.$t('source'), active: true},
+          {key: 'source', label: '来源渠道',i18Label: 'source', active: true},
           //备注
-          {key: 'remark', label: this.$t('remark'), active: true},
+          {key: 'remark', label: '备注',i18Label: 'remark', active: true},
           //操作
-          {key: 'actions' , label: this.$t('actions')},
+          {key: 'actions' , label: '操作', i18Label: 'actions'},
         ],
         tableData: [],
         defaultColumns: [],
