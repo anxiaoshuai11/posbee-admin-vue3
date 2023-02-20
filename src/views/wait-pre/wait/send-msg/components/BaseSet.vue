@@ -2,7 +2,7 @@
   <div class="default-card p-40">
     <!--基础设置-->
     <div class="font-small-4 font-weight-bolder color333">{{$t('position.BaseSet')}}</div>
-    <div class="d-flex align-items-center mb-20 mt-20">
+    <div class="d-flex align-items-center mb-20 mt-20 flex-wrap">
       <!--当前面等待的剩余桌数为-->
       <div class="color333">{{$t('prepareTheTable')}}</div>
       <!--桌-->
@@ -22,13 +22,15 @@
         inline
       >
       </b-form-checkbox>
+      <!--保存-->
+      <b-button class="w-95" variant="primary" @click="tableNumSave">{{$t('save')}}</b-button>
     </div>
-    <!--保存-->
-    <b-button class="w-95" variant="primary" @click="tableNumSave">{{$t('save')}}</b-button>
     <!--自动过号（没有回复）-->
-    <div class="d-flex align-items-center mb-20 mt-40">
+    <div class="d-flex align-items-center mb-20 mt-40 flex-wrap">
       <div class="color333">{{$t('automaticPassNoReply')}}</div>
-      <div id="popover-noReplay" class="tip"></div>
+      <div id="popover-noReplay" class="tip ml-8">
+        <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
+      </div>
       <!--分钟-->
       <b-input-group
         style="width: 113px"
@@ -45,13 +47,15 @@
         inline
       >
       </b-form-checkbox>
+      <!--保存-->
+      <b-button class="w-95" variant="primary" @click="noReplySave">{{$t('save')}}</b-button>
     </div>
-    <!--保存-->
-    <b-button class="w-95" variant="primary" @click="noReplySave">{{$t('save')}}</b-button>
     <!--自动过号（回复后）-->
     <div class="d-flex align-items-center mb-20 mt-40">
       <div class="color333">{{$t('automaticPassReply')}}</div>
-      <div id="popover-replay" class="tip"></div>
+      <div id="popover-replay" class="tip ml-8">
+        <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
+      </div>
       <!--分钟-->
       <b-input-group
         style="width: 113px"
@@ -68,9 +72,10 @@
         inline
       >
       </b-form-checkbox>
+      <!--保存-->
+      <b-button class="w-95" variant="primary" @click="replySave">{{$t('save')}}</b-button>
     </div>
-    <!--保存-->
-    <b-button class="w-95" variant="primary" @click="replySave">{{$t('save')}}</b-button>
+
     <!-- popover -->
     <b-popover
       target="popover-noReplay"
@@ -78,7 +83,7 @@
       placement="top"
     >
       <!--发送餐桌准备就绪双向短信后，如果客户没有回复，则在几分钟时间 后自动过号。-->
-      <span>*{{$t('noReplayPopover')}}</span>
+      <span>{{$t('noReplayPopover')}}</span>
     </b-popover>
     <!-- popover -->
     <b-popover
@@ -87,7 +92,7 @@
       placement="top"
     >
       <!--发送餐桌准备就绪双向短信后，如果客户有回复，则将在回复后的几分钟之后自动过号。-->
-      <span>*{{$t('replayPopover')}}</span>
+      <span>{{$t('replayPopover')}}</span>
     </b-popover>
   </div>
 </template>
@@ -183,9 +188,13 @@
 
 <style lang="scss" scoped>
   .tip {
-    width: 1.17rem;
-    height: 1.17rem;
-    background-color: #D9D9D9;
+    width: 1.4rem;
+    height: 1.4rem;
     cursor: pointer;
+    img{
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
   }
 </style>
