@@ -6,10 +6,10 @@
       <div class="ml-2 mr-2">—</div>
       <TimePicker v-model="item.endTime"></TimePicker>
       <div class="daySet--item-btn ml-5" @click="addBtn(index)">
-        <img src="../../../../../assets/image/wait-pre/icon-add.png" alt="">
+        <feather-icon size="20" icon="PlusIcon"/>
       </div>
       <div class="daySet--item-btn ml-2" @click="deleteBtn(index)" v-show="timeArr.length > 1">
-        <img src="../../../../../assets/image/wait-pre/icon-close.png" alt="">
+        <feather-icon size="20" icon="XIcon"/>
       </div>
     </div>
   </div>
@@ -138,11 +138,14 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        border: 1px solid #E6E6E6;
+        border: 2px solid #E6E6E6;
         background-color: #ffffff;
         cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         &:hover{
-          box-shadow: 0 0 10px #d2d2d2;
+          transform: scale(1.1);
         }
         img{
           width: 100%;

@@ -40,7 +40,10 @@ import './utils/element'
 //全局引入自定义组件
 import './utils/MyComponents'
 
-import './utils/tools'
+import {langReplace, debounceFun, throttleFun} from './utils/tools'
+Vue.prototype.langReplace = langReplace
+Vue.prototype.debounceFun = debounceFun
+Vue.prototype.throttleFun = throttleFun
 
 // BSV Plugin Registration
 Vue.use(ToastPlugin)

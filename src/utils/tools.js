@@ -1,7 +1,6 @@
-import Vue from 'vue'
 
 //多语言替换{xxx}，例如：确认取消{customer_name}的预约？
-Vue.prototype.langReplace = function (text, variable) {
+export function langReplace (text, variable) {
   if(typeof variable === 'string') {
     return text.replace(/{[^>]+?}/, variable)
   }
@@ -17,8 +16,9 @@ Vue.prototype.langReplace = function (text, variable) {
 
 //防抖
 var timer;
-Vue.prototype.debounceFun = function(fn, delay) {
+export function debounceFun (fn, delay) {
   var delay = delay || 500;
+
   // 闭包
   return function () {
     // 考虑作用域，上下文环境，apply需要用到this对象
@@ -40,7 +40,7 @@ Vue.prototype.debounceFun = function(fn, delay) {
 //节流函数
 var timer = null
 var startTime = Date.now()
-Vue.prototype.throttleFun = function (func, delay=2000) {
+export function throttleFun (func, delay=2000) {
   return function () {
     // 结束时间
     var curTime = Date.now()

@@ -25,7 +25,7 @@
         </b-input-group>
       </div>
       <div class="interval--close ml-2 mr-0 ml-auto" @click="deleteIntervalBtn(index)">
-        <img src="../../../../../assets/image/wait-pre/icon-close.png" alt="">
+        <feather-icon size="20" icon="XIcon"/>
       </div>
     </div>
     <b-button
@@ -129,11 +129,14 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: 1px solid #E6E6E6;
+      border: 2px solid #E6E6E6;
       background-color: #ffffff;
       cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       &:hover{
-        box-shadow: 0 0 10px #d2d2d2;
+        transform: scale(1.1);
       }
       img{
         width: 100%;

@@ -270,27 +270,24 @@
         })
       },
       queryList() {
-        this.debounceFun(() => {
-          console.log('====我是节流函数')
-          //查询状态的tabs是否包含其中,实现联动
-          let obj = this.statusTabs.some(item => item.status === this.status)
-          if(obj) {
-            this.statusTabs = this.statusTabs.map(item => {
-              item.active = item.status === this.status
-              return item
-            })
-          }else {
-            this.statusTabs = this.statusTabs.map((item, index) => {
-              item.active = index === 0
-              return item
-            })
-          }
-          this.getPreList()
-        })()
+        //查询状态的tabs是否包含其中,实现联动
+        let obj = this.statusTabs.some(item => item.status === this.status)
+        if(obj) {
+          this.statusTabs = this.statusTabs.map(item => {
+            item.active = item.status === this.status
+            return item
+          })
+        }else {
+          this.statusTabs = this.statusTabs.map((item, index) => {
+            item.active = index === 0
+            return item
+          })
+        }
+        this.getPreList()
       },
       resetSearchBtn() {
-        this.orderStatus = this.$options.data().orderStatus
-        this.source = this.$options.data().source
+        this.orderStatus = {label: this.$t('allStates'), value: ''}
+        this.source = {label: this.$t('allSource'), value: ''}
       }
     }
   }
