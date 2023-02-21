@@ -146,9 +146,9 @@
           //预约信息
           { key: 'reservationInfo', label: '预约信息',i18Label: 'reservationInfo', active: true},
           //预约时间
-          { key: 'reservationTime', label: '预约时间',i18Label: 'reservationTime', active: true},
+          { key: 'reservationTime', label: '预约时间',i18Label: 'reservationTime',sortable: true, active: true},
           //提交时间
-          { key: 'creatTime', label: '提交时间',i18Label: 'creatTime', active: true},
+          { key: 'createTime', label: '提交时间',i18Label: 'creatTime',sortable: true, active: true},
           //订单状态
           {key: 'orderStatus', label: '订单状态',i18Label: 'orderStatus', active: true},
           //来源渠道
@@ -195,11 +195,11 @@
       this.getOption()
       this.getPreList()
       //全局定义更新等位列表的方法
-      this.$bus.$on('updatePreList', (pagination) => {
+      this.$bus.$on('updatePreList', ({pagination, orderby}) => {
         if(pagination) {
           this.pagination = pagination
         }
-        this.getPreList()
+        this.getPreList(this.status, orderby)
       });
     },
     methods: {
@@ -247,7 +247,7 @@
       tableHeaderChange(val) {
         this.tableColumns = val
       },
-      getPreList(status) {
+      getPreList(status, orderby) {
         let params = {
           merchantId: this.userInfo.merchantId,
           keyword: this.keyword,
@@ -257,6 +257,7 @@
           sort: 1,
           startTime: this.startTime,
           endTime: this.endTime,
+          orderby: orderby || 'createTime desc',
           pageVO: {
             ...this.pagination
           }

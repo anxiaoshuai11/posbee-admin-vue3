@@ -157,7 +157,7 @@
           //桌位信息
           {key: 'tableInfo', label: '桌位信息',i18Label: 'tableInfo',active: true },
           //提交时间
-          {key: 'creatTime', label: '提交时间',i18Label: 'creatTime', sortable: true, active: true},
+          {key: 'createTime', label: '提交时间',i18Label: 'creatTime', sortable: true, active: true},
           //等待/预估时长
           {key: 'waitTime', label: '等待/预估时长',i18Label: 'waitEstimatedTime', active: true},
           //订单状态
@@ -173,7 +173,7 @@
         defaultColumns: [],
         pagination: {
           pageSize: 10,
-          pageNum: 1
+          pageNum: 1,
         }
       }
     },
@@ -205,11 +205,11 @@
       this.getWaitList()
       this.getSelectOptions()
       //全局定义更新等位列表的方法
-      this.$bus.$on('updateWaitList', (pagination) => {
+      this.$bus.$on('updateWaitList', ({pagination, orderby}) => {
         if(pagination) {
           this.pagination = pagination
         }
-        this.getWaitList()
+        this.getWaitList(this.status, orderby)
       });
     },
     methods: {
@@ -245,7 +245,7 @@
       tableHeaderChange(val) {
         this.tableColumns = val
       },
-      getWaitList(status) {
+      getWaitList(status, orderby) {
         let params = {
           merchantId: this.userInfo.merchantId,
           status: status ? status : this.status,
@@ -254,6 +254,7 @@
           sortType: 2,
           startTime: this.startTime,
           endTime: this.endTime,
+          orderby: orderby || 'createTime desc',
           ...this.pagination
         }
         get_wait_list(params).then(res => {

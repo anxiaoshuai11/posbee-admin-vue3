@@ -24,7 +24,7 @@
           <!--<div class="color333">5号桌</div>-->
         </div>
       </template>
-      <template #cell(creatTime)="{item}">
+      <template #cell(createTime)="{item}">
         <div class="ws-noWrp">
           <div class="color333">{{setCreatTime(item).hhss}}</div>
           <div class="color999">{{setCreatTime(item).year}}</div>
@@ -107,19 +107,22 @@
         //点击时的当前列表信息
         curItem: {},
         //排序类型
-        sortBy: 'creatTime',
+        sortBy: 'createTime',
         //默认降序
         sortDesc: true,
       }
     },
     computed: {
       ...mapState('wait', ['orderStatusOption']),
-      ...mapState('user', ['userInfo'])
+      ...mapState('user', ['userInfo']),
     },
     watch: {
       sortDesc(newVal) {
-        let sort = newVal ? 'desc' : 'asc'
-        this.$bus.$emit('updateWaitList', {sort})
+        let orderby = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`
+        this.$bus.$emit('updatePreList', {orderby})
+      },
+      sortBy(newVal) {
+
       }
     },
     methods: {

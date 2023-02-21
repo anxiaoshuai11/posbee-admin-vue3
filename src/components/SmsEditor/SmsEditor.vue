@@ -1,6 +1,6 @@
 <template>
   <div>
-    <b-row class="editor p-20">
+    <b-row class="editor p-lg-20 pl-md-0 pr-md-0 pt-md-12">
       <b-col lg="6" md="12">
         <div
           ref="contentWrp"
@@ -13,8 +13,8 @@
           @blur="blurFun">
         </div>
       </b-col>
-      <b-col lg="6" md="12">
-        <div class="editor--previewWrp p-3">
+      <b-col lg="6" md="12" class="p-0">
+        <div class="editor--previewWrp p-lg-28 p-md-24">
           <!--短信预览-->
           <div class="color999">{{$t('SMSpreview')}}</div>
           <div class="mt-20 color333">

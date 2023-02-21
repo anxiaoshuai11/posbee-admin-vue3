@@ -10,7 +10,7 @@
     <div class="default-card mt-12 p-4">
       <div class="color333 font-weight-bolder">{{$t('onlineAppointmentTimeLimit')}}</div>
       <b-row class="mt-2">
-        <b-col cols="12" lg="2" md="2">
+        <b-col cols="12" lg="2" md="4">
           <v-select
             v-model="limitTmeType"
             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -216,7 +216,6 @@
               }
               return week
             })
-            console.log("==this.weekSetTimeArr", this.weekSetTimeArr)
           }
         })
       },

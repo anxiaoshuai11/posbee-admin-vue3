@@ -29,7 +29,7 @@
           <div class="color999">{{setTime(item.reservationTime).year}}</div>
         </div>
       </template>
-      <template #cell(creatTime)="{item}">
+      <template #cell(createTime)="{item}">
         <div class="ws-noWrp">
           <div class="color333">{{setTime(item.createTime).hhss}}</div>
           <div class="color999">{{setTime(item.createTime).year}}</div>
@@ -125,11 +125,14 @@
     },
     computed: {
       ...mapState('pre', ['orderStatusOption', 'sourceOption']),
-      ...mapState('user', ['userInfo'])
+      ...mapState('user', ['userInfo']),
+      orderby() {
+        return `${this.sortBy} ${this.sortDesc ? 'desc' : 'asc'}`
+      }
     },
     watch: {
-      sortBy(newVal) {
-        
+      orderby(newVal) {
+        this.$bus.$emit('updatePreList', {orderby: newVal})
       }
     },
     methods: {
