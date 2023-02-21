@@ -26,7 +26,7 @@
         </b-button>
         <b-button
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-          variant="danger"
+          variant="primary"
           class="w-95"
           @click="$emit('confirm')"
         >确认

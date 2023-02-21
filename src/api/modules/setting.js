@@ -36,6 +36,14 @@ export function delete_tag(params) {
     params,
   })
 }
+//删除标签大类/merchant/merchant/tag/category
+export function delete_category(params) {
+  return request({
+    url: 'merchant/merchant/tag/category',
+    method: 'delete',
+    params,
+  })
+}
 
 //修改大类和标签/merchant/tag/category/
 export function edit_category_tag(data) {

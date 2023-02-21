@@ -11,6 +11,7 @@
             <b-button variant="flat-primary" class="p-0" @click="tagFun(item, true)">{{$t('addOption')}}</b-button>
             <!--编辑-->
             <b-button variant="flat-primary" class="p-0 ml-20" @click="tagFun(item, false)">{{$t('edit')}}</b-button>
+            <b-button variant="flat-primary" class="p-0 ml-20" v-if="item.categoryId" @click="deleteCategory(item)">{{$t('delete')}}</b-button>
             <!--上移-->
             <b-button v-if="index > 1" variant="flat-primary" class="p-0 ml-20" @click="moveTopFun(index)">{{$t('moveUp')}}</b-button>
             <!--下移-->
@@ -51,7 +52,8 @@
     get_tag_category,
     delete_tag,
     category_sort,
-    edit_category_tag
+    edit_category_tag,
+    delete_category
   } from '@/api/modules/setting'
   import draggable from 'vuedraggable'
 
@@ -102,6 +104,21 @@
         this.disableCategory = disableCategory
         this.curCategory = item
         this.$refs['ActionTagModal'].visible = true
+      },
+      deleteCategory(item){
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: `"${item.categoryName}" ${this.$t('confirm.delete')}`,
+          confirmCallback: () => {
+            delete_category({
+              categoryId: item.categoryId
+            }).then(() => {
+              this.getTagCategoryList()
+              this.$bus.$emit('confirmModal', {visible: false})
+              this.$message.success()
+            })
+          }
+        })
       },
       //hex转rgba
       hex2Rgba(bgColor, alpha = 0.1) {

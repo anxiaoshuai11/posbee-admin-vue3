@@ -85,6 +85,7 @@
       <div class="waitList--tableCard--header">
         <b-tabs>
           <b-tab
+            :title-item-class="['w-lg-100', 'w-sm-90']"
             :title="item.title"
             :active="item.active"
             @click="changeTableTab(index)"
@@ -300,7 +301,7 @@
 
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
   @import '@core/scss/vue/libs/vue-select.scss';
 
   ::v-deep.app-content {
@@ -336,4 +337,5 @@
   .resetBtn {
     margin-left: 20px;
   }
+
 </style>

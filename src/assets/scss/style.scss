@@ -289,3 +289,31 @@ WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BET
   background-color: #E6E6E6;
 }
 
+//tabs
+
+//sm
+@media screen and (min-width: 480px) and (max-width: 768px){
+  .w-sm-80 {
+    width: 5.71rem;
+  }
+  .w-sm-90 {
+    width: 6.42rem;
+  }
+}
+//md
+@media screen and (min-width: 768px) and (max-width: 992px) {
+  .w-md-80 {
+    width: 5.71rem;
+  }
+  .w-md-90 {
+    width: 6.42rem;
+  }
+}
+//lg
+@media screen and (min-width: 992px) {
+  .w-lg-100 {
+    width: 7.14rem;
+  }
+}
+
+
