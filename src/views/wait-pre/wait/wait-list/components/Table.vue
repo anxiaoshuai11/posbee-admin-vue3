@@ -7,6 +7,9 @@
       :fields="tableColumns"
       show-empty
       primary-key="id"
+      :sort-by.sync="sortBy"
+      :sort-desc.sync="sortDesc"
+      no-sort-reset
       empty-text="No matching records found"
     >
       <template #cell(userInfo)="{item}">
@@ -103,14 +106,21 @@
       return {
         //点击时的当前列表信息
         curItem: {},
+        //排序类型
+        sortBy: 'creatTime',
+        //默认降序
+        sortDesc: true,
       }
     },
     computed: {
       ...mapState('wait', ['orderStatusOption']),
       ...mapState('user', ['userInfo'])
     },
-    mounted(){
-
+    watch: {
+      sortDesc(newVal) {
+        let sort = newVal ? 'desc' : 'asc'
+        this.$bus.$emit('updateWaitList', {sort})
+      }
     },
     methods: {
       actionFun(btn, row) {

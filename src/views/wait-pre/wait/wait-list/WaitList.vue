@@ -85,7 +85,7 @@
       <div class="waitList--tableCard--header">
         <b-tabs>
           <b-tab
-            :title-item-class="['w-lg-100', 'w-sm-90']"
+            :title-item-class="['w-lg-112', 'w-sm-90']"
             :title="item.title"
             :active="item.active"
             @click="changeTableTab(index)"

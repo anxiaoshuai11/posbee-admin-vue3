@@ -5,6 +5,8 @@
       :items="tableData"
       responsive="lg"
       :fields="tableColumns"
+      :sort-by.sync="sortBy"
+      :sort-desc.sync="sortDesc"
       show-empty
       primary-key="id"
       empty-text="No matching records found"
@@ -114,15 +116,21 @@
         //点击时的当前列表信息
         curItem: {},
         //action弹窗的类型
-        actionType: 'add'
+        actionType: 'add',
+        //排序类型
+        sortBy: 'reservationTime',
+        //默认降序
+        sortDesc: true,
       }
     },
     computed: {
       ...mapState('pre', ['orderStatusOption', 'sourceOption']),
       ...mapState('user', ['userInfo'])
     },
-    mounted(){
-
+    watch: {
+      sortBy(newVal) {
+        
+      }
     },
     methods: {
       actionFun(btn, row) {
