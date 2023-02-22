@@ -124,16 +124,15 @@
     },
     methods: {
       actionFun(btn, row) {
-        console.log("====rewo", row)
         this.curItem = row
         const {type} = btn
-        let customerNum = row.customerNum ||  '-'
+        let ticketNum = row.ticketNum ||  '-'
 
         if(type === 'seat') {
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认入座？
-            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.seat')}`,
+            content: `${row.customerName} (${ticketNum}) ${this.$t('confirm.seat')}`,
             confirmCallback: () => {
               this.updateStatus(4)
             },
@@ -150,7 +149,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认签到？
-            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.signIn')}`,
+            content: `${row.customerName} (${ticketNum}) ${this.$t('confirm.signIn')}`,
             confirmCallback: () => {
               this.updateStatus(7)
             },
@@ -159,7 +158,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认已就餐完成？
-            content: `${row.customerName} (${customerNum})  ${this.$t('confirm.mealFinished')}`,
+            content: `${row.customerName} (${ticketNum})  ${this.$t('confirm.mealFinished')}`,
             confirmCallback: () => {
               this.updateStatus(8)
             },
@@ -168,7 +167,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             // 是否确认恢复等位？
-            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.restoreAlleles')}`,
+            content: `${row.customerName} (${ticketNum}) ${this.$t('confirm.restoreAlleles')}`,
             confirmCallback: () => {
               this.updateStatus(1)
             },
@@ -177,7 +176,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认过号？
-            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.signOver')}`,
+            content: `${row.customerName} (${ticketNum}) ${this.$t('confirm.signOver')}`,
             confirmCallback: () => {
               this.updateStatus(3)
             },
@@ -185,8 +184,8 @@
         }else if (type === 'delete') {
           this.$bus.$emit('confirmModal', {
             visible: true,
-            //是否确认删除？ticketNum
-            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.delete')}`,
+            //是否确认删除？customerNum
+            content: `${row.customerName} (${ticketNum}) ${this.$t('confirm.delete')}`,
             confirmCallback: () => {
               this.updateStatus(9)
             },
@@ -208,10 +207,10 @@
         this.$refs['DetailModel'].visible = false
       },
       setTableInfo(item) {
-        if(!item.tableName && !item.customerNum) {
+        if(!item.ticketNum && !item.customerNum) {
           return ''
         }
-        return `${item.tableName || '-'} (${item.customerNum || '-'})`
+        return `${item.ticketNum || '-'} (${item.customerNum || '-'})`
       },
       setCreatTime(item) {
         return {

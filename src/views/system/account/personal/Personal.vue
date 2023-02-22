@@ -13,18 +13,20 @@
           <b-button variant="flat-primary" class="p-0 mt-8" @click="editNameFun">{{$t('modify')}}</b-button>
         </div>
       </div>
-      <div class="d-flex align-items-center mt-40">
+      <!--<div class="d-flex align-items-center mt-40">
         <span class="color999">邮箱</span>
         <span class="ml-20 color333"></span>
         <b-button variant="flat-primary" class="p-0 ml-40" @click="editEmailFun">{{$t('modify')}}</b-button>
-      </div>
+      </div>-->
+      <!--手机-->
       <div class="d-flex align-items-center mt-40">
-        <span class="color999">手机</span>
+        <span class="color999">{{$t('phone')}}</span>
         <span class="ml-20 color333">{{userInfo.mobile}}</span>
         <b-button variant="flat-primary" class="p-0 ml-40" @click="editPhoneFun">{{$t('modify')}}</b-button>
       </div>
       <div class="d-flex align-items-center mt-40">
-        <span class="color999">密码</span>
+        <!--密码-->
+        <span class="color999">{{$t('password')}}</span>
         <span class="ml-20 color333" style="position: relative; top: 0.2rem;">* * * * * * * *</span>
         <b-button variant="flat-primary" class="p-0 ml-40" @click="editPasswordFun">{{$t('modify')}}</b-button>
       </div>

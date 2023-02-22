@@ -130,16 +130,14 @@
           }
         })
       },
-      curCategory(newVal) {
-
-      },
       visible(newVal) {
-        if(newVal) {
-          const {curCategory} = this
+        const {curCategory} = this
+        if(newVal && curCategory?.color) {
           this.tagList = curCategory.tagList?.length > 0 ? curCategory.tagList : [ {tagName: ''}]
           this.categoryName = curCategory?.categoryName
-
-        }else {
+          this.tagColor = curCategory.color
+        }
+        if(!newVal) {
           Object.assign(this.$data, this.$options.data())
         }
       }
@@ -169,9 +167,9 @@
               })
             ]
             edit_category_tag(params).then(() => {
-              this.visible = false
               this.$bus.$emit('updateTagCategoryList')
               this.$message.success()
+              this.visible = false
             })
           }else {
             //添加

@@ -20,7 +20,7 @@
         </div>
         <draggable
           v-model="item.tagList"
-          class="d-flex mt-30"
+          class="d-flex mt-30 flex-wrap"
           group="site"
           animation="300"
           dragClass="dragClass"
@@ -29,7 +29,10 @@
           @start="onStart"
           @end="(val) => onEnd(val, item)"
         >
-          <div class="tag d-flex align-items-center mr-16" :style="setTagBg(item.color)" v-for="(tag, index) in item.tagList" :key="index">
+          <div
+            class="tag d-flex align-items-center mt-lg-1 mt-md-1 mt-sm-1 mr-lg-2 mr-md-1 mr-sm-1"
+            :style="setTagBg(item.color)"
+            v-for="(tag, index) in item.tagList" :key="index">
             <span class="mr-8 font-small-2" :style="`color: ${item.color}`">{{tag.tagName}}</span>
             <div @click="deleteTagFun(tag)">
               <IconCloseSVG size="12" :fill="item.color"></IconCloseSVG>

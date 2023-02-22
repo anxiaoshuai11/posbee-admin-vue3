@@ -56,10 +56,11 @@
               align="right"
               :start-placeholder="$t('startDate')"
               :end-placeholder="$t('endDate')"
+              format="yyyy-MM-dd hh:mm:ss A"
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </b-form-group>
-          <div class="ml-lg-4 ml-md-2 ml-sm-0">
+          <div class="ml-lg-4 ml-md-1 ml-sm-0">
             <!--查询-->
             <b-button
               v-ripple.400="'rgba(255, 255, 255, 0.15)'"
@@ -84,7 +85,7 @@
       <div class="preList--tableCard--header">
         <b-tabs>
           <b-tab
-            :title-item-class="['w-lg-112', 'w-sm-90']"
+            :title-item-class="['w-lg-112','w-sm-98', 'w-sm-90']"
             :title="item.title"
             :active="item.active"
             @click="changeTableTab(index)"
@@ -326,7 +327,7 @@
     }
   }
   ::v-deep .el-date-editor{
-    width: 450px;
+    width: 440px;
   }
   .resetBtn {
     margin-left: 20px;

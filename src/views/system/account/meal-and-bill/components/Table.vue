@@ -12,13 +12,13 @@
         </b-button>
       </div>
       <b-row class="mt-20">
-        <b-col lg="4" md="6" sm="12">
+        <b-col lg="4" md="7" sm="12">
           <!--订单号-->
           <b-form-group :label="$t('orderNumber')" label-for="input-default">
             <b-form-input :placeholder="$t('placeholder.enterContent')"/>
           </b-form-group>
         </b-col>
-        <b-col lg="4" md="6" sm="12">
+        <b-col lg="4" md="12" sm="12">
           <!--付款时间-->
           <b-form-group :label="$t('paymentTime')" label-for="input-default">
             <!--开始日期 / 结束日期 -->

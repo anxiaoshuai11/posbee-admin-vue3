@@ -1,5 +1,5 @@
 <template>
-  <div class="default-card p-40">
+  <div class="default-card p-lg-40 p-md-32">
     <!--预约基础设置-->
     <div class="color333 mb-20 font-weight-bolder">{{$t('reservationBaseSet')}}</div>
     <div class="d-flex align-items-center">
