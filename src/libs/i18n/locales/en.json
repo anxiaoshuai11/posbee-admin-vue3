@@ -64,6 +64,7 @@
   "cancel": "Cancel",
   "cancelled": "Canceled",
   "tableInfo": "Ticket Number",
+  "waitInfo": "等位信息",
   "actions": "Action",
   "seatTemplateSendTime": "Send message after:",
   "minutes": "mins",
@@ -218,6 +219,7 @@
   "lookForward": "More feature is under development, please stay tuned~ ",
   "packageDetails": "套餐详情",
   "tableHeaderSet": "表头设置",
+  "confirmTitle": "确认提示",
 
 
 
@@ -325,6 +327,7 @@
   "moveDown": "下移",
   "downloadBill": "Download Statement",
   "sendEmail": "发至邮箱",
+  "confirmBtn": "确认",
 
 
   "Monday": "Monday",

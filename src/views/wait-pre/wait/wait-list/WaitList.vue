@@ -154,8 +154,8 @@
         tableColumns: [
           //客户信息
           {key: 'userInfo', label: '客户信息',i18Label: 'customerInfo', active: true},
-          //桌位信息
-          {key: 'tableInfo', label: '桌位信息',i18Label: 'tableInfo',active: true },
+          //等位信息
+          {key: 'waitInfo', label: '等位信息',i18Label: 'waitInfo',active: true },
           //提交时间
           {key: 'createTime', label: '提交时间',i18Label: 'creatTime', sortable: true, active: true},
           //等待/预估时长

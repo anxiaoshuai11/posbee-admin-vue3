@@ -160,7 +160,7 @@
           }
           //编辑
           if(this.curCategory.categoryName){
-            params.categoryId = this.curCategory.categoryId || ''
+            params.categoryId = this.curCategory.categoryId || 0
             params.tagInfoList = [
               ...this.tagList.map((item, index) => {
                 item.sort = index + 1

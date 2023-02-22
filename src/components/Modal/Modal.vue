@@ -18,27 +18,29 @@
     <slot v-if="modalType !== 'confirm'"></slot>
     <template v-slot:modal-footer>
       <div v-if="modalType === 'confirm'">
+        <!--取消-->
         <b-button
           class="resetBtn w-95 cancel-btn mr-20"
           variant="outline-primary"
           @click="cancelBtn"
-        >取消
+        >{{$t('cancel')}}
         </b-button>
         <b-button
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
           variant="primary"
           class="w-95"
           @click="$emit('confirm')"
-        >确认
+        >{{$t('confirmBtn')}}
         </b-button>
       </div>
       <div>
+        <!--关闭-->
         <b-button
           v-if="showCancelBtn"
           class="resetBtn w-95 cancel-btn mr-20"
           variant="outline-primary"
           @click="$emit('cancel')"
-        >关闭
+        >{{$t('closeBtn')}}
         </b-button>
         <b-button
           v-if="modalType === 'default'"
@@ -106,7 +108,8 @@
           return this.title
         }
         if(this.modalType === 'confirm') {
-          return '确认提示'
+          //确认提示
+          return this.$t('confirmTitle')
         }
         return ''
       },

@@ -153,13 +153,13 @@
       actionFun(btn, row) {
         this.curItem = row
         const {type} = btn
-        let ticketNum = row.ticketNum ||  '-'
+        let customerNum = row.customerNum ||  '-'
 
         if(type === 'seat') {
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认入座
-            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.seat')}`,
+            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.seat')}`,
             confirmCallback: () => {
               this.updateStatus(6)
             },
@@ -176,7 +176,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认签到
-            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.signIn')}`,
+            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.signIn')}`,
             confirmCallback: () => {
               this.updateStatus(8)
             },
@@ -193,7 +193,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认恢复等位
-            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.restoreReservation')}`,
+            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.restoreReservation')}`,
             confirmCallback: () => {
               this.updateStatus(1)
             },
@@ -202,7 +202,7 @@
 
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.delete')}`,
+            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.delete')}`,
             confirmCallback: () => {
               this.updateStatus(7)
             },
@@ -231,7 +231,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认取消
-            content: `${row.customerName}(${ticketNum}) ${this.$t('confirm.cancel')}`,
+            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.cancel')}`,
             confirmCallback: () => {
               this.updateStatus(2)
             },
@@ -257,7 +257,7 @@
         if(!item.ticketNum && !item.customerNum) {
           return '-'
         }
-        return `${item.ticketNum || '-'} (${item.customerNum || '-'})`
+        return `${item.tableName || '-'} (${item.customerNum || '-'})`
       },
       setTime(time) {
         return {
