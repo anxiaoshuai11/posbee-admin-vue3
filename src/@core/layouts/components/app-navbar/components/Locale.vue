@@ -67,6 +67,10 @@ export default {
   },
   methods:{
     changeI18Fun(localeObj){
+      let curLocale = localStorage.getItem('lang')
+      if(curLocale === localeObj.locale) {
+        return
+      }
       localStorage.setItem('lang', localeObj.locale)
       this.$i18n.locale = localeObj.locale
       this.$router.go(0)
