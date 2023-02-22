@@ -114,7 +114,7 @@
           //30分钟
           {title: `30${this.$t('minutes')}`, value: 30},
           //60分钟
-          {title: `30${this.$t('minutes')}`, value: 60},
+          {title: `60${this.$t('minutes')}`, value: 60},
         ],
         preShow: {title: this.$t('notShow'), value: 0}
       }

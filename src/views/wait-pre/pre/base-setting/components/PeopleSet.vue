@@ -48,7 +48,7 @@
     watch: {
       baseSetting(newVal) {
         this.form = {
-          minNum: newVal.maxNum,
+          minNum: newVal.minNum,
           maxNum: newVal.maxNum
         }
       }

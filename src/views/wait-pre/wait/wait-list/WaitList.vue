@@ -252,7 +252,7 @@
           status: status ? status : this.status,
           joinType: this.joinType,
           //排序，1是倒叙
-          // sortType: 1,
+          sortType: '',
           startTime: this.startTime,
           endTime: this.endTime,
           orderby: orderby || 'createTime desc',
@@ -297,6 +297,7 @@
         this.orderStatus = {label: this.$t('allStates')}
         this.source = {label: this.$t('allSource')}
         this.kewords = ''
+        this.datePicker = []
       }
     }
   }

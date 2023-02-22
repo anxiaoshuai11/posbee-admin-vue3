@@ -310,8 +310,8 @@
   "timeOverlap": "中时间设置出现时间重叠，请检查。",
   "durationIntervalRepeated": "等位时长区间出现重复，请检查。",
   "timeSettingsProcedure": "时间设置出现时间重叠，请检查。",
-  "copyReservationUrlSuccess": "复制等位网址成功！",
-  "copyReservationUrlError": "复制等位网址失败，请重试！",
+  "copyReservationUrlSuccess": "复制预约网址成功！",
+  "copyReservationUrlError": "复制预约网址失败，请重试！",
 
 
   "closeBtn": "关闭",
