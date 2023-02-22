@@ -2,7 +2,7 @@
   <!--新建预约-->
   <Modal
     v-model="visible"
-    :title="$t('newReservation')"
+    :title="modalTitle"
     noCloseOnBackdrop
     @confirm="confirmFun"
     @cancel="visible = false"
@@ -120,7 +120,10 @@
     },
     computed: {
       ...mapState('user', ['userInfo']),
-      ...mapState('pre', ['sourceOption'])
+      ...mapState('pre', ['sourceOption']),
+      modalTitle() {
+        return this.actionType === 'add' ? this.$t('newReservation') : this.$t('editReservation')
+      }
     },
     watch: {
       rid(newVal) {
@@ -165,7 +168,7 @@
           params.username = form.customerName
           this.addNewPreFun(params)
         }else {
-          params.customerName = form.username
+          params.customerName = form.customerName
           params.rid = this.rid
           this.editPreFun(params)
         }
@@ -173,15 +176,19 @@
       addNewPreFun(params) {
         add_new_pre(params).then(() => {
           this.visible = false
+          let pagination =  {
+            pageSize: 20,
+            pageNum: 1
+          }
+          this.$bus.$emit('updatePreList', {pagination})
           this.$message.success()
-          this.$bus.$emit('updatePreList', {pageSize: 20, pageNum: 1})
         })
       },
       editPreFun(params) {
         update_reservation(params).then(() => {
           this.visible = false
           this.$message.success()
-          this.$bus.$emit('updatePreList')
+          this.$bus.$emit('updatePreList', {})
         })
       }
     }

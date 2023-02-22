@@ -121,9 +121,6 @@
         let orderby = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`
         this.$bus.$emit('updatePreList', {orderby})
       },
-      sortBy(newVal) {
-
-      }
     },
     methods: {
       actionFun(btn, row) {

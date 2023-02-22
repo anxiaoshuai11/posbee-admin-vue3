@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <div class="d-flex">
+  <div class="d-flex">
+    <div class="d-flex ws-noWrp">
       <!--编辑-->
       <b-button variant="flat-primary" class="p-0" @click="$emit('click', {type: 'editBtn'})">{{$t('edit')}}</b-button>
       <!--删除-->

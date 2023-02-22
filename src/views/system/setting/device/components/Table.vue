@@ -72,17 +72,12 @@
     },
     methods: {
       deviceTypeFun(item){
-        //已配对的不显示
-        if(item.isBind === 1) {
-          return ''
-        }
         let obj = this.deviceTypeOption.find(obj => obj.value == item.deviceType)
         return obj ? obj.label : ''
       },
       actionFun(action, row) {
         const {type} = action
         if(type === 'editBtn') {
-
           this.$bus.$emit('editDeviceModal', row)
 
         }else if (type === 'deleteBtn') {

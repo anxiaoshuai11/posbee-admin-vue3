@@ -84,6 +84,7 @@
       <div class="preList--tableCard--header">
         <b-tabs>
           <b-tab
+            :title-item-class="['w-lg-112', 'w-sm-90']"
             :title="item.title"
             :active="item.active"
             @click="changeTableTab(index)"
@@ -195,11 +196,11 @@
       this.getOption()
       this.getPreList()
       //全局定义更新等位列表的方法
-      this.$bus.$on('updatePreList', ({pagination, orderby}) => {
+      this.$bus.$on('updatePreList', ({pagination, sort}) => {
         if(pagination) {
           this.pagination = pagination
         }
-        this.getPreList(this.status, orderby)
+        this.getPreList(this.status, sort)
       });
     },
     methods: {
@@ -247,17 +248,16 @@
       tableHeaderChange(val) {
         this.tableColumns = val
       },
-      getPreList(status, orderby) {
+      getPreList(status, sort) {
         let params = {
           merchantId: this.userInfo.merchantId,
           keyword: this.keyword,
           status: status ? status : this.status,
           joinType: this.joinType,
           //1预约时间降序，2预约时间升序，3创建时间 降序， 4创建时间升序
-          sort: 1,
+          sort: sort || 1,
           startTime: this.startTime,
           endTime: this.endTime,
-          orderby: orderby || 'createTime desc',
           pageVO: {
             ...this.pagination
           }

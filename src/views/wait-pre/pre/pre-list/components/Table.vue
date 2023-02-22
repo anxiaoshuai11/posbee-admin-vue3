@@ -112,6 +112,16 @@
       },
     },
     data() {
+      this.sortArr = [
+        //预约时间降序
+        {sort: 1, sortBy: 'reservationTime', sortDesc: true},
+        //预约时间升序
+        {sort: 2, sortBy: 'reservationTime', sortDesc: false},
+        //创建时间 降序
+        {sort: 3, sortBy: 'createTime', sortDesc: true},
+        //创建时间升序
+        {sort: 4, sortBy: 'createTime', sortDesc: false},
+      ]
       return {
         //点击时的当前列表信息
         curItem: {},
@@ -127,12 +137,16 @@
       ...mapState('pre', ['orderStatusOption', 'sourceOption']),
       ...mapState('user', ['userInfo']),
       orderby() {
-        return `${this.sortBy} ${this.sortDesc ? 'desc' : 'asc'}`
+        return {
+          sortBy: this.sortBy,
+          sortDesc: this.sortDesc
+        }
       }
     },
     watch: {
       orderby(newVal) {
-        this.$bus.$emit('updatePreList', {orderby: newVal})
+        let obj = this.sortArr.find(item => (item.sortBy === newVal.sortBy && item.sortDesc === newVal.sortDesc))
+        this.$bus.$emit('updatePreList', {sort: obj?.sort})
       }
     },
     methods: {

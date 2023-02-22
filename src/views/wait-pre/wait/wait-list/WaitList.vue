@@ -185,7 +185,7 @@
       },
       status() {
         let obj = this.orderStatusOption.find(item => item.label === this.orderStatus.label)
-        return obj?.value || '1,2,3,4,,5,6,7,8,9'
+        return obj?.value || '1,2,3,4,5,6,7,8,9'
       },
       startTime() {
         if(this.datePicker?.length) {
@@ -247,11 +247,12 @@
       },
       getWaitList(status, orderby) {
         let params = {
+          kewords: this.kewords,
           merchantId: this.userInfo.merchantId,
           status: status ? status : this.status,
           joinType: this.joinType,
           //排序，1是倒叙
-          sortType: 2,
+          // sortType: 1,
           startTime: this.startTime,
           endTime: this.endTime,
           orderby: orderby || 'createTime desc',
@@ -293,8 +294,8 @@
         })
       },
       resetSearchBtn() {
-        this.orderStatus = this.$options.data().orderStatus
-        this.source = this.$options.data().source
+        this.orderStatus = {label: this.$t('allStates')}
+        this.source = {label: this.$t('allSource')}
         this.kewords = ''
       }
     }
