@@ -13,7 +13,7 @@
           </b-avatar>
           <div class="ml-16">
             <div class="font-weight-bolder color333">{{merchantDetail.merchantName}}</div>
-            <div class="mt-8 color999">{{merchantDetail.concatMobile}}</div>
+            <div class="mt-8 color999">+1 {{merchantDetail.concatMobile}}</div>
             <div class="mt-8 color999">{{merchantDetail.address}}</div>
           </div>
         </div>

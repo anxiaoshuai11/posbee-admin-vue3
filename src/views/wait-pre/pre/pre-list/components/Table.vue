@@ -244,7 +244,7 @@
           rid: this.curItem.rid
         }
         update_reservation_status(params).then(res => {
-          this.$bus.$emit('updatePreList')
+          this.$bus.$emit('updatePreList', {})
           this.$bus.$emit('confirmModal', {visible: false})
           this.$refs['ArrivalModal'].visible = false
           this.$message.success()

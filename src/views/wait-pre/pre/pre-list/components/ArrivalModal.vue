@@ -33,19 +33,26 @@
         visible: false,
         arrivalArr: [
           //全部到达
-          {status: '6', text: this.$t('allArrive'), active: false},
+          {status: '5', text: this.$t('allArrive'), active: false},
           //部分到达
-          {status: '5', text: this.$t('partArrive'), active: false},
+          {status: '4', text: this.$t('partArrive'), active: false},
           //未到达
           {status: '1', text:this.$t('notArrived'), active: false},
         ]
       }
     },
     watch:  {
-      status(newVal) {
+      visible(newVal) {
+        if(!newVal) {
+          this.arrivalArr = this.arrivalArr.map(item => {
+            item.active = false
+            return item
+          })
+          return
+        }
         this.arrivalArr = this.arrivalArr.map(item => {
           item.active = false
-          if(item.status == newVal) {
+          if(item.status == this.status) {
             item.active = true
           }
           return item
