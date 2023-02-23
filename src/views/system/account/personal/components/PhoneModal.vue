@@ -194,6 +194,7 @@
             clearInterval(this.countDownInterval)
             //获取验证码
             this.codeBtnText = this.$t('getVerCode')
+            this.codeBtnDisabled = false
             return
           }
           this.countDown = this.countDown - 1

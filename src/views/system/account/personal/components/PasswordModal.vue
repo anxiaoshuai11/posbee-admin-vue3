@@ -152,7 +152,7 @@
           }
           const {form} = this
           edit_password({
-            oldPassword: form.oldPassword,
+            oldPassword: md5(form.oldPassword + process.env.VUE_APP_PSW_KEY),
             newPassword: md5(form.newPassword + process.env.VUE_APP_PSW_KEY)
           }).then(() => {
             this.visible = false
