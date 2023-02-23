@@ -15,6 +15,7 @@
         >
         </b-form-checkbox>
       </div>
+      <!--<TimePicker></TimePicker>-->
     </div>
     <!--等位就餐人数限制（线上）-->
     <div class="default-card mt-12 p-4">
@@ -91,13 +92,15 @@
     get_wait_timer,
     merchant_business
   } from '@/api/modules/wait'
+  import TimePicker from '@/components/TimePicker2/TimePicker'
 
   export default {
     components: {
       vSelect,
       DaySet,
       WeekSet,
-      IntervalSet
+      IntervalSet,
+      TimePicker
     },
     data() {
       this.limitTimeTypeOption = [

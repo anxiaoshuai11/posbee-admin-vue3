@@ -56,7 +56,6 @@
   .time-pickr {
     display: none;
   }
-
   ::v-deep {
     .flatpickr-input {
       display: none;
