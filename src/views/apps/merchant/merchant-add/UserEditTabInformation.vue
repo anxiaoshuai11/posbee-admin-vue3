@@ -233,86 +233,21 @@
             Business Hours
           </h4>
         </div>
-
-        <b-row>
-          <b-col
-            cols="12"
-            lg="4"
-            md="6"
-            sm="12"
-            class="mt-1"
-          >
-            <b-form-timepicker
-              v-model="businessTimeItem.startTime"
-              placeholder="Select a start time"
-              locale="en"
+        <b-row class="mt-2">
+          <b-col cols="12" lg="2" md="4">
+            <v-select
+              v-model="limitTmeType"
+              :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+              label="title"
+              :options="limitTimeTypeOption"
+              :clearable="false"
             />
-          </b-col>
-          <b-col
-            cols="12"
-            lg="4"
-            md="6"
-            sm="12"
-            class="mt-1"
-          >
-            <b-form-timepicker
-              v-model="businessTimeItem.endTime"
-              placeholder="Select a end time"
-              locale="en"
-            />
-          </b-col>
-          <b-col
-            cols="12"
-            lg="4"
-            md="6"
-            sm="12"
-            class="mt-1"
-          >
-            <b-input-group>
-              <b-form-select
-                id="timezone"
-                v-model="businessTimeItem.dayOfWeek"
-                :options="weekDayOptions"
-              />
-              <b-input-group-append>
-                <b-button
-                  variant="primary"
-                  :disabled="addFlag"
-                  @click="addBusinessTime"
-                >
-                  Add
-                </b-button>
-              </b-input-group-append>
-            </b-input-group>
-
           </b-col>
         </b-row>
-        <b-row class="mt-1">
-          <b-col
-            cols="12"
-            lg="8"
-            md="12"
-            sm="12"
-          >
-            <b-list-group>
-              <b-list-group-item
-                v-for="(item,index) in form.businessTime"
-                :key="index"
-                class="d-flex justify-content-between align-items-center"
-              >
-                <span>{{ item.dayOfWeek }} {{ item.startTime }} - {{ item.endTime }}</span>
-                <span
-                  class=""
-                  style="cursor:pointer"
-                  @click="removeItem(index)"
-                >
-                <feather-icon
-                  icon="DeleteIcon"
-                  size="20"
-                />
-              </span>
-              </b-list-group-item>
-            </b-list-group>
+        <b-row>
+          <b-col sm="12" md="12" lg="8">
+            <DaySet ref="DaySet" v-model="daySetTimeArr" v-show="limitTmeType.type === 'day'"></DaySet>
+            <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'"></WeekSet>
           </b-col>
         </b-row>
 
@@ -366,12 +301,15 @@
   } from 'bootstrap-vue'
   import {ValidationProvider, ValidationObserver} from 'vee-validate'
   import {required, email} from '@validations'
+  import DaySet from '@/components/BusinessHours/DaySet'
+  import WeekSet from '@/components/BusinessHours/WeekSet'
 
   import flatPickr from 'vue-flatpickr-component'
   import {ref} from '@vue/composition-api'
   import vSelect from 'vue-select'
   import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
   import {getMerchantDetail} from '@/api/modules/merchant'
+  import {dateFormate} from '@/utils/time'
 
   export default {
     components: {
@@ -397,8 +335,16 @@
       ValidationProvider,
       ValidationObserver,
       BButton,
+      DaySet,
+      WeekSet
     },
     data() {
+      this.limitTimeTypeOption = [
+        //按天设置
+        {type: 'day', title: this.$t('dailySetting'),availableType: 1, active: true},
+        //按周设置
+        {type: 'week', title: this.$t('weeklySetting'),availableType: 2, active: false},
+      ]
       return {
         form: {
           logo: '',
@@ -411,19 +357,83 @@
           saleCode: '',
           placeId: '',
         },
-        businessTimeItem: {
-          dayOfWeek: '',
-          startTime: '',
-          endTime: '',
-        },
         timezoneOptions: [],
         weekDayOptions: [],
+        limitTmeType:  {type: 'day', title: this.$t('dailySetting'),availableType: 1, active: true},
+        //按天设置
+        daySetTimeArr: [
+          {startTime: '11:00', endTime: '23:00'},
+        ],
+        //按周设置
+        weekSetTimeArr: [
+          {
+            title: this.$t('Monday'),
+            dateOfWeek: 'Mon',
+            dayNum: 1,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: this.$t('Tuesday'),
+            dateOfWeek: 'Tue',
+            dayNum: 2,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: this.$t('Wednesday'),
+            dateOfWeek: 'Wed',
+            dayNum: 3,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: this.$t('Thursday'),
+            dateOfWeek: 'Thur',
+            dayNum: 4,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: this.$t('Friday'),
+            dateOfWeek: 'Fri',
+            dayNum: 5,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: this.$t('Saturday'),
+            dateOfWeek: 'Sat',
+            dayNum: 6,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+          {
+            title: this.$t('Sunday'),
+            dateOfWeek: 'Sun',
+            dayNum: 7,
+            enable: true,
+            timeArr: [
+              {startTime: '11:00', endTime: '23:00'}
+            ],
+          },
+        ],
       }
     },
     computed: {
-      addFlag() {
-        return !(this.businessTimeItem.dayOfWeek && this.businessTimeItem.startTime && this.businessTimeItem.endTime)
-      },
+
     },
     mounted() {
       getDict({code: 'TIME_ZONE'}).then(res => {
@@ -434,17 +444,6 @@
       })
     },
     methods: {
-      removeItem(idx) {
-        this.form.businessTime.splice(idx, 1)
-      },
-      addBusinessTime() {
-        this.form.businessTime.push(this.businessTimeItem)
-        this.businessTimeItem = {
-          dayOfWeek: '',
-          startTime: '',
-          endTime: '',
-        }
-      },
       inputImageRenderer() {
         const file = this.$refs.refInputEl.files[0]
         getAwsSts().then(res => {
@@ -486,23 +485,69 @@
           if(!success) {
             return
           }
+          //防止生成多个一样的店铺
           this.debounceFun(() => {
-            //防止生成多个一样的店铺
-            const form = JSON.parse(JSON.stringify(this.form))
-            form.businessTime = JSON.stringify(form.businessTime)
-            addMerchant(form).then(res => {
-              const merchantId = res.id
-              this.getMerchantDetailAjax(merchantId)
-              setLastMerchant({merchantId}).then(_ => {
-                getMerchantList().then(list => {
-                  this.$store.commit('user/UPDATE_USERINFO', {merchantId})
-                  this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
-                  this.$router.replace({name: 'apps-merchant-list'})
-                })
-              })
-            }).catch(err => {})
+            const {limitTmeType} = this
+            if(limitTmeType.type === 'day') {
+              this.dayBusiness()
+            }else if(limitTmeType.type === 'week') {
+              this.weekBusiness()
+            }
           })()
         })
+      },
+      //按天设置
+      dayBusiness() {
+        const {limitTmeType} = this
+        let businessTimeList =  this.getDayBusiness()
+        let params = {
+          ...this.form,
+          businessTime: JSON.stringify(businessTimeList),
+          updateBusinessInfoDTO: {
+            availableType: limitTmeType.availableType,
+            // merchantId: '',
+            // reservationInterval: ''
+            type: 1,
+            updateBusinessTime: {
+              businessTimeList
+            }
+          }
+        }
+        this.addNewMerchant(params)
+      },
+      //按周
+      weekBusiness() {
+        const {limitTmeType} = this
+        let businessTimeList = this.getWeekBusiness()
+        let params = {
+          ...this.form,
+          businessTime: JSON.stringify(businessTimeList),
+          updateBusinessInfoDTO: {
+            availableType: limitTmeType.availableType,
+            // merchantId: '',
+            // reservationInterval: ''
+            type: 1,
+            updateBusinessTime: {
+              businessTimeList
+            }
+          }
+        }
+        this.addNewMerchant(params)
+      },
+      //添加新的店铺
+      addNewMerchant(params) {
+        addMerchant(params).then(res => {
+          const merchantId = res.id
+          this.$message.success()
+          this.getMerchantDetailAjax(merchantId)
+          setLastMerchant({merchantId}).then(_ => {
+            getMerchantList().then(list => {
+              this.$store.commit('user/UPDATE_USERINFO', {merchantId})
+              this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
+              this.$router.replace({name: 'apps-merchant-list'})
+            })
+          })
+        }).catch(err => {})
       },
       //获取新的门店详情
       async getMerchantDetailAjax(merchantId) {

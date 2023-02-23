@@ -52,7 +52,7 @@
       </div>
       <b-form
         class="mt-1"
-        @submit.prevent="updateMerchant"
+        @submit.prevent="submitFun"
       >
         <b-row>
           <!-- Field: Mobile -->
@@ -203,56 +203,21 @@
             Business Hours
           </h4>
         </div>
+        <b-row class="mt-2">
+          <b-col cols="12" lg="2" md="4">
+            <v-select
+              v-model="limitTmeType"
+              :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+              label="title"
+              :options="limitTimeTypeOption"
+              :clearable="false"
+            />
+          </b-col>
+        </b-row>
         <b-row>
-          <b-col
-            cols="12"
-            lg="4"
-            md="6"
-            sm="12"
-            class="mt-1"
-          >
-            <b-form-timepicker
-              v-model="businessTimeItem.startTime"
-              placeholder="Select a start time"
-              locale="en"
-            />
-          </b-col>
-          <b-col
-            cols="12"
-            lg="4"
-            md="6"
-            sm="12"
-            class="mt-1"
-          >
-            <b-form-timepicker
-              v-model="businessTimeItem.endTime"
-              placeholder="Select a end time"
-              locale="en"
-            />
-          </b-col>
-          <b-col
-            cols="12"
-            lg="4"
-            md="6"
-            sm="12"
-            class="mt-1"
-          >
-            <b-input-group>
-              <b-form-select
-                id="timezone"
-                v-model="businessTimeItem.dayOfWeek"
-                :options="weekDayOptions"
-              />
-              <b-input-group-append>
-                <b-button
-                  variant="primary"
-                  :disabled="addFlag"
-                  @click="addBusinessTime"
-                >
-                  Add
-                </b-button>
-              </b-input-group-append>
-            </b-input-group>
+          <b-col sm="12" md="12" lg="8">
+            <DaySet ref="DaySet" v-model="daySetTimeArr" v-show="limitTmeType.type === 'day'"></DaySet>
+            <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'"></WeekSet>
           </b-col>
         </b-row>
         <!--高级设置-->
@@ -312,33 +277,6 @@
           </b-col>
         </b-row>
 
-        <b-row class="mt-1">
-          <b-col
-            cols="12"
-            lg="8"
-            md="12"
-            sm="12"
-          ><b-list-group>
-            <b-list-group-item
-              v-for="(item,index) in form.businessTime"
-              :key="index"
-              class="d-flex justify-content-between align-items-center"
-            >
-              <span>{{ item.dayOfWeek }} {{ item.startTime }} - {{ item.endTime }}</span>
-              <span
-                class=""
-                style="cursor:pointer"
-                @click="removeItem(index)"
-              >
-                <feather-icon
-                  icon="DeleteIcon"
-                  size="20"
-                />
-              </span>
-            </b-list-group-item>
-          </b-list-group></b-col>
-        </b-row>
-
         <b-row class="mt-2">
           <b-col>
             <b-button
@@ -368,6 +306,9 @@
 import AWS from 'aws-sdk'
 import { getAwsSts, getDict } from '@/api/modules/common'
 import { getMerchantDetail, updateMerchant, getMerchantList } from '@/api/modules/merchant'
+import {required, email} from '@validations'
+import DaySet from '@/components/BusinessHours/DaySet'
+import WeekSet from '@/components/BusinessHours/WeekSet'
 import {
   BRow,
   BCol,
@@ -390,13 +331,14 @@ import {
   BFormCheckbox
 } from 'bootstrap-vue'
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
-import { required, email } from '@validations'
+// import { required, email } from '@validations'
 
 import flatPickr from 'vue-flatpickr-component'
 import { ref } from '@vue/composition-api'
 import vSelect from 'vue-select'
-import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
 import {mapState, mapActions} from 'vuex'
+import {dateFormate} from '@/utils/time'
+import {businessHours} from '@/mixins/businessHours'
 
 export default {
   components: {
@@ -423,9 +365,18 @@ export default {
     ValidationProvider,
     ValidationObserver,
     BButton,
-    BFormCheckbox
+    BFormCheckbox,
+    DaySet,
+    WeekSet
   },
+  mixins: [businessHours],
   data() {
+    this.limitTimeTypeOption = [
+      //按天设置
+      {type: 'day', title: this.$t('dailySetting'),availableType: 1, active: true},
+      //按周设置
+      {type: 'week', title: this.$t('weeklySetting'),availableType: 2, active: false},
+    ]
     return {
       form: {
         address: '',
@@ -442,23 +393,16 @@ export default {
       birContent: '',
       //是否开启生日短信的推送
       openPush: 0,
-      businessTimeItem: {
-        dayOfWeek: '',
-        startTime: '',
-        endTime: '',
-      },
       timezoneOptions: [],
       weekDayOptions: [],
       //是否跟多设置
       settingVisible: false,
+      limitTmeType:  {type: 'day', title: this.$t('dailySetting'),availableType: 1, active: true},
     }
   },
   computed: {
     ...mapState('merchant', ['birthdayContent']),
-    ...mapState('user', ['visitToken']),
-    addFlag() {
-      return !(this.businessTimeItem.dayOfWeek && this.businessTimeItem.startTime && this.businessTimeItem.endTime)
-    },
+    ...mapState('user', ['visitToken', 'userInfo']),
     settingsIconChange() {
       return this.settingVisible ? 'ChevronDownIcon' : 'ChevronUpIcon'
     },
@@ -488,18 +432,19 @@ export default {
           timeZone: res.timeZone || '',
           placeId: res.placeId || ''
         }
+        this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
+        //按天
+        if(res.businessTimeType === 1) {
+          this.setDayAvailableTimeVO(res.businessTimeList['1'])
+        }
+        //按周
+        if(res.businessTimeType === 2) {
+          this.setWeekAvailableTimeVO(res.businessTimeList)
+        }
       })
     },
     removeItem(idx) {
       this.form.businessTime.splice(idx, 1)
-    },
-    addBusinessTime() {
-      this.form.businessTime.push(this.businessTimeItem)
-      this.businessTimeItem = {
-        dayOfWeek: '',
-        startTime: '',
-        endTime: '',
-      }
     },
     inputImageRenderer() {
       const file = this.$refs.refInputEl.files[0]
@@ -526,22 +471,68 @@ export default {
         })
       })
     },
-    updateMerchant() {
+    submitFun() {
       this.$refs.addForm.validate().then(success => {
-        if (success) {
-          const form = JSON.parse(JSON.stringify(this.form))
-          form.businessTime = JSON.stringify(form.businessTime)
-          updateMerchant(form).then(res => {
-            //静默登录不需要回到列表页面
-            if (this.visitToken) {
-                this.$router.go(-1)
-            }else {
-              //非静默登录
-              getMerchantList().then(list => {
-                this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
-                this.$router.replace({ name: 'apps-merchant-list' })
-              })
-            }
+        if(!success)  {
+          return
+        }
+        const {limitTmeType} = this
+        if(limitTmeType.type === 'day') {
+          this.dayBusiness()
+        }else if(limitTmeType.type === 'week') {
+          this.weekBusiness()
+        }
+      })
+    },
+    //按天设置
+    dayBusiness() {
+      const {limitTmeType} = this
+      let businessTimeList =  this.getDayBusiness()
+      let params = {
+        ...this.form,
+        businessTime: JSON.stringify(businessTimeList),
+        updateBusinessInfoDTO: {
+          availableType: limitTmeType.availableType,
+          merchantId: this.userInfo.merchantId,
+          // reservationInterval: ''
+          type: 1,
+          updateBusinessTime: {
+            businessTimeList
+          }
+        }
+      }
+      this.updateCurMerchant(params)
+    },
+    //按周
+    weekBusiness() {
+      const {limitTmeType} = this
+      let businessTimeList = this.getWeekBusiness()
+      let params = {
+        ...this.form,
+        businessTime: JSON.stringify(businessTimeList),
+        updateBusinessInfoDTO: {
+          availableType: limitTmeType.availableType,
+          merchantId: this.userInfo.merchantId,
+          // reservationInterval: ''
+          type: 1,
+          updateBusinessTime: {
+            businessTimeList
+          }
+        }
+      }
+      this.updateCurMerchant(params)
+    },
+    updateCurMerchant(params) {
+      updateMerchant(params).then(res => {
+        this.$message.success()
+        //静默登录不需要回到列表页面
+        if (this.visitToken) {
+          this.$router.go(-1)
+        }else {
+          //非静默登录
+          getMerchantList().then(list => {
+            this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
+            this.$router.replace({ name: 'apps-merchant-list' })
           })
         }
       })

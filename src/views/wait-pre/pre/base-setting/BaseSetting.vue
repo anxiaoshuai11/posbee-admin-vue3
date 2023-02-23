@@ -51,13 +51,14 @@
   import BaseSet from './components/BaseSet'
   import PeopleSet from './components/PeopleSet'
   import DayNumSet from './components/DayNumSet'
-  import DaySet from './components/DaySet'
-  import WeekSet from './components/WeekSet'
+  import DaySet from '@/components/BusinessHours/DaySet'
+  import WeekSet from '@/components/BusinessHours/WeekSet'
   import vSelect from 'vue-select'
   import {mapState} from 'vuex'
   import {dateFormate} from '@/utils/time'
   import {merchant_business} from '@/api/modules/wait'
   import {get_base_setting} from '../../../../api/modules/pre'
+  import {businessHours} from '@/mixins/businessHours'
 
   export default {
     components: {
@@ -68,6 +69,7 @@
       DaySet,
       WeekSet
     },
+    mixins: [businessHours],
     data() {
       this.limitTimeTypeOption = [
         //按天设置
@@ -86,76 +88,6 @@
       return {
         waitSwitch: true,
         limitTmeType:  {type: 'day', title: this.$t('dailySetting'),availableType: 1},
-        //按天设置
-        daySetTimeArr: [
-          {startTime: '11:00', endTime: '23:00'},
-        ],
-        //按周设置
-        weekSetTimeArr: [
-          {
-            title: this.$t('Monday'),
-            dateOfWeek: 'Mon',
-            dayNum: 1,
-            status: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Tuesday'),
-            dateOfWeek: 'Tue',
-            dayNum: 2,
-            status: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Wednesday'),
-            dateOfWeek: 'Wed',
-            dayNum: 3,
-            status: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Thursday'),
-            dateOfWeek: 'Thur',
-            dayNum: 4,
-            status: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Friday'),
-            dateOfWeek: 'Fri',
-            dayNum: 5,
-            status: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Saturday'),
-            dateOfWeek: 'Sat',
-            dayNum: 6,
-            status: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Sunday'),
-            dateOfWeek: 'Sun',
-            dayNum: 7,
-            status: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-        ],
         interval:  {title: `15${this.$t('minutes')}`, value: 15},
         //预约基础设置
         reservationBaseSetting: {},
@@ -177,45 +109,11 @@
 
           //按天
           if (dayAvailableTimeVO?.length) {
-            this.daySetTimeArr = dayAvailableTimeVO?.map(item => {
-              let startTime = dateFormate(new Date(item.startTime), 'hh:mm')
-              let endTime = dateFormate(new Date(item.endTime), 'hh:mm')
-
-              return{
-                startTime,
-                endTime,
-              }
-            })
+            this.setDayAvailableTimeVO(dayAvailableTimeVO)
           }
           //按周
           if(weekAvailableTimeVO) {
-            let weekSetTimeArr = [
-              {title: this.$t('Monday'),  dateOfWeek: 'Mon', dayNum: 1, status: false, timeArr: []},
-              {title: this.$t('Tuesday'),  dateOfWeek: 'Tue', dayNum: 2, status: false, timeArr: []},
-              {title: this.$t('Wednesday'),  dateOfWeek: 'Wed', dayNum: 3, status: false, timeArr: []},
-              {title: this.$t('Thursday'),  dateOfWeek: 'Thur', dayNum: 4, status: false, timeArr: []},
-              {title: this.$t('Friday'),  dateOfWeek: 'Fri', dayNum: 5, status: false, timeArr: []},
-              {title: this.$t('Saturday'),  dateOfWeek: 'Sat', dayNum: 6, status: false, timeArr: []},
-              {title: this.$t('Sunday'),  dateOfWeek: 'Sun', dayNum: 7, status: false, timeArr: []},
-            ]
-            this.weekSetTimeArr = weekSetTimeArr.map(week => {
-              //weekAvailableTimeVO[week.dayNum]获取当前的星期对应的数据
-              //判断是否开启
-              week.status = weekAvailableTimeVO[week.dayNum][0]?.status === 1
-              //时间的数组
-              week.timeArr = weekAvailableTimeVO[week.dayNum]?.map(obj => {
-                let startTime = dateFormate(new Date(obj.startTime), 'hh:mm')
-                let endTime = dateFormate(new Date(obj.endTime), 'hh:mm')
-                return {
-                  startTime,
-                  endTime
-                }
-              })
-              if(week.timeArr.length === 0){
-                week.timeArr = [{startTime: '11:00', endTime: '23:00'}]
-              }
-              return week
-            })
+            this.setWeekAvailableTimeVO(weekAvailableTimeVO)
           }
         })
       },
@@ -227,36 +125,24 @@
           //1->营业时间 2->等位 3->预约 4->网络点餐
           type: 3,
         }
-        let today = dateFormate(new Date(), 'yyyy/MM/dd')
 
         if(this.limitTmeType.type === 'day') {
           this.$refs['DaySet'].checkFrom().then(res => {
-            this.dayBusiness(baseParams, today)
+            this.dayBusiness(baseParams)
           }).catch(error =>  {
             console.log('按天设置校验失败', error)
           })
         }else if(this.limitTmeType.type === 'week') {
           this.$refs['WeekSet'].checkFrom().then(res => {
-            this.weekBusiness(baseParams, today)
+            this.weekBusiness(baseParams)
           }).catch(error =>  {
             console.log('按周设置校验失败', error)
           })
         }
       },
       //保存按天设置
-      dayBusiness(baseParams, today) {
-        const {daySetTimeArr} = this
-        let businessTimeList = daySetTimeArr.map(item => {
-          let startTime = new Date(`${today} ${item.startTime}`).getTime()
-          let endTime = new Date(`${today} ${item.endTime}`).getTime()
-          return {
-            dateOfWeek: item.dateOfWeek,
-            dayNum: 0,
-            // enable: 1,
-            startTime,
-            endTime
-          }
-        })
+      dayBusiness(baseParams) {
+        let businessTimeList =  this.getDayBusiness()
         let params = {
           ...baseParams,
           reservationInterval: this.interval?.value,
@@ -269,23 +155,8 @@
         })
       },
       //保存按周设置
-      weekBusiness(baseParams, today) {
-        const {weekSetTimeArr} = this
-        let businessTimeList = []
-        weekSetTimeArr.map(obj => {
-          obj.timeArr.map(item => {
-            let startTime = new Date(`${today} ${item.startTime}`).getTime()
-            let endTime = new Date(`${today} ${item.endTime}`).getTime()
-
-            businessTimeList.push({
-              dateOfWeek: obj.dateOfWeek,
-              dayNum: obj.dayNum,
-              status: obj.status ? 1 : 0,
-              startTime,
-              endTime
-            })
-          })
-        })
+      weekBusiness(baseParams) {
+        let businessTimeList = this.getWeekBusiness()
         let params = {
           ...baseParams,
           reservationInterval: this.interval?.value,

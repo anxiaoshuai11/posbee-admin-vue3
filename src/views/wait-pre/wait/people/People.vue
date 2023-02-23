@@ -39,7 +39,10 @@
         merchantId: this.userInfo.merchantId
       }).then((res) => {
           if(res?.length) {
-            this.peopleSet = res
+            this.peopleSet = res.map(item => {
+              item.tableName = item.partyTypeName
+              return item
+            })
           }
       })
     },

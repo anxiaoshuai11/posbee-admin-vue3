@@ -4,11 +4,11 @@
       <b-col class="d-flex align-items-center" lg="6" md="12" sm="12">
         <b-avatar
           size="4.57rem"
-          :src="merchantDetail.headImg"
+          :src="merchantDetail.logo"
           variant="light-primary"
           class="badge-minimal"
         >
-          <feather-icon v-if="!merchantDetail.headImg" icon="UserIcon" size="40" />
+          <feather-icon v-if="!merchantDetail.logo" icon="UserIcon" size="40" />
         </b-avatar>
         <div class="ml-16">
           <div class="font-weight-bolder color333">{{merchantDetail.merchantName}}</div>
