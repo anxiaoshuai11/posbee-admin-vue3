@@ -15,7 +15,6 @@
         >
         </b-form-checkbox>
       </div>
-      <TimePicker></TimePicker>
     </div>
     <!--等位就餐人数限制（线上）-->
     <div class="default-card mt-12 p-4">

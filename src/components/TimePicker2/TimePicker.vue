@@ -1,6 +1,6 @@
 <template>
-  <div class="picker d-flex align-items-center mt-40">
-    <div class="numInputWrapper">
+  <div class="picker d-flex align-items-center">
+    <div class="numInputWrp">
       <input
         v-model="hour"
         type="tel"
@@ -10,19 +10,20 @@
         maxlength="2"
         tabindex="-1"
         @blur="inputBlur"
+        onclick="select()"
         onkeyup="value = value.replace(/[^\d]/g, '')"
         aria-label="Hour"/>
       <div class="arrowWrp">
-        <div class="up" @click="hourUp">
+        <div class="up" @click.stop="hourUp">
           <div class="up-icon"></div>
         </div>
-        <div class="down" @click="hourDown">
+        <div class="down" @click.stop="hourDown">
           <div class="down-icon"></div>
         </div>
       </div>
     </div>
     <div class="separator">:</div>
-    <div class="numInputWrapper">
+    <div class="numInputWrp">
       <input
         v-model="minute"
         type="tel"
@@ -32,32 +33,64 @@
         maxlength="2"
         tabindex="-1"
         @blur="inputBlur"
+        onclick="select()"
         onkeyup="value = value.replace(/[^\d]/g, '')"
         aria-label="Minute"/>
       <div class="arrowWrp">
-        <div class="up" @click="minuteUp">
+        <div class="up" @click.stop="minuteUp">
           <div class="up-icon"></div>
         </div>
-        <div class="down" @click="minuteDown">
+        <div class="down" @click.stop="minuteDown">
           <div class="down-icon"></div>
         </div>
       </div>
     </div>
-    <div class="ampmWrp d-flex align-items-center justify-content-center" @click="toggleAMPM">
+    <div class="ampmWrp d-flex align-items-center justify-content-center" @click.stop="toggleAMPM">
       <span>{{ampm}}</span>
     </div>
   </div>
 </template>
 
 <script>
-
+  import {dateFormate, formatAMPM} from '@/utils/time'
   export default {
+    name: 'timePicker',
+    props: {
+      value: {
+        type: String,
+        default: ''
+      }
+    },
     data() {
       return {
         hour: '11',
         minute: '00',
         ampm: 'AM',
-        minuteStep: 5
+        minuteStep: 5,
+      }
+    },
+    computed: {
+      dateTime() {
+        //date = "2022/12/12  8:45 PM" 或者 "1/1/2013 8:45 PM"
+        let date = new Date(`2022/12/12 ${this.hour}:${this.minute} ${this.ampm}`);
+        return dateFormate(date, 'hh:mm')
+      }
+    },
+    watch: {
+      dateTime(newVal){
+        this.$emit('input', newVal)
+      },
+      value(newVal) {
+        console.log("==newVal==", newVal)
+
+        let date = new Date(`2022/12/12 ${newVal}`)
+        let time = formatAMPM(date, 'hh:mm')
+        let ampmArr = time.split(' ')
+        this.ampm = ampmArr[1]
+
+        let timeArr = ampmArr[0].split(':')
+        this.hour = timeArr[0]
+        this.minute = timeArr[1]
       }
     },
     methods: {
@@ -102,16 +135,18 @@
         this.minute = minute.length === 2 ? minute : `0${minute}`
       },
       inputBlur() {
-        if(String(this.hour).length === 1){
+        let hourStr = String(this.hour)
+        let minuteStr = String(this.minute)
+        if(hourStr.length === 1){
           this.hour = `0${this.hour}`
         }
-        if(String(this.hour).length === 0){
+        if(hourStr.length === 0 || Number(this.hour) > 12){
           this.hour = `12`
         }
-        if(String(this.minute).length === 1){
+        if(minuteStr.length === 1){
           this.minute = `0${this.minute}`
         }
-        if(String(this.minute).length === 0){
+        if(minuteStr.length === 0 || Number(this.minute) > 59){
           this.minute = `00`
         }
       }
@@ -121,27 +156,35 @@
 </script>
 
 <style lang="scss" scoped>
+  $hover-bg: rgba(0,0,0,0.05);
   .picker{
-    width: 300px;
+    width: 200px;
     height: 42px;
     border: 1px solid #d8d6de;
     border-radius: 0.35rem;
-    .numInputWrapper{
+    background-color: #fff;
+    .numInputWrp{
       width: 40%;
       height: 100%;
       position: relative;
       &:hover .arrowWrp{
         display: block;
       }
+      &:hover{
+        background-color: $hover-bg;
+      }
     }
     input{
       width: 100%;
-      height: 100%;
+      height: inherit;
+      line-height: inherit;
       border: none;
       outline:none;
       background:none;
       text-align: center;
       caret-color: #6e6b7b;
+      box-shadow: none;
+      appearance: textfield;
     }
     .separator{
       height: 100%;
@@ -161,6 +204,13 @@
       border-left: 1px solid #d8d6de;
       span{
         color: #393939;
+        user-select: none;
+        -moz-user-select:none;
+        -webkit-user-select:none;
+        -ms-user-select:none;
+      }
+      &:hover{
+        background-color: $hover-bg;
       }
     }
   }
@@ -177,6 +227,7 @@
     border-left: 1px solid rgba(57,57,57,0.15);
     border-right: 1px solid rgba(57,57,57,0.15);
     display: none;
+    z-index: 50;
     div{
       width: 100%;
       height: 50%;
