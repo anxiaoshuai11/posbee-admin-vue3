@@ -126,6 +126,13 @@
         return this.confirmType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
       }
     },
+    watch: {
+      visible(newVal) {
+        if(!newVal) {
+          Object.assign(this.$data,this.$options.data());
+        }
+      }
+    },
     mounted() {
       this.$extend('confirmPsw', {
           validate: (value) => {

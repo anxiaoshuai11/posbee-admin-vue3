@@ -108,9 +108,11 @@ export const businessHours = {
       this.weekSetTimeArr = weekSetTimeArr.map(week => {
         //weekAvailableTimeVO[week.dayNum]获取当前的星期对应的数据
         //判断是否开启
-        week.status = weekAvailableTimeVO[week.dayNum][0].status === 1
+        if(weekAvailableTimeVO[week.dayNum]) {
+          week.status = weekAvailableTimeVO[week.dayNum][0].status === 1
+        }
         //时间的数组
-        week.timeArr = weekAvailableTimeVO[week.dayNum].map(obj => {
+        week.timeArr = weekAvailableTimeVO[week.dayNum]?.map(obj => {
           let startTime = dateFormate(new Date(obj.startTime), 'hh:mm')
           let endTime = dateFormate(new Date(obj.endTime), 'hh:mm')
           return {
@@ -118,7 +120,7 @@ export const businessHours = {
             endTime
           }
         })
-        if(week.timeArr.length === 0){
+        if(week.timeArr?.length === 0){
           week.timeArr = [{startTime: '11:00', endTime: '23:00'}]
         }
         return week

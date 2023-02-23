@@ -205,7 +205,7 @@
       this.getWaitList()
       this.getSelectOptions()
       //全局定义更新等位列表的方法
-      this.$bus.$on('updateWaitList', ({pagination, orderby}) => {
+      this.$bus.$on('updateWaitList', (pagination, orderby) => {
         if(pagination) {
           this.pagination = pagination
         }

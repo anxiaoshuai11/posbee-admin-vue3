@@ -3,7 +3,7 @@
   <Modal
     v-model="visible"
     modalType="detail"
-    title="等位详情页"
+    :title="$t('waitDetail')"
     @confirm=""
     @cancel="visible = false"
   >

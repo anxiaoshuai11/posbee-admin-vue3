@@ -119,7 +119,7 @@
     watch: {
       sortDesc(newVal) {
         let orderby = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`
-        this.$bus.$emit('updatePreList', {orderby})
+        this.$bus.$emit('updatePreList', undefined, orderby)
       },
     },
     methods: {

@@ -146,7 +146,7 @@
     watch: {
       orderby(newVal) {
         let obj = this.sortArr.find(item => (item.sortBy === newVal.sortBy && item.sortDesc === newVal.sortDesc))
-        this.$bus.$emit('updatePreList', {sort: obj?.sort})
+        this.$bus.$emit('updatePreList', undefined, obj.sort)
       }
     },
     methods: {
@@ -159,7 +159,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认入座
-            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.seat')}`,
+            content: `${row.customerName} ${this.$t('confirm.seat')}`,
             confirmCallback: () => {
               this.updateStatus(6)
             },
@@ -176,7 +176,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认签到
-            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.signIn')}`,
+            content: `${row.customerName} ${this.$t('confirm.signIn')}`,
             confirmCallback: () => {
               this.updateStatus(8)
             },
@@ -193,7 +193,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认恢复等位
-            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.restoreReservation')}`,
+            content: `${row.customerName} ${this.$t('confirm.restoreReservation')}`,
             confirmCallback: () => {
               this.updateStatus(1)
             },
@@ -202,7 +202,7 @@
 
           this.$bus.$emit('confirmModal', {
             visible: true,
-            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.delete')}`,
+            content: `${row.customerName} ${this.$t('confirm.delete')}`,
             confirmCallback: () => {
               this.updateStatus(7)
             },
@@ -231,7 +231,7 @@
           this.$bus.$emit('confirmModal', {
             visible: true,
             //是否确认取消
-            content: `${row.customerName} (${customerNum}) ${this.$t('confirm.cancel')}`,
+            content: `${row.customerName} ${this.$t('confirm.cancel')}`,
             confirmCallback: () => {
               this.updateStatus(2)
             },
@@ -244,7 +244,7 @@
           rid: this.curItem.rid
         }
         update_reservation_status(params).then(res => {
-          this.$bus.$emit('updatePreList', {})
+          this.$bus.$emit('updatePreList')
           this.$bus.$emit('confirmModal', {visible: false})
           this.$refs['ArrivalModal'].visible = false
           this.$message.success()

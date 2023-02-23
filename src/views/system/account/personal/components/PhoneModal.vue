@@ -213,9 +213,12 @@
       visible(newVal) {
         this.oldMobile = this.userInfo.mobile
         if(!newVal) {
-          this.$nextTick(() => {
-            Object.assign(this.$data, this.$options.data())
-          })
+          this.codeBtnDisabled = false
+          this.countDown = 60
+          this.pageStatus = 1
+          this.oldValidateCode = ''
+          this.newValidateCode  = ''
+          this.newMobile = ''
         }
       }
     },

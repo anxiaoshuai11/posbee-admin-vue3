@@ -435,11 +435,11 @@ export default {
         this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
         //按天
         if(res.businessTimeType === 1) {
-          this.setDayAvailableTimeVO(res.businessTimeList['1'])
+          this.setDayAvailableTimeVO(JSON.parse(res.businessTime))
         }
         //按周
         if(res.businessTimeType === 2) {
-          this.setWeekAvailableTimeVO(res.businessTimeList)
+          this.setWeekAvailableTimeVO(JSON.parse(res.businessTimeList))
         }
       })
     },

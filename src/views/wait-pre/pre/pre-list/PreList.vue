@@ -197,7 +197,7 @@
       this.getOption()
       this.getPreList()
       //全局定义更新等位列表的方法
-      this.$bus.$on('updatePreList', ({pagination, sort}) => {
+      this.$bus.$on('updatePreList', (pagination, sort) => {
         if(pagination) {
           this.pagination = pagination
         }

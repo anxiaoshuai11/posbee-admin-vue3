@@ -21,7 +21,7 @@
       <!--手机-->
       <div class="d-flex align-items-center mt-40">
         <span class="color999">{{$t('phone')}}</span>
-        <span class="ml-20 color333">{{userInfo.mobile}}</span>
+        <span class="ml-20 color333">+1 {{userInfo.mobile}}</span>
         <b-button variant="flat-primary" class="p-0 ml-40" @click="editPhoneFun">{{$t('modify')}}</b-button>
       </div>
       <div class="d-flex align-items-center mt-40">

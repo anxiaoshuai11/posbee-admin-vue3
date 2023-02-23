@@ -180,7 +180,7 @@
             pageSize: 20,
             pageNum: 1
           }
-          this.$bus.$emit('updatePreList', {pagination})
+          this.$bus.$emit('updatePreList', pagination)
           this.$message.success()
         })
       },
@@ -188,7 +188,7 @@
         update_reservation(params).then(() => {
           this.visible = false
           this.$message.success()
-          this.$bus.$emit('updatePreList', {})
+          this.$bus.$emit('updatePreList')
         })
       }
     }
