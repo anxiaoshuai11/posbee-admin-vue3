@@ -9,13 +9,14 @@
         max="59"
         maxlength="2"
         tabindex="-1"
+        @blur="inputBlur"
         onkeyup="value = value.replace(/[^\d]/g, '')"
         aria-label="Hour"/>
       <div class="arrowWrp">
-        <div class="up">
+        <div class="up" @click="hourUp">
           <div class="up-icon"></div>
         </div>
-        <div class="down">
+        <div class="down" @click="hourDown">
           <div class="down-icon"></div>
         </div>
       </div>
@@ -23,19 +24,21 @@
     <div class="separator">:</div>
     <div class="numInputWrapper">
       <input
+        v-model="minute"
         type="tel"
         step="5"
         min="0"
         max="59"
         maxlength="2"
         tabindex="-1"
+        @blur="inputBlur"
         onkeyup="value = value.replace(/[^\d]/g, '')"
         aria-label="Minute"/>
       <div class="arrowWrp">
-        <div class="up">
+        <div class="up" @click="minuteUp">
           <div class="up-icon"></div>
         </div>
-        <div class="down">
+        <div class="down" @click="minuteDown">
           <div class="down-icon"></div>
         </div>
       </div>
@@ -51,9 +54,10 @@
   export default {
     data() {
       return {
-        hour: '08',
-        Minute: '00',
-        ampm: 'AM'
+        hour: '11',
+        minute: '00',
+        ampm: 'AM',
+        minuteStep: 5
       }
     },
     methods: {
@@ -64,6 +68,52 @@
       // }
       toggleAMPM() {
         this.ampm = this.ampm === 'AM' ? 'PM' : 'AM'
+      },
+      hourUp() {
+        if(Number(this.hour) === 12) {
+          this.hour = '01'
+          return
+        }
+        let hour = String(Number(this.hour) + 1)
+        this.hour = hour.length === 2 ? hour : `0${hour}`
+      },
+      hourDown() {
+        if(Number(this.hour) === 1) {
+          this.hour = '12'
+          return
+        }
+        let hour = String(Number(this.hour) - 1)
+        this.hour = hour.length === 2 ? hour : `0${hour}`
+      },
+      minuteUp() {
+        if(Number(this.minute) === 55) {
+          this.minute = '00'
+          return
+        }
+        let minute = String(Number(this.minute) + this.minuteStep)
+        this.minute = minute.length === 2 ? minute : `0${minute}`
+      },
+      minuteDown() {
+        if(Number(this.minute) === 0) {
+          this.minute = '55'
+          return
+        }
+        let minute = String(Number(this.minute) - this.minuteStep)
+        this.minute = minute.length === 2 ? minute : `0${minute}`
+      },
+      inputBlur() {
+        if(String(this.hour).length === 1){
+          this.hour = `0${this.hour}`
+        }
+        if(String(this.hour).length === 0){
+          this.hour = `12`
+        }
+        if(String(this.minute).length === 1){
+          this.minute = `0${this.minute}`
+        }
+        if(String(this.minute).length === 0){
+          this.minute = `00`
+        }
       }
     }
   }
@@ -108,6 +158,7 @@
       width: 4rem;
       height: 100%;
       cursor: pointer;
+      border-left: 1px solid #d8d6de;
       span{
         color: #393939;
       }
