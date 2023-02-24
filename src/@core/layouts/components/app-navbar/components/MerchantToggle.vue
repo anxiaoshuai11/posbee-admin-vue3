@@ -3,7 +3,7 @@
     <b-col cols="12" v-if="!visitToken">
       <v-select
         v-model="merchantName"
-        class="w-lg-200  w-sm-136"
+        class="w-lg-200 w-md-200 w-xs-136"
         :options="merchantList"
         :clearable="false"
        />
@@ -223,13 +223,13 @@ p {
     text-overflow:ellipsis;
   }
 }
-//lg
-@media screen and (min-width: 992px){
+//md
+@media screen and (min-width: 768px){
   ::v-deep .vs__selected {
     width: 150px;
   }
 }
-@media screen and (max-width: 768px){
+@media screen and (max-width: 767px){
   ::v-deep .vs__selected {
     width:100px;
   }

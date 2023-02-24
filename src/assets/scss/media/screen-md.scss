@@ -16,6 +16,9 @@
   .w-md-136{
     width: 9.71rem;
   }
+  .w-md-160{
+    width: 11.42rem;
+  }
   .w-md-200{
     width: 14.28rem;
   }
@@ -26,10 +29,6 @@
     width: 20rem;
   }
 
-  /*隐藏元素*/
-  .md-dis-none{
-    display: none;
-  }
 
   /*margin-left*/
   .ml-md-8{
@@ -259,5 +258,16 @@
   }
   .pb-md-40{
     padding-bottom: 2.85rem;
+  }
+
+  /*隐藏元素*/
+  .md-dis-none{
+    display: none;
+  }
+  .md-ellipsis{
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow:ellipsis;
   }
 }

@@ -1,5 +1,5 @@
 //sm
-@media screen and (max-width: 768px){
+@media screen and(min-width: 576px) and (max-width: 768px){
   //宽度
   .w-sm-90 {
     width: 6.42rem;
@@ -16,6 +16,9 @@
   .w-sm-136{
     width: 9.71rem;
   }
+  .w-sm-160{
+    width: 11.42rem;
+  }
   .w-sm-200{
     width: 14.28rem;
   }
@@ -26,11 +29,6 @@
     width: 20rem;
   }
 
-
-  /*隐藏元素*/
-  .sm-dis-none{
-    display: none;
-  }
 
   /*margin-left*/
   .ml-sm-8{
@@ -260,5 +258,15 @@
   }
   .pb-sm-40{
     padding-bottom: 2.85rem;
+  }
+  /*隐藏元素*/
+  .sm-dis-none{
+    display: none;
+  }
+  .sm-ellipsis{
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow:ellipsis;
   }
 }

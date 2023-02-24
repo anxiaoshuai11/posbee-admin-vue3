@@ -1,6 +1,7 @@
 <template>
   <div class="pb-24">
-    <div class="default-card pt-40 pr-52 pb-40 pl-40" style="min-height: 22rem">
+    <div class="default-card p-xs-24 p-sm-40 p-md-40 p-lg-40"
+         style="min-height: 22rem">
       <div class="d-flex justify-content-between">
         <div class="d-flex align-items-center">
           <b-avatar
@@ -17,17 +18,16 @@
             <div class="mt-8 color999">{{merchantDetail.address}}</div>
           </div>
         </div>
-        <div class="d-flex align-items-center">
+        <div class="d-flex align-items-center ml-sm-12"  @click="toEditMerchant">
           <!--前往编辑-->
           <b-button
             v-ripple.400="'rgba(113, 102, 240, 0.15)'"
             variant="flat-primary"
-            class="p-0"
-            @click="toEditMerchant"
+            class="p-0 xs-dis-none"
           >
             {{$t('goToEdit')}}
           </b-button>
-          <div class="icon"></div>
+          <feather-icon icon="ChevronRightIcon" size="20" />
         </div>
       </div>
 
@@ -121,11 +121,5 @@
 </script>
 
 <style lang="scss" scoped>
-  .icon{
-    width: 1.14rem;
-    height: 1.14rem;
-    background-color: #D9D9D9;
-    cursor: pointer;
-    margin-left: 0.28rem;
-  }
+
 </style>

@@ -30,9 +30,9 @@
         }, 3000)
       },
       initWebSocket() {
-        let wssUrl = `wss://m.posbee.app/wss/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
+        let wssUrl = `wss://api.posbee.app:9000/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
         if (process.env.NODE_ENV !== 'production') {
-          wssUrl = `ws://3.137.110.102:9000/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
+          wssUrl = `wss://dev.posbee.app:9000/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
         }
         if (!this.ws) {
           this.ws = new WebSocket(wssUrl)

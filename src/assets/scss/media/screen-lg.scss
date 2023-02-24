@@ -16,6 +16,9 @@
   .w-lg-136{
     width: 9.71rem;
   }
+  .w-lg-160{
+    width: 11.42rem;
+  }
   .w-lg-200{
     width: 14.28rem;
   }
@@ -24,11 +27,6 @@
   }
   .w-lg-280{
     width: 20rem;
-  }
-
-  /*隐藏元素*/
-  .lg-dis-none{
-    display: none;
   }
 
   /*margin-left*/
@@ -259,5 +257,16 @@
   }
   .pb-lg-40{
     padding-bottom: 2.85rem;
+  }
+  /*隐藏元素*/
+  .lg-dis-none{
+    display: none;
+  }
+  /*显示省略号*/
+  .lg-ellipsis{
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow:ellipsis;
   }
 }

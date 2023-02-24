@@ -152,7 +152,6 @@
       ></b-table>
       <!-- Pagination -->
       <Pagination
-        showEntries
         :tableData="tableData"
         :totalRows="total"
         @pagination="getVisitTimeListAjax"
