@@ -42,14 +42,20 @@
           </b-form-group>
         </b-col>
       </b-row>
+      <!--移动端-->
+      <b-row>
+        <b-col>
+          <MobileDatePicker @change="dateChange"></MobileDatePicker>
+        </b-col>
+      </b-row>
       <b-row>
         <b-col lg="12" md="12" class="d-flex align-items-center flex-wrap">
           <!--到店时间-->
-          <b-form-group
+         <!-- <b-form-group
             :label="$t('arrivalTime')"
             label-for="input-default"
           >
-            <!--开始日期 / 结束日期-->
+            &lt;!&ndash;开始日期 / 结束日期&ndash;&gt;
             <el-date-picker
               v-model="datePicker"
               type="datetimerange"
@@ -59,7 +65,7 @@
               format="yyyy-MM-dd hh:mm:ss A"
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
-          </b-form-group>
+          </b-form-group>-->
           <div class="ml-lg-4 ml-md-1 ml-sm-0">
             <!--查询-->
             <b-button
@@ -213,6 +219,9 @@
       });
     },
     methods: {
+      dateChange(val) {
+
+      },
       changeTableTab(index) {
         this.statusTabs = this.statusTabs.map((item, i) => {
           item.active = false
