@@ -13,7 +13,7 @@ export const businessHours = {
           title: this.$t('Monday'),
           dateOfWeek: 'Mon',
           dayNum: 1,
-          enable: true,
+          status: true,
           timeArr: [
             {startTime: '11:00', endTime: '23:00'}
           ],
@@ -22,7 +22,7 @@ export const businessHours = {
           title: this.$t('Tuesday'),
           dateOfWeek: 'Tue',
           dayNum: 2,
-          enable: true,
+          status: true,
           timeArr: [
             {startTime: '11:00', endTime: '23:00'}
           ],
@@ -31,7 +31,7 @@ export const businessHours = {
           title: this.$t('Wednesday'),
           dateOfWeek: 'Wed',
           dayNum: 3,
-          enable: true,
+          status: true,
           timeArr: [
             {startTime: '11:00', endTime: '23:00'}
           ],
@@ -40,7 +40,7 @@ export const businessHours = {
           title: this.$t('Thursday'),
           dateOfWeek: 'Thur',
           dayNum: 4,
-          enable: true,
+          status: true,
           timeArr: [
             {startTime: '11:00', endTime: '23:00'}
           ],
@@ -49,7 +49,7 @@ export const businessHours = {
           title: this.$t('Friday'),
           dateOfWeek: 'Fri',
           dayNum: 5,
-          enable: true,
+          status: true,
           timeArr: [
             {startTime: '11:00', endTime: '23:00'}
           ],
@@ -58,7 +58,7 @@ export const businessHours = {
           title: this.$t('Saturday'),
           dateOfWeek: 'Sat',
           dayNum: 6,
-          enable: true,
+          status: true,
           timeArr: [
             {startTime: '11:00', endTime: '23:00'}
           ],
@@ -67,7 +67,7 @@ export const businessHours = {
           title: this.$t('Sunday'),
           dateOfWeek: 'Sun',
           dayNum: 7,
-          enable: true,
+          status: true,
           timeArr: [
             {startTime: '11:00', endTime: '23:00'}
           ],
@@ -136,7 +136,7 @@ export const businessHours = {
         return {
           dateOfWeek: 'day',
           dayNum: 0,
-          enable: 1,
+          status: 1,
           startTime,
           endTime
         }
@@ -154,7 +154,7 @@ export const businessHours = {
           businessTimeList.push({
             dateOfWeek: obj.dateOfWeek,
             dayNum: obj.dayNum,
-            enable: obj.enable ? 1 : 0,
+            status: obj.status ? 1 : 0,
             startTime,
             endTime
           })

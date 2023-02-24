@@ -4,12 +4,12 @@
       <!--每天-->
       <div class="color333 font-small-4 mr-20">{{$t('everyDay')}}</div>
       <TimePicker v-model="item.startTime"></TimePicker>
-      <div class="ml-2 mr-2">—</div>
+      <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1">—</div>
       <TimePicker v-model="item.endTime"></TimePicker>
-      <div class="daySet--item-btn ml-5" @click="addBtn(index)">
+      <div class="daySet--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="addBtn(index)">
         <feather-icon size="20" icon="PlusIcon"/>
       </div>
-      <div class="daySet--item-btn ml-2" @click="deleteBtn(index)" v-show="timeArr.length > 1">
+      <div class="daySet--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="deleteBtn(index)" v-show="timeArr.length > 1">
         <feather-icon size="20" icon="XIcon"/>
       </div>
     </div>
@@ -17,7 +17,7 @@
 </template>
 
 <script>
-  import TimePicker from '@/components/TimePicker2/TimePicker'
+  import TimePicker from '@/components/TimePicker/TimePicker'
   import {dateFormate} from '@/utils/time'
 
   export default {

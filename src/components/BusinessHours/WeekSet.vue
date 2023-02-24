@@ -23,12 +23,12 @@
      </div>
      <div class="weekSet--item mt-1 d-flex align-items-center" v-for="(item, index) in week.timeArr" :key="index">
        <TimePicker v-model="item.startTime"></TimePicker>
-       <div class="ml-2 mr-2">—</div>
+       <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1">—</div>
        <TimePicker v-model="item.endTime"></TimePicker>
-       <div class="weekSet--item-btn ml-lg-2" @click="addBtn(weekIndex, index)">
+       <div class="weekSet--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="addBtn(weekIndex, index)">
          <feather-icon size="20" icon="PlusIcon"/>
        </div>
-       <div class="weekSet--item-btn ml-2" @click="deleteBtn(weekIndex, index)" v-show="week.timeArr.length > 1">
+       <div class="weekSet--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="deleteBtn(weekIndex, index)" v-show="week.timeArr.length > 1">
          <feather-icon size="20" icon="XIcon"/>
        </div>
      </div>
@@ -37,7 +37,7 @@
 </template>
 
 <script>
-  import TimePicker from '@/components/TimePicker2/TimePicker'
+  import TimePicker from '@/components/TimePicker/TimePicker'
   import {dateFormate} from '@/utils/time'
   export default {
     components: {
@@ -164,8 +164,9 @@
 <style lang="scss" scoped>
   @import '@core/scss/vue/libs/vue-flatpicker.scss';
   .weekSet{
+    width: inherit;
     &--item{
-      width: 100%;
+      /*width: 100%;*/
       background-color: #F5F5FA;
       border-radius: 4px;
       padding: 17px 20px;

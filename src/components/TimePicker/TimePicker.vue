@@ -1,20 +1,60 @@
 <template>
-  <div class="border-e6e6e6">
-    <flat-picker
-      v-model="timePicker"
-      class="time-pickr"
-      :config="pickerConfig"
-    />
+  <div class="picker d-flex align-items-center w-lg-280 w-md-200 w-sm-200">
+    <div class="numInputWrp">
+      <input
+        v-model="hour"
+        type="tel"
+        step="5"
+        min="0"
+        max="59"
+        maxlength="2"
+        tabindex="-1"
+        @blur="inputBlur"
+        onclick="select()"
+        onkeyup="value = value.replace(/[^\d]/g, '')"
+        aria-label="Hour"/>
+      <div class="arrowWrp">
+        <div class="up" @click.stop="hourUp">
+          <div class="up-icon"></div>
+        </div>
+        <div class="down" @click.stop="hourDown">
+          <div class="down-icon"></div>
+        </div>
+      </div>
+    </div>
+    <div class="separator">:</div>
+    <div class="numInputWrp">
+      <input
+        v-model="minute"
+        type="tel"
+        step="5"
+        min="0"
+        max="59"
+        maxlength="2"
+        tabindex="-1"
+        @blur="inputBlur"
+        onclick="select()"
+        onkeyup="value = value.replace(/[^\d]/g, '')"
+        aria-label="Minute"/>
+      <div class="arrowWrp">
+        <div class="up" @click.stop="minuteUp">
+          <div class="up-icon"></div>
+        </div>
+        <div class="down" @click.stop="minuteDown">
+          <div class="down-icon"></div>
+        </div>
+      </div>
+    </div>
+    <div class="ampmWrp d-flex align-items-center justify-content-center" @click.stop="toggleAMPM">
+      <span>{{ampm}}</span>
+    </div>
   </div>
 </template>
 
 <script>
-  import flatPicker from 'vue-flatpickr-component'
-
+  import {dateFormate, formatAMPM} from '@/utils/time'
   export default {
-    components: {
-      flatPicker
-    },
+    name: 'timePicker',
     props: {
       value: {
         type: String,
@@ -22,28 +62,94 @@
       }
     },
     data() {
-      this.pickerConfig = {
-        enableTime: true,
-        noCalendar: true,
-        dateFormat: 'H:i',
-        inline: true,
-        static: true
-      }
       return {
-        timePicker: ''
+        hour: '11',
+        minute: '00',
+        ampm: 'AM',
+        minuteStep: 5,
+      }
+    },
+    computed: {
+      dateTime() {
+        //date = "2022/12/12  8:45 PM" 或者 "1/1/2013 8:45 PM"
+        let date = new Date(`2022/12/12 ${this.hour}:${this.minute} ${this.ampm}`);
+        return dateFormate(date, 'hh:mm')
       }
     },
     watch: {
-      timePicker(newVal) {
+      dateTime(newVal){
         this.$emit('input', newVal)
       },
       value: {
         handler(newVal) {
-          if (newVal) {
-            this.timePicker = newVal
-          }
+          let date = new Date(`2022/12/12 ${newVal}`)
+          let time = formatAMPM(date, 'hh:mm')
+          let ampmArr = time.split(' ')
+          this.ampm = ampmArr[1]
+
+          let timeArr = ampmArr[0].split(':')
+          this.hour = timeArr[0]
+          this.minute = timeArr[1]
         },
         immediate: true
+      }
+    },
+    methods: {
+      // checkOnlyInputInteger(row,index,type){
+      //   const t = row[index].charAt(0);
+      //   if(t =='0' && !type) row[index] = row[index].substr(1,row[index].length);
+      //   row[index] =  row[index].replace(/[^0-9]/g,'');
+      // }
+      toggleAMPM() {
+        this.ampm = this.ampm === 'AM' ? 'PM' : 'AM'
+      },
+      hourUp() {
+        if(Number(this.hour) === 12) {
+          this.hour = '01'
+          return
+        }
+        let hour = String(Number(this.hour) + 1)
+        this.hour = hour.length === 2 ? hour : `0${hour}`
+      },
+      hourDown() {
+        if(Number(this.hour) === 1) {
+          this.hour = '12'
+          return
+        }
+        let hour = String(Number(this.hour) - 1)
+        this.hour = hour.length === 2 ? hour : `0${hour}`
+      },
+      minuteUp() {
+        if(Number(this.minute) === 55) {
+          this.minute = '00'
+          return
+        }
+        let minute = String(Number(this.minute) + this.minuteStep)
+        this.minute = minute.length === 2 ? minute : `0${minute}`
+      },
+      minuteDown() {
+        if(Number(this.minute) === 0) {
+          this.minute = '55'
+          return
+        }
+        let minute = String(Number(this.minute) - this.minuteStep)
+        this.minute = minute.length === 2 ? minute : `0${minute}`
+      },
+      inputBlur() {
+        let hourStr = String(this.hour)
+        let minuteStr = String(this.minute)
+        if(hourStr.length === 1){
+          this.hour = `0${this.hour}`
+        }
+        if(hourStr.length === 0 || Number(this.hour) > 12){
+          this.hour = `12`
+        }
+        if(minuteStr.length === 1){
+          this.minute = `0${this.minute}`
+        }
+        if(minuteStr.length === 0 || Number(this.minute) > 59){
+          this.minute = `00`
+        }
       }
     }
   }
@@ -51,23 +157,121 @@
 </script>
 
 <style lang="scss" scoped>
-  @import '@core/scss/vue/libs/vue-select.scss';
-
-  .time-pickr {
-    display: none;
+  $hover-bg: rgba(0,0,0,0.05);
+  .picker{
+    /*width: 200px;*/
+    height: 42px;
+    border: 1px solid #d8d6de;
+    border-radius: 0.35rem;
+    background-color: #fff;
+    .numInputWrp{
+      width: 40%;
+      height: 100%;
+      position: relative;
+      &:hover .arrowWrp{
+        display: block;
+      }
+      &:hover{
+        background-color: $hover-bg;
+      }
+    }
+    input{
+      width: 100%;
+      height: inherit;
+      line-height: inherit;
+      border: none;
+      outline:none;
+      background:none;
+      text-align: center;
+      caret-color: #6e6b7b;
+      box-shadow: none;
+      appearance: textfield;
+    }
+    .separator{
+      height: 100%;
+      color: #393939;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+    .arrowUp:after {
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+    }
+    .ampmWrp{
+      width: 4rem;
+      height: 100%;
+      cursor: pointer;
+      border-left: 1px solid #d8d6de;
+      span{
+        color: #393939;
+        user-select: none;
+        -moz-user-select:none;
+        -webkit-user-select:none;
+        -ms-user-select:none;
+      }
+      &:hover{
+        background-color: $hover-bg;
+      }
+    }
   }
-  ::v-deep {
-    .flatpickr-input {
-      display: none;
-    }
 
-    .flatpickr-calendar {
-      box-shadow: none !important;
-      -webkit-box-shadow: none !important;
-      top: 0;
+  .picker input:focus .numInput{
+    border: none;
+  }
+  .arrowWrp{
+    width: 1rem;
+    height: 40px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-left: 1px solid rgba(57,57,57,0.15);
+    border-right: 1px solid rgba(57,57,57,0.15);
+    display: none;
+    z-index: 50;
+    div{
+      width: 100%;
+      height: 50%;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-content: center;
     }
-    [dir] .flatpickr-calendar.hasTime .flatpickr-time {
-      border-top: 1px solid #bfa !important;
+    div:hover{
+      background-color: rgba(0,0,0,0.1);
+    }
+     .up{
+       width: 100%;
+       height: 50%;
+       border-bottom: 1px solid rgba(57,57,57,0.15);
+       display: flex;
+       justify-content: center;
+       align-content: center;
+
+       &-icon{
+         display: block;
+         content: '';
+         width: 0;
+         height: 0;
+         border-left: 4px solid transparent;
+         border-right: 4px solid transparent;
+         border-bottom: 4px solid rgba(57,57,57,0.6);
+         margin: auto;
+       }
+     }
+    .down{
+      width: 100%;
+      height: 50%;
+      &-icon{
+        display: block;
+        content: '';
+        width: 0;
+        height: 0;
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+        border-top: 4px solid rgba(57,57,57,0.6);
+        margin: auto;
+      }
     }
   }
 </style>

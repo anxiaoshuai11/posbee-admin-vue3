@@ -89,6 +89,7 @@
               this.businessTimeList.push(`${item.label}: ${business}`)
             })
           }else{
+            //按周
             for (let key in businessTimeList) {
               let week = this.weekArr.find(obj => obj.dayNum === Number(key))
               let business = `${week.label}: `
