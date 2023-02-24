@@ -80,17 +80,18 @@
       dateTime(newVal){
         this.$emit('input', newVal)
       },
-      value(newVal) {
-        console.log("==newVal==", newVal)
+      value: {
+        handler(newVal) {
+          let date = new Date(`2022/12/12 ${newVal}`)
+          let time = formatAMPM(date, 'hh:mm')
+          let ampmArr = time.split(' ')
+          this.ampm = ampmArr[1]
 
-        let date = new Date(`2022/12/12 ${newVal}`)
-        let time = formatAMPM(date, 'hh:mm')
-        let ampmArr = time.split(' ')
-        this.ampm = ampmArr[1]
-
-        let timeArr = ampmArr[0].split(':')
-        this.hour = timeArr[0]
-        this.minute = timeArr[1]
+          let timeArr = ampmArr[0].split(':')
+          this.hour = timeArr[0]
+          this.minute = timeArr[1]
+        },
+        immediate: true
       }
     },
     methods: {

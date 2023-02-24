@@ -37,7 +37,7 @@
 </template>
 
 <script>
-  import TimePicker from '@/components/TimePicker/TimePicker'
+  import TimePicker from '@/components/TimePicker2/TimePicker'
   import {dateFormate} from '@/utils/time'
   export default {
     components: {

@@ -72,13 +72,12 @@
     watch: {
       merchantDetail: {
         handler(newVal) {
-          const {businessTimeList} = newVal
+          const {businessTimeList, businessTimeType, businessTime} = newVal
           this.businessTimeList = []
-          for (let key in businessTimeList) {
-            let week = this.weekArr.find(obj => obj.dayNum === Number(key))
-            let business = `${week.label}: `
-
-            businessTimeList[key].map((obj, index) => {
+          //按天
+          if(businessTimeType === 1) {
+            let business = ''
+            JSON.parse(businessTime).map((obj, index) => {
               let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
               if(index === 0) {
                 business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
@@ -86,7 +85,24 @@
                 business = ` / ${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
               }
             })
-            this.businessTimeList.push(business)
+            this.weekArr.map(item => {
+              this.businessTimeList.push(`${item.label}: ${business}`)
+            })
+          }else{
+            for (let key in businessTimeList) {
+              let week = this.weekArr.find(obj => obj.dayNum === Number(key))
+              let business = `${week.label}: `
+
+              businessTimeList[key].map((obj, index) => {
+                let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
+                if(index === 0) {
+                  business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
+                }else {
+                  business = ` / ${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
+                }
+              })
+              this.businessTimeList.push(business)
+            }
           }
         },
         immediate: true
