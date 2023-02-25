@@ -20,10 +20,14 @@
           />
         </b-col>
       </b-row>
+      <b-row v-show="limitTmeType.type === 'day'">
+        <b-col sm="12" md="12" lg="8">
+          <DaySet ref="DaySet" v-model="daySetTimeArr"></DaySet>
+        </b-col>
+      </b-row>
       <b-row>
-        <b-col sm="12" md="12" lg="7">
-          <DaySet ref="DaySet" v-model="daySetTimeArr" v-show="limitTmeType.type === 'day'"></DaySet>
-          <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'"></WeekSet>
+        <b-col sm="12" md="12" lg="7" v-show="limitTmeType.type === 'week'">
+          <WeekSet ref="WeekSet" v-model="weekSetTimeArr"></WeekSet>
         </b-col>
       </b-row>
       <div class="d-flex align-items-center mt-20 flex-wrap">

@@ -6,11 +6,13 @@
       <TimePicker v-model="item.startTime"></TimePicker>
       <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1">—</div>
       <TimePicker v-model="item.endTime"></TimePicker>
-      <div class="daySet--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="addBtn(index)">
-        <feather-icon size="20" icon="PlusIcon"/>
-      </div>
-      <div class="daySet--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="deleteBtn(index)" v-show="timeArr.length > 1">
-        <feather-icon size="20" icon="XIcon"/>
+      <div class="d-flex align-items-center justify-content-between w-lg-98 w-md-90 ml-1">
+        <div class="daySet--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="addBtn(index)">
+          <feather-icon size="20" icon="PlusIcon"/>
+        </div>
+        <div class="daySet--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="deleteBtn(index)" v-show="timeArr.length > 1">
+          <feather-icon size="20" icon="XIcon"/>
+        </div>
       </div>
     </div>
   </div>

@@ -106,3 +106,34 @@ export function formatSeconds(value) {
   }
   return result;
 }
+
+//js将时间戳转为指定时区的时间并且显示12h格式
+// function formatTimezone(timestamp, timezone) {
+//   // 将时间戳转换为 Date 对象
+//   var date = new Date(timestamp);
+//
+//   // 计算指定时区的偏移量（单位为分钟）
+//   var offset = date.getTimezoneOffset() + timezone * 60;
+//
+//   // 计算指定时区的时间
+//   var utcDate = new Date(date.getTime() + offset * 60 * 1000);
+//
+//   // 从 Date 对象中提取小时和分钟
+//   var hours = utcDate.getHours();
+//   var minutes = utcDate.getMinutes();
+//
+//   // 将小时转换为12小时制，并记录是上午还是下午
+//   var ampm = hours >= 12 ? 'PM' : 'AM';
+//   hours = hours % 12;
+//   hours = hours ? hours : 12; // 将0转换为12
+//
+//   // 在小时数和分钟数小于10时，在前面添加0
+//   hours = ("0" + hours).slice(-2);
+//   minutes = ("0" + minutes).slice(-2);
+//
+//   // 返回格式化后的时间字符串
+//   return hours + ":" + minutes + " " + ampm;
+// }
+//
+// // 示例用法
+// console.log(formatTimezone(1645586340000, 8)); // 输出 "05:39 PM"

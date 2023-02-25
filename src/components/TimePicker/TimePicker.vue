@@ -1,5 +1,5 @@
 <template>
-  <div class="picker d-flex align-items-center w-lg-280 w-md-200 w-sm-200">
+  <div class="picker d-flex align-items-center w-lg-280 w-md-220 w-sm-200">
     <div class="numInputWrp">
       <input
         v-model="hour"
@@ -82,14 +82,21 @@
       },
       value: {
         handler(newVal) {
-          let date = new Date(`2022/12/12 ${newVal}`)
-          let time = formatAMPM(date, 'hh:mm')
-          let ampmArr = time.split(' ')
-          this.ampm = ampmArr[1]
+          // 将输入字符串转换为 Date 对象
+          let time = new Date(`2022/12/12 ${newVal}`)
 
-          let timeArr = ampmArr[0].split(':')
-          this.hour = timeArr[0]
-          this.minute = timeArr[1]
+          // 从 Date 对象中提取小时和分钟
+          let hours = time.getHours()
+          let minutes = time.getMinutes()
+
+          // 将小时转换为12小时制，并记录是上午还是下午
+          this.ampm = hours >= 12 ? 'PM' : 'AM'
+          hours = hours % 12
+          hours = hours ? hours : 12 // 将0转换为12
+
+          // 在小时数和分钟数小于10时，在前面添加0
+          this.hour = ("0" + hours).slice(-2)
+          this.minute = ("0" + minutes).slice(-2)
         },
         immediate: true
       }

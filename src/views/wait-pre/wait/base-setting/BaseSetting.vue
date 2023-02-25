@@ -55,12 +55,17 @@
           />
         </b-col>
       </b-row>
-      <b-row>
-        <b-col sm="12" md="12" lg="7">
-          <DaySet ref="DaySet" v-model="daySetTimeArr" v-show="limitTmeType.type === 'day'"></DaySet>
-          <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'"></WeekSet>
+      <b-row v-show="limitTmeType.type === 'day'">
+        <b-col sm="12" md="12" lg="8">
+          <DaySet ref="DaySet" v-model="daySetTimeArr"></DaySet>
         </b-col>
       </b-row>
+      <b-row v-show="limitTmeType.type === 'week'">
+        <b-col sm="12" md="12" lg="7">
+          <WeekSet ref="WeekSet" v-model="weekSetTimeArr" ></WeekSet>
+        </b-col>
+      </b-row>
+
       <!--设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单-->
       <div class="mt-2 font-small-2 color999">{{$t('waitLimitRemark')}}</div>
       <!--保存-->
