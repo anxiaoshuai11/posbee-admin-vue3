@@ -48,10 +48,10 @@ export const businessText = {
 
           businessTimeList[key].map((obj, index) => {
             let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
-            if(index === 0) {
+            if(index === businessTimeList[key].length - 1) {
               business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
-            }else {
-              business = ` / ${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
+            }else{
+              business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')} /`
             }
           })
           timeList.push(business)

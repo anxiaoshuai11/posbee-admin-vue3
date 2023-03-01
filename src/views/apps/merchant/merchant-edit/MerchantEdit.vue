@@ -215,7 +215,7 @@
           </b-col>
         </b-row>
         <b-row>
-          <b-col sm="12" md="12" lg="8">
+          <b-col sm="12" md="12" lg="7">
             <DaySet ref="DaySet" v-model="daySetTimeArr" v-show="limitTmeType.type === 'day'"></DaySet>
             <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'"></WeekSet>
           </b-col>
@@ -439,7 +439,7 @@ export default {
         }
         //按周
         if(res.businessTimeType === 2) {
-          this.setWeekAvailableTimeVO(JSON.parse(res.businessTimeList))
+          this.setWeekAvailableTimeVO(res.businessTimeList)
         }
       })
     },

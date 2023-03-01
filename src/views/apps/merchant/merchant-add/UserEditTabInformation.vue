@@ -310,6 +310,7 @@
   import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
   import {getMerchantDetail} from '@/api/modules/merchant'
   import {dateFormate} from '@/utils/time'
+  import {businessHours} from '@/mixins/businessHours'
 
   export default {
     components: {
@@ -338,6 +339,7 @@
       DaySet,
       WeekSet
     },
+    mixins: [businessHours],
     data() {
       this.limitTimeTypeOption = [
         //按天设置
@@ -360,76 +362,6 @@
         timezoneOptions: [],
         weekDayOptions: [],
         limitTmeType:  {type: 'day', title: this.$t('dailySetting'),availableType: 1, active: true},
-        //按天设置
-        daySetTimeArr: [
-          {startTime: '11:00', endTime: '23:00'},
-        ],
-        //按周设置
-        weekSetTimeArr: [
-          {
-            title: this.$t('Monday'),
-            dateOfWeek: 'Mon',
-            dayNum: 1,
-            enable: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Tuesday'),
-            dateOfWeek: 'Tue',
-            dayNum: 2,
-            enable: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Wednesday'),
-            dateOfWeek: 'Wed',
-            dayNum: 3,
-            enable: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Thursday'),
-            dateOfWeek: 'Thur',
-            dayNum: 4,
-            enable: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Friday'),
-            dateOfWeek: 'Fri',
-            dayNum: 5,
-            enable: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Saturday'),
-            dateOfWeek: 'Sat',
-            dayNum: 6,
-            enable: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-          {
-            title: this.$t('Sunday'),
-            dateOfWeek: 'Sun',
-            dayNum: 7,
-            enable: true,
-            timeArr: [
-              {startTime: '11:00', endTime: '23:00'}
-            ],
-          },
-        ],
       }
     },
     computed: {
