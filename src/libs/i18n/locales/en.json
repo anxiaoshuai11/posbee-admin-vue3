@@ -223,6 +223,11 @@
   "tableHeaderSet": "表头设置",
   "confirmTitle": "确认提示",
 
+  "unpaired": "未配对",
+  "paired": "已配对",
+  "IOSdevice": "IOS设备",
+  "androidDevice": "安卓设备",
+
 
 
   "template": {

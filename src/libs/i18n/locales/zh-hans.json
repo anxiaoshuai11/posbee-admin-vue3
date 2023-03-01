@@ -226,6 +226,13 @@
 
 
 
+  "unpaired": "未配对",
+  "paired": "已配对",
+  "IOSdevice": "IOS设备",
+  "androidDevice": "安卓设备",
+
+
+
   "template": {
     "takeNum": "排队取号成功后，自动发送该信息",
     "waitPass": "等位过号，自动发送该信息",

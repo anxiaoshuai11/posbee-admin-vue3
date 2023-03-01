@@ -75,6 +75,7 @@ export const businessText = {
           timeList.push(business)
         }
       }
+      return timeList
     }
   }
 }
