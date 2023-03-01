@@ -1,6 +1,6 @@
 <template>
   <div class="base">
-    <div class="default-card p-4">
+    <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
       <!--等位开关设置-->
       <div class="font-small-4 font-weight-bolder color333">{{$t('waitSwitchSetting')}}</div>
       <div class="mt-2 d-flex color333 flex-start">
@@ -17,7 +17,7 @@
       </div>
     </div>
     <!--等位就餐人数限制（线上）-->
-    <div class="default-card mt-12 p-4">
+    <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
       <div class="color333 font-weight-bolder">{{$t('onlineTableLimit')}}</div>
       <div class="d-flex align-items-center mt-2">
         <!--人数-->
@@ -25,7 +25,7 @@
         <b-form-input
           v-model="peopleLimit.minNum"
           type="number"
-          style="width: 113px"
+          class="w-lg-112 w-md-112 w-sm-112 w-xs-94"
           :placeholder="$t('minNumPeople')"
         />
         <!--至-->
@@ -33,7 +33,7 @@
         <b-form-input
           v-model="peopleLimit.maxNum"
           type="number"
-          style="width: 113px"
+          class="w-lg-112 w-md-112 w-sm-112 w-xs-94"
           :placeholder="$t('maxNumPeople')"
         />
       </div>
@@ -42,7 +42,7 @@
       <b-button class="w-95 mt-4" variant="primary" @click="savePeopleLimitBtn">{{$t('save')}}</b-button>
     </div>
     <!--添加等位时间限制（线上）-->
-    <div class="default-card mt-12 p-4">
+    <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
       <div class="color333 font-weight-bolder">{{$t('addWaitingTimeLimit')}}</div>
       <b-row class="mt-2">
         <b-col cols="12" lg="2" md="4">
@@ -72,7 +72,7 @@
       <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">{{$t('save')}}</b-button>
     </div>
     <!--客户等待时长区间设置-->
-    <div class="default-card mt-12 p-4">
+    <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
       <div class="color333 font-weight-bolder">{{$t('customerWaitSetting')}}</div>
       <IntervalSet v-model="intervalArr" ref="IntervalSet"></IntervalSet>
       <!--保存-->

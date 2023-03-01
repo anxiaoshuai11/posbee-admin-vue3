@@ -44,18 +44,19 @@
       </b-row>
       <!--移动端-->
       <b-row>
-        <b-col>
-          <MobileDatePicker @change="dateChange"></MobileDatePicker>
-        </b-col>
-      </b-row>
-      <b-row>
-        <b-col lg="12" md="12" class="d-flex align-items-center flex-wrap">
+        <b-col class="d-flex align-items-center flex-wrap">
+          <MobileDatePicker
+            ref="MobileDatePicker"
+            class="lg-dis-none md-dis-none sm-dis-none"
+            @change="mobileDateChange">
+          </MobileDatePicker>
           <!--到店时间-->
-         <!-- <b-form-group
+          <b-form-group
             :label="$t('arrivalTime')"
             label-for="input-default"
+            class="xs-dis-none"
           >
-            &lt;!&ndash;开始日期 / 结束日期&ndash;&gt;
+            <!--开始日期 / 结束日期-->
             <el-date-picker
               v-model="datePicker"
               type="datetimerange"
@@ -65,7 +66,7 @@
               format="yyyy-MM-dd hh:mm:ss A"
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
-          </b-form-group>-->
+          </b-form-group>
           <div class="ml-lg-4 ml-md-1 ml-sm-0">
             <!--查询-->
             <b-button
@@ -219,8 +220,13 @@
       });
     },
     methods: {
-      dateChange(val) {
-
+      mobileDateChange(val) {
+        if(val.hasOwnProperty('beginDate') || val.hasOwnProperty('endDate')) {
+          this.datePicker = [
+            val.beginDate,
+            val.endDate
+          ]
+        }
       },
       changeTableTab(index) {
         this.statusTabs = this.statusTabs.map((item, i) => {
@@ -303,6 +309,7 @@
         })
       },
       resetSearchBtn() {
+        this.$refs['MobileDatePicker'].clearDate()
         this.orderStatus = {label: this.$t('allStates')}
         this.source = {label: this.$t('allSource')}
         this.kewords = ''

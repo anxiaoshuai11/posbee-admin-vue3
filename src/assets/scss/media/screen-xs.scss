@@ -32,59 +32,75 @@
     width: 20rem;
   }
 
-
   /*margin-left*/
-  .ml-xs-0{
+  .ml-xs-0,
+  .mx-xs-0{
     margin-left: 0;
   }
-  .ml-xs-8{
+  .ml-xs-8,
+  .mx-xs-8{
     margin-left: 0.57rem;
   }
-  .ml-xs-12{
+  .ml-xs-12,
+  .mx-xs-12{
     margin-left: 0.85rem;
   }
-  .ml-xs-16{
+  .ml-xs-16,
+  .mx-xs-16{
     margin-left: 1.14rem;
   }
-  .ml-xs-20{
+  .ml-xs-20,
+  .mx-xs-20{
     margin-left: 1.42rem;
   }
-  .ml-xs-24{
+  .ml-xs-24,
+  .mx-xs-24{
     margin-left: 1.71rem;
   }
-  .ml-xs-28{
+  .ml-xs-28,
+  .mx-xs-28{
     margin-left: 2rem;
   }
-  .ml-xs-32{
+  .ml-xs-32,
+  .mx-xs-32{
     margin-left: 2.28rem;
   }
-  .ml-xs-36{
+  .ml-xs-36,
+  .mx-xs-36{
     margin-left: 2.57rem;
   }
-  .ml-xs-40{
+  .ml-xs-40,
+  .mx-xs-40{
     margin-left: 2.85rem;
   }
-  .ml-xs-48{
+  .ml-xs-48,
+  .mx-xs-48{
     margin-left: 3.42rem;
   }
 
   /*margin-right*/
-  .mr-xs-0{
+  .mr-xs-0,
+  .mx-xs-0{
     margin-right: 0;
   }
-  .mr-xs-8{
+  .mr-xs-8,
+  .mx-xs-8{
     margin-right: 0.57rem;
   }
-  .mr-xs-12{
+  .mr-xs-12,
+  .mx-xs-12{
     margin-right: 0.85rem;
   }
-  .mr-xs-16{
+  .mr-xs-16,
+  .mx-xs-16{
     margin-right: 1.14rem;
   }
-  .mr-xs-20{
+  .mr-xs-20,
+  .mx-xs-20{
     margin-right: 1.42rem;
   }
-  .mr-xs-40{
+  .mr-xs-40,
+  .mx-xs-40{
     margin-right: 2.85rem;
   }
 
@@ -170,63 +186,82 @@
   }
 
   /*padding-left*/
-  .pl-xs-0{
+  .pl-xs-0,
+  .px-xs-0{
     padding-left: 0;
   }
-  .pl-xs-8{
+  .pl-xs-8,
+  .px-xs-8{
     padding-left: 0.57rem;
   }
-  .pl-xs-12{
+  .pl-xs-12,
+  .px-xs-12{
     padding-left: 0.85rem;
   }
-  .pl-xs-16{
+  .pl-xs-16,
+  .px-xs-16{
     padding-left: 1.14rem;
   }
-  .pl-xs-20{
+  .pl-xs-20,
+  .px-xs-20{
     padding-left: 1.42rem;
   }
-  .pl-xs-24{
+  .pl-xs-24,
+  .px-xs-24{
     padding-left: 1.71rem;
   }
-  .pl-xs-28{
+  .pl-xs-28,
+  .px-xs-28{
     padding-left: 2rem;
   }
-  .pl-xs-32{
+  .pl-xs-32,
+  .px-xs-32{
     padding-left: 2.28rem;
   }
-  .pl-xs-40{
+  .pl-xs-40,
+  .px-xs-40{
     padding-left: 2.85rem;
   }
 
   /*padding-right*/
-  .pr-xs-0{
+  .pr-xs-0,
+  .px-xs-0{
     padding-right: 0;
   }
-  .pr-xs-8{
+  .pr-xs-8,
+  .px-xs-8{
     padding-right: 0.57rem;
   }
-  .pr-xs-12{
+  .pr-xs-12,
+  .px-xs-12{
     padding-right: 0.85rem;
   }
-  .pr-xs-16{
+  .pr-xs-16,
+  .px-xs-16{
     padding-right: 1.14rem;
   }
-  .pr-xs-20{
+  .pr-xs-20,
+  .px-xs-20{
     padding-right: 1.42rem;
   }
-  .pr-xs-24{
+  .pr-xs-24,
+  .px-xs-24{
     padding-right: 1.71rem;
   }
-  .pr-xs-28{
+  .pr-xs-28,
+  .px-xs-28{
     padding-right: 2rem;
   }
-  .pr-xs-32{
+  .pr-xs-32,
+  .px-xs-32{
     padding-right: 2.28rem;
   }
-  .pr-xs-40{
+  .pr-xs-40,
+  .px-xs-40{
     padding-right: 2.85rem;
   }
-  .pr-xs-52{
+  .pr-xs-52,
+  .px-xs-52{
     padding-right: 3.71rem;
   }
 
@@ -290,7 +325,7 @@
   }
   /*隐藏元素*/
   .xs-dis-none{
-    display: none;
+    display: none !important;
   }
   /*超出显示省略号*/
   .xs-ellipsis{

@@ -1,31 +1,41 @@
 <template>
   <div class="mt-2">
-    <div class="interval d-flex align-items-center"
+    <div class="d-flex align-items-center justify-content-lg-start"
          :class="index > 0 ? 'mt-1' : ''"
          v-for="(item, index) in intervalArr"
          :key="index"
     >
-      <div class="d-flex align-items-center">
-        <!--分钟-->
-        <b-input-group
-          :append="$t('minutes')"
-          class="input-group-merge w-112"
+      <div class="interval pl-lg-20 pr-lg-20 pt-lg-12 pb-lg-12 pl-md-20 pr-md-20 pt-md-12 pb-md-12 p-sm-12 p-xs-12 d-sm-flex align-items-center">
+        <div class="d-flex align-items-center">
+          <!--分钟-->
+          <b-input-group
+            :append="$t('minutes')"
+            class="input-group-merge w-112"
+          >
+            <!--时长-->
+            <b-form-input type="number" v-model="item.start" :placeholder="$t('duration')"/>
+          </b-input-group>
+          <span class="mx-lg-2 mx-md-2 mx-sm-2 mx-xs-8">—</span>
+          <!--分钟-->
+          <b-input-group
+            :append="$t('minutes')"
+            class="input-group-merge w-112"
+          >
+            <!--时长-->
+            <b-form-input type="number" v-model="item.end" :placeholder="$t('duration')"/>
+          </b-input-group>
+        </div>
+        <div class="interval--close ml-2 xs-dis-none" @click="deleteIntervalBtn(index)">
+          <feather-icon size="20" icon="XIcon"/>
+        </div>
+        <b-button
+          v-ripple.400="'rgba(234, 84, 85, 0.15)'"
+          variant="outline-danger"
+          class="w-100 mt-xs-20 lg-dis-none md-dis-none sm-dis-none"
+          @click="deleteIntervalBtn(index)"
         >
-          <!--时长-->
-          <b-form-input type="number" v-model="item.start" :placeholder="$t('duration')"/>
-        </b-input-group>
-        <span class="ml-2 mr-2">—</span>
-        <!--分钟-->
-        <b-input-group
-          :append="$t('minutes')"
-          class="input-group-merge w-112"
-        >
-          <!--时长-->
-          <b-form-input type="number" v-model="item.end" :placeholder="$t('duration')"/>
-        </b-input-group>
-      </div>
-      <div class="interval--close ml-2 mr-0 ml-auto" @click="deleteIntervalBtn(index)">
-        <feather-icon size="20" icon="XIcon"/>
+          {{$t('delete')}}
+        </b-button>
       </div>
     </div>
     <b-button
@@ -121,10 +131,10 @@
 
 <style lang="scss" scoped>
   .interval {
-    width: 456px;
-    padding: 17px 20px;
-    background-color: #F5F5FA;
+    /*width: 456px;*/
+    /*padding: 17px 20px;*/
     border-radius: 4px;
+    background-color: #F5F5FA;
     &--close{
       width: 32px;
       height: 32px;

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="pickerWrp">
     <b-form-group
       label="开始日期"
       label-for="input-default"
@@ -44,10 +44,29 @@
     },
     watch: {
       beginDate() {
-
+        const {beginDate, endDate} = this
+        let dateObj = {
+          beginDate: this.dateSamp(beginDate),
+          endDate:  this.dateSamp(endDate)
+        }
+        this.$emit('change', dateObj)
       },
       endDate() {
-
+        const {beginDate, endDate} = this
+        let dateObj = {
+          beginDate: this.dateSamp(beginDate),
+          endDate:  this.dateSamp(endDate)
+        }
+        this.$emit('change', dateObj)
+      },
+    },
+    methods: {
+      dateSamp(val) {
+        return new Date(String(val).replace(/-/g, '/'))
+      },
+      clearDate() {
+        this.beginDate = ''
+        this.endDate = ''
       }
     }
   }
@@ -55,5 +74,7 @@
 </script>
 
 <style lang="scss" scoped>
-
+  .pickerWrp{
+    width: 100%;
+  }
 </style>

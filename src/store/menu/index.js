@@ -43,11 +43,11 @@ export default {
         route: 'apps-merchant-list',
         icon: 'MenuIcon',
       },
-      {
-        title: 'CheckIn',
-        route: 'apps-checkin-list',
-        icon: 'MapPinIcon',
-      },
+      // {
+      //   title: 'CheckIn',
+      //   route: 'apps-checkin-list',
+      //   icon: 'MapPinIcon',
+      // },
       {
         title: 'Feedback',
         route: 'apps-feedback-list',

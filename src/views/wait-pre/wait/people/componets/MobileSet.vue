@@ -1,21 +1,21 @@
 <template>
-  <div class="pt-sm-12 pl-sm-20 pr-sm-20 pb-sm-32">
+  <div class="pt-xs-12 pl-xs-20 pr-xs-20 pb-xs-32">
     <div v-for="(item, index) in peopleArr" :key="index">
-      <div class="bgF5F5FA pt-sm-12 pl-sm-20 pr-sm-20 pb-sm-32">
+      <div class="bgF5F5FA pt-xs-12 pl-xs-20 pr-xs-20 pb-xs-32">
         <!--人数规模名称-->
-        <div class="mb-sm-12 font-weight-bolder">{{$t('namePopulationSize')}}</div>
-        <b-form-input type="text" class="w-100 mb-sm-16" v-model="item.tableName" :placeholder="$t('namePopulationSize')"/>
+        <div class="mb-xs-12 font-weight-bolder">{{$t('namePopulationSize')}}</div>
+        <b-form-input type="text" class="w-100 mb-xs-16" v-model="item.tableName" :placeholder="$t('namePopulationSize')"/>
         <!--规模前缀-->
-        <div class="mb-sm-12 font-weight-bolder">{{$t('scalePrefix')}}</div>
+        <div class="mb-xs-12 font-weight-bolder">{{$t('scalePrefix')}}</div>
         <!--规模前缀-->
-        <b-form-input type="text" class="w-100 mb-sm-16" v-model="item.serialName" :placeholder="$t('scalePrefix')"/>
+        <b-form-input type="text" class="w-100 mb-xs-16" v-model="item.serialName" :placeholder="$t('scalePrefix')"/>
         <!--人数范围-->
-        <div class="mb-sm-12 font-weight-bolder">{{$t('numberRange')}}</div>
+        <div class="mb-xs-12 font-weight-bolder">{{$t('numberRange')}}</div>
         <!--人数范围-->
-        <div class="w-100 d-flex align-items-center mb-sm-16">
+        <div class="w-100 d-flex align-items-center mb-xs-16">
           <!--人数范围-->
           <b-form-input type="number" class="w-50" v-model="item.minNum" :placeholder="$t('numberRange')"/>
-          <span class="pl-sm-16 pr-sm-16">—</span>
+          <span class="pl-xs-16 pr-xs-16">—</span>
           <!--人数范围-->
           <b-form-input type="number" class="w-50" v-model="item.maxNum" :placeholder="$t('numberRange')"/>
         </div>
@@ -23,7 +23,7 @@
       <b-button
         v-ripple.400="'rgba(234, 84, 85, 0.15)'"
         variant="outline-danger"
-        class="w-100 mt-sm-12 mb-sm-20"
+        class="w-100 mt-xs-12 mb-xs-20"
         @click="deleteScaleFun(index)"
       >
         {{$t('delete')}}
