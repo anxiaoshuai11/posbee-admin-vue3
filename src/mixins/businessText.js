@@ -25,27 +25,45 @@ export const businessText = {
   methods: {
     showBusinessTextFun(val) {
       const {businessTimeList, businessTimeType, businessTime} = val
-       let timeList = []
       //按天
       if(businessTimeType === 1) {
-        let business = ''
-        JSON.parse(businessTime).map((obj, index) => {
-          let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
-          if(index === 0) {
-            business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
-          }else {
-            business = ` / ${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
-          }
-        })
-        this.weekArr.map(item => {
-          timeList.push(`${item.label}: ${business}`)
-        })
+        return this.setDayText(JSON.parse(businessTime))
       }else{
         //按周
-        for (let key in businessTimeList) {
-          let week = this.weekArr.find(obj => obj.dayNum === Number(key))
-          let business = `${week.label}: `
+        return this.setWeekText(businessTimeList)
+      }
+    },
+    //天
+    setDayText(businessTime) {
+      let timeList = []
+      let business = ''
+      businessTime.map((obj, index) => {
+        let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
+        if(index === businessTime.length - 1) {
+          business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
+        }else{
+          business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')} /`
+        }
+      })
+      this.weekArr.map(item => {
+        timeList.push(`${item.label}: ${business}`)
+      })
+      return timeList
+    },
+    //周
+    setWeekText(businessTimeList) {
+      let timeList = []
+      let business = ''
+      for (let key in businessTimeList) {
+        let week = this.weekArr.find(obj => obj.dayNum === Number(key))
+        let business = `${week.label}: `
 
+        //不营业
+        if(businessTimeList[key][0].status === 0) {
+          business = business + '不营业'
+          timeList.push(business)
+        }else {
+          //正常营业
           businessTimeList[key].map((obj, index) => {
             let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
             if(index === businessTimeList[key].length - 1) {
@@ -57,7 +75,6 @@ export const businessText = {
           timeList.push(business)
         }
       }
-      return timeList
     }
   }
 }
