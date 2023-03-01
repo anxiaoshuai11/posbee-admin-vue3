@@ -200,6 +200,7 @@
         update_wait_status(params).then(res => {
           this.$bus.$emit('updateWaitList')
           this.$bus.$emit('confirmModal', {visible: false})
+          this.$refs['ArrivalModal'].visible = false
           this.$message.success()
         })
       },

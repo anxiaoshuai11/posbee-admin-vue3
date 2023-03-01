@@ -59,7 +59,7 @@
           <!--到达状态-->
           <div class="itemWrp-title">{{$t('arrivalState')}}</div>
           <!--全部到达-->
-          <div class="itemWrp-text">{{$t('allArrive')}}</div>
+          <div class="itemWrp-text">{{arrivalState}}</div>
         </div>
         <div class="itemWrp">
           <!--订单类型-->
@@ -131,7 +131,7 @@
     },
     computed: {
       ...mapState('user', ['userInfo', 'merchantList']),
-      ...mapState('wait', ['orderStatusOption', 'sourceOption']),
+      ...mapState('wait', ['orderStatusOption', 'sourceOption', 'arrivalStateOption']),
       ...mapGetters('user', ['merchantName']),
       orderStatus() {
         const {detail, orderStatusOption} = this
@@ -142,6 +142,11 @@
         const {detail, sourceOption} = this
         let obj = sourceOption.find(item => item.value == detail.joinType)
         return obj ? obj.label : ''
+      },
+      arrivalState() {
+        const {detail, arrivalStateOption} = this
+        let obj = arrivalStateOption.find(item => item.value == detail.status)
+        return obj ? obj.label : '—'
       }
     },
     watch: {
