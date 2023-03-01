@@ -101,7 +101,7 @@
         <!--下载POS App-->
         <div class="color333 mb-12 font-weight-bolder">{{$t('downloadApp')}}</div>
         <div class="qrcodeWrp p-20">
-          <div class="code"></div>
+          <img class="code" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-store/download/prod_download_biz.png" alt="">
           <div class="ml-40">
             <!--请选择您的设备类型-->
             <div class="color333">{{$t('selectDeviceType')}}</div>
@@ -114,7 +114,7 @@
                 :name="item.label"
                 :value="item.value"
               >
-                {{item.text}}
+                {{item.label}}
               </b-form-radio>
             </div>
             <div class="remark" v-show="systemType === 'ios'">
