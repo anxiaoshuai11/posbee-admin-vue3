@@ -53,6 +53,15 @@ export function update_reservation(data) {
 
 
 //========基础设置============
+//reservation/setting/online/mobile/limit/enablt/{merchantId}每天一个手机号允许预约的次数
+export function set_online_mobile_enable(merchantId, data) {
+  return request({
+    url: `reservation/setting/online/mobile/limit/enablt/${merchantId}`,
+    method: 'post',
+    data
+  })
+}
+
 //获取基础设置/reservation/setting/base/setting
 export function get_base_setting(params) {
   return request({

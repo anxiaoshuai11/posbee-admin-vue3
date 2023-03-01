@@ -71,6 +71,14 @@
     <div class="d-flex align-items-center mt-40">
       <div class="color333 mr-16">{{$t('mobilePreNum')}}</div>
       <AppendInput v-model="limitNum" :appendVal="$t('time')" :placeholder="$t('frequency')"></AppendInput>
+      <b-form-checkbox
+        class="ml-1"
+        :checked="mobileLimitEnable"
+        name="check-button"
+        switch
+        inline
+        @change="mobileLimitEnable = !mobileLimitEnable"
+      ></b-form-checkbox>
       <!--保存-->
       <b-button class="w-95 ml-20"  variant="primary" @click="limitNumSave">{{$t('save')}}</b-button>
     </div>
@@ -87,7 +95,8 @@
     set_online_verify_enable,
     set_online_remark_enable,
     set_show_reservation_enable,
-    set_online_mobile_limit
+    set_online_mobile_limit,
+    set_online_mobile_enable
   } from '@/api/modules/pre'
 
   export default {
@@ -105,6 +114,7 @@
         onlineEnable: false,
         onlineVerifyEnable: false,
         onlineRemarkEnable: false,
+        mobileLimitEnable: false,
         limitNum: '',
         preOption: [
           //不展示
@@ -124,9 +134,11 @@
     },
     watch: {
       baseSetting(newVal) {
+        console.log('===baseSetting==', newVal)
         this.onlineEnable = newVal.onlineEnable === 1
         this.onlineRemarkEnable = newVal.onlineRemarkEnable === 1
         this.onlineVerifyEnable = newVal.onlineVerifyEnable === 1
+        this.mobileLimitEnable = newVal.mobileLimitEnable === 1
         //防止showReservation为null
         newVal.showReservation = newVal.showReservation || 0
         this.preShow = this.preOption.find(item => item.value === newVal.showReservation)
@@ -172,10 +184,30 @@
         if(!this.limitNum.trim()) {
           return
         }
-        set_online_mobile_limit({
-          merchantId: this.userInfo.merchantId,
-          limitNum: this.limitNum,
-        }).then(() => {
+        const {merchantId} = this.userInfo
+        const p1 = new Promise((resolve, reject) => {
+          set_online_mobile_limit({
+            merchantId,
+            limitNum: this.limitNum,
+          }).then(() => {
+            resolve()
+          }).catch(() => {
+            reject()
+          })
+        })
+        //每天一个手机号允许预约的次数开关
+        const p2 = new Promise((resolve, reject) => {
+          console.log("==mobileLimitEnable===",this.mobileLimitEnable)
+          let params = {
+            enable: this.mobileLimitEnable ? 1 : 0
+          }
+          set_online_mobile_enable(merchantId, params).then(res => {
+            resolve()
+          }).catch(() => {
+            reject()
+          })
+        })
+        Promise.all([p1, p2]).then(() => {
           this.$message.success()
         })
       }
