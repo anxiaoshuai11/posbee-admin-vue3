@@ -101,25 +101,6 @@
           </tr>
           <tr>
             <th class="pb-50">
-              <feather-icon icon="ClockIcon" class="mr-75" />
-              <span class="font-weight-bold">Business Time</span>
-            </th>
-            <td class="pb-50">
-              <div v-for="(item, index) in businessTime" :key="index">
-                {{ item.dayOfWeek }} : {{ item.startTime }} - {{ item.endTime }}
-              </div>
-              <!-- <b-badge
-                v-for="(item, index) in userData.posbeeUserTagList"
-                :key="index"
-                style="margin-right: 5px"
-                variant="primary"
-              >
-                {{ item.tag }}
-              </b-badge> -->
-            </td>
-          </tr>
-          <tr>
-            <th class="pb-50">
               <feather-icon icon="UserIcon" class="mr-75" />
               <span class="font-weight-bold">PlaceId</span>
             </th>
@@ -136,6 +117,18 @@
               {{ birthdayContent }}
             </td>
           </tr>
+          <!--营业时间-->
+          <tr>
+            <th class="pb-50">
+              <feather-icon icon="ClockIcon" class="mr-75" />
+              <span class="font-weight-bold">Business Time</span>
+            </th>
+            <td class="pb-50">
+              <div class="mt-40">
+                <div class="mt-16 color999" v-for="(item, index) in businessTimeList" :key="index">{{item}}</div>
+              </div>
+            </td>
+          </tr>
         </table>
       </b-col>
     </b-row>
@@ -147,6 +140,7 @@ import { BCard, BButton, BAvatar, BRow, BCol, BBadge } from 'bootstrap-vue'
 import { avatarText } from '@core/utils/filter'
 import {mapState, mapActions} from 'vuex'
 import {parseURLParams} from '@/utils/URL'
+import {businessText} from '@/mixins/businessText'
 // import useUsersList from '../users-list/useUsersList'
 
 export default {
@@ -164,22 +158,27 @@ export default {
       required: true,
     },
   },
+  mixins: [businessText],
   computed: {
     ...mapState('user', ['userInfo']),
     ...mapState('merchant', ['birthdayContent']),
-    businessTime() {
-      if (this.userData.businessTime) {
-        const businessTime = JSON.parse(this.userData.businessTime)
-        return businessTime
-      }
-      return []
-    },
   },
   setup() {
     // const { resolveUserRoleVariant } = useUsersList()
     return {
       avatarText,
       // resolveUserRoleVariant,
+      businessTimeList: []
+    }
+  },
+  watch: {
+    userData: {
+      handler(newVal) {
+        if(newVal) {
+          this.businessTimeList = this.showBusinessTextFun(newVal)
+        }
+      },
+      immediate: true
     }
   },
   mounted() {

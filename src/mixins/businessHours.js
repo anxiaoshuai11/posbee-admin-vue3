@@ -161,6 +161,6 @@ export const businessHours = {
         })
       })
       return businessTimeList
-    }
+    },
   }
 }

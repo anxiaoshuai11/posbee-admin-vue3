@@ -43,25 +43,11 @@
 <script>
   import {mapState} from 'vuex'
   import {formatAMPM} from '@/utils/time'
+  import {businessText} from '@/mixins/businessText'
 
   export default {
+    mixins: [businessText],
     data() {
-      this.weekArr = [
-        //星期一
-        {dayNum: 1, label: this.$t('Monday')},
-        //星期二
-        {dayNum: 2, label: this.$t('Tuesday')},
-        //星期三
-        {dayNum: 3, label: this.$t('Wednesday')},
-        //星期四
-        {dayNum: 4, label: this.$t('Thursday')},
-        //星期五
-        {dayNum: 5, label: this.$t('Friday')},
-        //星期六
-        {dayNum: 6, label: this.$t('Saturday')},
-        //星期日
-        {dayNum: 7, label: this.$t('Sunday')},
-      ]
       return {
         businessTimeList: []
       }
@@ -72,39 +58,7 @@
     watch: {
       merchantDetail: {
         handler(newVal) {
-          const {businessTimeList, businessTimeType, businessTime} = newVal
-          this.businessTimeList = []
-          //按天
-          if(businessTimeType === 1) {
-            let business = ''
-            JSON.parse(businessTime).map((obj, index) => {
-              let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
-              if(index === 0) {
-                business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
-              }else {
-                business = ` / ${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
-              }
-            })
-            this.weekArr.map(item => {
-              this.businessTimeList.push(`${item.label}: ${business}`)
-            })
-          }else{
-            //按周
-            for (let key in businessTimeList) {
-              let week = this.weekArr.find(obj => obj.dayNum === Number(key))
-              let business = `${week.label}: `
-
-              businessTimeList[key].map((obj, index) => {
-                let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
-                if(index === 0) {
-                  business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
-                }else {
-                  business = ` / ${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
-                }
-              })
-              this.businessTimeList.push(business)
-            }
-          }
+          this.businessTimeList =  this.showBusinessTextFun(newVal)
         },
         immediate: true
       }
