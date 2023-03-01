@@ -228,7 +228,7 @@
           }
 
           //按周
-          if(weekAvailableTimeVO) {
+          if(weekAvailableTimeVO.hasOwnProperty('1')) {
             this.setWeekAvailableTimeVO(weekAvailableTimeVO)
           }
         })

@@ -50,9 +50,9 @@
             class="lg-dis-none md-dis-none sm-dis-none"
             @change="mobileDateChange">
           </MobileDatePicker>
-          <!--到店时间-->
+          <!--提交时间-->
           <b-form-group
-            :label="$t('arrivalTime')"
+            :label="$t('creatTime')"
             label-for="input-default"
             class="xs-dis-none"
           >
@@ -60,6 +60,7 @@
             <el-date-picker
               v-model="datePicker"
               type="datetimerange"
+              style="width: 480px"
               align="right"
               :start-placeholder="$t('startDate')"
               :end-placeholder="$t('endDate')"

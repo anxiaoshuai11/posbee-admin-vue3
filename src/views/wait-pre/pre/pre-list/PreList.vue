@@ -44,14 +44,15 @@
       </b-row>
       <b-row>
         <b-col lg="12" md="12" class="d-flex align-items-center flex-wrap">
-          <!--到店时间-->
+          <!--预约时间-->
           <b-form-group
-            :label="$t('arrivalTime')"
+            :label="$t('reservationTime')"
             label-for="input-default"
           >
             <!--开始日期 /结束日期 -->
             <el-date-picker
               v-model="datePicker"
+              style="width: 480px"
               type="datetimerange"
               align="right"
               :start-placeholder="$t('startDate')"
