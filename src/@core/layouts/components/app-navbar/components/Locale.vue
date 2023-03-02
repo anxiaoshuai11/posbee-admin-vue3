@@ -67,11 +67,11 @@ export default {
   },
   methods:{
     changeI18Fun(localeObj){
-      let curLocale = localStorage.getItem('lang')
+      let curLocale = localStorage.getItem('posbee_lang')
       if(curLocale === localeObj.locale) {
         return
       }
-      localStorage.setItem('lang', localeObj.locale)
+      localStorage.setItem('posbee_lang', localeObj.locale)
       this.$i18n.locale = localeObj.locale
       this.$router.go(0)
     }

@@ -80,7 +80,6 @@
       id="seatTime"
       smsId="seatTime"
       class="mt-12 smsPosition"
-      :defaultSwitch="seatTimeSwitch"
       :defaultHTML="SMSsetting.shortEnSmsHtml"
       previewRemark="Plz txt a number from 0~5"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
@@ -90,6 +89,14 @@
         <b-row class="mb-1">
           <b-col lg="5" md="12" class="d-flex align-items-center">
             <div class="font-small-4 font-weight-bolder color333">{{$t('template.seatTime')}}</div>
+            <b-form-checkbox
+              v-model="seatTimeSwitch"
+              name="check-button"
+              switch
+              inline
+              @change="(val) => switchChange(val,'seatTime')"
+            >
+            </b-form-checkbox>
           </b-col>
           <b-col lg="7" md="12" class="d-flex align-items-center">
             <!--入座后等待多久发送-->
@@ -276,6 +283,7 @@
             this.seatSwitch = !val.switch
           })
         }else if(type === 'seatTime') {
+          console.log('===执行了====')
           wait_sms_feedback_enable(merchantId).then(() => {
             this.$message.success()
           }).catch(() => {
@@ -300,7 +308,7 @@
         }).catch(err => {
 
         })
-      }
+      },
     }
   }
 

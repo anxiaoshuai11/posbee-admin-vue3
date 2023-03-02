@@ -14,7 +14,7 @@
     >
       <!--<feather-icon :icon="item.icon || 'CircleIcon'" />-->
       <img :src="item.icon" alt="">
-      <span class="menu-title text-truncatem pl-1" style="font-size: 12px;">{{ t(item.title) }}</span>
+      <span class="menu-title text-truncatem pl-1" style="font-size: 14px;">{{ t(item.title) }}</span>
       <b-badge
         v-if="item.tag"
         pill

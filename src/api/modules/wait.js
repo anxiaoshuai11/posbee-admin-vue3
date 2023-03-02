@@ -185,7 +185,7 @@ export function wait_sms_seat_content(data) {
 //入座一段时间后，自动发送该信息开关 /wait/sms/feedback/{merchantId}
 export function wait_sms_feedback_enable(merchantId) {
   return request({
-    url: `wait/sms/feedback${merchantId}`,
+    url: `wait/sms/feedback/${merchantId}`,
     method: 'put',
   })
 }

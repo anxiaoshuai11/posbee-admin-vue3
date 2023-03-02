@@ -38,7 +38,7 @@
           altInput: true,
           disable:[{from:'1970-01-01',to:'1970-01-01'}],
           // altInputClass: 'time-picker'
-          locale: localStorage.getItem('lang') === 'zh-hans' ? Mandarin	: ''		//中文
+          locale: localStorage.getItem('posbee_lang') === 'zh-hans' ? Mandarin	: ''		//中文
         }
       }
     },
