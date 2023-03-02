@@ -283,7 +283,6 @@
             this.seatSwitch = !val.switch
           })
         }else if(type === 'seatTime') {
-          console.log('===执行了====')
           wait_sms_feedback_enable(merchantId).then(() => {
             this.$message.success()
           }).catch(() => {

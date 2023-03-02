@@ -105,7 +105,7 @@
       },
       tagFun(item, disableCategory=false){
         this.disableCategory = disableCategory
-        this.curCategory = item
+        this.curCategory = JSON.parse(JSON.stringify(item))
         this.$refs['ActionTagModal'].visible = true
       },
       deleteCategory(item){
