@@ -28,7 +28,7 @@
     <!--自动过号（没有回复）-->
     <div class="d-flex align-items-center mb-20 mt-40 flex-wrap">
       <div class="color333">{{$t('automaticPassNoReply')}}</div>
-      <div id="popover-noReplay" class="tip ml-8">
+      <div id="popover-noReplay" class="popover-icon ml-8">
         <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
       </div>
       <!--分钟-->
@@ -53,7 +53,7 @@
     <!--自动过号（回复后）-->
     <div class="d-flex align-items-center mb-20 mt-40">
       <div class="color333">{{$t('automaticPassReply')}}</div>
-      <div id="popover-replay" class="tip ml-8">
+      <div id="popover-replay" class="popover-icon ml-8">
         <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
       </div>
       <!--分钟-->
@@ -187,14 +187,5 @@
 </script>
 
 <style lang="scss" scoped>
-  .tip {
-    width: 1.4rem;
-    height: 1.4rem;
-    cursor: pointer;
-    img{
-      width: 100%;
-      height: 100%;
-      margin: 0;
-    }
-  }
+
 </style>

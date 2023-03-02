@@ -22,7 +22,9 @@
       <div class="d-flex align-items-center mt-20">
         <div class="msgContent-modeTitle d-flex align-items-center justify-content-end">
           <span class="color333">{{$t('tableTimeOption')}}</span>
-          <div id="popover-time-tip" class="tip ml-8"></div>
+          <div id="popover-time-tip" class="popover-icon ml-8">
+            <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
+          </div>
         </div>
         <div
           class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
@@ -206,11 +208,6 @@
 </script>
 
 <style lang="scss" scoped>
-  .tip {
-    width: 1.17rem;
-    height: 1.17rem;
-    background-color: #D9D9D9;
-  }
 
   .msgContent {
     display: inline-block;

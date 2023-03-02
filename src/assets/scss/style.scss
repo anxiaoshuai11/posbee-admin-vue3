@@ -288,6 +288,17 @@ WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BET
   height: 1px;
   background-color: #E6E6E6;
 }
+//popover-icon
+.popover-icon{
+  width: 1.4rem;
+  height: 1.4rem;
+  cursor: pointer;
+  img{
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+}
 
 //tabs
 
