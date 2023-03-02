@@ -127,7 +127,9 @@
               //时间重叠了
               if(isOverlap) {
                 //中时间设置出现时间重叠，请检查。
-                error.msg = `【${week.title}】${this.$t('timeOverlap')}`
+
+                // error.msg = `【${week.title}】${this.$t('timeOverlap')}`
+                error.msg = this.langReplace(this.$t('timeOverlap'), week.title)
                 return false
               }
               return true

@@ -124,6 +124,14 @@
       }
     },
     data() {
+      this.arrivalStateOption = [
+        //未到达
+        {label: this.$t('notArrived'), value: 1},
+        //部分到达
+        {label: this.$t('partArrive'), value: 5},
+        //全部到达
+        {label: this.$t('allArrive'), value: 6},
+      ]
       return {
         visible: false,
         detail: {},
@@ -131,7 +139,7 @@
     },
     computed: {
       ...mapState('user', ['userInfo', 'merchantList']),
-      ...mapState('wait', ['orderStatusOption', 'sourceOption', 'arrivalStateOption']),
+      ...mapState('wait', ['orderStatusOption', 'sourceOption']),
       ...mapGetters('user', ['merchantName']),
       orderStatus() {
         const {detail, orderStatusOption} = this

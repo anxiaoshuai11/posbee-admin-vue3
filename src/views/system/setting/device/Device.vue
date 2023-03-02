@@ -70,6 +70,14 @@
       EditDeviceModal
     },
     data() {
+      this.userStatusOptions = [
+        //所有状态
+        {label: this.$t('allStates'), value: ''},
+        //未配对
+        {label: this.$t('unpaired'), value: 0},
+        //已配对
+        {label: this.$t('paired'), value: 1},
+      ]
       return {
         form: {
           keyword: '',
@@ -85,7 +93,6 @@
     },
     computed: {
       ...mapState('user', ['userInfo']),
-      ...mapState('device', ['userStatusOptions']),
       deviceStatus() {
         let obj = this.userStatusOptions.find(item => item.value === this.form.status.value)
         return obj ? obj.value : ''

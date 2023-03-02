@@ -6,7 +6,7 @@
       <!--规模前缀-->
       <div class="w-lg-112 ml-lg-48 ml-md-32">{{$t('scalePrefix')}}</div>
       <!--人数范围-->
-      <div class="w-lg-112 ml-lg-48 ml-md-32">{{$t('numberRange')}}</div>
+      <div class=" ml-lg-48 ml-md-32">{{$t('numberRange')}}</div>
     </div>
     <div class="setWrp" v-for="(item, index) in peopleArr" :key="index">
       <div class="scale pt-16 pr-28 pb-16 pl-20 bgF5F5FA">

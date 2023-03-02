@@ -47,6 +47,20 @@
       }
     },
     data() {
+      this.deviceTypeOption = [
+        //POS
+        {label: 'POS', value: 2},
+        //便携POS
+        {label: '便携POS', value: 1}
+      ]
+      this.userStatusOptions = [
+        //所有状态
+        {label: this.$t('allStates'), value: ''},
+        //未配对
+        {label: this.$t('unpaired'), value: 0},
+        //已配对
+        {label: this.$t('paired'), value: 1},
+      ]
       return {
         // tableData: [
         //   {userInfo: 40, tableInfo: 'Dickerson', arrivalTime: 1673329325639, lastActive: 'Job'}
@@ -68,7 +82,6 @@
       }
     },
     computed: {
-      ...mapState('device', ['deviceTypeOption', 'userStatusOptions']),
     },
     methods: {
       deviceTypeFun(item){

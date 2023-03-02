@@ -6,12 +6,6 @@ export default {
     orderStatusOption: [],
     //来源渠道
     sourceOption: [],
-    //到达状态
-    arrivalStateOption: [
-      {label: '未到达', value: 1},
-      {label: '部分到达', value: 5},
-      {label: '全部到达', value: 6},
-    ]
   },
   getters: {},
   mutations: {

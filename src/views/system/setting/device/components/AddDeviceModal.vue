@@ -216,6 +216,19 @@
       AppendInput
     },
     data() {
+      //设备类型
+      this.deviceTypeOption = [
+        //POS
+        {label: 'POS', value: 2},
+        //便携POS
+        {label: '便携POS', value: 1}
+      ]
+      this.systemTypeOption = [
+        //IOS设备
+        {label: this.$t('IOSdevice'), value: 'ios'},
+        //安卓设备
+        {label: this.$t('androidDevice'), value: 'android'},
+      ]
       return {
         visible: false,
         deviceForm: {
@@ -236,7 +249,6 @@
     },
     computed: {
       ...mapState('user', ['userInfo']),
-      ...mapState('device', ['deviceTypeOption', 'systemTypeOption']),
       appendVal() {
         const {deviceName} = this.deviceForm
         return `${deviceName?.length}/30`
