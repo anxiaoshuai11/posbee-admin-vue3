@@ -136,9 +136,9 @@
           </div>
         </div>
         <!--发送设备码-->
-        <div class="color333 mb-12 mt-12 font-weight-bolder">{{$t('sendDeviceCode')}}</div>
+        <!--<div class="color333 mb-12 mt-12 font-weight-bolder">{{$t('sendDeviceCode')}}</div>
         <div class="deviceWrp p-12">
-          <!--您可以选择 邮件/手机短信 将设备码发送给设备的相关人员-->
+          &lt;!&ndash;您可以选择 邮件/手机短信 将设备码发送给设备的相关人员&ndash;&gt;
           <div class="color999 mb-20">{{$t('sendDeviceCodeRemark')}}</div>
           <validation-observer
             ref="deviceRules"
@@ -146,14 +146,14 @@
           >
             <b-row>
               <b-col lg="12" md="12" sm="12">
-                <!--邮箱-->
+                &lt;!&ndash;邮箱&ndash;&gt;
                 <b-form-group :label="$t('email')">
                   <validation-provider
                     #default="{ errors }"
                     name="邮箱"
                     rules="required"
                   >
-                    <!--输入接收设备码的邮箱地址-->
+                    &lt;!&ndash;输入接收设备码的邮箱地址&ndash;&gt;
                     <b-form-input
                       id="email"
                       trim
@@ -166,7 +166,7 @@
             </b-row>
             <b-row>
               <b-col lg="12" md="12" sm="12">
-                <!--手机号-->
+                &lt;!&ndash;手机号&ndash;&gt;
                 <b-form-group :label="$t('mobile')">
                   <validation-provider
                     #default="{ errors }"
@@ -182,7 +182,7 @@
                           <b-dropdown-item>US +1</b-dropdown-item>
                         </b-dropdown>
                       </b-input-group-prepend>
-                      <!--输入接收设备码的手机号码-->
+                      &lt;!&ndash;输入接收设备码的手机号码&ndash;&gt;
                       <b-form-input v-model="sendFrom.mobile" type="number" trim :placeholder="$t('enterDeviceCodeMobile')" />
                     </b-input-group>
                   </validation-provider>
@@ -191,12 +191,12 @@
             </b-row>
             <b-row>
               <b-col>
-                <!--发送设备码-->
+                &lt;!&ndash;发送设备码&ndash;&gt;
                 <b-button class="mt-4 pl-28 pr-28"  variant="primary" @click="">{{$t('sendDeviceCode')}}</b-button>
               </b-col>
             </b-row>
           </validation-observer>
-        </div>
+        </div>-->
       </b-col>
     </b-row>
   </Modal>
@@ -241,7 +241,7 @@
           mobile: ''
         },
         //当前的步骤
-        stepsActive:1,
+        stepsActive: 1,
         systemType: 'ios',
         //新建设备返回的信息包含设备码
         deviceInfo: {},

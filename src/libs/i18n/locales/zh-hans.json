@@ -158,11 +158,11 @@
   "oldPassword": "旧密码",
   "newPassword": "新密码",
   "confirmPassword": "确认密码",
-  "twoPswNotMatch": "两次密码不一致",
+  "twoPswNotMatch": "新密码与确认密码不一致",
   "password": "密码",
   "editMobile": "修改手机",
-  "originalMobile": "原手机号码",
-  "newMobile": "新手机号码",
+  "originalMobile": "原手机号",
+  "newMobile": "新手机号",
   "mobile": "手机号",
   "phone": "手机",
   "personalData": "个人资料",
@@ -230,6 +230,7 @@
   "paired": "已配对",
   "IOSdevice": "IOS设备",
   "androidDevice": "安卓设备",
+  "unbind": "解除绑定",
 
 
 
