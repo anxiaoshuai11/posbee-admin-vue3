@@ -69,17 +69,7 @@
         minuteStep: 5,
       }
     },
-    computed: {
-      dateTime() {
-        //date = "2022/12/12  8:45 PM" 或者 "1/1/2013 8:45 PM"
-        let date = new Date(`2022/12/12 ${this.hour}:${this.minute} ${this.ampm}`);
-        return dateFormate(date, 'hh:mm')
-      }
-    },
     watch: {
-      dateTime(newVal){
-        this.$emit('input', newVal)
-      },
       value: {
         handler(newVal) {
           // 将输入字符串转换为 Date 对象
@@ -157,6 +147,9 @@
         if(minuteStr.length === 0 || Number(this.minute) > 59){
           this.minute = `00`
         }
+        //date = "2022/12/12  8:45 PM" 或者 "1/1/2013 8:45 PM"
+        let date = new Date(`2022/12/12 ${this.hour}:${this.minute} ${this.ampm}`);
+        this.$emit('input', dateFormate(date, 'hh:mm'))
       }
     }
   }
