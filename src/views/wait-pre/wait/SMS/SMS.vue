@@ -58,7 +58,7 @@
       :defaultSwitch="signInSwitch"
       :defaultHTML="SMSsetting.checkinEnSmsHtml"
       :title="$t('template.signIn')"
-      :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'signIn')"
       @switchChange="(val) => switchChange(val, 'signIn')">
     </SmsTemplate>
@@ -71,7 +71,7 @@
       :defaultSwitch="seatSwitch"
       :defaultHTML="SMSsetting.seatEnSmsHtml"
       :title="$t('template.seat')"
-      :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'seat')"
       @switchChange="(val) => switchChange(val, 'seat')">
     </SmsTemplate>

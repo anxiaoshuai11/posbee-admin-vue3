@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-2 mt-2 d-sm-flex  align-items-sm-center justify-content-sm-end">
+  <div class="mx-2 mt-2 d-sm-flex  align-items-sm-center justify-content-sm-end pr-lg-2 pr-md-2 pr-sm-2">
     <!--总共{{totalRows}}个项目总共{{totalRows}}个项目-->
     <div class="mr-2 font-small-3 font-small-4 color999 text-xs-center">{{totalRowsText}}</div>
     <b-pagination
