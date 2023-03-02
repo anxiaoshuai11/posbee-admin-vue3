@@ -128,7 +128,7 @@
         //action弹窗的类型
         actionType: 'add',
         //排序类型
-        sortBy: 'reservationTime',
+        sortBy: 'createTime',
         //默认降序
         sortDesc: true,
       }

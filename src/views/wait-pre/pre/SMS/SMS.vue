@@ -8,7 +8,7 @@
       :defaultSwitch="addAutoSwitch"
       :title="$t('template.addAuto')"
       :defaultHTML="SMSsetting.confirmEnSms"
-      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
       @saveBtn="(val) => saveBtn(val, 'addAuto')"
       @switchChange="(val) => switchChangeFun(val, 'addAuto')">
     </SmsTemplate>
@@ -20,7 +20,7 @@
       :defaultSwitch="editAutoSwitch"
       :defaultHTML="SMSsetting.changeEneSms"
       :title="$t('template.editAuto')"
-      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
       @saveBtn="(val) => saveBtn(val, 'editAuto')"
       @switchChange="(val) => switchChangeFun(val, 'editAuto')">
     </SmsTemplate>
@@ -32,7 +32,7 @@
       :defaultSwitch="merchantCancelSwitch"
       :defaultHTML="SMSsetting.cancelAdminEnSms"
       :title="$t('template.merchantCancelAuto')"
-      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
       @saveBtn="(val) => saveBtn(val, 'merchantCancelAuto')"
       @switchChange="(val) => switchChangeFun(val, 'merchantCancelAuto')">
     </SmsTemplate>
@@ -44,7 +44,7 @@
       :defaultSwitch="customerCancelAutoSwitch"
       :defaultHTML="SMSsetting.cancelGuestEnSms"
       :title="$t('template.customerCancelAuto')"
-      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
       @saveBtn="(val) => saveBtn(val, 'customerCancelAuto')"
       @switchChange="(val) => switchChangeFun(val, 'customerCancelAuto')">
     </SmsTemplate>
@@ -56,7 +56,7 @@
       :defaultSwitch="merchantDeleteAutoSwitch"
       :defaultHTML="SMSsetting.deleteEnSms"
       :title="$t('template.merchantDeleteAuto')"
-      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
       @saveBtn="(val) => saveBtn(val, 'merchantDeleteAuto')"
       @switchChange="(val) => switchChangeFun(val, 'merchantDeleteAuto')">
     </SmsTemplate>
@@ -93,7 +93,7 @@
       :defaultSwitch="false"
       :defaultHTML="SMSsetting.tableReadyEnSms"
       :title="$t('template.arrivalPoint')"
-      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
       @saveBtn="ontimeSave"
       >
     </SmsTemplate>
@@ -142,7 +142,7 @@
         noPadding
         :defaultHTML="autoRemindHtml.autoOneWayRemindEnSms"
         :showSaveBtn="false"
-        :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+        :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
         @change="oneWayChange">
       </SmsTemplate>
       <!--双向短信-->
@@ -153,7 +153,7 @@
           noPadding
           :showSaveBtn="false"
           :defaultHTML="autoRemindHtml.autoTwoWayRemindEnSms"
-          :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'people_num']"
+          :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
           @change="twoWayChange">
         </SmsTemplate>
         <!--客户回复确认（点击1），发送该消息-->
@@ -164,7 +164,7 @@
           noPadding
           :showSaveBtn="false"
           :defaultHTML="autoRemindHtml.twoWayConfirmEnSms"
-          :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
+          :defaultVariable="['merchant_name', 'customer_name','customer_num','time']"
           @change="twoWayCanfirmChange">
           <div slot="top" class="mb-20  color333">{{$t('template.confirm')}}</div>
         </SmsTemplate>
@@ -176,7 +176,7 @@
           noPadding
           :showSaveBtn="false"
           :defaultHTML="autoRemindHtml.twoWayCancelEnSms"
-          :defaultVariable="['merchant_name', 'customer_name','people_num','time']"
+          :defaultVariable="['merchant_name', 'customer_name','customer_num','time']"
           @change="twoWayCancelChange">
           <div slot="top" class="mb-20  color333">{{$t('template.cancel')}}</div>
         </SmsTemplate>

@@ -104,7 +104,8 @@
         //预约URL
         {key: 'notice_url', text: this.$t('reservationURL'), value: 'https://xxxxx'},
         //预约人数
-        {key: 'customer_num', text: this.$t('reservationPeople'), value: 'xxx'},
+        // {key: 'customer_num', text: this.$t('reservationPeople'), value: 'xxx'},
+        {key: 'customer_num', text: this.$t('numberDiners'), value: 'xxx'},
         //提醒时间
         {key: 'time', text: this.$t('reminderTime'), isTime: true, value: 'xxxx-xx-xx xx:xx'}
       ]
