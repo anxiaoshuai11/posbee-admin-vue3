@@ -5,14 +5,14 @@ export default {
     meuns: [
       {
         title: '主页',
-        icon: 'HomeIcon',
+        icon: require('../../assets/image/svg/home.svg'),
         route: 'home',
         i18nKey: 'home'
       },
       {
         title: '等位&预约',
         i18nKey: 'waitAndReservation',
-        icon: 'HomeIcon',
+        icon: require('../../assets/image/svg/wait-pre.svg'),
         // tagVariant: 'light-warning',
         children: [
           {
@@ -29,19 +29,19 @@ export default {
       },
       {
         title: 'Customer',
-        icon: 'UserIcon',
+        icon: require('../../assets/image/svg/customer.svg'),
         route: 'apps-users-list',
       },
       {
         title: 'Chat',
         route: 'apps-chat',
         tag: '',
-        icon: 'MessageSquareIcon',
+        icon: require('../../assets/image/svg/chat.svg'),
       },
       {
         title: 'Merchant',
         route: 'apps-merchant-list',
-        icon: 'MenuIcon',
+        icon: require('../../assets/image/svg/merchant.svg'),
       },
       // {
       //   title: 'CheckIn',
@@ -51,12 +51,12 @@ export default {
       {
         title: 'Feedback',
         route: 'apps-feedback-list',
-        icon: 'InfoIcon',
+        icon: require('../../assets/image/svg/feedback.svg'),
       },
       {
         title: '系统管理',
         i18nKey: 'systemManagement',
-        icon: 'HomeIcon',
+        icon: require('../../assets/image/svg/setting.svg'),
         // tagVariant: 'light-warning',
         children: [
           {

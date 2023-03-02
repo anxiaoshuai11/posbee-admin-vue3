@@ -12,8 +12,9 @@
       class="d-flex align-items-center"
       @click="() => updateGroupOpen(!isOpen)"
     >
-      <feather-icon :icon="item.icon || 'CircleIcon'" />
-      <span class="menu-title text-truncate">{{ t(item.title) }}</span>
+      <!--<feather-icon :icon="item.icon || 'CircleIcon'" />-->
+      <img :src="item.icon" alt="">
+      <span class="menu-title text-truncatem pl-1" style="font-size: 12px;">{{ t(item.title) }}</span>
       <b-badge
         v-if="item.tag"
         pill
@@ -23,7 +24,7 @@
         {{ item.tag }}
       </b-badge>
     </b-link>
-    <b-collapse v-model="isOpen" class="menu-content" tag="ul">
+    <b-collapse v-model="isOpen" class="menu-content pl-2" tag="ul">
       <component
         :is="resolveNavItemComponent(child)"
         v-for="child in item.children"
