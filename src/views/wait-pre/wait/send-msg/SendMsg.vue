@@ -9,7 +9,7 @@
       id="prepareTime"
       class="mt-12 waitMsgPosition"
       smsId="prepareTime"
-      :defaultHTML="SMSsetting.remindEnSmsHtml"
+      :defaultHTML="SMSsetting.remindEnSms"
       :showSwitch="false"
       :title="$t('template.prepareTime')"
       :defaultVariable="['merchant_name', 'customer_name', 'people_num', 'time']"
@@ -21,7 +21,7 @@
       id="oneWay"
       class="mt-12 waitMsgPosition"
       smsId="oneWay"
-      :defaultHTML="SMSsetting.oneWayEnSmsHtml"
+      :defaultHTML="SMSsetting.oneWayEnSms"
       :showSwitch="false"
       :title="$t('template.oneWay')"
       :defaultVariable="['merchant_name', 'customer_name', 'people_num']"
@@ -37,7 +37,7 @@
         smsId="twoWay"
         noPadding
         :showSaveBtn="false"
-        :defaultHTML="SMSsetting.twoWayEnSmsHtml"
+        :defaultHTML="SMSsetting.twoWayEnSms"
         :defaultSwitch="false"
         :showSwitch="false"
         :title="$t('template.twoWay')"
@@ -51,7 +51,7 @@
         smsId="confirm"
         class="mt-40 "
         noPadding
-        :defaultHTML="SMSsetting.twoWayConfirmEnSmsHtml"
+        :defaultHTML="SMSsetting.twoWayConfirmEnSms"
         :showSaveBtn="false"
         :defaultSwitch="false"
         :showSwitch="false"
@@ -66,7 +66,7 @@
         smsId="cancel"
         class="mt-40"
         noPadding
-        :defaultHTML="SMSsetting.twoWayCancelEnSmsHtml"
+        :defaultHTML="SMSsetting.twoWayCancelEnSms"
         :showSaveBtn="false"
         :defaultSwitch="false"
         :showSwitch="false"
@@ -86,7 +86,7 @@
       class="mt-12 waitMsgPosition"
       smsId="moreTime"
       :defaultSwitch="false"
-      :defaultHTML="SMSsetting.moreTimeEnSmsHtml"
+      :defaultHTML="SMSsetting.moreTimeEnSms"
       :showSwitch="false"
       :title="$t('template.moreTime')"
       :defaultVariable="['merchant_name', 'customer_name', 'people_num']"
@@ -184,7 +184,7 @@
             noticeOption,
             remindTimeOption
           }
-          this.SMSsetting = res.waitlistNoticeSmsHtmlVO || {}
+          this.SMSsetting = res || {}
         })
       },
       saveBtn(val, type) {

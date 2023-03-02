@@ -134,7 +134,6 @@
     },
     watch: {
       baseSetting(newVal) {
-        console.log('===baseSetting==', newVal)
         this.onlineEnable = newVal.onlineEnable === 1
         this.onlineRemarkEnable = newVal.onlineRemarkEnable === 1
         this.onlineVerifyEnable = newVal.onlineVerifyEnable === 1

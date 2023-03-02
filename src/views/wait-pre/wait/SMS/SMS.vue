@@ -6,7 +6,7 @@
       smsId="takeNum"
       class="smsPosition"
       :defaultSwitch="takeNumSwitch"
-      :defaultHTML="SMSsetting.inviteEnSmsHtml"
+      :defaultHTML="SMSsetting.inviteEnSms"
       :title="$t('template.takeNum')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'invite_url']"
       @saveBtn="(val) => saveBtn(val, 'takeNum')"
@@ -18,7 +18,7 @@
       smsId="waitPass"
       class="mt-12 smsPosition"
       :defaultSwitch="waitPassSwitch"
-      :defaultHTML="SMSsetting.noShowEnSmsHtml"
+      :defaultHTML="SMSsetting.noShowEnSms"
       :title="$t('template.waitPass')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'invite_url']"
       @saveBtn="(val) => saveBtn(val, 'waitPass')"
@@ -30,7 +30,7 @@
       smsId="customerCancel"
       class="mt-12 smsPosition"
       :defaultSwitch="customerCancelSwitch"
-      :defaultHTML="SMSsetting.leftEnSmsHtml"
+      :defaultHTML="SMSsetting.leftEnSms"
       :title="$t('template.customerCancel')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'customerCancel')"
@@ -43,7 +43,7 @@
       smsId="merchantDelete"
       class="mt-12 smsPosition"
       :defaultSwitch="merchantDeleteSwitch"
-      :defaultHTML="SMSsetting.adminCancelEnSmsHtml"
+      :defaultHTML="SMSsetting.adminCancelEnSms"
       :title="$t('template.merchantDelete')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'merchantDelete')"
@@ -56,7 +56,7 @@
       smsId="signIn"
       class="mt-12 smsPosition"
       :defaultSwitch="signInSwitch"
-      :defaultHTML="SMSsetting.checkinEnSmsHtml"
+      :defaultHTML="SMSsetting.checkinEnSms"
       :title="$t('template.signIn')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'signIn')"
@@ -69,7 +69,7 @@
       smsId="seat"
       class="mt-12 smsPosition"
       :defaultSwitch="seatSwitch"
-      :defaultHTML="SMSsetting.seatEnSmsHtml"
+      :defaultHTML="SMSsetting.seatEnSms"
       :title="$t('template.seat')"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'seat')"
@@ -80,7 +80,7 @@
       id="seatTime"
       smsId="seatTime"
       class="mt-12 smsPosition"
-      :defaultHTML="SMSsetting.shortEnSmsHtml"
+      :defaultHTML="SMSsetting.shortEnSms"
       previewRemark="Plz txt a number from 0~5"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'seatTime')"
@@ -112,7 +112,7 @@
       smsId="reply"
       class="mt-12 smsPosition"
       :showSwitch="false"
-      :defaultHTML="SMSsetting.feedbackSecondEnSmsHtml"
+      :defaultHTML="SMSsetting.feedbackSecondEnSms"
       :title="$t('template.reply')"
       :defaultVariable="['feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'reply')"
@@ -295,7 +295,8 @@
         all_wait_sms({
           merchantId: this.userInfo.merchantId
         }).then(res => {
-          this.SMSsetting = res.waitlistInviteSmsHtmlVO || {}
+          this.SMSsetting = res
+          // this.SMSsetting = res.waitlistInviteSmsHtmlVO || {}
           this.takeNumSwitch = res.inviteEnable === 1
           this.waitPassSwitch = res.noShowEnable  === 1
           this.customerCancelSwitch = res.leftEnable  === 1

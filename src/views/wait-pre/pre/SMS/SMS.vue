@@ -311,8 +311,9 @@
     methods: {
       getPageSetting() {
         get_reservation_sms({merchantId: this.userInfo.merchantId}).then((res) => {
+          console.log('==res=ddds==', res)
           const {autoRemindSettingVO} = res
-          this.SMSsetting =  res
+          this.SMSsetting = res
           this.addAutoSwitch = res.confirmEnable === 1
           this.editAutoSwitch =  res.changeSmsEnable === 1
           this.merchantCancelSwitch = res.adminCancelEnable === 1

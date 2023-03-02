@@ -79,10 +79,9 @@
     computed: {
       variableArr() {
         return this.variableText.map(item => {
-          let text = item?.text || ''
           return {
-            text,
-            baseHTML: `<div contentEditable="false" class="editor-variable">${text}<span data-delete="true" class="iconClose">X</span></div>`,
+            ...item,
+            baseHTML: `<div contentEditable="false" class="editor-variable">${item.text}<span data-delete="true" class="iconClose">X</span></div>`,
           }
         })
       }
@@ -90,7 +89,12 @@
     watch: {
       defaultHTML(newVal) {
         if(newVal) {
-          this.editorHTML = newVal
+          let html = newVal
+          this.variableArr.map(item => {
+            let key = '${' + item.key + '}'
+            html = html.replaceAll(key, item.baseHTML)
+          })
+          this.editorHTML = html
         }
       },
       editorHTML:{
