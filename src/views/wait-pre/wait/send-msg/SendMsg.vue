@@ -194,7 +194,7 @@
         let params = {
           merchantId: this.userInfo.merchantId,
           text: val.submitText || '',
-          htmlText: val.editorHTML
+          // htmlText: val.editorHTML
         }
         if(type === 'prepareTime') {
           wait_remind_time(params).then(() => {
@@ -224,7 +224,7 @@
           wait_sms_two_way({
             merchantId: this.userInfo.merchantId,
             text: this.twoWayObj.submitText || '',
-            htmlText: this.twoWayObj.editorHTML
+            // htmlText: this.twoWayObj.editorHTML
           }).then(() => {
             resolve()
           }).catch(() => {
@@ -235,7 +235,7 @@
           wait_sms_two_confirm({
             merchantId: this.userInfo.merchantId,
             text: this.confirmObj.submitText || '',
-            htmlText: this.confirmObj.editorHTML
+            // htmlText: this.confirmObj.editorHTML
           }).then(() => {
             resolve()
           }).catch(() => {
@@ -246,7 +246,7 @@
           wait_sms_two_cancel({
             merchantId: this.userInfo.merchantId,
             text: this.cancelObj.submitText || '',
-            htmlText: this.cancelObj.editorHTML
+            // htmlText: this.cancelObj.editorHTML
           }).then(() => {
             resolve()
           }).catch(() => {

@@ -72,17 +72,36 @@
       @saveBtn="(val) => saveBtn(val, 'seatAuto')"
       @switchChange="(val) => switchChangeFun(val, 'seatAuto')">
     </SmsTemplate>
-    <!--入座一段时间后，自动发送该信息-->
+    <!--入座后，发送邀请评分信息-->
     <SmsTemplate
       id="seatAfter"
       smsId="seatAfter"
       class="mt-12 smsPrePos"
-      :defaultSwitch="seatAfterSwitch"
       :defaultHTML="SMSsetting.seatEnSms"
-      :title="$t('template.seat')"
+      previewRemark="Plz txt a number from 0~5"
       :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'seatAfter')"
-      @switchChange="(val) => switchChangeFun(val, 'seatAfter')">
+     >
+      <div slot="top">
+        <b-row class="mb-1">
+          <b-col lg="5" md="12" class="d-flex align-items-center">
+            <div class="font-small-4 font-weight-bolder color333">{{$t('template.seatTime')}}</div>
+            <b-form-checkbox
+              v-model="seatAfterSwitch"
+              name="check-button"
+              switch
+              inline
+              @change="(val) => switchChangeFun(val,'seatAfter')"
+            >
+            </b-form-checkbox>
+          </b-col>
+          <b-col lg="7" md="12" class="d-flex align-items-center">
+            <!--入座后等待多久发送-->
+            <span class="mr-8">{{$t('seatTemplateSendTime')}}</span>
+            <AppendInput v-model="feedbackTime" :appendVal="$t('minutes')" :placeholder="$t('minutes')"></AppendInput>
+          </b-col>
+        </b-row>
+      </div>
     </SmsTemplate>
     <!--预约的时间已到点，发送该消息-->
     <SmsTemplate
@@ -241,6 +260,7 @@
         seatAutoSwitch: false,
         SMSsetting: {},
         autoRemindSettingVO: {},
+        feedbackTime: '',
         //发送信息的时间点
         sendInfoTimerArr: [
           //提前15分钟
@@ -311,7 +331,6 @@
     methods: {
       getPageSetting() {
         get_reservation_sms({merchantId: this.userInfo.merchantId}).then((res) => {
-          console.log('==res=ddds==', res)
           const {autoRemindSettingVO} = res
           this.SMSsetting = res
           this.addAutoSwitch = res.confirmEnable === 1
@@ -319,8 +338,8 @@
           this.merchantCancelSwitch = res.adminCancelEnable === 1
           this.customerCancelAutoSwitch = res.guestCancelEnable === 1
           this.merchantDeleteAutoSwitch = res.deleteSmsEnable === 1
-          this.seatAfterSwitch = res.enableSeatSms === 1
-          this.seatAutoSwitch = res.feedbackEnable === 1
+          this.seatAutoSwitch = res.enableSeatSms === 1
+          this.seatAfterSwitch = res.feedbackEnable === 1
           //是否开启自动提醒短信 0->关闭 1->开启
           this.remindSwitch = autoRemindSettingVO.autoRemindEnable === 1
           //1->单向短信 2->双向短信
@@ -402,13 +421,11 @@
           })
 
         }else if(type === 'seatAfter') {
-
           reservation_feedback_enable(merchantId).then(() =>  {
             this.$message.success()
           }).catch(() => {
             this.seatAfterSwitch = !this.seatAfterSwitch
           })
-
         }
       },
       saveBtn(val, type) {
@@ -416,7 +433,7 @@
         let params = {
           merchantId,
           text: val.submitText || '',
-          htmlText: val.editorHTML
+          // htmlText: val.editorHTML
         }
         if(type === 'addAuto') {
           reservation_confirm_content(params).then(() => {
@@ -443,6 +460,7 @@
             this.$message.success()
           })
         }else if (type === 'seatAfter') {
+          params.feedbackTime = this.feedbackTime
           reservation_feedback_content(params).then(() => {
             this.$message.success()
           })
@@ -532,7 +550,7 @@
         let params = {
           merchantId,
           text: val.submitText || '',
-          htmlText: val.editorHTML
+          // htmlText: val.editorHTML
         }
         reservation_ontime_content(params).then(() => {
           this.$message.success()

@@ -25,11 +25,11 @@
        <TimePicker v-model="item.startTime"></TimePicker>
        <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1">—</div>
        <TimePicker v-model="item.endTime"></TimePicker>
-       <div class="d-flex align-items-center justify-content-between w-lg-98 w-md-90 ml-1">
+       <div class="d-flex align-items-center justify-content-between ml-3">
          <div class="weekSet--item-btn" @click="addBtn(weekIndex, index)">
            <feather-icon size="20" icon="PlusIcon"/>
          </div>
-         <div class="weekSet--item-btn" @click="deleteBtn(weekIndex, index)" v-show="week.timeArr.length > 1">
+         <div class="weekSet--item-btn ml-2" @click="deleteBtn(weekIndex, index)" v-show="week.timeArr.length > 1">
            <feather-icon size="20" icon="XIcon"/>
          </div>
        </div>

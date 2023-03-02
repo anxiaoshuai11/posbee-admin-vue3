@@ -84,7 +84,7 @@
       previewRemark="Plz txt a number from 0~5"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'seatTime')"
-      @switchChange="(val) => switchChange(val, 'seat')">
+      >
       <div slot="top">
         <b-row class="mb-1">
           <b-col lg="5" md="12" class="d-flex align-items-center">
@@ -200,7 +200,7 @@
         let params = {
           merchantId: this.userInfo.merchantId,
           text: val.submitText || '',
-          htmlText: val.editorHTML
+          // htmlText: val.editorHTML
         }
         if(type === 'takeNum') {
           //排队取号成功后，自动发送该信息
