@@ -67,14 +67,13 @@
       </b-col>
     </b-row>
     <!--步骤2-->
-    <b-row v-if="stepsActive === 2">
-      <b-col lg="5" md="12" sm="12">
-        <div class="device-img"></div>
+    <b-row v-if="stepsActive === 2" class="d-flex justify-content-center">
+      <b-col lg="9" md="12" sm="12">
         <!--设备新建成功-->
         <div class="color333 mb-8 mt-20 font-weight-bolder">{{$t('deviceCreatedSuccess')}}</div>
         <!--请按照以下流程完成绑定操作-->
         <div class="color999 font-small-2">{{$t('bindTip')}}</div>
-        <div class="mt-20">
+        <div class="addSuccess mt-20">
           <!--1、下载POS App-->
           <div class="color333">1、{{$t('downloadApp')}}</div>
           <!--2、安装POS App-->
@@ -82,13 +81,17 @@
           <!--3、启动POS App，根据引导 绑定设备码-->
           <div class="color333">3、{{$t('startApp')}}</div>
         </div>
-        <div style="margin-top: 5.71rem">
-          <!--设备码-->
-          <div class="color333 font-weight-bolder mb-12">{{$t('deviceCode')}}</div>
-          <div class="codeWrp font-weight-bolder d-inline-block">{{deviceInfo.deviceCode}}</div>
-        </div>
       </b-col>
-      <b-col lg="7" md="12" sm="12">
+    </b-row>
+    <b-row v-if="stepsActive === 2" class="d-flex justify-content-center mt-40">
+      <b-col lg="9" md="12" sm="12">
+        <!--设备码-->
+        <div class="color333 font-weight-bolder mb-12">{{$t('deviceCode')}}</div>
+        <div class="codeWrp d-inline-block">{{deviceInfo.deviceCode}}</div>
+      </b-col>
+    </b-row>
+    <b-row v-if="stepsActive === 2" class="d-flex justify-content-center mt-40 mb-40">
+      <b-col lg="9" md="12" sm="12">
         <!--下载POS App-->
         <div class="color333 mb-12 font-weight-bolder">{{$t('downloadApp')}}</div>
         <div class="qrcodeWrp p-20">
@@ -313,17 +316,13 @@
 
 <style lang="scss" scoped>
   @import '@core/scss/vue/libs/vue-select.scss';
-  .device-img{
-    width: 3.42rem;
-    height: 3.42rem;
-    background-color: #D9D9D9;
-  }
   .codeWrp{
     padding: 1.28rem 3.42rem;
     background-color: #FAFBFF;
-    font-size: 1.71rem;
-    color: #695AFF;
-    letter-spacing: 0.6rem;
+    font-size: 2.28rem;
+    color: #8A30FF;
+    letter-spacing: 1.5rem;
+    font-weight: bolder;
   }
   .qrcodeWrp{
     background-color: #FAFBFF;
@@ -338,5 +337,10 @@
   .deviceWrp{
     background-color: #FAFBFF;
     border-radius: 0.28rem;
+  }
+  .remark, .addSuccess{
+    div{
+      line-height: 2rem;
+    }
   }
 </style>

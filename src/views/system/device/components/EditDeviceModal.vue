@@ -175,7 +175,7 @@
         visible: false,
         deviceForm: {
           deviceName: '',
-          deviceType: {label: 'POSBEE Business', value: 1},
+          deviceType: {},
           remark: ''
         },
         sendFrom: {
@@ -204,22 +204,21 @@
             this.deviceForm.deviceName = newVal.substring(0, 30)
           })
         }
-      }
+      },
+      productTypeOption: {
+        handler(newVal) {
+          this.deviceForm.deviceType = newVal[0]
+        },
+        immediate: true
+      },
+      systemTypeOption: {
+        handler(newVal) {
+          this.systemType = newVal[0].value
+        },
+        immediate: true
+      },
     },
     mounted() {
-      //产品
-      this.productTypeOption = [
-        //POS
-        {label: 'POSBEE Business', value: 1},
-        //便携POS
-        {label: 'POSBEE Wait', value: 2}
-      ]
-      this.systemTypeOption = [
-        //IOS设备
-        {label: this.$t('IOSdevice'), value: 'ios'},
-        //安卓设备
-        {label: this.$t('androidDevice'), value: 'android'},
-      ]
       //编辑
       this.$bus.$on('editDeviceModal', (row) => {
         this.curItem = row
