@@ -30,7 +30,7 @@
           <b-form-group :label="$t('verificationCode')">
             <validation-provider
               #default="{ errors }"
-              name="验证码"
+              :name="$t('verificationCode')"
               vid="validateCode"
               rules="required"
             >
@@ -75,7 +75,7 @@
           <b-form-group :label="$t('newMailbox')">
             <validation-provider
               #default="{ errors }"
-              name="newMailbox"
+              :name="$t('newMailbox')"
               vid="newEmail"
               rules="required"
             >
@@ -92,7 +92,7 @@
           <b-form-group :label="$t('verificationCode')">
             <validation-provider
               #default="{ errors }"
-              name="verificationCode"
+              :name="$t('verificationCode')"
               vid="validateCode"
               rules="required"
             >

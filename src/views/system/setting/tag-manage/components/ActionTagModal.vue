@@ -17,7 +17,7 @@
           <b-form-group :label="$t('labelClassification')">
             <validation-provider
               #default="{ errors }"
-              name="tagName"
+              :name="$t('labelClassification')"
               vid="classification"
               rules="required"
             >
@@ -66,7 +66,7 @@
           <b-form-group :label="$t('labelFrameColor')">
             <validation-provider
               #default="{ errors }"
-              name="labelFrameColor"
+              :name="$t('labelFrameColor')"
               vid="color"
               rules="required"
             >

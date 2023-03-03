@@ -22,7 +22,7 @@
     </b-pagination>
     <v-select
       v-model="curPageSize"
-      style="width: 120px"
+      style="width: 170px"
       :options="options"
       :clearable="false"
       class="per-page-selector d-inline-block mx-50 mt-sm-12"
@@ -53,7 +53,7 @@
           pageSize: 10
         },
         //10条/页
-        curPageSize: '10条/页',
+        curPageSize: this.$t('10pieces'),
         pageOptions: [
           //10条/页
           {text: this.$t('10pieces'), value: 10},

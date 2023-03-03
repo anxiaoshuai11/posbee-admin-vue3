@@ -18,7 +18,7 @@
           <b-form-group :label="$t('name')">
             <validation-provider
               #default="{ errors }"
-              name="name"
+              :name="$t('name')"
               rules="required"
             >
               <AppendInput

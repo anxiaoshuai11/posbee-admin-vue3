@@ -136,7 +136,7 @@ export function wait_sms_leave_content(data) {
 //商家删除等位订单开关/wait/sms/admin/cancel/enable/{merchantId}
 export function wait_sms_admin_cancel_enable(merchantId) {
   return request({
-    url: `wait/sms/left/enable/${merchantId}`,
+    url: `wait/sms/admin/cancel/enable/${merchantId}`,
     method: 'put',
   })
 }

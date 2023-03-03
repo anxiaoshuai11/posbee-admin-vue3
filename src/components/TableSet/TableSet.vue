@@ -72,7 +72,7 @@
       }
     },
     data() {
-      this.actionObj = {key: 'actions', label: '操作', i18Label: 'actions'}
+      this.actionObj = {key: 'actions', label: this.$t('actions'), i18Label: 'actions'}
       return{
         //去除'操作'列表之后的数组
         columnsArr: [],

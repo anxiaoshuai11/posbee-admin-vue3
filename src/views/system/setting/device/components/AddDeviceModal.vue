@@ -9,18 +9,18 @@
     @cancel="visible = false"
     class="add-device-modal"
   >
-    <b-row class="d-flex justify-content-center mb-40 mt-20">
+   <!-- <b-row class="d-flex justify-content-center mb-40 mt-20">
       <b-col lg="5" md="4">
         <el-steps :active="stepsActive" align-center>
-          <!--新建设备-->
+          &lt;!&ndash;新建设备&ndash;&gt;
           <el-step :title="$t('addEquipment')"></el-step>
-          <!--生成设备码-->
+          &lt;!&ndash;生成设备码&ndash;&gt;
           <el-step :title="$t('generatingDeviceCode')"></el-step>
         </el-steps>
       </b-col>
-    </b-row>
+    </b-row>-->
     <!--步骤1-->
-    <b-row class="d-flex justify-content-center" v-if="stepsActive === 1">
+    <b-row class="d-flex justify-content-center mt-20" v-if="stepsActive === 1">
       <b-col lg="6" md="12" sm="12">
         <validation-observer
           ref="deviceRules"
@@ -32,6 +32,7 @@
                 <AppendInput
                   type="text"
                   v-model="deviceForm.deviceName"
+                  :validationProviderName="$t('deviceName')"
                   rules="required"
                   :placeholder="$t('placeholder.deviceInputRequired')"
                   isForm
@@ -46,7 +47,7 @@
               <b-form-group :label="$t('deviceType')">
                 <validation-provider
                   #default="{ errors }"
-                  name="设备类型"
+                  :name="$t('deviceType')"
                   rules="required"
                 >
                   <v-select

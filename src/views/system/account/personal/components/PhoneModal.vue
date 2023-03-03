@@ -40,7 +40,7 @@
           <b-form-group :label="$t('verificationCode')">
             <validation-provider
               #default="{ errors }"
-              name="验证码"
+              :name="$t('verificationCode')"
               vid="validateCode"
               rules="required"
             >
@@ -85,7 +85,7 @@
           <b-form-group :label="$t('newMobile')">
             <validation-provider
               #default="{ errors }"
-              name="新手机号码"
+              :name="$t('newMobile')"
               vid="newMobile"
               rules="required"
             >
@@ -111,7 +111,7 @@
           <b-form-group :label="$t('verificationCode')">
             <validation-provider
               #default="{ errors }"
-              name="验证码"
+              :name="$t('verificationCode')"
               vid="validateCode"
               rules="required"
             >

@@ -8,7 +8,7 @@
       <!--消息发送方式选项-->
       <div class="d-flex align-items-center">
         <div class="msgContent-modeTitle d-flex align-items-center justify-content-end">
-          <span class="color333">消息发送方式选项</span>
+          <span class="color333">{{$t('msgSendModeOption')}}</span>
         </div>
         <div
           class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
@@ -215,7 +215,7 @@
     border-radius: 0.28rem;
 
     &-btn {
-      width: 6.71rem;
+      min-width: 6.71rem;
       height: 2rem;
       border-radius: 0.28rem;
       color: #999999;
@@ -223,10 +223,11 @@
       background-color: #ffffff;
       cursor: pointer;
       font-size: 0.85rem;
+      padding: 0 1rem;
     }
 
     &-modeTitle {
-      width: 10.35rem;
+      width: 11.35rem;
     }
   }
 

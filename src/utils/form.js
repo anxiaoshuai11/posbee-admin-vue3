@@ -15,7 +15,12 @@ Vue.component('validation-observer', ValidationObserver)
 
 //自定义校验规则
 Vue.prototype.$extend = extend
-// localize('zh', zh)
+
+
+let curLocale = localStorage.getItem('posbee_lang')
+if(curLocale === 'zh-hans') {
+  localize('zh', zh)
+}
 
 
 //单个校验 可以只使用就可以完成 ValidationProvider

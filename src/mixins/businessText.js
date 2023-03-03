@@ -60,7 +60,7 @@ export const businessText = {
 
         //不营业
         if(businessTimeList[key][0].status === 0) {
-          business = business + '不营业'
+          business = business + this.$t('outBusiness')
           timeList.push(business)
         }else {
           //正常营业

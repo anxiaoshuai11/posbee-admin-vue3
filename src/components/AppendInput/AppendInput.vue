@@ -3,7 +3,7 @@
     <validation-provider
       v-if="isForm"
       #default="{ errors }"
-      name="名称"
+      :name="validationProviderName"
       vid="name"
       :rules="rules"
     >
@@ -21,7 +21,7 @@
           :placeholder="placeholder"
         />
         <b-input-group-append is-text>
-          {{appendVal}}
+          {{appendVal || $t('minutes')}}
         </b-input-group-append>
       </b-input-group>
       <small class="text-danger">{{ errors[0] }}</small>
@@ -31,7 +31,7 @@
       :append="appendVal"
       :class="classStr"
     >
-      <b-form-input :type="type" v-model="inputVal" :placeholder="placeholder"/>
+      <b-form-input :type="type" v-model="inputVal" :placeholder="placeholder || $t('duration')"/>
     </b-input-group>
   </div>
 </template>
@@ -48,9 +48,14 @@
         type: String,
         default: 'number'
       },
+      //校验的name
+      validationProviderName: {
+        type: String,
+        default: ''
+      },
       appendVal: {
         type: String,
-        default: '分钟'
+        default: ''
       },
       classArr: {
         type: Array,
@@ -58,7 +63,7 @@
       },
       placeholder: {
         type: String,
-        default: '时长'
+        default: ''
       },
       //是否是表单校验
       isForm: {

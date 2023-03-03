@@ -2,7 +2,7 @@
   <!--修改密码-->
   <Modal
     v-model="visible"
-    title="修改密码"
+    :title="$t('editPassword')"
     noCloseOnBackdrop
     size="md"
     @confirm="submit"
@@ -17,7 +17,7 @@
           <b-form>
             <validation-provider
               #default="{ errors }"
-              name="oldPsw"
+              :name="$t('oldPassword')"
               rules="required"
             >
               <!--旧密码-->
@@ -42,7 +42,7 @@
             </validation-provider>
             <validation-provider
               #default="{ errors }"
-              name="newPsw"
+              :name="$t('newPassword')"
               rules="required"
             >
               <!--新密码-->
@@ -67,7 +67,7 @@
             </validation-provider>
             <validation-provider
               #default="{ errors }"
-              name="confirmPsw"
+              :name="$t('confirmPassword')"
               rules="required|confirmPsw"
             >
               <!--确认密码-->

@@ -179,8 +179,6 @@
   "addOption": "添加选项",
   "tagSetting": "标签设置",
   "deviceSetting": "设备管理",
-
-
   "generatingDeviceCode": "生成设备码",
   "deviceCreatedSuccess": "设备新建成功",
   "bindTip": "请按照以下流程完成绑定操作",
@@ -223,16 +221,16 @@
   "packageDetails": "套餐详情",
   "tableHeaderSet": "表头设置",
   "confirmTitle": "确认提示",
-
-
-
   "unpaired": "未配对",
   "paired": "已配对",
   "IOSdevice": "IOS设备",
   "androidDevice": "安卓设备",
   "unbind": "解除绑定",
-
-
+  "oneWay": "单向短信",
+  "minutesAdvance": "提前{time}分钟",
+  "hoursAdvance": "提前{time}小时",
+  "daysAllowedAdvance": "允许提前预约的天数",
+  "outBusiness": "不营业",
 
   "template": {
     "takeNum": "排队取号成功后，自动发送该信息",
@@ -273,7 +271,6 @@
     "oneWay": "广播&单向短信",
     "twoWay": "双向短信",
     "moreTime": "更多时间准备",
-
     "addAuto": "预约成功信息",
     "editAuto": "修改预约信息",
     "merchantCancelAuto": "商家取消预约",

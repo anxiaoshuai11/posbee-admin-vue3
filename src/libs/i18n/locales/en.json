@@ -179,7 +179,6 @@
   "tagSetting": "Tag Settings",
   "deviceSetting": "Device Management",
 
-
   "generatingDeviceCode": "Generate device code",
   "deviceCreatedSuccess": "Device created successfully",
   "bindTip": "Please follow the steps below to complete the activation ",
@@ -222,14 +221,16 @@
   "packageDetails": "Detail",
   "tableHeaderSet": "Setting",
   "confirmTitle": "Confirmation",
-
   "unpaired": "Not Connected",
   "paired": "Connected",
   "IOSdevice": "iOS Device",
   "androidDevice": "Android Device",
   "unbind": "Unbind",
-
-
+  "oneWay": "One-way",
+  "minutesAdvance": "{time} mins before",
+  "hoursAdvance": "{time} hr before",
+  "daysAllowedAdvance": "Reservation: Number of Days allowed for advance reservation",
+  "outBusiness": "Closed",
 
   "template": {
     "takeNum": "Invite message",

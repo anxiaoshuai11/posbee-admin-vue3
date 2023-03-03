@@ -264,13 +264,13 @@
         //发送信息的时间点
         sendInfoTimerArr: [
           //提前15分钟
-          {text: '提前15分钟', value: 15, active: false},
+          {text: this.langReplace(this.$t('minutesAdvance'), '15'), value: 15, active: false},
           //提前1小时
-          {text: '提前1小时', value: 60, active: false},
+          {text: this.langReplace(this.$t('hoursAdvance'), '1'), value: 60, active: false},
           //提前6小时
-          {text: '提前6小时', value: 360, active: false},
+          {text: this.langReplace(this.$t('hoursAdvance'), '6'), value: 360, active: false},
           //提前24小时
-          {text: '提前24小时',value: 1440, active: false},
+          {text: this.langReplace(this.$t('hoursAdvance'), '24'),value: 1440, active: false},
         ],
         SMStype: 1,
         remindSwitch: false,
@@ -281,9 +281,9 @@
         twoWayCancel: {},
         SMStypeArr: [
           //单向短信
-          {text: '单向短信', value: 1, type: 'oneWay'},
+          {text: this.$t('oneWay'), value: 1, type: 'oneWay'},
           //双向短信
-          {text: '双向短信', value: 2, type: 'twoWay'},
+          {text: this.$t('twowaySMS'), value: 2, type: 'twoWay'},
         ],
         positionId: '',
         positionArr: [
@@ -323,6 +323,7 @@
       }
     },
     mounted() {
+      console.log("=========", this.langReplace(this.$t('minutesAdvance'), '15'))
       //获取页面配置
       this.getPageSetting()
       let positionDom = document.querySelectorAll('.smsPrePos')

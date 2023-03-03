@@ -3,7 +3,8 @@
   <div class="default-card mt-12 p-4">
     <div class="color333 font-weight-bolder">{{$t('appointmentTimeLimit')}}</div>
     <div class="d-flex align-items-center mt-2">
-      <span class="color333 mr-1">允许提前预约的天数</span>
+      <!--允许提前预约的天数-->
+      <span class="color333 mr-1">{{$t('daysAllowedAdvance')}}</span>
       <AppendInput v-model="availableDay" :appendVal="$t('day')" :placeholder="$t('dayNum')"></AppendInput>
     </div>
     <!--保存-->

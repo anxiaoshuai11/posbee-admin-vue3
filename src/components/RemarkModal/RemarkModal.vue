@@ -1,15 +1,16 @@
 <template>
+  <!--编辑备注-->
   <Modal
     v-model="visible"
     noCloseOnBackdrop
-    title="编辑备注"
+    :title="$t('editRemark')"
     size="md"
     @confirm="$emit('confirm', remark)"
     @cancel="visible = false"
   >
     <b-row class="mb-20">
       <b-col>
-        <b-form-group label="商家备注">
+        <b-form-group :label="$t('remark')">
           <b-form-textarea
             id="textarea-default"
             v-model="remark"

@@ -193,7 +193,7 @@
       },
       status() {
         let obj = this.orderStatusOption.find(item => item.label === this.orderStatus.label)
-        return obj?.value || '1,2,3,4,5,6,7,8,9'
+        return obj?.value || '1,2,3,4,5,6,7,8,9,10'
       },
       startTime() {
         if(this.datePicker?.length) {
