@@ -209,7 +209,7 @@
       smsId="replyPre"
       class="mt-12 smsPrePos"
       :showSwitch="false"
-      :defaultHTML="reservationSmsHtmlVO.feedbackSecondEnSms"
+      :defaultHTML="SMSsetting.feedbackSecondEnSms"
       :title="$t('template.reply')"
       :defaultVariable="['feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'replyPre')"
@@ -318,12 +318,8 @@
       autoRemindHtml() {
         return this.SMSsetting?.autoRemindHtml || {}
       },
-      reservationSmsHtmlVO() {
-        return this.SMSsetting?.reservationSmsHtmlVO || {}
-      }
     },
     mounted() {
-      console.log("=========", this.langReplace(this.$t('minutesAdvance'), '15'))
       //获取页面配置
       this.getPageSetting()
       let positionDom = document.querySelectorAll('.smsPrePos')
