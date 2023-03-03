@@ -48,7 +48,7 @@
           variant="primary"
           class="ws-noWrp pl-32 pr-32"
           @click="$emit('confirm')"
-        >{{confirmText}}
+        >{{confirmText || $t('save')}}
         </b-button>
       </div>
     </template>
@@ -67,7 +67,6 @@
         type: String,
         default: ''
       },
-
       //是否是确认弹窗：confirm/detail
       modalType: {
         type: String,
@@ -90,7 +89,7 @@
       //确认按钮的文案
       confirmText: {
         type: String,
-        default: '保存'
+        default: ''
       },
       value: {
         type: Boolean,

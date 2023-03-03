@@ -13,61 +13,53 @@
       ref="deviceRules"
       tag="form"
     >
-      <b-row :class="bRowClass">
-        <b-col lg="5" md="12" sm="12">
-          <!--设备信息-->
-          <div class="color333 font-weight-bolder mb-20">{{$t('deviceInfo')}}</div>
-          <b-row>
-            <b-col lg="12" md="12" sm="12">
-              <!--设备名称-->
-              <b-form-group :label="$t('deviceName')">
-                <AppendInput
-                  type="text"
-                  v-model="deviceForm.deviceName"
-                  rules="required"
-                  :placeholder="$t('placeholder.deviceInputRequired')"
-                  isForm
-                  :classArr="['w-100']"
-                  :appendVal="appendVal">
-                </AppendInput>
-              </b-form-group>
-            </b-col>
-          </b-row>
-          <b-row>
-            <b-col lg="12" md="12" sm="12">
-              <!--设备类型-->
-              <b-form-group :label="$t('product')">
-                <v-select
-                  v-model="deviceForm.deviceType"
-                  :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                  label="label"
-                  :options="productTypeOption"
-                  :clearable="false"
-                  disabled
-                />
-              </b-form-group>
-            </b-col>
-          </b-row>
-          <b-row class="mb-20">
-            <b-col lg="12" md="12" sm="12">
-              <!--备注-->
-              <b-form-group :label="$t('remark')">
-                <b-form-textarea
-                  v-model="deviceForm.remark"
-                  id="textarea-default"
-                  :placeholder="$t('remark')"
-                  rows="3"
-                />
-              </b-form-group>
-            </b-col>
-          </b-row>
-          <div class="mt-40" v-if="curItem.isBind === 0">
+      <b-row class="d-flex justify-content-center mt-20">
+        <b-col :lg="curItem.isBind === 0 ? 9 : 6" md="12" sm="12">
+          <b-col :lg="curItem.isBind === 0 ? 7 : 12" md="12" sm="12" class="p-0">
+            <!--设备信息-->
+            <div class="color333 font-weight-bolder mb-20">{{$t('deviceInfo')}}</div>
+            <!--设备名称-->
+            <b-form-group :label="$t('deviceName')">
+              <AppendInput
+                type="text"
+                v-model="deviceForm.deviceName"
+                rules="required"
+                :placeholder="$t('placeholder.deviceInputRequired')"
+                isForm
+                :classArr="['w-100']"
+                :appendVal="appendVal">
+              </AppendInput>
+            </b-form-group>
+            <!--设备类型-->
+            <b-form-group :label="$t('product')">
+              <v-select
+                v-model="deviceForm.deviceType"
+                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                label="label"
+                :options="productTypeOption"
+                :clearable="false"
+                disabled
+              />
+            </b-form-group>
+            <!--备注-->
+            <b-form-group :label="$t('remark')">
+              <b-form-textarea
+                v-model="deviceForm.remark"
+                id="textarea-default"
+                :placeholder="$t('remark')"
+                rows="3"
+              />
+            </b-form-group>
+          </b-col>
+          <div class="mt-30" v-if="curItem.isBind === 0">
             <!--设备码-->
             <div class="color333 font-weight-bolder mb-12">{{$t('deviceCode')}}</div>
             <div class="codeWrp font-weight-bolder d-inline-block">{{curItem.deviceCode}}</div>
           </div>
         </b-col>
-        <b-col lg="7" md="12" sm="12" v-if="curItem.isBind === 0">
+      </b-row>
+      <b-row v-if="curItem.isBind === 0" class="d-flex justify-content-center mt-30 mb-40">
+        <b-col lg="9" md="12" sm="12">
           <!--下载POS App-->
           <div class="color333 mb-12 font-weight-bolder">{{$t('downloadApp')}}</div>
           <div class="qrcodeWrp p-20">
@@ -193,9 +185,9 @@
         const {deviceName} = this.deviceForm
         return `${deviceName?.length}/30`
       },
-      bRowClass() {
-        return this.curItem.isBind === 1 ? 'd-flex justify-content-center' : ''
-      }
+      // bRowClass() {
+      //   return this.curItem.isBind === 1 ? 'd-flex justify-content-center' : ''
+      // }
     },
     watch: {
       'deviceForm.deviceName' (newVal) {
@@ -260,9 +252,10 @@
   .codeWrp{
     padding: 1.28rem 3.42rem;
     background-color: #FAFBFF;
-    font-size: 1.71rem;
-    color: #695AFF;
-    letter-spacing: 0.6rem;
+    font-size: 2.28rem;
+    color: #8A30FF;
+    letter-spacing: 1.5rem;
+    font-weight: bolder;
   }
   .qrcodeWrp{
     background-color: #FAFBFF;
@@ -277,5 +270,10 @@
   .deviceWrp{
     background-color: #FAFBFF;
     border-radius: 0.28rem;
+  }
+  .remark{
+    div{
+      line-height: 2rem;
+    }
   }
 </style>
