@@ -10,11 +10,11 @@ export default [
     },
   },
   {
-    path: '/setting',
-    name: 'setting',
-    component: () => import('@/views/system/setting/index.vue'),
+    path: '/device',
+    name: 'device',
+    component: () => import('@/views/system/device/index.vue'),
     meta: {
-      resource: 'setting',
+      resource: 'device',
       action: 'read',
       contentClass: 'content-f5f5f',
     },

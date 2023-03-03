@@ -45,6 +45,7 @@ export default {
         menu.children.forEach(item => {
           if(menu.i18nKey){
             item.title = this.$t(item.i18nKey)
+            console.log("===item.title===", item.title)
           }
         })
       }

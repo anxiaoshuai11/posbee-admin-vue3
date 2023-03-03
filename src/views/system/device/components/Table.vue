@@ -1,5 +1,14 @@
 <template>
-  <div class="default-card pt-40 pb-40 mt-12">
+  <div class="default-card pt-20 pb-40 mt-12">
+    <!--新建设备-->
+    <div class="pl-2 mb-2">
+      <b-button
+        size="sm"
+        variant="primary"
+        @click="$refs['AddDeviceModal'].visible = true">
+        {{$t('addEquipment')}}
+      </b-button>
+    </div>
     <b-table
       class="position-relative"
       :items="tableData"
@@ -24,6 +33,8 @@
       :totalRows="totalRows"
       @pagination="(val) => $bus.$emit('updateDeviceList', val)"
     />
+    <AddDeviceModal ref="AddDeviceModal" :productTypeOption="productTypeOption" :systemTypeOption="systemTypeOption"></AddDeviceModal>
+    <EditDeviceModal :productTypeOption="productTypeOption" :systemTypeOption="systemTypeOption"></EditDeviceModal>
   </div>
 </template>
 
@@ -31,10 +42,14 @@
   import ActionDropdown from './ActionDropdown'
   import {mapState} from 'vuex'
   import {delete_device, unbind_device} from '@/api/modules/setting'
+  import AddDeviceModal from './AddDeviceModal'
+  import EditDeviceModal from './EditDeviceModal'
 
   export default {
     components: {
       ActionDropdown,
+      AddDeviceModal,
+      EditDeviceModal
     },
     props: {
       tableData: {
@@ -47,11 +62,18 @@
       }
     },
     data() {
-      this.deviceTypeOption = [
+      //产品
+      this.productTypeOption = [
         //POS
-        {label: 'POS', value: 2},
+        {label: 'POSBEE Business', value: 1, appUrl: 'https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-store/download/prod_download_biz.png'},
         //便携POS
-        {label: '便携POS', value: 1}
+        {label: 'POSBEE Wait', value: 2, waitUrl: 'https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-kiosk/download/prod_download_wait.png'}
+      ]
+      this.systemTypeOption = [
+        //IOS设备
+        {label: this.$t('IOSdevice'), value: 'ios'},
+        //安卓设备
+        {label: this.$t('androidDevice'), value: 'android'},
       ]
       this.userStatusOptions = [
         //所有状态
@@ -81,11 +103,12 @@
         ],
       }
     },
-    computed: {
+    mounted() {
+
     },
     methods: {
       deviceTypeFun(item){
-        let obj = this.deviceTypeOption.find(obj => obj.value == item.deviceType)
+        let obj = this.productTypeOption.find(obj => obj.value == item.deviceType)
         return obj ? obj.label : ''
       },
       actionFun(action, row) {

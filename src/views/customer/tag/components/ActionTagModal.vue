@@ -35,30 +35,30 @@
             <div v-for="(item, index) in tagList" :key="index" class="d-flex align-items-center mb-16">
               <div class="tag d-flex align-items-center" style="width: 80%">
                 <b-form-input v-model="item.tagName" :placeholder="$t('tag')" />
-                <img class="tag-add" src="../../../../../assets/image/common/icon-add.svg" alt="" @click="addNewTagFun">
-                <img class="tag-close" src="../../../../../assets/image/common/icon-close.svg" @click="deleteTagFun(index)" alt="">
+                <img class="tag-add" src="../../../../assets/image/common/icon-add.svg" alt="" @click="addNewTagFun">
+                <img class="tag-close" src="../../../../assets/image/common/icon-close.svg" @click="deleteTagFun(index)" alt="">
               </div>
               <div class="ml-20">
                 <img
                   class="moveImg"
                   v-if="index === 0"
-                  src="../../../../../assets/image/common/icon-disable-move-top.svg" alt="">
+                  src="../../../../assets/image/common/icon-disable-move-top.svg" alt="">
                 <img
                   class="moveImg"
                   v-else
                   @click="moveTopFun(index)"
-                  src="../../../../../assets/image/common/icon-move-top.svg" alt="">
+                  src="../../../../assets/image/common/icon-move-top.svg" alt="">
               </div>
               <div class="ml-16">
                 <img
                   class="moveImg"
                   v-if="index === tagList.length - 1"
-                  src="../../../../../assets/image/common/icon-disable-move-bottom.svg" alt="">
+                  src="../../../../assets/image/common/icon-disable-move-bottom.svg" alt="">
                 <img
                   class="moveImg"
                   v-else
                   @click="moveBottomFun(index)"
-                  src="../../../../../assets/image/common/icon-move-bottom.svg" alt="">
+                  src="../../../../assets/image/common/icon-move-bottom.svg" alt="">
               </div>
             </div>
           </b-form-group>

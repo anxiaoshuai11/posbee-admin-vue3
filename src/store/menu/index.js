@@ -29,8 +29,21 @@ export default {
       },
       {
         title: 'Customer',
+        i18nKey: 'customerManagement',
         icon: require('../../assets/image/svg/customer.svg'),
         route: 'apps-users-list',
+        children: [
+          {
+            title: 'Customer',
+            route: 'apps-users-list',
+            i18nKey: 'customerManagement',
+          },
+          {
+            title: '客户标签',
+            route: 'customer-tags',
+            i18nKey: 'customerTags',
+          },
+        ]
       },
       {
         title: 'Chat',
@@ -65,9 +78,9 @@ export default {
             i18nKey: 'accountCenter',
           },
           {
-            title: '设置管理',
-            route: 'setting',
-            i18nKey: 'settingManagement',
+            title: '设备管理',
+            route: 'device',
+            i18nKey: 'deviceSetting',
           },
         ],
       },

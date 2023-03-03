@@ -231,6 +231,9 @@
   "hoursAdvance": "{time} hr before",
   "daysAllowedAdvance": "Reservation: Number of Days allowed for advance reservation",
   "outBusiness": "Closed",
+  "customerTags": "Customer Tags",
+  "customerManagement": "Customer",
+  "product": "产品",
 
   "template": {
     "takeNum": "Invite message",

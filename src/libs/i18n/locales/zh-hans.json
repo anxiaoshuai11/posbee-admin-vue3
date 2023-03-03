@@ -231,6 +231,9 @@
   "hoursAdvance": "提前{time}小时",
   "daysAllowedAdvance": "允许提前预约的天数",
   "outBusiness": "不营业",
+  "customerTags": "客户标签",
+  "customerManagement": "客户管理",
+  "product": "产品",
 
   "template": {
     "takeNum": "排队取号成功后，自动发送该信息",

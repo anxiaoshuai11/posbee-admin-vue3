@@ -47,16 +47,12 @@
       </b-row>
     </div>
     <Table :tableData="tableData" :totalRows="totalRows"></Table>
-    <AddDeviceModal ref="AddDeviceModal"></AddDeviceModal>
-    <EditDeviceModal></EditDeviceModal>
   </div>
 </template>
 
 <script>
   import vSelect from 'vue-select'
   import Table from './components/Table'
-  import AddDeviceModal from './components/AddDeviceModal'
-  import EditDeviceModal from './components/EditDeviceModal'
   import {mapState} from 'vuex'
   import {
     device_list
@@ -65,9 +61,7 @@
   export default {
     components: {
       vSelect,
-      Table,
-      AddDeviceModal,
-      EditDeviceModal
+      Table
     },
     data() {
       this.userStatusOptions = [
@@ -128,9 +122,6 @@
           keyword: '',
           status: {label: this.$t('allStates'), value: ''}
         }
-      },
-      AddDeviceModalFun() {
-        this.$refs['AddDeviceModal'].visible = true
       },
     }
   }

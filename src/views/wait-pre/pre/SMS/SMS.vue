@@ -68,7 +68,7 @@
       :defaultSwitch="seatAutoSwitch"
       :defaultHTML="SMSsetting.seatEnSms"
       :title="$t('template.seat')"
-      :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
+      :defaultVariable="['merchant_name', 'customer_name']"
       @saveBtn="(val) => saveBtn(val, 'seatAuto')"
       @switchChange="(val) => switchChangeFun(val, 'seatAuto')">
     </SmsTemplate>

@@ -9,16 +9,6 @@
     @cancel="visible = false"
     class="add-device-modal"
   >
-   <!-- <b-row class="d-flex justify-content-center mb-40 mt-20">
-      <b-col lg="5" md="4">
-        <el-steps :active="stepsActive" align-center>
-          &lt;!&ndash;新建设备&ndash;&gt;
-          <el-step :title="$t('addEquipment')"></el-step>
-          &lt;!&ndash;生成设备码&ndash;&gt;
-          <el-step :title="$t('generatingDeviceCode')"></el-step>
-        </el-steps>
-      </b-col>
-    </b-row>-->
     <!--步骤1-->
     <b-row class="d-flex justify-content-center mt-20" v-if="stepsActive === 1">
       <b-col lg="6" md="12" sm="12">
@@ -44,17 +34,17 @@
           </b-row>
           <b-row>
             <b-col lg="12" md="12" sm="12">
-              <b-form-group :label="$t('deviceType')">
+              <b-form-group :label="$t('product')">
                 <validation-provider
                   #default="{ errors }"
-                  :name="$t('deviceType')"
+                  :name="$t('product')"
                   rules="required"
                 >
                   <v-select
                     v-model="deviceForm.deviceType"
                     :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                     label="label"
-                    :options="deviceTypeOption"
+                    :options="productTypeOption"
                     :clearable="false"
                   />
                 </validation-provider>
@@ -102,7 +92,7 @@
         <!--下载POS App-->
         <div class="color333 mb-12 font-weight-bolder">{{$t('downloadApp')}}</div>
         <div class="qrcodeWrp p-20">
-          <img class="code" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-store/download/prod_download_biz.png" alt="">
+          <img class="code" :src="deviceForm.deviceType.appUrl" alt="">
           <div class="ml-40">
             <!--请选择您的设备类型-->
             <div class="color333">{{$t('selectDeviceType')}}</div>
@@ -216,25 +206,23 @@
       vSelect,
       AppendInput
     },
+    props: {
+      //产品
+      productTypeOption: {
+        type: Array,
+        default: () => []
+      },
+      systemTypeOption: {
+        type: Array,
+        default: () => []
+      }
+    },
     data() {
-      //设备类型
-      this.deviceTypeOption = [
-        //POS
-        {label: 'POS', value: 2},
-        //便携POS
-        {label: '便携POS', value: 1}
-      ]
-      this.systemTypeOption = [
-        //IOS设备
-        {label: this.$t('IOSdevice'), value: 'ios'},
-        //安卓设备
-        {label: this.$t('androidDevice'), value: 'android'},
-      ]
       return {
         visible: false,
         deviceForm: {
           deviceName: '',
-          deviceType: {label: 'POS', value: 2},
+          deviceType: {},
           remark: ''
         },
         sendFrom: {
@@ -259,8 +247,8 @@
         return this.stepsActive === 2 ? this.$t('finish') : this.$t('nextStepCreatDeviceCode')
       },
       deviceType() {
-        const {deviceForm, deviceTypeOption} = this
-        let obj = deviceTypeOption.find(item => item.value === deviceForm.deviceType.value)
+        const {deviceForm, productTypeOption} = this
+        let obj = productTypeOption.find(item => item.value === deviceForm.deviceType.value)
         return obj.value
       }
     },
@@ -271,6 +259,18 @@
             this.deviceForm.deviceName = newVal.substring(0, 30)
           })
         }
+      },
+      productTypeOption: {
+        handler(newVal) {
+          this.deviceForm.deviceType = newVal[0]
+        },
+        immediate: true
+      },
+      systemTypeOption: {
+        handler(newVal) {
+          this.systemType = newVal[0].value
+        },
+        immediate: true
       },
       visible(newVal) {
         if(!newVal) {

@@ -16,6 +16,7 @@ import formsTable from './routes/forms-tables'
 import waitPre from './routes/wait-pre'
 import home from './routes/home'
 import system from './routes/system'
+import customer from './routes/customer'
 
 Vue.use(VueRouter)
 
@@ -39,7 +40,7 @@ const router = new VueRouter({
     ...waitPre,
     //系统管理
     ...system,
-
+    ...customer,
     {
       path: '*',
       redirect: 'error-404',

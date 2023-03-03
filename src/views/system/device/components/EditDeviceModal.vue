@@ -36,12 +36,12 @@
           <b-row>
             <b-col lg="12" md="12" sm="12">
               <!--设备类型-->
-              <b-form-group :label="$t('deviceType')">
+              <b-form-group :label="$t('product')">
                 <v-select
                   v-model="deviceForm.deviceType"
                   :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                   label="label"
-                  :options="deviceTypeOption"
+                  :options="productTypeOption"
                   :clearable="false"
                   disabled
                 />
@@ -71,7 +71,7 @@
           <!--下载POS App-->
           <div class="color333 mb-12 font-weight-bolder">{{$t('downloadApp')}}</div>
           <div class="qrcodeWrp p-20">
-            <img class="code" src="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-store/download/prod_download_biz.png" alt="">
+            <img class="code" :src="deviceForm.deviceType.appUrl" alt="">
             <div class="ml-40">
               <!--请选择您的设备类型-->
               <div class="color333">{{$t('selectDeviceType')}}</div>
@@ -106,7 +106,7 @@
             </div>
           </div>
           <!--发送设备码-->
-          <div class="color333 mb-12 mt-12 font-weight-bolder">{{$t('sendDeviceCode')}}</div>
+          <!--<div class="color333 mb-12 mt-12 font-weight-bolder">{{$t('sendDeviceCode')}}</div>
           <div class="deviceWrp p-12">
             <div class="color999 mb-20">{{$t('sendDeviceCodeRemark')}}</div>
             <b-row>
@@ -143,7 +143,7 @@
                 <b-button class="mt-4 pl-28 pr-28"  variant="primary" @click="">{{$t('sendDeviceCode')}}</b-button>
               </b-col>
             </b-row>
-          </div>
+          </div>-->
         </b-col>
       </b-row>
     </validation-observer>
@@ -159,25 +159,23 @@
     components: {
       vSelect,
     },
+    props: {
+      //产品
+      productTypeOption: {
+        type: Array,
+        default: () => []
+      },
+      systemTypeOption: {
+        type: Array,
+        default: () => []
+      }
+    },
     data() {
-      //设备类型
-      this.deviceTypeOption = [
-        //POS
-        {label: 'POS', value: 2},
-        //便携POS
-        {label: '便携POS', value: 1}
-      ]
-      this.systemTypeOption = [
-        //IOS设备
-        {label: this.$t('IOSdevice'), value: 'ios'},
-        //安卓设备
-        {label: this.$t('androidDevice'), value: 'android'},
-      ]
       return {
         visible: false,
         deviceForm: {
           deviceName: '',
-          deviceType:{label: 'POS', value: 2},
+          deviceType: {label: 'POSBEE Business', value: 1},
           remark: ''
         },
         sendFrom: {
@@ -209,13 +207,26 @@
       }
     },
     mounted() {
+      //产品
+      this.productTypeOption = [
+        //POS
+        {label: 'POSBEE Business', value: 1},
+        //便携POS
+        {label: 'POSBEE Wait', value: 2}
+      ]
+      this.systemTypeOption = [
+        //IOS设备
+        {label: this.$t('IOSdevice'), value: 'ios'},
+        //安卓设备
+        {label: this.$t('androidDevice'), value: 'android'},
+      ]
       //编辑
       this.$bus.$on('editDeviceModal', (row) => {
         this.curItem = row
         this.merchantDeviceId = row.merchantDeviceId
         this.deviceForm.deviceName = row.deviceName
         this.deviceForm.remark = row.remark
-        this.deviceForm.deviceType = this.deviceTypeOption.find(obj => obj.value === row.deviceType)
+        this.deviceForm.deviceType = this.productTypeOption.find(obj => obj.value === row.deviceType)
 
         this.visible = true
       })
