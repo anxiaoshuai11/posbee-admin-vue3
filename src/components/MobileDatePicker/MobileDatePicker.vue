@@ -1,23 +1,25 @@
 <template>
   <div class="pickerWrp">
+    <!--开始日期-->
     <b-form-group
-      label="开始日期"
+      :label="$t('startDate')"
       label-for="input-default"
     >
       <flat-pickr
         v-model="beginDate"
         :config="dateConfig"
-        placeholder="开始日期"
+        :placeholder="$t('startDate')"
       />
     </b-form-group>
+    <!--结束日期-->
     <b-form-group
-      label="结束日期"
+      :label="$t('endDate')"
       label-for="input-default"
     >
       <flat-pickr
         v-model="endDate"
         :config="dateConfig"
-        placeholder="结束日期"
+        :placeholder="$t('endDate')"
       />
     </b-form-group>
   </div>

@@ -117,7 +117,7 @@
       >
     </SmsTemplate>
     <!--提醒已预约的客户准时到店-->
-    <div id="onTime" class="default-card mt-12 p-40 smsPrePos">
+    <div id="onTime" class="default-card mt-12 p-40 p-xs-28 smsPrePos">
       <div class="font-small-4 font-weight-bolder color333 mb-20">{{$t('remindOnTime')}}</div>
       <div class="d-flex align-items-center mb-20">
         <!--提前提醒已预约客户准时到店，发送给该消息-->
@@ -131,15 +131,18 @@
         </b-form-checkbox>
       </div>
       <!--发送信息时间点-->
-      <div class="d-flex align-items-center mb-40">
+      <div class="d-sm-flex flex-wrap align-items-center mb-40">
         <div class="mr-16 color333">{{$t('sendMsgTime')}}</div>
-        <CheckBtn
-          :active="item.active"
-          @click="sendInfoChange(index)"
-          v-for="(item, index) in sendInfoTimerArr"
-          :key="index">
-          {{item.text}}
-        </CheckBtn>
+        <div class="d-flex flex-wrap">
+          <CheckBtn
+            class="mt-xs-12 mt-md-12"
+            :active="item.active"
+            @click="sendInfoChange(index)"
+            v-for="(item, index) in sendInfoTimerArr"
+            :key="index">
+            {{item.text}}
+          </CheckBtn>
+        </div>
       </div>
       <div class="d-flex align-items-center mb-20">
         <b-form-radio

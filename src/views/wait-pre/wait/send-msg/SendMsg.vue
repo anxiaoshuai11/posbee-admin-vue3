@@ -29,7 +29,7 @@
     >
     </SmsTemplate>
     <!--一下为一个 模块-->
-    <div class="default-card p-40 mt-12">
+    <div class="default-card p-40 p-xs-28 mt-12">
       <!--餐桌准备就绪-双向消息，发送该消息-->
       <SmsTemplate
         id="twoWay"

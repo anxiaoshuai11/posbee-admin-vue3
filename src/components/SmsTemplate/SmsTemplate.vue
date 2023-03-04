@@ -23,7 +23,7 @@
     <!--保存-->
     <b-button
       v-show="showSaveBtn"
-      class="w-95 mt-40"
+      class="w-95 mt-32"
       variant="primary"
       @click="saveFun">
       {{$t('save')}}
@@ -121,9 +121,9 @@
           return ''
         }
         if(!this.showSaveBtn) {
-          return 'pl-40 pr-40'
+          return 'pl-40 pr-40 pl-xs-28 pr-xs-28'
         }
-        return 'p-40'
+        return 'p-40 p-xs-28'
       },
     },
     watch: {

@@ -1,5 +1,5 @@
 <template>
-  <div class="default-card p-40">
+  <div class="default-card p-40 p-xs-28">
     <!--基础设置-->
     <div class="font-small-4 font-weight-bolder color333">{{$t('position.BaseSet')}}</div>
     <div class="d-flex align-items-center mb-20 mt-20 flex-wrap">
@@ -13,67 +13,77 @@
       >
         <b-form-input type="number" v-model="waitTableFrom.num"  :placeholder="$t('duration')"/>
       </b-input-group>
-      <!--开始发送餐桌准备就绪提醒短信-->
-      <div class="mr-20 color333">，{{$t('startSeatText')}}</div>
-      <b-form-checkbox
-        v-model="waitTableFrom.enable"
-        name="check-button"
-        switch
-        inline
-      >
-      </b-form-checkbox>
+      <div class="d-flex align-items-center mt-xs-12">
+        <!--开始发送餐桌准备就绪提醒短信-->
+        <div class="mr-20 color333">，{{$t('startSeatText')}}</div>
+        <b-form-checkbox
+          v-model="waitTableFrom.enable"
+          name="check-button"
+          switch
+          inline
+        >
+        </b-form-checkbox>
+      </div>
       <!--保存-->
-      <b-button class="w-95" variant="primary" @click="tableNumSave">{{$t('save')}}</b-button>
+      <b-button class="w-95 mt-xs-12" variant="primary" @click="tableNumSave">{{$t('save')}}</b-button>
     </div>
     <!--自动过号（没有回复）-->
-    <div class="d-flex align-items-center mb-20 mt-40 flex-wrap">
-      <div class="color333">{{$t('automaticPassNoReply')}}</div>
-      <div id="popover-noReplay" class="popover-icon ml-8">
-        <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
+    <div class="d-sm-flex align-items-center mb-20 mt-40 flex-wrap">
+      <div class="d-flex align-items-center">
+        <div class="color333">{{$t('automaticPassNoReply')}}</div>
+        <div id="popover-noReplay" class="popover-icon ml-8">
+          <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
+        </div>
       </div>
-      <!--分钟-->
-      <b-input-group
-        style="width: 113px"
-        :append="$t('minutes')"
-        class="input-group-merge ml-16 mr-16"
-      >
-        <!--时长-->
-        <b-form-input type="number" v-model="noReplyFrom.num"  :placeholder="$t('duration')"/>
-      </b-input-group>
-      <b-form-checkbox
-        v-model="noReplyFrom.enable"
-        name="check-button"
-        switch
-        inline
-      >
-      </b-form-checkbox>
-      <!--保存-->
-      <b-button class="w-95" variant="primary" @click="noReplySave">{{$t('save')}}</b-button>
+      <div class="d-flex align-items-center mt-xs-12 ml-16 ml-xs-0">
+        <!--分钟-->
+        <b-input-group
+          style="width: 113px"
+          :append="$t('minutes')"
+          class="input-group-merge mr-16 "
+        >
+          <!--时长-->
+          <b-form-input type="number" v-model="noReplyFrom.num"  :placeholder="$t('duration')"/>
+        </b-input-group>
+        <b-form-checkbox
+          v-model="noReplyFrom.enable"
+          name="check-button"
+          switch
+          inline
+        >
+        </b-form-checkbox>
+        <!--保存-->
+        <b-button class="w-95 mt-xs-12" variant="primary" @click="noReplySave">{{$t('save')}}</b-button>
+      </div>
     </div>
     <!--自动过号（回复后）-->
-    <div class="d-flex align-items-center mb-20 mt-40">
-      <div class="color333">{{$t('automaticPassReply')}}</div>
-      <div id="popover-replay" class="popover-icon ml-8">
-        <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
+    <div class="d-sm-flex align-items-center mb-20 mt-40 flex-wrap">
+      <div class="d-flex align-items-center">
+        <div class="color333">{{$t('automaticPassReply')}}</div>
+        <div id="popover-replay" class="popover-icon ml-8">
+          <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
+        </div>
       </div>
-      <!--分钟-->
-      <b-input-group
-        style="width: 113px"
-        :append="$t('minutes')"
-        class="input-group-merge ml-16 mr-16"
-      >
-        <!--时长-->
-        <b-form-input type="number" v-model="replyFrom.num"  :placeholder="$t('duration')"/>
-      </b-input-group>
-      <b-form-checkbox
-        v-model="replyFrom.enable"
-        name="check-button"
-        switch
-        inline
-      >
-      </b-form-checkbox>
-      <!--保存-->
-      <b-button class="w-95" variant="primary" @click="replySave">{{$t('save')}}</b-button>
+      <div class="d-flex align-items-center ml-16 ml-xs-0 mt-xs-12">
+        <!--分钟-->
+        <b-input-group
+          style="width: 113px"
+          :append="$t('minutes')"
+          class="input-group-merge mr-16 "
+        >
+          <!--时长-->
+          <b-form-input type="number" v-model="replyFrom.num"  :placeholder="$t('duration')"/>
+        </b-input-group>
+        <b-form-checkbox
+          v-model="replyFrom.enable"
+          name="check-button"
+          switch
+          inline
+        >
+        </b-form-checkbox>
+        <!--保存-->
+        <b-button class="w-95 mt-xs-12" variant="primary" @click="replySave">{{$t('save')}}</b-button>
+      </div>
     </div>
 
     <!-- popover -->

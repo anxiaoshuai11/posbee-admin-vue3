@@ -1,50 +1,56 @@
 <template>
-  <div class="default-card p-40 mt-12">
+  <div class="default-card p-40 p-xs-28 mt-12">
     <!--发送短信选项设置-->
     <div class="font-small-4 font-weight-bolder color333">{{$t('position.MsgBtnSet')}}</div>
     <!--该功能应用于门店iPad端的等位模块的发送信息功能-->
     <div class="mt-8 color999">{{$t('msgBtnRemark')}}</div>
     <div class="msgContent p-20 mt-20">
       <!--消息发送方式选项-->
-      <div class="d-flex align-items-center">
-        <div class="msgContent-modeTitle d-flex align-items-center justify-content-end">
+      <div class="d-sm-flex align-items-center">
+        <div class="msgContent-modeTitle d-flex align-items-center justify-content-sm-end">
           <span class="color333">{{$t('msgSendModeOption')}}</span>
         </div>
-        <div
-          class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
-          :class="item.active ? 'msgActive' : ''"
-          v-for="(item, index) in msgmode" :key="index"
-          @click="modeBtnChange(item.mode)"
-        >{{item.text}}
+        <div class="d-flex align-items-center flex-wrap">
+          <div
+            class="msgContent-btn ml-16 ml-xs-0 mr-xs-16 mt-xs-12 d-flex justify-content-center align-items-center"
+            :class="item.active ? 'msgActive' : ''"
+            v-for="(item, index) in msgmode" :key="index"
+            @click="modeBtnChange(item.mode)"
+          >{{item.text}}
+          </div>
         </div>
       </div>
       <!--餐桌准备时长选项-->
-      <div class="d-flex align-items-center mt-20">
-        <div class="msgContent-modeTitle d-flex align-items-center justify-content-end">
+      <div class="d-sm-flex align-items-center mt-20">
+        <div class="msgContent-modeTitle d-flex align-items-center justify-content-sm-end">
           <span class="color333">{{$t('tableTimeOption')}}</span>
           <div id="popover-time-tip" class="popover-icon ml-8">
             <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
           </div>
         </div>
-        <div
-          class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
-          :class="item.active ? 'msgActive' : ''"
-          v-for="(item, index) in timemode" :key="index"
-          @click="timeBtnChange(item.text)"
-        >{{item.text}}{{item.unit}}
+        <div class="d-flex flex-wrap">
+          <div
+            class="msgContent-btn ml-16 ml-xs-0 mr-xs-16 mt-xs-12 d-flex justify-content-center align-items-center"
+            :class="item.active ? 'msgActive' : ''"
+            v-for="(item, index) in timemode" :key="index"
+            @click="timeBtnChange(item.text)"
+          >{{item.text}}{{item.unit}}
+          </div>
         </div>
       </div>
       <!--其他选项-->
-      <div class="d-flex align-items-center mt-20">
-        <div class="msgContent-modeTitle d-flex align-items-center justify-content-end">
+      <div class="d-sm-flex align-items-center mt-20">
+        <div class="msgContent-modeTitle d-flex align-items-center justify-content-sm-end">
           <span class="color333">{{$t('otherOption')}}</span>
         </div>
-        <div
-          class="msgContent-btn ml-16 d-flex justify-content-center align-items-center"
-          :class="item.active ? 'msgActive' : ''"
-          v-for="(item, index) in othermode" :key="index"
-          @click="otherBtnChange(item.text)"
-        >{{item.text}}{{item.unit}}
+        <div class="d-flex">
+          <div
+            class="msgContent-btn ml-16 ml-xs-0 mr-xs-16 mt-xs-12 d-flex justify-content-center align-items-center"
+            :class="item.active ? 'msgActive' : ''"
+            v-for="(item, index) in othermode" :key="index"
+            @click="otherBtnChange(item.text)"
+          >{{item.text}}{{item.unit}}
+          </div>
         </div>
       </div>
     </div>

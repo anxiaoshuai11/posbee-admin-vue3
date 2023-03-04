@@ -25,10 +25,10 @@
       </b-col>
     </b-row>
 
-    <div class="editor--variableWrp mt-20  d-flex align-items-center">
+    <div class="editor--variableWrp mt-20  d-flex align-items-center flex-wrap">
       <!--插入变量-->
-      <span class="mr-20 font-weight-bolder color333">{{$t('insertVariable')}}</span>
-      <div class="tag mr-10" v-for="(item, index) in variableArr" :key="index" @click="addVariableFun(item)">
+      <span class="mr-20 font-weight-bolder color333 mb-12">{{$t('insertVariable')}}</span>
+      <div class="tag mr-10 mb-12" v-for="(item, index) in variableArr" :key="index" @click="addVariableFun(item)">
         <span class="font-weight-bolder">{{item.text}}</span>
       </div>
     </div>
@@ -201,6 +201,7 @@
   min-height: 20rem;
   border-radius: 0.28rem;
   box-sizing: border-box;
+  margin: 0;
   &--contentWrp{
     /*width: 50%;*/
     height: 100%;

@@ -44,10 +44,16 @@
       </b-row>
       <b-row>
         <b-col lg="12" md="12" class="d-flex align-items-center flex-wrap">
+          <MobileDatePicker
+            ref="MobileDatePicker"
+            class="lg-dis-none md-dis-none sm-dis-none"
+            @change="mobileDateChange">
+          </MobileDatePicker>
           <!--预约时间-->
           <b-form-group
             :label="$t('reservationTime')"
             label-for="input-default"
+            class="xs-dis-none"
           >
             <!--开始日期 /结束日期 -->
             <el-date-picker
@@ -206,6 +212,14 @@
       });
     },
     methods: {
+      mobileDateChange(val) {
+        if(val.hasOwnProperty('beginDate') || val.hasOwnProperty('endDate')) {
+          this.datePicker = [
+            val.beginDate,
+            val.endDate
+          ]
+        }
+      },
       changeTableTab(index) {
         this.statusTabs = this.statusTabs.map((item, i) => {
           item.active = false

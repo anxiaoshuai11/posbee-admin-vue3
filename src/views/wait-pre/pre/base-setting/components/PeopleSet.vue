@@ -1,23 +1,25 @@
 <template>
   <!--预约就餐人数限制-->
-  <div class="default-card mt-12 p-4">
+  <div class="default-card mt-12 p-40 p-xs-28">
     <div class="color333 font-weight-bolder">{{$t('reservationsLimited')}}</div>
-    <div class="d-flex align-items-center mt-2">
-      <span class="color333 mr-1">{{$t('numPeople')}}</span>
-      <b-form-input
-        v-model="form.minNum"
-        type="number"
-        style="width: 113px"
-        :placeholder="$t('minNumPeople')"
-      />
-      <!--至-->
-      <span class="color333 mr-1 ml-1">{{$t('to')}}</span>
-      <b-form-input
-        v-model="form.maxNum"
-        type="number"
-        style="width: 113px"
-        :placeholder="$t('maxNumPeople')"
-      />
+    <div class="d-md-flex align-items-center mt-2">
+      <div class="color333 mr-1">{{$t('numPeople')}}</div>
+      <div class="d-flex align-items-center mt-xs-12">
+        <b-form-input
+          v-model="form.minNum"
+          type="number"
+          style="width: 113px"
+          :placeholder="$t('minNumPeople')"
+        />
+        <!--至-->
+        <span class="color333 mr-1 ml-1">{{$t('to')}}</span>
+        <b-form-input
+          v-model="form.maxNum"
+          type="number"
+          style="width: 113px"
+          :placeholder="$t('maxNumPeople')"
+        />
+      </div>
     </div>
     <div class="mt-2 font-small-2 color999">{{$t('peopleRemark')}}</div>
     <b-button class="w-95 mt-4"  variant="primary" @click="peopleSave">{{$t('save')}}</b-button>

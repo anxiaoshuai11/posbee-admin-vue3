@@ -42,7 +42,6 @@
           </b-form-group>
         </b-col>
       </b-row>
-      <!--移动端-->
       <b-row>
         <b-col class="d-flex align-items-center flex-wrap">
           <MobileDatePicker

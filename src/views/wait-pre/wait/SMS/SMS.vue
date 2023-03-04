@@ -98,7 +98,7 @@
             >
             </b-form-checkbox>
           </b-col>
-          <b-col lg="7" md="12" class="d-flex align-items-center">
+          <b-col lg="7" md="12" class="d-flex align-items-center mt-xs-12">
             <!--入座后等待多久发送-->
             <span class="mr-8">{{$t('seatTemplateSendTime')}}</span>
             <AppendInput v-model="feedbackTime" :appendVal="$t('minutes')" :placeholder="$t('minutes')"></AppendInput>

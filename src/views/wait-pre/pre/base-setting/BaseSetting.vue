@@ -7,7 +7,7 @@
     <!--预约时间限制-->
     <DayNumSet :baseSetting="reservationBaseSetting"></DayNumSet>
     <!--预约到店时间限制-->
-    <div class="default-card mt-12 p-4">
+    <div class="default-card mt-12 p-40 p-xs-28">
       <div class="color333 font-weight-bolder">{{$t('onlineAppointmentTimeLimit')}}</div>
       <b-row class="mt-2">
         <b-col cols="12" lg="2" md="4">
@@ -34,7 +34,7 @@
         <!--客户可预约时间选项为：从开始时间开始每间隔-->
         <div>{{$t('optionsBookingTimeRemark')}}</div>
         <v-select
-          class="mr-16 ml-16"
+          class="mr-16 ml-16 ml-xs-0"
           style="width: 150px"
           v-model="interval"
           :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
