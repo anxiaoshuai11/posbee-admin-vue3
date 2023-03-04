@@ -1,7 +1,7 @@
 <template>
   <div @click.stop>
     <div
-      class="customizer d-none d-md-block pl-32 pt-32"
+      class="customizer pl-32 pt-32 pl-xs-24"
       :class="{'open': isCustomizerOpen}"
     >
       <div class="color999 mb-16">{{$t('directory')}}</div>
@@ -103,7 +103,7 @@ export default {
 @import '~@core/scss/base/bootstrap-extended/include';
 @import '~@core/scss/base/components/variables-dark';
 .customizer{
-  width: 11.42rem;
+  width: 13.42rem;
 }
   .position{
     cursor: pointer;

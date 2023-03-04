@@ -34,7 +34,7 @@
         <div class="color999 font-small-2 mt-12">{{$t('onlyCustomerPre')}}</div>
       </b-col>
       <!--预约备注功能-->
-      <b-col lg="3" md="6" sm="12" class="mt-xs-12">
+      <b-col lg="4" md="6" sm="12" class="mt-xs-12">
         <div class="d-flex align-items-center">
           <div class="mr-12 color333">{{$t('reservationRemarkFun')}}</div>
           <b-form-checkbox

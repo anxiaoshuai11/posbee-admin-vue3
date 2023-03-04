@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="default-card pl-40 pt-40 pr-40 pb-28">
+    <div class="default-card p-40 p-xs-28">
       <b-row>
         <b-col cols="12" lg="3" md="4">
           <!--设备信息-->

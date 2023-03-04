@@ -19,23 +19,25 @@
     <!--等位就餐人数限制（线上）-->
     <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
       <div class="color333 font-weight-bolder">{{$t('onlineTableLimit')}}</div>
-      <div class="d-flex align-items-center mt-2">
+      <div class="d-sm-flex align-items-center mt-2">
         <!--人数-->
-        <span class="color333 mr-1">{{$t('numPeople')}}</span>
-        <b-form-input
-          v-model="peopleLimit.minNum"
-          type="number"
-          class="w-lg-112 w-md-112 w-sm-112 w-xs-94"
-          :placeholder="$t('minNumPeople')"
-        />
-        <!--至-->
-        <span class="color333 mr-1 ml-1">{{$t('to')}}</span>
-        <b-form-input
-          v-model="peopleLimit.maxNum"
-          type="number"
-          class="w-lg-112 w-md-112 w-sm-112 w-xs-94"
-          :placeholder="$t('maxNumPeople')"
-        />
+        <div class="color333 mr-1">{{$t('numPeople')}}</div>
+        <div class="d-flex align-items-center mt-xs-12">
+          <b-form-input
+            v-model="peopleLimit.minNum"
+            type="number"
+            class="w-lg-112 w-md-112 w-sm-112 w-xs-94"
+            :placeholder="$t('minNumPeople')"
+          />
+          <!--至-->
+          <span class="color333 mr-1 ml-1">{{$t('to')}}</span>
+          <b-form-input
+            v-model="peopleLimit.maxNum"
+            type="number"
+            class="w-lg-112 w-md-112 w-sm-112 w-xs-94"
+            :placeholder="$t('maxNumPeople')"
+          />
+        </div>
       </div>
       <!--设置成功后，在线排队取号页面的就餐人数选项就会根据以上配置展示。门店IPad、后台不受限制-->
       <div class="mt-2 font-small-2 color999">{{$t('peopleRemark')}}</div>

@@ -1,32 +1,36 @@
 <template>
-  <div class="mx-2 mt-2 d-sm-flex  align-items-sm-center justify-content-sm-end pr-lg-2 pr-md-2 pr-sm-2">
+  <div class="mx-2 mt-2 d-sm-flex align-items-sm-center justify-content-sm-end pr-lg-2 pr-md-2 pr-sm-2">
     <!--总共{{totalRows}}个项目总共{{totalRows}}个项目-->
     <div class="mr-2 font-small-3 font-small-4 color999 text-xs-center">{{totalRowsText}}</div>
-    <b-pagination
-      v-model="pagination.pageNum"
-      :total-rows="totalRows"
-      :per-page="pagination.pageSize"
-      first-number
-      last-number
-      pills
-      class="mb-0 mt-1 mt-sm-0 mr-16"
-    >
-      <!-- prev-class="prev-item"
-      next-class="next-item"-->
-      <!-- <template #prev-text>
-         <feather-icon icon="ChevronLeftIcon" size="18" />
-       </template>
-       <template #next-text>
-         <feather-icon icon="ChevronRightIcon" size="18" style="bbor"/>
-       </template>-->
-    </b-pagination>
-    <v-select
-      v-model="curPageSize"
-      :style="selectStyle"
-      :options="options"
-      :clearable="false"
-      class="per-page-selector d-inline-block mx-50 mt-sm-12"
-    />
+    <div class="d-flex justify-content-xs-center mt-xs-12">
+      <b-pagination
+        v-model="pagination.pageNum"
+        :total-rows="totalRows"
+        :per-page="pagination.pageSize"
+        first-number
+        last-number
+        pills
+        class="mb-0  mt-sm-0 mr-16"
+      >
+        <!-- prev-class="prev-item"
+        next-class="next-item"-->
+        <!-- <template #prev-text>
+           <feather-icon icon="ChevronLeftIcon" size="18" />
+         </template>
+         <template #next-text>
+           <feather-icon icon="ChevronRightIcon" size="18" style="bbor"/>
+         </template>-->
+      </b-pagination>
+    </div>
+    <div class="d-flex justify-content-xs-center mt-xs-12">
+      <v-select
+        v-model="curPageSize"
+        :style="selectStyle"
+        :options="options"
+        :clearable="false"
+        class="per-page-selector d-inline-block mx-50 mt-sm-12"
+      />
+    </div>
   </div>
 </template>
 
