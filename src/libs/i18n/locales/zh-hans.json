@@ -234,6 +234,8 @@
   "customerTags": "客户标签",
   "customerManagement": "客户管理",
   "product": "产品",
+  "startTime": "开始时间",
+  "endTime": "结束时间",
 
   "template": {
     "takeNum": "排队取号成功后，自动发送该信息",
@@ -339,6 +341,7 @@
   "downloadBill": "下载账单",
   "sendEmail": "发至邮箱",
   "confirmBtn": "确认",
+  "add": "添加",
 
 
   "Monday": "星期一",

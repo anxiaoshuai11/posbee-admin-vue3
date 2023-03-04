@@ -21,17 +21,40 @@
          </b-form-checkbox>
        </div>
      </div>
-     <div class="weekSet--item mt-1 d-flex align-items-center" v-for="(item, index) in week.timeArr" :key="index">
+     <div class="weekSet--item mt-1 d-sm-flex align-items-center" v-for="(item, index) in week.timeArr" :key="index">
+       <!--开始时间-->
+       <div class="lg-dis-none md-dis-none sm-dis-none">{{$t('startTime')}}</div>
        <TimePicker v-model="item.startTime"></TimePicker>
-       <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1">—</div>
+       <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1 xs-dis-none">—</div>
+       <!--结束时间-->
+       <div class="mt-xs-12 lg-dis-none md-dis-none sm-dis-none">{{$t('endTime')}}</div>
        <TimePicker v-model="item.endTime"></TimePicker>
-       <div class="d-flex align-items-center w-lg-112 w-md-90 ml-2">
+       <div class="d-flex align-items-center w-lg-112 w-md-90 ml-2 xs-dis-none">
          <div class="weekSet--item-btn" @click="addBtn(weekIndex, index)">
            <feather-icon size="20" icon="PlusIcon"/>
          </div>
          <div class="weekSet--item-btn ml-2" @click="deleteBtn(weekIndex, index)" v-show="week.timeArr.length > 1">
            <feather-icon size="20" icon="XIcon"/>
          </div>
+       </div>
+       <div class="lg-dis-none md-dis-none sm-dis-none">
+         <b-button
+           v-ripple.400="'rgba(234, 84, 85, 0.15)'"
+           variant="outline-primary"
+           class="w-100 mt-xs-20 lg-dis-none md-dis-none sm-dis-none"
+           @click="addBtn(weekIndex, index)"
+         >
+           {{$t('add')}}
+         </b-button>
+         <b-button
+           v-ripple.400="'rgba(234, 84, 85, 0.15)'"
+           variant="outline-danger"
+           class="w-100 mt-xs-20 lg-dis-none md-dis-none sm-dis-none"
+           @click="deleteBtn(weekIndex, index)"
+           v-show="week.timeArr.length > 1"
+         >
+           {{$t('delete')}}
+         </b-button>
        </div>
      </div>
    </div>
