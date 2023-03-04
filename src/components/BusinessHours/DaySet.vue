@@ -1,12 +1,12 @@
 <template>
-  <div class="daySet mt-2">
+  <div class="daySet mt-2 d-flex flex-column align-items-start">
     <div class="daySet--item mt-1 d-flex align-items-center" v-for="(item, index) in timeArr" :key="index">
       <!--每天-->
       <div class="color333 font-small-4 mr-20">{{$t('everyDay')}}</div>
       <TimePicker v-model="item.startTime"></TimePicker>
       <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1">—</div>
       <TimePicker v-model="item.endTime"></TimePicker>
-      <div class="d-flex align-items-center justify-content-between w-lg-94 w-md-90 ml-3">
+      <div class="d-flex align-items-center w-lg-112 w-md-90 ml-2">
         <div class="daySet--item-btn" @click="addBtn(index)">
           <feather-icon size="20" icon="PlusIcon"/>
         </div>
@@ -130,7 +130,7 @@
   @import '@core/scss/vue/libs/vue-flatpicker.scss';
   .daySet{
     &--item{
-      width: 100%;
+      /*width: 100%;*/
       background-color: #F5F5FA;
       border-radius: 4px;
       padding: 17px 20px;

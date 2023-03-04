@@ -56,12 +56,12 @@
         </b-col>
       </b-row>
       <b-row v-show="limitTmeType.type === 'day'">
-        <b-col sm="12" md="12" lg="8">
+        <b-col sm="12" md="12" lg="">
           <DaySet ref="DaySet" v-model="daySetTimeArr"></DaySet>
         </b-col>
       </b-row>
       <b-row v-show="limitTmeType.type === 'week'">
-        <b-col sm="12" md="12" lg="7">
+        <b-col sm="12" md="12" lg="">
           <WeekSet ref="WeekSet" v-model="weekSetTimeArr" ></WeekSet>
         </b-col>
       </b-row>

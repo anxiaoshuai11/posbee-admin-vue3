@@ -1,5 +1,5 @@
 <template>
- <div>
+ <div class="d-flex flex-column align-items-start">
    <div class="weekSet mt-2" v-for="(week, weekIndex) in weekTime" :key="weekIndex">
      <div class="d-flex justify-content-between align-items-center">
        <div class="color333 font-small-4">{{week.title}}</div>
@@ -25,7 +25,7 @@
        <TimePicker v-model="item.startTime"></TimePicker>
        <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1">—</div>
        <TimePicker v-model="item.endTime"></TimePicker>
-       <div class="d-flex align-items-center justify-content-between ml-3">
+       <div class="d-flex align-items-center w-lg-112 w-md-90 ml-2">
          <div class="weekSet--item-btn" @click="addBtn(weekIndex, index)">
            <feather-icon size="20" icon="PlusIcon"/>
          </div>
@@ -168,7 +168,7 @@
 <style lang="scss" scoped>
   @import '@core/scss/vue/libs/vue-flatpicker.scss';
   .weekSet{
-    width: inherit;
+    /*width: inherit;*/
     &--item{
       /*width: 100%;*/
       background-color: #F5F5FA;

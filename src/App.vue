@@ -163,7 +163,7 @@ export default {
     setBodyFontFamily() {
       let curLocale = localStorage.getItem('posbee_lang')
       if(curLocale === 'zh-hans') {
-        document.body.style = 'font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";'
+        document.body.style = 'font-family: ""'
       }
     }
   }
