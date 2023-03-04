@@ -164,21 +164,21 @@
         positionId: '',
         positionArr: [
           //排队取号消息
-          {id: 'takeNum', label: this.$t('takeNum'), active: false},
+          {id: 'takeNum', label: this.$t('position.takeNum'), active: false},
           //等位过号消息
-          {id: 'waitPass', label: this.$t('waitPass'),active: false},
+          {id: 'waitPass', label: this.$t('position.waitPass'),active: false},
           //客户取消等位
-          {id: 'customerCancel', label: this.$t('customerCancel'),active: false},
+          {id: 'customerCancel', label: this.$t('position.customerCancel'),active: false},
           //商家删除等位
-          {id: 'merchantDelete', label: this.$t('merchantDelete'),active: false},
+          {id: 'merchantDelete', label: this.$t('position.merchantDelete'),active: false},
           //已签到消息
           {id: 'signIn', label: this.$t('signIn'),active: false},
           //已入座消息
           {id: 'seat', label: this.$t('seat'),active: false},
           //入座后消息
-          {id: 'seatTime', label: this.$t('seatTime'),active: false},
+          {id: 'seatTime', label: this.$t('position.seatTime'),active: false},
           //有回复时消息
-          {id: 'reply', label: this.$t('reply'), active: false},
+          {id: 'reply', label: this.$t('position.reply'), active: false},
         ]
       }
     },

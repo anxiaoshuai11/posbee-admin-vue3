@@ -98,6 +98,7 @@ export default {
     this.redirectPage()
   },
   mounted() {
+    this.setBodyFontFamily()
     //定义全局的确认弹窗
     this.$bus.$on('confirmModal', ({visible,content, confirmCallback, cancelCallback}) => {
       this.visible = visible
@@ -158,6 +159,13 @@ export default {
         this.$router.replace('/')
       }
     },
+    //修改中文模式下的字体
+    setBodyFontFamily() {
+      let curLocale = localStorage.getItem('posbee_lang')
+      if(curLocale === 'zh-hans') {
+        document.body.style = 'font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";'
+      }
+    }
   }
 }
 </script>

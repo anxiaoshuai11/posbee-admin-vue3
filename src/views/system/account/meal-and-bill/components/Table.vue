@@ -11,40 +11,36 @@
           {{$t('billingEmailSetup')}}
         </b-button>
       </div>
-      <b-row class="mt-20">
-        <b-col lg="4" md="7" sm="12">
+      <b-row class="mt-20 d-flex flex-wrap">
+        <b-col lg="4" md="4" sm="12">
           <!--订单号-->
           <b-form-group :label="$t('orderNumber')" label-for="input-default">
             <b-form-input :placeholder="$t('placeholder.enterContent')"/>
           </b-form-group>
         </b-col>
-        <b-col lg="4" md="12" sm="12">
-          <!--付款时间-->
-          <b-form-group :label="$t('paymentTime')" label-for="input-default">
-            <!--开始日期 / 结束日期 -->
-            <el-date-picker
-              v-model="paymentTime"
-              type="datetimerange"
-              align="right"
-              :start-placeholder="$t('startDate')"
-              :end-placeholder="$t('endDate')"
-              :default-time="['12:00:00', '08:00:00']">
-            </el-date-picker>
-          </b-form-group>
-        </b-col>
-        <b-col lg="4" md="6" sm="12">
-          <!--生效时间-->
-          <b-form-group :label="$t('effectiveTime')" label-for="input-default">
-            <el-date-picker
-              v-model="paymentTime"
-              type="datetimerange"
-              align="right"
-              :start-placeholder="$t('startDate')"
-              :end-placeholder="$t('endDate')"
-              :default-time="['12:00:00', '08:00:00']">
-            </el-date-picker>
-          </b-form-group>
-        </b-col>
+        <!--付款时间-->
+        <b-form-group class="ml-16" :label="$t('paymentTime')" label-for="input-default">
+          <!--开始日期 / 结束日期 -->
+          <el-date-picker
+            v-model="paymentTime"
+            type="datetimerange"
+            align="right"
+            :start-placeholder="$t('startDate')"
+            :end-placeholder="$t('endDate')"
+            :default-time="['12:00:00', '08:00:00']">
+          </el-date-picker>
+        </b-form-group>
+        <!--生效时间-->
+        <b-form-group class="ml-16" :label="$t('effectiveTime')" label-for="input-default">
+          <el-date-picker
+            v-model="paymentTime"
+            type="datetimerange"
+            align="right"
+            :start-placeholder="$t('startDate')"
+            :end-placeholder="$t('endDate')"
+            :default-time="['12:00:00', '08:00:00']">
+          </el-date-picker>
+        </b-form-group>
       </b-row>
       <b-row>
         <b-col cols="12">

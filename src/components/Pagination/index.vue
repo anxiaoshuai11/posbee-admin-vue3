@@ -22,7 +22,7 @@
     </b-pagination>
     <v-select
       v-model="curPageSize"
-      style="width: 170px"
+      :style="selectStyle"
       :options="options"
       :clearable="false"
       class="per-page-selector d-inline-block mx-50 mt-sm-12"
@@ -63,7 +63,8 @@
           {text: this.$t('50pieces'), value: 50},
           //100条/页
           {text: this.$t('100pieces'), value: 100},
-        ]
+        ],
+        selectStyle: 'width: 175px'
       }
     },
     computed: {
@@ -90,6 +91,12 @@
         if(obj) {
           this.pagination.pageSize =  obj.value
         }
+      }
+    },
+    mounted() {
+      let curLocale = localStorage.getItem('posbee_lang')
+      if(curLocale === 'zh-hans') {
+        this.selectStyle = 'width: 130px'
       }
     },
     methods: {}
