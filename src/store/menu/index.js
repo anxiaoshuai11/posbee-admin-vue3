@@ -5,14 +5,16 @@ export default {
     meuns: [
       {
         title: '主页',
-        icon: require('../../assets/image/svg/home.svg'),
+        icon: require('../../assets/image/menus/home.svg'),
+        activeIcon: require('../../assets/image/menus/home-active.svg'),
         route: 'home',
         i18nKey: 'home'
       },
       {
         title: '等位&预约',
         i18nKey: 'waitAndReservation',
-        icon: require('../../assets/image/svg/wait-pre.svg'),
+        icon: require('../../assets/image/menus/wait-pre.svg'),
+        activeIcon: require('../../assets/image/menus/wait-pre-active.svg'),
         // tagVariant: 'light-warning',
         children: [
           {
@@ -30,7 +32,8 @@ export default {
       {
         title: 'Customer',
         i18nKey: 'customerManagement',
-        icon: require('../../assets/image/svg/customer.svg'),
+        icon: require('../../assets/image/menus/customer.svg'),
+        activeIcon: require('../../assets/image/menus/customer-active.svg'),
         route: 'apps-users-list',
         children: [
           {
@@ -49,12 +52,14 @@ export default {
         title: 'Chat',
         route: 'apps-chat',
         tag: '',
-        icon: require('../../assets/image/svg/chat.svg'),
+        icon: require('../../assets/image/menus/chat.svg'),
+        activeIcon: require('../../assets/image/menus/chat-active.svg'),
       },
       {
         title: 'Merchant',
         route: 'apps-merchant-list',
-        icon: require('../../assets/image/svg/merchant.svg'),
+        icon: require('../../assets/image/menus/merchant.svg'),
+        activeIcon: require('../../assets/image/menus/merchant-active.svg'),
       },
       // {
       //   title: 'CheckIn',
@@ -64,12 +69,14 @@ export default {
       {
         title: 'Feedback',
         route: 'apps-feedback-list',
-        icon: require('../../assets/image/svg/feedback.svg'),
+        icon: require('../../assets/image/menus/feedback.svg'),
+        activeIcon: require('../../assets/image/menus/feedback-active.svg'),
       },
       {
         title: '系统管理',
         i18nKey: 'systemManagement',
-        icon: require('../../assets/image/svg/setting.svg'),
+        icon: require('../../assets/image/menus/setting.svg'),
+        activeIcon: require('../../assets/image/menus/setting-active.svg'),
         // tagVariant: 'light-warning',
         children: [
           {

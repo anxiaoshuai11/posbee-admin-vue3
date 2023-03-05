@@ -9,7 +9,7 @@
   >
     <b-link v-bind="linkProps" class="d-flex align-items-center">
       <!--<feather-icon :icon="item.icon || 'CircleIcon'" />-->
-      <img :src="item.icon" alt="">
+      <img :src="isActive ? item.activeIcon : item.icon" alt="">
       <span class="menu-title text-truncate pl-1" >{{ t(item.title) }}</span>
       <b-badge
         v-if="item.tag"
