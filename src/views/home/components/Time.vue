@@ -1,7 +1,7 @@
 <template>
-  <div class="default-card timeWrp w-100 d-flex align-items-center">
+  <div class="default-card timeWrp w-100 d-flex align-items-center justify-content-center flex-sm-column flex-xs-column flex-lg-row">
     <div class="title">Hi，{{userInfo.username}}</div>
-    <div class="time ml-65 d-flex align-items-center">
+    <div class="time ml-65 d-flex align-items-center ml-sm-0 ml-xs-0 mt-md-12 mt-sm-12 mt-xs-12">
       <div class="time--item">{{timeObj.hours}}</div>
       <div class="time--roundWrp">
         <div class="round"></div>
@@ -13,10 +13,10 @@
         <div class="round"></div>
       </div>
       <div class="time--item">{{timeObj.seconds}}</div>
-      <div class="time-date">
-        <span class="color333">{{setWeekText(timeObj.week)}}</span>
-        <span class="color333 ml-24">{{timeObj.day}}</span>
-      </div>
+    </div>
+    <div class="date ml-sm-0 ml-xs-0 mt-sm-12 mt-xs-12 mt-md-12">
+      <span class="color999">{{setWeekText(timeObj.week)}}</span>
+      <span class="color999 ml-24">{{timeObj.day}}</span>
     </div>
   </div>
 </template>
@@ -72,8 +72,8 @@
 
 <style lang="scss" scoped>
   .timeWrp{
-    display: flex;
-    justify-content: center;
+    /*display: flex;*/
+    /*justify-content: center;*/
     padding: 4.28rem 0;
     .time{
       &--item{
@@ -104,12 +104,12 @@
           margin-top: 0.4rem;
         }
       }
-      &-date{
-        color: #999999;
-        font-size: 1.42rem;
-        margin-left: 1.57rem;
-      }
     }
+  }
+  .date{
+    color: #999999;
+    font-size: 1.42rem;
+    margin-left: 1.57rem;
   }
   .title{
     color: #333333;

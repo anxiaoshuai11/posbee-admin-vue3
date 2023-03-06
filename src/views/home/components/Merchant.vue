@@ -1,46 +1,59 @@
 <template>
-  <div class="default-card merchant">
-    <b-avatar
-      size="6.85rem"
-      :src="merchantDetail.logo"
-      variant="light-primary"
-      class="badge-minimal"
-    >
-      <feather-icon v-if="!merchantDetail.logo" icon="UserIcon" size="40" />
-    </b-avatar>
-    <div class="merchant-title mt-20">{{merchantDetail.merchantName}}</div>
-    <!--店铺信息-->
-    <div class="merchant--info d-flex justify-content-between align-items-center p-20">
-      <div>
-        <div class="d-flex align-items-center">
-          <img class="mericon" src="../../../assets/image/svg/mobile.svg" alt="">
-          <span class="color333">+1 {{merchantDetail.concatMobile}}</span>
+  <div class="default-card merchant pl-xs-20 pr-xs-20">
+    <b-row>
+      <b-col class="d-flex flex-xs-column justify-content-center align-items-center">
+        <b-avatar
+          size="6.85rem"
+          :src="merchantDetail.logo"
+          variant="light-primary"
+          class="badge-minimal"
+        >
+          <feather-icon v-if="!merchantDetail.logo" icon="UserIcon" size="40"/>
+        </b-avatar>
+        <div class="merchant-title mt-20">{{merchantDetail.merchantName}}</div>
+      </b-col>
+    </b-row>
+    <b-row class="d-flex justify-content-center">
+      <!--店铺信息-->
+      <b-col lg="6" md="12" sm="12">
+        <div class="merchant--info d-flex justify-content-between align-items-center p-20">
+          <div>
+            <div class="d-flex align-items-center">
+              <img class="mericon" src="../../../assets/image/svg/mobile.svg" alt="">
+              <span class="color333">+1 {{merchantDetail.concatMobile}}</span>
+            </div>
+            <div class="d-flex align-items-center mt-20">
+              <img class="mericon" src="../../../assets/image/svg/address.svg" alt="">
+              <span class="color333">{{merchantDetail.address}}</span>
+            </div>
+          </div>
+          <b-button
+            v-ripple.400="'rgba(113, 102, 240, 0.15)'"
+            variant="primary"
+            class="xs-dis-none"
+            @click="toEditMerchant"
+          >
+            {{$t('goToEdit')}}
+          </b-button>
         </div>
-        <div class="d-flex align-items-center mt-20">
-          <img class="mericon" src="../../../assets/image/svg/address.svg" alt="">
-          <span class="color333">{{merchantDetail.address}}</span>
+      </b-col>
+    </b-row>
+    <b-row class="d-flex justify-content-center">
+      <b-col lg="6" md="12" sm="12">
+        <!--营业时间-->
+        <div class="mt-20 p-20 merchant--business">
+          <!--账单记录-->
+          <LineTitle :title="$t('businessHours')"></LineTitle>
+          <!--营业时间-->
+          <div class="mt-20" v-for="(item, index) in businessTimeList" :key="index">
+            <div class="font-weight-bolder">{{item.weekLabel}}</div>
+            <div class="mt-16 color999">{{item.business}}</div>
+          </div>
         </div>
-      </div>
-      <b-button
-        v-ripple.400="'rgba(113, 102, 240, 0.15)'"
-        variant="primary"
-        class="xs-dis-none"
-        @click="toEditMerchant"
-      >
-        {{$t('goToEdit')}}
-      </b-button>
-    </div>
-    <!--营业时间-->
-    <div class="mt-20 p-20 merchant--business">
-      <!--账单记录-->
-      <LineTitle :title="$t('businessHours')"></LineTitle>
-      <!--营业时间-->
-      <div class="mt-20" v-for="(item, index) in businessTimeList" :key="index">
-        <div class="font-weight-bolder">{{item.weekLabel}}</div>
-        <div class="mt-16 color999">{{item.business}}</div>
-      </div>
-    </div>
+      </b-col>
+    </b-row>
   </div>
+
 </template>
 
 <script>
@@ -61,7 +74,7 @@
     watch: {
       merchantDetail: {
         handler(newVal) {
-          this.businessTimeList =  this.showBusinessTextFun(newVal)
+          this.businessTimeList = this.showBusinessTextFun(newVal)
         },
         immediate: true
       }
@@ -77,31 +90,33 @@
 </script>
 
 <style lang="scss" scoped>
-  .merchant{
+  .merchant {
     padding-top: 4.57rem;
     padding-bottom: 4.57rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    &-title{
+
+
+    &-title {
       color: #333333;
       font-weight: bolder;
       font-size: 2.57rem;
     }
-    &--info{
-      width: 37.14rem;
+
+    &--info {
+      /*width: 40%;*/
       margin-top: 1.71rem;
       border: 1px solid #E6E6E6;
       border-radius: 0.28rem;
     }
-    &--business{
-      width: 37.14rem;
+
+    &--business {
+      /*width: 40%;*/
       min-height: 10rem;
       border: 1px solid #E6E6E6;
       border-radius: 0.28rem;
     }
   }
-  .mericon{
+
+  .mericon {
     width: 1.14rem;
     height: 1.14rem;
     margin-right: 0.57rem;

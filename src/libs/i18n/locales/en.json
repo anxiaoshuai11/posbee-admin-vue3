@@ -188,7 +188,7 @@
   "selectDeviceType": "Please select your device type",
   "deviceIOSmodeOne": "Option 1: Scan to download with an Apple device",
   "deviceIOSmodeTwo": "Option 2: Search for 'POSBEE POS' in the App Store and download it.",
-  "deviceIOSmodeTwoTestFlight": "方式2：App Store 中搜索并安装 TestFlight，然后在iOS设备上打开以下链接：",
+  "deviceIOSmodeTwoTestFlight": "Option 2: Download Testflight from the App Store, then open the following link on your iOS device:",
   "deviceAndroidModeOne": "Option 1: Scan to download with an Android device",
   "deviceAndroidModeTwo": "Option 2: ",
   "downloadPackage": "Click to download the package",
