@@ -62,12 +62,13 @@
       }
     },
     data() {
+      let baseUrl = 'https://s3.us-east-2.amazonaws.com/www.posbee.com'
       //产品
       this.productTypeOption = [
         //POS
-        {label: 'POSBEE Business', value: 1, appUrl: 'https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-store/download/prod_download_biz.png'},
+        {label: 'POSBEE Business', value: 1, iosDow: 'https://testflight.apple.com/join/UCJfjqAw', androidDow: `${baseUrl}/posbee-store/download/POSBEE_Business.apk`, appUrl: `${baseUrl}/posbee-store/download/prod_download_biz.png`},
         //便携POS
-        {label: 'POSBEE Wait', value: 2, waitUrl: 'https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-kiosk/download/prod_download_wait.png'}
+        {label: 'POSBEE Wait', value: 2,iosDow: 'https://testflight.apple.com/join/sqqYVnuq', androidDow: `${baseUrl}/posbee-kiosk/download/POSBEE_Wait.apk`, appUrl: `${baseUrl}/posbee-kiosk/download/prod_download_wait.png`}
       ]
       this.systemTypeOption = [
         //IOS设备

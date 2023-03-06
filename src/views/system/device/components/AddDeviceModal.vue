@@ -115,7 +115,11 @@
               <!--方式1: 使用苹果设备扫码安装-->
               <div class="color999">{{$t('deviceIOSmodeOne')}}</div>
               <!--方式2: App Store 搜索 POSBEE POS 下载-->
-              <div class="color999">{{$t('deviceIOSmodeTwo')}}</div>
+              <!--<div class="color999">{{langReplace($t('deviceIOSmodeTwo'), 'POSBEE Business')}}</div>-->
+              <div class="color999">
+                <span>{{$t('deviceIOSmodeTwoTestFlight')}}</span>
+                <a :href="deviceForm.deviceType.iosDow" target="_blank">{{deviceForm.deviceType.iosDow}}</a>
+              </div>
             </div>
             <div class="remark" v-show="systemType === 'android'">
               <!--方式1: 使用安卓设备扫码安装-->
@@ -124,7 +128,7 @@
                 <!--方式2: -->
                 <span class="color999">{{$t('deviceAndroidModeTwo')}}</span>
                 <!--下载安装包-->
-                <a style="text-decoration:underline; color: #695AFF;" href="https://s3.us-east-2.amazonaws.com/www.posbee.com/posbee-store/download/POSBEE_Business.apk">{{$t('downloadPackage')}}</a>
+                <a style="text-decoration:underline; color: #695AFF;" :href="deviceForm.deviceType.androidDow">{{$t('downloadPackage')}}</a>
               </div>
             </div>
           </div>

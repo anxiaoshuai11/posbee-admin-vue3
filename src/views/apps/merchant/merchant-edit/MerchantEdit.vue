@@ -215,9 +215,9 @@
           </b-col>
         </b-row>
         <b-row>
-          <b-col sm="12" md="12" lg="7">
-            <DaySet ref="DaySet" v-model="daySetTimeArr" v-show="limitTmeType.type === 'day'"></DaySet>
-            <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-show="limitTmeType.type === 'week'"></WeekSet>
+          <b-col sm="12" md="12" lg="">
+            <DaySet ref="DaySet" v-model="daySetTimeArr" v-if="limitTmeType.type === 'day'"></DaySet>
+            <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-if="limitTmeType.type === 'week'"></WeekSet>
           </b-col>
         </b-row>
         <!--高级设置-->
@@ -433,14 +433,8 @@ export default {
           placeId: res.placeId || ''
         }
         this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
-        //按天
-        if(res.businessTimeType === 1) {
-          this.setDayAvailableTimeVO(JSON.parse(res.businessTime))
-        }
-        //按周
-        if(res.businessTimeType === 2) {
-          this.setWeekAvailableTimeVO(res.businessTimeList)
-        }
+        this.setDayAvailableTimeVO(JSON.parse(res.businessTime))
+        this.setWeekAvailableTimeVO(res.businessTimeList)
       })
     },
     removeItem(idx) {
