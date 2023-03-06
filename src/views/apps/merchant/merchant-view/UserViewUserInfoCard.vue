@@ -176,7 +176,6 @@ export default {
       handler(newVal) {
         if(newVal) {
           this.businessTimeList = this.showBusinessTextFun(newVal)
-          console.log("===businessTimeList==", businessTimeList)
         }
       },
       immediate: true

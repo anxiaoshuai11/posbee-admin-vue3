@@ -433,8 +433,12 @@ export default {
           placeId: res.placeId || ''
         }
         this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
-        this.setDayAvailableTimeVO(JSON.parse(res.businessTime))
-        this.setWeekAvailableTimeVO(res.businessTimeList)
+        if(JSON.parse(res.businessTime)?.length) {
+          this.setDayAvailableTimeVO(JSON.parse(res.businessTime))
+        }
+        if(res.businessTimeList.hasOwnProperty('1')) {
+          this.setWeekAvailableTimeVO(res.businessTimeList)
+        }
       })
     },
     removeItem(idx) {

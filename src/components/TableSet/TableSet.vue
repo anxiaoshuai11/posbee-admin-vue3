@@ -95,11 +95,9 @@
             item.label = this.$t(item.i18Label)
             return item
           })
-
-
+          this.columnsArr = JSON.parse(JSON.stringify(arr))
+          this.filterColumns = JSON.parse(JSON.stringify(arr))
           if(!this.headerType) {
-            this.columnsArr = JSON.parse(JSON.stringify(arr))
-            this.filterColumns = JSON.parse(JSON.stringify(arr))
             return
           }
           get_table_header({
@@ -126,12 +124,12 @@
     },
     methods: {
       updateTableHeader() {
+
         update_table_header({
           htmlJson: JSON.stringify(this.columnsArr),
           merchantId: this.userInfo.merchantId,
           type: this.headerType
         }).then(() => {
-          console.log("插入成功")
         })
       },
       searchFun() {

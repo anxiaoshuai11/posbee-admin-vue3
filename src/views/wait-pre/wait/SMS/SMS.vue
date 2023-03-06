@@ -79,12 +79,14 @@
     <SmsTemplate
       id="seatTime"
       smsId="seatTime"
-      class="mt-12 smsPosition"
+      class="mt-12 smsPosition pt-40"
       :defaultHTML="SMSsetting.shortEnSms"
       previewRemark="Plz txt a number from 0~5"
       :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
-      @saveBtn="(val) => saveBtn(val, 'seatTime')"
+      :showSaveBtn="false"
+      @change="seatTimeTemplateChange"
       >
+      <!--@saveBtn="(val) => saveBtn(val, 'seatTime')"-->
       <div slot="top">
         <b-row class="mb-1">
           <b-col lg="5" md="12" class="d-flex align-items-center">
@@ -110,13 +112,13 @@
     <SmsTemplate
       id="reply"
       smsId="reply"
-      class="mt-12 smsPosition"
+      class="smsPosition"
       :showSwitch="false"
       :defaultHTML="SMSsetting.feedbackSecondEnSms"
       :title="$t('template.reply')"
       :defaultVariable="['feedback_url']"
-      @saveBtn="(val) => saveBtn(val, 'reply')"
-      @switchChange="(val) => switchChange(val, 'reply')">
+      @saveBtn="(val) => saveBtn(val, 'replyAndSeatTime')"
+      >
     </SmsTemplate>
     <SideNavigation :positionId="positionId" :positionArr="positionArr"></SideNavigation>
   </div>
@@ -157,6 +159,8 @@
         signInSwitch: false,
         seatSwitch: false,
         seatTimeSwitch: false,
+        //入座后，发送邀请评分信息（双向短信）
+        seatTimeTemplate: {},
         //入座后等待多久发送
         feedbackTime: '',
         //服务的获取的页面配置
@@ -229,16 +233,39 @@
             this.$message.success()
           })
         }else if(type === 'seatTime') {
-          params = {
-            ...params,
-            feedbackTime: this.feedbackTime
-          }
-          wait_sms_feedback_content(params).then(() => {
-            this.$message.success()
-          })
+          // params = {
+          //   ...params,
+          //   feedbackTime: this.feedbackTime
+          // }
+          // wait_sms_feedback_content(params).then(() => {
+          //   this.$message.success()
+          // })
         }else if (type === 'reply') {
 
-          wait_sms_feedback_second_content(params).then(() => {
+          // wait_sms_feedback_second_content(params).then(() => {
+          //   this.$message.success()
+          // })
+        }else if(type === 'replyAndSeatTime') {
+          const p1 = new Promise((resolve, reject) => {
+            let params = {
+              merchantId: this.userInfo.merchantId,
+              text: this.seatTimeTemplate.submitText || '',
+              feedbackTime: this.feedbackTime
+            }
+            wait_sms_feedback_content(params).then(() => {
+              resolve()
+            }).catch(() => {
+              reject()
+            })
+          })
+          const p2 = new Promise((resolve, reject) => {
+            wait_sms_feedback_second_content(params).then(() => {
+              resolve()
+            }).catch(() => {
+              reject()
+            })
+          })
+          Promise.all([p1, p2]).then(() => {
             this.$message.success()
           })
         }
@@ -289,6 +316,9 @@
             this.seatTimeSwitch = !val.switch
           })
         }
+      },
+      seatTimeTemplateChange(val) {
+        this.seatTimeTemplate = val
       },
       //059123163339  3米3
       getWaitSMSinvite() {

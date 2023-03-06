@@ -80,7 +80,7 @@
           name="check-button"
           switch
           inline
-          @change="mobileLimitEnable = !mobileLimitEnable"
+          @change="mobileLimitEnableChange"
         ></b-form-checkbox>
         <!--保存-->
         <b-button class="w-95 "  variant="primary" @click="limitNumSave">{{$t('save')}}</b-button>
@@ -183,6 +183,9 @@
           this.$message.success()
         })
       },
+      mobileLimitEnableChange(val) {
+        this.mobileLimitEnable = val
+      },
       limitNumSave() {
         if(!this.limitNum.trim()) {
           return
@@ -200,13 +203,13 @@
         })
         //每天一个手机号允许预约的次数开关
         const p2 = new Promise((resolve, reject) => {
-          console.log("==mobileLimitEnable===",this.mobileLimitEnable)
           let params = {
             enable: this.mobileLimitEnable ? 1 : 0
           }
           set_online_mobile_enable(merchantId, params).then(res => {
             resolve()
           }).catch(() => {
+            this.mobileLimitEnable = !this.mobileLimitEnable
             reject()
           })
         })

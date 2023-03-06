@@ -76,12 +76,14 @@
     <SmsTemplate
       id="seatAfter"
       smsId="seatAfter"
-      class="mt-12 smsPrePos"
-      :defaultHTML="SMSsetting.seatEnSms"
+      class="mt-12 smsPrePos pt-40"
+      :defaultHTML="SMSsetting.feedbackEnSms"
       previewRemark="Plz txt a number from 0~5"
       :defaultVariable="['merchant_name', 'customer_name', 'feedback_url']"
-      @saveBtn="(val) => saveBtn(val, 'seatAfter')"
+      :showSaveBtn="false"
+      @change="seatAfterTemplateChange"
      >
+      <!--@saveBtn="(val) => saveBtn(val, 'seatAfter')"-->
       <div slot="top">
         <b-row class="mb-1">
           <b-col lg="5" md="12" class="d-flex align-items-center">
@@ -103,18 +105,17 @@
         </b-row>
       </div>
     </SmsTemplate>
-    <!--预约的时间已到点，发送该消息-->
+    <!--有回复时，自动发送该信息-->
     <SmsTemplate
-      id="arrivalPoint"
-      smsId="arrivalPoint"
-      class="mt-12 smsPrePos"
+      id="replyPre"
+      smsId="replyPre"
+      class="smsPrePos"
       :showSwitch="false"
-      :defaultSwitch="false"
-      :defaultHTML="SMSsetting.tableReadyEnSms"
-      :title="$t('template.arrivalPoint')"
-      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
-      @saveBtn="ontimeSave"
-      >
+      :defaultHTML="SMSsetting.feedbackSecondEnSms"
+      :title="$t('template.reply')"
+      :defaultVariable="['feedback_url']"
+      @saveBtn="(val) => saveBtn(val, 'replyPreAndSeatAfter')"
+      @switchChange="(val) => switchChange(val, 'replyPre')">
     </SmsTemplate>
     <!--提醒已预约的客户准时到店-->
     <div id="onTime" class="default-card mt-12 p-40 p-xs-28 smsPrePos">
@@ -206,17 +207,18 @@
       <!--保存-->
       <b-button class="w-95 mt-40"  variant="primary" @click="remindSaveBtn">{{$t('save')}}</b-button>
     </div>
-    <!--有回复时，自动发送该信息-->
+    <!--预约的时间已到点，发送该消息-->
     <SmsTemplate
-      id="replyPre"
-      smsId="replyPre"
+      id="arrivalPoint"
+      smsId="arrivalPoint"
       class="mt-12 smsPrePos"
       :showSwitch="false"
-      :defaultHTML="SMSsetting.feedbackSecondEnSms"
-      :title="$t('template.reply')"
-      :defaultVariable="['feedback_url']"
-      @saveBtn="(val) => saveBtn(val, 'replyPre')"
-      @switchChange="(val) => switchChange(val, 'replyPre')">
+      :defaultSwitch="false"
+      :defaultHTML="SMSsetting.tableReadyEnSms"
+      :title="$t('template.arrivalPoint')"
+      :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
+      @saveBtn="ontimeSave"
+    >
     </SmsTemplate>
     <SideNavigation :positionId="positionId" :positionArr="positionArr"></SideNavigation>
   </div>
@@ -261,6 +263,8 @@
         merchantDeleteAutoSwitch: false,
         seatAfterSwitch: false,
         seatAutoSwitch: false,
+        //入座后
+        seatAfterTemplate: {},
         SMSsetting: {},
         autoRemindSettingVO: {},
         feedbackTime: '',
@@ -340,6 +344,7 @@
           this.merchantDeleteAutoSwitch = res.deleteSmsEnable === 1
           this.seatAutoSwitch = res.enableSeatSms === 1
           this.seatAfterSwitch = res.feedbackEnable === 1
+          // this.feedbackTime = String(res.seatSmsTime)
           //是否开启自动提醒短信 0->关闭 1->开启
           this.remindSwitch = autoRemindSettingVO.autoRemindEnable === 1
           //1->单向短信 2->双向短信
@@ -459,13 +464,27 @@
           reservation_seated_content(params).then(() => {
             this.$message.success()
           })
-        }else if (type === 'seatAfter') {
-          params.feedbackTime = this.feedbackTime
-          reservation_feedback_content(params).then(() => {
-            this.$message.success()
+        }else if(type === 'replyPreAndSeatAfter') {
+          const p1 = new Promise((resolve, reject) => {
+            let params = {
+              merchantId,
+              text: this.seatAfterTemplate.submitText || '',
+              feedbackTime: this.feedbackTime
+            }
+            reservation_feedback_content(params).then(() => {
+              resolve()
+            }).catch(() => {
+              reject()
+            })
           })
-        }else if(type === 'replyPre') {
-          reservation_feedback_second_content(params).then(() => {
+          const p2 = new Promise((resolve, reject) => {
+            reservation_feedback_second_content(params).then(() => {
+              resolve()
+            }).catch(() => {
+              reject()
+            })
+          })
+          Promise.all([p1, p2]).then(() => {
             this.$message.success()
           })
         }
@@ -555,6 +574,9 @@
         reservation_ontime_content(params).then(() => {
           this.$message.success()
         })
+      },
+      seatAfterTemplateChange(val) {
+        this.seatAfterTemplate = val
       }
     }
   }
