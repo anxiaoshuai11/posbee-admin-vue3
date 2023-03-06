@@ -106,7 +106,7 @@
             merchantId: this.userInfo.merchantId,
             type: this.headerType
           }).then((res) => {
-            if(res) {
+            if(JSON.parse(res)?.length > 0) {
               let columns = JSON.parse(res).map(item => {
                 item.label = this.$t(item.i18Label)
                 return item
@@ -131,7 +131,7 @@
           merchantId: this.userInfo.merchantId,
           type: this.headerType
         }).then(() => {
-
+          console.log("插入成功")
         })
       },
       searchFun() {
