@@ -164,6 +164,10 @@ export default {
       let curLocale = localStorage.getItem('posbee_lang')
       if(curLocale === 'zh-hans') {
         document.body.style = 'font-family: ""'
+        // let root = document.querySelector(":root")
+        // root.style.setProperty("--font-family-monospace","")
+        // root.style.setProperty("--font-family-sans-serif","")
+        // document.documentElement.style.setProperty("--font-family-sans-serif", "");
       }
     }
   }

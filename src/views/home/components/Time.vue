@@ -1,7 +1,7 @@
 <template>
   <div class="default-card timeWrp w-100 d-flex align-items-center justify-content-center flex-sm-column flex-xs-column flex-lg-row">
     <div class="title">Hi，{{userInfo.username}}</div>
-    <div class="time ml-65 d-flex align-items-center ml-sm-0 ml-xs-0 mt-md-12 mt-sm-12 mt-xs-12">
+    <div class="time d-flex align-items-center pr-lg-20 mt-xs-12 mt-sm-12 mt-md-12">
       <div class="time--item">{{timeObj.hours}}</div>
       <div class="time--roundWrp">
         <div class="round"></div>
@@ -116,7 +116,5 @@
     font-weight: bolder;
     font-size: 2rem;
   }
-  .ml-65{
-    margin-left: 4.64rem;
-  }
+
 </style>

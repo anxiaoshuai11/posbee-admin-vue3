@@ -1,12 +1,13 @@
 <template>
   <div class="default-card merchant pl-xs-20 pr-xs-20">
     <b-row>
-      <b-col class="d-flex flex-xs-column justify-content-center align-items-center">
+      <b-col class="d-flex flex-column justify-content-center align-items-center">
         <b-avatar
           size="6.85rem"
           :src="merchantDetail.logo"
           variant="light-primary"
           class="badge-minimal"
+          style="border: 1px solid #E6E6E6;"
         >
           <feather-icon v-if="!merchantDetail.logo" icon="UserIcon" size="40"/>
         </b-avatar>
@@ -16,7 +17,7 @@
     <b-row class="d-flex justify-content-center">
       <!--店铺信息-->
       <b-col lg="6" md="12" sm="12">
-        <div class="merchant--info d-flex justify-content-between align-items-center p-20">
+        <div class="merchant--info d-sm-flex justify-content-between align-items-center p-20">
           <div>
             <div class="d-flex align-items-center">
               <img class="mericon" src="../../../assets/image/svg/mobile.svg" alt="">
@@ -30,8 +31,8 @@
           <b-button
             v-ripple.400="'rgba(113, 102, 240, 0.15)'"
             variant="primary"
-            class="xs-dis-none"
             @click="toEditMerchant"
+            class="mt-xs-12"
           >
             {{$t('goToEdit')}}
           </b-button>
@@ -93,8 +94,6 @@
   .merchant {
     padding-top: 4.57rem;
     padding-bottom: 4.57rem;
-
-
     &-title {
       color: #333333;
       font-weight: bolder;
