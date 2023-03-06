@@ -11,18 +11,16 @@ import {
   Steps,
   Step
 } from 'element-ui';
-import localeEn from 'element-ui/lib/locale/lang/en' // 引入英文语言包
+import langEN from 'element-ui/lib/locale/lang/en' // 引入英文语言包
 import localezhhans from 'element-ui/lib/locale/lang/zh-CN' // 引入英文语言包
 import { setLocale } from 'element-ui/lib/locale'
-let locale = localeEn
+import locale from 'element-ui/lib/locale'
 
 //中英文切换
 let curLocale = localStorage.getItem('posbee_lang')
-// if(curLocale === 'zh-hans') {
-//   Vue.use(ElementUI, { locale })
-// }else {
-//   Vue.use(ElementUI, { locale })
-// }
+if(curLocale === 'en') {
+  locale.use(langEN)
+}
 
 
 
@@ -33,5 +31,3 @@ Vue.component(DatePicker.name, DatePicker);
 Vue.component(TimePicker.name, TimePicker);
 Vue.component(Button.name, Button);
 Vue.component(ColorPicker.name, ColorPicker);
-Vue.component(Steps.name, Steps);
-Vue.component(Step.name, Step);
