@@ -3,42 +3,45 @@
     <div class="default-card p-40">
       <!--添加标签类别-->
       <b-button class="mb-32" variant="primary" size="sm" @click="addNewCategoryFun">{{$t('addTagCategory')}}</b-button>
-      <div class="w-100 bgFAFAFF pt-32 pl-32 pr-40 pb-32 mb-12" v-for="(item, index) in categoryArr" :key="index">
-        <div class="d-flex justify-content-between">
-          <div class="color333">{{item.categoryName}}</div>
-          <div>
-            <!--添加选项-->
-            <b-button variant="flat-primary" class="p-0" @click="tagFun(item, true)">{{$t('addOption')}}</b-button>
-            <!--编辑-->
-            <b-button variant="flat-primary" class="p-0 ml-20" @click="tagFun(item, false)">{{$t('edit')}}</b-button>
-            <b-button variant="flat-primary" class="p-0 ml-20" v-if="item.categoryId" @click="deleteCategory(item)">{{$t('delete')}}</b-button>
-            <!--上移-->
-            <b-button v-if="index > 1" variant="flat-primary" class="p-0 ml-20" @click="moveTopFun(index)">{{$t('moveUp')}}</b-button>
-            <!--下移-->
-            <b-button v-if="showMoveBottom(item, index)" variant="flat-primary" class="p-0 ml-20" @click="moveBottomFun(index)">{{$t('moveDown')}}</b-button>
-          </div>
-        </div>
-        <draggable
-          v-model="item.tagList"
-          class="d-flex mt-30 flex-wrap"
-          group="site"
-          animation="300"
-          dragClass="dragClass"
-          ghostClass="ghostClass"
-          chosenClass="chosenClass"
-          @start="onStart"
-          @end="(val) => onEnd(val, item)"
-        >
-          <div
-            class="tag d-flex align-items-center mt-lg-1 mt-md-1 mt-sm-1 mr-lg-2 mr-md-1 mr-sm-1"
-            :style="setTagBg(item.color)"
-            v-for="(tag, index) in item.tagList" :key="index">
-            <span class="mr-8 font-small-2" :style="`color: ${item.color}`">{{tag.tagName}}</span>
-            <div @click="deleteTagFun(tag)">
-              <IconCloseSVG size="12" :fill="item.color"></IconCloseSVG>
+      <div class="w-100 border-e6e6e6 p-20 mb-12 d-flex mr-12" v-for="(item, index) in categoryArr" :key="index">
+        <feather-icon icon="ListIcon" size="24"/>
+        <div class="w-100 ml-12">
+          <div class="d-flex justify-content-between">
+            <div class="color333 font-weight-bolder">{{item.categoryName}}</div>
+            <div>
+              <!--添加选项-->
+              <b-button variant="flat-primary" class="p-0" @click="tagFun(item, true)">{{$t('addOption')}}</b-button>
+              <!--编辑-->
+              <b-button variant="flat-primary" class="p-0 ml-20" @click="tagFun(item, false)">{{$t('edit')}}</b-button>
+              <b-button variant="flat-primary" class="p-0 ml-20" v-if="item.categoryId" @click="deleteCategory(item)">{{$t('delete')}}</b-button>
+              <!--上移-->
+              <b-button v-if="index > 1" variant="flat-primary" class="p-0 ml-20" @click="moveTopFun(index)">{{$t('moveUp')}}</b-button>
+              <!--下移-->
+              <b-button v-if="showMoveBottom(item, index)" variant="flat-primary" class="p-0 ml-20" @click="moveBottomFun(index)">{{$t('moveDown')}}</b-button>
             </div>
           </div>
-        </draggable>
+          <draggable
+            v-model="item.tagList"
+            class="d-flex flex-wrap"
+            group="site"
+            animation="300"
+            dragClass="dragClass"
+            ghostClass="ghostClass"
+            chosenClass="chosenClass"
+            @start="onStart"
+            @end="(val) => onEnd(val, item)"
+          >
+            <div
+              class="tag d-flex align-items-center mt-lg-20 mt-md-20 mt-sm-20 mr-lg-2 mr-md-1 mr-sm-1"
+              :style="setTagBg(item.color)"
+              v-for="(tag, index) in item.tagList" :key="index">
+              <span class="mr-8 font-small-2" :style="`color: ${item.color}`">{{tag.tagName}}</span>
+              <div @click="deleteTagFun(tag)">
+                <IconCloseSVG size="12" :fill="item.color"></IconCloseSVG>
+              </div>
+            </div>
+          </draggable>
+        </div>
       </div>
     </div>
     <ActionTagModal

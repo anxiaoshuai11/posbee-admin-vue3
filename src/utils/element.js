@@ -14,13 +14,14 @@ import {
 import localeEn from 'element-ui/lib/locale/lang/en' // 引入英文语言包
 import localezhhans from 'element-ui/lib/locale/lang/zh-CN' // 引入英文语言包
 import { setLocale } from 'element-ui/lib/locale'
+let locale = localeEn
 
 //中英文切换
-// let curLocale = localStorage.getItem('posbee_lang')
+let curLocale = localStorage.getItem('posbee_lang')
 // if(curLocale === 'zh-hans') {
-//   Vue.use(ElementUI, { locale: localezhhans })
+//   Vue.use(ElementUI, { locale })
 // }else {
-//   Vue.use(ElementUI, { locale: localeEn })
+//   Vue.use(ElementUI, { locale })
 // }
 
 

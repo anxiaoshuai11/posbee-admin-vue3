@@ -49,7 +49,7 @@
       },
       copyFun() {
         copyText({
-          content: `${location.origin}/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
+          content: `https://wait.posbee.app/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
         }).then(() => {
           //复制预约网址成功！
           this.$message.success(this.$t('copyReservationUrlSuccess'))

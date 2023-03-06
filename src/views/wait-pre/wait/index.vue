@@ -59,7 +59,7 @@
       },
       copyFun() {
         copyText({
-          content: `${location.origin}/checkin/wait/mid-${this.merchantDetail.mid}`
+          content: `https://checkin.posbee.app/checkin/wait/mid-${this.merchantDetail.mid}`
         }).then(() => {
           //复制预约网址成功！
           this.$message.success(this.$t('copyWaitUrlSuccess'))
