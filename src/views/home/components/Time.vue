@@ -1,7 +1,7 @@
 <template>
   <div class="default-card timeWrp w-100 d-flex align-items-center justify-content-center flex-sm-column flex-xs-column flex-lg-row">
     <div class="title">Hi，{{userInfo.username}}</div>
-    <div class="time d-flex align-items-center pr-lg-20 mt-xs-12 mt-sm-12 mt-md-12">
+    <div class="time d-flex  align-items-center pl-lg-64 pr-lg-20 mt-xs-12 mt-sm-12 mt-md-12">
       <div class="time--item">{{timeObj.hours}}</div>
       <div class="time--roundWrp">
         <div class="round"></div>
