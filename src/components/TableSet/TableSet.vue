@@ -95,10 +95,11 @@
             item.label = this.$t(item.i18Label)
             return item
           })
-          this.columnsArr = JSON.parse(JSON.stringify(arr))
-          this.filterColumns = JSON.parse(JSON.stringify(arr))
+
 
           if(!this.headerType) {
+            this.columnsArr = JSON.parse(JSON.stringify(arr))
+            this.filterColumns = JSON.parse(JSON.stringify(arr))
             return
           }
           get_table_header({
@@ -113,7 +114,7 @@
               this.columnsArr = JSON.parse(JSON.stringify(columns))
               this.filterColumns = JSON.parse(JSON.stringify(columns))
               this.$nextTick(() => {
-                this.$emit('change', [...columns, {...this.actionObj}])
+                this.$emit('change', [...columns.filter(item => item.active), {...this.actionObj}])
               })
             }else {
               this.updateTableHeader()
