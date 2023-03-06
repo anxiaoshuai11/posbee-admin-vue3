@@ -40,7 +40,7 @@
   "waitDetail": "Waiting Details Page",
   "orderStatus": "Reservation Status",
   "orderNumber": "Order Number",
-  "creatTime": "create time",
+  "creatTime": "Create Time",
   "waitEstimatedTime": "Waiting / Expected Wait Time",
   "estimatedTime": "Expected Wait Time",
   "source": "Type",
@@ -292,11 +292,11 @@
 
 
   "placeholder": {
-    "nameAndMobile": "Search for customer's name or phone number",
-    "deviceInputRequired": "Device name is required. Example: cashier-station",
+    "nameAndMobile": "Customer's name or phone number",
+    "deviceInputRequired": "Required. Example: cashier-station",
     "enterEmail": "Please enter the email address",
     "enterDeviceCodeMobile": "Please enter the phone number",
-    "enterDeviceCode": "Please enter the device name or the device code",
+    "enterDeviceCode": "Device name or Device code",
     "enterCategoryName": "Please enter the category name",
     "smsTemplate": "Compose the SMS content and insert variables in any order",
     "enterContent": "Please enter the content"
