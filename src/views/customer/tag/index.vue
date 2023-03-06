@@ -7,18 +7,20 @@
       <draggable
         v-model="categoryArr"
         class="d-flex flex-wrap"
-        group="site"
+        group="categoryArr"
         animation="300"
         dragClass="dragClass"
         ghostClass="ghostClass"
         chosenClass="chosenClass"
         filter=".disableDrag"
-        @start=""
-        @move="dragCategoryMove"
-        @end=""
+        @start="dragCategoryStart"
+        :move="dragCategoryMove"
+        @end="dragCategoryEnd"
       >
         <div class="w-100 border-e6e6e6 p-20 mb-12 d-flex mr-12" :class="disableDragFun(item)" v-for="(item, index) in categoryArr" :key="index">
-          <feather-icon class="canDragon" icon="ListIcon" size="24"/>
+          <div style="width: 1.71rem; height: 1.71rem">
+            <feather-icon class="canDragon" icon="ListIcon" size="24" v-show="item.categoryId"/>
+          </div>
           <div class="w-100 ml-12">
             <div class="d-flex justify-content-between">
               <div class="color333 font-weight-bolder">{{item.categoryName}}</div>
@@ -33,7 +35,7 @@
             <draggable
               v-model="item.tagList"
               class="d-flex flex-wrap"
-              group="site"
+              group="tagList"
               animation="300"
               dragClass="dragClass"
               ghostClass="ghostClass"
@@ -194,11 +196,32 @@
           this.getTagCategoryList()
         })
       },
+      dragCategoryStart() {
+        this.oldCategoryArr = this.categoryArr
+      },
       dragCategoryEnd(val, item) {
-
+        //默认的大类default不需要排序
+        let needSort = this.categoryArr.filter(item => {
+          return item.categoryId
+        })
+        let sorts = needSort.map((item, index) => {
+          return {
+            id: item.categoryId || '',
+            sort: index + 1
+          }
+        })
+        category_sort({sorts}).then(() => {
+          this.$message.success()
+        }).catch(() => {
+          this.categoryArr = this.oldCategoryArr
+        })
       },
       dragCategoryMove(e) {
-        console.log("====e", e)
+        //relatedContext: 将停靠的对象,设置为false表示不允许停靠和拖拽
+        if(e.relatedContext.element.categoryId === 0) {
+          return false
+        }
+        return true
       }
     }
   }

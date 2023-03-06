@@ -344,7 +344,7 @@
           this.merchantDeleteAutoSwitch = res.deleteSmsEnable === 1
           this.seatAutoSwitch = res.enableSeatSms === 1
           this.seatAfterSwitch = res.feedbackEnable === 1
-          // this.feedbackTime = String(res.seatSmsTime)
+          this.feedbackTime = String(res.seatSmsTime)
           //是否开启自动提醒短信 0->关闭 1->开启
           this.remindSwitch = autoRemindSettingVO.autoRemindEnable === 1
           //1->单向短信 2->双向短信
