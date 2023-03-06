@@ -1,5 +1,5 @@
 <template>
-  <div class="default-card p-40 p-xs-28">
+  <div class="default-card p-40 p-xs-28" style="min-height: 46.42rem">
     <div class="mb-16">
       <b-row class="w-100 m-0">
         <b-col lg="6" md="12" sm="12" class="border-e6e6e6 pt-28 pl-40 pr-40 pb-28 p-xs-24 d-sm-flex justify-content-between align-items-center">
