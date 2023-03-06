@@ -59,7 +59,8 @@
       },
       copyFun() {
         copyText({
-          content: `https://checkin.posbee.app/checkin/wait/mid-${this.merchantDetail.mid}`
+          //https://wait.posbee.app/wait/mid-Mto1C7Ht
+          content: `https://wait.posbee.app/wait/mid-${this.merchantDetail.mid}`
         }).then(() => {
           //复制预约网址成功！
           this.$message.success(this.$t('copyWaitUrlSuccess'))
