@@ -233,9 +233,9 @@
   "outBusiness": "Closed",
   "customerTags": "Customer Tags",
   "customerManagement": "Customer",
-  "product": "产品",
-  "startTime": "开始时间",
-  "endTime": "结束时间",
+  "product": "Product",
+  "startTime": "Start Time",
+  "endTime": "End Time",
 
   "template": {
     "takeNum": "Invite message",

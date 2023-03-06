@@ -1,40 +1,43 @@
 <template>
-  <div class="pb-24">
-    <div class="default-card p-xs-24 p-sm-40 p-md-40 p-lg-40"
-         style="min-height: 22rem">
-      <div class="d-flex justify-content-between">
+  <div class="default-card merchant">
+    <b-avatar
+      size="6.85rem"
+      :src="merchantDetail.logo"
+      variant="light-primary"
+      class="badge-minimal"
+    >
+      <feather-icon v-if="!merchantDetail.logo" icon="UserIcon" size="40" />
+    </b-avatar>
+    <div class="merchant-title mt-20">{{merchantDetail.merchantName}}</div>
+    <!--店铺信息-->
+    <div class="merchant--info d-flex justify-content-between align-items-center p-20">
+      <div>
         <div class="d-flex align-items-center">
-          <b-avatar
-            size="4.57rem"
-            :src="merchantDetail.logo"
-            variant="light-primary"
-            class="badge-minimal"
-          >
-            <feather-icon v-if="!merchantDetail.logo" icon="UserIcon" size="40" />
-          </b-avatar>
-          <div class="ml-16">
-            <div class="font-weight-bolder color333">{{merchantDetail.merchantName}}</div>
-            <div class="mt-8 color999">+1 {{merchantDetail.concatMobile}}</div>
-            <div class="mt-8 color999">{{merchantDetail.address}}</div>
-          </div>
+          <img class="mericon" src="../../../assets/image/svg/mobile.svg" alt="">
+          <span class="color333">+1 {{merchantDetail.concatMobile}}</span>
         </div>
-        <div class="d-flex align-items-center ml-sm-12"  @click="toEditMerchant">
-          <!--前往编辑-->
-          <b-button
-            v-ripple.400="'rgba(113, 102, 240, 0.15)'"
-            variant="flat-primary"
-            class="p-0 xs-dis-none"
-          >
-            {{$t('goToEdit')}}
-          </b-button>
-          <feather-icon icon="ChevronRightIcon" size="20" />
+        <div class="d-flex align-items-center mt-20">
+          <img class="mericon" src="../../../assets/image/svg/address.svg" alt="">
+          <span class="color333">{{merchantDetail.address}}</span>
         </div>
       </div>
-
+      <b-button
+        v-ripple.400="'rgba(113, 102, 240, 0.15)'"
+        variant="primary"
+        class="xs-dis-none"
+        @click="toEditMerchant"
+      >
+        {{$t('goToEdit')}}
+      </b-button>
+    </div>
+    <!--营业时间-->
+    <div class="mt-20 p-20 merchant--business">
+      <!--账单记录-->
+      <LineTitle :title="$t('businessHours')"></LineTitle>
       <!--营业时间-->
-      <div class="mt-40">
-        <div class="font-weight-bolder color333">{{$t('businessHours')}}</div>
-        <div class="mt-16 color999" v-for="(item, index) in businessTimeList" :key="index">{{item}}</div>
+      <div class="mt-20" v-for="(item, index) in businessTimeList" :key="index">
+        <div class="font-weight-bolder">{{item.weekLabel}}</div>
+        <div class="mt-16 color999">{{item.business}}</div>
       </div>
     </div>
   </div>
@@ -71,9 +74,36 @@
       }
     }
   }
-
 </script>
 
 <style lang="scss" scoped>
-
+  .merchant{
+    padding-top: 4.57rem;
+    padding-bottom: 4.57rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    &-title{
+      color: #333333;
+      font-weight: bolder;
+      font-size: 2.57rem;
+    }
+    &--info{
+      width: 37.14rem;
+      margin-top: 1.71rem;
+      border: 1px solid #E6E6E6;
+      border-radius: 0.28rem;
+    }
+    &--business{
+      width: 37.14rem;
+      min-height: 10rem;
+      border: 1px solid #E6E6E6;
+      border-radius: 0.28rem;
+    }
+  }
+  .mericon{
+    width: 1.14rem;
+    height: 1.14rem;
+    margin-right: 0.57rem;
+  }
 </style>

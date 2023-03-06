@@ -28,6 +28,7 @@
         :style="selectStyle"
         :options="options"
         :clearable="false"
+        style="height: 38px"
         class="per-page-selector d-inline-block mx-50 mt-sm-12"
       />
     </div>

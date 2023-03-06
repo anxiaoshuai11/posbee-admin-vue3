@@ -1,21 +1,19 @@
 <template>
-  <div class="pb-24 h-100">
-    <div class="cardWrp d-flex flex-column align-items-center">
-      <div class="cardWrp-title color333 font-weight-bolder">{{$t('hello')}}，{{userInfo.username}}</div>
-      <div class="timeWrp mt-30 d-flex">
-        <div class="wrapper">{{timeObj.hours}}</div>
-        <div class="timeWrp--roundWrp mr-12 ml-12">
-          <div class="round"></div>
-          <div class="round"></div>
-        </div>
-        <div class="wrapper">{{timeObj.min}}</div>
-        <div class="timeWrp--roundWrp mr-12 ml-12">
-          <div class="round"></div>
-          <div class="round"></div>
-        </div>
-        <div class="wrapper">{{timeObj.seconds}}</div>
+  <div class="default-card timeWrp w-100 d-flex align-items-center">
+    <div class="title">Hi，{{userInfo.username}}</div>
+    <div class="time ml-65 d-flex align-items-center">
+      <div class="time--item">{{timeObj.hours}}</div>
+      <div class="time--roundWrp">
+        <div class="round"></div>
+        <div class="round"></div>
       </div>
-      <div class="mt-24">
+      <div class="time--item">{{timeObj.min}}</div>
+      <div class="time--roundWrp">
+        <div class="round"></div>
+        <div class="round"></div>
+      </div>
+      <div class="time--item">{{timeObj.seconds}}</div>
+      <div class="time-date">
         <span class="color333">{{setWeekText(timeObj.week)}}</span>
         <span class="color333 ml-24">{{timeObj.day}}</span>
       </div>
@@ -70,54 +68,55 @@
       }
     }
   }
-
 </script>
 
 <style lang="scss" scoped>
-  .cardWrp {
-    width: 100%;
-    height: 100%;
-    background-color: #ffffff;
-    padding-top: 5.71rem;
-    padding-bottom: 5.71rem;
-    box-sizing: border-box;
-    background-image: url("../../../assets/image/home/time_bg.png");
-    background-position: right bottom;
-    background-repeat: no-repeat;
-
-    &-title {
-      font-size: 1.28rem;
-    }
-  }
-
-  .timeWrp {
-    .wrapper{
-      width: 2.85rem;
-      height: 3.42rem;
-      background-color:#f5f2fe;
-      border-radius: 0.28rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #695AFF;
-      font-weight: bold;
-    }
-
-    &--roundWrp{
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      .round{
-        width: 0.28rem;
-        height: 0.28rem;
-        background-color: #695AFF;
-        border-radius: 50%;
-        &:last-child{
-          margin-top: 0.28rem;
+  .timeWrp{
+    display: flex;
+    justify-content: center;
+    padding: 4.28rem 0;
+    .time{
+      &--item{
+        width: 4rem;
+        height: 4rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #695AFF;
+        font-size: 2rem;
+        font-weight: bolder;
+        background-color: #f9f7fe;
+      }
+      &--roundWrp{
+        width: 1.4rem;
+        height: inherit;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        .round{
+          width: 0.28rem;
+          height: 0.28rem;
+          background-color: #CCCCCC;
+          border-radius: 50%;
         }
+        .round ~ .round{
+          margin-top: 0.4rem;
+        }
+      }
+      &-date{
+        color: #999999;
+        font-size: 1.42rem;
+        margin-left: 1.57rem;
       }
     }
   }
-
+  .title{
+    color: #333333;
+    font-weight: bolder;
+    font-size: 2rem;
+  }
+  .ml-65{
+    margin-left: 4.64rem;
+  }
 </style>

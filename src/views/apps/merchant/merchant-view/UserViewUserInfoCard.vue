@@ -125,7 +125,7 @@
             </th>
             <td class="pb-50">
               <div class="mt-40">
-                <div class="mt-16 color999" v-for="(item, index) in businessTimeList" :key="index">{{item}}</div>
+                <div class="mt-16 color999" v-for="(item, index) in businessTimeList" :key="index">{{item.weekLabel}}:{{item.business}}</div>
               </div>
             </td>
           </tr>
@@ -176,6 +176,7 @@ export default {
       handler(newVal) {
         if(newVal) {
           this.businessTimeList = this.showBusinessTextFun(newVal)
+          console.log("===businessTimeList==", businessTimeList)
         }
       },
       immediate: true

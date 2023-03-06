@@ -46,7 +46,10 @@ export const businessText = {
         }
       })
       this.weekArr.map(item => {
-        timeList.push(`${item.label}: ${business}`)
+        timeList.push({
+          weekLabel: item.label,
+          business: business
+        })
       })
       return timeList
     },
@@ -56,12 +59,15 @@ export const businessText = {
       let business = ''
       for (let key in businessTimeList) {
         let week = this.weekArr.find(obj => obj.dayNum === Number(key))
-        let business = `${week.label}: `
+        let business = ``
 
         //不营业
         if(businessTimeList[key][0].status === 0) {
           business = business + this.$t('outBusiness')
-          timeList.push(business)
+          timeList.push({
+            weekLabel: week.label,
+            business: business
+          })
         }else {
           //正常营业
           businessTimeList[key].map((obj, index) => {
@@ -72,7 +78,10 @@ export const businessText = {
               business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')} /`
             }
           })
-          timeList.push(business)
+          timeList.push({
+            weekLabel: week.label,
+            business: business
+          })
         }
       }
       return timeList

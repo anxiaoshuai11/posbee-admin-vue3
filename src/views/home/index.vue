@@ -1,11 +1,13 @@
 <template>
   <div>
-    <b-row class="">
-      <b-col cols="12" lg="8" sm="12">
-        <Merchant></Merchant>
-      </b-col>
-      <b-col cols="12" lg="4" sm="12">
+    <b-row>
+      <b-col cols="12" lg="12" sm="12">
         <Time></Time>
+      </b-col>
+    </b-row>
+    <b-row class="mt-16">
+      <b-col cols="12" lg="12" sm="12">
+        <Merchant></Merchant>
       </b-col>
     </b-row>
     <!--<b-row>
