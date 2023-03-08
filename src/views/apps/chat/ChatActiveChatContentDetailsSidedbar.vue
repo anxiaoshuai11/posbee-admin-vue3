@@ -41,14 +41,14 @@
 
       <!-- About -->
       <h6 class="section-label mb-1">
-        About
+        {{$t('about')}}
       </h6>
       <p>{{ contact.about }}</p>
 
       <!-- Personal Info -->
       <div class="personal-info">
         <h6 class="section-label mb-1 mt-3">
-          Personal Information
+          {{$t('Personal Information')}}
         </h6>
         <ul class="list-unstyled">
           <li class="mb-1">
@@ -90,7 +90,8 @@
               size="16"
               class="mr-75"
             />
-            <span class="align-middle">Add Tag</span>
+            <!--Add Tag-->
+            <span class="align-middle">{{$t('addTag')}}</span>
           </li>
           <li class="cursor-pointer mb-1">
             <feather-icon
@@ -98,7 +99,8 @@
               size="16"
               class="mr-75"
             />
-            <span class="align-middle">Important Contact</span>
+            <!--Important Contact-->
+            <span class="align-middle">{{$t('importantContact')}}</span>
           </li>
           <li class="cursor-pointer mb-1">
             <feather-icon
@@ -106,7 +108,8 @@
               size="16"
               class="mr-75"
             />
-            <span class="align-middle">Shared Media</span>
+            <!--Shared Media-->
+            <span class="align-middle">{{$t('sharedMedia')}}</span>
           </li>
           <li class="cursor-pointer mb-1">
             <feather-icon
@@ -114,7 +117,8 @@
               size="16"
               class="mr-75"
             />
-            <span class="align-middle">Delete Contact</span>
+            <!--Delete Contact-->
+            <span class="align-middle">{{$t('deleteContact')}}</span>
           </li>
           <li class="cursor-pointer">
             <feather-icon
@@ -122,7 +126,8 @@
               size="16"
               class="mr-75"
             />
-            <span class="align-middle">Block Contact</span>
+            <!--Block Contact-->
+            <span class="align-middle">{{$t('blockContact')}}</span>
           </li>
         </ul>
       </div>

@@ -24,8 +24,9 @@
         <div class="mb-1 start-chat-icon">
           <feather-icon icon="MessageSquareIcon" size="56" />
         </div>
+        <!--Start Conversation-->
         <h4 class="sidebar-toggle start-chat-text" @click="startConversation">
-          Start Conversation
+          {{$t('startConversation')}}
         </h4>
       </div>
 
@@ -114,7 +115,8 @@
               placeholder="Enter your message"
             />
           </b-input-group>
-          <b-button variant="primary" type="submit"> Send </b-button>
+          <!--Send-->
+          <b-button variant="primary" type="submit"> {{$t('send')}} </b-button>
         </b-form>
       </div>
     </section>

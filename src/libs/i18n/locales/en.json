@@ -351,6 +351,9 @@
   "Saturday": "Saturday",
   "Sunday": "Sunday",
 
+
+
+
   "addWaitOptions": "添加等位页的选项设置",
   "newOption": "新增选项",
   "optionHeading": "选项标题",
@@ -404,5 +407,14 @@
   "female": "Female",
   "openSMS": "Open SMS",
   "Yes": "Yes",
-  "No": "No"
+  "No": "No",
+  "startConversation": "Start Conversation",
+  "about": "About",
+  "personalInformation": "Personal Information",
+  "addTag": "Add Tag",
+  "importantContact": "Important Contact",
+  "sharedMedia": "Shared Media",
+  "deleteContact": "Delete Contact",
+  "blockContact": "Block Contact",
+  "contacts": "Contacts"
 }

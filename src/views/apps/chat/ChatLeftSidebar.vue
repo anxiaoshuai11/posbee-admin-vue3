@@ -37,7 +37,8 @@
           class="chat-user-list-wrapper list-group scroll-area"
         >
           <!-- Chats Title -->
-          <h4 class="chat-list-title">Contacts</h4>
+          <!--Contacts-->
+          <h4 class="chat-list-title">{{$t('contacts')}}</h4>
 
           <!-- Chats -->
           <ul class="chat-users-list chat-list media-list">
