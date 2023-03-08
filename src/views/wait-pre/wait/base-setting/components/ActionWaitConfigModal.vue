@@ -54,7 +54,7 @@
               #default="{ errors }"
               name="选项数量限制"
               vid="num"
-              rules="required|minMaxLimit"
+              rules="minMaxLimit"
             >
               <div class="d-flex align-items-center">
                 <b-form-input type="number" class="w-lg-112 w-md-112" v-model="form.minNum" placeholder="最少可选" onkeyup="value = value.replace(/[^\d]/g, '')"/>
