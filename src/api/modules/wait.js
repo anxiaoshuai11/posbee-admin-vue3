@@ -13,6 +13,7 @@ export function get_wait_list(params) {
 //加入类型：WAITLIST_JOIN_TYPE
 // 等位状态：WAITLIST_STATUS
 //预约的订单状态：RESERVATION_STATUS
+//等位页的选项APPLICABLE_CHANNEL
 export function get_common_dictionary(params) {
   return request({
     url: 'common/dictionary',
@@ -73,6 +74,40 @@ export function merchant_business(data) {
     data,
   })
 }
+//新增等位页面选项/merchant/options
+export function add_merchant_options(data) {
+  return request({
+    url: 'merchant/options',
+    method: 'post',
+    data,
+  })
+}
+//获取商家选项列表信息/merchant/options/list
+export function merchant_options_list(data) {
+  return request({
+    url: 'merchant/options/list',
+    method: 'post',
+    data,
+  })
+}
+
+//获取选项信息详情/merchant/options/detail/{optionId}
+export function merchant_options_detail(optionId) {
+  return request({
+    url: `merchant/options/detail/${optionId}`,
+    method: 'post',
+  })
+}
+
+//修改选项信息/merchant/options
+export function edit_options_options(data) {
+  return request({
+    url: `merchant/options`,
+    method: 'put',
+    data
+  })
+}
+
 
 //========SMS信息设置================
 

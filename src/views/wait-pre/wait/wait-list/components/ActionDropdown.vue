@@ -1,9 +1,9 @@
 <template>
   <div class="ws-noWrp">
     <!--详情-->
-    <span class="seatBtn" v-if="!showSeatBtn" @click="handleClick({type: 'detail', text: '详情'})">{{$t('details')}}</span>
+    <b-button variant="flat-primary" class="p-0" v-if="!showSeatBtn" @click="handleClick({type: 'detail', text: '详情'})">{{$t('details')}}</b-button>
     <!--入座-->
-    <span class="seatBtn" v-if="showSeatBtn" @click="handleClick({type: 'seat', text: '入座'})">{{$t('seat')}}</span>
+    <b-button variant="flat-primary" class="p-0" v-if="showSeatBtn" @click="handleClick({type: 'seat', text: '入座'})">{{$t('seat')}}</b-button>
     <b-dropdown
       variant="link"
       no-caret
@@ -11,7 +11,7 @@
     >
       <template #button-content>
         <!--更多-->
-        <span>{{$t('more')}}</span>
+        <b-button variant="flat-primary" class="p-0">{{$t('more')}}</b-button>
       </template>
       <b-dropdown-item  @click="handleClick(btn)" v-for="(btn, index) in otherBtn" :key="index">
         <!--<feather-icon icon="FileTextIcon"/>-->
@@ -116,5 +116,6 @@
 .seatBtn{
   color: #695AFF;
   cursor: pointer;
+  font-weight: 400;
 }
 </style>

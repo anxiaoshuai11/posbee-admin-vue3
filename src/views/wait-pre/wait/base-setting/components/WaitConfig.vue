@@ -1,0 +1,116 @@
+<template>
+  <div class="default-card mt-12 p-40">
+    <LineTitle title="添加等位页的选项设置"></LineTitle>
+    <b-row>
+      <b-col lg="8" md="12" sm="12">
+        <b-table
+          class="mt-20 border"
+          :items="tableData"
+          responsive="lg"
+          :fields="tableColumns"
+          show-empty
+          primary-key="id"
+          empty-text="No matching records found"
+        >
+          <template #cell(applicableChannel)="{item}">
+            <div class="ws-noWrp">{{applicableChannelText(item.applicableChannel)}}</div>
+          </template>
+          <template #cell(actions)="{item, index}">
+            <div class="d-flex align-items-center">
+              <b-button variant="flat-primary" class="p-0" @click="actionModal(item)">编辑</b-button>
+              <b-button variant="flat-primary" class="p-0 ml-20">删除</b-button>
+              <MoveSort class="ml-20" v-model="tableData" :index="index"></MoveSort>
+            </div>
+          </template>
+        </b-table>
+      </b-col>
+    </b-row>
+    <!--保存-->
+    <b-button class="mt-2 mt-40" variant="primary" @click="actionModal({})">新增选项</b-button>
+    <ActionWaitConfigModal ref="ActionWaitConfigModal" :codeValueOption="codeValueOption" :curItem="curItem"></ActionWaitConfigModal>
+  </div>
+</template>
+
+<script>
+  import ActionWaitConfigModal from './ActionWaitConfigModal'
+  import {
+    merchant_options_list,
+    get_common_dictionary,
+  } from '@/api/modules/wait'
+  import {mapState} from 'vuex'
+
+  export default {
+    components: {
+      ActionWaitConfigModal
+    },
+    data() {
+      return {
+        tableData: [],
+        tableColumns: [
+          //标题名称
+          { key: 'title', label: '选项标题', i18Label: ''},
+          //选项
+          { key: 'optionsText', label: '选项', i18Label: ''},
+          //同时适用
+          { key: 'applicableChannel', label: '同时适用', i18Label: ''},
+          //操作
+          { key: 'actions' , label: this.$t('actions'),i18Label: ''},
+        ],
+        codeValueOption: [],
+        curItem: {}
+      }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
+    mounted() {
+      this.codeValueOptionList()
+      this.merchantOptionsList()
+      this.$bus.$on('merchantOptionsList', this.merchantOptionsList)
+    },
+    methods: {
+      merchantOptionsList() {
+        merchant_options_list({merchantId: this.merchantDetail.merchantId}).then((res) => {
+          this.tableData = res?.map(item => {
+            let arr = []
+            if(item.options) {
+              arr = JSON.parse(item.options).map(op => {
+                return op.name
+              })
+            }
+            //选项
+            item.optionsText = arr.join('/')
+            return item
+          })
+        })
+      },
+      codeValueOptionList() {
+        get_common_dictionary({code: 'APPLICABLE_CHANNEL'}).then((res) => {
+          this.codeValueOption = res.codeValue
+        })
+      },
+      actionModal(item) {
+        this.curItem = item
+        this.$refs['ActionWaitConfigModal'].visible = true
+      },
+      applicableChannelText(str) {
+        if(!str) {
+          return
+        }
+        let text = ''
+        this.codeValueOption.map((item) => {
+          if(!str.includes(item.value)) {
+            return
+          }
+          text = text + item.label + '/'
+        })
+        text = text.substring(0, text.length - 1)
+        return text
+      },
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+</style>

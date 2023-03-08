@@ -302,7 +302,20 @@ WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BET
     margin: 0;
   }
 }
-
+.border-btn{
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #E6E6E6;
+  background-color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  &:hover{
+    transform: scale(1.1);
+  }
+}
 //tabs
 
 @import "./media/screen-lg";

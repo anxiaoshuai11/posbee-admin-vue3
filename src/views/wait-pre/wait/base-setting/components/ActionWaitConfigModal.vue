@@ -1,0 +1,243 @@
+<template>
+  <Modal
+    v-model="visible"
+    noCloseOnBackdrop
+    title="新增等位页面选项"
+    size="md"
+    @confirm="submitBtn"
+    @cancel="visible = false"
+  >
+    <validation-observer
+      ref="waitConfigRules"
+      tag="form"
+    >
+      <b-row class="mb-20">
+        <b-col lg="12" md="12" sm="12">
+          <!--选项标题-->
+          <b-form-group label="选项标题">
+            <validation-provider
+              #default="{ errors }"
+              name="选项标题"
+              vid="title"
+              rules="required"
+            >
+              <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
+                <b-form-input v-model="form.title" placeholder="必填，选项标题"/>
+              </b-input-group>
+              <small class="text-danger">{{ errors[0] }}</small>
+            </validation-provider>
+          </b-form-group>
+          <!--选项-->
+          <b-form-group label="选项">
+            <div v-for="(item, index) in configList" :key="index" class="d-flex align-items-center mb-16">
+              <div class="tag d-flex align-items-center" style="width: 70%">
+                <b-form-input v-model="item.name" placeholder="添加选项" />
+                <div class="w-lg-112 w-md-90 d-flex ml-1 justify-content-between">
+                  <div class="border-btn" @click="addBtn(index)">
+                    <feather-icon size="20" icon="PlusIcon"/>
+                  </div>
+                  <div class="border-btn" @click="deleteBtn(index)" v-show="configList.length > 1">
+                    <feather-icon size="20" icon="XIcon"/>
+                  </div>
+                </div>
+              </div>
+              <div class="ml-20">
+                <img
+                  class="moveImg"
+                  v-if="index === 0"
+                  src="../../../../../assets/image/common/icon-disable-move-top.svg" alt="">
+                <img
+                  class="moveImg"
+                  v-else
+                  @click="moveTopFun(index)"
+                  src="../../../../../assets/image/common/icon-move-top.svg" alt="">
+              </div>
+              <div class="ml-16">
+                <img
+                  class="moveImg"
+                  v-if="index === configList.length - 1"
+                  src="../../../../../assets/image/common/icon-disable-move-bottom.svg" alt="">
+                <img
+                  class="moveImg"
+                  v-else
+                  @click="moveBottomFun(index)"
+                  src="../../../../../assets/image/common/icon-move-bottom.svg" alt="">
+              </div>
+            </div>
+          </b-form-group>
+          <!--选项数量限制-->
+          <b-form-group label="选项数量限制">
+            <validation-provider
+              #default="{ errors }"
+              name="选项数量限制"
+              vid="num"
+              rules="required|minMaxLimit"
+            >
+              <div class="d-flex align-items-center">
+                <b-form-input type="number" class="w-lg-112 w-md-112" v-model="form.minNum" placeholder="最少可选" onkeyup="value = value.replace(/[^\d]/g, '')"/>
+                <div class="ml-12 mr-12" style="color: #D9D9D9">—</div>
+                <b-form-input type="number" class="w-lg-112 w-md-112" v-model="form.maxNum" placeholder="最多可选" onkeyup="value = value.replace(/[^\d]/g, '')"/>
+              </div>
+              <small class="text-danger">{{ errors[0] }}</small>
+            </validation-provider>
+          </b-form-group>
+          <!--选项数量限制-->
+          <b-form-group label="同时适用">
+            <div class="demo-inline-spacing">
+              <b-form-checkbox
+                class="mt-0 mb-12"
+                v-for="(item, index) in codeValueOption"
+                v-model="selected"
+                :value="item.value"
+                :key="index"
+              >
+                {{item.label}}
+              </b-form-checkbox>
+            </div>
+          </b-form-group>
+        </b-col>
+      </b-row>
+    </validation-observer>
+  </Modal>
+</template>
+<script>
+  import {
+    add_merchant_options,
+    merchant_options_detail,
+    edit_options_options
+  } from '@/api/modules/wait'
+  import {mapState} from 'vuex'
+  export default {
+    props: {
+      codeValueOption: {
+        type: Array,
+        default: () => []
+      },
+      curItem: {
+        type: Object,
+        default: () => {}
+      }
+    },
+    data() {
+      return {
+        visible: false,
+        form: {
+          title: '',
+          maxNum: 1,
+          minNum: 0,
+        },
+        configList: [
+          {name: ''}
+        ],
+        selected: [],
+      }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
+    watch: {
+      visible(newVal) {
+        if(!newVal) {
+          return
+        }
+        const {curItem} = this
+        //编辑
+        if(curItem.id) {
+          //获取详情
+          merchant_options_detail(curItem.id).then((res) => {
+            this.form = {
+              title: res.title,
+              maxNum: res.maxNum,
+              minNum: res.minNum,
+            }
+            this.configList = JSON.parse(res.options)
+            if(res.applicableChannel) {
+              this.selected = res.applicableChannel.split(',')
+            }
+          })
+          return
+        }
+        //新增的时候默认全部选中
+        this.selected = this.codeValueOption.map(item => {
+          return item.value
+        })
+      }
+    },
+    mounted() {
+      this.$extend('minMaxLimit', {
+        validate: (val) => {
+          const {form} = this
+          return Number(form.maxNum) >= Number(form.minNum)
+        },
+        message: '最多可选数量不能小于最少可选数量'
+      })
+    },
+    methods: {
+      addBtn() {
+        this.configList.push({name: ''})
+      },
+      deleteBtn(index) {
+        if(this.configList.length === 1) {
+          return
+        }
+        this.configList = this.configList?.filter((item, i) => index !== i)
+      },
+      submitBtn() {
+        this.$refs['waitConfigRules'].validate().then(success => {
+          if(!success) {
+            return
+          }
+          const {curItem} = this
+          let options = []
+          this.configList.map((item, index) => {
+            if(String(item.name).trim()) {
+              options.push({
+                sort: index + 1,
+                ...item
+              })
+            }
+          })
+          let params = {
+            ...this.form,
+            applicableChannel: this.selected.join(','),
+            options: options.length ? JSON.stringify(options) : '',
+            merchantId: this.merchantDetail.merchantId
+          }
+          //编辑
+          if(curItem.id) {
+            params.id = curItem.id
+            edit_options_options(params).then(() => {
+              this.visible = false
+              this.$bus.$emit('merchantOptionsList')
+              this.$message.success()
+            })
+          }else {
+            //新增
+            add_merchant_options(params).then(() => {
+              this.visible = false
+              this.$bus.$emit('merchantOptionsList')
+              this.$message.success()
+            })
+          }
+        })
+      },
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+  .tag{
+    padding: 0.57rem 0.57rem 0.57rem 0.85rem;
+    background-color: #FAFAFF;
+  }
+  .moveImg{
+    width: 0.78rem;
+    height: 0.78rem;
+    margin: 0;
+    cursor: pointer;
+    &:hover{
+      transform: scale(1.3);
+    }
+  }
+</style>

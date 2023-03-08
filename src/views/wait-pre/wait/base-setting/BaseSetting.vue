@@ -73,9 +73,11 @@
       <!--保存-->
       <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">{{$t('save')}}</b-button>
     </div>
+    <!--添加等位页的选项设置-->
+    <WaitConfig></WaitConfig>
     <!--客户等待时长区间设置-->
     <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
-      <div class="color333 font-weight-bolder">{{$t('customerWaitSetting')}}</div>
+      <LineTitle :title="$t('customerWaitSetting')"></LineTitle>
       <IntervalSet v-model="intervalArr" ref="IntervalSet"></IntervalSet>
       <!--保存-->
       <b-button class="w-95 mt-2" variant="primary" @click="saveIntervalBtn">{{$t('save')}}</b-button>
@@ -88,6 +90,7 @@
   import DaySet from '@/components/BusinessHours/DaySet'
   import WeekSet from '@/components/BusinessHours/WeekSet'
   import IntervalSet from './components/IntervalSet'
+  import WaitConfig from './components/WaitConfig'
   import {dateFormate} from '@/utils/time'
   import {mapState} from 'vuex'
   import {
@@ -107,7 +110,8 @@
       DaySet,
       WeekSet,
       IntervalSet,
-      TimePicker
+      TimePicker,
+      WaitConfig
     },
     mixins: [businessHours],
     data() {
