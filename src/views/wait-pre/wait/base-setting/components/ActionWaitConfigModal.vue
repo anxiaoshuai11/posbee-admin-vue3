@@ -1,8 +1,9 @@
 <template>
+  <!--新增等位页面选项-->
   <Modal
     v-model="visible"
     noCloseOnBackdrop
-    title="新增等位页面选项"
+    :title="$t('addedOptionEquipage')"
     size="lg"
     @confirm="submitBtn"
     @cancel="visible = false"
@@ -14,21 +15,21 @@
       <b-row class="mb-20 d-flex justify-content-center">
         <b-col lg="7" md="12" sm="12">
           <!--选项标题-->
-          <b-form-group label="选项标题">
+          <b-form-group :label="$t('optionHeading')">
             <validation-provider
               #default="{ errors }"
-              name="选项标题"
+              :name="$t('optionHeading')"
               vid="title"
               rules="required"
             >
               <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
-                <b-form-input v-model="form.title" placeholder="必填，选项标题"/>
+                <b-form-input v-model="form.title" :placeholder="$t('mandatorOptionTitle')"/>
               </b-input-group>
               <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
           </b-form-group>
           <!--选项-->
-          <b-form-group label="选项">
+          <b-form-group :label="$t('option')">
             <div v-for="(item, index) in configList" :key="index" class="d-flex align-items-center mb-16">
               <div class="tag d-flex align-items-center">
                 <b-form-input v-model="item.name" placeholder="添加选项" />
@@ -47,25 +48,39 @@
           <!--选项数量限制-->
           <b-form-group label="">
             <div class="d-flex">
-              <label class="font-small-4 mr-8">选项数量限制</label>
+              <!--选项数量限制-->
+              <label class="font-small-4 mr-8">{{$t('optionNumberLimit')}}</label>
               <div id="popover-numLimit" class="popover-icon"></div>
             </div>
+            <!--选项数量限制-->
             <validation-provider
               #default="{ errors }"
-              name="选项数量限制"
+              :name="$t('optionNumberLimit')"
               vid="num"
               rules="minMaxLimit"
             >
               <div class="d-flex align-items-center">
-                <b-form-input type="number" class="w-lg-112 w-md-112" v-model="form.minNum" placeholder="最少可选" onkeyup="value = value.replace(/[^\d]/g, '')"/>
+                <!--最少可选-->
+                <b-form-input
+                  type="number"
+                  class="w-lg-112 w-md-112"
+                  v-model="form.minNum"
+                  :placeholder="$t('leastOptional')"
+                  onkeyup="value = value.replace(/[^\d]/g, '')"/>
                 <div class="ml-12 mr-12" style="color: #D9D9D9">—</div>
-                <b-form-input type="number" class="w-lg-112 w-md-112" v-model="form.maxNum" placeholder="最多可选" onkeyup="value = value.replace(/[^\d]/g, '')"/>
+                <!--最多可选-->
+                <b-form-input
+                  type="number"
+                  class="w-lg-112 w-md-112"
+                  v-model="form.maxNum"
+                  :placeholder="$t('mostOptional')"
+                  onkeyup="value = value.replace(/[^\d]/g, '')"/>
               </div>
               <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
           </b-form-group>
           <!--选项数量限制-->
-          <b-form-group label="同时适用">
+          <b-form-group :label="$t('applySimultaneously')">
             <div class="demo-inline-spacing">
               <b-form-checkbox
                 class="mt-0 mb-12"
@@ -88,11 +103,14 @@
       placement="top"
     >
       <div>
-        <div>客户选择相关选项时，选择的选项数量限制。最多可选数量不能少于最少可选数量</div>
-        <div>实例：</div>
-        <div>0-1，代表 <span class="danger">最多可以选择</span> 1个；</div>
-        <div>1-1，代表 <span class="danger">必须选择</span> 1个；</div>
-        <div>1-5，代表 <span class="danger">至少需要选择</span> 1个，但是 <span class="danger">不能超过</span> 5个。</div>
+        <div>{{$t('popoverWaitConfig_1')}}</div>
+        <div>{{$t('example')}}</div>
+        <!--0-1，代表最多可以选择1个；-->
+        <div>{{$t('popoverWaitConfig_2')}}</div>
+        <!--1-1，代表必须选择1个；-->
+        <div>{{$t('popoverWaitConfig_3')}}</div>
+        <!--1-5，代表至少需要选择1个，但是不能超过5个。-->
+        <div>{{$t('popoverWaitConfig_4')}}</div>
       </div>
     </b-popover>
   </Modal>
@@ -166,7 +184,8 @@
           const {form} = this
           return Number(form.maxNum) >= Number(form.minNum)
         },
-        message: '最多可选数量不能小于最少可选数量'
+        //最多可选数量不能小于最少可选数量
+        message: this.$t('waitConfigLimitMsg')
       })
     },
     methods: {
@@ -236,8 +255,5 @@
     &:hover{
       transform: scale(1.3);
     }
-  }
-  .danger{
-    color: #ff514f;
   }
 </style>

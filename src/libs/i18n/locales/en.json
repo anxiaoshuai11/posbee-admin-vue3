@@ -343,13 +343,29 @@
   "downloadBill": "Download Statement",
   "sendEmail": "Send to email",
   "confirmBtn": "OK",
-
-
   "Monday": "Monday",
   "Tuesday": "Tuesday",
   "Wednesday": "Wednesday",
   "Thursday": "Thursday",
   "Friday": "Friday",
   "Saturday": "Saturday",
-  "Sunday": "Sunday"
+  "Sunday": "Sunday",
+
+  //新增
+  "addWaitOptions": "添加等位页的选项设置",
+  "newOption": "新增选项",
+  "optionHeading": "选项标题",
+  "option": "选项",
+  "applySimultaneously": "同时适用",
+  "addedOptionEquipage": "新增等位页面选项",
+  "mandatorOptionTitle": "必填，选项标题",
+  "optionNumberLimit": "选项数量限制",
+  "leastOptional": "最少可选",
+  "mostOptional": "最多可选",
+  "popoverWaitConfig_1": "客户选择相关选项时，选择的选项数量限制。最多可选数量不能少于最少可选数量",
+  "example": "实例：",
+  "popoverWaitConfig_2": "0-1，代表最多可以选择1个；",
+  "popoverWaitConfig_3": "1-1，代表必须选择1个；",
+  "popoverWaitConfig_4": "1-5，代表至少需要选择1个，但是不能超过5个。",
+  "waitConfigLimitMsg": "最多可选数量不能小于最少可选数量"
 }

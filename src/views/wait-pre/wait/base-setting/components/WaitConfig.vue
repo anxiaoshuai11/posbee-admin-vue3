@@ -1,6 +1,7 @@
 <template>
   <div class="default-card mt-12 p-40">
-    <LineTitle title="添加等位页的选项设置"></LineTitle>
+    <!--添加等位页的选项设置-->
+    <LineTitle :title="$t('addWaitOptions')"></LineTitle>
     <b-row>
       <b-col lg="8" md="12" sm="12">
         <b-table
@@ -17,16 +18,18 @@
           </template>
           <template #cell(actions)="{item, index}">
             <div class="d-flex align-items-center">
-              <b-button variant="flat-primary" class="p-0" @click="actionModal(item)">编辑</b-button>
-              <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(item)">删除</b-button>
+              <!--编辑-->
+              <b-button variant="flat-primary" class="p-0" @click="actionModal(item)">{{$t('edit')}}</b-button>
+              <!--删除-->''
+              <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(item)">{{$t('delete')}}</b-button>
               <MoveSort class="ml-20" v-model="tableData" :index="index" @change="tableSort"></MoveSort>
             </div>
           </template>
         </b-table>
       </b-col>
     </b-row>
-    <!--保存-->
-    <b-button class="mt-2 mt-40" variant="primary" @click="actionModal({})">新增选项</b-button>
+    <!--新增选项-->
+    <b-button class="mt-2 mt-40" variant="primary" @click="actionModal({})">{{$t('newOption')}}</b-button>
     <ActionWaitConfigModal ref="ActionWaitConfigModal" :codeValueOption="codeValueOption" :curItem="curItem"></ActionWaitConfigModal>
   </div>
 </template>
@@ -49,14 +52,14 @@
       return {
         tableData: [],
         tableColumns: [
-          //标题名称
-          { key: 'title', label: '选项标题', i18Label: ''},
+          //选项标题
+          { key: 'title', label: this.$t('optionHeading')},
           //选项
-          { key: 'optionsText', label: '选项', i18Label: ''},
+          { key: 'optionsText', label: this.$t('option')},
           //同时适用
-          { key: 'applicableChannel', label: '同时适用', i18Label: ''},
+          { key: 'applicableChannel', label: this.$t('applySimultaneously')},
           //操作
-          { key: 'actions' , label: this.$t('actions'),i18Label: ''},
+          { key: 'actions' , label: this.$t('actions')},
         ],
         codeValueOption: [],
         curItem: {}

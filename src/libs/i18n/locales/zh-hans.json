@@ -317,8 +317,6 @@
     "deleteTag": "是否删除 “{tagName}” 选项"
   },
 
-
-
   "copyWaitUrlSuccess": "复制等位网址成功！",
   "copyWaitUrlError": "复制等位网址失败，请重试！",
   "startTimeError": "单条时间段的设置中，结束时间不得早于开始时间，请检查。",
@@ -327,8 +325,6 @@
   "timeSettingsProcedure": "时间设置出现时间重叠，请检查。",
   "copyReservationUrlSuccess": "复制预约网址成功！",
   "copyReservationUrlError": "复制预约网址失败，请重试！",
-
-
   "closeBtn": "关闭",
   "query": "查询",
   "reset": "重置",
@@ -343,13 +339,29 @@
   "sendEmail": "发至邮箱",
   "confirmBtn": "确认",
   "add": "添加",
-
-
   "Monday": "星期一",
   "Tuesday": "星期二",
   "Wednesday": "星期三",
   "Thursday": "星期四",
   "Friday": "星期五",
   "Saturday": "星期六",
-  "Sunday": "星期日"
+  "Sunday": "星期日",
+
+  //新增
+  "addWaitOptions": "添加等位页的选项设置",
+  "newOption": "新增选项",
+  "optionHeading": "选项标题",
+  "option": "选项",
+  "applySimultaneously": "同时适用",
+  "addedOptionEquipage": "新增等位页面选项",
+  "mandatorOptionTitle": "必填，选项标题",
+  "optionNumberLimit": "选项数量限制",
+  "leastOptional": "最少可选",
+  "mostOptional": "最多可选",
+  "popoverWaitConfig_1": "客户选择相关选项时，选择的选项数量限制。最多可选数量不能少于最少可选数量",
+  "example": "实例：",
+  "popoverWaitConfig_2": "0-1，代表最多可以选择1个；",
+  "popoverWaitConfig_3": "1-1，代表必须选择1个；",
+  "popoverWaitConfig_4": "1-5，代表至少需要选择1个，但是不能超过5个。",
+  "waitConfigLimitMsg": "最多可选数量不能小于最少可选数量"
 }
