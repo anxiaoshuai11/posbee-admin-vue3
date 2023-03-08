@@ -11,8 +11,8 @@
       ref="tagRules"
       tag="form"
     >
-      <b-row class="mb-20">
-        <b-col lg="12" md="12" sm="12">
+      <b-row class="mb-20 d-flex justify-content-center">
+        <b-col lg="7" md="12" sm="12">
           <!--标签分类-->
           <b-form-group :label="$t('labelClassification')">
             <validation-provider
@@ -38,28 +38,7 @@
                 <img class="tag-add" src="../../../../assets/image/common/icon-add.svg" alt="" @click="addNewTagFun">
                 <img class="tag-close" src="../../../../assets/image/common/icon-close.svg" @click="deleteTagFun(index)" alt="">
               </div>
-              <div class="ml-20">
-                <img
-                  class="moveImg"
-                  v-if="index === 0"
-                  src="../../../../assets/image/common/icon-disable-move-top.svg" alt="">
-                <img
-                  class="moveImg"
-                  v-else
-                  @click="moveTopFun(index)"
-                  src="../../../../assets/image/common/icon-move-top.svg" alt="">
-              </div>
-              <div class="ml-16">
-                <img
-                  class="moveImg"
-                  v-if="index === tagList.length - 1"
-                  src="../../../../assets/image/common/icon-disable-move-bottom.svg" alt="">
-                <img
-                  class="moveImg"
-                  v-else
-                  @click="moveBottomFun(index)"
-                  src="../../../../assets/image/common/icon-move-bottom.svg" alt="">
-              </div>
+              <MoveSort class="ml-20" v-model="tagList" :index="index" @change=""></MoveSort>
             </div>
           </b-form-group>
           <!--标签框颜色-->
@@ -173,11 +152,11 @@
             })
           }else {
             //添加
-            params.tagList = [
-              ...this.tagList.map(item => {
+            let tagList = this.tagList.filter(item => item.tagName.trim())
+            params.tagList = tagList.map(item => {
                 return item.tagName
-              })
-            ]
+            })
+
             creat_tag_category(params).then(() => {
               this.visible = false
               this.$bus.$emit('updateTagCategoryList')

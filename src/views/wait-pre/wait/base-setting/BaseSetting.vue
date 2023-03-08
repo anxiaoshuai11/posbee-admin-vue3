@@ -2,7 +2,7 @@
   <div class="base">
     <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
       <!--等位开关设置-->
-      <div class="font-small-4 font-weight-bolder color333">{{$t('waitSwitchSetting')}}</div>
+      <LineTitle :title="$t('waitSwitchSetting')"></LineTitle>
       <div class="mt-2 d-flex color333 flex-start">
         <!--在线等位功能开关-->
         <span class="mr-1">{{$t('onlineAllelicSwitch')}}</span>
@@ -18,7 +18,7 @@
     </div>
     <!--等位就餐人数限制（线上）-->
     <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
-      <div class="color333 font-weight-bolder">{{$t('onlineTableLimit')}}</div>
+      <LineTitle :title="$t('onlineTableLimit')"></LineTitle>
       <div class="d-sm-flex align-items-center mt-2">
         <!--人数-->
         <div class="color333 mr-1">{{$t('numPeople')}}</div>
@@ -45,7 +45,7 @@
     </div>
     <!--添加等位时间限制（线上）-->
     <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
-      <div class="color333 font-weight-bolder">{{$t('addWaitingTimeLimit')}}</div>
+      <LineTitle :title="$t('addWaitingTimeLimit')"></LineTitle>
       <b-row class="mt-2">
         <b-col cols="12" lg="2" md="4">
           <v-select

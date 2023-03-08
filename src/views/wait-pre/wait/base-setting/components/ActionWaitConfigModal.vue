@@ -3,7 +3,7 @@
     v-model="visible"
     noCloseOnBackdrop
     title="新增等位页面选项"
-    size="md"
+    size="lg"
     @confirm="submitBtn"
     @cancel="visible = false"
   >
@@ -11,8 +11,8 @@
       ref="waitConfigRules"
       tag="form"
     >
-      <b-row class="mb-20">
-        <b-col lg="12" md="12" sm="12">
+      <b-row class="mb-20 d-flex justify-content-center">
+        <b-col lg="7" md="12" sm="12">
           <!--选项标题-->
           <b-form-group label="选项标题">
             <validation-provider
@@ -30,7 +30,7 @@
           <!--选项-->
           <b-form-group label="选项">
             <div v-for="(item, index) in configList" :key="index" class="d-flex align-items-center mb-16">
-              <div class="tag d-flex align-items-center" style="width: 70%">
+              <div class="tag d-flex align-items-center">
                 <b-form-input v-model="item.name" placeholder="添加选项" />
                 <div class="w-lg-112 w-md-90 d-flex ml-1 justify-content-between">
                   <div class="border-btn" @click="addBtn(index)">
@@ -41,32 +41,15 @@
                   </div>
                 </div>
               </div>
-              <div class="ml-20">
-                <img
-                  class="moveImg"
-                  v-if="index === 0"
-                  src="../../../../../assets/image/common/icon-disable-move-top.svg" alt="">
-                <img
-                  class="moveImg"
-                  v-else
-                  @click="moveTopFun(index)"
-                  src="../../../../../assets/image/common/icon-move-top.svg" alt="">
-              </div>
-              <div class="ml-16">
-                <img
-                  class="moveImg"
-                  v-if="index === configList.length - 1"
-                  src="../../../../../assets/image/common/icon-disable-move-bottom.svg" alt="">
-                <img
-                  class="moveImg"
-                  v-else
-                  @click="moveBottomFun(index)"
-                  src="../../../../../assets/image/common/icon-move-bottom.svg" alt="">
-              </div>
+              <MoveSort class="ml-20" v-model="configList" :index="index" @change=""></MoveSort>
             </div>
           </b-form-group>
           <!--选项数量限制-->
-          <b-form-group label="选项数量限制">
+          <b-form-group label="">
+            <div class="d-flex">
+              <label class="font-small-4 mr-8">选项数量限制</label>
+              <div id="popover-numLimit" class="popover-icon"></div>
+            </div>
             <validation-provider
               #default="{ errors }"
               name="选项数量限制"
@@ -98,6 +81,20 @@
         </b-col>
       </b-row>
     </validation-observer>
+    <!-- popover -->
+    <b-popover
+      target="popover-numLimit"
+      triggers="hover"
+      placement="top"
+    >
+      <div>
+        <div>客户选择相关选项时，选择的选项数量限制。最多可选数量不能少于最少可选数量</div>
+        <div>实例：</div>
+        <div>0-1，代表 <span class="danger">最多可以选择</span> 1个；</div>
+        <div>1-1，代表 <span class="danger">必须选择</span> 1个；</div>
+        <div>1-5，代表 <span class="danger">至少需要选择</span> 1个，但是 <span class="danger">不能超过</span> 5个。</div>
+      </div>
+    </b-popover>
   </Modal>
 </template>
 <script>
@@ -239,5 +236,8 @@
     &:hover{
       transform: scale(1.3);
     }
+  }
+  .danger{
+    color: #ff514f;
   }
 </style>
