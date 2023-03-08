@@ -108,6 +108,22 @@ export function edit_options_options(data) {
   })
 }
 
+//排序商家选项信息列表/merchant/options/sort
+export function merchant_options_sort(data) {
+  return request({
+    url: `merchant/options/sort`,
+    method: 'put',
+    data
+  })
+}
+
+//删除商家选项信息列表/merchant/options/{optionId}
+export function delete_options(optionId) {
+  return request({
+    url: `merchant/options/${optionId}`,
+    method: 'delete'
+  })
+}
 
 //========SMS信息设置================
 

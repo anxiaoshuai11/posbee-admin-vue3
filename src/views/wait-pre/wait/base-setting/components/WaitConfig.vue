@@ -18,8 +18,8 @@
           <template #cell(actions)="{item, index}">
             <div class="d-flex align-items-center">
               <b-button variant="flat-primary" class="p-0" @click="actionModal(item)">编辑</b-button>
-              <b-button variant="flat-primary" class="p-0 ml-20">删除</b-button>
-              <MoveSort class="ml-20" v-model="tableData" :index="index"></MoveSort>
+              <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(item)">删除</b-button>
+              <MoveSort class="ml-20" v-model="tableData" :index="index" @change="tableSort"></MoveSort>
             </div>
           </template>
         </b-table>
@@ -36,6 +36,8 @@
   import {
     merchant_options_list,
     get_common_dictionary,
+    merchant_options_sort,
+    delete_options
   } from '@/api/modules/wait'
   import {mapState} from 'vuex'
 
@@ -107,6 +109,35 @@
         text = text.substring(0, text.length - 1)
         return text
       },
+      //排序
+      tableSort(val) {
+        let params = {
+          sorts: [
+            ...val.map((item, index) => {
+              return {
+                id: item.id,
+                sort: index + 1
+              }
+            })
+          ]
+        }
+        merchant_options_sort(params).then(res => {
+          this.$message.success()
+        })
+      },
+      deleteFun(item){
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: `${item.title} ${this.$t('confirm.delete')}`,
+          confirmCallback: () => {
+            delete_options(item.id).then(() => {
+              this.$bus.$emit('confirmModal', {visible: false})
+              this.merchantOptionsList()
+              this.$message.success()
+            })
+          }
+        })
+      }
     }
   }
 

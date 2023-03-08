@@ -69,6 +69,7 @@
           return item
         })
         this.$emit('input', this.sortList)
+        this.$emit('change', this.sortList)
       },
       moveBottomFun(index) {
         let curTag = this.sortList[index]
@@ -83,6 +84,7 @@
           return item
         })
         this.$emit('input', this.sortList)
+        this.$emit('change', this.sortList)
       }
     }
   }
