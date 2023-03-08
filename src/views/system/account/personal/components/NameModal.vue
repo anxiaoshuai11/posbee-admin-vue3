@@ -15,16 +15,16 @@
       <b-row class="mb-20">
         <b-col lg="12" md="12" sm="12">
           <!--名称-->
-          <b-form-group :label="$t('name')">
+          <b-form-group :label="$t('userName')">
             <validation-provider
               #default="{ errors }"
-              :name="$t('name')"
+              :name="$t('userName')"
               rules="required"
             >
               <AppendInput
                 type="text"
                 rules="required"
-                :placeholder="$t('name')"
+                :placeholder="$t('userName')"
                 isForm
                 v-model="username"
                 :classArr="['w-100']"
@@ -71,7 +71,7 @@
       }
     },
     created() {
-      // this.$extend('name', {
+      // this.$extend('userName', {
       //     validate(value) {
       //       return value.length <= 40
       //     },

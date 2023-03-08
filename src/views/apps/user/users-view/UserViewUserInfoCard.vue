@@ -24,18 +24,20 @@
               <span class="card-text">{{ userData.mobile }}</span>
             </div>
             <div class="d-flex flex-wrap">
+              <!--Edit-->
               <b-button
                 :to="{ name: 'apps-users-edit', params: { id: userData.userId } }"
                 variant="primary"
               >
-                Edit
+                {{$t('edit')}}
               </b-button>
+              <!--Chat-->
               <b-button
                 variant="outline-success"
                 class="ml-1"
                 @click="startChat"
               >
-                Chat
+                {{$t('chat')}}
               </b-button>
             </div>
           </div>
@@ -54,7 +56,8 @@
               <h5 class="mb-0">
                 {{ userData.visitNum }}
               </h5>
-              <small>Visit Times</small>
+              <!--Visit Times-->
+              <small>{{$t('visitTimes')}}</small>
             </div>
           </div>
 
@@ -66,7 +69,8 @@
               <h5 class="mb-0">
                 {{ userData.smsOpen == '1' ? 'Yes' : 'No' }}
               </h5>
-              <small>SMS Open</small>
+              <!--SMSOpen-->
+              <small>{{$t('SMSOpen')}}</small>
             </div>
           </div>
         </div>
@@ -78,7 +82,8 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="UserIcon" class="mr-75" />
-              <span class="font-weight-bold">Username</span>
+              <!--Username-->
+              <span class="font-weight-bold">{{$t('userName')}}</span>
             </th>
             <td class="pb-50">
               {{ userData.username }}
@@ -87,7 +92,8 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="PhoneIcon" class="mr-75" />
-              <span class="font-weight-bold">Contact</span>
+              <!--Contact-->
+              <span class="font-weight-bold">{{$t('contact')}}</span>
             </th>
             <td class="pb-50">
               {{ userData.mobile }}
@@ -96,7 +102,8 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="StarIcon" class="mr-75" />
-              <span class="font-weight-bold">Birthday</span>
+              <!--Birthday-->
+              <span class="font-weight-bold">{{$t('birthday')}}</span>
             </th>
             <td class="pb-50 text-capitalize">
               {{ utc2currTime(userData.birthday) }}
@@ -105,7 +112,8 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="ClockIcon" class="mr-75" />
-              <span class="font-weight-bold">First Active Time</span>
+              <!--firstActiveTime-->
+              <span class="font-weight-bold">{{$t('firstActiveTime')}}</span>
             </th>
             <td class="pb-50 text-capitalize">
               {{ userData.firstAct }}
@@ -114,7 +122,8 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="ClockIcon" class="mr-75" />
-              <span class="font-weight-bold">Last Active Time</span>
+              <!--Last Active Time-->
+              <span class="font-weight-bold">{{$t('lastActiveTime')}}</span>
             </th>
             <td class="pb-50 text-capitalize">
               {{ userData.lastAct }}
@@ -123,7 +132,8 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="TagIcon" class="mr-75" />
-              <span class="font-weight-bold">Tags</span>
+              <!--Tags-->
+              <span class="font-weight-bold">{{$t('Tags')}}</span>
             </th>
             <td class="pb-50">
               <b-badge
@@ -256,14 +266,21 @@ export default {
       resolveUserRoleVariant,
       //是否显示table
       tableVisible: false,
-      tableColumns: [
-        { key: 'username', label: 'Username' },
-        { key: 'birthday', label: 'Birthday' },
-        { key: 'mobile', label: 'Mobile' },
-        { key: 'startTime', label: 'Start Time' },
-      ],
+      tableColumns: [],
     }
   },
+  mounted() {
+    this.tableColumns = [
+      //Username
+      { key: 'username', label: this.$t('userName') },
+      //Birthday
+      { key: 'birthday', label: this.$t('birthday') },
+      //Mobile
+      { key: 'mobile', label: this.$t('mobile')},
+      //Start Time
+      { key: 'startTime', label: this.$t('startTime') },
+    ]
+  }
 }
 </script>
 

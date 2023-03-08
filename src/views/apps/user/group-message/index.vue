@@ -4,7 +4,8 @@
       <b-tab active @click="customerVisible = true">
         <template #title>
           <feather-icon icon="UserIcon" size="16" class="mr-0 mr-sm-50" />
-          <span class="d-none d-sm-inline">Customer</span>
+          <!--Customer-->
+          <span class="d-none d-sm-inline">{{$t('customer')}}</span>
         </template>
       </b-tab>
       <el-tag
@@ -36,6 +37,7 @@
         </b-form-group>
       </validation-provider>
     </b-form>
+    <!--Send-->
     <b-button
       type="submit"
       variant="primary"
@@ -44,7 +46,7 @@
       :block="$store.getters['app/currentBreakPoint'] === 'xs'"
       @click="sendBtn"
     >
-      Send
+      {{$t('send')}}
     </b-button>
     <CustomerModel
       v-model="customerVisible"

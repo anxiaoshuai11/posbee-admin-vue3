@@ -12,7 +12,8 @@
             sm="12"
             class="d-flex align-items-center justify-content-start mb-1 mb-md-0"
           >
-            <label>Show</label>
+            <!--Show-->
+            <label>{{$t('show')}}</label>
             <v-select
               v-model="queryParams.pageVO.pageSize"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -20,7 +21,8 @@
               :clearable="false"
               class="per-page-selector d-inline-block mx-50"
             />
-            <label>entries</label>
+            <!--entries-->
+            <label>{{$t('entries')}}</label>
           </b-col>
           <b-col
             cols="12"
@@ -28,7 +30,8 @@
             sm="12"
             class="d-flex align-items-center justify-content-start mb-1 mb-md-0"
           >
-            <label>SMS Open</label>
+            <!--SMS Open-->
+            <label>{{$t('SMSOpen')}}</label>
             <v-select
               v-model="queryParams.isOpenSms"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -52,14 +55,16 @@
                 variant="primary"
                 @click="groupMsgBtn"
               >
-                <span class="text-nowrap">Group message</span>
+                <!--Group message-->
+                <span class="text-nowrap">{{$t('groupMessage')}}</span>
               </b-button>
               <b-link :to="{ name: 'apps-users-add' }">
                 <b-button
                   variant="primary"
                   @click="isAddNewUserSidebarActive = true"
                 >
-                  <span class="text-nowrap">Add Customer</span>
+                  <!--Add Customer-->
+                  <span class="text-nowrap">{{$t('addCustomer')}}</span>
                 </b-button>
               </b-link>
             </div>
@@ -133,7 +138,8 @@
               }"
             >
               <feather-icon icon="FileTextIcon" />
-              <span class="align-middle ml-50">Details</span>
+              <!--Details-->
+              <span class="align-middle ml-50">{{$t('details')}}</span>
             </b-dropdown-item>
 
             <b-dropdown-item
@@ -143,7 +149,8 @@
               }"
             >
               <feather-icon icon="EditIcon" />
-              <span class="align-middle ml-50">Edit</span>
+              <!--Edit-->
+              <span class="align-middle ml-50">{{$t('edit')}}</span>
             </b-dropdown-item>
 
             <!-- <b-dropdown-item>
@@ -160,10 +167,10 @@
             sm="6"
             class="d-flex align-items-center justify-content-center justify-content-sm-start"
           >
-            <span class="text-muted"
-              >Showing {{ dataMeta.from }} to {{ dataMeta.to }} of
+            <!--Showing xxx to xxx of xx entries-->
+            <!--<span class="text-muted">Showing {{ dataMeta.from }} to {{ dataMeta.to }} of
               {{ dataMeta.of }} entries</span
-            >
+            >-->
           </b-col>
           <!-- Pagination -->
           <b-col
@@ -255,18 +262,24 @@ export default {
       totalUsers: 0,
       list: [],
       tableColumns: [
-        { key: 'username', label: 'Name' },
-        { key: 'mobile', label: 'Mobile' },
-        { key: 'visitNum', label: 'Visit Nums' },
+        //Name
+        { key: 'username', label: this.$t('name') },
+        //Mobile
+        { key: 'mobile', label: this.$t('mobile') },
+        //Visit Nums
+        { key: 'visitNum', label: this.$t('visitNums') },
+        //First Active Time
         {
           key: 'firstActive',
-          label: 'First Active Time',
+          label: this.$t('firstActiveTime'),
         },
+        //Last Active Time
         {
           key: 'lastActive',
-          label: 'Last Active Time',
+          label: this.$t('lastActiveTime'),
         },
-        { key: 'actions' },
+        //actions
+        { key: 'actions' ,label: this.$t('actions'),},
       ],
     }
   },

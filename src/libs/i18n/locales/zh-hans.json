@@ -346,8 +346,6 @@
   "Friday": "星期五",
   "Saturday": "星期六",
   "Sunday": "星期日",
-
-  //新增
   "addWaitOptions": "添加等位页的选项设置",
   "newOption": "新增选项",
   "optionHeading": "选项标题",

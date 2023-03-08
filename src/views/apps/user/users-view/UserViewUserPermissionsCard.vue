@@ -3,8 +3,10 @@
     no-body
   >
     <b-card-body>
-      <b-card-title>Permissions</b-card-title>
-      <b-card-sub-title>Permission according to roles</b-card-sub-title>
+      <!--Permissions-->
+      <b-card-title>{{$t('permissions')}}</b-card-title>
+      <!--Permission according to roles-->
+      <b-card-sub-title>{{$t('permissionAccordingRoles')}}</b-card-sub-title>
     </b-card-body>
     <b-table
       striped

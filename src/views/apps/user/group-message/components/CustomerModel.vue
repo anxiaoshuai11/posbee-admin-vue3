@@ -81,8 +81,10 @@
       return {
         tableColumns: [
           { key: 'check', label: '', width: '50px' },
-          { key: 'username', label: 'Name' },
-          { key: 'mobile', label: 'Mobile' },
+          //Name
+          { key: 'username', label: this.$t('name') },
+          //Name
+          { key: 'mobile', label: this.$t('mobile')},
         ],
         //选中的顾客
         selectedArr: [],
