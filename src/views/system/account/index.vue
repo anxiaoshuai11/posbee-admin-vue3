@@ -8,7 +8,7 @@
 
 <script>
   import Tabs from '@/components/Tabs/Tabs'
-  import Personal from './personal/Personal2'
+  import Personal from './personal/Personal'
   import MealAndBill from './meal-and-bill/MealAndBill'
   export default {
     components: {

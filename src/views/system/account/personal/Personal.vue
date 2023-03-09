@@ -1,36 +1,82 @@
 <template>
-  <div>
-    <div class="default-card p-40">
-      <div class="d-flex">
-        <img class="edit-img" src="../../../../assets/image/account/edit.png" alt="">
-        <div class="pt-8 ml-28">
-          <div>
-            <!--你好-->
-            <span class="color333">{{$t('hello')}}，</span>
-            <span class="color333 font-weight-bolder font-medium-4">{{userInfo.username}}</span>
+  <div class="default-card p-40 p-xs-28" style="min-height: 46.42rem">
+    <div class="mb-16">
+      <b-row class="w-100 m-0">
+        <b-col lg="6" md="12" sm="12" class="border-e6e6e6 pt-28 pl-40 pr-40 pb-28 p-xs-24 d-sm-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center">
+            <b-avatar
+              size="5.71rem"
+              :src="userInfo.headImg"
+              variant="light-primary"
+              class="badge-minimal"
+              style="border: 1px solid #E6E6E6;"
+            >
+              <feather-icon v-if="!merchantDetail.logo" icon="UserIcon" size="40"/>
+            </b-avatar>
+            <div class="ml-28 ml-xs-12">
+              <div>Hello</div>
+              <div class="color333 font-weight-bolder" style="font-size: 1.42rem">{{userInfo.username}}</div>
+            </div>
           </div>
-          <!--修改-->
-          <b-button variant="flat-primary" class="p-0 mt-8" @click="editNameFun">{{$t('modify')}}</b-button>
-        </div>
-      </div>
-      <!--<div class="d-flex align-items-center mt-40">
-        <span class="color999">邮箱</span>
-        <span class="ml-20 color333"></span>
-        <b-button variant="flat-primary" class="p-0 ml-40" @click="editEmailFun">{{$t('modify')}}</b-button>
-      </div>-->
-      <!--手机-->
-      <div class="d-flex align-items-center mt-40">
-        <span class="color999">{{$t('phone')}}</span>
-        <span class="ml-20 color333">+1 {{userInfo.mobile}}</span>
-        <b-button variant="flat-primary" class="p-0 ml-40" @click="editPhoneFun">{{$t('modify')}}</b-button>
-      </div>
-      <div class="d-flex align-items-center mt-40">
-        <!--密码-->
-        <span class="color999">{{$t('password')}}</span>
-        <span class="ml-20 color333" style="position: relative; top: 0.2rem;">* * * * * * * *</span>
-        <b-button variant="flat-primary" class="p-0 ml-40" @click="editPasswordFun">{{$t('modify')}}</b-button>
-      </div>
+          <b-button
+            v-ripple.400="'rgba(113, 102, 240, 0.15)'"
+            variant="primary"
+            class="w-lg-112 d-flex align-items-center justify-content-center mt-xs-24"
+            style="height: 30px"
+            @click="editNameFun"
+          >
+            {{$t('goToEdit')}}
+          </b-button>
+        </b-col>
+      </b-row>
     </div>
+    <b-row class="m-0">
+      <!--<b-col lg="2" class="border-e6e6e6 pt-16 pb-32 pl-28 pr-28">
+        <div>
+          <img src="../../../../assets/image/account/account-email.svg" alt="">
+        </div>
+        <div class="mt-16 mb-28">zbs@zbspos.com</div>
+        <b-button
+          v-ripple.400="'rgba(113, 102, 240, 0.15)'"
+          variant="primary"
+          class="w-lg-98 d-flex align-items-center justify-content-center"
+          style="height: 30px"
+          @click="editEmailFun"
+        >
+          {{$t('goToEdit')}}
+        </b-button>
+      </b-col>-->
+      <b-col lg="2" md="5" sm="12" class="border-e6e6e6 pt-16 pb-32 pl-28 pr-28">
+        <div>
+          <img src="../../../../assets/image/account/account-mobile.svg" alt="">
+        </div>
+        <div class="mt-16 mb-28">+1 {{userInfo.mobile}}</div>
+        <b-button
+          v-ripple.400="'rgba(113, 102, 240, 0.15)'"
+          variant="primary"
+          class="w-lg-112 d-flex align-items-center justify-content-center"
+          style="height: 30px"
+          @click="editPhoneFun"
+        >
+          {{$t('goToEdit')}}
+        </b-button>
+      </b-col>
+      <b-col lg="2" md="5" sm="12" class="border-e6e6e6 pt-16 pb-32 pl-28 pr-28 ml-lg-20 ml-md-20 mt-xs-12">
+        <div>
+          <img src="../../../../assets/image/account/account-psw.svg" alt="">
+        </div>
+        <div class="mt-16 mb-28">* * * * * * * *</div>
+        <b-button
+          v-ripple.400="'rgba(113, 102, 240, 0.15)'"
+          variant="primary"
+          class="w-lg-112 d-flex align-items-center justify-content-center"
+          style="height: 30px"
+          @click="editPasswordFun"
+        >
+          {{$t('goToEdit')}}
+        </b-button>
+      </b-col>
+    </b-row>
     <PasswordModal ref="PasswordModal"></PasswordModal>
     <NameModal ref="NameModal"></NameModal>
     <PhoneModal ref="PhoneModal"></PhoneModal>
@@ -39,12 +85,11 @@
 </template>
 
 <script>
+  import {mapState} from 'vuex'
   import PasswordModal from './components/PasswordModal'
   import NameModal from './components/NameModal'
   import PhoneModal from './components/PhoneModal'
   import EmailModal from './components/EmailModal'
-  import {mapState} from 'vuex'
-
   export default {
     components: {
       PasswordModal,
@@ -53,11 +98,10 @@
       EmailModal
     },
     computed: {
-      ...mapState('user', ['userInfo'])
+      ...mapState('user', ['userInfo','merchantDetail'])
     },
     methods: {
       editPasswordFun() {
-
         this.$refs['PasswordModal'].visible = true
       },
       editNameFun() {
@@ -76,8 +120,5 @@
 </script>
 
 <style lang="scss" scoped>
-  .edit-img{
-    width: 5.71rem;
-    height: 5.71rem;
-  }
+
 </style>
