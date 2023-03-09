@@ -20,7 +20,7 @@
             <div class="d-flex align-items-center">
               <!--编辑-->
               <b-button variant="flat-primary" class="p-0" @click="actionModal(item)">{{$t('edit')}}</b-button>
-              <!--删除-->''
+              <!--删除-->
               <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(item)">{{$t('delete')}}</b-button>
               <MoveSort class="ml-20" v-model="tableData" :index="index" @change="tableSort"></MoveSort>
             </div>
