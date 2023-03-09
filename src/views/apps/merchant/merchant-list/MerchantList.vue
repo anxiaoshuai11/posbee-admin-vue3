@@ -106,7 +106,7 @@
             >
               <feather-icon icon="FileTextIcon" />
               <!--Details-->
-              <span class="align-middle ml-50">{{$t('Details')}}</span>
+              <span class="align-middle ml-50">{{$t('details')}}</span>
             </b-dropdown-item>
 
             <b-dropdown-item
@@ -197,7 +197,7 @@ export default {
           label: this.$t('status'),
         },
         //actions
-        { key: 'actions', label: this.$t('label')},
+        { key: 'actions', label: this.$t('actions')},
       ],
     }
   },

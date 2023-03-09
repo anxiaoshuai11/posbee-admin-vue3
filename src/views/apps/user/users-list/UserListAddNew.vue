@@ -64,11 +64,11 @@
           <!-- Username -->
           <validation-provider
             #default="validationContext"
-            name="Username"
+            :name="$t('userName')"
             rules="required|alpha-num"
           >
             <b-form-group
-              label="Username"
+              :label="$t('userName')"
               label-for="username"
             >
               <b-form-input

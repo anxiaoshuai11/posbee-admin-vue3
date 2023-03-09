@@ -1,13 +1,12 @@
 <template>
-  <b-modal
-    ref="customerModal"
-    id="customer-modal"
-    title="Customer"
-    centered
-    no-close-on-backdrop
-    @hide="hideFun"
-    @ok="okFun"
-    >
+  <Modal
+    v-model="visible"
+    noCloseOnBackdrop
+    :title="$t('customer')"
+    size="md"
+    @confirm="okFun"
+    @cancel="visible = false"
+  >
     <b-table
       ref="refUserListTable"
       sticky-header
@@ -43,7 +42,7 @@
         </b-media>
       </template>
     </b-table>
-  </b-modal>
+  </Modal>
 </template>
 
 <script>
@@ -68,10 +67,6 @@
       BAvatar
     },
     props: {
-      value: {
-        type: Boolean,
-        default: false
-      },
       newCheckArr: {
         type: Array,
         default: () => {}
@@ -79,6 +74,7 @@
     },
     data() {
       return {
+        visible: false,
         tableColumns: [
           { key: 'check', label: '', width: '50px' },
           //Name
@@ -116,19 +112,12 @@
       }
     },
     watch: {
-      value(newVal) {
-        if (newVal) {
-          this.$refs['customerModal'].show()
-        }else {
-          this.$refs['customerModal'].hide()
-        }
-      },
       //接收到最新改变的选中数组
       newCheckArr(newVal, oldVal) {
         if (newVal?.length !== oldVal.length) {
           this.selectedArr = newVal
         }
-      }
+      },
     },
     mounted(){
       let params = {
@@ -150,9 +139,6 @@
     },
     methods: {
       ...mapActions('user', ['getAllCustomer']),
-      hideFun(val){
-        this.$emit('input', false)
-      },
       okFun(){
         this.$emit('ok', this.selectedArr)
       },

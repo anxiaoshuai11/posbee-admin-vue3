@@ -1,62 +1,64 @@
-
+import i18n from '@/libs/i18n'
 export default {
   namespaced: true,
   state: {
     meuns: [
       {
-        title: '主页',
+        //主页
+        title: 'home',
         icon: require('../../assets/image/menus/home.svg'),
         activeIcon: require('../../assets/image/menus/home-active.svg'),
         route: 'home',
-        i18nKey: 'home'
       },
       {
-        title: '等位&预约',
-        i18nKey: 'waitAndReservation',
+        //等位&预约
+        title: 'waitAndReservation',
         icon: require('../../assets/image/menus/wait-pre.svg'),
         activeIcon: require('../../assets/image/menus/wait-pre-active.svg'),
         // tagVariant: 'light-warning',
         children: [
           {
-            title: '等位管理',
+            //等位管理
+            title: 'waitManagement',
             route: 'wait',
-            i18nKey: 'waitManagement'
           },
           {
-            title: '预约管理',
+            //预约管理
+            title: 'preManagement',
             route: 'pre',
-            i18nKey: 'preManagement'
           },
         ],
       },
       {
-        title: 'Customer',
-        i18nKey: 'customerManagement',
+        //Customer
+        title: 'customer',
         icon: require('../../assets/image/menus/customer.svg'),
         activeIcon: require('../../assets/image/menus/customer-active.svg'),
         route: 'apps-users-list',
         children: [
           {
-            title: 'Customer',
+            //customerManagement
+            title: 'customerManagement',
             route: 'apps-users-list',
-            i18nKey: 'customerManagement',
           },
           {
-            title: '客户标签',
+            //客户标签
+            title: 'customerTags',
             route: 'customer-tags',
-            i18nKey: 'customerTags',
           },
         ]
       },
       {
-        title: 'Chat',
+        //chat
+        title: 'chat',
         route: 'apps-chat',
         tag: '',
         icon: require('../../assets/image/menus/chat.svg'),
         activeIcon: require('../../assets/image/menus/chat-active.svg'),
       },
       {
-        title: 'Merchant',
+        //merchant
+        title: 'merchant',
         route: 'apps-merchant-list',
         icon: require('../../assets/image/menus/merchant.svg'),
         activeIcon: require('../../assets/image/menus/merchant-active.svg'),
@@ -67,27 +69,28 @@ export default {
       //   icon: 'MapPinIcon',
       // },
       {
-        title: 'Feedback',
+        //反馈
+        title: 'feedback',
         route: 'apps-feedback-list',
         icon: require('../../assets/image/menus/feedback.svg'),
         activeIcon: require('../../assets/image/menus/feedback-active.svg'),
       },
       {
-        title: '系统管理',
-        i18nKey: 'systemManagement',
+        //系统管理
+        title: 'systemManagement',
         icon: require('../../assets/image/menus/setting.svg'),
         activeIcon: require('../../assets/image/menus/setting-active.svg'),
         // tagVariant: 'light-warning',
         children: [
           {
-            title: '账号中心',
+            //账号中心
+            title: 'accountCenter',
             route: 'account',
-            i18nKey: 'accountCenter',
           },
           {
-            title: '设备管理',
+            //设备管理
+            title: 'deviceSetting',
             route: 'device',
-            i18nKey: 'deviceSetting',
           },
         ],
       },

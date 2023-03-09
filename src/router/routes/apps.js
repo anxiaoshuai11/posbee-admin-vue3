@@ -1,3 +1,4 @@
+
 export default [
   {
     path: '/apps/calendar',
@@ -218,13 +219,13 @@ export default [
     component: () =>
       import('@/views/apps/merchant/merchant-view/MerchantView.vue'),
     meta: {
-      pageTitle: 'Merchant',
+      pageTitle: 'merchant',
       breadcrumb: [
         {
-          text: 'Merchant',
+          text: 'merchant',
         },
         {
-          text: 'View',
+          text: 'details',
           active: true,
         },
       ],
@@ -236,13 +237,13 @@ export default [
     component: () =>
       import('@/views/apps/merchant/merchant-edit/MerchantEdit.vue'),
     meta: {
-      pageTitle: 'Merchant',
+      pageTitle: 'merchant',
       breadcrumb: [
         {
-          text: 'Merchant',
+          text: 'merchant',
         },
         {
-          text: 'Edit',
+          text: 'edit',
           active: true,
         },
       ],
@@ -251,16 +252,15 @@ export default [
   {
     path: '/apps/merchant/add',
     name: 'apps-merchant-add',
-    component: () =>
-      import('@/views/apps/merchant/merchant-add/MerchantAdd.vue'),
+    component: () => import('@/views/apps/merchant/merchant-add/MerchantAdd.vue'),
     meta: {
-      pageTitle: 'Merchant',
+      pageTitle: 'merchant',
       breadcrumb: [
         {
-          text: 'Merchant',
+          text: 'merchant',
         },
         {
-          text: 'Add',
+          text: 'add',
           active: true,
         },
       ],

@@ -1,7 +1,7 @@
 <template>
   <b-card>
     <b-tabs pills>
-      <b-tab active @click="customerVisible = true">
+      <b-tab active @click="$refs['CustomerModel'].visible = true">
         <template #title>
           <feather-icon icon="UserIcon" size="16" class="mr-0 mr-sm-50" />
           <!--Customer-->
@@ -30,7 +30,7 @@
           <b-form-textarea
             v-model="form.content"
             :class="errors.length > 0 ? 'is-invalid' : null"
-            placeholder="Please enter the content"
+            :placeholder="$t('enterContent')"
             rows="5"
           />
           <small class="text-danger">{{ errors[0] }}</small>
@@ -49,7 +49,7 @@
       {{$t('send')}}
     </b-button>
     <CustomerModel
-      v-model="customerVisible"
+      ref="CustomerModel"
       :newCheckArr="newCheckArr"
       @ok="customerChange"
     />
@@ -71,8 +71,6 @@
         form: {
           content: ''
         },
-        //选择顾客的弹窗
-        customerVisible: false,
         //显示选中的顾客
         showCustomer: []
       }

@@ -1,7 +1,7 @@
 <template>
   <ul>
     <component
-      :is="resolveNavItemComponent(i18Fun(menu))"
+      :is="resolveNavItemComponent(menu)"
       v-for="menu in items"
       :key="menu.header || menu.title"
       :item="menu"
@@ -36,20 +36,7 @@ export default {
     }
   },
   methods:{
-    //处理菜单栏的国际化
-    i18Fun(menu){
-      if(menu.i18nKey){
-        menu.title = this.$t(menu.i18nKey)
-      }
-      if(menu.children?.length){
-        menu.children.forEach(item => {
-          if(menu.i18nKey){
-            item.title = this.$t(item.i18nKey)
-          }
-        })
-      }
-      return  menu
-    }
+
   }
 }
 </script>

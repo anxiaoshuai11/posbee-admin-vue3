@@ -12,13 +12,13 @@ export default [
     name: 'apps-users-view',
     component: () => import('@/views/apps/user/users-view/UsersView.vue'),
     meta: {
-      pageTitle: 'Customer',
+      pageTitle: 'customer',
       breadcrumb: [
         {
-          text: 'Customer',
+          text: 'customer',
         },
         {
-          text: 'View',
+          text: 'details',
           active: true,
         },
       ],
@@ -29,13 +29,13 @@ export default [
     name: 'apps-users-edit',
     component: () => import('@/views/apps/user/users-edit/UsersEdit.vue'),
     meta: {
-      pageTitle: 'Customer',
+      pageTitle: 'customer',
       breadcrumb: [
         {
-          text: 'Customer',
+          text: 'customer',
         },
         {
-          text: 'Edit',
+          text: 'edit',
           active: true,
         },
       ],
@@ -46,13 +46,13 @@ export default [
     name: 'apps-users-add',
     component: () => import('@/views/apps/user/users-add/UsersAdd.vue'),
     meta: {
-      pageTitle: 'Customer',
+      pageTitle: 'customer',
       breadcrumb: [
         {
-          text: 'Customer',
+          text: 'customer',
         },
         {
-          text: 'Add',
+          text: 'add',
           active: true,
         },
       ],
@@ -63,13 +63,13 @@ export default [
     name: 'apps-users-group',
     component: () => import('@/views/apps/user/group-message/index.vue'),
     meta: {
-      pageTitle: 'Customer',
+      pageTitle: 'customer',
       breadcrumb: [
         {
-          text: 'Customer',
+          text: 'customer',
         },
         {
-          text: 'Group Message',
+          text: 'groupMessage',
           active: true,
         },
       ],

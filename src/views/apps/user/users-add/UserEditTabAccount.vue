@@ -21,7 +21,7 @@
                 <b-form-textarea
                   v-model="form.mobiles"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Please enter customer contacts, separated by ','"
+                  :placeholder="$t('customerEnterPlaceholder')"
                   rows="5"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
@@ -44,6 +44,7 @@
               v-model="form.tags"
               input-id="tags-basic"
               class="mb-2"
+              :placeholder="$t('addTag')"
             />
           </b-col>
         </b-row>

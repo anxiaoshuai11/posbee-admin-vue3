@@ -25,19 +25,19 @@
           >
             <validation-provider
               #default="{ errors }"
-              name="username"
+              :name="$t('userName')"
               vid="username"
               rules="required"
             >
               <b-form-group
-                label="Username"
+                :label="$t('userName')"
                 label-for="username"
               >
                 <b-form-input
                   id="username"
                   v-model="form.username"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Username"
+                  :placeholder="$t('userName')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -51,19 +51,19 @@
             lg="4"
           ><validation-provider
             #default="{ errors }"
-            name="mobile"
+            :name="$t('mobile')"
             vid="mobile"
             rules="required"
           >
             <b-form-group
-              label="Mobile"
+              :label="$t('mobile')"
               label-for="mobile"
             >
               <b-form-input
                 id="mobile"
                 v-model="form.mobile"
                 :class="errors.length > 0 ? 'is-invalid' : null"
-                placeholder="Mobile"
+                :placeholder="$t('mobile')"
               />
               <small class="text-danger">{{ errors[0] }}</small>
             </b-form-group></validation-provider>
@@ -94,7 +94,7 @@
             lg="4"
           >
             <b-form-group
-              label="Gender"
+              :label="$t('gender')"
               label-for="gender-options"
               label-class="mb-1"
             >
@@ -124,7 +124,7 @@
             lg="4"
           >
             <b-form-group
-              label="Open SMS"
+              :label="$t('openSMS')"
               label-for="open-sms-options"
               label-class="mb-1"
             >
@@ -166,6 +166,7 @@
               v-model="form.tags"
               input-id="tags-basic"
               class="mb-2"
+              :placeholder="$t('addTag')"
             />
           </b-col>
         </b-row>

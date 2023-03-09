@@ -112,11 +112,11 @@
           <b-input-group class="input-group-merge form-send-message mr-1">
             <b-form-input
               v-model="chatInputMessage"
-              placeholder="Enter your message"
+              :placeholder="$t('enterYourMessage')"
             />
           </b-input-group>
           <!--Send-->
-          <b-button variant="primary" type="submit"> {{$t('send')}} </b-button>
+          <b-button variant="primary" type="submit" class="ws-noWrp"> {{$t('send')}} </b-button>
         </b-form>
       </div>
     </section>

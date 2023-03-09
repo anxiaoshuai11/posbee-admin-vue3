@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import store from '@/store'
+import i18n from '@/libs/i18n'
 
 // Routes
 // import { canNavigate } from '@/libs/acl/routeProtection'
@@ -50,6 +51,17 @@ const router = new VueRouter({
 
 router.beforeEach((to, _, next) => {
   const {user} = store.state
+
+  //将路由的标题meta中的内容进行国际化
+  if(to.meta.hasOwnProperty('breadcrumb')){
+    to.meta.breadcrumb.forEach(item => {
+      item.text = i18n.t(item.text)
+    })
+  }
+  if(to.meta.hasOwnProperty('pageTitle')) {
+    to.meta.pageTitle =  i18n.t(to.meta.pageTitle)
+  }
+
   if (noAuthRoute.includes(to.name)) {
     next()
   }else if (user.userInfo) {

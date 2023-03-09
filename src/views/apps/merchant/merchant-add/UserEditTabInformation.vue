@@ -116,19 +116,19 @@
           >
             <validation-provider
               #default="{ errors }"
-              :name="$t('Address')"
+              :name="$t('address')"
               vid="address"
               rules="required"
             >
               <b-form-group
-                :label="$t('Address')"
+                :label="$t('address')"
                 label-for="address"
               >
                 <b-form-input
                   id="address"
                   v-model="form.address"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  :placeholder="$t('Address')"
+                  :placeholder="$t('address')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -166,7 +166,7 @@
                 <b-form-input
                   id="tax"
                   v-model="form.tax"
-                  placeholder="Tax"
+                  :placeholder="$t('tax')"
                 />
               </b-input-group>
             </b-form-group>
@@ -189,7 +189,7 @@
                   id="saleCode"
                   v-model="form.saleCode"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="SaleCode"
+                  :placeholder="$t('saleCode')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -215,7 +215,7 @@
                   id="placeId"
                   v-model="form.placeId"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="PlaceId"
+                  :placeholder="$t('placeId')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>

@@ -67,10 +67,7 @@
     >
         <!--Showing {{ dataMeta.from }} to {{ dataMeta.to }} of
           {{ dataMeta.of }} entries-->
-        <span class="text-muted"
-        >Showing {{ dataMeta.from }} to {{ dataMeta.to }} of
-          {{ dataMeta.of }} entries</span
-        >
+        <span class="text-muted">{{showToEntries}}</span>
     </b-col>
       <!-- Pagination -->
       <b-col
@@ -215,6 +212,10 @@ export default {
         return 'light-warning'
       }
     },
+    showToEntries(){
+      const {dataMeta} = this
+      return this.langReplace(this.$t('showToEntries'), [dataMeta.from, dataMeta.to,  dataMeta.of])
+    }
   },
   watch: {
     pageNum() {

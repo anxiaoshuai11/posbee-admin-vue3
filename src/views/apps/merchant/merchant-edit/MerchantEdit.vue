@@ -54,7 +54,7 @@
             <!--Merchant Name-->
             <validation-provider
               #default="{ errors }"
-              :name="$('merName')"
+              :name="$t('merName')"
               vid="merchantName"
               rules="required"
             >
@@ -116,7 +116,7 @@
                 id="address"
                 v-model="form.address"
                 :class="errors.length > 0 ? 'is-invalid' : null"
-                placeholder="Address"
+                :placeholder="$t('address')"
               />
               <small class="text-danger">{{ errors[0] }}</small>
             </b-form-group>
@@ -146,14 +146,14 @@
             lg="4"
           >
             <b-form-group
-              label="Tax"
+              :label="$t('tax')"
               label-for="tax"
             >
               <b-input-group append="%">
                 <b-form-input
                   id="tax"
                   v-model="form.tax"
-                  placeholder="Tax"
+                  :placeholder="$t('tax')"
                 />
               </b-input-group>
             </b-form-group>

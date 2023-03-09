@@ -438,5 +438,10 @@
   "dedicatedPhoneNumber": "Dedicated Phone Number",
   "businessTime": "Business Time",
   "showToEntries": "Showing {xx} to {xx} of {xx} entries",
-  "search": "Search"
+  "search": "Search",
+  "merchant": "Merchant",
+  "feedback": "Feedback",
+  "enterYourMessage": "Enter your message",
+  "customerEnterPlaceholder": "Please enter customer contacts, separated by ','",
+  "enterContent": "Please enter the content"
 }

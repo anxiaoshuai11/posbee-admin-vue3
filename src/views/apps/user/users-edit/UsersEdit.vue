@@ -23,7 +23,7 @@
                   id="username"
                   v-model="form.username"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Username"
+                  :placeholder="$t('userName')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -44,7 +44,7 @@
                   v-model="form.mobile"
                   disabled
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Mobile"
+                  :placeholder="$t('mobile')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group></validation-provider
@@ -133,6 +133,7 @@
               v-model="form.tags"
               input-id="tags-basic"
               class="mb-2"
+              :placeholder="$t('addTag')"
             />
           </b-col>
         </b-row>

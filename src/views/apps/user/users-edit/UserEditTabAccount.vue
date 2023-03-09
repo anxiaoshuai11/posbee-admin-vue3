@@ -56,7 +56,7 @@
           md="4"
         >
           <b-form-group
-            label="Username"
+            :label="$t('userName')"
             label-for="username"
           >
             <b-form-input
