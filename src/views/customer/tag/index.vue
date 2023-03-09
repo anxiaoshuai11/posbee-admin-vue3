@@ -49,7 +49,7 @@
                 v-for="(tag, index) in item.tagList" :key="index">
                 <span class="mr-8 font-small-2" :style="`color: ${item.color}`">{{tag.tagName}}</span>
                 <div @click="deleteTagFun(tag)">
-                  <IconCloseSVG size="12" :fill="item.color"></IconCloseSVG>
+                  <IconCloseSVG size="14" :fill="item.color"></IconCloseSVG>
                 </div>
               </div>
             </draggable>

@@ -93,7 +93,7 @@
             <th class="pb-50">
               <feather-icon icon="PhoneIcon" class="mr-75" />
               <!--Contact-->
-              <span class="font-weight-bold">{{$t('contact')}}</span>
+              <span class="font-weight-bold">{{$t('contacts')}}</span>
             </th>
             <td class="pb-50">
               {{ userData.mobile }}

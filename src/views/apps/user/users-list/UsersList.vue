@@ -263,7 +263,7 @@ export default {
       list: [],
       tableColumns: [
         //Name
-        { key: 'username', label: this.$t('name') },
+        { key: 'username', label: this.$t('userName') },
         //Mobile
         { key: 'mobile', label: this.$t('mobile') },
         //Visit Nums

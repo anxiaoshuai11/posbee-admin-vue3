@@ -112,11 +112,11 @@
           <!-- Company -->
           <validation-provider
             #default="validationContext"
-            :name="$t('contact')"
+            :name="$t('contacts')"
             rules="required"
           >
             <b-form-group
-              :label="$t('contact')"
+              :label="$t('contacts')"
               label-for="contact"
             >
               <b-form-input
