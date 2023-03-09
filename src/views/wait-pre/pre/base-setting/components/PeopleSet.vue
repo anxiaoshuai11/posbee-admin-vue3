@@ -1,7 +1,7 @@
 <template>
   <!--预约就餐人数限制-->
   <div class="default-card mt-12 p-40 p-xs-28">
-    <div class="color333 font-weight-bolder">{{$t('reservationsLimited')}}</div>
+    <LineTitle :title="$t('reservationsLimited')"></LineTitle>
     <div class="d-md-flex align-items-center mt-2">
       <div class="color333 mr-1">{{$t('numPeople')}}</div>
       <div class="d-flex align-items-center mt-xs-12">

@@ -8,7 +8,7 @@
     <DayNumSet :baseSetting="reservationBaseSetting"></DayNumSet>
     <!--预约到店时间限制-->
     <div class="default-card mt-12 p-40 p-xs-28">
-      <div class="color333 font-weight-bolder">{{$t('onlineAppointmentTimeLimit')}}</div>
+      <LineTitle :title="$t('onlineAppointmentTimeLimit')"></LineTitle>
       <b-row class="mt-2">
         <b-col cols="12" lg="2" md="4">
           <v-select

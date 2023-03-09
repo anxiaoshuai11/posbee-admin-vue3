@@ -26,7 +26,7 @@
               <b-input-group-prepend is-text>
                 <feather-icon icon="SearchIcon" class="text-muted" />
               </b-input-group-prepend>
-              <b-form-input v-model="searchQuery" placeholder="Search..." />
+              <b-form-input v-model="searchQuery" :placeholder="$t('search')" />
             </b-input-group>
           </div>
         </div>

@@ -87,7 +87,7 @@
       <div slot="top">
         <b-row class="mb-1">
           <b-col lg="5" md="12" class="d-flex align-items-center">
-            <div class="font-small-4 font-weight-bolder color333">{{$t('template.seatTime')}}</div>
+            <LineTitle :title="$t('template.seatTime')"></LineTitle>
             <b-form-checkbox
               v-model="seatAfterSwitch"
               name="check-button"
@@ -119,7 +119,7 @@
     </SmsTemplate>
     <!--提醒已预约的客户准时到店-->
     <div id="onTime" class="default-card mt-12 p-40 p-xs-28 smsPrePos">
-      <div class="font-small-4 font-weight-bolder color333 mb-20">{{$t('remindOnTime')}}</div>
+      <LineTitle class="mb-20" :title="$t('remindOnTime')"></LineTitle>
       <div class="d-flex align-items-center mb-20">
         <!--提前提醒已预约客户准时到店，发送给该消息-->
         <div class="mr-20 color333">{{$t('advanceWarning')}}</div>

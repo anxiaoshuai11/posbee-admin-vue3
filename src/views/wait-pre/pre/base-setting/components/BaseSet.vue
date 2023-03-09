@@ -1,7 +1,7 @@
 <template>
   <div class="default-card p-40 p-xs-28">
     <!--预约基础设置-->
-    <div class="color333 mb-20 font-weight-bolder">{{$t('reservationBaseSet')}}</div>
+    <LineTitle class="mb-20" :title="$t('reservationBaseSet')"></LineTitle>
     <div class="d-flex align-items-center">
       <!--在线预约功能开关-->
       <div class="mr-12 color333">{{$t('onlineReservationSwitch')}}</div>

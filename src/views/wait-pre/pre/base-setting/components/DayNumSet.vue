@@ -1,7 +1,7 @@
 <template>
   <!--预约时间限制-->
   <div class="default-card mt-12 p-40 p-xs-28">
-    <div class="color333 font-weight-bolder">{{$t('appointmentTimeLimit')}}</div>
+    <LineTitle :title="$t('appointmentTimeLimit')"></LineTitle>
     <div class="d-flex align-items-center flex-wrap mt-2">
       <!--允许提前预约的天数-->
       <div class="color333 mr-1 mb-xs-12">{{$t('daysAllowedAdvance')}}</div>

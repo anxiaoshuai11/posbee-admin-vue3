@@ -1,7 +1,7 @@
 <template>
   <div class="default-card p-40 p-xs-28 mt-12">
     <!--发送短信选项设置-->
-    <div class="font-small-4 font-weight-bolder color333">{{$t('position.MsgBtnSet')}}</div>
+    <LineTitle class="mr-20" :title="$t('position.MsgBtnSet')"></LineTitle>
     <!--该功能应用于门店iPad端的等位模块的发送信息功能-->
     <div class="mt-8 color999">{{$t('msgBtnRemark')}}</div>
     <div class="msgContent p-20 mt-20">

@@ -1,7 +1,7 @@
 <template>
   <div class="default-card p-40 p-xs-28">
     <!--基础设置-->
-    <div class="font-small-4 font-weight-bolder color333">{{$t('position.BaseSet')}}</div>
+    <LineTitle class="mr-20" :title="$t('position.BaseSet')"></LineTitle>
     <div class="d-flex align-items-center mb-20 mt-20 flex-wrap">
       <!--当前面等待的剩余桌数为-->
       <div class="color333">{{$t('prepareTheTable')}}</div>

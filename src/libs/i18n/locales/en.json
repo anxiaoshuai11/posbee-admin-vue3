@@ -437,5 +437,6 @@
   "birthdayContentPush": "Birthday Content Push",
   "dedicatedPhoneNumber": "Dedicated Phone Number",
   "businessTime": "Business Time",
-  "showToEntries": "Showing {xx} to {xx} of {xx} entries"
+  "showToEntries": "Showing {xx} to {xx} of {xx} entries",
+  "search": "Search"
 }

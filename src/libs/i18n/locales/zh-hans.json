@@ -432,5 +432,6 @@
   "birthdayContentPush": "Birthday Content Push",
   "dedicatedPhoneNumber": "专用电话",
   "businessTime": "Business Time",
-  "showToEntries": "Showing {xx} to {xx} of {xx} entries"
+  "showToEntries": "Showing {xx} to {xx} of {xx} entries",
+  "search": "Search"
 }

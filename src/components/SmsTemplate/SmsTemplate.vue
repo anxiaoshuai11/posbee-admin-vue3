@@ -1,7 +1,7 @@
 <template>
   <div class="default-card" :class="cardClass">
     <div class="d-flex align-items-center mb-20" v-if="title">
-      <div class="font-small-4 font-weight-bolder color333 mr-20">{{title}}</div>
+      <LineTitle class="mr-20" :title="title"></LineTitle>
       <b-form-checkbox
         v-show="showSwitch"
         v-model="switchChecked"
