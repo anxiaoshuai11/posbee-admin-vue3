@@ -15,10 +15,7 @@
             variant="light-primary"
             size="90px"
             rounded
-          ><span
-            v-if="!form.logo"
-            style="font-size:24px"
-          >logo</span>
+          ><span v-if="!form.logo" style="font-size:24px">{{$t('logo')}}</span>
           </b-avatar>
         </template>
         <div class="d-flex flex-wrap">
@@ -32,11 +29,9 @@
               class="d-none"
               @input="inputImageRenderer"
             >
-            <span class="d-none d-sm-inline">Upload</span>
-            <feather-icon
-              icon="EditIcon"
-              class="d-inline d-sm-none"
-            />
+            <!--Upload-->
+            <span class="d-none d-sm-inline">{{$t('upload')}}</span>
+            <feather-icon icon="EditIcon" class="d-inline d-sm-none"/>
           </b-button>
         </div>
       </b-media>
@@ -46,14 +41,9 @@
           icon="UserIcon"
           size="19"
         />
-        <h4 class="mb-0 ml-50">
-          Merchant Information
-        </h4>
+        <h4 class="mb-0 ml-50">{{$t('merchantInformation')}}</h4>
       </div>
-      <b-form
-        class="mt-1"
-        @submit.prevent="submitFun"
-      >
+      <b-form class="mt-1" @submit.prevent="submitFun">
         <b-row>
           <!-- Field: Mobile -->
           <b-col
@@ -61,21 +51,22 @@
             md="6"
             lg="4"
           >
+            <!--Merchant Name-->
             <validation-provider
               #default="{ errors }"
-              name="Merchant Name"
+              :name="$('merName')"
               vid="merchantName"
               rules="required"
             >
               <b-form-group
-                label="MerchantName"
+                :label="$t('merName')"
                 label-for="merchantName"
               >
                 <b-form-input
                   id="merchantName"
                   v-model="form.merchantName"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Merchant Name"
+                  :placeholder="$t('merName')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -89,19 +80,19 @@
             lg="4"
           ><validation-provider
             #default="{ errors }"
-            name="Contact Mobile"
+            :name="$t('contactMobile')"
             vid="contactMobile"
             rules="required"
           >
             <b-form-group
-              label="ContactMobile"
+              :label="$t('contactMobile')"
               label-for="contactMobile"
             >
               <b-form-input
                 id="contactMobile"
                 v-model="form.contactMobile"
                 :class="errors.length > 0 ? 'is-invalid' : null"
-                placeholder="Contact Mobile"
+                :placeholder="$t('contactMobile')"
               />
               <small class="text-danger">{{ errors[0] }}</small>
             </b-form-group></validation-provider>
@@ -113,12 +104,12 @@
             lg="4"
           ><validation-provider
             #default="{ errors }"
-            name="Address"
+            :name="$t('address')"
             vid="address"
             rules="required"
           >
             <b-form-group
-              label="Address"
+              :label="$t('address')"
               label-for="address"
             >
               <b-form-input
@@ -138,7 +129,7 @@
             lg="4"
           >
             <b-form-group
-              label="Timezone"
+              :label="$t('timezone')"
               label-for="timezone"
             >
               <b-form-select
@@ -174,18 +165,18 @@
           >
             <validation-provider
               #default="{ errors }"
-              name="PlaceId"
+              :name="$t('placeId')"
               vid="placeId"
             >
               <b-form-group
-                label="PlaceId"
+                :label="$t('placeId')"
                 label-for="placeId"
               >
                 <b-form-input
                   id="placeId"
                   v-model="form.placeId"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="PlaceId"
+                  :placeholder="$t('placeId')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -200,7 +191,7 @@
             size="19"
           />
           <h4 class="mb-0 ml-50">
-            Business Hours
+            {{$t('businessHours')}}
           </h4>
         </div>
         <b-row class="mt-2">
@@ -223,7 +214,8 @@
         <!--高级设置-->
         <div class="d-flex align-items-center mt-2" @click="moreSettingsFun">
           <feather-icon class="more-settings" icon="SettingsIcon" size="19"/>
-          <h4 class="mb-0 ml-50 more-settings">More Settings</h4>
+          <!--More Settings-->
+          <h4 class="mb-0 ml-50 more-settings">{{$t('moreSettings')}}</h4>
           <feather-icon class="more-settings" :icon="settingsIconChange" size="19"/>
         </div>
         <b-row v-show="settingVisible">
@@ -235,21 +227,22 @@
             class="mt-1"
           >
             <b-form-group
-              label="Birthday Content"
+              :label="$t('birthdayContent')"
               label-for="birthdayContent"
             >
               <b-input-group>
                 <b-form-input
                   v-model="birContent"
-                  placeholder="Content"
+                  :placeholder="$t('birthdayContent')"
                 />
+                <!--Save-->
                 <b-input-group-append>
                   <b-button
                     variant="primary"
                     @click="saveBirContentBtn"
                     :disabled="!birContent"
                   >
-                    Save
+                    {{$t('save')}}
                   </b-button>
                 </b-input-group-append>
               </b-input-group>
@@ -264,7 +257,7 @@
             sm="14"
           >
             <b-form-group
-              label="Birthday Content Push"
+              :label="$t('birthdayContentPush')"
               label-for="openPush"
             >
               <b-form-checkbox
@@ -279,6 +272,7 @@
 
         <b-row class="mt-2">
           <b-col>
+            <!--Save-->
             <b-button
               type="submit"
               variant="primary"
@@ -286,14 +280,14 @@
               class="mb-1 mb-sm-0 mr-0 mr-sm-1"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
             >
-              Save
+              {{$t('save')}}
             </b-button>
             <b-button
               variant="outline-secondary"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
               @click="getMerchantDetail"
             >
-              Reset
+              {{$t('reset')}}
             </b-button>
           </b-col>
         </b-row>

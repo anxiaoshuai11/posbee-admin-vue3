@@ -1,9 +1,8 @@
 <template>
   <b-card no-body>
     <b-card-header class="pb-50">
-      <h5>
-        Filters
-      </h5>
+      <!--filters-->
+      <h5>{{$t('filters')}}</h5>
     </b-card-header>
     <b-card-body>
       <b-row>
@@ -12,7 +11,8 @@
           md="4"
           class="mb-md-0 mb-2"
         >
-          <label>Role</label>
+          <!--Role-->
+          <label>{{$t('Role')}}</label>
           <v-select
             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
             :value="roleFilter"
@@ -42,7 +42,8 @@
           md="4"
           class="mb-md-0 mb-2"
         >
-          <label>Status</label>
+          <!--Status-->
+          <label>{{$t('Status')}}</label>
           <v-select
             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
             :value="statusFilter"

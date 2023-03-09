@@ -18,8 +18,8 @@
           ><span
             v-if="!form.logo"
             style="font-size:24px"
-          >logo</spans>
-          </span></b-avatar>
+          >{{$t('logo')}}</span>
+          </b-avatar>
         </template>
         <div class="d-flex flex-wrap">
           <b-button
@@ -32,7 +32,8 @@
               class="d-none"
               @input="inputImageRenderer"
             >
-            <span class="d-none d-sm-inline">Upload</span>
+            <!--Upload-->
+            <span class="d-none d-sm-inline">{{$t('upload')}}</span>
             <feather-icon
               icon="EditIcon"
               class="d-inline d-sm-none"
@@ -46,9 +47,8 @@
           icon="UserIcon"
           size="19"
         />
-        <h4 class="mb-0 ml-50">
-          Merchant Information
-        </h4>
+        <!--Merchant Information-->
+        <h4 class="mb-0 ml-50">{{$t('merchantInformation')}}</h4>
       </div>
       <b-form
         class="mt-1"
@@ -63,19 +63,19 @@
           >
             <validation-provider
               #default="{ errors }"
-              name="Merchant Name"
+              :name="$t('merName')"
               vid="merchantName"
               rules="required"
             >
               <b-form-group
-                label="MerchantName"
+                :label="$t('merName')"
                 label-for="merchantName"
               >
                 <b-form-input
                   id="merchantName"
                   v-model="form.merchantName"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Merchant Name"
+                  :placeholder="$t('merName')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -90,19 +90,19 @@
           >
             <validation-provider
               #default="{ errors }"
-              name="Contact Mobile"
+              :name="$t('contactMobile')"
               vid="contactMobile"
               rules="required"
             >
               <b-form-group
-                label="ContactMobile"
+                :label="$t('contactMobile')"
                 label-for="contactMobile"
               >
                 <b-form-input
                   id="contactMobile"
                   v-model="form.contactMobile"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Contact Mobile"
+                  :placeholder="$t('contactMobile')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -116,19 +116,19 @@
           >
             <validation-provider
               #default="{ errors }"
-              name="Address"
+              :name="$t('Address')"
               vid="address"
               rules="required"
             >
               <b-form-group
-                label="Address"
+                :label="$t('Address')"
                 label-for="address"
               >
                 <b-form-input
                   id="address"
                   v-model="form.address"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Address"
+                  :placeholder="$t('Address')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -140,8 +140,9 @@
             md="6"
             lg="4"
           >
+            <!--Timezone-->
             <b-form-group
-              label="Timezone"
+              :label="$t('timezone')"
               label-for="timezone"
             >
               <b-form-select
@@ -158,7 +159,7 @@
             lg="4"
           >
             <b-form-group
-              label="Tax"
+              :label="$t('tax')"
               label-for="tax"
             >
               <b-input-group append="%">
@@ -168,7 +169,6 @@
                   placeholder="Tax"
                 />
               </b-input-group>
-
             </b-form-group>
           </b-col>
           <b-col
@@ -178,11 +178,11 @@
           >
             <validation-provider
               #default="{ errors }"
-              name="SaleCode"
+              :name="$t('saleCode')"
               vid="saleCode"
             >
               <b-form-group
-                label="SaleCode"
+                :label="$t('saleCode')"
                 label-for="saleCode"
               >
                 <b-form-input
@@ -204,11 +204,11 @@
           >
             <validation-provider
               #default="{ errors }"
-              name="PlaceId"
+              :name="$t('placeId')"
               vid="placeId"
             >
               <b-form-group
-                label="PlaceId"
+                :label="$t('placeId')"
                 label-for="placeId"
               >
                 <b-form-input
@@ -229,9 +229,8 @@
             icon="ClockIcon"
             size="19"
           />
-          <h4 class="mb-0 ml-50">
-            Business Hours
-          </h4>
+          <!--Business Hours-->
+          <h4 class="mb-0 ml-50">{{$t('businessHours')}}</h4>
         </div>
         <b-row class="mt-2">
           <b-col cols="12" lg="2" md="4">
@@ -253,6 +252,7 @@
 
         <b-row class="mt-2">
           <b-col>
+            <!--Save-->
             <b-button
               type="submit"
               variant="primary"
@@ -260,14 +260,15 @@
               class="mb-1 mb-sm-0 mr-0 mr-sm-1"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
             >
-              Save
+              {{$t('save')}}
             </b-button>
+            <!--Reset-->
             <b-button
               variant="outline-secondary"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
               @click="resetForm"
             >
-              Reset
+              {{$t('reset')}}
             </b-button>
           </b-col>
         </b-row>
