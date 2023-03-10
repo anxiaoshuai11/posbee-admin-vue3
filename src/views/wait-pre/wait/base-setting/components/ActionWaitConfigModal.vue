@@ -148,8 +148,8 @@
         visible: false,
         form: {
           title: '',
-          maxNum: '',
-          minNum: '',
+          maxNum: '1',
+          minNum: '0',
         },
         configList: [
           {name: ''}
@@ -164,6 +164,15 @@
     watch: {
       visible(newVal) {
         if(!newVal) {
+          this.form = {
+            title: '',
+            maxNum: '0',
+            minNum: '1',
+          }
+          this.configList = [
+            {name: ''}
+          ]
+          this.selected = []
           return
         }
         const {curItem} = this
@@ -183,8 +192,6 @@
           })
           return
         }
-        this.form.minNum = '0'
-        this.form.maxNum = '1'
         //新增的时候默认全部选中
         this.selected = this.codeValueOption.map(item => {
           return item.value
