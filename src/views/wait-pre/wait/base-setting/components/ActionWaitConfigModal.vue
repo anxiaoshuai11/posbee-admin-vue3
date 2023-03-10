@@ -75,7 +75,7 @@
                 #default="{ errors }"
                 :name="$t('optionNumberLimit')"
                 vid="num"
-                rules="minMaxLimit|maxLimit"
+                rules="maxLimit|minMaxLimit"
               >
                 <!--最多可选-->
                 <b-form-input
@@ -148,8 +148,8 @@
         visible: false,
         form: {
           title: '',
-          maxNum: 1,
-          minNum: 0,
+          maxNum: '',
+          minNum: '',
         },
         configList: [
           {name: ''}
@@ -183,6 +183,8 @@
           })
           return
         }
+        this.form.minNum = '0'
+        this.form.maxNum = '1'
         //新增的时候默认全部选中
         this.selected = this.codeValueOption.map(item => {
           return item.value
@@ -190,20 +192,20 @@
       }
     },
     mounted() {
-      const {form} = this
-      this.$extend('minMaxLimit', {
-        validate: (val) => {
-          return Number(form.maxNum) >= Number(form.minNum)
-        },
-        //最多可选数量不能小于最少可选数量
-        message: this.$t('waitConfigLimitMsg')
-      })
       this.$extend('maxLimit', {
         validate: (val) => {
-          return String(form.maxNum) !== '0'
+          return String(val) !== '0'
         },
         //最大值不能为0
         message: this.$t('maxConnot0')
+      })
+      this.$extend('minMaxLimit', {
+        validate: (val) => {
+          const {form} = this
+          return Number(val) >= Number(form.minNum)
+        },
+        //最多可选数量不能小于最少可选数量
+        message: this.$t('waitConfigLimitMsg')
       })
     },
     methods: {

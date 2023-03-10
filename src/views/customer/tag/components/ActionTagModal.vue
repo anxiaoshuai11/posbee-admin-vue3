@@ -35,8 +35,14 @@
             <div v-for="(item, index) in tagList" :key="index" class="d-flex align-items-center mb-16">
               <div class="tag d-flex align-items-center" style="width: 80%">
                 <b-form-input v-model="item.tagName" :placeholder="$t('tag')" />
-                <img class="tag-add" src="../../../../assets/image/common/icon-add.svg" alt="" @click="addNewTagFun">
-                <img class="tag-close" src="../../../../assets/image/common/icon-close.svg" @click="deleteTagFun(index)" alt="">
+                <div class="w-lg-112 w-md-90 d-flex ml-1 justify-content-between">
+                  <div class="border-btn" @click="addNewTagFun">
+                    <feather-icon size="20" icon="PlusIcon"/>
+                  </div>
+                  <div class="border-btn" @click="deleteTagFun(index)" v-show="tagList.length > 1">
+                    <feather-icon size="20" icon="XIcon"/>
+                  </div>
+                </div>
               </div>
               <MoveSort class="ml-20" v-model="tagList" :index="index" @change=""></MoveSort>
             </div>
