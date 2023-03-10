@@ -30,20 +30,28 @@
           </b-form-group>
           <!--选项-->
           <b-form-group :label="$t('option')">
-            <div v-for="(item, index) in configList" :key="index" class="d-flex align-items-center mb-16">
-              <div class="tag d-flex align-items-center">
-                <b-form-input v-model="item.name" placeholder="添加选项" />
-                <div class="w-lg-112 w-md-90 d-flex ml-1 justify-content-between">
-                  <div class="border-btn" @click="addBtn(index)">
-                    <feather-icon size="20" icon="PlusIcon"/>
-                  </div>
-                  <div class="border-btn" @click="deleteBtn(index)" v-show="configList.length > 1">
-                    <feather-icon size="20" icon="XIcon"/>
+            <validation-provider
+              #default="{ errors }"
+              :name="$t('option')"
+              vid="option"
+              rules="required"
+            >
+              <div v-for="(item, index) in configList" :key="index" class="d-flex align-items-center mb-16">
+                <div class="tag d-flex align-items-center">
+                  <b-form-input v-model="item.name" placeholder="添加选项" />
+                  <div class="w-lg-112 w-md-90 d-flex ml-1 justify-content-between">
+                    <div class="border-btn" @click="addBtn(index)">
+                      <feather-icon size="20" icon="PlusIcon"/>
+                    </div>
+                    <div class="border-btn" @click="deleteBtn(index)" v-show="configList.length > 1">
+                      <feather-icon size="20" icon="XIcon"/>
+                    </div>
                   </div>
                 </div>
+                <MoveSort class="ml-20" v-model="configList" :index="index" @change=""></MoveSort>
               </div>
-              <MoveSort class="ml-20" v-model="configList" :index="index" @change=""></MoveSort>
-            </div>
+              <small class="text-danger">{{ errors[0] }}</small>
+            </validation-provider>
           </b-form-group>
           <!--选项数量限制-->
           <b-form-group label="">
@@ -52,22 +60,23 @@
               <label class="font-small-4 mr-8">{{$t('optionNumberLimit')}}</label>
               <div id="popover-numLimit" class="popover-icon"></div>
             </div>
-            <!--选项数量限制-->
-            <validation-provider
-              #default="{ errors }"
-              :name="$t('optionNumberLimit')"
-              vid="num"
-              rules="minMaxLimit"
-            >
-              <div class="d-flex align-items-center">
-                <!--最少可选-->
-                <b-form-input
-                  type="number"
-                  class="w-lg-112 w-md-112"
-                  v-model="form.minNum"
-                  :placeholder="$t('leastOptional')"
-                  onkeyup="value = value.replace(/[^\d]/g, '')"/>
-                <div class="ml-12 mr-12" style="color: #D9D9D9">—</div>
+            <div class="d-flex align-items-center">
+              <!--最少可选-->
+              <b-form-input
+                type="number"
+                class="w-lg-112 w-md-112"
+                v-model="form.minNum"
+                :placeholder="$t('leastOptional')"
+                onkeyup="value = value.replace(/[^\d]/g, '')"/>
+              <div class="ml-12 mr-12" style="color: #D9D9D9">—</div>
+              <!--选项数量限制-->
+              <validation-provider
+                ref="optionNumberLimit"
+                #default="{ errors }"
+                :name="$t('optionNumberLimit')"
+                vid="num"
+                rules="minMaxLimit|maxLimit"
+              >
                 <!--最多可选-->
                 <b-form-input
                   type="number"
@@ -75,11 +84,12 @@
                   v-model="form.maxNum"
                   :placeholder="$t('mostOptional')"
                   onkeyup="value = value.replace(/[^\d]/g, '')"/>
-              </div>
-              <small class="text-danger">{{ errors[0] }}</small>
-            </validation-provider>
+                <small class="text-danger">{{ minMaxLimitValidate(errors) }}</small>
+              </validation-provider>
+            </div>
+            <small class="text-danger">{{ minMaxLimitError }}</small>
           </b-form-group>
-          <!--选项数量限制-->
+          <!--同时适用-->
           <b-form-group :label="$t('applySimultaneously')">
             <div class="demo-inline-spacing">
               <b-form-checkbox
@@ -145,6 +155,7 @@
           {name: ''}
         ],
         selected: [],
+        minMaxLimitError: ""
       }
     },
     computed: {
@@ -179,13 +190,20 @@
       }
     },
     mounted() {
+      const {form} = this
       this.$extend('minMaxLimit', {
         validate: (val) => {
-          const {form} = this
           return Number(form.maxNum) >= Number(form.minNum)
         },
         //最多可选数量不能小于最少可选数量
         message: this.$t('waitConfigLimitMsg')
+      })
+      this.$extend('maxLimit', {
+        validate: (val) => {
+          return String(form.maxNum) !== '0'
+        },
+        //最大值不能为0
+        message: this.$t('maxConnot0')
       })
     },
     methods: {
@@ -198,13 +216,19 @@
         }
         this.configList = this.configList?.filter((item, i) => index !== i)
       },
+      minMaxLimitValidate(errors) {
+        this.minMaxLimitError = errors[0]
+        return ''
+      },
       submitBtn() {
         this.$refs['waitConfigRules'].validate().then(success => {
           if(!success) {
             return
           }
-          const {curItem} = this
+          const {curItem, form} = this
           let options = []
+          let minNum = form.minNum === '' ? 0 : form.minNum
+          let maxNum = form.maxNum === '' ? this.configList.length : form.maxNum
           this.configList.map((item, index) => {
             if(String(item.name).trim()) {
               options.push({
@@ -214,7 +238,9 @@
             }
           })
           let params = {
-            ...this.form,
+            minNum,
+            maxNum,
+            title: form.title,
             applicableChannel: this.selected.join(','),
             options: options.length ? JSON.stringify(options) : '',
             merchantId: this.merchantDetail.merchantId
