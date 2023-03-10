@@ -172,9 +172,7 @@
         if(this.tagList.length === 1) {
           return
         }
-        if(index) {
-          this.tagList = this.tagList?.filter((item, i) => index !== i)
-        }
+        this.tagList = this.tagList?.filter((item, i) => index !== i)
       },
       moveTopFun(index) {
         let curTag = this.tagList[index]
