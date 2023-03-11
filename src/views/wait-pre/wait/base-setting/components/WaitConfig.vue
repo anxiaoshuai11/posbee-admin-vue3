@@ -102,15 +102,11 @@
         if(!str) {
           return
         }
-        let text = ''
-        this.codeValueOption.map((item) => {
-          if(!str.includes(item.value)) {
-            return
-          }
-          text = text + item.label + '/'
+        let arr = this.codeValueOption.filter((item) => str.includes(item.value))
+        arr = arr.map(item => {
+          return item.label
         })
-        text = text.substring(0, text.length - 1)
-        return text
+        return arr.join('/')
       },
       //排序
       tableSort(val) {
