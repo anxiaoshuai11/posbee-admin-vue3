@@ -166,8 +166,8 @@
         if(!newVal) {
           this.form = {
             title: '',
-            maxNum: '0',
-            minNum: '1',
+            maxNum: '1',
+            minNum: '0',
           }
           this.configList = [
             {name: ''}
