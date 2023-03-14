@@ -258,6 +258,7 @@
               variant="primary"
               :disabled="invalid"
               class="mb-1 mb-sm-0 mr-0 mr-sm-1"
+              :v-loading="isSubmit"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
             >
               {{$t('save')}}
@@ -363,6 +364,7 @@
         timezoneOptions: [],
         weekDayOptions: [],
         limitTmeType:  {type: 'day', title: this.$t('dailySetting'),availableType: 1, active: true},
+        isSubmit: false
       }
     },
     computed: {
@@ -419,6 +421,10 @@
             return
           }
           //防止生成多个一样的店铺
+          if(this.isSubmit) {
+            return
+          }
+          this.isSubmit = true
           this.debounceFun(() => {
             const {limitTmeType} = this
             if(limitTmeType.type === 'day') {
@@ -426,7 +432,7 @@
             }else if(limitTmeType.type === 'week') {
               this.weekBusiness()
             }
-          })()
+          }, 500)()
         })
       },
       //按天设置
@@ -470,6 +476,7 @@
       //添加新的店铺
       addNewMerchant(params) {
         addMerchant(params).then(res => {
+          this.isSubmit = false
           const merchantId = res.id
           this.$message.success()
           this.getMerchantDetailAjax(merchantId)
@@ -480,7 +487,9 @@
               this.$router.replace({name: 'apps-merchant-list'})
             })
           })
-        }).catch(err => {})
+        }).catch(err => {
+          this.isSubmit = false
+        })
       },
       //获取新的门店详情
       async getMerchantDetailAjax(merchantId) {
