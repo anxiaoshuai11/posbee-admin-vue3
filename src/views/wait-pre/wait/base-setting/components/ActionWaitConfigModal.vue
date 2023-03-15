@@ -37,7 +37,7 @@
             >
               <div v-for="(item, index) in configList" :key="index" class="d-flex align-items-center mb-16">
                 <div class="tag d-flex align-items-center">
-                  <b-form-input v-model="item.name" placeholder="添加选项" />
+                  <b-form-input v-model="item.name" :placeholder="$t('addOption')" />
                   <div class="w-lg-112 w-md-90 d-flex ml-1 justify-content-between">
                     <div class="border-btn" @click="addBtn(index)">
                       <feather-icon size="20" icon="PlusIcon"/>

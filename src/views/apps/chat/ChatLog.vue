@@ -1,7 +1,7 @@
 <template>
   <div class="chats">
     <div
-      v-for="(msgGrp, index) in chatData.records"
+      v-for="(msgGrp, index) in records"
       :key="index"
       class="chat"
       :class="{ 'chat-left': userInfo.virtualMobile === msgGrp.toMobile }"
@@ -70,6 +70,10 @@ export default {
     userInfo() {
       return this.$store.state.user.userInfo
     },
+    records() {
+      //拿到聊天记录后反转
+      return this.chatData?.records.reverse() || []
+    }
   },
   setup(props) {
     const formattedChatData = computed(() => {

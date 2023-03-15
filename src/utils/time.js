@@ -107,6 +107,23 @@ export function formatSeconds(value) {
   return result;
 }
 
+/**
+*@author: Jarvan
+*@date: 2023-03-15 17:13:51
+*@description: 判断时间戳是否是今天
+*@param:
+*/
+export function isToday(timestamp) {
+  const today = new Date();
+  const date = new Date(timestamp);
+
+  return (
+    date.getDate() === today.getDate() &&
+    date.getMonth() === today.getMonth() &&
+    date.getFullYear() === today.getFullYear()
+  );
+}
+
 //js将时间戳转为指定时区的时间并且显示12h格式
 // function formatTimezone(timestamp, timezone) {
 //   // 将时间戳转换为 Date 对象
