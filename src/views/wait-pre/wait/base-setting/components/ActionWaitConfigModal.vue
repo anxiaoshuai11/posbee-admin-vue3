@@ -16,17 +16,16 @@
         <b-col lg="7" md="12" sm="12">
           <!--选项标题-->
           <b-form-group :label="$t('optionHeading')">
-            <validation-provider
-              #default="{ errors }"
-              :name="$t('optionHeading')"
-              vid="title"
+            <AppendInput
+              type="text"
+              v-model="form.title"
+              :validationProviderName="$t('optionHeading')"
               rules="required"
-            >
-              <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
-                <b-form-input v-model="form.title" :placeholder="$t('mandatorOptionTitle')"/>
-              </b-input-group>
-              <small class="text-danger">{{ errors[0] }}</small>
-            </validation-provider>
+              :placeholder="$t('mandatorOptionTitle')"
+              isForm
+              :classArr="['w-100']"
+              :maxLength="30">
+            </AppendInput>
           </b-form-group>
           <!--选项-->
           <b-form-group :label="$t('option')">
@@ -159,7 +158,7 @@
       }
     },
     computed: {
-      ...mapState('user', ['merchantDetail'])
+      ...mapState('user', ['merchantDetail']),
     },
     watch: {
       visible(newVal) {

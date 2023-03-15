@@ -21,7 +21,7 @@
           :placeholder="placeholder"
         />
         <b-input-group-append is-text>
-          {{appendVal || $t('minutes')}}
+         {{showAppendVal}}
         </b-input-group-append>
       </b-input-group>
       <small class="text-danger">{{ errors[0] }}</small>
@@ -74,6 +74,10 @@
       rules: {
         type: String,
         default: 'required'
+      },
+      maxLength: {
+        type: [String, Number],
+        default: ''
       }
     },
     data() {
@@ -91,6 +95,20 @@
           return text
         }
         return 'input-group-merge w-112'
+      },
+      showAppendVal() {
+        if(this.maxLength) {
+          if(this.inputVal.length > this.maxLength) {
+            this.$nextTick(() => {
+              this.inputVal = this.inputVal.substring(0, this.maxLength)
+            })
+          }
+          return `${this.inputVal.length}/${this.maxLength}`
+        }else if(this.appendVal) {
+          return this.appendVal
+        }else {
+          return this.$t('minutes')
+        }
       }
     },
     watch: {
