@@ -111,6 +111,8 @@ export default {
       if (res) {
         //跟新virtualMobile字段
         this.$store.commit('user/UPDATE_VIRTUALMOBILE', res.businessMobile)
+        //保存店铺详情
+        this.$store.commit('user/SET_MERCHANT_DETAIL', res)
         window.location.reload()
       }
     }

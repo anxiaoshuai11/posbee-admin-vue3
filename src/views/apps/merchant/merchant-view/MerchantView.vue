@@ -86,9 +86,9 @@ export default {
       if (this.$route.query?.id) {
         merchantId = this.$route.query.id
       }
-      getMerchantDetail({ merchantId}).then(
-        (res) => {
+      getMerchantDetail({ merchantId}).then((res) => {
           this.userData = res
+          this.$store.commit('user/SET_MERCHANT_DETAIL', res)
         }
       )
     },
