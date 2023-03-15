@@ -68,6 +68,9 @@
             </b-link>
           </b-media>
         </template>
+        <template #cell(level)="{item}">
+         <div style="width: 50px">{{item.level}}</div>
+        </template>
 
         <!-- Column: Status -->
         <template #cell(status)="data">
