@@ -439,7 +439,6 @@
   "enterContent": "请输入内容",
   "maxConnot0": "最大值不能为0",
   "all": "全部",
-
   "welcomePosbee": "欢迎使用POSBEE！",
   "signInAccountAdventure": "请登录您的账号",
   "rememberMe": "记住我",
@@ -454,5 +453,8 @@
   "register": "注册",
   "alreadyHaveAccount": "已经有账号？",
   "signInstead": "去登录",
-  "forgotPassword": "忘记密码？"
+  "forgotPassword": "忘记密码？",
+  "forgotRemark": "请先输入您的手机号并进行短信验证",
+  "resetPassword": "重置密码",
+  "backToLogin": "返回登录"
 }

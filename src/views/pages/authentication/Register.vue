@@ -43,7 +43,7 @@
                     v-model="username"
                     name="register-username"
                     :state="errors.length > 0 ? false : null"
-                    placeholder="Username"
+                    :placeholder="$t('userName')"
                   />
                   <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>

@@ -443,8 +443,6 @@
   "enterContent": "Please enter the content",
   "maxConnot0": "Max number can not be 0.",
   "all": "All",
-
-
   "welcomePosbee": "Welcome to Posbee!",
   "signInAccountAdventure": "Please sign-in to your account and start the adventure",
   "rememberMe": "Remember Me",
@@ -459,5 +457,8 @@
   "register": "Register",
   "alreadyHaveAccount": "Already have an account?",
   "signInstead": "Sign in instead",
-  "forgotPassword": "Forgot Password?"
+  "forgotPassword": "Forgot Password?",
+  "forgotRemark": "Enter your mobile and we'll send you instructions to reset your password",
+  "resetPassword": "Reset Password",
+  "backToLogin": "Back to login"
 }
