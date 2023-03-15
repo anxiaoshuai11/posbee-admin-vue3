@@ -13,7 +13,7 @@
           <b-col cols="12" md="12" lg="12">
             <validation-provider
               #default="{ errors }"
-              name="Customer Contacts"
+              :name="$t('customerContacts')"
               vid="customerContacts"
               rules="required"
             >

@@ -350,7 +350,7 @@
 
 
 
-  "addWaitOptions": "新增等位选项设置",
+  "addWaitOptions": "等位选项设置",
   "newOption": "新增选项",
   "optionHeading": "选项标题",
   "option": "选项",
@@ -439,5 +439,6 @@
   "enterYourMessage": "输入您的信息",
   "customerEnterPlaceholder": "请输入客户信息，不同客户之间使用“,”区分",
   "enterContent": "请输入内容",
-  "maxConnot0": "最大值不能为0"
+  "maxConnot0": "最大值不能为0",
+  "all": "全部"
 }

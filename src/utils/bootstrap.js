@@ -33,6 +33,8 @@ import {
 } from 'bootstrap-vue'
 import flatPickr from 'vue-flatpickr-component'
 Vue.component('flat-pickr', flatPickr)
+// import 'flatpickr/dist/flatpickr.css';				//引入他的css样式
+
 import Ripple from 'vue-ripple-directive'
 Vue.directive('ripple', Ripple);
 

@@ -67,7 +67,7 @@
             </b-avatar>
             <div class="ml-1">
               <h5 class="mb-0">
-                {{ userData.smsOpen == '1' ? 'Yes' : 'No' }}
+                {{ userData.smsOpen == '1' ? this.$t('Yes') : this.$t('No') }}
               </h5>
               <!--SMSOpen-->
               <small>{{$t('SMSOpen')}}</small>
@@ -133,7 +133,7 @@
             <th class="pb-50">
               <feather-icon icon="TagIcon" class="mr-75" />
               <!--Tags-->
-              <span class="font-weight-bold">{{$t('Tags')}}</span>
+              <span class="font-weight-bold">{{$t('tags')}}</span>
             </th>
             <td class="pb-50">
               <b-badge

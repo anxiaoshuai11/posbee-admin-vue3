@@ -373,7 +373,7 @@ export default {
 
 <style lang="scss" scoped>
 .per-page-selector {
-  width: 90px;
+  min-width: 100px;
 }
 
 .invoice-filter-select {

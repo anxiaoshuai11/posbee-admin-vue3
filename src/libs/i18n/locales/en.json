@@ -444,5 +444,6 @@
   "enterYourMessage": "Enter your message",
   "customerEnterPlaceholder": "Please enter customer contacts, separated by ','",
   "enterContent": "Please enter the content",
-  "maxConnot0": "Max number can not be 0."
+  "maxConnot0": "Max number can not be 0.",
+  "all": "All"
 }

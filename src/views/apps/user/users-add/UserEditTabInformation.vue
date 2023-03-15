@@ -75,13 +75,13 @@
             lg="4"
           >
             <b-form-group
-              label="Birth Date"
+              :label="$t('birthDate')"
               label-for="birth-date"
             >
               <flat-pickr
                 v-model="form.birthday"
                 class="form-control"
-                :config="{ dateFormat: 'Y-m-d' }"
+                :config="pickrConfig"
                 placeholder="YYYY-MM-DD"
               />
             </b-form-group>
@@ -104,15 +104,14 @@
                   name="gender-radios"
                   :value="1"
                 >
-                  Male
+                  {{$t('male')}}
                 </b-form-radio>
                 <b-form-radio
                   v-model="form.sex"
                   style="margin-left: 20px"
                   name="gender-radios"
                   :value="0"
-                >
-                  Female
+                >{{$t('female')}}
                 </b-form-radio>
               </div>
             </b-form-group>
@@ -134,7 +133,7 @@
                   name="some-radios"
                   :value="1"
                 >
-                  Yes
+                  {{$t('Yes')}}
                 </b-form-radio>
                 <b-form-radio
                   v-model="form.isOpenSms"
@@ -142,7 +141,7 @@
                   name="some-radios"
                   :value="0"
                 >
-                  No
+                  {{$t('No')}}
                 </b-form-radio>
               </div>
             </b-form-group>
@@ -218,6 +217,7 @@ import { required, email } from '@validations'
 import flatPickr from 'vue-flatpickr-component'
 import { ref } from '@vue/composition-api'
 import vSelect from 'vue-select'
+import {Mandarin} from 'flatpickr/dist/l10n/zh.js';	//引入普通话语言包
 
 export default {
   components: {
@@ -237,6 +237,10 @@ export default {
     BButton,
   },
   data() {
+    this.pickrConfig = {
+      dateFormat: 'Y-m-d',
+      locale: localStorage.getItem('posbee_lang') === 'zh-hans' ? Mandarin : ''
+    }
     return {
       form: {
         username: '',

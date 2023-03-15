@@ -35,9 +35,9 @@
             <v-select
               v-model="queryParams.isOpenSms"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-              :options="['All', 'Yes', 'No']"
+              :options="smsOptions"
               :clearable="false"
-              class="per-page-selector d-inline-block mx-50"
+              class="per-page-selector d-inline-block"
             />
           </b-col>
 
@@ -250,9 +250,11 @@ export default {
     vSelect,
   },
   data() {
+    //'All', 'Yes', 'No'
+    this.smsOptions = [this.$t('all'), this.$t('Yes'), this.$t('No')]
     return {
       queryParams: {
-        isOpenSms: 'All',
+        isOpenSms: this.$t('all'),
         merchantId: this.$store.state.user.userInfo.merchantId,
         pageVO: {
           pageNum: 1,
@@ -339,11 +341,14 @@ export default {
   methods: {
     getCustomerList() {
       const params = JSON.parse(JSON.stringify(this.queryParams))
-      if (params.isOpenSms == 'All') {
+      //All
+      if (params.isOpenSms == this.$t('all')) {
         params.isOpenSms = 2
-      } else if (params.isOpenSms == 'Yes') {
+      } else if (params.isOpenSms == this.$t('Yes')) {
+        //Yes
         params.isOpenSms = 1
-      } else if (params.isOpenSms == 'No') {
+      } else if (params.isOpenSms == this.$t('No')) {
+        //No
         params.isOpenSms = 0
       }
       getCustomerList(params).then((res) => {
@@ -359,110 +364,12 @@ export default {
       })
     }
   },
-  // setup() {
-  //   const USER_APP_STORE_MODULE_NAME = 'app-user'
-
-  //   // Register module
-  //   if (!store.hasModule(USER_APP_STORE_MODULE_NAME)) {
-  //     store.registerModule(USER_APP_STORE_MODULE_NAME, userStoreModule)
-  //   }
-
-  //   // UnRegister on leave
-  //   onUnmounted(() => {
-  //     if (store.hasModule(USER_APP_STORE_MODULE_NAME)) {
-  //       store.unregisterModule(USER_APP_STORE_MODULE_NAME)
-  //     }
-  //   })
-
-  //   const isAddNewUserSidebarActive = ref(false)
-
-  //   const roleOptions = [
-  //     { label: 'Admin', value: 'admin' },
-  //     { label: 'Author', value: 'author' },
-  //     { label: 'Editor', value: 'editor' },
-  //     { label: 'Maintainer', value: 'maintainer' },
-  //     { label: 'Subscriber', value: 'subscriber' },
-  //   ]
-
-  //   const planOptions = [
-  //     { label: 'Basic', value: 'basic' },
-  //     { label: 'Company', value: 'company' },
-  //     { label: 'Enterprise', value: 'enterprise' },
-  //     { label: 'Team', value: 'team' },
-  //   ]
-
-  //   const statusOptions = [
-  //     { label: 'Pending', value: 'pending' },
-  //     { label: 'Active', value: 'active' },
-  //     { label: 'Inactive', value: 'inactive' },
-  //   ]
-
-  //   const {
-  //     fetchUsers,
-  //     tableColumns,
-  //     perPage,
-  //     currentPage,
-  //     totalUsers,
-  //     dataMeta,
-  //     perPageOptions,
-  //     searchQuery,
-  //     sortBy,
-  //     isSortDirDesc,
-  //     refUserListTable,
-  //     refetchData,
-
-  //     // UI
-  //     resolveUserRoleVariant,
-  //     resolveUserRoleIcon,
-  //     resolveUserStatusVariant,
-
-  //     // Extra Filters
-  //     roleFilter,
-  //     planFilter,
-  //     statusFilter,
-  //   } = useUsersList()
-
-  //   return {
-  //     // Sidebar
-  //     isAddNewUserSidebarActive,
-
-  //     fetchUsers,
-  //     tableColumns,
-  //     perPage,
-  //     currentPage,
-  //     totalUsers,
-  //     dataMeta,
-  //     perPageOptions,
-  //     searchQuery,
-  //     sortBy,
-  //     isSortDirDesc,
-  //     refUserListTable,
-  //     refetchData,
-
-  //     // Filter
-  //     avatarText,
-
-  //     // UI
-  //     resolveUserRoleVariant,
-  //     resolveUserRoleIcon,
-  //     resolveUserStatusVariant,
-
-  //     roleOptions,
-  //     planOptions,
-  //     statusOptions,
-
-  //     // Extra Filters
-  //     roleFilter,
-  //     planFilter,
-  //     statusFilter,
-  //   }
-  // },
 }
 </script>
 
 <style lang="scss" scoped>
 .per-page-selector {
-  width: 90px;
+  min-width: 100px;
 }
 </style>
 

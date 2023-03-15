@@ -189,7 +189,7 @@ export default {
         {
           key: 'level',
           //Level
-          label: this.$t('level'),
+          label: this.$t('level')
         },
         {
           key: 'status',
@@ -312,7 +312,7 @@ export default {
 
 <style lang="scss" scoped>
 .per-page-selector {
-  width: 90px;
+  min-width: 100px;
 }
 </style>
 
