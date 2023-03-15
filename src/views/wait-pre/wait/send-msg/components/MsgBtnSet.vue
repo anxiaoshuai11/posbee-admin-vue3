@@ -23,7 +23,7 @@
       <!--餐桌准备时长选项-->
       <div class="d-sm-flex align-items-center mt-20">
         <div class="msgContent-modeTitle d-flex align-items-center justify-content-sm-end">
-          <span class="color333">{{$t('tableTimeOption')}}</span>
+          <span class="color333 text-right w-120">{{$t('tableTimeOption')}}</span>
           <div id="popover-time-tip" class="popover-icon ml-8"></div>
         </div>
         <div class="d-flex flex-wrap">

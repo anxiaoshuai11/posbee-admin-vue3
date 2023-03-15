@@ -15,7 +15,7 @@
   "validityPeriod": "有效期",
   "toUpgrade": "去升级",
   "hello": "你好",
-  "waitUrl": "等位URL",
+  "waitUrl": "等位网址",
   "waitList": "等位列表",
   "baseSetting": "基础设置",
   "smsInfoSet": "SMS信息设置",
@@ -106,7 +106,7 @@
   "applyAll": "应用到全部",
   "addTimeInterval": "添加时长区间",
   "everyDay": "每天",
-  "reservationURL": "预约URL",
+  "reservationURL": "预约网址",
   "reservationList": "预约列表",
   "remindOnTime": "提醒已预约的客户准时到店",
   "advanceWarning": "提前提醒已预约客户准时到店，发送给该消息",
@@ -348,14 +348,12 @@
   "Sunday": "星期日",
 
 
-
-
   "addWaitOptions": "等位选项设置",
   "newOption": "新增选项",
   "optionHeading": "选项标题",
   "option": "选项",
   "applySimultaneously": "同时适用",
-  "addedOptionEquipage": "新增等位选项",
+  "addedOptionEquipage": "等位选项",
   "mandatorOptionTitle": "必填，选项标题名称",
   "optionNumberLimit": "选项数量限制",
   "leastOptional": "最少可选",
@@ -440,5 +438,20 @@
   "customerEnterPlaceholder": "请输入客户信息，不同客户之间使用“,”区分",
   "enterContent": "请输入内容",
   "maxConnot0": "最大值不能为0",
-  "all": "全部"
+  "all": "全部",
+
+  "welcomePosbee": "欢迎使用POSBEE！",
+  "signInAccountAdventure": "请登录您的账号",
+  "rememberMe": "记住我",
+  "signInTex": "登录",
+  "newPlatform": "POSBEE新客户？",
+  "createAccount": "创建账号",
+  "or": "or",
+  "signVerificationCode": "验证码登录",
+  "signPassword": "账号密码登录",
+  "adventureStartsHere": "开始新征程",
+  "makeManagementEasyFun": "让您的工作更轻松更有效率!",
+  "register": "注册",
+  "alreadyHaveAccount": "已经有账号？",
+  "signInstead": "去登录"
 }

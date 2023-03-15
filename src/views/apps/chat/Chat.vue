@@ -123,9 +123,7 @@
 
     <!-- Active Chat Contact Details Sidebar -->
     <chat-active-chat-content-details-sidedbar
-      :shall-show-active-chat-contact-sidebar.sync="
-        shallShowActiveChatContactSidebar
-      "
+      :shall-show-active-chat-contact-sidebar.sync="shallShowActiveChatContactSidebar"
       :contact="activeChat.contact || {}"
     />
 

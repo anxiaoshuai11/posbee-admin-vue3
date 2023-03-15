@@ -352,9 +352,6 @@
   "Saturday": "Saturday",
   "Sunday": "Sunday",
 
-
-
-
   "addWaitOptions": "Options Setting",
   "newOption": "Add",
   "optionHeading": "Group Name",
@@ -445,5 +442,21 @@
   "customerEnterPlaceholder": "Please enter customer contacts, separated by ','",
   "enterContent": "Please enter the content",
   "maxConnot0": "Max number can not be 0.",
-  "all": "All"
+  "all": "All",
+
+
+  "welcomePosbee": "Welcome to Posbee!",
+  "signInAccountAdventure": "Please sign-in to your account and start the adventure",
+  "rememberMe": "Remember Me",
+  "signInTex": " Sign in",
+  "newPlatform": "New on our platform",
+  "createAccount": "Create an account",
+  "or": "or",
+  "signVerificationCode": "Sign in with verification code",
+  "signPassword": "Sign in with password",
+  "adventureStartsHere": "Adventure starts here",
+  "makeManagementEasyFun": "Make your app management easy and fun!",
+  "register": "Register",
+  "alreadyHaveAccount": "Already have an account?",
+  "signInstead": "Sign in instead"
 }
