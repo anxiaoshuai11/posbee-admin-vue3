@@ -134,25 +134,24 @@
       },
       searchFun() {
         if(!this.search.trim()) {
-          this.filterColumns = [...this.columnsArr]
+          this.filterColumns = JSON.parse(JSON.stringify(this.columnsArr))
           return
         }
-        this.filterColumns = this.columnsArr.filter(item => item.label.includes(this.search))
+        this.filterColumns = JSON.parse(JSON.stringify(this.columnsArr)).filter(item => item.label.includes(this.search))
       },
       checkedFun(row) {
-        this.columnsArr = this.columnsArr.map(item => {
-          if(row.key === item.key) {
-            item.active = !item.active
-          }
-          return item
-        })
         this.filterColumns = this.filterColumns.map(item => {
           if(row.key === item.key) {
             item.active = !item.active
           }
           return item
         })
-
+        this.columnsArr = this.columnsArr.map(item => {
+          if(row.key === item.key) {
+            item.active = !item.active
+          }
+          return item
+        })
         let arr = this.columnsArr.filter(item => item.active)
         this.updateTableHeader()
         //判断原来传进来的数组中是否含有actions

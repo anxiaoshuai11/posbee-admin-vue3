@@ -31,9 +31,7 @@
     <div class="d-sm-flex align-items-center mb-20 mt-40 flex-wrap">
       <div class="d-flex align-items-center">
         <div class="color333">{{$t('automaticPassNoReply')}}</div>
-        <div id="popover-noReplay" class="popover-icon ml-8">
-          <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
-        </div>
+        <div id="popover-noReplay" class="popover-icon ml-8"></div>
       </div>
       <div class="d-flex align-items-center mt-xs-12 ml-16 ml-xs-0">
         <!--分钟-->
@@ -60,9 +58,7 @@
     <div class="d-sm-flex align-items-center mb-20 mt-40 flex-wrap">
       <div class="d-flex align-items-center">
         <div class="color333">{{$t('automaticPassReply')}}</div>
-        <div id="popover-replay" class="popover-icon ml-8">
-          <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
-        </div>
+        <div id="popover-replay" class="popover-icon ml-8"></div>
       </div>
       <div class="d-flex align-items-center ml-16 ml-xs-0 mt-xs-12">
         <!--分钟-->

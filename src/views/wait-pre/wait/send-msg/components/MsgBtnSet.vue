@@ -24,9 +24,7 @@
       <div class="d-sm-flex align-items-center mt-20">
         <div class="msgContent-modeTitle d-flex align-items-center justify-content-sm-end">
           <span class="color333">{{$t('tableTimeOption')}}</span>
-          <div id="popover-time-tip" class="popover-icon ml-8">
-            <img src="../../../../../assets/image/svg/help-circle.svg" alt="">
-          </div>
+          <div id="popover-time-tip" class="popover-icon ml-8"></div>
         </div>
         <div class="d-flex flex-wrap">
           <div
