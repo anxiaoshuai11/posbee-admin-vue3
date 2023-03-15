@@ -5,7 +5,7 @@
     <b-row>
       <b-col lg="8" md="12" sm="12">
         <b-table
-          class="mt-20 border"
+          class="mt-20 border-e6e6e6"
           :items="tableData"
           responsive="lg"
           :fields="tableColumns"
@@ -13,6 +13,12 @@
           primary-key="id"
           empty-text="No matching records found"
         >
+          <template #cell(title)="{item}">
+            <div class="w-136">{{item.title}}</div>
+          </template>
+          <template #cell(optionsText)="{item}">
+            <div class="w-136">{{item.optionsText}}</div>
+          </template>
           <template #cell(applicableChannel)="{item}">
             <div class="ws-noWrp">{{applicableChannelText(item.applicableChannel)}}</div>
           </template>
