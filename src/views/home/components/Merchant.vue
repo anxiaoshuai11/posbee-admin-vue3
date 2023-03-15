@@ -16,7 +16,7 @@
     </b-row>
     <b-row class="d-flex justify-content-center">
       <!--店铺信息-->
-      <b-col lg="6" md="12" sm="12">
+      <b-col lg="6" md="10" sm="12">
         <div class="merchant--info d-sm-flex justify-content-between align-items-center p-20">
           <div>
             <div class="d-flex align-items-center">
@@ -28,19 +28,21 @@
               <span class="color333">{{merchantDetail.address}}</span>
             </div>
           </div>
-          <b-button
-            v-ripple.400="'rgba(113, 102, 240, 0.15)'"
-            variant="primary"
-            @click="toEditMerchant"
-            class="mt-xs-12"
-          >
-            {{$t('goToEdit')}}
-          </b-button>
+          <div class="mt-xs-12 d-xs-flex justify-content-end">
+            <b-button
+              v-ripple.400="'rgba(113, 102, 240, 0.15)'"
+              variant="primary"
+              @click="toEditMerchant"
+              class="ws-noWrp"
+            >
+              {{$t('goToEdit')}}
+            </b-button>
+          </div>
         </div>
       </b-col>
     </b-row>
     <b-row class="d-flex justify-content-center">
-      <b-col lg="6" md="12" sm="12">
+      <b-col lg="6" md="10" sm="12">
         <!--营业时间-->
         <div class="mt-20 p-20 merchant--business">
           <!--账单记录-->
