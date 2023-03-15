@@ -453,5 +453,6 @@
   "makeManagementEasyFun": "让您的工作更轻松更有效率!",
   "register": "注册",
   "alreadyHaveAccount": "已经有账号？",
-  "signInstead": "去登录"
+  "signInstead": "去登录",
+  "forgotPassword": "忘记密码？"
 }

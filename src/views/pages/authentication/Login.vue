@@ -80,7 +80,7 @@
                   <small
                     style="color: #7367f0; cursor: pointer"
                     @click="goForget"
-                    >Forgot Password?</small
+                    >{{$t('forgotPassword')}}</small
                   >
                   <!-- </b-link> -->
                 </div>

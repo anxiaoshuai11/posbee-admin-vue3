@@ -100,7 +100,7 @@
           <!--标签-->
           <div class="itemWrp-title" style="width: 15%;">{{$t('tag')}}</div>
           <div class="itemWrp-text">
-            <div class="itemWrp-text-tag" v-for="(item, index) in detail.userTagDTOList" :key="index">{{item.tagName}}</div>
+            <div class="itemWrp-text-tag" :style="setTagStyle(item.tagColor)" v-for="(item, index) in detail.userTagDTOList" :key="index">{{item.tagName}}</div>
           </div>
         </div>
       </div>
@@ -171,6 +171,9 @@
       }
     },
     methods: {
+      setTagStyle(tagColor) {
+        return `background-color: ${tagColor}`
+      },
       setTime(time) {
         if(!time) {
           return '—'
@@ -240,6 +243,7 @@
             display: flex;
             justify-content: flex-end;
             align-items: center;
+            text-align: right;
             border-right:1px solid #e6e6e6;
             padding: 0.85rem 1.14rem 0.85rem 0;
             color: #999999;
@@ -268,6 +272,9 @@
               font-size:  0.85rem;
               line-height: 1.21rem;
               color: #FFFFFF;
+              &:nth-child(n + 2) {
+                margin-left: 1rem;
+              }
             }
           }
           .flex-column{

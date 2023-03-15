@@ -458,5 +458,6 @@
   "makeManagementEasyFun": "Make your app management easy and fun!",
   "register": "Register",
   "alreadyHaveAccount": "Already have an account?",
-  "signInstead": "Sign in instead"
+  "signInstead": "Sign in instead",
+  "forgotPassword": "Forgot Password?"
 }

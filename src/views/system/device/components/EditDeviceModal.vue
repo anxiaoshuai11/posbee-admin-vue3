@@ -24,6 +24,7 @@
                 type="text"
                 v-model="deviceForm.deviceName"
                 rules="required"
+                :validationProviderName="$t('deviceName')"
                 :placeholder="$t('placeholder.deviceInputRequired')"
                 isForm
                 :classArr="['w-100']"

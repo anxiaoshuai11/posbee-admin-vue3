@@ -222,6 +222,7 @@
           &-title{
             width: 30%;
             background-color: #F5F5FA;
+            text-align: right;
             display: flex;
             justify-content: flex-end;
             align-items: center;

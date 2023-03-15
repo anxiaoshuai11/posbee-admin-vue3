@@ -233,44 +233,49 @@
           if(!success) {
             return
           }
-          const {curItem, form} = this
-          let options = []
-          let minNum = form.minNum === '' ? 0 : form.minNum
-          let maxNum = form.maxNum === '' ? this.configList.length : form.maxNum
-          this.configList.map((item, index) => {
-            if(String(item.name).trim()) {
-              options.push({
-                sort: index + 1,
-                ...item
-              })
-            }
-          })
-          let params = {
-            minNum,
-            maxNum,
-            title: form.title,
-            applicableChannel: this.selected.join(','),
-            options: options.length ? JSON.stringify(options) : '',
-            merchantId: this.merchantDetail.merchantId
-          }
-          //编辑
-          if(curItem.id) {
-            params.id = curItem.id
-            edit_options_options(params).then(() => {
-              this.visible = false
-              this.$bus.$emit('merchantOptionsList')
-              this.$message.success()
-            })
-          }else {
-            //新增
-            add_merchant_options(params).then(() => {
-              this.visible = false
-              this.$bus.$emit('merchantOptionsList')
-              this.$message.success()
+          this.debounceFun(() => {
+            this.addWaitOption()
+          })()
+        })
+      },
+      addWaitOption() {
+        const {curItem, form} = this
+        let options = []
+        let minNum = form.minNum === '' ? 0 : form.minNum
+        let maxNum = form.maxNum === '' ? this.configList.length : form.maxNum
+        this.configList.map((item, index) => {
+          if(String(item.name).trim()) {
+            options.push({
+              sort: index + 1,
+              ...item
             })
           }
         })
-      },
+        let params = {
+          minNum,
+          maxNum,
+          title: form.title,
+          applicableChannel: this.selected.join(','),
+          options: options.length ? JSON.stringify(options) : '',
+          merchantId: this.merchantDetail.merchantId
+        }
+        //编辑
+        if(curItem.id) {
+          params.id = curItem.id
+          edit_options_options(params).then(() => {
+            this.visible = false
+            this.$bus.$emit('merchantOptionsList')
+            this.$message.success()
+          })
+        }else {
+          //新增
+          add_merchant_options(params).then(() => {
+            this.visible = false
+            this.$bus.$emit('merchantOptionsList')
+            this.$message.success()
+          })
+        }
+      }
     }
   }
 
