@@ -1,24 +1,105 @@
+import {getVisitTimeList, batchSend} from '@/api/modules/user'
+import { getCustomerList } from '@/api/modules/customer'
+
 export default {
   namespaced: true,
   state: {
-    userInfo: null,
+    userInfo: {},
     merchantList: [],
     timeZone: 0,
+    //短信的用量
+    sendSmsNum: 0,
+    //静默登录
+    visitToken: null,
+    //访问时间
+    visitTimeObj: {},
+    //所有的顾客，用于多选群发消息
+    allCustomerObj: {},
+    //门店详情
+    merchantDetail: {},
   },
-  getters: {},
+  getters: {
+    merchantName(state) {
+      let obj = state.merchantList.find(item => item.merchantId === state.userInfo.merchantId)
+      return obj ? obj.merchantName : ''
+    }
+  },
   mutations: {
     UPDATE_USERINFO(state, userInfo) {
-      state.userInfo = userInfo
+      for(let key in userInfo) {
+        state.userInfo[key] = userInfo[key]
+      }
     },
     UPDATE_MERCHANT_LIST(state, merchantList) {
       state.merchantList = merchantList
     },
-    UPDATE_LAST_MERCHANT(state, merchentId) {
-      state.userInfo.merchantId = merchentId
-    },
     UPDATE_TIMEZONE(state, timeZone) {
       state.timeZone = timeZone
     },
+    UPDATE_VIRTUALMOBILE(state, virtualMobile) {
+      state.userInfo.virtualMobile = virtualMobile
+    },
+    UPDATE_SENDSMSNUM(state, sendSmsNum){
+      state.sendSmsNum = sendSmsNum
+    },
+    UPDATE_VISIT_TOKEN(state, visitToken) {
+      state.visitToken = visitToken
+    },
+    UPDATA_VISITTIME_LIST(state, visitTimeObj){
+      state.visitTimeObj = visitTimeObj
+    },
+    UPDATE_ALL_CUSTOMER_OBJ(state, allCustomerObj) {
+      state.allCustomerObj = allCustomerObj
+    },
+    SET_MERCHANT_DETAIL(state, merchantDetail) {
+      state.merchantDetail = merchantDetail
+    }
   },
-  actions: {},
+  actions: {
+    //静默登录
+    silentLogin({commit}, info) {
+      commit('UPDATE_USERINFO', {})
+      commit('UPDATE_TIMEZONE', info.timeZone)
+      //短信用量
+      commit('UPDATE_SENDSMSNUM', info.sendSmsNum)
+      commit('UPDATE_USERINFO', {merchantId: info.merchantId})
+      commit('UPDATE_VIRTUALMOBILE', info.businessMobile)
+      //保存店铺详情
+      commit('SET_MERCHANT_DETAIL', info)
+    },
+    //获取visits time
+    getVisitTimeList({commit}, params) {
+      return new Promise(async (resolve, reject) => {
+        const res = await getVisitTimeList(params)
+        if (res) {
+          commit('UPDATA_VISITTIME_LIST', res)
+          resolve()
+        }else {
+          reject()
+        }
+      })
+    },
+    //获取所有的Customer
+    getAllCustomer({commit}, params) {
+      return new Promise(async (resolve, reject) => {
+        const res = await getCustomerList(params)
+        if (res) {
+          commit('UPDATE_ALL_CUSTOMER_OBJ', res)
+          resolve()
+        }else {
+          reject()
+        }
+      })
+    },
+    //批量发送短信
+    batchSend({commit}, params) {
+      return new Promise((resolve, reject) => {
+        batchSend(params).then(() => {
+          resolve()
+        },() => {
+          reject()
+        })
+      })
+    }
+  },
 }

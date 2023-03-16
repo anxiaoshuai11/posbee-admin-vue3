@@ -24,6 +24,7 @@
               <span class="card-text">{{ userData.concatMobile }}</span>
             </div>
             <div class="d-flex flex-wrap">
+              <!--Edit-->
               <b-button
                 :to="{
                   name: 'apps-merchant-edit',
@@ -31,7 +32,7 @@
                 }"
                 variant="primary"
               >
-                Edit
+                {{$t('edit')}}
               </b-button>
               <!-- <b-button variant="outline-danger" class="ml-1">
                 Delete
@@ -48,7 +49,7 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="UserIcon" class="mr-75" />
-              <span class="font-weight-bold">Merchant Name</span>
+              <span class="font-weight-bold">{{$t('merName')}}</span>
             </th>
             <td class="pb-50">
               {{ userData.merchantName }}
@@ -57,7 +58,7 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="UserIcon" class="mr-75" />
-              <span class="font-weight-bold">Dedicated Phone Number</span>
+              <span class="font-weight-bold">{{$t('dedicatedPhoneNumber')}}</span>
             </th>
             <td class="pb-50">
               {{ userData.businessMobile }}
@@ -66,7 +67,8 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="PhoneIcon" class="mr-75" />
-              <span class="font-weight-bold">Contact Mobile</span>
+              <!--Contact Mobile-->
+              <span class="font-weight-bold">{{$t('contactMobile')}}</span>
             </th>
             <td class="pb-50">
               {{ userData.concatMobile }}
@@ -84,7 +86,8 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="MapPinIcon" class="mr-75" />
-              <span class="font-weight-bold">Address</span>
+              <!--Address-->
+              <span class="font-weight-bold">{{$t('address')}}</span>
             </th>
             <td class="pb-50 text-capitalize">
               {{ userData.address }}
@@ -93,7 +96,8 @@
           <tr>
             <th class="pb-50">
               <feather-icon icon="DollarSignIcon" class="mr-75" />
-              <span class="font-weight-bold">Tax</span>
+              <!--Tax-->
+              <span class="font-weight-bold">{{$t('tax')}}</span>
             </th>
             <td class="pb-50 text-capitalize">
               {{ userData.tax }}
@@ -101,21 +105,35 @@
           </tr>
           <tr>
             <th class="pb-50">
+              <feather-icon icon="UserIcon" class="mr-75" />
+              <!--PlaceId-->
+              <span class="font-weight-bold">{{$t('placeId')}}</span>
+            </th>
+            <td class="pb-50 text-capitalize">
+              {{ userData.placeId }}
+            </td>
+          </tr>
+          <tr>
+            <th class="pb-50">
+              <feather-icon icon="FileTextIcon" class="mr-75" />
+              <!--Birthday Content-->
+              <span class="font-weight-bold">{{$t('birthdayContent')}}</span>
+            </th>
+            <td class="pb-50 text-capitalize">
+              {{ birthdayContent }}
+            </td>
+          </tr>
+          <!--营业时间-->
+          <tr>
+            <th class="pb-50">
               <feather-icon icon="ClockIcon" class="mr-75" />
-              <span class="font-weight-bold">Business Time</span>
+              <!--Business Time-->
+              <span class="font-weight-bold">{{$t('businessTime')}}</span>
             </th>
             <td class="pb-50">
-              <div v-for="(item, index) in businessTime" :key="index">
-                {{ item.dayOfWeek }} : {{ item.startTime }} - {{ item.endTime }}
+              <div class="mt-40">
+                <div class="mt-16 color999" v-for="(item, index) in businessTimeList" :key="index">{{item.weekLabel}}:{{item.business}}</div>
               </div>
-              <!-- <b-badge
-                v-for="(item, index) in userData.posbeeUserTagList"
-                :key="index"
-                style="margin-right: 5px"
-                variant="primary"
-              >
-                {{ item.tag }}
-              </b-badge> -->
             </td>
           </tr>
         </table>
@@ -127,6 +145,9 @@
 <script>
 import { BCard, BButton, BAvatar, BRow, BCol, BBadge } from 'bootstrap-vue'
 import { avatarText } from '@core/utils/filter'
+import {mapState, mapActions} from 'vuex'
+import {parseURLParams} from '@/utils/URL'
+import {businessText} from '@/mixins/businessText'
 // import useUsersList from '../users-list/useUsersList'
 
 export default {
@@ -144,22 +165,42 @@ export default {
       required: true,
     },
   },
+  mixins: [businessText],
   computed: {
-    businessTime() {
-      if (this.userData.businessTime) {
-        const businessTime = JSON.parse(this.userData.businessTime)
-        return businessTime
-      }
-      return []
-    },
+    ...mapState('user', ['userInfo']),
+    ...mapState('merchant', ['birthdayContent']),
   },
   setup() {
     // const { resolveUserRoleVariant } = useUsersList()
     return {
       avatarText,
       // resolveUserRoleVariant,
+      businessTimeList: []
     }
   },
+  watch: {
+    userData: {
+      handler(newVal) {
+        if(newVal) {
+          this.businessTimeList = this.showBusinessTextFun(newVal)
+        }
+      },
+      immediate: true
+    }
+  },
+  mounted() {
+    parseURLParams(location.href).then(obj => {
+      if (obj?.id) {
+        let merchantId = obj.id
+        this.getBirthdayContent(merchantId)
+      }else {
+        this.getBirthdayContent(this.userInfo.merchantId)
+      }
+    })
+  },
+  methods: {
+    ...mapActions('merchant', ['getBirthdayContent']),
+  }
 }
 </script>
 

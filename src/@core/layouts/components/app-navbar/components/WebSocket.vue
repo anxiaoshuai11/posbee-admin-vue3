@@ -1,70 +1,43 @@
 <template>
-  <div />
+  <div/>
 </template>
 
 <script>
-import { getContactList, sendTestMsg, getUnreadCnt } from '@/api/modules/im'
+  import {getContactList, sendTestMsg, getUnreadCnt} from '@/api/modules/im'
 
-export default {
-  data() {
-    return {
-      ws: null,
-      timmer: null,
-    }
-  },
-  mounted() {
-    this.initWebSocket()
-  },
-  methods: {
-    startHeartBeat() {
-      if (this.timmer) {
-        clearInterval(this.timmer)
+  export default {
+    data() {
+      return {
+        ws: null,
+        timmer: null,
       }
-
-      this.timmer = setInterval(() => {
-        console.log(`${new Date()}:::startHeartBeat`)
-        this.ws.send(
-          JSON.stringify({ msg: `${new Date()}:::client send heart beat` })
-        )
-      }, 3000)
     },
-    initWebSocket() {
-      if (!this.ws) {
-        this.ws = new WebSocket(
-          // `wss://m.posbee.app:9000/ws?userId=${this.$store.state.user.userInfo.userId}`
-          `wss://m.posbee.app/wss/ws?userId=${this.$store.state.user.userInfo.userId}`
-        )
-
-        this.ws.onopen = () => {
-          console.log('websocket连接成功')
-          getContactList({
-            merchantId: this.$store.state.user.userInfo.merchantId,
-            pageNum: 1,
-            pageSize: 100,
-            search: '',
-          }).then((res) => {
-            const contacts = res.records || []
-            this.$store.commit('im/UPDATE_CONTACTS', contacts)
-          })
-
-          getUnreadCnt({
-            merchantId: this.$store.state.user.userInfo.merchantId,
-          }).then((res) => {
-            this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
-          })
-
-          this.startHeartBeat()
+    mounted() {
+      this.initWebSocket()
+    },
+    beforeDestroy() {
+      clearInterval(this.timmer)
+    },
+    methods: {
+      startHeartBeat() {
+        if (this.timmer) {
+          clearInterval(this.timmer)
         }
 
-        this.ws.onclose = function () {
-          console.log('连接已关闭...')
+        this.timmer = setInterval(() => {
+          // console.log(`${new Date()}:::startHeartBeat`)
+          this.ws.send(JSON.stringify({msg: `${new Date()}:::client send heart beat`}))
+        }, 3000)
+      },
+      initWebSocket() {
+        let wssUrl = `wss://api.posbee.app:9000/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
+        if (process.env.NODE_ENV !== 'production') {
+          wssUrl = `wss://dev.posbee.app:9000/ws?merchantId=${this.$store.state.user.userInfo.merchantId}`
         }
-
-        this.ws.onmessage = (re) => {
-          console.log(re.data)
-          if (this.$route.name == 'apps-chat') {
-            this.$store.commit('im/SET_NEW_MESSAGE', JSON.parse(re.data))
-          } else {
+        if (!this.ws) {
+          this.ws = new WebSocket(wssUrl)
+          this.ws.onopen = () => {
+            console.log('websocket连接成功')
             getContactList({
               merchantId: this.$store.state.user.userInfo.merchantId,
               pageNum: 1,
@@ -80,12 +53,38 @@ export default {
             }).then((res) => {
               this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
             })
+
+            this.startHeartBeat()
+          }
+
+          this.ws.onclose = function () {
+            console.log('连接已关闭...')
+          }
+
+          this.ws.onmessage = (re) => {
+            if (this.$route.name === 'apps-chat') {
+              this.$store.commit('im/SET_NEW_MESSAGE', JSON.parse(re.data))
+            } else {
+              getContactList({
+                merchantId: this.$store.state.user.userInfo.merchantId,
+                pageNum: 1,
+                pageSize: 1000,
+                search: '',
+              }).then((res) => {
+                const contacts = res.records || []
+                this.$store.commit('im/UPDATE_CONTACTS', contacts)
+              })
+              getUnreadCnt({
+                merchantId: this.$store.state.user.userInfo.merchantId,
+              }).then((res) => {
+                this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
+              })
+            }
           }
         }
-      }
+      },
     },
-  },
-}
+  }
 </script>
 
 <style></style>

@@ -22,11 +22,9 @@
       <!-- Forgot password-->
       <b-col lg="4" class="d-flex align-items-center auth-bg px-2 p-lg-5">
         <b-col sm="8" md="6" lg="12" class="px-xl-2 mx-auto">
-          <b-card-title class="mb-1"> Forgot Password? 🔒 </b-card-title>
-          <b-card-text class="mb-2">
-            Enter your mobile and we'll send you instructions to reset your
-            password
-          </b-card-text>
+          <!--Forgot Password-->
+          <b-card-title class="mb-1"> {{$t('forgotPassword')}} 🔒 </b-card-title>
+          <b-card-text class="mb-2">{{$t('forgotRemark')}}</b-card-text>
 
           <!-- form -->
           <validation-observer ref="resetPasswordForm" #default="{ invalid }">
@@ -35,10 +33,10 @@
               @submit.prevent="resetPassword"
             >
               <!-- email -->
-              <b-form-group label="Mobile" label-for="reset-password-mobile">
+              <b-form-group :label="$t('mobile')" label-for="reset-password-mobile">
                 <validation-provider
                   #default="{ errors }"
-                  name="Mobile"
+                  :name="$t('mobile')"
                   vid="mobile"
                   rules="required"
                 >
@@ -47,7 +45,7 @@
                     v-model="mobile"
                     name="reset-password-mobile"
                     :state="errors.length > 0 ? false : null"
-                    placeholder="Mobile"
+                    :placeholder="$t('mobile')"
                   />
                   <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -55,13 +53,11 @@
 
               <b-form-group>
                 <div class="d-flex justify-content-between">
-                  <label for="reset-password-validate-code"
-                    >Verification Code</label
-                  >
+                  <label for="reset-password-validate-code">{{$t('verificationCode')}}</label>
                 </div>
                 <validation-provider
                   #default="{ errors }"
-                  name="Verification Code"
+                  :name="$t('verificationCode')"
                   vid="validateCode"
                   rules="required"
                 >
@@ -75,7 +71,7 @@
                       :state="errors.length > 0 ? false : null"
                       class="form-control-merge"
                       name="reset-password-validate-code"
-                      placeholder="Verification Code"
+                      :placeholder="$t('verificationCode')"
                     />
                     <b-input-group-append>
                       <b-button
@@ -94,11 +90,11 @@
               <!-- password -->
               <b-form-group
                 label-for="reset-password-password"
-                label="Password"
+                :label="$t('password')"
               >
                 <validation-provider
                   #default="{ errors }"
-                  name="Password"
+                  :name="$t('password')"
                   vid="password"
                   rules="required"
                 >
@@ -144,14 +140,14 @@
                 type="submit"
                 :disabled="invalid"
               >
-                Reset Password
+                {{$t('resetPassword')}}
               </b-button>
             </b-form>
           </validation-observer>
 
           <p class="text-center mt-2">
             <b-link :to="{ name: 'auth-login' }">
-              <feather-icon icon="ChevronLeftIcon" /> Back to login
+              <feather-icon icon="ChevronLeftIcon" /> {{$t('backToLogin')}}
             </b-link>
           </p>
         </b-col>
@@ -163,6 +159,7 @@
 
 <script>
 import { resetPwd, sendResetPwdValidateCode } from '@/api/modules/user'
+import md5 from 'js-md5'
 /* eslint-disable global-require */
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
 import { togglePasswordVisibility } from '@core/mixins/ui/forms'
@@ -208,7 +205,7 @@ export default {
     return {
       mobile: '',
       password: '',
-      sendText: 'Send',
+      sendText:  this.$t('send'),
       validateCode: '',
       countdown: 60,
       sideImg: require('@/assets/images/pages/forgot-password-v2.svg'),
@@ -236,14 +233,14 @@ export default {
   methods: {
     startCountdown() {
       this.countdown--
-      this.sendText = `Send(${this.countdown})`
+      this.sendText = `${this.$t('send')}(${this.countdown})`
       if (this.countdown > 0) {
         setTimeout(() => {
           this.startCountdown()
         }, 1000)
       } else {
         this.countdown = 60
-        this.sendText = 'Send'
+        this.sendText = this.$t('send')
       }
     },
     sendValidateCode() {
@@ -258,7 +255,7 @@ export default {
         if (success) {
           resetPwd({
             mobile: this.mobile,
-            password: this.password,
+            password: md5(this.password + process.env.VUE_APP_PSW_KEY),
             ver: this.validateCode,
           }).then((res) => {
             this.$toast(

@@ -5,8 +5,8 @@ import router from '@/router'
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
 import Vue from 'vue'
 // 设置api前缀
-axios.defaults.baseURL =
-  process.env.NODE_ENV == 'production' ? '/api/' : '/api/'
+// axios.defaults.baseURL = process.env.NODE_ENV == 'production' ? '/api/' : '/api/'
+axios.defaults.baseURL = process.env.VUE_APP_BASE_API
 
 // 异常处理
 function errorHandler(error) {
@@ -42,10 +42,16 @@ const request = axios.create({
 
 // 设置请求拦截器
 request.interceptors.request.use((config) => {
+  //设置多语言
+  config.headers.lang = Vue.prototype.$bus.$i18n.locale
   // 获取本地token
   if (store.state.user.userInfo) {
     // 如果本地有TOEKN则携带
     config.headers.token = store.state.user.userInfo.token
+  }
+  //静默登录
+  if (store.state.user.visitToken) {
+    config.headers.visit = store.state.user.visitToken
   }
   return config
 }, errorHandler)
@@ -55,16 +61,9 @@ request.interceptors.response.use((response) => {
   // 返回数据即可
   const { data } = response
   // 判断自定义状态码
-  let isError
-  switch (data.code) {
-    case 'success':
-      break
-    // case 4000:
-    //   isError = true;
-    //   break;
-    default:
-      isError = true
-      break
+  let isError = true
+  if (String(data.code) === '200') {
+    isError = false
   }
   // 自定义状态码异常处理
   if (isError) {

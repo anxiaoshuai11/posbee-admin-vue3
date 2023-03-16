@@ -5,6 +5,13 @@
     </component>
 
     <scroll-to-top v-if="enableScrollToTop" />
+    <Modal
+      v-model="visible"
+      :content="content"
+      size="md"
+      modalType="confirm"
+      @cancel="cancelCallback"
+      @confirm="confirmCallback"></Modal>
   </div>
 </template>
 
@@ -25,6 +32,9 @@ const LayoutVertical = () => import('@/layouts/vertical/LayoutVertical.vue')
 const LayoutHorizontal = () =>
   import('@/layouts/horizontal/LayoutHorizontal.vue')
 const LayoutFull = () => import('@/layouts/full/LayoutFull.vue')
+import {parseURLParams} from './utils/URL'
+import { getMerchantList, getMerchantDetail } from '@/api/modules/merchant'
+import Modal from './components/Modal/Modal'
 
 export default {
   components: {
@@ -32,7 +42,7 @@ export default {
     LayoutHorizontal,
     LayoutVertical,
     LayoutFull,
-
+    Modal,
     ScrollToTop,
   },
   // ! We can move this computed: layout & contentLayoutType once we get to use Vue 3
@@ -84,6 +94,23 @@ export default {
     const { isRTL } = $themeConfig.layout
     document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr')
   },
+  created() {
+    this.redirectPage()
+  },
+  mounted() {
+    this.setBodyFontFamily()
+    //定义全局的确认弹窗
+    this.$bus.$on('confirmModal', ({visible,content, confirmCallback, cancelCallback}) => {
+      this.visible = visible
+      this.content = content
+      if(confirmCallback) {
+        this.confirmCallback = confirmCallback
+      }
+      if(cancelCallback) {
+        this.cancelCallback = cancelCallback
+      }
+    })
+  },
   setup() {
     const { skin, skinClasses } = useAppConfig()
     const { enableScrollToTop } = $themeConfig.layout
@@ -113,7 +140,36 @@ export default {
     return {
       skinClasses,
       enableScrollToTop,
+      //确认弹窗
+      content: '',
+      visible: false,
+      confirmCallback: () => {},
+      cancelCallback: () => {},
     }
   },
+  methods: {
+    //如果有visitToken，则说明是重管理后台跳转过来，直接静默登录
+    async redirectPage() {
+      const obj = await parseURLParams(location.href)
+      if (obj?.visit) {
+        this.$store.commit('user/UPDATE_VISIT_TOKEN',obj.visit)
+
+        const res = await getMerchantDetail({ merchantId: obj.merId })
+        store.dispatch('user/silentLogin', res)
+        this.$router.replace('/')
+      }
+    },
+    //修改中文模式下的字体
+    setBodyFontFamily() {
+      let curLocale = localStorage.getItem('posbee_lang')
+      if(curLocale === 'zh-hans') {
+        document.body.style = 'font-family: ""'
+        // let root = document.querySelector(":root")
+        // root.style.setProperty("--font-family-monospace","")
+        // root.style.setProperty("--font-family-sans-serif","")
+        // document.documentElement.style.setProperty("--font-family-sans-serif", "");
+      }
+    }
+  }
 }
 </script>

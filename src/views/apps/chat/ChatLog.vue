@@ -1,7 +1,7 @@
 <template>
   <div class="chats">
     <div
-      v-for="(msgGrp, index) in chatData.records"
+      v-for="(msgGrp, index) in records"
       :key="index"
       class="chat"
       :class="{ 'chat-left': userInfo.virtualMobile === msgGrp.toMobile }"
@@ -37,6 +37,7 @@
 <script>
 import { computed } from '@vue/composition-api'
 import { BAvatar } from 'bootstrap-vue'
+import {formatAMPM} from '@/utils/time'
 
 export default {
   components: {
@@ -53,23 +54,13 @@ export default {
     // },
   },
   computed: {
-    utc2currTime() {
-      return (timestr) => {
-        if (!timestr) return ''
-        const date =
-          typeof timestr === 'number'
-            ? timestr
-            : new Date(timestr.replace(/-/g, '/')).getTime()
-        const { timeZone } = this.$store.state.user
-        return new Intl.DateTimeFormat('en-US', {
-          dateStyle: 'short',
-          timeStyle: 'short',
-        }).format(new Date(date + timeZone * 60 * 60 * 1000))
-      }
-    },
     userInfo() {
       return this.$store.state.user.userInfo
     },
+    records() {
+      //拿到聊天记录后反转
+      return this.chatData?.records.reverse() || []
+    }
   },
   setup(props) {
     const formattedChatData = computed(() => {
@@ -120,6 +111,18 @@ export default {
       formattedChatData,
     }
   },
+  methods: {
+    utc2currTime(timestr) {
+      if (!timestr) return ''
+      const date = typeof timestr === 'number' ? timestr : new Date(timestr.replace(/-/g, '/')).getTime()
+      return formatAMPM(date, 'MM/dd/yyyy hh:mm:ss AM/PM')
+      // const { timeZone } = this.$store.state.user
+      // return new Intl.DateTimeFormat('en-US', {
+      //   dateStyle: 'short',
+      //   timeStyle: 'short',
+      // }).format(new Date(date + timeZone * 60 * 60 * 1000))
+    }
+  }
 }
 </script>
 

@@ -1,0 +1,294 @@
+<template>
+  <div>
+    <b-table
+      class="position-relative"
+      :items="tableData"
+      responsive="lg"
+      :fields="tableColumns"
+      :sort-by.sync="sortBy"
+      :sort-desc.sync="sortDesc"
+      show-empty
+      primary-key="id"
+      :empty-text="$t('tableNoData')"
+    >
+      <template #cell(customerInfo)="{item}">
+        <div class="ws-noWrp">
+          <div class="color333">{{item.customerName}}</div>
+          <div class="color999">{{item.mobile}}</div>
+        </div>
+      </template>
+      <template #cell(reservationInfo)="{item}">
+        <div class="ws-noWrp">
+          <div class="color333">{{setTableInfo(item)}}</div>
+          <!--<div class="color333">5号桌</div>-->
+        </div>
+      </template>
+      <template #cell(reservationTime)="{item}">
+        <div class="ws-noWrp">
+          <div class="color333">{{setTime(item.reservationTime).hhss}}</div>
+          <div class="color999">{{setTime(item.reservationTime).year}}</div>
+        </div>
+      </template>
+      <template #cell(createTime)="{item}">
+        <div class="ws-noWrp">
+          <div class="color333">{{setTime(item.createTime).hhss}}</div>
+          <div class="color999">{{setTime(item.createTime).year}}</div>
+        </div>
+      </template>
+      <template #cell(orderStatus)="{item}">
+       <div class="ws-noWrp">
+         <div class="color333">{{setOrderStatus(item)}}</div>
+         <!--<div class="color999">部分到达</div>-->
+       </div>
+      </template>
+      <template #cell(source)="{item}">
+        <div class="color333 ws-noWrp">{{setSource(item)}}</div>
+      </template>
+      <template #cell(remark)="{item}">
+        <div class="ws-noWrp" v-if="item.remark">
+          <div class="color333">{{item.remark}}</div>
+        </div>
+      </template>
+      <template #cell(actions)="{item}">
+        <ActionDropdown @action="actionFun" :item="item"></ActionDropdown>
+      </template>
+    </b-table>
+    <Pagination
+      :tableData="tableData"
+      :totalRows="totalRows"
+      @pagination="(val) => $bus.$emit('updatePreList', val)"
+    />
+    <DetailModel ref="DetailModel" :rid="curItem.rid"></DetailModel>
+    <ActionModel ref="ActionModel" :actionType="actionType" :rid="curItem.rid"></ActionModel>
+    <RemarkModal ref="RemarkModal" :curItem="curItem" @confirm="remarkSubmit"></RemarkModal>
+    <ArrivalModal ref="ArrivalModal" :status="curItem.status" @confirm="updateStatus"></ArrivalModal>
+    <!--<EstimatedTimeModal ref="EstimatedTimeModal" :curItem="curItem"></EstimatedTimeModal>-->
+  </div>
+</template>
+
+<script>
+  import DetailModel from './DetailModal'
+  import ActionModel from './Actions'
+  import RemarkModal from '@/components/RemarkModal/RemarkModal'
+  import ArrivalModal from './ArrivalModal'
+  // import EstimatedTimeModal from './EstimatedTimeModal'
+  import ActionDropdown from './ActionDropdown'
+  import {mapState} from 'vuex'
+  import {
+    formatAMPM,
+    dateFormate,
+    formatSeconds
+  } from '@/utils/time'
+  import {
+    update_wait_status
+  } from '@/api/modules/wait'
+  import {
+    update_reservation_status,
+    send_reservation_sms_remind,
+    reservation_update_remark
+  } from '@/api/modules/pre'
+
+  export default {
+    components: {
+      DetailModel,
+      ActionModel,
+      RemarkModal,
+      ArrivalModal,
+      // EstimatedTimeModal,
+      ActionDropdown,
+    },
+    props: {
+      tableColumns: {
+        type: Array,
+        default: () => []
+      },
+      tableData: {
+        type: Array,
+        default: () => []
+      },
+      totalRows: {
+        type: [Number, String],
+        default: 0
+      },
+    },
+    data() {
+      this.sortArr = [
+        //预约时间降序
+        {sort: 1, sortBy: 'reservationTime', sortDesc: true},
+        //预约时间升序
+        {sort: 2, sortBy: 'reservationTime', sortDesc: false},
+        //创建时间 降序
+        {sort: 3, sortBy: 'createTime', sortDesc: true},
+        //创建时间升序
+        {sort: 4, sortBy: 'createTime', sortDesc: false},
+      ]
+      return {
+        //点击时的当前列表信息
+        curItem: {},
+        //action弹窗的类型
+        actionType: 'add',
+        //排序类型
+        sortBy: 'createTime',
+        //默认降序
+        sortDesc: true,
+      }
+    },
+    computed: {
+      ...mapState('pre', ['orderStatusOption', 'sourceOption']),
+      ...mapState('user', ['userInfo']),
+      orderby() {
+        return {
+          sortBy: this.sortBy,
+          sortDesc: this.sortDesc
+        }
+      }
+    },
+    watch: {
+      orderby(newVal) {
+        let obj = this.sortArr.find(item => (item.sortBy === newVal.sortBy && item.sortDesc === newVal.sortDesc))
+        this.$bus.$emit('updatePreList', undefined, obj.sort)
+      }
+    },
+    methods: {
+      actionFun(btn, row) {
+        this.curItem = row
+        const {type} = btn
+        let customerNum = row.customerNum ||  '-'
+
+        if(type === 'seat') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            //是否确认入座
+            content: `${row.customerName} ${this.$t('confirm.seat')}`,
+            confirmCallback: () => {
+              this.updateStatus(6)
+            },
+          })
+        }else if(type === 'detail') {
+          this.$refs['DetailModel'].visible = true
+        }else if (type === 'remark') {
+          this.$refs['RemarkModal'].visible = true
+        }else if(type === 'arrivalState') {
+          this.$refs['ArrivalModal'].visible = true
+        }else if(type === 'waitTime') {
+          // this.$refs['EstimatedTimeModal'].visible = true
+        }else if (type === 'signIn') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            //是否确认签到
+            content: `${row.customerName} ${this.$t('confirm.signIn')}`,
+            confirmCallback: () => {
+              this.updateStatus(8)
+            },
+          })
+        }else if (type === 'finish') {
+          // this.$bus.$emit('confirmModal', {
+          //   visible: true,
+          //   content: `${row.customerName}(${ticketNum}) 是否确认已就餐完成？`,
+          //   confirmCallback: () => {
+          //     this.updateStatus(8)
+          //   },
+          // })
+        }else if (type === 'restore') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            //是否确认恢复等位
+            content: `${row.customerName} ${this.$t('confirm.restoreReservation')}`,
+            confirmCallback: () => {
+              this.updateStatus(1)
+            },
+          })
+        }else if (type === 'delete') {
+
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: `${row.customerName} ${this.$t('confirm.delete')}`,
+            confirmCallback: () => {
+              this.updateStatus(7)
+            },
+          })
+
+        }else if (type === 'addPre') {
+          this.actionType = 'add'
+          this.$refs['ActionModel'].visible = true
+        }else if (type === 'editPre') {
+
+          this.actionType = 'edit'
+          this.$refs['ActionModel'].visible = true
+
+        }else if (type === 'remindTime') {
+
+          let params = {
+            merchantId: this.userInfo.merchantId,
+            rid: this.curItem.rid,
+            time: 10
+          }
+          send_reservation_sms_remind(params).then(() => {
+            this.$message.success()
+          })
+
+        }else if(type === 'cancel') {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            //是否确认取消
+            content: `${row.customerName} ${this.$t('confirm.cancel')}`,
+            confirmCallback: () => {
+              this.updateStatus(2)
+            },
+          })
+        }
+      },
+      updateStatus(status) {
+        let params = {
+          status,
+          rid: this.curItem.rid
+        }
+        update_reservation_status(params).then(res => {
+          this.$bus.$emit('updatePreList')
+          this.$bus.$emit('confirmModal', {visible: false})
+          this.$refs['ArrivalModal'].visible = false
+          this.$message.success()
+        })
+      },
+      closeDetailDialog() {
+        this.$refs['DetailModel'].visible = false
+      },
+      setTableInfo(item) {
+        if(!item.ticketNum && !item.customerNum) {
+          return '-'
+        }
+        return `${item.tableName || '-'} (${item.customerNum || '-'})`
+      },
+      setTime(time) {
+        return {
+          hhss: formatAMPM(new Date(time), 'hh:mm:ss am/pm'),
+          year: dateFormate(new Date(time), 'yyyy-MM-dd'),
+        }
+      },
+      setSource(item) {
+        let obj = this.sourceOption?.find(obj => item.joinType == obj.value)
+        return obj ? obj.label : '-'
+      },
+      setOrderStatus(item) {
+        let obj = this.orderStatusOption?.find(obj => item.status == obj.value)
+        return obj ? obj.label : '-'
+      },
+      //修改备注
+      remarkSubmit(remark) {
+        reservation_update_remark({
+          remark,
+          rid: this.curItem.rid
+        }).then(() => {
+          this.$message.success()
+          this.$refs['RemarkModal'].visible = false
+          this.$bus.$emit('updatePreList')
+        })
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+
+</style>

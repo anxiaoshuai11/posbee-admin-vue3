@@ -15,12 +15,8 @@
       </p>
     </div>
     <div v-if="isChatContact" class="chat-meta text-nowrap">
-      <small class="float-right mb-25 chat-time">{{
-        utc2currTime(user.createTime)
-      }}</small>
-      <b-badge v-if="user.unRead" pill variant="primary" class="float-right">
-        {{ user.unRead }}
-      </b-badge>
+      <small class="float-right mb-25 chat-time">{{utc2currTime(user.createTime)}}</small>
+      <b-badge v-if="user.unRead" pill variant="primary" class="float-right">{{ user.unRead }}</b-badge>
     </div>
   </component>
 </template>
@@ -29,6 +25,7 @@
 import { BAvatar, BBadge } from 'bootstrap-vue'
 import { formatDateToMonthShort } from '@core/utils/filter'
 import useChat from './useChat'
+import {isToday, formatAMPM} from '@/utils/time'
 
 export default {
   components: {
@@ -50,25 +47,37 @@ export default {
     },
   },
   computed: {
-    utc2currTime() {
-      return (timestr) => {
-        if (!timestr) return ''
-        const date =
-          typeof timestr === 'number'
-            ? timestr
-            : new Date(timestr.replace(/-/g, '/')).getTime()
-        const { timeZone } = this.$store.state.user
-        return new Intl.DateTimeFormat('en-US', {
-          hour: 'numeric',
-          minute: 'numeric',
-        }).format(new Date(date + timeZone * 60 * 60 * 1000))
-      }
-    },
+
   },
   setup() {
     const { resolveAvatarBadgeVariant } = useChat()
     return { formatDateToMonthShort, resolveAvatarBadgeVariant }
   },
+  methods: {
+    utc2currTime(timestr) {
+      /*
+        时间逻辑展示：
+        1、今天：展示 hh:mm AM/PM。如05:44 AM
+        2、今年：展示 MM/DD。如03/07
+        3、往年：展示 MM/DD/YYYY。如：03/07/2023
+      * */
+      if (!timestr) return ''
+      const date = typeof timestr === 'number' ? timestr : new Date(timestr.replace(/-/g, '/')).getTime()
+      //是否是今天
+      if(isToday(timestr)) {
+        return formatAMPM(date, 'hh:mm AM/PM')
+      }else if(new Date().getFullYear() === new Date(date).getFullYear()) {
+        return formatAMPM(new Date(date), 'MM/dd')
+      }else {
+        return formatAMPM(new Date(date), 'MM/dd/yyyy')
+      }
+      // const { timeZone } = this.$store.state.user
+      // return new Intl.DateTimeFormat('en-US', {
+      //   hour: 'numeric',
+      //   minute: 'numeric',
+      // }).format(new Date(date + timeZone * 60 * 60 * 1000))
+    },
+  }
 }
 </script>
 

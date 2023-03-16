@@ -2,14 +2,13 @@
   <b-nav-item-dropdown
     right
     toggle-class="d-flex align-items-center dropdown-user-link"
-    class="dropdown-user"
+    class="dropdown-user ml-1"
   >
-    <template #button-content>
+    <template #button-content v-if="!visitToken">
       <div class="d-sm-flex d-none user-nav">
         <p class="user-name font-weight-bolder mb-0">
           {{ userData.username }}
         </p>
-        <web-socket />
         <!-- <span class="user-status">{{ userData.role }}</span> -->
       </div>
       <!-- badge
@@ -23,6 +22,7 @@
         <feather-icon v-if="!userData.headImg" icon="UserIcon" size="22" />
       </b-avatar>
     </template>
+    <web-socket />
 
     <!-- <b-dropdown-item
       :to="{ name: 'pages-profile' }"
@@ -94,6 +94,7 @@ import { initialAbility } from '@/libs/acl/config'
 import useJwt from '@/auth/jwt/useJwt'
 import { avatarText } from '@core/utils/filter'
 import WebSocket from './WebSocket.vue'
+import {mapState} from 'vuex'
 
 export default {
   components: {
@@ -110,6 +111,7 @@ export default {
     }
   },
   computed: {
+    ...mapState('user', ['visitToken']),
     userData() {
       return this.$store.state.user.userInfo || {}
     },

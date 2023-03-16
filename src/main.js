@@ -7,6 +7,12 @@ import router from './router'
 import store from './store'
 import App from './App.vue'
 
+//element的全局主题
+import './assets/scss/element/variables.scss'
+
+//引入toast提示
+import './utils/message'
+
 // Global Components
 import './global-components'
 
@@ -22,6 +28,22 @@ import '@/libs/tour'
 
 // Axios Mock Adapter
 import '@/@fake-db/db'
+
+//全局引入bootstrap-vue
+import './utils/bootstrap'
+
+///全局引入表单校验组件
+import './utils/form'
+
+//全局引入element
+import './utils/element'
+//全局引入自定义组件
+import './utils/MyComponents'
+
+import {langReplace, debounceFun, throttleFun} from './utils/tools'
+Vue.prototype.langReplace = langReplace
+Vue.prototype.debounceFun = debounceFun
+Vue.prototype.throttleFun = throttleFun
 
 // BSV Plugin Registration
 Vue.use(ToastPlugin)
@@ -47,4 +69,8 @@ new Vue({
   store,
   i18n,
   render: h => h(App),
+  beforeCreate() {
+    //安装全局事件总线
+    Vue.prototype.$bus = this;
+  },
 }).$mount('#app')

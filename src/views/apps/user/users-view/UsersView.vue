@@ -2,7 +2,8 @@
   <div>
     <!-- Alert: No item found -->
     <b-alert variant="danger" :show="userData === undefined">
-      <h4 class="alert-heading">Error fetching user data</h4>
+      <!--Error fetching user data-->
+      <h4 class="alert-heading">{{$t('errorFetchingUserData')}}</h4>
       <div class="alert-body">
         No user found with this user id. Check
         <b-link class="alert-link" :to="{ name: 'apps-users-list' }">
@@ -54,6 +55,7 @@ import UserViewUserInfoCard from './UserViewUserInfoCard.vue'
 import UserViewUserPlanCard from './UserViewUserPlanCard.vue'
 import UserViewUserTimelineCard from './UserViewUserTimelineCard.vue'
 import UserViewUserPermissionsCard from './UserViewUserPermissionsCard.vue'
+import {mapState} from 'vuex'
 
 export default {
   components: {
@@ -61,26 +63,32 @@ export default {
     BCol,
     BAlert,
     BLink,
-
     // Local Components
     UserViewUserInfoCard,
     UserViewUserPlanCard,
     UserViewUserTimelineCard,
     UserViewUserPermissionsCard,
-
     InvoiceList,
   },
   data() {
     return { userData: null }
+  },
+  computed: {
+    ...mapState('user',['userInfo'])
   },
   mounted() {
     this.getCustomerDetail()
   },
   methods: {
     getCustomerDetail() {
-      getCustomerDetail({ userId: router.currentRoute.params.id }).then(
+      let params = {
+        userId: this.$router.currentRoute.params.id,
+        merchantId: this.userInfo.merchantId,
+      }
+      getCustomerDetail(params).then(
         (res) => {
           this.userData = res
+          this.userData.userId = params.userId
         }
       )
     },

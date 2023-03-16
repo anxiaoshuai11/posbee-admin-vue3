@@ -9,7 +9,8 @@
         sm="12"
         class="d-flex align-items-center justify-content-start mb-1 mb-md-0"
       >
-        <label>Show</label>
+        <!--show-->
+        <label>{{$t('show')}}</label>
         <v-select
           v-model="queryParams.pageSize"
           style="width: 90px"
@@ -17,7 +18,8 @@
           :clearable="false"
           class="per-page-selector d-inline-block mx-50"
         />
-        <label>entries</label>
+        <!--entries-->
+        <label>{{$t('entries')}}</label>
       </b-col>
     </b-row>
     <b-list-group flush class="mt-2">
@@ -59,15 +61,14 @@
 
     <b-row class="mt-2">
       <b-col
-        cols="12"
-        sm="6"
-        class="d-flex align-items-center justify-content-center justify-content-sm-start"
-      >
-        <span class="text-muted"
-          >Showing {{ dataMeta.from }} to {{ dataMeta.to }} of
-          {{ dataMeta.of }} entries</span
-        >
-      </b-col>
+      cols="12"
+      sm="6"
+      class="d-flex align-items-center justify-content-center justify-content-sm-start"
+    >
+        <!--Showing {{ dataMeta.from }} to {{ dataMeta.to }} of
+          {{ dataMeta.of }} entries-->
+        <span class="text-muted">{{showToEntries}}</span>
+    </b-col>
       <!-- Pagination -->
       <b-col
         cols="12"
@@ -211,6 +212,10 @@ export default {
         return 'light-warning'
       }
     },
+    showToEntries(){
+      const {dataMeta} = this
+      return this.langReplace(this.$t('showToEntries'), [dataMeta.from, dataMeta.to,  dataMeta.of])
+    }
   },
   watch: {
     pageNum() {

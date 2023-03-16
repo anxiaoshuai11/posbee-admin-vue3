@@ -29,18 +29,20 @@
       </b-col>
 
       <b-col class="mt-2">
+        <!--Save Changes-->
         <b-button
           variant="primary"
           class="mb-1 mb-sm-0 mr-0 mr-sm-1"
           :block="$store.getters['app/currentBreakPoint'] === 'xs'"
         >
-          Save Changes
+          {{$t('saveChanges')}}
         </b-button>
+        <!--Reset-->
         <b-button
           variant="outline-secondary"
           :block="$store.getters['app/currentBreakPoint'] === 'xs'"
         >
-          Reset
+          {{$t('reset')}}
         </b-button>
       </b-col>
     </b-row>

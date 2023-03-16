@@ -2,7 +2,7 @@
   <b-nav-item-dropdown
     id="dropdown-grouped"
     variant="link"
-    class="dropdown-language"
+    class="dropdown-language mr-1"
     right
   >
     <template #button-content>
@@ -12,12 +12,12 @@
         width="22px"
         :alt="currentLocale.locale"
       />
-      <span class="ml-50 text-body">{{ currentLocale.name }}</span>
+      <span class="ml-50 text-body xs-dis-none">{{ currentLocale.name }}</span>
     </template>
     <b-dropdown-item
       v-for="localeObj in locales"
       :key="localeObj.locale"
-      @click="$i18n.locale = localeObj.locale"
+      @click="changeI18Fun(localeObj)"
     >
       <b-img
         :src="localeObj.img"
@@ -50,23 +50,13 @@ export default {
     const locales = [
       {
         locale: 'en',
-        img: require('@/assets/images/flags/en.png'),
+        img: require('@/assets/image/lang/en.png'),
         name: 'English',
       },
       {
-        locale: 'fr',
-        img: require('@/assets/images/flags/fr.png'),
-        name: 'French',
-      },
-      {
-        locale: 'de',
-        img: require('@/assets/images/flags/de.png'),
-        name: 'German',
-      },
-      {
-        locale: 'pt',
-        img: require('@/assets/images/flags/pt.png'),
-        name: 'Portuguese',
+        locale: 'zh-hans',
+        img: require('@/assets/image/lang/china.png'),
+        name: '简体中文',
       },
     ]
     /* eslint-disable global-require */
@@ -75,6 +65,17 @@ export default {
       locales,
     }
   },
+  methods:{
+    changeI18Fun(localeObj){
+      let curLocale = localStorage.getItem('posbee_lang')
+      if(curLocale === localeObj.locale) {
+        return
+      }
+      localStorage.setItem('posbee_lang', localeObj.locale)
+      this.$i18n.locale = localeObj.locale
+      this.$router.go(0)
+    }
+  }
 }
 </script>
 

@@ -1,0 +1,195 @@
+<template>
+  <b-dropdown
+    variant="link"
+    no-caret
+    toggle-class="p-0"
+    right
+  >
+    <template #button-content>
+      <feather-icon icon="SettingsIcon"  size="24"/>
+    </template>
+    <div style="width: 300px">
+      <div class="d-flex justify-content-center font-weight-bolder pt-8 pb-8">{{$t('tableHeaderSet')}}</div>
+      <!--分割线-->
+      <b-dropdown-divider />
+      <div class="mt-16 mb-16 pl-2 pr-2">
+        <b-input-group>
+          <b-form-input v-model="search" placeholder="Search" />
+          <b-input-group-append>
+            <b-button variant="outline-primary" @click="searchFun">
+              <feather-icon icon="SearchIcon" />
+            </b-button>
+          </b-input-group-append>
+        </b-input-group>
+      </div>
+
+      <draggable
+        v-model="filterColumns"
+        group="site"
+        animation="300"
+        dragClass="dragClass"
+        ghostClass="ghostClass"
+        chosenClass="chosenClass"
+        @start="onStart"
+        @end="onEnd">
+        <div
+          class="item pl-2 pr-2 pt-8 pb-8 d-flex justify-content-between"
+          @click="checkedFun(item)"
+          v-for="(item, index) in filterColumns"
+          :key="index">
+          <div class="d-flex align-items-center">
+            <feather-icon icon="ListIcon" size="24"/>
+            <span class="align-middle ml-50">{{item.label}}</span>
+          </div>
+          <img v-show="item.active" class="item-checked" src="../../assets/image/wait-pre/icon-checked.svg" alt="">
+        </div>
+      </draggable>
+    </div>
+  </b-dropdown>
+</template>
+
+<script>
+  import draggable from 'vuedraggable'
+  import {
+    get_table_header,
+    update_table_header
+  } from '@/api/modules/tableSet'
+  import {mapState} from 'vuex'
+
+  export default {
+    components: {
+      draggable
+    },
+    props: {
+      defaultColumns: {
+        type: Array,
+        default: () => {}
+      },
+      //表头的类型服务类型 1-》等位 2-》预约
+      headerType: {
+        type: [Number, String],
+        default: ''
+      }
+    },
+    data() {
+      this.actionObj = {key: 'actions', label: this.$t('actions'), i18Label: 'actions'}
+      return{
+        //去除'操作'列表之后的数组
+        columnsArr: [],
+        filterColumns: [],
+        search: '',
+        isDrag: false
+      }
+    },
+    computed: {
+      ...mapState('user', ['userInfo']),
+      actions() {
+        return this.defaultColumns.some(item => item.key === 'actions')
+      }
+    },
+    watch: {
+      defaultColumns: {
+        handler(newVal) {
+          let arr = newVal.filter(item => item.key !== 'actions')
+          arr = arr.map(item => {
+            item.label = this.$t(item.i18Label)
+            return item
+          })
+          this.columnsArr = JSON.parse(JSON.stringify(arr))
+          this.filterColumns = JSON.parse(JSON.stringify(arr))
+          if(!this.headerType) {
+            return
+          }
+          get_table_header({
+            merchantId: this.userInfo.merchantId,
+            type: this.headerType
+          }).then((res) => {
+            if(JSON.parse(res)?.length > 0) {
+              let columns = JSON.parse(res).map(item => {
+                item.label = this.$t(item.i18Label)
+                return item
+              })
+              this.columnsArr = JSON.parse(JSON.stringify(columns))
+              this.filterColumns = JSON.parse(JSON.stringify(columns))
+              this.$nextTick(() => {
+                this.$emit('change', [...columns.filter(item => item.active), {...this.actionObj}])
+              })
+            }else {
+              this.updateTableHeader()
+            }
+          })
+        },
+        // immediate: true
+      }
+    },
+    methods: {
+      updateTableHeader() {
+
+        update_table_header({
+          htmlJson: JSON.stringify(this.columnsArr),
+          merchantId: this.userInfo.merchantId,
+          type: this.headerType
+        }).then(() => {
+        })
+      },
+      searchFun() {
+        if(!this.search.trim()) {
+          this.filterColumns = JSON.parse(JSON.stringify(this.columnsArr))
+          return
+        }
+        this.filterColumns = JSON.parse(JSON.stringify(this.columnsArr)).filter(item => item.label.includes(this.search))
+      },
+      checkedFun(row) {
+        this.filterColumns = this.filterColumns.map(item => {
+          if(row.key === item.key) {
+            item.active = !item.active
+          }
+          return item
+        })
+        this.columnsArr = this.columnsArr.map(item => {
+          if(row.key === item.key) {
+            item.active = !item.active
+          }
+          return item
+        })
+        let arr = this.columnsArr.filter(item => item.active)
+        this.updateTableHeader()
+        //判断原来传进来的数组中是否含有actions
+        if(this.actions) {
+          arr.push(this.actionObj)
+        }
+        this.$emit('change', arr)
+      },
+      onStart() {
+
+      },
+      onEnd(val) {
+        let temp = this.columnsArr[val.oldIndex]
+        let arr = this.columnsArr.filter((item, index) => index !== val.oldIndex)
+        arr.splice(val.newIndex, 0, temp)
+        this.columnsArr = arr
+
+        if(!arr.some(item => item.key === 'actions')) {
+          this.$emit('change', [...arr, {...this.actionObj}])
+        }else {
+          this.$emit('change', [...arr])
+        }
+        this.updateTableHeader()
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+  .item{
+    width: 100%;
+    &:hover{
+      background-color: #f0ebfc;
+    }
+    &-checked{
+      width: 1.71rem;
+      height: 1.71rem;
+    }
+  }
+</style>

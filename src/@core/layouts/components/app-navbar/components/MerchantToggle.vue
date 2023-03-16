@@ -1,12 +1,13 @@
 <template>
   <b-row>
-    <b-col cols="12">
+    <b-col cols="12" v-if="!visitToken">
       <v-select
         v-model="merchantName"
-        style="width: 200px"
+        class="w-lg-200 w-md-200 w-xs-136"
         :options="merchantList"
         :clearable="false"
-    /></b-col>
+       />
+    </b-col>
   </b-row>
 </template>
 
@@ -25,6 +26,7 @@ import {
 } from 'bootstrap-vue'
 import vSelect from 'vue-select'
 import VuePerfectScrollbar from 'vue-perfect-scrollbar'
+import {mapState} from 'vuex'
 import useAutoSuggest from '@core/components/app-auto-suggest/useAutoSuggest'
 import { ref, watch } from '@vue/composition-api'
 import router from '@/router'
@@ -52,8 +54,17 @@ export default {
     }
   },
   computed: {
+    ...mapState('user', ['visitToken']),
     merchantList() {
-      return this.$store.state.user.merchantList.map((x) => x.merchantName)
+      //新增完店铺之后，切换成新增的店铺
+      const {merchantList, userInfo} = this.$store.state.user
+      if (merchantList.length > 0) {
+        let obj = merchantList.find(item => item.merchantId === userInfo?.merchantId)
+        if (obj) {
+          this.merchantName = obj.merchantName
+        }
+      }
+      return merchantList.map((x) => x.merchantName)
     },
   },
   watch: {
@@ -71,10 +82,17 @@ export default {
       const { merchantList } = this.$store.state.user
       this.merchantId = this.$store.state.user.userInfo.merchantId
       const merchant = merchantList.find((x) => x.merchantId == this.merchantId)
-      this.merchantName = merchant.merchantName
+      this.merchantName = merchant?.merchantName
       getMerchantDetail({ merchantId: this.merchantId }).then((res) => {
-        const { timeZone } = res
+
+        console.log("页面刚刚进来时候调用了merchant/detail接口")
+
+        const { timeZone, sendSmsNum } = res
         this.$store.commit('user/UPDATE_TIMEZONE', timeZone)
+        //短信用量
+        this.$store.commit('user/UPDATE_SENDSMSNUM', sendSmsNum)
+        //保存店铺详情
+        this.$store.commit('user/SET_MERCHANT_DETAIL', res)
       })
     },
     toggleMerchant() {
@@ -83,10 +101,21 @@ export default {
         (x) => x.merchantName == this.merchantName
       ).merchantId
       setLastMerchant({ merchantId: newmerchantId }).then((_) => {
-        this.$store.commit('user/UPDATE_LAST_MERCHANT', newmerchantId)
-        window.location.reload()
+        this.getMerchantDetailAjax(newmerchantId)
+        this.$store.commit('user/UPDATE_USERINFO', {merchantId: newmerchantId})
       })
     },
+    //获取新的门店详情
+    async getMerchantDetailAjax(merchantId) {
+      const res = await getMerchantDetail({merchantId})
+      if (res) {
+        //跟新virtualMobile字段
+        this.$store.commit('user/UPDATE_VIRTUALMOBILE', res.businessMobile)
+        //保存店铺详情
+        this.$store.commit('user/SET_MERCHANT_DETAIL', res)
+        window.location.reload()
+      }
+    }
   },
   // setup() {
   //   const searchAndBookmarkDataPages = ref(searchAndBookmarkData.pages)
@@ -187,4 +216,26 @@ p {
     opacity: 1;
   }
 }
+::v-deep .vs__dropdown-toggle{
+  height: 42px;
+  .vs__selected{
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow:ellipsis;
+  }
+}
+//md
+@media screen and (min-width: 768px){
+  ::v-deep .vs__selected {
+    width: 150px;
+  }
+}
+@media screen and (max-width: 767px){
+  ::v-deep .vs__selected {
+    width:100px;
+  }
+}
+
+
 </style>

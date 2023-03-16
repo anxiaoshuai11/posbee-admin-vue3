@@ -1,6 +1,6 @@
 <template>
   <div
-    class="btn-scroll-to-top"
+    class="btn-scroll-to-top d-flex flex-column"
     :class="{'show': y > 250}"
   >
     <!-- We have wrapper because ripple effect give position relative to this absolute positioned btn -->
@@ -41,17 +41,18 @@ export default {
         behavior: 'smooth',
       })
     }
-
     return { y, scrollToTop }
   },
+  methods: {
 
+  }
 }
 </script>
 
 <style lang="scss" scoped>
 .btn-scroll-to-top {
   position: fixed;
-    bottom: 5%;
+    bottom: 4rem;
     right: 30px;
     z-index: 99;
 

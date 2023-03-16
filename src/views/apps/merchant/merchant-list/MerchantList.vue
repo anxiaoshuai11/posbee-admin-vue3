@@ -24,7 +24,8 @@
               /> -->
               <b-link :to="{ name: 'apps-merchant-add' }">
                 <b-button variant="primary">
-                  <span class="text-nowrap">Add Merchant</span>
+                  <!--Add Merchant-->
+                  <span class="text-nowrap">{{$t('addMerchant')}}</span>
                 </b-button></b-link
               >
             </div>
@@ -40,7 +41,7 @@
         :fields="tableColumns"
         primary-key="id"
         show-empty
-        empty-text="No matching records found"
+        :empty-text="$t('tableNoData')"
       >
         <!-- Column: User -->
         <template #cell(merchantName)="data">
@@ -59,13 +60,16 @@
             <b-link
               :to="{
                 name: 'apps-merchant-view',
-                params: { id: data.item.merchantId },
+                query: { id: data.item.merchantId },
               }"
               class="font-weight-bold d-block text-nowrap"
             >
               {{ data.item.merchantName }}
             </b-link>
           </b-media>
+        </template>
+        <template #cell(level)="{item}">
+         <div style="width: 50px">{{item.level}}</div>
         </template>
 
         <!-- Column: Status -->
@@ -78,7 +82,8 @@
           >
             Active
           </b-badge>
-          <b-badge v-else pill class="text-capitalize"> Inactive </b-badge>
+          <!--Inactive-->
+          <b-badge v-else pill class="text-capitalize"> {{$t('inactive')}} </b-badge>
         </template>
 
         <!-- Column: Actions -->
@@ -95,14 +100,16 @@
                 class="align-middle text-body"
               />
             </template>
+            <!---->
             <b-dropdown-item
               :to="{
                 name: 'apps-merchant-view',
-                params: { id: data.item.merchantId },
+                query: { id: data.item.merchantId },
               }"
             >
               <feather-icon icon="FileTextIcon" />
-              <span class="align-middle ml-50">Details</span>
+              <!--Details-->
+              <span class="align-middle ml-50">{{$t('details')}}</span>
             </b-dropdown-item>
 
             <b-dropdown-item
@@ -112,7 +119,8 @@
               }"
             >
               <feather-icon icon="EditIcon" />
-              <span class="align-middle ml-50">Edit</span>
+              <!--Edit-->
+              <span class="align-middle ml-50">{{$t('edit')}}</span>
             </b-dropdown-item>
 
             <!-- <b-dropdown-item>
@@ -175,18 +183,24 @@ export default {
   data() {
     return {
       tableColumns: [
-        { key: 'merchantName', label: 'Merchant Name' },
-        { key: 'concatMobile', label: 'Concat Mobile' },
-        { key: 'address', label: 'Address' },
+        //'Merchant Name
+        { key: 'merchantName', label: this.$t('merName') },
+        //Contact Mobile
+        { key: 'concatMobile', label: this.$t('contactMobile')},
+        //Address
+        { key: 'address', label: this.$t('address') },
         {
           key: 'level',
-          label: 'Level',
+          //Level
+          label: this.$t('level')
         },
         {
           key: 'status',
-          label: 'Status',
+          //Status
+          label: this.$t('status'),
         },
-        { key: 'actions' },
+        //actions
+        { key: 'actions', label: this.$t('actions')},
       ],
     }
   },
@@ -195,7 +209,9 @@ export default {
       return this.$store.state.user.merchantList
     },
   },
-  methods: {},
+  methods: {
+
+  },
   // setup() {
   //   const USER_APP_STORE_MODULE_NAME = 'app-user'
 
@@ -299,7 +315,7 @@ export default {
 
 <style lang="scss" scoped>
 .per-page-selector {
-  width: 90px;
+  min-width: 100px;
 }
 </style>
 

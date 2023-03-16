@@ -15,11 +15,8 @@
             variant="light-primary"
             size="90px"
             rounded
-          ><span
-            v-if="!form.logo"
-            style="font-size:24px"
-          >logo</spans>
-          </span></b-avatar>
+          ><span v-if="!form.logo" style="font-size:24px">{{$t('logo')}}</span>
+          </b-avatar>
         </template>
         <div class="d-flex flex-wrap">
           <b-button
@@ -32,11 +29,9 @@
               class="d-none"
               @input="inputImageRenderer"
             >
-            <span class="d-none d-sm-inline">Upload</span></span></span>
-            <feather-icon
-              icon="EditIcon"
-              class="d-inline d-sm-none"
-            />
+            <!--Upload-->
+            <span class="d-none d-sm-inline">{{$t('upload')}}</span>
+            <feather-icon icon="EditIcon" class="d-inline d-sm-none"/>
           </b-button>
         </div>
       </b-media>
@@ -46,14 +41,9 @@
           icon="UserIcon"
           size="19"
         />
-        <h4 class="mb-0 ml-50">
-          Merchant Information
-        </h4>
+        <h4 class="mb-0 ml-50">{{$t('merchantInformation')}}</h4>
       </div>
-      <b-form
-        class="mt-1"
-        @submit.prevent="updateMerchant"
-      >
+      <b-form class="mt-1" @submit.prevent="submitFun">
         <b-row>
           <!-- Field: Mobile -->
           <b-col
@@ -61,21 +51,22 @@
             md="6"
             lg="4"
           >
+            <!--Merchant Name-->
             <validation-provider
               #default="{ errors }"
-              name="Merchant Name"
+              :name="$t('merName')"
               vid="merchantName"
               rules="required"
             >
               <b-form-group
-                label="MerchantName"
+                :label="$t('merName')"
                 label-for="merchantName"
               >
                 <b-form-input
                   id="merchantName"
                   v-model="form.merchantName"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Merchant Name"
+                  :placeholder="$t('merName')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -89,19 +80,19 @@
             lg="4"
           ><validation-provider
             #default="{ errors }"
-            name="Contact Mobile"
+            :name="$t('contactMobile')"
             vid="contactMobile"
             rules="required"
           >
             <b-form-group
-              label="ContactMobile"
+              :label="$t('contactMobile')"
               label-for="contactMobile"
             >
               <b-form-input
                 id="contactMobile"
                 v-model="form.contactMobile"
                 :class="errors.length > 0 ? 'is-invalid' : null"
-                placeholder="Contact Mobile"
+                :placeholder="$t('contactMobile')"
               />
               <small class="text-danger">{{ errors[0] }}</small>
             </b-form-group></validation-provider>
@@ -113,22 +104,23 @@
             lg="4"
           ><validation-provider
             #default="{ errors }"
-            name="Address"
+            :name="$t('address')"
             vid="address"
             rules="required"
           >
             <b-form-group
-              label="Address"
+              :label="$t('address')"
               label-for="address"
             >
               <b-form-input
                 id="address"
                 v-model="form.address"
                 :class="errors.length > 0 ? 'is-invalid' : null"
-                placeholder="Address"
+                :placeholder="$t('address')"
               />
               <small class="text-danger">{{ errors[0] }}</small>
-            </b-form-group></validation-provider>
+            </b-form-group>
+          </validation-provider>
           </b-col>
 
           <b-col
@@ -137,7 +129,7 @@
             lg="4"
           >
             <b-form-group
-              label="Timezone"
+              :label="$t('timezone')"
               label-for="timezone"
             >
               <b-form-select
@@ -154,18 +146,41 @@
             lg="4"
           >
             <b-form-group
-              label="Tax"
+              :label="$t('tax')"
               label-for="tax"
             >
               <b-input-group append="%">
                 <b-form-input
                   id="tax"
                   v-model="form.tax"
-                  placeholder="Tax"
+                  :placeholder="$t('tax')"
                 />
               </b-input-group>
-
             </b-form-group>
+          </b-col>
+          <b-col
+            cols="12"
+            md="6"
+            lg="4"
+          >
+            <validation-provider
+              #default="{ errors }"
+              :name="$t('placeId')"
+              vid="placeId"
+            >
+              <b-form-group
+                :label="$t('placeId')"
+                label-for="placeId"
+              >
+                <b-form-input
+                  id="placeId"
+                  v-model="form.placeId"
+                  :class="errors.length > 0 ? 'is-invalid' : null"
+                  :placeholder="$t('placeId')"
+                />
+                <small class="text-danger">{{ errors[0] }}</small>
+              </b-form-group>
+            </validation-provider>
           </b-col>
         </b-row>
 
@@ -176,92 +191,88 @@
             size="19"
           />
           <h4 class="mb-0 ml-50">
-            Business Hours
+            {{$t('businessHours')}}
           </h4>
         </div>
-
-        <b-row>
-          <b-col
-            cols="12"
-            lg="4"
-            md="6"
-            sm="12"
-            class="mt-1"
-          >
-            <b-form-timepicker
-              v-model="businessTimeItem.startTime"
-              placeholder="Select a start time"
-              locale="en"
+        <b-row class="mt-2">
+          <b-col cols="12" lg="2" md="4">
+            <v-select
+              v-model="limitTmeType"
+              :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+              label="title"
+              :options="limitTimeTypeOption"
+              :clearable="false"
             />
-          </b-col>
-          <b-col
-            cols="12"
-            lg="4"
-            md="6"
-            sm="12"
-            class="mt-1"
-          >
-            <b-form-timepicker
-              v-model="businessTimeItem.endTime"
-              placeholder="Select a end time"
-              locale="en"
-            />
-          </b-col>
-          <b-col
-            cols="12"
-            lg="4"
-            md="6"
-            sm="12"
-            class="mt-1"
-          >
-            <b-input-group>
-              <b-form-select
-                id="timezone"
-                v-model="businessTimeItem.dayOfWeek"
-                :options="weekDayOptions"
-              />
-              <b-input-group-append>
-                <b-button
-                  variant="primary"
-                  :disabled="addFlag"
-                  @click="addBusinessTime"
-                >
-                  Add
-                </b-button>
-              </b-input-group-append>
-            </b-input-group>
-
           </b-col>
         </b-row>
-        <b-row class="mt-1">
+        <b-row>
+          <b-col sm="12" md="12" lg="">
+            <DaySet ref="DaySet" v-model="daySetTimeArr" v-if="limitTmeType.type === 'day'"></DaySet>
+            <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-if="limitTmeType.type === 'week'"></WeekSet>
+          </b-col>
+        </b-row>
+        <!--高级设置-->
+        <div class="d-flex align-items-center mt-2" @click="moreSettingsFun">
+          <feather-icon class="more-settings" icon="SettingsIcon" size="19"/>
+          <!--More Settings-->
+          <h4 class="mb-0 ml-50 more-settings">{{$t('moreSettings')}}</h4>
+          <feather-icon class="more-settings" :icon="settingsIconChange" size="19"/>
+        </div>
+        <b-row v-show="settingVisible">
           <b-col
             cols="12"
-            lg="8"
-            md="12"
-            sm="12"
-          ><b-list-group>
-            <b-list-group-item
-              v-for="(item,index) in form.businessTime"
-              :key="index"
-              class="d-flex justify-content-between align-items-center"
+            lg="6"
+            md="8"
+            sm="14"
+            class="mt-1"
+          >
+            <b-form-group
+              :label="$t('birthdayContent')"
+              label-for="birthdayContent"
             >
-              <span>{{ item.dayOfWeek }} {{ item.startTime }} - {{ item.endTime }}</span>
-              <span
-                class=""
-                style="cursor:pointer"
-                @click="removeItem(index)"
-              >
-                <feather-icon
-                  icon="DeleteIcon"
-                  size="20"
+              <b-input-group>
+                <b-form-input
+                  v-model="birContent"
+                  :placeholder="$t('birthdayContent')"
                 />
-              </span>
-            </b-list-group-item>
-          </b-list-group></b-col>
+                <!--Save-->
+                <b-input-group-append>
+                  <b-button
+                    variant="primary"
+                    @click="saveBirContentBtn"
+                    :disabled="!birContent"
+                  >
+                    {{$t('save')}}
+                  </b-button>
+                </b-input-group-append>
+              </b-input-group>
+            </b-form-group>
+          </b-col>
+        </b-row>
+        <b-row v-show="settingVisible">
+          <b-col
+            cols="12"
+            lg="6"
+            md="8"
+            sm="14"
+          >
+            <b-form-group
+              :label="$t('birthdayContentPush')"
+              label-for="openPush"
+            >
+              <b-form-checkbox
+                v-model="openPush"
+                name="check-button"
+                @change="openPushChangeFun"
+                switch>
+              </b-form-checkbox>
+            </b-form-group>
+          </b-col>
         </b-row>
 
         <b-row class="mt-2">
           <b-col>
+            <!--Save-->
             <b-button
               type="submit"
               variant="primary"
@@ -269,26 +280,29 @@
               class="mb-1 mb-sm-0 mr-0 mr-sm-1"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
             >
-              Save
+              {{$t('save')}}
             </b-button>
             <b-button
               variant="outline-secondary"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
               @click="getMerchantDetail"
             >
-              Reset
+              {{$t('reset')}}
             </b-button>
           </b-col>
         </b-row>
       </b-form>
     </validation-observer>
-    </div>
-  </b-card></template>
+  </b-card>
+</template>
 
 <script>
 import AWS from 'aws-sdk'
 import { getAwsSts, getDict } from '@/api/modules/common'
 import { getMerchantDetail, updateMerchant, getMerchantList } from '@/api/modules/merchant'
+import {required, email} from '@validations'
+import DaySet from '@/components/BusinessHours/DaySet'
+import WeekSet from '@/components/BusinessHours/WeekSet'
 import {
   BRow,
   BCol,
@@ -308,14 +322,17 @@ import {
   BMedia,
   BFormCheckboxGroup, BFormSelect,
   BButton,
+  BFormCheckbox
 } from 'bootstrap-vue'
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
-import { required, email } from '@validations'
+// import { required, email } from '@validations'
 
 import flatPickr from 'vue-flatpickr-component'
 import { ref } from '@vue/composition-api'
 import vSelect from 'vue-select'
-import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
+import {mapState, mapActions} from 'vuex'
+import {dateFormate} from '@/utils/time'
+import {businessHours} from '@/mixins/businessHours'
 
 export default {
   components: {
@@ -342,8 +359,18 @@ export default {
     ValidationProvider,
     ValidationObserver,
     BButton,
+    BFormCheckbox,
+    DaySet,
+    WeekSet
   },
+  mixins: [businessHours],
   data() {
+    this.limitTimeTypeOption = [
+      //按天设置
+      {type: 'day', title: this.$t('dailySetting'),availableType: 1, active: true},
+      //按周设置
+      {type: 'week', title: this.$t('weeklySetting'),availableType: 2, active: false},
+    ]
     return {
       form: {
         address: '',
@@ -354,19 +381,24 @@ export default {
         merchantName: '',
         tax: '',
         timeZone: '',
+        placeId: '',
       },
-      businessTimeItem: {
-        dayOfWeek: '',
-        startTime: '',
-        endTime: '',
-      },
+      //生日的短信文案
+      birContent: '',
+      //是否开启生日短信的推送
+      openPush: 0,
       timezoneOptions: [],
       weekDayOptions: [],
+      //是否跟多设置
+      settingVisible: false,
+      limitTmeType:  {type: 'day', title: this.$t('dailySetting'),availableType: 1, active: true},
     }
   },
   computed: {
-    addFlag() {
-      return !(this.businessTimeItem.dayOfWeek && this.businessTimeItem.startTime && this.businessTimeItem.endTime)
+    ...mapState('merchant', ['birthdayContent']),
+    ...mapState('user', ['visitToken', 'userInfo']),
+    settingsIconChange() {
+      return this.settingVisible ? 'ChevronDownIcon' : 'ChevronUpIcon'
     },
   },
   mounted() {
@@ -380,6 +412,7 @@ export default {
     })
   },
   methods: {
+    ...mapActions('merchant', ['getBirthdayContent', 'updateBirthdayContent']),
     getMerchantDetail() {
       getMerchantDetail({ merchantId: this.$router.currentRoute.params.id }).then(res => {
         this.form = {
@@ -391,19 +424,19 @@ export default {
           merchantName: res.merchantName || '',
           tax: res.tax || '',
           timeZone: res.timeZone || '',
+          placeId: res.placeId || ''
+        }
+        this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
+        if(JSON.parse(res.businessTime)?.length) {
+          this.setDayAvailableTimeVO(JSON.parse(res.businessTime))
+        }
+        if(res.businessTimeList.hasOwnProperty('1')) {
+          this.setWeekAvailableTimeVO(res.businessTimeList)
         }
       })
     },
     removeItem(idx) {
       this.form.businessTime.splice(idx, 1)
-    },
-    addBusinessTime() {
-      this.form.businessTime.push(this.businessTimeItem)
-      this.businessTimeItem = {
-        dayOfWeek: '',
-        startTime: '',
-        endTime: '',
-      }
     },
     inputImageRenderer() {
       const file = this.$refs.refInputEl.files[0]
@@ -417,46 +450,121 @@ export default {
         const fileSuffix = file.name.substr(file.name.lastIndexOf('.') + 1)
         const key = `${new Date().getTime()}_${Math.random().toFixed(2)}.${fileSuffix}`
         const params = {
-          Bucket: 'www.posbee.com', // 存储桶名称
+          Bucket: 'www.posbee.com/avatar', // 存储桶名称
           Key: key, // 文件名，重名会覆盖
           Body: file,
         }
         s3.upload(params, (err, data) => {
           if (err) {
-            this.$toast(
-              {
-                component: ToastificationContent,
-                props: {
-                  title: 'Error',
-                  icon: 'InfoIcon',
-                  text: `${err}`,
-                  variant: 'danger',
-                },
-              },
-              {
-                position: 'top-center',
-              },
-            )
+            this.$message.error(err)
           } else {
             this.form.logo = data.Location
           }
         })
       })
     },
-    updateMerchant() {
+    submitFun() {
       this.$refs.addForm.validate().then(success => {
-        if (success) {
-          const form = JSON.parse(JSON.stringify(this.form))
-          form.businessTime = JSON.stringify(form.businessTime)
-          updateMerchant(form).then(res => {
-            getMerchantList().then(list => {
-              this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
-              this.$router.replace({ name: 'apps-merchant-list' })
-            })
+        if(!success)  {
+          return
+        }
+        const {limitTmeType} = this
+        if(limitTmeType.type === 'day') {
+          this.dayBusiness()
+        }else if(limitTmeType.type === 'week') {
+          this.weekBusiness()
+        }
+      })
+    },
+    //按天设置
+    dayBusiness() {
+      const {limitTmeType} = this
+      let businessTimeList =  this.getDayBusiness()
+      let params = {
+        ...this.form,
+        businessTime: JSON.stringify(businessTimeList),
+        updateBusinessInfoDTO: {
+          availableType: limitTmeType.availableType,
+          merchantId: this.userInfo.merchantId,
+          // reservationInterval: ''
+          type: 1,
+          updateBusinessTime: {
+            businessTimeList
+          }
+        }
+      }
+      this.updateCurMerchant(params)
+    },
+    //按周
+    weekBusiness() {
+      const {limitTmeType} = this
+      let businessTimeList = this.getWeekBusiness()
+      let params = {
+        ...this.form,
+        businessTime: JSON.stringify(businessTimeList),
+        updateBusinessInfoDTO: {
+          availableType: limitTmeType.availableType,
+          merchantId: this.userInfo.merchantId,
+          // reservationInterval: ''
+          type: 1,
+          updateBusinessTime: {
+            businessTimeList
+          }
+        }
+      }
+      this.updateCurMerchant(params)
+    },
+    updateCurMerchant(params) {
+      updateMerchant(params).then(res => {
+        this.$message.success()
+        //静默登录不需要回到列表页面
+        if (this.visitToken) {
+          this.$router.go(-1)
+        }else {
+          //非静默登录
+          getMerchantList().then(list => {
+            this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
+            this.$router.replace({ name: 'apps-merchant-list' })
           })
         }
       })
     },
+    //更多设置
+    moreSettingsFun() {
+      //如果是关闭，则不调用接口
+      if (this.settingVisible) {
+        this.settingVisible = false
+        return
+      }
+      let merchantId = this.$router.currentRoute.params.id
+      this.getBirthdayContent(merchantId).then((res) => {
+        this.birContent = res.content
+        //0->关闭 1->开启
+        this.openPush = res.openPush === 1
+        this.settingVisible = !this.settingVisible
+      })
+    },
+    //保存生日短信的内容
+    saveBirContentBtn(){
+      let params = {
+        content: this.birContent,
+        merchantId: this.$router.currentRoute.params.id
+      }
+      this.updateBirthdayContent(params).then(() => {
+        this.$message.success()
+      })
+    },
+    //是否开启生日消息的推送
+    openPushChangeFun() {
+      let params = {
+        merchantId: this.$router.currentRoute.params.id,
+        //0->关闭 1->开启
+        openPush: this.openPush ? 1 : 0
+      }
+      this.updateBirthdayContent(params).then(() => {
+        this.$message.success()
+      })
+    }
   },
   // setup() {
   //   const userDataInfo = ref({
@@ -503,4 +611,7 @@ export default {
 
 <style lang="scss">
 @import '@core/scss/vue/libs/vue-flatpicker.scss';
+.more-settings{
+  cursor: pointer;
+}
 </style>

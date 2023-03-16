@@ -12,7 +12,8 @@
             sm="12"
             class="d-flex align-items-center justify-content-start mb-1 mb-md-0"
           >
-            <label>Show</label>
+            <!--Show-->
+            <label>{{$t('show')}}</label>
             <v-select
               v-model="queryParams.pageVO.pageSize"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -20,7 +21,8 @@
               :clearable="false"
               class="per-page-selector d-inline-block mx-50"
             />
-            <label>entries</label>
+            <!--entries-->
+            <label>{{$t('entries')}}</label>
           </b-col>
           <b-col
             cols="12"
@@ -28,13 +30,14 @@
             sm="12"
             class="d-flex align-items-center justify-content-start mb-1 mb-md-0"
           >
-            <label>SMS Open</label>
+            <!--SMS Open-->
+            <label>{{$t('SMSOpen')}}</label>
             <v-select
               v-model="queryParams.isOpenSms"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-              :options="['All', 'Yes', 'No']"
+              :options="smsOptions"
               :clearable="false"
-              class="per-page-selector d-inline-block mx-50"
+              class="per-page-selector d-inline-block"
             />
           </b-col>
 
@@ -46,14 +49,24 @@
                 class="d-inline-block mr-1"
                 placeholder="Search..."
               /> -->
-              <b-link :to="{ name: 'apps-users-add' }"
-                ><b-button
+              <!--群发消息-->
+              <b-button
+                class="mr-2"
+                variant="primary"
+                @click="groupMsgBtn"
+              >
+                <!--Group message-->
+                <span class="text-nowrap">{{$t('groupMessage')}}</span>
+              </b-button>
+              <b-link :to="{ name: 'apps-users-add' }">
+                <b-button
                   variant="primary"
                   @click="isAddNewUserSidebarActive = true"
                 >
-                  <span class="text-nowrap">Add Customer</span>
-                </b-button></b-link
-              >
+                  <!--Add Customer-->
+                  <span class="text-nowrap">{{$t('addCustomer')}}</span>
+                </b-button>
+              </b-link>
             </div>
           </b-col>
         </b-row>
@@ -67,7 +80,7 @@
         :fields="tableColumns"
         primary-key="id"
         show-empty
-        empty-text="No matching records found"
+        :empty-text="$t('tableNoData')"
       >
         <!-- Column: User -->
         <template #cell(username)="data">
@@ -125,7 +138,8 @@
               }"
             >
               <feather-icon icon="FileTextIcon" />
-              <span class="align-middle ml-50">Details</span>
+              <!--Details-->
+              <span class="align-middle ml-50">{{$t('details')}}</span>
             </b-dropdown-item>
 
             <b-dropdown-item
@@ -135,7 +149,8 @@
               }"
             >
               <feather-icon icon="EditIcon" />
-              <span class="align-middle ml-50">Edit</span>
+              <!--Edit-->
+              <span class="align-middle ml-50">{{$t('edit')}}</span>
             </b-dropdown-item>
 
             <!-- <b-dropdown-item>
@@ -152,10 +167,10 @@
             sm="6"
             class="d-flex align-items-center justify-content-center justify-content-sm-start"
           >
-            <span class="text-muted"
-              >Showing {{ dataMeta.from }} to {{ dataMeta.to }} of
+            <!--Showing xxx to xxx of xx entries-->
+            <!--<span class="text-muted">Showing {{ dataMeta.from }} to {{ dataMeta.to }} of
               {{ dataMeta.of }} entries</span
-            >
+            >-->
           </b-col>
           <!-- Pagination -->
           <b-col
@@ -235,9 +250,11 @@ export default {
     vSelect,
   },
   data() {
+    //'All', 'Yes', 'No'
+    this.smsOptions = [this.$t('all'), this.$t('Yes'), this.$t('No')]
     return {
       queryParams: {
-        isOpenSms: 'All',
+        isOpenSms: this.$t('all'),
         merchantId: this.$store.state.user.userInfo.merchantId,
         pageVO: {
           pageNum: 1,
@@ -247,18 +264,24 @@ export default {
       totalUsers: 0,
       list: [],
       tableColumns: [
-        { key: 'username', label: 'Name' },
-        { key: 'mobile', label: 'Mobile' },
-        { key: 'visitNum', label: 'Visit Nums' },
+        //Name
+        { key: 'username', label: this.$t('userName') },
+        //Mobile
+        { key: 'mobile', label: this.$t('mobile') },
+        //Visit Nums
+        { key: 'visitNum', label: this.$t('visitNums') },
+        //First Active Time
         {
           key: 'firstActive',
-          label: 'First Active Time',
+          label: this.$t('firstActiveTime'),
         },
+        //Last Active Time
         {
           key: 'lastActive',
-          label: 'Last Active Time',
+          label: this.$t('lastActiveTime'),
         },
-        { key: 'actions' },
+        //actions
+        { key: 'actions' ,label: this.$t('actions'),},
       ],
     }
   },
@@ -287,7 +310,7 @@ export default {
       return this.queryParams.isOpenSms
     },
     dataMeta() {
-      const localItemsCount = this.list.length
+      const localItemsCount = this.list?.length
       return {
         from:
           this.queryParams.pageVO.pageSize *
@@ -318,123 +341,35 @@ export default {
   methods: {
     getCustomerList() {
       const params = JSON.parse(JSON.stringify(this.queryParams))
-      if (params.isOpenSms == 'All') {
+      //All
+      if (params.isOpenSms == this.$t('all')) {
         params.isOpenSms = 2
-      } else if (params.isOpenSms == 'Yes') {
+      } else if (params.isOpenSms == this.$t('Yes')) {
+        //Yes
         params.isOpenSms = 1
-      } else if (params.isOpenSms == 'No') {
+      } else if (params.isOpenSms == this.$t('No')) {
+        //No
         params.isOpenSms = 0
       }
       getCustomerList(params).then((res) => {
         this.totalUsers = res.total
-        this.list = res.records
+        // this.list = res.records
+        this.list = res.list
       })
     },
+    //群发消息
+    groupMsgBtn() {
+      this.$router.push({
+        path: '/apps/users/group'
+      })
+    }
   },
-  // setup() {
-  //   const USER_APP_STORE_MODULE_NAME = 'app-user'
-
-  //   // Register module
-  //   if (!store.hasModule(USER_APP_STORE_MODULE_NAME)) {
-  //     store.registerModule(USER_APP_STORE_MODULE_NAME, userStoreModule)
-  //   }
-
-  //   // UnRegister on leave
-  //   onUnmounted(() => {
-  //     if (store.hasModule(USER_APP_STORE_MODULE_NAME)) {
-  //       store.unregisterModule(USER_APP_STORE_MODULE_NAME)
-  //     }
-  //   })
-
-  //   const isAddNewUserSidebarActive = ref(false)
-
-  //   const roleOptions = [
-  //     { label: 'Admin', value: 'admin' },
-  //     { label: 'Author', value: 'author' },
-  //     { label: 'Editor', value: 'editor' },
-  //     { label: 'Maintainer', value: 'maintainer' },
-  //     { label: 'Subscriber', value: 'subscriber' },
-  //   ]
-
-  //   const planOptions = [
-  //     { label: 'Basic', value: 'basic' },
-  //     { label: 'Company', value: 'company' },
-  //     { label: 'Enterprise', value: 'enterprise' },
-  //     { label: 'Team', value: 'team' },
-  //   ]
-
-  //   const statusOptions = [
-  //     { label: 'Pending', value: 'pending' },
-  //     { label: 'Active', value: 'active' },
-  //     { label: 'Inactive', value: 'inactive' },
-  //   ]
-
-  //   const {
-  //     fetchUsers,
-  //     tableColumns,
-  //     perPage,
-  //     currentPage,
-  //     totalUsers,
-  //     dataMeta,
-  //     perPageOptions,
-  //     searchQuery,
-  //     sortBy,
-  //     isSortDirDesc,
-  //     refUserListTable,
-  //     refetchData,
-
-  //     // UI
-  //     resolveUserRoleVariant,
-  //     resolveUserRoleIcon,
-  //     resolveUserStatusVariant,
-
-  //     // Extra Filters
-  //     roleFilter,
-  //     planFilter,
-  //     statusFilter,
-  //   } = useUsersList()
-
-  //   return {
-  //     // Sidebar
-  //     isAddNewUserSidebarActive,
-
-  //     fetchUsers,
-  //     tableColumns,
-  //     perPage,
-  //     currentPage,
-  //     totalUsers,
-  //     dataMeta,
-  //     perPageOptions,
-  //     searchQuery,
-  //     sortBy,
-  //     isSortDirDesc,
-  //     refUserListTable,
-  //     refetchData,
-
-  //     // Filter
-  //     avatarText,
-
-  //     // UI
-  //     resolveUserRoleVariant,
-  //     resolveUserRoleIcon,
-  //     resolveUserStatusVariant,
-
-  //     roleOptions,
-  //     planOptions,
-  //     statusOptions,
-
-  //     // Extra Filters
-  //     roleFilter,
-  //     planFilter,
-  //     statusFilter,
-  //   }
-  // },
 }
 </script>
 
 <style lang="scss" scoped>
 .per-page-selector {
-  width: 90px;
+  min-width: 100px;
 }
 </style>
 

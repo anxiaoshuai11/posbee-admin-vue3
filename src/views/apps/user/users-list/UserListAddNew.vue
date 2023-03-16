@@ -14,17 +14,14 @@
     <template #default="{ hide }">
       <!-- Header -->
       <div class="d-flex justify-content-between align-items-center content-sidebar-header px-2 py-1">
-        <h5 class="mb-0">
-          Add New User
-        </h5>
-
+        <!--Add New User-->
+        <h5 class="mb-0">{{$t('addNewUser')}}</h5>
         <feather-icon
           class="ml-1 cursor-pointer"
           icon="XIcon"
           size="16"
           @click="hide"
         />
-
       </div>
 
       <!-- BODY -->
@@ -67,11 +64,11 @@
           <!-- Username -->
           <validation-provider
             #default="validationContext"
-            name="Username"
+            :name="$t('userName')"
             rules="required|alpha-num"
           >
             <b-form-group
-              label="Username"
+              :label="$t('userName')"
               label-for="username"
             >
               <b-form-input
@@ -232,21 +229,23 @@
 
           <!-- Form Actions -->
           <div class="d-flex mt-2">
+            <!--Add-->
             <b-button
               v-ripple.400="'rgba(255, 255, 255, 0.15)'"
               variant="primary"
               class="mr-2"
               type="submit"
             >
-              Add
+              {{$t('add')}}
             </b-button>
+            <!--Cancel-->
             <b-button
               v-ripple.400="'rgba(186, 191, 199, 0.15)'"
               type="button"
               variant="outline-secondary"
               @click="hide"
             >
-              Cancel
+              {{$t('cancel')}}
             </b-button>
           </div>
 

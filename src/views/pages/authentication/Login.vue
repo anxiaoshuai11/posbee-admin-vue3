@@ -21,12 +21,9 @@
       <!-- Login-->
       <b-col lg="4" class="d-flex align-items-center auth-bg px-2 p-lg-5">
         <b-col sm="8" md="6" lg="12" class="px-xl-2 mx-auto">
-          <b-card-title class="mb-1 font-weight-bold" title-tag="h2">
-            Welcome to Posbee! 👋
-          </b-card-title>
-          <b-card-text class="mb-2">
-            Please sign-in to your account and start the adventure
-          </b-card-text>
+          <!--Welcome to Posbee!-->
+          <b-card-title class="mb-1 font-weight-bold" title-tag="h2">{{$t('welcomePosbee')}} 👋</b-card-title>
+          <b-card-text class="mb-2">{{$t('signInAccountAdventure')}}</b-card-text>
 
           <!-- <b-alert variant="primary" show>
             <div class="alert-body font-small-2">
@@ -55,11 +52,11 @@
           <!-- form -->
           <validation-observer ref="loginForm" #default="{ invalid }">
             <b-form class="auth-login-form mt-2" @submit.prevent="login">
-              <!-- email -->
-              <b-form-group label="Mobile" label-for="login-mobile">
+              <!-- Mobile -->
+              <b-form-group :label="$t('mobile')" label-for="login-mobile">
                 <validation-provider
                   #default="{ errors }"
-                  name="Mobile"
+                  :name="$t('mobile')"
                   vid="mobile"
                   rules="required"
                 >
@@ -68,7 +65,8 @@
                     v-model="mobile"
                     :state="errors.length > 0 ? false : null"
                     name="login-mobile"
-                    placeholder="Mobile"
+                    :placeholder="$t('mobile')"
+                    onkeyup="value = value.replace(/[^\d]/g, '')"
                   />
                   <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -77,18 +75,18 @@
               <!-- forgot password -->
               <b-form-group v-if="signType == 'pwd'">
                 <div class="d-flex justify-content-between">
-                  <label for="login-password">Password</label>
+                  <label for="login-password">{{$t('password')}}</label>
                   <!-- <b-link :to="{ name: 'auth-forgot-password' }"> -->
                   <small
                     style="color: #7367f0; cursor: pointer"
                     @click="goForget"
-                    >Forgot Password?</small
+                    >{{$t('forgotPassword')}}</small
                   >
                   <!-- </b-link> -->
                 </div>
                 <validation-provider
                   #default="{ errors }"
-                  name="Password"
+                  :name="$t('password')"
                   vid="password"
                   rules="required"
                 >
@@ -103,7 +101,7 @@
                       class="form-control-merge"
                       :type="passwordFieldType"
                       name="login-password"
-                      placeholder="Password"
+                      :placeholder="$t('password')"
                     />
                     <b-input-group-append is-text>
                       <feather-icon
@@ -154,14 +152,14 @@
                 </validation-provider>
               </b-form-group>
 
-              <!-- checkbox -->
+              <!-- Remember Me -->
               <b-form-group>
                 <b-form-checkbox
                   id="remember-me"
                   v-model="status"
                   name="checkbox-1"
                 >
-                  Remember Me
+                  {{$t('rememberMe')}}
                 </b-form-checkbox>
               </b-form-group>
 
@@ -172,39 +170,42 @@
                 block
                 :disabled="invalid"
               >
-                Sign in
+                {{$t('signInTex')}}
               </b-button>
             </b-form>
           </validation-observer>
 
           <b-card-text class="text-center mt-2">
-            <span>New on our platform? </span>
+            <!--New on our platform?-->
+            <span>{{$t('newPlatform')}}</span>
             <b-link :to="{ name: 'auth-register' }">
-              <span>&nbsp;Create an account</span>
+              <!--Create an account-->
+              <span>&nbsp;{{$t('createAccount')}}</span>
             </b-link>
           </b-card-text>
 
-          <!-- divider -->
+          <!-- or -->
           <div class="divider my-2">
-            <div class="divider-text">or</div>
+            <div class="divider-text">{{$t('or')}}</div>
           </div>
 
           <!-- social buttons -->
           <div class="d-flex justify-content-center">
-            <!-- <b-link>Sign in with mobile</b-link> -->
+            <!-- Sign in with verification code-->
             <b-button
               v-if="signType == 'pwd'"
               variant="flat-primary"
               @click="signType = 'validateCode'"
             >
-              Sign in with verification code
+              {{$t('signVerificationCode')}}
             </b-button>
+            <!--Sign in with password-->
             <b-button
               v-if="signType == 'validateCode'"
               variant="flat-primary"
               @click="signType = 'pwd'"
             >
-              Sign in with password
+              {{$t('signPassword')}}
             </b-button>
           </div>
           <!-- <div class="auth-footer-btn d-flex justify-content-center">
@@ -260,6 +261,7 @@ import { required, email } from '@validations'
 import { togglePasswordVisibility } from '@core/mixins/ui/forms'
 import store from '@/store/index'
 import { getHomeRouteForLoggedInUser } from '@/auth/utils'
+import md5 from 'js-md5'
 
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
 
@@ -354,7 +356,7 @@ export default {
           if (this.signType == 'pwd') {
             pwdLogin({
               mobile: this.mobile,
-              password: this.password,
+              password: md5(this.password + process.env.VUE_APP_PSW_KEY),
             })
               .then(async (userData) => {
                 this.$store.commit('user/UPDATE_USERINFO', userData)

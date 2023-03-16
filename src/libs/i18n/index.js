@@ -15,7 +15,7 @@ function loadLocaleMessages() {
   return messages
 }
 export default new VueI18n({
-  locale: 'en',
+  locale: localStorage.getItem('posbee_lang') || 'en',
   fallbackLocale: 'en',
   messages: loadLocaleMessages(),
 })

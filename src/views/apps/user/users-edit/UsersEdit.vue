@@ -2,7 +2,8 @@
   <b-card>
     <div class="d-flex">
       <feather-icon icon="UserIcon" size="19" />
-      <h4 class="mb-0 ml-50">Customer Information</h4>
+      <!--Customer Information-->
+      <h4 class="mb-0 ml-50">{{$t('customerInformation')}}</h4>
     </div>
 
     <validation-observer ref="addForm" #default="{ invalid }">
@@ -12,16 +13,17 @@
           <b-col cols="12" md="6" lg="4">
             <validation-provider
               #default="{ errors }"
-              name="username"
+              :name="$t('userName')"
               vid="username"
               rules="required"
             >
-              <b-form-group label="Username" label-for="username">
+              <!--Username-->
+              <b-form-group :label="$t('userName')" label-for="username">
                 <b-form-input
                   id="username"
                   v-model="form.username"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Username"
+                  :placeholder="$t('userName')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
@@ -29,28 +31,28 @@
           </b-col>
 
           <!-- Field: Mobile -->
-          <b-col cols="12" md="6" lg="4"
-            ><validation-provider
+          <b-col cols="12" md="6" lg="4">
+            <validation-provider
               #default="{ errors }"
-              name="mobile"
+              :name="$t('mobile')"
               vid="mobile"
               rules="required"
             >
-              <b-form-group label="Mobile" label-for="mobile">
+              <b-form-group :label="$t('mobile')" label-for="mobile">
                 <b-form-input
                   id="mobile"
                   v-model="form.mobile"
                   disabled
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Mobile"
+                  :placeholder="$t('mobile')"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group></validation-provider
             >
           </b-col>
-
+          <!--Birth Date-->
           <b-col cols="12" md="6" lg="4">
-            <b-form-group label="Birth Date" label-for="birth-date">
+            <b-form-group :label="$t('birthDate')" label-for="birth-date">
               <flat-pickr
                 v-model="form.birthday"
                 class="form-control"
@@ -61,27 +63,30 @@
           </b-col>
 
           <!-- Field: Contact Options -->
+          <!--Gender-->
           <b-col cols="12" md="6" lg="4">
             <b-form-group
-              label="Gender"
+              :label="$t('gender')"
               label-for="gender-options"
               label-class="mb-1"
             >
               <div style="display: flex">
+                <!--Male-->
                 <b-form-radio
                   v-model="form.sex"
                   name="gender-radios"
                   :value="1"
                 >
-                  Male
+                  {{$t('male')}}
                 </b-form-radio>
+                <!--Female-->
                 <b-form-radio
                   v-model="form.sex"
                   style="margin-left: 20px"
                   name="gender-radios"
                   :value="0"
                 >
-                  Female
+                  {{$t('female')}}
                 </b-form-radio>
               </div>
             </b-form-group>
@@ -89,7 +94,7 @@
 
           <b-col cols="12" md="6" lg="4">
             <b-form-group
-              label="Open SMS"
+              :label="$t('openSMS')"
               label-for="open-sms-options"
               label-class="mb-1"
             >
@@ -99,7 +104,7 @@
                   name="some-radios"
                   :value="1"
                 >
-                  Yes
+                  {{$t('Yes')}}
                 </b-form-radio>
                 <b-form-radio
                   v-model="form.isOpenSms"
@@ -107,7 +112,7 @@
                   name="some-radios"
                   :value="0"
                 >
-                  No
+                  {{$t('No')}}
                 </b-form-radio>
               </div>
             </b-form-group>
@@ -117,7 +122,8 @@
         <!-- Header: Personal Info -->
         <div class="d-flex mt-2">
           <feather-icon icon="TagIcon" size="19" />
-          <h4 class="mb-0 ml-50">Customer Tags</h4>
+          <!--Customer Tags-->
+          <h4 class="mb-0 ml-50">{{$t('customerTags')}}</h4>
         </div>
 
         <b-row class="mt-1">
@@ -127,12 +133,14 @@
               v-model="form.tags"
               input-id="tags-basic"
               class="mb-2"
+              :placeholder="$t('addTag')"
             />
           </b-col>
         </b-row>
 
         <b-row class="mt-2">
           <b-col>
+            <!--Save-->
             <b-button
               type="submit"
               variant="primary"
@@ -140,14 +148,15 @@
               class="mb-1 mb-sm-0 mr-0 mr-sm-1"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
             >
-              Save
+              {{$t('save')}}
             </b-button>
+            <!--Reset-->
             <b-button
               variant="outline-secondary"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
               @click="getCustomerDetail"
             >
-              Reset
+              {{$t('reset')}}
             </b-button>
           </b-col>
         </b-row>
@@ -173,7 +182,7 @@ import {
 } from 'bootstrap-vue'
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
 import { required, email } from '@validations'
-
+import {mapState} from 'vuex'
 import flatPickr from 'vue-flatpickr-component'
 import { ref } from '@vue/composition-api'
 import vSelect from 'vue-select'
@@ -209,12 +218,19 @@ export default {
       },
     }
   },
+  computed: {
+    ...mapState('user',['userInfo'])
+  },
   mounted() {
     this.getCustomerDetail()
   },
   methods: {
     getCustomerDetail() {
-      getCustomerDetail({ userId: this.$router.currentRoute.params.id }).then(
+      let params = {
+        userId: this.$router.currentRoute.params.id,
+        merchantId: this.userInfo.merchantId,
+      }
+      getCustomerDetail(params).then(
         (res) => {
           this.form.username = res.username
           this.form.mobile = res.mobile
@@ -235,6 +251,8 @@ export default {
             userName: this.form.username,
             tags: this.form.tags.join(','),
             sex: this.form.sex,
+            //v1.0.1新增
+            merchantId: this.userInfo.merchantId,
           }).then((res) => {
             this.$router.replace({ name: 'apps-users-list' })
           })

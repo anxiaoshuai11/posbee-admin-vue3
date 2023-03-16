@@ -53,3 +53,18 @@ export function updateMerchant(data) {
     data,
   })
 }
+//获取生日短信的内容 GET /merchant/birthday/{merchantId}
+export function getBirthdayContent(merchantId) {
+  return request({
+    url: `merchant/birthday/${merchantId}`,
+    method: 'get',
+  })
+}
+//跟新生日短信的内容/merchant/birthday
+export function updateBirthdayContent(data) {
+  return request({
+    url: `/merchant/birthday`,
+    method: 'put',
+    data
+  })
+}

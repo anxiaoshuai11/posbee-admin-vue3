@@ -54,6 +54,7 @@ import UserViewUserInfoCard from './UserViewUserInfoCard.vue'
 import UserViewUserPlanCard from './UserViewUserPlanCard.vue'
 import UserViewUserTimelineCard from './UserViewUserTimelineCard.vue'
 import UserViewUserPermissionsCard from './UserViewUserPermissionsCard.vue'
+import {mapState} from 'vuex'
 
 export default {
   components: {
@@ -67,20 +68,27 @@ export default {
     UserViewUserPlanCard,
     UserViewUserTimelineCard,
     UserViewUserPermissionsCard,
-
     InvoiceList,
   },
   data() {
     return { userData: null }
+  },
+  computed: {
+    ...mapState('user', ['visitToken', 'userInfo']),
   },
   mounted() {
     this.getMerchantDetail()
   },
   methods: {
     getMerchantDetail() {
-      getMerchantDetail({ merchantId: router.currentRoute.params.id }).then(
-        (res) => {
+      //如果链接上有merchantId，则取链接上的，没有的话则默认试用userInfo中的（该场景为静默登录时候）
+      let merchantId = this.userInfo.merchantId
+      if (this.$route.query?.id) {
+        merchantId = this.$route.query.id
+      }
+      getMerchantDetail({ merchantId}).then((res) => {
           this.userData = res
+          this.$store.commit('user/SET_MERCHANT_DETAIL', res)
         }
       )
     },

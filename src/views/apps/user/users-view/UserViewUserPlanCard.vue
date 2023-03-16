@@ -4,12 +4,10 @@
     class="border-primary"
   >
     <b-card-header class="d-flex justify-content-between align-items-center pt-75 pb-25">
-      <h5 class="mb-0">
-        Current Plan
-      </h5>
-      <b-badge variant="light-primary">
-        Basic
-      </b-badge>
+      <!--Current Plan-->
+      <h5 class="mb-0">{{$t('currentPlan')}}</h5>
+      <!--Basic-->
+      <b-badge variant="light-primary">{{$t('basic')}}</b-badge>
       <small class="text-muted w-100">July 22, 2021</small>
     </b-card-header>
 

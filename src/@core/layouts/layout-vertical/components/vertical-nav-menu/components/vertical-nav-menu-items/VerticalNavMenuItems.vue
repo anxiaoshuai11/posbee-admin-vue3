@@ -1,10 +1,10 @@
 <template>
   <ul>
     <component
-      :is="resolveNavItemComponent(item)"
-      v-for="item in items"
-      :key="item.header || item.title"
-      :item="item"
+      :is="resolveNavItemComponent(menu)"
+      v-for="menu in items"
+      :key="menu.header || menu.title"
+      :item="menu"
     />
   </ul>
 </template>
@@ -35,5 +35,8 @@ export default {
       resolveNavItemComponent,
     }
   },
+  methods:{
+
+  }
 }
 </script>

@@ -2,7 +2,8 @@
   <div>
     <div class="d-flex">
       <feather-icon icon="PhoneIcon" size="19" />
-      <h4 class="mb-0 ml-50">Customer Contacts</h4>
+      <!--Customer Contacts-->
+      <h4 class="mb-0 ml-50">{{$t('customerContacts')}}</h4>
     </div>
 
     <validation-observer ref="addForm" #default="{ invalid }">
@@ -12,7 +13,7 @@
           <b-col cols="12" md="12" lg="12">
             <validation-provider
               #default="{ errors }"
-              name="Customer Contacts"
+              :name="$t('customerContacts')"
               vid="customerContacts"
               rules="required"
             >
@@ -20,7 +21,7 @@
                 <b-form-textarea
                   v-model="form.mobiles"
                   :class="errors.length > 0 ? 'is-invalid' : null"
-                  placeholder="Please enter customer contacts, separated by ','"
+                  :placeholder="$t('customerEnterPlaceholder')"
                   rows="5"
                 />
                 <small class="text-danger">{{ errors[0] }}</small>
@@ -32,7 +33,8 @@
         <!-- Header: Personal Info -->
         <div class="d-flex mt-2">
           <feather-icon icon="TagIcon" size="19" />
-          <h4 class="mb-0 ml-50">Customer Tags</h4>
+          <!--Customer Tags-->
+          <h4 class="mb-0 ml-50">{{$t('customerTags')}}</h4>
         </div>
 
         <b-row class="mt-1">
@@ -42,12 +44,13 @@
               v-model="form.tags"
               input-id="tags-basic"
               class="mb-2"
+              :placeholder="$t('addTag')"
             />
           </b-col>
         </b-row>
-
         <b-row class="mt-2">
           <b-col>
+            <!--Save-->
             <b-button
               type="submit"
               variant="primary"
@@ -55,14 +58,15 @@
               class="mb-1 mb-sm-0 mr-0 mr-sm-1"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
             >
-              Save
+              {{$t('save')}}
             </b-button>
+            <!--Reset-->
             <b-button
               variant="outline-secondary"
               :block="$store.getters['app/currentBreakPoint'] === 'xs'"
               @click="resetForm"
             >
-              Reset
+              {{$t('reset')}}
             </b-button>
           </b-col>
         </b-row>
@@ -92,6 +96,7 @@ import { required, email } from '@validations'
 import flatPickr from 'vue-flatpickr-component'
 import { ref } from '@vue/composition-api'
 import vSelect from 'vue-select'
+import {mapState} from 'vuex'
 
 export default {
   components: {
@@ -120,6 +125,9 @@ export default {
       },
     }
   },
+  computed: {
+    ...mapState('user',['userInfo'])
+  },
   methods: {
     resetForm() {
       this.form = {
@@ -136,6 +144,8 @@ export default {
           addCustomerBatch({
             mobileList: form.mobiles,
             tagList: form.tags,
+            //v1.0.1新增
+            merchantId: this.userInfo.merchantId,
           }).then((res) => {
             this.$router.replace({ name: 'apps-users-list' })
           })

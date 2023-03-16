@@ -4,3 +4,358 @@ NOTE:
 ------
 PLACE HERE YOUR OWN SCSS CODES AND IF NEEDED, OVERRIDE THE STYLES FROM THE OTHER STYLESHEETS.
 WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BETTER LIKE THIS.  */
+
+.content-f5f5f5{
+  background-color: #f5f5f5;
+}
+/*宽度*/
+.w-95{
+  width: 6.78rem;
+}
+.w-90 {
+  width: 6.42rem;
+}
+.w-94 {
+  width: 6.71rem;
+}
+.w-98 {
+  width: 7rem;
+}
+.w-112 {
+  width: 8rem;
+}
+.w-116 {
+  width: 8.28rem;
+}
+.w-120 {
+  width: 8.57rem;
+}
+.w-136{
+  width: 9.71rem;
+}
+.w-160{
+  width: 11.42rem;
+}
+.w-200{
+  width: 14.28rem;
+}
+.w-220{
+  width: 15.71rem;
+}
+.w-240{
+  width: 17.14rem;
+}
+.w-280{
+  width: 20rem;
+}
+
+.default-card{
+  width: 100%;
+  background-color: #FFFFFF;
+}
+
+/*颜色*/
+.color333{
+  color: #333333;
+}
+.color999{
+  color: #999999;
+}
+.color695AFF{
+  color: #695AFF;
+}
+.color000{
+  color: #000000;
+}
+
+/*background-color*/
+.bgF5F5FA{
+  background-color: #F5F5FA;
+}
+.bgFAFAFF{
+  background-color: #FAFAFF;
+}
+
+/*margin-left*/
+.ml-8{
+  margin-left: 0.57rem;
+}
+.ml-10{
+  margin-left: 0.71rem;
+}
+.ml-12{
+  margin-left: 0.85rem;
+}
+.ml-16{
+  margin-left: 1.14rem;
+}
+.ml-20{
+  margin-left: 1.42rem;
+}
+.ml-24{
+  margin-left: 1.71rem;
+}
+.ml-28{
+  margin-left: 2rem;
+}
+.ml-40{
+  margin-left: 2.85rem;
+}
+
+/*margin-right*/
+.mr-8{
+  margin-right: 0.57rem;
+}
+.mr-10{
+  margin-right: 0.71rem;
+}
+.mr-12{
+  margin-right: 0.85rem;
+}
+.mr-16{
+  margin-right: 1.14rem;
+}
+.mr-20{
+  margin-right: 1.42rem;
+}
+.mr-40{
+  margin-right: 2.85rem;
+}
+
+/*margin-top*/
+.mt-8{
+  margin-top: 0.57rem;
+}
+.mt-12{
+  margin-top: 0.85rem;
+}
+.mt-16{
+  margin-top: 1.14rem;
+}
+.mt-20{
+  margin-top: 1.42rem;
+}
+.mt-24{
+  margin-top: 1.71rem;
+}
+.mt-30{
+  margin-top: 2.14rem;
+}
+.mt-32{
+  margin-top: 2.28rem;
+}
+.mt-40{
+  margin-top: 2.85rem;
+}
+
+/*margin-bottom*/
+.mb-8{
+  margin-bottom: 0.57rem;
+}
+.mb-12{
+  margin-bottom: 0.85rem;
+}
+.mb-16{
+  margin-bottom: 1.14rem;
+}
+.mb-20{
+  margin-bottom: 1.42rem;
+}
+.mb-24{
+  margin-bottom: 1.71rem;
+}
+.mb-28{
+  margin-bottom: 2rem;
+}
+.mb-32{
+  margin-bottom: 2.28rem;
+}
+.mb-40{
+  margin-bottom: 2.85rem;
+}
+
+/*padding*/
+.p-8{
+  padding: 0.57rem;
+}
+
+.p-12{
+  padding: 0.85rem;
+}
+.p-20{
+  padding: 1.42rem;
+}
+.p-32{
+  padding: 2.28rem;
+}
+.p-40{
+  padding: 2.85rem;
+}
+
+/*padding-left*/
+.pl-8{
+  padding-left: 0.57rem;
+}
+.pl-12{
+  padding-left: 0.85rem;
+}
+.pl-16{
+  padding-left: 1.14rem;
+}
+.pl-20{
+  padding-left: 1.42rem;
+}
+.pl-24{
+  padding-left: 1.71rem;
+}
+.pl-28{
+  padding-left: 2rem;
+}
+.pl-32{
+  padding-left: 2.28rem;
+}
+.pl-40{
+  padding-left: 2.85rem;
+}
+
+/*padding-right*/
+.pr-8{
+  padding-right: 0.57rem;
+}
+.pr-12{
+  padding-right: 0.85rem;
+}
+.pr-16{
+  padding-right: 1.14rem;
+}
+.pr-20{
+  padding-right: 1.42rem;
+}
+.pr-24{
+  padding-right: 1.71rem;
+}
+.pr-28{
+  padding-right: 2rem;
+}
+.pr-32{
+  padding-right: 2.28rem;
+}
+.pr-40{
+  padding-right: 2.85rem;
+}
+.pr-52{
+  padding-right: 3.71rem;
+}
+
+/*padding-top*/
+.pt-8{
+  padding-top: 0.57rem;
+}
+.pt-12{
+  padding-top: 0.85rem;
+}
+.pt-16{
+  padding-top: 1.14rem;
+}
+.pt-20{
+  padding-top: 1.42rem;
+}
+.pt-24{
+  padding-top: 1.71rem;
+}
+.pt-28{
+  padding-top: 2rem;
+}
+.pt-32{
+  padding-top: 2.28rem;
+}
+.pt-40{
+  padding-top: 2.85rem;
+}
+
+
+/*padding-bottom*/
+.pb-8{
+  padding-bottom: 0.57rem;
+}
+.pb-12{
+  padding-bottom: 0.85rem;
+}
+.pb-16{
+  padding-bottom: 1.14rem;
+}
+.pb-20{
+  padding-bottom: 1.42rem;
+}
+.pb-24{
+  padding-bottom: 1.71rem;
+}
+.pb-28{
+  padding-bottom: 2rem;
+}
+.pb-32{
+  padding-bottom: 2.28rem;
+}
+.pb-40{
+  padding-bottom: 2.85rem;
+}
+
+
+/*关闭按钮*/
+.cancel-btn{
+  background-color: #ffffff;
+  border: 1px solid #E6E6E6 !important;
+  color: #000000;
+}
+//默认输入框的边框
+.border-e6e6e6{
+  border: 1px solid #E6E6E6;
+  border-radius: 0.357rem;
+  display: inline-block;
+}
+
+//不换行(主要是给table用)
+.ws-noWrp{
+  white-space: nowrap;
+}
+//分割线
+.line{
+  width: 100%;
+  height: 1px;
+  background-color: #E6E6E6;
+}
+//popover-icon
+.popover-icon{
+  width: 1.4rem;
+  height: 1.4rem;
+  cursor: pointer;
+  background-image: url("../../assets/image/svg/help-circle.svg");
+  background-size: 1.4rem 1.4rem;
+  background-repeat: no-repeat;
+  img{
+    width: 1.4rem;
+    height: 1.4rem;
+    margin: 0;
+  }
+}
+.border-btn{
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #E6E6E6;
+  background-color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  &:hover{
+    transform: scale(1.1);
+  }
+}
+//tabs
+
+@import "./media/screen-lg";
+@import "./media/screen-md";
+@import "./media/screen-sm";
+@import "./media/screen-xs";
+

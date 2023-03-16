@@ -5,7 +5,8 @@
       <b-tab active>
         <template #title>
           <feather-icon icon="UserIcon" size="16" class="mr-0 mr-sm-50" />
-          <span class="d-none d-sm-inline">Add</span>
+          <!--Add-->
+          <span class="d-none d-sm-inline">{{$t('add')}}</span>
         </template>
         <user-edit-tab-information class="mt-2 pt-75" />
       </b-tab>
@@ -13,11 +14,12 @@
       <b-tab>
         <template #title>
           <feather-icon icon="UserIcon" size="16" class="mr-0 mr-sm-50" />
-          <span class="d-none d-sm-inline">Batch Add</span>
+          <!--Batch Add-->
+          <span class="d-none d-sm-inline">{{$t('batchAdd')}}</span>
         </template>
         <user-edit-tab-account class="mt-2 pt-75" />
-      </b-tab> </b-tabs
-  ></b-card>
+      </b-tab>
+    </b-tabs></b-card>
 </template>
 
 <script>

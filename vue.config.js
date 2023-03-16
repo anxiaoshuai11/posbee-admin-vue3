@@ -1,9 +1,13 @@
 const path = require('path')
 
 module.exports = {
-  publicPath: process.env.NODE_ENV == 'production' ? '/' : '/',
+  publicPath: process.env.BASE_URL,
   lintOnSave: false,
+  //指定生成的 index.html 的输出路径(相对于 outputDir)也可以是一个绝对路径。
+  // indexPath: 'index.html',
+  outputDir: 'dist',
   css: {
+    extract: true,
     loaderOptions: {
       sass: {
         sassOptions: {
@@ -25,12 +29,13 @@ module.exports = {
       },
     },
     devServer: {
-      host: 'localhost',
+      //0.0.0.0配置，可以让loaclhost与本机ip地址都能访问项目
+      host: '0.0.0.0',
       port: '80',
       disableHostCheck: true,
       proxy: {
         '/api/': {
-          target: 'http://3.80.59.232:9080/',
+          target: process.env.VUE_APP_BASE_API,
           changeOrigin: true,
           secure: false,
           pathRewrite: { '^/api/': '/' },

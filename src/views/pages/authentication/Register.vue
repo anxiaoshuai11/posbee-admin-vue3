@@ -22,19 +22,19 @@
       <!-- Register-->
       <b-col lg="4" class="d-flex align-items-center auth-bg px-2 p-lg-5">
         <b-col sm="8" md="6" lg="12" class="px-xl-2 mx-auto">
-          <b-card-title class="mb-1"> Adventure starts here 🚀 </b-card-title>
-          <b-card-text class="mb-2">
-            Make your app management easy and fun!
-          </b-card-text>
+          <!--Adventure starts here-->
+          <b-card-title class="mb-1"> {{$t('adventureStartsHere')}} 🚀 </b-card-title>
+          <!--Make your app management easy and fun-->
+          <b-card-text class="mb-2">{{$t('makeManagementEasyFun')}}</b-card-text>
 
           <!-- form -->
           <validation-observer ref="registerForm" #default="{ invalid }">
             <b-form class="auth-register-form mt-2" @submit.prevent="register">
               <!-- username -->
-              <b-form-group label="Username" label-for="register-username">
+              <b-form-group :label="$t('userName')" label-for="register-username">
                 <validation-provider
                   #default="{ errors }"
-                  name="Username"
+                  :name="$t('userName')"
                   vid="username"
                   rules="required"
                 >
@@ -43,17 +43,17 @@
                     v-model="username"
                     name="register-username"
                     :state="errors.length > 0 ? false : null"
-                    placeholder="Username"
+                    :placeholder="$t('userName')"
                   />
                   <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
               </b-form-group>
 
               <!-- email -->
-              <b-form-group label="Mobile" label-for="register-mobile">
+              <b-form-group :label="$t('mobile')" label-for="register-mobile">
                 <validation-provider
                   #default="{ errors }"
-                  name="Mobile"
+                  :name="$t('mobile')"
                   vid="mobile"
                   rules="required"
                 >
@@ -62,7 +62,8 @@
                     v-model="mobile"
                     name="register-mobile"
                     :state="errors.length > 0 ? false : null"
-                    placeholder="Mobile"
+                    :placeholder="$t('mobile')"
+                    onkeyup="value = value.replace(/[^\d]/g, '')"
                   />
                   <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -70,11 +71,12 @@
 
               <b-form-group>
                 <div class="d-flex justify-content-between">
-                  <label for="register-validate-code">Verification Code</label>
+                  <!--Verification Code-->
+                  <label for="register-validate-code">{{$t('verificationCode')}}</label>
                 </div>
                 <validation-provider
                   #default="{ errors }"
-                  name="Verification Code"
+                  :name="$t('verificationCode')"
                   vid="validateCode"
                   rules="required"
                 >
@@ -88,7 +90,7 @@
                       :state="errors.length > 0 ? false : null"
                       class="form-control-merge"
                       name="register-validate-code"
-                      placeholder="Verification Code"
+                      :placeholder="$t('verificationCode')"
                     />
                     <b-input-group-append>
                       <b-button
@@ -105,10 +107,10 @@
               </b-form-group>
 
               <!-- password -->
-              <b-form-group label-for="register-password" label="Password">
+              <b-form-group label-for="register-password" :label="$t('password')">
                 <validation-provider
                   #default="{ errors }"
-                  name="Password"
+                  :name="$t('password')"
                   vid="password"
                   rules="required"
                 >
@@ -148,21 +150,24 @@
                 </b-form-checkbox>
               </b-form-group> -->
 
+              <!--Register-->
               <b-button
                 variant="primary"
                 block
                 type="submit"
                 :disabled="invalid"
               >
-                Register
+                {{$t('register')}}
               </b-button>
             </b-form>
           </validation-observer>
 
           <p class="text-center mt-2">
-            <span>Already have an account?</span>
+            <!--Already have an account?-->
+            <span>{{$t('alreadyHaveAccount')}}</span>
             <b-link :to="{ name: 'auth-login' }">
-              <span>&nbsp;Sign in instead</span>
+              <!--Sign in instead-->
+              <span>&nbsp;{{$t('signInstead')}}</span>
             </b-link>
           </p>
 
@@ -194,6 +199,7 @@
 
 <script>
 import { sendRegisterValidateCode, userRegister } from '@/api/modules/user'
+import md5 from 'js-md5'
 /* eslint-disable global-require */
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
 import VuexyLogo from '@core/layouts/components/Logo.vue'
@@ -247,7 +253,7 @@ export default {
       password: '',
       sideImg: require('@/assets/images/pages/register-v2.svg'),
       required,
-      sendText: 'Send',
+      sendText: this.$t('send'),
       mobile: '',
       validateCode: '',
       countdown: 60,
@@ -272,14 +278,14 @@ export default {
   methods: {
     startCountdown() {
       this.countdown--
-      this.sendText = `Send(${this.countdown})`
+      this.sendText = `${this.$t('send')}(${this.countdown})`
       if (this.countdown > 0) {
         setTimeout(() => {
           this.startCountdown()
         }, 1000)
       } else {
         this.countdown = 60
-        this.sendText = 'Send'
+        this.sendText = this.$t('send')
       }
     },
     sendValidateCode() {
@@ -294,7 +300,7 @@ export default {
         if (success) {
           userRegister({
             mobile: this.mobile,
-            password: this.password,
+            password: md5(this.password + process.env.VUE_APP_PSW_KEY),
             username: this.username,
             ver: this.validateCode,
           }).then((res) => {

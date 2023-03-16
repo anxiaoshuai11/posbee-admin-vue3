@@ -14,9 +14,8 @@
     <template #default="{ hide }">
       <!-- Header -->
       <div class="d-flex justify-content-between align-items-center content-sidebar-header px-2 py-1">
-        <h5 class="mb-0">
-          Add New User
-        </h5>
+        <!--Add New User-->
+        <h5 class="mb-0">{{$t('addNewUser')}}</h5>
 
         <feather-icon
           class="ml-1 cursor-pointer"
@@ -42,11 +41,11 @@
           <!-- Full Name -->
           <validation-provider
             #default="validationContext"
-            name="Full Name"
+            :name="$t('fullName')"
             rules="required"
           >
             <b-form-group
-              label="Full Name"
+              :label="$t('fullName')"
               label-for="full-name"
             >
               <b-form-input
@@ -67,11 +66,11 @@
           <!-- Username -->
           <validation-provider
             #default="validationContext"
-            name="Username"
+            :name="$t('userName')"
             rules="required|alpha-num"
           >
             <b-form-group
-              label="Username"
+              :label="$t('userName')"
               label-for="username"
             >
               <b-form-input
@@ -90,11 +89,11 @@
           <!-- Email -->
           <validation-provider
             #default="validationContext"
-            name="Email"
+            :name="$t('email')"
             rules="required|email"
           >
             <b-form-group
-              label="Email"
+              :label="$t('email')"
               label-for="email"
             >
               <b-form-input
@@ -113,11 +112,11 @@
           <!-- Company -->
           <validation-provider
             #default="validationContext"
-            name="Contact"
+            :name="$t('contacts')"
             rules="required"
           >
             <b-form-group
-              label="Contact"
+              :label="$t('contacts')"
               label-for="contact"
             >
               <b-form-input
@@ -136,11 +135,11 @@
           <!-- Company -->
           <validation-provider
             #default="validationContext"
-            name="Company"
+            :name="$t('company')"
             rules="required"
           >
             <b-form-group
-              label="Company"
+              :label="$t('company')"
               label-for="company"
             >
               <b-form-input
@@ -159,11 +158,11 @@
           <!-- Country -->
           <validation-provider
             #default="validationContext"
-            name="Country"
+            :name="$t('country')"
             rules="required"
           >
             <b-form-group
-              label="Country"
+              :label="$t('country')"
               label-for="country"
               :state="getValidationState(validationContext)"
             >
@@ -183,11 +182,11 @@
           <!-- User Role -->
           <validation-provider
             #default="validationContext"
-            name="User Role"
+            :name="$t('userRole')"
             rules="required"
           >
             <b-form-group
-              label="User Role"
+              :label="$t('userRole')"
               label-for="user-role"
               :state="getValidationState(validationContext)"
             >
@@ -208,11 +207,11 @@
           <!-- Plan -->
           <validation-provider
             #default="validationContext"
-            name="Plan"
+            :name="$t('plan')"
             rules="required"
           >
             <b-form-group
-              label="Plan"
+              :label="$t('plan')"
               label-for="plan"
               :state="getValidationState(validationContext)"
             >
@@ -238,7 +237,7 @@
               class="mr-2"
               type="submit"
             >
-              Add
+              {{$t('add')}}
             </b-button>
             <b-button
               v-ripple.400="'rgba(186, 191, 199, 0.15)'"
@@ -246,7 +245,7 @@
               variant="outline-secondary"
               @click="hide"
             >
-              Cancel
+              {{$t('cancel')}}
             </b-button>
           </div>
 
@@ -264,10 +263,10 @@ import { ValidationProvider, ValidationObserver } from 'vee-validate'
 import { ref } from '@vue/composition-api'
 import { required, alphaNum, email } from '@validations'
 import formValidation from '@core/comp-functions/forms/form-validation'
-import Ripple from 'vue-ripple-directive'
-import vSelect from 'vue-select'
-import countries from '@/@fake-db/data/other/countries'
-import store from '@/store'
+import Ripple from 'vue-ripple-directive';
+import vSelect from 'vue-select';
+import countries from '@/@fake-db/data/other/countries';
+import store from '@/store';
 
 export default {
   components: {

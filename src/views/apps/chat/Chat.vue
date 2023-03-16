@@ -13,7 +13,7 @@
         mqShallShowLeftSidebar =
           shallShowActiveChatContactSidebar =
           shallShowUserProfileSidebar =
-            false
+          false
       "
     />
 
@@ -24,8 +24,9 @@
         <div class="mb-1 start-chat-icon">
           <feather-icon icon="MessageSquareIcon" size="56" />
         </div>
+        <!--Start Conversation-->
         <h4 class="sidebar-toggle start-chat-text" @click="startConversation">
-          Start Conversation
+          {{$t('startConversation')}}
         </h4>
       </div>
 
@@ -111,19 +112,18 @@
           <b-input-group class="input-group-merge form-send-message mr-1">
             <b-form-input
               v-model="chatInputMessage"
-              placeholder="Enter your message"
+              :placeholder="$t('enterYourMessage')"
             />
           </b-input-group>
-          <b-button variant="primary" type="submit"> Send </b-button>
+          <!--Send-->
+          <b-button variant="primary" type="submit" class="ws-noWrp"> {{$t('send')}} </b-button>
         </b-form>
       </div>
     </section>
 
     <!-- Active Chat Contact Details Sidebar -->
     <chat-active-chat-content-details-sidedbar
-      :shall-show-active-chat-contact-sidebar.sync="
-        shallShowActiveChatContactSidebar
-      "
+      :shall-show-active-chat-contact-sidebar.sync="shallShowActiveChatContactSidebar"
       :contact="activeChat.contact || {}"
     />
 
@@ -132,9 +132,7 @@
       <chat-left-sidebar
         :chats-contacts="chatsContacts"
         :contacts="contacts"
-        :active-chat-contact-id="
-          activeChat.contact ? activeChat.contact.userId : null
-        "
+        :active-chat-contact-id="activeChat.contact ? activeChat.contact.userId : null"
         :shall-show-user-profile-sidebar.sync="shallShowUserProfileSidebar"
         :profile-user-data="profileUserData"
         :profile-user-minimal-data="profileUserDataMinimal"
@@ -216,60 +214,49 @@ export default {
       }
     },
     newMessage(val) {
-      if (val) {
-        const { contacts } = this.$store.state.im
-        // 判断是不是新的联系人
-        const msgContact = contacts.find(
-          (x) => x.userMobile == val.fromMobile || x.userMobile == val.toMobile
-        )
-        if (!msgContact) {
-          getContactList({
-            merchantId: this.$store.state.user.userInfo.merchantId,
-            pageNum: 1,
-            pageSize: 100,
-            search: '',
-          }).then((res) => {
-            const contacts = res.records || []
-            this.$store.commit('im/UPDATE_CONTACTS', contacts)
-          })
-          getUnreadCnt({
-            merchantId: this.$store.state.user.userInfo.merchantId,
-          }).then((res) => {
-            this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
-          })
-        } else {
-          const currContact = this.activeChat.contact
-          if (currContact) {
-            if (
-              currContact.userMobile == val.fromMobile ||
-              currContact.userMobile == val.toMobile
-            ) {
-              this.activeChat.records.push(val)
-              this.$nextTick(() => {
-                const scrollEl = this.$refs.refChatLogPS.$el
-                scrollEl.scrollTop = scrollEl.scrollHeight
-              })
-            } else {
-              getContactList({
-                merchantId: this.$store.state.user.userInfo.merchantId,
-                pageNum: 1,
-                pageSize: 100,
-                search: '',
-              }).then((res) => {
-                const contacts = res.records || []
-                this.$store.commit('im/UPDATE_CONTACTS', contacts)
-              })
-              getUnreadCnt({
-                merchantId: this.$store.state.user.userInfo.merchantId,
-              }).then((res) => {
-                this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
-              })
-            }
+      if (!val) {
+          return
+      }
+      const { contacts } = this.$store.state.im
+      // 判断是不是新的联系人
+      const msgContact = contacts.find((x) => x.userMobile == val.fromMobile || x.userMobile == val.toMobile)
+
+      if (!msgContact) {
+        //新的联系人
+        getContactList({
+          merchantId: this.$store.state.user.userInfo.merchantId,
+          pageNum: 1,
+          pageSize: 1000,
+          search: '',
+        }).then((res) => {
+          const contacts = res.records || []
+          //获取最新的消息，聊天框中显示
+          // console.log("this.activeChat===", this.activeChat.contact)
+          if (this.activeChat?.contact) {
+            this.openChatOfContact(this.activeChat.contact)
+          }
+          this.$store.commit('im/UPDATE_CONTACTS', contacts)
+        })
+        getUnreadCnt({
+          merchantId: this.$store.state.user.userInfo.merchantId,
+        }).then((res) => {
+          this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
+        })
+      } else {
+        const currContact = this.activeChat.contact
+        // console.log("====currContact", currContact)//undefined
+        if (currContact) {
+          if (currContact.userMobile == val.fromMobile || currContact.userMobile == val.toMobile) {
+            this.activeChat.records.push(val)
+            this.$nextTick(() => {
+              const scrollEl = this.$refs.refChatLogPS.$el
+              scrollEl.scrollTop = scrollEl.scrollHeight
+            })
           } else {
             getContactList({
               merchantId: this.$store.state.user.userInfo.merchantId,
               pageNum: 1,
-              pageSize: 100,
+              pageSize: 1000,
               search: '',
             }).then((res) => {
               const contacts = res.records || []
@@ -281,9 +268,24 @@ export default {
               this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
             })
           }
+        } else {
+          getContactList({
+            merchantId: this.$store.state.user.userInfo.merchantId,
+            pageNum: 1,
+            pageSize: 1000,
+            search: '',
+          }).then((res) => {
+            const contacts = res.records || []
+            this.$store.commit('im/UPDATE_CONTACTS', contacts)
+          })
+          getUnreadCnt({
+            merchantId: this.$store.state.user.userInfo.merchantId,
+          }).then((res) => {
+            this.$store.commit('menu/UPDATE_CHAT_TAG', `${res || ''}`)
+          })
         }
-        this.$store.commit('im/SET_NEW_MESSAGE', null)
       }
+      this.$store.commit('im/SET_NEW_MESSAGE', null)
     },
   },
   mounted() {
@@ -343,12 +345,13 @@ export default {
     const chatInputMessage = ref('')
     const openChatOfContact = (contact) => {
       // Reset send message input value
-      chatInputMessage.value = ''
+      //20220916修复偶发无法发送消息的问题
+      // chatInputMessage.value = ''
       getChatRecord({
         merchantId: store.state.user.userInfo.merchantId,
         pageVO: {
           pageNum: 1,
-          pageSize: 300,
+          pageSize: 10000,
         },
         userId: contact.userId,
       }).then((res) => {
@@ -391,8 +394,8 @@ export default {
       mqShallShowLeftSidebar.value = false
     }
     const sendMessage = () => {
+      console.log("======准备发送消息", chatInputMessage.value)
       if (!chatInputMessage.value) return
-
       sendMsg({
         context: chatInputMessage.value,
         merchantId: store.state.user.userInfo.merchantId,
@@ -417,7 +420,7 @@ export default {
           toMobile: activeChat.value.contact.userMobile,
           username: activeChat.value.contact.username,
         }
-
+        console.log("========66666")
         chatInputMessage.value = ''
 
         activeChat.value.records.push(msg)
