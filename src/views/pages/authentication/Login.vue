@@ -118,11 +118,11 @@
               <!-- validate code -->
               <b-form-group v-if="signType == 'validateCode'">
                 <div class="d-flex justify-content-between">
-                  <label for="login-validate-code">Verification Code</label>
+                  <label for="login-validate-code">{{$t('verificationCode')}}</label>
                 </div>
                 <validation-provider
                   #default="{ errors }"
-                  name="Verification Code"
+                  :name="$t('verificationCode')"
                   vid="validateCode"
                   rules="required"
                 >
@@ -136,7 +136,7 @@
                       :state="errors.length > 0 ? false : null"
                       class="form-control-merge"
                       name="login-validate-code"
-                      placeholder="Verification Code"
+                      :placeholder="$t('verificationCode')"
                     />
                     <b-input-group-append>
                       <b-button
@@ -291,7 +291,7 @@ export default {
   mixins: [togglePasswordVisibility],
   data() {
     return {
-      sendText: 'Send',
+      sendText: this.$t('send'),
       signType: 'pwd',
       status: '',
       password: '',
@@ -333,14 +333,14 @@ export default {
     },
     startCountdown() {
       this.countdown--
-      this.sendText = `Send(${this.countdown})`
+      this.sendText = `${this.$t('send')}(${this.countdown})`
       if (this.countdown > 0) {
         setTimeout(() => {
           this.startCountdown()
         }, 1000)
       } else {
         this.countdown = 60
-        this.sendText = 'Send'
+        this.sendText = `${this.$t('send')}`
       }
     },
     sendValidateCode() {
