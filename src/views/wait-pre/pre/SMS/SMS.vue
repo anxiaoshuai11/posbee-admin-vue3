@@ -118,7 +118,7 @@
       @switchChange="(val) => switchChange(val, 'replyPre')">
     </SmsTemplate>
     <!--提醒已预约的客户准时到店-->
-    <div id="onTime" class="default-card mt-12 p-40 p-xs-28 smsPrePos">
+    <div id="arrivalPoint" class="default-card mt-12 p-40 p-xs-28 smsPrePos">
       <LineTitle class="mb-20" :title="$t('remindOnTime')"></LineTitle>
       <div class="d-flex align-items-center mb-20">
         <!--提前提醒已预约客户准时到店，发送给该消息-->
@@ -209,7 +209,7 @@
     </div>
     <!--预约的时间已到点，发送该消息-->
     <SmsTemplate
-      id="arrivalPoint"
+      id="onTime"
       smsId="arrivalPoint"
       class="mt-12 smsPrePos"
       :showSwitch="false"
@@ -308,14 +308,14 @@
           {id: 'seatAuto', label: this.$t('position.seatAuto'), active: false},
           //入座一段时间后
           {id: 'seatAfter', label: this.$t('position.seatAfter'), active: false},
+          //有回复时
+          {id: 'replyPre', label: this.$t('position.reply'), active: false},
           //预约就餐提醒
           {id: '', label: this.$t('position.remindTime'), active: false},
           //预约提前提醒
           {id: 'arrivalPoint', label: this.$t('position.arrivalPoint'),secondTitle: true, active: false},
           //预约到点提醒
           {id: 'onTime', label: this.$t('position.onTime'),secondTitle: true, active: false},
-          //有回复时
-          {id: 'replyPre', label: this.$t('position.reply'), active: false},
         ],
       }
     },

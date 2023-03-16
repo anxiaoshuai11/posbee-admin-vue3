@@ -12,7 +12,7 @@ export const pagePosition = {
             this.positionId = entry.target.id
           }
         })
-      },{rootMargin: '-80px 0% -160px 0%'})
+      },{rootMargin: '0 0% -160px 0%'})
       Array.from(positionDom, item => observer.observe(item))
     },
   }
