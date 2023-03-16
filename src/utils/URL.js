@@ -4,11 +4,11 @@
  *@description: 对url进行解析
  *@param:
  */
-export function parseURLParams(url){
+export function parseURLParams(url) {
   return new Promise((resolve, reject) => {
-    let queryParams = {}
+    const queryParams = {}
     // 正则匹配规则
-    let reg = /([^?=&]+)=([^?=&]+)/g
+    const reg = /([^?=&]+)=([^?=&]+)/g
     // 利用replace替换
     url.replace(reg, function () {
       // 用伪数组进行键值对拼接

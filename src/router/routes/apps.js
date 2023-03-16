@@ -1,4 +1,3 @@
-
 export default [
   {
     path: '/apps/calendar',
@@ -47,7 +46,7 @@ export default [
     beforeEnter(to, _, next) {
       if (
         ['personal', 'company', 'important', 'private'].includes(
-          to.params.label
+          to.params.label,
         )
       ) {
         next()
@@ -117,8 +116,7 @@ export default [
   {
     path: '/apps/e-commerce/shop',
     name: 'apps-e-commerce-shop',
-    component: () =>
-      import('@/views/apps/e-commerce/e-commerce-shop/ECommerceShop.vue'),
+    component: () => import('@/views/apps/e-commerce/e-commerce-shop/ECommerceShop.vue'),
     meta: {
       contentRenderer: 'sidebar-left-detached',
       contentClass: 'ecommerce-application',
@@ -137,10 +135,9 @@ export default [
   {
     path: '/apps/e-commerce/wishlist',
     name: 'apps-e-commerce-wishlist',
-    component: () =>
-      import(
-        '@/views/apps/e-commerce/e-commerce-wishlist/ECommerceWishlist.vue'
-      ),
+    component: () => import(
+      '@/views/apps/e-commerce/e-commerce-wishlist/ECommerceWishlist.vue'
+    ),
     meta: {
       pageTitle: 'Wishlist',
       contentClass: 'ecommerce-application',
@@ -158,10 +155,9 @@ export default [
   {
     path: '/apps/e-commerce/checkout',
     name: 'apps-e-commerce-checkout',
-    component: () =>
-      import(
-        '@/views/apps/e-commerce/e-commerce-checkout/ECommerceCheckout.vue'
-      ),
+    component: () => import(
+      '@/views/apps/e-commerce/e-commerce-checkout/ECommerceCheckout.vue'
+    ),
     meta: {
       pageTitle: 'Checkout',
       contentClass: 'ecommerce-application',
@@ -179,10 +175,9 @@ export default [
   {
     path: '/apps/e-commerce/:slug',
     name: 'apps-e-commerce-product-details',
-    component: () =>
-      import(
-        '@/views/apps/e-commerce/e-commerce-product-details/ECommerceProductDetails.vue'
-      ),
+    component: () => import(
+      '@/views/apps/e-commerce/e-commerce-product-details/ECommerceProductDetails.vue'
+    ),
     meta: {
       pageTitle: 'Product Details',
       contentClass: 'ecommerce-application',
@@ -202,22 +197,18 @@ export default [
     },
   },
 
-
-
   // *===============================================---*
   // *--------- MERCHANT ---- ---------------------------------------*
   // *===============================================---*
   {
     path: '/apps/merchant/list',
     name: 'apps-merchant-list',
-    component: () =>
-      import('@/views/apps/merchant/merchant-list/MerchantList.vue'),
+    component: () => import('@/views/apps/merchant/merchant-list/MerchantList.vue'),
   },
   {
     path: '/apps/merchant/view',
     name: 'apps-merchant-view',
-    component: () =>
-      import('@/views/apps/merchant/merchant-view/MerchantView.vue'),
+    component: () => import('@/views/apps/merchant/merchant-view/MerchantView.vue'),
     meta: {
       pageTitle: 'merchant',
       breadcrumb: [
@@ -234,8 +225,7 @@ export default [
   {
     path: '/apps/merchant/edit/:id',
     name: 'apps-merchant-edit',
-    component: () =>
-      import('@/views/apps/merchant/merchant-edit/MerchantEdit.vue'),
+    component: () => import('@/views/apps/merchant/merchant-edit/MerchantEdit.vue'),
     meta: {
       pageTitle: 'merchant',
       breadcrumb: [
@@ -273,8 +263,7 @@ export default [
   {
     path: '/apps/feedback/list',
     name: 'apps-feedback-list',
-    component: () =>
-      import('@/views/apps/feedback/feedback-list/FeedbackList.vue'),
+    component: () => import('@/views/apps/feedback/feedback-list/FeedbackList.vue'),
   },
 
   // *===============================================---*
@@ -283,22 +272,19 @@ export default [
   {
     path: '/apps/checkin/list',
     name: 'apps-checkin-list',
-    component: () =>
-      import('@/views/apps/checkin/checkin-list/CheckinList.vue'),
+    component: () => import('@/views/apps/checkin/checkin-list/CheckinList.vue'),
   },
 
   // Invoice
   {
     path: '/apps/invoice/list',
     name: 'apps-invoice-list',
-    component: () =>
-      import('@/views/apps/invoice/invoice-list/InvoiceList.vue'),
+    component: () => import('@/views/apps/invoice/invoice-list/InvoiceList.vue'),
   },
   {
     path: '/apps/invoice/preview/:id',
     name: 'apps-invoice-preview',
-    component: () =>
-      import('@/views/apps/invoice/invoice-preview/InvoicePreview.vue'),
+    component: () => import('@/views/apps/invoice/invoice-preview/InvoicePreview.vue'),
   },
   {
     path: '/apps/invoice/add/',
@@ -308,7 +294,6 @@ export default [
   {
     path: '/apps/invoice/edit/:id',
     name: 'apps-invoice-edit',
-    component: () =>
-      import('@/views/apps/invoice/invoice-edit/InvoiceEdit.vue'),
+    component: () => import('@/views/apps/invoice/invoice-edit/InvoiceEdit.vue'),
   },
 ]

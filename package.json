@@ -31,7 +31,7 @@
     "chart.js": "2.9.4",
     "core-js": "3.8.1",
     "echarts": "4.8.0",
-    "element-ui": "^2.15.9",
+    "element-ui": "^2.15.13",
     "js-md5": "^0.7.3",
     "jsonwebtoken": "8.5.1",
     "leaflet": "1.6.0",

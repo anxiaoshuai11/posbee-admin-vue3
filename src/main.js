@@ -7,10 +7,10 @@ import router from './router'
 import store from './store'
 import App from './App.vue'
 
-//element的全局主题
+// element的全局主题
 import './assets/scss/element/variables.scss'
 
-//引入toast提示
+// 引入toast提示
 import './utils/message'
 
 // Global Components
@@ -29,18 +29,19 @@ import '@/libs/tour'
 // Axios Mock Adapter
 import '@/@fake-db/db'
 
-//全局引入bootstrap-vue
+// 全局引入bootstrap-vue
 import './utils/bootstrap'
 
-///全局引入表单校验组件
+/// 全局引入表单校验组件
 import './utils/form'
 
-//全局引入element
+// 全局引入element
 import './utils/element'
-//全局引入自定义组件
+// 全局引入自定义组件
 import './utils/MyComponents'
 
-import {langReplace, debounceFun, throttleFun} from './utils/tools'
+import { langReplace, debounceFun, throttleFun } from './utils/tools'
+
 Vue.prototype.langReplace = langReplace
 Vue.prototype.debounceFun = debounceFun
 Vue.prototype.throttleFun = throttleFun
@@ -63,14 +64,13 @@ require('@core/scss/core.scss')
 require('@/assets/scss/style.scss')
 
 Vue.config.productionTip = false
-
+// 安装全局事件总线
 new Vue({
   router,
   store,
   i18n,
-  render: h => h(App),
   beforeCreate() {
-    //安装全局事件总线
-    Vue.prototype.$bus = this;
+    Vue.prototype.$bus = this
   },
+  render: h => h(App),
 }).$mount('#app')
