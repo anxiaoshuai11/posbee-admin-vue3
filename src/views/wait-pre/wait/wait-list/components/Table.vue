@@ -10,7 +10,7 @@
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"
       no-sort-reset
-      empty-text="No matching records found"
+      :empty-text="$t('tableNoData')"
     >
       <template #cell(userInfo)="{item}">
         <div class="ws-noWrp">

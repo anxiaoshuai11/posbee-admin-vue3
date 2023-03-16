@@ -16,7 +16,7 @@
       :fields="tableColumns"
       show-empty
       primary-key="id"
-      empty-text="No matching records found"
+      :empty-text="$t('tableNoData')"
     >
       <template #cell(deviceType)="{item}">
         <div class="color333 ws-noWrp">{{deviceTypeFun(item)}}</div>

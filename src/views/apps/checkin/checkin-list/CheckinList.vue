@@ -54,7 +54,7 @@
             :fields="tableColumns"
             primary-key="id"
             show-empty
-            empty-text="No matching records found"
+            :empty-text="$t('tableNoData')"
           >
             <template #cell(checkInTime)="data">
               {{ utc2currTime(data.item.checkInTime) }}

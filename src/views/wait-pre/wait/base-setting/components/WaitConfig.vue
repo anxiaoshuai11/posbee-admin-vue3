@@ -11,7 +11,7 @@
           :fields="tableColumns"
           show-empty
           primary-key="id"
-          empty-text="No matching records found"
+          :empty-text="$t('tableNoData')"
         >
           <template #cell(title)="{item}">
             <div class="w-136">{{item.title}}</div>

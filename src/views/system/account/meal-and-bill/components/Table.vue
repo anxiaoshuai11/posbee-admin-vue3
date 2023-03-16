@@ -64,7 +64,7 @@
       :items="tableData"
       :fields="tableColumns"
       show-empty
-      empty-text="No matching records found"
+      :empty-text="$t('tableNoData')"
     >
       <template #cell(userInfo)="{item}">
         <div class="color333">李磊</div>

@@ -9,7 +9,7 @@
       :sort-desc.sync="sortDesc"
       show-empty
       primary-key="id"
-      empty-text="No matching records found"
+      :empty-text="$t('tableNoData')"
     >
       <template #cell(customerInfo)="{item}">
         <div class="ws-noWrp">

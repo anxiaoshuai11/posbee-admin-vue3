@@ -456,5 +456,6 @@
   "forgotPassword": "忘记密码？",
   "forgotRemark": "请先输入您的手机号并进行短信验证",
   "resetPassword": "重置密码",
-  "backToLogin": "返回登录"
+  "backToLogin": "返回登录",
+  "tableNoData": "没有数据"
 }

@@ -460,5 +460,6 @@
   "forgotPassword": "Forgot Password?",
   "forgotRemark": "Enter your mobile and we'll send you instructions to reset your password",
   "resetPassword": "Reset Password",
-  "backToLogin": "Back to login"
+  "backToLogin": "Back to login",
+  "tableNoData": "No matching records found"
 }

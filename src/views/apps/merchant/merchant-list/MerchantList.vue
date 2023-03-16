@@ -41,7 +41,7 @@
         :fields="tableColumns"
         primary-key="id"
         show-empty
-        empty-text="No matching records found"
+        :empty-text="$t('tableNoData')"
       >
         <!-- Column: User -->
         <template #cell(merchantName)="data">

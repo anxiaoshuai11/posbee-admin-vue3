@@ -158,7 +158,7 @@
         :items="tableData"
         primary-key="id"
         show-empty
-        empty-text="No matching records found"
+        :empty-text="$t('tableNoData')"
       ></b-table>
       <!-- Pagination -->
       <Pagination

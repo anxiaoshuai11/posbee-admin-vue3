@@ -15,7 +15,7 @@
       :fields="tableColumns"
       primary-key="id"
       show-empty
-      empty-text="No matching records found"
+      :empty-text="$t('tableNoData')"
     >
       <template v-slot:head(check)="data">
         <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
