@@ -38,11 +38,11 @@ export const businessText = {
       let timeList = []
       let business = ''
       businessTime.map((obj, index) => {
-        let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
+        let time = formatAMPM(new Date(obj.startTime), 'hh:mm:ss am/pm')
         if(index === businessTime.length - 1) {
-          business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
+          business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm:ss am/pm')}`
         }else{
-          business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')} /`
+          business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm:ss am/pm')} /`
         }
       })
       this.weekArr.map(item => {
@@ -71,11 +71,11 @@ export const businessText = {
         }else {
           //正常营业
           businessTimeList[key].map((obj, index) => {
-            let time = formatAMPM(new Date(obj.startTime), 'hh:mm am')
+            let time = formatAMPM(new Date(obj.startTime), 'hh:mm:ss am/pm')
             if(index === businessTimeList[key].length - 1) {
-              business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')}`
+              business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm:ss am/pm')}`
             }else{
-              business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm a')} /`
+              business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm:ss am/pm')}/`
             }
           })
           timeList.push({

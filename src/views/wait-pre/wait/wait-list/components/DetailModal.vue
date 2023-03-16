@@ -179,7 +179,7 @@
           return '—'
         }
         return {
-          hhss: formatAMPM(new Date(time), 'hh:mm:ss'),
+          hhss: formatAMPM(new Date(time), 'hh:mm:ss am/pm'),
           year: dateFormate(new Date(time), 'yyyy-MM-dd'),
         }
       },

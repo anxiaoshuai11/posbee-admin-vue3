@@ -30,44 +30,35 @@ export function getweekday(date) {
   let week = weekArray[new Date(date).getDay()]
   return week
 }
-//时间格式化：12h制
-export function formatAMPM (now,formate) {
-  now = now || new Date();
-  let y = now.getFullYear();
-  let m = now.getMonth() + 1;
-  let d = now.getDate();
-  let h = now.getHours();
-  let mm = now.getMinutes();
-  let s = now.getSeconds();
-  let str;
-  if(h>=12) {
-    if(h > 12) {
-      h -= 12;
-    }
-    str = String(formate).includes('a') ? " pm" : " PM"
-  }else{
-    if (h == 0) {
-      h = 12;
-    }
-    str = String(formate).includes('a') ? " am" : " AM"
-  }
-  h = h < 10 ? "0" + h : h;
-  d = d < 10 ? "0" + d : d;
-  m = m < 10 ? "0" + m : m;
-  mm = mm < 10 ? "0" + mm : mm;
-  s = s < 10 ? "0" + s : s;
-  let xy = ''
 
-  if(String(formate).includes('hh:mm:ss')) {
-    xy = `${h}:${mm}:${s}`
-  }else if (String(formate).includes('hh:mm')) {
-    xy = `${h}:${mm}`
-  }else {
-    xy = `${y}/${m}/${d} ${h}:${mm}`
-  }
-  xy += str;
-  return xy
+
+//时间格式化：12h制
+export function formatAMPM(timestamp, format) {
+  var date = new Date(timestamp);
+  var year = date.getFullYear();
+  var month = (date.getMonth() + 1).toString().padStart(2, '0');
+  var day = date.getDate().toString().padStart(2, '0');
+  var hours = date.getHours();
+  var ampm = hours >= 12 ? 'pm' : 'am';
+  hours = hours % 12;
+  hours = hours ? hours : '00';
+  var minutes = date.getMinutes().toString().padStart(2, '0');
+  var seconds = date.getSeconds().toString().padStart(2, '0');
+
+  var formattedDate = format
+    .replace('yyyy', year)
+    .replace('MM', month)
+    .replace('dd', day)
+    .replace('hh', hours.toString().padStart(2, '0'))
+    .replace('mm', minutes)
+    .replace('ss', seconds)
+    .replace('am/pm', ampm)
+    .replace('AM/PM', String(ampm).toLocaleUpperCase());
+
+  return formattedDate;
 }
+
+
 /**
  * 格式化秒
  * @param int  value 总秒数
