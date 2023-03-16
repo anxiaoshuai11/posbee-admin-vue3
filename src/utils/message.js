@@ -1,54 +1,56 @@
 import Vue from 'vue'
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
 
-//消息提示
+// 消息提示
 Vue.prototype.$message = {
-  show: function ({title, icon, text, variant}, position) {
+  show({
+    title, icon, text, variant,
+  }, position) {
     Vue.prototype.$toast(
       {
         component: ToastificationContent,
         props: {
           title: title || 'Success',
           icon: icon || 'SuccessIcon',
-          text: text,
+          text,
           variant: variant || 'success',
         },
       },
       {
         position: position || 'top-center',
-      }
+      },
     )
   },
-  success: function (text='', position='top-center') {
+  success(text = '', position = 'top-center') {
     Vue.prototype.$toast(
       {
         component: ToastificationContent,
         props: {
           title: 'Success',
           icon: 'SuccessIcon',
-          text: text,
+          text,
           variant: 'success',
         },
       },
       {
-        position: position,
-      }
+        position,
+      },
     )
   },
-  error: function (text='', position='top-center') {
+  error(text = '', position = 'top-center') {
     Vue.prototype.$toast(
       {
         component: ToastificationContent,
         props: {
           title: 'Error',
           icon: 'InfoIcon',
-          text: text,
+          text,
           variant: 'danger',
         },
       },
       {
         position: 'top-center',
-      }
+      },
     )
-  }
+  },
 }

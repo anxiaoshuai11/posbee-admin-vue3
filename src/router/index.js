@@ -19,6 +19,9 @@ import home from './routes/home'
 import system from './routes/system'
 import customer from './routes/customer'
 
+// dome
+import dome from './routes/dome'
+
 Vue.use(VueRouter)
 
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password']
@@ -35,13 +38,14 @@ const router = new VueRouter({
     ...dashboard,
     ...formsTable,
     ...pages,
-    //主页
+    // 主页
     ...home,
-    //等位和预约
+    // 等位和预约
     ...waitPre,
-    //系统管理
+    // 系统管理
     ...system,
     ...customer,
+    ...dome,
     {
       path: '*',
       redirect: 'error-404',
@@ -50,22 +54,22 @@ const router = new VueRouter({
 })
 
 router.beforeEach((to, _, next) => {
-  const {user} = store.state
+  const { user } = store.state
 
-  //将路由的标题meta中的内容进行国际化
-  if(to.meta.hasOwnProperty('breadcrumb')){
+  //
+  if (to.meta.hasOwnProperty('breadcrumb')) {
     to.meta.breadcrumb.forEach(item => {
       item.text = i18n.t(item.text)
     })
   }
-  if(to.meta.hasOwnProperty('pageTitle')) {
-    to.meta.pageTitle =  i18n.t(to.meta.pageTitle)
+  if (to.meta.hasOwnProperty('pageTitle')) {
+    to.meta.pageTitle = i18n.t(to.meta.pageTitle)
   }
 
   if (noAuthRoute.includes(to.name)) {
     next()
-  }else if (user.userInfo) {
-    //没有token，没有visitToken，并且不在登录页面，则回到登录页面
+  } else if (user.userInfo) {
+    // 没有token，没有visitToken，并且不在登录页面，则回到登录页面
     if (!user.userInfo.token && !user.visitToken && to.name !== 'auth-login') {
       next({ name: 'auth-login' })
     }

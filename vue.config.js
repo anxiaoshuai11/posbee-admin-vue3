@@ -3,7 +3,7 @@ const path = require('path')
 module.exports = {
   publicPath: process.env.BASE_URL,
   lintOnSave: false,
-  //指定生成的 index.html 的输出路径(相对于 outputDir)也可以是一个绝对路径。
+  // 指定生成的 index.html 的输出路径(相对于 outputDir)也可以是一个绝对路径。
   // indexPath: 'index.html',
   outputDir: 'dist',
   css: {
@@ -23,16 +23,16 @@ module.exports = {
         '@core': path.resolve(__dirname, 'src/@core'),
         '@validations': path.resolve(
           __dirname,
-          'src/@core/utils/validations/validations.js'
+          'src/@core/utils/validations/validations.js',
         ),
         '@axios': path.resolve(__dirname, 'src/libs/axios'),
       },
     },
     devServer: {
-      //0.0.0.0配置，可以让loaclhost与本机ip地址都能访问项目
+      // 0.0.0.0配置，可以让loaclhost与本机ip地址都能访问项目
       host: '0.0.0.0',
       port: '80',
-      disableHostCheck: true,
+      disableHostCheck: true, // 是否关闭用于 DNS 重绑定的 HTTP 请求的 HOST 检查。
       proxy: {
         '/api/': {
           target: process.env.VUE_APP_BASE_API,
@@ -43,12 +43,12 @@ module.exports = {
       },
     },
   },
-  chainWebpack: (config) => {
+  chainWebpack: config => {
     config.module
       .rule('vue')
       .use('vue-loader')
       .loader('vue-loader')
-      .tap((options) => {
+      .tap(options => {
         // eslint-disable-next-line no-param-reassign
         options.transformAssetUrls = {
           img: 'src',
