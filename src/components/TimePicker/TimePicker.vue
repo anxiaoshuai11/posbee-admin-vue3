@@ -107,6 +107,7 @@
         }
         let hour = String(Number(this.hour) + 1)
         this.hour = hour.length === 2 ? hour : `0${hour}`
+        this.dateChange()
       },
       hourDown() {
         if(Number(this.hour) === 1) {
@@ -115,6 +116,7 @@
         }
         let hour = String(Number(this.hour) - 1)
         this.hour = hour.length === 2 ? hour : `0${hour}`
+        this.dateChange()
       },
       minuteUp() {
         if(Number(this.minute) === 55) {
@@ -123,6 +125,7 @@
         }
         let minute = String(Number(this.minute) + this.minuteStep)
         this.minute = minute.length === 2 ? minute : `0${minute}`
+        this.dateChange()
       },
       minuteDown() {
         if(Number(this.minute) === 0) {
@@ -131,6 +134,7 @@
         }
         let minute = String(Number(this.minute) - this.minuteStep)
         this.minute = minute.length === 2 ? minute : `0${minute}`
+        this.dateChange()
       },
       inputBlur() {
         let hourStr = String(this.hour)
@@ -147,6 +151,9 @@
         if(minuteStr.length === 0 || Number(this.minute) > 59){
           this.minute = `00`
         }
+        this.dateChange()
+      },
+      dateChange() {
         //date = "2022/12/12  8:45 PM" 或者 "1/1/2013 8:45 PM"
         let date = new Date(`2022/12/12 ${this.hour}:${this.minute} ${this.ampm}`);
         this.$emit('input', dateFormate(date, 'hh:mm'))

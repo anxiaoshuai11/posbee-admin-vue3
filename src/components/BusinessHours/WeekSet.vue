@@ -82,6 +82,7 @@
     watch: {
       weekTime: {
         handler(newVal) {
+          console.log("===执了", newVal)
           this.$emit('input', newVal)
         },
         deep: true
@@ -176,7 +177,7 @@
       applyToAll(weekIndex) {
         let arr = this.weekTime[weekIndex].timeArr
         this.weekTime = this.weekTime.map(item => {
-          item.timeArr = arr
+          item.timeArr = JSON.parse(JSON.stringify(arr))
           return item
         })
       },
