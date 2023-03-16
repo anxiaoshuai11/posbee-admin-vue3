@@ -1,5 +1,9 @@
 <template>
-  <div id="app" class="h-100" :class="[skinClasses]">
+  <div
+    id="app"
+    class="h-100"
+    :class="[skinClasses]"
+  >
     <component :is="layout">
       <router-view />
     </component>
@@ -9,9 +13,10 @@
       v-model="visible"
       :content="content"
       size="md"
-      modalType="confirm"
+      modal-type="confirm"
       @cancel="cancelCallback"
-      @confirm="confirmCallback"></Modal>
+      @confirm="confirmCallback"
+    />
   </div>
 </template>
 
@@ -27,14 +32,13 @@ import useAppConfig from '@core/app-config/useAppConfig'
 import { useWindowSize, useCssVar } from '@vueuse/core'
 
 import store from '@/store'
+import { getMerchantDetail } from '@/api/modules/merchant'
+import { parseURLParams } from './utils/URL'
+import Modal from './components/Modal/Modal.vue'
 
 const LayoutVertical = () => import('@/layouts/vertical/LayoutVertical.vue')
-const LayoutHorizontal = () =>
-  import('@/layouts/horizontal/LayoutHorizontal.vue')
+const LayoutHorizontal = () => import('@/layouts/horizontal/LayoutHorizontal.vue')
 const LayoutFull = () => import('@/layouts/full/LayoutFull.vue')
-import {parseURLParams} from './utils/URL'
-import { getMerchantList, getMerchantDetail } from '@/api/modules/merchant'
-import Modal from './components/Modal/Modal'
 
 export default {
   components: {
@@ -73,7 +77,7 @@ export default {
     for (let i = 0, len = colors.length; i < len; i++) {
       $themeColors[colors[i]] = useCssVar(
         `--${colors[i]}`,
-        document.documentElement
+        document.documentElement,
       ).value.trim()
     }
 
@@ -85,8 +89,8 @@ export default {
       $themeBreakpoints[breakpoints[i]] = Number(
         useCssVar(
           `--breakpoint-${breakpoints[i]}`,
-          document.documentElement
-        ).value.slice(0, -2)
+          document.documentElement,
+        ).value.slice(0, -2),
       )
     }
 
@@ -99,14 +103,16 @@ export default {
   },
   mounted() {
     this.setBodyFontFamily()
-    //定义全局的确认弹窗
-    this.$bus.$on('confirmModal', ({visible,content, confirmCallback, cancelCallback}) => {
+    // 定义全局的确认弹窗
+    this.$bus.$on('confirmModal', ({
+      visible, content, confirmCallback, cancelCallback,
+    }) => {
       this.visible = visible
       this.content = content
-      if(confirmCallback) {
+      if (confirmCallback) {
         this.confirmCallback = confirmCallback
       }
-      if(cancelCallback) {
+      if (cancelCallback) {
         this.cancelCallback = cancelCallback
       }
     })
@@ -133,14 +139,14 @@ export default {
     // Set Window Width in store
     store.commit('app/UPDATE_WINDOW_WIDTH', window.innerWidth)
     const { width: windowWidth } = useWindowSize()
-    watch(windowWidth, (val) => {
+    watch(windowWidth, val => {
       store.commit('app/UPDATE_WINDOW_WIDTH', val)
     })
 
     return {
       skinClasses,
       enableScrollToTop,
-      //确认弹窗
+      // 确认弹窗
       content: '',
       visible: false,
       confirmCallback: () => {},
@@ -148,28 +154,28 @@ export default {
     }
   },
   methods: {
-    //如果有visitToken，则说明是重管理后台跳转过来，直接静默登录
+    // 如果有visitToken，则说明是重管理后台跳转过来，直接静默登录
     async redirectPage() {
       const obj = await parseURLParams(location.href)
       if (obj?.visit) {
-        this.$store.commit('user/UPDATE_VISIT_TOKEN',obj.visit)
+        this.$store.commit('user/UPDATE_VISIT_TOKEN', obj.visit)
 
         const res = await getMerchantDetail({ merchantId: obj.merId })
         store.dispatch('user/silentLogin', res)
         this.$router.replace('/')
       }
     },
-    //修改中文模式下的字体
+    // 修改中文模式下的字体
     setBodyFontFamily() {
-      let curLocale = localStorage.getItem('posbee_lang')
-      if(curLocale === 'zh-hans') {
+      const curLocale = localStorage.getItem('posbee_lang')
+      if (curLocale === 'zh-hans') {
         document.body.style = 'font-family: ""'
         // let root = document.querySelector(":root")
         // root.style.setProperty("--font-family-monospace","")
         // root.style.setProperty("--font-family-sans-serif","")
         // document.documentElement.style.setProperty("--font-family-sans-serif", "");
       }
-    }
-  }
+    },
+  },
 }
 </script>

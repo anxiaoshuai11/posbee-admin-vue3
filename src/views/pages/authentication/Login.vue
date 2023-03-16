@@ -4,26 +4,50 @@
       <!-- Brand logo-->
       <b-link class="brand-logo">
         <vuexy-logo />
-        <h2 class="brand-text text-primary ml-1">Posbee</h2>
+        <h2 class="brand-text text-primary ml-1">
+          Posbee
+        </h2>
       </b-link>
       <!-- /Brand logo-->
 
       <!-- Left Text-->
-      <b-col lg="8" class="d-none d-lg-flex align-items-center p-5">
+      <b-col
+        lg="8"
+        class="d-none d-lg-flex align-items-center p-5"
+      >
         <div
           class="w-100 d-lg-flex align-items-center justify-content-center px-5"
         >
-          <b-img fluid :src="imgUrl" alt="Login V2" />
+          <b-img
+            fluid
+            :src="imgUrl"
+            alt="Login V2"
+          />
         </div>
       </b-col>
       <!-- /Left Text-->
 
       <!-- Login-->
-      <b-col lg="4" class="d-flex align-items-center auth-bg px-2 p-lg-5">
-        <b-col sm="8" md="6" lg="12" class="px-xl-2 mx-auto">
+      <b-col
+        lg="4"
+        class="d-flex align-items-center auth-bg px-2 p-lg-5"
+      >
+        <b-col
+          sm="8"
+          md="6"
+          lg="12"
+          class="px-xl-2 mx-auto"
+        >
           <!--Welcome to Posbee!-->
-          <b-card-title class="mb-1 font-weight-bold" title-tag="h2">{{$t('welcomePosbee')}} 👋</b-card-title>
-          <b-card-text class="mb-2">{{$t('signInAccountAdventure')}}</b-card-text>
+          <b-card-title
+            class="mb-1 font-weight-bold"
+            title-tag="h2"
+          >
+            {{ $t('welcomePosbee') }} 👋
+          </b-card-title>
+          <b-card-text class="mb-2">
+            {{ $t('signInAccountAdventure') }}
+          </b-card-text>
 
           <!-- <b-alert variant="primary" show>
             <div class="alert-body font-small-2">
@@ -50,10 +74,19 @@
           </b-alert> -->
 
           <!-- form -->
-          <validation-observer ref="loginForm" #default="{ invalid }">
-            <b-form class="auth-login-form mt-2" @submit.prevent="login">
+          <validation-observer
+            ref="loginForm"
+            #default="{ invalid }"
+          >
+            <b-form
+              class="auth-login-form mt-2"
+              @submit.prevent="login"
+            >
               <!-- Mobile -->
-              <b-form-group :label="$t('mobile')" label-for="login-mobile">
+              <b-form-group
+                :label="$t('mobile')"
+                label-for="login-mobile"
+              >
                 <validation-provider
                   #default="{ errors }"
                   :name="$t('mobile')"
@@ -75,13 +108,12 @@
               <!-- forgot password -->
               <b-form-group v-if="signType == 'pwd'">
                 <div class="d-flex justify-content-between">
-                  <label for="login-password">{{$t('password')}}</label>
+                  <label for="login-password">{{ $t('password') }}</label>
                   <!-- <b-link :to="{ name: 'auth-forgot-password' }"> -->
                   <small
                     style="color: #7367f0; cursor: pointer"
                     @click="goForget"
-                    >{{$t('forgotPassword')}}</small
-                  >
+                  >{{ $t('forgotPassword') }}</small>
                   <!-- </b-link> -->
                 </div>
                 <validation-provider
@@ -118,7 +150,7 @@
               <!-- validate code -->
               <b-form-group v-if="signType == 'validateCode'">
                 <div class="d-flex justify-content-between">
-                  <label for="login-validate-code">{{$t('verificationCode')}}</label>
+                  <label for="login-validate-code">{{ $t('verificationCode') }}</label>
                 </div>
                 <validation-provider
                   #default="{ errors }"
@@ -159,7 +191,7 @@
                   v-model="status"
                   name="checkbox-1"
                 >
-                  {{$t('rememberMe')}}
+                  {{ $t('rememberMe') }}
                 </b-form-checkbox>
               </b-form-group>
 
@@ -170,23 +202,25 @@
                 block
                 :disabled="invalid"
               >
-                {{$t('signInTex')}}
+                {{ $t('signInTex') }}
               </b-button>
             </b-form>
           </validation-observer>
 
           <b-card-text class="text-center mt-2">
             <!--New on our platform?-->
-            <span>{{$t('newPlatform')}}</span>
+            <span>{{ $t('newPlatform') }}</span>
             <b-link :to="{ name: 'auth-register' }">
               <!--Create an account-->
-              <span>&nbsp;{{$t('createAccount')}}</span>
+              <span>&nbsp;{{ $t('createAccount') }}</span>
             </b-link>
           </b-card-text>
 
           <!-- or -->
           <div class="divider my-2">
-            <div class="divider-text">{{$t('or')}}</div>
+            <div class="divider-text">
+              {{ $t('or') }}
+            </div>
           </div>
 
           <!-- social buttons -->
@@ -197,7 +231,7 @@
               variant="flat-primary"
               @click="signType = 'validateCode'"
             >
-              {{$t('signVerificationCode')}}
+              {{ $t('signVerificationCode') }}
             </b-button>
             <!--Sign in with password-->
             <b-button
@@ -205,7 +239,7 @@
               variant="flat-primary"
               @click="signType = 'pwd'"
             >
-              {{$t('signPassword')}}
+              {{ $t('signPassword') }}
             </b-button>
           </div>
           <!-- <div class="auth-footer-btn d-flex justify-content-center">
@@ -346,26 +380,26 @@ export default {
     sendValidateCode() {
       sendLoginValidateCode({
         mobile: this.mobile,
-      }).then((res) => {
+      }).then(res => {
         this.startCountdown()
       })
     },
     login() {
-      this.$refs.loginForm.validate().then((success) => {
+      this.$refs.loginForm.validate().then(success => {
         if (success) {
           if (this.signType == 'pwd') {
             pwdLogin({
               mobile: this.mobile,
               password: md5(this.password + process.env.VUE_APP_PSW_KEY),
             })
-              .then(async (userData) => {
+              .then(async userData => {
                 this.$store.commit('user/UPDATE_USERINFO', userData)
                 const merchantList = await getMerchantList()
                 this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList)
                 // const lastMerchant = await getLastMerchant()
                 this.$router.replace('/')
               })
-              .catch((err) => {
+              .catch(err => {
                 this.$refs.loginForm.setErrors(`${err}`)
               })
           } else if (this.signType == 'validateCode') {
@@ -373,11 +407,11 @@ export default {
               mobile: this.mobile,
               ver: this.validateCode,
             })
-              .then((userData) => {
+              .then(userData => {
                 this.$store.commit('user/UPDATE_USERINFO', userData)
                 this.$router.replace('/')
               })
-              .catch((err) => {
+              .catch(err => {
                 this.$refs.loginForm.setErrors(`${err}`)
               })
           }

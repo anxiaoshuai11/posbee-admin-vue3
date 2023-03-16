@@ -1,11 +1,11 @@
 
 //多语言替换{xxx}，例如：确认取消{customer_name}的预约？
-export function langReplace (text, variable) {
-  if(typeof variable === 'string') {
+export function langReplace(text, variable) {
+  if (typeof variable === 'string') {
     return text.replace(/{[^>]+?}/, variable)
   }
   //如果是数组则要替换多个
-  if(variable instanceof Array) {
+  if (variable instanceof Array) {
     let str = text
     variable.map(item => {
       str = str.replace(/{[^>]+?}/, item)
@@ -16,7 +16,7 @@ export function langReplace (text, variable) {
 
 //防抖
 var timer;
-export function debounceFun (fn, delay) {
+export function debounceFun(fn, delay) {
   var delay = delay || 500;
 
   // 闭包
@@ -40,7 +40,7 @@ export function debounceFun (fn, delay) {
 //节流函数
 var timer = null
 var startTime = Date.now()
-export function throttleFun (func, delay=3000) {
+export function throttleFun(func, delay = 3000) {
   return function () {
     // 结束时间
     var curTime = Date.now()
