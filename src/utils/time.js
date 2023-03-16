@@ -1,10 +1,18 @@
-
-//将字符串时间2022-11-28 08:59:23转为时间戳
+/**
+*@author: Jarvan
+*@date: 2023-03-16 11:09:13
+*@description: 将字符串时间2022-11-28 08:59:23转为时间戳
+*@param:
+*/
 export function timeStamp(val) {
   return  new Date(String(val).replace(/-/g, '/')).getTime()
 }
-
-//格式化时间戳 yyyy-MM-dd hh:mm:ss
+/**
+*@author: Jarvan
+*@date: 2023-03-16 11:09:06
+*@description: 格式化时间戳 yyyy-MM-dd hh:mm:ss
+*@param:
+*/
 export function dateFormate(date, formate) {
   const dic = {
     "M+" : date.getMonth()+1,                 //月份
@@ -23,7 +31,12 @@ export function dateFormate(date, formate) {
   return formate
 }
 
-//根据时间得出星期几
+/**
+*@author: Jarvan
+*@date: 2023-03-16 11:08:59
+*@description: 根据时间得出星期几
+*@param:
+*/
 export function getweekday(date) {
   let weekArray = new Array("日", "一", "二", "三", "四", "五", "六")
   //注意此处必须是先new一个Date
@@ -32,7 +45,12 @@ export function getweekday(date) {
 }
 
 
-//时间格式化：12h制
+/**
+*@author: Jarvan
+*@date: 2023-03-16 11:08:49
+*@description: 时间格式化：12h制
+*@param:
+*/
 export function formatAMPM(timestamp, format) {
   var date = new Date(timestamp);
   var year = date.getFullYear();
@@ -107,7 +125,6 @@ export function formatSeconds(value) {
 export function isToday(timestamp) {
   const today = new Date();
   const date = new Date(timestamp);
-
   return (
     date.getDate() === today.getDate() &&
     date.getMonth() === today.getMonth() &&

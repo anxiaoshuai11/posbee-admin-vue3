@@ -25,7 +25,7 @@
 import { BAvatar, BBadge } from 'bootstrap-vue'
 import { formatDateToMonthShort } from '@core/utils/filter'
 import useChat from './useChat'
-import {isToday, dateFormate} from '@/utils/time'
+import {isToday, formatAMPM} from '@/utils/time'
 
 export default {
   components: {
@@ -65,16 +65,17 @@ export default {
       const date = typeof timestr === 'number' ? timestr : new Date(timestr.replace(/-/g, '/')).getTime()
       //是否是今天
       if(isToday(timestr)) {
-        const { timeZone } = this.$store.state.user
-        return new Intl.DateTimeFormat('en-US', {
-          hour: 'numeric',
-          minute: 'numeric',
-        }).format(new Date(date + timeZone * 60 * 60 * 1000))
+        return formatAMPM(date, 'hh:mm AM/PM')
       }else if(new Date().getFullYear() === new Date(date).getFullYear()) {
-        return dateFormate(new Date(date), 'MM/dd')
+        return formatAMPM(new Date(date), 'MM/dd')
       }else {
-        return dateFormate(new Date(date), 'MM/dd/yyyy')
+        return formatAMPM(new Date(date), 'MM/dd/yyyy')
       }
+      // const { timeZone } = this.$store.state.user
+      // return new Intl.DateTimeFormat('en-US', {
+      //   hour: 'numeric',
+      //   minute: 'numeric',
+      // }).format(new Date(date + timeZone * 60 * 60 * 1000))
     },
   }
 }
