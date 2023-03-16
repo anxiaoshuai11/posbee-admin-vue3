@@ -99,6 +99,7 @@
       // }
       toggleAMPM() {
         this.ampm = this.ampm === 'AM' ? 'PM' : 'AM'
+        this.dateChange()
       },
       hourUp() {
         if(Number(this.hour) === 12) {
