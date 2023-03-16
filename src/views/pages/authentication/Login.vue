@@ -28,7 +28,6 @@
       <!-- /Left Text-->
 
       <!-- Login-->
-      <<<<<<< Updated upstream
       <b-col
         lg="4"
         class="d-flex align-items-center auth-bg px-2 p-lg-5"
@@ -49,29 +48,8 @@
           <b-card-text class="mb-2">
             {{ $t('signInAccountAdventure') }}
           </b-card-text>
-          =======
-          <b-col
-            lg="4"
-            class="d-flex align-items-center auth-bg px-2 p-lg-5"
-          >
-            <b-col
-              sm="8"
-              md="6"
-              lg="12"
-              class="px-xl-2 mx-auto"
-            >
-              <b-card-title
-                class="mb-1 font-weight-bold"
-                title-tag="h2"
-              >
-                Welcome to Posbee! 👋
-              </b-card-title>
-              <b-card-text class="mb-2">
-                Please sign-in to your account and start the adventure
-              </b-card-text>
-              >>>>>>> Stashed changes
 
-              <!-- <b-alert variant="primary" show>
+          <!-- <b-alert variant="primary" show>
             <div class="alert-body font-small-2">
               <p>
                 <small class="mr-50"
@@ -95,201 +73,176 @@
             />
           </b-alert> -->
 
-              <!-- form -->
-              <<<<<<< Updated upstream
-              <validation-observer
-                ref="loginForm"
-                #default="{ invalid }"
+          <!-- form -->
+          <validation-observer
+            ref="loginForm"
+            #default="{ invalid }"
+          >
+            <b-form
+              class="auth-login-form mt-2"
+              @submit.prevent="login"
+            >
+              <!-- Mobile -->
+              <b-form-group
+                :label="$t('mobile')"
+                label-for="login-mobile"
               >
-                <b-form
-                  class="auth-login-form mt-2"
-                  @submit.prevent="login"
+                <validation-provider
+                  #default="{ errors }"
+                  :name="$t('mobile')"
+                  vid="mobile"
+                  rules="required"
                 >
-                  <!-- Mobile -->
-                  <b-form-group
-                    :label="$t('mobile')"
-                    label-for="login-mobile"
+                  <b-form-input
+                    id="login-mobile"
+                    v-model="mobile"
+                    :state="errors.length > 0 ? false : null"
+                    name="login-mobile"
+                    :placeholder="$t('mobile')"
+                    onkeyup="value = value.replace(/[^\d]/g, '')"
+                  />
+                  <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
+              </b-form-group>
+
+              <!-- forgot password -->
+              <b-form-group v-if="signType == 'pwd'">
+                <div class="d-flex justify-content-between">
+                  <label for="login-password">{{ $t('password') }}</label>
+                  <!-- <b-link :to="{ name: 'auth-forgot-password' }"> -->
+                  <small
+                    style="color: #7367f0; cursor: pointer"
+                    @click="goForget"
+                  >{{ $t('forgotPassword') }}</small>
+                  <!-- </b-link> -->
+                </div>
+                <validation-provider
+                  #default="{ errors }"
+                  :name="$t('password')"
+                  vid="password"
+                  rules="required"
+                >
+                  <b-input-group
+                    class="input-group-merge"
+                    :class="errors.length > 0 ? 'is-invalid' : null"
                   >
-                    =======
-                    <validation-observer
-                      ref="loginForm"
-                      #default="{ invalid }"
-                    >
-                      <b-form
-                        class="auth-login-form mt-2"
-                        @submit.prevent="login"
-                      >
-                        <!-- email -->
-                        <b-form-group
-                          label="Mobile"
-                          label-for="login-mobile"
-                        >
-                          >>>>>>> Stashed changes
-                          <validation-provider
-                            #default="{ errors }"
-                            :name="$t('mobile')"
-                            vid="mobile"
-                            rules="required"
-                          >
-                            <b-form-input
-                              id="login-mobile"
-                              v-model="mobile"
-                              :state="errors.length > 0 ? false : null"
-                              name="login-mobile"
-                              :placeholder="$t('mobile')"
-                              onkeyup="value = value.replace(/[^\d]/g, '')"
-                            />
-                            <small class="text-danger">{{ errors[0] }}</small>
-                          </validation-provider>
-                        </b-form-group>
+                    <b-form-input
+                      id="login-password"
+                      v-model="password"
+                      :state="errors.length > 0 ? false : null"
+                      class="form-control-merge"
+                      :type="passwordFieldType"
+                      name="login-password"
+                      :placeholder="$t('password')"
+                    />
+                    <b-input-group-append is-text>
+                      <feather-icon
+                        class="cursor-pointer"
+                        :icon="passwordToggleIcon"
+                        @click="togglePasswordVisibility"
+                      />
+                    </b-input-group-append>
+                  </b-input-group>
+                  <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
+              </b-form-group>
 
-                        <!-- forgot password -->
-                        <b-form-group v-if="signType == 'pwd'">
-                          <div class="d-flex justify-content-between">
-                            <label for="login-password">{{ $t('password') }}</label>
-                            <!-- <b-link :to="{ name: 'auth-forgot-password' }"> -->
-                            <small
-                              style="color: #7367f0; cursor: pointer"
-                              Updated
-                              upstream
-                              @click="goForget"
-                            >{{ $t('forgotPassword') }}</small>Forgot Password?</small>
-                            >>>>>>> Stashed changes
-                            <!-- </b-link> -->
-                          </div>
-                          <validation-provider
-                            #default="{ errors }"
-                            :name="$t('password')"
-                            vid="password"
-                            rules="required"
-                          >
-                            <b-input-group
-                              class="input-group-merge"
-                              :class="errors.length > 0 ? 'is-invalid' : null"
-                            >
-                              <b-form-input
-                                id="login-password"
-                                v-model="password"
-                                :state="errors.length > 0 ? false : null"
-                                class="form-control-merge"
-                                :type="passwordFieldType"
-                                name="login-password"
-                                :placeholder="$t('password')"
-                              />
-                              <b-input-group-append is-text>
-                                <feather-icon
-                                  class="cursor-pointer"
-                                  :icon="passwordToggleIcon"
-                                  @click="togglePasswordVisibility"
-                                />
-                              </b-input-group-append>
-                            </b-input-group>
-                            <small class="text-danger">{{ errors[0] }}</small>
-                          </validation-provider>
-                        </b-form-group>
-
-                        <!-- validate code -->
-                        <b-form-group v-if="signType == 'validateCode'">
-                          <div class="d-flex justify-content-between">
-                            <label for="login-validate-code">{{ $t('verificationCode') }}</label>
-                          </div>
-                          <validation-provider
-                            #default="{ errors }"
-                            :name="$t('verificationCode')"
-                            vid="validateCode"
-                            rules="required"
-                          >
-                            <b-input-group
-                              class="input-group-merge"
-                              :class="errors.length > 0 ? 'is-invalid' : null"
-                            >
-                              <b-form-input
-                                id="login-validate-code"
-                                v-model="validateCode"
-                                :state="errors.length > 0 ? false : null"
-                                class="form-control-merge"
-                                name="login-validate-code"
-                                :placeholder="$t('verificationCode')"
-                              />
-                              <b-input-group-append>
-                                <b-button
-                                  variant="primary"
-                                  :disabled="sendFlag"
-                                  @click="sendValidateCode"
-                                >
-                                  {{ sendText }}
-                                </b-button>
-                              </b-input-group-append>
-                            </b-input-group>
-                            <small class="text-danger">{{ errors[0] }}</small>
-                          </validation-provider>
-                        </b-form-group>
-
-                        <!-- Remember Me -->
-                        <b-form-group>
-                          <b-form-checkbox
-                            id="remember-me"
-                            v-model="status"
-                            name="checkbox-1"
-                          >
-                            {{ $t('rememberMe') }}
-                          </b-form-checkbox>
-                        </b-form-group>
-
-                        <!-- submit buttons -->
-                        <b-button
-                          type="submit"
-                          variant="primary"
-                          block
-                          :disabled="invalid"
-                        >
-                          {{ $t('signInTex') }}
-                        </b-button>
-                      </b-form>
-                    </validation-observer>
-
-                    <b-card-text class="text-center mt-2">
-                      <!--New on our platform?-->
-                      <span>{{ $t('newPlatform') }}</span>
-                      <b-link :to="{ name: 'auth-register' }">
-                        <!--Create an account-->
-                        <span>&nbsp;{{ $t('createAccount') }}</span>
-                      </b-link>
-                    </b-card-text>
-
-                    <!-- or -->
-                    <div class="divider my-2">
-                      <<<<<<< Updated upstream
-                      <div class="divider-text">
-                        {{ $t('or') }}
-                      </div>
-                      =======
-                      <div class="divider-text">
-                        or
-                      </div>
-                      >>>>>>> Stashed changes
-                    </div>
-
-                    <!-- social buttons -->
-                    <div class="d-flex justify-content-center">
-                      <!-- Sign in with verification code-->
+              <!-- validate code -->
+              <b-form-group v-if="signType == 'validateCode'">
+                <div class="d-flex justify-content-between">
+                  <label for="login-validate-code">{{ $t('verificationCode') }}</label>
+                </div>
+                <validation-provider
+                  #default="{ errors }"
+                  :name="$t('verificationCode')"
+                  vid="validateCode"
+                  rules="required"
+                >
+                  <b-input-group
+                    class="input-group-merge"
+                    :class="errors.length > 0 ? 'is-invalid' : null"
+                  >
+                    <b-form-input
+                      id="login-validate-code"
+                      v-model="validateCode"
+                      :state="errors.length > 0 ? false : null"
+                      class="form-control-merge"
+                      name="login-validate-code"
+                      :placeholder="$t('verificationCode')"
+                    />
+                    <b-input-group-append>
                       <b-button
-                        v-if="signType == 'pwd'"
-                        variant="flat-primary"
-                        @click="signType = 'validateCode'"
+                        variant="primary"
+                        :disabled="sendFlag"
+                        @click="sendValidateCode"
                       >
-                        {{ $t('signVerificationCode') }}
+                        {{ sendText }}
                       </b-button>
-                      <!--Sign in with password-->
-                      <b-button
-                        v-if="signType == 'validateCode'"
-                        variant="flat-primary"
-                        @click="signType = 'pwd'"
-                      >
-                        {{ $t('signPassword') }}
-                      </b-button>
-                    </div>
-                    <!-- <div class="auth-footer-btn d-flex justify-content-center">
+                    </b-input-group-append>
+                  </b-input-group>
+                  <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
+              </b-form-group>
+
+              <!-- Remember Me -->
+              <b-form-group>
+                <b-form-checkbox
+                  id="remember-me"
+                  v-model="status"
+                  name="checkbox-1"
+                >
+                  {{ $t('rememberMe') }}
+                </b-form-checkbox>
+              </b-form-group>
+
+              <!-- submit buttons -->
+              <b-button
+                type="submit"
+                variant="primary"
+                block
+                :disabled="invalid"
+              >
+                {{ $t('signInTex') }}
+              </b-button>
+            </b-form>
+          </validation-observer>
+
+          <b-card-text class="text-center mt-2">
+            <!--New on our platform?-->
+            <span>{{ $t('newPlatform') }}</span>
+            <b-link :to="{ name: 'auth-register' }">
+              <!--Create an account-->
+              <span>&nbsp;{{ $t('createAccount') }}</span>
+            </b-link>
+          </b-card-text>
+
+          <!-- or -->
+          <div class="divider my-2">
+            <div class="divider-text">
+              {{ $t('or') }}
+            </div>
+          </div>
+
+          <!-- social buttons -->
+          <div class="d-flex justify-content-center">
+            <!-- Sign in with verification code-->
+            <b-button
+              v-if="signType == 'pwd'"
+              variant="flat-primary"
+              @click="signType = 'validateCode'"
+            >
+              {{ $t('signVerificationCode') }}
+            </b-button>
+            <!--Sign in with password-->
+            <b-button
+              v-if="signType == 'validateCode'"
+              variant="flat-primary"
+              @click="signType = 'pwd'"
+            >
+              {{ $t('signPassword') }}
+            </b-button>
+          </div>
+          <!-- <div class="auth-footer-btn d-flex justify-content-center">
             <b-button variant="facebook" href="javascript:void(0)">
               <feather-icon icon="FacebookIcon" />
             </b-button>
@@ -303,10 +256,10 @@
               <feather-icon icon="GithubIcon" />
             </b-button>
           </div> -->
-                  </b-form-group></b-form></validation-observer></b-col>
-          </b-col>
-          <!-- /Login-->
-        </b-col></b-col></b-row>
+        </b-col>
+      </b-col>
+      <!-- /Login-->
+    </b-row>
   </div>
 </template>
 
