@@ -3,37 +3,52 @@
   <Modal
     v-model="visible"
     :title="$t('addEquipment')"
-    noCloseOnBackdrop
-    :confirmText="confirmText"
+    no-close-on-backdrop
+    :confirm-text="confirmText"
+    class="add-device-modal"
     @confirm="submitFun"
     @cancel="visible = false"
-    class="add-device-modal"
   >
     <!--步骤1-->
-    <b-row class="d-flex justify-content-center mt-20" v-if="stepsActive === 1">
-      <b-col lg="6" md="12" sm="12">
+    <b-row
+      v-if="stepsActive === 1"
+      class="d-flex justify-content-center mt-20"
+    >
+      <b-col
+        lg="6"
+        md="12"
+        sm="12"
+      >
         <validation-observer
           ref="deviceRules"
           tag="form"
         >
           <b-row>
-            <b-col lg="12" md="12" sm="12">
+            <b-col
+              lg="12"
+              md="12"
+              sm="12"
+            >
               <b-form-group :label="$t('deviceName')">
                 <AppendInput
-                  type="text"
                   v-model="deviceForm.deviceName"
-                  :validationProviderName="$t('deviceName')"
+                  type="text"
+                  :validation-provider-name="$t('deviceName')"
                   rules="required"
                   :placeholder="$t('placeholder.deviceInputRequired')"
-                  isForm
-                  :classArr="['w-100']"
-                  :appendVal="appendVal">
-                </AppendInput>
+                  is-form
+                  :class-arr="['w-100']"
+                  :append-val="appendVal"
+                />
               </b-form-group>
             </b-col>
           </b-row>
           <b-row>
-            <b-col lg="12" md="12" sm="12">
+            <b-col
+              lg="12"
+              md="12"
+              sm="12"
+            >
               <b-form-group :label="$t('product')">
                 <validation-provider
                   #default="{ errors }"
@@ -52,11 +67,15 @@
             </b-col>
           </b-row>
           <b-row class="mb-20">
-            <b-col lg="12" md="12" sm="12">
+            <b-col
+              lg="12"
+              md="12"
+              sm="12"
+            >
               <b-form-group :label="$t('remark')">
                 <b-form-textarea
-                  v-model="deviceForm.remark"
                   id="textarea-default"
+                  v-model="deviceForm.remark"
                   :placeholder="$t('remark')"
                   rows="4"
                 />
@@ -67,68 +86,127 @@
       </b-col>
     </b-row>
     <!--步骤2-->
-    <b-row v-if="stepsActive === 2" class="d-flex justify-content-center">
-      <b-col lg="9" md="12" sm="12">
+    <b-row
+      v-if="stepsActive === 2"
+      class="d-flex justify-content-center"
+    >
+      <b-col
+        lg="9"
+        md="12"
+        sm="12"
+      >
         <!--设备新建成功-->
-        <div class="color333 mb-8 mt-20 font-weight-bolder">{{$t('deviceCreatedSuccess')}}</div>
+        <div class="color333 mb-8 mt-20 font-weight-bolder">
+          {{ $t('deviceCreatedSuccess') }}
+        </div>
         <!--请按照以下流程完成绑定操作-->
-        <div class="color999 font-small-2">{{$t('bindTip')}}</div>
+        <div class="color999 font-small-2">
+          {{ $t('bindTip') }}
+        </div>
         <div class="addSuccess mt-20">
           <!--1、下载POS App-->
-          <div class="color333">1、{{$t('downloadApp')}}</div>
+          <div class="color333">
+            1、{{ $t('downloadApp') }}
+          </div>
           <!--2、安装POS App-->
-          <div class="color333">2、{{$t('installApp')}}</div>
+          <div class="color333">
+            2、{{ $t('installApp') }}
+          </div>
           <!--3、启动POS App，根据引导 绑定设备码-->
-          <div class="color333">3、{{$t('startApp')}}</div>
+          <div class="color333">
+            3、{{ $t('startApp') }}
+          </div>
         </div>
       </b-col>
     </b-row>
-    <b-row v-if="stepsActive === 2" class="d-flex justify-content-center mt-40">
-      <b-col lg="9" md="12" sm="12">
+    <b-row
+      v-if="stepsActive === 2"
+      class="d-flex justify-content-center mt-40"
+    >
+      <b-col
+        lg="9"
+        md="12"
+        sm="12"
+      >
         <!--设备码-->
-        <div class="color333 font-weight-bolder mb-12">{{$t('deviceCode')}}</div>
-        <div class="codeWrp d-inline-block">{{deviceInfo.deviceCode}}</div>
+        <div class="color333 font-weight-bolder mb-12">
+          {{ $t('deviceCode') }}
+        </div>
+        <div class="codeWrp d-inline-block">
+          {{ deviceInfo.deviceCode }}
+        </div>
       </b-col>
     </b-row>
-    <b-row v-if="stepsActive === 2" class="d-flex justify-content-center mt-40 mb-40">
-      <b-col lg="9" md="12" sm="12">
+    <b-row
+      v-if="stepsActive === 2"
+      class="d-flex justify-content-center mt-40 mb-40"
+    >
+      <b-col
+        lg="9"
+        md="12"
+        sm="12"
+      >
         <!--下载POS App-->
-        <div class="color333 mb-12 font-weight-bolder">{{$t('downloadApp')}}</div>
+        <div class="color333 mb-12 font-weight-bolder">
+          {{ $t('downloadApp') }}
+        </div>
         <div class="qrcodeWrp p-20">
-          <img class="code" :src="deviceForm.deviceType.appUrl" alt="">
+          <img
+            class="code"
+            :src="deviceForm.deviceType.appUrl"
+            alt=""
+          >
           <div class="ml-40">
             <!--请选择您的设备类型-->
-            <div class="color333">{{$t('selectDeviceType')}}</div>
+            <div class="color333">
+              {{ $t('selectDeviceType') }}
+            </div>
             <div class="d-flex mt-12 mb-12">
               <b-form-radio
-                class="mr-20"
                 v-for="(item, index) in systemTypeOption"
                 :key="index"
                 v-model="systemType"
+                class="mr-20"
                 :name="item.label"
                 :value="item.value"
               >
-                {{item.label}}
+                {{ item.label }}
               </b-form-radio>
             </div>
-            <div class="remark" v-show="systemType === 'ios'">
+            <div
+              v-show="systemType === 'ios'"
+              class="remark"
+            >
               <!--方式1: 使用苹果设备扫码安装-->
-              <div class="color999">{{$t('deviceIOSmodeOne')}}</div>
+              <div class="color999">
+                {{ $t('deviceIOSmodeOne') }}
+              </div>
               <!--方式2: App Store 搜索 POSBEE POS 下载-->
               <!--<div class="color999">{{langReplace($t('deviceIOSmodeTwo'), 'POSBEE Business')}}</div>-->
               <div class="color999">
-                <span>{{$t('deviceIOSmodeTwoTestFlight')}}</span>
-                <a :href="deviceForm.deviceType.iosDow" target="_blank">{{deviceForm.deviceType.iosDow}}</a>
+                <span>{{ $t('deviceIOSmodeTwoTestFlight') }}</span>
+                <a
+                  :href="deviceForm.deviceType.iosDow"
+                  target="_blank"
+                >{{ deviceForm.deviceType.iosDow }}</a>
               </div>
             </div>
-            <div class="remark" v-show="systemType === 'android'">
+            <div
+              v-show="systemType === 'android'"
+              class="remark"
+            >
               <!--方式1: 使用安卓设备扫码安装-->
-              <div class="color999">{{$t('deviceAndroidModeOne')}}</div>
+              <div class="color999">
+                {{ $t('deviceAndroidModeOne') }}
+              </div>
               <div class="mt-12">
                 <!--方式2: -->
-                <span class="color999">{{$t('deviceAndroidModeTwo')}}</span>
+                <span class="color999">{{ $t('deviceAndroidModeTwo') }}</span>
                 <!--下载安装包-->
-                <a style="text-decoration:underline; color: #695AFF;" :href="deviceForm.deviceType.androidDow">{{$t('downloadPackage')}}</a>
+                <a
+                  style="text-decoration:underline; color: #695AFF;"
+                  :href="deviceForm.deviceType.androidDow"
+                >{{ $t('downloadPackage') }}</a>
               </div>
             </div>
           </div>
@@ -201,120 +279,120 @@
 </template>
 
 <script>
-  import vSelect from 'vue-select'
-  import AppendInput from '@/components/AppendInput/AppendInput'
-  import {mapState} from 'vuex'
-  import {
-    creat_device
-  } from '@/api/modules/setting'
+import vSelect from 'vue-select'
+import AppendInput from '@/components/AppendInput/AppendInput'
+import { mapState } from 'vuex'
+import {
+  creat_device,
+} from '@/api/modules/setting'
 
-  export default {
-    components: {
-      vSelect,
-      AppendInput
+export default {
+  components: {
+    vSelect,
+    AppendInput,
+  },
+  props: {
+    // 产品
+    productTypeOption: {
+      type: Array,
+      default: () => [],
     },
-    props: {
-      //产品
-      productTypeOption: {
-        type: Array,
-        default: () => []
-      },
-      systemTypeOption: {
-        type: Array,
-        default: () => []
-      }
+    systemTypeOption: {
+      type: Array,
+      default: () => [],
     },
-    data() {
-      return {
-        visible: false,
-        deviceForm: {
-          deviceName: '',
-          deviceType: {},
-          remark: ''
-        },
-        sendFrom: {
-          email: '',
-          mobile: ''
-        },
-        //当前的步骤
-        stepsActive: 1,
-        systemType: 'ios',
-        //新建设备返回的信息包含设备码
-        deviceInfo: {},
-      }
-    },
-    computed: {
-      ...mapState('user', ['userInfo']),
-      appendVal() {
-        const {deviceName} = this.deviceForm
-        return `${deviceName?.length}/30`
+  },
+  data() {
+    return {
+      visible: false,
+      deviceForm: {
+        deviceName: '',
+        deviceType: {},
+        remark: '',
       },
-      confirmText() {
-        //完成/下一步，生成设备码
-        return this.stepsActive === 2 ? this.$t('finish') : this.$t('nextStepCreatDeviceCode')
+      sendFrom: {
+        email: '',
+        mobile: '',
       },
-      deviceType() {
-        const {deviceForm, productTypeOption} = this
-        let obj = productTypeOption.find(item => item.value === deviceForm.deviceType.value)
-        return obj.value
-      }
-    },
-    watch: {
-      'deviceForm.deviceName' (newVal) {
-        if(newVal.length > 30) {
-          this.$nextTick(() => {
-            this.deviceForm.deviceName = newVal.substring(0, 30)
-          })
-        }
-      },
-      productTypeOption: {
-        handler(newVal) {
-          this.deviceForm.deviceType = newVal[0]
-        },
-        immediate: true
-      },
-      systemTypeOption: {
-        handler(newVal) {
-          this.systemType = newVal[0].value
-        },
-        immediate: true
-      },
-      visible(newVal) {
-        if(!newVal) {
-          Object.assign(this.$data, this.$options.data())
-        }
-      }
-    },
-    mounted() {
-
-    },
-    methods: {
-      submitFun() {
-        if(this.stepsActive === 2) {
-          this.visible = false
-         return
-        }
-        this.$refs['deviceRules'].validate().then(success => {
-          if(!success){
-            return
-          }
-          this.stepsActive = 2
-          const {deviceForm} = this
-          let params = {
-            deviceName: deviceForm.deviceName,
-            deviceType: this.deviceType,
-            merchantId: this.userInfo.merchantId,
-            remark: deviceForm.remark
-          }
-          creat_device(params).then((res) => {
-            this.deviceInfo = res
-            this.$bus.$emit('updateDeviceList')
-            this.$message.success()
-          })
-        })
-      },
+      // 当前的步骤
+      stepsActive: 1,
+      systemType: 'ios',
+      // 新建设备返回的信息包含设备码
+      deviceInfo: {},
     }
-  }
+  },
+  computed: {
+    ...mapState('user', ['userInfo']),
+    appendVal() {
+      const { deviceName } = this.deviceForm
+      return `${deviceName?.length}/30`
+    },
+    confirmText() {
+      // 完成/下一步，生成设备码
+      return this.stepsActive === 2 ? this.$t('finish') : this.$t('nextStepCreatDeviceCode')
+    },
+    deviceType() {
+      const { deviceForm, productTypeOption } = this
+      const obj = productTypeOption.find(item => item.value === deviceForm.deviceType.value)
+      return obj.value
+    },
+  },
+  watch: {
+    'deviceForm.deviceName': function (newVal) {
+      if (newVal.length > 30) {
+        this.$nextTick(() => {
+          this.deviceForm.deviceName = newVal.substring(0, 30)
+        })
+      }
+    },
+    productTypeOption: {
+      handler(newVal) {
+        this.deviceForm.deviceType = newVal[0]
+      },
+      immediate: true,
+    },
+    systemTypeOption: {
+      handler(newVal) {
+        this.systemType = newVal[0].value
+      },
+      immediate: true,
+    },
+    visible(newVal) {
+      if (!newVal) {
+        Object.assign(this.$data, this.$options.data())
+      }
+    },
+  },
+  mounted() {
+
+  },
+  methods: {
+    submitFun() {
+      if (this.stepsActive === 2) {
+        this.visible = false
+        return
+      }
+      this.$refs.deviceRules.validate().then(success => {
+        if (!success) {
+          return
+        }
+        this.stepsActive = 2
+        const { deviceForm } = this
+        const params = {
+          deviceName: deviceForm.deviceName,
+          deviceType: this.deviceType,
+          merchantId: this.userInfo.merchantId,
+          remark: deviceForm.remark,
+        }
+        creat_device(params).then(res => {
+          this.deviceInfo = res
+          this.$bus.$emit('updateDeviceList')
+          this.$message.success()
+        })
+      })
+    },
+  },
+}
 
 </script>
 
