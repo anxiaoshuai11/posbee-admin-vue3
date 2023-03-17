@@ -17,10 +17,10 @@
             <div class="w-136">{{item.title}}</div>
           </template>
           <template #cell(optionsText)="{item}">
-            <div class="w-136">{{item.optionsText}}</div>
+            <div class="w-136" style="word-wrap: break-word">{{item.optionsText}}</div>
           </template>
           <template #cell(applicableChannel)="{item}">
-            <div class="ws-noWrp">{{applicableChannelText(item.applicableChannel)}}</div>
+            <div class="ws-noWrp" style="word-wrap: break-word">{{applicableChannelText(item.applicableChannel)}}</div>
           </template>
           <template #cell(actions)="{item, index}">
             <div class="d-flex align-items-center">
