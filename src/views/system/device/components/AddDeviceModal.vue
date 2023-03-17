@@ -86,6 +86,7 @@
       </b-col>
     </b-row>
     <!--步骤2-->
+    <!-- 添加新设备 1 -->
     <b-row
       v-if="stepsActive === 2"
       class="d-flex justify-content-center"
@@ -138,7 +139,7 @@
       </b-col>
     </b-row>
     <b-row
-      v-if="stepsActive === 2"
+      v-if="stepsActive === 1"
       class="d-flex justify-content-center mt-40 mb-40"
     >
       <b-col
