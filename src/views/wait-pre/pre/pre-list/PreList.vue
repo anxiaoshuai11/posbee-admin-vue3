@@ -305,6 +305,8 @@
       resetSearchBtn() {
         this.orderStatus = {label: this.$t('allStates'), value: ''}
         this.source = {label: this.$t('allSource'), value: ''}
+        this.datePicker = []
+        this.keyword = ''
       }
     }
   }
