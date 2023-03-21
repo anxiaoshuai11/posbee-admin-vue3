@@ -124,98 +124,102 @@
         </div>
         <div class="qrcodeWrp p-20">
           <img
-            class="code"
+            class="code deiceRight"
             :src="deviceForm.deviceType.appUrl"
             alt=""
           >
-          <div class="ml-40">
-            <!--请选择您的设备类型-->
-            <div class="color333">
-              {{ $t('selectDeviceType') }}
-            </div>
-            <div class="d-flex mt-12 mb-12">
-              <b-form-radio
-                v-for="(item, index) in systemTypeOption"
-                :key="index"
-                v-model="systemType"
-                class="mr-20"
-                :name="item.label"
-                :value="item.value"
-              >
-                {{ item.label }}
-              </b-form-radio>
-            </div>
-            <div
-              v-show="systemType === 'ios'"
-              class="remark"
+          <!-- 发送验证码和验证码 -->
+          <b-row
+            v-if="stepsActive === 2"
+            class="d-flex justify-content-center mt-40 deiceLeft"
+          >
+            <b-col
+              lg="9"
+              md="12"
+              sm="12"
             >
-              <!--方式1: 使用苹果设备扫码安装-->
-              <div class="color999">
-                {{ $t('deviceIOSmodeOne') }}
+              <!--设备码-->
+              <div class="color333 font-weight-bolder mb-12">
+                {{ $t('deviceCode') }}
               </div>
-              <!--方式2: App Store 搜索 POSBEE POS 下载-->
-              <!--<div class="color999">{{langReplace($t('deviceIOSmodeTwo'), 'POSBEE Business')}}</div>-->
-              <div class="color999">
-                <span>{{ $t('deviceIOSmodeTwoTestFlight') }}</span>
-                <a
-                  :href="deviceForm.deviceType.iosDow"
-                  target="_blank"
-                >{{ deviceForm.deviceType.iosDow }}</a>
+              <div class="codeWrp d-inline-block">
+                {{ deviceInfo.deviceCode }}
               </div>
-            </div>
-            <div
-              v-show="systemType === 'android'"
-              class="remark"
+              <!-- 点击发送验证跳转到，弹层 -->
+              <b-row>
+                <b-col>
+                  <!-- &lt;!&ndash;发送设备码&ndash;&gt; -->
+                  <b-button
+                    class="mt-4 pl-28 pr-28"
+                    variant="primary"
+                    @click="showDeviceCode"
+                  >
+                    {{ $t('sendDeviceCode') }}
+                  </b-button>
+                </b-col>
+              </b-row>
+            </b-col>
+          </b-row>
+
+        </div>
+        <!-- 下载详情 -->
+        <div class="ml-40">
+          <!--请选择您的设备类型-->
+          <div class="color333">
+            {{ $t('selectDeviceType') }}
+          </div>
+          <div class="d-flex mt-12 mb-12">
+            <b-form-radio
+              v-for="(item, index) in systemTypeOption"
+              :key="index"
+              v-model="systemType"
+              class="mr-20"
+              :name="item.label"
+              :value="item.value"
             >
-              <!--方式1: 使用安卓设备扫码安装-->
-              <div class="color999">
-                {{ $t('deviceAndroidModeOne') }}
-              </div>
-              <div class="mt-12">
-                <!--方式2: -->
-                <span class="color999">{{ $t('deviceAndroidModeTwo') }}</span>
-                <!--下载安装包-->
-                <a
-                  style="text-decoration:underline; color: #695AFF;"
-                  :href="deviceForm.deviceType.androidDow"
-                >{{ $t('downloadPackage') }}</a>
-              </div>
+              {{ item.label }}
+            </b-form-radio>
+          </div>
+          <div
+            v-show="systemType === 'ios'"
+            class="remark"
+          >
+            <!--方式1: 使用苹果设备扫码安装-->
+            <div class="color999">
+              {{ $t('deviceIOSmodeOne') }}
+            </div>
+            <!--方式2: App Store 搜索 POSBEE POS 下载-->
+            <!--<div class="color999">{{langReplace($t('deviceIOSmodeTwo'), 'POSBEE Business')}}</div>-->
+            <div class="color999">
+              <span>{{ $t('deviceIOSmodeTwoTestFlight') }}</span>
+              <a
+                :href="deviceForm.deviceType.iosDow"
+                target="_blank"
+              >{{ deviceForm.deviceType.iosDow }}</a>
+            </div>
+          </div>
+          <div
+            v-show="systemType === 'android'"
+            class="remark"
+          >
+            <!--方式1: 使用安卓设备扫码安装-->
+            <div class="color999">
+              {{ $t('deviceAndroidModeOne') }}
+            </div>
+            <div class="mt-12">
+              <!--方式2: -->
+              <span class="color999">{{ $t('deviceAndroidModeTwo') }}</span>
+              <!--下载安装包-->
+              <a
+                style="text-decoration:underline; color: #695AFF;"
+                :href="deviceForm.deviceType.androidDow"
+              >{{ $t('downloadPackage') }}</a>
             </div>
           </div>
         </div>
       </b-col>
     </b-row>
-    <b-row
-      v-if="stepsActive === 2"
-      class="d-flex justify-content-center mt-40"
-    >
-      <b-col
-        lg="9"
-        md="12"
-        sm="12"
-      >
-        <!--设备码-->
-        <div class="color333 font-weight-bolder mb-12">
-          {{ $t('deviceCode') }}
-        </div>
-        <div class="codeWrp d-inline-block">
-          {{ deviceInfo.deviceCode }}
-        </div>
-        <!-- 点击发送验证跳转到，弹层 -->
-        <b-row>
-          <b-col>
-            <!-- &lt;!&ndash;发送设备码&ndash;&gt; -->
-            <b-button
-              class="mt-4 pl-28 pr-28"
-              variant="primary"
-              @click="showDeviceCode"
-            >
-              {{ $t('sendDeviceCode') }}
-            </b-button>
-          </b-col>
-        </b-row>
-      </b-col>
-    </b-row>
+
     <b-row
       v-if="stepsActive === 3"
       class="d-flex justify-content-center mt-40 mb-40"
@@ -468,10 +472,18 @@ export default {
     background-color: #FAFBFF;
     border-radius: 0.28rem;
     display: flex;
+
     .code{
       width: 8rem;
       height: 8rem;
       background-color: #E6E6E6;
+    }
+    // 设备
+    .deiceRight{
+      padding-left: 20px;
+    }
+    .deiceLeft{
+      background-color: red;
     }
   }
   .deviceWrp{

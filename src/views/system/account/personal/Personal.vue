@@ -59,7 +59,7 @@
           >
         </div>
         <div class="mt-16 mb-28">
-          zbs@zbspos.com
+          {{ email ? email : `zbs@post.com` }}
         </div>
         <b-button
           v-ripple.400="'rgba(113, 102, 240, 0.15)'"
@@ -133,6 +133,7 @@
 
 <script>
 import { mapState } from 'vuex'
+import store from '@/store'
 import PasswordModal from './components/PasswordModal.vue'
 import NameModal from './components/NameModal.vue'
 import PhoneModal from './components/PhoneModal.vue'
@@ -144,6 +145,11 @@ export default {
     NameModal,
     PhoneModal,
     EmailModal,
+  },
+  data() {
+    return {
+      email: store.state.user.userInfo.email,
+    }
   },
   computed: {
     ...mapState('user', ['userInfo', 'merchantDetail']),
@@ -162,6 +168,7 @@ export default {
       this.$refs.EmailModal.visible = true
     },
   },
+
 }
 
 </script>
