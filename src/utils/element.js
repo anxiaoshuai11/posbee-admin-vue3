@@ -23,6 +23,8 @@ if (curLocale === 'en') {
   locale.use(langEN)
 }
 
+// 挂载到$message上
+Vue.prototype.$message = Message
 Vue.component(Pagination.name, Pagination)
 Vue.component(Dialog.name, Dialog)
 Vue.component(Tag.name, Tag)

@@ -167,11 +167,11 @@ export default {
       countDown: 60,
       codeBtnText: this.$t('getVerCode'),
       // 当前的进度
-      pageStatus: 1,
+      pageStatus: 2,
       // 旧邮箱的验证码
       oldEmailCode: '',
       // 旧的手机号
-      oldEmail: '3505108226@qq.com',
+      oldEmail: '',
       // 新手机号码
       newEmail: '',
       // 新邮箱验证码
