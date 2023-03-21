@@ -3,7 +3,7 @@
   <Modal
     v-model="visible"
     :title="$t('editPassword')"
-    noCloseOnBackdrop
+    no-close-on-backdrop
     size="md"
     @confirm="submit"
     @cancel="visible = false"
@@ -13,7 +13,11 @@
       tag="form"
     >
       <b-row class="mb-20">
-        <b-col lg="12" md="12" sm="12">
+        <b-col
+          lg="12"
+          md="12"
+          sm="12"
+        >
           <b-form>
             <validation-provider
               #default="{ errors }"
@@ -98,77 +102,75 @@
 </template>
 
 <script>
-  import {edit_password} from '@/api/modules/account'
-  import md5 from 'js-md5'
+import { edit_password } from '@/api/modules/account'
+import md5 from 'js-md5'
 
-  export default {
-    data() {
-      return {
-        visible: false,
-        oldType: 'password',
-        newType: 'password',
-        confirmType: 'password',
-        form: {
-          oldPassword: '',
-          newPassword: '',
-          confirmPassword: ''
-        }
-      }
-    },
-    computed: {
-      oldPasswordIcon() {
-        return this.oldType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
+export default {
+  data() {
+    return {
+      visible: false,
+      oldType: 'password',
+      newType: 'password',
+      confirmType: 'password',
+      form: {
+        oldPassword: '',
+        newPassword: '',
+        confirmPassword: '',
       },
-      newPasswordIcon() {
-        return this.newType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
-      },
-      confirmPasswordIcon() {
-        return this.confirmType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
+    }
+  },
+  computed: {
+    oldPasswordIcon() {
+      return this.oldType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
+    },
+    newPasswordIcon() {
+      return this.newType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
+    },
+    confirmPasswordIcon() {
+      return this.confirmType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
+    },
+  },
+  watch: {
+    visible(newVal) {
+      if (!newVal) {
+        Object.assign(this.$data, this.$options.data())
       }
     },
-    watch: {
-      visible(newVal) {
-        if(!newVal) {
-          Object.assign(this.$data,this.$options.data());
+  },
+  mounted() {
+    this.$extend('confirmPsw', {
+      validate: value => value === this.form.newPassword,
+      // 两次密码不一致
+      message: this.$t('twoPswNotMatch'),
+    })
+  },
+  methods: {
+    oldPasswordVisibility() {
+      this.oldType = this.oldType === 'password' ? 'text' : 'password'
+    },
+    newPasswordVisibility() {
+      this.newType = this.newType === 'password' ? 'text' : 'password'
+    },
+    confirmPasswordVisibility() {
+      this.confirmType = this.confirmType === 'password' ? 'text' : 'password'
+    },
+    submit() {
+      this.$refs.passwordRules.validate().then(success => {
+        if (!success) {
+          return
         }
-      }
-    },
-    mounted() {
-      this.$extend('confirmPsw', {
-          validate: (value) => {
-            return value === this.form.newPassword
-          },
-          //两次密码不一致
-          message: this.$t('twoPswNotMatch')
+        const { form } = this
+        edit_password({
+          oldPassword: md5(form.oldPassword + process.env.VUE_APP_PSW_KEY),
+          newPassword: md5(form.newPassword + process.env.VUE_APP_PSW_KEY),
+        }).then(() => {
+          this.visible = false
+          this.$message.success()
+        })
       })
     },
-    methods: {
-      oldPasswordVisibility() {
-        this.oldType = this.oldType === 'password' ? 'text' : 'password'
-      },
-      newPasswordVisibility() {
-        this.newType = this.newType === 'password' ? 'text' : 'password'
-      },
-      confirmPasswordVisibility() {
-        this.confirmType = this.confirmType === 'password' ? 'text' : 'password'
-      },
-      submit() {
-        this.$refs['passwordRules'].validate().then(success => {
-          if(!success){
-            return
-          }
-          const {form} = this
-          edit_password({
-            oldPassword: md5(form.oldPassword + process.env.VUE_APP_PSW_KEY),
-            newPassword: md5(form.newPassword + process.env.VUE_APP_PSW_KEY)
-          }).then(() => {
-            this.visible = false
-            this.$message.success()
-          })
-        })
-      }
-    }
-  }
+  },
+}
 
 </script>
 

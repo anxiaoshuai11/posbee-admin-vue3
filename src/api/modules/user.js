@@ -62,7 +62,7 @@ export function sendResetPwdValidateCode(params) {
   })
 }
 
-//获取visitTimes、GET /user/checkin/detail
+// 获取visitTimes、GET /user/checkin/detail
 export function getVisitTimeList(params) {
   return request({
     url: 'user/checkin/detail',
@@ -71,7 +71,7 @@ export function getVisitTimeList(params) {
   })
 }
 
-//批量发送短信POST /sms/send/batch
+// 批量发送短信POST /sms/send/batch
 export function batchSend(data) {
   return request({
     url: 'sms/send/batch',

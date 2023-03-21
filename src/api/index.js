@@ -22,7 +22,7 @@ function errorHandler(error) {
     },
     {
       position: 'top-center',
-    }
+    },
   )
   // 弹窗提示错误信息
   // message({
@@ -41,15 +41,15 @@ const request = axios.create({
 })
 
 // 设置请求拦截器
-request.interceptors.request.use((config) => {
-  //设置多语言
+request.interceptors.request.use(config => {
+  // 设置多语言
   config.headers.lang = Vue.prototype.$bus.$i18n.locale
   // 获取本地token
   if (store.state.user.userInfo) {
     // 如果本地有TOEKN则携带
     config.headers.token = store.state.user.userInfo.token
   }
-  //静默登录
+  // 静默登录
   if (store.state.user.visitToken) {
     config.headers.visit = store.state.user.visitToken
   }
@@ -57,7 +57,7 @@ request.interceptors.request.use((config) => {
 }, errorHandler)
 
 // 设置相应拦截器
-request.interceptors.response.use((response) => {
+request.interceptors.response.use(response => {
   // 返回数据即可
   const { data } = response
   // 判断自定义状态码
@@ -84,7 +84,7 @@ request.interceptors.response.use((response) => {
       },
       {
         position: 'top-center',
-      }
+      },
     )
 
     if (data.code === 'auth.token_has_exipred') {
@@ -94,5 +94,14 @@ request.interceptors.response.use((response) => {
   }
   return Promise.resolve(data.data)
 }, errorHandler)
+
+// 请求拦截器
+request.interceptors.request.use(config => {
+  if (store.state.user && store.state.user.token) {
+    config.headers.Authorization = `Bearer ${store.state.user.token}`
+  }
+  // console.log('config', config)
+  return config
+})
 
 export default request

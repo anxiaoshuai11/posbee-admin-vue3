@@ -5,7 +5,7 @@
 *@param:
 */
 export function timeStamp(val) {
-  return  new Date(String(val).replace(/-/g, '/')).getTime()
+  return new Date(String(val).replace(/-/g, '/')).getTime()
 }
 /**
 *@author: Jarvan
@@ -15,19 +15,16 @@ export function timeStamp(val) {
 */
 export function dateFormate(date, formate) {
   const dic = {
-    "M+" : date.getMonth()+1,                 //月份
-    "d+" : date.getDate(),                    //日
-    "h+" : date.getHours(),                   //小时
-    "m+" : date.getMinutes(),                 //分
-    "s+" : date.getSeconds(),                 //秒
-    "q+" : Math.floor((date.getMonth()+3)/3), //季度
-    "S"  : date.getMilliseconds()             //毫秒
+    'M+': date.getMonth() + 1, // 月份
+    'd+': date.getDate(), // 日
+    'h+': date.getHours(), // 小时
+    'm+': date.getMinutes(), // 分
+    's+': date.getSeconds(), // 秒
+    'q+': Math.floor((date.getMonth() + 3) / 3), // 季度
+    S: date.getMilliseconds(), // 毫秒
   }
-  if(/(y+)/.test(formate))
-    formate=formate.replace(RegExp.$1, (date.getFullYear()+"").substr(4 - RegExp.$1.length))
-  for(const k in dic)
-    if(new RegExp("("+ k +")").test(formate))
-      formate = formate.replace(RegExp.$1, (RegExp.$1.length==1) ? (dic[k]) : (("00"+ dic[k]).substr((""+ dic[k]).length)))
+  if (/(y+)/.test(formate)) { formate = formate.replace(RegExp.$1, (`${date.getFullYear()}`).substr(4 - RegExp.$1.length)) }
+  for (const k in dic) { if (new RegExp(`(${k})`).test(formate)) formate = formate.replace(RegExp.$1, (RegExp.$1.length == 1) ? (dic[k]) : ((`00${dic[k]}`).substr((`${dic[k]}`).length))) }
   return formate
 }
 
@@ -38,12 +35,11 @@ export function dateFormate(date, formate) {
 *@param:
 */
 export function getweekday(date) {
-  let weekArray = new Array("日", "一", "二", "三", "四", "五", "六")
-  //注意此处必须是先new一个Date
-  let week = weekArray[new Date(date).getDay()]
+  const weekArray = new Array('日', '一', '二', '三', '四', '五', '六')
+  // 注意此处必须是先new一个Date
+  const week = weekArray[new Date(date).getDay()]
   return week
 }
-
 
 /**
 *@author: Jarvan
@@ -52,18 +48,18 @@ export function getweekday(date) {
 *@param:
 */
 export function formatAMPM(timestamp, format) {
-  var date = new Date(timestamp);
-  var year = date.getFullYear();
-  var month = (date.getMonth() + 1).toString().padStart(2, '0');
-  var day = date.getDate().toString().padStart(2, '0');
-  var hours = date.getHours();
-  var ampm = hours >= 12 ? 'pm' : 'am';
-  hours = hours % 12;
-  hours = hours ? hours : '00';
-  var minutes = date.getMinutes().toString().padStart(2, '0');
-  var seconds = date.getSeconds().toString().padStart(2, '0');
+  const date = new Date(timestamp)
+  const year = date.getFullYear()
+  const month = (date.getMonth() + 1).toString().padStart(2, '0')
+  const day = date.getDate().toString().padStart(2, '0')
+  let hours = date.getHours()
+  const ampm = hours >= 12 ? 'pm' : 'am'
+  hours %= 12
+  hours = hours || '00'
+  const minutes = date.getMinutes().toString().padStart(2, '0')
+  const seconds = date.getSeconds().toString().padStart(2, '0')
 
-  var formattedDate = format
+  const formattedDate = format
     .replace('yyyy', year)
     .replace('MM', month)
     .replace('dd', day)
@@ -71,11 +67,10 @@ export function formatAMPM(timestamp, format) {
     .replace('mm', minutes)
     .replace('ss', seconds)
     .replace('am/pm', ampm)
-    .replace('AM/PM', String(ampm).toLocaleUpperCase());
+    .replace('AM/PM', String(ampm).toLocaleUpperCase())
 
-  return formattedDate;
+  return formattedDate
 }
-
 
 /**
  * 格式化秒
@@ -83,37 +78,37 @@ export function formatAMPM(timestamp, format) {
  * @return string result 格式化后的字符串
  */
 export function formatSeconds(value) {
-  var theTime = parseInt(value);// 需要转换的时间秒
-  var theTime1 = 0;// 分
-  var theTime2 = 0;// 小时
-  var theTime3 = 0;// 天
-  if(theTime > 60) {
-    theTime1 = parseInt(theTime/60);
-    theTime = parseInt(theTime%60);
-    if(theTime1 > 60) {
-      theTime2 = parseInt(theTime1/60);
-      theTime1 = parseInt(theTime1%60);
-      if(theTime2 > 24){
-        //大于24小时
-        theTime3 = parseInt(theTime2/24);
-        theTime2 = parseInt(theTime2%24);
+  let theTime = parseInt(value)// 需要转换的时间秒
+  let theTime1 = 0// 分
+  let theTime2 = 0// 小时
+  let theTime3 = 0// 天
+  if (theTime > 60) {
+    theTime1 = parseInt(theTime / 60)
+    theTime = parseInt(theTime % 60)
+    if (theTime1 > 60) {
+      theTime2 = parseInt(theTime1 / 60)
+      theTime1 = parseInt(theTime1 % 60)
+      if (theTime2 > 24) {
+        // 大于24小时
+        theTime3 = parseInt(theTime2 / 24)
+        theTime2 = parseInt(theTime2 % 24)
       }
     }
   }
-  var result = '';
-  if(theTime > 0){
-    result = ""+parseInt(theTime)+"秒";
+  let result = ''
+  if (theTime > 0) {
+    result = `${parseInt(theTime)}秒`
   }
-  if(theTime1 > 0) {
-    result = ""+parseInt(theTime1)+"分"+result;
+  if (theTime1 > 0) {
+    result = `${parseInt(theTime1)}分${result}`
   }
-  if(theTime2 > 0) {
-    result = ""+parseInt(theTime2)+"时"+result;
+  if (theTime2 > 0) {
+    result = `${parseInt(theTime2)}时${result}`
   }
-  if(theTime3 > 0) {
-    result = ""+parseInt(theTime3)+"天"+result;
+  if (theTime3 > 0) {
+    result = `${parseInt(theTime3)}天${result}`
   }
-  return result;
+  return result
 }
 
 /**
@@ -123,16 +118,16 @@ export function formatSeconds(value) {
 *@param:
 */
 export function isToday(timestamp) {
-  const today = new Date();
-  const date = new Date(timestamp);
+  const today = new Date()
+  const date = new Date(timestamp)
   return (
-    date.getDate() === today.getDate() &&
-    date.getMonth() === today.getMonth() &&
-    date.getFullYear() === today.getFullYear()
-  );
+    date.getDate() === today.getDate()
+    && date.getMonth() === today.getMonth()
+    && date.getFullYear() === today.getFullYear()
+  )
 }
 
-//js将时间戳转为指定时区的时间并且显示12h格式
+// js将时间戳转为指定时区的时间并且显示12h格式
 // function formatTimezone(timestamp, timezone) {
 //   // 将时间戳转换为 Date 对象
 //   var date = new Date(timestamp);

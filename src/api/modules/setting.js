@@ -1,8 +1,8 @@
-//设置管理
+// 设置管理
 import request from '../index'
 
-//========标签设置 ===========
-//创建标签分类/merchant/tag/category
+//= =======标签设置 ===========
+// 创建标签分类/merchant/tag/category
 // export function creat_tag_category(data) {
 //   return request({
 //     url: 'merchant/tag/category',
@@ -11,7 +11,7 @@ import request from '../index'
 //   })
 // }
 
-//创建标签和分类/merchant/tag/category/both
+// 创建标签和分类/merchant/tag/category/both
 export function creat_tag_category(data) {
   return request({
     url: 'merchant/tag/category/both',
@@ -20,7 +20,7 @@ export function creat_tag_category(data) {
   })
 }
 
-//获取标签分类/merchant/tag/category
+// 获取标签分类/merchant/tag/category
 export function get_tag_category(params) {
   return request({
     url: 'merchant/tag/category',
@@ -28,7 +28,7 @@ export function get_tag_category(params) {
     params,
   })
 }
-//删除标签/merchant/tag
+// 删除标签/merchant/tag
 export function delete_tag(params) {
   return request({
     url: 'merchant/tag',
@@ -36,7 +36,7 @@ export function delete_tag(params) {
     params,
   })
 }
-//删除标签大类/merchant/merchant/tag/category
+// 删除标签大类/merchant/merchant/tag/category
 export function delete_category(params) {
   return request({
     url: 'merchant/merchant/tag/category',
@@ -45,7 +45,7 @@ export function delete_category(params) {
   })
 }
 
-//修改大类和标签/merchant/tag/category/
+// 修改大类和标签/merchant/tag/category/
 export function edit_category_tag(data) {
   return request({
     url: 'merchant/tag/category',
@@ -53,7 +53,7 @@ export function edit_category_tag(data) {
     data,
   })
 }
-//设置标签分类排序/merchant/tag/category/sort
+// 设置标签分类排序/merchant/tag/category/sort
 export function category_sort(data) {
   return request({
     url: 'merchant/tag/category/sort',
@@ -62,9 +62,9 @@ export function category_sort(data) {
   })
 }
 
-//======设备管理=========
+//= =====设备管理=========
 
-//设备列表/device/list
+// 设备列表/device/list
 export function device_list(params) {
   return request({
     url: 'device/list',
@@ -72,7 +72,7 @@ export function device_list(params) {
     params,
   })
 }
-//创建设备/device
+// 创建设备/device
 export function creat_device(data) {
   return request({
     url: 'device',
@@ -81,7 +81,7 @@ export function creat_device(data) {
   })
 }
 
-//编辑设备/device
+// 编辑设备/device
 export function update_device(data) {
   return request({
     url: 'device',
@@ -90,7 +90,7 @@ export function update_device(data) {
   })
 }
 
-//删除设备/device
+// 删除设备/device
 export function delete_device(params) {
   return request({
     url: 'device',
@@ -98,11 +98,20 @@ export function delete_device(params) {
     params,
   })
 }
-//解绑设备/device/unbind
+// 解绑设备/device/unbind
 export function unbind_device(data) {
   return request({
     url: 'device/unbind',
     method: 'post',
     data,
+  })
+}
+
+// =======发送设备码=======
+export function send_device(params) {
+  return request({
+    url: '/device/send',
+    method: 'post',
+    data: params,
   })
 }
