@@ -167,7 +167,7 @@ export default {
       countDown: 60,
       codeBtnText: this.$t('getVerCode'),
       // 当前的进度
-      pageStatus: 2,
+      pageStatus: 1,
       // 旧邮箱的验证码
       oldEmailCode: '',
       // 旧的手机号
