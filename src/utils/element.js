@@ -10,7 +10,6 @@ import {
   ColorPicker,
   Steps,
   Step,
-  Message,
 } from 'element-ui'
 import langEN from 'element-ui/lib/locale/lang/en' // 引入英文语言包
 import localezhhans from 'element-ui/lib/locale/lang/zh-CN' // 引入英文语言包
@@ -24,7 +23,6 @@ if (curLocale === 'en') {
 }
 
 // 挂载到$message上
-Vue.prototype.$message = Message
 Vue.component(Pagination.name, Pagination)
 Vue.component(Dialog.name, Dialog)
 Vue.component(Tag.name, Tag)
