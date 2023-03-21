@@ -261,13 +261,13 @@ export default {
               this.newEmail = ''
               this.validateCode = ''
               // 成功提示
-              this.$message('更新邮箱成功！')
+              // this.$message('更新邮箱成功！')
               this.visible = false
               this.pageStatus = 1
             })
             .catch(() => {
               // 失败提示
-              this.$message('更新邮箱失败！')
+              // this.$message('更新邮箱失败！')
             })
         })
       }
@@ -284,11 +284,11 @@ export default {
         if (this.pageStatus === 1) {
           await send_email(this.oldEmail).then(() => {
             // 成功提示
-            this.$message('邮箱验证发送成功！')
+            // this.$message('邮箱验证发送成功！')
           })
         } else {
           await send_email(this.newEmail).then(() => {
-            this.$message('邮箱验证发送成功！')
+            // this.$message('邮箱验证发送成功！')
           })
         }
       }
