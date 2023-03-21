@@ -86,7 +86,6 @@
       </b-col>
     </b-row>
     <!--步骤2-->
-    <!-- 添加新设备 1 -->
     <b-row
       v-if="stepsActive === 2"
       class="d-flex justify-content-center"
@@ -118,35 +117,7 @@
             3、{{ $t('startApp') }}
           </div>
         </div>
-      </b-col>
-    </b-row>
-    <b-row
-      v-if="stepsActive === 2"
-      class="d-flex justify-content-center mt-40"
-    >
-      <b-col
-        lg="9"
-        md="12"
-        sm="12"
-      >
-        <!--设备码-->
-        <div class="color333 font-weight-bolder mb-12">
-          {{ $t('deviceCode') }}
-        </div>
-        <div class="codeWrp d-inline-block">
-          {{ deviceInfo.deviceCode }}
-        </div>
-      </b-col>
-    </b-row>
-    <b-row
-      v-if="stepsActive === 1"
-      class="d-flex justify-content-center mt-40 mb-40"
-    >
-      <b-col
-        lg="9"
-        md="12"
-        sm="12"
-      >
+        <!-- 设备信息 -->
         <!--下载POS App-->
         <div class="color333 mb-12 font-weight-bolder">
           {{ $t('downloadApp') }}
@@ -212,29 +183,82 @@
             </div>
           </div>
         </div>
+      </b-col>
+    </b-row>
+    <b-row
+      v-if="stepsActive === 2"
+      class="d-flex justify-content-center mt-40"
+    >
+      <b-col
+        lg="9"
+        md="12"
+        sm="12"
+      >
+        <!--设备码-->
+        <div class="color333 font-weight-bolder mb-12">
+          {{ $t('deviceCode') }}
+        </div>
+        <div class="codeWrp d-inline-block">
+          {{ deviceInfo.deviceCode }}
+        </div>
+        <!-- 点击发送验证跳转到，弹层 -->
+        <b-row>
+          <b-col>
+            <!-- &lt;!&ndash;发送设备码&ndash;&gt; -->
+            <b-button
+              class="mt-4 pl-28 pr-28"
+              variant="primary"
+              @click="showDeviceCode"
+            >
+              {{ $t('sendDeviceCode') }}
+            </b-button>
+          </b-col>
+        </b-row>
+      </b-col>
+    </b-row>
+    <b-row
+      v-if="stepsActive === 3"
+      class="d-flex justify-content-center mt-40 mb-40"
+    >
+      <b-col
+        lg="9"
+        md="12"
+        sm="12"
+      >
+
         <!--发送设备码-->
-        <!--<div class="color333 mb-12 mt-12 font-weight-bolder">{{$t('sendDeviceCode')}}</div>
-        <div class="deviceWrp p-12">
-          &lt;!&ndash;您可以选择 邮件/手机短信 将设备码发送给设备的相关人员&ndash;&gt;
-          <div class="color999 mb-20">{{$t('sendDeviceCodeRemark')}}</div>
+        <div class="color333 mb-12 mt-12 font-weight-bolder">
+          {{ $t('sendDeviceCode') }}
+        </div>
+        <div
+          class="deviceWrp p-12"
+        >
+          <!-- &lt;!&ndash;您可以选择 邮件/手机短信 将设备码发送给设备的相关人员&ndash;&gt; -->
+          <div class="color999 mb-20">
+            {{ $t('sendDeviceCodeRemark') }}
+          </div>
           <validation-observer
             ref="deviceRules"
             tag="form"
           >
             <b-row>
-              <b-col lg="12" md="12" sm="12">
-                &lt;!&ndash;邮箱&ndash;&gt;
+              <b-col
+                lg="12"
+                md="12"
+                sm="12"
+              >
+                <!-- &lt;!&ndash;邮箱&ndash;&gt; -->
                 <b-form-group :label="$t('email')">
                   <validation-provider
                     #default="{ errors }"
                     name="邮箱"
                     rules="required"
                   >
-                    &lt;!&ndash;输入接收设备码的邮箱地址&ndash;&gt;
+                    <!-- &lt;!&ndash;输入接收设备码的邮箱地址&ndash;&gt; -->
                     <b-form-input
                       id="email"
-                      trim
                       v-model="sendFrom.email"
+                      trim
                       :placeholder="$t('placeholder.enterEmail')"
                     />
                   </validation-provider>
@@ -242,8 +266,12 @@
               </b-col>
             </b-row>
             <b-row>
-              <b-col lg="12" md="12" sm="12">
-                &lt;!&ndash;手机号&ndash;&gt;
+              <b-col
+                lg="12"
+                md="12"
+                sm="12"
+              >
+                <!-- &lt;!&ndash;手机号&ndash;&gt; -->
                 <b-form-group :label="$t('mobile')">
                   <validation-provider
                     #default="{ errors }"
@@ -259,8 +287,13 @@
                           <b-dropdown-item>US +1</b-dropdown-item>
                         </b-dropdown>
                       </b-input-group-prepend>
-                      &lt;!&ndash;输入接收设备码的手机号码&ndash;&gt;
-                      <b-form-input v-model="sendFrom.mobile" type="number" trim :placeholder="$t('enterDeviceCodeMobile')" />
+                      <!-- &lt;!&ndash;输入接收设备码的手机号码&ndash;&gt; -->
+                      <b-form-input
+                        v-model="sendFrom.mobile"
+                        type="number"
+                        trim
+                        :placeholder="$t('enterDeviceCodeMobile')"
+                      />
                     </b-input-group>
                   </validation-provider>
                 </b-form-group>
@@ -268,12 +301,18 @@
             </b-row>
             <b-row>
               <b-col>
-                &lt;!&ndash;发送设备码&ndash;&gt;
-                <b-button class="mt-4 pl-28 pr-28"  variant="primary" @click="">{{$t('sendDeviceCode')}}</b-button>
+                <!-- &lt;!&ndash;发送设备码&ndash;&gt; -->
+                <b-button
+                  class="mt-4 pl-28 pr-28"
+                  variant="primary"
+                  @click="sendDevice"
+                >
+                  {{ $t('sendDeviceCode') }}
+                </b-button>
               </b-col>
             </b-row>
           </validation-observer>
-        </div>-->
+        </div>
       </b-col>
     </b-row>
   </Modal>
@@ -281,10 +320,11 @@
 
 <script>
 import vSelect from 'vue-select'
-import AppendInput from '@/components/AppendInput/AppendInput'
+import AppendInput from '@/components/AppendInput/AppendInput.vue'
 import { mapState } from 'vuex'
 import {
   creat_device,
+  send_device,
 } from '@/api/modules/setting'
 
 export default {
@@ -367,6 +407,9 @@ export default {
   mounted() {
 
   },
+  created() {
+    console.log('设备名:', this.deviceInfo)
+  },
   methods: {
     submitFun() {
       if (this.stepsActive === 2) {
@@ -391,6 +434,20 @@ export default {
           this.$message.success()
         })
       })
+    },
+    showDeviceCode() {
+      console.log(111)
+      this.stepsActive = 3
+    },
+    async sendDevice() {
+      const res = await send_device({
+        deviceCode: this.deviceInfo.deviceCode,
+        email: this.sendFrom.email,
+        mobile: this.sendFrom.mobile,
+        typeName: this.deviceForm.deviceType.label,
+        merchantName: this.deviceForm.deviceName,
+      }).catch(() => {})
+      console.log(res)
     },
   },
 }

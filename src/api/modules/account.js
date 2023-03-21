@@ -53,3 +53,38 @@ export function reset_mobile(data) {
     data,
   })
 }
+//= =======邮箱相关 ===========
+
+// 新增绑定邮箱
+export function bind_email(params) {
+  return request({
+    url: '/merchant/account/verify/email/bind',
+    method: 'post',
+    data: params,
+  })
+}
+// 发送邮箱验证码
+export function send_email(data) {
+  return request({
+    url: `/merchant/account/email/send?email=${data}`,
+    method: 'post',
+  })
+}
+
+// 验证旧邮箱
+export function old_email(params) {
+  return request({
+    url: '/merchant/account/verify/email/old',
+    method: 'post',
+    data: params,
+  })
+}
+
+// 更新邮箱
+export function reset_email(params) {
+  return request({
+    url: '/merchant/account/verify/email/reset',
+    method: 'post',
+    data: params,
+  })
+}

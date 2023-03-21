@@ -18,6 +18,7 @@ import waitPre from './routes/wait-pre'
 import home from './routes/home'
 import system from './routes/system'
 import customer from './routes/customer'
+import test from './routes/test'
 
 Vue.use(VueRouter)
 
@@ -42,6 +43,7 @@ const router = new VueRouter({
     // 系统管理
     ...system,
     ...customer,
+    ...test,
     {
       path: '*',
       redirect: 'error-404',

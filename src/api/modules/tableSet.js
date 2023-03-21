@@ -1,14 +1,13 @@
 import request from '../index'
 
-//=========表头的设置===============
+//= ========表头的设置===============
 
-
-//获取表头数据/merchant/list/header
+// 获取表头数据/merchant/list/header
 export function get_table_header(params) {
   return request({
-    url: `merchant/list/header`,
+    url: 'merchant/list/header',
     method: 'get',
-    params
+    params,
   })
 }
 
@@ -18,8 +17,8 @@ export function get_table_header(params) {
 * */
 export function update_table_header(data) {
   return request({
-    url: `merchant/list/header`,
+    url: 'merchant/list/header',
     method: 'put',
-    data
+    data,
   })
 }
