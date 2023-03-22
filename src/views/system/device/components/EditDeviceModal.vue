@@ -9,26 +9,12 @@
     @confirm="submitFun"
     @cancel="visible = false"
   >
-    <validation-observer
-      ref="deviceRules"
-      tag="form"
-    >
+    <validation-observer ref="deviceRules" tag="form">
       <b-row class="d-flex justify-content-center mt-20">
-        <b-col
-          :lg="curItem.isBind === 0 ? 9 : 6"
-          md="12"
-          sm="12"
-        >
-          <b-col
-            :lg="curItem.isBind === 0 ? 7 : 12"
-            md="12"
-            sm="12"
-            class="p-0"
-          >
+        <b-col :lg="curItem.isBind === 0 ? 9 : 6" md="12" sm="12">
+          <b-col :lg="curItem.isBind === 0 ? 7 : 12" md="12" sm="12" class="p-0">
             <!--设备信息-->
-            <div class="color333 font-weight-bolder mb-20">
-              {{ $t('deviceInfo') }}
-            </div>
+            <div class="color333 font-weight-bolder mb-20">{{ $t('deviceInfo') }}</div>
             <!--设备名称-->
             <b-form-group :label="$t('deviceName')">
               <AppendInput
@@ -63,146 +49,90 @@
               />
             </b-form-group>
           </b-col>
-          <div
-            v-if="curItem.isBind === 0"
-            class="mt-30"
-          >
+          <div v-if="curItem.isBind === 0" class="mt-30">
             <!--设备码-->
-            <div class="color333 font-weight-bolder mb-12">
-              {{ $t('deviceCode') }}
-            </div>
-            <div class="codeWrp font-weight-bolder d-inline-block">
-              {{ curItem.deviceCode }}
-            </div>
+            <div class="color333 font-weight-bolder mb-12">{{ $t('deviceCode') }}</div>
+            <div class="codeWrp font-weight-bolder d-inline-block">{{ curItem.deviceCode }}</div>
           </div>
-        </b-col>
-      </b-row>
-      <b-row
-        v-if="curItem.isBind === 0"
-        class="d-flex justify-content-center mt-30 mb-40"
-      >
-        <b-col
-          lg="9"
-          md="12"
-          sm="12"
-        >
-          <!--下载POS App-->
-          <div class="color333 mb-12 font-weight-bolder">
-            {{ $t('downloadApp') }}
-          </div>
-          <div class="qrcodeWrp p-20">
-            <img
-              class="code"
-              :src="deviceForm.deviceType.appUrl"
-              alt=""
-            >
-            <div class="ml-40">
-              <!--请选择您的设备类型-->
-              <div class="color333">
-                {{ $t('selectDeviceType') }}
-              </div>
-              <div class="d-flex mt-12 mb-12">
-                <b-form-radio
-                  v-for="(item, index) in systemTypeOption"
-                  :key="index"
-                  v-model="systemType"
-                  class="mr-20"
-                  :name="item.label"
-                  :value="item.value"
-                >
-                  {{ item.label }}
-                </b-form-radio>
-              </div>
-              <div
-                v-show="systemType === 'ios'"
-                class="remark"
-              >
-                <!--方式1: 使用苹果设备扫码安装-->
-                <div class="color999">
-                  {{ $t('deviceIOSmodeOne') }}
-                </div>
-                <!--方式2: App Store 搜索 POSBEE POS 下载-->
-                <div class="color999">
-                  <span>{{ $t('deviceIOSmodeTwoTestFlight') }}</span>
-                  <a
-                    :href="deviceForm.deviceType.iosDow"
-                    target="_blank"
-                  >{{ deviceForm.deviceType.iosDow }}</a>
-                </div>
-              </div>
-              <div
-                v-show="systemType === 'android'"
-                class="remark"
-              >
-                <!--方式1: 使用安卓设备扫码安装-->
-                <div class="color999">
-                  {{ $t('deviceAndroidModeOne') }}
-                </div>
-                <div class="mt-12">
-                  <!--方式2: -->
-                  <span class="color999">{{ $t('deviceAndroidModeTwo') }}</span>
-                  <!--下载安装包-->
-                  <a
-                    style="text-decoration:underline; color: #695AFF;"
-                    :href="deviceForm.deviceType.androidDow"
-                  >{{ $t('downloadPackage') }}</a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!--发送设备码-->
-          <!--<div class="color333 mb-12 mt-12 font-weight-bolder">{{$t('sendDeviceCode')}}</div>
-          <div class="deviceWrp p-12">
-            <div class="color999 mb-20">{{$t('sendDeviceCodeRemark')}}</div>
-            <b-row>
-              <b-col lg="12" md="12" sm="12">
-                <b-form-group label="邮箱">
-                  <b-form-input
-                    id="email"
-                    trim
-                    v-model="sendFrom.email"
-                    :placeholder="$t('placeholder.enterEmail')"
-                  />
-                </b-form-group>
-              </b-col>
-            </b-row>
-            <b-row>
-              <b-col lg="12" md="12" sm="12">
-                <b-form-group :label="$t('mobile')">
-                  <b-input-group>
-                    <b-input-group-prepend>
-                      <b-dropdown
-                        text="US +1"
-                        variant="outline-primary"
-                      >
-                        <b-dropdown-item>US +1</b-dropdown-item>
-                      </b-dropdown>
-                    </b-input-group-prepend>
-                    <b-form-input v-model="sendFrom.mobile" type="number" trim :placeholder="$t('enterDeviceCodeMobile')"  />
-                  </b-input-group>
-                </b-form-group>
-              </b-col>
-            </b-row>
-            <b-row>
-              <b-col>
-                <b-button class="mt-4 pl-28 pr-28"  variant="primary" @click="">{{$t('sendDeviceCode')}}</b-button>
-              </b-col>
-            </b-row>
-          </div>-->
         </b-col>
       </b-row>
     </validation-observer>
+    <b-row v-if="curItem.isBind === 0" class="d-flex justify-content-center mt-30 mb-40">
+      <b-col lg="9" md="12" sm="12">
+        <!--下载POS App-->
+        <div class="color333 mb-12 font-weight-bolder">{{ $t('downloadApp') }}</div>
+        <div class="qrcodeWrp p-20">
+          <img
+            class="code"
+            :src="deviceForm.deviceType.appUrl"
+            alt=""
+          >
+          <div class="ml-40">
+            <!--请选择您的设备类型-->
+            <div class="color333">
+              {{ $t('selectDeviceType') }}
+            </div>
+            <div class="d-flex mt-12 mb-12">
+              <b-form-radio
+                v-for="(item, index) in systemTypeOption"
+                :key="index"
+                v-model="systemType"
+                class="mr-20"
+                :name="item.label"
+                :value="item.value"
+              >
+                {{ item.label }}
+              </b-form-radio>
+            </div>
+            <div
+              v-show="systemType === 'ios'"
+              class="remark"
+            >
+              <!--方式1: 使用苹果设备扫码安装-->
+              <div class="color999">
+                {{ $t('deviceIOSmodeOne') }}
+              </div>
+              <!--方式2: App Store 搜索 POSBEE POS 下载-->
+              <div class="color999">
+                <span>{{ $t('deviceIOSmodeTwoTestFlight') }}</span>
+                <a
+                  :href="deviceForm.deviceType.iosDow"
+                  target="_blank"
+                >{{ deviceForm.deviceType.iosDow }}</a>
+              </div>
+            </div>
+            <div v-show="systemType === 'android'" class="remark">
+              <!--方式1: 使用安卓设备扫码安装-->
+              <div class="color999">{{ $t('deviceAndroidModeOne') }}</div>
+              <div class="mt-12">
+                <!--方式2: -->
+                <span class="color999">{{ $t('deviceAndroidModeTwo') }}</span>
+                <!--下载安装包-->
+                <a style="text-decoration:underline; color: #695AFF;" :href="deviceForm.deviceType.androidDow">{{ $t('downloadPackage') }}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </b-col>
+    </b-row>
+    <SendDeviceCode
+      v-if="curItem.isBind === 0"
+      :deviceType="deviceForm.deviceType"
+      :deviceInfo="curItem">
+    </SendDeviceCode>
   </Modal>
 </template>
 
 <script>
 import vSelect from 'vue-select'
+import SendDeviceCode from './SendDeviceCode'
 import { mapState } from 'vuex'
 import { update_device } from '@/api/modules/setting'
 
 export default {
   components: {
     vSelect,
+    SendDeviceCode
   },
   props: {
     // 产品
@@ -222,10 +152,6 @@ export default {
         deviceName: '',
         deviceType: {},
         remark: '',
-      },
-      sendFrom: {
-        email: '',
-        mobile: '',
       },
       systemType: 'ios',
       merchantDeviceId: '',

@@ -295,12 +295,13 @@
     "nameAndMobile": "Customer's name or phone number",
     "deviceInputRequired": "Required. Example: cashier-station",
     "enterEmail": "Please enter the email address",
-    "enterDeviceCodeMobile": "Please enter the phone number",
     "enterDeviceCode": "Device name or Device code",
     "enterCategoryName": "Please enter the category name",
     "smsTemplate": "Compose the SMS content and insert variables in any order",
     "enterContent": "Please enter the content"
   },
+  "enterDeviceCodeMobile": "Please enter the phone number",
+
 
 
   "confirm": {
