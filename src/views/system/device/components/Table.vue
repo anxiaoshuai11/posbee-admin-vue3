@@ -44,11 +44,9 @@
     <AddDeviceModal
       ref="AddDeviceModal"
       :product-type-option="productTypeOption"
-      :system-type-option="systemTypeOption"
     />
     <EditDeviceModal
       :product-type-option="productTypeOption"
-      :system-type-option="systemTypeOption"
     />
   </div>
 </template>
@@ -82,18 +80,20 @@ export default {
     this.productTypeOption = [
       // POS
       {
-        label: 'POSBEE Business', value: 2, iosDow: 'https://testflight.apple.com/join/UCJfjqAw', androidDow: `${baseUrl}/posbee-store/download/POSBEE_Business.apk`, appUrl: `${baseUrl}/posbee-store/download/prod_download_biz.png`,
+        label: 'POSBEE Business',
+        value: 2,
+        iosDow: 'https://testflight.apple.com/join/UCJfjqAw',
+        androidDow: `${baseUrl}/posbee-store/download/POSBEE_Business.apk`,
+        appUrl: `${baseUrl}/posbee-store/download/prod_download_biz.png`,
       },
       // 便携POS
       {
-        label: 'POSBEE Wait', value: 1, iosDow: 'https://testflight.apple.com/join/sqqYVnuq', androidDow: `${baseUrl}/posbee-kiosk/download/POSBEE_Wait.apk`, appUrl: `${baseUrl}/posbee-kiosk/download/prod_download_wait.png`,
+        label: 'POSBEE Wait',
+        value: 1,
+        iosDow: 'https://testflight.apple.com/join/sqqYVnuq',
+        androidDow: `${baseUrl}/posbee-kiosk/download/POSBEE_Wait.apk`,
+        appUrl: `${baseUrl}/posbee-kiosk/download/prod_download_wait.png`,
       },
-    ]
-    this.systemTypeOption = [
-      // IOS设备
-      { label: this.$t('IOSdevice'), value: 'ios' },
-      // 安卓设备
-      { label: this.$t('androidDevice'), value: 'android' },
     ]
     this.userStatusOptions = [
       // 所有状态
