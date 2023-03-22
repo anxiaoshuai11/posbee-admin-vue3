@@ -282,6 +282,7 @@ export default {
             verifyCode: this.newValidateCode,
           }).then(() => {
             this.visible = false
+            this.$store.dispatch('user/getAccountDetail')
             this.$message.success()
           })
         })

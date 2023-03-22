@@ -16,11 +16,7 @@
       tag="form"
     >
       <b-row>
-        <b-col
-          lg="12"
-          md="12"
-          sm="12"
-        >
+        <b-col lg="12" md="12" sm="12">
           <!--原手机号码-->
           <b-form-group label="手机号码">
             <b-input-group>
@@ -44,11 +40,7 @@
         </b-col>
       </b-row>
       <b-row class="mb-20">
-        <b-col
-          lg="12"
-          md="12"
-          sm="12"
-        >
+        <b-col lg="12" md="12" sm="12">
           <!--验证码-->
           <b-form-group :label="$t('verificationCode')">
             <validation-provider
@@ -92,11 +84,7 @@
       tag="form"
     >
       <b-row>
-        <b-col
-          lg="12"
-          md="12"
-          sm="12"
-        >
+        <b-col lg="12" md="12" sm="12">
           <!--原邮箱-->
           <b-form-group :label="$t('originalEmail')">
             <b-input-group>
@@ -110,11 +98,7 @@
         </b-col>
       </b-row>
       <b-row class="mb-20">
-        <b-col
-          lg="12"
-          md="12"
-          sm="12"
-        >
+        <b-col lg="12" md="12" sm="12">
           <!--验证码-->
           <b-form-group :label="$t('verificationCode')">
             <validation-provider
@@ -160,11 +144,7 @@
       tag="form"
     >
       <b-row>
-        <b-col
-          lg="12"
-          md="12"
-          sm="12"
-        >
+        <b-col lg="12" md="12" sm="12">
           <!--新邮箱-->
           <b-form-group :label="$t('newMailbox')">
             <validation-provider
@@ -376,7 +356,7 @@ export default {
           }).then(() => {
             this.newEmail = ''
             this.validateCode = ''
-            // 成功提示
+            this.$store.dispatch('user/getAccountDetail')
             this.$message.success('更新邮箱成功')
             this.visible = false
             this.pageStatus = 1
@@ -389,6 +369,7 @@ export default {
           }).then(res => {
             this.visible = false
             this.pageStatus = 1
+            this.$store.dispatch('user/getAccountDetail')
             this.$message.success('绑定成功')
           })
         }

@@ -1,4 +1,4 @@
-import { getVisitTimeList, batchSend } from '@/api/modules/user'
+import { getVisitTimeList, batchSend, get_account_detail } from '@/api/modules/user'
 import { getCustomerList } from '@/api/modules/customer'
 
 export default {
@@ -26,7 +26,7 @@ export default {
   },
   mutations: {
     UPDATE_USERINFO(state, userInfo) {
-      for (const key in userInfo) {
+      for (let key in userInfo) {
         state.userInfo[key] = userInfo[key]
       }
     },
@@ -101,5 +101,16 @@ export default {
         })
       })
     },
+    //获取当前账号的信息
+    getAccountDetail({commit}) {
+      return new Promise(async (resolve, reject) => {
+        get_account_detail().then(res => {
+          commit('UPDATE_USERINFO', res)
+          resolve()
+        }, () => {
+          reject()
+        })
+      })
+    }
   },
 }

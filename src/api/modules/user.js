@@ -79,3 +79,11 @@ export function batchSend(data) {
     data,
   })
 }
+
+//获取当前的账号信息/merchant/account/detail
+export function get_account_detail() {
+  return request({
+    url: 'merchant/account/detail',
+    method: 'post',
+  })
+}

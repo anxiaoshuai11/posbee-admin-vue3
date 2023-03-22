@@ -10,25 +10,11 @@
     @cancel="visible = false"
   >
     <!--步骤1-->
-    <b-row
-      v-if="stepsActive === 1"
-      class="d-flex justify-content-center mt-20"
-    >
-      <b-col
-        lg="6"
-        md="12"
-        sm="12"
-      >
-        <validation-observer
-          ref="deviceRules"
-          tag="form"
-        >
+    <b-row v-if="stepsActive === 1" class="d-flex justify-content-center mt-20">
+      <b-col lg="6" md="12" sm="12">
+        <validation-observer ref="deviceRules" tag="form">
           <b-row>
-            <b-col
-              lg="12"
-              md="12"
-              sm="12"
-            >
+            <b-col lg="12" md="12" sm="12">
               <b-form-group :label="$t('deviceName')">
                 <AppendInput
                   v-model="deviceForm.deviceName"
@@ -44,11 +30,7 @@
             </b-col>
           </b-row>
           <b-row>
-            <b-col
-              lg="12"
-              md="12"
-              sm="12"
-            >
+            <b-col lg="12" md="12" sm="12">
               <b-form-group :label="$t('product')">
                 <validation-provider
                   #default="{ errors }"
@@ -67,11 +49,7 @@
             </b-col>
           </b-row>
           <b-row class="mb-20">
-            <b-col
-              lg="12"
-              md="12"
-              sm="12"
-            >
+            <b-col lg="12" md="12" sm="12">
               <b-form-group :label="$t('remark')">
                 <b-form-textarea
                   id="textarea-default"
@@ -90,49 +68,26 @@
       v-if="stepsActive === 2"
       class="d-flex justify-content-center"
     >
-      <b-col
-        lg="9"
-        md="12"
-        sm="12"
-      >
+      <b-col lg="9" md="12" sm="12">
         <!--设备新建成功-->
-        <div class="color333 mb-8 mt-20 font-weight-bolder">
-          {{ $t('deviceCreatedSuccess') }}
-        </div>
+        <div class="color333 mb-8 mt-20 font-weight-bolder">{{ $t('deviceCreatedSuccess') }}</div>
         <!--请按照以下流程完成绑定操作-->
-        <div class="color999 font-small-2">
-          {{ $t('bindTip') }}
-        </div>
+        <div class="color999 font-small-2">{{ $t('bindTip') }}</div>
         <div class="addSuccess mt-20">
           <!--1、下载POS App-->
-          <div class="color333">
-            1、{{ $t('downloadApp') }}
-          </div>
-          <!--2、安装POS App-->
-          <div class="color333">
-            2、{{ $t('installApp') }}
-          </div>
+          <div class="color333">1、{{ $t('downloadApp') }}</div><!--2、安装POS App-->
+          <div class="color333">2、{{ $t('installApp') }}</div>
           <!--3、启动POS App，根据引导 绑定设备码-->
-          <div class="color333">
-            3、{{ $t('startApp') }}
-          </div>
+          <div class="color333">3、{{ $t('startApp') }}</div>
         </div>
         <!-- 设备信息 -->
         <!--下载POS App-->
-        <div class="color333 mb-12 font-weight-bolder">
-          {{ $t('downloadApp') }}
-        </div>
+        <div class="color333 mb-12 font-weight-bolder">{{ $t('downloadApp') }}</div>
         <div class="qrcodeWrp p-20">
-          <img
-            class="code"
-            :src="deviceForm.deviceType.appUrl"
-            alt=""
-          >
+          <img class="code" :src="deviceForm.deviceType.appUrl" alt="">
           <div class="ml-40">
             <!--请选择您的设备类型-->
-            <div class="color333">
-              {{ $t('selectDeviceType') }}
-            </div>
+            <div class="color333">{{ $t('selectDeviceType') }}</div>
             <div class="d-flex mt-12 mb-12">
               <b-form-radio
                 v-for="(item, index) in systemTypeOption"
@@ -145,62 +100,35 @@
                 {{ item.label }}
               </b-form-radio>
             </div>
-            <div
-              v-show="systemType === 'ios'"
-              class="remark"
-            >
+            <div v-show="systemType === 'ios'" class="remark">
               <!--方式1: 使用苹果设备扫码安装-->
-              <div class="color999">
-                {{ $t('deviceIOSmodeOne') }}
-              </div>
+              <div class="color999">{{ $t('deviceIOSmodeOne') }}</div>
               <!--方式2: App Store 搜索 POSBEE POS 下载-->
               <!--<div class="color999">{{langReplace($t('deviceIOSmodeTwo'), 'POSBEE Business')}}</div>-->
               <div class="color999">
                 <span>{{ $t('deviceIOSmodeTwoTestFlight') }}</span>
-                <a
-                  :href="deviceForm.deviceType.iosDow"
-                  target="_blank"
-                >{{ deviceForm.deviceType.iosDow }}</a>
+                <a :href="deviceForm.deviceType.iosDow" target="_blank">{{ deviceForm.deviceType.iosDow }}</a>
               </div>
             </div>
-            <div
-              v-show="systemType === 'android'"
-              class="remark"
-            >
+            <div v-show="systemType === 'android'" class="remark">
               <!--方式1: 使用安卓设备扫码安装-->
-              <div class="color999">
-                {{ $t('deviceAndroidModeOne') }}
-              </div>
+              <div class="color999">{{ $t('deviceAndroidModeOne') }}</div>
               <div class="mt-12">
                 <!--方式2: -->
                 <span class="color999">{{ $t('deviceAndroidModeTwo') }}</span>
                 <!--下载安装包-->
-                <a
-                  style="text-decoration:underline; color: #695AFF;"
-                  :href="deviceForm.deviceType.androidDow"
-                >{{ $t('downloadPackage') }}</a>
+                <a style="text-decoration:underline; color: #695AFF;" :href="deviceForm.deviceType.androidDow">{{ $t('downloadPackage') }}</a>
               </div>
             </div>
           </div>
         </div>
       </b-col>
     </b-row>
-    <b-row
-      v-if="stepsActive === 2"
-      class="d-flex justify-content-center mt-40"
-    >
-      <b-col
-        lg="9"
-        md="12"
-        sm="12"
-      >
+    <b-row v-if="stepsActive === 2" class="d-flex justify-content-center mt-40">
+      <b-col lg="9" md="12" sm="12">
         <!--设备码-->
-        <div class="color333 font-weight-bolder mb-12">
-          {{ $t('deviceCode') }}
-        </div>
-        <div class="codeWrp d-inline-block">
-          {{ deviceInfo.deviceCode }}
-        </div>
+        <div class="color333 font-weight-bolder mb-12">{{ $t('deviceCode') }}</div>
+        <div class="codeWrp d-inline-block">{{ deviceInfo.deviceCode }}</div>
         <!-- 点击发送验证跳转到，弹层 -->
         <b-row>
           <b-col>
@@ -216,37 +144,16 @@
         </b-row>
       </b-col>
     </b-row>
-    <b-row
-      v-if="stepsActive === 3"
-      class="d-flex justify-content-center mt-40 mb-40"
-    >
-      <b-col
-        lg="9"
-        md="12"
-        sm="12"
-      >
-
+    <b-row v-if="stepsActive === 3" class="d-flex justify-content-center mt-40 mb-40">
+      <b-col lg="9" md="12" sm="12">
         <!--发送设备码-->
-        <div class="color333 mb-12 mt-12 font-weight-bolder">
-          {{ $t('sendDeviceCode') }}
-        </div>
-        <div
-          class="deviceWrp p-12"
-        >
+        <div class="color333 mb-12 mt-12 font-weight-bolder">{{ $t('sendDeviceCode') }}</div>
+        <div class="deviceWrp p-12">
           <!-- &lt;!&ndash;您可以选择 邮件/手机短信 将设备码发送给设备的相关人员&ndash;&gt; -->
-          <div class="color999 mb-20">
-            {{ $t('sendDeviceCodeRemark') }}
-          </div>
-          <validation-observer
-            ref="deviceRules"
-            tag="form"
-          >
+          <div class="color999 mb-20">{{ $t('sendDeviceCodeRemark') }}</div>
+          <validation-observer ref="deviceRules" tag="form">
             <b-row>
-              <b-col
-                lg="12"
-                md="12"
-                sm="12"
-              >
+              <b-col lg="12" md="12" sm="12">
                 <!-- &lt;!&ndash;邮箱&ndash;&gt; -->
                 <b-form-group :label="$t('email')">
                   <validation-provider
@@ -266,11 +173,7 @@
               </b-col>
             </b-row>
             <b-row>
-              <b-col
-                lg="12"
-                md="12"
-                sm="12"
-              >
+              <b-col lg="12" md="12" sm="12">
                 <!-- &lt;!&ndash;手机号&ndash;&gt; -->
                 <b-form-group :label="$t('mobile')">
                   <validation-provider
@@ -299,18 +202,45 @@
                 </b-form-group>
               </b-col>
             </b-row>
-            <!--    <b-row>
-              <b-col>
-                &lt;!&ndash;发送设备码&ndash;&gt;
-                <b-button
-                  class="mt-4 pl-28 pr-28"
-                  variant="primary"
-                  @click="sendDevice"
-                >
-                  {{ $t('sendDeviceCode') }}
-                </b-button>
-              </b-col>
-            </b-row> -->
+            <!--发送设备码-->
+            <!--<div class="color333 mb-12 mt-12 font-weight-bolder">{{$t('sendDeviceCode')}}</div>
+            <div class="deviceWrp p-12">
+              <div class="color999 mb-20">{{$t('sendDeviceCodeRemark')}}</div>
+              <b-row>
+                <b-col lg="12" md="12" sm="12">
+                  <b-form-group label="邮箱">
+                    <b-form-input
+                      id="email"
+                      trim
+                      v-model="sendFrom.email"
+                      :placeholder="$t('placeholder.enterEmail')"
+                    />
+                  </b-form-group>
+                </b-col>
+              </b-row>
+              <b-row>
+                <b-col lg="12" md="12" sm="12">
+                  <b-form-group :label="$t('mobile')">
+                    <b-input-group>
+                      <b-input-group-prepend>
+                        <b-dropdown
+                          text="US +1"
+                          variant="outline-primary"
+                        >
+                          <b-dropdown-item>US +1</b-dropdown-item>
+                        </b-dropdown>
+                      </b-input-group-prepend>
+                      <b-form-input v-model="sendFrom.mobile" type="number" trim :placeholder="$t('enterDeviceCodeMobile')"  />
+                    </b-input-group>
+                  </b-form-group>
+                </b-col>
+              </b-row>
+              <b-row>
+                <b-col>
+                  <b-button class="mt-4 pl-28 pr-28"  variant="primary" @click="">{{$t('sendDeviceCode')}}</b-button>
+                </b-col>
+              </b-row>
+            </div>-->
           </validation-observer>
         </div>
       </b-col>
