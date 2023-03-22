@@ -299,9 +299,9 @@
                 </b-form-group>
               </b-col>
             </b-row>
-            <b-row>
+            <!--    <b-row>
               <b-col>
-                <!-- &lt;!&ndash;发送设备码&ndash;&gt; -->
+                &lt;!&ndash;发送设备码&ndash;&gt;
                 <b-button
                   class="mt-4 pl-28 pr-28"
                   variant="primary"
@@ -310,7 +310,7 @@
                   {{ $t('sendDeviceCode') }}
                 </b-button>
               </b-col>
-            </b-row>
+            </b-row> -->
           </validation-observer>
         </div>
       </b-col>
@@ -408,7 +408,7 @@ export default {
 
   },
   created() {
-    console.log('设备名:', this.deviceForm.deviceName)
+    // console.log('设备名:', this.deviceForm.deviceName)
   },
   methods: {
     submitFun() {
@@ -436,7 +436,6 @@ export default {
       })
     },
     showDeviceCode() {
-      console.log(111)
       this.stepsActive = 3
     },
     async sendDevice() {

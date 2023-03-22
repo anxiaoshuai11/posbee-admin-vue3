@@ -9,6 +9,7 @@
     @confirm="submitFun"
     @cancel="visible = false"
   >
+    <!-- 旧邮箱 -->
     <validation-observer
       v-show="pageStatus === 1"
       ref="oldEmailRules"
@@ -76,7 +77,7 @@
       </b-row>
     </validation-observer>
 
-    <!--新手机号码 新邮箱-->
+    <!--新邮箱-->
     <validation-observer
       v-show="pageStatus === 2"
       ref="newEmailRules"
@@ -170,9 +171,9 @@ export default {
       pageStatus: 2,
       // 旧邮箱的验证码
       oldEmailCode: '',
-      // 旧的手机号
+      // 旧邮箱
       oldEmail: '',
-      // 新手机号码
+      // 新邮箱
       newEmail: '',
       // 新邮箱验证码
       newEmailCode: '',
@@ -211,6 +212,8 @@ export default {
       this.codeBtnDisabled = false
     },
     visible(newVal) {
+      // 进来访问vuex中存储的用户信息
+      // this.oldEmail = this.userInfo.email
       if (!newVal) {
         this.$nextTick(() => {
           Object.assign(this.$data, this.$options.data())
@@ -264,6 +267,8 @@ export default {
               // this.$message('更新邮箱成功！')
               this.visible = false
               this.pageStatus = 1
+              this.oldEmail = this.newEmail
+              // 将邮箱存储到store中
             })
             .catch(() => {
               // 失败提示
@@ -279,7 +284,6 @@ export default {
         this.codeBtnDisabled = true
         this.codeBtnText = `${this.countDown} S`
         // 发送邮箱验证码
-
         // 判断是验证旧邮箱还是验证新邮箱
         if (this.pageStatus === 1) {
           await send_email(this.oldEmail).then(() => {

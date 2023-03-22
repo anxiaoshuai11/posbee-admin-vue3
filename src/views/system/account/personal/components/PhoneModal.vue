@@ -9,6 +9,7 @@
     @confirm="submitFun"
     @cancel="visible = false"
   >
+
     <validation-observer
       v-show="pageStatus === 1"
       ref="oldPhoneRules"
@@ -111,7 +112,7 @@
                     :text="areaCode"
                     variant="outline-primary"
                   >
-                    <b-dropdown-item @click="">
+                    <b-dropdown-item>
                       US +1
                     </b-dropdown-item>
                   </b-dropdown>
@@ -172,7 +173,7 @@
 </template>
 
 <script>
-import { required, email } from '@validations'
+// import { required, email } from '@validations'
 import {
   send_oldMobile_sms,
   check_verify_reset,
@@ -226,7 +227,7 @@ export default {
         this.codeBtnText = `${this.countDown} S`
       }, 1000)
     },
-    pageStatus(newVal) {
+    pageStatus() {
       clearInterval(this.countDownInterval)
       this.newMobile = ''
       this.countDown = 60
@@ -262,11 +263,22 @@ export default {
           if (!success) {
             return
           }
+
+          // 不验证手机号码直接跳过
+          // this.pageStatus = 2
+          // this.codeBtnDisabled = true
+          // // 传递 pageStatus = 2
+          // this.$emit('changePageStatus', 2)
+          // this.visible = false
+
           check_verify_reset({
             verifyCode: this.oldValidateCode,
           }).then(() => {
             this.pageStatus = 2
-            this.codeBtnDisabled = false
+            this.codeBtnDisabled = true
+            // 传递 pageStatus = 2
+            this.$emit('changePageStatus', 2)
+            this.visible = false
           })
         })
       } else {
@@ -284,7 +296,7 @@ export default {
         })
       }
     },
-    sendValidateCodeFun() {
+    async sendValidateCodeFun() {
       if (this.codeBtnDisabled) {
         return
       }
@@ -294,11 +306,11 @@ export default {
       this.codeBtnText = `${this.countDown} S`
 
       if (this.pageStatus === 1) {
-        send_oldMobile_sms().then(() => {})
+        // 接口有问题
+        await send_oldMobile_sms({ mobile: this.oldMobile }).then(() => {
+        })
       } else {
-        send_newMobile_sms({
-          mobile: this.newMobile,
-        }).then(() => {})
+        await send_newMobile_sms({ mobile: this.newMobile }).then(() => {})
       }
     },
   },

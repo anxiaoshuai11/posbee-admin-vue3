@@ -59,7 +59,8 @@
           >
         </div>
         <div class="mt-16 mb-28">
-          {{ email ? email : `zbs@post.com` }}
+          <!-- 没有邮箱显示默认邮箱 -->
+          {{ email ? email : `zbsxxx@post.com` }}
         </div>
         <b-button
           v-ripple.400="'rgba(113, 102, 240, 0.15)'"
@@ -126,7 +127,10 @@
     </b-row>
     <PasswordModal ref="PasswordModal" />
     <NameModal ref="NameModal" />
-    <PhoneModal ref="PhoneModal" />
+    <PhoneModal
+      ref="PhoneModal"
+      @changePageStatus="getPageStatus"
+    />
     <EmailModal ref="EmailModal" />
   </div>
 </template>
@@ -149,12 +153,17 @@ export default {
   data() {
     return {
       email: store.state.user.userInfo.email,
+      pageStatus: 1,
     }
   },
   computed: {
     ...mapState('user', ['userInfo', 'merchantDetail']),
   },
   methods: {
+    getPageStatus(data) {
+      this.pageStatus = data
+      this.editEmailFun()
+    },
     editPasswordFun() {
       this.$refs.PasswordModal.visible = true
     },
@@ -165,7 +174,17 @@ export default {
       this.$refs.PhoneModal.visible = true
     },
     editEmailFun() {
-      this.$refs.EmailModal.visible = true
+      if (this.$refs.EmailModal.pageStatus === 2) {
+        this.$refs.PhoneModal.visible = true
+        if (this.pageStatus === 2 && this.$refs.EmailModal.pageStatus === 2) {
+          console.log(123)
+          this.$refs.EmailModal.visible = true
+          this.pageStatus = 1
+        }
+      } else {
+        this.$refs.EmailModal.visible = true
+      }
+      // this.$refs.EmailModal.visible = true
     },
   },
 
