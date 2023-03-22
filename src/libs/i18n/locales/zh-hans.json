@@ -294,12 +294,13 @@
     "nameAndMobile": "请输入客户名称/电话",
     "deviceInputRequired": "必填，设备名称用于设备。例:收银台专用",
     "enterEmail": "输入接收设备码的邮箱地址",
-    "enterDeviceCodeMobile": "输入接收设备码的手机号码",
     "enterDeviceCode": "请输入设备名称/设备码",
     "enterCategoryName": "请输入分类名称",
     "smsTemplate": "输入短信内容，可混合插入变量",
     "enterContent": "请输入内容"
   },
+  "enterDeviceCodeMobile": "输入接收设备码的手机号码",
+
 
 
   "confirm": {
@@ -457,5 +458,6 @@
   "forgotRemark": "请先输入您的手机号并进行短信验证",
   "resetPassword": "重置密码",
   "backToLogin": "返回登录",
-  "tableNoData": "没有数据"
+  "tableNoData": "没有数据",
+  "bindEmail": "绑定邮箱"
 }
