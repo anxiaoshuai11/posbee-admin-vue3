@@ -66,7 +66,7 @@ export function bind_email(params) {
 // 发送邮箱验证码
 export function send_email(data) {
   return request({
-    url: `/merchant/account/email/send?email=${data}`,
+    url: `merchant/account/email/send?email=${data}`,
     method: 'post',
   })
 }
@@ -74,7 +74,7 @@ export function send_email(data) {
 // 验证旧邮箱
 export function old_email(params) {
   return request({
-    url: '/merchant/account/verify/email/old',
+    url: 'merchant/account/verify/email/old',
     method: 'post',
     data: params,
   })
@@ -83,8 +83,26 @@ export function old_email(params) {
 // 更新邮箱
 export function update_email(params) {
   return request({
-    url: '/merchant/account/verify/email/reset',
+    url: 'merchant/account/verify/email/reset',
     method: 'post',
     data: params,
+  })
+}
+
+
+//通用的获取手机验证码接口/merchant/account/mobile/sms/send/common?mobile=2087444184
+export function get_mobile_validate_code(params) {
+  return request({
+    url: 'merchant/account/mobile/sms/send/common',
+    method: 'post',
+    params,
+  })
+}
+//通用校验校验手机验证码的接口/merchant/account/mobile/sms/verify/common?mobile=2087444184&verifyCode
+export function check_mobile_validate_code(params) {
+  return request({
+    url: 'merchant/account/mobile/sms/verify/common',
+    method: 'post',
+    params,
   })
 }

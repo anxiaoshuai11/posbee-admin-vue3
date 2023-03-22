@@ -18,7 +18,7 @@
       <b-row>
         <b-col lg="12" md="12" sm="12">
           <!--原手机号码-->
-          <b-form-group label="手机号码">
+          <b-form-group :label="$t('mobile')">
             <b-input-group>
               <b-input-group-prepend>
                 <b-dropdown
@@ -42,38 +42,7 @@
       <b-row class="mb-20">
         <b-col lg="12" md="12" sm="12">
           <!--验证码-->
-          <b-form-group :label="$t('verificationCode')">
-            <validation-provider
-              #default="{ errors }"
-              :name="$t('verificationCode')"
-              vid="validateCode"
-              rules="required"
-            >
-              <b-input-group
-                class="input-group-merge"
-                :class="errors.length > 0 ? 'is-invalid' : null"
-              >
-                <b-form-input
-                  v-model="phoneValidateCode"
-                  :state="errors.length > 0 ? false : null"
-                  class="form-control-merge"
-                  name="validate-code"
-                  :placeholder="$t('verificationCode')"
-                />
-                <b-input-group-append>
-                  <b-button
-                    style="width: 8.5rem"
-                    variant="primary"
-                    :disabled="codeBtnDisabled"
-                    @click="sendValidateCodeFun"
-                  >
-                    {{ codeBtnText }}
-                  </b-button>
-                </b-input-group-append>
-              </b-input-group>
-              <small class="text-danger">{{ errors[0] }}</small>
-            </validation-provider>
-          </b-form-group>
+          <ValidateCode v-model="phoneValidateCode" @click="sendValidateCodeFun"></ValidateCode>
         </b-col>
       </b-row>
     </validation-observer>
@@ -100,39 +69,7 @@
       <b-row class="mb-20">
         <b-col lg="12" md="12" sm="12">
           <!--验证码-->
-          <b-form-group :label="$t('verificationCode')">
-            <validation-provider
-              #default="{ errors }"
-              :name="$t('verificationCode')"
-              vid="validateCode"
-              rules="required"
-            >
-              <b-input-group
-                class="input-group-merge"
-                :class="errors.length > 0 ? 'is-invalid' : null"
-              >
-                <b-form-input
-                  v-model="oldEmailCode"
-                  :state="errors.length > 0 ? false : null"
-                  class="form-control-merge"
-                  name="validate-code"
-                  :placeholder="$t('verificationCode')"
-                />
-                <b-input-group-append>
-                  <!--  -->
-                  <b-button
-                    style="width: 8.5rem"
-                    variant="primary"
-                    :disabled="codeBtnDisabled"
-                    @click="sendValidateCodeFun"
-                  >
-                    {{ codeBtnText }}
-                  </b-button>
-                </b-input-group-append>
-              </b-input-group>
-              <small class="text-danger">{{ errors[0] }}</small>
-            </validation-provider>
-          </b-form-group>
+          <ValidateCode v-model="oldEmailCode" @click="sendValidateCodeFun"></ValidateCode>
         </b-col>
       </b-row>
     </validation-observer>
@@ -170,38 +107,8 @@
           md="12"
           sm="12"
         >
-          <b-form-group :label="$t('verificationCode')">
-            <validation-provider
-              #default="{ errors }"
-              :name="$t('verificationCode')"
-              vid="validateCode"
-              rules="required"
-            >
-              <b-input-group
-                class="input-group-merge"
-                :class="errors.length > 0 ? 'is-invalid' : null"
-              >
-                <b-form-input
-                  v-model="newEmailCode"
-                  :state="errors.length > 0 ? false : null"
-                  class="form-control-merge"
-                  name="validate-code"
-                  :placeholder="$t('verificationCode')"
-                />
-                <b-input-group-append>
-                  <b-button
-                    style="width: 8.5rem"
-                    variant="primary"
-                    :disabled="codeBtnDisabled"
-                    @click="sendValidateCodeFun"
-                  >
-                    {{ codeBtnText }}
-                  </b-button>
-                </b-input-group-append>
-              </b-input-group>
-              <small class="text-danger">{{ errors[0] }}</small>
-            </validation-provider>
-          </b-form-group>
+          <!--验证码-->
+          <ValidateCode v-model="newEmailCode" @click="sendValidateCodeFun"></ValidateCode>
         </b-col>
       </b-row>
     </validation-observer>
@@ -215,18 +122,19 @@ import {
   send_email,
   old_email,
   update_email,
-  check_verify_reset,
-  send_oldMobile_sms
+  check_mobile_validate_code,
+  get_mobile_validate_code
 } from '@/api/modules/account'
 import {mapState} from 'vuex'
+import ValidateCode from '@/components/ValidateCode/ValidateCode'
 
 export default {
+  components: {
+    ValidateCode
+  },
   data() {
     return {
       visible: false,
-      codeBtnDisabled: false,
-      countDown: 60,
-      codeBtnText: '',
       //手机验证码
       phoneValidateCode: '',
       // 当前的进度
@@ -249,38 +157,15 @@ export default {
     },
     modalTitle() {
       const {userInfo} = this
-      return userInfo.email ? this.$t('editEmail') : '绑定邮箱'
+      return userInfo.email ? this.$t('editEmail') : this.$t('bindEmail')
     }
   },
   watch: {
-    codeBtnDisabled(newVal) {
-      if (!newVal) {
-        return
-      }
-      clearInterval(this.countDownInterval)
-      this.countDownInterval = setInterval(() => {
-        if (this.countDown <= 0) {
-          clearInterval(this.countDownInterval)
-          // 获取验证码
-          this.codeBtnText = this.$t('getVerCode')
-          this.codeBtnDisabled = false
-          return
-        }
-        this.countDown -= 1
-        this.codeBtnText = `${this.countDown} S`
-      }, 1000)
-    },
     pageStatus() {
-      clearInterval(this.countDownInterval)
       this.newEmail = ''
-      this.countDown = 60
-      // 获取验证码
-      this.codeBtnText = this.$t('getVerCode')
       this.validateCode = ''
-      this.codeBtnDisabled = false
     },
     visible(newVal) {
-      this.codeBtnText = this.$t('getVerCode')
       this.oldEmail = this.userInfo.email
       if (!newVal) {
         this.$nextTick(() => {
@@ -317,11 +202,11 @@ export default {
         if (!success) {
           return
         }
-        check_verify_reset({
+        check_mobile_validate_code({
+          mobile: this.userInfo.mobile,
           verifyCode: this.phoneValidateCode,
         }).then(() => {
           this.pageStatus = 3
-          this.codeBtnDisabled = true
         })
       })
     },
@@ -336,7 +221,6 @@ export default {
           verificationCode: this.oldEmailCode,
         }).then(() => {
           this.validateCode = ''
-          this.codeBtnDisabled = false
           this.pageStatus = 3
         })
       })
@@ -357,7 +241,8 @@ export default {
             this.newEmail = ''
             this.validateCode = ''
             this.$store.dispatch('user/getAccountDetail')
-            this.$message.success('更新邮箱成功')
+            //更新邮箱成功
+            this.$message.success()
             this.visible = false
             this.pageStatus = 1
           })
@@ -370,24 +255,17 @@ export default {
             this.visible = false
             this.pageStatus = 1
             this.$store.dispatch('user/getAccountDetail')
-            this.$message.success('绑定成功')
+            this.$message.success()
           })
         }
       })
     },
     sendValidateCodeFun() {
-      if(this.codeBtnDisabled) {
-        return
-      }
       const {pageStatus} = this
-      clearInterval(this.countDownInterval)
-      this.countDown = 60
-      this.codeBtnDisabled = true
-      this.codeBtnText = `${this.countDown} S`
 
       //绑定邮箱先验证手机号
       if(pageStatus === 1) {
-        send_oldMobile_sms({ mobile: this.userInfo.mobile }).then((res) => {})
+        get_mobile_validate_code({ mobile: this.userInfo.mobile }).then((res) => {})
       }else if (pageStatus === 2) {
         send_email(this.oldEmail).then(() => {
           // 成功提示

@@ -50,38 +50,7 @@
           sm="12"
         >
           <!--验证码-->
-          <b-form-group :label="$t('verificationCode')">
-            <validation-provider
-              #default="{ errors }"
-              :name="$t('verificationCode')"
-              vid="validateCode"
-              rules="required"
-            >
-              <b-input-group
-                class="input-group-merge"
-                :class="errors.length > 0 ? 'is-invalid' : null"
-              >
-                <b-form-input
-                  v-model="oldValidateCode"
-                  :state="errors.length > 0 ? false : null"
-                  class="form-control-merge"
-                  name="validate-code"
-                  :placeholder="$t('verificationCode')"
-                />
-                <b-input-group-append>
-                  <b-button
-                    style="width: 8.5rem"
-                    variant="primary"
-                    :disabled="codeBtnDisabled"
-                    @click="sendValidateCodeFun"
-                  >
-                    {{ codeBtnText }}
-                  </b-button>
-                </b-input-group-append>
-              </b-input-group>
-              <small class="text-danger">{{ errors[0] }}</small>
-            </validation-provider>
-          </b-form-group>
+          <ValidateCode v-model="oldValidateCode" @click="sendValidateCodeFun"></ValidateCode>
         </b-col>
       </b-row>
     </validation-observer>
@@ -133,39 +102,7 @@
           md="12"
           sm="12"
         >
-          <!--验证码-->
-          <b-form-group :label="$t('verificationCode')">
-            <validation-provider
-              #default="{ errors }"
-              :name="$t('verificationCode')"
-              vid="validateCode"
-              rules="required"
-            >
-              <b-input-group
-                class="input-group-merge"
-                :class="errors.length > 0 ? 'is-invalid' : null"
-              >
-                <b-form-input
-                  v-model="newValidateCode"
-                  :state="errors.length > 0 ? false : null"
-                  class="form-control-merge"
-                  name="validate-code"
-                  :placeholder="$t('verificationCode')"
-                />
-                <b-input-group-append>
-                  <b-button
-                    style="width: 8.5rem"
-                    variant="primary"
-                    :disabled="codeBtnDisabled"
-                    @click="sendValidateCodeFun"
-                  >
-                    {{ codeBtnText }}
-                  </b-button>
-                </b-input-group-append>
-              </b-input-group>
-              <small class="text-danger">{{ errors[0] }}</small>
-            </validation-provider>
-          </b-form-group>
+          <ValidateCode v-model="newValidateCode" @click="sendValidateCodeFun"></ValidateCode>
         </b-col>
       </b-row>
     </validation-observer>
@@ -181,16 +118,17 @@ import {
   reset_mobile,
 } from '@/api/modules/account'
 import { mapState } from 'vuex'
+import ValidateCode from '@/components/ValidateCode/ValidateCode'
 
 export default {
+  components: {
+    ValidateCode
+  },
   data() {
     return {
       visible: false,
-      codeBtnDisabled: false,
       // 电话的区号
       areaCode: 'US +1',
-      countDown: 60,
-      codeBtnText: this.$t('getVerCode'),
       // 当前的进度
       pageStatus: 1,
       // 当前的验证码
@@ -210,37 +148,15 @@ export default {
     },
   },
   watch: {
-    codeBtnDisabled(newVal) {
-      if (!newVal) {
-        return
-      }
-      clearInterval(this.countDownInterval)
-      this.countDownInterval = setInterval(() => {
-        if (this.countDown <= 0) {
-          clearInterval(this.countDownInterval)
-          // 获取验证码
-          this.codeBtnText = this.$t('getVerCode')
-          this.codeBtnDisabled = false
-          return
-        }
-        this.countDown -= 1
-        this.codeBtnText = `${this.countDown} S`
-      }, 1000)
-    },
     pageStatus() {
       clearInterval(this.countDownInterval)
       this.newMobile = ''
-      this.countDown = 60
       // 获取验证码
-      this.codeBtnText = this.$t('getVerCode')
       this.validateCode = ''
-      this.codeBtnDisabled = false
     },
     visible(newVal) {
       this.oldMobile = this.userInfo.mobile
       if (!newVal) {
-        this.codeBtnDisabled = false
-        this.countDown = 60
         this.pageStatus = 1
         this.oldValidateCode = ''
         this.newValidateCode = ''
@@ -268,8 +184,6 @@ export default {
             verifyCode: this.oldValidateCode,
           }).then(() => {
             this.pageStatus = 2
-            this.codeBtnDisabled = true
-            this.visible = false
           })
         })
       } else {
@@ -289,21 +203,13 @@ export default {
       }
     },
     sendValidateCodeFun() {
-      if (this.codeBtnDisabled) {
-        return
-      }
-      clearInterval(this.countDownInterval)
-      this.countDown = 60
-      this.codeBtnDisabled = true
-      this.codeBtnText = `${this.countDown} S`
-
       if (this.pageStatus === 1) {
         send_oldMobile_sms({ mobile: this.oldMobile }).then((res) => {})
       } else {
         send_newMobile_sms({ mobile: this.newMobile }).then((res) => {})
       }
     },
-  },
+  }
 }
 
 </script>

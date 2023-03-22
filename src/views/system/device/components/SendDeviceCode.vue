@@ -96,7 +96,8 @@
               typeName: deviceType.label,
               merchantName: merchantDetail.merchantName,
             }).then(() => {
-              this.$message.success('发送成功')
+              //发送成功
+              this.$message.success()
             })
           })()
         }
