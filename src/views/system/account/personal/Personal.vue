@@ -59,13 +59,12 @@
           >
         </div>
         <div class="mt-16 mb-28">
-          <!-- 没有邮箱显示默认邮箱 -->
-          {{ email ? email : `zbsxxx@post.com` }}
+          {{ userInfo.email || `-` }}
         </div>
         <b-button
           v-ripple.400="'rgba(113, 102, 240, 0.15)'"
           variant="primary"
-          class="w-lg-98 d-flex align-items-center justify-content-center"
+          class="w-lg-112 d-flex align-items-center justify-content-center"
           style="height: 30px"
           @click="editEmailFun"
         >
@@ -106,10 +105,7 @@
       >
         <!-- 添加锁 -->
         <div>
-          <img
-            src="../../../../assets/image/account/account-psw.svg"
-            alt=""
-          >
+          <img src="../../../../assets/image/account/account-psw.svg" alt="">
         </div>
         <div class="mt-16 mb-28">
           * * * * * * * *
@@ -125,70 +121,48 @@
         </b-button>
       </b-col>
     </b-row>
-    <PasswordModal ref="PasswordModal" />
-    <NameModal ref="NameModal" />
-    <PhoneModal
-      ref="PhoneModal"
-      @changePageStatus="getPageStatus"
-    />
-    <EmailModal ref="EmailModal" />
+    <PasswordModal ref="PasswordModal"/>
+    <NameModal ref="NameModal"/>
+    <PhoneModal ref="PhoneModal"/>
+    <EmailModal ref="EmailModal"/>
   </div>
 </template>
 
 <script>
-import { mapState } from 'vuex'
-import store from '@/store'
-import PasswordModal from './components/PasswordModal.vue'
-import NameModal from './components/NameModal.vue'
-import PhoneModal from './components/PhoneModal.vue'
-import EmailModal from './components/EmailModal.vue'
+  import {mapState} from 'vuex'
+  import PasswordModal from './components/PasswordModal.vue'
+  import NameModal from './components/NameModal.vue'
+  import PhoneModal from './components/PhoneModal.vue'
+  import EmailModal from './components/EmailModal.vue'
 
-export default {
-  components: {
-    PasswordModal,
-    NameModal,
-    PhoneModal,
-    EmailModal,
-  },
-  data() {
-    return {
-      email: store.state.user.userInfo.email,
-      pageStatus: 1,
-    }
-  },
-  computed: {
-    ...mapState('user', ['userInfo', 'merchantDetail']),
-  },
-  methods: {
-    getPageStatus(data) {
-      this.pageStatus = data
-      this.editEmailFun()
+  export default {
+    components: {
+      PasswordModal,
+      NameModal,
+      PhoneModal,
+      EmailModal,
     },
-    editPasswordFun() {
-      this.$refs.PasswordModal.visible = true
+    data() {
+      return {}
     },
-    editNameFun() {
-      this.$refs.NameModal.visible = true
+    computed: {
+      ...mapState('user', ['userInfo', 'merchantDetail']),
     },
-    editPhoneFun() {
-      this.$refs.PhoneModal.visible = true
-    },
-    editEmailFun() {
-      if (this.$refs.EmailModal.pageStatus === 2) {
+    methods: {
+      editPasswordFun() {
+        this.$refs.PasswordModal.visible = true
+      },
+      editNameFun() {
+        this.$refs.NameModal.visible = true
+      },
+      editPhoneFun() {
         this.$refs.PhoneModal.visible = true
-        if (this.pageStatus === 2 && this.$refs.EmailModal.pageStatus === 2) {
-          console.log(123)
-          this.$refs.EmailModal.visible = true
-          this.pageStatus = 1
-        }
-      } else {
+      },
+      editEmailFun() {
         this.$refs.EmailModal.visible = true
-      }
-      // this.$refs.EmailModal.visible = true
+      },
     },
-  },
-
-}
+  }
 
 </script>
 

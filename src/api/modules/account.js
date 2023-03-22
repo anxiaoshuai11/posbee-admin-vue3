@@ -81,7 +81,7 @@ export function old_email(params) {
 }
 
 // 更新邮箱
-export function reset_email(params) {
+export function update_email(params) {
   return request({
     url: '/merchant/account/verify/email/reset',
     method: 'post',

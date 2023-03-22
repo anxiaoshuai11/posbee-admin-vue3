@@ -21,7 +21,7 @@
           md="12"
           sm="12"
         >
-          <!--原手机号码-->
+          <!--手机号码-->
           <b-form-group :label="$t('originalMobile')">
             <b-input-group>
               <b-input-group-prepend>
@@ -264,20 +264,11 @@ export default {
             return
           }
 
-          // 不验证手机号码直接跳过
-          // this.pageStatus = 2
-          // this.codeBtnDisabled = true
-          // // 传递 pageStatus = 2
-          // this.$emit('changePageStatus', 2)
-          // this.visible = false
-
           check_verify_reset({
             verifyCode: this.oldValidateCode,
           }).then(() => {
             this.pageStatus = 2
             this.codeBtnDisabled = true
-            // 传递 pageStatus = 2
-            this.$emit('changePageStatus', 2)
             this.visible = false
           })
         })
@@ -296,7 +287,7 @@ export default {
         })
       }
     },
-    async sendValidateCodeFun() {
+    sendValidateCodeFun() {
       if (this.codeBtnDisabled) {
         return
       }
@@ -306,11 +297,9 @@ export default {
       this.codeBtnText = `${this.countDown} S`
 
       if (this.pageStatus === 1) {
-        // 接口有问题
-        await send_oldMobile_sms({ mobile: this.oldMobile }).then(() => {
-        })
+        send_oldMobile_sms({ mobile: this.oldMobile }).then((res) => {})
       } else {
-        await send_newMobile_sms({ mobile: this.newMobile }).then(() => {})
+        send_newMobile_sms({ mobile: this.newMobile }).then((res) => {})
       }
     },
   },
