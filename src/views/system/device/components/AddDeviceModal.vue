@@ -81,8 +81,7 @@
           <div class="color333">3、{{ $t('startApp') }}</div>
         </div>
         <!--设备码-->
-        <div class="color333 font-weight-bolder mt-40">{{ $t('deviceCode') }}</div>
-        <div class="codeWrp d-inline-block mb-40">{{ deviceInfo.deviceCode }}</div>
+        <DeviceCode :deviceCode="deviceInfo.deviceCode"></DeviceCode>
         <!-- 设备信息 -->
         <!--下载POS App-->
         <DownloadApp :deviceType="deviceForm.deviceType"></DownloadApp>
@@ -101,6 +100,7 @@ import vSelect from 'vue-select'
 import AppendInput from '@/components/AppendInput/AppendInput.vue'
 import SendDeviceCode from './SendDeviceCode'
 import DownloadApp from './DownloadApp'
+import DeviceCode from './DeviceCode'
 import { mapState } from 'vuex'
 import {
   creat_device,
@@ -112,7 +112,8 @@ export default {
     vSelect,
     AppendInput,
     SendDeviceCode,
-    DownloadApp
+    DownloadApp,
+    DeviceCode
   },
   props: {
     // 产品
@@ -130,7 +131,7 @@ export default {
         remark: '',
       },
       // 当前的步骤
-      stepsActive: 2,
+      stepsActive: 1,
       // 新建设备返回的信息包含设备码
       deviceInfo: {},
     }
@@ -204,16 +205,6 @@ export default {
 
 <style lang="scss" scoped>
   @import '@core/scss/vue/libs/vue-select.scss';
-  .codeWrp{
-    padding: 1.28rem 3.42rem;
-    background-color: #FAFBFF;
-    font-size: 2.28rem;
-    color: #8A30FF;
-    letter-spacing: 1.5rem;
-    font-weight: bolder;
-  }
-
-
   .remark, .addSuccess{
     div{
       line-height: 2rem;

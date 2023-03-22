@@ -88,15 +88,17 @@
       sendDeviceFun() {
         const {sendFrom, deviceInfo, deviceType, merchantDetail} = this
         if(sendFrom.email || sendFrom.mobile) {
-          send_device({
-            deviceCode: deviceInfo.deviceCode,
-            email: sendFrom.email,
-            mobile: sendFrom.mobile,
-            typeName: deviceType.label,
-            merchantName: merchantDetail.merchantName,
-          }).then(() => {
-            this.$message.success('发送成功')
-          })
+          this.debounceFun(() => {
+            send_device({
+              deviceCode: deviceInfo.deviceCode,
+              email: sendFrom.email,
+              mobile: sendFrom.mobile,
+              typeName: deviceType.label,
+              merchantName: merchantDetail.merchantName,
+            }).then(() => {
+              this.$message.success('发送成功')
+            })
+          })()
         }
       },
     }

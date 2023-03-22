@@ -49,11 +49,8 @@
               />
             </b-form-group>
           </b-col>
-          <div v-if="curItem.isBind === 0" class="mt-30">
-            <!--设备码-->
-            <div class="color333 font-weight-bolder mb-12">{{ $t('deviceCode') }}</div>
-            <div class="codeWrp font-weight-bolder d-inline-block">{{ curItem.deviceCode }}</div>
-          </div>
+          <!--设备码-->
+          <DeviceCode v-if="curItem.isBind === 0" class="mt-30" :deviceCode="curItem.deviceCode"></DeviceCode>
         </b-col>
       </b-row>
     </validation-observer>
@@ -75,6 +72,7 @@
 import vSelect from 'vue-select'
 import SendDeviceCode from './SendDeviceCode'
 import DownloadApp from './DownloadApp'
+import DeviceCode from './DeviceCode'
 import { mapState } from 'vuex'
 import { update_device } from '@/api/modules/setting'
 
@@ -82,7 +80,8 @@ export default {
   components: {
     vSelect,
     SendDeviceCode,
-    DownloadApp
+    DownloadApp,
+    DeviceCode
   },
   props: {
     // 产品
