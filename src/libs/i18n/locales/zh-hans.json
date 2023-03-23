@@ -459,5 +459,6 @@
   "resetPassword": "重置密码",
   "backToLogin": "返回登录",
   "tableNoData": "没有数据",
+  "emailNotBound": "还未绑定邮箱",
   "bindEmail": "绑定邮箱"
 }

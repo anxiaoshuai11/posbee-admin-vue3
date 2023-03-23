@@ -57,7 +57,7 @@
           <div>
             <img src="../../../../assets/image/account/account-email.svg" alt="">
           </div>
-          <div class="mt-16 mb-28">{{ userInfo.email || `-` }}</div>
+          <div class="mt-16 mb-28">{{ userInfo.email || $t('emailNotBound') }}</div>
           <b-button
             v-ripple.400="'rgba(113, 102, 240, 0.15)'"
             variant="primary"
@@ -65,7 +65,7 @@
             style="height: 30px"
             @click="editEmailFun"
           >
-            {{ $t('goToEdit') }}
+            {{ userInfo.email ? $t('goToEdit') : $t('bindEmail')}}
           </b-button>
         </div>
       </b-col>
