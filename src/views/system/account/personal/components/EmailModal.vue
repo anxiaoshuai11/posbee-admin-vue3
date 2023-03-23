@@ -88,13 +88,10 @@
               #default="{ errors }"
               :name="$t('newMailbox')"
               vid="newEmail"
-              rules="required"
+              rules="required|email"
             >
               <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
-                <b-form-input
-                  v-model="newEmail"
-                  :placeholder="$t('newMailbox')"
-                />
+                <b-form-input v-model="newEmail" :placeholder="$t('newMailbox')"/>
               </b-input-group>
               <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -102,11 +99,7 @@
         </b-col>
       </b-row>
       <b-row class="mb-20">
-        <b-col
-          lg="12"
-          md="12"
-          sm="12"
-        >
+        <b-col lg="12" md="12" sm="12">
           <!--验证码-->
           <ValidateCode v-model="newEmailCode" @click="sendValidateCodeFun"></ValidateCode>
         </b-col>
