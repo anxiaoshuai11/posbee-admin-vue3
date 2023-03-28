@@ -1,22 +1,27 @@
 <template>
   <div @click.stop>
-    <div
-      class="customizer pl-32 pt-32 pl-xs-24"
-      :class="{'open': isCustomizerOpen}"
+    <b-sidebar
+      :visible="isCustomizerOpen"
+      bg-variant="white"
+      right
+      no-header
+      shadow
     >
-      <div class="color999 mb-16">{{$t('directory')}}</div>
-      <a href="javascript:void(0);"  v-for="(item, index) in position" :key="index">
-        <div
-          ref="position"
-          class="position color333 mb-16"
-          :class="item.active ? 'position-active' : ''"
-          @click.stop="scrollToFun(index)"
-        >
-          <div v-if="item.secondTitle" class="secondTitle">{{item.label}}</div>
-          <div v-else>{{item.label}}</div>
-        </div>
-      </a>
-    </div>
+      <div class="pl-32 pt-32 pl-xs-24">
+        <div class="color999 mb-16">{{$t('directory')}}</div>
+        <a href="javascript:void(0);"  v-for="(item, index) in position" :key="index">
+          <div
+            ref="position"
+            class="position color333 mb-16"
+            :class="item.active ? 'position-active' : ''"
+            @click.stop="scrollToFun(index)"
+          >
+            <div v-if="item.secondTitle" class="secondTitle">{{item.label}}</div>
+            <div v-else>{{item.label}}</div>
+          </div>
+        </a>
+      </div>
+    </b-sidebar>
     <div class="flex-btn">
       <b-button
         v-ripple.400="'rgba(255, 255, 255, 0.15)'"
@@ -102,9 +107,9 @@ export default {
 <style lang="scss" scoped>
 @import '~@core/scss/base/bootstrap-extended/include';
 @import '~@core/scss/base/components/variables-dark';
-.customizer{
-  width: 13.42rem;
-}
+  ::v-deep .b-sidebar{
+    width: 17rem;
+  }
   .position{
     cursor: pointer;
   }
