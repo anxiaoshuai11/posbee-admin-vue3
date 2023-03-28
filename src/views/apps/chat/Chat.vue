@@ -108,16 +108,15 @@
         </vue-perfect-scrollbar>
 
         <!-- Message Input -->
-        <b-form class="chat-app-form" @submit.prevent="sendMessage">
+        <!--<b-form class="chat-app-form" @submit.prevent="sendMessage">
           <b-input-group class="input-group-merge form-send-message mr-1">
             <b-form-input
               v-model="chatInputMessage"
               :placeholder="$t('enterYourMessage')"
             />
           </b-input-group>
-          <!--Send-->
           <b-button variant="primary" type="submit" class="ws-noWrp"> {{$t('send')}} </b-button>
-        </b-form>
+        </b-form>-->
       </div>
     </section>
 
