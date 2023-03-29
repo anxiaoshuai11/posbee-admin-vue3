@@ -56,7 +56,7 @@
 <script>
   import vSelect from 'vue-select'
   import {send_device} from '@/api/modules/setting'
-  import {mapState} from 'vuex'
+  import {mapGetters} from 'vuex'
 
   export default {
     components: {
@@ -82,11 +82,11 @@
       }
     },
     computed: {
-      ...mapState('user', ['merchantDetail'])
+      ...mapGetters('user', ['merchantName']),
     },
     methods: {
       sendDeviceFun() {
-        const {sendFrom, deviceInfo, deviceType, merchantDetail} = this
+        const {sendFrom, deviceInfo, deviceType} = this
         if(sendFrom.email || sendFrom.mobile) {
           this.debounceFun(() => {
             send_device({
@@ -94,7 +94,7 @@
               email: sendFrom.email,
               mobile: sendFrom.mobile,
               typeName: deviceType.label,
-              merchantName: merchantDetail.merchantName,
+              merchantName: this.merchantName,
             }).then(() => {
               //发送成功
               this.$message.success()
