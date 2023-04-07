@@ -82,7 +82,6 @@
     watch: {
       weekTime: {
         handler(newVal) {
-          console.log("===执了", newVal)
           this.$emit('input', newVal)
         },
         deep: true
