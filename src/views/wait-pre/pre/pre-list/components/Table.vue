@@ -112,15 +112,16 @@
       },
     },
     data() {
+      //1->预约时间升序 2->预约时间降序 3->创建时间升序 4->创建时间降序
       this.sortArr = [
         //预约时间降序
-        {sort: 1, sortBy: 'reservationTime', sortDesc: true},
+        {sort: 2, sortBy: 'reservationTime', sortDesc: true},
         //预约时间升序
-        {sort: 2, sortBy: 'reservationTime', sortDesc: false},
+        {sort: 1, sortBy: 'reservationTime', sortDesc: false},
         //创建时间 降序
-        {sort: 3, sortBy: 'createTime', sortDesc: true},
+        {sort: 4, sortBy: 'createTime', sortDesc: true},
         //创建时间升序
-        {sort: 4, sortBy: 'createTime', sortDesc: false},
+        {sort: 3, sortBy: 'createTime', sortDesc: false},
       ]
       return {
         //点击时的当前列表信息
