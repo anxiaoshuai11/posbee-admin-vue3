@@ -24,10 +24,10 @@
           clearInterval(this.timmer)
         }
 
-        this.timmer = setInterval(() => {
-          // console.log(`${new Date()}:::startHeartBeat`)
-          this.ws.send(JSON.stringify({msg: `${new Date()}:::client send heart beat`}))
-        }, 3000)
+        // this.timmer = setInterval(() => {
+        //   // console.log(`${new Date()}:::startHeartBeat`)
+        //   this.ws.send(JSON.stringify({msg: `${new Date()}:::client send heart beat`}))
+        // }, 3000)
       },
       initWebSocket() {
         //wss地址
