@@ -181,7 +181,8 @@
         pagination: {
           pageSize: 10,
           pageNum: 1,
-        }
+        },
+        orderby: 'createTime desc'
       }
     },
     computed: {
@@ -216,7 +217,10 @@
         if(pagination) {
           this.pagination = pagination
         }
-        this.getWaitList(this.status, orderby)
+        if(orderby) {
+          this.orderby = orderby
+        }
+        this.getWaitList(this.status)
       });
     },
     methods: {
@@ -260,7 +264,7 @@
       tableHeaderChange(val) {
         this.tableColumns = val
       },
-      getWaitList(status, orderby) {
+      getWaitList(status) {
         let params = {
           kewords: this.kewords,
           merchantId: this.userInfo.merchantId,
@@ -270,7 +274,7 @@
           sortType: '',
           startTime: this.startTime,
           endTime: this.endTime,
-          orderby: orderby || 'createTime desc',
+          orderby: this.orderby,
           ...this.pagination
         }
         get_wait_list(params).then(res => {
