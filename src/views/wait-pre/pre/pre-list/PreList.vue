@@ -173,6 +173,8 @@
           pageSize: 10,
           pageNum: 1
         },
+        //列表的排序
+        orderby: 4,
         totalRows: 0
       }
     },
@@ -208,7 +210,10 @@
         if(pagination) {
           this.pagination = pagination
         }
-        this.getPreList(this.status, sort)
+        if(sort) {
+          this.orderby = sort
+        }
+        this.getPreList(this.status)
       });
     },
     methods: {
@@ -264,14 +269,14 @@
       tableHeaderChange(val) {
         this.tableColumns = val
       },
-      getPreList(status, sort) {
+      getPreList(status) {
         let params = {
           merchantId: this.userInfo.merchantId,
           keyword: this.keyword,
           status: status ? status : this.status,
           joinType: this.joinType,
-          //1预约时间降序，2预约时间升序，3创建时间 降序， 4创建时间升序
-          sort: sort || 1,
+          //1->预约时间升序 2->预约时间降序 3->创建时间升序 4->创建时间降序
+          sort: this.orderby,
           startTime: this.startTime,
           endTime: this.endTime,
           pageVO: {
