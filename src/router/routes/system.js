@@ -6,7 +6,7 @@ export default [
     meta: {
       resource: 'ACCOUNT',
       action: 'read',
-      contentClass: 'content-f5f5f',
+      contentClass: 'bg-f5f5f5',
     },
   },
   {
@@ -16,7 +16,7 @@ export default [
     meta: {
       resource: 'device',
       action: 'read',
-      contentClass: 'content-f5f5f',
+      contentClass: 'bg-f5f5f5',
     },
   },
 ]

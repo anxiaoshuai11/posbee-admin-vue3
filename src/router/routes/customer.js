@@ -82,7 +82,7 @@ export default [
     meta: {
       resource: 'TAG',
       action: 'read',
-      contentClass: 'content-f5f5f',
+      contentClass: 'bg-f5f5f5',
     },
   },
 ]

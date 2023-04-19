@@ -101,7 +101,6 @@
     get_wait_timer,
     merchant_business
   } from '@/api/modules/wait'
-  import TimePicker from '@/components/TimePicker2/TimePicker'
   import {businessHours} from '@/mixins/businessHours'
 
   export default {
@@ -110,7 +109,6 @@
       DaySet,
       WeekSet,
       IntervalSet,
-      TimePicker,
       WaitConfig
     },
     mixins: [businessHours],

@@ -11,6 +11,13 @@ export default {
         route: 'home',
       },
       {
+        //菜单管理
+        title: '菜单',
+        icon: require('../../assets/image/menus/home.svg'),
+        activeIcon: require('../../assets/image/menus/home-active.svg'),
+        route: 'mealMenu',
+      },
+      {
         //等位&预约
         title: 'waitAndReservation',
         icon: require('../../assets/image/menus/wait-pre.svg'),

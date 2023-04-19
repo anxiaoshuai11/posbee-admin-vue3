@@ -6,7 +6,7 @@ export default [
     meta: {
       resource: 'WAIT',
       action: 'read',
-      contentClass: 'content-f5f5f',
+      contentClass: 'bg-f5f5f5',
     },
   },
   {
@@ -16,7 +16,7 @@ export default [
     meta: {
       resource: 'PRE',
       action: 'read',
-      contentClass: 'content-f5f5f',
+      contentClass: 'bg-f5f5f5',
     },
   },
 ]
