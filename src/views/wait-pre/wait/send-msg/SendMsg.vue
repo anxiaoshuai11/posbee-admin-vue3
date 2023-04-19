@@ -93,7 +93,7 @@
       @saveBtn="(val) => saveBtn(val, 'moreTime')"
     >
     </SmsTemplate>
-    <SideNavigation :positionId="positionId" :positionArr="positionArr"></SideNavigation>
+    <RightNavDrawer :positionId="positionId" :positionArr="positionArr"></RightNavDrawer>
   </div>
 </template>
 
@@ -144,7 +144,8 @@
           {id: 'twoWay', label: this.$t('position.twoWay'), secondTitle: true, active: false},
           //更多时间准备
           {id: 'moreTime', label: this.$t('position.moreTime'), secondTitle: true, active: false},
-        ]
+        ],
+        posClass: 'waitMsgPosition'
       }
     },
     computed: {
@@ -152,8 +153,6 @@
     },
     mounted() {
       this.getWaitNotice()
-      let positionDom = document.querySelectorAll('.waitMsgPosition')
-      this.setPagePositionFun(positionDom)
     },
     methods: {
       getWaitNotice() {

@@ -32,6 +32,8 @@ module.exports = {
       // 0.0.0.0配置，可以让loaclhost与本机ip地址都能访问项目
       host: '0.0.0.0',
       port: '80',
+      hot:true,
+      open : true,
       disableHostCheck: true, // 是否关闭用于 DNS 重绑定的 HTTP 请求的 HOST 检查。
       proxy: {
         '/api/': {

@@ -21,7 +21,6 @@
   import SMS from './SMS/SMS'
   import SendMsg from './send-msg/SendMsg'
   import People from './people/People'
-  import {copyText} from '@/utils/copy'
   import {mapState} from 'vuex'
 
   export default {
@@ -58,10 +57,8 @@
         this.tabIndex = val
       },
       copyFun() {
-        copyText({
-          //https://wait.posbee.app/wait/mid-Mto1C7Ht
-          content: `https://wait.posbee.app/wait/mid-${this.merchantDetail.mid}`
-        }).then(() => {
+        const url = `https://wait.posbee.app/wait/mid-${this.merchantDetail.mid}`
+        this.$copyText(url).then(res => {
           //复制预约网址成功！
           this.$message.success(this.$t('copyWaitUrlSuccess'))
         }).catch(() => {

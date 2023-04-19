@@ -18,7 +18,7 @@ import waitPre from './routes/wait-pre'
 import home from './routes/home'
 import system from './routes/system'
 import customer from './routes/customer'
-import mealMenu from './routes/meal-menu'
+import meal from './routes/meal'
 
 Vue.use(VueRouter)
 
@@ -43,7 +43,7 @@ const router = new VueRouter({
     // 系统管理
     ...system,
     ...customer,
-    ...mealMenu,
+    ...meal,
     {
       path: '*',
       redirect: 'error-404',

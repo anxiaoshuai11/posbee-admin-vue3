@@ -39,7 +39,7 @@ import './utils/form'
 import './utils/element'
 
 // 全局引入自定义组件
-import './utils/MyComponents'
+import './utils/components'
 
 import { langReplace, debounceFun, throttleFun } from './utils/tools'
 

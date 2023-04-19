@@ -8,7 +8,8 @@ import CheckBtn from '@/components/CheckBtn/CheckBtn.vue'
 import SmsEditor from '@/components/SmsEditor/SmsEditor.vue'
 import LineTitle from '@/components/LineTitle/LineTitle.vue'
 import IconCloseSVG from '@/components/IconCloseSVG/IconCloseSVG.vue'
-import SideNavigation from '@/components/SideNavigation/SideNavigation.vue'
+import RightNavDrawer from '@/components/RightNavDrawer/RightNavDrawer.vue'
+import SubNav from '@/components/SubNav/SubNav.vue'
 import MobileDatePicker from '@/components/MobileDatePicker/MobileDatePicker.vue'
 import MoveSort from '@/components/MoveSort/MoveSort.vue'
 
@@ -20,6 +21,7 @@ Vue.component('CheckBtn', CheckBtn)
 Vue.component('SmsEditor', SmsEditor)
 Vue.component('LineTitle', LineTitle)
 Vue.component('IconCloseSVG', IconCloseSVG)
-Vue.component('SideNavigation', SideNavigation)
+Vue.component('RightNavDrawer', RightNavDrawer)
+Vue.component('SubNav', SubNav)
 Vue.component('MobileDatePicker', MobileDatePicker)
 Vue.component('MoveSort', MoveSort)

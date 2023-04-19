@@ -1,8 +1,12 @@
 export const pagePosition = {
   data() {
     return {
-
+      // posClass: 'waitClass'
     }
+  },
+  mounted() {
+    let positionDom = document.querySelectorAll(`.${this.posClass}`)
+    this.setPagePositionFun(positionDom)
   },
   methods: {
     setPagePositionFun(positionDom) {

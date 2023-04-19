@@ -120,7 +120,7 @@
       @saveBtn="(val) => saveBtn(val, 'replyAndSeatTime')"
       >
     </SmsTemplate>
-    <SideNavigation :positionId="positionId" :positionArr="positionArr"></SideNavigation>
+    <RightNavDrawer :positionId="positionId" :positionArr="positionArr"></RightNavDrawer>
   </div>
 </template>
 
@@ -183,7 +183,8 @@
           {id: 'seatTime', label: this.$t('position.seatTime'),active: false},
           //有回复时消息
           {id: 'reply', label: this.$t('position.reply'), active: false},
-        ]
+        ],
+        posClass: 'smsPosition'
       }
     },
     computed: {
@@ -191,10 +192,6 @@
     },
     created() {
       this.getWaitSMSinvite()
-    },
-    mounted() {
-      let positionDom = document.querySelectorAll('.smsPosition')
-      this.setPagePositionFun(positionDom)
     },
     methods: {
       saveBtn(val, type) {

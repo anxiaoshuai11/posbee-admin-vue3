@@ -15,7 +15,7 @@ export default {
         title: '菜单',
         icon: require('../../assets/image/menus/home.svg'),
         activeIcon: require('../../assets/image/menus/home-active.svg'),
-        route: 'mealMenu',
+        route: 'meal',
       },
       {
         //等位&预约

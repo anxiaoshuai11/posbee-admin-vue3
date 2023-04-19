@@ -220,7 +220,7 @@
       @saveBtn="ontimeSave"
     >
     </SmsTemplate>
-    <SideNavigation :positionId="positionId" :positionArr="positionArr"></SideNavigation>
+    <RightNavDrawer :positionId="positionId" :positionArr="positionArr"></RightNavDrawer>
   </div>
 </template>
 
@@ -317,6 +317,7 @@
           //预约到点提醒
           {id: 'onTime', label: this.$t('position.onTime'),secondTitle: true, active: false},
         ],
+        posClass: 'smsPrePos'
       }
     },
     computed: {
@@ -329,8 +330,6 @@
     mounted() {
       //获取页面配置
       this.getPageSetting()
-      let positionDom = document.querySelectorAll('.smsPrePos')
-      this.setPagePositionFun(positionDom)
     },
     methods: {
       getPageSetting() {
