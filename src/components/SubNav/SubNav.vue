@@ -20,6 +20,11 @@
       menus: {
         type: Array,
         default: () => []
+      },
+      //右侧容器的id，用于控制滚动
+      containerId: {
+        type: String,
+        default: ''
       }
     },
     data() {
@@ -42,11 +47,13 @@
     },
     methods: {
       changeMenuFun(obj) {
+        //滚动list的容器
+        let containerEle = document.getElementById(this.containerId)
         this.menusArr = this.menusArr.map(item => {
           item.active = item.id === obj.id
           if(item.id === obj.id){
             let ele = document.getElementById(obj.type)
-            window.scrollTo({ top: ele.offsetTop - 100, behavior: "smooth" });
+            containerEle.scrollTo({ top: ele.offsetTop - 100, behavior: "smooth" });
           }
           return item
         })

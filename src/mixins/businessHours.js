@@ -1,3 +1,10 @@
+/**
+*@author: Jarvan
+*@date: 2023-04-19 20:24:37
+*@description: 按天和按周设置营业时间
+*@param:
+*/
+
 import {dateFormate} from '@/utils/time'
 
 export const businessHours = {

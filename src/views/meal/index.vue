@@ -1,5 +1,5 @@
 <template>
-  <SubMenu :options="options" posClass="mealPos"></SubMenu>
+  <SubMenu :options="options" posClass="mealPos" containerId="mealPosContainer"></SubMenu>
 </template>
 
 <script>

@@ -2,8 +2,8 @@
   <div class="subMenu">
     <div class="headerWrp">菜单</div>
     <div class="contentWrp">
-      <SubNav :menus="menus"></SubNav>
-      <div class="modeWrp">
+      <SubNav :menus="menus" :containerId="containerId"></SubNav>
+      <div class="modeWrp" :id="containerId">
         <Card :class="posClass" v-for="(item) in options" :key="item.type" :data="item"></Card>
       </div>
     </div>
@@ -18,6 +18,7 @@
       Card
     },
     props: {
+      //菜单的配置
       options: {
         type: Array,
         default: () => []
@@ -27,12 +28,18 @@
         required: true,
         type: String,
         default: ''
+      },
+      //滚动的容器id
+      containerId: {
+        required: true,
+        type: String,
+        default: ''
       }
     },
     mixins: [pagePosition],
     data(){
       return {
-        
+
       }
     },
     computed: {
@@ -41,9 +48,6 @@
           return item.menus
         }) || []
       },
-    },
-    mounted() {
-
     }
   }
 
@@ -78,6 +82,11 @@
         height: calc(100vh - 250px);
         overflow-x: inherit;
         overflow-y: scroll;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        &::-webkit-scrollbar {
+          display: none;
+        }
       }
     }
   }

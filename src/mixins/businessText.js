@@ -1,3 +1,10 @@
+/**
+*@author: Jarvan
+*@date: 2023-04-19 20:24:06
+*@description: 处理营业时间的方法
+*@param:
+*/
+
 import {formatAMPM} from '@/utils/time'
 
 export const businessText = {
