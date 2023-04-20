@@ -37,6 +37,7 @@ import flatPickr from 'vue-flatpickr-component'
 // import 'flatpickr/dist/flatpickr.css'; // 引入他的css样式
 
 import Ripple from 'vue-ripple-directive'
+import VuePerfectScrollbar from 'vue-perfect-scrollbar'
 
 Vue.component('flat-pickr', flatPickr)
 
@@ -74,3 +75,5 @@ Vue.component('b-form-radio-group', BFormRadioGroup)
 Vue.component('b-form-invalid-feedback', BFormInvalidFeedback)
 Vue.component('b-sidebar', BSidebar)
 Vue.component('b-collapse', BCollapse)
+
+Vue.component('vue-perfect-scrollbar', VuePerfectScrollbar)

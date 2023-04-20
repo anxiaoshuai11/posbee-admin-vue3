@@ -1,6 +1,9 @@
 <template>
   <div class="recommend">
     <Menu></Menu>
+    <div>
+      ds1fsfdsf
+    </div>
   </div>
 </template>
 
@@ -19,5 +22,6 @@
     width: 100%;
     height: calc(100vh - 10rem);
     background-color: #ffffff;
+    display: flex;
   }
 </style>
