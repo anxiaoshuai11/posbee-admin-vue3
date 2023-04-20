@@ -13,33 +13,18 @@
 <script>
   import Card from './componets/Card'
   import {pagePosition} from '@/mixins/pagePosition'
+  import {productOptions} from './config/product'
+
   export default {
     components: {
       Card
     },
-    props: {
-      //菜单的配置
-      options: {
-        type: Array,
-        default: () => []
-      },
-      //用于定位
-      posClass: {
-        required: true,
-        type: String,
-        default: ''
-      },
-      //滚动的容器id
-      containerId: {
-        required: true,
-        type: String,
-        default: ''
-      }
-    },
     mixins: [pagePosition],
     data(){
       return {
-
+        options: productOptions,
+        posClass: 'mealPos',
+        containerId: 'mealPosContainer'
       }
     },
     computed: {
@@ -79,7 +64,7 @@
       justify-content: flex-start;
       .modeWrp{
         width: 100%;
-        height: calc(100vh - 250px);
+        height: calc(100vh - 18rem);
         overflow-x: inherit;
         overflow-y: scroll;
         -ms-overflow-style: none;

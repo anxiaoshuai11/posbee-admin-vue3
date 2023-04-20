@@ -38,6 +38,7 @@ export const resolveNavDataRouteName = (link) => {
 /**
  * Check if nav-link is active
  * @param {Object} link nav-link object
+ * 检查当前页面匹配的左侧菜单按钮
  */
 export const isNavLinkActive = (link) => {
   // Matched routes array of current route
@@ -48,8 +49,7 @@ export const isNavLinkActive = (link) => {
 
   if (!resolveRoutedName) return false
 
-  return matchedRoutes.some(
-    (route) =>
+  return matchedRoutes.some((route) =>
       route.name === resolveRoutedName ||
       route.meta.navActiveLink === resolveRoutedName
   )

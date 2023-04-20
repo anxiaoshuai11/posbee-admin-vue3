@@ -1,7 +1,7 @@
 <template>
   <div class="cardWrp" :id="data.menus.type">
     <div class="title">{{data.menus.label}}</div>
-    <div class="itemWrp" v-for="(item, index) in data.list" :key="index">
+    <div class="itemWrp" v-for="(item, index) in data.list" :key="index" @click="clickItemFun(item)">
       <div class="menuWrp">
         <div class="text">{{item.label}}</div>
         <div class="remark">{{item.remark}}</div>
@@ -24,9 +24,11 @@
         default: () => {}
       }
     },
-    data() {
-      return {
-
+    methods: {
+      clickItemFun(item) {
+        this.$router.push({
+          name: item.name
+        })
       }
     }
   }

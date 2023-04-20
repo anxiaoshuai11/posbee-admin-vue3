@@ -50,11 +50,11 @@
             </b-form-group>
           </b-col>
           <!--设备码-->
-          <DeviceCode v-if="curItem.isBind === 0" class="mt-30" :deviceCode="curItem.deviceCode"></DeviceCode>
+          <DeviceCode v-if="curItem.isBind === 0" class="mt-32" :deviceCode="curItem.deviceCode"></DeviceCode>
         </b-col>
       </b-row>
     </validation-observer>
-    <b-row v-if="curItem.isBind === 0" class="d-flex justify-content-center mt-30 mb-40">
+    <b-row v-if="curItem.isBind === 0" class="d-flex justify-content-center mt-32 mb-40">
       <b-col lg="9" md="12" sm="12">
         <!--下载POS App-->
         <DownloadApp :deviceType="deviceForm.deviceType"></DownloadApp>

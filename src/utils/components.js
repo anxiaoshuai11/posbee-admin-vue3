@@ -12,6 +12,7 @@ import RightNavDrawer from '@/components/RightNavDrawer/RightNavDrawer.vue'
 import SubNav from '@/components/SubNav/SubNav.vue'
 import MobileDatePicker from '@/components/MobileDatePicker/MobileDatePicker.vue'
 import MoveSort from '@/components/MoveSort/MoveSort.vue'
+import SubTitle from '@/components/SubTitle/SubTitle.vue'
 
 Vue.component('AppendInput', AppendInput)
 Vue.component('Modal', Modal)
@@ -25,3 +26,4 @@ Vue.component('RightNavDrawer', RightNavDrawer)
 Vue.component('SubNav', SubNav)
 Vue.component('MobileDatePicker', MobileDatePicker)
 Vue.component('MoveSort', MoveSort)
+Vue.component('SubTitle', SubTitle)
