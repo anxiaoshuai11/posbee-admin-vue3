@@ -1,14 +1,14 @@
 <template>
   <div class="recommend">
-    <GroupMenu></GroupMenu>
+    <Menu></Menu>
   </div>
 </template>
 
 <script>
-  import GroupMenu from './components/GroupMenu'
+  import Menu from './components/Menu'
   export default {
     components: {
-      GroupMenu
+      Menu
     }
   }
 

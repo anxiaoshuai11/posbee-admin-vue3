@@ -30,7 +30,8 @@ import {
   BFormRadio,
   BFormRadioGroup,
   BFormInvalidFeedback,
-  BSidebar
+  BSidebar,
+  BCollapse
 } from 'bootstrap-vue'
 import flatPickr from 'vue-flatpickr-component'
 // import 'flatpickr/dist/flatpickr.css'; // 引入他的css样式
@@ -72,3 +73,4 @@ Vue.component('b-form-radio', BFormRadio)
 Vue.component('b-form-radio-group', BFormRadioGroup)
 Vue.component('b-form-invalid-feedback', BFormInvalidFeedback)
 Vue.component('b-sidebar', BSidebar)
+Vue.component('b-collapse', BCollapse)

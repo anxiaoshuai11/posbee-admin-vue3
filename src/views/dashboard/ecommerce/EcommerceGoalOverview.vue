@@ -60,7 +60,7 @@ import VueApexCharts from 'vue-apexcharts'
 import { $themeColors } from '@themeConfig'
 
 const $strokeColor = '#ebe9f1'
-const $textHeadingColor = '#5e5873'
+const $textHeadingColor = '#333333'
 const $goalStrokeColor2 = '#51e5a8'
 export default {
   components: {

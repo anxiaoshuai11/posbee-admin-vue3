@@ -13,6 +13,8 @@ import SubNav from '@/components/SubNav/SubNav.vue'
 import MobileDatePicker from '@/components/MobileDatePicker/MobileDatePicker.vue'
 import MoveSort from '@/components/MoveSort/MoveSort.vue'
 import SubTitle from '@/components/SubTitle/SubTitle.vue'
+import AppCollapse from '@/components/AppCollapse/AppCollapse.vue'
+import AppCollapseItem from '@/components/AppCollapse/AppCollapseItem.vue'
 
 Vue.component('AppendInput', AppendInput)
 Vue.component('Modal', Modal)
@@ -27,3 +29,5 @@ Vue.component('SubNav', SubNav)
 Vue.component('MobileDatePicker', MobileDatePicker)
 Vue.component('MoveSort', MoveSort)
 Vue.component('SubTitle', SubTitle)
+Vue.component('AppCollapse', AppCollapse)
+Vue.component('AppCollapseItem', AppCollapseItem)
