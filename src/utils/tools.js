@@ -40,7 +40,7 @@ export function debounceFun(fn, delay) {
 //节流函数
 var timer = null
 var startTime = Date.now()
-export function throttleFun(func, delay = 3000) {
+export function throttleFun(func, delay = 1000) {
   return function () {
     // 结束时间
     var curTime = Date.now()

@@ -1,15 +1,15 @@
 <template>
   <div class="w-100">
     <div class="subgroup w-100 mb-20">
-      <b-row class="pt-20 pb-24 px-40">
-        <b-col lg="6" md="6" sm="12">
+      <b-row class="w-100 pt-20 pb-24 m-0 px-40">
+        <b-col lg="6" md="6" sm="12" class="p-0">
           <div>菜单分组</div>
           <div class="d-flex align-items-center mt-8">
             <span class="font-weight-bolder font-medium-4 mr-12">一级分组</span>
             <Dropdown></Dropdown>
           </div>
         </b-col>
-        <b-col lg="6" md="6" sm="12" class="d-flex align-items-center justify-content-end">
+        <b-col lg="6" md="6" sm="12" class="d-flex align-items-center justify-content-end p-0">
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
@@ -20,7 +20,8 @@
       </b-row>
       <draggable
         v-model="subgroupList"
-        class="d-flex flex-wrap pl-40 pr-28"
+        id="subDraggable"
+        class="d-flex flex-wrap pl-40 pr-20"
         group="subgroupList"
         animation="300"
         dragClass="dragClass"
@@ -32,15 +33,13 @@
         :move="dragMoveFun"
       >
         <div
-          :class="setSubItemFun(item)"
-          class="secondary-group px-16 cursor-pointer mr-12 mb-20 user-select-none"
+          :class="[...setSubItemFun(item), wrapClass]"
+          class="secondary-group px-16 cursor-pointer mr-12 user-select-none"
           @click.stop="clickSubgroupFun(item)"
           v-for="(item, index) in subgroupList" :key="index">
           <feather-icon class="canDragon mr-8" icon="ListIcon" size="20" v-if="item.id"/>
           <span>{{item.text}}</span>
-          <svg v-if="item.id" class="ml-8" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M11 4.5C11 5.32843 10.3284 6 9.5 6C8.67157 6 8 5.32843 8 4.5C8 3.67157 8.67157 3 9.5 3C10.3284 3 11 3.67157 11 4.5ZM11 9.5C11 10.3284 10.3284 11 9.5 11C8.67157 11 8 10.3284 8 9.5C8 8.67157 8.67157 8 9.5 8C10.3284 8 11 8.67157 11 9.5ZM9.5 16C10.3284 16 11 15.3284 11 14.5C11 13.6716 10.3284 13 9.5 13C8.67157 13 8 13.6716 8 14.5C8 15.3284 8.67157 16 9.5 16Z" fill="#666666"/>
-          </svg>
+          <SubDropdown></SubDropdown>
         </div>
       </draggable>
     </div>
@@ -52,12 +51,14 @@
   import draggable from 'vuedraggable'
   import Dropdown from './Dropdown'
   import TertiaryGroup from './TertiaryGroup'
+  import SubDropdown from './SubDropdown'
 
   export default {
     components: {
       draggable,
       Dropdown,
-      TertiaryGroup
+      TertiaryGroup,
+      SubDropdown
     },
     data() {
       return{
@@ -70,11 +71,34 @@
           {id: 4,text: '全部子分组5', active: false},
           {id: 5,text: '全部子分组6', active: false},
           {id: 6,text: '全部子分组7', active: false},
-          {id: 6,text: '全部子分组7', active: false},
         ],
+        //是否换行了
+        isWrap: false
+      }
+    },
+    computed: {
+      wrapClass() {
+        return this.isWrap ? 'mb-20' : ''
+      }
+    },
+    mounted()  {
+      this.initDraggableClass()
+      window.onresize = () => {
+        this.debounceFun(this.initDraggableClass, 500)()
       }
     },
     methods: {
+      //设置多行分组的样式
+      initDraggableClass() {
+        //判断拖拽的是否换行
+        const draggableNode = document.getElementById('subDraggable')
+        if(draggableNode.clientHeight < 60) {
+          this.isWrap = false
+        }
+        if(draggableNode.clientHeight > 60 && !this.isWrap) {
+          this.isWrap = true
+        }
+      },
       onStart() {
 
       },
