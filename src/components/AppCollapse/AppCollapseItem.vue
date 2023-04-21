@@ -9,7 +9,6 @@
       :aria-expanded="visible ? 'true' : 'false'"
       :aria-controls="collapseItemID"
       role="tab"
-      data-toggle="collapse"
       @click="updateVisible(!visible)"
     >
       <slot name="header"></slot>

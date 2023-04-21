@@ -17,7 +17,7 @@
       <b-form-checkbox
         v-model="allMenu"
         value="A"
-        class="custom-control-primary"
+        class="custom-control-primary user-select-none"
       >全部菜单
       </b-form-checkbox>
       <svg class="cursor-pointer" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
