@@ -1,17 +1,17 @@
 <template>
   <div class="recommend">
     <Menu></Menu>
-    <div>
-      ds1fsfdsf
-    </div>
+    <GroupDetail></GroupDetail>
   </div>
 </template>
 
 <script>
   import Menu from './components/Menu'
+  import GroupDetail from './components/GroupDetail'
   export default {
     components: {
-      Menu
+      Menu,
+      GroupDetail
     }
   }
 

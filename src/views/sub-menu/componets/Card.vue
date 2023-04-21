@@ -1,7 +1,7 @@
 <template>
   <div class="cardWrp" :id="data.menus.type">
     <div class="title">{{data.menus.label}}</div>
-    <div class="itemWrp" v-for="(item, index) in data.list" :key="index" @click="clickItemFun(item)">
+    <div class="itemWrp cursor-pointer user-select-none" v-for="(item, index) in data.list" :key="index" @click="clickItemFun(item)">
       <div class="menuWrp">
         <div class="text">{{item.label}}</div>
         <div class="remark">{{item.remark}}</div>

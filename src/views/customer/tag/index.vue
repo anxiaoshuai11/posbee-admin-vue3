@@ -19,7 +19,7 @@
       >
         <div class="w-100 border-e6e6e6 p-20 mb-12 d-flex mr-12" :class="disableDragFun(item)" v-for="(item, index) in categoryArr" :key="index">
           <div style="width: 1.71rem; height: 1.71rem">
-            <feather-icon class="canDragon" icon="ListIcon" size="24" v-show="item.categoryId"/>
+            <feather-icon class="cursor-pointer" icon="ListIcon" size="24" v-show="item.categoryId"/>
           </div>
           <div class="w-100 ml-12">
             <div class="d-flex justify-content-between">
@@ -44,7 +44,7 @@
               @end="(val) => onEnd(val, item)"
             >
               <div
-                class="tag d-flex align-items-center mt-lg-20 mt-md-20 mt-sm-20 mr-lg-2 mr-md-1 mr-sm-1"
+                class="tag cursor-pointer d-flex align-items-center mt-lg-20 mt-md-20 mt-sm-20 mr-lg-2 mr-md-1 mr-sm-1"
                 :style="setTagBg(item.color)"
                 v-for="(tag, index) in item.tagList" :key="index">
                 <span class="mr-8 font-small-2" :style="`color: ${item.color}`">{{tag.tagName}}</span>
@@ -232,12 +232,8 @@
   .tag{
     padding: 0.28rem 0.57rem;
     border-radius: 0.28rem;
-    cursor: pointer;
     span{
       line-height: 1.28rem;
     }
-  }
-  .canDragon{
-    cursor: pointer;
   }
 </style>

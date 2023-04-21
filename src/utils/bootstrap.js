@@ -31,7 +31,8 @@ import {
   BFormRadioGroup,
   BFormInvalidFeedback,
   BSidebar,
-  BCollapse
+  BCollapse,
+  BContainer
 } from 'bootstrap-vue'
 import flatPickr from 'vue-flatpickr-component'
 // import 'flatpickr/dist/flatpickr.css'; // 引入他的css样式
@@ -75,5 +76,6 @@ Vue.component('b-form-radio-group', BFormRadioGroup)
 Vue.component('b-form-invalid-feedback', BFormInvalidFeedback)
 Vue.component('b-sidebar', BSidebar)
 Vue.component('b-collapse', BCollapse)
+Vue.component('b-container', BContainer)
 
 Vue.component('vue-perfect-scrollbar', VuePerfectScrollbar)

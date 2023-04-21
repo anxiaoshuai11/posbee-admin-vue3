@@ -2,7 +2,7 @@
   <div class="group">
     <div class="p-40">
       <SubTitle></SubTitle>
-      <b-form-input class="mt-24" placeholder="搜索菜单/菜单分组"/>
+      <b-form-input class="mt-24" style="height: 46px" placeholder="搜索菜单/菜单分组"/>
       <b-button
         size="md"
         class="w-100 mt-24 d-flex align-items-center justify-content-center"

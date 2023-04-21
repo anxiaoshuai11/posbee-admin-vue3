@@ -10,7 +10,7 @@
               </svg>
               <span class="font-weight-bolder ml-8">菜单名称</span>
             </div>
-            <Dropdown></Dropdown>
+            <Dropdown offset="20px" right></Dropdown>
           </div>
         </template>
         <div
