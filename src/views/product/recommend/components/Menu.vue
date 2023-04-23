@@ -101,7 +101,7 @@
 
       },
       tabChangeFun(val) {
-        this.$emit('change', val)
+        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
 
         this.groupMenuArr = this.groupMenuArr.map(menu => {
           menu.list = menu.list.map(item => {

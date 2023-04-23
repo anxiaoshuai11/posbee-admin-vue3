@@ -1,6 +1,6 @@
 <template>
   <div class="recommend">
-    <Menu @change="curMenuChange"></Menu>
+    <Menu></Menu>
     <vue-perfect-scrollbar
       :settings="{
         maxScrollbarLength: 150
@@ -26,15 +26,32 @@
           </b-button>
         </b-col>
       </b-row>
-      <div v-if="!firstId" class="w-100 emptyWrp">
+      <div v-if="!emptyData" class="w-100 emptyWrp">
         <div class="line"></div>
         <div class="w-100 h-100 d-flex justify-content-center align-items-center font-medium-4">请选择菜单分组</div>
       </div>
-      <template v-if="firstId">
+      <template v-if="emptyData">
         <!--分组-->
-        <Subgroup :firstId="firstId"></Subgroup>
+        <Subgroup></Subgroup>
         <!--分组列表-->
-        <Table @moveBtn="productMoveFun"></Table>
+        <Table v-if="firstGroupEmpty" @moveBtn="productMoveFun"></Table>
+        <div v-if="!firstGroupEmpty" class="w-100 groupEmpty d-flex flex-column align-items-center justify-content-center">
+          <b-button
+            size="md"
+            style="min-width: 160px;"
+            variant="outline-primary"
+            @click="">
+            添加新餐品
+          </b-button>
+          <b-button
+            size="md"
+            style="min-width: 160px;"
+            class="mt-40"
+            variant="outline-primary"
+            @click="">
+            添加已有餐品
+          </b-button>
+        </div>
       </template>
     </vue-perfect-scrollbar>
     <SelectedGroupModal ref="SelectedGroupModal"></SelectedGroupModal>
@@ -48,6 +65,8 @@
   import EffectiveDate from './components/EffectiveDate'
   import Subgroup from './components/Subgroup'
   import Table from './components/Table'
+  import {mapState} from 'vuex'
+
   export default {
     components: {
       Menu,
@@ -58,17 +77,24 @@
     },
     data() {
       return{
-        //一级分组的id
-        firstId: '222'
+
+      }
+    },
+    computed: {
+      ...mapState('recommend', ['curFirstGroup']),
+      //没有任何数据
+      emptyData() {
+        return this.curFirstGroup?.id
+      },
+      //一级分组下无数据
+      firstGroupEmpty() {
+        return this.curFirstGroup?.list?.length
       }
     },
     methods: {
       //移动餐品
       productMoveFun() {
         this.$refs.SelectedGroupModal.visible = true
-      },
-      curMenuChange(val) {
-        this.firstId = val.id
       },
       releaseFun() {
         this.$refs.EffectiveDate.visible = true
@@ -87,5 +113,8 @@
   }
   .emptyWrp{
     height: calc(100vh - 20rem);
+  }
+  .groupEmpty{
+    height: calc(100vh - 30rem);
   }
 </style>

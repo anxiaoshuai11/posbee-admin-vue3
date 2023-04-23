@@ -21,7 +21,7 @@
         />
         <flat-pickr
           v-show="effect.value === 2"
-          v-model="dateNtim"
+          v-model="effectDate"
           class="form-control mt-20 w-200"
           placeholder="请选择时间"
           :config="pickrOption"
@@ -48,11 +48,13 @@
         allowInput: true,
         defaultDate: Date.now(),
         minDate: Date.now(),
+        //最大时间为当前时间 + 3个月
         maxDate: threeMonthsLater
       }
       return{
         visible: false,
-        effect: {label: '立即', value: 1}
+        effect: {label: '立即', value: 1},
+        effectDate: ''
       }
     },
     computed: {

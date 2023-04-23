@@ -17,17 +17,6 @@ export default {
     }
   },
   actions: {
-    //获取生日的短信内容
-    // getBirthdayContent({commit}, merchantId) {
-    //   return new Promise(async (resolve, reject) => {
-    //     const res = await getBirthdayContent(merchantId)
-    //     if (res) {
-    //       commit('SET_BIRTHDAY_CONTENT', res.content)
-    //       resolve(res)
-    //     }else {
-    //       reject()
-    //     }
-    //   })
-    // },
+
   },
 }

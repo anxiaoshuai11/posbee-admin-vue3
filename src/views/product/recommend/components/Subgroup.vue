@@ -19,6 +19,7 @@
         </b-col>
       </b-row>
       <draggable
+        v-if="subgroupList.length"
         v-model="subgroupList"
         id="subDraggable"
         class="d-flex flex-wrap pl-40 pr-20"
@@ -43,7 +44,7 @@
         </div>
       </draggable>
     </div>
-    <TertiaryGroup></TertiaryGroup>
+    <TertiaryGroup v-if="subgroupList.length"></TertiaryGroup>
   </div>
 </template>
 
@@ -52,6 +53,7 @@
   import Dropdown from './Dropdown'
   import TertiaryGroup from './TertiaryGroup'
   import SubDropdown from './SubDropdown'
+  import {mapState} from 'vuex'
 
   export default {
     components: {
@@ -60,32 +62,25 @@
       TertiaryGroup,
       SubDropdown
     },
-    props: {
-      //一级分组
-      firstId: {
-        type: [String, Number],
-        default: ''
-      }
-    },
     data() {
       return{
         //二级菜单
         subgroupList: [
-          {id: 0,text: '全部子分组', active: true},
-          {id: 1,text: '全部子分组0', active: false},
-          {id: 2,text: '全部子分组2', active: false},
-          {id: 3,text: '全部子分组4', active: false},
-          {id: 4,text: '全部子分组5', active: false},
-          {id: 5,text: '全部子分组6', active: false},
-          {id: 6,text: '全部子分组7', active: false},
+
         ],
         //是否换行了
         isWrap: false
       }
     },
     computed: {
+      ...mapState('recommend', ['curFirstGroup']),
       wrapClass() {
         return this.isWrap ? 'mb-20' : ''
+      }
+    },
+    watch: {
+      curFirstGroup(newVal) {
+        this.subgroupList = newVal.list || []
       }
     },
     mounted()  {
