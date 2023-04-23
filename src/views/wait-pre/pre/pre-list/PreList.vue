@@ -118,7 +118,6 @@
 <script>
   import Table from './components/Table'
   import TableSet from '@/components/TableSet/TableSet'
-  import vSelect from 'vue-select'
   import {mapState} from 'vuex'
   import {get_common_dictionary}  from '@/api/modules/wait'
   import {get_pre_list} from '@/api/modules/pre'
@@ -127,7 +126,6 @@
     components: {
       Table,
       TableSet,
-      vSelect,
     },
     data() {
       return {
@@ -319,7 +317,6 @@
 </script>
 
 <style lang="scss" scoped>
-  @import '@core/scss/vue/libs/vue-select.scss';
 
   ::v-deep.app-content {
     padding: 0;

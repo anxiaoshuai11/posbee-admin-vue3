@@ -8,6 +8,7 @@
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"
       show-empty
+      hover
       primary-key="id"
       :empty-text="$t('tableNoData')"
     >

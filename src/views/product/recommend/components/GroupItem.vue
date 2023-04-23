@@ -3,20 +3,23 @@
     <AppCollapse>
       <AppCollapseItem isVisible  @visible="visibleChange">
         <template slot="header">
-          <div class="d-flex justify-content-between align-items-center cursor-pointer">
+          <div
+            class="d-flex justify-content-between align-items-center cursor-pointer h-28"
+            :class="item.highlight ? 'highlight' : ''">
             <div class="d-flex">
               <svg class="icon" :class="contraction ? '' : 'contraction'" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M10 14L4 6L16 6L10 14Z" fill="#CCCCCC"/>
+                <path d="M10 14L4 6L16 6L10 14Z" :fill="iconColor"/>
               </svg>
               <span class="font-weight-bolder ml-8">菜单名称</span>
             </div>
-            <Dropdown offset="20px" right></Dropdown>
+            <Dropdown offset="20px" right :fillColor="iconColor"></Dropdown>
           </div>
         </template>
         <div
           class="group mt-16 pl-28 cursor-pointer user-select-none"
-          :class="group.highlight ? 'highlight': ''"
+          :class="itemClass(group)"
           v-for="(group, index) in item.list"
+          @click="$emit('change', group)"
           :key="index">{{group.text}}
         </div>
       </AppCollapseItem>
@@ -25,7 +28,7 @@
       size="md"
       class="w-100 mt-24 mb-40 d-flex align-items-center justify-content-center"
       variant="outline-primary"
-      @click="">
+      @click="$emit('addBtn', item)">
       <feather-icon icon="PlusIcon" size="18"/>
       <span class="ml-12">添加分组</span>
     </b-button>
@@ -50,9 +53,25 @@
         contraction: true
       }
     },
+    computed: {
+      iconColor() {
+        return this.item.highlight ? '#695AFF' : '#333333'
+      },
+    },
     methods: {
       visibleChange(val) {
         this.contraction = val
+      },
+      itemClass(group) {
+        if(group.highlight) {
+          //高亮
+          return 'highlight'
+        }
+        if(group.active) {
+          //选中
+          return 'item-active'
+        }
+        return ''
       }
     }
   }
@@ -66,6 +85,10 @@
   }
   .highlight{
     color: #695AFF;
+    background-color: #E8E5FF;
+  }
+  .item-active{
+    color: #695AFF;
   }
   .icon{
     transform: rotate(0);
@@ -73,5 +96,8 @@
   }
   .contraction{
     transform: rotate(-90deg);
+  }
+  .h-28{
+    height: 28px;
   }
 </style>

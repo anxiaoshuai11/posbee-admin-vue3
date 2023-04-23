@@ -10,6 +10,7 @@
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"
       no-sort-reset
+      hover
       :empty-text="$t('tableNoData')"
     >
       <template #cell(userInfo)="{item}">

@@ -12,7 +12,7 @@
     <b-dropdown-item  @click.stop="">
       <span class="align-middle">编辑</span>
     </b-dropdown-item>
-    <b-dropdown-item  @click.stop="">
+    <b-dropdown-item  @click.stop="deleteFun">
       <span class="align-middle">移除</span>
     </b-dropdown-item>
   </b-dropdown>
@@ -20,7 +20,18 @@
 
 <script>
   export default {
+    methods: {
+      deleteFun() {
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          //确认要将该分组从菜单中移除？
+          content: '确认要将该分组从菜单中移除？',
+          confirmCallback: () => {
 
+          },
+        })
+      }
+    }
   }
 </script>
 

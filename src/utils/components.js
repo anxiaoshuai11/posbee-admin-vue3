@@ -15,6 +15,8 @@ import MoveSort from '@/components/MoveSort/MoveSort.vue'
 import SubTitle from '@/components/SubTitle/SubTitle.vue'
 import AppCollapse from '@/components/AppCollapse/AppCollapse.vue'
 import AppCollapseItem from '@/components/AppCollapse/AppCollapseItem.vue'
+import SortTable from '@/components/SortTable/SortTable.vue'
+import vSelect from 'vue-select'
 
 Vue.component('AppendInput', AppendInput)
 Vue.component('Modal', Modal)
@@ -31,3 +33,5 @@ Vue.component('MoveSort', MoveSort)
 Vue.component('SubTitle', SubTitle)
 Vue.component('AppCollapse', AppCollapse)
 Vue.component('AppCollapseItem', AppCollapseItem)
+Vue.component('SortTable', SortTable)
+Vue.component('v-select', vSelect)

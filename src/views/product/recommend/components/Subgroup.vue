@@ -60,6 +60,13 @@
       TertiaryGroup,
       SubDropdown
     },
+    props: {
+      //一级分组
+      firstId: {
+        type: [String, Number],
+        default: ''
+      }
+    },
     data() {
       return{
         //二级菜单
@@ -83,21 +90,24 @@
     },
     mounted()  {
       this.initDraggableClass()
-      window.onresize = () => {
-        this.debounceFun(this.initDraggableClass, 500)()
-      }
+      window.addEventListener('resize', this.initDraggableClass)
+    },
+    beforeDestroy() {
+      window.removeEventListener('resize', this.initDraggableClass)
     },
     methods: {
       //设置多行分组的样式
       initDraggableClass() {
-        //判断拖拽的是否换行
-        const draggableNode = document.getElementById('subDraggable')
-        if(draggableNode.clientHeight < 60) {
-          this.isWrap = false
-        }
-        if(draggableNode.clientHeight > 60 && !this.isWrap) {
-          this.isWrap = true
-        }
+        this.debounceFun(() => {
+          //判断拖拽的是否换行
+          const draggableNode = document.getElementById('subDraggable')
+          if(draggableNode?.clientHeight < 60) {
+            this.isWrap = false
+          }
+          if(draggableNode?.clientHeight > 60 && !this.isWrap) {
+            this.isWrap = true
+          }
+        }, 500)()
       },
       onStart() {
 
