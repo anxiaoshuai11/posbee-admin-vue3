@@ -1,0 +1,67 @@
+<template>
+  <Modal
+    v-model="visible"
+    noCloseOnBackdrop
+    title="选择生效日期"
+    size="md"
+    confirmText="确认"
+    @confirm=""
+    @cancel="visible = false"
+  >
+    <b-row class="my-40">
+      <b-col lg="9" md="10" sm="12" class="mx-auto">
+        <div class="mb-20">生效日期</div>
+        <v-select
+          v-model="effect"
+          :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+          label="label"
+          :options="options"
+          :clearable="false"
+          class="w-200"
+        />
+        <flat-pickr
+          v-show="effect.value === 2"
+          v-model="dateNtim"
+          class="form-control mt-20 w-200"
+          placeholder="请选择时间"
+          :config="pickrOption"
+        />
+        <div class="mt-20 color999">请尽量避免高峰期发布，以免影响客户操作使用</div>
+      </b-col>
+    </b-row>
+  </Modal>
+</template>
+
+<script>
+
+  export default {
+    data() {
+      this.options = [
+        {label: '立即', value: 1},
+        {label: '自定义日期', value: 2},
+      ]
+      const today = new Date();
+      const threeMonthsLater = new Date(today.getFullYear(), today.getMonth() + 3, today.getDate(), today.getHours(), today.getMinutes(), today.getSeconds());
+      this.pickrOption = {
+        enableTime: true,
+        dateFormat: 'd/m/Y H:i K',
+        allowInput: true,
+        defaultDate: Date.now(),
+        minDate: Date.now(),
+        maxDate: threeMonthsLater
+      }
+      return{
+        visible: false,
+        effect: {label: '立即', value: 1}
+      }
+    },
+    computed: {
+
+    }
+  }
+
+</script>
+
+<style>
+
+</style>

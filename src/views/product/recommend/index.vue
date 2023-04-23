@@ -20,6 +20,7 @@
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="danger"
+            @click.stop="releaseFun"
           >
             发布更新
           </b-button>
@@ -37,12 +38,14 @@
       </template>
     </vue-perfect-scrollbar>
     <SelectedGroupModal ref="SelectedGroupModal"></SelectedGroupModal>
+    <EffectiveDate ref="EffectiveDate"></EffectiveDate>
   </div>
 </template>
 
 <script>
   import Menu from './components/Menu'
   import SelectedGroupModal from '../components/SelectedGroupModal'
+  import EffectiveDate from './components/EffectiveDate'
   import Subgroup from './components/Subgroup'
   import Table from './components/Table'
   export default {
@@ -50,7 +53,8 @@
       Menu,
       SelectedGroupModal,
       Subgroup,
-      Table
+      Table,
+      EffectiveDate
     },
     data() {
       return{
@@ -61,10 +65,13 @@
     methods: {
       //移动餐品
       productMoveFun() {
-        this.$refs['SelectedGroupModal'].visible = true
+        this.$refs.SelectedGroupModal.visible = true
       },
       curMenuChange(val) {
         this.firstId = val.id
+      },
+      releaseFun() {
+        this.$refs.EffectiveDate.visible = true
       }
     }
   }
