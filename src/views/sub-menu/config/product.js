@@ -19,7 +19,8 @@ export const productOptions = [
       },
       {
         label: '菜单管理（列表）',
-        remark: '提供菜单、显示分组、餐品、口味加料库便捷式管理系统'
+        remark: '提供菜单、显示分组、餐品、口味加料库便捷式管理系统',
+        name: 'product-list'
       }
     ]
   },

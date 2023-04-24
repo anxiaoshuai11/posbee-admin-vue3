@@ -38,7 +38,7 @@
           class="secondary-group px-16 cursor-pointer mr-12 user-select-none"
           @click.stop="clickSubgroupFun(item)"
           v-for="(item, index) in subgroupList" :key="index">
-          <feather-icon class="canDragon mr-8" icon="ListIcon" size="20" v-if="item.id"/>
+          <feather-icon class="canDragon mr-8" icon="ListIcon" size="20" v-if="item.key"/>
           <span>{{item.text}}</span>
           <SubDropdown></SubDropdown>
         </div>
@@ -80,7 +80,18 @@
     },
     watch: {
       curFirstGroup(newVal) {
-        this.subgroupList = newVal.list || []
+        if(!newVal?.list) {
+          return
+        }
+        let arr = newVal.list.map(item => {
+          item.active = false
+          return item
+        })
+        this.subgroupList = [{
+          key: 0,
+          text: '全部分组',
+          active: true
+        }, ...arr]
       }
     },
     mounted()  {
@@ -112,7 +123,7 @@
       },
       setSubItemFun(item) {
         let classArr = []
-        if(item.id === 0) {
+        if(item.key === 0) {
           classArr.push('disableDrag')
         }
         if(item.active) {
@@ -120,16 +131,15 @@
         }
         return classArr
       },
-
       clickSubgroupFun(item) {
         this.subgroupList = this.subgroupList.map(obj => {
-          obj.active = item.id === obj.id
+          obj.active = item.key === obj.key
           return obj
         })
       },
       dragMoveFun(e) {
         //relatedContext: 将停靠的对象,设置为false表示不允许停靠和拖拽
-        return e.relatedContext.element.id !== 0
+        return e.relatedContext.element.key !== 0
       }
     }
   }

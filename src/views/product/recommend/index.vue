@@ -32,10 +32,10 @@
       </div>
       <template v-if="emptyData">
         <!--分组-->
-        <Subgroup></Subgroup>
+        <Subgroup v-if="!isSearch"></Subgroup>
         <!--分组列表-->
-        <Table v-if="firstGroupEmpty" @moveBtn="productMoveFun"></Table>
-        <div v-if="!firstGroupEmpty" class="w-100 groupEmpty d-flex flex-column align-items-center justify-content-center">
+        <Table v-if="!firstGroupEmpty" :isSearch="isSearch" @moveBtn="productMoveFun"></Table>
+        <div v-if="firstGroupEmpty" class="w-100 groupEmpty d-flex flex-column align-items-center justify-content-center">
           <b-button
             size="md"
             style="min-width: 160px;"
@@ -77,18 +77,31 @@
     },
     data() {
       return{
-
+        //一级分组下无数据
+        firstGroupEmpty: false,
+        //没有任何数据
+        emptyData: false,
+        isSearch: false
       }
     },
     computed: {
       ...mapState('recommend', ['curFirstGroup']),
-      //没有任何数据
-      emptyData() {
-        return this.curFirstGroup?.id
-      },
-      //一级分组下无数据
-      firstGroupEmpty() {
-        return this.curFirstGroup?.list?.length
+    },
+    watch: {
+      curFirstGroup: {
+        handler(newVal) {
+          if(newVal.id){
+            this.emptyData = false
+          }else {
+            this.emptyData = true
+          }
+          if(newVal.list){
+            this.firstGroupEmpty = false
+          }else {
+            this.firstGroupEmpty = true
+          }
+        },
+        immediate: true
       }
     },
     methods: {
@@ -107,14 +120,14 @@
 <style lang="scss" scoped>
   .recommend{
     width: 100%;
-    height: calc(100vh - 10rem);
+    height: calc(100vh - 14rem);
     background-color: #ffffff;
     display: flex;
   }
   .emptyWrp{
-    height: calc(100vh - 20rem);
+    height: calc(100vh - 24rem);
   }
   .groupEmpty{
-    height: calc(100vh - 30rem);
+    height: calc(100vh - 34rem);
   }
 </style>

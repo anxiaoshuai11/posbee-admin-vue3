@@ -11,8 +11,8 @@
             {{ $route.meta.pageTitle }}
           </h2>
           <div class="breadcrumb-wrapper">
-            <b-breadcrumb>
-              <b-breadcrumb-item to="/">
+            <b-breadcrumb class="breadcrumb-slash">
+              <b-breadcrumb-item to="/home">
                 <feather-icon
                   icon="HomeIcon"
                   size="16"

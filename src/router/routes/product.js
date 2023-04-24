@@ -14,8 +14,27 @@ export default [
     name: 'product-recommend',
     component: () => import('@/views/product/recommend/index.vue'),
     meta: {
-      resource: 'recommend',
-      contentClass: 'bg-FAFAFA'
+      resource: 'product-recommend',
+      contentClass: 'bg-FAFAFA',
+      breadcrumb: [
+        {
+          text: '菜单管理（推荐）',
+        }
+      ]
+    }
+  },
+  {
+    path: '/product/list',
+    name: 'product-list',
+    component: () => import('@/views/product/list/index.vue'),
+    meta: {
+      resource: 'product-list',
+      contentClass: 'bg-FAFAFA',
+      breadcrumb: [
+        {
+          text: '菜单管理（列表）',
+        }
+      ]
     }
   }
 ]

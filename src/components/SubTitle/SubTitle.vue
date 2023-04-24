@@ -5,13 +5,19 @@
         <path d="M25 10L15 20L25 30" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <div class="title">菜单管理</div>
+    <div class="title">{{title}}</div>
   </div>
 </template>
 
 <script>
 
   export default {
+    props: {
+      title: {
+        type: String,
+        default: ''
+      }
+    },
     methods: {
       goBackFun() {
         this.$router.go(-1)

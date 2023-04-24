@@ -19,23 +19,30 @@ export default {
       },
       {
         //等位&预约
-        title: 'waitAndReservation',
+        title: '等位&预约',
         icon: require('../../assets/image/menus/wait-pre.svg'),
         activeIcon: require('../../assets/image/menus/wait-pre-active.svg'),
-        // tagVariant: 'light-warning',
-        children: [
-          {
-            //等位管理
-            title: 'waitManagement',
-            route: 'wait',
-          },
-          {
-            //预约管理
-            title: 'preManagement',
-            route: 'pre',
-          },
-        ],
+        route: 'wait-pre',
       },
+      // {
+      //   //等位&预约
+      //   title: 'waitAndReservation',
+      //   icon: require('../../assets/image/menus/wait-pre.svg'),
+      //   activeIcon: require('../../assets/image/menus/wait-pre-active.svg'),
+      //   // tagVariant: 'light-warning',
+      //   children: [
+      //     {
+      //       //等位管理
+      //       title: 'waitManagement',
+      //       route: 'wait',
+      //     },
+      //     {
+      //       //预约管理
+      //       title: 'preManagement',
+      //       route: 'pre',
+      //     },
+      //   ],
+      // },
       {
         //Customer
         title: 'customer',

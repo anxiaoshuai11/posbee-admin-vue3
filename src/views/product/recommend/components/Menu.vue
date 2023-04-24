@@ -1,7 +1,7 @@
 <template>
   <div class="group">
     <div class="p-40">
-      <SubTitle></SubTitle>
+      <SubTitle title="菜单管理"></SubTitle>
       <b-form-input
         v-model="keyWord"
         trim
@@ -78,18 +78,16 @@
             highlight: false,
             list: [
               {
-                id: 1,
+                key: 1,
                 text: '菜单分组',
                 //是否高亮
                 highlight: false,
                 active: false,
-              },
-              {
-                id: 2,
-                text: '菜单分组22',
-                //是否高亮
-                highlight: false,
-                active: false,
+                list: [
+                  {key: 1, text: '我是二级', active: false},
+                  {key: 2, text: '我是二级2', active: false},
+                  {key: 3, text: '我是二级3', active: false},
+                ]
               }
             ]
           }
@@ -101,8 +99,6 @@
 
       },
       tabChangeFun(val) {
-        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
-
         this.groupMenuArr = this.groupMenuArr.map(menu => {
           menu.list = menu.list.map(item => {
             item.active = val.text === item.text
@@ -110,6 +106,7 @@
           })
           return menu
         })
+        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
       },
       searchBlurFun() {
         if(this.keyWord.trim()){

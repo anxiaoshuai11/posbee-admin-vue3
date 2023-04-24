@@ -1,6 +1,6 @@
 <template>
   <div class="subMenu">
-    <div class="headerWrp">菜单</div>
+    <div class="headerWrp">{{title}}</div>
     <div class="contentWrp">
       <SubNav :menus="menus" :containerId="containerId"></SubNav>
       <div class="modeWrp" :id="containerId">
@@ -14,6 +14,7 @@
   import Card from './componets/Card'
   import {pagePosition} from '@/mixins/pagePosition'
   import {productOptions} from './config/product'
+  import {waitPreOptions} from "./config/wait-pre"
 
   export default {
     components: {
@@ -21,10 +22,23 @@
     },
     mixins: [pagePosition],
     data(){
+      this.routerArr = [
+        {
+          title: '菜单',
+          name: 'product',
+          options: productOptions
+        },
+        {
+          title: '等位&预约',
+          name: 'wait-pre',
+          options: waitPreOptions
+        }
+      ]
       return {
-        options: productOptions,
-        posClass: 'mealPos',
-        containerId: 'mealPosContainer'
+        posClass: 'menuPos',
+        containerId: 'menuPosContainer',
+        options: [],
+        title: ''
       }
     },
     computed: {
@@ -33,6 +47,15 @@
           return item.menus
         }) || []
       },
+    },
+    beforeRouteEnter(to, from, next) {
+      next((vm) => {
+        let obj = vm.routerArr.find(item => item.name === to.name)
+        if(obj){
+          vm.title = obj.title
+          vm.options = obj.options
+        }
+      })
     }
   }
 

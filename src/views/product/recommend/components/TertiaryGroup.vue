@@ -20,7 +20,7 @@
       v-for="(item, index) in tertiaryGroup" :key="index">
       <feather-icon class="canDragon mr-8" icon="ListIcon" size="20" v-if="item.id"/>
       <span>{{item.text}}</span>
-      <SubDropdown v-if="item.id"></SubDropdown>
+      <SubDropdown v-if="item.key"></SubDropdown>
     </div>
   </draggable>
 </template>
@@ -37,30 +37,24 @@
       return {
         //三级菜单
         tertiaryGroup: [
-          {id: 0,text: '全部子分组', active: true},
-          {id: 1,text: '全部子分组0', active: false},
-          {id: 2,text: '全部子分组2', active: false},
-          {id: 3,text: '全部子分组4', active: false},
-          {id: 4,text: '全部子分组5', active: false},
-          {id: 5,text: '全部子分组6', active: false},
-          {id: 6,text: '全部子分组7', active: false},
+          // {id: 0,text: '全部子分组', active: true},
         ]
       }
     },
     methods: {
       clickTertiaryGroupFun(item) {
         this.tertiaryGroup = this.tertiaryGroup.map(obj => {
-          obj.active = item.id === obj.id
+          obj.active = item.key === obj.key
           return obj
         })
       },
       dragMoveFun(e) {
         //relatedContext: 将停靠的对象,设置为false表示不允许停靠和拖拽
-        return e.relatedContext.element.id !== 0
+        return e.relatedContext.element.key !== 0
       },
       setTertiaryItemFun(item) {
         let classArr = []
-        if(item.id === 0) {
+        if(item.key === 0) {
           classArr.push('disableDrag')
         }
         if(item.active) {
