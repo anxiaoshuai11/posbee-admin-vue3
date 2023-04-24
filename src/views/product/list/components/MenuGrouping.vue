@@ -1,13 +1,13 @@
 <template>
   <div class="pt-20">
     <b-form-group
-      label="菜单"
+      label="菜单分组"
       label-for="input-default"
       class="px-40 m-0"
     >
       <b-row class="m-0 ">
         <b-col lg="3" md="6" sm="12" class="p-0">
-          <b-form-input v-model="kewords" placeholder="请输入菜单名称"/>
+          <b-form-input v-model="kewords" placeholder="请输入菜单分组名称"/>
         </b-col>
         <b-col lg="9" md="6" sm="12" class="pl-40">
           <b-button
@@ -42,7 +42,11 @@
           <b-form-checkbox :value="item.id"></b-form-checkbox>
         </b-form-checkbox-group>
       </template>
-      <slot name="expand"></slot>
+      <template #cell(createTime)="{item}">
+        <div class="ws-noWrp">
+          <div class="color333">{{item.createdTime}}</div>
+        </div>
+      </template>
     </b-table>
     <Pagination
       :tableData="tableData"
@@ -59,22 +63,22 @@
       this.tableColumns = [
         { key: 'check', label: '', width: '50px' },
         {key: 'name', label: '菜单名称'},
-        {key: 'sort', label: '排序'},
-        {key: 'creatTime', label: '创建时间'},
+        {key: 'sort', label: '菜单分组/子分组'},
+        {key: 'createdTime', label: '创建时间'},
         {key: 'action', label: '操作'},
       ]
       return  {
         kewords: '',
         tableData: [
-          {id: 1, name: '111', sort: 1},
-          {id: 2, name: '111', sort: 1},
-          {id: 3, name: '111', sort: 1},
+          {id: 1, name: '111', sort: 1, createdTime: Date.now()},
+          {id: 2, name: '111', sort: 1, createdTime: Date.now()},
+          {id: 3, name: '111', sort: 1, createdTime: Date.now()},
         ],
         totalRows: 0,
         //选中
         selectedArr: [],
         //排序类型
-        sortBy: 'createTime',
+        sortBy: 'creatTime',
         //默认降序
         sortDesc: true,
       }

@@ -77,14 +77,18 @@
       </template>
     </Tab>
     <Menu v-show="activeIndex === 0"></Menu>
+    <MenuGrouping v-show="activeIndex === 1"></MenuGrouping>
   </div>
 </template>
 
 <script>
-  import Menu from './menu/index'
+  import Menu from './components/Menu'
+  import MenuGrouping from './components/MenuGrouping'
+
   export default {
     components: {
-      Menu
+      Menu,
+      MenuGrouping
     },
     data() {
       return{
@@ -92,7 +96,7 @@
           { text: '菜单'},
           { text: '菜单分组'},
           { text: '餐品'},
-          { text: '口味加料库'},
+          { text: '口味加料库'}
         ],
         activeIndex: 0
       }
