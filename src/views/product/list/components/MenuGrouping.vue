@@ -47,6 +47,10 @@
           <div class="color333">{{item.createdTime}}</div>
         </div>
       </template>
+      <template #cell(actions)="{item}">
+        <b-button variant="flat-primary" class="p-0" @click="">编辑</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
+      </template>
     </b-table>
     <Pagination
       :tableData="tableData"
@@ -65,7 +69,7 @@
         {key: 'name', label: '菜单名称'},
         {key: 'sort', label: '菜单分组/子分组'},
         {key: 'createdTime', label: '创建时间'},
-        {key: 'action', label: '操作'},
+        {key: 'actions', label: '操作'},
       ]
       return  {
         kewords: '',
@@ -87,10 +91,7 @@
       isCheckAll: {
         get() {
           const {tableData, selectedArr} = this
-          if (tableData.length > 0) {
-            return selectedArr.length === tableData?.length
-          }
-          return false
+          return tableData.length && selectedArr.length === tableData?.length
         },
         set(val) {
           if (val) {

@@ -4,9 +4,10 @@
     no-caret
     toggle-class="p-0"
     right
+    class="p-0"
   >
     <template #button-content>
-      <feather-icon icon="SettingsIcon"  size="24"/>
+      <feather-icon icon="SettingsIcon" :size="size"/>
     </template>
     <div style="width: 300px">
       <div class="d-flex justify-content-center font-weight-bolder pt-8 pb-8">{{$t('tableHeaderSet')}}</div>
@@ -69,6 +70,10 @@
       headerType: {
         type: [Number, String],
         default: ''
+      },
+      size: {
+        type: String,
+        default: '24'
       }
     },
     data() {

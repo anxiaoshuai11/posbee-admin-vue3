@@ -78,17 +78,20 @@
     </Tab>
     <Menu v-show="activeIndex === 0"></Menu>
     <MenuGrouping v-show="activeIndex === 1"></MenuGrouping>
+    <Meal v-show="activeIndex === 2"></Meal>
   </div>
 </template>
 
 <script>
   import Menu from './components/Menu'
   import MenuGrouping from './components/MenuGrouping'
+  import Meal from './components/Meal'
 
   export default {
     components: {
       Menu,
-      MenuGrouping
+      MenuGrouping,
+      Meal
     },
     data() {
       return{
