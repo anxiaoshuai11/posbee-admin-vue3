@@ -22,7 +22,7 @@
       </div>
     </div>
     <div class="mt-2 font-small-2 color999">{{$t('peopleRemark')}}</div>
-    <b-button class="w-95 mt-4"  variant="primary" @click="peopleSave">{{$t('save')}}</b-button>
+    <b-button class="w-94 mt-4"  variant="primary" @click="peopleSave">{{$t('save')}}</b-button>
   </div>
 </template>
 

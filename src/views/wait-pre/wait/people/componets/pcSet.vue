@@ -40,7 +40,7 @@
     </div>
     <div class="mt-40">
       <!--保存-->
-      <b-button class="w-95" variant="primary" @click="saveBtn">{{$t('save')}}</b-button>
+      <b-button class="w-94" variant="primary" @click="saveBtn">{{$t('save')}}</b-button>
     </div>
   </div>
 </template>

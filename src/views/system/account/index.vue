@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Tabs
+    <TabButton
       :tab-data="tabsArr"
       :active-index="tabIndex"
       @change="changeTab"
@@ -11,13 +11,13 @@
 </template>
 
 <script>
-import Tabs from '@/components/Tabs/Tabs.vue'
+import TabButton from '@/components/TabButton/TabButton.vue'
 import Personal from './personal/Personal.vue'
 import MealAndBill from './meal-and-bill/MealAndBill.vue'
 
 export default {
   components: {
-    Tabs,
+    TabButton,
     Personal,
     MealAndBill,
   },

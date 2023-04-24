@@ -8,7 +8,7 @@
       <AppendInput v-model="availableDay" :appendVal="$t('day')" :placeholder="$t('dayNum')"></AppendInput>
     </div>
     <!--保存-->
-    <b-button class="w-95 mt-4"  variant="primary" @click="limitSave">{{$t('save')}}</b-button>
+    <b-button class="w-94 mt-4"  variant="primary" @click="limitSave">{{$t('save')}}</b-button>
   </div>
 </template>
 

@@ -205,7 +205,7 @@
         </SmsTemplate>
       </div>
       <!--保存-->
-      <b-button class="w-95 mt-40"  variant="primary" @click="remindSaveBtn">{{$t('save')}}</b-button>
+      <b-button class="w-94 mt-40"  variant="primary" @click="remindSaveBtn">{{$t('save')}}</b-button>
     </div>
     <!--预约的时间已到点，发送该消息-->
     <SmsTemplate

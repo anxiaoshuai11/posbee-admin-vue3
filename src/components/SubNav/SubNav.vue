@@ -22,7 +22,11 @@
         default: () => []
       },
       //右侧容器的id，用于控制滚动
-      containerId: {
+      scrollContainerId: {
+        type: String,
+        default: ''
+      },
+      positionId: {
         type: String,
         default: ''
       }
@@ -43,15 +47,21 @@
           }
         },
         immediate: true
+      },
+      positionId(newVal) {
+        this.menusArr = this.menusArr.map(item => {
+          item.active = item.type === newVal
+          return item
+        })
       }
     },
     methods: {
       changeMenuFun(obj) {
         //滚动list的容器
-        let containerEle = document.getElementById(this.containerId)
+        let containerEle = document.getElementById(this.scrollContainerId)
         this.menusArr = this.menusArr.map(item => {
-          item.active = item.id === obj.id
-          if(item.id === obj.id){
+          item.active = item.type === obj.type
+          if(item.type === obj.type){
             let ele = document.getElementById(obj.type)
             containerEle.scrollTo({ top: ele.offsetTop - 100, behavior: "smooth" });
           }

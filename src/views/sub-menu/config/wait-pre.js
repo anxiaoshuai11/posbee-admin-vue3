@@ -42,7 +42,7 @@ export const waitPreOptions = [
   {
     menus: {
       id: 2,
-      type: 'action',
+      type: 'pre',
       label: '预约管理'
     },
     list: [

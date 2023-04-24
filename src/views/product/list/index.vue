@@ -1,5 +1,5 @@
 <template>
-  <div class="default-card">
+  <div class="default-card pb-24">
     <div class="w-100 px-40 pt-40 d-flex justify-content-between" style="margin-bottom: 60px;">
       <SubTitle title="菜单管理（列表）"></SubTitle>
       <div >
@@ -17,15 +17,95 @@
         </b-button>
       </div>
     </div>
+    <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex">
+      <template slot="right" v-if="activeIndex === 0">
+        <b-button
+          class="resetBtn cancel-btn py-0 h-32"
+          variant="outline-primary">
+          排序管理
+        </b-button>
+        <b-button
+          class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
+          variant="outline-primary">
+          删除
+        </b-button>
+        <b-button
+          class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
+          variant="primary">
+          <feather-icon icon="PlusIcon" size="18"/>
+          <span>新建菜单</span>
+        </b-button>
+      </template>
+      <template slot="right" v-if="activeIndex === 1">
+        <b-button
+          class="resetBtn cancel-btn py-0 h-32"
+          variant="outline-primary">
+          修改点餐渠道
+        </b-button>
+        <b-button
+          class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
+          variant="primary">
+          <feather-icon icon="PlusIcon" size="18"/>
+          <span>新建菜单分组</span>
+        </b-button>
+      </template>
+      <template slot="right" v-if="activeIndex === 2">
+        <b-button
+          class="resetBtn cancel-btn py-0 h-32"
+          variant="outline-primary">
+          修改税
+        </b-button>
+        <b-button
+          class="resetBtn cancel-btn py-0 h-32 ml-20"
+          variant="outline-primary">
+          修改描述
+        </b-button>
+        <b-button
+          class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
+          variant="primary">
+          <feather-icon icon="PlusIcon" size="18"/>
+          <span>新建菜单分组</span>
+        </b-button>
+      </template>
+      <template slot="right" v-if="activeIndex === 3">
+        <b-button
+          class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
+          variant="primary">
+          <feather-icon icon="PlusIcon" size="18"/>
+          <span>新建口味加料库</span>
+        </b-button>
+      </template>
+    </Tab>
+    <Menu v-show="activeIndex === 0"></Menu>
   </div>
 </template>
 
 <script>
+  import Menu from './menu/index'
+  export default {
+    components: {
+      Menu
+    },
+    data() {
+      return{
+        tabArr: [
+          { text: '菜单'},
+          { text: '菜单分组'},
+          { text: '餐品'},
+          { text: '口味加料库'},
+        ],
+        activeIndex: 0
+      }
+    },
+    methods: {
 
-  export default {}
+    }
+  }
 
 </script>
 
 <style lang="scss" scoped>
-
+  .h-32{
+    height: 32px;
+  }
 </style>

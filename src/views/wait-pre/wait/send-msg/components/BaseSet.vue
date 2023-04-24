@@ -25,7 +25,7 @@
         </b-form-checkbox>
       </div>
       <!--保存-->
-      <b-button class="w-95 mt-xs-12" variant="primary" @click="tableNumSave">{{$t('save')}}</b-button>
+      <b-button class="w-94 mt-xs-12" variant="primary" @click="tableNumSave">{{$t('save')}}</b-button>
     </div>
     <!--自动过号（没有回复）-->
     <div class="d-sm-flex align-items-center mb-20 mt-40 flex-wrap">
@@ -51,7 +51,7 @@
         >
         </b-form-checkbox>
         <!--保存-->
-        <b-button class="w-95 mt-xs-12" variant="primary" @click="noReplySave">{{$t('save')}}</b-button>
+        <b-button class="w-94 mt-xs-12" variant="primary" @click="noReplySave">{{$t('save')}}</b-button>
       </div>
     </div>
     <!--自动过号（回复后）-->
@@ -78,7 +78,7 @@
         >
         </b-form-checkbox>
         <!--保存-->
-        <b-button class="w-95 mt-xs-12" variant="primary" @click="replySave">{{$t('save')}}</b-button>
+        <b-button class="w-94 mt-xs-12" variant="primary" @click="replySave">{{$t('save')}}</b-button>
       </div>
     </div>
 

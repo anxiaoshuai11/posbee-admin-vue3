@@ -1,0 +1,85 @@
+<template>
+  <b-row class="m-0 tabWrp pb-12">
+    <b-col lg="7" md="12" sm="12" class="d-flex ">
+      <div
+        ref="tab"
+        class="tab mx-8 px-8 cursor-pointer user-select-none color666 font-medium-2"
+        @click="tabChange(i)"
+        v-for="(item, i) in tabArr"
+        :key="i">
+        <span :class="item.active ? 'tab-active' : ''">{{item.text}}</span>
+        <div class="line-active" :style="`width: ${item.width}px;`" v-if="item.active"></div>
+      </div>
+    </b-col>
+    <b-col lg="5" md="12" sm="12" class="d-flex justify-content-lg-end mt-md-40">
+      <slot name="right"></slot>
+    </b-col>
+  </b-row>
+</template>
+
+<script>
+
+  export default {
+    props: {
+      tabArr: {
+        type: Array,
+        default: () => []
+      },
+      //默认选中的索引
+      activeIndex: {
+        type: [String, Number],
+        default: 0
+      }
+    },
+    data() {
+      return {
+
+      }
+    },
+    mounted() {
+      let nodeArr = this.$refs['tab']
+      let arr = this.tabArr.map((item, index) => {
+        item.width = nodeArr[index].offsetWidth
+        return item
+      })
+      this.$emit('update:tabArr', arr)
+      this.tabChange(this.activeIndex)
+    },
+    methods: {
+      tabChange(i) {
+        this.$emit('update:tabArr',  this.tabArr.map((item, index) => {
+          item.active = index === i
+          return item
+        }))
+        this.$emit('update:activeIndex', i)
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+  .tabWrp{
+    width: inherit;
+    border-bottom: 1px solid #E6E6E6;
+    box-sizing: border-box;
+    padding-left: 18px;
+    padding-right: 18px;;
+  }
+  .tab{
+    min-width: 80px;
+    text-align: center;
+    position: relative;
+  }
+  .tab-active{
+    color: #695AFF;
+  }
+  .line-active{
+    /*min-width: 80px;*/
+    height: 2px;
+    background-color: #695AFF;
+    position: absolute;
+    bottom: -13px;
+    left: 0;
+  }
+</style>

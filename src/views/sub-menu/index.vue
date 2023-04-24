@@ -2,8 +2,8 @@
   <div class="subMenu">
     <div class="headerWrp">{{title}}</div>
     <div class="contentWrp">
-      <SubNav :menus="menus" :containerId="containerId"></SubNav>
-      <div class="modeWrp" :id="containerId">
+      <SubNav :menus="menus" :scrollContainerId="scrollContainerId" :positionId="positionId"></SubNav>
+      <div class="modeWrp" :id="scrollContainerId">
         <Card :class="posClass" v-for="(item) in options" :key="item.type" :data="item"></Card>
       </div>
     </div>
@@ -26,19 +26,20 @@
         {
           title: '菜单',
           name: 'product',
-          options: productOptions
+          options: JSON.parse(JSON.stringify(productOptions))
         },
         {
           title: '等位&预约',
           name: 'wait-pre',
-          options: waitPreOptions
+          options: JSON.parse(JSON.stringify(waitPreOptions))
         }
       ]
       return {
         posClass: 'menuPos',
-        containerId: 'menuPosContainer',
+        scrollContainerId: 'menuPosContainer',
         options: [],
-        title: ''
+        title: '',
+        positionId: ''
       }
     },
     computed: {
@@ -65,8 +66,8 @@
   .subMenu{
     width: 100%;
     color: #333333;
-    padding-left: 118px;
-    padding-right: 118px;
+    padding-left: 90px;
+    padding-right: 90px;
     box-sizing: border-box;
     position: relative;
     .headerWrp{

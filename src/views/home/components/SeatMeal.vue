@@ -15,7 +15,7 @@
             <div class="color333">2022-12-12 至 2023-12-12</div>
           </div>
           <!--去升级-->
-          <b-button style="margin-left: 6.1rem" class="w-95 mt-20"  variant="primary" @click="">{{$t('toUpgrade')}}</b-button>
+          <b-button style="margin-left: 6.1rem" class="w-94 mt-20"  variant="primary" @click="">{{$t('toUpgrade')}}</b-button>
         </div>
         <div style="margin-top: 5.71rem">
           <img src="../../../assets/image/home/seat-meal-bg.png" alt="">

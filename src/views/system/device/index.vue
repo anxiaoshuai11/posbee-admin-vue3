@@ -31,14 +31,14 @@
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
-            class="w-95"
+            class="w-94"
             @click="queryList"
           >
             {{$t('query')}}
           </b-button>
           <!--重置-->
           <b-button
-            class="resetBtn w-95 cancel-btn ml-20"
+            class="resetBtn w-94 cancel-btn ml-20"
             @click="resetForm"
             variant="outline-primary">
             {{$t('reset')}}

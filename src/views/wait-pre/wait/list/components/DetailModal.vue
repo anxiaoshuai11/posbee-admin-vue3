@@ -107,7 +107,7 @@
     </div>
     <div slot="footer">
       <!--关闭-->
-      <b-button class="closeBtn w-95 cancel-btn"  variant="outline-primary" @click="visible = false">{{$t('closeBtn')}}</b-button>
+      <b-button class="closeBtn w-94 cancel-btn"  variant="outline-primary" @click="visible = false">{{$t('closeBtn')}}</b-button>
     </div>
   </Modal>
 </template>

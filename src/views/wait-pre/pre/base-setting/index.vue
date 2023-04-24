@@ -46,7 +46,7 @@
         <div>{{$t('showOne')}}</div>
       </div>
       <!--保存-->
-      <b-button class="w-95 mt-4"  variant="primary" @click="saveBusinessBtn">{{$t('save')}}</b-button>
+      <b-button class="w-94 mt-4"  variant="primary" @click="saveBusinessBtn">{{$t('save')}}</b-button>
     </div>
   </div>
 </template>

@@ -6,7 +6,13 @@ export default [
     component: () => import('@/views/sub-menu/index.vue'),
     meta: {
       resource: 'product',
-      contentClass: 'bg-FAFAFA pr-0 pl-0'
+      contentClass: 'bg-FAFAFA',
+      breadcrumb: [
+        {
+          text: '菜单',
+          active: true
+        }
+      ]
     }
   },
   {
@@ -18,7 +24,12 @@ export default [
       contentClass: 'bg-FAFAFA',
       breadcrumb: [
         {
+          text: '菜单',
+          to: '/product'
+        },
+        {
           text: '菜单管理（推荐）',
+          active: true
         }
       ]
     }
@@ -32,7 +43,12 @@ export default [
       contentClass: 'bg-FAFAFA',
       breadcrumb: [
         {
+          text: '菜单',
+          to: '/product'
+        },
+        {
           text: '菜单管理（列表）',
+          active: true
         }
       ]
     }

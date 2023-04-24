@@ -41,7 +41,7 @@
       </div>
       <!--设置成功后，在线排队取号页面的就餐人数选项就会根据以上配置展示。门店IPad、后台不受限制-->
       <div class="mt-2 font-small-2 color999">{{$t('peopleRemark')}}</div>
-      <b-button class="w-95 mt-4" variant="primary" @click="savePeopleLimitBtn">{{$t('save')}}</b-button>
+      <b-button class="w-94 mt-4" variant="primary" @click="savePeopleLimitBtn">{{$t('save')}}</b-button>
     </div>
     <!--添加等位时间限制（线上）-->
     <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
@@ -71,7 +71,7 @@
       <!--设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单-->
       <div class="mt-2 font-small-2 color999">{{$t('waitLimitRemark')}}</div>
       <!--保存-->
-      <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">{{$t('save')}}</b-button>
+      <b-button class="w-94 mt-4" variant="primary" @click="saveBusinessBtn">{{$t('save')}}</b-button>
     </div>
     <!--添加等位页的选项设置-->
     <WaitConfig></WaitConfig>
@@ -80,7 +80,7 @@
       <LineTitle :title="$t('customerWaitSetting')"></LineTitle>
       <IntervalSet v-model="intervalArr" ref="IntervalSet"></IntervalSet>
       <!--保存-->
-      <b-button class="w-95 mt-2" variant="primary" @click="saveIntervalBtn">{{$t('save')}}</b-button>
+      <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{$t('save')}}</b-button>
     </div>
   </div>
 </template>

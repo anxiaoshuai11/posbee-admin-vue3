@@ -23,7 +23,7 @@
     <!--保存-->
     <b-button
       v-show="showSaveBtn"
-      class="w-95 mt-32"
+      class="w-94 mt-32"
       variant="primary"
       @click="saveFun">
       {{$t('save')}}

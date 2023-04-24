@@ -16,6 +16,8 @@ import SubTitle from '@/components/SubTitle/SubTitle.vue'
 import AppCollapse from '@/components/AppCollapse/AppCollapse.vue'
 import AppCollapseItem from '@/components/AppCollapse/AppCollapseItem.vue'
 import SortTable from '@/components/SortTable/SortTable.vue'
+import Tab from '@/components/Tab/Tab.vue'
+import PTable from '@/components/PTable/PTable.vue'
 import vSelect from 'vue-select'
 
 Vue.component('AppendInput', AppendInput)
@@ -34,4 +36,6 @@ Vue.component('SubTitle', SubTitle)
 Vue.component('AppCollapse', AppCollapse)
 Vue.component('AppCollapseItem', AppCollapseItem)
 Vue.component('SortTable', SortTable)
+Vue.component('Tab', Tab)
+Vue.component('p-table', PTable)
 Vue.component('v-select', vSelect)

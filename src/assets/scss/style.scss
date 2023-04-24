@@ -12,9 +12,6 @@ WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BET
   background-color: #FAFAFA;
 }
 /*宽度*/
-.w-95{
-  width: 6.78rem;
-}
 .w-90 {
   width: 6.42rem;
 }
@@ -52,32 +49,6 @@ WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BET
   width: 20rem;
 }
 
-.default-card{
-  width: 100%;
-  background-color: #FFFFFF;
-}
-
-/*颜色*/
-.color333{
-  color: #333333;
-}
-.color999{
-  color: #999999;
-}
-.color695AFF{
-  color: #695AFF;
-}
-.color000{
-  color: #000000;
-}
-
-/*background-color*/
-.bgF5F5FA{
-  background-color: #F5F5FA;
-}
-.bgFAFAFF{
-  background-color: #FAFAFF;
-}
 
 /*margin-left*/
 .mx-8,
@@ -472,6 +443,36 @@ WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BET
   &:hover{
     transform: scale(1.1);
   }
+}
+
+.default-card{
+  width: 100%;
+  background-color: #FFFFFF;
+}
+
+/*颜色*/
+.color333{
+  color: #333333;
+}
+.color999{
+  color: #999999;
+}
+.color695AFF{
+  color: #695AFF;
+}
+.color000{
+  color: #000000;
+}
+.color666{
+  color: #666666;
+}
+
+/*background-color*/
+.bgF5F5FA{
+  background-color: #F5F5FA;
+}
+.bgFAFAFF{
+  background-color: #FAFAFF;
 }
 //线
 .line{

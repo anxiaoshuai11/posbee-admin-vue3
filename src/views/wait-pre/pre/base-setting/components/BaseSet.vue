@@ -64,7 +64,7 @@
           :clearable="false"
         />
         <!--保存-->
-        <b-button class="w-95 ml-20"  variant="primary" @click="preShowSave">{{$t('save')}}</b-button>
+        <b-button class="w-94 ml-20"  variant="primary" @click="preShowSave">{{$t('save')}}</b-button>
       </div>
     </div>
     <!--仅适用于门店IPad端-->
@@ -83,7 +83,7 @@
           @change="mobileLimitEnableChange"
         ></b-form-checkbox>
         <!--保存-->
-        <b-button class="w-95 "  variant="primary" @click="limitNumSave">{{$t('save')}}</b-button>
+        <b-button class="w-94"  variant="primary" @click="limitNumSave">{{$t('save')}}</b-button>
       </div>
     </div>
     <!--仅适用于客户预约界面-->
