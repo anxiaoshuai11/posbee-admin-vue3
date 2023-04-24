@@ -7,7 +7,13 @@ export default [
       // resource: 'wait-pre',
       action: 'read',
       contentClass: 'bg-f5f5f5',
-    },
+      breadcrumb: [
+        {
+          text: '等位&预约',
+          active: true
+        }
+      ]
+    }
   },
   /**
   *@author: Jarvan
@@ -23,6 +29,16 @@ export default [
       // resource: 'wait-list',
       action: 'read',
       contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '等位&预约',
+          to: '/wait-pre'
+        },
+        {
+          text: '等位订单',
+          active: true
+        }
+      ]
     },
   },
   {
@@ -33,6 +49,16 @@ export default [
       // resource: 'wait-base-setting',
       action: 'read',
       contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '等位&预约',
+          to: '/wait-pre'
+        },
+        {
+          text: '基础设置',
+          active: true
+        }
+      ]
     },
   },
   {
@@ -43,6 +69,16 @@ export default [
       // resource: 'wait-sms',
       action: 'read',
       contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '等位&预约',
+          to: '/wait-pre'
+        },
+        {
+          text: 'SMS信息设置',
+          active: true
+        }
+      ]
     },
   },
   {
@@ -53,6 +89,16 @@ export default [
       // resource: 'wait-sms',
       action: 'read',
       contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '等位&预约',
+          to: '/wait-pre'
+        },
+        {
+          text: '手动发送消息设置',
+          active: true
+        }
+      ]
     },
   },
   {
@@ -63,6 +109,16 @@ export default [
       // resource: 'wait-people',
       action: 'read',
       contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '等位&预约',
+          to: '/wait-pre'
+        },
+        {
+          text: '人数规模设置',
+          active: true
+        }
+      ]
     },
   },
   /**
@@ -79,6 +135,16 @@ export default [
       // resource: 'pre-list',
       action: 'read',
       contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '等位&预约',
+          to: '/wait-pre'
+        },
+        {
+          text: '预约订单',
+          active: true
+        }
+      ]
     }
   },
   {
@@ -89,6 +155,16 @@ export default [
       // resource: 'pre-list',
       action: 'read',
       contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '等位&预约',
+          to: '/wait-pre'
+        },
+        {
+          text: '基础设置',
+          active: true
+        }
+      ]
     }
   },
   {
@@ -99,6 +175,16 @@ export default [
       // resource: 'wait-sms',
       action: 'read',
       contentClass: 'bg-f5f5f5',
-    },
+      breadcrumb: [
+        {
+          text: '等位&预约',
+          to: '/wait-pre'
+        },
+        {
+          text: 'SMS信息设置',
+          active: true
+        }
+      ]
+    }
   },
 ]

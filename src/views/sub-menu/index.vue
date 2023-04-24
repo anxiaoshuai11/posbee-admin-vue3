@@ -87,7 +87,7 @@
       justify-content: flex-start;
       .modeWrp{
         width: 100%;
-        height: calc(100vh - 18rem);
+        height: calc(100vh - 22rem);
         overflow-x: inherit;
         overflow-y: scroll;
         -ms-overflow-style: none;
