@@ -78,7 +78,7 @@
       </template>
     </Tab>
     <Menu v-show="activeIndex === 0"></Menu>
-    <MenuGrouping v-show="activeIndex === 1"></MenuGrouping>
+    <Group v-show="activeIndex === 1"></Group>
     <Meal v-show="activeIndex === 2"></Meal>
     <Charging v-show="activeIndex === 3"></Charging>
     <!--新建菜单-->
@@ -88,15 +88,15 @@
 
 <script>
   import Menu from './menu/index'
-  import MenuGrouping from './components/MenuGrouping'
-  import Meal from './components/Meal'
-  import Charging from './components/Charging'
-  import MenuPopup from './menu/MenuPopup'
+  import Group from './group/index'
+  import Meal from './meal/index'
+  import Charging from './Charging/index'
+  import MenuPopup from './menu/components/MenuPopup'
 
   export default {
     components: {
       Menu,
-      MenuGrouping,
+      Group,
       Meal,
       Charging,
       MenuPopup

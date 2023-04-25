@@ -101,8 +101,8 @@
             return child
           })
           if(item.type === obj.type){
-            // let ele = document.getElementById(obj.type)
-            // containerEle.scrollTo({ top: ele.offsetTop - 100, behavior: "smooth" });
+            let ele = document.getElementById(obj.type)
+            ele && containerEle.scrollTo({ top: ele.offsetTop - 100, behavior: "smooth" });
           }
           return item
         })
@@ -129,17 +129,15 @@
 <style lang="scss" scoped>
   .navWrp {
     display: flex;
+    height: fit-content;
     justify-content: flex-start;
-    .line {
-      width: 2px;
-      height: inherit;
-      background-color: #E6E6E6;
-    }
 
     .contentWrp {
       min-width: 144px;
+      height: fit-content;
       padding-left: 20px;
       box-sizing: border-box;
+      border-left: 1px solid #E6E6E6;
       .itemWrp {
         /*height: 32px;*/
         padding: 16px 0;
