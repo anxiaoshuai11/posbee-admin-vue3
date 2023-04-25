@@ -1,8 +1,8 @@
 <template>
   <div class="sidebarWrp" :class="toggleClass">
     <div class="headerWrp d-flex align-items-center">
-      <div class="font-large-1 font-weight-bolder">新建菜单</div>
-      <div class="ml-20">菜单/一级菜单分组/二级菜单分组</div>
+      <div class="font-large-1 font-weight-bolder">{{title}}</div>
+      <div class="ml-20">{{router}}</div>
       <div class="icon cursor-pointer user-select-none" @click="$emit('update:visible', false)">
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M30 10L10 30" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -21,6 +21,14 @@
       visible: {
         type: Boolean,
         default: false
+      },
+      title: {
+        type: String,
+        default: ''
+      },
+      router: {
+        type: String,
+        default: ''
       }
     },
     data() {
