@@ -1,13 +1,13 @@
 <template>
   <div class="pt-20">
     <b-form-group
-      label="菜单"
+      label="口味加料库"
       label-for="input-default"
       class="px-40 m-0"
     >
       <b-row class="m-0 ">
         <b-col lg="3" md="6" sm="12" class="p-0">
-          <b-form-input v-model="kewords" placeholder="请输入菜单名称"/>
+          <b-form-input v-model="kewords" placeholder="请输入口味加料库名称"/>
         </b-col>
         <b-col lg="9" md="6" sm="12" class="pl-40">
           <b-button
@@ -48,7 +48,8 @@
         </div>
       </template>
       <template #cell(actions)="{item}">
-        <b-button variant="flat-primary" class="p-0" @click="">编辑</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="">使用情况</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="">编辑</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
       </template>
     </b-table>
