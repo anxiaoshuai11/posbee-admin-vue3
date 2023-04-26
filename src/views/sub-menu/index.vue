@@ -55,14 +55,17 @@
         }) || []
       },
     },
-    beforeRouteEnter(to, from, next) {
-      next((vm) => {
-        let obj = vm.routerArr.find(item => item.name === to.name)
-        if(obj){
-          vm.title = obj.title
-          vm.options = obj.options
-        }
-      })
+    watch: {
+      '$route': {
+        handler(newVal) {
+          let obj = this.routerArr.find(item => item.name === newVal.name)
+          if(obj){
+            this.title = obj.title
+            this.options = obj.options
+          }
+        },
+        immediate: true
+      }
     }
   }
 

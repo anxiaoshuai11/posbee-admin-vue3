@@ -2,7 +2,7 @@
   <div class="default-card pb-24">
     <div class="w-100 px-40 pt-40 d-flex justify-content-between" style="margin-bottom: 60px;">
       <SubTitle title="菜单管理（列表）"></SubTitle>
-      <div >
+      <div v-show="activeIndex !== 0">
         <b-button
           size="md"
           variant="primary"
@@ -30,6 +30,7 @@
           删除
         </b-button>
         <b-button
+          @click="$refs.MenuPopup.visible = true"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
           <feather-icon icon="PlusIcon" size="18"/>
@@ -77,21 +78,28 @@
       </template>
     </Tab>
     <Menu v-show="activeIndex === 0"></Menu>
-    <MenuGrouping v-show="activeIndex === 1"></MenuGrouping>
+    <Group v-show="activeIndex === 1"></Group>
     <Meal v-show="activeIndex === 2"></Meal>
+    <Charging v-show="activeIndex === 3"></Charging>
+    <!--新建菜单-->
+    <MenuPopup ref="MenuPopup"></MenuPopup>
   </div>
 </template>
 
 <script>
-  import Menu from './components/Menu'
-  import MenuGrouping from './components/MenuGrouping'
-  import Meal from './components/Meal'
+  import Menu from './menu/index'
+  import Group from './group/index'
+  import Meal from './meal/index'
+  import Charging from './Charging/index'
+  import MenuPopup from './menu/components/MenuPopup'
 
   export default {
     components: {
       Menu,
-      MenuGrouping,
-      Meal
+      Group,
+      Meal,
+      Charging,
+      MenuPopup
     },
     data() {
       return{

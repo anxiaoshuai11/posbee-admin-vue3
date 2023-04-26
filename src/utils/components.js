@@ -18,6 +18,8 @@ import AppCollapseItem from '@/components/AppCollapse/AppCollapseItem.vue'
 import SortTable from '@/components/SortTable/SortTable.vue'
 import Tab from '@/components/Tab/Tab.vue'
 import TableSet from '@/components/TableSet/TableSet.vue'
+import PTable from '@/components/PTable/PTable.vue'
+import PSidebar from '@/components/PSidebar/PSidebar.vue'
 import vSelect from 'vue-select'
 
 Vue.component('AppendInput', AppendInput)
@@ -38,4 +40,6 @@ Vue.component('AppCollapseItem', AppCollapseItem)
 Vue.component('SortTable', SortTable)
 Vue.component('Tab', Tab)
 Vue.component('TableSet', TableSet)
+Vue.component('PTable', PTable)
+Vue.component('PSidebar', PSidebar)
 Vue.component('v-select', vSelect)
