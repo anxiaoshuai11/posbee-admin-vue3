@@ -14,7 +14,7 @@
             :label="$t('orderNumber')"
             label-for="input-default"
           >
-            <b-form-input v-model="kewords" :placeholder="$t('placeholder.nameAndMobile')"/>
+            <b-form-input v-model="kewords" :placeholder="$t('placeholder.orderNumber')"/>
           </b-form-group>
         </b-col>
         <b-col cols="6" md="3">
@@ -33,10 +33,10 @@
             label-for="input-default"
           >
           <v-select
-              v-model="source"
+              v-model="orderStatus"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
               label="label"
-              :options="sourceOption"
+              :options="orderStatusOPtions"
               :clearable="false"
             />
           </b-form-group>
@@ -44,7 +44,7 @@
         <b-col cols="6" md="3">
             <!--支付状态-->
             <b-form-group
-            label="支付状态"
+            :label="$t('paymentStatus')"
             label-for="input-default"
           >
             <v-select
@@ -62,14 +62,14 @@
         <b-col cols="6" md="3">
           <!--支付方式-->
           <b-form-group
-            label="支付方式"
+            :label="$t('paymentMethods')"
             label-for="input-default"
           >
             <v-select
-              v-model="source"
+              v-model="paymentMethods"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
               label="label"
-              :options="sourceOption"
+              :options="paymentMethodsOption"
               :clearable="false"
             />
           </b-form-group>
@@ -77,10 +77,20 @@
         <b-col cols="6" md="3">
           <!--下单时间-->
             <b-form-group
-            label="下单时间"
+            :label="$t('timeofOrder')"
             label-for="input-default"
           >
-          <b-form-input v-model="kewords" :placeholder="$t('placeholder.nameAndMobile')"/>
+          <!--开始日期 / 结束日期-->
+              <el-date-picker
+                v-model="datePicker"
+                type="datetimerange"
+                style="width: 480px"
+                align="right"
+                :start-placeholder="$t('startDate')"
+                :end-placeholder="$t('endDate')"
+                format="yyyy-MM-dd hh:mm:ss A"
+                :default-time="['12:00:00', '08:00:00']">
+              </el-date-picker>
           </b-form-group>
 
          
@@ -132,7 +142,13 @@ import All from './components/all.vue'
                     { text: '在线点餐'},
                     { text: '门店POS点餐'},
                 ],
-                activeIndex: 0
+                activeIndex: 0,
+                //所有状态
+                orderStatus: {label: this.$t('allStates')},
+                orderStatusOPtions:[],
+                paymentMethods:{},
+                paymentMethodsOption:[],
+                datePicker: [],
             };
         },
     }

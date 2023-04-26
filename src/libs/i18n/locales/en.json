@@ -298,7 +298,8 @@
     "enterDeviceCode": "Device name or Device code",
     "enterCategoryName": "Please enter the category name",
     "smsTemplate": "Compose the SMS content and insert variables in any order",
-    "enterContent": "Please enter the content"
+    "enterContent": "Please enter the content",
+    "orderNumber": "Please enter the order number"
   },
   "enterDeviceCodeMobile": "Please enter the phone number",
 
@@ -464,5 +465,12 @@
   "backToLogin": "Back to login",
   "tableNoData": "No matching records found",
   "emailNotBound": "Email not bound",
-  "bindEmail": "Link Email"
+  "bindEmail": "Link Email",
+  "paymentStatus":"Payment status",
+  "paymentMethods":"Payment methods",
+  "timeofOrder":"Time of order",
+  "estimatedPickupTime": "EstimatedPickupTime(Pickup/lane pickup)",
+  "merchantsTakeOrdersMethods": "How merchants take order",
+  "numberManage": "Tracking number management",
+  "numberManageTip":"Custom daily starting orders, can enter the range 1-999"
 }
