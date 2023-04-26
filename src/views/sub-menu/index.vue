@@ -15,6 +15,7 @@
   import {pagePosition} from '@/mixins/pagePosition'
   import {productOptions} from './config/product'
   import {waitPreOptions} from "./config/wait-pre"
+  import {orderOption} from "./config/order"
 
   export default {
     components: {
@@ -32,6 +33,11 @@
           title: '等位&预约',
           name: 'wait-pre',
           options: JSON.parse(JSON.stringify(waitPreOptions))
+        },
+        {
+          title: '订单',
+          name: 'order',
+          options: JSON.parse(JSON.stringify(orderOption))
         }
       ]
       return {

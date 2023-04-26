@@ -24,6 +24,13 @@ export default {
         activeIcon: require('../../assets/image/menus/wait-pre-active.svg'),
         route: 'wait-pre',
       },
+      {
+        //订单
+        title: '订单',
+        icon: require('../../assets/image/menus/feedback.svg'),
+        activeIcon: require('../../assets/image/menus/feedback-active.svg'),
+        route: 'order',
+      },
       // {
       //   //等位&预约
       //   title: 'waitAndReservation',

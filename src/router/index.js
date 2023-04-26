@@ -19,6 +19,7 @@ import home from './routes/home'
 import system from './routes/system'
 import customer from './routes/customer'
 import product from './routes/product'
+import order from './routes/order'
 
 Vue.use(VueRouter)
 
@@ -40,6 +41,8 @@ const router = new VueRouter({
     ...home,
     // 等位和预约
     ...waitPre,
+    //订单
+    ...order,
     // 系统管理
     ...system,
     ...customer,
