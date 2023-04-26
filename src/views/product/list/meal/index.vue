@@ -102,11 +102,11 @@
       :totalRows="totalRows"
       @pagination="(val) => {}"
     />
+
   </div>
 </template>
 
 <script>
-
   export default {
     data() {
       this.tableColumns = [

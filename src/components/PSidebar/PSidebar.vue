@@ -61,7 +61,7 @@
     position: fixed;
     top: 100vh;
     left: 0;
-    z-index: 1050;
+    z-index: 1040;
     transition: all 500ms;
     .headerWrp{
       width: inherit;
