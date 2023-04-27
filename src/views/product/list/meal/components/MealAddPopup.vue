@@ -17,6 +17,8 @@
           <BaseSetting></BaseSetting>
           <!--价格&税-->
           <PriceTax></PriceTax>
+          <!--口味加了库-->
+          <Charging></Charging>
         </validation-observer>
       </vue-perfect-scrollbar>
     </div>
@@ -27,11 +29,13 @@
   import {navOptions} from './nav'
   import BaseSetting from './BaseSetting'
   import PriceTax from './PriceTax'
+  import Charging from './Charging'
 
   export default {
     components: {
       BaseSetting,
-      PriceTax
+      PriceTax,
+      Charging
     },
     data() {
       return {

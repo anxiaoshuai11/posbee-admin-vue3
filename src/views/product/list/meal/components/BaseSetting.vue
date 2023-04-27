@@ -55,7 +55,7 @@
     </b-row>
     <b-row>
       <b-col lg="12" md="12" sm="12">
-        <b-form-group label="餐盘图片">
+        <b-form-group label="餐品图片">
           <validation-provider
             #default="{ errors }"
             :name="$t('userName')"
