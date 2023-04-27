@@ -161,6 +161,8 @@ export default {
         saveIntervalBtn() { },
         waitSwitchChange() { },
         saveBusinessBtn() { },
+        handleAvatarSuccess() { },
+        beforeAvatarUpload() { },
     }
 }
 </script>

@@ -1,10 +1,16 @@
 <template>
     <div>
         <!--客户下单成功后，自动发送该信息-->
-        <SmsTemplate id="takeNum" smsId="takeNum" class="smsPosition" :defaultSwitch="takeNumSwitch"
+        <SmsTemplate id="orderSuccess" smsId="orderSuccess" class="smsPosition" :defaultSwitch="orderSuccessSwitch"
             :defaultHTML="SMSsetting.inviteEnSms" :title="$t('template.orderSuccess')"
-            :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'invite_url']"
-            @saveBtn="(val) => saveBtn(val, 'takeNum')" @switchChange="(val) => switchChange(val, 'takeNum')">
+            :defaultVariable="['merchant_name', 'customer_name']"
+            @saveBtn="(val) => saveBtn(val, 'orderSuccess')" @switchChange="(val) => switchChange(val, 'orderSuccess')">
+        </SmsTemplate>
+        <!--自提/车道自提：订单已准备就绪，自动发送信息-->
+        <SmsTemplate id="orderReady" smsId="orderReady" class="smsPosition" :defaultSwitch="orderReadySwitch"
+            :defaultHTML="SMSsetting.inviteEnSms" :title="$t('template.orderReady')"
+            :defaultVariable="['merchant_name', 'consignee']"
+            @saveBtn="(val) => saveBtn(val, 'orderReady')" @switchChange="(val) => switchChange(val, 'orderReady')">
         </SmsTemplate>
     </div>
 </template>
@@ -12,7 +18,10 @@
 export default {
     data() {
         return {
-            takeNumSwitch: false,
+            orderSuccessSwitch: false,
+            orderReadySwitch: false,
+            //服务的获取的页面配置
+            SMSsetting: {},
         };
     },
 }

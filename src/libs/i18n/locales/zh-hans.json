@@ -237,6 +237,11 @@
   "product": "产品",
   "startTime": "开始时间",
   "endTime": "结束时间",
+  "consignee": "收货人",
+  "number": "单号",
+  "total":"总计",
+  "orderDetail":"订单详情",
+  "eatWay":"就餐方式",
 
   "template": {
     "takeNum": "排队取号成功后，自动发送该信息",
@@ -259,7 +264,8 @@
     "customerCancelAuto": "客户取消预约订单，自动发送该信息",
     "merchantDeleteAuto": "商家删除预约订单，自动发送该信息",
     "arrivalPoint": "预约的时间已到点，发送该消息",
-    "orderSuccess":"客户下单成功，自动发送该消息"
+    "orderSuccess":"客户下单成功，自动发送该消息",
+    "orderReady": "自提/车道自提:订单已准备就绪，自动发送该信息"
   },
 
   "position": {

@@ -27,7 +27,7 @@
         </div>
       </template>
       <template #cell(actions)="{item}">
-        <b-button variant="flat-primary" class="p-0" @click="">编辑</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="editbtn">编辑</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="">更多</b-button>
       </template>
     </b-table>
@@ -36,32 +36,45 @@
       :totalRows="totalRows"
       @pagination="(val) => {}"
     />
+    <!-- <RefundModal :isShowDialog="isShowDialog" @dialogClose="dialogClose"></RefundModal> -->
+    <DetailModal :isShowDialog="isShowDialog" @dialogClose="dialogClose"></DetailModal>
     </div>
 </template>
 
 <script>
+import RefundModal from "./refundModal.vue"
+import DetailModal from "./detailModal.vue"
 export default{
-    
+    components:{
+      RefundModal,
+      DetailModal
+    },
+    props:{
+      tableColumns: {
+        type:Array,
+        dafault:()=>{[]}
+      }
+    },
     data() {
-        this.tableColumns = [
-        { key: 'check', label: '', width: '50px' },
-        {key: 'createdTime', label: '下单时间'},
-        {key: 'sort', label: '单号'},
-        {key: 'createdTime1', label: '订单号'},
-        {key: 'name', label: '客户信息'},
-        {key: 'createdTime2', label: '订单详情'},
-        {key: 'createdTime3', label: '总计'},
-        {key: 'createdTime4', label: '就餐方式'},
-        {key: 'actions', label: '操作'},
-      ]
+      
         return {
             tableData: [
             {id: 1, name: '111', sort: 1, createdTime: Date.now()},
             {id: 2, name: '111', sort: 2, createdTime: Date.now()},
             {id: 3, name: '111', sort: 3, createdTime: Date.now()},
             ],
+            isShowDialog:false
         };
     },
+    methods:{
+      editbtn(){
+        this.isShowDialog = true
+        console.log("111",this.isShowDialog);
+      },
+      dialogClose(){
+        this.isShowDialog = false
+      }
+    }
 }
 
 </script>

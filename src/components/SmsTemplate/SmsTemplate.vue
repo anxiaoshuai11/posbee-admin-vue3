@@ -107,7 +107,9 @@
         // {key: 'customer_num', text: this.$t('reservationPeople'), value: 'xxx'},
         {key: 'customer_num', text: this.$t('numberDiners'), value: 'xxx'},
         //提醒时间
-        {key: 'time', text: this.$t('reminderTime'), isTime: true, value: 'xxxx-xx-xx xx:xx'}
+        {key: 'time', text: this.$t('reminderTime'), isTime: true, value: 'xxxx-xx-xx xx:xx'},
+        //收货人
+        {key: 'consignee', text: this.$t('consignee'), value: 'xxx'}
       ]
       return{
         switchChecked: false,

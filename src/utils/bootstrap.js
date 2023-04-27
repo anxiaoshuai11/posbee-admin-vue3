@@ -41,6 +41,7 @@ import {
   BTd,
   BTbody,
   BTfoot,
+  BImg
 } from 'bootstrap-vue'
 import flatPickr from 'vue-flatpickr-component'
 // import 'flatpickr/dist/flatpickr.css'; // 引入他的css样式
@@ -79,6 +80,7 @@ Vue.component('b-form-checkbox', BFormCheckbox)
 Vue.component('b-popover', BPopover)
 Vue.component('b-avatar', BAvatar)
 Vue.component('b-media', BMedia)
+Vue.component('b-img', BImg)
 Vue.component('b-form-radio', BFormRadio)
 Vue.component('b-form-radio-group', BFormRadioGroup)
 Vue.component('b-form-invalid-feedback', BFormInvalidFeedback)
