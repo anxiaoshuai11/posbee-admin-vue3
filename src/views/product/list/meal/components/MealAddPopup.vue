@@ -1,10 +1,12 @@
 <template>
-  <PSidebar :visible.sync="visible" title="新建菜单" route="菜单/一级菜单分组/二级菜单分组">
+  <PSidebar :visible.sync="visible" title="新建餐品" route="菜单/一级菜单分组/二级菜单分组">
     <div class="wrapper mt-40 d-flex">
       <SubNav :menus="menus" :scrollContainerId="scrollContainerId" :positionId="positionId"></SubNav>
       <vue-perfect-scrollbar
         :id="scrollContainerId"
-        :settings="perfectScrollbarSettings"
+        :settings="{
+           maxScrollbarLength: 150
+        }"
         class="contentWrp"
       >
         <validation-observer

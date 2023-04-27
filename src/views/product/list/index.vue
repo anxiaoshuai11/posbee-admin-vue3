@@ -62,10 +62,10 @@
           修改描述
         </b-button>
         <b-button
+          @click="$refs.MealAddPopup.visible = true"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
-          <feather-icon icon="PlusIcon" size="18"/>
-          <span>新建菜单分组</span>
+          <span>新建餐品</span>
         </b-button>
       </template>
       <template slot="right" v-if="activeIndex === 3">
@@ -82,7 +82,9 @@
     <Meal v-show="activeIndex === 2"></Meal>
     <Charging v-show="activeIndex === 3"></Charging>
     <!--新建菜单-->
-    <MenuPopup ref="MenuPopup"></MenuPopup>
+    <!--<MenuPopup ref="MenuPopup"></MenuPopup>-->
+    <!--新建餐品-->
+    <MealAddPopup ref="MealAddPopup"></MealAddPopup>
   </div>
 </template>
 
@@ -91,7 +93,8 @@
   import Group from './group/index'
   import Meal from './meal/index'
   import Charging from './Charging/index'
-  import MenuPopup from './menu/components/MenuPopup'
+  // import MenuPopup from './meal/components/MenuPopup'
+  import MealAddPopup from './meal/components/MealAddPopup'
 
   export default {
     components: {
@@ -99,7 +102,8 @@
       Group,
       Meal,
       Charging,
-      MenuPopup
+      // MenuPopup，
+      MealAddPopup
     },
     data() {
       return{

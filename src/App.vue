@@ -104,9 +104,7 @@ export default {
   mounted() {
     this.setBodyFontFamily()
     // 定义全局的确认弹窗
-    this.$bus.$on('confirmModal', ({
-      visible, content, confirmCallback, cancelCallback,
-    }) => {
+    this.$bus.$on('confirmModal', ({visible, content, confirmCallback, cancelCallback,}) => {
       this.visible = visible
       this.content = content
       if (confirmCallback) {

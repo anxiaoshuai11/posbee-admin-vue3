@@ -10,6 +10,7 @@ import {
   ColorPicker,
   Steps,
   Step,
+  Upload
 } from 'element-ui'
 import langEN from 'element-ui/lib/locale/lang/en' // 引入英文语言包
 import localezhhans from 'element-ui/lib/locale/lang/zh-CN' // 引入英文语言包
@@ -30,3 +31,4 @@ Vue.component(DatePicker.name, DatePicker)
 Vue.component(TimePicker.name, TimePicker)
 Vue.component(Button.name, Button)
 Vue.component(ColorPicker.name, ColorPicker)
+Vue.component(Upload.name, Upload)

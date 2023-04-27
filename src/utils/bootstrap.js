@@ -33,7 +33,14 @@ import {
   BSidebar,
   BCollapse,
   BContainer,
-  BFormCheckboxGroup
+  BFormCheckboxGroup,
+  BTableSimple,
+  BThead,
+  BTr,
+  BTh,
+  BTd,
+  BTbody,
+  BTfoot,
 } from 'bootstrap-vue'
 import flatPickr from 'vue-flatpickr-component'
 // import 'flatpickr/dist/flatpickr.css'; // 引入他的css样式
@@ -79,5 +86,12 @@ Vue.component('b-sidebar', BSidebar)
 Vue.component('b-collapse', BCollapse)
 Vue.component('b-container', BContainer)
 Vue.component('b-form-checkbox-group', BFormCheckboxGroup)
+Vue.component('b-table-simple', BTableSimple)
+Vue.component('b-thead', BThead)
+Vue.component('b-tr', BTr)
+Vue.component('b-th', BTh)
+Vue.component('b-td', BTd)
+Vue.component('b-tbody', BTbody)
+Vue.component('b-tfoot', BTfoot)
 
 Vue.component('vue-perfect-scrollbar', VuePerfectScrollbar)
