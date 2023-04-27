@@ -6,13 +6,16 @@
         <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab>
         
         <BaseSetting v-show="activeIndex === 0"></BaseSetting>
+        <OnlineOrderSetting v-show="activeIndex === 1"></OnlineOrderSetting>
     </div>
 </template>
 <script>
 import BaseSetting from "./components/baseSetting.vue";
+import OnlineOrderSetting from "./components/onlineOrderSetting.vue"
 export default{
     components:{
-        BaseSetting
+        BaseSetting,
+        OnlineOrderSetting
     },
     data() {
         return {

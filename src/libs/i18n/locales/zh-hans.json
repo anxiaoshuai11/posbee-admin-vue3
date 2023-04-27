@@ -258,7 +258,8 @@
     "merchantCancelAuto": "商家取消预约订单，自动发送该信息",
     "customerCancelAuto": "客户取消预约订单，自动发送该信息",
     "merchantDeleteAuto": "商家删除预约订单，自动发送该信息",
-    "arrivalPoint": "预约的时间已到点，发送该消息"
+    "arrivalPoint": "预约的时间已到点，发送该消息",
+    "orderSuccess":"客户下单成功，自动发送该消息"
   },
 
   "position": {
@@ -468,5 +469,13 @@
   "estimatedPickupTime": "预计取餐时间(自提/车道自提)",
   "merchantsTakeOrdersMethods": "商家接单方式",
   "numberManage": "单号管理",
-  "numberManageTip":"自定义每天起始订单，可输入范围1-999"
+  "numberManageTip":"自定义每天起始订单，可输入范围1-999",
+  "onlineOrderSwitchSetting":"线上点餐开关设置",
+  "onlineOrderLanguage":"线上点餐语言",
+  "multiLanguageSwitch":"多语言切换功能",
+  "onlineBussinessHours":"线上营业时间",
+  "backgroundImage":"背景图",
+  "orderNoteManage": "订单备注管理",
+  "quickNotes": "快速备注",
+  "itemNotes": "单品备注"
 }

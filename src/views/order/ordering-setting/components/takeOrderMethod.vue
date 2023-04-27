@@ -22,6 +22,9 @@ export default{
                 { text: '手动接单', value: 2 }]
         };
     },
+    methods:{
+        saveIntervalBtn(){}
+    }
 }
 
 </script>

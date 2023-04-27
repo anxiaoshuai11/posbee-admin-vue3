@@ -258,7 +258,8 @@
     "merchantCancelAuto": "The merchant cancels the reservation and message is automatically sent",
     "customerCancelAuto": "The customer cancels the reservation and message is automatically sent",
     "merchantDeleteAuto": "When a merchant deletes a reservation order, this information is automatically sent",
-    "arrivalPoint": "Remind ready message"
+    "arrivalPoint": "Remind ready message",
+    "orderSuccess": "The customer placed an order successfully"
   },
 
   "position": {
@@ -472,5 +473,13 @@
   "estimatedPickupTime": "EstimatedPickupTime(Pickup/lane pickup)",
   "merchantsTakeOrdersMethods": "How merchants take order",
   "numberManage": "Tracking number management",
-  "numberManageTip":"Custom daily starting orders, can enter the range 1-999"
+  "numberManageTip":"Custom daily starting orders, can enter the range 1-999",
+  "onlineOrderSwitchSetting": "Online ordering switch setting",
+  "onlineOrderLanguage":"Online ordering language",
+  "multiLanguageSwitch": "Multi-language switching function",
+  "onlineBussinessHours": "Online business hours",
+  "backgroundImage": "Background Image",
+  "orderNoteManage":"Order notes management",
+  "quickNotes": "Quick notes",
+  "itemNotes": "Item notes"
 }
