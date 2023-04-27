@@ -237,6 +237,11 @@
   "product": "Product",
   "startTime": "Start Time",
   "endTime": "End Time",
+  "consignee": "Consignee",
+  "number": "Number",
+  "total": "Total",
+  "orderDetail": "Order detail",
+  "eatWay": "Eat manner",
 
   "template": {
     "takeNum": "Invite message",
@@ -259,7 +264,8 @@
     "customerCancelAuto": "The customer cancels the reservation and message is automatically sent",
     "merchantDeleteAuto": "When a merchant deletes a reservation order, this information is automatically sent",
     "arrivalPoint": "Remind ready message",
-    "orderSuccess": "The customer placed an order successfully"
+    "orderSuccess": "The customer placed an order successfully",
+    "orderReady": "Order to be ready"
   },
 
   "position": {

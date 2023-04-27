@@ -7,15 +7,18 @@
         
         <BaseSetting v-show="activeIndex === 0"></BaseSetting>
         <OnlineOrderSetting v-show="activeIndex === 1"></OnlineOrderSetting>
+        <SelfTakeaway v-show="activeIndex === 2"></SelfTakeaway>
     </div>
 </template>
 <script>
 import BaseSetting from "./components/baseSetting.vue";
 import OnlineOrderSetting from "./components/onlineOrderSetting.vue"
+import SelfTakeaway from "./components/selfTakeaway.vue"
 export default{
     components:{
         BaseSetting,
-        OnlineOrderSetting
+        OnlineOrderSetting,
+        SelfTakeaway
     },
     data() {
         return {
