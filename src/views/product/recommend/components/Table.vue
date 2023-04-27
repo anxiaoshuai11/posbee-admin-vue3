@@ -76,7 +76,7 @@
         </div>
       </div>
     </template>
-    <SortTable ref="SortTable" :columns="sortColumns" :tableData="tableData" @confirm="confirmSortFun"></SortTable>
+    <SortTableModal ref="SortTable" :columns="sortColumns" :tableData="tableData" @confirm="confirmSortFun"></SortTableModal>
   </div>
 </template>
 

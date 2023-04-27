@@ -19,6 +19,10 @@
           <PriceTax></PriceTax>
           <!--口味加了库-->
           <Charging></Charging>
+          <!--点餐渠道-->
+          <Channel></Channel>
+          <!--高级配置-->
+          <AdvancedSetting></AdvancedSetting>
         </validation-observer>
       </vue-perfect-scrollbar>
     </div>
@@ -30,12 +34,16 @@
   import BaseSetting from './BaseSetting'
   import PriceTax from './PriceTax'
   import Charging from './Charging'
+  import Channel from './Channel'
+  import AdvancedSetting from './AdvancedSetting'
 
   export default {
     components: {
       BaseSetting,
       PriceTax,
-      Charging
+      Charging,
+      Channel,
+      AdvancedSetting
     },
     data() {
       return {

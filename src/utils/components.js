@@ -15,7 +15,7 @@ import MoveSort from '@/components/MoveSort/MoveSort.vue'
 import SubTitle from '@/components/SubTitle/SubTitle.vue'
 import AppCollapse from '@/components/AppCollapse/AppCollapse.vue'
 import AppCollapseItem from '@/components/AppCollapse/AppCollapseItem.vue'
-import SortTable from '@/components/SortTable/SortTable.vue'
+import SortTableModal from '@/components/SortTableModal/SortTableModal.vue'
 import Tab from '@/components/Tab/Tab.vue'
 import TableSet from '@/components/TableSet/TableSet.vue'
 import PTable from '@/components/PTable/PTable.vue'
@@ -37,7 +37,7 @@ Vue.component('MoveSort', MoveSort)
 Vue.component('SubTitle', SubTitle)
 Vue.component('AppCollapse', AppCollapse)
 Vue.component('AppCollapseItem', AppCollapseItem)
-Vue.component('SortTable', SortTable)
+Vue.component('SortTableModal', SortTableModal)
 Vue.component('Tab', Tab)
 Vue.component('TableSet', TableSet)
 Vue.component('PTable', PTable)

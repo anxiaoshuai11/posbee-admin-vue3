@@ -35,7 +35,7 @@
 
 <script>
   import draggable from 'vuedraggable'
-  import Sortable from "sortablejs";
+  import {sortTable} from '@/mixins/sortTable'
   export default {
     components: {
       draggable
@@ -50,6 +50,7 @@
         default: () => []
       }
     },
+    mixins: [sortTable],
     data() {
       return {
         visible: false,
@@ -78,26 +79,6 @@
         },
         immediate: true
       }
-    },
-    methods: {
-      initSort() {
-        this.$nextTick(() => {
-          const el = this.$refs['dragTable'].$el.querySelectorAll(".table > tbody")[0];
-          this.sortable = Sortable.create(el, {
-            ghostClass: "sortable-ghost", // Class name for the drop placeholder,
-            onEnd: ({ newIndex, oldIndex }) => {
-              let newList = [...this.sortList]
-              this.sortList = []
-              let temp = newList[oldIndex]
-              newList.splice(oldIndex, 1)
-              newList.splice(newIndex, 0, temp)
-              this.$nextTick(() => {
-                this.sortList = [...newList]
-              })
-            },
-          });
-        });
-      },
     }
   }
 
