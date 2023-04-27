@@ -23,6 +23,13 @@
           <Channel></Channel>
           <!--高级配置-->
           <AdvancedSetting></AdvancedSetting>
+          <div class="default-card px-40 pb-40">
+            <div class=" d-flex align-items-center ">
+              <div class="mr-20">排序</div>
+              <b-form-input style="width: 160px" v-model="sortNum"></b-form-input>
+            </div>
+            <div class="color999 mt-16 pl-40">打印出来的票据上，餐品展示排序</div>
+          </div>
         </validation-observer>
       </vue-perfect-scrollbar>
     </div>
@@ -50,7 +57,8 @@
         visible: true,
         menus: [...navOptions],
         scrollContainerId: 'menuAddContainer',
-        positionId: ''
+        positionId: '',
+        sortNum: ''
       }
     },
     watch: {

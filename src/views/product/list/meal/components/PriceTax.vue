@@ -104,38 +104,29 @@
     </b-row>
     <div class="line mt-40"></div>
     <b-row class="mt-40 px-40 mx-0 mb-20">
-      <b-col lg="8" md="8" sm="12">
+      <b-col lg="8" md="8" sm="12" class="p-0">
         <span class="font-weight-bolder font-medium-2">继承父级税设置</span>
       </b-col>
       <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
         <b-button variant="outline-primary">管理税</b-button>
       </b-col>
     </b-row>
-    <b-row class="px-40 mx-0 mb-20">
-      <b-col>
-        <b-form-group>
-          <b-form-radio
-            class="h-40"
-            v-model="inheritValue"
-            name="some-radios"
-            :value="1"
-          >
-            <div class="d-flex">
-              <span>是</span>
-              <div id="tax-tip" class="popover-icon ml-8"></div>
-            </div>
-          </b-form-radio>
-          <b-form-radio
-            v-model="inheritValue"
-            name="some-radios"
-            :value="2"
-          >
-            否，需要独立做配置
-          </b-form-radio>
-        </b-form-group>
-      </b-col>
-    </b-row>
-    <b-row class="px-40 mx-0">
+    <div class="px-40">
+      <b-form-radio
+        v-for="item in inheritOptions"
+        class="mb-20"
+        v-model="inheritValue"
+        name="inherit-radios"
+        :value="item.value"
+        :key="item.value"
+      >
+        <div class="d-flex">
+          <span>{{item.text}}</span>
+          <div v-show="item.value === 1" id="tax-tip" class="popover-icon ml-8"></div>
+        </div>
+      </b-form-radio>
+    </div>
+    <b-row class="px-40 mx-0" v-show="inheritValue === 2">
       <b-col lg="5" md="6" sm="12" class="d-flex bgFAFAFF py-24 pl-20">
         <b-form-checkbox
           class="mr-28"
@@ -143,7 +134,6 @@
           v-model="taxChecked"
           :value="item.value"
           :key="index"
-          :disabled="item.disabled"
           @change="taxChangeFun"
         >
           {{item.text}}
@@ -176,6 +166,15 @@
         //操作
         { key: 'actions' , label: this.$t('actions')},
       ]
+      this.inheritOptions = [
+        {text: '是', value: 1},
+        {text: '否，需要独立做配置', value: 2},
+      ]
+      this.taxOptions = [
+        {text: '税1 (5.61%)', value: 1},
+        {text: '税2 (5.61%)', value: 2},
+        {text: '免税', value: 3}
+      ]
       return {
         radioValue: 3,
         priceTable: [
@@ -192,19 +191,6 @@
         inheritValue: 1,
         //税收独立配置
         taxChecked: [],
-        taxOptions: [
-          {text: '税1 (5.61%)', value: 1, disabled: false},
-          {text: '税2 (5.61%)', value: 2, disabled: false},
-          {text: '免税', value: 3, disabled: false}
-        ]
-      }
-    },
-    watch: {
-      inheritValue(newVal) {
-        this.taxOptions = this.taxOptions.map(item => {
-          item.disabled = newVal === 1
-          return item
-        })
       }
     },
     methods: {

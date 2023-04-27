@@ -21,7 +21,7 @@
 <style lang="scss" scoped>
 .line{
   width: 0.28rem;
-  height: 0.85rem;
+  height: 1rem;
   background-color: #695AFF;
 }
 </style>

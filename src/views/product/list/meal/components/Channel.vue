@@ -17,6 +17,7 @@
     <b-row class="m-0 p-0">
       <b-col lg="12" md="12" sm="12" class="d-flex pl-40 mt-20">
         <b-form-checkbox
+          class="mr-20"
           v-model="online"
           v-for="(item, index) in onlineOptions"
           :key="index"
