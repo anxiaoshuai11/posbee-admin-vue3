@@ -1,6 +1,6 @@
 <template>
   <!--点餐渠道-->
-  <div class="default-card p-40 mt-12" id="channel">
+  <div class="default-card p-40 mt-12" id="mealChannel">
     <div class="color333 font-weight-bolder font-medium-4 mb-40 ">点餐渠道</div>
     <b-row class="m-0 p-0">
       <b-col lg="12" md="12" sm="12">

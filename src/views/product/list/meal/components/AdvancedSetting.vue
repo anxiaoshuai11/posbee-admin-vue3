@@ -4,7 +4,7 @@
     <div class="color333 font-weight-bolder font-medium-4 p-40">高级配置</div>
     <div class="line"></div>
     <div class="p-40">
-      <LineTitle title="库存" class="mb-20" id="inventory"></LineTitle>
+      <LineTitle title="库存" class="mb-20" id="mealInventory"></LineTitle>
       <b-form-radio
         class="mb-20"
         v-for="item in inheritNumOptions"
@@ -19,13 +19,13 @@
           v-model="inheritNum"
           placeholder="库存数量"/>
       </b-form-radio>
-      <LineTitle title="条形码" class="mt-40 mb-20 mealAddPos" id="barCode"></LineTitle>
+      <LineTitle title="条形码" class="mt-40 mb-20 mealAddPos" id="mealBarCode"></LineTitle>
       <b-form-input class="w-160" v-model="inheritNum" placeholder="0123456789"/>
 
-      <LineTitle title="快捷键（方便服务员点餐）" class="mt-40 mb-20 mealAddPos" id="shortcutKey"></LineTitle>
+      <LineTitle title="快捷键（方便服务员点餐）" class="mt-40 mb-20 mealAddPos" id="mealShortcutKey"></LineTitle>
       <b-form-input class="w-160" v-model="barCode" placeholder="非必填，输入纯数字"/>
 
-      <LineTitle title="打折" class="mt-40 mb-20" id="discount"></LineTitle>
+      <LineTitle title="打折" class="mt-40 mb-20" id="mealDiscount"></LineTitle>
       <div class="d-flex">
         <b-form-radio
           class="mr-40"
@@ -39,7 +39,7 @@
         </b-form-radio>
       </div>
 
-      <LineTitle title="销售分类" class="mt-40 mb-20 mealAddPos" id="salesClassification"></LineTitle>
+      <LineTitle title="销售分类" class="mt-40 mb-20 mealAddPos" id="mealSales"></LineTitle>
       <div>继承父级销售设置</div>
       <b-form-radio
         class="mt-20"
@@ -64,7 +64,7 @@
         placeholder="请选择销售分类"
       />
 
-      <LineTitle title="打印相关" class="mt-40 mb-20 mealAddPos" id="printSetting"></LineTitle>
+      <LineTitle title="打印相关" class="mt-40 mb-20 mealAddPos" id="mealPrintSetting"></LineTitle>
       <div class="font-medium-1">继承父级隐藏口味加料库选项设置</div>
       <b-form-radio
         class="mt-20"

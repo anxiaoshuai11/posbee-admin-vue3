@@ -1,5 +1,5 @@
 <template>
-  <div class="default-card mt-12 py-40" id="priceTax">
+  <div class="default-card mt-12 py-40" id="mealPriceTax">
     <div class="color333 font-weight-bolder font-medium-4 mb-24 px-40">价格&税</div>
     <b-form-group class="px-40">
       <b-form-radio-group

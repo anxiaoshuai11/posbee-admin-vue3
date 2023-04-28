@@ -30,7 +30,7 @@
           删除
         </b-button>
         <b-button
-          @click="$refs.MenuPopup.visible = true"
+          @click="$refs.MenuActionPopup.visible = true"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
           <feather-icon icon="PlusIcon" size="18"/>
@@ -62,7 +62,7 @@
           修改描述
         </b-button>
         <b-button
-          @click="$refs.MealAddPopup.visible = true"
+          @click="$refs.MealActionPopup.visible = true"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
           <span>新建餐品</span>
@@ -82,9 +82,9 @@
     <Meal v-show="activeIndex === 2"></Meal>
     <Charging v-show="activeIndex === 3"></Charging>
     <!--新建菜单-->
-    <!--<MenuPopup ref="MenuPopup"></MenuPopup>-->
+    <MenuActionPopup ref="MenuActionPopup"></MenuActionPopup>
     <!--新建餐品-->
-    <MealAddPopup ref="MealAddPopup"></MealAddPopup>
+    <MealActionPopup ref="MealActionPopup"></MealActionPopup>
   </div>
 </template>
 
@@ -93,8 +93,8 @@
   import Group from './group/index'
   import Meal from './meal/index'
   import Charging from './Charging/index'
-  // import MenuPopup from './meal/components/MenuPopup'
-  import MealAddPopup from './meal/components/MealAddPopup'
+  import MenuActionPopup from './menu/components/MenuActionPopup'
+  import MealActionPopup from './meal/components/MealActionPopup'
 
   export default {
     components: {
@@ -102,8 +102,8 @@
       Group,
       Meal,
       Charging,
-      // MenuPopup，
-      MealAddPopup
+      MenuActionPopup,
+      MealActionPopup
     },
     data() {
       return{
