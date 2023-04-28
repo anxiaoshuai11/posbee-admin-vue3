@@ -109,6 +109,7 @@
         ],
         selectInherit: '',
         hidePrintValue: 1,
+        kitchenSelected: [],
         kitchenCheckBox: [
           {text: '选项一', value: 1},
           {text: '选项二', value: 2},

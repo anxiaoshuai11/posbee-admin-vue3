@@ -69,7 +69,7 @@
       }
     },
     mounted() {
-      this.initSort()
+      this.initSort(this.$refs.dragTable)
     },
     methods: {
       addNewGroup() {

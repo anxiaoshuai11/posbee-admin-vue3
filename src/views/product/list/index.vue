@@ -44,6 +44,7 @@
           修改点餐渠道
         </b-button>
         <b-button
+          @click="$refs.GroupActionPopup.visible = true"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
           <feather-icon icon="PlusIcon" size="18"/>
@@ -83,6 +84,8 @@
     <Charging v-show="activeIndex === 3"></Charging>
     <!--新建菜单-->
     <MenuActionPopup ref="MenuActionPopup"></MenuActionPopup>
+    <!--新建菜单分组-->
+    <GroupActionPopup ref="GroupActionPopup"></GroupActionPopup>
     <!--新建餐品-->
     <MealActionPopup ref="MealActionPopup"></MealActionPopup>
   </div>
@@ -95,6 +98,7 @@
   import Charging from './Charging/index'
   import MenuActionPopup from './menu/components/MenuActionPopup'
   import MealActionPopup from './meal/components/MealActionPopup'
+  import GroupActionPopup from './group/components/GroupActionPopup'
 
   export default {
     components: {
@@ -103,7 +107,8 @@
       Meal,
       Charging,
       MenuActionPopup,
-      MealActionPopup
+      MealActionPopup,
+      GroupActionPopup
     },
     data() {
       return{

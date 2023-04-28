@@ -17,9 +17,9 @@ export const sortTable = {
   },
   methods: {
     //初始化排序方法
-    initSort() {
+    initSort(element) {
       this.$nextTick(() => {
-        const el = this.$refs['dragTable'].$el.querySelectorAll(".table > tbody")[0];
+        const el = element.$el.querySelectorAll(".table > tbody")[0];
         this.sortable = Sortable.create(el, {
           ghostClass: "sortable-ghost", // Class name for the drop placeholder,
           onEnd: ({ newIndex, oldIndex }) => {
