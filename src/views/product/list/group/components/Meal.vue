@@ -49,22 +49,27 @@
     <b-button
       class="px-40 ml-32"
       variant="outline-primary"
-      @click="">
+      @click="addMealModalFun('添加已有餐品')">
       添加已有餐品
     </b-button>
     <b-button
       v-show="sortList.length"
       class="px-40 ml-32"
       variant="outline-primary"
-      @click="">
+      @click="addMealModalFun('复制已有餐品')">
       复制已有餐品
     </b-button>
+    <SelectMealModal ref="SelectMealModal" :modalTitle="modalTitle"></SelectMealModal>
   </div>
 </template>
 
 <script>
   import {sortTable} from '@/mixins/sortTable'
+  import SelectMealModal from './SelectMealModal'
   export default {
+    components: {
+      SelectMealModal
+    },
     mixins: [sortTable],
     data() {
       this.tableColumns = [
@@ -77,6 +82,7 @@
         sortList: [
           // {id: 1, meal: '1111', price: '30', disabled: false},
         ],
+        modalTitle: '添加已有餐品'
       }
     },
     mounted() {
@@ -93,6 +99,10 @@
           price: '',
           disabled: false
         })
+      },
+      addMealModalFun(modalTitle) {
+        this.modalTitle = modalTitle
+        this.$refs.SelectMealModal.visible = true
       }
     }
   }
