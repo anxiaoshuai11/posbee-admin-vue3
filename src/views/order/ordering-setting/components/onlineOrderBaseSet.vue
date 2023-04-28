@@ -27,7 +27,7 @@
             <div class="color999 mt-2">*如果开启多语言切换功能，则点餐页面会提供切换语言的功能</div>
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">选择语言</div>
-                    <v-select class="w-160" v-model="item.start" label="label" :options="foods" :clearable="false" />
+                <v-select class="w-160" v-model="item.start" label="label" :options="foods" :clearable="false" />
             </div>
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">已选择</div>
@@ -86,7 +86,7 @@
             <b-button class="w-94 mt-2" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 订单备注 -->
-       <OrderNotes></OrderNotes>
+        <OrderNotes></OrderNotes>
     </div>
 </template>
 <script>
@@ -94,6 +94,7 @@ import vSelect from 'vue-select'
 import DaySet from '@/components/BusinessHours/DaySet.vue'
 import WeekSet from '@/components/BusinessHours/WeekSet.vue'
 import OrderNotes from "./orderNotes.vue"
+import {businessHours} from '@/mixins/businessHours'
 export default {
     components: {
         vSelect,
@@ -101,6 +102,7 @@ export default {
         WeekSet,
         OrderNotes
     },
+    mixins: [businessHours],
     data() {
         this.limitTimeTypeOption = [
             //按天设置
@@ -109,6 +111,9 @@ export default {
             { type: 'week', title: this.$t('weeklySetting'), availableType: 2, active: false },
         ]
         return {
+            limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
+            daySetTimeArr: [],
+            weekSetTimeArr: [],
             fields: [
                 { key: 'name', label: '名称', width: "300px" },
                 { key: 'name1', label: '自提' },
@@ -124,16 +129,14 @@ export default {
                 start: "请选择语言"
             },
             languageTags: [
-                { type:'', label: "英文(默认)" },
-                { type:'', label: "简体中文" },
-                { type:'', label: "俄语" },
+                { type: '', label: "英文(默认)" },
+                { type: '', label: "简体中文" },
+                { type: '', label: "俄语" },
             ],
-            limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
-            daySetTimeArr: [],
-            weekSetTimeArr: [],
+
             imageUrl: '',
-           
-          
+            foods: []
+
         };
     },
     methods: {
@@ -146,7 +149,6 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-
 el-upload.avatar-uploader {
     width: 144px;
     height: 144px;

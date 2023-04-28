@@ -16,6 +16,7 @@
   import {productOptions} from './config/product'
   import {waitPreOptions} from "./config/wait-pre"
   import {orderOption} from "./config/order"
+  import {customerOption} from "./config/customer"
 
   export default {
     components: {
@@ -38,7 +39,12 @@
           title: '订单',
           name: 'order',
           options: JSON.parse(JSON.stringify(orderOption))
-        }
+        },
+        {
+          title: '客户',
+          name: 'customer',
+          options: JSON.parse(JSON.stringify(customerOption))
+        },
       ]
       return {
         posClass: 'menuPos',

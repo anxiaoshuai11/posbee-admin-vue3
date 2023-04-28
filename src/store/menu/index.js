@@ -51,24 +51,31 @@ export default {
       //   ],
       // },
       {
-        //Customer
-        title: 'customer',
+        //客户
+        title: '客户',
         icon: require('../../assets/image/menus/customer.svg'),
         activeIcon: require('../../assets/image/menus/customer-active.svg'),
-        route: 'apps-users-list',
-        children: [
-          {
-            //customerManagement
-            title: 'customerManagement',
-            route: 'apps-users-list',
-          },
-          {
-            //客户标签
-            title: 'customerTags',
-            route: 'customer-tags',
-          },
-        ]
+        route: 'customer',
       },
+      // {
+      //Customer
+      // title: 'customer',
+      // icon: require('../../assets/image/menus/customer.svg'),
+      // activeIcon: require('../../assets/image/menus/customer-active.svg'),
+      // route: 'apps-users-list',
+      // children: [
+      //   {
+      //     //customerManagement
+      //     title: 'customerManagement',
+      //     route: 'apps-users-list',
+      //   },
+      //   {
+      //     //客户标签
+      //     title: 'customerTags',
+      //     route: 'customer-tags',
+      //   },
+      // ]
+      // },
       {
         //chat
         title: 'chat',

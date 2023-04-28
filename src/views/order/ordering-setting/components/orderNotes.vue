@@ -23,6 +23,7 @@ export default {
     data() {
         return {
             tagitems: ['不辣', '少甜'],
+            waitSwitch: true,
         };
     },
     methods: {

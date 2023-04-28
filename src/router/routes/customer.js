@@ -1,8 +1,36 @@
 export default [
   {
+    path: '/customer',
+    name: 'customer',
+    component: () => import('@/views/sub-menu/index.vue'),
+    meta: {
+      action: 'read',
+      contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '客户',
+          active: true
+        }
+      ]
+    }
+  },
+  {
     path: '/apps/users/list',
     name: 'apps-users-list',
     component: () => import('@/views/apps/user/users-list/UsersList.vue'),
+    meta: {
+      contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '客户管理',
+          to: '/customer'
+        },
+        {
+          text: '客户列表',
+          active: true
+        }
+      ]
+    }
   },
   {
     path: '/apps/users/view/:id',
@@ -47,6 +75,7 @@ export default [
       breadcrumb: [
         {
           text: 'customer',
+          to: '/customer'
         },
         {
           text: 'add',
@@ -80,6 +109,64 @@ export default [
       resource: 'TAG',
       action: 'read',
       contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: 'customer',
+          to:"/customer"
+        },
+        {
+          text: 'groupMessage',
+          active: true,
+        },
+      ],
     },
+  },
+  /**
+    *@author: Kristine
+    *@date: 2023-04-28 
+    *@description: 黑名单
+    *@param:
+    */
+  {
+    path: '/black/list',
+    name: 'blacklist',
+    component: () => import('@/views/customer/blackList/index.vue'),
+    meta: {
+      contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '客户管理',
+          to: '/customer'
+        },
+        {
+          text: '黑名单',
+          active: true
+        }
+      ]
+    }
+  },
+  /**
+    *@author: Kristine
+    *@date: 2023-04-28
+    *@description: 积分系统
+    *@param:
+    */
+  {
+    path: '/integral/detail',
+    name: 'integral-detail',
+    component: () => import('@/views/customer/integral/points-detail/index.vue'),
+    meta: {
+      contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '客户管理',
+          to: '/customer'
+        },
+        {
+          text: '积分明细',
+          active: true
+        }
+      ]
+    }
   },
 ]

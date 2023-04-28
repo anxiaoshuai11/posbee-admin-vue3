@@ -119,6 +119,7 @@ export default {
         }
     },
     methods: {
+        saveIntervalBtn(){},
         handleClose(done) {
             this.$confirm('确认关闭？')
                 .then(_ => {
