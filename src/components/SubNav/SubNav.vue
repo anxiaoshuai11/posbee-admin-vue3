@@ -56,11 +56,17 @@
       positionId: {
         type: String,
         default: ''
+      },
+      //阈值
+      thresholdValue: {
+        type: [String, Number],
+        default: 100
       }
     },
     data() {
       return{
-        menusArr: []
+        menusArr: [],
+        isClick: false
       }
     },
     watch: {
@@ -83,14 +89,27 @@
         immediate: true
       },
       positionId(newVal) {
-        this.menusArr = this.menusArr.map(item => {
-          item.active = item.type === newVal
-          return item
-        })
+        if(this.isClick) {
+          return
+        }
+        this.debounceFun(() => {
+          this.menusArr = this.menusArr.map(item => {
+            item.active = item.type === newVal
+
+            if(!item.active && item.children?.length) {
+              item.children = item.children.map(child => {
+                child.active = child.type === newVal
+                return child
+              })
+            }
+            return item
+          })
+        }, 50)()
       }
     },
     methods: {
       changeMenuFun(obj) {
+        this.isClick = true
         //滚动list的容器
         let containerEle = document.getElementById(this.scrollContainerId)
         this.menusArr = this.menusArr.map(item => {
@@ -102,7 +121,10 @@
           })
           if(item.type === obj.type){
             let ele = document.getElementById(obj.type)
-            ele && containerEle.scrollTo({ top: ele.offsetTop - 100, behavior: "smooth" });
+            ele && containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
+           setTimeout(() => {
+             this.isClick = false
+           }, 500)
           }
           return item
         })
@@ -111,12 +133,22 @@
 
       },
       childrenClickFun(obj, index, child) {
+        this.isClick = true
+        //滚动list的容器
+        let containerEle = document.getElementById(this.scrollContainerId)
         this.menusArr = this.menusArr.map((item) => {
           item.active = false
           return item
         })
         obj.children = obj.children.map(item => {
           item.active = item.type === child.type
+          if(item.type === child.type){
+            let ele = document.getElementById(child.type)
+            ele && containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
+            setTimeout(() => {
+              this.isClick = false
+            }, 500)
+          }
           return item
         })
         this.$set(this.menusArr, index, obj)

@@ -4,7 +4,7 @@
     <div class="color333 font-weight-bolder font-medium-4 p-40">高级配置</div>
     <div class="line"></div>
     <div class="p-40">
-      <LineTitle title="库存" class="mb-20"></LineTitle>
+      <LineTitle title="库存" class="mb-20" id="mealInventory"></LineTitle>
       <b-form-radio
         class="mb-20"
         v-for="item in inheritNumOptions"
@@ -19,13 +19,13 @@
           v-model="inheritNum"
           placeholder="库存数量"/>
       </b-form-radio>
-      <LineTitle title="条形码" class="mt-40 mb-20"></LineTitle>
+      <LineTitle title="条形码" class="mt-40 mb-20 mealAddPos" id="mealBarCode"></LineTitle>
       <b-form-input class="w-160" v-model="inheritNum" placeholder="0123456789"/>
 
-      <LineTitle title="快捷键（方便服务员点餐）" class="mt-40 mb-20"></LineTitle>
+      <LineTitle title="快捷键（方便服务员点餐）" class="mt-40 mb-20 mealAddPos" id="mealShortcutKey"></LineTitle>
       <b-form-input class="w-160" v-model="barCode" placeholder="非必填，输入纯数字"/>
 
-      <LineTitle title="打折" class="mt-40 mb-20"></LineTitle>
+      <LineTitle title="打折" class="mt-40 mb-20" id="mealDiscount"></LineTitle>
       <div class="d-flex">
         <b-form-radio
           class="mr-40"
@@ -39,15 +39,15 @@
         </b-form-radio>
       </div>
 
-      <LineTitle title="销售分类" class="mt-40 mb-20"></LineTitle>
+      <LineTitle title="销售分类" class="mt-40 mb-20 mealAddPos" id="mealSales"></LineTitle>
       <div>继承父级销售设置</div>
       <b-form-radio
         class="mt-20"
-        v-for="item in options"
+        v-for="(item, index) in options"
         v-model="salesValue"
         name="sales-radios"
         :value="item.value"
-        :key="item.value"
+        :key="index + 'mealS'"
       >
         <div class="d-flex">
           <span>{{item.text}}</span>
@@ -64,7 +64,7 @@
         placeholder="请选择销售分类"
       />
 
-      <LineTitle title="打印相关" class="mt-40 mb-20"></LineTitle>
+      <LineTitle title="打印相关" class="mt-40 mb-20 mealAddPos" id="mealPrintSetting"></LineTitle>
       <div class="font-medium-1">继承父级隐藏口味加料库选项设置</div>
       <b-form-radio
         class="mt-20"
@@ -72,7 +72,7 @@
         v-model="printValue"
         name="print-radios"
         :value="item.value"
-        :key="item.value"
+        :key="item.value + 'mealP'"
       >
         <div class="d-flex">
           <span>{{item.text}}</span>
@@ -84,8 +84,8 @@
           <div>隐藏口味加料库选项的价格</div>
           <b-form-radio
             class="mt-20"
-            v-for="item in printOptions"
-            v-model="printValue"
+            v-for="item in hidePrintOptions"
+            v-model="hidePrintValue"
             name="print-indep-radios"
             :value="item.value"
             :key="item.value"
@@ -173,7 +173,7 @@
         {text: '33333'},
       ]
       //打印相关配置
-      this.printOptions = [
+      this.hidePrintOptions = [
         {text: '是的，隐藏起来不展示相关价格', value: 1},
         {text: '不，不隐藏相关价格', value: 2}
       ]
@@ -196,6 +196,7 @@
         salesValue: 1,
         //打印相关配置
         printValue: 1,
+        hidePrintValue: 1,
         //后厨打印
         kitchenPrint: 1,
         kitchenSelected: [],

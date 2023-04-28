@@ -67,7 +67,7 @@
       },
       visible(newVal) {
         if(newVal){
-          this.initSort()
+          this.initSort(this.$refs.dragTable)
         }
       },
       tableData: {

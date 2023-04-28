@@ -11,6 +11,7 @@
     <scroll-to-top v-if="enableScrollToTop" />
     <Modal
       v-model="visible"
+      :title="title"
       :content="content"
       size="md"
       modal-type="confirm"
@@ -104,8 +105,9 @@ export default {
   mounted() {
     this.setBodyFontFamily()
     // 定义全局的确认弹窗
-    this.$bus.$on('confirmModal', ({visible, content, confirmCallback, cancelCallback,}) => {
+    this.$bus.$on('confirmModal', ({visible,title, content, confirmCallback, cancelCallback,}) => {
       this.visible = visible
+      this.title = title
       this.content = content
       if (confirmCallback) {
         this.confirmCallback = confirmCallback
@@ -147,6 +149,7 @@ export default {
       // 确认弹窗
       content: '',
       visible: false,
+      title: '',
       confirmCallback: () => {},
       cancelCallback: () => {},
     }

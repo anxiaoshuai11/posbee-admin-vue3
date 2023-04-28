@@ -1,29 +1,28 @@
 <template>
   <PSidebar :visible.sync="visible" title="新建餐品" route="菜单/一级菜单分组/二级菜单分组">
     <div class="wrapper mt-40 d-flex">
-      <SubNav :menus="menus" :scrollContainerId="scrollContainerId" :positionId="positionId"></SubNav>
-      <vue-perfect-scrollbar
-        :id="scrollContainerId"
-        :settings="{
-           maxScrollbarLength: 150
-        }"
-        class="contentWrp"
-      >
+      <SubNav
+        :menus="menus"
+        :thresholdValue="150"
+        :scrollContainerId="scrollContainerId"
+        :positionId="positionId">
+      </SubNav>
+      <div class="contentWrp" :id="scrollContainerId">
         <validation-observer
           ref="nameRules"
           tag="form"
         >
           <!--基础信息-->
-          <BaseSetting></BaseSetting>
+          <BaseSetting :class="posClass"></BaseSetting>
           <!--价格&税-->
-          <PriceTax></PriceTax>
+          <PriceTax :class="posClass"></PriceTax>
           <!--口味加了库-->
-          <Charging></Charging>
+          <Charging :class="posClass"></Charging>
           <!--点餐渠道-->
-          <Channel></Channel>
+          <Channel :class="posClass"></Channel>
           <!--高级配置-->
           <AdvancedSetting></AdvancedSetting>
-          <div class="default-card px-40 pb-40">
+          <div class="default-card px-40 pb-40" :class="posClass">
             <div class=" d-flex align-items-center ">
               <div class="mr-20">排序</div>
               <b-form-input style="width: 160px" v-model="sortNum"></b-form-input>
@@ -31,7 +30,7 @@
             <div class="color999 mt-16 pl-40">打印出来的票据上，餐品展示排序</div>
           </div>
         </validation-observer>
-      </vue-perfect-scrollbar>
+      </div>
     </div>
   </PSidebar>
 </template>
@@ -43,6 +42,7 @@
   import Charging from './Charging'
   import Channel from './Channel'
   import AdvancedSetting from './AdvancedSetting'
+  import {pagePosition} from '@/mixins/pagePosition'
 
   export default {
     components: {
@@ -52,13 +52,15 @@
       Channel,
       AdvancedSetting
     },
+    mixins: [pagePosition],
     data() {
       return {
-        visible: true,
+        visible: false,
         menus: [...navOptions],
-        scrollContainerId: 'menuAddContainer',
+        scrollContainerId: 'mealAddContainer',
+        posClass: 'mealAddPos',
         positionId: '',
-        sortNum: ''
+        sortNum: '',
       }
     },
     watch: {
@@ -79,6 +81,13 @@
       width: 100%;
       height: calc(100vh - 140px);
       margin-left: 60px;
+      overflow-x: hidden;
+      overflow-y: scroll;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
     }
   }
 </style>
