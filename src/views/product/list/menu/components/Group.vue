@@ -38,15 +38,21 @@
       v-if="sortList.length"
       class="ml-20"
       variant="outline-primary"
-      @click="">
+      @click="$refs.SelectedGroupModal.visible = true">
       复制已有分组
     </b-button>
+    <!--复制已有分组弹窗-->
+    <SelectedGroupModal ref="SelectedGroupModal"></SelectedGroupModal>
   </div>
 </template>
 
 <script>
   import {sortTable} from '@/mixins/sortTable'
+  import SelectedGroupModal from './SelectGroupModal'
   export default {
+    components: {
+      SelectedGroupModal
+    },
     mixins: [sortTable],
     data() {
       this.tableColumns = [

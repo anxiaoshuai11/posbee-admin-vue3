@@ -149,6 +149,7 @@ export default {
       // 确认弹窗
       content: '',
       visible: false,
+      title: '',
       confirmCallback: () => {},
       cancelCallback: () => {},
     }
