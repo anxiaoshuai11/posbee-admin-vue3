@@ -42,16 +42,16 @@
       复制已有分组
     </b-button>
     <!--复制已有分组弹窗-->
-    <SelectedGroupModal ref="SelectedGroupModal"></SelectedGroupModal>
+    <CopyGroupModal ref="SelectedGroupModal"></CopyGroupModal>
   </div>
 </template>
 
 <script>
   import {sortTable} from '@/mixins/sortTable'
-  import SelectedGroupModal from './SelectGroupModal'
+  import CopyGroupModal from '../../../components/CopyGroupModal'
   export default {
     components: {
-      SelectedGroupModal
+      CopyGroupModal
     },
     mixins: [sortTable],
     data() {

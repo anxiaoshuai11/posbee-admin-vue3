@@ -11,16 +11,21 @@ export const navOptions = [
   },
   {
     id: 3,
-    type: 'subGroup',
+    type: 'groupSubGroup',
     label: '子分组'
   },
   {
     id: 4,
+    type: 'groupTax',
+    label: '税'
+  },
+  {
+    id: 5,
     type: 'groupChannel',
     label: '点餐渠道'
   },
   {
-    id: 5,
+    id: 6,
     type: 'groupAdvance',
     label: '高级配置',
     children: [

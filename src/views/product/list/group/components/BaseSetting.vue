@@ -1,6 +1,6 @@
 <template>
   <!--基础信息-->
-  <div class="default-card p-40" id="mealBaseInfo">
+  <div class="default-card p-40">
     <div class="color333 font-weight-bolder font-medium-4 mb-40">基础信息</div>
     <b-row>
       <b-col lg="3" md="12" sm="12">

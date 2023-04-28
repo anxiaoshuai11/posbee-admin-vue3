@@ -1,0 +1,95 @@
+<template>
+  <div class="default-card mt-12 p-40">
+    <div class="color333 font-weight-bolder font-medium-4 mb-40">子分组</div>
+    <b-row>
+      <b-col lg="6" md="12" sm="12">
+        <b-table
+          v-show="sortList.length"
+          ref="dragTable"
+          class="border-e6e6e6 w-100"
+          :items="sortList"
+          responsive="lg"
+          :fields="tableColumns"
+          show-empty
+          primary-key="id"
+          no-sort-reset
+          hover
+          :empty-text="$t('tableNoData')"
+        >
+          <template #cell(sort)="{item}">
+            <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
+          </template>
+          <template #cell(groupName)="{item}">
+            <b-form-input v-model="item.groupName" placeholder="分组名称"/>
+          </template>
+          <template #cell(actions)="{item, index}">
+            <div class="ws-noWrp">
+              <b-button variant="flat-primary" class="p-0" @click="deleteFun">查看</b-button>
+              <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">删除</b-button>
+            </div>
+          </template>
+        </b-table>
+      </b-col>
+    </b-row>
+    <b-button
+      class="px-40"
+      variant="outline-primary"
+      @click="addNewGroupFun">
+      添加分组
+    </b-button>
+    <b-button
+      v-show="sortList.length"
+      class="px-40 ml-32"
+      variant="outline-primary"
+      @click="copyModalFun">
+      复制已有分组
+    </b-button>
+    <CopyGroupModal ref="CopyGroupModal"></CopyGroupModal>
+  </div>
+</template>
+
+<script>
+  import {sortTable} from '@/mixins/sortTable'
+  import CopyGroupModal from '../../../components/CopyGroupModal'
+  export default {
+    components: {
+      CopyGroupModal
+    },
+    mixins: [sortTable],
+    data() {
+      this.tableColumns = [
+        {key: 'sort', label: ''},
+        {key: 'groupName', label: '分组'},
+        {key: 'actions', label: '操作'},
+      ]
+      return {
+        sortList: [
+          // {id: 1, meal: '1111', price: '30', disabled: false},
+        ],
+        modalTitle: '添加已有餐品'
+      }
+    },
+    mounted() {
+      this.initSort(this.$refs.dragTable)
+    },
+    methods: {
+      deleteFun(index) {
+        this.sortList.splice(index, 1)
+      },
+      addNewGroupFun() {
+        this.sortList.push({
+          id: this.sortList.length +  1,
+          groupName: '',
+        })
+      },
+      copyModalFun() {
+        this.$refs.CopyGroupModal.visible = true
+      }
+    }
+  }
+
+</script>
+
+<style>
+
+</style>

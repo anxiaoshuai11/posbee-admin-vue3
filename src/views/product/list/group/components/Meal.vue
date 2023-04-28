@@ -59,16 +59,16 @@
       @click="addMealModalFun('复制已有餐品')">
       复制已有餐品
     </b-button>
-    <SelectMealModal ref="SelectMealModal" :modalTitle="modalTitle"></SelectMealModal>
+    <CopyMealModal ref="SelectMealModal" :modalTitle="modalTitle"></CopyMealModal>
   </div>
 </template>
 
 <script>
   import {sortTable} from '@/mixins/sortTable'
-  import SelectMealModal from './SelectMealModal'
+  import CopyMealModal from '../../../components/CopyMealModal'
   export default {
     components: {
-      SelectMealModal
+      CopyMealModal
     },
     mixins: [sortTable],
     data() {

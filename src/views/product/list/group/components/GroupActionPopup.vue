@@ -1,6 +1,6 @@
 <template>
   <PSidebar :visible.sync="visible" :title="popupTitle" route="菜单/一级菜单分组/二级菜单分组">
-    <div class="groupBg" v-if="popupStep === 1">
+    <div class="groupBg" v-show="popupStep === 1">
      <div style="width: fit-content" class="mx-auto">
        <div class="font-medium-4 mb-20">基础信息</div>
        <div class="d-flex">
@@ -34,7 +34,7 @@
        </div>
      </div>
     </div>
-    <div class="wrapper mt-40 d-flex" v-if="popupStep === 2">
+    <div class="wrapper mt-40 d-flex" v-show="popupStep === 2">
       <SubNav
         :menus="menus"
         :thresholdValue="150"
@@ -47,15 +47,15 @@
           tag="form"
         >
           <!--基础信息-->
-          <BaseSetting :class="posClass"></BaseSetting>
+          <BaseSetting :class="posClass" id="groupBase"></BaseSetting>
           <!--餐品-->
-          <Meal></Meal>
-          <!--价格&税-->
-          <PriceTax :class="posClass"></PriceTax>
-          <!--口味加了库-->
-          <Charging :class="posClass"></Charging>
+          <Meal :class="posClass" id="groupMeal"></Meal>
+          <!--子分组-->
+          <SubGrouping :class="posClass" id="groupSubGroup"></SubGrouping>
+          <!--税-->
+          <Tax :class="posClass" id="groupTax"></Tax>
           <!--点餐渠道-->
-          <Channel :class="posClass"></Channel>
+          <Channel :class="posClass" id="groupChannel"></Channel>
           <!--高级配置-->
           <AdvancedSetting></AdvancedSetting>
         </validation-observer>
@@ -67,31 +67,31 @@
 <script>
   import {navOptions} from './nav'
   import BaseSetting from './BaseSetting'
-  import PriceTax from './PriceTax'
-  import Charging from './Charging'
+  import Tax from './Tax'
   import Channel from './Channel'
   import AdvancedSetting from './AdvancedSetting'
   import {pagePosition} from '@/mixins/pagePosition'
   import Meal from './Meal'
+  import SubGrouping from './SubGrouping'
 
   export default {
     components: {
       BaseSetting,
-      PriceTax,
-      Charging,
+      Tax,
       Channel,
       AdvancedSetting,
-      Meal
+      Meal,
+      SubGrouping
     },
     mixins: [pagePosition],
     data() {
       return {
-        visible: true,
+        visible: false,
         //弹窗的步骤
         popupStep: 1,
         menus: [...navOptions],
-        scrollContainerId: 'mealAddContainer',
-        posClass: 'mealAddPos',
+        scrollContainerId: 'groupAddWrp',
+        posClass: 'groupAddPos',
         positionId: '',
         sortNum: '',
         firstOptions: [],
