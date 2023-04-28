@@ -27,7 +27,7 @@
             <div class="color999 mt-2">*如果开启多语言切换功能，则点餐页面会提供切换语言的功能</div>
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">选择语言</div>
-                <b-form-input class="w-112" type="number" v-model="item.start" :placeholder="$t('duration')" />
+                    <v-select class="w-160" v-model="item.start" label="label" :options="foods" :clearable="false" />
             </div>
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">已选择</div>
@@ -46,6 +46,7 @@
                         <v-select v-model="limitTmeType" label="title" :options="limitTimeTypeOption" :clearable="false" />
                     </b-col>
                 </b-row>
+                <DaySet ref="DaySet" v-model="daySetTimeArr"></DaySet>
                 <b-row v-show="limitTmeType.type === 'day'">
                     <b-col sm="12" md="12" lg="">
                         <DaySet ref="DaySet" v-model="daySetTimeArr"></DaySet>
@@ -85,39 +86,20 @@
             <b-button class="w-94 mt-2" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 订单备注 -->
-        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
-            <LineTitle :title="$t('orderNoteManage')"></LineTitle>
-            <div class="mt-2 d-flex color333 flex-start">
-                <span class="mr-1">{{ $t('quickNotes') }}</span>
-                <b-form-checkbox v-model="waitSwitch" name="check-button" switch inline @change="waitSwitchChange">
-                </b-form-checkbox>
-            </div>
-            <div class="color999 mt-1">开启后，顾客直接快速选择备注选项</div>
-            <div class="tagsInputWrap mt-1">
-                <el-tag v-for="item in tagitems" :key="item.label" :type="item.type" size="mini" closable class="mx-8">
-                    {{ item.label }}
-                </el-tag>
-                <span class="color999">按回车新建标签</span>
-            </div>
-            <div class="mt-2 d-flex color333 flex-start">
-                <span class="mr-1">{{ $t('itemNotes') }}</span>
-                <b-form-checkbox v-model="waitSwitch" name="check-button" switch inline @change="waitSwitchChange">
-                </b-form-checkbox>
-            </div>
-            <div class="color999 mt-1">开启后，顾客可以针对每个餐品进行备注</div>
-            <b-button class="w-94 mt-2" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
-        </div>
+       <OrderNotes></OrderNotes>
     </div>
 </template>
 <script>
 import vSelect from 'vue-select'
 import DaySet from '@/components/BusinessHours/DaySet.vue'
 import WeekSet from '@/components/BusinessHours/WeekSet.vue'
+import OrderNotes from "./orderNotes.vue"
 export default {
     components: {
         vSelect,
         DaySet,
-        WeekSet
+        WeekSet,
+        OrderNotes
     },
     data() {
         this.limitTimeTypeOption = [
@@ -150,10 +132,7 @@ export default {
             daySetTimeArr: [],
             weekSetTimeArr: [],
             imageUrl: '',
-            tagitems:[
-                {type:'', label:"不辣"},
-                {type:'', label:"少甜"}
-            ],
+           
           
         };
     },
@@ -167,21 +146,6 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.edittag {
-    padding: 6px 28px 6px 6px;
-    color: #695AFF;
-    border: 1px solid #695AFF;
-    margin: 0 10px;
-    position: relative;
-    border-radius: 2px;
-
-    .iconClose {
-        font-weight: 700;
-        cursor: pointer;
-        position: absolute;
-        right: 4px;
-    }
-}
 
 el-upload.avatar-uploader {
     width: 144px;
@@ -191,7 +155,7 @@ el-upload.avatar-uploader {
 }
 
 el-upload.avatar-uploader:hover {
-    border-color: #7b42f7;
+    border-color: #7b42f7 !important;
 }
 
 .avatar-uploader-icon {
@@ -201,11 +165,5 @@ el-upload.avatar-uploader:hover {
     height: 144px;
     font-size: 28px;
     color: #d9d9d9;
-}
-.tagsInputWrap{
-    width: 42rem;
-    height: 3rem;
-    border: 1px solid #ccc;
-    line-height: 3rem;
 }
 </style>

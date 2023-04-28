@@ -55,44 +55,23 @@
 
       <b-row>
         <b-col class="d-flex align-items-center flex-wrap">
-          <MobileDatePicker
-            ref="MobileDatePicker"
-            class="lg-dis-none md-dis-none sm-dis-none"
-            @change="mobileDateChange">
+          <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none" @change="mobileDateChange">
           </MobileDatePicker>
           <!--提交时间-->
-          <b-form-group
-            :label="$t('timeofOrder')"
-            label-for="input-default"
-            class="xs-dis-none"
-          >
+          <b-form-group :label="$t('timeofOrder')" label-for="input-default" class="xs-dis-none">
             <!--开始日期 / 结束日期-->
-            <el-date-picker
-              v-model="datePicker"
-              type="datetimerange"
-              style="width: 460px"
-              align="right"
-              :start-placeholder="$t('startDate')"
-              :end-placeholder="$t('endDate')"
-              format="yyyy-MM-dd hh:mm:ss A"
+            <el-date-picker v-model="datePicker" type="datetimerange" style="width: 460px" align="right"
+              :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')" format="yyyy-MM-dd hh:mm:ss A"
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </b-form-group>
           <div class="ml-lg-4 ml-md-1 ml-sm-0">
             <!--查询-->
-            <b-button
-              v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-              variant="primary"
-              class="w-94"
-              @click="queryList"
-            >
-              {{$t('query')}}
+            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
+              {{ $t('query') }}
             </b-button>
             <!--重置-->
-            <b-button
-              class="resetBtn w-94 cancel-btn"
-              @click="resetSearchBtn"
-              variant="outline-primary">{{$t('reset')}}
+            <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{ $t('reset') }}
             </b-button>
           </div>
         </b-col>
@@ -100,15 +79,15 @@
     </b-form>
     <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-1">
       <template slot="right">
-        <TableSet
-          :headerType="2"
-          :defaultColumns="defaultColumns"
-          @change="tableHeaderChange">
+        <TableSet :headerType="2" :defaultColumns="defaultColumns" @change="tableHeaderChange">
         </TableSet>
       </template>
     </Tab>
 
+    <!-- 全部订单 -->
     <All v-show="activeIndex === 0" :tableColumns="tableColumns"></All>
+    <!-- 退款订单 -->
+    <RefundList v-show="activeIndex === 1" :tableColumns="tableColumns"></RefundList>
 
 
   </div>
@@ -116,25 +95,26 @@
 
 <script>
 import All from './components/all.vue'
-// import Table from './components/Table'
-  import TableSet from '@/components/TableSet/TableSet'
+import TableSet from '@/components/TableSet/TableSet'
+import RefundList from './components/refundList.vue'
 export default {
-  components: { 
+  components: {
     All,
-    // Table, 
-    TableSet },
+    RefundList,
+    TableSet
+  },
   data() {
     this.tableColumns = [
-        {key: 'check', label: '', width: '50px' },
-        {key: 'createdTime', label: '下单时间', i18Label: 'createdTime', active: true},
-        {key: 'number', label: '单号', i18Label: 'number', active: true},
-        {key: 'orderNumber', label: '订单号', i18Label: 'orderNumber', active: true},
-        {key: 'customerInfo', label: '客户信息', i18Label: 'customerInfo', active: true},
-        {key: 'orderDetail', label: '订单详情', i18Label: 'orderDetail', active: true},
-        {key: 'total', label: '总计', i18Label: 'total', active: true},
-        {key: 'eatWay', label: '就餐方式', i18Label: 'eatWay', active: true},
-        {key: 'actions', label: '操作', i18Label: 'actions', active: true},
-      ]
+      { key: 'check', label: '', width: '50px' },
+      { key: 'createdTime', label: '下单时间', i18Label: 'createdTime', active: true },
+      { key: 'number', label: '单号', i18Label: 'number', active: true },
+      { key: 'orderNumber', label: '订单号', i18Label: 'orderNumber', active: true },
+      { key: 'customerInfo', label: '客户信息', i18Label: 'customerInfo', active: true },
+      { key: 'orderDetail', label: '订单详情', i18Label: 'orderDetail', active: true },
+      { key: 'total', label: '总计', i18Label: 'total', active: true },
+      { key: 'eatWay', label: '就餐方式', i18Label: 'eatWay', active: true },
+      { key: 'actions', label: '操作', i18Label: 'actions', active: true },
+    ]
     return {
       tabArr: [
         { text: '全部记录' },
@@ -151,13 +131,13 @@ export default {
       defaultColumns: [],
     };
   },
-  mounted(){
-    this.defaultColumns =  this.tableColumns
-    console.log(this.defaultColumns, this.tableColumns,"this.defaultColumns");
+  mounted() {
+    this.defaultColumns = this.tableColumns
+    console.log(this.defaultColumns, this.tableColumns, "this.defaultColumns");
   },
-  methods:{
-    mobileDateChange(){},
-    tableHeaderChange(){},
+  methods: {
+    mobileDateChange() { },
+    tableHeaderChange() { },
   }
 }
 
@@ -166,5 +146,4 @@ export default {
 .resetBtn {
   margin-left: 20px;
 }
-
 </style>
