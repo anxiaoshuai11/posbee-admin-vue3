@@ -17,20 +17,11 @@
           <!--菜单分组-->
           <Group :class="posClass"></Group>
           <!--价格&税-->
-          <PriceTax :class="posClass"></PriceTax>
-          <!--口味加了库-->
-          <Charging :class="posClass"></Charging>
+          <Tax :class="posClass"></Tax>
           <!--点餐渠道-->
           <Channel :class="posClass"></Channel>
           <!--高级配置-->
           <AdvancedSetting></AdvancedSetting>
-          <div class="default-card px-40 pb-40" :class="posClass">
-            <div class=" d-flex align-items-center ">
-              <div class="mr-20">排序</div>
-              <b-form-input style="width: 160px" v-model="sortNum"></b-form-input>
-            </div>
-            <div class="color999 mt-16 pl-40">打印出来的票据上，餐品展示排序</div>
-          </div>
         </validation-observer>
       </div>
     </div>
@@ -40,8 +31,7 @@
 <script>
   import {navOptions} from './nav'
   import BaseSetting from './BaseSetting'
-  import PriceTax from './PriceTax'
-  import Charging from './Charging'
+  import Tax from './Tax'
   import Channel from './Channel'
   import Group from './Group'
   import AdvancedSetting from './AdvancedSetting'
@@ -50,8 +40,7 @@
   export default {
     components: {
       BaseSetting,
-      PriceTax,
-      Charging,
+      Tax,
       Group,
       Channel,
       AdvancedSetting
@@ -59,10 +48,10 @@
     mixins: [pagePosition],
     data() {
       return {
-        visible: true,
+        visible: false,
         menus: [...navOptions],
-        scrollContainerId: 'menuAddContainer',
-        posClass: 'menuAddPos',
+        scrollContainerId: 'menuPopupContainer',
+        posClass: 'menuPopupPos',
         positionId: '',
         sortNum: '',
       }

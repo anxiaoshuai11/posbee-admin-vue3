@@ -77,9 +77,6 @@
           primary-key="id"
           :empty-text="$t('tableNoData')"
         >
-          <template #cell(actions)="{item, index}">
-
-          </template>
           <b-thead>
             <b-tr>
               <b-th>天</b-th>

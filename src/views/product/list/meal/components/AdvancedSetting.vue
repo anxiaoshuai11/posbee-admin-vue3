@@ -47,7 +47,7 @@
         v-model="salesValue"
         name="sales-radios"
         :value="item.value"
-        :key="index + 'sales'"
+        :key="index + 'mealS'"
       >
         <div class="d-flex">
           <span>{{item.text}}</span>
@@ -72,7 +72,7 @@
         v-model="printValue"
         name="print-radios"
         :value="item.value"
-        :key="item.value + 'print'"
+        :key="item.value + 'mealP'"
       >
         <div class="d-flex">
           <span>{{item.text}}</span>

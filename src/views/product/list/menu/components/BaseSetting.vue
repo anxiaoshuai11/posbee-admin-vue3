@@ -10,7 +10,7 @@
             :name="$t('userName')"
             rules="required"
           >
-            <b-form-input placeholder="必填，客户看到的门店名称"/>
+            <b-form-input placeholder="必填，菜单名称"/>
           </validation-provider>
         </b-form-group>
       </b-col>

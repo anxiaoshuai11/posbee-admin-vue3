@@ -11,7 +11,7 @@ export const navOptions = [
   },
   {
     id: 3,
-    type: 'menuCharging',
+    type: 'menuTax',
     label: '税'
   },
   {
