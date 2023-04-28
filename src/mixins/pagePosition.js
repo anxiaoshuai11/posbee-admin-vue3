@@ -10,6 +10,7 @@ export const pagePosition = {
     return {
       // posClass: 'waitClass'
       // positionId: ''
+      // rootMargin: '1px 0% -40% 0%'
     }
   },
   mounted() {
@@ -20,13 +21,14 @@ export const pagePosition = {
   },
   methods: {
     setPagePositionFun(positionDom) {
+      let rootMargin = this.rootMargin || '1px 0% -40% 0%'
       const observer = new IntersectionObserver((item) => {
         item.forEach((entry) => {
           if(entry.isIntersecting) {
             this.positionId = entry.target.id
           }
         })
-      },{rootMargin: '1px 0% -40% 0%'})
+      },{rootMargin})
       Array.from(positionDom, item => observer.observe(item))
     },
   }

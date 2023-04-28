@@ -1,51 +1,51 @@
 export const navOptions = [
   {
     id: 1,
-    type: 'base',
+    type: 'baseInfo',
     label: '基础信息'
   },
   {
     id: 2,
-    type: 'price',
+    type: 'priceTax',
     label: '价格&税'
   },
   {
     id: 3,
-    type: 'taste',
+    type: 'charging',
     label: '口味加料库'
   },
   {
     id: 4,
-    type: 'price1',
+    type: 'channel',
     label: '点餐渠道'
   },
   {
     id: 5,
-    type: 'price2',
+    type: 'advance',
     label: '高级配置',
     children: [
       {
-        type: 'price3',
+        type: 'inventory',
         label: '库存'
       },
       {
-        type: 'price4',
+        type: 'barCode',
         label: '条形码'
       },
       {
-        type: 'price5',
+        type: 'shortcutKey',
         label: '快捷键'
       },
       {
-        type: 'price6',
+        type: 'discount',
         label: '打折'
       },
       {
-        type: 'price7',
+        type: 'salesClassification',
         label: '销售分类'
       },
       {
-        type: 'price9',
+        type: 'printSetting',
         label: '打印设置'
       }
     ]

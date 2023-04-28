@@ -1,6 +1,6 @@
 <template>
   <!--口味加料库-->
-  <div class="default-card p-40 mt-12">
+  <div class="default-card p-40 mt-12" id="charging">
     <div class="color333 font-weight-bolder font-medium-4 mb-40">口味加料库</div>
     <b-row>
       <b-col lg="6" md="12" sm="12">
