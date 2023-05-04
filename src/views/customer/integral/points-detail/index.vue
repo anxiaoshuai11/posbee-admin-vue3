@@ -72,8 +72,8 @@
                     <template #aside>
                         <b-avatar size="32" :src="data.item.avatar" variant="light-primary" />
                     </template>
-                    {{ data.username }}
-                    <small class="text-muted">@{{ data.item.username }}</small>
+                    <div>{{ data.item.username }}</div>
+                    <small class="text-muted">+{{ data.item.mobile }}</small>
                 </b-media>
             </template>
         </b-table>
@@ -93,6 +93,7 @@ import {
     BAvatar,
 } from 'bootstrap-vue'
 import vSelect from 'vue-select'
+import { getCustomerList } from '@/api/modules/customer'
 export default {
     components: {
         BCard,
@@ -107,9 +108,17 @@ export default {
     },
     data() {
         return {
+            queryParams: {
+                isOpenSms: this.$t('all'),
+                merchantId: this.$store.state.user.userInfo.merchantId,
+                pageVO: {
+                    pageNum: 1,
+                    pageSize: 10,
+                },
+            },
             property: 'value',
             list: [
-                { customerInfo: {avatar:'',username:"lili", mobile:"215011" }, actionsType: "霸王餐", dayTime: "2022-12-09 09:26 PM" },
+                { customerInfo: { avatar: '', username: "lili", mobile: "215011" }, actionsType: "霸王餐", dayTime: "2022-12-09 09:26 PM" },
             ],
             tableColumns: [
                 { key: 'check', label: '', width: '50px' },
@@ -122,6 +131,31 @@ export default {
             ],
         };
     },
+    mounted() {
+        this.getCustomerList()
+    },
+    methods: {
+        getCustomerList() {
+            const params = JSON.parse(JSON.stringify(this.queryParams))
+            //All
+            if (params.isOpenSms == this.$t('all')) {
+                params.isOpenSms = 2
+            } else if (params.isOpenSms == this.$t('Yes')) {
+                //Yes
+                params.isOpenSms = 1
+            } else if (params.isOpenSms == this.$t('No')) {
+                //No
+                params.isOpenSms = 0
+            }
+            getCustomerList(params).then((res) => {
+                this.totalUsers = res.total
+                // this.list = res.records
+                console.log(res.list, "00000");
+                this.list = res.list
+            })
+        },
+        checkboxChangeFun() { },
+    }
 }
 
 

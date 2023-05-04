@@ -76,6 +76,13 @@ export default {
       //   },
       // ]
       // },
+      //支付
+      {
+        title: '支付',
+        icon: require('../../assets/image/menus/customer.svg'),
+        activeIcon: require('../../assets/image/menus/customer-active.svg'),
+        route: 'pay',
+      },
       {
         //chat
         title: 'chat',

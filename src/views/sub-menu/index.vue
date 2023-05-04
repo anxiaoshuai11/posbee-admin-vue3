@@ -17,6 +17,7 @@
   import {waitPreOptions} from "./config/wait-pre"
   import {orderOption} from "./config/order"
   import {customerOption} from "./config/customer"
+  import {payOption} from "./config/pay"
 
   export default {
     components: {
@@ -44,6 +45,11 @@
           title: '客户',
           name: 'customer',
           options: JSON.parse(JSON.stringify(customerOption))
+        },
+        {
+          title: '支付',
+          name: 'pay',
+          options: JSON.parse(JSON.stringify(payOption))
         },
       ]
       return {

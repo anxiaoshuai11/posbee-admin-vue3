@@ -20,6 +20,7 @@ import system from './routes/system'
 import customer from './routes/customer'
 import product from './routes/product'
 import order from './routes/order'
+import pay from './routes/pay'
 
 Vue.use(VueRouter)
 
@@ -43,6 +44,8 @@ const router = new VueRouter({
     ...waitPre,
     //订单
     ...order,
+    // 支付
+    ...pay,
     // 系统管理
     ...system,
     ...customer,

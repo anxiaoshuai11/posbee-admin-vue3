@@ -38,31 +38,32 @@
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 线上营业时间 -->
-        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
+        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('onlineBussinessHours')"></LineTitle>
-            <div>
-                <b-row class="mt-2">
-                    <b-col cols="12" lg="2" md="4">
-                        <v-select v-model="limitTmeType" label="title" :options="limitTimeTypeOption" :clearable="false" />
-                    </b-col>
-                </b-row>
-                <DaySet ref="DaySet" v-model="daySetTimeArr"></DaySet>
-                <b-row v-show="limitTmeType.type === 'day'">
-                    <b-col sm="12" md="12" lg="">
-                        <DaySet ref="DaySet" v-model="daySetTimeArr"></DaySet>
-                    </b-col>
-                </b-row>
-                <b-row v-show="limitTmeType.type === 'week'">
-                    <b-col sm="12" md="12" lg="">
-                        <WeekSet ref="WeekSet" v-model="weekSetTimeArr"></WeekSet>
-                    </b-col>
-                </b-row>
-                <!--保存-->
-                <b-button class="w-94 mt-4" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
-            </div>
+            <b-row class="mt-2">
+                <b-col cols="12" lg="2" md="4">
+                    <v-select v-model="limitTmeType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="title"
+                        :options="limitTimeTypeOption" :clearable="false" />
+                </b-col>
+            </b-row>
+            <b-row v-show="limitTmeType.type === 'day'">
+                <b-col sm="12" md="12" lg="">
+                    <DaySet ref="DaySet" v-model="daySetTimeArr"></DaySet>
+                </b-col>
+            </b-row>
+            <b-row v-show="limitTmeType.type === 'week'">
+                <b-col sm="12" md="12" lg="">
+                    <WeekSet ref="WeekSet" v-model="weekSetTimeArr"></WeekSet>
+                </b-col>
+            </b-row>
+
+            <!--设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单-->
+            <div class="mt-2 font-small-2 color999">{{ $t('waitLimitRemark') }}</div>
+            <!--保存-->
+            <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
         </div>
-        <!-- 背景图 -->
-        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
+          <!-- 背景图 -->
+          <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('backgroundImage')"></LineTitle>
             <div class="d-flex mt-2 color999 ">
                 <div class="mr-40">
@@ -87,14 +88,19 @@
         </div>
         <!-- 订单备注 -->
         <OrderNotes></OrderNotes>
+
     </div>
 </template>
+ 
+  
 <script>
 import vSelect from 'vue-select'
-import DaySet from '@/components/BusinessHours/DaySet.vue'
-import WeekSet from '@/components/BusinessHours/WeekSet.vue'
+import DaySet from '@/components/BusinessHours/DaySet'
+import WeekSet from '@/components/BusinessHours/WeekSet'
 import OrderNotes from "./orderNotes.vue"
-import {businessHours} from '@/mixins/businessHours'
+import { mapState } from 'vuex'
+import { businessHours } from '@/mixins/businessHours'
+
 export default {
     components: {
         vSelect,
@@ -112,8 +118,8 @@ export default {
         ]
         return {
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
-            daySetTimeArr: [],
-            weekSetTimeArr: [],
+            // daySetTimeArr: [],
+            // weekSetTimeArr: [],
             fields: [
                 { key: 'name', label: '名称', width: "300px" },
                 { key: 'name1', label: '自提' },
@@ -136,27 +142,83 @@ export default {
 
             imageUrl: '',
             foods: []
-
-        };
+        }
     },
+    computed: {
+        ...mapState('user', ['userInfo'])
+    },
+
     methods: {
+        saveBusinessBtn() {
+            let baseParams = {
+                availableType: this.limitTmeType.availableType,
+                merchantId: this.userInfo.merchantId,
+                // reservationInterval
+                type: 2,
+            }
+            if (this.limitTmeType.type === 'day') {
+
+                this.$refs['DaySet'].checkFrom().then(res => {
+                    this.dayBusiness(baseParams)
+                }).catch(error => {
+                    console.log('按天设置校验失败', error)
+                })
+
+            } else if (this.limitTmeType.type === 'week') {
+
+                this.$refs['WeekSet'].checkFrom().then(res => {
+                    this.weekBusiness(baseParams)
+                }).catch(error => {
+                    console.log('按周设置校验失败', error)
+                })
+            }
+        },
+        //保存按天设置
+        dayBusiness(baseParams) {
+            let businessTimeList = this.getDayBusiness()
+            let params = {
+                ...baseParams,
+                updateBusinessTime: {
+                    businessTimeList
+                }
+            }
+            merchant_business(params).then(res => {
+                this.$message.success()
+            })
+        },
+        //保存按周设置
+        weekBusiness(baseParams) {
+            let businessTimeList = this.getWeekBusiness()
+            let params = {
+                ...baseParams,
+                updateBusinessTime: {
+                    businessTimeList
+                }
+            }
+            merchant_business(params).then(res => {
+                this.$message.success()
+            })
+        },
         saveIntervalBtn() { },
         waitSwitchChange() { },
-        saveBusinessBtn() { },
         handleAvatarSuccess() { },
         beforeAvatarUpload() { },
+
     }
 }
+
 </script>
+  
+  
 <style lang="scss" scoped>
-el-upload.avatar-uploader {
+.avatar-uploader {
     width: 144px;
     height: 144px;
     border: 1px dashed #ccc;
     display: block;
 }
 
-el-upload.avatar-uploader:hover {
+.avatar-uploader:hover {
     border-color: #7b42f7 !important;
 }
 
@@ -169,3 +231,4 @@ el-upload.avatar-uploader:hover {
     color: #d9d9d9;
 }
 </style>
+  
