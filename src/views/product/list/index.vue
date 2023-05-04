@@ -71,6 +71,7 @@
       </template>
       <template slot="right" v-if="activeIndex === 3">
         <b-button
+          @click="$refs.ChargingActionPopup.visible = true"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
           <feather-icon icon="PlusIcon" size="18"/>
@@ -88,6 +89,8 @@
     <GroupActionPopup ref="GroupActionPopup"></GroupActionPopup>
     <!--新建餐品-->
     <MealActionPopup ref="MealActionPopup"></MealActionPopup>
+    <!--新建口味加料库-->
+    <ChargingActionPopup ref="ChargingActionPopup"></ChargingActionPopup>
   </div>
 </template>
 
@@ -95,10 +98,11 @@
   import Menu from './menu/index'
   import Group from './group/index'
   import Meal from './meal/index'
-  import Charging from './Charging/index'
+  import Charging from './charging/index'
   import MenuActionPopup from './menu/components/MenuActionPopup'
   import MealActionPopup from './meal/components/MealActionPopup'
   import GroupActionPopup from './group/components/GroupActionPopup'
+  import ChargingActionPopup from './charging/components/ChargingActionPopup'
 
   export default {
     components: {
@@ -108,7 +112,8 @@
       Charging,
       MenuActionPopup,
       MealActionPopup,
-      GroupActionPopup
+      GroupActionPopup,
+      ChargingActionPopup
     },
     data() {
       return{
