@@ -47,7 +47,13 @@
               accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp"
               @change="changeImageFun">
           <span>重新选择</span>
-          </b-button>
+        </b-button>
+        <b-button
+          class="cancel-btn ml-32"
+          variant="outline-primary"
+          @click="flipFun">
+          翻转
+        </b-button>
         <b-button
           class="cancel-btn ml-32"
           variant="outline-primary"
@@ -83,16 +89,15 @@
       //是否需要裁剪
       cropper: {
         type: Boolean,
-        default: true
+        default: false
       }
     },
     data() {
       //图片格式
       this.imgFormat = ['image/jpeg','image/jpg','image/png', 'image/gif', 'image/bmp']
       return {
-        imgURL: 'https://img2.baidu.com/it/u=1214353517,2097027334&fm=253&fmt=auto&app=138&f=JPEG?w=889&h=500',
-        visible: true,
-        file2: {}
+        imgURL: '',
+        visible: false,
       }
     },
     methods: {
@@ -135,11 +140,30 @@
         this.uploadImage(file)
       },
       uploadImage() {
-
+        
       },
       //从新选择图片
       changeImageFun(e) {
         this.imgURL = window.URL.createObjectURL(e.target.files[0])
+      },
+      flipFun() {
+        const img = new Image();
+        img.src = this.imgURL
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+
+          // 设置canvas的宽度和高度
+          canvas.width = img.width;
+          canvas.height = img.height;
+
+          // 翻转图片
+          ctx.translate(img.width, 0);
+          ctx.scale(-1, 1);
+
+          ctx.drawImage(img, 0, 0, img.width, img.height);
+          this.imgURL = canvas.toDataURL('image/jpeg')
+        };
       }
     }
   }

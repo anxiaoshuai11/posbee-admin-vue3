@@ -36,19 +36,12 @@
             :name="$t('userName')"
             rules="required"
           >
-            <!--<el-upload
-              :limit="1"
-              action="https://jsonplaceholder.typicode.com/posts/"
-              list-type="picture-card"
-              :on-preview="imageUploadPreview"
-              :on-remove="handleRemove">
-              <i class="el-icon-plus"></i>
-            </el-upload>-->
             <PUpload
               :limit="1"
+              cropper
               action="https://jsonplaceholder.typicode.com/posts/"
-              @onPreview=""
-              @onRemove=""
+              @onPreview="imageUploadPreview"
+              @onRemove="handleRemove"
               @onSuccess=""
             />
           </validation-provider>
