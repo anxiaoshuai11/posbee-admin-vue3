@@ -58,6 +58,7 @@ export const customerOption = [
             {
                 label: '积分增减',
                 remark: '如果客户积分出现异常或者需要进行调整,提供给管理员手动增减客户积分功能',
+                name:"integral-changes"
             },
         ]
     },

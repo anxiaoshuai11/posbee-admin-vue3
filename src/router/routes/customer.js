@@ -187,4 +187,22 @@ export default [
       ]
     }
   },
+  {
+    path: '/integral/changes',
+    name: 'integral-changes',
+    component: () => import('@/views/customer/integral/increaseORdecrease/index.vue'),
+    meta: {
+      contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '客户管理',
+          to: '/customer'
+        },
+        {
+          text: '积分增减',
+          active: true
+        }
+      ]
+    }
+  },
 ]
