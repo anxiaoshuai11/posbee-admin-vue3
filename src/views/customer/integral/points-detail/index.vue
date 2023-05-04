@@ -55,13 +55,71 @@
             </b-row>
         </b-form>
 
+        <!-- table -->
+        <b-table ref="refUserListTable" class="position-relative" :items="list" responsive :fields="tableColumns"
+            primary-key="id" show-empty :empty-text="$t('tableNoData')">
+            <template v-slot:head(check)="{ item }">
+                <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+            </template>
+            <template #cell(check)="{ item }">
+                <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
+                    <b-form-checkbox :value="item.id"></b-form-checkbox>
+                </b-form-checkbox-group>
+            </template>
+            <!-- Column: User -->
+            <template #cell(customerInfo)="data">
+                <b-media vertical-align="center" style="align-items: center">
+                    <template #aside>
+                        <b-avatar size="32" :src="data.item.avatar" variant="light-primary" />
+                    </template>
+                    {{ data.username }}
+                    <small class="text-muted">@{{ data.item.username }}</small>
+                </b-media>
+            </template>
+        </b-table>
+        <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => { }" />
+
     </div>
 </template>
 <script>
+import {
+    BCard,
+    BRow,
+    BCol,
+    BFormInput,
+    BButton,
+    BTable,
+    BMedia,
+    BAvatar,
+} from 'bootstrap-vue'
+import vSelect from 'vue-select'
 export default {
+    components: {
+        BCard,
+        BRow,
+        BCol,
+        BFormInput,
+        BButton,
+        BTable,
+        BMedia,
+        BAvatar,
+        vSelect,
+    },
     data() {
         return {
             property: 'value',
+            list: [
+                { customerInfo: {avatar:'',username:"lili", mobile:"215011" }, actionsType: "霸王餐", dayTime: "2022-12-09 09:26 PM" },
+            ],
+            tableColumns: [
+                { key: 'check', label: '', width: '50px' },
+                { key: 'customerInfo', label: this.$t('customerInfo') },
+                { key: 'actionsType', label: this.$t('actionsType') },
+                { key: 'pointsChanges', label: this.$t('pointsChanges') },
+                { key: 'excess', label: this.$t('excess') },
+                { key: 'dayTime', label: this.$t('dayTime') },
+                { key: 'operationDetails', label: this.$t('operationDetails'), },
+            ],
         };
     },
 }
@@ -71,4 +129,5 @@ export default {
 <style lang="scss" scoped>
 .resetBtn {
     margin-left: 20px;
-}</style>
+}
+</style>

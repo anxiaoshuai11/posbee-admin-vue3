@@ -53,6 +53,7 @@ export const customerOption = [
             {
                 label: '规则设置',
                 remark: '提供积分的规则设置',
+                name:"integral-setting"
             },
             {
                 label: '积分增减',

@@ -169,4 +169,22 @@ export default [
       ]
     }
   },
+  {
+    path: '/integral/setting',
+    name: 'integral-setting',
+    component: () => import('@/views/customer/integral/points-setting/index.vue'),
+    meta: {
+      contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '客户管理',
+          to: '/customer'
+        },
+        {
+          text: '积分设置',
+          active: true
+        }
+      ]
+    }
+  },
 ]
