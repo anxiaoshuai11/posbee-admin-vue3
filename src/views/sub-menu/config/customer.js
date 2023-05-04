@@ -53,10 +53,12 @@ export const customerOption = [
             {
                 label: '规则设置',
                 remark: '提供积分的规则设置',
+                name:"integral-setting"
             },
             {
                 label: '积分增减',
                 remark: '如果客户积分出现异常或者需要进行调整,提供给管理员手动增减客户积分功能',
+                name:"integral-changes"
             },
         ]
     },

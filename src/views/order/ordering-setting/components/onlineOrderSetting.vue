@@ -1,6 +1,6 @@
 <template>
     <div>
-        <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab>
+        <div class="default-card pt-1"><Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab></div>
         <OnlineOrderBaseSet v-show="activeIndex === 0"></OnlineOrderBaseSet>
         <SMSSetting v-show="activeIndex === 1"></SMSSetting>
     </div>
