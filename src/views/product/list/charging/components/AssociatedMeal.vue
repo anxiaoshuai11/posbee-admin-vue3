@@ -1,0 +1,94 @@
+<template>
+  <div class="default-card p-40 mt-12">
+    <div class="color333 font-weight-bolder font-medium-4 mb-40">关联餐品</div>
+    <b-row>
+      <b-col lg="6" md="12" sm="12">
+        <b-table
+          v-show="sortList.length"
+          ref="dragTable"
+          class="border-e6e6e6 w-100"
+          :items="sortList"
+          responsive="lg"
+          :fields="tableColumns"
+          show-empty
+          primary-key="id"
+          no-sort-reset
+          hover
+          :empty-text="$t('tableNoData')"
+        >
+          <template #cell(sort)="{item}">
+            <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
+          </template>
+          <template #cell(price)="{item}">
+            <b-input-group
+              prepend="$"
+              append=""
+              class="input-group-merge"
+            >
+              <b-form-input :disabled="item.disabled" v-model="item.price"  placeholder="" />
+            </b-input-group>
+          </template>
+          <template #cell(actions)="{item, index}">
+            <div class="ws-noWrp">
+              <b-button variant="flat-primary" class="p-0 ml-20" @click="">查看</b-button>
+              <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">删除</b-button>
+            </div>
+          </template>
+        </b-table>
+      </b-col>
+    </b-row>
+    <b-button
+      class="px-40"
+      variant="outline-primary"
+      @click="$refs.CopyMealModal.visible = true">
+      关联餐品
+    </b-button>
+    <CopyMealModal modalTitle="关联餐品" ref="CopyMealModal"></CopyMealModal>
+  </div>
+</template>
+
+<script>
+  import {sortTable} from '@/mixins/sortTable'
+  import CopyMealModal from '../../../components/CopyMealModal'
+
+  export default {
+    components: {
+      CopyMealModal
+    },
+    mixins: [sortTable],
+    data() {
+      this.tableColumns = [
+        {key: 'sort', label: ''},
+        {key: 'meal', label: '餐品'},
+        {key: 'price', label: '价格'},
+        {key: 'actions', label: '操作'},
+      ]
+      return {
+        sortList: [
+          // {id: 1, meal: '1111', price: '30', disabled: false},
+        ],
+      }
+    },
+    mounted() {
+      this.initSort(this.$refs.dragTable)
+    },
+    methods: {
+      addNewFun() {
+        this.sortList.push({
+          id: this.sortList.length +  1,
+          meal: '',
+          price: '',
+          disabled: false
+        })
+      },
+      deleteFun(index) {
+        this.sortList.splice(index, 1)
+      }
+    }
+  }
+
+</script>
+
+<style>
+
+</style>

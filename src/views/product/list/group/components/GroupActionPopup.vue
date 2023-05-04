@@ -107,11 +107,6 @@
         return this.popupStep === 1 ? '选择菜单分组' : '新建分组'
       }
     },
-    watch: {
-      visible(newVal) {
-        console.log("====newVal", newVal)
-      }
-    },
     methods: {
       nextBtn() {
         this.popupStep = 2

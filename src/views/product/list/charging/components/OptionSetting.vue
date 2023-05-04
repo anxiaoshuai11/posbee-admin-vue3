@@ -1,0 +1,55 @@
+<template>
+  <div class="default-card p-40 mt-12">
+    <div class="color333 font-weight-bolder font-medium-4 mb-40">选项设置</div>
+    <div class="d-flex">
+      <span>客户选择的总份数限制</span>
+      <div id="customer-limit-tip" class="popover-icon ml-8"></div>
+    </div>
+    <div class="d-flex align-items-center mt-20">
+      <b-form-input class="w-160" v-model="minNum" placeholder="最少可选份数"/>
+      <span class="mx-16">——</span>
+      <b-form-input class="w-160" v-model="maxNum" placeholder="最多可选份数"/>
+    </div>
+    <div class="d-flex align-items-center mt-40">
+      <span>单个选项支持多选</span>
+      <div id="selection-tip" class="popover-icon ml-8"></div>
+      <b-form-checkbox
+        class="ml-32"
+        v-model="switchChecked"
+        name="check-button"
+        switch
+        inline
+        @change=""
+      >
+      </b-form-checkbox>
+    </div>
+    <b-popover
+      target="customer-limit-tip"
+      triggers="hover"
+      placement="top"
+    >
+      <div>客户选择选项时每个选项选择的总和限制。 实例：</div>
+      <div>0-1，代表<span class="text-danger">最多可以选择</span>1个；</div>
+      <div>1-1，代表<span class="text-danger">必须选择</span>1个；</div>
+      <div>1-5，代表 <span class="text-danger">至少需要选择</span>1个，但是<span class="text-danger">不能超过</span>5个。</div>
+    </b-popover>
+  </div>
+</template>
+
+<script>
+
+  export default {
+    data() {
+      return{
+        switchChecked: false,
+        minNum: '',
+        maxNum: ''
+      }
+    }
+  }
+
+</script>
+
+<style>
+
+</style>
