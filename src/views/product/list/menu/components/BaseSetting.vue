@@ -36,14 +36,21 @@
             :name="$t('userName')"
             rules="required"
           >
-            <el-upload
+            <!--<el-upload
               :limit="1"
               action="https://jsonplaceholder.typicode.com/posts/"
               list-type="picture-card"
               :on-preview="imageUploadPreview"
               :on-remove="handleRemove">
               <i class="el-icon-plus"></i>
-            </el-upload>
+            </el-upload>-->
+            <PUpload
+              :limit="1"
+              action="https://jsonplaceholder.typicode.com/posts/"
+              @onPreview=""
+              @onRemove=""
+              @onSuccess=""
+            />
           </validation-provider>
         </b-form-group>
         <div class="color999">支持图片格式：JPG、BMP、PNG、GIF，文件大小：5MB以下</div>

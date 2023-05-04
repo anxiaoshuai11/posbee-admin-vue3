@@ -20,6 +20,7 @@ import Tab from '@/components/Tab/Tab.vue'
 import TableSet from '@/components/TableSet/TableSet.vue'
 import PTable from '@/components/PTable/PTable.vue'
 import PSidebar from '@/components/PSidebar/PSidebar.vue'
+import PUpload from '@/components/PUpload/PUpload.vue'
 import vSelect from 'vue-select'
 
 Vue.component('AppendInput', AppendInput)
@@ -42,4 +43,5 @@ Vue.component('Tab', Tab)
 Vue.component('TableSet', TableSet)
 Vue.component('PTable', PTable)
 Vue.component('PSidebar', PSidebar)
+Vue.component('PUpload', PUpload)
 Vue.component('v-select', vSelect)

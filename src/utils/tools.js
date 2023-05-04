@@ -14,7 +14,12 @@ export function langReplace(text, variable) {
   }
 }
 
-//防抖
+/**
+*@author: Jarvan
+*@date: 2023-05-04 16:22:19
+*@description: 防抖函数
+*@param:
+*/
 var timer;
 export function debounceFun(fn, delay) {
   var delay = delay || 500;
@@ -37,7 +42,12 @@ export function debounceFun(fn, delay) {
   }
 }
 
-//节流函数
+/**
+*@author: Jarvan
+*@date: 2023-05-04 16:22:08
+*@description: 节流函数
+*@param:
+*/
 var timer = null
 var startTime = Date.now()
 export function throttleFun(func, delay = 1000) {
