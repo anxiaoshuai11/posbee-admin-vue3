@@ -25,7 +25,7 @@ export const payOption = [
             {
                 label: '退款设置',
                 remark: '提供退款开关的展示，退款原因的设置',
-                name: ''
+                name: 'refund-set'
             }
         ]
     },

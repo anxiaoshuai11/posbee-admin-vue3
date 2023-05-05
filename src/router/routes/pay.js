@@ -49,10 +49,29 @@ export default [
         breadcrumb: [
           {
             text: '支付',
-            to: '/order'
+            to: '/pay'
           },
           {
             text: '税&其他费用',
+            active: true
+          }
+        ]
+      }
+    },
+    {
+      path: '/refund-set',
+      name: 'refund-set',
+      component: () => import('@/views/pay/refund-setting/index.vue'),
+      meta: {
+        action: 'read',
+        contentClass: 'bg-f5f5f5',
+        breadcrumb: [
+          {
+            text: '支付',
+            to: '/pay'
+          },
+          {
+            text: '退款设置',
             active: true
           }
         ]
