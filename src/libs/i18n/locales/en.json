@@ -255,6 +255,12 @@
   "spell": "The credits will be settled to the customer after a certain period of time after the order is completed, and the arrival time of the account needs to be set",
   "creditForOrderCash":"Credit points for the order",
   "integralExpirationRule":"Integral expiration rule",
+  "displayName": "Display name",
+  "displayNamePopover": "Credit card commission",
+  "tip": "Tip",
+  "tipPopover": "After closing, no tip will appear in the confirmation order interface during settlement",
+  "packingFee": "Packing charge",
+  "packPopover": "After closing, no packaging fee will appear on the confirmation order interface during settlement",
 
   "template": {
     "takeNum": "Invite message",

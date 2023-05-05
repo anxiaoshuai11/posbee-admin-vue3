@@ -255,6 +255,12 @@
   "spell":"订单完成后一段时间后结算积分给客户，需要配置到账时间",
   "creditForOrderCash":"积分下单抵现",
   "integralExpirationRule":"积分过期规则",
+  "displayName":"展示名称",
+  "displayNamePopover":"信用卡手续费",
+  "tip":"小费",
+  "tipPopover": "关闭后，结算时确认订单界面将不会出现小费",
+  "packingFee": "打包费",
+  "packPopover":"关闭后，结算时确认订单界面将不会出现打包费",
 
   "template": {
     "takeNum": "排队取号成功后，自动发送该信息",
