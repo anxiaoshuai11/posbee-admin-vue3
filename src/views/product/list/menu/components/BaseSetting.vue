@@ -7,10 +7,11 @@
         <b-form-group label="菜单名称">
           <validation-provider
             #default="{ errors }"
-            :name="$t('userName')"
+            name="菜单名称"
             rules="required"
           >
-            <b-form-input placeholder="必填，菜单名称"/>
+            <b-form-input v-model="form.name" placeholder="必填，菜单名称"/>
+            <small class="text-danger">{{ errors[0] }}</small>
           </validation-provider>
         </b-form-group>
       </b-col>
@@ -18,33 +19,24 @@
     <b-row>
       <b-col lg="12" md="12" sm="12">
         <b-form-group label="POS按钮颜色">
-          <validation-provider
-            #default="{ errors }"
-            :name="$t('userName')"
-            rules="required"
-          >
-            <el-color-picker v-model="posBtnColor" popper-class="colorPicker"></el-color-picker>
-          </validation-provider>
+          <el-color-picker
+            v-model="form.posButtonColor"
+            popper-class="colorPicker">
+          </el-color-picker>
         </b-form-group>
       </b-col>
     </b-row>
     <b-row>
       <b-col lg="12" md="12" sm="12">
         <b-form-group label="菜单图片">
-          <validation-provider
-            #default="{ errors }"
-            :name="$t('userName')"
-            rules="required"
-          >
-            <PUpload
-              :limit="1"
-              cropper
-              action="https://jsonplaceholder.typicode.com/posts/"
-              @onPreview="imageUploadPreview"
-              @onRemove="handleRemove"
-              @onSuccess=""
-            />
-          </validation-provider>
+          <PUpload
+            :limit="1"
+            cropper
+            action="https://jsonplaceholder.typicode.com/posts/"
+            @onPreview="imageUploadPreview"
+            @onRemove="handleRemove"
+            @onSuccess=""
+          />
         </b-form-group>
         <div class="color999">支持图片格式：JPG、BMP、PNG、GIF，文件大小：5MB以下</div>
       </b-col>
@@ -52,17 +44,12 @@
     <b-row class="mt-20">
       <b-col lg="6" md="12" sm="12">
         <b-form-group label="菜单描述">
-          <validation-provider
-            #default="{ errors }"
-            :name="$t('userName')"
-            rules="required"
-          >
-            <b-form-textarea
-              id="textarea-default"
-              placeholder="菜单描述"
-              rows="3"
-            />
-          </validation-provider>
+          <b-form-textarea
+            v-model="form.description"
+            id="textarea-default"
+            placeholder="菜单描述"
+            rows="3"
+          />
         </b-form-group>
       </b-col>
     </b-row>
@@ -74,7 +61,12 @@
   export default {
     data() {
       return{
-        posBtnColor: '#695AFF'
+        form: {
+          name: '',
+          posButtonColor: '#695AFF',
+          image: '',
+          description: ''
+        }
       }
     },
     methods: {

@@ -1,0 +1,45 @@
+import request from '../index'
+
+//获取全部菜单及一级菜单分组列表(模糊搜索)[菜单管理（推荐）] /menu/list/first
+export function menu_list_first(data) {
+  return request({
+    url: 'menu/list/first',
+    method: 'post',
+    data,
+  })
+}
+
+//新建菜单/menu/create
+export function menu_creat(data) {
+  return request({
+    url: 'menu/create',
+    method: 'post',
+    data,
+  })
+}
+
+//获取商家下的所有菜单分组[复制已有分组]/menu/list/copy
+export function menu_list_copy(data) {
+  return request({
+    url: `menu/list/copy`,
+    method: 'post',
+    data
+  })
+}
+
+//获取支付渠道/payment/setting/tax
+export function paymant_setting_tax(params) {
+  return request({
+    url: `payment/setting/tax`,
+    method: 'get',
+    params
+  })
+}
+
+//获取点餐渠道/menu/channel/{merchantId}
+export function menu_channel_list(merchantId ) {
+  return request({
+    url: `menu/channel/${merchantId}`,
+    method: 'post'
+  })
+}

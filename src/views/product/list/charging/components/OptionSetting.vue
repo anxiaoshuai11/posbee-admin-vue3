@@ -33,6 +33,15 @@
       <div>1-1，代表<span class="text-danger">必须选择</span>1个；</div>
       <div>1-5，代表 <span class="text-danger">至少需要选择</span>1个，但是<span class="text-danger">不能超过</span>5个。</div>
     </b-popover>
+    <b-popover
+      target="selection-tip"
+      triggers="hover"
+      placement="top"
+    >
+      <div>每个选项是否支持多选。</div>
+      <div>关闭，则为不支持多选，即仅支持单选。</div>
+      <div>开启，则为支持多选，单个选项可以同时选择多个数量。</div>
+    </b-popover>
   </div>
 </template>
 

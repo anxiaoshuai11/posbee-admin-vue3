@@ -22,9 +22,9 @@
           <div class="color999 mb-8 px-20">可选</div>
           <b-input-group class="input-group-merge px-20">
             <b-input-group-prepend is-text>
-              <feather-icon icon="SearchIcon" style="color: #D9D9D9"/>
+              <feather-icon icon="SearchIcon" style="color: #D9D9D9" class="cursor-pointer" @click="searchFun"/>
             </b-input-group-prepend>
-            <b-form-input placeholder="请输入分组名称" />
+            <b-form-input v-model="keywords" placeholder="请输入分组名称" />
           </b-input-group>
           <vue-perfect-scrollbar
             :settings="{maxScrollbarLength: 150}"
@@ -38,10 +38,11 @@
                 style="border: 1px solid #F5F5FA">
                 <b-form-checkbox
                   v-model="selectedArr"
-                  :value="item.id"
+                  :value="item.childMenuId"
+                  @change="checkBoxChangeFun"
                 >
-                  <div>{{item.name}}</div>
-                  <div class="color999">{{item.remark}}</div>
+                  <div>{{item.childMenuName}}</div>
+                  <div class="color999">{{item.pathText}}</div>
                 </b-form-checkbox>
               </div>
             </div>
@@ -65,7 +66,7 @@
               ghostClass="ghostClass"
               chosenClass="chosenClass"
               @start=""
-              @end="onEnd"
+              @end=""
             >
               <div
                 class="itemWrp py-20 px-16 d-flex"
@@ -74,8 +75,8 @@
                 v-for="(item, index) in selectedTable">
                 <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                 <div class="ml-32" style="width: 70%">
-                  <div>{{item.name}}</div>
-                  <div class="color999">{{item.remark}}</div>
+                  <div>{{item.childMenuName}}</div>
+                  <div class="color999">{{item.pathText}}</div>
                 </div>
                 <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(index)">删除</b-button>
               </div>
@@ -89,6 +90,9 @@
 
 <script>
   import draggable from 'vuedraggable'
+  import {menu_list_copy} from '@/api/modules/recommend'
+  import {mapState} from 'vuex'
+
   export default {
     components: {
       draggable
@@ -97,30 +101,66 @@
       return {
         visible: false,
         selectedArr: [],
-        optionalTable: [
-          {id: 1, name: '分组名称', remark: '菜单/父级分组', },
-          {id: 2, name: '分组名称', remark: '菜单/父级分组'},
-          {id: 3, name: '分组名称', remark: '菜单/父级分组'},
-          {id: 3, name: '分组名称', remark: '菜单/父级分组'},
-          {id: 3, name: '分组名称', remark: '菜单/父级分组'},
-        ],
-        selectedTable: [
-          {id: 1, name: '分组名称1', remark: '菜单/父级分组', },
-          {id: 2, name: '分组名称2', remark: '菜单/父级分组'},
-          {id: 3, name: '分组名称3', remark: '菜单/父级分组'},
-          {id: 3, name: '分组名称3', remark: '菜单/父级分组'},
-        ]
+        keywords: '',
+        optionalTable: [],
+        selectedTable: []
       }
     },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
+    watch: {
+      visible(newVal) {
+        if(!newVal) {
+          this.selectedArr = []
+          this.selectedTable = []
+        }
+      }
+    },
+    mounted() {
+      this.searchFun()
+    },
     methods: {
-      submitFun() {
+      searchFun() {
+        menu_list_copy({
+          merchantId: this.merchantDetail.merchantId,
+          name: this.keywords
+        }).then(res => {
+          //模拟数据
+          for (let i = 0; i < 10; i++) {
+            res.push({
+              "childMenuId": i,
+              "childMenuLevel": 0,
+              "childMenuName": "string" + i,
+              "createTime": "2023-05-05T05:42:52.339Z",
+              "menuName": "string",
+              "path": [
+                "string",
+                "00200"
+              ]
+            })
+          }
 
+          this.optionalTable = res.map(item => {
+            item.checked = false
+            item.pathText  = item.path.join('/')
+            return item
+          })
+        })
       },
       deleteSelectFun(index) {
         this.selectedTable.splice(index, 1)
       },
-      onEnd(val) {
-        console.log("排序之后", this.selectedTable)
+      checkBoxChangeFun(arr) {
+        this.selectedTable = this.optionalTable.filter(item => {
+          return arr.some(val => item.childMenuId === val)
+        })
+      },
+      submitFun() {
+        if(this.selectedTable.length) {
+          this.visible = false
+          this.$emit('submit', this.selectedTable)
+        }
       }
     }
   }

@@ -10,13 +10,13 @@
       <b-col lg="5" md="6" sm="12" class="p-0 m-0">
         <b-form-checkbox
           class="mt-20"
-          v-for="(item, index) in taxOptions"
+          v-for="(item, index) in taxListMap"
           v-model="taxChecked"
-          :value="item.value"
+          :value="item.taxId"
           :key="index"
           @change="taxChangeFun"
         >
-          {{item.text}}
+          {{item.taxName}}
         </b-form-checkbox>
       </b-col>
     </b-row>
@@ -24,17 +24,23 @@
 </template>
 
 <script>
+  import {paymant_setting_tax} from '@/api/modules/recommend'
+  import {mapState} from 'vuex'
 
   export default {
     data() {
-      this.taxOptions = [
-        {text: '税1 (5.61%)', value: 1},
-        {text: '税2 (5.61%)', value: 2},
-        {text: '免税', value: 3}
-      ]
       return {
-        taxChecked: []
+        taxChecked: [],
+        taxListMap: []
       }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
+    mounted() {
+      paymant_setting_tax({merchantId: this.merchantDetail.merchantId}).then(res => {
+        this.taxListMap = res.taxListMap || []
+      })
     },
     methods: {
       taxChangeFun(val) {

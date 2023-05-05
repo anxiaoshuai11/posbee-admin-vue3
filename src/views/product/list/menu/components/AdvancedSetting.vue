@@ -9,6 +9,7 @@
         v-model="selectInherit"
         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
         label="text"
+        :clearable="false"
         :options="independenceOptions"
         placeholder="请选择销售分类"
       />
@@ -73,6 +74,7 @@
         v-for="item in kitchenCheckBox"
         v-model="kitchenSelected"
         :value="item.value"
+        @change="kitchenCheckChange"
       >
         {{item.text}}
       </b-form-checkbox>
@@ -107,7 +109,7 @@
           {day: '12212', time: '速度是2'},
           {day: '12212', time: '速度是2'},
         ],
-        selectInherit: '',
+        selectInherit:  {text: '1111'},
         hidePrintValue: 1,
         kitchenSelected: [],
         kitchenCheckBox: [
@@ -124,6 +126,13 @@
       },
       editFun() {
 
+      },
+      kitchenCheckChange(val) {
+        if(val[val.length - 1] === 4) {
+          this.kitchenSelected = [4]
+        }else {
+          this.kitchenSelected = val.filter(item => item !== 4)
+        }
       }
     }
   }

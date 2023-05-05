@@ -5,6 +5,7 @@
       :limit="limit"
       :action="action"
       list-type="picture-card"
+      :accept="accept"
       :on-preview="(file) => $emit('onPreview', file)"
       :on-remove="(file, fileList) => $emit('onRemove', file, fileList)"
       :on-success="onSuccessFun"
@@ -14,6 +15,7 @@
       :before-upload="beforeUploadFun"
       :before-remove="(file, fileList) => $emit('beforeRemove', file, fileList)"
       :disabled="disabled"
+      :http-request="httpRequestFun"
     >
       <i class="el-icon-plus"></i>
     </el-upload>
@@ -68,6 +70,8 @@
 <script>
   import { VueCropper }  from 'vue-cropper'
   import {base64ToFile} from '@/utils/file'
+  import {common_upload} from '../../api/modules/upload'
+
   export default {
     components: {
       VueCropper
@@ -90,17 +94,34 @@
       cropper: {
         type: Boolean,
         default: false
+      },
+      //接受上传的文件类型（thumbnail-mode 模式下此参数无效）
+      accept: {
+        type: String,
+        default: 'image/jpeg,image/jpg,image/png,image/gif,image/bmp'
       }
     },
     data() {
       //图片格式
-      this.imgFormat = ['image/jpeg','image/jpg','image/png', 'image/gif', 'image/bmp']
+      this.imgFormat = this.accept.split(',')
       return {
         imgURL: '',
         visible: false,
       }
     },
     methods: {
+      httpRequestFun(obj) {
+        //开启裁剪功能时将使用手动上传图片到服务器
+        if(this.cropper) {
+          return
+        }
+        common_upload({
+          file: obj.file,
+          folder: '/product'
+        }).then(res => {
+          console.log("图片上传成功", res)
+        })
+      },
       imageUploadPreview() {
 
       },
@@ -110,9 +131,18 @@
       submitFun() {
         this.$refs.cropper.getCropData((data) => {
           let fileName = Date.now() +  '_' + String(parseInt(Math.random() * 100000))
-          const fileObj = base64ToFile(data, `${fileName}.jpg`, 'image/jpeg')
+          const fileObj = base64ToFile(data, `${fileName}.jpeg`, 'image/jpeg')
+
+          let fd = new FormData()
+          fd.append('image', fileObj)
           //拿到file对象上传到服务器
-          console.log("==fileObj===", fileObj)
+          console.log('====fd', fd)
+          common_upload({
+            file: fd,
+            folder: '/product'
+          }).then(res => {
+            console.log("图片上传成功", res)
+          })
         })
       },
       beforeUploadFun(file) {
@@ -133,14 +163,7 @@
         return true
       },
       onSuccessFun(response, file, fileList) {
-        //开启裁剪功能时将使用手动上传图片到服务器
-        if(this.cropper) {
-          return
-        }
-        this.uploadImage(file)
-      },
-      uploadImage() {
-        
+
       },
       //从新选择图片
       changeImageFun(e) {
@@ -151,7 +174,7 @@
         img.src = this.imgURL
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const ctx = canvas.getContext('2d');
+          const ctx = canvas.getContext('2d')
 
           // 设置canvas的宽度和高度
           canvas.width = img.width;

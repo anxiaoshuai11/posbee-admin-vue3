@@ -3,7 +3,7 @@
     <div class="p-40">
       <SubTitle title="菜单管理"></SubTitle>
       <b-form-input
-        v-model="keyWord"
+        v-model="menuName"
         trim
         class="mt-24 h-46"
         ref="searchInput"
@@ -14,7 +14,7 @@
         size="md"
         class="w-100 mt-24 d-flex align-items-center justify-content-center"
         variant="primary"
-        @click="newMenuFun">
+        @click="$refs.MenuActionPopup.visible = true">
         <feather-icon icon="PlusIcon" size="18"/>
         <span class="ml-12">新建菜单</span>
       </b-button>
@@ -52,15 +52,21 @@
       <div>搜索结果</div>
       <div class="w-100 h-100 d-flex justify-content-center align-items-center font-weight-bolder font-medium-1">没有搜索到内容</div>
     </div>
+    <!--新建菜单-->
+    <MenuActionPopup ref="MenuActionPopup"></MenuActionPopup>
   </div>
 </template>
 
 <script>
   import GroupItem from './GroupItem'
+  import MenuActionPopup from '../../list/menu/components/MenuActionPopup'
+  import {menu_list_first} from '@/api/modules/recommend'
+  import {mapState} from 'vuex'
 
   export default {
     components: {
-      GroupItem
+      GroupItem,
+      MenuActionPopup
     },
     data() {
       return {
@@ -69,7 +75,7 @@
           maxScrollbarLength: 150
         },
         //搜索内容
-        keyWord: '',
+        menuName: '',
         //没有搜索到内容
         emptyData: false,
         groupMenuArr: [
@@ -94,6 +100,19 @@
         ]
       }
     },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
+    mounted() {
+      menu_list_first({
+        findAllMenuAndFirstChildDTO: {
+          menuName: this.menuName,
+          merchantId: this.merchantDetail.merchantId
+        }
+      }).then((res) => {
+        console.log("====res", res)
+      })
+    },
     methods: {
       addGroupFun(val) {
 
@@ -109,7 +128,7 @@
         this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
       },
       searchBlurFun() {
-        if(this.keyWord.trim()){
+        if(this.menuName.trim()){
           this.emptyData = true
         }else {
           this.emptyData = false
@@ -119,9 +138,6 @@
         if(e.keyCode === 13 || e.code === 'Enter') {
           this.$refs['searchInput'].blur()
         }
-      },
-      newMenuFun() {
-        console.log('==添加新的菜单')
       }
     }
   }

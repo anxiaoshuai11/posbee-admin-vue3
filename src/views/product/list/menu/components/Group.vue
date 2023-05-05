@@ -4,14 +4,14 @@
     <b-row>
       <b-col lg="6" md="12" sm="12">
         <b-table
-          v-show="sortList.length"
+          v-show="childMenuList.length"
           ref="dragTable"
           class="border-e6e6e6 w-100"
-          :items="sortList"
+          :items="childMenuList"
           responsive="lg"
           :fields="tableColumns"
           show-empty
-          primary-key="id"
+          primary-key="sort"
           no-sort-reset
           hover
           :empty-text="$t('tableNoData')"
@@ -19,8 +19,8 @@
           <template #cell(sort)="{item}">
             <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
           </template>
-          <template #cell(groupName)="{item}">
-            <b-form-input v-model="item.groupName" placeholder="分组名称"/>
+          <template #cell(name)="{item}">
+            <b-form-input v-model="item.name" placeholder="分组名称"/>
           </template>
           <template #cell(actions)="{item, index}">
             <b-button variant="flat-primary" class="p-0 mr-20" @click="toEditPage">查看</b-button>
@@ -32,17 +32,17 @@
     <b-button
       variant="outline-primary"
       @click="addNewGroup">
-      {{sortList.length ? '添加新分组' : '添加分组'}}
+      {{childMenuList.length ? '添加新分组' : '添加分组'}}
     </b-button>
     <b-button
-      v-if="sortList.length"
+      v-if="childMenuList.length"
       class="ml-20"
       variant="outline-primary"
       @click="$refs.SelectedGroupModal.visible = true">
       复制已有分组
     </b-button>
     <!--复制已有分组弹窗-->
-    <CopyGroupModal ref="SelectedGroupModal"></CopyGroupModal>
+    <CopyGroupModal ref="SelectedGroupModal" @submit="copyGroupFun"></CopyGroupModal>
   </div>
 </template>
 
@@ -57,14 +57,12 @@
     data() {
       this.tableColumns = [
         {key: 'sort', label: ''},
-        {key: 'groupName', label: '分组名称'},
+        {key: 'name', label: '分组名称'},
         {key: 'actions', label: '操作'},
       ]
       return {
-        sortList: [
-          {id: 1, groupName: '1111'},
-          {id: 2, groupName: '222'},
-          {id: 3, groupName: '33333'},
+        childMenuList: [
+          // {sort: 1, name: '1111'},
         ],
       }
     },
@@ -73,13 +71,16 @@
     },
     methods: {
       addNewGroup() {
-        this.sortList.push({
-          id: this.sortList.length + 1,
-          groupName: ''
+        this.childMenuList.push({
+          sort: this.childMenuList.length + 1,
+          name: '',
+          isCopy: false,
+          isDelete: 0
+          //menuId: ''
         })
       },
       deleteGroup(index) {
-        this.sortList.splice(index, 1)
+        this.childMenuList.splice(index, 1)
       },
       toEditPage() {
         this.$bus.$emit('confirmModal', {
@@ -89,6 +90,32 @@
           confirmCallback: () => {
 
           }
+        })
+      },
+      copyGroupFun(arr) {
+        arr.map(obj => {
+          let name = ''
+          //当前copy的次数
+          let copyCount = 0
+          //存在同名的数量
+          let sameArr = this.childMenuList.filter(item => item.name.includes(obj.childMenuName) && item.hasOwnProperty('copyCount'))
+          sameArr = sameArr.map(item => {
+            return item.copyCount
+          })
+          if(sameArr.length) {
+            copyCount = Math.max(...sameArr) + 1
+            name = `${obj.childMenuName}copy${copyCount}`
+          }else {
+            name = `${obj.childMenuName}copy`
+          }
+          this.childMenuList.push({
+            sort: this.childMenuList.length + 1,
+            name,
+            isCopy: true,
+            isDelete: 0,
+            menuId: obj.childMenuId,
+            copyCount
+          })
         })
       }
     }
