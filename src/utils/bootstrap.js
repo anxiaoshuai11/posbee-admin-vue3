@@ -41,7 +41,8 @@ import {
   BTd,
   BTbody,
   BTfoot,
-  BImg
+  BImg,
+  BOverlay
 } from 'bootstrap-vue'
 import flatPickr from 'vue-flatpickr-component'
 // import 'flatpickr/dist/flatpickr.css'; // 引入他的css样式
@@ -95,5 +96,6 @@ Vue.component('b-th', BTh)
 Vue.component('b-td', BTd)
 Vue.component('b-tbody', BTbody)
 Vue.component('b-tfoot', BTfoot)
+Vue.component('b-overlay', BOverlay)
 
 Vue.component('vue-perfect-scrollbar', VuePerfectScrollbar)

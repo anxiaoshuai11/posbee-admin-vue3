@@ -4,17 +4,14 @@
     <el-upload
       :limit="limit"
       :action="action"
+      :file-list="fileList"
       list-type="picture-card"
       :accept="accept"
       :on-preview="(file) => $emit('onPreview', file)"
-      :on-remove="(file, fileList) => $emit('onRemove', file, fileList)"
+      :on-remove="handleRemove"
       :on-success="onSuccessFun"
-      :on-error="(err, file, fileList) => $emit('onError',err, file, fileList)"
-      :on-progress="(event, file, fileList) => $emit('onProgress', event, file, fileList)"
-      :on-change="(file, fileList) => $emit('onChange', file, fileList)"
       :before-upload="beforeUploadFun"
-      :before-remove="(file, fileList) => $emit('beforeRemove', file, fileList)"
-      :disabled="disabled"
+      :disabled="disabledUpload"
       :http-request="httpRequestFun"
     >
       <i class="el-icon-plus"></i>
@@ -28,41 +25,46 @@
       @confirm="submitFun"
       @cancel="visible = false"
     >
-      <div class="modalWrp">
-        <vueCropper
-          ref="cropper"
-          :img="imgURL"
-          :outputSize="0.5"
-          outputType="jpeg"
-          fixed
-          autoCrop
-          :autoCropWidth="250"
-          :autoCropHeight="250"
-          :fixedNumber="[1, 1]"
-        ></vueCropper>
-      </div>
-      <div class="my-32 d-flex justify-content-center">
-        <b-button class="cancel-btn position-relative" variant="outline-primary">
-           <input
+      <b-overlay
+        :show="showLoading"
+        rounded="lg"
+      >
+        <div class="modalWrp">
+          <vueCropper
+            ref="cropper"
+            :img="imgURL"
+            :outputSize="0.5"
+            outputType="jpeg"
+            fixed
+            autoCrop
+            :autoCropWidth="250"
+            :autoCropHeight="250"
+            :fixedNumber="[1, 1]"
+          ></vueCropper>
+        </div>
+        <div class="my-32 d-flex justify-content-center">
+          <b-button class="cancel-btn position-relative" variant="outline-primary">
+            <input
               type="file"
               class="file-input cursor-pointer"
               accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp"
               @change="changeImageFun">
-          <span>重新选择</span>
-        </b-button>
-        <b-button
-          class="cancel-btn ml-32"
-          variant="outline-primary"
-          @click="flipFun">
-          翻转
-        </b-button>
-        <b-button
-          class="cancel-btn ml-32"
-          variant="outline-primary"
-          @click="$refs.cropper.rotateRight()">
-          旋转
-        </b-button>
-      </div>
+            <span>重新选择</span>
+          </b-button>
+          <b-button
+            class="cancel-btn ml-32"
+            variant="outline-primary"
+            @click="flipFun">
+            翻转
+          </b-button>
+          <b-button
+            class="cancel-btn ml-32"
+            variant="outline-primary"
+            @click="$refs.cropper.rotateRight()">
+            旋转
+          </b-button>
+        </div>
+      </b-overlay>
     </Modal>
   </div>
 </template>
@@ -99,6 +101,11 @@
       accept: {
         type: String,
         default: 'image/jpeg,image/jpg,image/png,image/gif,image/bmp'
+      },
+      //当前文件列表
+      fileList: {
+        type: Array,
+        default: []
       }
     },
     data() {
@@ -107,41 +114,54 @@
       return {
         imgURL: '',
         visible: false,
+        showLoading: false,
+      }
+    },
+    computed: {
+      disabledUpload() {
+        if(this.disabled) {
+          return true
+        }
+        if(this.limit === 1 && this.fileList.length === 1) {
+          return true
+        }
+        return false
       }
     },
     methods: {
       httpRequestFun(obj) {
         //开启裁剪功能时将使用手动上传图片到服务器
-        if(this.cropper) {
-          return
-        }
-        common_upload({
-          file: obj.file,
-          folder: '/product'
-        }).then(res => {
-          console.log("图片上传成功", res)
-        })
+        // if(this.cropper) {
+        //   return
+        // }
       },
       imageUploadPreview() {
 
       },
-      handleRemove() {
-
+      handleRemove(file, arr) {
+        // this.$emit('update:fileList')
+        this.$emit('onRemove', file, arr)
       },
       submitFun() {
+        if(this.showLoading) {
+          return
+        }
+        this.showLoading = true
         this.$refs.cropper.getCropData((data) => {
           let fileName = Date.now() +  '_' + String(parseInt(Math.random() * 100000))
           const fileObj = base64ToFile(data, `${fileName}.jpeg`, 'image/jpeg')
 
-          let fd = new FormData()
-          fd.append('image', fileObj)
-          //拿到file对象上传到服务器
-          console.log('====fd', fd)
-          common_upload({
-            file: fd,
-            folder: '/product'
-          }).then(res => {
-            console.log("图片上传成功", res)
+          const formData = new FormData();
+          formData.append('file', fileObj); // 将文件添加至表单数据中
+          formData.append('folder', 'product');
+          common_upload(formData).then(res => {
+            let obj = {
+              name: fileObj.name,
+              url: res
+            }
+            this.$emit('update:fileList', [...this.fileList, obj])
+            this.showLoading = false
+            this.visible = false
           })
         })
       },
@@ -150,15 +170,16 @@
         const limitMB = file.size / 1024 / 1024 < 5
         if(!format) {
           this.$message.error('上传图片格式不正确')
-          return format
+          return false
         }
         if (!limitMB) {
           this.$message.error('上传图片大小不能超过 5MB!')
-          return limitMB
+          return false
         }
         if(this.cropper){
           this.imgURL = window.URL.createObjectURL(file)
           this.visible = true
+          return false
         }
         return true
       },

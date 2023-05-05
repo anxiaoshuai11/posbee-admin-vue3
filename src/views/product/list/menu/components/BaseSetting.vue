@@ -31,6 +31,7 @@
         <b-form-group label="菜单图片">
           <PUpload
             :limit="1"
+            :fileList.sync="fileList"
             cropper
             action="https://jsonplaceholder.typicode.com/posts/"
             @onPreview="imageUploadPreview"
@@ -66,7 +67,8 @@
           posButtonColor: '#695AFF',
           image: '',
           description: ''
-        }
+        },
+        fileList: []
       }
     },
     methods: {

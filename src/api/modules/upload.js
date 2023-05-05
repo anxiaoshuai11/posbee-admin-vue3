@@ -6,8 +6,8 @@ export function common_upload(data) {
     url: 'common/upload',
     method: 'post',
     data,
-    headers: {
-      'Content-Type': 'multipart/form-data'
-    }
+    // headers: {
+    //   'Content-Type': 'multipart/form-data'
+    // }
   })
 }

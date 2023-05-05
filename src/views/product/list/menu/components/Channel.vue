@@ -5,12 +5,13 @@
     <b-row class="m-0 p-0">
       <b-col lg="12" md="12" sm="12">
         <b-form-checkbox
-          v-model="channel"
-          v-for="(item, index) in channelOptions"
-          :key="index"
-          :value="item.value"
+          v-model="channelSelected"
+          v-for="(item) in channelOptions"
+          :key="item.id"
+          :value="item.id"
+          @change="channelChangeFun"
         >
-          {{item.text}}
+          {{item.name}}
         </b-form-checkbox>
       </b-col>
     </b-row>
@@ -18,12 +19,13 @@
       <b-col lg="12" md="12" sm="12" class="d-flex pl-40 mt-20">
         <b-form-checkbox
           class="mr-20"
-          v-model="online"
-          v-for="(item, index) in onlineOptions"
-          :key="index"
-          :value="item.value"
+          v-model="modeSelected"
+          v-for="(item) in modeOptions"
+          :key="item.id"
+          :value="item.id"
+          @change="modeChangeFun"
         >
-          {{item.text}}
+          {{item.name}}
         </b-form-checkbox>
       </b-col>
     </b-row>
@@ -31,20 +33,63 @@
 </template>
 
 <script>
+  import {menu_channel} from '@/api/modules/recommend'
+  import {mapState} from 'vuex'
 
   export default {
     data() {
-      this.channelOptions = [
-        {text: '线上点餐', value: 1}
-      ]
-      this.onlineOptions = [
-        {text: '自营外卖', value: 1},
-        {text: '门店自提', value: 2},
-        {text: '车道自提', value: 3},
-      ]
       return {
-        channel: 1,
-        online: 0
+        //服务端返回的渠道数据
+        channelArr: [],
+        channelSelected: 1,
+        modeSelected: [],
+      }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail']),
+      channelOptions() {
+        this.channelSelected = this.channelArr[0]?.id
+        return this.channelArr.map(item => {
+          return {
+            id: item.id,
+            name: item.name
+          }
+        })
+      },
+      modeOptions() {
+        this.modeSelected = this.channelArr[0]?.list.map(item => {
+          return item.id
+        })
+        return this.channelArr[0]?.list
+      },
+      //勾选的渠道ids，用于表单提交
+      channelIds() {
+        if(this.channelSelected) {
+          return [this.channelSelected, ...this.modeSelected]
+        }
+      }
+    },
+    mounted() {
+      menu_channel(this.merchantDetail.merchantId).then(res => {
+        this.channelArr = res
+      })
+    },
+    methods: {
+      channelChangeFun(val) {
+        if(val){
+          this.modeSelected = this.channelArr[0]?.list.map(item => {
+            return item.id
+          })
+        }else {
+          this.modeSelected = []
+        }
+      },
+      modeChangeFun(val) {
+        if(val.length) {
+          this.channelSelected = this.channelArr[0]?.id
+        }else {
+          this.channelSelected = 0
+        }
       }
     }
   }

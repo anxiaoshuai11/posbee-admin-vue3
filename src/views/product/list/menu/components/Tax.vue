@@ -30,6 +30,7 @@
   export default {
     data() {
       return {
+        //选中
         taxChecked: [],
         taxListMap: []
       }
@@ -39,7 +40,7 @@
     },
     mounted() {
       paymant_setting_tax({merchantId: this.merchantDetail.merchantId}).then(res => {
-        this.taxListMap = res.taxListMap || []
+        this.taxListMap = res.taxListMap[res.taxType] || []
       })
     },
     methods: {

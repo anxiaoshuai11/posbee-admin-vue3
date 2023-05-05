@@ -37,7 +37,7 @@ export function paymant_setting_tax(params) {
 }
 
 //获取点餐渠道/menu/channel/{merchantId}
-export function menu_channel_list(merchantId ) {
+export function menu_channel(merchantId ) {
   return request({
     url: `menu/channel/${merchantId}`,
     method: 'post'

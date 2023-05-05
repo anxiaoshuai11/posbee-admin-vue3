@@ -111,14 +111,16 @@
     },
     watch: {
       visible(newVal) {
-        if(!newVal) {
+        if(newVal) {
+          this.searchFun()
+        }else {
           this.selectedArr = []
           this.selectedTable = []
         }
       }
     },
     mounted() {
-      this.searchFun()
+
     },
     methods: {
       searchFun() {
@@ -127,19 +129,19 @@
           name: this.keywords
         }).then(res => {
           //模拟数据
-          for (let i = 0; i < 10; i++) {
-            res.push({
-              "childMenuId": i,
-              "childMenuLevel": 0,
-              "childMenuName": "string" + i,
-              "createTime": "2023-05-05T05:42:52.339Z",
-              "menuName": "string",
-              "path": [
-                "string",
-                "00200"
-              ]
-            })
-          }
+          // for (let i = 0; i < 10; i++) {
+          //   res.push({
+          //     "childMenuId": i,
+          //     "childMenuLevel": 0,
+          //     "childMenuName": "string" + i,
+          //     "createTime": "2023-05-05T05:42:52.339Z",
+          //     "menuName": "string",
+          //     "path": [
+          //       "string",
+          //       "00200"
+          //     ]
+          //   })
+          // }
 
           this.optionalTable = res.map(item => {
             item.checked = false
