@@ -51,7 +51,7 @@
       </template>
       <template #cell(actions)="{item}">
         <b-button variant="flat-primary" class="p-0" @click="">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item)">删除</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
       </template>
     </b-table>
     <Pagination
@@ -160,13 +160,14 @@
       checkboxChangeFun() {
 
       },
-      deleteFun(item) {
+      deleteFun(ids) {
+        ids = ids || this.selectedArr
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: '确认要删除已选择的菜单？',
           confirmCallback: (hideModal) => {
             menu_remove({
-              id: item.id,
+              ids,
               merchantId: this.merchantDetail.merchantId
             }).then(res => {
               this.menuTableList()

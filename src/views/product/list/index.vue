@@ -25,6 +25,7 @@
           排序管理
         </b-button>
         <b-button
+          @click="$refs.MenuActionPopup.deleteFun()"
           class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
           variant="outline-primary">
           删除

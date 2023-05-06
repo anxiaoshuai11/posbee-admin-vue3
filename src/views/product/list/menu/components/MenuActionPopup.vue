@@ -28,12 +28,7 @@
         </div>
         <div class="footerWrp ">
           <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
-            <b-button
-              v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-              variant="primary"
-              @click="submitFun"
-            >保存
-            </b-button>
+            <SubmitButton :loading="showLoading" text="保存"  @click="submitFun" />
           </div>
         </div>
       </div>
@@ -68,6 +63,7 @@
         posClass: 'menuPopupPos',
         positionId: '',
         sortNum: '',
+        showLoading: false
       }
     },
     computed: {
@@ -76,6 +72,7 @@
     methods: {
       submitFun() {
         this.$refs.formWrp.validate().then((success) => {
+
           let baseSetForm = this.$refs.BaseSetting.form
           let childMenuList = this.$refs.Group.childMenuList
           let taxIds = this.$refs.Tax.taxIds
@@ -85,6 +82,7 @@
           if (!success) {
             return
           }
+          this.showLoading = true
           let assMealMenu  = {
             //勾选的渠道ids
             channelIds,
@@ -111,7 +109,8 @@
             this.$bus.$emit('menuTableList')
             this.$message.success()
             this.visible = false
-          })
+            this.showLoading = false
+          }).catch(err =>  this.showLoading = false)
         })
       },
     }
