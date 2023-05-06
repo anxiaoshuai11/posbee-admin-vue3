@@ -25,7 +25,7 @@
           排序管理
         </b-button>
         <b-button
-          @click="$refs.MenuActionPopup.deleteFun()"
+          @click="$refs.Menu.deleteFun()"
           class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
           variant="outline-primary">
           删除
@@ -80,10 +80,10 @@
         </b-button>
       </template>
     </Tab>
-    <Menu v-if="activeIndex === 0"></Menu>
-    <Group v-if="activeIndex === 1"></Group>
-    <Meal v-if="activeIndex === 2"></Meal>
-    <Charging v-if="activeIndex === 3"></Charging>
+    <Menu ref="Menu" v-show="activeIndex === 0"></Menu>
+    <Group v-show="activeIndex === 1"></Group>
+    <Meal v-show="activeIndex === 2"></Meal>
+    <Charging v-show="activeIndex === 3"></Charging>
     <!--新建菜单-->
     <MenuActionPopup ref="MenuActionPopup"></MenuActionPopup>
     <!--新建菜单分组-->

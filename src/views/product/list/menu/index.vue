@@ -45,7 +45,7 @@
         <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{item}">
-        <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
+        <b-form-checkbox-group v-model="selectedArr">
           <b-form-checkbox :value="item.id"></b-form-checkbox>
         </b-form-checkbox-group>
       </template>
@@ -130,15 +130,15 @@
             // isDelete: 0
             merchantId: this.merchantDetail.merchantId,
             name: this.kewords,
-            orders: [
-              {
-                asc: this.sortDesc,
-                column: this.sortBy
-              },
-            ],
-            ...this.pagination,
-            searchCount: true
-          }
+          },
+          orders: [
+            {
+              asc: this.sortDesc,
+              column: this.sortBy
+            },
+          ],
+          ...this.pagination,
+          searchCount: true
         }).then(res => {
           this.totalRows = res.total
           this.tableData = res?.list.map(item => {
@@ -156,9 +156,6 @@
       paginationFun(val) {
         this.pagination = val
         this.menuTableList()
-      },
-      checkboxChangeFun() {
-
       },
       deleteFun(ids) {
         ids = ids || this.selectedArr
