@@ -261,6 +261,8 @@
   "tipPopover": "After closing, no tip will appear in the confirmation order interface during settlement",
   "packingFee": "Packing charge",
   "packPopover": "After closing, no packaging fee will appear on the confirmation order interface during settlement",
+  "roundingMode":"Rounding Options (Tax amount)",
+  "roundingModeRemark":"Check your state’s tax laws before changing this setting as some states require a speific penny rounding method.",
 
   "template": {
     "takeNum": "Invite message",
