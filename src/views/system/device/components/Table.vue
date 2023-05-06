@@ -146,13 +146,13 @@ export default {
         visible: true,
         // 是否要删除该设备
         content: this.$t('confirm.deleteDevice'),
-        confirmCallback: () => {
+        confirmCallback: (hideModal) => {
           const params = {
             merchantDeviceId: row.merchantDeviceId,
             merchantId: row.merchantId,
           }
           delete_device(params).then(() => {
-            this.$bus.$emit('confirmModal', { visible: false })
+            hideModal()
             this.$bus.$emit('updateDeviceList')
             this.$message.success()
           })
@@ -164,12 +164,12 @@ export default {
         visible: true,
         // 是否解除绑定该设备
         content: this.$t('confirm.unbindDevice'),
-        confirmCallback: () => {
+        confirmCallback: (hideModal) => {
           unbind_device({
             merchantDeviceId: row.merchantDeviceId,
             merchantId: row.merchantId,
           }).then(() => {
-            this.$bus.$emit('confirmModal', { visible: false })
+            hideModal()
             this.$bus.$emit('updateDeviceList')
             this.$message.success()
           })

@@ -1,5 +1,7 @@
 import request from '../index'
 
+/*====================菜单===========================*/
+
 //获取全部菜单及一级菜单分组列表(模糊搜索)[菜单管理（推荐）] /menu/list/first
 export function menu_list_first(data) {
   return request({
@@ -56,6 +58,14 @@ export function menu_page(data) {
   return request({
     url: `menu/page`,
     method: 'post',
+    data
+  })
+}
+//移除单个菜单/menu/remove
+export function menu_remove(data) {
+  return request({
+    url: `menu/remove`,
+    method: 'delete',
     data
   })
 }

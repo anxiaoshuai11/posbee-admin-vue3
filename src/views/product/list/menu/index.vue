@@ -14,7 +14,7 @@
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-94"
-            @click="menuTableList"
+            @click="searchBtnFun"
           >
             查询
           </b-button>
@@ -51,19 +51,22 @@
       </template>
       <template #cell(actions)="{item}">
         <b-button variant="flat-primary" class="p-0" @click="">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item)">删除</b-button>
       </template>
     </b-table>
     <Pagination
       :tableData="tableData"
       :totalRows="totalRows"
-      @pagination=""
+      @pagination="paginationFun"
     />
   </div>
 </template>
 
 <script>
-  import {menu_page} from '@/api/modules/product'
+  import {
+    menu_page,
+    menu_remove
+  } from '@/api/modules/product'
   import {mapState} from 'vuex'
   import {formatAMPM} from '@/utils/time'
 
@@ -117,6 +120,10 @@
       this.$bus.$off('menuTableList')
     },
     methods: {
+      searchBtnFun() {
+        this.pagination.pageNum = 1
+        this.menuTableList()
+      },
       menuTableList() {
         menu_page({
           condition: {
@@ -124,7 +131,10 @@
             merchantId: this.merchantDetail.merchantId,
             name: this.kewords,
             orders: [
-              {asc: this.sortDesc,  column: this.sortBy},
+              {
+                asc: this.sortDesc,
+                column: this.sortBy
+              },
             ],
             ...this.pagination,
             searchCount: true
@@ -144,10 +154,27 @@
         }
       },
       paginationFun(val) {
-
+        this.pagination = val
+        this.menuTableList()
       },
       checkboxChangeFun() {
 
+      },
+      deleteFun(item) {
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: '确认要删除已选择的菜单？',
+          confirmCallback: (hideModal) => {
+            menu_remove({
+              id: item.id,
+              merchantId: this.merchantDetail.merchantId
+            }).then(res => {
+              this.menuTableList()
+              this.$message.success()
+              hideModal()
+            })
+          }
+        })
       }
     }
   }
