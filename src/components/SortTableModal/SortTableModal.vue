@@ -1,21 +1,18 @@
 <template>
   <Modal
-    v-model="visible"
+    v-model="value"
     noCloseOnBackdrop
-    title="餐品排序"
+    :title="title"
     size="md"
     @confirm="$emit('confirm', sortList)"
-    @cancel="visible = false"
+    @cancel="$emit('input', false)"
   >
-    <b-row>
+    <b-row class="my-32">
       <b-col lg="10" md="10" sm="12" class="mx-auto">
-        <div class="mt-40 mb-20">
-          <span class="font-weight-bolder">分组名称</span>
-          <span class="ml-8">进行餐品排序</span>
-        </div>
+        <slot name="subTitle"></slot>
         <b-table
           ref="dragTable"
-          class="position-relative mb-40"
+          class="position-relative"
           :items="sortList"
           responsive="lg"
           :fields="columns"
@@ -48,12 +45,19 @@
       tableData: {
         type: Array,
         default: () => []
+      },
+      title: {
+        type: String,
+        default: ''
+      },
+      value: {
+        type: Boolean,
+        default: false
       }
     },
     mixins: [sortTable],
     data() {
       return {
-        visible: false,
         sortColumns: [],
         sortList: [],
       }
@@ -65,17 +69,15 @@
         },
         immediate: true
       },
-      visible(newVal) {
-        if(newVal){
-          this.initSort(this.$refs.dragTable)
-        }
-      },
       tableData: {
         handler(newVal) {
           this.sortList = JSON.parse(JSON.stringify(newVal)).map((item, index) => {
             item.sort = index
             return item
           })
+          if(this.value){
+            this.initSort(this.$refs.dragTable)
+          }
         },
         immediate: true
       }

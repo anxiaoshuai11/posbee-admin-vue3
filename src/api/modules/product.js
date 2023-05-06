@@ -69,3 +69,19 @@ export function menu_remove(data) {
     data
   })
 }
+//获取商家所有的菜单(模糊搜索)[价格修改]/menu/parents
+export function menu_parents(data) {
+  return request({
+    url: `menu/parents`,
+    method: 'post',
+    data
+  })
+}
+//排序菜单/menu/sort
+export function menu_sort(data) {
+  return request({
+    url: `menu/sort`,
+    method: 'post',
+    data
+  })
+}

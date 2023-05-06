@@ -59,13 +59,23 @@
       :totalRows="totalRows"
       @pagination="paginationFun"
     />
+    <SortTableModal
+      v-model="sortVisible"
+      ref="SortTable"
+      title="菜单排序"
+      :columns="sortColumns"
+      :tableData="sortTable"
+      @confirm="sortConfirmFun">
+    </SortTableModal>
   </div>
 </template>
 
 <script>
   import {
     menu_page,
-    menu_remove
+    menu_remove,
+    menu_parents,
+    menu_sort
   } from '@/api/modules/product'
   import {mapState} from 'vuex'
   import {formatAMPM} from '@/utils/time'
@@ -78,6 +88,10 @@
         {key: 'sort', label: '排序', sortable: true},
         {key: 'createTime', label: '创建时间',sortable: true},
         {key: 'actions', label: '操作' }
+      ]
+      this.sortColumns = [
+        {key: 'sort', label: ''},
+        {key: 'name', label: '菜单名称'}
       ]
       return  {
         kewords: '',
@@ -92,7 +106,9 @@
         pagination: {
           pageNum: 1,
           pageSize: 10
-        }
+        },
+        sortVisible: false,
+        sortTable: []
       }
     },
     computed: {
@@ -110,6 +126,13 @@
           }
         }
       },
+    },
+    watch: {
+      sortVisible(newVal) {
+        if(newVal){
+          this.sortTableList()
+        }
+      }
     },
     mounted() {
       this.menuTableList()
@@ -147,6 +170,14 @@
           }) || []
         })
       },
+      sortTableList() {
+        menu_parents({
+          merchantId: this.merchantDetail.merchantId,
+          menuName: ''
+        }).then(res => {
+          this.sortTable = res
+        })
+      },
       checkAllChange(val) {
         //取消全选的时候清除selectedArr
         if (!val) {
@@ -172,6 +203,17 @@
               hideModal()
             })
           }
+        })
+      },
+      sortConfirmFun(list) {
+        menu_sort({
+          merchantId: this.merchantDetail.merchantId,
+          pbSortDTO: {
+            sorts: [...list]
+          }
+        }).then(res => {
+          this.sortVisible = false
+          this.$message.success()
         })
       }
     }

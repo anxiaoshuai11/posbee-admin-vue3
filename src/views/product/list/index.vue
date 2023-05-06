@@ -20,6 +20,7 @@
     <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex">
       <template slot="right" v-if="activeIndex === 0">
         <b-button
+          @click="$refs.Menu.sortVisible = true"
           class="resetBtn cancel-btn py-0 h-32"
           variant="outline-primary">
           排序管理

@@ -76,7 +76,16 @@
         </div>
       </div>
     </template>
-    <SortTableModal ref="SortTable" :columns="sortColumns" :tableData="tableData" @confirm="confirmSortFun"></SortTableModal>
+    <SortTableModal
+      ref="SortTable"
+      :columns="sortColumns"
+      :tableData="tableData"
+      @confirm="confirmSortFun">
+      <div class="mt-40 mb-20" slot="subTitle">
+        <span class="font-weight-bolder">{{title}}</span>
+        <span class="ml-8">进行餐品排序</span>
+      </div>
+    </SortTableModal>
   </div>
 </template>
 
