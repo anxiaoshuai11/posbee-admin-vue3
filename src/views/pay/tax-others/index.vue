@@ -92,15 +92,13 @@
                             </b-form-checkbox>
                         </template>
                         <template #cell(actions)="{ item, index }">
-                            <b-button variant="flat-primary" class="p-0 mr-20" @click="toEditPage">{{ $t('edit')
+                            <b-button variant="flat-primary" class="p-0 mr-20" @click="toEditPacking">{{ $t('edit')
                             }}</b-button>
                         </template>
                     </b-table>
                 </b-col>
             </b-row>
         </div>
-
-
 
 
         <b-popover target="displayName-popover" triggers="hover" placement="top">
@@ -133,13 +131,20 @@
         <!-- 编辑税 -->
         <TaxPopup ref="taxPopup"></TaxPopup>
         <!-- 编辑小费 -->
+        <TipModal :tipModal="tipModal" @confirm="tipModalConfirm"></TipModal>
+        <!-- 编辑打包费 -->
+        <PackingModal :packingModal="packingModal"></PackingModal>
     </div>
 </template>
 <script>
 import TaxPopup from "./components/taxPopup.vue"
+import TipModal from "./components/tipModal.vue"
+import PackingModal from "./components/packingModal.vue"
 export default {
     components: {
-        TaxPopup
+        TaxPopup,
+        TipModal,
+        PackingModal
     },
     data() {
         this.tableColumns = [
@@ -162,6 +167,8 @@ export default {
     
         return {
             visible: false,
+            tipModal: false,
+            packingModal:false,
             noReplyFrom: {
                 num: ''
             },
@@ -178,12 +185,20 @@ export default {
         };
     },
     methods: {
-        toEditPage() { },
+        toEditPage() { this.tipModal = true},
         waitSwitchChange() { },
         noReplySave() { },
+        //税popup
         confirm() {
             this.visible = false;
             this.$refs.taxPopup.visible = true
+        },
+        tipModalConfirm(){
+            this.tipModal = false
+        },
+        //打包费modal
+        toEditPacking(){
+            this.packingModal = true
         }
     }
 }
