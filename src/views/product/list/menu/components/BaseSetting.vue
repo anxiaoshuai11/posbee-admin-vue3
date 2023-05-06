@@ -34,8 +34,6 @@
             :fileList.sync="fileList"
             cropper
             action="https://jsonplaceholder.typicode.com/posts/"
-            @onPreview="imageUploadPreview"
-            @onRemove="handleRemove"
             @onSuccess=""
           />
         </b-form-group>

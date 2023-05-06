@@ -74,6 +74,9 @@
         this.$refs.formWrp.validate().then((success) => {
           let baseSetForm = this.$refs.BaseSetting.form
           let groupForm = this.$refs.Group.form
+          let taxForm = this.$refs.Tax.taxChecked
+          let channelForm = this.$refs.Channel.channelIds
+          let advancedForm = this.$refs.AdvancedSetting.channelIds
 
           if (!success) {
             return

@@ -43,3 +43,10 @@ export function menu_channel(merchantId ) {
     method: 'post'
   })
 }
+//获取商家对应的销售列表/salesclass/list/{merchantId}
+export function salesclass_list(merchantId) {
+  return request({
+    url: `salesclass/list/${merchantId}`,
+    method: 'post'
+  })
+}

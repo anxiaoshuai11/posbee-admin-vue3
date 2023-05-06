@@ -6,11 +6,11 @@
       <LineTitle title="销售分类" class="mt-40 mb-20 menuPopupPos" id="menuSales"></LineTitle>
       <v-select
         class="mt-24 w-200"
-        v-model="selectInherit"
+        v-model="selectSale"
         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-        label="text"
+        label="name"
         :clearable="false"
-        :options="independenceOptions"
+        :options="salesclassOptions"
         placeholder="请选择销售分类"
       />
 
@@ -83,18 +83,14 @@
 </template>
 
 <script>
+  import {salesclass_list} from '@/api/modules/recommend'
+  import {mapState} from 'vuex'
 
   export default {
     data() {
       this.timeOptions = [
         {text: '全部时间', value: 1},
         {text: '指定时间', value: 2},
-      ]
-      //独立配置
-      this.independenceOptions = [
-        {text: '1111'},
-        {text: '2221'},
-        {text: '33333'},
       ]
       //打印相关配置
       this.hidePrintOptions = [
@@ -104,12 +100,9 @@
       return {
         selectTime: 1,
         timeTable: [
-          {day: '12212', time: '速度是2'},
-          {day: '12212', time: '速度是2'},
-          {day: '12212', time: '速度是2'},
-          {day: '12212', time: '速度是2'},
+          // {day: '12212', time: '速度是2'},
         ],
-        selectInherit:  {text: '1111'},
+        selectSale: null,
         hidePrintValue: 1,
         kitchenSelected: [],
         kitchenCheckBox: [
@@ -117,8 +110,18 @@
           {text: '选项二', value: 2},
           {text: '选项三', value: 3},
           {text: '无需打印', value: 4},
-        ]
+        ],
+        //销售分类
+        salesclassOptions: []
       }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail']),
+    },
+    mounted() {
+      salesclass_list(this.merchantDetail.merchantId).then(res => {
+        this.salesclassOptions = res
+      })
     },
     methods: {
       deleteTimeFun() {

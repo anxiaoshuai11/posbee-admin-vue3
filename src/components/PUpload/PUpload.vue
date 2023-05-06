@@ -1,29 +1,27 @@
 <template>
   <div>
-    <!--(response, file, fileList) => $emit('onSuccess',response, file, fileList)-->
     <el-upload
       :limit="limit"
       :action="action"
       :file-list="fileList"
       list-type="picture-card"
       :accept="accept"
-      :on-preview="(file) => $emit('onPreview', file)"
-      :on-remove="handleRemove"
-      :on-success="onSuccessFun"
+      :on-preview="handlePreviewFun"
+      :on-remove="handleRemoveFun"
       :before-upload="beforeUploadFun"
-      :disabled="disabledUpload"
-      :http-request="httpRequestFun"
+      :disabled="disabled"
+      :class="hideUpload"
     >
       <i class="el-icon-plus"></i>
     </el-upload>
     <Modal
-      v-model="visible"
+      v-model="cropperVisible"
       title=""
       no-close-on-backdrop
       size="lg"
       confirm-text="确认"
       @confirm="submitFun"
-      @cancel="visible = false"
+      @cancel="cropperVisible = false"
     >
       <b-overlay
         :show="showLoading"
@@ -66,12 +64,25 @@
         </div>
       </b-overlay>
     </Modal>
+    <!--预览-->
+    <Modal
+      v-model="previewVisible"
+      title=""
+      no-close-on-backdrop
+      size="lg"
+      confirm-text="确认"
+      @cancel="previewVisible = false"
+      @confirm="previewVisible = false"
+    >
+      <div class="w-100 d-flex justify-content-center my-40">
+        <img :src="previewUrl" alt="">
+      </div>
+    </Modal>
   </div>
 </template>
 
 <script>
   import { VueCropper }  from 'vue-cropper'
-  import {base64ToFile} from '@/utils/file'
   import {common_upload} from '../../api/modules/upload'
 
   export default {
@@ -85,8 +96,7 @@
       },
       action: {
         type: String,
-        // default: 'https://jsonplaceholder.typicode.com/posts/'
-        default: ''
+        default: '#'
       },
       disabled: {
         type: Boolean,
@@ -113,55 +123,36 @@
       this.imgFormat = this.accept.split(',')
       return {
         imgURL: '',
-        visible: false,
+        cropperVisible: false,
         showLoading: false,
-      }
-    },
-    computed: {
-      disabledUpload() {
-        if(this.disabled) {
-          return true
-        }
-        if(this.limit === 1 && this.fileList.length === 1) {
-          return true
-        }
-        return false
+        //预览
+        previewVisible: false,
+        previewUrl: ''
       }
     },
     methods: {
-      httpRequestFun(obj) {
-        //开启裁剪功能时将使用手动上传图片到服务器
-        // if(this.cropper) {
-        //   return
-        // }
+      handleRemoveFun(file, arr) {
+        this.$emit('update:fileList', arr)
       },
-      imageUploadPreview() {
-
-      },
-      handleRemove(file, arr) {
-        // this.$emit('update:fileList')
-        this.$emit('onRemove', file, arr)
+      handlePreviewFun(file) {
+        this.previewUrl = this.fileList.find(item => item.name === file.name)?.url
+        this.previewVisible = true
       },
       submitFun() {
         if(this.showLoading) {
           return
         }
         this.showLoading = true
-        this.$refs.cropper.getCropData((data) => {
-          let fileName = Date.now() +  '_' + String(parseInt(Math.random() * 100000))
-          const fileObj = base64ToFile(data, `${fileName}.jpeg`, 'image/jpeg')
-
+        this.$refs.cropper.getCropBlob(data => {
+          let fileName = `${Date.now()}.jpeg`
           const formData = new FormData();
-          formData.append('file', fileObj); // 将文件添加至表单数据中
+          formData.append('file', data, fileName); //将文件添加至表单数据中
           formData.append('folder', 'product');
           common_upload(formData).then(res => {
-            let obj = {
-              name: fileObj.name,
-              url: res
-            }
-            this.$emit('update:fileList', [...this.fileList, obj])
+            this.$emit('update:fileList', [...this.fileList, { name:fileName, url: res}])
             this.showLoading = false
-            this.visible = false
+            this.cropperVisible = false
+            this.imgURL = ''
           })
         })
       },
@@ -178,13 +169,10 @@
         }
         if(this.cropper){
           this.imgURL = window.URL.createObjectURL(file)
-          this.visible = true
+          this.cropperVisible = true
           return false
         }
         return true
-      },
-      onSuccessFun(response, file, fileList) {
-
       },
       //从新选择图片
       changeImageFun(e) {
