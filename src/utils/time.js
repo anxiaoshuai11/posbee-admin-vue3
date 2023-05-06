@@ -47,7 +47,7 @@ export function getweekday(date) {
 *@description: 时间格式化：12h制
 *@param:
 */
-export function formatAMPM(timestamp, format) {
+export function formatAMPM(timestamp, format='dd/MM/yyyy hh:mm AM/PM') {
   const date = new Date(timestamp)
   const year = date.getFullYear()
   const month = (date.getMonth() + 1).toString().padStart(2, '0')

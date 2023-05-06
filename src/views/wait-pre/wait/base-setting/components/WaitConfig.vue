@@ -79,6 +79,9 @@
       this.merchantOptionsList()
       this.$bus.$on('merchantOptionsList', this.merchantOptionsList)
     },
+    beforeDestroy() {
+      this.$bus.$off('merchantOptionsList')
+    },
     methods: {
       merchantOptionsList() {
         merchant_options_list({merchantId: this.merchantDetail.merchantId}).then((res) => {

@@ -50,3 +50,12 @@ export function salesclass_list(merchantId) {
     method: 'post'
   })
 }
+
+//分页获取菜单列表（模糊查询）[菜单列表]/menu/page
+export function menu_page(data) {
+  return request({
+    url: `menu/page`,
+    method: 'post',
+    data
+  })
+}

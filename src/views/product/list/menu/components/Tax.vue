@@ -11,7 +11,7 @@
         <b-form-checkbox
           class="mt-20"
           v-for="(item, index) in taxListMap"
-          v-model="taxChecked"
+          v-model="taxIds"
           :value="item.taxId"
           :key="index"
           @change="taxChangeFun"
@@ -24,14 +24,14 @@
 </template>
 
 <script>
-  import {paymant_setting_tax} from '@/api/modules/recommend'
+  import {paymant_setting_tax} from '@/api/modules/product'
   import {mapState} from 'vuex'
 
   export default {
     data() {
       return {
         //选中
-        taxChecked: [],
+        taxIds: [],
         taxListMap: []
       }
     },
@@ -46,9 +46,9 @@
     methods: {
       taxChangeFun(val) {
         if(val[val.length - 1] === 3){
-          this.taxChecked = [3]
+          this.taxIds = [3]
         }else {
-          this.taxChecked = val.filter(item => item !== 3)
+          this.taxIds = val.filter(item => item !== 3)
         }
       }
     }

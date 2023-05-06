@@ -214,6 +214,9 @@
         this.getPreList(this.status)
       });
     },
+    beforeDestroy() {
+      this.$bus.$off('updatePreList')
+    },
     methods: {
       mobileDateChange(val) {
         if(val.hasOwnProperty('beginDate') || val.hasOwnProperty('endDate')) {

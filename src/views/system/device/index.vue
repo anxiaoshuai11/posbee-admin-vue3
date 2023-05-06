@@ -101,6 +101,9 @@
         this.getDeviceList()
       })
     },
+    beforeDestroy() {
+      this.$bus.$off('updateDeviceList')
+    },
     methods: {
       getDeviceList() {
         device_list({

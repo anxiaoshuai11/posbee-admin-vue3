@@ -223,6 +223,9 @@
         this.getWaitList(this.status)
       });
     },
+    beforeDestroy() {
+      this.$bus.$off('updateWaitList')
+    },
     methods: {
       mobileDateChange(val) {
         if(val.hasOwnProperty('beginDate') || val.hasOwnProperty('endDate')) {

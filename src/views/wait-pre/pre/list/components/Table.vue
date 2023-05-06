@@ -9,6 +9,7 @@
       :sort-desc.sync="sortDesc"
       show-empty
       hover
+      no-local-sorting
       primary-key="id"
       :empty-text="$t('tableNoData')"
     >

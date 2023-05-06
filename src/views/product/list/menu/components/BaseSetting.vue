@@ -17,6 +17,13 @@
       </b-col>
     </b-row>
     <b-row>
+      <b-col lg="3" md="12" sm="12">
+        <b-form-group label="POS名称（按需填写）">
+          <b-form-input v-model="form.posName" placeholder="POS上展示的名称"/>
+        </b-form-group>
+      </b-col>
+    </b-row>
+    <b-row>
       <b-col lg="12" md="12" sm="12">
         <b-form-group label="POS按钮颜色">
           <el-color-picker
@@ -64,9 +71,15 @@
           name: '',
           posButtonColor: '#695AFF',
           image: '',
-          description: ''
+          description: '',
+          posName: ''
         },
         fileList: []
+      }
+    },
+    watch: {
+      fileList(newVal) {
+        this.image = newVal[0]
       }
     },
     methods: {

@@ -90,7 +90,7 @@
 
 <script>
   import draggable from 'vuedraggable'
-  import {menu_list_copy} from '@/api/modules/recommend'
+  import {menu_list_copy} from '@/api/modules/product'
   import {mapState} from 'vuex'
 
   export default {

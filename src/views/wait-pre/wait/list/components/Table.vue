@@ -11,6 +11,7 @@
       :sort-desc.sync="sortDesc"
       no-sort-reset
       hover
+      no-local-sorting
       :empty-text="$t('tableNoData')"
     >
       <template #cell(userInfo)="{item}">

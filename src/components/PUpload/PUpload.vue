@@ -10,7 +10,6 @@
       :on-remove="handleRemoveFun"
       :before-upload="beforeUploadFun"
       :disabled="disabled"
-      :class="hideUpload"
     >
       <i class="el-icon-plus"></i>
     </el-upload>

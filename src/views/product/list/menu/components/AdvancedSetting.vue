@@ -6,7 +6,7 @@
       <LineTitle title="销售分类" class="mt-40 mb-20 menuPopupPos" id="menuSales"></LineTitle>
       <v-select
         class="mt-24 w-200"
-        v-model="selectSale"
+        v-model="salesClassId"
         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
         label="name"
         :clearable="false"
@@ -18,7 +18,7 @@
       <div class="d-flex mt-28">
         <b-form-radio
           v-for="item in timeOptions"
-          v-model="selectTime"
+          v-model="salesTimeType"
           class="mr-20"
           name="menu-time"
           :value="item.value"
@@ -27,7 +27,7 @@
           {{item.text}}
         </b-form-radio>
       </div>
-      <b-row class="m-0 p-0" v-if="selectTime === 2">
+      <b-row class="m-0 p-0" v-if="salesTimeType === 2">
         <b-col lg="6" md="10" sm="12" class="p-0">
           <b-table-simple
             class="w-100 mb-0 border-e6e6e6 mt-16"
@@ -61,7 +61,7 @@
       <b-form-radio
         class="mt-20"
         v-for="item in hidePrintOptions"
-        v-model="hidePrintValue"
+        v-model="materialPriceHideEnable"
         name="menu-print-indep"
         :value="item.value"
         :key="item.value"
@@ -83,27 +83,28 @@
 </template>
 
 <script>
-  import {salesclass_list} from '@/api/modules/recommend'
+  import {salesclass_list} from '@/api/modules/product'
   import {mapState} from 'vuex'
 
   export default {
     data() {
       this.timeOptions = [
-        {text: '全部时间', value: 1},
-        {text: '指定时间', value: 2},
+        {text: '全部时间', value: 0},
+        {text: '指定时间', value: 1},
       ]
       //打印相关配置
       this.hidePrintOptions = [
         {text: '是的，隐藏起来不展示相关价格', value: 1},
-        {text: '不，不隐藏相关价格', value: 2}
+        {text: '不，不隐藏相关价格', value: 0}
       ]
       return {
-        selectTime: 1,
+        salesTimeType: 0,
         timeTable: [
           // {day: '12212', time: '速度是2'},
         ],
-        selectSale: null,
-        hidePrintValue: 1,
+        salesClassId: null,
+        //是否隐藏口味加料库选项的价格
+        materialPriceHideEnable: 1,
         kitchenSelected: [],
         kitchenCheckBox: [
           {text: '选项一', value: 1},
@@ -117,9 +118,33 @@
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
+      setForm() {
+        const {materialPriceHideEnable, salesTimeType} = this
+        return {
+          materialPriceHideEnable,
+          salesClassId: this.salesClassId || '',
+          salesTimeType,
+          //售卖时间json
+          salesTime: ''
+        }
+      }
+    },
+    watch: {
+      salesClassId(newVal) {
+        console.log("==newVal", newVal)
+        if(!newVal.id){
+          this.salesClassId = null
+          alert("跳转到新建分类窗口")
+        }
+      }
     },
     mounted() {
       salesclass_list(this.merchantDetail.merchantId).then(res => {
+        res.push({
+          id: null,
+          description: '',
+          name: '+ 新建销售分类'
+        })
         this.salesclassOptions = res
       })
     },

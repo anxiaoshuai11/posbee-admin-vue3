@@ -33,7 +33,7 @@
 </template>
 
 <script>
-  import {menu_channel} from '@/api/modules/recommend'
+  import {menu_channel} from '@/api/modules/product'
   import {mapState} from 'vuex'
 
   export default {

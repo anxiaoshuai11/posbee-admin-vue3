@@ -139,6 +139,9 @@ export default {
       this.visible = true
     })
   },
+  beforeDestroy() {
+    this.$bus.$off('editDeviceModal')
+  },
   methods: {
     submitFun() {
       this.$refs.deviceRules.validate().then(success => {

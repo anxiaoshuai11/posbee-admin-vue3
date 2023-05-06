@@ -14,10 +14,16 @@
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-94"
+            @click="menuTableList"
           >
             查询
           </b-button>
-          <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary">重置</b-button>
+          <b-button
+            class="resetBtn w-94 cancel-btn ml-20"
+            variant="outline-primary"
+            @click="kewords = ''"
+          >重置
+          </b-button>
         </b-col>
       </b-row>
     </b-form-group>
@@ -28,9 +34,10 @@
       :fields="tableColumns"
       show-empty
       primary-key="id"
-      no-sort-reset
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"
+      no-sort-reset
+      no-local-sorting
       hover
       :empty-text="$t('tableNoData')"
     >
@@ -50,38 +57,43 @@
     <Pagination
       :tableData="tableData"
       :totalRows="totalRows"
-      @pagination="(val) => {}"
+      @pagination=""
     />
   </div>
 </template>
 
 <script>
+  import {menu_page} from '@/api/modules/product'
+  import {mapState} from 'vuex'
+  import {formatAMPM} from '@/utils/time'
+
   export default {
     data() {
       this.tableColumns = [
         { key: 'check', label: '', width: '50px' },
         {key: 'name', label: '菜单名称'},
-        {key: 'sort', label: '排序'},
-        {key: 'createdTime', label: '创建时间'},
+        {key: 'sort', label: '排序', sortable: true},
+        {key: 'createTime', label: '创建时间',sortable: true},
         {key: 'actions', label: '操作' }
       ]
       return  {
         kewords: '',
-        tableData: [
-          {id: 1, name: '111', sort: 1, createdTime: Date.now()},
-          {id: 2, name: '111', sort: 2, createdTime: Date.now()},
-          {id: 3, name: '111', sort: 3, createdTime: Date.now()},
-        ],
+        tableData: [],
         totalRows: 0,
         //选中
         selectedArr: [],
         //排序类型
-        sortBy: 'sort',
+        sortBy: 'createTime',
         //默认降序
         sortDesc: true,
+        pagination: {
+          pageNum: 1,
+          pageSize: 10
+        }
       }
     },
     computed: {
+      ...mapState('user', ['merchantDetail']),
       isCheckAll: {
         get() {
           const {tableData, selectedArr} = this
@@ -94,12 +106,37 @@
             })
           }
         }
-      }
+      },
     },
     mounted() {
-
+      this.menuTableList()
+      //更新列表
+      this.$bus.$on('menuTableList', this.menuTableList)
+    },
+    beforeDestroy() {
+      this.$bus.$off('menuTableList')
     },
     methods: {
+      menuTableList() {
+        menu_page({
+          condition: {
+            // isDelete: 0
+            merchantId: this.merchantDetail.merchantId,
+            name: this.kewords,
+            orders: [
+              {asc: this.sortDesc,  column: this.sortBy},
+            ],
+            ...this.pagination,
+            searchCount: true
+          }
+        }).then(res => {
+          this.totalRows = res.total
+          this.tableData = res?.list.map(item => {
+            item.createTime = formatAMPM(item.createTime)
+            return item
+          }) || []
+        })
+      },
       checkAllChange(val) {
         //取消全选的时候清除selectedArr
         if (!val) {
@@ -110,7 +147,7 @@
 
       },
       checkboxChangeFun() {
-        console.log('===this',this.selectedArr)
+
       }
     }
   }

@@ -23,7 +23,10 @@
           variant: 'info'
         })
       })
-    }
+    },
+    beforeDestroy() {
+      this.$bus.$off('underDevelopment')
+    },
   }
 
 </script>

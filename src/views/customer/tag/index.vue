@@ -102,6 +102,9 @@
         this.getTagCategoryList()
       })
     },
+    beforeDestroy() {
+      this.$bus.$off('updateTagCategoryList')
+    },
     methods: {
       disableDragFun(item) {
         return item.categoryId === 0 ? 'disableDrag' : ''

@@ -60,7 +60,7 @@
 <script>
   import GroupItem from './GroupItem'
   import MenuActionPopup from '../../list/menu/components/MenuActionPopup'
-  import {menu_list_first} from '@/api/modules/recommend'
+  import {menu_list_first} from '@/api/modules/product'
   import {mapState} from 'vuex'
 
   export default {

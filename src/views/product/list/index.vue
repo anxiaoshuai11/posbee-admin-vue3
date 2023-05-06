@@ -79,10 +79,10 @@
         </b-button>
       </template>
     </Tab>
-    <Menu v-show="activeIndex === 0"></Menu>
-    <Group v-show="activeIndex === 1"></Group>
-    <Meal v-show="activeIndex === 2"></Meal>
-    <Charging v-show="activeIndex === 3"></Charging>
+    <Menu v-if="activeIndex === 0"></Menu>
+    <Group v-if="activeIndex === 1"></Group>
+    <Meal v-if="activeIndex === 2"></Meal>
+    <Charging v-if="activeIndex === 3"></Charging>
     <!--新建菜单-->
     <MenuActionPopup ref="MenuActionPopup"></MenuActionPopup>
     <!--新建菜单分组-->

@@ -48,7 +48,8 @@
   import Group from './Group'
   import AdvancedSetting from './AdvancedSetting'
   import {pagePosition} from '@/mixins/pagePosition'
-  import {menu_creat} from '@/api/modules/recommend'
+  import {menu_creat} from '@/api/modules/product'
+  import {mapState} from 'vuex'
 
   export default {
     components: {
@@ -61,7 +62,7 @@
     mixins: [pagePosition],
     data() {
       return {
-        visible: true,
+        visible: false,
         menus: [...navOptions],
         scrollContainerId: 'menuPopupContainer',
         posClass: 'menuPopupPos',
@@ -69,18 +70,48 @@
         sortNum: '',
       }
     },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
     methods: {
       submitFun() {
         this.$refs.formWrp.validate().then((success) => {
           let baseSetForm = this.$refs.BaseSetting.form
-          let groupForm = this.$refs.Group.form
-          let taxForm = this.$refs.Tax.taxChecked
-          let channelForm = this.$refs.Channel.channelIds
-          let advancedForm = this.$refs.AdvancedSetting.channelIds
+          let childMenuList = this.$refs.Group.childMenuList
+          let taxIds = this.$refs.Tax.taxIds
+          let channelIds = this.$refs.Channel.channelIds
+          let setForm = this.$refs.AdvancedSetting.setForm
 
           if (!success) {
             return
           }
+          let assMealMenu  = {
+            //勾选的渠道ids
+            channelIds,
+            //添加的菜单分组
+            childMenuList,
+            //税ids
+            taxIds,
+            mealOfMenuList: [],
+            removeMealAssIds: []
+          }
+          menu_creat({
+            assMealMenu,
+            ...baseSetForm,
+            //继承隐藏口味加料库选项的价格
+            materialPriceHideExtendEnable: 0,
+            merchantId: this.merchantDetail.merchantId,
+            ...setForm,
+            //父级id，新建的时候是0
+            pid: 0,
+            //级别，默认0
+            level: 0,
+          }).then(res => {
+            //刷新菜单列表
+            this.$bus.$emit('menuTableList')
+            this.$message.success()
+            this.visible = false
+          })
         })
       },
     }
