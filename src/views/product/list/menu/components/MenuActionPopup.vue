@@ -2,6 +2,7 @@
   <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle">
     <div class="wrapper mt-40 d-flex">
       <SubNav
+        ref="subNav"
         :menus="menus"
         :thresholdValue="150"
         :scrollContainerId="scrollContainerId"
@@ -91,6 +92,8 @@
           this.$refs.Tax.resetData()
           this.$refs.Channel.resetData()
           this.$refs.AdvancedSetting.resetData()
+        }else {
+          this.$refs.subNav.toPageTopFun()
         }
       },
       'actionPopup.menuId'(newVal){

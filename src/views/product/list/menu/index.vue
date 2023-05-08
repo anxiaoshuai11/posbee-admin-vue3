@@ -196,6 +196,14 @@
       },
       deleteFun(ids) {
         ids = ids || this.selectedArr
+        if(!ids.length){
+          this.$message.show({
+            title: '请先勾选相关内容',
+            icon: 'none',
+            variant: 'secondary'
+          })
+          return
+        }
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: '确认要删除已选择的菜单？',

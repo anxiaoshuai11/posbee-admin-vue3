@@ -3,9 +3,7 @@ import ToastificationContent from '@core/components/toastification/Toastificatio
 
 // 消息提示
 Vue.prototype.$message = {
-  show({
-    title, icon, text, variant,
-  }, position) {
+  show({title, icon, text, variant,}, position) {
     Vue.prototype.$toast(
       {
         component: ToastificationContent,

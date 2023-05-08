@@ -34,6 +34,6 @@ export const pagePosition = {
     initPosition() {
       let positionDom = document.querySelectorAll(`.${this.posClass}`)
       this.setPagePositionFun(positionDom)
-    }
+    },
   }
 }

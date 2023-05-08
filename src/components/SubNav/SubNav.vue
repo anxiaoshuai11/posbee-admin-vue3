@@ -130,7 +130,7 @@
         })
       },
       //回到顶部
-      toTopFun() {
+      toPageTopFun() {
         let containerEle = document.getElementById(this.scrollContainerId)
         containerEle.scrollTo({ top: 0, behavior: "smooth" });
       },
@@ -141,15 +141,19 @@
         this.isClick = true
         //滚动list的容器
         let containerEle = document.getElementById(this.scrollContainerId)
+
         this.menusArr = this.menusArr.map((item) => {
           item.active = false
           return item
         })
+
         obj.children = obj.children.map(item => {
           item.active = item.type === child.type
           if(item.type === child.type){
+
             let ele = document.getElementById(child.type)
             ele && containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
+
             setTimeout(() => {
               this.isClick = false
             }, 500)
