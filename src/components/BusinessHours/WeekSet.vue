@@ -26,8 +26,7 @@
        <div class="lg-dis-none md-dis-none sm-dis-none">{{$t('startTime')}}</div>
        <TimePicker
          v-model="item.startTime"
-         :class="options.timePickerClass"
-       ></TimePicker>
+         :class="options.timePickerClass"></TimePicker>
 
        <slot name="startAfter" :data="item"></slot>
 
@@ -37,8 +36,7 @@
 
        <TimePicker
          v-model="item.endTime"
-         :class="options.timePickerClass"
-       >
+         :class="options.timePickerClass">
        </TimePicker>
 
        <slot name="endAfter" :data="item"></slot>

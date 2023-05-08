@@ -92,3 +92,11 @@ export function menu_detail(menuId) {
     method: 'post',
   })
 }
+//编辑单个菜单/menu/update
+export function menu_update(data) {
+  return request({
+    url: `menu/update`,
+    method: 'put',
+    data
+  })
+}

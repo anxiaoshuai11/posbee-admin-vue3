@@ -48,7 +48,7 @@
             <b-tbody>
               <b-tr v-for="(item, index) in timeTable" :key="index">
                 <b-th rowspan="999" v-if="item.dateOfWeek === 'day' && index === 0">每天</b-th>
-                <b-td v-if="item.dateOfWeek === 'week'">{{item.dateOfWeek}}</b-td>
+                <b-td v-if="item.dateOfWeek !== 'day'">{{item.dateOfWeek}}</b-td>
                 <b-td>{{item.startTime | formatAMPM('hh:mm AM/PM')}} - {{item.endTime | formatAMPM('hh:mm AM/PM')}}</b-td>
                 <b-td>{{item.price ? `$ ${item.price || ''}` : ''}}</b-td>
                 <b-th rowspan="999" v-if="index === 0">
@@ -85,6 +85,7 @@
     </div>
     <AddTimeModal
       ref="AddTimeModal"
+      :availableType.sync="availableType"
       :modalTitle="modalTitle"
       :salesTimeType.sync="salesTimeType"
       :timeTable.sync="timeTable"
@@ -103,6 +104,7 @@
       AddTimeModal
     },
     props: {
+      //初始化数据
       initData: {
         type: Object,
         default: () => {}
@@ -123,6 +125,8 @@
       ]
       return {
         salesTimeType: 1,
+        //按周还是按天
+        availableType: 1,
         timeTable: [
           // {day: '12212', time: '速度是2'},
         ],
@@ -144,13 +148,20 @@
     computed: {
       ...mapState('user', ['merchantDetail']),
       setForm() {
-        const {materialPriceHideEnable, salesTimeType} = this
+        const {
+          materialPriceHideEnable,
+          salesTimeType,
+          availableType
+        } = this
         return {
           materialPriceHideEnable,
           salesClassId: this.salesClassId || '',
           salesTimeType,
           //售卖时间json
-          salesTime: ''
+          salesTime: JSON.stringify({
+            availableType,
+            list: [...this.timeTable]
+          })
         }
       }
     },
@@ -162,7 +173,16 @@
         }
       },
       initData(newVal) {
-
+        if(newVal.salesTime){
+          let obj = JSON.parse(newVal.salesTime)
+          this.availableType = obj.availableType
+          this.timeTable = obj.list
+        }
+        for (let key in newVal){
+          if(this.hasOwnProperty(key)){
+            this[key] = newVal[key]
+          }
+        }
       }
     },
     mounted() {
@@ -182,7 +202,12 @@
       deleteTimeFun() {
         this.$bus.$emit('confirmModal', {
           visible: true,
-
+          content: '确认要删除该售卖时间？按钮取消、确认？',
+          confirmCallback: (hideModal) => {
+            this.salesTimeType = 1
+            this.timeTable = []
+            hideModal()
+          }
         })
       },
       editTimeFun() {
@@ -201,7 +226,7 @@
           return
         }
         //售卖时间为指定时间,时间的数组为空时显示添加时间弹窗
-        if(this.timeTable?.length === 0){
+        if(this.timeTable?.length === 0) {
           this.$refs.AddTimeModal.visible = true
         }
       }

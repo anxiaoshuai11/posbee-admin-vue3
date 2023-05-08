@@ -33,7 +33,6 @@
         </div>
       </div>
     </div>
-    <AddTimeModal ref="AddTimeModal"></AddTimeModal>
   </PSidebar>
 </template>
 <script>
@@ -43,13 +42,13 @@
   import Channel from './Channel'
   import Group from './Group'
   import AdvancedSetting from './AdvancedSetting'
-  import AddTimeModal from './AddTimeModal'
   import {pagePosition} from '@/mixins/pagePosition'
+  import {mapState} from 'vuex'
   import {
     menu_creat,
-    menu_detail
+    menu_detail,
+    menu_update
   } from '@/api/modules/product'
-  import {mapState} from 'vuex'
 
   export default {
     components: {
@@ -58,7 +57,6 @@
       Group,
       Channel,
       AdvancedSetting,
-      AddTimeModal
     },
     mixins: [pagePosition],
     data() {
@@ -157,38 +155,64 @@
             return
           }
           this.showLoading = true
-          let assMealMenu  = {
-            //勾选的渠道ids
-            channelIds,
-            //添加的菜单分组
-            childMenuList,
-            //税ids
-            taxIds,
-            mealOfMenuList: [],
-            removeMealAssIds: []
-          }
-          menu_creat({
-            assMealMenu,
+          let params ={
+            assMealMenu: {
+              //勾选的渠道ids
+              channelIds,
+              //添加的菜单分组
+              childMenuList,
+              //税ids
+              taxIds,
+              mealOfMenuList: [],
+              removeMealAssIds: []
+            },
             ...baseSetForm,
             //继承隐藏口味加料库选项的价格
             materialPriceHideExtendEnable: 0,
             merchantId: this.merchantDetail.merchantId,
             ...setForm,
-            //父级id，新建的时候是0
-            pid: 0,
-            //级别，默认0
-            level: 0,
-          }).then(res => {
-            //刷新菜单列表
-            this.$bus.$emit('menuTableList')
-            this.$message.success()
-            this.$store.commit('menuList/SET_ACTION_POPUP', {
-              visible: false
-            })
-            this.showLoading = false
-          }).catch(err =>  this.showLoading = false)
+          }
+          if(this.actionPopup.menuId){
+            this.updateMenuFun(params)
+          }else {
+            this.creatMenuFun(params)
+          }
         })
       },
+      //新建菜单
+      creatMenuFun(params) {
+        menu_creat({
+          ...params,
+          //父级id，新建的时候是0
+          pid: 0,
+          //级别，默认0
+          level: 0,
+        }).then(res => {
+         this.ajaxSuccess()
+        }).catch(err =>  {
+          this.showLoading = false
+        })
+      },
+      updateMenuFun(params) {
+        menu_update({
+          ...params,
+          id: this.actionPopup.menuId,
+          level: 0
+        }).then(res => {
+          this.ajaxSuccess()
+        }).catch(err => {
+          this.showLoading = false
+        })
+      },
+      ajaxSuccess(){
+        //刷新菜单列表
+        this.$bus.$emit('menuTableList')
+        this.$message.success()
+        this.$store.commit('menuList/SET_ACTION_POPUP', {
+          visible: false
+        })
+        this.showLoading = false
+      }
     }
   }
 

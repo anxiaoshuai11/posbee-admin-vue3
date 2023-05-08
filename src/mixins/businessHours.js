@@ -11,11 +11,21 @@ export const businessHours = {
   data() {
     return {
       //按天设置
-      daySetTimeArr: [
-        {startTime: '11:00', endTime: '23:00'},
-      ],
+      daySetTimeArr: [],
       //按周设置
-      weekSetTimeArr: [
+      weekSetTimeArr: [],
+    }
+  },
+  created() {
+    this.initTimeFun()
+  },
+  methods: {
+    //初始化时间
+    initTimeFun() {
+      this.daySetTimeArr = [
+        {startTime: '11:00', endTime: '23:00'},
+      ]
+      this.weekSetTimeArr = [
         {
           title: this.$t('Monday'),
           dateOfWeek: 'Mon',
@@ -79,10 +89,8 @@ export const businessHours = {
             {startTime: '11:00', endTime: '23:00'}
           ],
         },
-      ],
-    }
-  },
-  methods: {
+      ]
+    },
     //按天
     setDayAvailableTimeVO(dayAvailableTimeVO) {
       if(!dayAvailableTimeVO) {
@@ -93,6 +101,7 @@ export const businessHours = {
         let endTime = dateFormate(new Date(item.endTime), 'hh:mm')
 
         return{
+          ...item,
           startTime,
           endTime,
         }
@@ -123,6 +132,7 @@ export const businessHours = {
           let startTime = dateFormate(new Date(obj.startTime), 'hh:mm')
           let endTime = dateFormate(new Date(obj.endTime), 'hh:mm')
           return {
+            ...obj,
             startTime,
             endTime
           }
@@ -160,6 +170,7 @@ export const businessHours = {
           let endTime = new Date(`${today} ${item.endTime}`).getTime()
 
           businessTimeList.push({
+            ...item,
             dateOfWeek: obj.dateOfWeek,
             dayNum: obj.dayNum,
             status: obj.status ? 1 : 0,

@@ -71,6 +71,7 @@
   import DaySet from '@/components/BusinessHours/DaySet'
   import WeekSet from '@/components/BusinessHours/WeekSet'
   import {businessHours} from '@/mixins/businessHours'
+
   export default {
     components: {
       DaySet,
@@ -85,6 +86,11 @@
         type: [Number, String],
         default: 1
       },
+      //按周还是按天
+      availableType: {
+        type: Number,
+        default: 1
+      },
       modalTitle: {
         type: String,
         default: ''
@@ -96,12 +102,32 @@
         //按天设置
         {type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true},
         //按周设置
-        {type: 'week', title: this.$t('weeklySetting'),availableType: 2, active: false},
+        {type: 'week', title: this.$t('weeklySetting'), availableType: 2, active: false},
       ]
       return {
         visible: false,
         limitTmeType: this.limitTimeTypeOption[0],
       }
+    },
+    watch: {
+      visible(newVal){
+        if(!newVal) {
+          return
+        }
+        if(!this.timeTable.length) {
+          this.initTimeFun()
+          return
+        }
+        //按天
+        if(this.availableType === 1){
+          this.setDayAvailableTimeVO(this.timeTable)
+        }
+        //按周
+        if(this.availableType === 2) {
+          this.setWeekAvailableTimeVO(this.timeTable)
+        }
+        this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === this.availableType)
+      },
     },
     methods: {
       saveFun() {
@@ -115,14 +141,16 @@
         } else if (this.limitTmeType.type === 'week') {
 
           this.$refs['WeekSet'].checkFrom().then(res => {
-            console.log("==this.getWeekBusiness()==", this.getWeekBusiness())
+            this.visible = false
             this.$emit('update:timeTable', this.getWeekBusiness())
           })
-
         }
+        this.$emit('update:availableType', this.limitTmeType.availableType)
       },
       cancelBtnFun() {
-        this.$emit('update:salesTimeType', this.timeTable.length ? 2 : 1)
+        if(this.timeTable.length === 0){
+          this.$emit('update:salesTimeType', 1)
+        }
         this.visible = false
       }
     }
