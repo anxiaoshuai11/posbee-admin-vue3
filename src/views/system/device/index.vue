@@ -1,6 +1,7 @@
 <template>
   <div>
-    <div class="default-card p-40 p-xs-28">
+    <div class="default-card px-40 pt-40 pb-20 p-xs-28">
+      <SubTitle title="设备管理" class="mb-2"></SubTitle>
       <b-row>
         <b-col cols="12" lg="3" md="4">
           <!--设备信息-->

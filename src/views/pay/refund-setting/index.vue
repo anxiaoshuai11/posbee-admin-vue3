@@ -44,7 +44,7 @@
         </div>
 
         <!-- 退款弹层 -->
-        <RefundModal :dialogVisible="dialogVisible" @close="close"></RefundModal>
+        <RefundModal ref="refundModal"></RefundModal>
 
 
     </div>
@@ -80,7 +80,6 @@ export default {
                     "外卖": false,
                     "外卖1": false,
                 }],
-            dialogVisible: false,
             sortList: [
                 { id: 1, groupName: '服务质量问题' },
                 { id: 2, groupName: '出餐太慢' },
@@ -91,8 +90,10 @@ export default {
     },
     methods: {
         saveIntervalBtn() { },
-        openDailog() { this.dialogVisible = true },
-        close() { this.dialogVisible = false },
+        openDailog() { 
+            
+            this.$refs.refundModal.visible = true
+        },
     }
 }
 

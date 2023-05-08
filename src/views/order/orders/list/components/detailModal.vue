@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="isShowDialog" modalType="detail" title="订单详情" @confirm="" @cancel="dialogClose">
+    <Modal v-model="visible" modalType="detail" title="订单详情" @confirm="" @cancel="visible = false">
         <LineTitle title="订单详情"></LineTitle>
         <b-form @submit.prevent>
             <b-row>
@@ -61,13 +61,14 @@
 <script>
 export default {
     props: {
-        isShowDialog: {
-            type: Boolean,
-            default: false
-        }
+        // isShowDialog: {
+        //     type: Boolean,
+        //     default: false
+        // }
     },
     data() {
         return {
+            visible: false,
             infoForm: [
                 { label: '订单号', text: "20221231058265" },
                 { label: '单号', text: "#2" },
@@ -100,9 +101,7 @@ export default {
         };
     },
     methods: {
-        dialogClose() {
-            this.$emit('dialogClose');
-        }
+     
     }
 }
 

@@ -18,6 +18,7 @@
   import {orderOption} from "./config/order"
   import {customerOption} from "./config/customer"
   import {payOption} from "./config/pay"
+  import {systemOption} from "./config/system"
 
   export default {
     components: {
@@ -50,6 +51,11 @@
           title: '支付',
           name: 'pay',
           options: JSON.parse(JSON.stringify(payOption))
+        },
+        {
+          title: '系统',
+          name: 'system',
+          options: JSON.parse(JSON.stringify(systemOption))
         },
       ]
       return {

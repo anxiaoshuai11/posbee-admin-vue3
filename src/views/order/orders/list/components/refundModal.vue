@@ -1,6 +1,6 @@
 <template>
     <div>
-        <Modal v-model="isShowDialog" modalType="detail" title="退款" @cancel="dialogClose">
+        <Modal v-model="visible" modalType="detail" title="退款" @cancel="visible = false">
         
             <b-form @submit="onSubmit" @reset="onReset" v-if="show" style="width:40rem;margin:0 auto">
                 <b-form-group id="input-group-1" aria-describedby="password-help-block" label="退款金额" label-for="input-1">
@@ -32,10 +32,6 @@
 <script>
 export default {
     props: {
-        isShowDialog: {
-            type: Boolean,
-            default: false
-        },
 
         defaultVariable: {
             type: Array,
@@ -44,7 +40,7 @@ export default {
     },
     data() {
         return {
-            // isShowDialog: false,
+            visible: false,
             form: {
                 email: '',
                 name: '',
@@ -56,9 +52,7 @@ export default {
         };
     },
     methods: {
-        dialogClose() {
-            this.$emit('dialogClose')
-        },
+     
         onSubmit(evt) {
             evt.preventDefault()
             alert(JSON.stringify(this.form))

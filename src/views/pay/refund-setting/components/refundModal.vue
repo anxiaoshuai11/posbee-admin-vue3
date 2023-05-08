@@ -1,5 +1,5 @@
 <template>
-    <el-dialog title="编辑退款原因" :visible.sync="dialogVisible" width="40%" @open="beforeOpen('dragTable')" @close="close">
+    <el-dialog title="编辑退款原因" :visible.sync="visible" width="40%" @open="beforeOpen('dragTable')" @close="visible = false">
         <div class="p-lg-20 p-md-20">
             <b-row>
                 <b-col lg="12" md="12" sm="12">
@@ -28,8 +28,8 @@
             </b-row>
         </div>
         <span slot="footer" class="dialog-footer">
-            <el-button @click="close">取 消</el-button>
-            <el-button type="primary" @click="close">确 定</el-button>
+            <el-button @click="visible = false">取 消</el-button>
+            <el-button type="primary" @click="visible = false">确 定</el-button>
         </span>
     </el-dialog>
 </template>
@@ -37,10 +37,10 @@
 import { sortTable } from '@/mixins/sortTable'
 export default {
     props: {
-        dialogVisible: {
-            type: Boolean,
-            default: false
-        }
+        // dialogVisible: {
+        //     type: Boolean,
+        //     default: false
+        // }
     },
     mixins: [sortTable],
     data() {
@@ -50,6 +50,7 @@ export default {
             { key: 'actions', label: '' },
         ]
         return {
+            visible: false,
             sortList: [
                 { id: 1, groupName: '服务质量问题' },
                 { id: 2, groupName: '出餐太慢' },

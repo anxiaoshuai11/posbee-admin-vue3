@@ -110,24 +110,31 @@ export default {
         icon: require('../../assets/image/menus/feedback.svg'),
         activeIcon: require('../../assets/image/menus/feedback-active.svg'),
       },
+      // {
+      //   //系统管理
+      //   title: 'systemManagement',
+      //   icon: require('../../assets/image/menus/setting.svg'),
+      //   activeIcon: require('../../assets/image/menus/setting-active.svg'),
+      //   // tagVariant: 'light-warning',
+      //   children: [
+      //     {
+      //       //账号中心
+      //       title: 'accountCenter',
+      //       route: 'account',
+      //     },
+      //     {
+      //       //设备管理
+      //       title: 'deviceSetting',
+      //       route: 'device',
+      //     },
+      //   ],
+      // },
+      //系统
       {
-        //系统管理
-        title: 'systemManagement',
+        title: '系统管理',
         icon: require('../../assets/image/menus/setting.svg'),
         activeIcon: require('../../assets/image/menus/setting-active.svg'),
-        // tagVariant: 'light-warning',
-        children: [
-          {
-            //账号中心
-            title: 'accountCenter',
-            route: 'account',
-          },
-          {
-            //设备管理
-            title: 'deviceSetting',
-            route: 'device',
-          },
-        ],
+        route: 'system',
       },
     ],
   },
