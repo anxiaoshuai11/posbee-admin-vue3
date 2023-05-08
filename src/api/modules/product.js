@@ -85,3 +85,10 @@ export function menu_sort(data) {
     data
   })
 }
+//获取单个菜单详情/menu/detail/{menuId}
+export function menu_detail(menuId) {
+  return request({
+    url: `menu/detail/${menuId}`,
+    method: 'post',
+  })
+}

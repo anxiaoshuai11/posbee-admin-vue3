@@ -50,7 +50,7 @@
         </b-form-checkbox-group>
       </template>
       <template #cell(actions)="{item}">
-        <b-button variant="flat-primary" class="p-0" @click="">编辑</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="editFun(item)">编辑</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
       </template>
     </b-table>
@@ -143,6 +143,12 @@
       this.$bus.$off('menuTableList')
     },
     methods: {
+      editFun(item) {
+        this.$store.commit('menuList/SET_ACTION_POPUP', {
+          menuId: item.id,
+          visible: true
+        })
+      },
       searchBtnFun() {
         this.pagination.pageNum = 1
         this.menuTableList()

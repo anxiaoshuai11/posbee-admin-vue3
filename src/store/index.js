@@ -13,7 +13,8 @@ import im from './im'
 import merchant from './merchant/index'
 import wait from './wait-pre/wait'
 import pre from './wait-pre/pre'
-import ProductMenu from './product/menu'
+import recommend from './product/recommend'
+import menuList from './product/menuList'
 
 Vue.use(Vuex)
 
@@ -28,7 +29,8 @@ export default new Vuex.Store({
     merchant,
     wait,
     pre,
-    ProductMenu,
+    recommend,
+    menuList,
     'app-ecommerce': ecommerceStoreModule,
   },
   strict: process.env.DEV,

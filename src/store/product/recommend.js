@@ -1,15 +1,14 @@
 /**
 *@author: Jarvan
 *@date: 2023-05-05 13:18:05
-*@description: 菜单
+*@description: 菜单(推荐)
 *@param:
 */
 export default {
   namespaced: true,
   state: {
-
     //当前选中的一级分组
-    curFirstGroup: {}
+    curFirstGroup: {},
   },
   getters: {},
   mutations: {

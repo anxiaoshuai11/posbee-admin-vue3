@@ -141,6 +141,7 @@ export const businessHours = {
         let startTime = new Date(`${today} ${item.startTime}`).getTime()
         let endTime = new Date(`${today} ${item.endTime}`).getTime()
         return {
+          ...item,
           dateOfWeek: 'day',
           dayNum: 0,
           status: 1,

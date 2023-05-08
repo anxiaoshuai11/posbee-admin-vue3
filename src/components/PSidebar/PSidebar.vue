@@ -31,11 +31,6 @@
         default: ''
       }
     },
-    data() {
-      return{
-
-      }
-    },
     computed: {
       toggleClass() {
         return this.visible ? 'showPopup' : ''
@@ -45,9 +40,7 @@
 
     },
     methods: {
-      closeFun() {
 
-      }
     }
   }
 

@@ -28,6 +28,12 @@
   import {mapState} from 'vuex'
 
   export default {
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return {
         //选中
@@ -38,12 +44,25 @@
     computed: {
       ...mapState('user', ['merchantDetail'])
     },
+    watch: {
+      initData(newVal) {
+        let checkedArr = newVal.taxList.filter(item => item.isChange)
+        this.taxIds = checkedArr.map(item => item.taxId)
+      }
+    },
     mounted() {
-      paymant_setting_tax({merchantId: this.merchantDetail.merchantId}).then(res => {
-        this.taxListMap = res.taxListMap[res.taxType] || []
-      })
+      this.getTaxListFun()
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+        this.getTaxListFun()
+      },
+      getTaxListFun(){
+        paymant_setting_tax({merchantId: this.merchantDetail.merchantId}).then(res => {
+          this.taxListMap = res.taxListMap[res.taxType] || []
+        })
+      },
       taxChangeFun(val) {
         if(val[val.length - 1] === 3){
           this.taxIds = [3]

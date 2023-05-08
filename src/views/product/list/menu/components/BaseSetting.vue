@@ -65,6 +65,12 @@
 <script>
 
   export default {
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return{
         form: {
@@ -79,15 +85,21 @@
     },
     watch: {
       fileList(newVal) {
-        this.image = newVal[0]
+        this.form.image = newVal[0]?.url
+      },
+      initData(newVal) {
+        this.form = JSON.parse(JSON.stringify(newVal))
+        if(newVal) {
+          this.fileList = [{
+            name: '',
+            url: newVal.image
+          }]
+        }
       }
     },
     methods: {
-      imageUploadPreview() {
-
-      },
-      handleRemove() {
-
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
       }
     }
   }

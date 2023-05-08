@@ -37,11 +37,17 @@
   import {mapState} from 'vuex'
 
   export default {
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return {
         //服务端返回的渠道数据
         channelArr: [],
-        channelSelected: 1,
+        channelSelected: null,
         modeSelected: [],
       }
     },
@@ -69,12 +75,30 @@
         }
       }
     },
+    watch: {
+      initData(newVal) {
+        const {channelList} = newVal
+        this.channelSelected = channelList[0].isChange ? channelList[0].changeChannelOrderingId : null
+
+        let modeArr = channelList[0].child.filter(item => item.isChange)
+        this.modeSelected = modeArr.map(item => {
+          return item.changeChannelOrderingId
+        })
+      }
+    },
     mounted() {
-      menu_channel(this.merchantDetail.merchantId).then(res => {
-        this.channelArr = res
-      })
+      this.getChannelList()
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+        this.getChannelList()
+      },
+      getChannelList() {
+        menu_channel(this.merchantDetail.merchantId).then(res => {
+          this.channelArr = res
+        })
+      },
       channelChangeFun(val) {
         if(val){
           this.modeSelected = this.channelArr[0]?.list.map(item => {
@@ -88,7 +112,7 @@
         if(val.length) {
           this.channelSelected = this.channelArr[0]?.id
         }else {
-          this.channelSelected = 0
+          this.channelSelected = null
         }
       }
     }

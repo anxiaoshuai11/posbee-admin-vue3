@@ -23,11 +23,12 @@
           name="menu-time"
           :value="item.value"
           :key="item.value"
+          @change="saleTimeChange"
         >
           {{item.text}}
         </b-form-radio>
       </div>
-      <b-row class="m-0 p-0" v-if="salesTimeType === 2">
+      <b-row class="m-0 p-0" v-if="salesTimeType === 2 && timeTable.length">
         <b-col lg="6" md="10" sm="12" class="p-0">
           <b-table-simple
             class="w-100 mb-0 border-e6e6e6 mt-16"
@@ -40,15 +41,18 @@
               <b-tr>
                 <b-th>天</b-th>
                 <b-th>时间</b-th>
+                <b-th>价格</b-th>
                 <b-th>操作</b-th>
               </b-tr>
             </b-thead>
             <b-tbody>
               <b-tr v-for="(item, index) in timeTable" :key="index">
-                <b-td>{{item.day}}</b-td>
-                <b-td>{{item.time}}</b-td>
+                <b-th rowspan="999" v-if="item.dateOfWeek === 'day' && index === 0">每天</b-th>
+                <b-td v-if="item.dateOfWeek === 'week'">{{item.dateOfWeek}}</b-td>
+                <b-td>{{item.startTime | formatAMPM('hh:mm AM/PM')}} - {{item.endTime | formatAMPM('hh:mm AM/PM')}}</b-td>
+                <b-td>{{item.price ? `$ ${item.price || ''}` : ''}}</b-td>
                 <b-th rowspan="999" v-if="index === 0">
-                  <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="editFun">编辑</b-button>
+                  <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="editTimeFun">编辑</b-button>
                   <b-button variant="flat-primary" class="p-0 ws-noWrp ml-40" @click="deleteTimeFun">{{$t('delete')}}</b-button>
                 </b-th>
               </b-tr>
@@ -79,18 +83,38 @@
         {{item.text}}
       </b-form-checkbox>
     </div>
+    <AddTimeModal
+      ref="AddTimeModal"
+      :modalTitle="modalTitle"
+      :salesTimeType.sync="salesTimeType"
+      :timeTable.sync="timeTable"
+    ></AddTimeModal>
   </div>
 </template>
 
 <script>
   import {salesclass_list} from '@/api/modules/product'
+  import AddTimeModal from './AddTimeModal'
   import {mapState} from 'vuex'
+  import {formatAMPM} from '@/utils/time'
 
   export default {
+    components: {
+      AddTimeModal
+    },
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
+    filters: {
+      formatAMPM
+    },
     data() {
       this.timeOptions = [
-        {text: '全部时间', value: 0},
-        {text: '指定时间', value: 1},
+        {text: '全部时间', value: 1},
+        {text: '指定时间', value: 2},
       ]
       //打印相关配置
       this.hidePrintOptions = [
@@ -98,7 +122,7 @@
         {text: '不，不隐藏相关价格', value: 0}
       ]
       return {
-        salesTimeType: 0,
+        salesTimeType: 1,
         timeTable: [
           // {day: '12212', time: '速度是2'},
         ],
@@ -113,7 +137,8 @@
           {text: '无需打印', value: 4},
         ],
         //销售分类
-        salesclassOptions: []
+        salesclassOptions: [],
+        modalTitle: '添加时间'
       }
     },
     computed: {
@@ -131,11 +156,13 @@
     },
     watch: {
       salesClassId(newVal) {
-        console.log("==newVal", newVal)
         if(!newVal.id){
           this.salesClassId = null
           alert("跳转到新建分类窗口")
         }
+      },
+      initData(newVal) {
+
       }
     },
     mounted() {
@@ -149,17 +176,33 @@
       })
     },
     methods: {
-      deleteTimeFun() {
-
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
       },
-      editFun() {
+      deleteTimeFun() {
+        this.$bus.$emit('confirmModal', {
+          visible: true,
 
+        })
+      },
+      editTimeFun() {
+        this.modalTitle = '编辑时间'
+        this.$refs.AddTimeModal.visible = true
       },
       kitchenCheckChange(val) {
         if(val[val.length - 1] === 4) {
           this.kitchenSelected = [4]
         }else {
           this.kitchenSelected = val.filter(item => item !== 4)
+        }
+      },
+      saleTimeChange(val) {
+        if(val !== 2) {
+          return
+        }
+        //售卖时间为指定时间,时间的数组为空时显示添加时间弹窗
+        if(this.timeTable?.length === 0){
+          this.$refs.AddTimeModal.visible = true
         }
       }
     }

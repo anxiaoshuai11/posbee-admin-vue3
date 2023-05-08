@@ -24,11 +24,25 @@
      <div class="weekSet--item mt-1 d-sm-flex align-items-center" v-for="(item, index) in week.timeArr" :key="index">
        <!--开始时间-->
        <div class="lg-dis-none md-dis-none sm-dis-none">{{$t('startTime')}}</div>
-       <TimePicker v-model="item.startTime"></TimePicker>
+       <TimePicker
+         v-model="item.startTime"
+         :class="options.timePickerClass"
+       ></TimePicker>
+
+       <slot name="startAfter" :data="item"></slot>
+
        <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1 xs-dis-none">—</div>
        <!--结束时间-->
        <div class="mt-xs-12 lg-dis-none md-dis-none sm-dis-none">{{$t('endTime')}}</div>
-       <TimePicker v-model="item.endTime"></TimePicker>
+
+       <TimePicker
+         v-model="item.endTime"
+         :class="options.timePickerClass"
+       >
+       </TimePicker>
+
+       <slot name="endAfter" :data="item"></slot>
+
        <div class="d-flex align-items-center w-lg-112 w-md-90 ml-2 xs-dis-none">
          <div class="weekSet--item-btn" @click="addBtn(weekIndex, index)">
            <feather-icon size="20" icon="PlusIcon"/>
@@ -43,8 +57,7 @@
            variant="outline-primary"
            class="w-100 mt-xs-20 lg-dis-none md-dis-none sm-dis-none"
            @click="addBtn(weekIndex, index)"
-         >
-           {{$t('add')}}
+         >{{$t('add')}}
          </b-button>
          <b-button
            v-ripple.400="'rgba(234, 84, 85, 0.15)'"
@@ -72,6 +85,16 @@
       value: {
         type: Array,
         default: () => []
+      },
+      //配置
+      options: {
+        type: [Object],
+        default: () => {
+          return {
+            //picker的class
+            timePickerClass: 'w-lg-280 w-md-220 w-sm-200',
+          }
+        }
       }
     },
     data() {

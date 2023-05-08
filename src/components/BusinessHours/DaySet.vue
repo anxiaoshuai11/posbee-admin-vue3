@@ -2,17 +2,29 @@
   <div class="daySet mt-2 d-flex flex-column align-items-start">
     <div class="mt-1" v-for="(item, index) in timeArr" :key="index">
       <!--每天-->
-      <div class="color333 font-small-4 mr-20 lg-dis-none md-dis-none sm-dis-none">{{$t('everyDay')}}</div>
+      <div class="color333 font-small-4 mr-20 mb-20" :class="titleClass">{{$t('everyDay')}}</div>
       <div class="daySet--item d-sm-flex align-items-center">
         <!--每天-->
-        <div class="color333 font-small-4 mr-20 xs-dis-none">{{$t('everyDay')}}</div>
+        <div class="color333 font-small-4 mr-20 xs-dis-none" v-if="!options.titleWrp">{{$t('everyDay')}}</div>
         <!--开始时间-->
         <div class="lg-dis-none md-dis-none sm-dis-none">{{$t('startTime')}}</div>
-        <TimePicker v-model="item.startTime"></TimePicker>
-        <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1 xs-dis-none">—</div>
+        <TimePicker
+          v-model="item.startTime"
+          :class="options.timePickerClass"
+        ></TimePicker>
+
+        <slot name="startAfter" :data="item"></slot>
+
+        <div class="ml-lg-2 mr-lg-2 ml-md-1 mr-md-1 xs-dis-none">—</div>
         <!--结束时间-->
         <div class="mt-xs-12 lg-dis-none md-dis-none sm-dis-none">{{$t('endTime')}}</div>
-        <TimePicker v-model="item.endTime"></TimePicker>
+        <TimePicker
+          v-model="item.endTime"
+          :class="options.timePickerClass"
+        ></TimePicker>
+
+        <slot name="endAfter" :data="item"></slot>
+
         <!--按钮-->
         <div class="d-flex align-items-center w-lg-112 w-md-90 ml-2 xs-dis-none">
           <div class="daySet--item-btn" @click="addBtn(index)">
@@ -59,11 +71,28 @@
       value: {
         type: Array,
         default: () => []
+      },
+      //配置
+      options: {
+        type: [Object],
+        default: () => {
+          return {
+            //picker的class
+            timePickerClass: 'w-lg-280 w-md-220 w-sm-200',
+            //标题独占一行
+            titleWrp: false
+          }
+        }
       }
     },
     data() {
       return{
         timeArr: []
+      }
+    },
+    computed: {
+      titleClass() {
+        return this.options.titleWrp ? '' : 'lg-dis-none md-dis-none sm-dis-none'
       }
     },
     watch: {

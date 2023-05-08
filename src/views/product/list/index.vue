@@ -32,7 +32,7 @@
           删除
         </b-button>
         <b-button
-          @click="$refs.MenuActionPopup.visible = true"
+          @click="addNewMenuFun"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
           <feather-icon icon="PlusIcon" size="18"/>
@@ -128,8 +128,17 @@
         activeIndex: 0
       }
     },
+    created() {
+      this.$store.commit('menuList/SET_ACTION_POPUP', {
+        visible: false
+      })
+    },
     methods: {
-
+      addNewMenuFun() {
+        this.$store.commit('menuList/SET_ACTION_POPUP', {
+          visible: true
+        })
+      }
     }
   }
 

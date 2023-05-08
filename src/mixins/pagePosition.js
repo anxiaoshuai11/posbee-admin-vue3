@@ -15,8 +15,7 @@ export const pagePosition = {
   },
   mounted() {
     this.$nextTick(() => {
-      let positionDom = document.querySelectorAll(`.${this.posClass}`)
-      this.setPagePositionFun(positionDom)
+      this.initPosition()
     })
   },
   methods: {
@@ -31,5 +30,10 @@ export const pagePosition = {
       },{rootMargin})
       Array.from(positionDom, item => observer.observe(item))
     },
+    //初始化
+    initPosition() {
+      let positionDom = document.querySelectorAll(`.${this.posClass}`)
+      this.setPagePositionFun(positionDom)
+    }
   }
 }

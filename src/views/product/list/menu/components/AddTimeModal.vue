@@ -1,0 +1,137 @@
+<template>
+  <Modal
+    v-model="visible"
+    noCloseOnBackdrop
+    :title="modalTitle"
+    size="lg"
+    @confirm="saveFun"
+    @cancel="cancelBtnFun"
+  >
+    <b-row>
+      <b-col lg="11" md="12" sm="12" class="mx-auto">
+        <b-row class="mt-40">
+          <b-col cols="12" lg="4" md="4">
+            <v-select
+              v-model="limitTmeType"
+              :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+              label="title"
+              :options="limitTimeTypeOption"
+              :clearable="false"
+            />
+          </b-col>
+        </b-row>
+        <b-row v-show="limitTmeType.type === 'day'" class="mb-40">
+          <b-col sm="12" md="12" lg="12">
+            <DaySet
+              ref="DaySet"
+              v-model="daySetTimeArr"
+              :options="{
+                titleWrp: true,
+                timePickerClass: 'w-lg-160 w-md-160 w-sm-200'
+              }">
+              <template v-slot:endAfter="{data}">
+                <b-input-group
+                  prepend="$"
+                  append=""
+                  class="input-group-merge w-120 ml-20"
+                >
+                  <b-form-input type="number" class="h-40" v-model="data.price" placeholder="价格" />
+                </b-input-group>
+              </template>
+            </DaySet>
+          </b-col>
+        </b-row>
+        <b-row v-show="limitTmeType.type === 'week'" class="mb-40">
+          <b-col sm="12" md="12" lg="12">
+            <WeekSet
+              ref="WeekSet"
+              v-model="weekSetTimeArr"
+              :options="{
+                timePickerClass: 'w-lg-160 w-md-160 w-sm-200'
+              }">
+            >
+              <template v-slot:endAfter="{data}">
+                <b-input-group
+                  prepend="$"
+                  append=""
+                  class="input-group-merge w-120 ml-20"
+                >
+                  <b-form-input type="number" class="h-40" v-model="data.price" placeholder="价格" />
+                </b-input-group>
+              </template>
+            </WeekSet>
+          </b-col>
+        </b-row>
+      </b-col>
+    </b-row>
+  </Modal>
+</template>
+
+<script>
+  import DaySet from '@/components/BusinessHours/DaySet'
+  import WeekSet from '@/components/BusinessHours/WeekSet'
+  import {businessHours} from '@/mixins/businessHours'
+  export default {
+    components: {
+      DaySet,
+      WeekSet
+    },
+    props: {
+      timeTable: {
+        type: Array,
+        default: () => []
+      },
+      salesTimeType: {
+        type: [Number, String],
+        default: 1
+      },
+      modalTitle: {
+        type: String,
+        default: ''
+      }
+    },
+    mixins: [businessHours],
+    data() {
+      this.limitTimeTypeOption = [
+        //按天设置
+        {type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true},
+        //按周设置
+        {type: 'week', title: this.$t('weeklySetting'),availableType: 2, active: false},
+      ]
+      return {
+        visible: false,
+        limitTmeType: this.limitTimeTypeOption[0],
+      }
+    },
+    methods: {
+      saveFun() {
+        if (this.limitTmeType.type === 'day') {
+
+          this.$refs['DaySet'].checkFrom().then(res => {
+            this.visible = false
+            this.$emit('update:timeTable', this.getDayBusiness())
+          })
+
+        } else if (this.limitTmeType.type === 'week') {
+
+          this.$refs['WeekSet'].checkFrom().then(res => {
+            console.log("==this.getWeekBusiness()==", this.getWeekBusiness())
+            this.$emit('update:timeTable', this.getWeekBusiness())
+          })
+
+        }
+      },
+      cancelBtnFun() {
+        this.$emit('update:salesTimeType', this.timeTable.length ? 2 : 1)
+        this.visible = false
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+  .h-40{
+    height: 40px;
+  }
+</style>

@@ -50,6 +50,12 @@
   import {sortTable} from '@/mixins/sortTable'
   import CopyGroupModal from '../../../components/CopyGroupModal'
   export default {
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     components: {
       CopyGroupModal
     },
@@ -66,10 +72,18 @@
         ],
       }
     },
+    watch: {
+      initData(newVal) {
+        this.childMenuList = [...newVal.childMenuList]
+      }
+    },
     mounted() {
       this.initSort(this.$refs.dragTable)
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+      },
       addNewGroup() {
         this.childMenuList.push({
           sort: this.childMenuList.length + 1,

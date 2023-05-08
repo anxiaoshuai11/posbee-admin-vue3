@@ -1,5 +1,5 @@
 <template>
-  <PSidebar :visible.sync="visible" title="新建菜单" route="菜单/一级菜单分组/二级菜单分组">
+  <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle">
     <div class="wrapper mt-40 d-flex">
       <SubNav
         :menus="menus"
@@ -15,15 +15,15 @@
             tag="form"
           >
             <!--基础信息-->
-            <BaseSetting :class="posClass" ref="BaseSetting"></BaseSetting>
+            <BaseSetting :class="posClass" ref="BaseSetting" :initData="baseData"></BaseSetting>
             <!--菜单分组-->
-            <Group :class="posClass" ref="Group"></Group>
+            <Group :class="posClass" ref="Group" :initData="groupData"></Group>
             <!--价格&税-->
-            <Tax :class="posClass" ref="Tax"></Tax>
+            <Tax :class="posClass" ref="Tax" :initData="taxData"></Tax>
             <!--点餐渠道-->
-            <Channel :class="posClass" ref="Channel"></Channel>
+            <Channel :class="posClass" ref="Channel" :initData="channelData"></Channel>
             <!--高级配置-->
-            <AdvancedSetting ref="AdvancedSetting"></AdvancedSetting>
+            <AdvancedSetting ref="AdvancedSetting" :initData="advancedData"></AdvancedSetting>
           </validation-observer>
         </div>
         <div class="footerWrp ">
@@ -33,6 +33,7 @@
         </div>
       </div>
     </div>
+    <AddTimeModal ref="AddTimeModal"></AddTimeModal>
   </PSidebar>
 </template>
 <script>
@@ -42,8 +43,12 @@
   import Channel from './Channel'
   import Group from './Group'
   import AdvancedSetting from './AdvancedSetting'
+  import AddTimeModal from './AddTimeModal'
   import {pagePosition} from '@/mixins/pagePosition'
-  import {menu_creat} from '@/api/modules/product'
+  import {
+    menu_creat,
+    menu_detail
+  } from '@/api/modules/product'
   import {mapState} from 'vuex'
 
   export default {
@@ -52,24 +57,93 @@
       Tax,
       Group,
       Channel,
-      AdvancedSetting
+      AdvancedSetting,
+      AddTimeModal
     },
     mixins: [pagePosition],
     data() {
       return {
-        visible: false,
         menus: [...navOptions],
         scrollContainerId: 'menuPopupContainer',
         posClass: 'menuPopupPos',
         positionId: '',
         sortNum: '',
-        showLoading: false
+        showLoading: false,
+        //编辑
+        baseData: {},
+        groupData: {},
+        taxData: {},
+        channelData: {},
+        advancedData: {}
       }
     },
     computed: {
-      ...mapState('user', ['merchantDetail'])
+      ...mapState('user', ['merchantDetail']),
+      ...mapState('menuList', ['actionPopup']),
+      popupTitle() {
+        return this.actionPopup.menuId ? '编辑菜单' : '新建菜单'
+      }
+    },
+    watch: {
+      'actionPopup.visible'(newVal) {
+        if(newVal) {
+          this.$refs.formWrp.reset()
+          this.$refs.BaseSetting.resetData()
+          this.$refs.Group.resetData()
+          this.$refs.Tax.resetData()
+          this.$refs.Channel.resetData()
+          this.$refs.AdvancedSetting.resetData()
+        }
+      },
+      'actionPopup.menuId'(newVal){
+        if(!newVal){
+          return
+        }
+        this.getMenuDetailFun(newVal)
+      }
     },
     methods: {
+      //获取菜单详情
+      getMenuDetailFun(menuId)  {
+        menu_detail(menuId).then(res => {
+          const {
+            name,
+            posButtonColor,
+            posName,
+            description,
+            image,
+            childMenuList,
+            taxList,
+            channelList,
+            materialPriceHideEnable,
+            salesClassId,
+            salesTimeType,
+            salesTime
+          } = res
+          this.baseData = {
+            name,
+            posButtonColor,
+            posName,
+            description,
+            image
+          }
+          this.groupData = {
+            childMenuList
+          }
+          this.taxData = {
+            taxList
+          }
+          this.channelData = {
+            channelList
+          }
+          this.advancedData = {
+            materialPriceHideEnable,
+            salesClassId,
+            salesTimeType,
+            salesTime
+          }
+        })
+      },
       submitFun() {
         this.$refs.formWrp.validate().then((success) => {
 
@@ -108,7 +182,9 @@
             //刷新菜单列表
             this.$bus.$emit('menuTableList')
             this.$message.success()
-            this.visible = false
+            this.$store.commit('menuList/SET_ACTION_POPUP', {
+              visible: false
+            })
             this.showLoading = false
           }).catch(err =>  this.showLoading = false)
         })

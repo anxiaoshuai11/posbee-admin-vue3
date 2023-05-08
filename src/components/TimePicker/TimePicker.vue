@@ -1,5 +1,5 @@
 <template>
-  <div class="picker d-flex align-items-center w-lg-280 w-md-220 w-sm-200">
+  <div class="picker d-flex align-items-center">
     <div class="numInputWrp">
       <input
         v-model="hour"

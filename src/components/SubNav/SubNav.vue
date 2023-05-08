@@ -129,6 +129,11 @@
           return item
         })
       },
+      //回到顶部
+      toTopFun() {
+        let containerEle = document.getElementById(this.scrollContainerId)
+        containerEle.scrollTo({ top: 0, behavior: "smooth" });
+      },
       visibleChange() {
 
       },

@@ -138,6 +138,7 @@ export default {
       immediate: true,
     },
     visible(newVal) {
+      this.$emit('visibleChange', newVal)
       this.$emit('input', newVal)
     },
   },
