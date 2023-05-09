@@ -17,7 +17,12 @@
           >
             查询
           </b-button>
-          <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary">重置</b-button>
+          <b-button
+            @click="kewords = ''"
+            class="resetBtn w-94 cancel-btn ml-20"
+            variant="outline-primary"
+          >重置
+          </b-button>
         </b-col>
       </b-row>
     </b-form-group>

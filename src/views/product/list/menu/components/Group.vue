@@ -74,7 +74,12 @@
     },
     watch: {
       initData(newVal) {
-        this.childMenuList = [...newVal.childMenuList]
+        this.childMenuList = newVal.childMenuList.map((item) => {
+          delete item.paths
+          item.isCopy = false
+          item.isDelete = 0
+          return item
+        })
       }
     },
     mounted() {
@@ -86,7 +91,7 @@
       },
       addNewGroup() {
         this.childMenuList.push({
-          sort: this.childMenuList.length + 1,
+          sort: this.childMenuList.length,
           name: '',
           isCopy: false,
           isDelete: 0

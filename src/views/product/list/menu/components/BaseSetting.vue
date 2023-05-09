@@ -85,7 +85,7 @@
     },
     watch: {
       fileList(newVal) {
-        this.form.image = newVal[0]?.url
+        this.form.image = newVal[0]?.url || ''
       },
       initData(newVal) {
         this.form = JSON.parse(JSON.stringify(newVal))
