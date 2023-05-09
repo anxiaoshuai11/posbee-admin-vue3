@@ -46,18 +46,37 @@
 </template>
 
 <script>
-
   export default {
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return{
         multipleEnable: false,
         optionForm: {
           minNum: '',
           maxNum: '',
-          multipleEnable: this.multipleEnable ? 1 : 0
+          multipleEnable: 0
         },
       }
     },
+    watch: {
+      initData(newVal) {
+        this.optionForm = newVal
+        this.multipleEnable = newVal.multipleEnable === 1
+      },
+      multipleEnable(newVal) {
+        this.optionForm.multipleEnable = newVal ? 1 : 0
+      }
+    },
+    methods: {
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+      }
+    }
   }
 
 </script>

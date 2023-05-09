@@ -157,6 +157,9 @@
         this.$store.commit('groupList/SET_ACTION_POPUP', {
           visible: false
         })
+        this.$store.commit('chargingList/SET_ACTION_POPUP', {
+          visible: false
+        })
       },
       //新建菜单
       addNewMenuFun() {

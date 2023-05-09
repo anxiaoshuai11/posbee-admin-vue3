@@ -8,7 +8,8 @@ export default {
   namespaced: true,
   state: {
     actionPopup: {
-      visible: false
+      visible: false,
+      id: null
     },
   },
   getters: {},

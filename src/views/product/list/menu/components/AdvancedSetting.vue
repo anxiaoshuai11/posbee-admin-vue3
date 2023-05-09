@@ -50,7 +50,7 @@
                 <b-th rowspan="999" v-if="item.dateOfWeek === 'day' && index === 0">每天</b-th>
                 <b-td v-if="item.dateOfWeek !== 'day'">{{item.dateOfWeek}}</b-td>
                 <b-td>{{item.startTime | formatAMPM('hh:mm AM/PM')}} - {{item.endTime | formatAMPM('hh:mm AM/PM')}}</b-td>
-                <b-td>{{item.price ? `$ ${item.price || ''}` : ''}}</b-td>
+                <b-td>{{item.price ? `$ ${Number(item.price) / 100 || ''}` : ''}}</b-td>
                 <b-th rowspan="999" v-if="index === 0">
                   <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="editTimeFun">编辑</b-button>
                   <b-button variant="flat-primary" class="p-0 ws-noWrp ml-40" @click="deleteTimeFun">{{$t('delete')}}</b-button>
@@ -153,6 +153,13 @@
           salesTimeType,
           availableType
         } = this
+
+        //处理价格，价格为分
+        let list = this.timeTable.map(item => {
+          item.price = parseInt(Number(item.price) * 100)
+          return item
+        })
+
         return {
           materialPriceHideEnable,
           salesClassId: this.salesClassId || '',
@@ -160,7 +167,7 @@
           //售卖时间json
           salesTime: JSON.stringify({
             availableType,
-            list: [...this.timeTable]
+            list
           })
         }
       }
@@ -176,6 +183,7 @@
         if(newVal.salesTime){
           let obj = JSON.parse(newVal.salesTime)
           this.availableType = obj.availableType
+
           this.timeTable = obj.list
         }
         for (let key in newVal){

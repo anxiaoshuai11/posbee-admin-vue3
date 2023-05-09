@@ -61,6 +61,12 @@
   import {mapState} from 'vuex'
 
   export default {
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     mixins: [sortTable],
     data() {
       this.tableColumns = [
@@ -74,12 +80,20 @@
       }
     },
     computed: {
-      ...mapState('user', ['merchantDetail'])
+      ...mapState('user', ['merchantDetail']),
+    },
+    watch: {
+      initData(newVal) {
+        this.optionList = newVal.optionList || []
+      }
     },
     mounted() {
       this.initSort(this.$refs.dragTable)
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+      },
       addNewFun() {
         this.optionList.push({
           sort: this.optionList.length + 1,

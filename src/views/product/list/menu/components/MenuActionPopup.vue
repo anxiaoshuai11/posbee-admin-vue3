@@ -86,12 +86,11 @@
     watch: {
       'actionPopup.visible'(newVal) {
         if(newVal) {
+          let arr = ['BaseSetting', 'Group', 'Tax', 'Channel', 'AdvancedSetting']
           this.$refs.menuForm.reset()
-          this.$refs.BaseSetting.resetData()
-          this.$refs.Group.resetData()
-          this.$refs.Tax.resetData()
-          this.$refs.Channel.resetData()
-          this.$refs.AdvancedSetting.resetData()
+          arr.map(item => {
+            this.$refs[item].resetData()
+          })
         }else {
           this.$refs.subNav.toPageTopFun()
         }

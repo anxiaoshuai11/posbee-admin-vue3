@@ -1,5 +1,5 @@
 <template>
-  <PSidebar :visible.sync="actionPopup.visible" title="新建口味加料库" route="菜单/一级菜单分组/二级菜单分组">
+  <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" route="菜单/一级菜单分组/二级菜单分组">
     <div class="wrapper mt-40 d-flex">
       <SubNav
         ref="subNav"
@@ -16,15 +16,15 @@
             tag="form"
           >
             <!--基础信息-->
-            <BaseSetting :class="posClass" id="chargingBase" ref="BaseSetting"></BaseSetting>
+            <BaseSetting :class="posClass" id="chargingBase" ref="BaseSetting" :initData="baseData"></BaseSetting>
             <!--口味加料库选项-->
-            <FeedOptions :class="posClass" id="chargingOp" ref="FeedOptions"></FeedOptions>
+            <FeedOptions :class="posClass" id="chargingOp" ref="FeedOptions" :initData="feedData"></FeedOptions>
             <!--选项设置-->
-            <OptionSetting :class="posClass" id="chargingSet" ref="OptionSetting"></OptionSetting>
+            <OptionSetting :class="posClass" id="chargingSet" ref="OptionSetting" :initData="optionsData"></OptionSetting>
             <!--关联餐品-->
-            <AssociatedMeal :class="posClass" id="chargingAssociated" ref="AssociatedMeal"></AssociatedMeal>
+            <AssociatedMeal :class="posClass" id="chargingAssociated" ref="AssociatedMeal" :initData="mealData"></AssociatedMeal>
             <!--点餐渠道-->
-            <Channel :class="posClass" id="chargingChannel" ref="Channel"></Channel>
+            <Channel :class="posClass" id="chargingChannel" ref="Channel" :initData="channelData"></Channel>
             <!--打印相关-->
             <Print :class="posClass" id="chargingPrint" ref="Print"></Print>
           </validation-observer>
@@ -43,20 +43,21 @@
   import {navOptions} from './nav'
   import BaseSetting from './BaseSetting'
   import Channel from './Channel'
-  import AdvancedSetting from './AdvancedSetting'
   import {pagePosition} from '@/mixins/pagePosition'
   import FeedOptions from './FeedOptions'
   import OptionSetting from './OptionSetting'
   import AssociatedMeal from './AssociatedMeal'
   import Print from './Print'
   import {mapState} from 'vuex'
-  import {material_create} from '@/api/modules/product'
+  import {
+    material_create,
+    material_detail
+  } from '@/api/modules/product'
 
   export default {
     components: {
       BaseSetting,
       Channel,
-      AdvancedSetting,
       FeedOptions,
       OptionSetting,
       AssociatedMeal,
@@ -66,19 +67,82 @@
     data() {
       this.menusNav = [...navOptions]
       return {
-        visible: false,
         scrollContainerId: 'chargingAddWrp',
         posClass: 'chargingAddPos',
         positionId: '',
         rootMargin: '1px 0% -45% 0%',
-        showLoading: false
+        showLoading: false,
+        //编辑
+        baseData: {},
+        feedData: {},
+        optionsData: {},
+        mealData: {},
+        channelData: {},
       }
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
       ...mapState('chargingList', ['actionPopup']),
+      popupTitle() {
+        return this.actionPopup.id ? '编辑口味加料库' : '新建口味加料库'
+      }
+    },
+    watch: {
+      actionPopup: {
+        handler(newVal) {
+          if(newVal.visible){
+            let arr = ['BaseSetting', 'FeedOptions', 'OptionSetting', 'AssociatedMeal', 'Channel', 'Print']
+            this.$refs.chargingForm.reset()
+            arr.map(item => {
+              this.$refs[item].resetData()
+            })
+          }else {
+            this.$refs.subNav.toPageTopFun()
+          }
+          //编辑
+          if(newVal.id){
+            this.materialDetailFun(newVal.id)
+          }
+        },
+        deep: true
+      }
     },
     methods: {
+      //查询详情
+      materialDetailFun(id) {
+        material_detail(id).then(res => {
+          const {
+            name,
+            posButtonColor,
+            posName,
+            optionList,
+            minNum,
+            maxNum,
+            multipleEnable,
+            mealList,
+            channelList
+          } = res
+          this.baseData = {
+            name,
+            posButtonColor,
+            posName
+          }
+          this.feedData = {
+            optionList
+          }
+          this.optionsData = {
+            minNum,
+            maxNum,
+            multipleEnable
+          }
+          this.mealData = {
+            mealList
+          }
+          this.channelData = {
+            channelList
+          }
+        })
+      },
       submitFun() {
         this.$refs.chargingForm.validate().then(success => {
           if(!success){
@@ -96,8 +160,11 @@
             channelIds,
             //关联的餐品添加修改列表
             mealList,
-            //选项列表
-            optionList
+            //选项列表(价格为分)
+            optionList: optionList.map(item => {
+              item.price = parseInt(Number(item.price) * 100)
+              return item
+            })
           }
           let params = {
             assMaterialDTO,
@@ -113,6 +180,8 @@
       createChargingFun(params) {
         material_create(params).then(res => {
           this.showLoading = false
+          //更新列表
+          this.$bus.$emit('materialPageList')
           this.$store.commit('chargingList/SET_ACTION_POPUP', {
             visible: false
           })

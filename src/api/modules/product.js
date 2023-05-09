@@ -137,3 +137,20 @@ export function material_create(data) {
     data
   })
 }
+//分页按名称查询口味加料库（模糊查询）[口味加料库]/material/page
+export function material_page(data) {
+  return request({
+    url: `material/page`,
+    method: 'post',
+    data
+  })
+}
+//查询单个口味加料库[新建/编辑口味加料库]/material/detail/{id}
+export function material_detail(id) {
+  return request({
+    url: `material/detail/${id}`,
+    method: 'post',
+  })
+}
+
+//修改口味加料库[新建/编辑口味加料库]/material/update

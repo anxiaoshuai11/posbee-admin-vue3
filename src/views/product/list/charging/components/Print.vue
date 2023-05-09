@@ -16,7 +16,6 @@
 </template>
 
 <script>
-
   export default {
     data() {
       this.printOptions = [
@@ -30,6 +29,9 @@
       }
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+      },
       checkChangeFun(val) {
         if(val[val.length - 1] === 4){
           this.print = [4]

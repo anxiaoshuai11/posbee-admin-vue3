@@ -28,9 +28,10 @@
       :fields="tableColumns"
       show-empty
       primary-key="id"
-      no-sort-reset
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"
+      no-sort-reset
+      no-local-sorting
       hover
       :empty-text="$t('tableNoData')"
     >
@@ -38,86 +39,119 @@
         <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{item}">
-        <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
+        <b-form-checkbox-group v-model="tableChecked">
           <b-form-checkbox :value="item.id"></b-form-checkbox>
         </b-form-checkbox-group>
       </template>
+      <template #cell(optionTextArr)="{item}">
+        <div class="color333">
+          {{item.optionTextArr.join('、')}}
+        </div>
+      </template>
       <template #cell(createTime)="{item}">
         <div class="ws-noWrp">
-          <div class="color333">{{item.createdTime}}</div>
+          <div class="color333">{{item.createTime | formatAMPM}}</div>
         </div>
       </template>
       <template #cell(actions)="{item}">
         <b-button variant="flat-primary" class="p-0" @click="">使用情况</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="">编辑</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item.id)">编辑</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
       </template>
     </b-table>
     <Pagination
       :tableData="tableData"
       :totalRows="totalRows"
-      @pagination="(val) => {}"
+      @pagination="paginationFun"
     />
   </div>
 </template>
 
 <script>
+  import {mapState} from 'vuex'
+  import {material_page} from '@/api/modules/product'
+  import {tableChecked} from '@/mixins/tableChecked'
+  import {formatAMPM} from '@/utils/time'
 
   export default {
+    mixins: [tableChecked],
+    filters: {
+      formatAMPM
+    },
     data() {
       this.tableColumns = [
-        { key: 'check', label: '', width: '50px' },
-        {key: 'name', label: '菜单名称'},
-        {key: 'sort', label: '排序'},
-        {key: 'createdTime', label: '创建时间'},
+        { key: 'check', label: ''},
+        {key: 'name', label: '口味加料库'},
+        {key: 'optionTextArr', label: '口味加料库选项'},
+        {key: 'createTime', label: '创建时间', sortable: true},
         {key: 'actions', label: '操作'},
       ]
       return  {
         kewords: '',
-        tableData: [
-          {id: 1, name: '111', sort: 1, createdTime: Date.now()},
-          {id: 2, name: '111', sort: 1, createdTime: Date.now()},
-          {id: 3, name: '111', sort: 1, createdTime: Date.now()},
-        ],
+        tableData: [],
         totalRows: 0,
         //选中
-        selectedArr: [],
+        tableChecked: [],
         //排序类型
-        sortBy: 'creatTime',
+        sortBy: 'createTime',
         //默认降序
         sortDesc: true,
+        pagination: {
+          pageNum: 1,
+          pageSize: 10
+        },
       }
     },
     computed: {
-      isCheckAll: {
-        get() {
-          const {tableData, selectedArr} = this
-          return tableData.length && selectedArr.length === tableData?.length
-        },
-        set(val) {
-          if (val) {
-            this.selectedArr = this.tableData.map(item => {
-              return item.id
-            })
-          }
-        }
-      }
+      ...mapState('user', ['merchantDetail']),
     },
     mounted() {
-
+      this.$bus.$on('materialPageList', this.materialPageList)
+      this.materialPageList()
+    },
+    beforeDestroy() {
+      this.$bus.$off('materialPageList')
     },
     methods: {
+      materialPageList() {
+        material_page({
+          condition: {
+            isDelete: 0,
+            merchantId: this.merchantDetail.merchantId,
+            name: this.kewords
+          },
+          orders: [
+            {
+              asc: this.sortDesc,
+              column: this.sortBy
+            }
+          ],
+          ...this.pagination,
+          searchCount: true
+        }).then(res => {
+          this.tableData = res.list?.map(item => {
+            item.optionTextArr = item.optionList.map(obj => {
+              return `${obj.name}(¥${obj.price / 100})`
+            })
+            return item
+          })
+        })
+      },
       checkAllChange(val) {
-        //取消全选的时候清除selectedArr
+        //取消全选的时候清除tableChecked
         if (!val) {
-          this.selectedArr = []
+          this.tableChecked = []
         }
       },
       paginationFun(val) {
-
+        this.pagination = val
+        this.materialPageList()
       },
-      checkboxChangeFun() {
-        console.log('===this',this.selectedArr)
+      editFun(id) {
+        this.$store.commit('chargingList/SET_ACTION_POPUP', {
+          visible: true,
+          id
+        })
       }
     }
   }

@@ -51,6 +51,12 @@
     components: {
       CopyMealModal
     },
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     mixins: [sortTable],
     data() {
       this.tableColumns = [
@@ -71,10 +77,18 @@
         })
       }
     },
+    watch: {
+      initData(newVal) {
+        this.sortList = newVal.mealList
+      }
+    },
     mounted() {
       this.initSort(this.$refs.dragTable)
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+      },
       deleteFun(index) {
         this.sortList.splice(index, 1)
       },
