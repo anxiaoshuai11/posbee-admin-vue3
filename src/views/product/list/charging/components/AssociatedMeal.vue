@@ -19,15 +19,6 @@
           <template #cell(sort)="{item}">
             <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
           </template>
-          <template #cell(price)="{item}">
-            <b-input-group
-              prepend="$"
-              append=""
-              class="input-group-merge"
-            >
-              <b-form-input :disabled="item.disabled" v-model="item.price"  placeholder="" />
-            </b-input-group>
-          </template>
           <template #cell(actions)="{item, index}">
             <div class="ws-noWrp">
               <b-button variant="flat-primary" class="p-0 ml-20" @click="">查看</b-button>
@@ -43,7 +34,12 @@
       @click="$refs.CopyMealModal.visible = true">
       关联餐品
     </b-button>
-    <CopyMealModal modalTitle="关联餐品" ref="CopyMealModal"></CopyMealModal>
+    <CopyMealModal
+      ref="CopyMealModal"
+      modalTitle="关联餐品"
+      :defaultSelected="defaultSelected"
+      @confirm="addMealConfirmFun">
+    </CopyMealModal>
   </div>
 </template>
 
@@ -59,30 +55,45 @@
     data() {
       this.tableColumns = [
         {key: 'sort', label: ''},
-        {key: 'meal', label: '餐品'},
-        {key: 'price', label: '价格'},
+        {key: 'name', label: '餐品'},
+        {key: 'priceText', label: '价格'},
         {key: 'actions', label: '操作'},
       ]
       return {
-        sortList: [
-          // {id: 1, meal: '1111', price: '30', disabled: false},
-        ],
+        sortList: [],
+      }
+    },
+    computed: {
+      //添加餐品弹窗的默认选中数组
+      defaultSelected() {
+        return this.sortList.map(item => {
+          return item.mealId
+        })
       }
     },
     mounted() {
       this.initSort(this.$refs.dragTable)
     },
     methods: {
-      addNewFun() {
-        this.sortList.push({
-          id: this.sortList.length +  1,
-          meal: '',
-          price: '',
-          disabled: false
-        })
-      },
       deleteFun(index) {
         this.sortList.splice(index, 1)
+      },
+      addMealConfirmFun(val) {
+        this.sortList = val.map((item, index) => {
+          let arr = []
+          item.minPrice && arr.push(`$${item.minPrice}`)
+          item.maxPrice && arr.push(`$${item.maxPrice}`)
+
+          return {
+            sort: index +  1,
+            mealId: item.id,
+            name: item.name,
+            isDelete: 0,
+            minPrice: item.minPrice,
+            maxPrice: item.maxPrice,
+            priceText: arr.join(' - ')
+          }
+        })
       }
     }
   }

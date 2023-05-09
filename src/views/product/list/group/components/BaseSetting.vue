@@ -7,10 +7,11 @@
         <b-form-group label="菜单分组名称">
           <validation-provider
             #default="{ errors }"
-            :name="$t('userName')"
+            name="菜单分组名称"
             rules="required"
           >
-            <b-form-input placeholder="必填，菜单分组名称"/>
+            <b-form-input v-model="baseForm.name" placeholder="必填，菜单分组名称"/>
+            <small class="text-danger">{{ errors[0] }}</small>
           </validation-provider>
         </b-form-group>
       </b-col>
@@ -18,46 +19,26 @@
     <b-row>
       <b-col lg="3" md="12" sm="12">
         <b-form-group label="POS名称（按需填写）">
-          <validation-provider
-            #default="{ errors }"
-            :name="$t('userName')"
-            rules="required"
-          >
-            <b-form-input placeholder="POS上展示的名称"/>
-          </validation-provider>
+          <b-form-input v-model="baseForm.posName" placeholder="POS上展示的名称"/>
         </b-form-group>
       </b-col>
     </b-row>
     <b-row>
       <b-col lg="12" md="12" sm="12">
         <b-form-group label="POS按钮颜色">
-          <validation-provider
-            #default="{ errors }"
-            :name="$t('userName')"
-            rules="required"
-          >
-            <el-color-picker v-model="posBtnColor" popper-class="colorPicker"></el-color-picker>
-          </validation-provider>
+          <el-color-picker v-model="baseForm.posButtonColor" popper-class="colorPicker"></el-color-picker>
         </b-form-group>
       </b-col>
     </b-row>
     <b-row>
       <b-col lg="12" md="12" sm="12">
-        <b-form-group label="菜单图片">
-          <validation-provider
-            #default="{ errors }"
-            :name="$t('userName')"
-            rules="required"
-          >
-            <el-upload
-              :limit="1"
-              action="https://jsonplaceholder.typicode.com/posts/"
-              list-type="picture-card"
-              :on-preview="imageUploadPreview"
-              :on-remove="handleRemove">
-              <i class="el-icon-plus"></i>
-            </el-upload>
-          </validation-provider>
+        <b-form-group label="分组图片">
+          <PUpload
+            :limit="1"
+            :fileList.sync="fileList"
+            cropper
+            @onSuccess=""
+          />
         </b-form-group>
         <div class="color999">支持图片格式：JPG、BMP、PNG、GIF，文件大小：5MB以下</div>
       </b-col>
@@ -72,6 +53,7 @@
           >
             <b-form-textarea
               id="textarea-default"
+              v-model="baseForm.description"
               placeholder="分组描述"
               rows="3"
             />
@@ -87,8 +69,20 @@
   export default {
     data() {
       return{
-        posBtnColor: '#695AFF'
+        baseForm: {
+          name: '',
+          posButtonColor: '#695AFF',
+          image: '',
+          description: '',
+          posName: ''
+        },
+        fileList: []
       }
+    },
+    watch: {
+      fileList(newVal) {
+        this.baseForm.image = newVal[0]?.url || ''
+      },
     },
     methods: {
       imageUploadPreview() {

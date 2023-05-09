@@ -45,7 +45,7 @@
         <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{item}">
-        <b-form-checkbox-group v-model="selectedArr">
+        <b-form-checkbox-group v-model="tableChecked">
           <b-form-checkbox :value="item.id"></b-form-checkbox>
         </b-form-checkbox-group>
       </template>
@@ -79,8 +79,10 @@
   } from '@/api/modules/product'
   import {mapState} from 'vuex'
   import {formatAMPM} from '@/utils/time'
+  import {tableChecked} from '@/mixins/tableChecked'
 
   export default {
+    mixins: [tableChecked],
     data() {
       this.tableColumns = [
         { key: 'check', label: '', width: '50px' },
@@ -98,7 +100,7 @@
         tableData: [],
         totalRows: 0,
         //选中
-        selectedArr: [],
+        tableChecked: [],
         //排序类型
         sortBy: 'createTime',
         //默认降序
@@ -113,19 +115,6 @@
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
-      isCheckAll: {
-        get() {
-          const {tableData, selectedArr} = this
-          return tableData.length && selectedArr.length === tableData?.length
-        },
-        set(val) {
-          if (val) {
-            this.selectedArr = this.tableData.map(item => {
-              return item.id
-            })
-          }
-        }
-      },
     },
     watch: {
       sortVisible(newVal) {
@@ -184,18 +173,12 @@
           this.sortTable = res
         })
       },
-      checkAllChange(val) {
-        //取消全选的时候清除selectedArr
-        if (!val) {
-          this.selectedArr = []
-        }
-      },
       paginationFun(val) {
         this.pagination = val
         this.menuTableList()
       },
       deleteFun(ids) {
-        ids = ids || this.selectedArr
+        ids = ids || this.tableChecked
         if(!ids.length){
           this.$message.show({
             title: '请先勾选相关内容',

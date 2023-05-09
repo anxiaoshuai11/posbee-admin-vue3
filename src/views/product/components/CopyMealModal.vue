@@ -20,10 +20,10 @@
         <div class="bg-f5f5f5 pt-8">
           <div class="color999 mb-8 px-20">可选</div>
           <b-input-group class="input-group-merge px-20">
-            <b-input-group-prepend is-text>
+            <b-input-group-prepend is-text @click="searchFun" class="cursor-pointer">
               <feather-icon icon="SearchIcon" style="color: #D9D9D9"/>
             </b-input-group-prepend>
-            <b-form-input placeholder="请输入餐品名称" />
+            <b-form-input v-model="keywords" placeholder="请输入餐品名称" />
           </b-input-group>
           <vue-perfect-scrollbar
             :settings="{maxScrollbarLength: 150}"
@@ -40,23 +40,31 @@
                   v-model="selectedArr"
                   :value="item.id"
                 >
-                  <div>{{item.name}}</div>
+                  <div>
+                    <span>{{item.name}}</span>
+                    <span v-if="item.mealSpecificationText.length">
+                      （{{item.mealSpecificationText.join('；')}}）
+                    </span>
+                  </div>
                 </b-form-checkbox>
                 <div style="width: 10%" class="d-flex justify-content-end">
                   <feather-icon icon="AlertCircleIcon" size="20" :id="`correlation-tip-${index}`" class="cursor-pointer" style="color: #57C3FF"/>
                 </div>
                 <b-popover
+                  v-if="showPopoverFun(item)"
                   :target="`correlation-tip-${index}`"
                   triggers="hover"
                   placement="top"
                 >
-                  <div>
-                    <div class="mb-8">关联在 2 个餐菜单分组中</div>
-                    <div>DRINKS/Wine/Bottle/Red Wine</div>
+                  <div v-if="item.assDetail.paths.length">
+                    <div class="mb-8">关联在 {{item.assDetail.paths.length}} 个餐菜单分组中</div>
+                    <div v-for="(pathArr, i) in item.assDetail.paths" :key="i">{{pathArr.join('/')}}</div>
                   </div>
-                  <div class="mt-20">
-                    <div class="mb-8">关联了 1 个口味加料库</div>
-                    <div>Grunch Choice</div>
+                  <div class="mt-20" v-if="item.assDetail.materialNameList.length">
+                    <div class="mb-8">关联了 {{item.assDetail.materialNameList.length}} 个口味加料库</div>
+                    <div>
+                      <span class="mr-12" v-for="(text, i) in item.assDetail.materialNameList" :key="i">{{text}}</span>
+                    </div>
                   </div>
                 </b-popover>
               </div>
@@ -81,7 +89,7 @@
               ghostClass="ghostClass"
               chosenClass="chosenClass"
               @start=""
-              @end="onEnd"
+              @end=""
             >
               <div
                 class="itemWrp py-20 px-16 d-flex"
@@ -92,7 +100,7 @@
                 <div class="ml-32" style="width: 70%">
                   <div>{{item.name}}</div>
                 </div>
-                <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(index)">删除</b-button>
+                <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(item)">删除</b-button>
               </div>
             </draggable>
           </vue-perfect-scrollbar>
@@ -104,6 +112,9 @@
 
 <script>
   import draggable from 'vuedraggable'
+  import {mapState} from 'vuex'
+  import {meal_all} from '@/api/modules/product'
+
   export default {
     components: {
       draggable
@@ -113,33 +124,76 @@
       modalTitle: {
         type: String,
         default: ''
+      },
+      //默认选中的数组
+      defaultSelected: {
+        type: Array,
+        default: () => []
       }
     },
     data() {
       return {
         visible: false,
+        keywords: '',
         selectedArr: [],
-        optionalTable: [
-          {id: 1, name: '分组名称（$99.99）大师傅士大夫是否第三方是否收到'},
-          {id: 2, name: '分组名称'},
-          {id: 3, name: '分组名称'},
-          {id: 4, name: '分组名称'},
-        ],
-        selectedTable: [
-          {id: 1, name: '分组名称（$99.99）'},
-        ]
+        optionalTable: [],
+        selectedTable: []
+      }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
+    watch: {
+      visible(newVal) {
+        if(newVal){
+          this.searchFun(() => {
+            this.selectedArr = this.defaultSelected
+          })
+        }else {
+          Object.assign(this.$data, this.$options.data())
+        }
+      },
+      selectedArr() {
+        if(!this.selectedArr.length) {
+          this.selectedTable = []
+        }else {
+          this.selectedTable = this.selectedArr.map(item => {
+            return this.optionalTable.find(obj => obj.id === item)
+          })
+        }
       }
     },
     methods: {
+      showPopoverFun(item) {
+        return item.assDetail.materialNameList?.length || item.assDetail.paths?.length
+      },
+      searchFun(callback) {
+        meal_all({
+          mealName: '',
+          merchantId: this.merchantDetail.merchantId
+        }).then(res => {
+          this.optionalTable = (res || []).map(item => {
+            if(item.mealSpecificationList?.length) {
+              item.mealSpecificationText = item.mealSpecificationList.map(obj => {
+                return `${obj.name}：${obj.price}`
+              })
+            }
+            return item
+          })
+          callback && callback()
+        })
+      },
       submitFun() {
-
+        if(this.selectedTable.length) {
+          this.$emit('confirm', this.selectedTable)
+        }
+        setTimeout(() => {
+          this.visible = false
+        }, 100)
       },
-      deleteSelectFun(index) {
-        this.selectedTable.splice(index, 1)
+      deleteSelectFun(item) {
+        this.selectedArr = this.selectedArr.filter(val => val !== item.id)
       },
-      onEnd(val) {
-        console.log("排序之后", this.selectedTable)
-      }
     }
   }
 

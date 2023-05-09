@@ -114,13 +114,9 @@
         if(newVal) {
           this.searchFun()
         }else {
-          this.selectedArr = []
-          this.selectedTable = []
+          Object.assign(this.$data, this.$options.data())
         }
       }
-    },
-    mounted() {
-
     },
     methods: {
       searchFun() {

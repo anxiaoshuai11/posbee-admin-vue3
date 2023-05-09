@@ -10,7 +10,7 @@
             name="菜单名称"
             rules="required"
           >
-            <b-form-input v-model="form.name" placeholder="必填，菜单名称"/>
+            <b-form-input v-model="baseForm.name" placeholder="必填，菜单名称"/>
             <small class="text-danger">{{ errors[0] }}</small>
           </validation-provider>
         </b-form-group>
@@ -19,7 +19,7 @@
     <b-row>
       <b-col lg="3" md="12" sm="12">
         <b-form-group label="POS名称（按需填写）">
-          <b-form-input v-model="form.posName" placeholder="POS上展示的名称"/>
+          <b-form-input v-model="baseForm.posName" placeholder="POS上展示的名称"/>
         </b-form-group>
       </b-col>
     </b-row>
@@ -27,7 +27,7 @@
       <b-col lg="12" md="12" sm="12">
         <b-form-group label="POS按钮颜色">
           <el-color-picker
-            v-model="form.posButtonColor"
+            v-model="baseForm.posButtonColor"
             popper-class="colorPicker">
           </el-color-picker>
         </b-form-group>
@@ -40,7 +40,6 @@
             :limit="1"
             :fileList.sync="fileList"
             cropper
-            action="https://jsonplaceholder.typicode.com/posts/"
             @onSuccess=""
           />
         </b-form-group>
@@ -51,7 +50,7 @@
       <b-col lg="6" md="12" sm="12">
         <b-form-group label="菜单描述">
           <b-form-textarea
-            v-model="form.description"
+            v-model="baseForm.description"
             id="textarea-default"
             placeholder="菜单描述"
             rows="3"
@@ -73,7 +72,7 @@
     },
     data() {
       return{
-        form: {
+        baseForm: {
           name: '',
           posButtonColor: '#695AFF',
           image: '',
@@ -85,10 +84,10 @@
     },
     watch: {
       fileList(newVal) {
-        this.form.image = newVal[0]?.url || ''
+        this.baseForm.image = newVal[0]?.url || ''
       },
       initData(newVal) {
-        this.form = JSON.parse(JSON.stringify(newVal))
+        this.baseForm = JSON.parse(JSON.stringify(newVal))
         if(newVal) {
           this.fileList = [{
             name: '',

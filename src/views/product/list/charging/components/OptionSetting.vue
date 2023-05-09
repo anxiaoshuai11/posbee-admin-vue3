@@ -6,16 +6,16 @@
       <div id="customer-limit-tip" class="popover-icon ml-8"></div>
     </div>
     <div class="d-flex align-items-center mt-20">
-      <b-form-input class="w-160" v-model="minNum" placeholder="最少可选份数"/>
+      <b-form-input class="w-160" v-model="optionForm.minNum" placeholder="最少可选份数"/>
       <span class="mx-16">——</span>
-      <b-form-input class="w-160" v-model="maxNum" placeholder="最多可选份数"/>
+      <b-form-input class="w-160" v-model="optionForm.maxNum" placeholder="最多可选份数"/>
     </div>
     <div class="d-flex align-items-center mt-40">
       <span>单个选项支持多选</span>
       <div id="selection-tip" class="popover-icon ml-8"></div>
       <b-form-checkbox
         class="ml-32"
-        v-model="switchChecked"
+        v-model="multipleEnable"
         name="check-button"
         switch
         inline
@@ -50,11 +50,14 @@
   export default {
     data() {
       return{
-        switchChecked: false,
-        minNum: '',
-        maxNum: ''
+        multipleEnable: false,
+        optionForm: {
+          minNum: '',
+          maxNum: '',
+          multipleEnable: this.multipleEnable ? 1 : 0
+        },
       }
-    }
+    },
   }
 
 </script>

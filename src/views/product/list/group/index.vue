@@ -11,6 +11,7 @@
         </b-col>
         <b-col lg="9" md="6" sm="12" class="pl-40">
           <b-button
+            @click="searchFun"
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-94"
@@ -26,11 +27,10 @@
         </b-col>
       </b-row>
     </b-form-group>
-    <b-table
-      class="mt-40"
+    <b-table-simple
+      class="mt-40 group-table"
       :items="tableData"
       responsive="lg"
-      :fields="tableColumns"
       show-empty
       primary-key="id"
       no-sort-reset
@@ -39,95 +39,112 @@
       hover
       :empty-text="$t('tableNoData')"
     >
-      <template v-slot:head(check)="{item}">
-        <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
-      </template>
-      <template #cell(check)="{item}">
-        <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
-          <b-form-checkbox :value="item.id"></b-form-checkbox>
-        </b-form-checkbox-group>
-      </template>
-      <template #cell(createTime)="{item}">
-        <div class="ws-noWrp">
-          <div class="color333">{{item.createdTime}}</div>
-        </div>
-      </template>
-      <template #cell(actions)="{item}">
-        <b-button variant="flat-primary" class="p-0" @click="">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
-      </template>
-    </b-table>
+      <b-thead>
+        <b-tr>
+          <b-th style="width: 50px">
+            <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+          </b-th>
+          <b-th style="width: 200px">菜单名称</b-th>
+          <b-th>菜单分组/子分组</b-th>
+          <b-th>创建时间</b-th>
+          <b-th>操作</b-th>
+        </b-tr>
+      </b-thead>
+      <b-tbody>
+        <b-tr v-for="(item, index) in tableData" :key="index">
+          <b-td>
+            <b-form-checkbox-group v-model="tableChecked" @change="checkboxChangeFun">
+              <b-form-checkbox :value="item.id"></b-form-checkbox>
+            </b-form-checkbox-group>
+          </b-td>
+          <b-td>{{item.menuName}}</b-td>
+          <b-td>{{item.childMenuName}}</b-td>
+          <b-td>{{item.createTime | formatAMPM}}</b-td>
+          <b-th>
+            <b-button variant="flat-primary" class="p-0" @click="">编辑</b-button>
+            <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
+          </b-th>
+        </b-tr>
+      </b-tbody>
+    </b-table-simple>
     <Pagination
       :tableData="tableData"
       :totalRows="totalRows"
-      @pagination="(val) => {}"
+      @pagination="paginationFun"
     />
   </div>
 </template>
 
 <script>
+  import {menu_child_list} from '@/api/modules/product'
+  import {mapState} from 'vuex'
+  import {formatAMPM} from '@/utils/time'
+  import {tableChecked} from '@/mixins/tableChecked'
 
   export default {
+    mixins: [tableChecked],
     data() {
-      this.tableColumns = [
-        { key: 'check', label: '', width: '50px' },
-        {key: 'name', label: '菜单名称'},
-        {key: 'sort', label: '菜单分组/子分组'},
-        {key: 'createdTime', label: '创建时间'},
-        {key: 'actions', label: '操作'},
-      ]
       return  {
         kewords: '',
-        tableData: [
-          {id: 1, name: '111', sort: 1, createdTime: Date.now()},
-          {id: 2, name: '111', sort: 1, createdTime: Date.now()},
-          {id: 3, name: '111', sort: 1, createdTime: Date.now()},
-        ],
+        tableData: [],
         totalRows: 0,
         //选中
-        selectedArr: [],
+        tableChecked: [],
         //排序类型
         sortBy: 'creatTime',
         //默认降序
         sortDesc: true,
+        pagination: {
+          pageNum: 1,
+          pageSize: 10
+        },
       }
+    },
+    filters: {
+      formatAMPM
     },
     computed: {
-      isCheckAll: {
-        get() {
-          const {tableData, selectedArr} = this
-          return tableData.length && selectedArr.length === tableData?.length
-        },
-        set(val) {
-          if (val) {
-            this.selectedArr = this.tableData.map(item => {
-              return item.id
-            })
-          }
-        }
-      }
+      ...mapState('user', ['merchantDetail']),
     },
     mounted() {
-
+      this.getMenuChildList()
     },
     methods: {
-      checkAllChange(val) {
-        //取消全选的时候清除selectedArr
-        if (!val) {
-          this.selectedArr = []
-        }
+      //获取列表
+      getMenuChildList() {
+        menu_child_list({
+          condition: {
+            merchantId: this.merchantDetail.merchantId,
+            name: this.kewords,
+          },
+          orders: [],
+          ...this.pagination,
+          searchCount: true
+        }).then(res => {
+          this.tableData = res.list?.map(item => {
+            item.id = item.childMenuId
+            return item
+          })
+        })
+      },
+      searchFun() {
+        this.pagination.pageNum = 1
+        this.getMenuChildList()
       },
       paginationFun(val) {
-
+        this.pagination = val
+        this.menuTableList()
       },
       checkboxChangeFun() {
-        console.log('===this',this.selectedArr)
+        console.log('===this',this.tableChecked)
       }
     }
   }
 
 </script>
 
-<style>
+<style lang="scss">
+  .group-table{
 
+  }
 </style>

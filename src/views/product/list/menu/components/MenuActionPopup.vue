@@ -3,7 +3,7 @@
     <div class="wrapper mt-40 d-flex">
       <SubNav
         ref="subNav"
-        :menus="menus"
+        :menus="menusNav"
         :thresholdValue="150"
         :scrollContainerId="scrollContainerId"
         :positionId="positionId">
@@ -12,7 +12,7 @@
         <div class="contentWrp" :id="scrollContainerId">
           <validation-observer
             class="formWrp"
-            ref="formWrp"
+            ref="menuForm"
             tag="form"
           >
             <!--基础信息-->
@@ -27,7 +27,7 @@
             <AdvancedSetting ref="AdvancedSetting" :initData="advancedData"></AdvancedSetting>
           </validation-observer>
         </div>
-        <div class="footerWrp ">
+        <div class="footerWrp">
           <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
             <SubmitButton :loading="showLoading" text="保存"  @click="submitFun" />
           </div>
@@ -61,8 +61,8 @@
     },
     mixins: [pagePosition],
     data() {
+      this.menusNav = [...navOptions]
       return {
-        menus: [...navOptions],
         scrollContainerId: 'menuPopupContainer',
         posClass: 'menuPopupPos',
         positionId: '',
@@ -86,7 +86,7 @@
     watch: {
       'actionPopup.visible'(newVal) {
         if(newVal) {
-          this.$refs.formWrp.reset()
+          this.$refs.menuForm.reset()
           this.$refs.BaseSetting.resetData()
           this.$refs.Group.resetData()
           this.$refs.Tax.resetData()
@@ -146,17 +146,16 @@
         })
       },
       submitFun() {
-        this.$refs.formWrp.validate().then((success) => {
-
-          let baseSetForm = this.$refs.BaseSetting.form
+        this.$refs.menuForm.validate().then((success) => {
+          if (!success) {
+            return
+          }
+          let baseForm = this.$refs.BaseSetting.baseForm
           let childMenuList = this.$refs.Group.childMenuList
           let taxIds = this.$refs.Tax.taxIds
           let channelIds = this.$refs.Channel.channelIds
           let setForm = this.$refs.AdvancedSetting.setForm
 
-          if (!success) {
-            return
-          }
           this.showLoading = true
           let params ={
             assMealMenu: {
@@ -169,7 +168,7 @@
               mealOfMenuList: [],
               removeMealAssIds: []
             },
-            ...baseSetForm,
+            ...baseForm,
             //继承隐藏口味加料库选项的价格
             materialPriceHideExtendEnable: 0,
             merchantId: this.merchantDetail.merchantId,

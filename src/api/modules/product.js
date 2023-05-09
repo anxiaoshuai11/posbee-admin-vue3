@@ -100,3 +100,40 @@ export function menu_update(data) {
     data
   })
 }
+
+/*====================菜单分组===========================*/
+//分页获取菜单分组列表/menu/page/child
+export function menu_child_list(data) {
+  return request({
+    url: `menu/page/child`,
+    method: 'post',
+    data
+  })
+}
+
+//获取单个菜单分组的下一级子分组[菜单管理（推荐）]/menu/list/next/{menuId}
+export function menu_list_next(menuId ) {
+  return request({
+    url: `/menu/list/next/${menuId}`,
+    method: 'post',
+  })
+}
+/*====================餐品===========================*/
+//获取商家的所有餐品[复制已有餐品]/meal/all
+export function meal_all(data) {
+  return request({
+    url: `meal/all`,
+    method: 'post',
+    data
+  })
+}
+
+/*====================口味加料库===========================*/
+//添加口味加料库[新建/编辑口味加料库]/material/create
+export function material_create(data) {
+  return request({
+    url: `material/create`,
+    method: 'post',
+    data
+  })
+}

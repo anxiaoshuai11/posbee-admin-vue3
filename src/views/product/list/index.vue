@@ -46,7 +46,13 @@
           修改点餐渠道
         </b-button>
         <b-button
-          @click="$refs.GroupActionPopup.visible = true"
+          @click=""
+          class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
+          variant="outline-primary">
+          删除
+        </b-button>
+        <b-button
+          @click="addMenuGroupFun"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
           <feather-icon icon="PlusIcon" size="18"/>
@@ -65,6 +71,12 @@
           修改描述
         </b-button>
         <b-button
+          @click=""
+          class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
+          variant="outline-primary">
+          删除
+        </b-button>
+        <b-button
           @click="$refs.MealActionPopup.visible = true"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
@@ -73,7 +85,13 @@
       </template>
       <template slot="right" v-if="activeIndex === 3">
         <b-button
-          @click="$refs.ChargingActionPopup.visible = true"
+          @click=""
+          class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
+          variant="outline-primary">
+          删除
+        </b-button>
+        <b-button
+          @click="addChargingFun"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
           <feather-icon icon="PlusIcon" size="18"/>
@@ -125,17 +143,35 @@
           { text: '餐品'},
           { text: '口味加料库'}
         ],
-        activeIndex: 0
+        activeIndex: 3
       }
     },
     created() {
-      this.$store.commit('menuList/SET_ACTION_POPUP', {
-        visible: false
-      })
+      this.initPopup()
     },
     methods: {
+      initPopup() {
+        this.$store.commit('menuList/SET_ACTION_POPUP', {
+          visible: false
+        })
+        this.$store.commit('groupList/SET_ACTION_POPUP', {
+          visible: false
+        })
+      },
+      //新建菜单
       addNewMenuFun() {
         this.$store.commit('menuList/SET_ACTION_POPUP', {
+          visible: true
+        })
+      },
+      //新建菜单分组
+      addMenuGroupFun() {
+        this.$store.commit('groupList/SET_ACTION_POPUP', {
+          visible: true
+        })
+      },
+      addChargingFun() {
+        this.$store.commit('chargingList/SET_ACTION_POPUP', {
           visible: true
         })
       }

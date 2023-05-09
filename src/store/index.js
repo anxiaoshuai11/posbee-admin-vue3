@@ -15,6 +15,8 @@ import wait from './wait-pre/wait'
 import pre from './wait-pre/pre'
 import recommend from './product/recommend'
 import menuList from './product/menuList'
+import groupList from './product/groupList'
+import chargingList from './product/chargingList'
 
 Vue.use(Vuex)
 
@@ -31,6 +33,8 @@ export default new Vuex.Store({
     pre,
     recommend,
     menuList,
+    groupList,
+    chargingList,
     'app-ecommerce': ecommerceStoreModule,
   },
   strict: process.env.DEV,

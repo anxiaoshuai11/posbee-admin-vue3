@@ -4,10 +4,10 @@
     <b-row>
       <b-col lg="6" md="12" sm="12">
         <b-table
-          v-show="sortList.length"
+          v-show="optionList.length"
           ref="dragTable"
           class="border-e6e6e6 w-100"
-          :items="sortList"
+          :items="optionList"
           responsive="lg"
           :fields="tableColumns"
           show-empty
@@ -19,8 +19,8 @@
           <template #cell(sort)="{item}">
             <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
           </template>
-          <template #cell(option)="{item}">
-            <b-form-input v-model="item.option" placeholder="输入选项"/>
+          <template #cell(name)="{item}">
+            <b-form-input v-model="item.name" placeholder="输入选项"/>
           </template>
           <template #cell(price)="{item}">
             <b-input-group
@@ -28,12 +28,20 @@
               append=""
               class="input-group-merge"
             >
-              <b-form-input :disabled="item.disabled" v-model="item.price"  placeholder="" />
+              <b-form-input
+                type="number"
+                v-model="item.price"
+                placeholder="价格" />
             </b-input-group>
           </template>
           <template #cell(actions)="{item, index}">
             <div class="ws-noWrp">
-              <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">删除</b-button>
+              <b-button
+                variant="flat-primary"
+                class="p-0 ml-20"
+                @click="deleteFun(index)"
+              >删除
+              </b-button>
             </div>
           </template>
         </b-table>
@@ -50,36 +58,42 @@
 
 <script>
   import {sortTable} from '@/mixins/sortTable'
+  import {mapState} from 'vuex'
+
   export default {
     mixins: [sortTable],
     data() {
       this.tableColumns = [
         {key: 'sort', label: ''},
-        {key: 'option', label: '选项'},
+        {key: 'name', label: '选项'},
         {key: 'price', label: '价格'},
         {key: 'actions', label: '操作'},
       ]
       return {
-        sortList: [
-          // {id: 1, meal: '1111', price: '30', disabled: false},
-        ],
+        optionList: [],
       }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
     },
     mounted() {
       this.initSort(this.$refs.dragTable)
     },
     methods: {
       addNewFun() {
-        this.sortList.push({
-          id: this.sortList.length +  1,
-          option: '',
+        this.optionList.push({
+          sort: this.optionList.length + 1,
+          name: '',
           price: '',
-          disabled: false
+          isDelete: 0,
+          merchantId: this.merchantDetail.merchantId
+          // materialId: ''
+          //id
         })
       },
       deleteFun(index) {
-        this.sortList.splice(index, 1)
-      }
+        this.optionList.splice(index, 1)
+      },
     }
   }
 
