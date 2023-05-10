@@ -3,38 +3,38 @@
     <div class="color333 font-weight-bolder font-medium-4 mb-24 px-40">价格&税</div>
     <b-form-group class="px-40">
       <b-form-radio-group
-        v-model="radioValue"
+        v-model="priceStrategyType"
         :options="options"
         class="demo-inline-spacing"
         name="radio-inline"
       />
     </b-form-group>
     <!--单规格-->
-    <b-row v-show="radioValue === 1" class="px-40 mx-0">
+    <b-row v-show="priceStrategyType === 1" class="px-40 mx-0">
       <b-col lg="2" md="6" sm="12">
         <b-input-group
           prepend="$"
           append=""
           class="input-group-merge"
         >
-          <b-form-input placeholder="" />
+          <b-form-input type="number" v-model="basePrice" placeholder="" />
         </b-input-group>
       </b-col>
     </b-row>
     <!--多规格-->
-    <b-row v-show="radioValue === 2" class="px-40 mx-0">
+    <b-row v-show="priceStrategyType === 2" class="px-40 mx-0">
       <b-col lg="6" md="6" sm="12">
         <b-table
           class="w-100 mt-20 mb-0 border-e6e6e6"
-          :items="priceTable"
+          :items="mealSpecificationList"
           responsive="lg"
           :fields="priceColumns"
           show-empty
           primary-key="id"
           :empty-text="$t('tableNoData')"
         >
-          <template #cell(specification)="{item, index}">
-            <b-form-input placeholder="如：小份、中份，大份" />
+          <template #cell(name)="{item, index}">
+            <b-form-input v-model="item.name" placeholder="如：小份、中份，大份" />
           </template>
           <template #cell(price)="{item, index}">
             <b-input-group
@@ -42,20 +42,30 @@
               append=""
               class="input-group-merge"
             >
-              <b-form-input placeholder="输入价格" />
+              <b-form-input type="number" v-model="item.price" placeholder="输入价格" />
             </b-input-group>
           </template>
           <template #cell(actions)="{item, index}">
-            <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="deleteFun">{{$t('delete')}}</b-button>
+            <b-button
+              variant="flat-primary"
+              class="p-0 ws-noWrp"
+              @click="deleteSpecFun(index)"
+            >{{$t('delete')}}
+            </b-button>
           </template>
         </b-table>
         <div class="w-100 h-76 d-flex align-items-center justify-content-start">
-          <b-button style="min-width: 200px;"  variant="outline-primary" @click="">添加规格</b-button>
+          <b-button
+            style="min-width: 200px;"
+            variant="outline-primary"
+            @click="addSpecFun"
+          >添加规格
+          </b-button>
         </div>
       </b-col>
     </b-row>
     <!--指定时间价格-->
-    <b-row v-show="radioValue === 3" class="mt-32 px-40 mx-0">
+    <b-row v-show="priceStrategyType === 3" class="mt-32 px-40 mx-0">
       <b-col lg="3" md="12" sm="12" class="d-flex align-items-center">
         <div class="mr-20 ws-noWrp">基础价格</div>
         <b-input-group
@@ -63,40 +73,29 @@
           append=""
           class="input-group-merge"
         >
-          <b-form-input placeholder="" />
+          <b-form-input type="number"  placeholder="" />
         </b-input-group>
       </b-col>
     </b-row>
-    <b-row v-show="radioValue === 3" class="mt-32 px-40 mx-0">
+    <b-row v-show="priceStrategyType === 3" class="mt-32 px-40 mx-0">
       <b-col lg="6" md="12" sm="12">
-        <div>时间价格</div>
-        <b-table-simple
-          class="w-100 mb-0 border-e6e6e6 mt-16"
-          responsive="lg"
-          show-empty
-          primary-key="id"
-          :empty-text="$t('tableNoData')"
-        >
-          <b-thead>
-            <b-tr>
-              <b-th>天</b-th>
-              <b-th>时间</b-th>
-              <b-th>价格</b-th>
-              <b-th>操作</b-th>
-            </b-tr>
-          </b-thead>
-          <b-tbody>
-            <b-tr v-for="(item, index) in timeTable" :key="index">
-              <b-td>{{item.day}}</b-td>
-              <b-td>{{item.time}}</b-td>
-              <b-td>{{item.price}}</b-td>
-              <b-th rowspan="999" v-if="index === 0">
-                <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="deleteFun">编辑</b-button>
-                <b-button variant="flat-primary" class="p-0 ws-noWrp ml-40" @click="deletePriceTimeFun">{{$t('delete')}}</b-button>
-              </b-th>
-            </b-tr>
-          </b-tbody>
-        </b-table-simple>
+        <div class="d-flex align-items-center">
+          <div>时间价格</div>
+          <b-button
+            v-show="!timeTable.length"
+            style="min-width: 200px;"
+            class="ml-20"
+            variant="outline-primary"
+            @click="$refs.AddTimeModal.visible = true"
+          >添加时间
+          </b-button>
+        </div>
+        <TimeTable
+          v-show="timeTable.length"
+          :tableData="timeTable"
+          @edit="editTimeFun"
+          @delete="deleteTimeFun"
+        ></TimeTable>
       </b-col>
     </b-row>
     <div class="line mt-40"></div>
@@ -144,12 +143,26 @@
     >
       <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（税1、税2）；DRINKS/Wine/Bottle/Red Wine（税1、税2）。</span>
     </b-popover>
+    <AddTimeModal
+      ref="AddTimeModal"
+      :availableType.sync="availableType"
+      :modalTitle="modalTitle"
+      :timeTable.sync="timeTable"
+    ></AddTimeModal>
   </div>
 </template>
 
 <script>
+  import {mapState} from 'vuex'
+  import AddTimeModal from '../../../components/AddTimeModal'
+  import TimeTable from '../../../components/TimeTable'
 
   export default {
+    components: {
+      AddTimeModal,
+      TimeTable
+    },
+
     data() {
       this.options = [
         { text: '单规格价格', value: 1 },
@@ -158,7 +171,7 @@
       ]
       this.priceColumns = [
         //选项标题
-        { key: 'specification', label: '规格选项'},
+        { key: 'name', label: '规格选项'},
         { key: 'price', label: '价格'},
         //操作
         { key: 'actions' , label: this.$t('actions')},
@@ -173,43 +186,76 @@
         {text: '免税', value: 3}
       ]
       return {
-        radioValue: 3,
-        priceTable: [
-          {specification: '12212', price: '速度是2'}
-        ],
-        timeTable: [
-          {day: '12212', time: '速度是2', price: '$39.99'},
-          {day: '12212', time: '速度是2', price: '$39.99'},
-          {day: '12212', time: '速度是2', price: '$39.99'},
-          {day: '12212', time: '速度是2', price: '$39.99'},
-          {day: '12212', time: '速度是2', price: '$39.99'}
-        ],
+        //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格
+        priceStrategyType: 3,
+        //基础价格
+        basePrice: '',
+        mealSpecificationList: [],
+        timeTable: [],
         //继承父级税收设置
         inheritValue: 1,
         //税收独立配置
         taxChecked: [],
+        //按周还是按天
+        availableType: 1,
+        modalTitle: '添加时间'
+      }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail']),
+      //提交的表单信息
+      pariceTaxForm() {
+        let obj = {
+          priceStrategyType: this.priceStrategyType
+        }
+        if(obj.priceStrategyType === 1) {
+          obj.basePrice = this.basePrice
+        }
+        if(obj.priceStrategyType === 2) {
+          obj.mealSpecificationList = this.mealSpecificationList
+        }
+        if(obj.priceStrategyType === 3) {
+          obj.basePrice = this.basePrice
+          obj.priceStrategyJson = JSON.stringify('')
+        }
+        return obj
       }
     },
     methods: {
-      deletePriceTimeFun() {
-        this.$bus.$emit('confirmModal', {
-          visible: true,
-          content: '确定删除吗？',
-          confirmCallback: () => {
-
-          }
-        })
-      },
-      deleteFun() {
-
-      },
       taxChangeFun(val) {
         if(val[val.length - 1] === 3){
           this.taxChecked = [3]
         }else {
           this.taxChecked = val.filter(item => item !== 3)
         }
-      }
+      },
+      addSpecFun() {
+        this.mealSpecificationList.push({
+          isDelete: 0,
+          merchantId: this.merchantDetail.merchantId,
+          name: '',
+          price: '',
+          // id: '',
+          // mealId: ''
+        })
+      },
+      deleteSpecFun(index) {
+        this.mealSpecificationList.splice(index, 1)
+      },
+      editTimeFun() {
+        this.modalTitle = '编辑时间'
+        this.$refs.AddTimeModal.visible = true
+      },
+      deleteTimeFun() {
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: '确认要删除该指定时间？',
+          confirmCallback: (hideModal) => {
+            this.timeTable = []
+            hideModal()
+          }
+        })
+      },
     }
   }
 

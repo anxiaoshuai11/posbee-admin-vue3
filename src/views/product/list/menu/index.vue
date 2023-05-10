@@ -115,12 +115,21 @@
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
+      orders() {
+        return  {
+          asc: this.sortDesc,
+          column: this.sortBy
+        }
+      }
     },
     watch: {
       sortVisible(newVal) {
         if(newVal){
           this.sortTableList()
         }
+      },
+      orders(newVal) {
+        this.menuTableList()
       }
     },
     mounted() {
@@ -149,12 +158,7 @@
             merchantId: this.merchantDetail.merchantId,
             name: this.kewords,
           },
-          orders: [
-            {
-              asc: this.sortDesc,
-              column: this.sortBy
-            },
-          ],
+          orders: [this.orders],
           ...this.pagination,
           searchCount: true
         }).then(res => {

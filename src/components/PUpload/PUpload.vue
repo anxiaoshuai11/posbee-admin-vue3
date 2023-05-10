@@ -112,7 +112,7 @@
       //当前文件列表
       fileList: {
         type: Array,
-        default: []
+        default: () => []
       }
     },
     data() {

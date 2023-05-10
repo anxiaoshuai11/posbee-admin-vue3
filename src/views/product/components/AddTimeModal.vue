@@ -81,10 +81,6 @@
         type: Array,
         default: () => []
       },
-      salesTimeType: {
-        type: [Number, String],
-        default: 1
-      },
       //按周还是按天
       availableType: {
         type: Number,
@@ -93,7 +89,7 @@
       modalTitle: {
         type: String,
         default: ''
-      }
+      },
     },
     mixins: [businessHours],
     data() {
@@ -147,9 +143,7 @@
         this.$emit('update:availableType', this.limitTmeType.availableType)
       },
       cancelBtnFun() {
-        if(this.timeTable.length === 0){
-          this.$emit('update:salesTimeType', 1)
-        }
+        this.$emit('cancel')
         this.visible = false
       }
     }

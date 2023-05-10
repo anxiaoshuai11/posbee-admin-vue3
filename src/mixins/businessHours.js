@@ -171,6 +171,7 @@ export const businessHours = {
 
           businessTimeList.push({
             ...item,
+            title: obj.title,
             dateOfWeek: obj.dateOfWeek,
             dayNum: obj.dayNum,
             status: obj.status ? 1 : 0,

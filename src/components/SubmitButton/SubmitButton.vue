@@ -31,7 +31,7 @@
     computed: {
       btnText() {
         if(this.loading){
-          return '提交中...'
+          return '提交中'
         }
         return this.text
       }

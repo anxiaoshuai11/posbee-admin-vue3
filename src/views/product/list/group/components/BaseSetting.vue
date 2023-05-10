@@ -83,14 +83,6 @@
       fileList(newVal) {
         this.baseForm.image = newVal[0]?.url || ''
       },
-    },
-    methods: {
-      imageUploadPreview() {
-
-      },
-      handleRemove() {
-
-      }
     }
   }
 

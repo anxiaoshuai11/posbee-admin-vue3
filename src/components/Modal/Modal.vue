@@ -37,13 +37,11 @@
           @click="cancelBtn"
         >{{ $t('cancel') }}
         </b-button>
-        <b-button
-          v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-          variant="primary"
-          class="ws-noWrp"
-          @click="$emit('confirm', hideModal)"
-        >{{ $t('confirmBtn') }}
-        </b-button>
+        <SubmitButton
+          :loading="submitLoading"
+          :text="$t('confirmBtn')"
+          @click="$emit('confirm', hideModal, showSubmitLoading)"
+        />
       </div>
       <div v-if="modalType === 'default' && !$slots.footer">
         <!--关闭-->
@@ -54,13 +52,11 @@
           @click="$emit('cancel')"
         >{{ cancelText ||  $t('closeBtn') }}
         </b-button>
-        <b-button
-          v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-          variant="primary"
-          class="ws-noWrp pl-32 pr-32"
-          @click="$emit('confirm', hideModal)"
-        >{{ confirmText || $t('save') }}
-        </b-button>
+        <SubmitButton
+          :loading="submitLoading"
+          :text="confirmText || $t('save')"
+          @click="$emit('confirm', hideModal, showSubmitLoading)"
+        />
       </div>
     </template>
   </b-modal>
@@ -114,6 +110,8 @@ export default {
   data() {
     return {
       visible: false,
+      //提交时的loading
+      submitLoading: false
     }
   },
   computed: {
@@ -143,6 +141,7 @@ export default {
       immediate: true,
     },
     visible(newVal) {
+      this.submitLoading = false
       this.$emit('visibleChange', newVal)
       this.$emit('input', newVal)
     },
@@ -154,6 +153,9 @@ export default {
     },
     hideModal() {
       this.visible = false
+    },
+    showSubmitLoading(val) {
+      this.submitLoading = val
     }
   },
 }

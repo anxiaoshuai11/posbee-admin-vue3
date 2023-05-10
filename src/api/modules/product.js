@@ -129,6 +129,7 @@ export function meal_all(data) {
 }
 
 /*====================口味加料库===========================*/
+
 //添加口味加料库[新建/编辑口味加料库]/material/create
 export function material_create(data) {
   return request({
@@ -174,6 +175,16 @@ export function material_remove(data) {
   return request({
     url: `material/remove`,
     method: 'delete',
+    data
+  })
+}
+
+/*====================餐品===========================*/
+//添加新餐品[餐品列表]/meal/create
+export function meal_create(data) {
+  return request({
+    url: `meal/create`,
+    method: 'post',
     data
   })
 }

@@ -30,34 +30,12 @@
       </div>
       <b-row class="m-0 p-0" v-if="salesTimeType === 2 && timeTable.length">
         <b-col lg="6" md="10" sm="12" class="p-0">
-          <b-table-simple
-            class="w-100 mb-0 border-e6e6e6 mt-16"
-            responsive="lg"
-            show-empty
-            primary-key="id"
-            :empty-text="$t('tableNoData')"
-          >
-            <b-thead>
-              <b-tr>
-                <b-th>天</b-th>
-                <b-th>时间</b-th>
-                <b-th>价格</b-th>
-                <b-th>操作</b-th>
-              </b-tr>
-            </b-thead>
-            <b-tbody>
-              <b-tr v-for="(item, index) in timeTable" :key="index">
-                <b-th rowspan="999" v-if="item.dateOfWeek === 'day' && index === 0">每天</b-th>
-                <b-td v-if="item.dateOfWeek !== 'day'">{{item.dateOfWeek}}</b-td>
-                <b-td>{{item.startTime | formatAMPM('hh:mm AM/PM')}} - {{item.endTime | formatAMPM('hh:mm AM/PM')}}</b-td>
-                <b-td>{{item.price ? `$ ${Number(item.price) / 100 || ''}` : ''}}</b-td>
-                <b-th rowspan="999" v-if="index === 0">
-                  <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="editTimeFun">编辑</b-button>
-                  <b-button variant="flat-primary" class="p-0 ws-noWrp ml-40" @click="deleteTimeFun">{{$t('delete')}}</b-button>
-                </b-th>
-              </b-tr>
-            </b-tbody>
-          </b-table-simple>
+          <TimeTable
+            v-show="timeTable.length"
+            :tableData="timeTable"
+            @edit="editTimeFun"
+            @delete="deleteTimeFun"
+          ></TimeTable>
         </b-col>
       </b-row>
       <LineTitle title="打印相关" class="mt-40 mb-20 menuPopupPos" id="menuPrint"></LineTitle>
@@ -87,7 +65,7 @@
       ref="AddTimeModal"
       :availableType.sync="availableType"
       :modalTitle="modalTitle"
-      :salesTimeType.sync="salesTimeType"
+      @cancel="timeModalCancelFun"
       :timeTable.sync="timeTable"
     ></AddTimeModal>
   </div>
@@ -95,13 +73,15 @@
 
 <script>
   import {salesclass_list} from '@/api/modules/product'
-  import AddTimeModal from './AddTimeModal'
+  import AddTimeModal from '../../../components/AddTimeModal'
+  import TimeTable from '../../../components/TimeTable'
   import {mapState} from 'vuex'
   import {formatAMPM} from '@/utils/time'
 
   export default {
     components: {
-      AddTimeModal
+      AddTimeModal,
+      TimeTable
     },
     props: {
       //初始化数据
@@ -127,9 +107,7 @@
         salesTimeType: 1,
         //按周还是按天
         availableType: 1,
-        timeTable: [
-          // {day: '12212', time: '速度是2'},
-        ],
+        timeTable: [],
         salesClassId: null,
         //是否隐藏口味加料库选项的价格
         materialPriceHideEnable: 1,
@@ -210,7 +188,7 @@
       deleteTimeFun() {
         this.$bus.$emit('confirmModal', {
           visible: true,
-          content: '确认要删除该售卖时间？按钮取消、确认？',
+          content: '确认要删除该售卖时间？',
           confirmCallback: (hideModal) => {
             this.salesTimeType = 1
             this.timeTable = []
@@ -236,6 +214,11 @@
         //售卖时间为指定时间,时间的数组为空时显示添加时间弹窗
         if(this.timeTable?.length === 0) {
           this.$refs.AddTimeModal.visible = true
+        }
+      },
+      timeModalCancelFun() {
+        if(this.timeTable?.length === 0) {
+          this.salesTimeType = 1
         }
       }
     }

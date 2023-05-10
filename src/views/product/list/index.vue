@@ -143,7 +143,7 @@
           { text: '餐品'},
           { text: '口味加料库'}
         ],
-        activeIndex: 3
+        activeIndex: 2
       }
     },
     created() {

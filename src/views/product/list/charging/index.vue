@@ -61,7 +61,7 @@
       <template #cell(actions)="{item}">
         <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item.id)">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun">删除</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
       </template>
     </b-table>
     <Pagination
@@ -116,6 +116,17 @@
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
+      orders() {
+        return  {
+          asc: this.sortDesc,
+          column: this.sortBy
+        }
+      }
+    },
+    watch: {
+      orders(newVal) {
+        this.materialPageList()
+      }
     },
     mounted() {
       this.$bus.$on('materialPageList', this.materialPageList)
@@ -132,12 +143,7 @@
             merchantId: this.merchantDetail.merchantId,
             name: this.kewords
           },
-          orders: [
-            {
-              asc: this.sortDesc,
-              column: this.sortBy
-            }
-          ],
+          orders: [this.orders],
           ...this.pagination,
           searchCount: true
         }).then(res => {
@@ -168,13 +174,23 @@
         this.curItem = item
         this.$refs.UsageModal.visible = true
       },
-      deleteFun(item) {
+      deleteFun(ids) {
+        ids = ids || this.tableChecked
+        if(!ids.length){
+          this.$message.show({
+            title: '请先勾选相关内容',
+            icon: 'none',
+            variant: 'secondary'
+          })
+          return
+        }
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: '确认要删除已选择的口味加料库？',
-          confirmCallback: (hideModal) => {
+          confirmCallback: (hideModal, showSubmitLoading) => {
+            showSubmitLoading(true)
             material_remove({
-              ids: item ? [item.id] : this.tableChecked,
+              ids,
               merchantId: this.merchantDetail.merchantId
             }).then(res => {
               this.materialPageList()

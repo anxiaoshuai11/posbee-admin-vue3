@@ -1,7 +1,7 @@
 import Vue from 'vue'
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
 
-// 消息提示
+// 消息提示 secondary
 Vue.prototype.$message = {
   show({title, icon, text, variant,}, position) {
     Vue.prototype.$toast(
