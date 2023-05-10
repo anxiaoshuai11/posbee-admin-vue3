@@ -4,12 +4,11 @@
     title="关联情况"
     size="md"
     confirmText="确认"
-    @confirm="submitFun"
     @cancel="visible = false"
   >
     <b-row class="d-flex justify-content-center py-40">
       <b-col lg="8" md="8" sm="12">
-        <div class="mb-40 font-medium-2 font-weight-bolder">葡萄酒</div>
+        <div class="mb-40 font-medium-2 font-weight-bolder">{{curItem.name}}</div>
         <div v-if="usageType === 'meal'">
           <div>
             <div>关联在 <span class="num">2</span> 个餐菜单分组中</div>
@@ -18,20 +17,20 @@
           <div>没有关联任何餐品分组</div>
         </div>
 
-        <div v-if="usageType === 'meal'">
+        <div v-if="usageType === 'meal'" class="mt-40">
           <div>
-            <div class="mt-40">关联了 <span class="num">2</span> 个口味加料库</div>
+            <div>关联了 <span class="num">2</span> 个口味加料库</div>
             <div class="mt-20 font-weight-bolder">Grunch Choice</div>
           </div>
           <div>没有关联任何口味加料库</div>
         </div>
 
-        <div v-if="usageType === 'charging'">
-          <div>
-            <div class="mt-40">关联了 <span class="num">2</span> 个餐品</div>
-            <div class="mt-20 font-weight-bolder">Grunch Choice</div>
+        <div v-if="usageType === 'charging'" class="mt-40">
+          <div v-if="usageArr.length">
+            <div>关联了 <span class="num">{{usageArr.length}}</span> 个餐品</div>
+            <div class="mt-20 font-weight-bolder" v-for="item in usageArr" :key="item.mealId">{{item.name}}</div>
           </div>
-          <div>没有关联任何餐品</div>
+          <div v-else>没有关联任何餐品</div>
         </div>
       </b-col>
     </b-row>
@@ -39,7 +38,7 @@
       <b-button
         class="resetBtn cancel-btn mr-20 px-40"
         variant="outline-primary"
-        @click="cancelBtn"
+        @click="visible = false"
       >我知道了
       </b-button>
     </template>
@@ -55,7 +54,7 @@
         type: Object,
         default: () => {}
       },
-      //关联类型
+      //关联类型charging,meal
       usageType: {
         type: String,
         default: 'none'
@@ -63,7 +62,7 @@
     },
     data() {
       return {
-        visible: true,
+        visible: false,
         //关联情况
         usageArr: []
       }
@@ -73,14 +72,19 @@
         if(!newVal) {
           return
         }
-        material_ass(this.curItem.id).then(res => {
-          console.log('==res', res)
-        })
+        if(this.usageType === 'charging') {
+          this.getMaterialAss()
+        }
+        if(this.usageType === 'meal') {
+
+        }
       }
     },
     methods: {
-      submitFun() {
-
+      getMaterialAss() {
+        material_ass(this.curItem.id).then(res => {
+          this.usageArr = res || []
+        })
       }
     }
   }

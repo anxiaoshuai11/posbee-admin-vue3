@@ -147,9 +147,6 @@ export default {
       this.$emit('input', newVal)
     },
   },
-  mounted() {
-    console.log("====sdfdsfsdf", this.$slots)
-  },
   methods: {
     cancelBtn() {
       this.$emit('cancel')
