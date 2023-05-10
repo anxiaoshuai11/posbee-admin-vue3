@@ -3,7 +3,6 @@
   <Modal
     v-model="visible"
     title="复制已有分组"
-    no-close-on-backdrop
     size="lg"
     confirm-text="确认"
     @confirm="submitFun"

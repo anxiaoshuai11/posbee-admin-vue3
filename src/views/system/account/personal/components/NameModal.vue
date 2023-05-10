@@ -3,7 +3,6 @@
   <Modal
     v-model="visible"
     :title="$t('editName')"
-    no-close-on-backdrop
     size="md"
     @confirm="submitFun"
     @cancel="visible = false"

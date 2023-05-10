@@ -2,7 +2,6 @@
   <!--到达状态-->
   <Modal
     v-model="visible"
-    noCloseOnBackdrop
     :title="$t('arrivalState')"
     size="md"
     @confirm="confirm"

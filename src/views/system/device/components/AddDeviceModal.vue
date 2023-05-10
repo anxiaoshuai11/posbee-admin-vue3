@@ -3,7 +3,6 @@
   <Modal
     v-model="visible"
     :title="$t('addEquipment')"
-    no-close-on-backdrop
     :confirm-text="confirmText"
     class="add-device-modal"
     @confirm="submitFun"

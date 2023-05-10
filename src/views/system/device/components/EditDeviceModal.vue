@@ -3,7 +3,6 @@
   <Modal
     v-model="visible"
     :title="$t('editingEquipment')"
-    no-close-on-backdrop
     size="lg"
     :confirm-text="$t('save')"
     @confirm="submitFun"

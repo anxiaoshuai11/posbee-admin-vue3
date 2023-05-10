@@ -89,7 +89,7 @@ export default {
     // 通过单击背景禁用关闭模式的功能
     noCloseOnBackdrop: {
       type: Boolean,
-      default: false,
+      default: true,
     },
     // modal的尺寸
     size: {

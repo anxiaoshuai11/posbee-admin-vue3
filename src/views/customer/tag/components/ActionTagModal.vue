@@ -2,7 +2,6 @@
   <Modal
     v-model="visible"
     :title="modalTitle"
-    noCloseOnBackdrop
     size="lg"
     @confirm="submitFun"
     @cancel="visible = false"

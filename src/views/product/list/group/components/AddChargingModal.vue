@@ -2,7 +2,6 @@
   <Modal
     v-model="visible"
     title="添加口味加料库"
-    no-close-on-backdrop
     size="lg"
     confirm-text="添加"
     @confirm="submitFun"

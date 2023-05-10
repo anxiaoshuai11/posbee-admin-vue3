@@ -1,7 +1,6 @@
 <template>
   <Modal
     v-model="visible"
-    noCloseOnBackdrop
     title="选择分组"
     size="lg"
     confirmText="下一步"

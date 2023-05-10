@@ -16,7 +16,6 @@
     <Modal
       v-model="cropperVisible"
       title=""
-      no-close-on-backdrop
       size="lg"
       confirm-text="确认"
       @confirm="submitFun"
@@ -67,7 +66,6 @@
     <Modal
       v-model="previewVisible"
       title=""
-      no-close-on-backdrop
       size="lg"
       confirm-text="确认"
       @cancel="previewVisible = false"

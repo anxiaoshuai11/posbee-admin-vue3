@@ -2,7 +2,6 @@
   <!--编辑备注-->
   <Modal
     v-model="visible"
-    noCloseOnBackdrop
     :title="$t('editRemark')"
     size="md"
     @confirm="$emit('confirm', remark)"

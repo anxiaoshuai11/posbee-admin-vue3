@@ -3,7 +3,6 @@
   <Modal
     v-model="visible"
     :title="modalTitle"
-    noCloseOnBackdrop
     @confirm="confirmFun"
     @cancel="visible = false"
   >

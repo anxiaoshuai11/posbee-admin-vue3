@@ -1,7 +1,6 @@
 <template>
   <Modal
     v-model="value"
-    noCloseOnBackdrop
     :title="title"
     size="md"
     @confirm="$emit('confirm', sortList)"

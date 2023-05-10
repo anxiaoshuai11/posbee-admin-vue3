@@ -54,7 +54,7 @@
         </div>
       </template>
       <template #cell(actions)="{item}">
-        <b-button variant="flat-primary" class="p-0" @click="">使用情况</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item.id)">编辑</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
       </template>
@@ -64,6 +64,7 @@
       :totalRows="totalRows"
       @pagination="paginationFun"
     />
+    <UsageModal ref="UsageModal" :curItem="curItem"></UsageModal>
   </div>
 </template>
 
@@ -72,8 +73,12 @@
   import {material_page} from '@/api/modules/product'
   import {tableChecked} from '@/mixins/tableChecked'
   import {formatAMPM} from '@/utils/time'
+  import UsageModal from './components/UsageModal'
 
   export default {
+    components: {
+      UsageModal
+    },
     mixins: [tableChecked],
     filters: {
       formatAMPM
@@ -100,6 +105,7 @@
           pageNum: 1,
           pageSize: 10
         },
+        curItem: {}
       }
     },
     computed: {
@@ -137,12 +143,6 @@
           })
         })
       },
-      checkAllChange(val) {
-        //取消全选的时候清除tableChecked
-        if (!val) {
-          this.tableChecked = []
-        }
-      },
       paginationFun(val) {
         this.pagination = val
         this.materialPageList()
@@ -152,6 +152,10 @@
           visible: true,
           id
         })
+      },
+      usageFun(item) {
+        this.curItem = item
+        this.$refs.UsageModal.visible = true
       }
     }
   }

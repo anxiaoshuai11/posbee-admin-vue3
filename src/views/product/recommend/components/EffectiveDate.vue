@@ -1,7 +1,6 @@
 <template>
   <Modal
     v-model="visible"
-    noCloseOnBackdrop
     title="选择生效日期"
     size="md"
     confirmText="确认"

@@ -1,7 +1,6 @@
 <template>
   <Modal
     v-model="visible"
-    noCloseOnBackdrop
     :title="modalTitle"
     size="lg"
     @confirm="saveFun"

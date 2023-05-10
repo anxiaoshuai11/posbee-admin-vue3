@@ -2,7 +2,6 @@
   <Modal
     v-model="visible"
     title="账单邮箱设置"
-    noCloseOnBackdrop
     size="md"
     @confirm="submitFun"
     @cancel="visible = false"

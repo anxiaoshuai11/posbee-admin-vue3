@@ -2,7 +2,6 @@
   <!--新增等位页面选项-->
   <Modal
     v-model="visible"
-    noCloseOnBackdrop
     :title="$t('addedOptionEquipage')"
     size="lg"
     @confirm="submitBtn"

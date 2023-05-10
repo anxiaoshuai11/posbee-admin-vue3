@@ -161,3 +161,10 @@ export function material_update(data) {
     data
   })
 }
+//查询单个口味加料库的餐品关联情况[口味加料库]/material/ass/{materialId}
+export function material_ass(materialId) {
+  return request({
+    url: `material/ass/${materialId}`,
+    method: 'post'
+  })
+}

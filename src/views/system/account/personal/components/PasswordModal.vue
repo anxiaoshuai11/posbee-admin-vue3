@@ -3,7 +3,6 @@
   <Modal
     v-model="visible"
     :title="$t('editPassword')"
-    no-close-on-backdrop
     size="md"
     @confirm="submit"
     @cancel="visible = false"

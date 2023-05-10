@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="isAddModal"  title="添加黑名单" confirmText="加入黑名单" @confirm="$emit('confirm', remark)" @cancel="dialogClose">
+    <Modal v-model="isAddModal"  title="添加黑名单" confirmText="加入黑名单" @confirm="$emit('confirm', remark)" @cancel="">
         <validation-observer ref="addNewRules" tag="form">
         <b-form @submit.prevent>
             <b-row>

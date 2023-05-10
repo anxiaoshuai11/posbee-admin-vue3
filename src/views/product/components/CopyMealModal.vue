@@ -3,7 +3,6 @@
   <Modal
     v-model="visible"
     :title="modalTitle"
-    no-close-on-backdrop
     size="lg"
     confirm-text="确认"
     @confirm="submitFun"

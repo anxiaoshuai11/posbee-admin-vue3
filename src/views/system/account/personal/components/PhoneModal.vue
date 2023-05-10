@@ -3,7 +3,6 @@
   <Modal
     v-model="visible"
     :title="$t('editMobile')"
-    no-close-on-backdrop
     size="md"
     :confirm-text="confirmText"
     @confirm="submitFun"
