@@ -26,11 +26,13 @@
       {{ content }}
     </div>
     <slot v-if="modalType !== 'confirm'" />
+    <!--footer插槽-->
     <template v-slot:modal-footer>
-      <div v-if="modalType === 'confirm'">
+      <slot name="footer"></slot>
+      <div v-if="modalType === 'confirm' && !$slots.footer">
         <!--取消-->
         <b-button
-          class="resetBtn w-94 cancel-btn mr-20"
+          class="resetBtn ws-noWrp cancel-btn mr-20"
           variant="outline-primary"
           @click="cancelBtn"
         >{{ $t('cancel') }}
@@ -38,22 +40,21 @@
         <b-button
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
           variant="primary"
-          class="w-94"
+          class="ws-noWrp"
           @click="$emit('confirm', hideModal)"
         >{{ $t('confirmBtn') }}
         </b-button>
       </div>
-      <div>
+      <div v-if="modalType === 'default' && !$slots.footer">
         <!--关闭-->
         <b-button
           v-if="showCancelBtn"
-          class="resetBtn w-94 cancel-btn mr-20"
+          class="resetBtn ws-noWrp cancel-btn mr-20"
           variant="outline-primary"
           @click="$emit('cancel')"
-        >{{ $t('closeBtn') }}
+        >{{ cancelText ||  $t('closeBtn') }}
         </b-button>
         <b-button
-          v-if="modalType === 'default'"
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
           variant="primary"
           class="ws-noWrp pl-32 pr-32"
@@ -101,6 +102,10 @@ export default {
       type: String,
       default: '',
     },
+    cancelText: {
+      type: String,
+      default: '',
+    },
     value: {
       type: Boolean,
       default: false,
@@ -128,7 +133,7 @@ export default {
         return true
       }
       return false
-    },
+    }
   },
   watch: {
     value: {
@@ -141,6 +146,9 @@ export default {
       this.$emit('visibleChange', newVal)
       this.$emit('input', newVal)
     },
+  },
+  mounted() {
+    console.log("====sdfdsfsdf", this.$slots)
   },
   methods: {
     cancelBtn() {

@@ -64,7 +64,7 @@
       :totalRows="totalRows"
       @pagination="paginationFun"
     />
-    <UsageModal ref="UsageModal" :curItem="curItem"></UsageModal>
+    <UsageModal ref="UsageModal" usageType="charging" :curItem="curItem"></UsageModal>
   </div>
 </template>
 
@@ -73,7 +73,7 @@
   import {material_page} from '@/api/modules/product'
   import {tableChecked} from '@/mixins/tableChecked'
   import {formatAMPM} from '@/utils/time'
-  import UsageModal from './components/UsageModal'
+  import UsageModal from '../../components/UsageModal'
 
   export default {
     components: {
