@@ -51,7 +51,8 @@
   import {mapState} from 'vuex'
   import {
     material_create,
-    material_detail
+    material_detail,
+    material_update
   } from '@/api/modules/product'
 
   export default {
@@ -97,6 +98,7 @@
               this.$refs[item].resetData()
             })
           }else {
+            this.showLoading = false
             this.$refs.subNav.toPageTopFun()
           }
           //编辑
@@ -155,16 +157,22 @@
           let mealList = this.$refs.AssociatedMeal.sortList
           let channelIds = this.$refs.Channel.channelIds
 
+          optionList = optionList.map(item => {
+            if(this.actionPopup.id) {
+              item.materialId = this.actionPopup.id
+            }
+            item.merchantId = this.merchantDetail.merchantId
+            item.price = parseInt(Number(item.price) * 100)
+            return item
+          })
+
           let assMaterialDTO = {
             //勾选的渠道ids
             channelIds,
             //关联的餐品添加修改列表
             mealList,
             //选项列表(价格为分)
-            optionList: optionList.map(item => {
-              item.price = parseInt(Number(item.price) * 100)
-              return item
-            })
+            optionList
           }
           let params = {
             assMaterialDTO,
@@ -174,13 +182,33 @@
             //打印机编号集,数组[1,2,3]
             // printerNums: JSON.stringify([])
           }
-          this.createChargingFun(params)
+          if(this.actionPopup.id) {
+            this.materialUpdateFun(params)
+          }else {
+            this.createChargingFun(params)
+          }
         })
       },
+      //新建
       createChargingFun(params) {
         material_create(params).then(res => {
           this.showLoading = false
           //更新列表
+          this.$bus.$emit('materialPageList')
+          this.$store.commit('chargingList/SET_ACTION_POPUP', {
+            visible: false
+          })
+          this.$message.success()
+        }).catch(err => {
+          this.showLoading = false
+        })
+      },
+      //编辑
+      materialUpdateFun(params) {
+        material_update({
+          ...params,
+          id: this.actionPopup.id
+        }).then(res => {
           this.$bus.$emit('materialPageList')
           this.$store.commit('chargingList/SET_ACTION_POPUP', {
             visible: false

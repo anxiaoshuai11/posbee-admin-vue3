@@ -154,3 +154,10 @@ export function material_detail(id) {
 }
 
 //修改口味加料库[新建/编辑口味加料库]/material/update
+export function material_update(data) {
+  return request({
+    url: `material/update`,
+    method: 'put',
+    data
+  })
+}

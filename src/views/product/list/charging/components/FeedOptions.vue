@@ -58,7 +58,6 @@
 
 <script>
   import {sortTable} from '@/mixins/sortTable'
-  import {mapState} from 'vuex'
 
   export default {
     props: {
@@ -79,12 +78,12 @@
         optionList: [],
       }
     },
-    computed: {
-      ...mapState('user', ['merchantDetail']),
-    },
     watch: {
       initData(newVal) {
-        this.optionList = newVal.optionList || []
+        this.optionList = newVal.optionList?.map(item => {
+          item.price = Number(item.price) / 100
+          return item
+        })
       }
     },
     mounted() {
@@ -100,7 +99,7 @@
           name: '',
           price: '',
           isDelete: 0,
-          merchantId: this.merchantDetail.merchantId
+          // merchantId: this.merchantDetail.merchantId
           // materialId: ''
           //id
         })
