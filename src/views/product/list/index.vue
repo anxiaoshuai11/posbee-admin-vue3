@@ -85,7 +85,7 @@
       </template>
       <template slot="right" v-if="activeIndex === 3">
         <b-button
-          @click=""
+          @click="$refs.Charging.deleteFun()"
           class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
           variant="outline-primary">
           删除
@@ -102,7 +102,7 @@
     <Menu ref="Menu" v-show="activeIndex === 0"></Menu>
     <Group v-show="activeIndex === 1"></Group>
     <Meal v-show="activeIndex === 2"></Meal>
-    <Charging v-show="activeIndex === 3"></Charging>
+    <Charging ref="Charging" v-show="activeIndex === 3"></Charging>
     <!--新建菜单-->
     <MenuActionPopup ref="MenuActionPopup"></MenuActionPopup>
     <!--新建菜单分组-->

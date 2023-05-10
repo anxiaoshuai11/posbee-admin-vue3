@@ -72,6 +72,7 @@
         posClass: 'chargingAddPos',
         positionId: '',
         rootMargin: '1px 0% -45% 0%',
+
         showLoading: false,
         //编辑
         baseData: {},
@@ -97,13 +98,13 @@
             arr.map(item => {
               this.$refs[item].resetData()
             })
+            //编辑
+            if(newVal.id){
+              this.materialDetailFun(newVal.id)
+            }
           }else {
             this.showLoading = false
             this.$refs.subNav.toPageTopFun()
-          }
-          //编辑
-          if(newVal.id){
-            this.materialDetailFun(newVal.id)
           }
         },
         deep: true

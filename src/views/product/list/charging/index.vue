@@ -11,13 +11,18 @@
         </b-col>
         <b-col lg="9" md="6" sm="12" class="pl-40">
           <b-button
+            @click="searchFun"
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-94"
-          >
-            查询
+          >查询
           </b-button>
-          <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary">重置</b-button>
+          <b-button
+            @click="kewords = ''"
+            class="resetBtn w-94 cancel-btn ml-20"
+            variant="outline-primary"
+          >重置
+          </b-button>
         </b-col>
       </b-row>
     </b-form-group>
@@ -56,7 +61,7 @@
       <template #cell(actions)="{item}">
         <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item.id)">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun">删除</b-button>
       </template>
     </b-table>
     <Pagination
@@ -74,6 +79,7 @@
   import {tableChecked} from '@/mixins/tableChecked'
   import {formatAMPM} from '@/utils/time'
   import UsageModal from '../../components/UsageModal'
+  import {material_remove} from '@/api/modules/product'
 
   export default {
     components: {
@@ -135,6 +141,7 @@
           ...this.pagination,
           searchCount: true
         }).then(res => {
+          this.totalRows = res.total
           this.tableData = res.list?.map(item => {
             item.optionTextArr = item.optionList.map(obj => {
               return `${obj.name}(¥${obj.price / 100})`
@@ -142,6 +149,10 @@
             return item
           })
         })
+      },
+      searchFun() {
+        this.pagination.pageNum = 1
+        this.materialPageList()
       },
       paginationFun(val) {
         this.pagination = val
@@ -156,6 +167,22 @@
       usageFun(item) {
         this.curItem = item
         this.$refs.UsageModal.visible = true
+      },
+      deleteFun(item) {
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: '确认要删除已选择的口味加料库？',
+          confirmCallback: (hideModal) => {
+            material_remove({
+              ids: item ? [item.id] : this.tableChecked,
+              merchantId: this.merchantDetail.merchantId
+            }).then(res => {
+              this.materialPageList()
+              this.$message.success()
+              hideModal()
+            })
+          }
+        })
       }
     }
   }

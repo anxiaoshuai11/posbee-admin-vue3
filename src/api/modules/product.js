@@ -168,3 +168,12 @@ export function material_ass(materialId) {
     method: 'post'
   })
 }
+
+//删除口味加料库[口味加料库]/material/remove/{id}
+export function material_remove(data) {
+  return request({
+    url: `material/remove`,
+    method: 'delete',
+    data
+  })
+}

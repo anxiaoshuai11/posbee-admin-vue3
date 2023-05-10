@@ -11,6 +11,7 @@ export const pagePosition = {
       // posClass: 'waitClass'
       // positionId: ''
       // rootMargin: '1px 0% -40% 0%'
+      // threshold" 1
     }
   },
   mounted() {
@@ -18,22 +19,29 @@ export const pagePosition = {
       this.initPosition()
     })
   },
+  beforeDestroy() {
+    Array.from(this.positionDomArr, item => this.observer.unobserve(item))
+  },
   methods: {
-    setPagePositionFun(positionDom) {
+    setPagePositionFun(domArr) {
       let rootMargin = this.rootMargin || '1px 0% -40% 0%'
-      const observer = new IntersectionObserver((item) => {
+      this.observer = new IntersectionObserver((item) => {
         item.forEach((entry) => {
           if(entry.isIntersecting) {
             this.positionId = entry.target.id
           }
         })
-      },{rootMargin})
-      Array.from(positionDom, item => observer.observe(item))
+      },{
+        root: document.getElementById(this.scrollContainerId),
+        rootMargin,
+        threshold: this.threshold || 0
+      })
+      Array.from(domArr, item => this.observer.observe(item))
     },
     //初始化
     initPosition() {
-      let positionDom = document.querySelectorAll(`.${this.posClass}`)
-      this.setPagePositionFun(positionDom)
+      this.positionDomArr = document.querySelectorAll(`.${this.posClass}`)
+      this.setPagePositionFun(this.positionDomArr)
     },
   }
 }
