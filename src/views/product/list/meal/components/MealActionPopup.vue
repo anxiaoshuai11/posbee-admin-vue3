@@ -48,7 +48,7 @@
   import BaseSetting from './BaseSetting'
   import PriceTax from './PriceTax'
   import Charging from './Charging'
-  import Channel from './Channel'
+  import Channel from '../../../components/Channel'
   import AdvancedSetting from './AdvancedSetting'
   import {pagePosition} from '@/mixins/pagePosition'
   import {meal_create} from '@/api/modules/product'
@@ -86,6 +86,9 @@
           }
           this.showLoading = true
           let baseForm = this.$refs.BaseSetting.baseForm
+          let pariceTaxForm = this.$refs.PriceTax.pariceTaxForm
+          let materilalAddList = this.$refs.Charging.sortList
+          let channelIds = this.$refs.Channel.channelIds
 
         })
       }

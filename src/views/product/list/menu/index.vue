@@ -79,10 +79,10 @@
   } from '@/api/modules/product'
   import {mapState} from 'vuex'
   import {formatAMPM} from '@/utils/time'
-  import {tableChecked} from '@/mixins/tableChecked'
+  import {tableCheck} from '@/mixins/tableCheck'
 
   export default {
-    mixins: [tableChecked],
+    mixins: [tableCheck],
     data() {
       this.tableColumns = [
         { key: 'check', label: '', width: '50px' },

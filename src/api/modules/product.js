@@ -179,6 +179,16 @@ export function material_remove(data) {
   })
 }
 
+//获取商家所有的口味加料库[添加已有口味加料库]/material/all
+export function material_all(data) {
+  return request({
+    url: `material/all`,
+    method: 'post',
+    data
+  })
+}
+
+
 /*====================餐品===========================*/
 //添加新餐品[餐品列表]/meal/create
 export function meal_create(data) {

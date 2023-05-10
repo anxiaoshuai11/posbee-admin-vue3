@@ -7,7 +7,7 @@
           label-for="input-default"
           class="m-0"
         >
-          <b-form-input v-model="kewords" placeholder="请输入菜单分组名称"/>
+          <b-form-input v-model="keyword" placeholder="请输入菜单分组名称"/>
         </b-form-group>
       </b-col>
       <b-col lg="2" md="6" sm="12">
@@ -71,7 +71,7 @@
         <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{item}">
-        <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
+        <b-form-checkbox-group v-model="tableChecked" @change="checkboxChangeFun">
           <b-form-checkbox :value="item.id"></b-form-checkbox>
         </b-form-checkbox-group>
       </template>
@@ -107,7 +107,9 @@
 </template>
 
 <script>
+  import {tableCheck} from '@/mixins/tableCheck'
   export default {
+    mixins: [tableCheck],
     data() {
       this.tableColumns = [
         { key: 'check', label: '', width: '50px' },
@@ -133,7 +135,7 @@
         {label: '特定时间价格', value: 3},
       ]
       return  {
-        kewords: '',
+        keyword: '',
         tableData: [
           {id: 1, name: '111', sort: 1, createdTime: Date.now()},
           {id: 2, name: '111', sort: 1, createdTime: Date.now()},
@@ -141,7 +143,7 @@
         ],
         totalRows: 0,
         //选中
-        selectedArr: [],
+        tableChecked: [],
         //排序类型
         sortBy: 'creatTime',
         //默认降序
@@ -153,36 +155,12 @@
         inventory: {label: '所有', value: 0},
       }
     },
-    computed: {
-      isCheckAll: {
-        get() {
-          const {tableData, selectedArr} = this
-          return tableData.length && selectedArr.length === tableData?.length
-        },
-        set(val) {
-          if (val) {
-            this.selectedArr = this.tableData.map(item => {
-              return item.id
-            })
-          }
-        }
-      }
-    },
-    mounted() {
-
-    },
     methods: {
-      checkAllChange(val) {
-        //取消全选的时候清除selectedArr
-        if (!val) {
-          this.selectedArr = []
-        }
-      },
       paginationFun(val) {
 
       },
       checkboxChangeFun() {
-        console.log('===this',this.selectedArr)
+        console.log('===this',this.tableChecked)
       },
       tableHeaderChange() {
 

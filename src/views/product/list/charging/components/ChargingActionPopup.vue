@@ -42,7 +42,7 @@
 <script>
   import {navOptions} from './nav'
   import BaseSetting from './BaseSetting'
-  import Channel from './Channel'
+  import Channel from '../../../components/Channel'
   import {pagePosition} from '@/mixins/pagePosition'
   import FeedOptions from './FeedOptions'
   import OptionSetting from './OptionSetting'

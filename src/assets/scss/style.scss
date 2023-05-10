@@ -494,7 +494,7 @@ WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BET
 }
 //设置全局table头的字体颜色
 [role="columnheader"]{
-  color: #999999;
+  color: #999999 !important;
 }
 //设置全局table中checkbox的宽度
 [aria-label="Check"]{

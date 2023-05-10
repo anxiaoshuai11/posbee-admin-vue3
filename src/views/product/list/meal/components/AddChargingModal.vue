@@ -13,27 +13,21 @@
           <b-form-group label="口味加料库名称" class="w-100 p-0">
             <b-row class="p-0 m-0">
               <b-col lg="6" md="6" sm="12" class="p-0">
-                <validation-provider
-                  #default="{ errors }"
-                  name="口味加料库名称"
-                  rules="required"
-                >
-                  <b-form-input v-model="name" placeholder="请输入口味加料库名称"/>
-                  <small class="text-danger">{{ errors[0] }}</small>
-                </validation-provider>
+                <b-form-input v-model="keyword" placeholder="请输入口味加料库名称"/>
               </b-col>
               <b-col lg="4" md="6" sm="6" class="ml-16">
                 <b-button
                   v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                   variant="primary"
                   class="px-34"
-                >
-                  查询
+                  @click="searchFun"
+                >查询
                 </b-button>
                 <b-button
+                  @click="keyword = ''"
                   class="cancel-btn ml-20 px-34"
-                  variant="outline-primary">
-                  重置
+                  variant="outline-primary"
+                >重置
                 </b-button>
               </b-col>
             </b-row>
@@ -53,10 +47,14 @@
             primary-key="id"
             no-sort-reset
             hover
+            sticky-header="48vh"
             :empty-text="$t('tableNoData')"
           >
+            <template v-slot:head(check)="{item}">
+              <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+            </template>
             <template #cell(check)="{item}">
-              <b-form-checkbox-group v-model="selectedArr">
+              <b-form-checkbox-group v-model="tableChecked">
                 <b-form-checkbox :value="item.id"></b-form-checkbox>
               </b-form-checkbox-group>
             </template>
@@ -68,29 +66,65 @@
 </template>
 
 <script>
+  import {material_all} from '@/api/modules/product'
+  import {mapState} from 'vuex'
+  import {tableCheck} from '@/mixins/tableCheck'
 
   export default {
+    props: {
+      sortList: {
+        type: Array,
+        default: () => []
+      }
+    },
+    mixins: [tableCheck],
     data() {
       this.tableColumns = [
         {key: 'check', label: ''},
         {key: 'name', label: '口味加料库名称'},
-        {key: 'option', label: '口味加料库选项'},
+        {key: 'optionListText', label: '口味加料库选项'},
       ]
       return {
         visible: false,
-        tableData: [
-          {id: 1, name: '1111', option: 'sfdsfsf'}
-        ],
-        selectedArr: [],
-        name: ''
+        tableData: [],
+        tableChecked: [],
+        keyword: ''
+      }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
+    watch: {
+      visible(newVal) {
+        if(!newVal) {
+          Object.assign(this.$data, this.$options.data())
+          return
+        }
+        this.tableChecked = this.sortList.map(item => {
+          return item.id
+        })
+        this.searchFun()
       }
     },
     methods: {
       submitFun() {
-        this.$refs.chargingRules.validate().then((success) => {
-          if(!success) {
-            return
-          }
+        this.visible = false
+        let list = this.tableChecked.map(id => {
+          return this.tableData.find(item => item.id === id)
+        })
+        this.$emit('update:sortList', list)
+      },
+      searchFun() {
+        material_all({
+          merchantId: this.merchantDetail.merchantId,
+          name: this.keyword
+        }).then(res => {
+          this.tableData = res?.map(item => {
+            item.optionListText = item.optionList?.map(obj => {
+              return `${obj.name}(¥${Number(obj.price) / 100})`
+            }).join('、')
+            return item
+          })
         })
       }
     }

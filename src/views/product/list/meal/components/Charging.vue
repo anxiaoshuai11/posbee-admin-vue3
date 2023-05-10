@@ -19,8 +19,8 @@
           <template #cell(sort)="{item}">
             <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
           </template>
-          <template #cell(actions)="{item}">
-            <b-button variant="flat-primary" class="p-0" @click="deleteFun">删除</b-button>
+          <template #cell(actions)="{item, index}">
+            <b-button variant="flat-primary" class="p-0" @click="deleteFun(index)">删除</b-button>
           </template>
         </b-table>
       </b-col>
@@ -31,7 +31,7 @@
       @click="$refs.AddChargingModal.visible = true">
       添加口味加料库
     </b-button>
-    <AddChargingModal ref="AddChargingModal"></AddChargingModal>
+    <AddChargingModal ref="AddChargingModal" :sortList.sync="sortList"></AddChargingModal>
   </div>
 </template>
 
@@ -47,29 +47,19 @@
       this.tableColumns = [
         {key: 'sort', label: ''},
         {key: 'name', label: '口味加料库名称'},
-        {key: 'option', label: '口味加料库选项'},
+        {key: 'optionListText', label: '口味加料库选项'},
         {key: 'actions', label: '操作'},
       ]
       return {
-        sortList: [
-          {id: 1, name: '1111', option: 'sfdsfsf'},
-          {id: 2, name: '222', option: 'sfdsfsf'},
-          {id: 3, name: '33333', option: 'sfdsfsf'},
-        ],
+        sortList: []
       }
     },
     mounted() {
       this.initSort(this.$refs.dragTable)
     },
     methods: {
-      deleteFun() {
-        this.$bus.$emit('confirmModal', {
-          visible: true,
-          content: '确认删除吗？',
-          confirmCallback: () => {
-
-          }
-        })
+      deleteFun(index) {
+        this.sortList.splice(index, 1)
       }
     }
   }

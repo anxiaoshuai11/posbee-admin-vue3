@@ -16,7 +16,10 @@
           :key="index"
           @change="taxChangeFun"
         >
-          {{item.taxName}}
+          <span v-if="item.taxRate">
+            <span>{{item.taxName}}</span>
+            <span>({{item.taxRate}}%)</span>
+          </span>
         </b-form-checkbox>
       </b-col>
     </b-row>
@@ -42,7 +45,11 @@
       }
     },
     computed: {
-      ...mapState('user', ['merchantDetail'])
+      ...mapState('user', ['merchantDetail']),
+      //免税的id
+      isTaxExemptId() {
+        return this.taxListMap.find(item => item.isTaxExempt === 1)
+      }
     },
     watch: {
       initData(newVal) {
@@ -64,10 +71,10 @@
         })
       },
       taxChangeFun(val) {
-        if(val[val.length - 1] === 3){
-          this.taxIds = [3]
+        if(val[val.length - 1] === this.isTaxExemptId){
+          this.taxIds = [this.isTaxExemptId]
         }else {
-          this.taxIds = val.filter(item => item !== 3)
+          this.taxIds = val.filter(item => item !== this.isTaxExemptId)
         }
       }
     }

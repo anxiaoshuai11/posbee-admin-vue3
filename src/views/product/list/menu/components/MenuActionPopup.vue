@@ -40,7 +40,7 @@
   import {navOptions} from './nav'
   import BaseSetting from './BaseSetting'
   import Tax from './Tax'
-  import Channel from './Channel'
+  import Channel from '../../../components/Channel'
   import Group from './Group'
   import AdvancedSetting from './AdvancedSetting'
   import {pagePosition} from '@/mixins/pagePosition'

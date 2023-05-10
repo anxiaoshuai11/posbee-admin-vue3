@@ -111,33 +111,36 @@
       <b-form-radio
         v-for="item in inheritOptions"
         class="mb-20"
-        v-model="inheritValue"
+        v-model="taxExtendEnable"
         name="inherit-radios"
         :value="item.value"
         :key="item.value"
       >
         <div class="d-flex">
           <span>{{item.text}}</span>
-          <div v-show="item.value === 1" id="tax-tip" class="popover-icon ml-8"></div>
+          <div v-show="item.value === 1" id="tax-father-tip" class="popover-icon ml-8"></div>
         </div>
       </b-form-radio>
     </div>
-    <b-row class="px-40 mx-0" v-show="inheritValue === 2">
+    <b-row class="px-40 mx-0" v-show="taxExtendEnable === 0">
       <b-col lg="5" md="6" sm="12" class="d-flex bgFAFAFF py-24 pl-20">
         <b-form-checkbox
           class="mr-28"
-          v-for="(item, index) in taxOptions"
-          v-model="taxChecked"
-          :value="item.value"
+          v-for="(item, index) in taxListMap"
+          v-model="taxIds"
+          :value="item.taxId"
           :key="index"
           @change="taxChangeFun"
         >
-          {{item.text}}
+          <span v-if="item.taxRate">
+            <span>{{item.taxName}}</span>
+            <span>({{item.taxRate}}%)</span>
+          </span>
         </b-form-checkbox>
       </b-col>
     </b-row>
     <b-popover
-      target="tax-tip"
+      target="tax-father-tip"
       triggers="hover"
       placement="top"
     >
@@ -156,6 +159,7 @@
   import {mapState} from 'vuex'
   import AddTimeModal from '../../../components/AddTimeModal'
   import TimeTable from '../../../components/TimeTable'
+  import {paymant_setting_tax} from '@/api/modules/product'
 
   export default {
     components: {
@@ -178,12 +182,7 @@
       ]
       this.inheritOptions = [
         {text: '是', value: 1},
-        {text: '否，需要独立做配置', value: 2},
-      ]
-      this.taxOptions = [
-        {text: '税1 (5.61%)', value: 1},
-        {text: '税2 (5.61%)', value: 2},
-        {text: '免税', value: 3}
+        {text: '否，需要独立做配置', value: 0},
       ]
       return {
         //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格
@@ -193,40 +192,65 @@
         mealSpecificationList: [],
         timeTable: [],
         //继承父级税收设置
-        inheritValue: 1,
+        taxExtendEnable: 1,
         //税收独立配置
-        taxChecked: [],
+        taxIds: [],
         //按周还是按天
         availableType: 1,
-        modalTitle: '添加时间'
+        modalTitle: '添加时间',
+        //独立设置税收选项
+        taxListMap: []
       }
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
       //提交的表单信息
       pariceTaxForm() {
-        let obj = {
-          priceStrategyType: this.priceStrategyType
+        const {
+          priceStrategyType,
+          taxExtendEnable,
+          mealSpecificationList,
+          taxIds,
+          basePrice,
+        } = this
+        //处理价格，价格为分
+        let list = this.timeTable.map(item => {
+          item.price = parseInt(Number(item.price) * 100)
+          return item
+        })
+        let priceStrategyJson = JSON.stringify({
+          availableType,
+          list
+        })
+        return {
+          basePrice: priceStrategyType !== 2 ? basePrice : '',
+          priceStrategyType,
+          taxExtendEnable,
+          taxIds: taxExtendEnable === 1 ? [] : taxIds,
+          //多规格
+          mealSpecificationList: priceStrategyType === 2 ? mealSpecificationList : [],
+          //指定时间
+          priceStrategyJson: priceStrategyType === 3 ? priceStrategyJson : ''
         }
-        if(obj.priceStrategyType === 1) {
-          obj.basePrice = this.basePrice
-        }
-        if(obj.priceStrategyType === 2) {
-          obj.mealSpecificationList = this.mealSpecificationList
-        }
-        if(obj.priceStrategyType === 3) {
-          obj.basePrice = this.basePrice
-          obj.priceStrategyJson = JSON.stringify('')
-        }
-        return obj
+      },
+      //免税的id
+      isTaxExemptId() {
+        return this.taxListMap.find(item => item.isTaxExempt === 1)
       }
+    },
+    mounted() {
+      paymant_setting_tax({
+        merchantId: this.merchantDetail.merchantId
+      }).then(res => {
+        this.taxListMap = res.taxListMap[res.taxType] || []
+      })
     },
     methods: {
       taxChangeFun(val) {
-        if(val[val.length - 1] === 3){
-          this.taxChecked = [3]
+        if(val[val.length - 1] === this.isTaxExemptId){
+          this.taxIds = [this.isTaxExemptId]
         }else {
-          this.taxChecked = val.filter(item => item !== 3)
+          this.taxIds = val.filter(item => item !== this.isTaxExemptId)
         }
       },
       addSpecFun() {

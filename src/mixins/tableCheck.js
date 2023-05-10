@@ -4,11 +4,13 @@
 *@description: table列表的多选
 *@param:
 */
-export const tableChecked = {
+export const tableCheck = {
   data() {
     return {
       //tableData
       //tableChecked
+      //是否选中返回当前item对象， 默认返回的是ids
+      // isCheckedObj: true
     }
   },
   computed: {
@@ -20,8 +22,13 @@ export const tableChecked = {
       set(val) {
         if (val) {
           this.tableChecked = this.tableData.map(item => {
-            return item.id
+            if(this.isCheckedObj) {
+              return item
+            }else {
+              return item.id
+            }
           })
+
         }
       }
     }
