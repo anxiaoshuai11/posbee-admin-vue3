@@ -190,10 +190,20 @@ export function material_all(data) {
 
 
 /*====================餐品===========================*/
+
 //添加新餐品[餐品列表]/meal/create
 export function meal_create(data) {
   return request({
     url: `meal/create`,
+    method: 'post',
+    data
+  })
+}
+
+//分页获取餐品列表（模糊搜索）[餐品列表]/meal/page
+export function meal_page(data) {
+  return request({
+    url: `meal/page`,
     method: 'post',
     data
   })

@@ -40,7 +40,7 @@
           :key="index">
           <div class="d-flex align-items-center">
             <feather-icon icon="ListIcon" size="24"/>
-            <span class="align-middle ml-50">{{item.label}}</span>
+            <span class="align-middle ml-50 font-weight-normal">{{item.label}}</span>
           </div>
           <img v-show="item.active" class="item-checked" src="../../assets/image/wait-pre/icon-checked.svg" alt="">
         </div>
@@ -66,7 +66,7 @@
         type: Array,
         default: () => {}
       },
-      //表头的类型服务类型 1-》等位 2-》预约
+      //表头的类型服务类型 1-》等位 2-》预约3->餐品列表
       headerType: {
         type: [Number, String],
         default: ''
@@ -105,6 +105,7 @@
           if(!this.headerType) {
             return
           }
+
           get_table_header({
             merchantId: this.userInfo.merchantId,
             type: this.headerType
@@ -134,8 +135,7 @@
           htmlJson: JSON.stringify(this.columnsArr),
           merchantId: this.userInfo.merchantId,
           type: this.headerType
-        }).then(() => {
-        })
+        }).then(() => {})
       },
       searchFun() {
         if(!this.search.trim()) {
