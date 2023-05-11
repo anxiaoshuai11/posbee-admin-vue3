@@ -4,14 +4,17 @@
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('onlineOrderSwitchSetting')"></LineTitle>
             <b-table :items="items" :fields="fields" outlined responsive="lg" class="mt-2 w-560">
-                <template v-slot:cell(name1)="row">
-                    <b-form-checkbox v-model="row.self" @change="row.toggleDetails"></b-form-checkbox>
+                <template v-slot:cell(dineinEnable)="row">
+                    <b-form-checkbox v-model="row.dineinEnable" @change="row.toggleDetails(row)"></b-form-checkbox>
                 </template>
-                <template v-slot:cell(name2)="row">
-                    <b-form-checkbox v-model="row.name2" @change="row.toggleDetails"></b-form-checkbox>
+                <template v-slot:cell(pickupEnable)="row">
+                    <b-form-checkbox v-model="row.pickupEnable" @change="row.toggleDetails(row)"></b-form-checkbox>
                 </template>
-                <template v-slot:cell(name3)="row">
-                    <b-form-checkbox v-model="row.name3" @change="row.toggleDetails"></b-form-checkbox>
+                <template v-slot:cell(curbsideEnable)="row">
+                    <b-form-checkbox v-model="row.curbsideEnable" @change="row.toggleDetails(row)"></b-form-checkbox>
+                </template>
+                <template v-slot:cell(deliveryEnable)="row">
+                    <b-form-checkbox v-model="row.deliveryEnable" @change="row.toggleDetails(row)"></b-form-checkbox>
                 </template>
             </b-table>
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
@@ -25,13 +28,49 @@
                 </b-form-checkbox>
             </div>
             <div class="color999 mt-2">*如果开启多语言切换功能，则点餐页面会提供切换语言的功能</div>
+            <!-- <div class="d-flex align-items-center mt-2" id="app">
+                <div class="color333 mr-1">{{ languageSwitch ? '选择语言' : '默认语言' }}</div>
+                <v-select style="min-width: 12rem" :multiple="languageSwitch" v-model="langOption"
+                    label="label" :options="foods" :clearable="false">
+                    <template v-slot:option="option">
+                        <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" />
+                        {{ option.label }}
+                    </template>
+                </v-select>
+            </div> -->
             <div class="d-flex align-items-center mt-2">
-                <div class="color333 mr-1">选择语言</div>
-                <v-select class="w-160" v-model="item.start" label="label" :options="foods" :clearable="false" />
+                <div class="color333 mr-1">{{ languageSwitch ? '选择语言' : '默认语言' }}</div>
+                <b-form-group class="w-160 mt-1">
+                    <b-form-tags v-model="langOption" no-outer-focus>
+                        <template v-slot="{ tags, disabled, addTag, removeTag }">
+                            <b-dropdown size="sm" variant="flat-secondary" block menu-class="w-100">
+                                <template v-slot:button-content>
+                                    {{ languageContent }}
+                                </template>
+                                <b-dropdown-item v-for="option in foods" :key="option"
+                                    @click="onOptionClick({option,addTag})">
+                                    <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" />
+                                    {{ option }}
+                                </b-dropdown-item>
+                            </b-dropdown>
+                            <ul v-if="tags.length > 0" class="list-inline d-inline-block mb-1">
+                                <li v-for="tag in tags" :key="tag" class="list-inline-item">
+                                    <b-form-tag :title="tag" :disabled="disabled" variant="primary"
+                                        @remove="removeTag(tag)">
+                                        {{ tag }}
+                                    </b-form-tag>
+                                </li>
+                            </ul>
+                        </template>
+                    </b-form-tags>
+                </b-form-group>
             </div>
-            <div class="d-flex align-items-center mt-2">
+
+
+            <div class="d-flex align-items-center mt-2" v-if="languageSwitch && langOption.length !== 0">
                 <div class="color333 mr-1">已选择</div>
-                <el-tag v-for="item in languageTags" :key="item.label" :type="item.type" closable class="mx-8">
+                <el-tag v-for="item in langOption" :key="item.label" :type="item.type" closable class="mx-8"
+                    @close="deleteTags(item)">
                     {{ item.label }}
                 </el-tag>
             </div>
@@ -62,8 +101,8 @@
             <!--保存-->
             <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
         </div>
-          <!-- 背景图 -->
-          <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
+        <!-- 背景图 -->
+        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('backgroundImage')"></LineTitle>
             <div class="d-flex mt-2 color999 ">
                 <div class="mr-40">
@@ -100,6 +139,10 @@ import WeekSet from '@/components/BusinessHours/WeekSet'
 import OrderNotes from "./orderNotes.vue"
 import { mapState } from 'vuex'
 import { businessHours } from '@/mixins/businessHours'
+import {
+    online_set_get,
+    online_base_post
+} from '@/api/modules/order'
 
 export default {
     components: {
@@ -121,13 +164,14 @@ export default {
             // daySetTimeArr: [],
             // weekSetTimeArr: [],
             fields: [
-                { key: 'name', label: '名称', width: "300px" },
-                { key: 'name1', label: '自提' },
-                { key: 'name2', label: '自营外卖' },
-                { key: 'name3', label: '车道自提' },
+                { key: 'name', label: '名称' },
+                { key: 'dineinEnable', label: '堂食' },
+                { key: 'pickupEnable', label: '自提' },
+                { key: 'curbsideEnable', label: '车道自提' },
+                { key: 'deliveryEnable', label: '外卖' },
             ],
             items: [
-                { isActive: true, age: 40, name: '点餐功能' },
+                { name: '点餐功能' },
             ],
             languageSwitch: false,
             waitSwitch: true,
@@ -141,13 +185,25 @@ export default {
             ],
 
             imageUrl: '',
-            foods: []
+            foods: ["英文(默认)", "简体中文", "俄语"],
+            //语言选项
+            langOption: [],
+
+            // ---------
+            options: ['Apple', 'Orange', 'Banana', 'Lime', 'Peach', 'Chocolate', 'Strawberry'],
+            // codeAdvanceCustom,
+            value: [],
+            languageContent: '默认语言'
         }
     },
     computed: {
-        ...mapState('user', ['userInfo'])
-    },
+        ...mapState('user', ['userInfo']),
 
+
+    },
+    mounted() {
+        this.getOnlineBaseSet()
+    },
     methods: {
         saveBusinessBtn() {
             let baseParams = {
@@ -200,9 +256,36 @@ export default {
             })
         },
         saveIntervalBtn() { },
-        waitSwitchChange() { },
+        waitSwitchChange() {
+            this.langOption = []
+            this.languageSwitch ? this.languageContent = '请选择语言' : this.languageContent = '默认语言'
+        },
         handleAvatarSuccess() { },
         beforeAvatarUpload() { },
+        //获取线上基础设置
+        getOnlineBaseSet() {
+            let params = {
+                merchantId: this.userInfo.merchantId
+            }
+            online_set_get({
+                ...params
+            }).then(res => {
+                console.log(res, '线上设置');
+            }).catch(err => {
+
+            })
+        },
+        deleteTags(tag) {
+            console.log(tag, "tag- delete");
+            this.langOption.splice(this.langOption.indexOf(tag), 1);
+        },
+
+        onOptionClick({option, addTag}) {
+            this.languageContent = '已选择' + this.langOption.length + '项'
+            console.log(option,addTag, "??");
+            addTag(option)
+           
+        },
 
     }
 }
@@ -229,6 +312,14 @@ export default {
     height: 144px;
     font-size: 28px;
     color: #d9d9d9;
+}
+
+#app .dropdown li a {
+    padding: 10px 20px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    font-size: 22em;
 }
 </style>
   

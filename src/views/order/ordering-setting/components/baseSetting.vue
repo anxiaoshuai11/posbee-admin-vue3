@@ -15,7 +15,8 @@
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('merchantsTakeOrdersMethods')"></LineTitle>
             <b-form-group class="mt-16">
-                <b-form-radio-group v-model="propertyPrarms.autoAccept" :options="takeOrdersMethodsOptions"></b-form-radio-group>
+                <b-form-radio-group v-model="propertyPrarms.autoAccept"
+                    :options="takeOrdersMethodsOptions"></b-form-radio-group>
             </b-form-group>
             <div class="color999">自动接单为客户下单后，商家不需要确认订单，直接把订单下发给厨房;手动接单为客户下单后，商家需要手动确认下单后，才会把订单下发给厨房</div>
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
@@ -25,12 +26,58 @@
             <LineTitle :title="$t('numberManage')"></LineTitle>
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">{{ $t('numberManageTip') }}</div>
-                <b-form-input class="w-112" type="number" v-model="propertyPrarms.startNum"  />
+                <b-form-input class="w-112" type="number" v-model="propertyPrarms.startNum" />
             </div>
             <!--保存-->
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
         </div>
 
+        <!-- 订单通知设备失败 -->
+        <div class="default-card mt-1 p-lg-40 p-md-40 p-sm-32 p-xs-28">
+            <LineTitle title="订单通知设备失败"></LineTitle>
+            <b-form-group class="color999 mt-1"
+                label="当门店pad设备状态处于离线，或其他原因导致系统无法通知门店pad打印小票的时候，系统将会根据您配置的电话号码、邮箱给您及时发送订单信息">
+                <b-form-tags no-outer-focus class="pt-1">
+                    <template v-slot="{ removeTag }">
+                        <span class="mr-2">短信</span>
+                        <b-button variant="outline-primary" @click="mobileBtn(1)"><feather-icon icon="PlusIcon" size="16"
+                                class="mr-1" />添加电话</b-button>
+                        <b-button variant="outline-primary" class="ml-1" v-if="mobileOption.length !== 0"
+                            @click="mobileBtn(2)">编辑</b-button>
+                        <ul class="list-inline d-block mt-1">
+                            <li v-for="tag in mobileOption" :key="tag.mobile" class="list-inline-item">
+                                <el-tag :key="tag" @close="removeTag(tag)">
+                                    {{ tags }}
+                                </el-tag>
+                            </li>
+                        </ul>
+                    </template>
+
+                </b-form-tags>
+            </b-form-group>
+            <b-form-group class="color999 mt-1">
+                <b-form-tags no-outer-focus class="pt-1">
+                    <template v-slot="{ removeTag }">
+                        <span class="mr-2">邮箱</span>
+                        <b-button variant="outline-primary" @click="emilBtn(1)"><feather-icon icon="PlusIcon" size="16"
+                                class="mr-1" />添加邮箱</b-button>
+                        <b-button variant="outline-primary" class="ml-1" v-if="emilOption.length !== 0"
+                            @click="emilBtn(2)">编辑</b-button>
+                        <ul class="list-inline d-block mt-1">
+                            <li v-for="tag in emilOption" :key="tag.mobile" class="list-inline-item">
+                                <el-tag :key="tag" @close="removeTag(tag)">
+                                    {{ tag.mobile }}
+                                </el-tag>
+                            </li>
+                        </ul>
+                    </template>
+                </b-form-tags>
+            </b-form-group>
+
+
+        </div>
+        <OrderNoticeFail ref="OrderNoticeFail" :tableColumns="tableColumns"></OrderNoticeFail>
+        <OrderNoticeFail ref="OrderNoticeFail2" :tableColumns="tableColumns"></OrderNoticeFail>
     </div>
 </template>
 <script>
@@ -40,24 +87,33 @@ import {
 } from '@/api/modules/order'
 import { mapState } from 'vuex'
 
+import OrderNoticeFail from './orderNoticeFail.vue'
+
 export default {
-   
+    components: {
+        OrderNoticeFail
+    },
     data() {
         return {
-            propertyPrarms:{
-                estimatesTime: null,
+            propertyPrarms: {
+                estimatesTime: 20,
                 autoAccept: 1,
-                startNum: null
+                startNum: 1
             },
             takeOrdersMethodsOptions: [
                 { text: '自动接单', value: 1 },
-                { text: '手动接单', value: 0 }]
-
+                { text: '手动接单', value: 0 }
+            ],
+            mobileOption: [],
+            emilOption: [],
+            tableColumns:[]
         };
     },
     computed: {
         ...mapState('user', ['userInfo']),
+
     },
+
     mounted() {
         this.getOrderBase()
     },
@@ -78,7 +134,7 @@ export default {
             })
         },
         //保存
-        saveIntervalBtn() { 
+        saveIntervalBtn() {
             let data = {
                 ...this.propertyPrarms,
                 merchantId: this.userInfo.merchantId
@@ -93,7 +149,27 @@ export default {
             }).catch(err => {
                 this.showLoading = false
             })
-        }
+        },
+
+        //添加电话
+        mobileBtn(val) {
+            val === 1 ? this.$refs.OrderNoticeFail.title = '添加电话' : this.$refs.OrderNoticeFail.title = '编辑电话'
+            this.tableColumns = [
+                { key: 'mobile', label: '电话号码' },
+                { key: 'actions', label: '' },
+            ]
+            this.$refs.OrderNoticeFail.visible = true
+        },
+        //添加邮箱
+        emilBtn(val) {
+            val === 1 ? this.$refs.OrderNoticeFail2.title = '添加邮箱' : this.$refs.OrderNoticeFail2.title = '编辑邮箱'
+            this.tableColumns = [
+                { key: 'emil', label: '邮箱' },
+                { key: 'actions', label: '' },
+            ]
+            this.$refs.OrderNoticeFail2.visible = true
+        },
+
     }
 }
 
