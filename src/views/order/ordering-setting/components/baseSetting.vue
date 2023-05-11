@@ -15,7 +15,7 @@
                 </div>
             </validation-provider>
             <!--保存-->
-            <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+            <b-button class="w-94 mt-2" variant="primary" @click="save">{{ $t('save') }}</b-button>
         </div>
 
         <!-- 商家接单方式 -->
@@ -27,16 +27,16 @@
             </b-form-group>
             <div class="color999" v-show="propertyPrarms.autoAccept === 1">自动接单为客户下单后，商家不需要确认订单，直接把订单下发给厨房</div>
             <div class="color999" v-show="propertyPrarms.autoAccept === 0">手动接单为客户下单后，商家需要手动确认下单后，才会把订单下发给厨房</div>
-            <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+            <b-button class="w-94 mt-2" variant="primary" @click="save">{{ $t('save') }}</b-button>
         </div>
         <!-- 单号管理 -->
         <div class="default-card mt-1 p-lg-40 p-md-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('numberManage')"></LineTitle>
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">{{ $t('numberManageTip') }}</div>
-                <validation-provider #default="{ errors }" vid="startNum" :name="$t('startNum')"
-                    rules="positive|integer">
-                    <b-form-input class="w-112" id="startNum" type="number" v-model="propertyPrarms.startNum" placeholder="1~999"/>
+                <validation-provider #default="{ errors }" vid="startNum" :name="$t('startNum')" rules="positive|integer">
+                    <b-form-input class="w-112" id="startNum" type="number" v-model="propertyPrarms.startNum"
+                        placeholder="1~999" />
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
             </div>
@@ -148,8 +148,18 @@ export default {
                 this.showLoading = false
             })
         },
-        //保存
+        //保存单号
         saveIntervalBtn() {
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                //确认单号
+                content: '如果您今天已经有了订单，则该规则将于第二天生效',
+                confirmCallback: () => {
+                    this.save()
+                }
+            })
+        },
+        save() {
             let data = {
                 ...this.propertyPrarms,
                 merchantId: this.userInfo.merchantId
