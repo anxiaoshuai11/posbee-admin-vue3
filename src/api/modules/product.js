@@ -190,11 +190,45 @@ export function material_all(data) {
 
 
 /*====================餐品===========================*/
+
 //添加新餐品[餐品列表]/meal/create
 export function meal_create(data) {
   return request({
     url: `meal/create`,
     method: 'post',
     data
+  })
+}
+
+//分页获取餐品列表（模糊搜索）[餐品列表]/meal/page
+export function meal_page(data) {
+  return request({
+    url: `meal/page`,
+    method: 'post',
+    data
+  })
+}
+
+//根据单个餐品获取详情/meal/detail/{mealId}
+export function meal_detail(mealId) {
+  return request({
+    url: `meal/detail/${mealId}`,
+    method: 'post'
+  })
+}
+
+//修改的单个餐品/meal/update
+export function meal_update(data) {
+  return request({
+    url: `meal/update`,
+    method: 'put',
+    data
+  })
+}
+//自动生成条形码/meal/barcode/create/{merchantId}
+export function meal_barcode_create(merchantId) {
+  return request({
+    url: `meal/barcode/create/${merchantId}`,
+    method: 'post'
   })
 }

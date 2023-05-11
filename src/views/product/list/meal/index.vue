@@ -46,9 +46,15 @@
                 v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                 variant="primary"
                 class="w-94"
+                @click="searchFun"
               >查询
               </b-button>
-              <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary">重置</b-button>
+              <b-button
+                class="resetBtn w-94 cancel-btn ml-20"
+                variant="outline-primary"
+                @click="resetFun"
+              >重置
+              </b-button>
             </b-col>
           </b-row>
         </b-form-group>
@@ -70,14 +76,10 @@
       <template v-slot:head(check)="{item}">
         <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
-      <template #cell(check)="{item}">
-        <b-form-checkbox-group v-model="tableChecked" @change="checkboxChangeFun">
-          <b-form-checkbox :value="item.id"></b-form-checkbox>
-        </b-form-checkbox-group>
-      </template>
-      <template #cell(createTime)="{item}">
-        <div class="ws-noWrp">
-          <div class="color333">{{item.createdTime}}</div>
+      <template v-slot:head(usableSaleNum)="{item}">
+        <div class="d-flex">
+          <span>今日可用库存</span>
+          <div id="sale-num-tip" class="popover-icon ml-8"></div>
         </div>
       </template>
       <template v-slot:head(actions)="{item}">
@@ -85,43 +87,66 @@
           <span>操作</span>
           <TableSet
             size="18"
-            :headerType="1"
+            :headerType="3"
             :defaultColumns="defaultColumns"
             @change="tableHeaderChange">
           </TableSet>
         </div>
       </template>
+      <template #cell(check)="{item}">
+        <b-form-checkbox-group v-model="tableChecked" @change="checkboxChangeFun">
+          <b-form-checkbox :value="item.id"></b-form-checkbox>
+        </b-form-checkbox-group>
+      </template>
+      <template #cell(image)="{item}">
+        <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
+          <img v-if="item.image" :src="item.image" alt="">
+        </b-link>
+      </template>
+      <template #cell(name)="{item}">
+        <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
+         {{ item.name }}
+       </b-link>
+      </template>
+      <template #cell(createTime)="{item}">
+        <div class="ws-noWrp">
+          <div class="color333">{{item.createTime | formatAMPM()}}</div>
+        </div>
+      </template>
+
       <template #cell(actions)="{item}">
         <b-button variant="flat-primary" class="p-0" @click="">使用情况</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="">编辑</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
       </template>
     </b-table>
     <Pagination
       :tableData="tableData"
       :totalRows="totalRows"
-      @pagination="(val) => {}"
+      @pagination="paginationFun"
     />
-
+    <b-popover
+      target="sale-num-tip"
+      triggers="hover"
+      placement="top"
+    >
+      <span>今日可用库存为今天客户还可以下单的库存，如果出现0[负数]，[负数]为餐品数量超过今日库存的数量。</span>
+    </b-popover>
   </div>
 </template>
 
 <script>
+  import {formatAMPM} from '@/utils/time'
   import {tableCheck} from '@/mixins/tableCheck'
+  import {meal_page} from '@/api/modules/product'
+  import {mapState} from 'vuex'
+
   export default {
     mixins: [tableCheck],
+    filters: {
+      formatAMPM
+    },
     data() {
-      this.tableColumns = [
-        { key: 'check', label: '', width: '50px' },
-        {key: 'name', label: '餐品图片'},
-        {key: 'sort', label: '餐品'},
-        {key: 'price', label: '价格'},
-        {key: 'inventoryToday', label: '今日库存'},
-        {key: 'inventory', label: '今日可用库存'},
-        {key: 'shortcutKey', label: '快捷键'},
-        {key: 'createdTime', label: '创建时间'},
-        {key: 'actions', label: '操作'},
-      ]
       this.strategyOption = [
         {label: '所有', value: 0},
         {label: '单规格价格', value: 1},
@@ -135,17 +160,24 @@
         {label: '特定时间价格', value: 3},
       ]
       return  {
-        keyword: '',
-        tableData: [
-          {id: 1, name: '111', sort: 1, createdTime: Date.now()},
-          {id: 2, name: '111', sort: 1, createdTime: Date.now()},
-          {id: 3, name: '111', sort: 1, createdTime: Date.now()},
+        tableColumns: [
+          { key: 'check', label: ''},
+          {key: 'image', label: '餐品图片',i18Label: '餐品图片', active: true},
+          {key: 'name', label: '餐品', i18Label: '餐品', sortable: true, active: true},
+          {key: 'basePrice', label: '价格',i18Label: '价格', active: true},
+          {key: 'repertoryNum', label: '今日库存',i18Label: '今日库存', active: true},
+          {key: 'usableSaleNum', label: '今日可用库存',i18Label: '今日可用库存', active: true},
+          {key: 'shortcutKey', label: '快捷键',i18Label: '快捷键', active: true},
+          {key: 'createTime', label: '创建时间',i18Label: '创建时间', sortable: true, active: true},
+          {key: 'actions', label: '操作',i18Label: '操作'},
         ],
+        keyword: '',
+        tableData: [],
         totalRows: 0,
         //选中
         tableChecked: [],
         //排序类型
-        sortBy: 'creatTime',
+        sortBy: 'createTime',
         //默认降序
         sortDesc: true,
         defaultColumns: [],
@@ -153,17 +185,81 @@
         strategy: {label: '所有', value: 0},
         //库存
         inventory: {label: '所有', value: 0},
+        pagination: {
+          pageNum: 1,
+          pageSize: 10
+        }
       }
     },
+    computed: {
+      ...mapState('user', ['merchantDetail']),
+      orders() {
+        return {
+          asc: this.sortDesc,
+          column: this.sortBy
+        }
+      }
+    },
+    watch: {
+      orders(newVal) {
+        this.getMealPage()
+      }
+    },
+    created() {
+      this.getMealPage()
+    },
+    mounted() {
+      this.defaultColumns = this.tableColumns.filter(item => item.label)
+    },
     methods: {
+      getMealPage() {
+        meal_page({
+          condition: {
+            isDelete: 0,
+            merchantId: this.merchantDetail.merchantId,
+            name: this.keyword,
+            //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格
+            priceStrategyType: this.strategy.value || null,
+            //库存类型 1:有货，不限库存 2:有货，限库存 3:缺货
+            repertoryType: this.inventory.value || null
+          },
+          orders: [this.orders],
+          ...this.pagination,
+          searchCount: true
+        }).then(res => {
+          this.totalRows = res.total
+          this.tableData = (res.list || []).map(item => {
+            if(item.repertoryType === 1) {
+              item.usableSaleNum = item.repertoryNum = '不限'
+            }else if(item.repertoryType === 3) {
+              item.usableSaleNum = item.repertoryNum = '缺货'
+            }
+            return item
+          })
+        })
+      },
+      resetFun() {
+        this.keyword = ''
+        this.strategy = {label: '所有', value: 0}
+        this.inventory = {label: '所有', value: 0}
+      },
       paginationFun(val) {
-
+        this.pagination = val
       },
       checkboxChangeFun() {
         console.log('===this',this.tableChecked)
       },
-      tableHeaderChange() {
-
+      tableHeaderChange(val) {
+        this.tableColumns = [{ key: 'check', label: ''},...val]
+      },
+      searchFun() {
+        this.pagination.pageNum = 1
+      },
+      editFun(item) {
+        this.$store.commit('mealList/SET_ACTION_POPUP', {
+          visible: true,
+          id: item.id
+        })
       }
     }
   }

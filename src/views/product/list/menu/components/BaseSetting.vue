@@ -88,7 +88,7 @@
       },
       initData(newVal) {
         this.baseForm = JSON.parse(JSON.stringify(newVal))
-        if(newVal) {
+        if(newVal.image) {
           this.fileList = [{
             name: '',
             url: newVal.image
