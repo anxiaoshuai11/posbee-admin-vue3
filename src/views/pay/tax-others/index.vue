@@ -184,6 +184,9 @@ export default {
             ]
         };
     },
+    mounted(){
+        
+    },
     methods: {
         toEditPage() { this.tipModal = true},
         waitSwitchChange() { },
