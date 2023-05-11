@@ -240,4 +240,12 @@ export function meal_ass(mealId) {
     method: 'post'
   })
 }
+//删除单个餐品/meal/remove
+export function meal_remove(data) {
+  return request({
+    url: `meal/remove`,
+    method: 'delete',
+    data
+  })
+}
 

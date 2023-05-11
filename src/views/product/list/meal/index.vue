@@ -95,7 +95,7 @@
         </div>
       </template>
       <template #cell(check)="{item}">
-        <b-form-checkbox-group v-model="tableChecked" @change="checkboxChangeFun">
+        <b-form-checkbox-group v-model="tableChecked">
           <b-form-checkbox :value="item.id"></b-form-checkbox>
         </b-form-checkbox-group>
       </template>
@@ -118,7 +118,7 @@
       <template #cell(actions)="{item}">
         <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
       </template>
     </b-table>
     <Pagination
@@ -142,7 +142,10 @@
   import {tableCheck} from '@/mixins/tableCheck'
   import UsageModal from '../../components/UsageModal'
   import {mapState} from 'vuex'
-  import {meal_page} from '@/api/modules/product'
+  import {
+    meal_page,
+    meal_remove
+  } from '@/api/modules/product'
 
   export default {
     components: {
@@ -214,9 +217,13 @@
     },
     created() {
       this.getMealPage()
+      this.$bus.$on('getMealPage', this.getMealPage)
     },
     mounted() {
       this.defaultColumns = this.tableColumns.filter(item => item.label)
+    },
+    beforeDestroy()  {
+      this.$bus.$off('getMealPage')
     },
     methods: {
       getMealPage() {
@@ -253,14 +260,12 @@
       paginationFun(val) {
         this.pagination = val
       },
-      checkboxChangeFun() {
-        console.log('===this',this.tableChecked)
-      },
       tableHeaderChange(val) {
         this.tableColumns = [{ key: 'check', label: ''},...val]
       },
       searchFun() {
         this.pagination.pageNum = 1
+        this.getMealPage()
       },
       editFun(item) {
         this.$store.commit('mealList/SET_ACTION_POPUP', {
@@ -271,6 +276,28 @@
       usageFun(item) {
         this.curItem = item
         this.$refs.UsageModal.visible = true
+      },
+      deleteFun(ids) {
+        ids = ids || this.tableChecked
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: '确认要删除已选择的餐品？',
+          confirmCallback: (hideModal, showSubmitLoading) => {
+            showSubmitLoading(true)
+            meal_remove({
+              ids,
+              merchantId: this.merchantDetail.merchantId
+            }).then(res => {
+              this.getMealPage()
+              this.$message.success()
+              this.tableChecked = []
+              hideModal()
+              showSubmitLoading(false)
+            }).catch(err => {
+              showSubmitLoading(false)
+            })
+          }
+        })
       }
     }
   }
