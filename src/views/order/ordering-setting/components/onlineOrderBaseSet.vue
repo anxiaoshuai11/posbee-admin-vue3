@@ -3,49 +3,47 @@
         <!-- 线上点餐设置 -->
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('onlineOrderSwitchSetting')"></LineTitle>
-            <b-table :items="items" :fields="fields" outlined responsive="lg" class="mt-2 w-560">
-                <template v-slot:cell(dineinEnable)="row">
-                    <b-form-checkbox v-model="row.dineinEnable" @change="row.toggleDetails(row)"></b-form-checkbox>
+            <b-table :items="tableList" :fields="fields" outlined responsive="lg" class="mt-2 w-560">
+                <template v-slot:cell(name)="data">点餐功能</template>
+                <template v-slot:cell()="data">
+                    <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
                 </template>
-                <template v-slot:cell(pickupEnable)="row">
-                    <b-form-checkbox v-model="row.pickupEnable" @change="row.toggleDetails(row)"></b-form-checkbox>
-                </template>
-                <template v-slot:cell(curbsideEnable)="row">
+                <!-- <template v-slot:cell(curbsideEnable)="row">
                     <b-form-checkbox v-model="row.curbsideEnable" @change="row.toggleDetails(row)"></b-form-checkbox>
                 </template>
                 <template v-slot:cell(deliveryEnable)="row">
                     <b-form-checkbox v-model="row.deliveryEnable" @change="row.toggleDetails(row)"></b-form-checkbox>
-                </template>
+                </template> -->
             </b-table>
-            <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+            <b-button class="w-94 mt-2" variant="primary" @click="saveLangSwitchBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 线上点餐语言 -->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('onlineOrderLanguage')"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
                 <span class="mr-1">{{ $t('multiLanguageSwitch') }}</span>
-                <b-form-checkbox v-model="languageSwitch" name="check-button" switch inline @change="waitSwitchChange">
+                <b-form-checkbox v-model="queryParams.langSwitchEnable" switch inline @change="waitSwitchChange">
                 </b-form-checkbox>
             </div>
             <div class="color999 mt-2">*如果开启多语言切换功能，则点餐页面会提供切换语言的功能</div>
             <div class="d-flex align-items-center mt-2">
-                <div class="color333 mr-1">{{ languageSwitch ? '选择语言' : '默认语言' }}</div>
+                <div class="color333 mr-1">{{ queryParams.langSwitchEnable ? '选择语言' : '默认语言' }}</div>
                 <b-form-group class="w-160 mt-1">
-                    <v-select style="min-width: 12rem" v-model="langOption" label="label" :options="foods"
-                        :clearable="false" v-show="!languageSwitch"></v-select>
+                    <v-select style="min-width: 12rem" v-model="language" label="label" :options="foods" :clearable="false"
+                        v-show="!queryParams.langSwitchEnable"></v-select>
 
-                    <b-form-tags v-model="langOption" no-outer-focus v-show="languageSwitch">
+                    <b-form-tags v-model="langOption" no-outer-focus v-show="queryParams.langSwitchEnable">
                         <template v-slot="{ tags }">
                             <b-dropdown size="sm" variant="flat-secondary" block>
                                 <template v-slot:button-content>
                                     {{ languageContent }}
                                 </template>
                                 <draggable v-model="foods" class="list-group list-group-flush cursor-move">
-                                        <b-dropdown-item v-for="option in foods" :key="option" tag="li"
-                                            @click="onOptionClick(option)">
-                                            <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" />
-                                            {{ option }}
-                                        </b-dropdown-item>
+                                    <b-dropdown-item v-for="option in foods" :key="option" tag="li"
+                                        @click="onOptionClick(option)">
+                                        <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" />
+                                        {{ option }}
+                                    </b-dropdown-item>
                                 </draggable>
                             </b-dropdown>
                         </template>
@@ -54,7 +52,7 @@
             </div>
 
 
-            <div class="d-flex align-items-center mt-2" v-if="languageSwitch && langOption.length !== 0">
+            <div class="d-flex align-items-center mt-2" v-if="queryParams.langSwitchEnable && langOption.length !== 0">
                 <div class="color333 mr-1">已选择</div>
                 <el-tag v-for="item in langOption" :key="item" :type="item" closable class="mx-8" @close="deleteTags(item)">
                     {{ item }}
@@ -81,11 +79,20 @@
                     <WeekSet ref="WeekSet" v-model="weekSetTimeArr"></WeekSet>
                 </b-col>
             </b-row>
-
-            <!--设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单-->
-            <div class="mt-2 font-small-2 color999">{{ $t('waitLimitRemark') }}</div>
+            <div class="mt-2 font-small-2 color999">*设置成功后，线上点餐时间将根据营业时间做限制</div>
             <!--保存-->
             <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
+        </div>
+        <!-- 预点单 -->
+        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
+            <LineTitle title="线上提前点餐设置"></LineTitle>
+            <div class="mt-2 d-flex color333 flex-start">
+                <span class="mr-1">支持提前点餐</span>
+                <b-form-checkbox v-model="queryParams.preOrderEnable" switch inline @change="waitSwitchChange">
+                </b-form-checkbox>
+            </div>
+            <div class="color999 mt-2">*如果开启支持提前点餐功能，则客户将可以提前下单未来一周内的订单，如果关闭，则仅营业中的时候支持下单</div>
+            <b-button class="w-94 mt-2" variant="primary" @click="savePreOrderBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 背景图 -->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
@@ -93,19 +100,11 @@
             <div class="d-flex mt-2 color999 ">
                 <div class="mr-40">
                     <div class="mb-8">首页-顶部背景图</div>
-                    <el-upload class="avatar-uploader" action="https://jsonplaceholder.typicode.com/posts/"
-                        :show-file-list="false" :on-success="handleAvatarSuccess" :before-upload="beforeAvatarUpload">
-                        <img v-if="imageUrl" :src="imageUrl" class="avatar">
-                        <i v-else class="el-icon-plus avatar-uploader-icon"></i>
-                    </el-upload>
+                    <PUpload :limit="1" :fileList.sync="homeFileList" cropper @onSuccess="homeSuccess" />
                 </div>
                 <div>
                     <div class="mb-8">点餐页-顶部背景图</div>
-                    <el-upload class="avatar-uploader" action="https://jsonplaceholder.typicode.com/posts/"
-                        :show-file-list="false" :on-success="handleAvatarSuccess" :before-upload="beforeAvatarUpload">
-                        <img v-if="imageUrl" :src="imageUrl" class="avatar">
-                        <i v-else class="el-icon-plus avatar-uploader-icon"></i>
-                    </el-upload>
+                    <PUpload :limit="1" :fileList.sync="orderFileList" cropper @onSuccess="orderSuccess" />
                 </div>
             </div>
             <div class="color999 mt-2">图片支持格式：JPG、BMP、PNG,文件大小：5M以下</div>
@@ -158,33 +157,26 @@ export default {
                 { key: 'curbsideEnable', label: '车道自提' },
                 { key: 'deliveryEnable', label: '外卖' },
             ],
-            items: [
-                { name: '点餐功能' },
+            tableList: [
+                { dineinEnable: false, pickupEnable: false, curbsideEnable: false, deliveryEnable: false },
             ],
-            languageSwitch: false,
-            waitSwitch: true,
-            item: {
-                start: "请选择语言"
-            },
-            languageTags: [
-                { type: '', label: "英文(默认)" },
-                { type: '', label: "简体中文" },
-                { type: '', label: "俄语" },
-            ],
-
-            imageUrl: '',
             foods: ["英文(默认)", "简体中文", "俄语"],
             //语言选项
             langOption: [],
 
             // ---------
-            languageContent: '默认语言'
+            languageContent: '默认语言',
+            language: '',
+            homeFileList:[],
+            orderFileList:[],
+            queryParams:{
+                preOrderEnable: false,
+                langSwitchEnable: false,
+            }
         }
     },
     computed: {
         ...mapState('user', ['userInfo']),
-
-
     },
     watch: {
         langOption() {
@@ -192,7 +184,7 @@ export default {
         }
     },
     mounted() {
-        this.getOnlineBaseSet()
+        // this.getOnlineBaseSet()
     },
     methods: {
         saveBusinessBtn() {
@@ -248,10 +240,7 @@ export default {
         saveIntervalBtn() { },
         waitSwitchChange() {
             this.langOption = []
-            this.languageSwitch ? this.languageContent = '请选择语言' : this.languageContent = '默认语言'
         },
-        handleAvatarSuccess() { },
-        beforeAvatarUpload() { },
         //获取线上基础设置
         getOnlineBaseSet() {
             let params = {
@@ -268,10 +257,31 @@ export default {
         deleteTags(tag) {
             this.langOption.splice(this.langOption.indexOf(tag), 1);
         },
-
         onOptionClick(option) {
             this.langOption.push(option)
         },
+        //线上点餐开关
+        saveLangSwitchBtn() {
+            let data = this.tableList[0]
+            online_base_post({
+                ...data
+            }).then(res => {
+                this.$message.success()
+                this.getOnlineBaseSet()
+            })
+        },
+        toggleDetails(row) {
+            this.tableList.filter(item => item[row.field.key] = row.value)
+        },
+        savePreOrderBtn(){
+            online_base_post({
+                preOrderEnable: this.queryParams.preOrderEnable
+            }).then(res => {
+                this.$message.success()
+                this.getOnlineBaseSet()
+            })
+        }
+    
 
     }
 }
