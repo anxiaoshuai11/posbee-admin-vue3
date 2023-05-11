@@ -53,6 +53,7 @@ export const systemOption = [
             {
                 label: '导入/导出',
                 remark: '提供了多语言的导入、导出功能',
+                name: "import"
             },
         ]
     },
