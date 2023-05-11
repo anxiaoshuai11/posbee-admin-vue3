@@ -51,7 +51,7 @@
       >
         <div class="d-flex">
           <span>{{item.text}}</span>
-          <div v-show="item.value === 1" id="sales-tip" class="popover-icon ml-8"></div>
+          <div v-show="item.value === 1" id="meal-sale-tip" class="popover-icon ml-8"></div>
         </div>
       </b-form-radio>
       <v-select
@@ -77,7 +77,7 @@
       >
         <div class="d-flex">
           <span>{{item.text}}</span>
-          <div v-show="item.value === 1" id="print-tip" class="popover-icon ml-8"></div>
+          <div v-show="item.value === 1" id="meal-print-tip" class="popover-icon ml-8"></div>
         </div>
       </b-form-radio>
       <b-row class="mt-20" v-show="setForm.materialPriceHideExtendEnable === 0">
@@ -107,7 +107,7 @@
       >
         <div class="d-flex">
           <span>{{item.text}}</span>
-          <div v-show="item.value === 1" id="kitchen-print-tip" class="popover-icon ml-8"></div>
+          <div v-show="item.value === 1" id="meal-kitchen-print-tip" class="popover-icon ml-8"></div>
         </div>
       </b-form-radio>
       <b-row class="mt-20" v-show="setForm.printerExtendEnable === 0">
@@ -126,21 +126,21 @@
     </div>
 
     <b-popover
-      target="sales-tip"
+      target="meal-sale-tip"
       triggers="hover"
       placement="top"
     >
       <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（FOOD）；DRINKS/Wine/Bottle/Red Wine（DRINKS）。</span>
     </b-popover>
     <b-popover
-      target="print-tip"
+      target="meal-print-tip"
       triggers="hover"
       placement="top"
     >
       <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（是的，隐藏起来不展示相关价格）；DRINKS/Wine/Bottle/Red Wine（不，不隐藏相关价格）。</span>
     </b-popover>
     <b-popover
-      target="kitchen-print-tip"
+      target="meal-kitchen-print-tip"
       triggers="hover"
       placement="top"
     >

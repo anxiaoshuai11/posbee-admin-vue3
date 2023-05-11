@@ -10,19 +10,19 @@
       <b-col lg="8" md="8" sm="12">
         <div class="mb-40 font-medium-2 font-weight-bolder">{{curItem.name}}</div>
         <div v-if="usageType === 'meal'">
-          <div>
-            <div>关联在 <span class="num">2</span> 个餐菜单分组中</div>
-            <div class="mt-20 font-weight-bolder">DRINKS/Wine/Bottle/Red Wine</div>
+          <div v-if="paths.length">
+            <div>关联在 <span class="num">{{paths.length}}</span> 个餐菜单分组中</div>
+            <div class="mt-20 font-weight-bolder" v-for="(item, index) in paths" :key="index">{{item.join('/')}}</div>
           </div>
-          <div>没有关联任何餐品分组</div>
+          <div v-else>没有关联任何餐品分组</div>
         </div>
 
         <div v-if="usageType === 'meal'" class="mt-40">
-          <div>
-            <div>关联了 <span class="num">2</span> 个口味加料库</div>
-            <div class="mt-20 font-weight-bolder">Grunch Choice</div>
+          <div v-if="materialNameList.length">
+            <div>关联了 <span class="num">{{materialNameList.length}}</span> 个口味加料库</div>
+            <div class="mt-20 font-weight-bolder" v-for="(item, index) in materialNameList" :key="index">{{item}}</div>
           </div>
-          <div>没有关联任何口味加料库</div>
+          <div v-else>没有关联任何口味加料库</div>
         </div>
 
         <div v-if="usageType === 'charging'" class="mt-40">
@@ -46,7 +46,10 @@
 </template>
 
 <script>
-  import {material_ass} from '@/api/modules/product'
+  import {
+    material_ass,
+    meal_ass
+  } from '@/api/modules/product'
 
   export default {
     props: {
@@ -64,7 +67,9 @@
       return {
         visible: false,
         //关联情况
-        usageArr: []
+        usageArr: [],
+        materialNameList: [],
+        paths: []
       }
     },
     watch: {
@@ -73,18 +78,15 @@
           return
         }
         if(this.usageType === 'charging') {
-          this.getMaterialAss()
+          material_ass(this.curItem.id).then(res => {
+            this.usageArr = res || []
+          })
         }
         if(this.usageType === 'meal') {
-
+          meal_ass(this.curItem.id).then(res => {
+            this.usageArr = res || []
+          })
         }
-      }
-    },
-    methods: {
-      getMaterialAss() {
-        material_ass(this.curItem.id).then(res => {
-          this.usageArr = res || []
-        })
       }
     }
   }

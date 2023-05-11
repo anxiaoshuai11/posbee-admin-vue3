@@ -71,6 +71,7 @@
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"
       hover
+      no-local-sorting
       :empty-text="$t('tableNoData')"
     >
       <template v-slot:head(check)="{item}">
@@ -115,7 +116,7 @@
       </template>
 
       <template #cell(actions)="{item}">
-        <b-button variant="flat-primary" class="p-0" @click="">使用情况</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
       </template>
@@ -132,16 +133,21 @@
     >
       <span>今日可用库存为今天客户还可以下单的库存，如果出现0[负数]，[负数]为餐品数量超过今日库存的数量。</span>
     </b-popover>
+    <UsageModal ref="UsageModal" usageType="meal" :curItem="curItem"></UsageModal>
   </div>
 </template>
 
 <script>
   import {formatAMPM} from '@/utils/time'
   import {tableCheck} from '@/mixins/tableCheck'
-  import {meal_page} from '@/api/modules/product'
+  import UsageModal from '../../components/UsageModal'
   import {mapState} from 'vuex'
+  import {meal_page} from '@/api/modules/product'
 
   export default {
+    components: {
+      UsageModal
+    },
     mixins: [tableCheck],
     filters: {
       formatAMPM
@@ -188,7 +194,8 @@
         pagination: {
           pageNum: 1,
           pageSize: 10
-        }
+        },
+        curItem: {}
       }
     },
     computed: {
@@ -260,6 +267,10 @@
           visible: true,
           id: item.id
         })
+      },
+      usageFun(item) {
+        this.curItem = item
+        this.$refs.UsageModal.visible = true
       }
     }
   }
