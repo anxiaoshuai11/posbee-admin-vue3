@@ -151,6 +151,7 @@
       },
       mealCreatFun(params) {
         meal_create(params).then(res => {
+          this.$bus.$emit('getMealPage')
           this.showLoading = false
           this.$message.success()
           this.$store.commit('mealList/SET_ACTION_POPUP', {
@@ -165,6 +166,7 @@
           id: this.actionPopup.id,
           ...params,
         }).then(res => {
+          this.$bus.$emit('getMealPage')
           this.showLoading = false
           this.$message.success()
           this.$store.commit('mealList/SET_ACTION_POPUP', {

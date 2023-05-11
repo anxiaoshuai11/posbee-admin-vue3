@@ -71,6 +71,7 @@
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"
       hover
+      no-local-sorting
       :empty-text="$t('tableNoData')"
     >
       <template v-slot:head(check)="{item}">
@@ -94,7 +95,7 @@
         </div>
       </template>
       <template #cell(check)="{item}">
-        <b-form-checkbox-group v-model="tableChecked" @change="checkboxChangeFun">
+        <b-form-checkbox-group v-model="tableChecked">
           <b-form-checkbox :value="item.id"></b-form-checkbox>
         </b-form-checkbox-group>
       </template>
@@ -115,9 +116,9 @@
       </template>
 
       <template #cell(actions)="{item}">
-        <b-button variant="flat-primary" class="p-0" @click="">使用情况</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
       </template>
     </b-table>
     <Pagination
@@ -132,16 +133,24 @@
     >
       <span>今日可用库存为今天客户还可以下单的库存，如果出现0[负数]，[负数]为餐品数量超过今日库存的数量。</span>
     </b-popover>
+    <UsageModal ref="UsageModal" usageType="meal" :curItem="curItem"></UsageModal>
   </div>
 </template>
 
 <script>
   import {formatAMPM} from '@/utils/time'
   import {tableCheck} from '@/mixins/tableCheck'
-  import {meal_page} from '@/api/modules/product'
+  import UsageModal from '../../components/UsageModal'
   import {mapState} from 'vuex'
+  import {
+    meal_page,
+    meal_remove
+  } from '@/api/modules/product'
 
   export default {
+    components: {
+      UsageModal
+    },
     mixins: [tableCheck],
     filters: {
       formatAMPM
@@ -188,7 +197,8 @@
         pagination: {
           pageNum: 1,
           pageSize: 10
-        }
+        },
+        curItem: {}
       }
     },
     computed: {
@@ -207,9 +217,13 @@
     },
     created() {
       this.getMealPage()
+      this.$bus.$on('getMealPage', this.getMealPage)
     },
     mounted() {
       this.defaultColumns = this.tableColumns.filter(item => item.label)
+    },
+    beforeDestroy()  {
+      this.$bus.$off('getMealPage')
     },
     methods: {
       getMealPage() {
@@ -246,19 +260,43 @@
       paginationFun(val) {
         this.pagination = val
       },
-      checkboxChangeFun() {
-        console.log('===this',this.tableChecked)
-      },
       tableHeaderChange(val) {
         this.tableColumns = [{ key: 'check', label: ''},...val]
       },
       searchFun() {
         this.pagination.pageNum = 1
+        this.getMealPage()
       },
       editFun(item) {
         this.$store.commit('mealList/SET_ACTION_POPUP', {
           visible: true,
           id: item.id
+        })
+      },
+      usageFun(item) {
+        this.curItem = item
+        this.$refs.UsageModal.visible = true
+      },
+      deleteFun(ids) {
+        ids = ids || this.tableChecked
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: '确认要删除已选择的餐品？',
+          confirmCallback: (hideModal, showSubmitLoading) => {
+            showSubmitLoading(true)
+            meal_remove({
+              ids,
+              merchantId: this.merchantDetail.merchantId
+            }).then(res => {
+              this.getMealPage()
+              this.$message.success()
+              this.tableChecked = []
+              hideModal()
+              showSubmitLoading(false)
+            }).catch(err => {
+              showSubmitLoading(false)
+            })
+          }
         })
       }
     }

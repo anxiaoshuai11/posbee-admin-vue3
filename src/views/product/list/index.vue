@@ -71,7 +71,7 @@
           修改描述
         </b-button>
         <b-button
-          @click=""
+          @click="$refs.Meal.deleteFun()"
           class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
           variant="outline-primary">
           删除
@@ -101,7 +101,7 @@
     </Tab>
     <Menu ref="Menu" v-show="activeIndex === 0"></Menu>
     <Group v-show="activeIndex === 1"></Group>
-    <Meal v-show="activeIndex === 2"></Meal>
+    <Meal ref="Meal" v-show="activeIndex === 2"></Meal>
     <Charging ref="Charging" v-show="activeIndex === 3"></Charging>
     <!--新建菜单-->
     <MenuActionPopup ref="MenuActionPopup"></MenuActionPopup>

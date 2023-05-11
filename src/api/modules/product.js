@@ -232,3 +232,20 @@ export function meal_barcode_create(merchantId) {
     method: 'post'
   })
 }
+
+//获取餐品的使用情况/meal/ass/{mealId}
+export function meal_ass(mealId) {
+  return request({
+    url: `meal/ass/${mealId}`,
+    method: 'post'
+  })
+}
+//删除单个餐品/meal/remove
+export function meal_remove(data) {
+  return request({
+    url: `meal/remove`,
+    method: 'delete',
+    data
+  })
+}
+
