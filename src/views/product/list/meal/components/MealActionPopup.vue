@@ -1,5 +1,5 @@
 <template>
-  <PSidebar :visible.sync="actionPopup.visible" title="新建餐品" route="菜单/一级菜单分组/二级菜单分组">
+  <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" route="菜单/一级菜单分组/二级菜单分组">
     <div class="wrapper mt-40 d-flex">
       <SubNav
         ref="subNav"
@@ -16,15 +16,15 @@
             tag="form"
           >
             <!--基础信息-->
-            <BaseSetting :class="posClass" ref="BaseSetting"></BaseSetting>
+            <BaseSetting :class="posClass" ref="BaseSetting" :initData="detailData"></BaseSetting>
             <!--价格&税-->
-            <PriceTax :class="posClass" ref="PriceTax"></PriceTax>
+            <PriceTax :class="posClass" ref="PriceTax" :initData="detailData"></PriceTax>
             <!--口味加了库-->
-            <Charging :class="posClass" ref="Charging"></Charging>
+            <Charging :class="posClass" ref="Charging" :initData="detailData"></Charging>
             <!--点餐渠道-->
-            <Channel :class="posClass" ref="Channel" id="mealChannel"></Channel>
+            <Channel :class="posClass" ref="Channel" id="mealChannel" :initData="detailData"></Channel>
             <!--高级配置-->
-            <AdvancedSetting ref="AdvancedSetting"></AdvancedSetting>
+            <AdvancedSetting ref="AdvancedSetting" :initData="detailData"></AdvancedSetting>
             <div class="default-card px-40 pb-40" :class="posClass">
               <div class=" d-flex align-items-center ">
                 <div class="mr-20">排序</div>
@@ -52,7 +52,11 @@
   import Channel from '../../../components/Channel'
   import AdvancedSetting from './AdvancedSetting'
   import {pagePosition} from '@/mixins/pagePosition'
-  import {meal_create} from '@/api/modules/product'
+  import {
+    meal_create,
+    meal_detail,
+    meal_update,
+  } from '@/api/modules/product'
   import {mapState} from 'vuex'
 
   export default {
@@ -72,25 +76,36 @@
         posClass: 'mealAddPos',
         positionId: '',
         showSort: '',
-        showLoading: false
+        showLoading: false,
+        //编辑
+        detailData: {}
       }
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
-      ...mapState('mealList', ['actionPopup'])
+      ...mapState('mealList', ['actionPopup']),
+      popupTitle() {
+        return this.actionPopup.id ? '编辑餐品' : '新建餐品'
+      }
     },
     watch: {
-      'actionPopup.visible'(newVal) {
-        if(newVal) {
+      actionPopup(newVal) {
+        if(newVal.visible) {
           let arr = ['BaseSetting', 'PriceTax', 'Charging', 'Channel', 'AdvancedSetting']
           this.$refs.mealForm.reset()
           arr.map(item => {
             this.$refs[item].resetData()
           })
+          if(newVal.id) {
+            meal_detail(newVal.id).then(res => {
+              this.detailData = res
+              this.showSort = res.showSort
+            })
+          }
         }else {
           this.$refs.subNav.toPageTopFun()
         }
-      }
+      },
     },
     methods: {
       submitFun() {
@@ -100,7 +115,7 @@
           }
           this.showLoading = true
           let baseForm = this.$refs.BaseSetting.baseForm
-          let pariceTaxForm = this.$refs.PriceTax.pariceTaxForm
+          let priceTaxForm = this.$refs.PriceTax.priceTaxForm
           let materilalAddList = this.$refs.Charging.sortList
           let channelIds = this.$refs.Channel.channelIds
           let setForm = this.$refs.AdvancedSetting.setForm
@@ -112,22 +127,44 @@
               // mealSpecificationList,
               // menuId
               //menuPId,
-              ...pariceTaxForm.assMealDTO
+              ...priceTaxForm.assMealDTO
             },
             merchantId: this.merchantDetail.merchantId,
             ...baseForm,
             ...setForm,
-            ...pariceTaxForm.form,
+            ...priceTaxForm.form,
             salesClassId: setForm.salesClassExtendEnable === 1 ? '' : setForm.salesClassId,
             printerNums: setForm.printerExtendEnable === 1 ? '' : JSON.stringify(setForm.printerNums),
             showSort: this.showSort,
           }
-
-          this.mealCreatFun(params)
+          //编辑
+          if(this.actionPopup.id) {
+            //如果条形码未发生变化则不提交
+            if(this.detailData.barCode === setForm.barCode) {
+              delete params.barCode
+            }
+            this.mealUpdateFun(params)
+          }else {
+            this.mealCreatFun(params)
+          }
         })
       },
       mealCreatFun(params) {
         meal_create(params).then(res => {
+          this.showLoading = false
+          this.$message.success()
+          this.$store.commit('mealList/SET_ACTION_POPUP', {
+            visible: false
+          })
+        }).catch(err => {
+          this.showLoading = false
+        })
+      },
+      mealUpdateFun(params) {
+        meal_update({
+          id: this.actionPopup.id,
+          ...params,
+        }).then(res => {
           this.showLoading = false
           this.$message.success()
           this.$store.commit('mealList/SET_ACTION_POPUP', {

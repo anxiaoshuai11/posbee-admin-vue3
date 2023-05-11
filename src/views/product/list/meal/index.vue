@@ -49,7 +49,12 @@
                 @click="searchFun"
               >查询
               </b-button>
-              <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary">重置</b-button>
+              <b-button
+                class="resetBtn w-94 cancel-btn ml-20"
+                variant="outline-primary"
+                @click="resetFun"
+              >重置
+              </b-button>
             </b-col>
           </b-row>
         </b-form-group>
@@ -94,7 +99,14 @@
         </b-form-checkbox-group>
       </template>
       <template #cell(image)="{item}">
-        <img v-if="item.image" :src="item.image" alt="">
+        <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
+          <img v-if="item.image" :src="item.image" alt="">
+        </b-link>
+      </template>
+      <template #cell(name)="{item}">
+        <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
+         {{ item.name }}
+       </b-link>
       </template>
       <template #cell(createTime)="{item}">
         <div class="ws-noWrp">
@@ -104,7 +116,7 @@
 
       <template #cell(actions)="{item}">
         <b-button variant="flat-primary" class="p-0" @click="">使用情况</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="">编辑</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
         <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
       </template>
     </b-table>
@@ -216,8 +228,20 @@
           searchCount: true
         }).then(res => {
           this.totalRows = res.total
-          this.tableData = res.list || []
+          this.tableData = (res.list || []).map(item => {
+            if(item.repertoryType === 1) {
+              item.usableSaleNum = item.repertoryNum = '不限'
+            }else if(item.repertoryType === 3) {
+              item.usableSaleNum = item.repertoryNum = '缺货'
+            }
+            return item
+          })
         })
+      },
+      resetFun() {
+        this.keyword = ''
+        this.strategy = {label: '所有', value: 0}
+        this.inventory = {label: '所有', value: 0}
       },
       paginationFun(val) {
         this.pagination = val
@@ -230,6 +254,12 @@
       },
       searchFun() {
         this.pagination.pageNum = 1
+      },
+      editFun(item) {
+        this.$store.commit('mealList/SET_ACTION_POPUP', {
+          visible: true,
+          id: item.id
+        })
       }
     }
   }

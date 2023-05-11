@@ -166,7 +166,12 @@
       AddTimeModal,
       TimeTable
     },
-
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       this.options = [
         { text: '单规格价格', value: 1 },
@@ -204,8 +209,9 @@
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
+      ...mapState('mealList', ['actionPopup']),
       //提交的表单信息
-      pariceTaxForm() {
+      priceTaxForm() {
         const {
           priceStrategyType,
           taxExtendEnable,
@@ -243,12 +249,35 @@
         return this.taxListMap.find(item => item.isTaxExempt === 1)
       }
     },
-    mounted() {
-      paymant_setting_tax({
-        merchantId: this.merchantDetail.merchantId
-      }).then(res => {
-        this.taxListMap = res.taxListMap[res.taxType] || []
-      })
+    watch: {
+      initData(newVal) {
+        this.basePrice = newVal.basePrice
+        this.priceStrategyType = newVal.priceStrategyType
+        this.mealSpecificationList = newVal.mealSpecificationList || []
+        this.taxExtendEnable = newVal.taxExtendEnable
+
+        if(newVal.taxList) {
+          let taxIds = newVal.taxList?.filter(item => item.isChange)
+          this.taxIds = taxIds?.map(item => {
+            return item.id
+          })
+        }
+        if(newVal.priceStrategyJson) {
+          let obj = JSON.parse(newVal.priceStrategyJson)
+          this.availableType = obj.availableType
+          this.timeTable = obj.list || []
+        }
+      },
+      'actionPopup.visible'(newVal) {
+        if(!newVal) {
+          return
+        }
+        paymant_setting_tax({
+          merchantId: this.merchantDetail.merchantId
+        }).then(res => {
+          this.taxListMap = res.taxListMap[res.taxType] || []
+        })
+      }
     },
     methods: {
       resetData() {

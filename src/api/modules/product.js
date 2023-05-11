@@ -208,3 +208,27 @@ export function meal_page(data) {
     data
   })
 }
+
+//根据单个餐品获取详情/meal/detail/{mealId}
+export function meal_detail(mealId) {
+  return request({
+    url: `meal/detail/${mealId}`,
+    method: 'post'
+  })
+}
+
+//修改的单个餐品/meal/update
+export function meal_update(data) {
+  return request({
+    url: `meal/update`,
+    method: 'put',
+    data
+  })
+}
+//自动生成条形码/meal/barcode/create/{merchantId}
+export function meal_barcode_create(merchantId) {
+  return request({
+    url: `meal/barcode/create/${merchantId}`,
+    method: 'post'
+  })
+}

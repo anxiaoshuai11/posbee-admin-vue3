@@ -42,6 +42,12 @@
     components: {
       AddChargingModal
     },
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     mixins: [sortTable],
     data() {
       this.tableColumns = [
@@ -52,6 +58,11 @@
       ]
       return {
         sortList: []
+      }
+    },
+    watch: {
+      initData(newVal) {
+        this.sortList = newVal.materialAssList || []
       }
     },
     mounted() {

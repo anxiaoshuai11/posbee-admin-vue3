@@ -75,6 +75,12 @@
 <script>
 
   export default {
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       return{
         baseForm: {
@@ -93,6 +99,32 @@
       fileList(newVal) {
         this.baseForm.image = newVal[0]?.url || ''
       },
+      initData(newVal) {
+        const {
+          name,
+          posButtonColor,
+          image,
+          description,
+          posName,
+          kdsColor,
+          kitchenName
+        } = newVal
+        this.baseForm = {
+          name,
+          posButtonColor,
+          image,
+          description,
+          posName,
+          kdsColor,
+          kitchenName
+        }
+        if(newVal.image) {
+          this.fileList = [{
+            name: '',
+            url: newVal.image
+          }]
+        }
+      }
     },
     methods: {
       resetData() {

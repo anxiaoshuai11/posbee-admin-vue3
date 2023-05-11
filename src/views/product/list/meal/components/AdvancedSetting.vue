@@ -20,7 +20,7 @@
           placeholder="库存数量"/>
       </b-form-radio>
       <LineTitle title="条形码" class="mt-40 mb-20 mealAddPos" id="mealBarCode"></LineTitle>
-      <b-form-input class="w-160" v-model="setForm.barCode" placeholder="0123456789"/>
+      <b-form-input class="w-160" type="number" v-model="setForm.barCode" placeholder="0123456789"/>
 
       <LineTitle title="快捷键（方便服务员点餐）" class="mt-40 mb-20 mealAddPos" id="mealShortcutKey"></LineTitle>
       <b-form-input class="w-160" v-model="setForm.shortcutKey" placeholder="非必填，输入纯数字"/>
@@ -150,10 +150,19 @@
 </template>
 
 <script>
-  import {salesclass_list} from '@/api/modules/product'
+  import {
+    salesclass_list,
+    meal_barcode_create
+  } from '@/api/modules/product'
   import {mapState} from 'vuex'
 
   export default {
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       //库存配置
       this.repertoryOptions = [
@@ -215,12 +224,29 @@
       }
     },
     computed: {
-      ...mapState('user', ['merchantDetail'])
+      ...mapState('user', ['merchantDetail']),
+      ...mapState('mealList', ['actionPopup']),
     },
     watch: {
       salesClass(newVal) {
         this.setForm.salesClassId = newVal ? newVal.id : ''
       },
+      initData(newVal) {
+        for(let key in this.setForm) {
+          this.setForm[key] = newVal[key]
+        }
+        //自定义配置
+        if(newVal.salesClassExtendEnable === 0) {
+          this.salesClass = this.salesclassOptions.find(item => item.id === newVal.salesClassId)
+        }
+      },
+      actionPopup(newVal) {
+        if(newVal.visible && !newVal.id){
+          meal_barcode_create(this.merchantDetail.merchantId).then(res => {
+            this.barCode = res
+          })
+        }
+      }
     },
     mounted() {
       salesclass_list(this.merchantDetail.merchantId).then(res => {
@@ -231,6 +257,7 @@
         })
         this.salesclassOptions = res
       })
+
     },
     methods: {
       resetData() {
