@@ -22,7 +22,7 @@
             <!--价格&税-->
             <Tax :class="posClass" ref="Tax" :initData="taxData"></Tax>
             <!--点餐渠道-->
-            <Channel :class="posClass" ref="Channel" :initData="channelData"></Channel>
+            <Channel id="menuChannel" :class="posClass" ref="Channel" :initData="channelData"></Channel>
             <!--高级配置-->
             <AdvancedSetting ref="AdvancedSetting" :initData="advancedData"></AdvancedSetting>
           </validation-observer>

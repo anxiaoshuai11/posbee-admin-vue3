@@ -77,7 +77,7 @@
           删除
         </b-button>
         <b-button
-          @click="$refs.MealActionPopup.visible = true"
+          @click="addMealFun"
           class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
           variant="primary">
           <span>新建餐品</span>
@@ -160,6 +160,9 @@
         this.$store.commit('chargingList/SET_ACTION_POPUP', {
           visible: false
         })
+        this.$store.commit('mealList/SET_ACTION_POPUP', {
+          visible: false
+        })
       },
       //新建菜单
       addNewMenuFun() {
@@ -175,6 +178,11 @@
       },
       addChargingFun() {
         this.$store.commit('chargingList/SET_ACTION_POPUP', {
+          visible: true
+        })
+      },
+      addMealFun() {
+        this.$store.commit('mealList/SET_ACTION_POPUP', {
           visible: true
         })
       }

@@ -31,6 +31,13 @@
       </b-col>
     </b-row>
     <b-row>
+      <b-col lg="3" md="12" sm="12">
+        <b-form-group label="厨房名称（按需填写）">
+          <b-form-input v-model="baseForm.kitchenName" placeholder="厨房显示屏、厨房小票上展示的名称"/>
+        </b-form-group>
+      </b-col>
+    </b-row>
+    <b-row>
       <b-col lg="12" md="12" sm="12">
         <b-form-group label="KDS颜色">
           <el-color-picker v-model="baseForm.kdsColor" popper-class="colorPicker"></el-color-picker>
@@ -39,7 +46,7 @@
     </b-row>
     <b-row>
       <b-col lg="12" md="12" sm="12">
-        <b-form-group label="分组图片">
+        <b-form-group label="餐品图片">
           <PUpload
             :limit="1"
             :fileList.sync="fileList"
@@ -76,7 +83,8 @@
           image: '',
           description: '',
           posName: '',
-          kdsColor: '#695AFF'
+          kdsColor: '#695AFF',
+          kitchenName: ''
         },
         fileList: []
       }
@@ -85,6 +93,11 @@
       fileList(newVal) {
         this.baseForm.image = newVal[0]?.url || ''
       },
+    },
+    methods: {
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+      }
     }
   }
 

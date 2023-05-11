@@ -96,11 +96,11 @@
 <script>
 import All from './components/all.vue'
 import TableSet from '@/components/TableSet/TableSet'
-import RefundList from './components/refundList.vue'
+// import RefundList from './components/refundList.vue'
 export default {
   components: {
     All,
-    RefundList,
+    // RefundList,
     TableSet
   },
   data() {

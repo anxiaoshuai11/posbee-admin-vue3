@@ -60,7 +60,10 @@
     methods: {
       deleteFun(index) {
         this.sortList.splice(index, 1)
-      }
+      },
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+      },
     }
   }
 

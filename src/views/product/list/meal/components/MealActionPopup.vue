@@ -1,7 +1,8 @@
 <template>
-  <PSidebar :visible.sync="visible" title="新建餐品" route="菜单/一级菜单分组/二级菜单分组">
+  <PSidebar :visible.sync="actionPopup.visible" title="新建餐品" route="菜单/一级菜单分组/二级菜单分组">
     <div class="wrapper mt-40 d-flex">
       <SubNav
+        ref="subNav"
         :menus="menusNav"
         :thresholdValue="150"
         :scrollContainerId="scrollContainerId"
@@ -21,13 +22,13 @@
             <!--口味加了库-->
             <Charging :class="posClass" ref="Charging"></Charging>
             <!--点餐渠道-->
-            <Channel :class="posClass" ref="Channel"></Channel>
+            <Channel :class="posClass" ref="Channel" id="mealChannel"></Channel>
             <!--高级配置-->
             <AdvancedSetting ref="AdvancedSetting"></AdvancedSetting>
             <div class="default-card px-40 pb-40" :class="posClass">
               <div class=" d-flex align-items-center ">
                 <div class="mr-20">排序</div>
-                <b-form-input style="width: 160px" v-model="sortNum"></b-form-input>
+                <b-form-input style="width: 160px" type="number" v-model="showSort"></b-form-input>
               </div>
               <div class="color999 mt-16 pl-40">打印出来的票据上，餐品展示排序</div>
             </div>
@@ -52,6 +53,7 @@
   import AdvancedSetting from './AdvancedSetting'
   import {pagePosition} from '@/mixins/pagePosition'
   import {meal_create} from '@/api/modules/product'
+  import {mapState} from 'vuex'
 
   export default {
     components: {
@@ -65,20 +67,32 @@
     data() {
       this.menusNav = [...navOptions]
       return {
-        visible: false,
+        // visible: false,
         scrollContainerId: 'mealAddContainer',
         posClass: 'mealAddPos',
         positionId: '',
-        sortNum: '',
+        showSort: '',
         showLoading: false
       }
     },
+    computed: {
+      ...mapState('user', ['merchantDetail']),
+      ...mapState('mealList', ['actionPopup'])
+    },
+    watch: {
+      'actionPopup.visible'(newVal) {
+        if(newVal) {
+          let arr = ['BaseSetting', 'PriceTax', 'Charging', 'Channel', 'AdvancedSetting']
+          this.$refs.mealForm.reset()
+          arr.map(item => {
+            this.$refs[item].resetData()
+          })
+        }else {
+          this.$refs.subNav.toPageTopFun()
+        }
+      }
+    },
     methods: {
-      mealCreatFun(params) {
-        meal_create(params).then(res => {
-
-        })
-      },
       submitFun() {
         this.$refs.mealForm.validate().then(success => {
           if(!success){
@@ -89,7 +103,38 @@
           let pariceTaxForm = this.$refs.PriceTax.pariceTaxForm
           let materilalAddList = this.$refs.Charging.sortList
           let channelIds = this.$refs.Channel.channelIds
+          let setForm = this.$refs.AdvancedSetting.setForm
 
+          let params = {
+            assMealDTO: {
+              channelIds,
+              materilalAddList,
+              // mealSpecificationList,
+              // menuId
+              //menuPId,
+              ...pariceTaxForm.assMealDTO
+            },
+            merchantId: this.merchantDetail.merchantId,
+            ...baseForm,
+            ...setForm,
+            ...pariceTaxForm.form,
+            salesClassId: setForm.salesClassExtendEnable === 1 ? '' : setForm.salesClassId,
+            printerNums: setForm.printerExtendEnable === 1 ? '' : JSON.stringify(setForm.printerNums),
+            showSort: this.showSort,
+          }
+
+          this.mealCreatFun(params)
+        })
+      },
+      mealCreatFun(params) {
+        meal_create(params).then(res => {
+          this.showLoading = false
+          this.$message.success()
+          this.$store.commit('mealList/SET_ACTION_POPUP', {
+            visible: false
+          })
+        }).catch(err => {
+          this.showLoading = false
         })
       }
     }

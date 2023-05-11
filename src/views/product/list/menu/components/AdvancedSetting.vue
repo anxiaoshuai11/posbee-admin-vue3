@@ -174,7 +174,7 @@
     mounted() {
       salesclass_list(this.merchantDetail.merchantId).then(res => {
         res.push({
-          id: null,
+          id: '',
           description: '',
           name: '+ 新建销售分类'
         })

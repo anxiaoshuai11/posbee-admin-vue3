@@ -27,11 +27,11 @@
 </template>
 
 <script>
-import RefundModal from "./refundModal.vue"
+// import RefundModal from "./refundModal.vue"
 import DetailModal from "./detailModal.vue"
 export default {
   components: {
-    RefundModal,
+    // RefundModal,
     DetailModal
   },
   props: {
@@ -55,7 +55,7 @@ export default {
     editbtn() {
       this.$refs.detailNodal.visible = true
     },
-  
+
   }
 }
 

@@ -178,7 +178,7 @@
         { key: 'name', label: '规格选项'},
         { key: 'price', label: '价格'},
         //操作
-        { key: 'actions' , label: this.$t('actions')},
+        { key: 'actions' , label: '操作'},
       ]
       this.inheritOptions = [
         {text: '是', value: 1},
@@ -186,7 +186,7 @@
       ]
       return {
         //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格
-        priceStrategyType: 3,
+        priceStrategyType: 1,
         //基础价格
         basePrice: '',
         mealSpecificationList: [],
@@ -212,6 +212,7 @@
           mealSpecificationList,
           taxIds,
           basePrice,
+          availableType
         } = this
         //处理价格，价格为分
         let list = this.timeTable.map(item => {
@@ -223,14 +224,18 @@
           list
         })
         return {
-          basePrice: priceStrategyType !== 2 ? basePrice : '',
-          priceStrategyType,
-          taxExtendEnable,
-          taxIds: taxExtendEnable === 1 ? [] : taxIds,
-          //多规格
-          mealSpecificationList: priceStrategyType === 2 ? mealSpecificationList : [],
-          //指定时间
-          priceStrategyJson: priceStrategyType === 3 ? priceStrategyJson : ''
+          form: {
+            basePrice: priceStrategyType !== 2 ? basePrice : '',
+            priceStrategyType,
+            taxExtendEnable,
+            //指定时间
+            priceStrategyJson: priceStrategyType === 3 ? priceStrategyJson : '',
+          },
+          assMealDTO: {
+            taxIds: taxExtendEnable === 1 ? [] : taxIds,
+            //多规格
+            mealSpecificationList: priceStrategyType === 2 ? mealSpecificationList : [],
+          }
         }
       },
       //免税的id
@@ -246,6 +251,9 @@
       })
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+      },
       taxChangeFun(val) {
         if(val[val.length - 1] === this.isTaxExemptId){
           this.taxIds = [this.isTaxExemptId]
