@@ -64,7 +64,6 @@
                             </li>
                         </ul>
                     </template>
-
                 </b-form-tags>
             </b-form-group>
             <b-form-group class="color999 mt-1">

@@ -28,39 +28,26 @@
                 </b-form-checkbox>
             </div>
             <div class="color999 mt-2">*如果开启多语言切换功能，则点餐页面会提供切换语言的功能</div>
-            <!-- <div class="d-flex align-items-center mt-2" id="app">
-                <div class="color333 mr-1">{{ languageSwitch ? '选择语言' : '默认语言' }}</div>
-                <v-select style="min-width: 12rem" :multiple="languageSwitch" v-model="langOption"
-                    label="label" :options="foods" :clearable="false">
-                    <template v-slot:option="option">
-                        <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" />
-                        {{ option.label }}
-                    </template>
-                </v-select>
-            </div> -->
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">{{ languageSwitch ? '选择语言' : '默认语言' }}</div>
                 <b-form-group class="w-160 mt-1">
-                    <b-form-tags v-model="langOption" no-outer-focus>
-                        <template v-slot="{ tags, disabled, addTag, removeTag }">
-                            <b-dropdown size="sm" variant="flat-secondary" block menu-class="w-100">
+                    <v-select style="min-width: 12rem" v-model="langOption" label="label" :options="foods"
+                        :clearable="false" v-show="!languageSwitch"></v-select>
+
+                    <b-form-tags v-model="langOption" no-outer-focus v-show="languageSwitch">
+                        <template v-slot="{ tags }">
+                            <b-dropdown size="sm" variant="flat-secondary" block>
                                 <template v-slot:button-content>
                                     {{ languageContent }}
                                 </template>
-                                <b-dropdown-item v-for="option in foods" :key="option"
-                                    @click="onOptionClick({option,addTag})">
-                                    <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" />
-                                    {{ option }}
-                                </b-dropdown-item>
+                                <draggable v-model="foods" class="list-group list-group-flush cursor-move">
+                                        <b-dropdown-item v-for="option in foods" :key="option" tag="li"
+                                            @click="onOptionClick(option)">
+                                            <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" />
+                                            {{ option }}
+                                        </b-dropdown-item>
+                                </draggable>
                             </b-dropdown>
-                            <ul v-if="tags.length > 0" class="list-inline d-inline-block mb-1">
-                                <li v-for="tag in tags" :key="tag" class="list-inline-item">
-                                    <b-form-tag :title="tag" :disabled="disabled" variant="primary"
-                                        @remove="removeTag(tag)">
-                                        {{ tag }}
-                                    </b-form-tag>
-                                </li>
-                            </ul>
                         </template>
                     </b-form-tags>
                 </b-form-group>
@@ -69,9 +56,8 @@
 
             <div class="d-flex align-items-center mt-2" v-if="languageSwitch && langOption.length !== 0">
                 <div class="color333 mr-1">已选择</div>
-                <el-tag v-for="item in langOption" :key="item.label" :type="item.type" closable class="mx-8"
-                    @close="deleteTags(item)">
-                    {{ item.label }}
+                <el-tag v-for="item in langOption" :key="item" :type="item" closable class="mx-8" @close="deleteTags(item)">
+                    {{ item }}
                 </el-tag>
             </div>
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
@@ -133,6 +119,7 @@
  
   
 <script>
+import draggable from 'vuedraggable'
 import vSelect from 'vue-select'
 import DaySet from '@/components/BusinessHours/DaySet'
 import WeekSet from '@/components/BusinessHours/WeekSet'
@@ -149,7 +136,8 @@ export default {
         vSelect,
         DaySet,
         WeekSet,
-        OrderNotes
+        OrderNotes,
+        draggable
     },
     mixins: [businessHours],
     data() {
@@ -190,9 +178,6 @@ export default {
             langOption: [],
 
             // ---------
-            options: ['Apple', 'Orange', 'Banana', 'Lime', 'Peach', 'Chocolate', 'Strawberry'],
-            // codeAdvanceCustom,
-            value: [],
             languageContent: '默认语言'
         }
     },
@@ -200,6 +185,11 @@ export default {
         ...mapState('user', ['userInfo']),
 
 
+    },
+    watch: {
+        langOption() {
+            this.languageContent = '已选择' + this.langOption.length + '项'
+        }
     },
     mounted() {
         this.getOnlineBaseSet()
@@ -276,15 +266,11 @@ export default {
             })
         },
         deleteTags(tag) {
-            console.log(tag, "tag- delete");
             this.langOption.splice(this.langOption.indexOf(tag), 1);
         },
 
-        onOptionClick({option, addTag}) {
-            this.languageContent = '已选择' + this.langOption.length + '项'
-            console.log(option,addTag, "??");
-            addTag(option)
-           
+        onOptionClick(option) {
+            this.langOption.push(option)
         },
 
     }
