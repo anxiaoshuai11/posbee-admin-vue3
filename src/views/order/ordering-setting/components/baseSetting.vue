@@ -3,10 +3,17 @@
         <!-- 预计取餐时间 -->
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('estimatedPickupTime')"></LineTitle>
-            <b-input-group :append="$t('minutes')" class="input-group-merge w-112 mt-2">
-                <!--时长-->
-                <b-form-input type="number" v-model="propertyPrarms.estimatesTime" :placeholder="$t('duration')" />
-            </b-input-group>
+            <validation-provider #default="{ errors }" vid="estimatesTime" :name="$t('estimatesTime')"
+                rules="positive|integer">
+                <div>
+                    <b-input-group :append="$t('minutes')" class="input-group-merge w-112 mt-2">
+                        <!--时长-->
+                        <b-form-input type="number" id="estimatesTime" v-model="propertyPrarms.estimatesTime"
+                            :placeholder="$t('duration')" />
+                    </b-input-group>
+                    <small class="text-danger">{{ errors[0] }}</small>
+                </div>
+            </validation-provider>
             <!--保存-->
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
         </div>
@@ -18,7 +25,8 @@
                 <b-form-radio-group v-model="propertyPrarms.autoAccept"
                     :options="takeOrdersMethodsOptions"></b-form-radio-group>
             </b-form-group>
-            <div class="color999">自动接单为客户下单后，商家不需要确认订单，直接把订单下发给厨房;手动接单为客户下单后，商家需要手动确认下单后，才会把订单下发给厨房</div>
+            <div class="color999" v-show="propertyPrarms.autoAccept === 1">自动接单为客户下单后，商家不需要确认订单，直接把订单下发给厨房</div>
+            <div class="color999" v-show="propertyPrarms.autoAccept === 0">手动接单为客户下单后，商家需要手动确认下单后，才会把订单下发给厨房</div>
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 单号管理 -->
@@ -26,7 +34,11 @@
             <LineTitle :title="$t('numberManage')"></LineTitle>
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">{{ $t('numberManageTip') }}</div>
-                <b-form-input class="w-112" type="number" v-model="propertyPrarms.startNum" />
+                <validation-provider #default="{ errors }" vid="startNum" :name="$t('startNum')"
+                    rules="positive|integer">
+                    <b-form-input class="w-112" id="startNum" type="number" v-model="propertyPrarms.startNum" placeholder="1~999"/>
+                    <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
             </div>
             <!--保存-->
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
@@ -42,12 +54,12 @@
                         <span class="mr-2">短信</span>
                         <b-button variant="outline-primary" @click="mobileBtn(1)"><feather-icon icon="PlusIcon" size="16"
                                 class="mr-1" />添加电话</b-button>
-                        <b-button variant="outline-primary" class="ml-1" v-if="mobileOption.length !== 0"
+                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeMobile"
                             @click="mobileBtn(2)">编辑</b-button>
-                        <ul class="list-inline d-block mt-1">
-                            <li v-for="tag in mobileOption" :key="tag.mobile" class="list-inline-item">
-                                <el-tag :key="tag" @close="removeTag(tag)">
-                                    {{ tags }}
+                        <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeMobile">
+                            <li v-for="(tag, index) in propertyPrarms.noticeMobile" :key="index" class="list-inline-item">
+                                <el-tag :key="index">
+                                    {{ tag.mobile }}
                                 </el-tag>
                             </li>
                         </ul>
@@ -61,12 +73,12 @@
                         <span class="mr-2">邮箱</span>
                         <b-button variant="outline-primary" @click="emilBtn(1)"><feather-icon icon="PlusIcon" size="16"
                                 class="mr-1" />添加邮箱</b-button>
-                        <b-button variant="outline-primary" class="ml-1" v-if="emilOption.length !== 0"
+                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeEmail"
                             @click="emilBtn(2)">编辑</b-button>
                         <ul class="list-inline d-block mt-1">
-                            <li v-for="tag in emilOption" :key="tag.mobile" class="list-inline-item">
-                                <el-tag :key="tag" @close="removeTag(tag)">
-                                    {{ tag.mobile }}
+                            <li v-for="(tag, index) in propertyPrarms.noticeEmail" :key="index" class="list-inline-item">
+                                <el-tag :key="index" @close="removeTag(tag)">
+                                    {{ tag.email }}
                                 </el-tag>
                             </li>
                         </ul>
@@ -98,15 +110,15 @@ export default {
             propertyPrarms: {
                 estimatesTime: 20,
                 autoAccept: 1,
-                startNum: 1
+                startNum: 1,
+                noticeMobile: '',
+                noticeEmail: ''
             },
             takeOrdersMethodsOptions: [
                 { text: '自动接单', value: 1 },
                 { text: '手动接单', value: 0 }
             ],
-            mobileOption: [],
-            emilOption: [],
-            tableColumns:[]
+            tableColumns: []
         };
     },
     computed: {
@@ -127,7 +139,10 @@ export default {
                 ...params
 
             }).then(res => {
+                res.noticeMobile = JSON.parse(res.noticeMobile)
+                res.noticeEmail = JSON.parse(res.noticeEmail)
                 this.propertyPrarms = res
+                console.log(this.propertyPrarms, 'pp');
 
             }).catch(err => {
                 this.showLoading = false
@@ -154,20 +169,16 @@ export default {
         //添加电话
         mobileBtn(val) {
             val === 1 ? this.$refs.OrderNoticeFail.title = '添加电话' : this.$refs.OrderNoticeFail.title = '编辑电话'
-            this.tableColumns = [
-                { key: 'mobile', label: '电话号码' },
-                { key: 'actions', label: '' },
-            ]
+            this.tableColumns = [{ key: 'mobile', label: '电话号码' }, { key: 'actions', label: '' }]
             this.$refs.OrderNoticeFail.visible = true
+            this.$refs.OrderNoticeFail.getTableList()
         },
         //添加邮箱
         emilBtn(val) {
             val === 1 ? this.$refs.OrderNoticeFail2.title = '添加邮箱' : this.$refs.OrderNoticeFail2.title = '编辑邮箱'
-            this.tableColumns = [
-                { key: 'emil', label: '邮箱' },
-                { key: 'actions', label: '' },
-            ]
+            this.tableColumns = [{ key: 'email', label: '邮箱' }, { key: 'actions', label: '' }]
             this.$refs.OrderNoticeFail2.visible = true
+            this.$refs.OrderNoticeFail2.getTableList()
         },
 
     }
