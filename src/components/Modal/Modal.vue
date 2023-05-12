@@ -40,7 +40,7 @@
         <SubmitButton
           :loading="submitLoading"
           :text="$t('confirmBtn')"
-          @click="$emit('confirm', hideModal, showSubmitLoading)"
+          @click="$emit('confirm', {hideModal, showSubmitLoading})"
         />
       </div>
       <div v-if="modalType === 'default' && !$slots.footer">
@@ -55,7 +55,7 @@
         <SubmitButton
           :loading="submitLoading"
           :text="confirmText || $t('save')"
-          @click="$emit('confirm', hideModal, showSubmitLoading)"
+          @click="$emit('confirm', {hideModal, showSubmitLoading})"
         />
       </div>
     </template>

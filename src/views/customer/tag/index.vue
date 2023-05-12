@@ -128,7 +128,7 @@
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: `"${item.categoryName}" ${this.$t('confirm.delete')}`,
-          confirmCallback: (hideModal) => {
+          confirmCallback: ({hideModal}) => {
             delete_category({
               categoryId: item.categoryId
             }).then(() => {
@@ -158,7 +158,7 @@
           visible: true,
           //`是否删除“${tag.tagName}”选项`,
           content: this.langReplace(this.$t('confirm.deleteTag'), tag.tagName),
-          confirmCallback: (hideModal) => {
+          confirmCallback: ({hideModal}) => {
             delete_tag({
               merchantId: this.userInfo.merchantId,
               tagId: tag.tagId

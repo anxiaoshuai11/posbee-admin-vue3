@@ -194,7 +194,7 @@
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: '确认要删除已选择的菜单？',
-          confirmCallback: (hideModal) => {
+          confirmCallback: ({hideModal}) => {
             menu_remove({
               ids,
               merchantId: this.merchantDetail.merchantId

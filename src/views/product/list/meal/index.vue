@@ -134,22 +134,25 @@
       <span>今日可用库存为今天客户还可以下单的库存，如果出现0[负数]，[负数]为餐品数量超过今日库存的数量。</span>
     </b-popover>
     <UsageModal ref="UsageModal" usageType="meal" :curItem="curItem"></UsageModal>
+    <EditTaxModal ref="EditTaxModal" :tableChecked="tableChecked"></EditTaxModal>
   </div>
 </template>
 
 <script>
+  import EditTaxModal from './components/EditTaxModal'
   import {formatAMPM} from '@/utils/time'
   import {tableCheck} from '@/mixins/tableCheck'
   import UsageModal from '../../components/UsageModal'
   import {mapState} from 'vuex'
   import {
     meal_page,
-    meal_remove
+    meal_remove,
   } from '@/api/modules/product'
 
   export default {
     components: {
-      UsageModal
+      UsageModal,
+      EditTaxModal
     },
     mixins: [tableCheck],
     filters: {
@@ -279,25 +282,48 @@
       },
       deleteFun(ids) {
         ids = ids || this.tableChecked
-        this.$bus.$emit('confirmModal', {
-          visible: true,
-          content: '确认要删除已选择的餐品？',
-          confirmCallback: (hideModal, showSubmitLoading) => {
-            showSubmitLoading(true)
-            meal_remove({
-              ids,
-              merchantId: this.merchantDetail.merchantId
-            }).then(res => {
-              this.getMealPage()
-              this.$message.success()
-              this.tableChecked = []
-              hideModal()
-              showSubmitLoading(false)
-            }).catch(err => {
-              showSubmitLoading(false)
-            })
-          }
+        this.checkEmptyMsg(ids, () => {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: '确认要删除已选择的餐品？',
+            confirmCallback: ({hideModal, showSubmitLoading}) => {
+              showSubmitLoading(true)
+              meal_remove({
+                ids,
+                merchantId: this.merchantDetail.merchantId
+              }).then(res => {
+                this.getMealPage()
+                this.$message.success()
+                this.tableChecked = []
+                hideModal()
+                showSubmitLoading(false)
+              }).catch(err => {
+                showSubmitLoading(false)
+              })
+            }
+          })
         })
+      },
+      editTaxFun() {
+        this.checkEmptyMsg(this.tableChecked, () => {
+          this.$refs.EditTaxModal.visible = true
+        })
+      },
+      editDescriptionFun() {
+        this.checkEmptyMsg(this.tableChecked, () => {
+
+        })
+      },
+      checkEmptyMsg(arr=[], callback) {
+        if(!arr.length) {
+          this.$message.show({
+            title: '请先勾选相关内容',
+            icon: 'none',
+            variant: 'secondary'
+          })
+          return
+        }
+        callback && callback()
       }
     }
   }

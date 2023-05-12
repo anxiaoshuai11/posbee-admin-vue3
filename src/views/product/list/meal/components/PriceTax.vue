@@ -311,7 +311,7 @@
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: '确认要删除该指定时间？',
-          confirmCallback: (hideModal) => {
+          confirmCallback: ({hideModal}) => {
             this.timeTable = []
             hideModal()
           }

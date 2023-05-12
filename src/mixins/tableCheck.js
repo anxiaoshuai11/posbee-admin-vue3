@@ -22,13 +22,8 @@ export const tableCheck = {
       set(val) {
         if (val) {
           this.tableChecked = this.tableData.map(item => {
-            if(this.isCheckedObj) {
-              return item
-            }else {
-              return item.id
-            }
+            return item.id
           })
-
         }
       }
     }

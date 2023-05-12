@@ -137,7 +137,7 @@
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: `${item.title} ${this.$t('confirm.delete')}`,
-          confirmCallback: (hideModal) => {
+          confirmCallback: ({hideModal}) => {
             delete_options(item.id).then(() => {
               hideModal()
               this.merchantOptionsList()

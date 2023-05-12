@@ -61,11 +61,13 @@
       </template>
       <template slot="right" v-if="activeIndex === 2">
         <b-button
+          @click="$refs.Meal.editTaxFun()"
           class="resetBtn cancel-btn py-0 h-32"
           variant="outline-primary">
           修改税
         </b-button>
         <b-button
+          @click="$refs.Meal.editDescriptionFun()"
           class="resetBtn cancel-btn py-0 h-32 ml-20"
           variant="outline-primary">
           修改描述

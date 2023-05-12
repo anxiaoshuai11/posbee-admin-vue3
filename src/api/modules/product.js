@@ -127,6 +127,72 @@ export function meal_all(data) {
     data
   })
 }
+//添加新餐品[餐品列表]/meal/create
+export function meal_create(data) {
+  return request({
+    url: `meal/create`,
+    method: 'post',
+    data
+  })
+}
+
+//分页获取餐品列表（模糊搜索）[餐品列表]/meal/page
+export function meal_page(data) {
+  return request({
+    url: `meal/page`,
+    method: 'post',
+    data
+  })
+}
+
+//根据单个餐品获取详情/meal/detail/{mealId}
+export function meal_detail(mealId) {
+  return request({
+    url: `meal/detail/${mealId}`,
+    method: 'post'
+  })
+}
+
+//修改的单个餐品/meal/update
+export function meal_update(data) {
+  return request({
+    url: `meal/update`,
+    method: 'put',
+    data
+  })
+}
+//自动生成条形码/meal/barcode/create/{merchantId}
+export function meal_barcode_create(merchantId) {
+  return request({
+    url: `meal/barcode/create/${merchantId}`,
+    method: 'post'
+  })
+}
+
+//获取餐品的使用情况/meal/ass/{mealId}
+export function meal_ass(mealId) {
+  return request({
+    url: `meal/ass/${mealId}`,
+    method: 'post'
+  })
+}
+//删除单个餐品/meal/remove
+export function meal_remove(data) {
+  return request({
+    url: `meal/remove`,
+    method: 'delete',
+    data
+  })
+}
+
+//批量修改税/meal/batch/update/tax
+export function meal_barch_update_tax(data) {
+  return request({
+    url: `meal/batch/update/tax`,
+    method: 'put',
+    data
+  })
+}
 
 /*====================口味加料库===========================*/
 
@@ -187,65 +253,3 @@ export function material_all(data) {
     data
   })
 }
-
-
-/*====================餐品===========================*/
-
-//添加新餐品[餐品列表]/meal/create
-export function meal_create(data) {
-  return request({
-    url: `meal/create`,
-    method: 'post',
-    data
-  })
-}
-
-//分页获取餐品列表（模糊搜索）[餐品列表]/meal/page
-export function meal_page(data) {
-  return request({
-    url: `meal/page`,
-    method: 'post',
-    data
-  })
-}
-
-//根据单个餐品获取详情/meal/detail/{mealId}
-export function meal_detail(mealId) {
-  return request({
-    url: `meal/detail/${mealId}`,
-    method: 'post'
-  })
-}
-
-//修改的单个餐品/meal/update
-export function meal_update(data) {
-  return request({
-    url: `meal/update`,
-    method: 'put',
-    data
-  })
-}
-//自动生成条形码/meal/barcode/create/{merchantId}
-export function meal_barcode_create(merchantId) {
-  return request({
-    url: `meal/barcode/create/${merchantId}`,
-    method: 'post'
-  })
-}
-
-//获取餐品的使用情况/meal/ass/{mealId}
-export function meal_ass(mealId) {
-  return request({
-    url: `meal/ass/${mealId}`,
-    method: 'post'
-  })
-}
-//删除单个餐品/meal/remove
-export function meal_remove(data) {
-  return request({
-    url: `meal/remove`,
-    method: 'delete',
-    data
-  })
-}
-

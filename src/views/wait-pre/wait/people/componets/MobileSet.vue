@@ -87,7 +87,7 @@
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: this.$t('confirm.deleteNumberRange'),
-          confirmCallback: (hideModal) => {
+          confirmCallback: ({hideModal}) => {
             this.peopleArr = this.peopleArr.filter((item, i) => index !==  i)
             hideModal()
           }

@@ -187,7 +187,7 @@
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: '确认要删除已选择的口味加料库？',
-          confirmCallback: (hideModal, showSubmitLoading) => {
+          confirmCallback: ({hideModal, showSubmitLoading}) => {
             showSubmitLoading(true)
             material_remove({
               ids,

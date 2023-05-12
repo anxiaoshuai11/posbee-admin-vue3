@@ -146,7 +146,7 @@ export default {
         visible: true,
         // 是否要删除该设备
         content: this.$t('confirm.deleteDevice'),
-        confirmCallback: (hideModal) => {
+        confirmCallback: ({hideModal}) => {
           const params = {
             merchantDeviceId: row.merchantDeviceId,
             merchantId: row.merchantId,
@@ -164,7 +164,7 @@ export default {
         visible: true,
         // 是否解除绑定该设备
         content: this.$t('confirm.unbindDevice'),
-        confirmCallback: (hideModal) => {
+        confirmCallback: ({hideModal}) => {
           unbind_device({
             merchantDeviceId: row.merchantDeviceId,
             merchantId: row.merchantId,
