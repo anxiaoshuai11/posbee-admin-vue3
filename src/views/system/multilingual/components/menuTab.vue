@@ -32,16 +32,14 @@
 
         <!-- 菜单  列表样式1-->
         <MenuTableList v-show="activeIndex === 0 ||  activeIndex === 2 || activeIndex === 3 || activeIndex === 4"></MenuTableList>
-        <!-- 菜单分组 -->
-        <Group v-show="activeIndex === 1"></Group>
-        <!-- 口味加料库 -->
-        <Group v-show="activeIndex === 5"></Group>
+        <!-- 菜单分组  口味加料库-->
+        <Group v-show="activeIndex === 1 || activeIndex === 5"></Group>
     </div>
 </template>
 
 <script>
-import MenuTableList from "./tableStyle01.vue"
-import Group from "./tableStyle02.vue"
+import MenuTableList from "./TableStyle01.vue"
+import Group from "./TableStyle02.vue"
 export default {
     components: {
         MenuTableList,

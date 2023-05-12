@@ -6,18 +6,13 @@
             <b-table :items="tableList" :fields="fields" outlined responsive="lg" class="mt-2 w-560">
                 <template v-slot:cell(name)="data">点餐功能</template>
                 <template v-slot:cell()="data">
-                    <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
+                    <b-form-checkbox v-model="data.value"
+                        @change="toggleDetails(data)"></b-form-checkbox>
                 </template>
-                <!-- <template v-slot:cell(curbsideEnable)="row">
-                    <b-form-checkbox v-model="row.curbsideEnable" @change="row.toggleDetails(row)"></b-form-checkbox>
-                </template>
-                <template v-slot:cell(deliveryEnable)="row">
-                    <b-form-checkbox v-model="row.deliveryEnable" @change="row.toggleDetails(row)"></b-form-checkbox>
-                </template> -->
             </b-table>
             <b-button class="w-94 mt-2" variant="primary" @click="saveLangSwitchBtn">{{ $t('save') }}</b-button>
         </div>
-        <!-- 线上点餐语言 -->
+        <!-- 多语言 -->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('onlineOrderLanguage')"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
@@ -100,11 +95,11 @@
             <div class="d-flex mt-2 color999 ">
                 <div class="mr-40">
                     <div class="mb-8">首页-顶部背景图</div>
-                    <PUpload :limit="1" :fileList.sync="homeFileList" cropper @onSuccess="homeSuccess" />
+                    <PUpload :limit="1" :fileList.sync="homeFileList" cropper @onSuccess="" />
                 </div>
                 <div>
                     <div class="mb-8">点餐页-顶部背景图</div>
-                    <PUpload :limit="1" :fileList.sync="orderFileList" cropper @onSuccess="orderSuccess" />
+                    <PUpload :limit="1" :fileList.sync="orderFileList" cropper @onSuccess="" />
                 </div>
             </div>
             <div class="color999 mt-2">图片支持格式：JPG、BMP、PNG,文件大小：5M以下</div>
@@ -122,12 +117,14 @@ import draggable from 'vuedraggable'
 import vSelect from 'vue-select'
 import DaySet from '@/components/BusinessHours/DaySet'
 import WeekSet from '@/components/BusinessHours/WeekSet'
-import OrderNotes from "./orderNotes.vue"
+import OrderNotes from "./OrderNotes.vue"
 import { mapState } from 'vuex'
 import { businessHours } from '@/mixins/businessHours'
 import {
-    online_set_get,
-    online_base_post
+    online_base_get,
+    order_online_base_post,
+
+    online_setting_get
 } from '@/api/modules/order'
 
 export default {
@@ -158,7 +155,7 @@ export default {
                 { key: 'deliveryEnable', label: '外卖' },
             ],
             tableList: [
-                { dineinEnable: false, pickupEnable: false, curbsideEnable: false, deliveryEnable: false },
+                { dineinEnable: 0, pickupEnable: 0, curbsideEnable: 0, deliveryEnable: 0 },
             ],
             foods: ["英文(默认)", "简体中文", "俄语"],
             //语言选项
@@ -167,9 +164,9 @@ export default {
             // ---------
             languageContent: '默认语言',
             language: '',
-            homeFileList:[],
-            orderFileList:[],
-            queryParams:{
+            homeFileList: [],
+            orderFileList: [],
+            queryParams: {
                 preOrderEnable: false,
                 langSwitchEnable: false,
             }
@@ -184,7 +181,7 @@ export default {
         }
     },
     mounted() {
-        // this.getOnlineBaseSet()
+        this.getOnlineBaseSet()
     },
     methods: {
         saveBusinessBtn() {
@@ -246,10 +243,10 @@ export default {
             let params = {
                 merchantId: this.userInfo.merchantId
             }
-            online_set_get({
+            online_setting_get({
                 ...params
             }).then(res => {
-                console.log(res, '线上设置');
+                console.log(res, '线上设置-基础设置');
             }).catch(err => {
 
             })
@@ -263,25 +260,26 @@ export default {
         //线上点餐开关
         saveLangSwitchBtn() {
             let data = this.tableList[0]
-            online_base_post({
+            order_online_base_post({
                 ...data
             }).then(res => {
                 this.$message.success()
                 this.getOnlineBaseSet()
             })
         },
+        //切换点餐开关
         toggleDetails(row) {
-            this.tableList.filter(item => item[row.field.key] = row.value)
+            this.tableList.filter(item => item[row.field.key] = row.value ?  1 : 0)
         },
-        savePreOrderBtn(){
-            online_base_post({
+        savePreOrderBtn() {
+            order_online_base_post({
                 preOrderEnable: this.queryParams.preOrderEnable
             }).then(res => {
                 this.$message.success()
                 this.getOnlineBaseSet()
             })
         }
-    
+
 
     }
 }

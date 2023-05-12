@@ -87,8 +87,8 @@
 
 
         </div>
-        <OrderNoticeFail ref="OrderNoticeFail" :tableColumns="tableColumns"></OrderNoticeFail>
-        <OrderNoticeFail ref="OrderNoticeFail2" :tableColumns="tableColumns"></OrderNoticeFail>
+        <NoticeFailModal ref="OrderNoticeFail" :tableColumns="tableColumns"></NoticeFailModal>
+        <NoticeFailModal ref="OrderNoticeFail2" :tableColumns="tableColumns"></NoticeFailModal>
     </div>
 </template>
 <script>
@@ -98,11 +98,11 @@ import {
 } from '@/api/modules/order'
 import { mapState } from 'vuex'
 
-import OrderNoticeFail from './orderNoticeFail.vue'
+import NoticeFailModal from './NoticeFailModal.vue'
 
 export default {
     components: {
-        OrderNoticeFail
+        NoticeFailModal
     },
     data() {
         return {
@@ -141,7 +141,7 @@ export default {
                 res.noticeMobile = JSON.parse(res.noticeMobile)
                 res.noticeEmail = JSON.parse(res.noticeEmail)
                 this.propertyPrarms = res
-                console.log(this.propertyPrarms, 'pp');
+                // console.log(this.propertyPrarms, 'pp');
 
             }).catch(err => {
                 this.showLoading = false

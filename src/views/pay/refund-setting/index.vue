@@ -51,7 +51,7 @@
 </template>
 <script>
 import { sortTable } from '@/mixins/sortTable'
-import RefundModal from "./components/refundModal.vue"
+import RefundModal from "./components/RefundModal.vue"
 export default {
     components:{
         RefundModal

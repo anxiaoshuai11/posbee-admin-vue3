@@ -27,7 +27,7 @@
     <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
     <!-- 详情弹层 -->
-    <DetailModal ref="detailNodal"></DetailModal>
+    <!-- <DetailModal ref="detailNodal"></DetailModal> -->
     <!-- 退款填写窗口 -->
     <RefundModal ref="refundModal"></RefundModal>
 
@@ -40,8 +40,8 @@
 import {
   order_list
 } from '@/api/modules/order'
-import DetailModal from "./detailModal.vue"
-import RefundModal from "../../refundList/components/refundModal.vue"
+import DetailModal from './DetailModal.vue'
+import RefundModal from "../../refundList/components/RefundModal.vue"
 import { mapState } from 'vuex'
 export default {
   components: {

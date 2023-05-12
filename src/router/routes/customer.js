@@ -190,7 +190,7 @@ export default [
   {
     path: '/integral/changes',
     name: 'integral-changes',
-    component: () => import('@/views/customer/integral/increaseORdecrease/index.vue'),
+    component: () => import('@/views/customer/integral/increase-decrease/index.vue'),
     meta: {
       contentClass: 'bg-f5f5f5',
       breadcrumb: [

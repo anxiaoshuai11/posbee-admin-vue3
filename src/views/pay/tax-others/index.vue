@@ -137,9 +137,9 @@
     </div>
 </template>
 <script>
-import TaxPopup from "./components/taxPopup.vue"
-import TipModal from "./components/tipModal.vue"
-import PackingModal from "./components/packingModal.vue"
+import TaxPopup from "./components/TaxPopup.vue"
+import TipModal from "./components/TipModal.vue"
+import PackingModal from "./components/PackingModal.vue"
 export default {
     components: {
         TaxPopup,

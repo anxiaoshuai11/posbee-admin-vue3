@@ -1,7 +1,7 @@
 import request from '../index'
 
 
-/*====================订单===========================*/
+//==================================================================订单 基础设置
 
 
 //获取订单列表
@@ -42,8 +42,28 @@ export function order_base_post(data) {
 
 // =============================================== 线上点餐设置
 
-//查询online订单设置
-export function online_set_get(params) {
+//保存线上点餐-基础设置
+export function order_online_base_post(data) {
+    return request({
+        url: `online/setting/base`,
+        method: 'post',
+        data,
+    })
+}
+
+//获取online 线上点餐-基础设置
+export function online_base_get(params) {
+    return request({
+        url: '/online/setting/order/info',
+        method: 'get',
+        params,
+    })
+}
+
+// ================================================ SMS信息设置
+
+//获取短信文案、 开关状态
+export function online_setting_get(params) {
     return request({
         url: 'online/setting',
         method: 'get',
@@ -51,11 +71,74 @@ export function online_set_get(params) {
     })
 }
 
-//保存online订单设置
-export function online_base_post(data) {
+// 更新订单成功时发送短信文案
+export function online_sms_content(data) {
     return request({
-        url: `online/setting/base`,
+        url: `online/setting/success/sms/content`,
         method: 'post',
         data,
+    })
+}
+
+// 更新自提/车道自提订单就绪时发送短信文案
+export function pickup_sms_content(data) {
+    return request({
+        url: `online/setting/pickup/sms/content`,
+        method: 'post',
+        data,
+    })
+}
+
+// 更新订单成功时发送短信状态
+export function online_sms_enable(merchantId) {
+    return request({
+        url: `online/setting/success/sms/enable/${merchantId}`,
+        method: 'post',
+    })
+}
+
+// 更新自提/车道自提订单就绪时发送短信状态
+export function pickup_sms_enable(merchantId) {
+    return request({
+        url: `online/setting/pickup/sms/enable/${merchantId}`,
+        method: 'post',
+    })
+}
+
+// ============================================外卖
+
+// 查询外送设置
+export function delivery_get(params) {
+    return request({
+        url: `online/setting/delivery`,
+        method: 'get',
+        params
+    })
+}
+
+// 保存外送设置
+export function delivery_post(params) {
+    return request({
+        url: `online/setting/delivery`,
+        method: 'post',
+        params
+    })
+}
+
+// 删除外卖范围
+export function delete_delivery_option(params) {
+    return request({
+        url: `online/setting/delivery/delivery/option`,
+        method: 'post',
+        params
+    })
+}
+
+// 更新外卖范围选项  单个id更新
+export function delete_single_delivery_option(params) {
+    return request({
+        url: `online/setting/delivery/option`,
+        method: 'post',
+        params
     })
 }

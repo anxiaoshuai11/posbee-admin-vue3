@@ -83,7 +83,7 @@
     </Tab>
 
     <!-- 全部订单 -->
-    <All ref="allList" v-show="activeIndex === 0" :tableColumns="tableColumns"></All>
+    <AllistTable ref="allList" v-show="activeIndex === 0" :tableColumns="tableColumns"></AllistTable>
 
 
 
@@ -92,12 +92,12 @@
 
 <script>
 
-import All from './components/all.vue'
+import AllistTable from './components/ListTable.vue'
 import TableSet from '@/components/TableSet/TableSet'
 // import RefundList from './components/refundList.vue'
 export default {
   components: {
-    All,
+    AllistTable,
     TableSet
   },
   data() {
