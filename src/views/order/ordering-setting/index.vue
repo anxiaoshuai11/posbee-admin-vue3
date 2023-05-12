@@ -7,19 +7,22 @@
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab>
         </div>
 
-        <BaseSetting v-show="activeIndex === 0"></BaseSetting>
-        <OnlineOrderSetting v-show="activeIndex === 1"></OnlineOrderSetting>
+        <!-- 基础设置 -->
+        <OrderBaseSet v-show="activeIndex === 0"></OrderBaseSet>
+        <!-- 线上点餐设置 -->
+        <OnlineSet v-show="activeIndex === 1"></OnlineSet>
+        <!-- 外卖设置 -->
         <SelfTakeaway v-show="activeIndex === 2"></SelfTakeaway>
     </div>
 </template>
 <script>
-import BaseSetting from "./components/baseSetting.vue";
-import OnlineOrderSetting from "./components/onlineOrderSetting.vue"
-import SelfTakeaway from "./components/selfTakeaway.vue"
+import OrderBaseSet from "./components/OrderBaseSet.vue";
+import OnlineSet from "./components/OnlineSet.vue"
+import SelfTakeaway from "./components/SelfTakeAway"
 export default {
     components: {
-        BaseSetting,
-        OnlineOrderSetting,
+        OrderBaseSet,
+        OnlineSet,
         SelfTakeaway
     },
     data() {

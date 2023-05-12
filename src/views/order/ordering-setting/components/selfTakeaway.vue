@@ -2,11 +2,14 @@
     <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
         <!-- 起送价 -->
         <LineTitle title="起送价"></LineTitle>
-        <b-form-input class="input-group-merge w-220 mt-2" type="number" v-model="price" :placeholder="$t('duration')" />
+        <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
+            <b-form-input type="number" v-model="miles" />
+        </b-input-group>
+
         <!-- 配送范围最大距离 -->
         <LineTitle title="配送范围最大距离" class="mt-2"></LineTitle>
-        <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
-            <b-form-input type="number" v-model="miles" :placeholder="$t('duration')" />
+        <b-input-group append="miles" class="input-group-merge w-220 mt-2">
+            <b-form-input type="number" v-model="miles" />
         </b-input-group>
         <!-- 配送范围 -->
         <LineTitle title="配送范围" class="mt-2"></LineTitle>
@@ -49,14 +52,14 @@
                 </div>
                 <div class="ml-8 p-lg-20 p-md-24 p-sm-20 p-xs-20">
                     <LineTitle title="配送范围" class="mt-2"></LineTitle>
-                    <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
+                    <b-input-group append="miles" class="input-group-merge w-220 mt-2">
                         <b-form-input type="number" v-model="miles" :placeholder="$t('duration')" />
                     </b-input-group>
-                    <LineTitle title="配送范围" class="mt-2"></LineTitle>
-                    <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
+                    <LineTitle title="配送费" class="mt-2"></LineTitle>
+                    <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
                         <b-form-input type="number" v-model="miles" :placeholder="$t('duration')" />
                     </b-input-group>
-                    <LineTitle title="配送范围" class="mt-2"></LineTitle>
+                    <LineTitle title="配送时长" class="mt-2"></LineTitle>
                     <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
                         <b-form-input type="number" v-model="miles" :placeholder="$t('duration')" />
                     </b-input-group>
@@ -75,7 +78,7 @@ import BCardCode from '@core/components/b-card-code/BCardCode.vue'
 import { LMap, LTileLayer, LMarker, LCircle } from 'vue2-leaflet'
 import { Icon } from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import ScopeItem from "./scopeItem.vue"
+import ScopeItem from "./ScopeItem.vue"
 
 // eslint-disable-next-line no-underscore-dangle
 delete Icon.Default.prototype._getIconUrl
@@ -119,7 +122,7 @@ export default {
         }
     },
     methods: {
-        saveIntervalBtn(){},
+        saveIntervalBtn() { },
         handleClose(done) {
             this.$confirm('确认关闭？')
                 .then(_ => {

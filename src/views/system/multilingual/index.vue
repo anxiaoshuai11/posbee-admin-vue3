@@ -23,9 +23,9 @@
     </div>
 </template>
 <script>
-import Menu from "./components/menuTab.vue"
-import TableList from "./components/tableStyle01.vue"
-import LanguageModal from "./components/languageModal.vue"
+import Menu from "./components/MenuTab.vue"
+import TableList from "./components/TableStyle01.vue"
+import LanguageModal from "./components/LanguageModal.vue"
 export default {
     components: {
         Menu,

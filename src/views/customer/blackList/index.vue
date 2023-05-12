@@ -52,7 +52,7 @@
   </div>
 </template>
 <script>
-  import AddModal from "./components/add.vue";
+  import AddModal from "./components/Add.vue";
 
   export default {
     components: {
