@@ -194,6 +194,15 @@ export function meal_barch_update_tax(data) {
   })
 }
 
+//批量修改餐品/meal/batch/update/des
+export function meal_barch_update_des(data) {
+  return request({
+    url: `meal/batch/update/des`,
+    method: 'put',
+    data
+  })
+}
+
 /*====================口味加料库===========================*/
 
 //添加口味加料库[新建/编辑口味加料库]/material/create

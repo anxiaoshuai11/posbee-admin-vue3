@@ -1,0 +1,109 @@
+<template>
+  <Modal
+    v-model="visible"
+    title="批量修改描述"
+    size="lg"
+    confirm-text="确认"
+    @confirm="submitFun"
+    @cancel="visible = false"
+  >
+    <b-row class="d-flex justify-content-center my-40">
+      <b-col lg="9" md="10" sm="12">
+        <div class="mb-20">已选餐品</div>
+        <vue-perfect-scrollbar
+          :settings="{maxScrollbarLength: 150}"
+          class="h-24vh"
+        >
+          <div class="bg-FAFAFA p-28 h-24vh">
+            <b-form-checkbox-group v-model="mealIds" class="d-flex flex-column">
+              <b-form-checkbox class="mb-28" :value="item.id" v-for="item in checkedList" :key="item.id">
+                {{item.name}}
+              </b-form-checkbox>
+            </b-form-checkbox-group>
+          </div>
+        </vue-perfect-scrollbar>
+      </b-col>
+    </b-row>
+    <b-row class="d-flex justify-content-center my-40">
+      <b-col lg="9" md="10" sm="12">
+        <b-form-group label="餐品描述">
+          <b-form-textarea
+            id="textarea-default"
+            v-model="description"
+            placeholder="餐品描述"
+            rows="4"
+          />
+        </b-form-group>
+      </b-col>
+    </b-row>
+  </Modal>
+</template>
+
+<script>
+  import {
+    meal_all,
+    meal_barch_update_tax,
+    paymant_setting_tax,
+    meal_barch_update_des
+  } from '@/api/modules/product'
+  import {mapState} from 'vuex'
+
+  export default {
+    props: {
+      tableChecked: {
+        type: Array,
+        default: () => []
+      }
+    },
+    data() {
+      return {
+        visible: false,
+        checkedList: [],
+        mealIds: [],
+        description: ''
+      }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
+    watch: {
+      visible(newVal) {
+        if(!newVal){
+          Object.assign(this.$data, this.$options.data())
+          return
+        }
+        this.mealIds = [...this.tableChecked]
+        meal_all({
+          mealName: '',
+          merchantId: this.merchantDetail.merchantId
+        }).then(res => {
+          this.checkedList = this.tableChecked.map(id => {
+            return res.find(item => item.id === id)
+          })
+        })
+      }
+    },
+    methods: {
+      submitFun({showSubmitLoading}) {
+        showSubmitLoading(true)
+        meal_barch_update_des({
+          description: this.description,
+          mealIds: this.tableChecked,
+          merchantId: this.merchantDetail.merchantId
+        }).then(res => {
+          this.$message.success()
+          this.visible = false
+          showSubmitLoading(false)
+        })
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+  .h-24vh{
+    width: 100%;
+    height: 24vh;
+  }
+</style>

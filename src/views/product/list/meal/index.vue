@@ -135,11 +135,13 @@
     </b-popover>
     <UsageModal ref="UsageModal" usageType="meal" :curItem="curItem"></UsageModal>
     <EditTaxModal ref="EditTaxModal" :tableChecked="tableChecked"></EditTaxModal>
+    <EditDescriptionModal ref="EditDescriptionModal" :tableChecked="tableChecked"></EditDescriptionModal>
   </div>
 </template>
 
 <script>
   import EditTaxModal from './components/EditTaxModal'
+  import EditDescriptionModal from './components/EditDescriptionModal'
   import {formatAMPM} from '@/utils/time'
   import {tableCheck} from '@/mixins/tableCheck'
   import UsageModal from '../../components/UsageModal'
@@ -152,7 +154,8 @@
   export default {
     components: {
       UsageModal,
-      EditTaxModal
+      EditTaxModal,
+      EditDescriptionModal
     },
     mixins: [tableCheck],
     filters: {
@@ -304,14 +307,16 @@
           })
         })
       },
+      //批量修改税
       editTaxFun() {
         this.checkEmptyMsg(this.tableChecked, () => {
           this.$refs.EditTaxModal.visible = true
         })
       },
+      //批量修改描述
       editDescriptionFun() {
         this.checkEmptyMsg(this.tableChecked, () => {
-
+          this.$refs.EditDescriptionModal.visible = true
         })
       },
       checkEmptyMsg(arr=[], callback) {
