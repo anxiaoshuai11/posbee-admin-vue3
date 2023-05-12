@@ -46,18 +46,12 @@
     <b-row class="mt-20">
       <b-col lg="6" md="12" sm="12">
         <b-form-group label="分组描述">
-          <validation-provider
-            #default="{ errors }"
-            :name="$t('userName')"
-            rules="required"
-          >
-            <b-form-textarea
-              id="textarea-default"
-              v-model="baseForm.description"
-              placeholder="分组描述"
-              rows="3"
-            />
-          </validation-provider>
+          <b-form-textarea
+            id="textarea-default"
+            v-model="baseForm.description"
+            placeholder="分组描述"
+            rows="3"
+          />
         </b-form-group>
       </b-col>
     </b-row>

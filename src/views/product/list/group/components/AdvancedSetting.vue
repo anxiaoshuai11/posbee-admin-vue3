@@ -9,7 +9,7 @@
       <b-form-radio
         class="mt-20"
         v-for="(item, index) in options"
-        v-model="salesValue"
+        v-model="setForm.salesClassExtendEnable"
         name="sales-radios"
         :value="item.value"
         :key="index + 'mealS'"
@@ -21,12 +21,13 @@
       </b-form-radio>
       <v-select
         class="mt-24 w-200"
-        v-show="salesValue === 2"
-        v-model="selectInherit"
+        v-show="setForm.salesClassExtendEnable === 0"
+        v-model="salesClass"
         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-        label="text"
-        :options="independenceOptions"
+        label="name"
+        :options="salesclassOptions"
         placeholder="请选择销售分类"
+        @input="salesInputFun"
       />
 
       <LineTitle title="打印相关" class="mt-40 mb-20 groupAddPos" id="groupPrint"></LineTitle>
@@ -34,7 +35,7 @@
       <b-form-radio
         class="mt-20"
         v-for="item in options"
-        v-model="printValue"
+        v-model="setForm.materialPriceHideExtendEnable"
         name="print-radios"
         :value="item.value"
         :key="item.value + 'mealP'"
@@ -44,13 +45,13 @@
           <div v-show="item.value === 1" id="print-tip" class="popover-icon ml-8"></div>
         </div>
       </b-form-radio>
-      <b-row class="mt-20" v-show="printValue === 2">
+      <b-row class="mt-20" v-show="setForm.materialPriceHideExtendEnable === 0">
         <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
           <div>隐藏口味加料库选项的价格</div>
           <b-form-radio
             class="mt-20"
-            v-for="item in hidePrintOptions"
-            v-model="hidePrintValue"
+            v-for="item in hideoptions"
+            v-model="setForm.materialPriceHideEnable"
             name="print-indep-radios"
             :value="item.value"
             :key="item.value"
@@ -63,8 +64,8 @@
       <div class="mt-40 font-medium-1">后厨打印机，继承打印机设置</div>
       <b-form-radio
         class="mt-20"
-        v-for="item in kitchenPrintOptions"
-        v-model="kitchenPrint"
+        v-for="item in printerExtendEnableOptions"
+        v-model="setForm.printerExtendEnable"
         name="kitchen-print-radios"
         :value="item.value"
         :key="item.value"
@@ -74,16 +75,15 @@
           <div v-show="item.value === 1" id="kitchen-print-tip" class="popover-icon ml-8"></div>
         </div>
       </b-form-radio>
-      <b-row class="mt-20" v-show="kitchenPrint === 2">
+      <b-row class="mt-20"v-show="setForm.printerExtendEnable === 0">
         <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
           <div>选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。</div>
           <b-form-checkbox
             class="mt-20"
             v-for="item in kitchenCheckBox"
-            v-model="kitchenSelected"
-            :value="item.value"
-          >
-            {{item.text}}
+            v-model="setForm.printerNums"
+            :value="item.id"
+          >{{item.text}}
           </b-form-checkbox>
         </b-col>
       </b-row>
@@ -114,63 +114,75 @@
 </template>
 
 <script>
+  import {salesclass_list} from '@/api/modules/product'
+  import {mapState} from 'vuex'
 
   export default {
     data() {
-      //库存配置
-      this.inheritNumOptions = [
-        {text: '有货，不限库存', value: 1},
-        {text: '有货，限库存', value: 2},
-        {text: '缺货', value: 3}
-      ]
-      this.discountOptions = [
-        {text: '支持打折', value: 1},
-        {text: '不支持打折', value: 2},
-      ]
       this.options = [
         {text: '是', value: 1},
-        {text: '否，需要独立做配置', value: 2},
-      ]
-      //独立配置
-      this.independenceOptions = [
-        {text: '1111'},
-        {text: '2221'},
-        {text: '33333'},
+        {text: '否，需要独立做配置', value: 0},
       ]
       //打印相关配置
-      this.hidePrintOptions = [
+      this.hideoptions = [
         {text: '是的，隐藏起来不展示相关价格', value: 1},
-        {text: '不，不隐藏相关价格', value: 2}
+        {text: '不，不隐藏相关价格', value: 0}
       ]
       //后厨打印机，继承打印机设置
-      this.kitchenPrintOptions = [
+      this.printerExtendEnableOptions = [
         {text: '是', value: 1},
-        {text: '否，需要独立做配置', value: 2}
+        {text: '否，需要独立做配置', value: 0}
       ]
       return {
-        inheritNumValue: 1,
-        //库存数量
-        inheritNum: '',
-        //条形码
-        barCode: '',
-        //打折
-        discount: 1,
-        //独立配置
-        selectInherit: '',
-        //销售分类
-        salesValue: 1,
-        //打印相关配置
-        printValue: 1,
-        hidePrintValue: 1,
-        //后厨打印
-        kitchenPrint: 1,
-        kitchenSelected: [],
         kitchenCheckBox: [
           {text: '选项一', value: 1},
           {text: '选项二', value: 2},
           {text: '选项三', value: 3},
           {text: '无需打印', value: 4},
-        ]
+        ],
+        salesclassOptions: [],
+        salesClass: {},
+        setForm: {
+          //独立配置
+          salesClassId: '',
+          //销售分类继承
+          salesClassExtendEnable: 1,
+          //继承父级隐藏口味加料库选项设置
+          materialPriceHideExtendEnable: 1,
+          //是否隐藏口味加料库选项的价格
+          materialPriceHideEnable: 1,
+          //继承选择打印机设置
+          printerExtendEnable: 1,
+          //打印机编号集,数组
+          // printerNums: []
+        }
+      }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
+    watch: {
+      salesClass(newVal) {
+        this.setForm.salesClassId = newVal ? newVal.id : ''
+      }
+    },
+    created() {
+      salesclass_list(this.merchantDetail.merchantId).then(res => {
+        //默认选中第一个
+        this.salesClass = res ? res[0] : {}
+        res.push({
+          id: '',
+          description: '',
+          name: '+ 新建销售分类'
+        })
+        this.salesclassOptions = res
+      })
+    },
+    methods: {
+      salesInputFun(val) {
+        if(!val.id) {
+          this.salesClass = ''
+        }
       }
     }
   }

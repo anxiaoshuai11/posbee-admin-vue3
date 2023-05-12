@@ -55,20 +55,20 @@
     <b-button
       class="px-40 ml-32"
       variant="outline-primary"
-      @click="addMealModalFun('添加已有餐品')">
+      @click="addMealModalFun">
       添加已有餐品
     </b-button>
     <b-button
       v-show="sortList.length"
       class="px-40 ml-32"
       variant="outline-primary"
-      @click="addMealModalFun('复制已有餐品')">
+      @click="copyMealModalFun()">
       复制已有餐品
     </b-button>
     <CopyMealModal
-      ref="SelectMealModal"
+      ref="MealModal"
       :modalTitle="modalTitle"
-      @confirm="mealModalConfirmFun"
+      @submit="mealModalConfirmFun"
     ></CopyMealModal>
   </div>
 </template>
@@ -90,7 +90,12 @@
       ]
       return {
         sortList: [],
-        modalTitle: '添加已有餐品'
+        mealModalType: 'copy'
+      }
+    },
+    computed: {
+      modalTitle() {
+        return this.mealModalType === 'copy' ? '复制已有餐品' : '添加已有餐品'
       }
     },
     mounted() {
@@ -104,15 +109,31 @@
         this.sortList.push({
           sort: this.sortList.length +  1,
           name: '',
-          basePrice: '',
-          disabled: false
+          basePrice: ''
         })
       },
-      addMealModalFun(modalTitle) {
-        this.modalTitle = modalTitle
-        this.$refs.SelectMealModal.visible = true
+      addMealModalFun() {
+        this.mealModalType = 'add'
+        this.$refs.MealModal.visible = true
+      },
+      copyMealModalFun() {
+        this.mealModalType = 'copy'
+        this.$refs.MealModal.visible = true
       },
       mealModalConfirmFun(val, hideModal) {
+        //复制
+        if(this.mealModalType === 'copy'){
+          val.map(item => {
+            let sameArr = this.sortList.filter(obj => obj.id === item.id)
+            let count = sameArr.length > 0 ? sameArr.length : ''
+            item.name = `${item.name}copy${count}`
+            item.isCopy = true
+
+            this.sortList.push(item)
+          })
+          hideModal()
+          return
+        }
         let hasObj = val.find(item => {
             return this.sortList.some(obj => obj.id === item.id)
         })
@@ -125,6 +146,7 @@
             if(item.priceStrategyType !== 1) {
               item.priceRange = `$${item.minPrice} - $${item.maxPrice}`
             }
+            item.isCopy = false
             return item
           })]
           hideModal()

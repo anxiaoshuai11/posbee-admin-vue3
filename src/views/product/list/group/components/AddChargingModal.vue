@@ -13,14 +13,7 @@
           <b-form-group label="口味加料库名称" class="w-100 p-0">
             <b-row class="p-0 m-0">
               <b-col lg="6" md="6" sm="12" class="p-0">
-                <validation-provider
-                  #default="{ errors }"
-                  name="口味加料库名称"
-                  rules="required"
-                >
-                  <b-form-input v-model="name" placeholder="请输入口味加料库名称"/>
-                  <small class="text-danger">{{ errors[0] }}</small>
-                </validation-provider>
+                <b-form-input v-model="name" placeholder="请输入口味加料库名称"/>
               </b-col>
               <b-col lg="4" md="6" sm="6" class="ml-16">
                 <b-button

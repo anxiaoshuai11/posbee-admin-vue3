@@ -106,8 +106,14 @@
     computed: {
       ...mapState('user', ['merchantDetail']),
     },
+    created() {
+      this.$bus.$emit('getMenuChildList', this.getMenuChildList)
+    },
     mounted() {
       this.getMenuChildList()
+    },
+    beforeDestroy() {
+      this.$bus.$off('getMenuChildList')
     },
     methods: {
       //获取列表

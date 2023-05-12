@@ -28,10 +28,10 @@ export const navOptions = [
         type: 'mealInventory',
         label: '库存'
       },
-      {
-        type: 'mealBarCode',
-        label: '条形码'
-      },
+      // {
+      //   type: 'mealBarCode',
+      //   label: '条形码'
+      // },
       {
         type: 'mealShortcutKey',
         label: '快捷键'

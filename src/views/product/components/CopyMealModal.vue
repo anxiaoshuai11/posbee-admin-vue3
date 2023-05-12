@@ -188,7 +188,7 @@
         })
       },
       submitFun() {
-        this.$emit('confirm', this.selectedTable, this.hideModal)
+        this.$emit('submit', this.selectedTable, this.hideModal)
       },
       deleteSelectFun(item) {
         this.selectedArr = this.selectedArr.filter(val => val !== item.id)

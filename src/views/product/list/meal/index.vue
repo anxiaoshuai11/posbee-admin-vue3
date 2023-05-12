@@ -88,9 +88,9 @@
           <span>操作</span>
           <TableSet
             size="18"
-            :headerType="3"
             :defaultColumns="defaultColumns"
-            @change="tableHeaderChange">
+            :headerType="3"
+            @change="(val) => tableColumns = val">
           </TableSet>
         </div>
       </template>
@@ -226,7 +226,7 @@
       this.$bus.$on('getMealPage', this.getMealPage)
     },
     mounted() {
-      this.defaultColumns = this.tableColumns.filter(item => item.label)
+      this.defaultColumns = this.tableColumns
     },
     beforeDestroy()  {
       this.$bus.$off('getMealPage')
@@ -265,9 +265,6 @@
       },
       paginationFun(val) {
         this.pagination = val
-      },
-      tableHeaderChange(val) {
-        this.tableColumns = [{ key: 'check', label: ''},...val]
       },
       searchFun() {
         this.pagination.pageNum = 1

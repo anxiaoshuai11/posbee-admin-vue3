@@ -38,7 +38,7 @@
       ref="CopyMealModal"
       modalTitle="关联餐品"
       :defaultSelected="defaultSelected"
-      @confirm="addMealConfirmFun">
+      @submit="addMealConfirmFun">
     </CopyMealModal>
   </div>
 </template>

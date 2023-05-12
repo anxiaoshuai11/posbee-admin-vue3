@@ -78,6 +78,8 @@
     },
     data() {
       this.actionObj = {key: 'actions', label: this.$t('actions'), i18Label: 'actions'}
+      this.checkObj = { key: 'check', label: ''}
+      this.needFilter = ['check', 'actions']
       return{
         //去除'操作'列表之后的数组
         columnsArr: [],
@@ -95,42 +97,57 @@
     watch: {
       defaultColumns: {
         handler(newVal) {
-          let arr = newVal.filter(item => item.key !== 'actions')
-          arr = arr.map(item => {
-            item.label = this.$t(item.i18Label)
-            return item
-          })
-          this.columnsArr = JSON.parse(JSON.stringify(arr))
-          this.filterColumns = JSON.parse(JSON.stringify(arr))
-          if(!this.headerType) {
-            return
-          }
-
-          get_table_header({
-            merchantId: this.userInfo.merchantId,
-            type: this.headerType
-          }).then((res) => {
-            if(JSON.parse(res)?.length > 0) {
-              let columns = JSON.parse(res).map(item => {
-                item.label = this.$t(item.i18Label)
-                return item
-              })
-              this.columnsArr = JSON.parse(JSON.stringify(columns))
-              this.filterColumns = JSON.parse(JSON.stringify(columns))
-              this.$nextTick(() => {
-                this.$emit('change', [...columns.filter(item => item.active), {...this.actionObj}])
-              })
-            }else {
-              this.updateTableHeader()
+          //需要过滤的数组
+          this.filterArrFun(newVal).then(result => {
+            result = result.map(item => {
+              item.label = this.$t(item.i18Label)
+              return item
+            })
+            this.columnsArr = JSON.parse(JSON.stringify(result))
+            this.filterColumns = JSON.parse(JSON.stringify(result))
+            if(!this.headerType) {
+              return
             }
+
+            // update_table_header({
+            //   htmlJson: '',
+            //   merchantId: this.userInfo.merchantId,
+            //   type: 3
+            // }).then(() => {})
+            // return
+            this.getTableHeaderFun()
           })
         },
         // immediate: true
       }
     },
     methods: {
-      updateTableHeader() {
+      getTableHeaderFun() {
+        get_table_header({
+          merchantId: this.userInfo.merchantId,
+          type: this.headerType
+        }).then((res) => {
+          if(res) {
+            let columns = JSON.parse(res).map(item => {
+              item.label = this.$t(item.i18Label)
+              return item
+            })
+            this.columnsArr = JSON.parse(JSON.stringify(columns))
+            this.filterColumns = JSON.parse(JSON.stringify(columns))
 
+            this.$nextTick(() => {
+              let newArr = columns.filter(item => item.active)
+              //还原数组
+              this.restoreArrayFun(newArr).then(result => {
+                this.$emit('change', result)
+              })
+            })
+          }else {
+            this.updateTableHeader()
+          }
+        })
+      },
+      updateTableHeader() {
         update_table_header({
           htmlJson: JSON.stringify(this.columnsArr),
           merchantId: this.userInfo.merchantId,
@@ -159,11 +176,12 @@
         })
         let arr = this.columnsArr.filter(item => item.active)
         this.updateTableHeader()
-        //判断原来传进来的数组中是否含有actions
-        if(this.actions) {
-          arr.push(this.actionObj)
-        }
-        this.$emit('change', arr)
+
+        //判断原来传进来的数组中是否含有actions/check
+        this.restoreArrayFun(arr).then(result => {
+          this.$emit('change', result)
+        })
+        // this.$emit('update:defaultColumns', arr)
       },
       onStart() {
 
@@ -174,12 +192,37 @@
         arr.splice(val.newIndex, 0, temp)
         this.columnsArr = arr
 
-        if(!arr.some(item => item.key === 'actions')) {
-          this.$emit('change', [...arr, {...this.actionObj}])
-        }else {
-          this.$emit('change', [...arr])
-        }
-        this.updateTableHeader()
+        //还原数组
+        this.restoreArrayFun(arr).then(result => {
+          this.$emit('change', result)
+          this.updateTableHeader()
+        })
+      },
+      //还原数组
+      restoreArrayFun(val) {
+        return new Promise((resolve, reject) => {
+          this.filterArrFun(val).then(result => {
+            this.needFilter.map(key => {
+              //多选
+              if(key === 'check'){
+                result.unshift(this.checkObj)
+              }else if(key === 'actions') {
+                result.push(this.actionObj)
+              }
+            })
+            resolve(result)
+          })
+        })
+      },
+      //过滤数组
+      filterArrFun(val) {
+        return new Promise((resolve, reject) => {
+          resolve(
+            val.filter(item => {
+              return !this.needFilter.some(key => key === item.key)
+            })
+          )
+        })
       }
     }
   }
