@@ -1,7 +1,7 @@
 <template>
   <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" :router="routerText()">
-    <div class="groupBg" v-show="popupStep === 1">
-     <div style="width: fit-content" class="mx-auto">
+    <div class="groupWrp w-100 h-100" v-show="popupStep === 1">
+     <div class="content mx-auto">
        <div class="font-medium-4 mb-20">基础信息</div>
        <div class="d-flex">
          <v-select
@@ -43,38 +43,40 @@
        </div>
      </div>
     </div>
-    <div class="wrapper mt-40 d-flex" v-show="popupStep === 2">
-      <SubNav
-        ref="subNav"
-        :menus="menusNav"
-        :thresholdValue="150"
-        :scrollContainerId="scrollContainerId"
-        :positionId="positionId">
-      </SubNav>
-      <div class="w-100 position-relative">
-        <div class="contentWrp" :id="scrollContainerId">
-          <validation-observer
-            class="formWrp"
-            ref="groupForm"
-            tag="form"
-          >
-            <!--基础信息-->
-            <BaseSetting :class="posClass" id="groupBase" ref="BaseSetting"></BaseSetting>
-            <!--餐品-->
-            <Meal :class="posClass" id="groupMeal" ref="Meal"></Meal>
-            <!--子分组-->
-            <SubGrouping :class="posClass" id="groupSubGroup" ref="SubGrouping"></SubGrouping>
-            <!--税-->
-            <Tax :class="posClass" id="groupTax" ref="Tax"></Tax>
-            <!--点餐渠道-->
-            <Channel :class="posClass" id="groupChannel" ref="Channel"></Channel>
-            <!--高级配置-->
-            <AdvancedSetting ref="AdvancedSetting"></AdvancedSetting>
-          </validation-observer>
-        </div>
-        <div class="footerWrp">
-          <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
-            <SubmitButton :loading="showLoading" text="保存"  @click="submitFun" />
+    <div class="mt-40" v-show="popupStep === 2">
+      <div class="wrapper d-flex">
+        <SubNav
+          ref="subNav"
+          :menus="menusNav"
+          :thresholdValue="150"
+          :scrollContainerId="scrollContainerId"
+          :positionId="positionId">
+        </SubNav>
+        <div class="w-100 position-relative">
+          <div class="contentWrp" :id="scrollContainerId">
+            <validation-observer
+              class="formWrp"
+              ref="groupForm"
+              tag="form"
+            >
+              <!--基础信息-->
+              <BaseSetting :class="posClass" id="groupBase" ref="BaseSetting"></BaseSetting>
+              <!--餐品-->
+              <Meal :class="posClass" id="groupMeal" ref="Meal"></Meal>
+              <!--子分组-->
+              <SubGrouping :class="posClass" id="groupSubGroup" ref="SubGrouping"></SubGrouping>
+              <!--税-->
+              <Tax :class="posClass" id="groupTax" ref="Tax"></Tax>
+              <!--点餐渠道-->
+              <Channel :class="posClass" id="groupChannel" ref="Channel"></Channel>
+              <!--高级配置-->
+              <AdvancedSetting ref="AdvancedSetting"></AdvancedSetting>
+            </validation-observer>
+          </div>
+          <div class="footerWrp">
+            <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
+              <SubmitButton :loading="showLoading" text="保存"  @click="submitFun" />
+            </div>
           </div>
         </div>
       </div>
@@ -111,7 +113,7 @@
       this.menusNav = [...navOptions]
       return {
         //弹窗的步骤
-        popupStep: 2,
+        popupStep: 1,
         scrollContainerId: 'groupAddWrp',
         posClass: 'groupAddPos',
         positionId: '',
@@ -190,12 +192,12 @@
             return
           }
           let baseForm = this.$refs.BaseSetting.baseForm
+          // let baseForm = this.$refs.Meal.baseForm
           console.log("====baseForm", baseForm)
           // let childMenuList = this.$refs.Group.childMenuList
           // let taxIds = this.$refs.Tax.taxIds
           // let channelIds = this.$refs.Channel.channelIds
           // let setForm = this.$refs.AdvancedSetting.setForm
-          //
 
           // this.showLoading = true
           // let params ={
@@ -228,6 +230,16 @@
 </script>
 
 <style lang="scss" scoped>
+  .groupWrp{
+    background-color: #ffffff;
+    padding-top: 20vh;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    .content{
+      width: fit-content;
+    }
+  }
   .wrapper{
     width: 100%;
     height: 100vh;

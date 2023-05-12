@@ -35,12 +35,6 @@
       toggleClass() {
         return this.visible ? 'showPopup' : ''
       }
-    },
-    watch: {
-
-    },
-    methods: {
-
     }
   }
 

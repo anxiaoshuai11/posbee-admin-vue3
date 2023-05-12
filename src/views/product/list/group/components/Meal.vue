@@ -19,22 +19,28 @@
           <template #cell(sort)="{item}">
             <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
           </template>
-          <template #cell(meal)="{item}">
-            <b-form-input v-model="item.meal" placeholder="输入餐品名称"/>
+          <template #cell(name)="{item}">
+            <b-form-input v-model="item.name" placeholder="输入餐品名称"/>
           </template>
-          <template #cell(price)="{item}">
+          <template #cell(basePrice)="{item}">
+            <b-form-input
+              v-if="item.priceStrategyType === 2 || item.priceStrategyType === 3"
+              disabled
+              v-model="item.priceRange"
+              placeholder="" />
             <b-input-group
+              v-else
               prepend="$"
               append=""
               class="input-group-merge"
             >
-              <b-form-input :disabled="item.disabled" v-model="item.price"  placeholder="" />
+              <b-form-input v-model="item.basePrice"  placeholder="" />
             </b-input-group>
           </template>
           <template #cell(actions)="{item, index}">
-            <div class="ws-noWrp">
-              <b-button variant="flat-primary" class="p-0" @click="deleteFun">查看</b-button>
-              <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">删除</b-button>
+            <div class="ws-noWrp text-right">
+              <b-button v-if="item.id" variant="flat-primary" class="p-0 mr-20" @click="deleteFun">查看</b-button>
+              <b-button variant="flat-primary" class="p-0" @click="deleteFun(index)">删除</b-button>
             </div>
           </template>
         </b-table>
@@ -59,7 +65,11 @@
       @click="addMealModalFun('复制已有餐品')">
       复制已有餐品
     </b-button>
-    <CopyMealModal ref="SelectMealModal" :modalTitle="modalTitle"></CopyMealModal>
+    <CopyMealModal
+      ref="SelectMealModal"
+      :modalTitle="modalTitle"
+      @confirm="mealModalConfirmFun"
+    ></CopyMealModal>
   </div>
 </template>
 
@@ -74,14 +84,12 @@
     data() {
       this.tableColumns = [
         {key: 'sort', label: ''},
-        {key: 'meal', label: '餐品'},
-        {key: 'price', label: '价格'},
+        {key: 'name', label: '餐品'},
+        {key: 'basePrice', label: '价格'},
         {key: 'actions', label: '操作'},
       ]
       return {
-        sortList: [
-          // {id: 1, meal: '1111', price: '30', disabled: false},
-        ],
+        sortList: [],
         modalTitle: '添加已有餐品'
       }
     },
@@ -94,21 +102,39 @@
       },
       addNewMealFun() {
         this.sortList.push({
-          id: this.sortList.length +  1,
-          meal: '',
-          price: '',
+          sort: this.sortList.length +  1,
+          name: '',
+          basePrice: '',
           disabled: false
         })
       },
       addMealModalFun(modalTitle) {
         this.modalTitle = modalTitle
         this.$refs.SelectMealModal.visible = true
+      },
+      mealModalConfirmFun(val, hideModal) {
+        let hasObj = val.find(item => {
+            return this.sortList.some(obj => obj.id === item.id)
+        })
+        //重复餐品
+        if(hasObj){
+          this.$message.error(`餐品 [ ${hasObj.name} ] 已存在`)
+        }else {
+          this.sortList = [...this.sortList, ...val.map(item => {
+            //非但规格的显示价格区间
+            if(item.priceStrategyType !== 1) {
+              item.priceRange = `$${item.minPrice} - $${item.maxPrice}`
+            }
+            return item
+          })]
+          hideModal()
+        }
       }
     }
   }
 
 </script>
 
-<style>
+<style lang="scss" scoped>
 
 </style>
