@@ -39,6 +39,25 @@ export default [
         ]
       },
     },
+    {
+      path: '/order-refund-list',
+      name: 'order-refund-list',
+      component: () => import('@/views/order/orders/refundList/index.vue'),
+      meta: {
+        action: 'read',
+        contentClass: 'bg-f5f5f5',
+        breadcrumb: [
+          {
+            text: '订单',
+            to: '/order'
+          },
+          {
+            text: '退款订单',
+            active: true
+          }
+        ]
+      },
+    },
     /**
     *@author: Kristine
     *@date: 2023-04-25 
@@ -46,7 +65,7 @@ export default [
     *@param:
     */
     {
-      path: '/order-base-setting',
+      path: '/order-base-setting/:id',
       name: 'order-base-setting',
       component: () => import('@/views/order/ordering-setting/index.vue'),
       meta: {

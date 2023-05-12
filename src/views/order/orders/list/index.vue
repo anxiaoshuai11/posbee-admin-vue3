@@ -75,16 +75,20 @@
         </b-col>
       </b-row>
     </b-form>
-    <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-1">
-      <template slot="right">
-        <TableSet :headerType="2" :defaultColumns="defaultColumns" @change="tableHeaderChange">
+
+    <div class="orderList">
+      <div class="d-flex justify-content-between algin-items-center mr-2 mt-1 orderList--header">
+        <b-tabs>
+          <b-tab :title-item-class="['w-lg-120', 'w-md-112', 'w-sm-90']" :title="item.title" :active="item.active"
+            v-for="(item, index) in statusTabs" :key="index">
+          </b-tab>
+        </b-tabs>
+        <TableSet :headerType="4" :defaultColumns="defaultColumns" @change="tableHeaderChange">
         </TableSet>
-      </template>
-    </Tab>
-
-    <!-- 全部订单 -->
-    <AllistTable ref="allList" v-show="activeIndex === 0" :tableColumns="tableColumns"></AllistTable>
-
+      </div>
+      <AllistTable ref="allList" :tableColumns="tableColumns" :tableData="tableData" :totalRows="totalRows">
+      </AllistTable>
+    </div>
 
 
   </div>
@@ -101,27 +105,42 @@ export default {
     TableSet
   },
   data() {
-    this.tableColumns = [
-      { key: 'check', label: '', width: '50px' },
-      { key: 'createTime', label: '下单时间', i18Label: '下单时间', active: true },
-      { key: 'orderSort', label: '单号', i18Label: 'number', active: true },
-      { key: 'orderId', label: '订单号', i18Label: 'orderNumber', active: true },
-      { key: 'customerInfo', label: '客户信息', i18Label: 'customerInfo', active: true },
-      { key: 'orderDetail', label: '订单详情', i18Label: 'orderDetail', active: true },
-      { key: 'totalAmount', label: '总计', i18Label: 'total', active: true },
-      // { key: 'eatWay', label: '就餐方式', i18Label: 'eatWay', active: true },
-      // { key: 'eatWay', label: '点餐渠道', i18Label: '点餐渠道', active: true },
-      { key: 'orderType', label: '订单状态', i18Label: '订单状态', active: true },
-      { key: 'payStatus', label: '支付方式', i18Label: '支付方式', active: true },
-      { key: 'notes', label: '备注', i18Label: '备注', active: true },
-      { key: 'actions', label: '操作', i18Label: 'actions', active: true },
-    ]
     return {
-      tabArr: [
-        { text: '全部记录' },
-        { text: '在线点餐' },
-        { text: '门店POS点餐' },
+      tableColumns: [
+        { key: 'check', label: '', width: '50px' },
+        { key: 'createTime', label: '下单时间', i18Label: '下单时间', active: true },
+        { key: 'orderSort', label: '单号', i18Label: '单号', active: true },
+        { key: 'orderId', label: '订单号', i18Label: '订单号', active: true },
+        { key: 'customerInfo', label: '客户信息', i18Label: '客户信息', active: true },
+        { key: 'orderDetail', label: '订单详情', i18Label: '订单详情', active: true },
+        { key: 'totalAmount', label: '总计', i18Label: '总计', active: true },
+        // { key: 'eatWay', label: '就餐方式', i18Label: 'eatWay', active: true },
+        // { key: 'eatWay', label: '点餐渠道', i18Label: '点餐渠道', active: true },
+        { key: 'orderType', label: '订单状态', i18Label: '订单状态', active: true },
+        { key: 'payStatus', label: '支付方式', i18Label: '支付方式', active: true },
+        { key: 'notes', label: '备注', i18Label: '备注', active: true },
+        { key: 'actions', label: '操作', i18Label: 'actions', active: true },
       ],
+      statusTabs: [
+        { status: '', title: '全部记录', active: true },
+        { status: '', title: '在线点餐', active: false },
+        { status: '', title: '门店POS点餐', active: false },
+      ],
+      tableData: [
+        {
+          customerInfo: { username: "lili", mobile: "215011" },
+          orderId: "212111654",
+          orderDetail: "#1",
+          orderSort: "#1",
+          createTime: "2022-12-09 09:26 PM"
+        },
+      ],
+      totalRows: 0,
+      // tabArr: [
+      //   { text: '全部记录' },
+      //   { text: '在线点餐' },
+      //   { text: '门店POS点餐' },
+      // ],
       activeIndex: 0,
       //所有状态
       orderStatus: { label: this.$t('allStates') },
@@ -144,11 +163,14 @@ export default {
   },
   mounted() {
     this.defaultColumns = this.tableColumns
-    console.log(this.defaultColumns, this.tableColumns, "this.defaultColumns");
+    console.log(this.tableColumns, this.defaultColumns);
   },
   methods: {
     mobileDateChange() { },
-    tableHeaderChange() { },
+    tableHeaderChange(val) {
+      // console.log(val, '??');
+      // this.tableColumns = [{ key: 'check', label: ''},...val]
+    },
     queryList() {
       let parms = {
         ...this.queryParms
@@ -174,5 +196,16 @@ export default {
 <style lang="scss" scoped>
 .resetBtn {
   margin-left: 20px;
+}
+
+.orderList{
+  width: 100%;
+  background-color: #fff;
+  padding: 20px 0;
+  &--header{
+    width: 100%;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
 }
 </style>

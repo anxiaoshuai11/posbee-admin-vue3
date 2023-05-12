@@ -27,7 +27,7 @@
     methods: {
       clickItemFun(item) {
         this.$router.push({
-          name: item.name
+          name: item.name,
         })
       }
     }

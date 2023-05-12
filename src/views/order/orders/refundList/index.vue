@@ -38,8 +38,8 @@
                 <b-col cols="12" md="4">
                     <!--退款原因-->
                     <b-form-group label="退款原因" label-for="input-default">
-                        <v-select v-model="source" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-                            :options="sourceOption" :clearable="false" />
+                        <v-select v-model="orderStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
+                            :options="orderStatusOPtions" :clearable="false" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" md="4">
@@ -83,10 +83,10 @@
             <b-table class="mt-40" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
                 no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" hover :empty-text="$t('tableNoData')">
                 <template v-slot:head(check)="{ item }">
-                    <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+                    <b-form-checkbox v-model="kewords" @change=""></b-form-checkbox>
                 </template>
                 <template #cell(check)="{ item }">
-                    <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
+                    <b-form-checkbox-group v-model="kewords" @change="checkboxChangeFun">
                         <b-form-checkbox :value="item.id"></b-form-checkbox>
                     </b-form-checkbox-group>
                 </template>
@@ -157,7 +157,11 @@ export default {
             { label: '退款状态', text: "20221231058265" },
             { label: '退款方式', text: "20221231058265" },
             { label: '退款金额', text: "20221231058265" },
-            ]
+            ],
+            defaultColumns:[],
+            kewords:'',
+            orderStatus: false,
+            orderStatusOPtions:[]
 
         };
     },
@@ -177,5 +181,8 @@ export default {
 }
 ::v-deep .col-form-label {
     color: #999999 !important;
+}
+.defalut-card{
+    background-color: #fff;
 }
 </style>

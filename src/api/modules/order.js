@@ -52,9 +52,9 @@ export function order_online_base_post(data) {
 }
 
 //获取online 线上点餐-基础设置
-export function online_base_get(params) {
+export function online_setting_get(params) {
     return request({
-        url: '/online/setting/order/info',
+        url: 'online/setting',
         method: 'get',
         params,
     })
@@ -63,13 +63,7 @@ export function online_base_get(params) {
 // ================================================ SMS信息设置
 
 //获取短信文案、 开关状态
-export function online_setting_get(params) {
-    return request({
-        url: 'online/setting',
-        method: 'get',
-        params,
-    })
-}
+
 
 // 更新订单成功时发送短信文案
 export function online_sms_content(data) {

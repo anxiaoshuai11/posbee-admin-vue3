@@ -52,7 +52,15 @@ export default {
   props: {
     tableColumns: {
       type: Array,
-      dafault: () => { [] }
+      dafault: () => [] 
+    },
+    tableData:{
+      type: Array,
+      default: () => []
+    },
+    totalRows:{
+      type: [Number, String],
+      default: 0
     }
   },
   data() {
@@ -60,17 +68,17 @@ export default {
     return {
       isCheckAll: false,
       selectedArr: [],
-      tableData: [
-        {
-          customerInfo: { username: "lili", mobile: "215011" },
-          orderId: "212111654",
-          orderDetail: "#1",
-          orderSort: "#1",
-          createTime: "2022-12-09 09:26 PM"
-        },
-      ],
+      // tableData: [
+      //   {
+      //     customerInfo: { username: "lili", mobile: "215011" },
+      //     orderId: "212111654",
+      //     orderDetail: "#1",
+      //     orderSort: "#1",
+      //     createTime: "2022-12-09 09:26 PM"
+      //   },
+      // ],
       isShowDialog: false,
-      totalRows: 0,
+      // totalRows: 0,
       pagination: {
         pageSize: 10,
         pageNum: 1

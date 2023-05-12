@@ -6,8 +6,7 @@
             <b-table :items="tableList" :fields="fields" outlined responsive="lg" class="mt-2 w-560">
                 <template v-slot:cell(name)="data">点餐功能</template>
                 <template v-slot:cell()="data">
-                    <b-form-checkbox v-model="data.value"
-                        @change="toggleDetails(data)"></b-form-checkbox>
+                    <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
                 </template>
             </b-table>
             <b-button class="w-94 mt-2" variant="primary" @click="saveLangSwitchBtn">{{ $t('save') }}</b-button>
@@ -17,17 +16,17 @@
             <LineTitle :title="$t('onlineOrderLanguage')"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
                 <span class="mr-1">{{ $t('multiLanguageSwitch') }}</span>
-                <b-form-checkbox v-model="queryParams.langSwitchEnable" switch inline @change="waitSwitchChange">
+                <b-form-checkbox v-model="langSwitchEnable" switch inline @change="waitSwitchChange">
                 </b-form-checkbox>
             </div>
             <div class="color999 mt-2">*如果开启多语言切换功能，则点餐页面会提供切换语言的功能</div>
             <div class="d-flex align-items-center mt-2">
-                <div class="color333 mr-1">{{ queryParams.langSwitchEnable ? '选择语言' : '默认语言' }}</div>
+                <div class="color333 mr-1">{{ langSwitchEnable ? '选择语言' : '默认语言' }}</div>
                 <b-form-group class="w-160 mt-1">
                     <v-select style="min-width: 12rem" v-model="language" label="label" :options="foods" :clearable="false"
-                        v-show="!queryParams.langSwitchEnable"></v-select>
+                        v-show="!langSwitchEnable"></v-select>
 
-                    <b-form-tags v-model="langOption" no-outer-focus v-show="queryParams.langSwitchEnable">
+                    <b-form-tags v-model="langOption" no-outer-focus v-show="langSwitchEnable">
                         <template v-slot="{ tags }">
                             <b-dropdown size="sm" variant="flat-secondary" block>
                                 <template v-slot:button-content>
@@ -47,7 +46,7 @@
             </div>
 
 
-            <div class="d-flex align-items-center mt-2" v-if="queryParams.langSwitchEnable && langOption.length !== 0">
+            <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption.length !== 0">
                 <div class="color333 mr-1">已选择</div>
                 <el-tag v-for="item in langOption" :key="item" :type="item" closable class="mx-8" @close="deleteTags(item)">
                     {{ item }}
@@ -83,11 +82,10 @@
             <LineTitle title="线上提前点餐设置"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
                 <span class="mr-1">支持提前点餐</span>
-                <b-form-checkbox v-model="queryParams.preOrderEnable" switch inline @change="waitSwitchChange">
+                <b-form-checkbox v-model="preOrderEnable" switch inline @change="preOrderSwitchChange">
                 </b-form-checkbox>
             </div>
             <div class="color999 mt-2">*如果开启支持提前点餐功能，则客户将可以提前下单未来一周内的订单，如果关闭，则仅营业中的时候支持下单</div>
-            <b-button class="w-94 mt-2" variant="primary" @click="savePreOrderBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 背景图 -->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
@@ -121,11 +119,12 @@ import OrderNotes from "./OrderNotes.vue"
 import { mapState } from 'vuex'
 import { businessHours } from '@/mixins/businessHours'
 import {
-    online_base_get,
     order_online_base_post,
-
     online_setting_get
 } from '@/api/modules/order'
+import {
+    merchant_business
+} from '@/api/modules/wait'
 
 export default {
     components: {
@@ -145,17 +144,14 @@ export default {
         ]
         return {
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
-            // daySetTimeArr: [],
-            // weekSetTimeArr: [],
             fields: [
                 { key: 'name', label: '名称' },
-                { key: 'dineinEnable', label: '堂食' },
                 { key: 'pickupEnable', label: '自提' },
                 { key: 'curbsideEnable', label: '车道自提' },
                 { key: 'deliveryEnable', label: '外卖' },
             ],
             tableList: [
-                { dineinEnable: 0, pickupEnable: 0, curbsideEnable: 0, deliveryEnable: 0 },
+                { pickupEnable: false, curbsideEnable: false, deliveryEnable: false },
             ],
             foods: ["英文(默认)", "简体中文", "俄语"],
             //语言选项
@@ -166,10 +162,8 @@ export default {
             language: '',
             homeFileList: [],
             orderFileList: [],
-            queryParams: {
-                preOrderEnable: false,
-                langSwitchEnable: false,
-            }
+            preOrderEnable: false,
+            langSwitchEnable: false,
         }
     },
     computed: {
@@ -184,23 +178,50 @@ export default {
         this.getOnlineBaseSet()
     },
     methods: {
+        //获取页面配置
+        getOnlineBaseSet() {
+            let params = {
+                merchantId: this.userInfo.merchantId
+            }
+            online_setting_get(params).then(res => {
+                console.log(res, '页面配置');
+                let { deliveryEnable, driveThruPickupEnable, pickupEnable } = res.onlineOrderBaseSettingVO
+                let { dayAvailableTimeVO, weekAvailableTimeVO } = res.businessTimeSettingVO
+                this.tableList[0].deliveryEnable = deliveryEnable === 1
+                this.tableList[0].pickupEnable = pickupEnable === 1
+                this.tableList[0].driveThruPickupEnable = driveThruPickupEnable === 1
+
+                //按天或按周
+                // this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.availableType)
+                //按天
+                if (dayAvailableTimeVO?.length) {
+                    this.setDayAvailableTimeVO(dayAvailableTimeVO)
+                }
+                //按周
+                if (weekAvailableTimeVO?.length) {
+                    this.setWeekAvailableTimeVO(weekAvailableTimeVO)
+                }
+
+
+
+                console.log(res, '线上设置-基础设置11111111', this.tableList);
+            }).catch(err => {
+
+            })
+        },
         saveBusinessBtn() {
             let baseParams = {
                 availableType: this.limitTmeType.availableType,
                 merchantId: this.userInfo.merchantId,
-                // reservationInterval
-                type: 2,
+                type: 4,
             }
             if (this.limitTmeType.type === 'day') {
-
                 this.$refs['DaySet'].checkFrom().then(res => {
                     this.dayBusiness(baseParams)
                 }).catch(error => {
                     console.log('按天设置校验失败', error)
                 })
-
             } else if (this.limitTmeType.type === 'week') {
-
                 this.$refs['WeekSet'].checkFrom().then(res => {
                     this.weekBusiness(baseParams)
                 }).catch(error => {
@@ -235,22 +256,19 @@ export default {
             })
         },
         saveIntervalBtn() { },
-        waitSwitchChange() {
-            this.langOption = []
-        },
-        //获取线上基础设置
-        getOnlineBaseSet() {
+        //预点餐
+        preOrderSwitchChange(val) {
             let params = {
-                merchantId: this.userInfo.merchantId
+                preOrderEnable: val ? 1 : 0,
+                merchantId: this.userInfo.merchantId,
             }
-            online_setting_get({
-                ...params
-            }).then(res => {
-                console.log(res, '线上设置-基础设置');
-            }).catch(err => {
-
+            order_online_base_post(params).then(res => {
+                this.$message.success()
+            }).catch(err =>{
+                this.preOrderEnable = !val
             })
         },
+
         deleteTags(tag) {
             this.langOption.splice(this.langOption.indexOf(tag), 1);
         },
@@ -261,7 +279,8 @@ export default {
         saveLangSwitchBtn() {
             let data = this.tableList[0]
             order_online_base_post({
-                ...data
+                ...data,
+                merchantId: this.userInfo.merchantId
             }).then(res => {
                 this.$message.success()
                 this.getOnlineBaseSet()
@@ -269,16 +288,9 @@ export default {
         },
         //切换点餐开关
         toggleDetails(row) {
-            this.tableList.filter(item => item[row.field.key] = row.value ?  1 : 0)
+            // this.tableList.filter(item => item[row.field.key] = row.value ?  1 : 0)
         },
-        savePreOrderBtn() {
-            order_online_base_post({
-                preOrderEnable: this.queryParams.preOrderEnable
-            }).then(res => {
-                this.$message.success()
-                this.getOnlineBaseSet()
-            })
-        }
+        
 
 
     }
