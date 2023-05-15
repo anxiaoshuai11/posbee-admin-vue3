@@ -153,7 +153,7 @@
       editFun(item) {
         this.$store.commit('groupList/SET_ACTION_POPUP', {
           visible: true,
-          id: item.childMenuId
+          menuId: item.childMenuId
         })
 
       },

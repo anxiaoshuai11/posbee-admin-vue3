@@ -56,6 +56,12 @@
     components: {
       CopyGroupModal
     },
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     mixins: [sortTable],
     data() {
       this.tableColumns = [
@@ -69,6 +75,13 @@
     },
     mounted() {
       this.initSort(this.$refs.dragTable)
+    },
+    watch: {
+      initData(newVal) {
+        if(newVal.childMenuList) {
+          this.sortList = newVal.childMenuList
+        }
+      }
     },
     methods: {
       deleteFun(index) {

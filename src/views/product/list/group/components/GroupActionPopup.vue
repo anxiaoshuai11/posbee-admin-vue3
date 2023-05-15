@@ -98,7 +98,8 @@
     menu_parents,
     menu_list_next,
     menu_creat,
-    menu_detail
+    menu_detail,
+    menu_update
   } from '@/api/modules/product'
 
   export default {
@@ -136,7 +137,7 @@
       ...mapState('user', ['merchantDetail']),
       ...mapState('groupList', ['actionPopup']),
       popupTitle() {
-        if(this.actionPopup?.id){
+        if(this.actionPopup?.menuId){
           return '编辑分组'
         }
         return this.popupStep === 1 ? '选择菜单分组' : '新建分组'
@@ -157,9 +158,9 @@
           this.menuOptions = res
         })
         //详情
-        this.popupStep = newVal?.id ? 2 : 1
-        if(newVal.id){
-          menu_detail(newVal.id).then(res => {
+        this.popupStep = newVal?.menuId ? 2 : 1
+        if(newVal.menuId){
+          menu_detail(newVal.menuId).then(res => {
             this.itemDetail = res
           })
         }
@@ -234,8 +235,8 @@
             merchantId: this.merchantDetail.merchantId,
             ...setForm,
           }
-          if (this.actionPopup.id) {
-            // this.updateMenuFun(params)
+          if (this.actionPopup.menuId) {
+            this.updateMenuFun(params)
           } else {
             this.creatMenuFun(params)
           }
@@ -252,6 +253,17 @@
         }).then(res => {
           this.ajaxSuccess()
 
+        }).catch(err => {
+          this.showLoading = false
+        })
+      },
+      updateMenuFun(params)  {
+        menu_update({
+          ...params,
+          id: this.actionPopup.menuId,
+          level: this.itemDetail.level
+        }).then(res => {
+          this.ajaxSuccess()
         }).catch(err => {
           this.showLoading = false
         })

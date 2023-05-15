@@ -80,6 +80,12 @@
     components: {
       CopyMealModal
     },
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     mixins: [sortTable],
     data() {
       this.tableColumns = [
@@ -96,6 +102,13 @@
     computed: {
       modalTitle() {
         return this.mealModalType === 'copy' ? '复制已有餐品' : '添加已有餐品'
+      }
+    },
+    watch: {
+      initData(newVal) {
+        if(newVal.mealList){
+          this.sortList = newVal.mealList
+        }
       }
     },
     mounted() {
