@@ -123,8 +123,8 @@
 </template>
 
 <script>
-  import DetailModal from './DetailModal'
-  import EmailSetModal from './EmailSetModal'
+  import DetailModal from './DetailModal.vue'
+  import EmailSetModal from './EmailSetModal.vue'
 
   export default {
     components: {
