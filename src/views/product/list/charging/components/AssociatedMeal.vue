@@ -38,7 +38,7 @@
       ref="CopyMealModal"
       modalTitle="关联餐品"
       :defaultSelected="defaultSelected"
-      @confirm="addMealConfirmFun">
+      @submit="addMealConfirmFun">
     </CopyMealModal>
   </div>
 </template>
@@ -92,7 +92,7 @@
       deleteFun(index) {
         this.sortList.splice(index, 1)
       },
-      addMealConfirmFun(val) {
+      addMealConfirmFun(val, hideModal) {
         this.sortList = val.map((item, index) => {
           let arr = []
           item.minPrice && arr.push(`$${item.minPrice}`)
@@ -108,6 +108,7 @@
             priceText: arr.join(' - ')
           }
         })
+        hideModal()
       }
     }
   }

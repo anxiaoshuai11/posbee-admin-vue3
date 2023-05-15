@@ -1,80 +1,82 @@
 <template>
   <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" :router="routerText()">
-    <div class="groupBg" v-show="popupStep === 1">
-     <div style="width: fit-content" class="mx-auto">
-       <div class="font-medium-4 mb-20">基础信息</div>
-       <div class="d-flex">
-         <v-select
-           class="w-200"
-           v-model="pathForm.menu"
-           :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-           label="name"
-           :options="menuOptions"
-           :clearable="false"
-           placeholder="菜单"
-           @input="menuChangeFun"
-         />
-         <v-select
-           class="w-200 ml-40"
-           v-model="pathForm.firstGroup"
-           :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-           label="name"
-           :options="firstOptions"
-           placeholder="一级分组"
-           @input="firstGroupChangeFun"
-         />
-         <v-select
-           class="w-200 ml-40"
-           v-model="pathForm.secondGroup"
-           :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-           label="name"
-           :options="secondOptions"
-           placeholder="二级分组"
-         />
-       </div>
-       <div class="w-100 d-flex justify-content-center">
-         <b-button
-           class="px-40 mt-40"
-           variant="primary"
-           @click="nextBtn"
-           :disabled="!pathForm.menu"
-         >下一步
-         </b-button>
-       </div>
-     </div>
-    </div>
-    <div class="wrapper mt-40 d-flex" v-show="popupStep === 2">
-      <SubNav
-        ref="subNav"
-        :menus="menusNav"
-        :thresholdValue="150"
-        :scrollContainerId="scrollContainerId"
-        :positionId="positionId">
-      </SubNav>
-      <div class="w-100 position-relative">
-        <div class="contentWrp" :id="scrollContainerId">
-          <validation-observer
-            class="formWrp"
-            ref="groupForm"
-            tag="form"
-          >
-            <!--基础信息-->
-            <BaseSetting :class="posClass" id="groupBase" ref="BaseSetting"></BaseSetting>
-            <!--餐品-->
-            <Meal :class="posClass" id="groupMeal" ref="Meal"></Meal>
-            <!--子分组-->
-            <SubGrouping :class="posClass" id="groupSubGroup" ref="SubGrouping"></SubGrouping>
-            <!--税-->
-            <Tax :class="posClass" id="groupTax" ref="Tax"></Tax>
-            <!--点餐渠道-->
-            <Channel :class="posClass" id="groupChannel" ref="Channel"></Channel>
-            <!--高级配置-->
-            <AdvancedSetting ref="AdvancedSetting"></AdvancedSetting>
-          </validation-observer>
+    <div class="groupWrp w-100 h-100" v-show="popupStep === 1">
+      <div class="content mx-auto">
+        <div class="font-medium-4 mb-20">基础信息</div>
+        <div class="d-flex">
+          <v-select
+            class="w-200"
+            v-model="pathForm.menu"
+            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+            label="name"
+            :options="menuOptions"
+            :clearable="false"
+            placeholder="菜单"
+            @input="menuChangeFun"
+          />
+          <v-select
+            class="w-200 ml-40"
+            v-model="pathForm.firstGroup"
+            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+            label="name"
+            :options="firstOptions"
+            placeholder="一级分组"
+            @input="firstGroupChangeFun"
+          />
+          <v-select
+            class="w-200 ml-40"
+            v-model="pathForm.secondGroup"
+            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+            label="name"
+            :options="secondOptions"
+            placeholder="二级分组"
+          />
         </div>
-        <div class="footerWrp">
-          <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
-            <SubmitButton :loading="showLoading" text="保存"  @click="submitFun" />
+        <div class="w-100 d-flex justify-content-center">
+          <b-button
+            class="px-40 mt-40"
+            variant="primary"
+            @click="nextBtn"
+            :disabled="!pathForm.menu"
+          >下一步
+          </b-button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-40" v-show="popupStep === 2">
+      <div class="wrapper d-flex">
+        <SubNav
+          ref="subNav"
+          :menus="menusNav"
+          :thresholdValue="150"
+          :scrollContainerId="scrollContainerId"
+          :positionId="positionId">
+        </SubNav>
+        <div class="w-100 position-relative">
+          <div class="contentWrp" :id="scrollContainerId">
+            <validation-observer
+              class="formWrp"
+              ref="groupForm"
+              tag="form"
+            >
+              <!--基础信息-->
+              <BaseSetting :class="posClass" id="groupBase" ref="BaseSetting"></BaseSetting>
+              <!--餐品-->
+              <Meal :class="posClass" id="groupMeal" ref="Meal"></Meal>
+              <!--子分组-->
+              <SubGroup :class="posClass" id="groupSubGroup" ref="SubGroup"></SubGroup>
+              <!--税-->
+              <Tax :class="posClass" id="groupTax" ref="Tax"></Tax>
+              <!--点餐渠道-->
+              <Channel :class="posClass" id="groupChannel" ref="Channel"></Channel>
+              <!--高级配置-->
+              <AdvancedSetting ref="AdvancedSetting"></AdvancedSetting>
+            </validation-observer>
+          </div>
+          <div class="footerWrp">
+            <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
+              <SubmitButton :loading="showLoading" text="保存" @click="submitFun"/>
+            </div>
           </div>
         </div>
       </div>
@@ -90,11 +92,12 @@
   import AdvancedSetting from './AdvancedSetting'
   import {pagePosition} from '@/mixins/pagePosition'
   import Meal from './Meal'
-  import SubGrouping from './SubGrouping'
+  import SubGroup from './SubGroup'
   import {mapState} from 'vuex'
   import {
     menu_parents,
-    menu_list_next
+    menu_list_next,
+    menu_creat
   } from '@/api/modules/product'
 
   export default {
@@ -104,14 +107,14 @@
       Channel,
       AdvancedSetting,
       Meal,
-      SubGrouping
+      SubGroup
     },
     mixins: [pagePosition],
     data() {
       this.menusNav = [...navOptions]
       return {
         //弹窗的步骤
-        popupStep: 2,
+        popupStep: 1,
         scrollContainerId: 'groupAddWrp',
         posClass: 'groupAddPos',
         positionId: '',
@@ -136,7 +139,7 @@
     },
     watch: {
       'actionPopup.visible'(newVal) {
-        if(!newVal){
+        if (!newVal) {
           this.$refs.subNav.toPageTopFun()
           Object.assign(this.$data, this.$options.data())
           return
@@ -152,14 +155,14 @@
     },
     methods: {
       routerText() {
-        if(this.popupStep === 1){
+        if (this.popupStep === 1) {
           return
         }
         const {pathForm} = this
-        if(pathForm.secondGroup) {
+        if (pathForm.secondGroup) {
           return pathForm.secondGroup.paths.join('/')
         }
-        if(pathForm.firstGroup){
+        if (pathForm.firstGroup) {
           return pathForm.firstGroup.paths.join('/')
         }
         return pathForm.menu?.name || ''
@@ -170,7 +173,7 @@
       menuChangeFun(val) {
         this.pathForm.firstGroup = null
         this.pathForm.secondGroup = null
-        if(val.id){
+        if (val?.id) {
           menu_list_next(val.id).then(res => {
             this.firstOptions = res || []
           })
@@ -178,7 +181,7 @@
       },
       firstGroupChangeFun(val) {
         this.pathForm.secondGroup = null
-        if(val.menuId){
+        if (val?.menuId) {
           menu_list_next(val.menuId).then(res => {
             this.secondOptions = res || []
           })
@@ -189,38 +192,81 @@
           if (!success) {
             return
           }
-          let baseForm = this.$refs.BaseSetting.baseForm
-          console.log("====baseForm", baseForm)
-          // let childMenuList = this.$refs.Group.childMenuList
-          // let taxIds = this.$refs.Tax.taxIds
-          // let channelIds = this.$refs.Channel.channelIds
-          // let setForm = this.$refs.AdvancedSetting.setForm
-          //
+          this.showLoading = true
 
-          // this.showLoading = true
-          // let params ={
-          //   assMealMenu: {
-          //     //勾选的渠道ids
-          //     channelIds,
-          //     //添加的菜单分组
-          //     childMenuList,
-          //     //税ids
-          //     taxIds,
-          //     mealOfMenuList: [],
-          //     removeMealAssIds: []
-          //   },
-          //   ...baseForm,
-          //   //继承隐藏口味加料库选项的价格
-          //   materialPriceHideExtendEnable: 0,
-          //   merchantId: this.merchantDetail.merchantId,
-          //   ...setForm,
-          // }
-          // if(this.actionPopup.menuId){
-          //   // this.updateMenuFun(params)
-          // }else {
-          //   // this.creatMenuFun(params)
-          // }
+          let baseForm = this.$refs.BaseSetting.baseForm
+          let mealOfMenuList = this.$refs.Meal.sortList
+          let childMenuList = this.$refs.SubGroup.sortList
+          let channelIds = this.$refs.Channel.channelIds
+          let taxForm = this.$refs.Tax.taxForm
+          let setForm = this.$refs.AdvancedSetting.setForm
+
+          let params = {
+            assMealMenu: {
+              //勾选的渠道ids
+              channelIds,
+              //添加的菜单分组
+              childMenuList,
+              //税ids
+              taxIds: taxForm.taxIds,
+              mealOfMenuList,
+              removeMealAssIds: []
+            },
+            ...baseForm,
+            //继承隐藏口味加料库选项的价格
+            materialPriceHideExtendEnable: 0,
+            merchantId: this.merchantDetail.merchantId,
+            ...setForm,
+          }
+          if (this.actionPopup.id) {
+            // this.updateMenuFun(params)
+          } else {
+            this.creatMenuFun(params)
+          }
         })
+      },
+      //新建菜单分组
+      creatMenuFun(params) {
+        menu_creat({
+          ...params,
+          //父级id，新建的时候是0
+          pid: this.getPidFun().pid,
+          //级别，默认0
+          level: this.getPidFun().level,
+        }).then(res => {
+          this.ajaxSuccess()
+
+        }).catch(err => {
+          this.showLoading = false
+        })
+      },
+      ajaxSuccess() {
+        //刷新菜单列表
+        this.$bus.$emit('getMenuChildList')
+        this.$message.success()
+        this.$store.commit('groupList/SET_ACTION_POPUP', {
+          visible: false
+        })
+        this.showLoading = false
+      },
+      getPidFun() {
+        const {pathForm} = this
+        if (pathForm.secondGroup) {
+          return {
+            pid: pathForm.secondGroup.id,
+            level: 3
+          }
+        }
+        if (pathForm.firstGroup) {
+          return {
+            pid: pathForm.firstGroup.id,
+            level: 2
+          }
+        }
+        return {
+          pid: pathForm.menu.id,
+          level: 1
+        }
       }
     }
   }
@@ -228,27 +274,43 @@
 </script>
 
 <style lang="scss" scoped>
-  .wrapper{
+  .groupWrp {
+    background-color: #ffffff;
+    padding-top: 20vh;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+
+    .content {
+      width: fit-content;
+    }
+  }
+
+  .wrapper {
     width: 100%;
     height: 100vh;
     padding: 0 120px;
     box-sizing: border-box;
-    .contentWrp{
+
+    .contentWrp {
       height: calc(100vh - 140px);
       margin-left: 60px;
       overflow-x: hidden;
       overflow-y: scroll;
       -ms-overflow-style: none;
       scrollbar-width: none;
+
       &::-webkit-scrollbar {
         display: none;
       }
     }
-    .formWrp{
+
+    .formWrp {
       width: 100%;
       padding-bottom: 98px;
     }
-    .footerWrp{
+
+    .footerWrp {
       width: 100%;
       height: 98px;
       position: absolute;
@@ -258,7 +320,8 @@
       z-index: 20;
       padding-left: 60px;
       filter: drop-shadow(0px -1px 20px rgba(0, 0, 0, 0.05));
-      .btnWrp{
+
+      .btnWrp {
         height: inherit;
         background-color: #ffffff;
       }

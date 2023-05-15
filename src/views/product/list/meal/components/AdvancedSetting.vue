@@ -19,8 +19,8 @@
           v-model="setForm.repertoryNum"
           placeholder="库存数量"/>
       </b-form-radio>
-      <LineTitle title="条形码" class="mt-40 mb-20 mealAddPos" id="mealBarCode"></LineTitle>
-      <b-form-input class="w-160" type="number" v-model="setForm.barCode" placeholder="0123456789"/>
+      <!--<LineTitle title="条形码" class="mt-40 mb-20 mealAddPos" id="mealBarCode"></LineTitle>-->
+      <!--<b-form-input class="w-160" type="number" v-model="setForm.barCode" placeholder="0123456789"/>-->
 
       <LineTitle title="快捷键（方便服务员点餐）" class="mt-40 mb-20 mealAddPos" id="mealShortcutKey"></LineTitle>
       <b-form-input class="w-160" v-model="setForm.shortcutKey" placeholder="非必填，输入纯数字"/>
@@ -181,7 +181,7 @@
       //打印相关配置
       this.hideoptions = [
         {text: '是的，隐藏起来不展示相关价格', value: 1},
-        {text: '不，不隐藏相关价格', value: 2}
+        {text: '不，不隐藏相关价格', value: 0}
       ]
       //后厨打印机，继承打印机设置
       this.printerExtendEnableOptions = [
@@ -204,7 +204,7 @@
           //库存数量
           repertoryNum: '',
           //条形码
-          barCode: '',
+          // barCode: '',
           shortcutKey: '',
           //折扣类型 0:不支持打折 1:支持打折
           discountType: 1,
@@ -250,6 +250,8 @@
     },
     mounted() {
       salesclass_list(this.merchantDetail.merchantId).then(res => {
+        //默认选中第一个
+        this.salesClass = res ? res[0] : {}
         res.push({
           id: '',
           description: '',

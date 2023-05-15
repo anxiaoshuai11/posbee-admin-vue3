@@ -4,10 +4,10 @@
     <b-row>
       <b-col lg="6" md="12" sm="12">
         <b-table
-          v-show="childMenuList.length"
+          v-show="sortList.length"
           ref="dragTable"
           class="border-e6e6e6 w-100"
-          :items="childMenuList"
+          :items="sortList"
           responsive="lg"
           :fields="tableColumns"
           show-empty
@@ -32,10 +32,10 @@
     <b-button
       variant="outline-primary"
       @click="addNewGroup">
-      {{childMenuList.length ? '添加新分组' : '添加分组'}}
+      {{sortList.length ? '添加新分组' : '添加分组'}}
     </b-button>
     <b-button
-      v-if="childMenuList.length"
+      v-if="sortList.length"
       class="ml-20"
       variant="outline-primary"
       @click="$refs.SelectedGroupModal.visible = true">
@@ -67,14 +67,14 @@
         {key: 'actions', label: '操作'},
       ]
       return {
-        childMenuList: [
+        sortList: [
           // {sort: 1, name: '1111'},
         ],
       }
     },
     watch: {
       initData(newVal) {
-        this.childMenuList = newVal.childMenuList.map((item) => {
+        this.sortList = newVal.sortList.map((item) => {
           delete item.paths
           item.isCopy = false
           item.isDelete = 0
@@ -90,8 +90,8 @@
         Object.assign(this.$data, this.$options.data())
       },
       addNewGroup() {
-        this.childMenuList.push({
-          sort: this.childMenuList.length,
+        this.sortList.push({
+          sort: this.sortList.length,
           name: '',
           isCopy: false,
           isDelete: 0
@@ -99,7 +99,7 @@
         })
       },
       deleteGroup(index) {
-        this.childMenuList.splice(index, 1)
+        this.sortList.splice(index, 1)
       },
       toEditPage() {
         this.$bus.$emit('confirmModal', {
@@ -117,18 +117,17 @@
           //当前copy的次数
           let copyCount = 0
           //存在同名的数量
-          let sameArr = this.childMenuList.filter(item => item.name.includes(obj.childMenuName) && item.hasOwnProperty('copyCount'))
-          sameArr = sameArr.map(item => {
-            return item.copyCount
-          })
+          let sameArr = this.sortList.filter(item => item.name.includes(obj.childMenuName) && item.hasOwnProperty('copyCount'))
           if(sameArr.length) {
-            copyCount = Math.max(...sameArr) + 1
+            copyCount = Math.max(...sameArr.map(item => {
+              return item.copyCount
+            })) + 1
             name = `${obj.childMenuName}copy${copyCount}`
           }else {
             name = `${obj.childMenuName}copy`
           }
-          this.childMenuList.push({
-            sort: this.childMenuList.length + 1,
+          this.sortList.push({
+            sort: this.sortList.length + 1,
             name,
             isCopy: true,
             isDelete: 0,

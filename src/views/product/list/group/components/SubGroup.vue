@@ -19,8 +19,8 @@
           <template #cell(sort)="{item}">
             <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
           </template>
-          <template #cell(groupName)="{item}">
-            <b-form-input v-model="item.groupName" placeholder="分组名称"/>
+          <template #cell(name)="{item}">
+            <b-form-input v-model="item.name" placeholder="分组名称"/>
           </template>
           <template #cell(actions)="{item, index}">
             <div class="ws-noWrp">
@@ -41,16 +41,17 @@
       v-show="sortList.length"
       class="px-40 ml-32"
       variant="outline-primary"
-      @click="copyModalFun">
+      @click="$refs.CopyGroupModal.visible = true">
       复制已有分组
     </b-button>
-    <CopyGroupModal ref="CopyGroupModal"></CopyGroupModal>
+    <CopyGroupModal ref="CopyGroupModal" @submit="copyGroupFun"></CopyGroupModal>
   </div>
 </template>
 
 <script>
   import {sortTable} from '@/mixins/sortTable'
   import CopyGroupModal from '../../../components/CopyGroupModal'
+
   export default {
     components: {
       CopyGroupModal
@@ -59,14 +60,11 @@
     data() {
       this.tableColumns = [
         {key: 'sort', label: ''},
-        {key: 'groupName', label: '分组'},
+        {key: 'name', label: '分组'},
         {key: 'actions', label: '操作'},
       ]
       return {
-        sortList: [
-          // {id: 1, meal: '1111', price: '30', disabled: false},
-        ],
-        modalTitle: '添加已有餐品'
+        sortList: []
       }
     },
     mounted() {
@@ -79,11 +77,33 @@
       addNewGroupFun() {
         this.sortList.push({
           id: this.sortList.length +  1,
-          groupName: '',
+          name: '',
         })
       },
-      copyModalFun() {
-        this.$refs.CopyGroupModal.visible = true
+      copyGroupFun(arr) {
+        arr.map(obj => {
+          let name = ''
+          //当前copy的次数
+          let copyCount = 0
+          //存在同名的数量
+          let sameArr = this.sortList.filter(item => item.name.includes(obj.childMenuName) && item.hasOwnProperty('copyCount'))
+          if(sameArr.length) {
+            copyCount = Math.max(...sameArr.map(item => {
+              return item.copyCount
+            })) + 1
+            name = `${obj.childMenuName}copy${copyCount}`
+          }else {
+            name = `${obj.childMenuName}copy`
+          }
+          this.sortList.push({
+            sort: this.sortList.length + 1,
+            name,
+            isCopy: true,
+            isDelete: 0,
+            menuId: obj.childMenuId,
+            copyCount
+          })
+        })
       }
     }
   }
