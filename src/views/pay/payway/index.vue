@@ -4,7 +4,7 @@
         <ul class="mt-1">
             <!-- <b-media tag="li" class="email-media-list-item" vertical-align="center">
                 <template v-slot:aside>
-                    <b-form-checkbox v-model="checked" value="1" />
+                    <b-form-checkbox v-model="inStoreSwitch" />
                 </template>
                 <h5 class="mt-0 mb-1">店内支付</h5>
                 <p class="mb-0 color999">
@@ -14,7 +14,7 @@
 
             <b-media tag="li" class="email-media-list-item" vertical-align="center">
                 <template v-slot:aside>
-                    <b-form-checkbox v-model="checked" value="2" />
+                    <b-form-checkbox v-model="cardPointSwitch" :disabled="cardPointSwitchDisabled" />
                 </template>
 
                 <div class="d-flex justify-content-between align-items-center">
@@ -31,7 +31,7 @@
             </b-media> -->
             <b-media v-for="(item, index) in channelList" tag="li" class="email-media-list-item" vertical-align="center">
                 <template v-slot:aside>
-                    <b-form-checkbox :checked="item.enable === 1? 'true' : 'false'" :value="item.enable" @change="checkboxChangeFun" />
+                    <b-form-checkbox v-model="item.enable" @change="checkboxChangeFun(item)" :disabled="item.payChannelType === 2 && item.extent === null" />
                 </template>
 
 
@@ -72,16 +72,23 @@
   
 <script>
 import {
-    payment_channel
+    payment_channel,
+    payment_channel_Enable
 } from '@/api/modules/pay'
 import { mapState } from 'vuex'
 export default {
     components: {},
     data() {
         return {
-            checked: 1,
+            inStoreSwitch: false,
+            cardPointSwitch: false,
+            cardPointSwitchDisabled: true,
             visible: false,
-            channelList: []
+            channelList: [
+                {enable: 0, extent:null, merchantId: null, payChannelName: '店内支付', payChannelType: 1, type: 1},
+                {enable: 0, extent:null, merchantId: null, payChannelName: 'cardPoint', payChannelType: 2, type: 1}
+            ]
+
         };
     },
     computed: {
@@ -97,22 +104,30 @@ export default {
             let params = {
                 merchantId: this.userInfo.merchantId
             }
-            payment_channel({
-                ...params
-
-            }).then(res => {
-                console.log(res);
-                this.channelList = res
-                this.showLoading = false
-            }).catch(err => {
-                this.showLoading = false
+            payment_channel(params).then(res => {
+                res.forEach(item =>{
+                    item.enable = item.enable === 1 
+                    return item
+                })
+                this.channelList = res                
             })
         },
         checkboxChangeFun(e){
             console.log(e, "选中？");
+            let data = {
+                enable: e.enable ? 1 : 0,
+                merchantId: this.userInfo.merchantId,
+                payChannelType: e.payChannelType,
+                type: 1
+            }
+            payment_channel_Enable({
+                ...data
+            }).then(res =>{
+                this.$message.success()
+            })
         },
         saveIntervalBtn() {
-            console.log(this.channelList, "channelList");
+        //    this.checkboxChangeFun()
          }
     }
 

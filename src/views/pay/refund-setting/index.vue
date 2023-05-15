@@ -6,12 +6,10 @@
             <b-row>
                 <b-col cols="12" lg="6" md="6" sm="6">
                     <b-card no-body class="border mt-1">
-                        <b-table striped responsive class="mb-0" :items="permissionsData">
-                            <template #cell(小费选项)="data">
-                                {{ data.value }}
-                            </template>
-                            <template #cell()="data">
-                                <b-form-checkbox :checked="data.value" />
+                        <b-table :items="refundSwitchList" :fields="refundSwitchData" responsive class="mb-0">
+                            <template v-slot:cell(name)="data">退款功能</template>
+                            <template v-slot:cell()="data">
+                                <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
                             </template>
                         </b-table>
                     </b-card>
@@ -50,10 +48,15 @@
     </div>
 </template>
 <script>
+import {
+    payment_refund_post,
+    payment_refund_get
+} from '@/api/modules/pay'
+import { mapState } from 'vuex'
 import { sortTable } from '@/mixins/sortTable'
 import RefundModal from "./components/RefundModal.vue"
 export default {
-    components:{
+    components: {
         RefundModal
     },
     mixins: [sortTable],
@@ -72,14 +75,16 @@ export default {
                 { id: 2, option: "服务质量问题" },
                 { id: 3, option: "客户不满意" },
             ],
-            permissionsData: [
-                {
-                    "小费选项": '退款功能',
-                    "自提": true,
-                    "车道自提": false,
-                    "外卖": false,
-                    "外卖1": false,
-                }],
+            refundSwitchData: [
+                { key: 'name', label: '' },
+                { key: 'deliveryEnable', label: '自营外卖' },
+                { key: 'dineinEnable', label: '堂食' },
+                { key: 'driveThruEnable', label: '车道自提' },
+                { key: 'pickupEnable', label: '自提' },
+            ],
+            refundSwitchList: [
+                { deliveryEnable: false, dineinEnable: false, driveThruEnable: false, pickupEnable: false }
+            ],
             sortList: [
                 { id: 1, groupName: '服务质量问题' },
                 { id: 2, groupName: '出餐太慢' },
@@ -88,10 +93,30 @@ export default {
 
         };
     },
+    computed: {
+        ...mapState('user', ['userInfo']),
+    },
+    mounted() {
+        // this.getRefund()
+    },
     methods: {
-        saveIntervalBtn() { },
-        openDailog() { 
+        //获取页面设置
+        getRefund() {
+            let params = {
+                merchantId: this.userInfo.merchantId
+            }
+            payment_refund_get(params).then(res => {
+                console.log(res, '退款');
+            })
+        },
+        toggleDetails(data) {
+            this.refundSwitchList.map(item => item[data.field.key] = data.value)
+        },
+        saveIntervalBtn() {
+            console.log(this.refundSwitchList, 'refundSwitchList');
             
+        },
+        openDailog() {
             this.$refs.refundModal.visible = true
         },
     }
