@@ -75,8 +75,8 @@
         <b-button
           @click="$refs.Meal.deleteFun()"
           class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
-          variant="outline-primary">
-          删除
+          variant="outline-primary"
+        >删除
         </b-button>
         <b-button
           @click="addMealFun"
@@ -89,8 +89,8 @@
         <b-button
           @click="$refs.Charging.deleteFun()"
           class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
-          variant="outline-primary">
-          删除
+          variant="outline-primary"
+        >删除
         </b-button>
         <b-button
           @click="addChargingFun"

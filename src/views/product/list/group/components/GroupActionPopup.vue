@@ -60,17 +60,17 @@
               tag="form"
             >
               <!--基础信息-->
-              <BaseSetting :class="posClass" id="groupBase" ref="BaseSetting"></BaseSetting>
+              <BaseSetting :class="posClass" id="groupBase" ref="BaseSetting" :initData="itemDetail"></BaseSetting>
               <!--餐品-->
-              <Meal :class="posClass" id="groupMeal" ref="Meal"></Meal>
+              <Meal :class="posClass" id="groupMeal" ref="Meal" :initData="itemDetail"></Meal>
               <!--子分组-->
-              <SubGroup :class="posClass" id="groupSubGroup" ref="SubGroup"></SubGroup>
+              <SubGroup :class="posClass" id="groupSubGroup" ref="SubGroup" :initData="itemDetail"></SubGroup>
               <!--税-->
-              <Tax :class="posClass" id="groupTax" ref="Tax"></Tax>
+              <Tax :class="posClass" id="groupTax" ref="Tax" :initData="itemDetail"></Tax>
               <!--点餐渠道-->
-              <Channel :class="posClass" id="groupChannel" ref="Channel"></Channel>
+              <Channel :class="posClass" id="groupChannel" ref="Channel" :initData="itemDetail"></Channel>
               <!--高级配置-->
-              <AdvancedSetting ref="AdvancedSetting"></AdvancedSetting>
+              <AdvancedSetting ref="AdvancedSetting" :initData="itemDetail"></AdvancedSetting>
             </validation-observer>
           </div>
           <div class="footerWrp">
@@ -97,7 +97,8 @@
   import {
     menu_parents,
     menu_list_next,
-    menu_creat
+    menu_creat,
+    menu_detail
   } from '@/api/modules/product'
 
   export default {
@@ -127,19 +128,23 @@
           firstGroup: null,
           secondGroup: null
         },
-        showLoading: false
+        showLoading: false,
+        itemDetail: {}
       }
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
       ...mapState('groupList', ['actionPopup']),
       popupTitle() {
+        if(this.actionPopup?.id){
+          return '编辑分组'
+        }
         return this.popupStep === 1 ? '选择菜单分组' : '新建分组'
       }
     },
     watch: {
-      'actionPopup.visible'(newVal) {
-        if (!newVal) {
+      actionPopup(newVal) {
+        if (!newVal.visible) {
           this.$refs.subNav.toPageTopFun()
           Object.assign(this.$data, this.$options.data())
           return
@@ -151,6 +156,13 @@
         }).then(res => {
           this.menuOptions = res
         })
+        //详情
+        this.popupStep = newVal?.id ? 2 : 1
+        if(newVal.id){
+          menu_detail(newVal.id).then(res => {
+            this.itemDetail = res
+          })
+        }
       }
     },
     methods: {
@@ -195,7 +207,11 @@
           this.showLoading = true
 
           let baseForm = this.$refs.BaseSetting.baseForm
-          let mealOfMenuList = this.$refs.Meal.sortList
+          let mealOfMenuList = this.$refs.Meal.sortList.map(item => {
+            item.priceStrategyType = 1
+            item.priceStrategyJson = ""
+            return item
+          })
           let childMenuList = this.$refs.SubGroup.sortList
           let channelIds = this.$refs.Channel.channelIds
           let taxForm = this.$refs.Tax.taxForm
@@ -253,13 +269,13 @@
         const {pathForm} = this
         if (pathForm.secondGroup) {
           return {
-            pid: pathForm.secondGroup.id,
+            pid: pathForm.secondGroup.menuId,
             level: 3
           }
         }
         if (pathForm.firstGroup) {
           return {
-            pid: pathForm.firstGroup.id,
+            pid: pathForm.firstGroup.menuId,
             level: 2
           }
         }

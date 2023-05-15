@@ -82,6 +82,7 @@
     watch: {
       'actionPopup.visible'(newVal) {
         if(!newVal) {
+          Object.assign(this.$data, this.$options.data())
           return
         }
         paymant_setting_tax({
