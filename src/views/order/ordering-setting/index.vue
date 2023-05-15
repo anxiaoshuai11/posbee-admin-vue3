@@ -18,7 +18,7 @@
 <script>
 import OrderBaseSet from "./components/OrderBaseSet.vue";
 import OnlineSet from "./components/OnlineSet.vue"
-import SelfTakeaway from "./components/SelfTakeAway"
+import SelfTakeaway from "./components/SelfTakeaway"
 export default {
     components: {
         OrderBaseSet,
