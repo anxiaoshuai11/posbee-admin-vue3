@@ -80,6 +80,10 @@
       :totalRows="totalRows"
       @pagination="paginationFun"
     />
+    <EditChannelModal
+      ref="EditChannelModal"
+      :tableList="checkedTable">
+    </EditChannelModal>
   </div>
 </template>
 
@@ -91,8 +95,12 @@
   import {mapState} from 'vuex'
   import {formatAMPM} from '@/utils/time'
   import {tableCheck} from '@/mixins/tableCheck'
+  import EditChannelModal from './components/EditChannelModal'
 
   export default {
+    components: {
+      EditChannelModal
+    },
     mixins: [tableCheck],
     data() {
       return  {
@@ -101,6 +109,7 @@
         totalRows: 0,
         //选中
         tableChecked: [],
+        checkedTable: [],
         //排序类型
         sortBy: 'creatTime',
         //默认降序
@@ -108,14 +117,14 @@
         pagination: {
           pageNum: 1,
           pageSize: 10
-        }
+        },
       }
     },
     filters: {
       formatAMPM
     },
     computed: {
-      ...mapState('user', ['merchantDetail'])
+      ...mapState('user', ['merchantDetail']),
     },
     created() {
       this.$bus.$on('getMenuChildList', this.getMenuChildList)
@@ -158,25 +167,46 @@
           visible: true,
           menuId: item.childMenuId
         })
-
+      },
+      checkEmptyMsg(arr=[], callback) {
+        if(!arr.length) {
+          this.$message.show({
+            title: '请先勾选相关内容',
+            icon: 'none',
+            variant: 'secondary'
+          })
+          return
+        }
+        callback && callback()
       },
       deleteFun(ids) {
         ids = ids || this.tableChecked
-        this.$bus.$emit('confirmModal', {
-          visible: true,
-          content: '确认要删除已选择的分组？',
-          confirmCallback: ({hideModal, showSubmitLoading}) =>  {
-            showSubmitLoading(true)
-            menu_remove({
-              ids,
-              merchantId: this.merchantDetail.merchantId
-            }).then(res => {
-              this.getMenuChildList()
-              this.$message.success()
-              showSubmitLoading(false)
-              hideModal()
-            })
-          }
+        this.checkEmptyMsg(ids, () => {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: '确认要删除已选择的分组？',
+            confirmCallback: ({hideModal, showSubmitLoading}) =>  {
+              showSubmitLoading(true)
+              menu_remove({
+                ids,
+                merchantId: this.merchantDetail.merchantId
+              }).then(res => {
+                this.getMenuChildList()
+                this.$message.success()
+                showSubmitLoading(false)
+                hideModal()
+              })
+            }
+          })
+        })
+      },
+      //修改点餐渠道
+      updateChannelFun() {
+        this.checkEmptyMsg(this.tableChecked, () => {
+          this.checkedTable = this.tableChecked.map(id => {
+            return this.tableData.find(item => id === item.childMenuId)
+          })
+          this.$refs.EditChannelModal.visible = true
         })
       },
       showMenuNameFun(item) {

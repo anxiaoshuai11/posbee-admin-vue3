@@ -12,9 +12,9 @@
         <div class="mb-20">已选餐品</div>
         <vue-perfect-scrollbar
           :settings="{maxScrollbarLength: 150}"
-          class="h-24vh"
+          class="h-24vh bg-FAFAFA"
         >
-          <div class="bg-FAFAFA p-28 h-24vh">
+          <div class="p-28 h-24vh">
             <b-form-checkbox-group v-model="mealIds" class="d-flex flex-column">
               <b-form-checkbox class="mb-28" :value="item.id" v-for="item in checkedList" :key="item.id">
                 {{item.name}}

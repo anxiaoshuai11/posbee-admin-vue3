@@ -41,9 +41,10 @@
       </template>
       <template slot="right" v-if="activeIndex === 1">
         <b-button
+          @click="$refs.Group.updateChannelFun()"
           class="resetBtn cancel-btn py-0 h-32"
-          variant="outline-primary">
-          修改点餐渠道
+          variant="outline-primary"
+        >修改点餐渠道
         </b-button>
         <b-button
           @click="$refs.Group.deleteFun()"
