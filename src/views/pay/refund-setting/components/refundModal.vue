@@ -9,8 +9,8 @@
                         <template #cell(sort)="{ item }">
                             <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
                         </template>
-                        <template #cell(groupName)="{ item }">
-                            <b-form-input v-model="item.groupName" placeholder="退款原因" />
+                        <template #cell(refundReason)="{ item }">
+                            <b-form-input v-model="item.refundReason" placeholder="退款原因" />
                         </template>
                         <template #cell(actions)="{ item, index }">
                             <div class="d-flex align-items-center w-lg-112 w-md-90 ml-2 xs-dis-none">
@@ -29,7 +29,7 @@
         </div>
         <span slot="footer" class="dialog-footer">
             <el-button @click="visible = false">取 消</el-button>
-            <el-button type="primary" @click="visible = false">确 定</el-button>
+            <el-button type="primary" @click="saveReasonBtn">确 定</el-button>
         </span>
     </el-dialog>
 </template>
@@ -46,15 +46,15 @@ export default {
     data() {
         this.tableColumns = [
             { key: 'sort', label: '' },
-            { key: 'groupName', label: '退款原因' },
+            { key: 'refundReason', label: '退款原因' },
             { key: 'actions', label: '' },
         ]
         return {
             visible: false,
             sortList: [
-                { id: 1, groupName: '服务质量问题' },
-                { id: 2, groupName: '出餐太慢' },
-                { id: 3, groupName: '客户不满意' },
+                { id: 1, refundReason: '服务质量问题' },
+                { id: 2, refundReason: '出餐太慢' },
+                { id: 3, refundReason: '客户不满意' },
             ],
         };
     },
@@ -70,12 +70,15 @@ export default {
         addBtn() {
             this.sortList.push({
                 id: this.sortList.length + 1,
-                groupName: ''
+                refundReason: ''
             })
         },
         deleteBtn(index) {
             this.sortList.splice(index, 1)
         },
+        saveReasonBtn(){
+            this.$emit('saveBtn', this.sortList)
+        }
      
 
     }
