@@ -46,10 +46,10 @@
           修改点餐渠道
         </b-button>
         <b-button
-          @click=""
+          @click="$refs.Group.deleteFun()"
           class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
-          variant="outline-primary">
-          删除
+          variant="outline-primary"
+        >删除
         </b-button>
         <b-button
           @click="addMenuGroupFun"
@@ -102,7 +102,7 @@
       </template>
     </Tab>
     <Menu ref="Menu" v-show="activeIndex === 0"></Menu>
-    <Group v-show="activeIndex === 1"></Group>
+    <Group ref="Group" v-show="activeIndex === 1"></Group>
     <Meal ref="Meal" v-show="activeIndex === 2"></Meal>
     <Charging ref="Charging" v-show="activeIndex === 3"></Charging>
     <!--新建菜单-->

@@ -84,6 +84,9 @@
       }
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data,  this.$options.data())
+      },
       deleteFun(index) {
         this.sortList.splice(index, 1)
       },

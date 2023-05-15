@@ -70,7 +70,7 @@
           <b-td>{{item.createTime | formatAMPM}}</b-td>
           <b-th>
             <b-button variant="flat-primary" class="p-0" @click="editFun(item)">编辑</b-button>
-            <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun">删除</b-button>
+            <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.childMenuId])">删除</b-button>
           </b-th>
         </b-tr>
       </b-tbody>
@@ -84,7 +84,10 @@
 </template>
 
 <script>
-  import {menu_child_list} from '@/api/modules/product'
+  import {
+    menu_child_list,
+    menu_remove
+  } from '@/api/modules/product'
   import {mapState} from 'vuex'
   import {formatAMPM} from '@/utils/time'
   import {tableCheck} from '@/mixins/tableCheck'
@@ -157,8 +160,24 @@
         })
 
       },
-      deleteFun(item) {
-
+      deleteFun(ids) {
+        ids = ids || this.tableChecked
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: '确认要删除已选择的分组？',
+          confirmCallback: ({hideModal, showSubmitLoading}) =>  {
+            showSubmitLoading(true)
+            menu_remove({
+              ids,
+              merchantId: this.merchantDetail.merchantId
+            }).then(res => {
+              this.getMenuChildList()
+              this.$message.success()
+              showSubmitLoading(false)
+              hideModal()
+            })
+          }
+        })
       },
       showMenuNameFun(item) {
         return [0,1].some(level => level === item.childMenuLevel)

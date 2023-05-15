@@ -93,6 +93,9 @@
       }
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data,  this.$options.data())
+      },
       taxChangeFun(val) {
         if(val[val.length - 1] === this.isTaxExemptId){
           this.taxForm.taxIds = [this.isTaxExemptId]

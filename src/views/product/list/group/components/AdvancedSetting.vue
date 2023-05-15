@@ -194,7 +194,10 @@
         if(!val.id) {
           this.salesClass = ''
         }
-      }
+      },
+      resetData() {
+        Object.assign(this.$data,  this.$options.data())
+      },
     }
   }
 

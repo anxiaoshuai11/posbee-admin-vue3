@@ -159,7 +159,7 @@
         })
         //详情
         this.popupStep = newVal?.menuId ? 2 : 1
-        if(newVal.menuId){
+        if(newVal.menuId) {
           menu_detail(newVal.menuId).then(res => {
             this.itemDetail = res
           })
@@ -181,6 +181,13 @@
         return pathForm.menu?.name || ''
       },
       nextBtn() {
+        this.$refs.groupForm.reset()
+        this.$refs.BaseSetting.resetData()
+        this.$refs.Meal.resetData()
+        this.$refs.SubGroup.resetData()
+        this.$refs.Tax.resetData()
+        this.$refs.Channel.resetData()
+        this.$refs.AdvancedSetting.resetData()
         this.popupStep = 2
       },
       menuChangeFun(val) {
