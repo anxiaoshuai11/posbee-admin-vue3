@@ -30,11 +30,11 @@
             </b-row>
             <b-row class="mt-1">
                 <b-col lg="6" md="6" sm="6">
-                    <b-table v-show="sortList1.length" class="border-e6e6e6 w-100" :items="sortList1" responsive="lg"
-                        :fields="tableColumns1" show-empty primary-key="id" no-sort-reset hover
+                    <b-table v-show="refundReasonList.length" class="border-e6e6e6 w-100" :items="refundReasonList"
+                        responsive="lg" :fields="tableColumns1" show-empty primary-key="id" no-sort-reset hover
                         :empty-text="$t('tableNoData')">
                         <template #cell(option)="{ item }">
-                            {{ item.option }}
+                            {{ item.refundReason }}
                         </template>
                     </b-table>
                 </b-col>
@@ -42,7 +42,7 @@
         </div>
 
         <!-- 退款弹层 -->
-        <RefundModal ref="refundModal"></RefundModal>
+        <RefundModal ref="refundModal" @saveBtn="saveBtn"></RefundModal>
 
 
     </div>
@@ -50,7 +50,8 @@
 <script>
 import {
     payment_refund_post,
-    payment_refund_get
+    payment_refund_get,
+    quick_online_post
 } from '@/api/modules/pay'
 import { mapState } from 'vuex'
 import { sortTable } from '@/mixins/sortTable'
@@ -70,11 +71,8 @@ export default {
             { key: 'actions', label: '' },
         ]
         return {
-            sortList1: [
-                { id: 1, option: "出餐太慢" },
-                { id: 2, option: "服务质量问题" },
-                { id: 3, option: "客户不满意" },
-            ],
+            refundReasonList: [],
+            sortList: [],
             refundSwitchData: [
                 { key: 'name', label: '' },
                 { key: 'deliveryEnable', label: '自营外卖' },
@@ -85,19 +83,13 @@ export default {
             refundSwitchList: [
                 { deliveryEnable: false, dineinEnable: false, driveThruEnable: false, pickupEnable: false }
             ],
-            sortList: [
-                { id: 1, groupName: '服务质量问题' },
-                { id: 2, groupName: '出餐太慢' },
-                { id: 3, groupName: '客户不满意' },
-            ],
-
         };
     },
     computed: {
         ...mapState('user', ['userInfo']),
     },
     mounted() {
-        // this.getRefund()
+        this.getRefund()
     },
     methods: {
         //获取页面设置
@@ -106,19 +98,53 @@ export default {
                 merchantId: this.userInfo.merchantId
             }
             payment_refund_get(params).then(res => {
-                console.log(res, '退款');
+                this.refundSwitchList = [
+                    {
+                        deliveryEnable: res.deliveryEnable === 1,
+                        dineinEnable: res.dineinEnable === 1,
+                        driveThruEnable: res.driveThruEnable === 1,
+                        pickupEnable: res.pickupEnable === 1
+                    }
+                ]
+
+                this.refundReasonList = JSON.parse(res.refundReason)
             })
         },
         toggleDetails(data) {
             this.refundSwitchList.map(item => item[data.field.key] = data.value)
         },
         saveIntervalBtn() {
-            console.log(this.refundSwitchList, 'refundSwitchList');
-            
+
+            let { deliveryEnable, dineinEnable, driveThruEnable, pickupEnable } = this.refundSwitchList[0]
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                deliveryEnable: deliveryEnable ? 1 : 0,
+                dineinEnable: dineinEnable ? 1 : 0,
+                driveThruEnable: driveThruEnable ? 1 : 0,
+                pickupEnable: pickupEnable ? 1 : 0
+            }
+            payment_refund_post(data).then(res => {
+                this.$message.success()
+            }).catch(err => {
+
+            })
+            // console.log(this.refundSwitchList, 'refundSwitchList');
         },
         openDailog() {
             this.$refs.refundModal.visible = true
         },
+        saveBtn(val) {
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                type: 2
+            }
+            quick_online_post(data).then(res => {
+                // this.$message.success()
+                // this.$refs.refundModal.visible = false
+                // this.getRefund()
+                console.log(res, '??');
+            })
+        }
     }
 }
 

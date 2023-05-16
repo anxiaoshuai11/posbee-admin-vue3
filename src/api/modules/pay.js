@@ -27,7 +27,7 @@ export function payment_channel_Enable(data) {
 // 获取退款相关设置
 export function payment_refund_get(params) {
     return request({
-        url: '/payment/setting/refund',
+        url: 'payment/setting/refund',
         method: 'get',
         params,
     })
@@ -35,7 +35,16 @@ export function payment_refund_get(params) {
 // 保存退款相关设置
 export function payment_refund_post(data) {
     return request({
-        url: '/payment/setting/refund',
+        url: 'payment/setting/refund',
+        method: 'post',
+        data,
+    })
+}
+
+// 获取在线点餐 快捷备注 type:1 订单备注  type：2 退款原因
+export function quick_online_post(data) {
+    return request({
+        url: 'quick/tabs/online/list',
         method: 'post',
         data,
     })

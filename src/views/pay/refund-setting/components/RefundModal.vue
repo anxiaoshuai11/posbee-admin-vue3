@@ -35,13 +35,11 @@
 </template>
 <script>
 import { sortTable } from '@/mixins/sortTable'
+import { mapState } from 'vuex'
+import {
+    payment_refund_get
+} from '@/api/modules/pay'
 export default {
-    props: {
-        // dialogVisible: {
-        //     type: Boolean,
-        //     default: false
-        // }
-    },
     mixins: [sortTable],
     data() {
         this.tableColumns = [
@@ -51,18 +49,20 @@ export default {
         ]
         return {
             visible: false,
-            sortList: [
-                { id: 1, refundReason: '服务质量问题' },
-                { id: 2, refundReason: '出餐太慢' },
-                { id: 3, refundReason: '客户不满意' },
-            ],
+            sortList: [],
         };
+    },
+    computed: {
+        ...mapState('user', ['userInfo']),
+    },
+    mounted(){
+        this.getRefund()
     },
     methods: {
         beforeOpen(){
             this.$nextTick(() =>{
                 this.initSort(this.$refs.dragTable)
-            });
+            });  
         },
         close(){
             this.$emit('close')
@@ -78,7 +78,15 @@ export default {
         },
         saveReasonBtn(){
             this.$emit('saveBtn', this.sortList)
-        }
+        },
+        getRefund() {
+            let params = {
+                merchantId: this.userInfo.merchantId
+            }
+            payment_refund_get(params).then(res => {
+                this.sortList = JSON.parse(res.refundReason)
+            })
+        },
      
 
     }
