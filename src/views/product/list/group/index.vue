@@ -64,7 +64,7 @@
               <b-form-checkbox-group v-if="!showMenuNameFun(item)"  v-model="tableChecked" @change="checkboxChangeFun">
                 <b-form-checkbox :value="item.childMenuId"></b-form-checkbox>
               </b-form-checkbox-group>
-              <span>{{item.childMenuName}}</span>
+              <b-link @click="editFun(item)">{{item.childMenuName}}</b-link>
             </div>
           </b-td>
           <b-td>{{item.createTime | formatAMPM}}</b-td>

@@ -1,5 +1,10 @@
 <template>
-  <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" route="菜单/一级菜单分组/二级菜单分组">
+  <PSidebar
+    :visible.sync="actionPopup.visible"
+    :title="popupTitle"
+    :cancelFun="cancelFun"
+    route="菜单/一级菜单分组/二级菜单分组"
+  >
     <div class="wrapper mt-40 d-flex">
       <SubNav
         ref="subNav"
@@ -211,12 +216,15 @@
           id: this.actionPopup.id
         }).then(res => {
           this.$bus.$emit('materialPageList')
-          this.$store.commit('chargingList/SET_ACTION_POPUP', {
-            visible: false
-          })
+          this.cancelFun()
           this.$message.success()
         }).catch(err => {
           this.showLoading = false
+        })
+      },
+      cancelFun() {
+        this.$store.commit('chargingList/SET_ACTION_POPUP', {
+          visible: false
         })
       }
     }

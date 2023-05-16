@@ -146,27 +146,10 @@
           { text: '餐品'},
           { text: '口味加料库'}
         ],
-        activeIndex: 1
+        activeIndex: 0
       }
     },
-    created() {
-      this.initPopup()
-    },
     methods: {
-      initPopup() {
-        this.$store.commit('menuList/SET_ACTION_POPUP', {
-          visible: false
-        })
-        this.$store.commit('groupList/SET_ACTION_POPUP', {
-          visible: false
-        })
-        this.$store.commit('chargingList/SET_ACTION_POPUP', {
-          visible: false
-        })
-        this.$store.commit('mealList/SET_ACTION_POPUP', {
-          visible: false
-        })
-      },
       //新建菜单
       addNewMenuFun() {
         this.$store.commit('menuList/SET_ACTION_POPUP', {

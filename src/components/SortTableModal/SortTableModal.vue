@@ -9,21 +9,26 @@
     <b-row class="my-32">
       <b-col lg="10" md="10" sm="12" class="mx-auto">
         <slot name="subTitle"></slot>
-        <b-table
-          ref="dragTable"
-          class="position-relative"
-          :items="sortList"
-          responsive="lg"
-          :fields="columns"
-          show-empty
-          primary-key="id"
-          hover
-          :empty-text="$t('tableNoData')"
+        <vue-perfect-scrollbar
+          :settings="{maxScrollbarLength: 150}"
+          class="h-24vh"
         >
-          <template #cell(sort)="{item}">
-            <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
-          </template>
-        </b-table>
+          <b-table
+            ref="dragTable"
+            class="position-relative"
+            :items="sortList"
+            responsive="lg"
+            :fields="columns"
+            show-empty
+            primary-key="id"
+            hover
+            :empty-text="$t('tableNoData')"
+          >
+            <template #cell(sort)="{item}">
+              <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
+            </template>
+          </b-table>
+        </vue-perfect-scrollbar>
       </b-col>
     </b-row>
   </Modal>
@@ -85,6 +90,8 @@
 
 </script>
 
-<style>
-
+<style lang="scss" scoped>
+  .h-24vh{
+    height: 60vh;
+  }
 </style>

@@ -2,9 +2,7 @@
   <div class="recommend">
     <Menu></Menu>
     <vue-perfect-scrollbar
-      :settings="{
-        maxScrollbarLength: 150
-      }"
+      :settings="{maxScrollbarLength: 150}"
       class="w-100 position-relative"
     >
       <b-row class="w-100 d-flex align-items-center justify-content-between py-40 m-0">
@@ -21,8 +19,7 @@
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="danger"
             @click.stop="releaseFun"
-          >
-            发布更新
+          >发布更新
           </b-button>
         </b-col>
       </b-row>
@@ -73,7 +70,7 @@
       SelectedGroupModal,
       Subgroup,
       Table,
-      EffectiveDate
+      EffectiveDate,
     },
     data() {
       return{
@@ -81,7 +78,8 @@
         firstGroupEmpty: false,
         //没有任何数据
         emptyData: false,
-        isSearch: false
+        isSearch: false,
+
       }
     },
     computed: {
@@ -90,7 +88,7 @@
     watch: {
       curFirstGroup: {
         handler(newVal) {
-          if(newVal.id){
+          if(newVal.id) {
             this.emptyData = false
           }else {
             this.emptyData = true
@@ -103,6 +101,9 @@
         },
         immediate: true
       }
+    },
+    mounted() {
+
     },
     methods: {
       //移动餐品

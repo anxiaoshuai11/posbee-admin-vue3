@@ -5,22 +5,28 @@
         <template slot="header">
           <div
             class="d-flex justify-content-between align-items-center cursor-pointer h-28"
-            :class="item.highlight ? 'highlight' : ''">
+            :class="curItem.highlight ? 'highlight' : ''">
             <div class="d-flex">
               <svg class="icon" :class="contraction ? '' : 'contraction'" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M10 14L4 6L16 6L10 14Z" :fill="iconColor"/>
               </svg>
-              <span class="font-weight-bolder ml-8">菜单名称</span>
+              <span class="font-weight-bolder ml-8">{{curItem.menuName}}</span>
             </div>
-            <Dropdown offset="20px" right :fillColor="iconColor"></Dropdown>
+            <Dropdown
+              offset="20px"
+              right
+              @edit="editFun"
+              @delete="deleteFun"
+              :fillColor="iconColor">
+            </Dropdown>
           </div>
         </template>
         <div
           class="group mt-16 pl-28 cursor-pointer user-select-none"
           :class="itemClass(group)"
-          v-for="(group, index) in item.list"
+          v-for="(group, index) in curItem.childs"
           @click="$emit('change', group)"
-          :key="index">{{group.text}}
+          :key="index">{{group.menuName}}
         </div>
       </AppCollapseItem>
     </AppCollapse>
@@ -28,7 +34,7 @@
       size="md"
       class="w-100 mt-24 mb-40 d-flex align-items-center justify-content-center"
       variant="outline-primary"
-      @click="$emit('addBtn', item)">
+      @click="$emit('addBtn', curItem)">
       <feather-icon icon="PlusIcon" size="18"/>
       <span class="ml-12">添加分组</span>
     </b-button>
@@ -37,25 +43,31 @@
 
 <script>
   import Dropdown from './Dropdown'
+  import {mapState} from 'vuex'
+  import {
+    menu_remove
+  } from '@/api/modules/product'
+
   export default {
     components: {
       Dropdown
     },
     props: {
-       item: {
+       curItem: {
          type: Object,
          default: () => {}
        }
     },
     data() {
-      return{
+      return {
         //是否收缩
         contraction: true
       }
     },
     computed: {
+      ...mapState('user', ['merchantDetail']),
       iconColor() {
-        return this.item.highlight ? '#695AFF' : '#333333'
+        return this.curItem.highlight ? '#695AFF' : '#333333'
       },
     },
     methods: {
@@ -72,6 +84,33 @@
           return 'item-active'
         }
         return ''
+      },
+      deleteFun() {
+        const {curItem, merchantDetail} = this
+
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          //确认要移除{菜单名称}菜单？
+          content: `确认要移除 {${curItem.menuName}} 菜单？`,
+          confirmCallback: ({hideModal, showSubmitLoading}) => {
+            showSubmitLoading(true)
+            menu_remove({
+              ids: [curItem.menuId],
+              merchantId: merchantDetail.merchantId
+            }).then(res => {
+              this.$bus.$emit('menuListFirst')
+              this.$message.success()
+              showSubmitLoading(false)
+              hideModal()
+            })
+          }
+        })
+      },
+      editFun() {
+        this.$store.commit('menuList/SET_ACTION_POPUP', {
+          visible: true,
+          menuId: this.curItem.menuId
+        })
       }
     }
   }
