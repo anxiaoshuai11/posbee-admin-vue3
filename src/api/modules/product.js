@@ -114,10 +114,21 @@ export function menu_child_list(data) {
 //获取单个菜单分组的下一级子分组[菜单管理（推荐）]/menu/list/next/{menuId}
 export function menu_list_next(menuId ) {
   return request({
-    url: `/menu/list/next/${menuId}`,
+    url: `menu/list/next/${menuId}`,
     method: 'post',
   })
 }
+
+//批量修改菜单分组的点餐渠道/menu/batch/update/channel
+export function menu_batch_update_channel(data) {
+  return request({
+    url: `menu/batch/update/channel`,
+    method: 'put',
+    data
+  })
+}
+
+
 /*====================餐品===========================*/
 //获取商家的所有餐品[复制已有餐品]/meal/all
 export function meal_all(data) {

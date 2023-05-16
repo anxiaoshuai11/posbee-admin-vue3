@@ -41,15 +41,16 @@
       </template>
       <template slot="right" v-if="activeIndex === 1">
         <b-button
+          @click="$refs.Group.updateChannelFun()"
           class="resetBtn cancel-btn py-0 h-32"
-          variant="outline-primary">
-          修改点餐渠道
+          variant="outline-primary"
+        >修改点餐渠道
         </b-button>
         <b-button
-          @click=""
+          @click="$refs.Group.deleteFun()"
           class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
-          variant="outline-primary">
-          删除
+          variant="outline-primary"
+        >删除
         </b-button>
         <b-button
           @click="addMenuGroupFun"
@@ -75,8 +76,8 @@
         <b-button
           @click="$refs.Meal.deleteFun()"
           class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
-          variant="outline-primary">
-          删除
+          variant="outline-primary"
+        >删除
         </b-button>
         <b-button
           @click="addMealFun"
@@ -89,8 +90,8 @@
         <b-button
           @click="$refs.Charging.deleteFun()"
           class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
-          variant="outline-primary">
-          删除
+          variant="outline-primary"
+        >删除
         </b-button>
         <b-button
           @click="addChargingFun"
@@ -102,7 +103,7 @@
       </template>
     </Tab>
     <Menu ref="Menu" v-show="activeIndex === 0"></Menu>
-    <Group v-show="activeIndex === 1"></Group>
+    <Group ref="Group" v-show="activeIndex === 1"></Group>
     <Meal ref="Meal" v-show="activeIndex === 2"></Meal>
     <Charging ref="Charging" v-show="activeIndex === 3"></Charging>
     <!--新建菜单-->

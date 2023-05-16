@@ -118,6 +118,12 @@
   import {mapState} from 'vuex'
 
   export default {
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     data() {
       this.options = [
         {text: '是', value: 1},
@@ -164,6 +170,11 @@
     watch: {
       salesClass(newVal) {
         this.setForm.salesClassId = newVal ? newVal.id : ''
+      },
+      initData(newVal) {
+        for(let key in this.setForm) {
+          this.setForm[key] = newVal[key]
+        }
       }
     },
     created() {
@@ -183,7 +194,10 @@
         if(!val.id) {
           this.salesClass = ''
         }
-      }
+      },
+      resetData() {
+        Object.assign(this.$data,  this.$options.data())
+      },
     }
   }
 

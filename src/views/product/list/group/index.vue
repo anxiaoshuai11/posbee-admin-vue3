@@ -15,8 +15,7 @@
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             class="w-94"
-          >
-            查询
+          >查询
           </b-button>
           <b-button
             @click="kewords = ''"
@@ -32,7 +31,7 @@
       :items="tableData"
       responsive="lg"
       show-empty
-      primary-key="id"
+      primary-key="childMenuId"
       no-sort-reset
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"
@@ -53,16 +52,25 @@
       <b-tbody>
         <b-tr v-for="(item, index) in tableData" :key="index">
           <b-td>
-            <b-form-checkbox-group v-model="tableChecked" @change="checkboxChangeFun">
-              <b-form-checkbox :value="item.id"></b-form-checkbox>
+            <b-form-checkbox-group v-if="showMenuNameFun(item)"  v-model="tableChecked" @change="checkboxChangeFun">
+              <b-form-checkbox :value="item.childMenuId"></b-form-checkbox>
             </b-form-checkbox-group>
           </b-td>
-          <b-td>{{item.menuName}}</b-td>
-          <b-td>{{item.childMenuName}}</b-td>
+          <b-td>
+            <span v-if="showMenuNameFun(item)">{{item.menuName}}</span>
+          </b-td>
+          <b-td>
+            <div class="d-flex" :class="spanClassFun(item.childMenuLevel)">
+              <b-form-checkbox-group v-if="!showMenuNameFun(item)"  v-model="tableChecked" @change="checkboxChangeFun">
+                <b-form-checkbox :value="item.childMenuId"></b-form-checkbox>
+              </b-form-checkbox-group>
+              <span>{{item.childMenuName}}</span>
+            </div>
+          </b-td>
           <b-td>{{item.createTime | formatAMPM}}</b-td>
           <b-th>
-            <b-button variant="flat-primary" class="p-0" @click="">编辑</b-button>
-            <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
+            <b-button variant="flat-primary" class="p-0" @click="editFun(item)">编辑</b-button>
+            <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.childMenuId])">删除</b-button>
           </b-th>
         </b-tr>
       </b-tbody>
@@ -72,16 +80,27 @@
       :totalRows="totalRows"
       @pagination="paginationFun"
     />
+    <EditChannelModal
+      ref="EditChannelModal"
+      :tableList="checkedTable">
+    </EditChannelModal>
   </div>
 </template>
 
 <script>
-  import {menu_child_list} from '@/api/modules/product'
+  import {
+    menu_child_list,
+    menu_remove
+  } from '@/api/modules/product'
   import {mapState} from 'vuex'
   import {formatAMPM} from '@/utils/time'
   import {tableCheck} from '@/mixins/tableCheck'
+  import EditChannelModal from './components/EditChannelModal'
 
   export default {
+    components: {
+      EditChannelModal
+    },
     mixins: [tableCheck],
     data() {
       return  {
@@ -90,6 +109,7 @@
         totalRows: 0,
         //选中
         tableChecked: [],
+        checkedTable: [],
         //排序类型
         sortBy: 'creatTime',
         //默认降序
@@ -107,7 +127,7 @@
       ...mapState('user', ['merchantDetail']),
     },
     created() {
-      this.$bus.$emit('getMenuChildList', this.getMenuChildList)
+      this.$bus.$on('getMenuChildList', this.getMenuChildList)
     },
     mounted() {
       this.getMenuChildList()
@@ -127,10 +147,8 @@
           ...this.pagination,
           searchCount: true
         }).then(res => {
-          this.tableData = res.list?.map(item => {
-            item.id = item.childMenuId
-            return item
-          })
+          this.totalRows = res.total
+          this.tableData = res.list || []
         })
       },
       searchFun() {
@@ -139,10 +157,63 @@
       },
       paginationFun(val) {
         this.pagination = val
-        this.menuTableList()
+        this.getMenuChildList()
       },
       checkboxChangeFun() {
-        console.log('===this',this.tableChecked)
+        // console.log('===this',this.tableChecked)
+      },
+      editFun(item) {
+        this.$store.commit('groupList/SET_ACTION_POPUP', {
+          visible: true,
+          menuId: item.childMenuId
+        })
+      },
+      checkEmptyMsg(arr=[], callback) {
+        if(!arr.length) {
+          this.$message.show({
+            title: '请先勾选相关内容',
+            icon: 'none',
+            variant: 'secondary'
+          })
+          return
+        }
+        callback && callback()
+      },
+      deleteFun(ids) {
+        ids = ids || this.tableChecked
+        this.checkEmptyMsg(ids, () => {
+          this.$bus.$emit('confirmModal', {
+            visible: true,
+            content: '确认要删除已选择的分组？',
+            confirmCallback: ({hideModal, showSubmitLoading}) =>  {
+              showSubmitLoading(true)
+              menu_remove({
+                ids,
+                merchantId: this.merchantDetail.merchantId
+              }).then(res => {
+                this.getMenuChildList()
+                this.$message.success()
+                showSubmitLoading(false)
+                hideModal()
+              })
+            }
+          })
+        })
+      },
+      //修改点餐渠道
+      updateChannelFun() {
+        this.checkEmptyMsg(this.tableChecked, () => {
+          this.checkedTable = this.tableChecked.map(id => {
+            return this.tableData.find(item => id === item.childMenuId)
+          })
+          this.$refs.EditChannelModal.visible = true
+        })
+      },
+      showMenuNameFun(item) {
+        return [0,1].some(level => level === item.childMenuLevel)
+      },
+      spanClassFun(childMenuLevel) {
+        return childMenuLevel === 3 ? 'pl-40' : ''
       }
     }
   }
@@ -150,7 +221,4 @@
 </script>
 
 <style lang="scss">
-  .group-table{
-
-  }
 </style>

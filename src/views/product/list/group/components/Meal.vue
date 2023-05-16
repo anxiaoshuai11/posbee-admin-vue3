@@ -80,6 +80,12 @@
     components: {
       CopyMealModal
     },
+    props: {
+      initData: {
+        type: Object,
+        default: () => {}
+      }
+    },
     mixins: [sortTable],
     data() {
       this.tableColumns = [
@@ -98,10 +104,20 @@
         return this.mealModalType === 'copy' ? '复制已有餐品' : '添加已有餐品'
       }
     },
+    watch: {
+      initData(newVal) {
+        if(newVal.mealList){
+          this.sortList = newVal.mealList
+        }
+      }
+    },
     mounted() {
       this.initSort(this.$refs.dragTable)
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data, this.$options.data())
+      },
       deleteFun(index) {
         this.sortList.splice(index, 1)
       },
@@ -109,7 +125,8 @@
         this.sortList.push({
           sort: this.sortList.length +  1,
           name: '',
-          basePrice: ''
+          basePrice: '',
+          isCopy: false
         })
       },
       addMealModalFun() {
@@ -119,7 +136,7 @@
       copyMealModalFun() {
         this.mealModalType = 'copy'
         this.$refs.MealModal.visible = true
-      },
+    },
       mealModalConfirmFun(val, hideModal) {
         //复制
         if(this.mealModalType === 'copy'){
@@ -138,7 +155,7 @@
             return this.sortList.some(obj => obj.id === item.id)
         })
         //重复餐品
-        if(hasObj){
+        if(hasObj) {
           this.$message.error(`餐品 [ ${hasObj.name} ] 已存在`)
         }else {
           this.sortList = [...this.sortList, ...val.map(item => {
@@ -147,6 +164,7 @@
               item.priceRange = `$${item.minPrice} - $${item.maxPrice}`
             }
             item.isCopy = false
+
             return item
           })]
           hideModal()

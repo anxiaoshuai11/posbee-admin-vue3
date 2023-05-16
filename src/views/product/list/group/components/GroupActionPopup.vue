@@ -60,17 +60,17 @@
               tag="form"
             >
               <!--基础信息-->
-              <BaseSetting :class="posClass" id="groupBase" ref="BaseSetting"></BaseSetting>
+              <BaseSetting :class="posClass" id="groupBase" ref="BaseSetting" :initData="itemDetail"></BaseSetting>
               <!--餐品-->
-              <Meal :class="posClass" id="groupMeal" ref="Meal"></Meal>
+              <Meal :class="posClass" id="groupMeal" ref="Meal" :initData="itemDetail"></Meal>
               <!--子分组-->
-              <SubGroup :class="posClass" id="groupSubGroup" ref="SubGroup"></SubGroup>
+              <SubGroup :class="posClass" id="groupSubGroup" ref="SubGroup" :initData="itemDetail"></SubGroup>
               <!--税-->
-              <Tax :class="posClass" id="groupTax" ref="Tax"></Tax>
+              <Tax :class="posClass" id="groupTax" ref="Tax" :initData="itemDetail"></Tax>
               <!--点餐渠道-->
-              <Channel :class="posClass" id="groupChannel" ref="Channel"></Channel>
+              <Channel :class="posClass" id="groupChannel" ref="Channel" :initData="itemDetail"></Channel>
               <!--高级配置-->
-              <AdvancedSetting ref="AdvancedSetting"></AdvancedSetting>
+              <AdvancedSetting ref="AdvancedSetting" :initData="itemDetail"></AdvancedSetting>
             </validation-observer>
           </div>
           <div class="footerWrp">
@@ -97,7 +97,9 @@
   import {
     menu_parents,
     menu_list_next,
-    menu_creat
+    menu_creat,
+    menu_detail,
+    menu_update
   } from '@/api/modules/product'
 
   export default {
@@ -127,19 +129,23 @@
           firstGroup: null,
           secondGroup: null
         },
-        showLoading: false
+        showLoading: false,
+        itemDetail: {}
       }
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
       ...mapState('groupList', ['actionPopup']),
       popupTitle() {
+        if(this.actionPopup?.menuId){
+          return '编辑分组'
+        }
         return this.popupStep === 1 ? '选择菜单分组' : '新建分组'
       }
     },
     watch: {
-      'actionPopup.visible'(newVal) {
-        if (!newVal) {
+      actionPopup(newVal) {
+        if (!newVal.visible) {
           this.$refs.subNav.toPageTopFun()
           Object.assign(this.$data, this.$options.data())
           return
@@ -151,6 +157,13 @@
         }).then(res => {
           this.menuOptions = res
         })
+        //详情
+        this.popupStep = newVal?.menuId ? 2 : 1
+        if(newVal.menuId) {
+          menu_detail(newVal.menuId).then(res => {
+            this.itemDetail = res
+          })
+        }
       }
     },
     methods: {
@@ -168,6 +181,13 @@
         return pathForm.menu?.name || ''
       },
       nextBtn() {
+        this.$refs.groupForm.reset()
+        this.$refs.BaseSetting.resetData()
+        this.$refs.Meal.resetData()
+        this.$refs.SubGroup.resetData()
+        this.$refs.Tax.resetData()
+        this.$refs.Channel.resetData()
+        this.$refs.AdvancedSetting.resetData()
         this.popupStep = 2
       },
       menuChangeFun(val) {
@@ -195,7 +215,11 @@
           this.showLoading = true
 
           let baseForm = this.$refs.BaseSetting.baseForm
-          let mealOfMenuList = this.$refs.Meal.sortList
+          let mealOfMenuList = this.$refs.Meal.sortList.map(item => {
+            item.priceStrategyType = 1
+            item.priceStrategyJson = ""
+            return item
+          })
           let childMenuList = this.$refs.SubGroup.sortList
           let channelIds = this.$refs.Channel.channelIds
           let taxForm = this.$refs.Tax.taxForm
@@ -218,8 +242,8 @@
             merchantId: this.merchantDetail.merchantId,
             ...setForm,
           }
-          if (this.actionPopup.id) {
-            // this.updateMenuFun(params)
+          if (this.actionPopup.menuId) {
+            this.updateMenuFun(params)
           } else {
             this.creatMenuFun(params)
           }
@@ -240,6 +264,17 @@
           this.showLoading = false
         })
       },
+      updateMenuFun(params)  {
+        menu_update({
+          ...params,
+          id: this.actionPopup.menuId,
+          level: this.itemDetail.level
+        }).then(res => {
+          this.ajaxSuccess()
+        }).catch(err => {
+          this.showLoading = false
+        })
+      },
       ajaxSuccess() {
         //刷新菜单列表
         this.$bus.$emit('getMenuChildList')
@@ -253,13 +288,13 @@
         const {pathForm} = this
         if (pathForm.secondGroup) {
           return {
-            pid: pathForm.secondGroup.id,
+            pid: pathForm.secondGroup.menuId,
             level: 3
           }
         }
         if (pathForm.firstGroup) {
           return {
-            pid: pathForm.firstGroup.id,
+            pid: pathForm.firstGroup.menuId,
             level: 2
           }
         }

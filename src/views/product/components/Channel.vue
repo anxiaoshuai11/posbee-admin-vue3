@@ -77,7 +77,13 @@
     },
     watch: {
       initData(newVal) {
+        if(!newVal){
+          return
+        }
         const {channelList} = newVal
+        if (!channelList) {
+          return
+        }
         this.channelSelected = channelList[0].isChange ? channelList[0].changeChannelOrderingId : null
 
         let modeArr = channelList[0].child.filter(item => item.isChange)

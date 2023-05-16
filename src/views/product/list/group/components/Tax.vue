@@ -82,6 +82,7 @@
     watch: {
       'actionPopup.visible'(newVal) {
         if(!newVal) {
+          Object.assign(this.$data, this.$options.data())
           return
         }
         paymant_setting_tax({
@@ -92,6 +93,9 @@
       }
     },
     methods: {
+      resetData() {
+        Object.assign(this.$data,  this.$options.data())
+      },
       taxChangeFun(val) {
         if(val[val.length - 1] === this.isTaxExemptId){
           this.taxForm.taxIds = [this.isTaxExemptId]

@@ -74,12 +74,15 @@
       size: {
         type: String,
         default: '24'
+      },
+      needFilter: {
+        type: Array,
+        default: ()  => ['check', 'actions']
       }
     },
     data() {
       this.actionObj = {key: 'actions', label: this.$t('actions'), i18Label: 'actions'}
       this.checkObj = { key: 'check', label: ''}
-      this.needFilter = ['check', 'actions']
       return{
         //去除'操作'列表之后的数组
         columnsArr: [],
