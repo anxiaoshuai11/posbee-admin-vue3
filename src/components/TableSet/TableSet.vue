@@ -66,7 +66,7 @@
         type: Array,
         default: () => {}
       },
-      //表头的类型服务类型 1-》等位 2-》预约3->餐品列表 4->在线点餐订单列表
+      //表头的类型服务类型 1-》等位 2-》预约3->餐品列表 4->在线点餐订单列表 5->退款订单列表
       headerType: {
         type: [Number, String],
         default: ''
@@ -115,7 +115,7 @@
             // update_table_header({
             //   htmlJson: '',
             //   merchantId: this.userInfo.merchantId,
-            //   type: 3
+            //   type: this.headerType
             // }).then(() => {})
             // return
             this.getTableHeaderFun()
