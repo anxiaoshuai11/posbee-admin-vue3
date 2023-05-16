@@ -90,7 +90,6 @@
 
         this.$bus.$emit('confirmModal', {
           visible: true,
-          //确认要移除{菜单名称}菜单？
           content: `确认要移除 {${curItem.menuName}} 菜单？`,
           confirmCallback: ({hideModal, showSubmitLoading}) => {
             showSubmitLoading(true)

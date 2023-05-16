@@ -9,19 +9,19 @@ export default {
   state: {
     //当前选中的一级分组
     curFirstGroup: {},
+    //当前table列表对应的分组信息
+    tableGroup: {}
   },
   getters: {},
   mutations: {
     SET_CUR_FIRST_GROUP(state, curFirstGroup) {
       state.curFirstGroup = curFirstGroup
     },
-    // SET_ACTION_FORM(state, actionForm) {
-    //   for(let key in actionForm) {
-    //     state.actionForm[key] = actionForm[key]
-    //   }
-    // }
+    SET_TABLE_GROUP(state, tableGroup) {
+      state.tableGroup = tableGroup
+    }
   },
   actions: {
 
-  },
+  }
 }

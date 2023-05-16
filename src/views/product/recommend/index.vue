@@ -11,7 +11,7 @@
             <b-input-group-prepend is-text>
               <feather-icon icon="SearchIcon" size="20" style="color: #D9D9D9"/>
             </b-input-group-prepend>
-            <b-form-input placeholder="搜索菜单" style="height: 38px"/>
+            <b-form-input v-model="keywords" placeholder="搜索菜单" style="height: 38px"/>
           </b-input-group>
         </b-col>
         <b-col lg="4" md="6" sm="12" class="d-flex justify-content-end pr-28">
@@ -23,15 +23,21 @@
           </b-button>
         </b-col>
       </b-row>
-      <div v-if="!emptyData" class="w-100 emptyWrp">
+      <div v-if="!curFirstGroup.menuId" class="w-100 emptyWrp">
         <div class="line"></div>
         <div class="w-100 h-100 d-flex justify-content-center align-items-center font-medium-4">请选择菜单分组</div>
       </div>
-      <template v-if="emptyData">
+      <template v-if="curFirstGroup.menuId">
         <!--分组-->
         <Subgroup v-if="!isSearch"></Subgroup>
         <!--分组列表-->
-        <Table v-if="!firstGroupEmpty" :isSearch="isSearch" @moveBtn="productMoveFun"></Table>
+        <template  v-if="!firstGroupEmpty">
+          <TableHeader></TableHeader>
+          <Table
+            :isSearch="isSearch"
+            @moveBtn="productMoveFun">
+          </Table>
+        </template>
         <div v-if="firstGroupEmpty" class="w-100 groupEmpty d-flex flex-column align-items-center justify-content-center">
           <b-button
             size="md"
@@ -53,6 +59,16 @@
     </vue-perfect-scrollbar>
     <SelectedGroupModal ref="SelectedGroupModal"></SelectedGroupModal>
     <EffectiveDate ref="EffectiveDate"></EffectiveDate>
+    <SortTableModal
+      v-model="sortVisible"
+      :columns="sortColumns"
+      :tableData="sortTable"
+      @confirm="confirmSortFun">
+      <div class="mt-40 mb-20" slot="subTitle">
+        <span class="font-weight-bolder">2222222</span>
+        <span class="ml-8">进行餐品排序</span>
+      </div>
+    </SortTableModal>
   </div>
 </template>
 
@@ -62,6 +78,7 @@
   import EffectiveDate from './components/EffectiveDate'
   import Subgroup from './components/Subgroup'
   import Table from './components/Table'
+  import TableHeader from './components/TableHeader'
   import {mapState} from 'vuex'
 
   export default {
@@ -71,29 +88,30 @@
       Subgroup,
       Table,
       EffectiveDate,
+      TableHeader
     },
     data() {
+      this.sortColumns = [
+        {key: 'sort', label: ''},
+        {key: 'name', label: '餐品名称'}
+      ]
       return{
         //一级分组下无数据
         firstGroupEmpty: false,
-        //没有任何数据
-        emptyData: false,
         isSearch: false,
-
+        //搜索关键字
+        keywords: '',
+        sortVisible: false,
+        sortTable: []
       }
     },
     computed: {
-      ...mapState('recommend', ['curFirstGroup']),
+      ...mapState('recommend', ['curFirstGroup', 'tableGroup']),
     },
     watch: {
       curFirstGroup: {
         handler(newVal) {
-          if(newVal.id) {
-            this.emptyData = false
-          }else {
-            this.emptyData = true
-          }
-          if(newVal.list){
+          if(newVal.menuId){
             this.firstGroupEmpty = false
           }else {
             this.firstGroupEmpty = true
@@ -102,9 +120,6 @@
         immediate: true
       }
     },
-    mounted() {
-
-    },
     methods: {
       //移动餐品
       productMoveFun() {
@@ -112,6 +127,9 @@
       },
       releaseFun() {
         this.$refs.EffectiveDate.visible = true
+      },
+      confirmSortFun(val) {
+        console.log("===拿到排序后的数组", val)
       }
     }
   }

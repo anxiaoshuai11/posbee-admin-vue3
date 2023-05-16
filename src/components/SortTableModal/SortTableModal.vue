@@ -3,7 +3,7 @@
     v-model="value"
     :title="title"
     size="md"
-    @confirm="$emit('confirm', sortList)"
+    @confirm="(val) => $emit('confirm', sortList, val)"
     @cancel="$emit('input', false)"
   >
     <b-row class="my-32">

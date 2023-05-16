@@ -216,6 +216,15 @@ export function meal_barch_update_des(data) {
   })
 }
 
+//查找某一个菜单下的所有餐品/meal/list/recommend/menu
+export function meal_list_recommend_menu(data) {
+  return request({
+    url: `meal/list/recommend/menu`,
+    method: 'post',
+    data
+  })
+}
+
 /*====================口味加料库===========================*/
 
 //添加口味加料库[新建/编辑口味加料库]/material/create

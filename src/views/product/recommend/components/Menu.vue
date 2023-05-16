@@ -36,7 +36,7 @@
         </div>
       </div>
       <vue-perfect-scrollbar
-        :settings="perfectScrollbarSettings"
+        :settings="{maxScrollbarLength: 150}"
         class="listWrp pt-8"
       >
         <GroupItem
@@ -44,7 +44,7 @@
           :key="index"
           :curItem="item"
           @addBtn="addGroupFun"
-          @change="tabChangeFun"
+          @change="groupChangeFun"
         >
         </GroupItem>
       </vue-perfect-scrollbar>
@@ -76,7 +76,8 @@
   import {mapState} from 'vuex'
   import {
     menu_list_first,
-    menu_parents
+    menu_parents,
+    menu_sort
   } from '@/api/modules/product'
 
   export default {
@@ -92,9 +93,6 @@
       ]
       return {
         allMenu: false,
-        perfectScrollbarSettings: {
-          maxScrollbarLength: 150
-        },
         //搜索内容
         menuName: '',
         //没有搜索到内容
@@ -124,7 +122,8 @@
       }
     },
     computed: {
-      ...mapState('user', ['merchantDetail'])
+      ...mapState('user', ['merchantDetail']),
+      ...mapState('recommend', ['curFirstGroup']),
     },
     watch: {
       sortVisible(newVal) {
@@ -153,6 +152,10 @@
           merchantId: this.merchantDetail.merchantId
         }).then((res) => {
           this.groupMenuArr = res || []
+          //判断缓存中是否已经有选中的对象，有的话则高亮
+          if(this.curFirstGroup?.menuId){
+            this.groupChangeFun(this.curFirstGroup)
+          }
           if(this.groupMenuArr?.length === 0) {
             this.emptyData = true
           }else {
@@ -160,19 +163,20 @@
           }
         })
       },
-      addGroupFun(val) {
+      addGroupFun() {
         this.$store.commit('groupList/SET_ACTION_POPUP', {
           visible: true
         })
       },
-      tabChangeFun(val) {
+      groupChangeFun(val) {
         this.groupMenuArr = this.groupMenuArr.map(menu => {
-          menu.list = menu.list.map(item => {
-            item.active = val.text === item.text
+          menu.childs = menu.childs.map(item => {
+            item.active = val.menuName === item.menuName
             return item
           })
           return menu
         })
+        //设置当前选中的分组
         this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
       },
       enterKeyFun(e) {
@@ -185,8 +189,18 @@
           visible: true
         })
       },
-      sortConfirmFun() {
-
+      sortConfirmFun(list, {showSubmitLoading}) {
+        showSubmitLoading(true)
+        menu_sort({
+          merchantId: this.merchantDetail.merchantId,
+          pbSortDTO: {
+            sorts: [...list]
+          }
+        }).then(res => {
+          showSubmitLoading(false)
+          this.sortVisible = false
+          this.$message.success()
+        })
       }
     }
   }
