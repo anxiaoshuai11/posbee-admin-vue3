@@ -3,7 +3,7 @@
     <div class="headerWrp d-flex align-items-center">
       <div class="font-large-1 font-weight-bolder">{{title}}</div>
       <div class="ml-20">{{router}}</div>
-      <div class="icon cursor-pointer user-select-none" @click="$emit('update:visible', false)">
+      <div class="icon cursor-pointer user-select-none" @click="cancelBtn">
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M30 10L10 30" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M10 10L30 30" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -29,11 +29,25 @@
       router: {
         type: String,
         default: ''
+      },
+      //关闭弹窗事件
+      cancelFun: {
+        type: [String, Function],
+        default: ''
       }
     },
     computed: {
       toggleClass() {
         return this.visible ? 'showPopup' : ''
+      }
+    },
+    methods: {
+      cancelBtn() {
+        if(this.cancelFun) {
+          this.cancelFun()
+        }else {
+          this.$emit('update:visible', false)
+        }
       }
     }
   }

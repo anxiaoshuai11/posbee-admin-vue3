@@ -11,10 +11,10 @@
         <path fill-rule="evenodd" clip-rule="evenodd" d="M12 4C12 5.10457 11.1046 6 10 6C8.89543 6 8 5.10457 8 4C8 2.89543 8.89543 2 10 2C11.1046 2 12 2.89543 12 4ZM12 10C12 11.1046 11.1046 12 10 12C8.89543 12 8 11.1046 8 10C8 8.89543 8.89543 8 10 8C11.1046 8 12 8.89543 12 10ZM10 18C11.1046 18 12 17.1046 12 16C12 14.8954 11.1046 14 10 14C8.89543 14 8 14.8954 8 16C8 17.1046 8.89543 18 10 18Z" :fill="fillColor"/>
       </svg>
     </template>
-    <b-dropdown-item  @click.stop="">
+    <b-dropdown-item  @click.stop="$emit('edit')">
       <span class="align-middle">编辑</span>
     </b-dropdown-item>
-    <b-dropdown-item  @click.stop="deleteFun">
+    <b-dropdown-item  @click.stop="$emit('delete')">
       <span class="align-middle">移除</span>
     </b-dropdown-item>
   </b-dropdown>
@@ -42,18 +42,6 @@
       fillColor: {
         type: String,
         default: '#333333'
-      }
-    },
-    methods: {
-      deleteFun()  {
-        this.$bus.$emit('confirmModal', {
-          visible: true,
-          //确认要移除{菜单名称}菜单？
-          content: '确认要移除{菜单名称}菜单？',
-          confirmCallback: () => {
-
-          },
-        })
       }
     }
   }

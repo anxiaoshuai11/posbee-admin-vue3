@@ -1,5 +1,5 @@
 <template>
-  <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle">
+  <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" :cancelFun="cancelFun">
     <div class="wrapper mt-40 d-flex">
       <SubNav
         ref="subNav"
@@ -209,10 +209,13 @@
         //刷新菜单列表
         this.$bus.$emit('menuTableList')
         this.$message.success()
+        this.cancelFun()
+        this.showLoading = false
+      },
+      cancelFun() {
         this.$store.commit('menuList/SET_ACTION_POPUP', {
           visible: false
         })
-        this.showLoading = false
       }
     }
   }

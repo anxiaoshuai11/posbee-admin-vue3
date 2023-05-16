@@ -1,5 +1,9 @@
 <template>
-  <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" route="菜单/一级菜单分组/二级菜单分组">
+  <PSidebar
+    :visible.sync="actionPopup.visible"
+    :title="popupTitle"
+    :cancelFun="cancelFun"
+    route="菜单/一级菜单分组/二级菜单分组">
     <div class="wrapper mt-40 d-flex">
       <SubNav
         ref="subNav"
@@ -154,9 +158,7 @@
           this.$bus.$emit('getMealPage')
           this.showLoading = false
           this.$message.success()
-          this.$store.commit('mealList/SET_ACTION_POPUP', {
-            visible: false
-          })
+          this.cancelFun()
         }).catch(err => {
           this.showLoading = false
         })
@@ -174,6 +176,11 @@
           })
         }).catch(err => {
           this.showLoading = false
+        })
+      },
+      cancelFun() {
+        this.$store.commit('mealList/SET_ACTION_POPUP', {
+          visible: false
         })
       }
     }

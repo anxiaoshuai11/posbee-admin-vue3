@@ -1,5 +1,10 @@
 <template>
-  <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" :router="routerText()">
+  <PSidebar
+    :visible.sync="actionPopup.visible"
+    :title="popupTitle"
+    :cancelFun="cancelFun"
+    :router="routerText()"
+  >
     <div class="groupWrp w-100 h-100" v-show="popupStep === 1">
       <div class="content mx-auto">
         <div class="font-medium-4 mb-20">基础信息</div>
@@ -279,9 +284,7 @@
         //刷新菜单列表
         this.$bus.$emit('getMenuChildList')
         this.$message.success()
-        this.$store.commit('groupList/SET_ACTION_POPUP', {
-          visible: false
-        })
+        this.cancelFun()
         this.showLoading = false
       },
       getPidFun() {
@@ -302,6 +305,11 @@
           pid: pathForm.menu.id,
           level: 1
         }
+      },
+      cancelFun() {
+        this.$store.commit('groupList/SET_ACTION_POPUP', {
+          visible: false
+        })
       }
     }
   }

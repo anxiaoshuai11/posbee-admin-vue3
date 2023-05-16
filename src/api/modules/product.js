@@ -1,7 +1,6 @@
 import request from '../index'
 
-/*====================菜单===========================*/
-
+/*====================菜单(推荐)===========================*/
 //获取全部菜单及一级菜单分组列表(模糊搜索)[菜单管理（推荐）] /menu/list/first
 export function menu_list_first(data) {
   return request({
@@ -10,6 +9,9 @@ export function menu_list_first(data) {
     data,
   })
 }
+
+
+/*====================菜单(列表)===========================*/
 
 //新建菜单/menu/create
 export function menu_creat(data) {
