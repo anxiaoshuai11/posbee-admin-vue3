@@ -13,8 +13,6 @@ export default {
     curSecondGroup: {},
     //当前选中的三级分组
     cueTertiaryGroup: {},
-    //当前table列表对应的分组信息
-    tableGroup: {}
   },
   getters: {},
   mutations: {
@@ -26,9 +24,6 @@ export default {
     },
     SET_CUR_TERTIARY_GROUP(state, cueTertiaryGroup) {
       state.tertiaryGroup = cueTertiaryGroup
-    },
-    SET_TABLE_GROUP(state, tableGroup) {
-      state.tableGroup = tableGroup
     }
   },
   actions: {

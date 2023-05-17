@@ -37,7 +37,7 @@
           :class="[...setSubItemFun(item), wrapClass]"
           class="secondary-group px-16 cursor-pointer mr-12 user-select-none"
           @click.stop="clickSubgroupFun(item)"
-          v-for="item in subgroupList" :key="item.menuId">
+          v-for="(item, index) in subgroupList" :key="index">
           <feather-icon class="canDragon mr-8" icon="ListIcon" size="20" v-if="item.menuId"/>
           <span>{{item.name}}</span>
           <Dropdown
@@ -154,16 +154,9 @@
         return classArr
       },
       clickSubgroupFun(obj) {
-        if (obj?.menuId) {
-          this.$store.commit('recommend/SET_TABLE_GROUP', obj)
-        }
+        this.$store.commit('recommend/SET_CUR_SECOND_GROUP', obj)
         this.subgroupList = this.subgroupList.map(item => {
           item.active = item.menuId === obj.menuId
-          if (item.active && item.menuId) {
-            this.$store.commit('recommend/SET_CUR_SECOND_GROUP', item)
-          } else {
-            this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {})
-          }
           return item
         })
       },

@@ -10,7 +10,7 @@ export function menu_list_first(data) {
   })
 }
 
-//取所有打印机方案需要展示的菜单/餐品列表/meal/menu/sort
+//餐品菜单关联排序/meal/menu/sort
 export function meal_menu_sort(data) {
   return request({
     url: 'meal/menu/sort',

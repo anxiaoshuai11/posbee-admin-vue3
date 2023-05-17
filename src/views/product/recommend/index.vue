@@ -33,7 +33,7 @@
         <!--分组列表-->
         <template  v-if="!firstGroupEmpty">
           <TableHeader
-            @sortBtn="mealSortFun"
+            @sortBtn="sortVisible = true"
             @newMealBtn="newMealBtnFun('new')"
             @selectMealBtn="newMealBtnFun('select')"
           >
@@ -73,9 +73,9 @@
       title="餐品排序"
       :columns="sortColumns"
       :tableData="sortTable"
-      @confirm="confirmSortFun">
+      @confirm="confirmMealSortFun">
       <div class="mb-20" slot="description">
-        <span class="font-weight-bolder">{{tableGroup.name}}</span>
+        <span class="font-weight-bolder">{{tableGroupName}}</span>
         <span class="ml-8">进行餐品排序</span>
       </div>
     </SortTableModal>
@@ -102,7 +102,9 @@
   import {mapState} from 'vuex'
   import {
     meal_list_recommend_menu,
-    meal_menu_ass_create} from '@/api/modules/product'
+    meal_menu_ass_create,
+    meal_menu_sort
+  } from '@/api/modules/product'
 
   export default {
     components: {
@@ -130,12 +132,15 @@
         sortVisible: false,
         sortTable: [],
         //添加的餐品分组路径
-        addMealPath: []
+        addMealPath: [],
       }
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
-      ...mapState('recommend', ['curFirstGroup', 'tableGroup']),
+      ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'cueTertiaryGroup']),
+      tableGroupName() {
+        return '===='
+      }
     },
     watch: {
       curFirstGroup: {
@@ -153,29 +158,43 @@
           return
         }
         this.$nextTick(() => {
-          this.sortTable = this.tableData.map((item, sort) => {
-            return {
-              sort,
-              name: item.name
-            }
-          })
+          this.sortTable = [...this.tableData]
         })
       },
-      tableGroup(newVal) {
-        if(!newVal.menuId) {
+      //二级
+      curSecondGroup(newVal) {
+        if(!newVal) {
           return
         }
+        let params = {
+          ...newVal,
+          menuId: newVal.menuId || this.curFirstGroup.menuId
+        }
+        this.mealListRecommendMenu(params)
+      },
+      //三级
+      cueTertiaryGroup(newVal) {
+        if(!newVal) {
+          return
+        }
+        let params = {
+          ...newVal,
+          menuId: newVal.menuId || this.curSecondGroup.menuId
+        }
+        this.mealListRecommendMenu(params)
+      }
+    },
+    methods: {
+      mealListRecommendMenu(newVal) {
         meal_list_recommend_menu({
           mealName: this.keywords,
           menuId: newVal.menuId,
           //全部子分组:1 单个子分组:2
-          sortType: newVal.menuId ? 2 : 1
+          // sortType: newVal.menuId ? 2 : 1
         }).then(res => {
           this.tableData = res
         })
-      }
-    },
-    methods: {
+      },
       selectConfirmFun(path) {
         this.addMealPath = path
         this.$refs.SelectedGroupModal.visible = false
@@ -203,26 +222,66 @@
       releaseFun() {
         this.$refs.EffectiveDate.visible = true
       },
-      confirmSortFun(list) {
-        console.log("===拿到排序后的数组", list)
+      confirmMealSortFun(list) {
+        //获取排序前的menuMealSort顺序
+        let menuMealSortArr = this.tableData.map(item => {
+          return item.menuMealSort
+        })
+        //获取排序前的assId顺序
+        let assIdArr = this.tableData.map(item => {
+          return item.assId
+        })
 
-      },
-      mealSortFun() {
-        this.sortVisible = true
+        let menuIdArr = [...new Set(this.tableData.map(item => {
+          return item.menuId
+        }))]
+
+        //{85: [mealSort], 54: [mealSort]}; 85为menuId
+        let menuIdObj = {}
+        menuIdArr.map(menuId => {
+          let arr = this.tableData.filter(item => item.menuId === menuId)
+          menuIdObj[menuId] = arr.map(item => {
+            return item.mealSort
+          })
+        })
+        //先将排序后的还原成排序前
+        list = list.map((item, index) => {
+          item.assId = assIdArr[index]
+          item.menuMealSort = menuMealSortArr[index]
+          return item
+        })
+        //进行餐品组内排序
+        for (let menuId in menuIdObj) {
+          let arr = list.filter(item => item.menuId === menuId)
+          arr = arr.map((item, index)  => {
+            item.mealSort = menuIdObj[menuId][index]
+            return item
+          })
+          list = list.map(item => {
+            if(arr.some(obj => obj.sort === item.sort)) {
+              return obj
+            }
+            return item
+          })
+        }
+        meal_menu_sort(list).then(res => {
+          this.$message.success()
+        })
       },
       mealSubmitFun(val) {
         let mealIds = val.map(item => {
           return item.id
         })
         let lastPath = this.addMealPath[this.addMealPath.length - 1]
+
         if(lastPath) {
           meal_menu_ass_create({
             mealIds,
             menuId: lastPath.menuId,
             merchantId: this.merchantDetail.merchantId
           }).then(res => {
-            this.$refs.MealModalMealModal.visible = false
             this.$message.success()
+            this.$refs.MealModal.visible = false
           })
         }
       }

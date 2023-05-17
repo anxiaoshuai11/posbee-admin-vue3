@@ -80,11 +80,9 @@
     },
     methods: {
       clickTertiaryGroupFun(item) {
+        this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', item)
         this.tertiaryGroup = this.tertiaryGroup.map(obj => {
           obj.active = item.menuId === obj.menuId
-          if(obj.active){
-            this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', obj)
-          }
           return obj
         })
       },

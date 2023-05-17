@@ -54,12 +54,6 @@
         // tableData: [],
       }
     },
-    computed: {
-      ...mapState('recommend', ['tableGroup'])
-    },
-    watch: {
-
-    },
     methods: {
       deleteFun() {
         this.$bus.$emit('confirmModal', {
