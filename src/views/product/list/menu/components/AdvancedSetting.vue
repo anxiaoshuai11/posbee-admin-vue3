@@ -116,7 +116,7 @@
           {text: '选项一', value: 1},
           {text: '选项二', value: 2},
           {text: '选项三', value: 3},
-          {text: '无需打印', value: 4},
+          {text: '无需打印', value: 4}
         ],
         //销售分类
         salesclassOptions: [],

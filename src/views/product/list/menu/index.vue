@@ -61,7 +61,6 @@
     />
     <SortTableModal
       v-model="sortVisible"
-      ref="SortTable"
       title="菜单排序"
       :columns="sortColumns"
       :tableData="sortTable"

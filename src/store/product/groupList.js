@@ -9,7 +9,9 @@ export default {
   state: {
     actionPopup: {
       menuId: undefined,
-      visible: false
+      visible: false,
+      //要滚动到的节点
+      scrollNode: ''
     },
   },
   getters: {},

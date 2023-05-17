@@ -9,6 +9,7 @@
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
           variant="flat-primary"
           class="p-0"
+          @click="editFun(item)"
         >编辑
         </b-button>
         <b-button
@@ -27,47 +28,37 @@
         </b-button>
       </div>
     </div>
+    <MealActionPopup></MealActionPopup>
   </section>
 </template>
 
 <script>
   import Dropdown from './Dropdown'
+  import MealActionPopup from '../../list/meal/components/MealActionPopup'
   import {mapState} from 'vuex'
   import {meal_list_recommend_menu} from '@/api/modules/product'
 
   export default {
     components: {
-      Dropdown
+      Dropdown,
+      MealActionPopup
     },
     props: {
-      isSearch: {
-        type: Boolean,
-        default: false
+      tableData: {
+        type: Array,
+        default: () => []
       }
     },
     data() {
       return {
-        tableData: [],
+        // tableData: [],
       }
     },
     computed: {
       ...mapState('recommend', ['tableGroup'])
     },
     watch: {
-      tableGroup(newVal) {
-        if(!newVal.menuId) {
-          return
-        }
-        meal_list_recommend_menu({
-          mealName: this.keywords,
-          menuId: newVal.menuId,
-          //全部子分组:1 单个子分组:2
-          sortType: newVal.menuId ? 2 : 1
-        }).then(res => {
-          this.tableData = [...res, ...res, ...res]
-          console.log("=this.tableData===", this.tableData)
-        })
-      }
+
     },
     methods: {
       deleteFun() {
@@ -86,6 +77,12 @@
         }else {
           return obj.basePrice && `$${obj.basePrice}`
         }
+      },
+      editFun(item) {
+        this.$store.commit('mealList/SET_ACTION_POPUP', {
+          visible: true,
+          id: item.id
+        })
       }
     }
   }

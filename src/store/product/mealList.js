@@ -9,7 +9,8 @@ export default {
   state: {
     actionPopup: {
       visible: false,
-      id: null
+      id: null,
+      route: ''
     },
   },
   getters: {},

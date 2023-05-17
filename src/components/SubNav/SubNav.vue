@@ -105,13 +105,21 @@
             return item
           })
         }, 50)()
+      },
+      scrollContainerId: {
+        handler(newVal) {
+          this.$nextTick(() => {
+            //滚动list的容器
+            this.containerEle = document.getElementById(this.scrollContainerId)
+          })
+        },
+        immediate: true
       }
     },
     methods: {
       changeMenuFun(obj) {
         this.isClick = true
         //滚动list的容器
-        let containerEle = document.getElementById(this.scrollContainerId)
         this.menusArr = this.menusArr.map(item => {
           item.active = item.type === obj.type
 
@@ -121,7 +129,7 @@
           })
           if(item.type === obj.type){
             let ele = document.getElementById(obj.type)
-            ele && containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
+            ele && this.containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
            setTimeout(() => {
              this.isClick = false
            }, 500)
@@ -134,13 +142,19 @@
         let containerEle = document.getElementById(this.scrollContainerId)
         containerEle.scrollTo({ top: 0, behavior: "smooth" });
       },
+      //滚动到指定的节点
+      toPageNodeFun(type, delay=0) {
+        clearTimeout(this.timeOut)
+        this.timeOut = setTimeout(() => {
+          let ele = document.getElementById(type)
+          ele && this.containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
+        }, delay)
+      },
       visibleChange() {
 
       },
       childrenClickFun(obj, index, child) {
         this.isClick = true
-        //滚动list的容器
-        let containerEle = document.getElementById(this.scrollContainerId)
 
         this.menusArr = this.menusArr.map((item) => {
           item.active = false
@@ -152,7 +166,7 @@
           if(item.type === child.type){
 
             let ele = document.getElementById(child.type)
-            ele && containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
+            ele && this.containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
 
             setTimeout(() => {
               this.isClick = false

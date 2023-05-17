@@ -13,8 +13,8 @@
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
-          >
-            管理子分组
+            @click="manageGroupFun"
+          >管理子分组
           </b-button>
         </b-col>
       </b-row>
@@ -49,7 +49,7 @@
         </div>
       </draggable>
     </div>
-    <TertiaryGroup :parentGroup="curGroup"></TertiaryGroup>
+    <TertiaryGroup></TertiaryGroup>
   </div>
 </template>
 
@@ -71,16 +71,15 @@
       TertiaryGroup,
     },
     data() {
-      return{
+      return {
         //二级菜单
         subgroupList: [],
         //是否换行了
-        isWrap: false,
-        curGroup: {}
+        isWrap: false
       }
     },
     computed: {
-      ...mapState('recommend', ['curFirstGroup']),
+      ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'cueTertiaryGroup']),
       ...mapState('user', ['merchantDetail']),
       wrapClass() {
         return this.isWrap ? 'mb-20' : ''
@@ -89,14 +88,14 @@
     watch: {
       curFirstGroup: {
         handler(newVal) {
-          if(!newVal?.menuId) {
+          if (!newVal?.menuId) {
             return
           }
           //查询下一级分组
           menu_list_next(newVal.menuId).then(res => {
             this.subgroupList = [{
               menuId: '',
-              name: '全部分组',
+              name: '全部子分组',
               active: true
             }, ...res?.map(item => {
               item.active = false
@@ -107,7 +106,7 @@
         immediate: true
       }
     },
-    mounted()  {
+    mounted() {
       this.initDraggableClass()
       window.addEventListener('resize', this.initDraggableClass)
     },
@@ -136,34 +135,34 @@
         this.debounceFun(() => {
           //判断拖拽的是否换行
           const draggableNode = document.getElementById('subDraggable')
-          if(draggableNode?.clientHeight < 60) {
+          if (draggableNode?.clientHeight < 60) {
             this.isWrap = false
           }
-          if(draggableNode?.clientHeight > 60 && !this.isWrap) {
+          if (draggableNode?.clientHeight > 60 && !this.isWrap) {
             this.isWrap = true
           }
         }, 500)()
       },
       setSubItemFun(item) {
         let classArr = []
-        if(item.key === 0) {
+        if (item.key === 0) {
           classArr.push('disableDrag')
         }
-        if(item.active) {
+        if (item.active) {
           classArr.push('secondary-group-active')
         }
         return classArr
       },
       clickSubgroupFun(obj) {
-        if(obj?.menuId) {
+        if (obj?.menuId) {
           this.$store.commit('recommend/SET_TABLE_GROUP', obj)
         }
         this.subgroupList = this.subgroupList.map(item => {
           item.active = item.menuId === obj.menuId
-          if(item.active && item.menuId) {
-            this.curGroup = item
-          }else {
-            this.curGroup = {}
+          if (item.active && item.menuId) {
+            this.$store.commit('recommend/SET_CUR_SECOND_GROUP', item)
+          } else {
+            this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {})
           }
           return item
         })
@@ -187,6 +186,27 @@
         }).then(res => {
           this.$message.success()
         })
+      },
+      //管理子分组
+      manageGroupFun() {
+        const {
+          curFirstGroup,
+          curSecondGroup,
+          cueTertiaryGroup
+        } = this
+
+        let menuId = curFirstGroup.menuId
+        if (cueTertiaryGroup?.menuId) {
+          menuId = cueTertiaryGroup.menuId
+        } else if (curSecondGroup?.menuId) {
+          menuId = curSecondGroup.menuId
+        }
+        this.$store.commit('groupList/SET_ACTION_POPUP', {
+          visible: true,
+          menuId,
+          //滚动到对应的节点
+          scrollNode: 'groupSubGroup'
+        })
       }
     }
   }
@@ -194,16 +214,18 @@
 </script>
 
 <style lang="scss" scoped>
-  .subgroup{
+  .subgroup {
     background-color: #F5F5FA;
   }
-  .secondary-group{
+
+  .secondary-group {
     width: fit-content;
     height: 38px;
     display: flex;
     align-items: center;
   }
-  .secondary-group-active{
+
+  .secondary-group-active {
     background-color: #ffffff;
   }
 

@@ -3,7 +3,7 @@
     :visible.sync="actionPopup.visible"
     :title="popupTitle"
     :cancelFun="cancelFun"
-    route="菜单/一级菜单分组/二级菜单分组">
+    :router="actionPopup.router">
     <div class="wrapper mt-40 d-flex">
       <SubNav
         ref="subNav"
@@ -39,7 +39,7 @@
           </validation-observer>
         </div>
         <div class="footerWrp">
-          <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
+          <div class="btnWrp w-100 px-40 pt-20 d-flex justify-content-end align-items-start">
             <SubmitButton :loading="showLoading" text="保存"  @click="submitFun" />
           </div>
         </div>

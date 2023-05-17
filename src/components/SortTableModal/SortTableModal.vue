@@ -8,7 +8,9 @@
   >
     <b-row class="my-32">
       <b-col lg="10" md="10" sm="12" class="mx-auto">
-        <slot name="subTitle"></slot>
+
+        <slot name="description"></slot>
+
         <vue-perfect-scrollbar
           :settings="{maxScrollbarLength: 150}"
           class="h-24vh"
@@ -20,7 +22,7 @@
             responsive="lg"
             :fields="columns"
             show-empty
-            primary-key="id"
+            primary-key="sort"
             hover
             :empty-text="$t('tableNoData')"
           >

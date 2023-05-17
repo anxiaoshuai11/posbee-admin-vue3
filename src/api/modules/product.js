@@ -10,6 +10,23 @@ export function menu_list_first(data) {
   })
 }
 
+//取所有打印机方案需要展示的菜单/餐品列表/meal/menu/sort
+export function meal_menu_sort(data) {
+  return request({
+    url: 'meal/menu/sort',
+    method: 'post',
+    data,
+  })
+}
+
+//添加关联的餐品/meal/menu/ass/create
+export function meal_menu_ass_create(data) {
+  return request({
+    url: 'meal/menu/ass/create',
+    method: 'post',
+    data,
+  })
+}
 
 /*====================菜单(列表)===========================*/
 

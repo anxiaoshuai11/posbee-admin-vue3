@@ -265,6 +265,7 @@
       },
       paginationFun(val) {
         this.pagination = val
+        this.getMealPage()
       },
       searchFun() {
         this.pagination.pageNum = 1

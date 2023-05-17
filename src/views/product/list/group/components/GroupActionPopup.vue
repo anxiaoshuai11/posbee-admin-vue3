@@ -155,13 +155,10 @@
           Object.assign(this.$data, this.$options.data())
           return
         }
-        //获取所有的菜单
-        menu_parents({
-          merchantId: this.merchantDetail.merchantId,
-          menuName: ''
-        }).then(res => {
-          this.menuOptions = res
-        })
+        //滚动到对应的节点
+        if(newVal.scrollNode) {
+          this.$refs.subNav.toPageNodeFun(newVal.scrollNode, 2000)
+        }
         //详情
         this.popupStep = newVal?.menuId ? 2 : 1
         if(newVal.menuId) {
@@ -169,7 +166,21 @@
             this.itemDetail = res
           })
         }
+        if(this.popupStep === 1) {
+          //获取所有的菜单
+          menu_parents({
+            merchantId: this.merchantDetail.merchantId,
+            menuName: ''
+          }).then(res => {
+            this.menuOptions = res
+          })
+        }
       }
+    },
+    created() {
+      this.$store.commit('groupList/SET_ACTION_POPUP', {
+        visible: false
+      })
     },
     methods: {
       routerText() {
@@ -223,8 +234,14 @@
           let mealOfMenuList = this.$refs.Meal.sortList.map(item => {
             item.priceStrategyType = 1
             item.priceStrategyJson = ""
+            //将id改为mealId
+            if(item.hasOwnProperty('id')) {
+              item.mealId = item.id
+              delete item.id
+            }
             return item
           })
+          let removeMealAssIds = this.$refs.Meal.removeMealAssIds
           let childMenuList = this.$refs.SubGroup.sortList
           let channelIds = this.$refs.Channel.channelIds
           let taxForm = this.$refs.Tax.taxForm
@@ -239,7 +256,7 @@
               //税ids
               taxIds: taxForm.taxIds,
               mealOfMenuList,
-              removeMealAssIds: []
+              removeMealAssIds
             },
             ...baseForm,
             //继承隐藏口味加料库选项的价格

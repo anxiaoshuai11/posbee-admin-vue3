@@ -45,13 +45,6 @@
       draggable,
       Dropdown
     },
-    props: {
-      //父级分组
-      parentGroup: {
-        type: Object,
-        default: () => {}
-      }
-    },
     data() {
       return {
         //三级菜单
@@ -59,17 +52,18 @@
       }
     },
     computed: {
-      ...mapState('user', ['merchantDetail'])
+      ...mapState('user', ['merchantDetail']),
+      ...mapState('recommend', ['curSecondGroup'])
     },
     watch: {
-      parentGroup(newVal) {
+      curSecondGroup(newVal) {
         if(newVal?.menuId) {
           //查询下一级分组
           menu_list_next(newVal.menuId).then(res => {
             if(res?.length){
               this.tertiaryGroup = [{
                 menuId: '',
-                name: '全部分组',
+                name: '全部子分组',
                 active: true
               }, ...res?.map(item => {
                 item.active = false
@@ -88,6 +82,9 @@
       clickTertiaryGroupFun(item) {
         this.tertiaryGroup = this.tertiaryGroup.map(obj => {
           obj.active = item.menuId === obj.menuId
+          if(obj.active){
+            this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', obj)
+          }
           return obj
         })
       },

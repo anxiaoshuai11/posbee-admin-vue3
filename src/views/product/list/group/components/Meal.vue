@@ -27,20 +27,20 @@
               v-if="item.priceStrategyType === 2 || item.priceStrategyType === 3"
               disabled
               v-model="item.priceRange"
-              placeholder="" />
+              placeholder=""/>
             <b-input-group
               v-else
               prepend="$"
               append=""
               class="input-group-merge"
             >
-              <b-form-input v-model="item.basePrice"  placeholder="" />
+              <b-form-input v-model="item.basePrice" placeholder=""/>
             </b-input-group>
           </template>
           <template #cell(actions)="{item, index}">
             <div class="ws-noWrp text-right">
               <b-button v-if="item.id" variant="flat-primary" class="p-0 mr-20" @click="deleteFun">查看</b-button>
-              <b-button variant="flat-primary" class="p-0" @click="deleteFun(index)">删除</b-button>
+              <b-button variant="flat-primary" class="p-0" @click="deleteFun(item, index)">删除</b-button>
             </div>
           </template>
         </b-table>
@@ -76,6 +76,7 @@
 <script>
   import {sortTable} from '@/mixins/sortTable'
   import CopyMealModal from '../../../components/CopyMealModal'
+
   export default {
     components: {
       CopyMealModal
@@ -83,7 +84,8 @@
     props: {
       initData: {
         type: Object,
-        default: () => {}
+        default: () => {
+        }
       }
     },
     mixins: [sortTable],
@@ -96,7 +98,9 @@
       ]
       return {
         sortList: [],
-        mealModalType: 'copy'
+        mealModalType: 'copy',
+        //需要移除的餐品id
+        removeMealAssIds: []
       }
     },
     computed: {
@@ -106,7 +110,7 @@
     },
     watch: {
       initData(newVal) {
-        if(newVal.mealList){
+        if (newVal.mealList) {
           this.sortList = newVal.mealList
         }
       }
@@ -118,12 +122,16 @@
       resetData() {
         Object.assign(this.$data, this.$options.data())
       },
-      deleteFun(index) {
+      deleteFun(item, index) {
+        //有mealId代表是删除
+        if(item?.assId) {
+          this.removeMealAssIds.push(item.assId)
+        }
         this.sortList.splice(index, 1)
       },
       addNewMealFun() {
         this.sortList.push({
-          sort: this.sortList.length +  1,
+          sort: this.sortList.length + 1,
           name: '',
           basePrice: '',
           isCopy: false
@@ -136,31 +144,30 @@
       copyMealModalFun() {
         this.mealModalType = 'copy'
         this.$refs.MealModal.visible = true
-    },
+      },
       mealModalConfirmFun(val, hideModal) {
         //复制
-        if(this.mealModalType === 'copy'){
+        if (this.mealModalType === 'copy') {
           val.map(item => {
             let sameArr = this.sortList.filter(obj => obj.id === item.id)
             let count = sameArr.length > 0 ? sameArr.length : ''
             item.name = `${item.name}copy${count}`
             item.isCopy = true
-
             this.sortList.push(item)
           })
           hideModal()
           return
         }
         let hasObj = val.find(item => {
-            return this.sortList.some(obj => obj.id === item.id)
+          return this.sortList.some(obj => obj.id === item.id)
         })
         //重复餐品
-        if(hasObj) {
+        if (hasObj) {
           this.$message.error(`餐品 [ ${hasObj.name} ] 已存在`)
-        }else {
+        } else {
           this.sortList = [...this.sortList, ...val.map(item => {
             //非但规格的显示价格区间
-            if(item.priceStrategyType !== 1) {
+            if (item.priceStrategyType !== 1) {
               item.priceRange = `$${item.minPrice} - $${item.maxPrice}`
             }
             item.isCopy = false

@@ -32,9 +32,14 @@
         <Subgroup v-if="!isSearch"></Subgroup>
         <!--分组列表-->
         <template  v-if="!firstGroupEmpty">
-          <TableHeader></TableHeader>
+          <TableHeader
+            @sortBtn="mealSortFun"
+            @newMealBtn="newMealBtnFun('new')"
+            @selectMealBtn="newMealBtnFun('select')"
+          >
+          </TableHeader>
           <Table
-            :isSearch="isSearch"
+            :tableData="tableData"
             @moveBtn="productMoveFun">
           </Table>
         </template>
@@ -43,7 +48,7 @@
             size="md"
             style="min-width: 160px;"
             variant="outline-primary"
-            @click="">
+            @click="newMealBtnFun('add')">
             添加新餐品
           </b-button>
           <b-button
@@ -57,18 +62,31 @@
         </div>
       </template>
     </vue-perfect-scrollbar>
-    <SelectedGroupModal ref="SelectedGroupModal"></SelectedGroupModal>
+    <!--选择分组-->
+    <SelectedGroupModal
+      ref="SelectedGroupModal"
+      @confirm="selectConfirmFun">
+    </SelectedGroupModal>
     <EffectiveDate ref="EffectiveDate"></EffectiveDate>
     <SortTableModal
       v-model="sortVisible"
+      title="餐品排序"
       :columns="sortColumns"
       :tableData="sortTable"
       @confirm="confirmSortFun">
-      <div class="mt-40 mb-20" slot="subTitle">
-        <span class="font-weight-bolder">2222222</span>
+      <div class="mb-20" slot="description">
+        <span class="font-weight-bolder">{{tableGroup.name}}</span>
         <span class="ml-8">进行餐品排序</span>
       </div>
     </SortTableModal>
+    <!--新增餐品-->
+    <MealActionPopup></MealActionPopup>
+    <!--添加已有餐品 -->
+    <CopyMealModal
+      ref="MealModal"
+      modalTitle="添加已有餐品"
+      @submit="mealSubmitFun"
+    ></CopyMealModal>
   </div>
 </template>
 
@@ -79,7 +97,12 @@
   import Subgroup from './components/Subgroup'
   import Table from './components/Table'
   import TableHeader from './components/TableHeader'
+  import MealActionPopup from '../list/meal/components/MealActionPopup'
+  import CopyMealModal from '../components/CopyMealModal'
   import {mapState} from 'vuex'
+  import {
+    meal_list_recommend_menu,
+    meal_menu_ass_create} from '@/api/modules/product'
 
   export default {
     components: {
@@ -88,7 +111,9 @@
       Subgroup,
       Table,
       EffectiveDate,
-      TableHeader
+      TableHeader,
+      MealActionPopup,
+      CopyMealModal
     },
     data() {
       this.sortColumns = [
@@ -101,11 +126,15 @@
         isSearch: false,
         //搜索关键字
         keywords: '',
+        tableData: [],
         sortVisible: false,
-        sortTable: []
+        sortTable: [],
+        //添加的餐品分组路径
+        addMealPath: []
       }
     },
     computed: {
+      ...mapState('user', ['merchantDetail']),
       ...mapState('recommend', ['curFirstGroup', 'tableGroup']),
     },
     watch: {
@@ -118,9 +147,55 @@
           }
         },
         immediate: true
+      },
+      sortVisible(newVal){
+        if(!newVal){
+          return
+        }
+        this.$nextTick(() => {
+          this.sortTable = this.tableData.map((item, sort) => {
+            return {
+              sort,
+              name: item.name
+            }
+          })
+        })
+      },
+      tableGroup(newVal) {
+        if(!newVal.menuId) {
+          return
+        }
+        meal_list_recommend_menu({
+          mealName: this.keywords,
+          menuId: newVal.menuId,
+          //全部子分组:1 单个子分组:2
+          sortType: newVal.menuId ? 2 : 1
+        }).then(res => {
+          this.tableData = res
+        })
       }
     },
     methods: {
+      selectConfirmFun(path) {
+        this.addMealPath = path
+        this.$refs.SelectedGroupModal.visible = false
+        let router = path.map(item => {
+          return item.menuName || item.name
+        })
+        if(this.btnType === 'new') {
+          this.$store.commit('mealList/SET_ACTION_POPUP', {
+            visible: true,
+            router: router.join('/')
+          })
+        }else if(this.btnType === 'select') {
+          this.$refs.MealModal.visible = true
+        }
+      },
+      //添加餐品
+      newMealBtnFun(type) {
+        this.btnType = type
+        this.$refs.SelectedGroupModal.visible = true
+      },
       //移动餐品
       productMoveFun() {
         this.$refs.SelectedGroupModal.visible = true
@@ -128,8 +203,28 @@
       releaseFun() {
         this.$refs.EffectiveDate.visible = true
       },
-      confirmSortFun(val) {
-        console.log("===拿到排序后的数组", val)
+      confirmSortFun(list) {
+        console.log("===拿到排序后的数组", list)
+
+      },
+      mealSortFun() {
+        this.sortVisible = true
+      },
+      mealSubmitFun(val) {
+        let mealIds = val.map(item => {
+          return item.id
+        })
+        let lastPath = this.addMealPath[this.addMealPath.length - 1]
+        if(lastPath) {
+          meal_menu_ass_create({
+            mealIds,
+            menuId: lastPath.menuId,
+            merchantId: this.merchantDetail.merchantId
+          }).then(res => {
+            this.$refs.MealModalMealModal.visible = false
+            this.$message.success()
+          })
+        }
       }
     }
   }

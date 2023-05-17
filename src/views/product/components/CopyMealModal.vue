@@ -187,14 +187,11 @@
           callback && callback()
         })
       },
-      submitFun() {
-        this.$emit('submit', this.selectedTable, this.hideModal)
+      submitFun({hideModal}) {
+        this.$emit('submit', this.selectedTable, hideModal)
       },
       deleteSelectFun(item) {
         this.selectedArr = this.selectedArr.filter(val => val !== item.id)
-      },
-      hideModal() {
-        this.visible = false
       }
     }
   }
