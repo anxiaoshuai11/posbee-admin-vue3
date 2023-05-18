@@ -2,13 +2,13 @@
     <div>
         <!--客户下单成功后，自动发送该信息-->
         <SmsTemplate id="orderSuccess" smsId="orderSuccess" class="smsPosition" :defaultSwitch="orderSuccessSwitch"
-            :defaultHTML="SMSsetting.inviteEnSms" :title="$t('template.orderSuccess')"
+            :defaultHTML="SMSsetting.confirmSmsContent" :title="$t('template.orderSuccess')"
             :defaultVariable="['merchant_name', 'consignee']" @saveBtn="(val) => saveBtn(val, 'orderSuccess')"
             @switchChange="(val) => switchChange(val, 'orderSuccess')">
         </SmsTemplate>
         <!--自提/车道自提：订单已准备就绪，自动发送信息-->
         <SmsTemplate id="orderReady" smsId="orderReady" class="mt-12 smsPosition" :defaultSwitch="orderReadySwitch"
-            :defaultHTML="SMSsetting.inviteEnSms" :title="$t('template.orderReady')"
+            :defaultHTML="SMSsetting.pickupReadySmsContent" :title="$t('template.orderReady')"
             :defaultVariable="['merchant_name', 'consignee']" @saveBtn="(val) => saveBtn(val, 'orderReady')"
             @switchChange="(val) => switchChange(val, 'orderReady')">
         </SmsTemplate>
@@ -19,7 +19,8 @@ import {
     online_sms_content,
     pickup_sms_content,
     online_sms_enable,
-    pickup_sms_enable
+    pickup_sms_enable,
+    online_setting_get
 } from '@/api/modules/order'
 import { mapState } from 'vuex'
 export default {
@@ -34,15 +35,28 @@ export default {
     computed: {
         ...mapState('user', ['userInfo'])
     },
+    created(){
+        this.getSms()
+    },
     methods: {
+        getSms(){
+            let params = {
+                merchantId: this.userInfo.merchantId
+            }
+            online_setting_get(params).then(res =>{
+                let {onlineOrderSmsSettingVO} = res
+                this.SMSsetting = onlineOrderSmsSettingVO
+                this.orderSuccessSwitch = onlineOrderSmsSettingVO.confirmSmsEnable === 1
+                this.orderReadySwitch = onlineOrderSmsSettingVO.pickupReadySmsEnable === 1
+            })
+        },
         saveBtn(val, type) {
-            console.log(val, type, '>>>>???');
             if (!val.submitText.trim()) {
                 return
             }
             let data = {
                 merchantId: this.userInfo.merchantId,
-                text: val.submitText || ''
+                content: val.submitText || '',
             }
             if (type === 'orderSuccess') {
                 //客户下单成功

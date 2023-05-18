@@ -30,3 +30,11 @@ export const validatorUrlValidator = val => {
   /* eslint-enable no-useless-escape */
   return re.test(val)
 }
+
+export const validatorPostiveDigits = val => {
+  /* eslint-disable no-useless-escape */
+  const reg = /^\d+(\.\d{0,2})?$/
+  /* eslint-enable no-useless-escape */
+  const validPostiveDigits = reg.test(val)
+  return validPostiveDigits
+}

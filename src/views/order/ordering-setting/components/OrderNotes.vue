@@ -9,10 +9,12 @@
         </div>
         <div class="color999 mt-1 mb-2">开启后，顾客直接快速选择备注选项</div>
         <b-form-tags v-show="fastNoteEnable" v-model="fastNoteOption" class="mb-2 w-560" placeholder="按回车新建标签" />
+
+
         <!-- 单品备注 -->
         <div class="mt-2 d-flex color333 flex-start">
             <span class="mr-1">{{ $t('itemNotes') }}</span>
-            <b-form-checkbox v-model="itemNoteEnbale" switch inline>
+            <b-form-checkbox v-model="itemNoteEnable" switch inline>
             </b-form-checkbox>
         </div>
         <div class="color999 mt-1">开启后，顾客可以针对每个餐品进行备注</div>
@@ -22,35 +24,88 @@
 
 <script>
 import {
-    order_online_base_post
+    order_online_base_post,
+    online_setting_get
 } from '@/api/modules/order'
 import { mapState } from 'vuex'
 export default {
     data() {
         return {
             fastNoteEnable: false,
-            fastNoteOption: null,
-            itemNoteEnbale: false
+            fastNoteOption: [],
+            itemNoteEnable: false,
+            fastNoteOptionVOList: [],
+
         };
     },
+
     computed: {
         ...mapState('user', ['userInfo']),
     },
+    created() {
+        this.getNotes()
+    },
     methods: {
+        getNotes() {
+            let params = {
+                merchantId: this.userInfo.merchantId
+            }
+            online_setting_get(params).then(res => {
+                let { fastNoteEnable, itemNoteEnable, fastNoteOptionVOList } = res.onlineOrderBaseSettingVO
+                this.fastNoteEnable = fastNoteEnable === 1
+                this.itemNoteEnable = itemNoteEnable === 1
+                this.fastNoteOptionVOList = fastNoteOptionVOList
+                this.fastNoteOption = this.fastNoteOptionVOList.map(item => item.name)
+            })
+        },
+
+
         saveNoteBtn() {
+            let arr1 = this.fastNoteOption
+            let arr2 = this.fastNoteOptionVOList
+            let tags = this.trans(arr1, arr2)
             let params = {
                 merchantId: this.userInfo.merchantId,
                 fastNoteEnable: this.fastNoteEnable ? 1 : 0,
                 itemNoteEnbale: this.itemNoteEnbale ? 1 : 0,
-                fastNoteOption: JSON.stringify(this.fastNoteOption)
+                updateQuickTabsDTOList: tags
             }
+            console.log(params, this.fastNoteOption, 'fastNoteOption');
             order_online_base_post({
                 ...params
             }).then(res => {
                 this.$message.success()
-                // this.$parent.getOnlineBaseSet()
+                this.$parent.getOnlineBaseSet()
             })
         },
+        trans(arr1, arr2) {
+            let arr3 = [];
+            for (let i in arr1) {
+                let find = false;
+                for (let j in arr2) {
+                    if (arr1[i] == arr2[j].name) {
+                        find = true;
+                        arr3.push({
+                            tabId: arr2[j].id,
+                            name: arr2[j].name,
+                            merchantId: this.userInfo.merchantId,
+                            type: 1,
+                            sort: i
+                        });
+                    }
+                }
+                if (!find) {
+                    arr3.push({
+                        tabId: "",
+                        name: arr1[i],
+                        merchantId: this.userInfo.merchantId,
+                        type: 1,
+                        sort: i
+                    });
+                }
+            }
+            return arr3;
+        }
     }
 
 }

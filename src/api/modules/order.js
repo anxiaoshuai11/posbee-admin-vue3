@@ -133,28 +133,28 @@ export function delivery_get(params) {
 }
 
 // 保存外送设置
-export function delivery_post(params) {
+export function delivery_post(data) {
     return request({
         url: `online/setting/delivery`,
         method: 'post',
-        params
+        data
     })
 }
 
 // 删除外卖范围
-export function delete_delivery_option(params) {
+export function delete_delivery_option(data) {
     return request({
         url: `online/setting/delivery/delivery/option`,
         method: 'post',
-        params
+        data
     })
 }
 
 // 更新外卖范围选项  单个id更新
-export function delete_single_delivery_option(params) {
+export function delete_single_delivery_option(data) {
     return request({
         url: `online/setting/delivery/option`,
         method: 'post',
-        params
+        data
     })
 }

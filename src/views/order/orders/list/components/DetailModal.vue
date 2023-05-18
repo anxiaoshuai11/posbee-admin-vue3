@@ -26,12 +26,12 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group label="就餐方式" label-cols-md="2">
-                        <b-form-input v-model="list.mealType" />
+                        <b-form-input v-model="status[2][list.mealType]" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
                     <b-form-group label="订单状态" label-cols-md="2">
-                        <b-form-input v-model="list.orderStatus" />
+                        <b-form-input v-model="status[0][list.orderStatus]" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
@@ -56,12 +56,12 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group label="支付状态" label-cols-md="2">
-                        <b-form-input v-model="list.payStatus" />
+                        <b-form-input v-model="status[1][list.payStatus]" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
                     <b-form-group label="支付方式" label-cols-md="2">
-                        <b-form-input v-model="list.payType" />
+                        <b-form-input v-model="status[3][list.payType]" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
@@ -157,6 +157,16 @@ export default {
                 // { label: '操作人', prop: "" },
                 { label: '退款原因', prop: "refundType" },
             ],
+            status: [
+                // 订单状态
+                { 1: '待接单', 2: '已接单', 3: '待取餐', 4: '已关闭', 5: '已完成', 6: '已取消' },
+                //支付状态
+                { 1: '未支付', 2: '已支付', 3: '退款中', 4: '部分退款', 5: '全部退款' },
+                //就餐方式
+                { 1: '堂食', 2: '自提', 3: '车道自提', 4: '外卖' },
+                // 支付方式
+                { 1: '到店支付', 2: 'cardPoint' },
+            ],
             list: {},
             res: {
                 accountMobile: 1235552,
@@ -179,6 +189,7 @@ export default {
                 orderType: 2,
                 payType: 1,
                 payStatus: 2,
+                mealType:2,
                 subTotal: 200,
                 ticketNum: 22,
                 taxFee: 15,
@@ -222,14 +233,14 @@ export default {
         getDetail(prams) {
             this.list.userInfo = `${this.res.username}(${this.res.mobile})`
             this.list = this.res
-            // console.log(prams, 'prams111');
+            console.log(prams, 'prams111');
             // order_list_detail({
             //     ...prams
 
             // }).then(res => {
             //     console.log(res);
-            //     this.form.customerInfo = res11.accountUsername + '(' + res11.accountMobile + ')'
-            //     this.form = res11
+            //     this.list.userInfo = `${res.data.username}(${res.data.mobile})`
+            //     this.list = res.data
 
             // }).catch(err => {
             //     this.showLoading = false

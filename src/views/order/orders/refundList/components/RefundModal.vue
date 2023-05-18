@@ -5,7 +5,7 @@
             <b-form @submit="onSubmit" @reset="onReset" v-if="show" style="width:40rem;margin:0 auto">
                 <b-form-group label="退款金额" id="input-group-2">
                     <b-input-group>
-                        <b-form-input />
+                        <b-form-input v-model="refundAmount" />
                         <b-input-group-append>
                             <b-button variant="outline-primary">
                                 最多可退
@@ -14,9 +14,6 @@
                     </b-input-group>
                 </b-form-group>
                 <small class="color999">实付金额:$39.99，最多可退<span class="colorFF3A3A">$20.99</span></small>
-                <!-- <b-form-text class="color999">
-                    实付金额:$39.99，最多可退<span class="colorFF3A3A">$20.99</span>
-                </b-form-text> -->
 
                 <b-form-group  label="退款原因" class="mt-2">
                     <v-select v-model="form.food" label="label" :options="refundWayOptions" :clearable="false" @input="refundOptionChange" />
@@ -40,6 +37,7 @@
 </template>
 
 <script>
+
 export default {
     props: {
 
@@ -60,7 +58,9 @@ export default {
             foods: [{ text: 'Select One', value: null }, 'Carrots', 'Beans', 'Tomatoes', 'Corn'],
             show: true,
             refundWayOptions:[{ text: 'Select One', value: null }, 'Carrots', 'Beans', 'Tomatoes', '其他原因'],
-            refundOtherReason: false
+            refundOtherReason: false,
+
+            refundAmount:null,
         };
     },
     methods: {

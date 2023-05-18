@@ -16,7 +16,7 @@
             <LineTitle :title="$t('onlineOrderLanguage')"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
                 <span class="mr-1">{{ $t('multiLanguageSwitch') }}</span>
-                <b-form-checkbox v-model="langSwitchEnable" switch inline @change="waitSwitchChange">
+                <b-form-checkbox v-model="langSwitchEnable" switch inline @change="">
                 </b-form-checkbox>
             </div>
             <div class="color999 mt-2">*如果开启多语言切换功能，则点餐页面会提供切换语言的功能</div>
@@ -82,7 +82,7 @@
             <LineTitle title="线上提前点餐设置"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
                 <span class="mr-1">支持提前点餐</span>
-                <b-form-checkbox v-model="preOrderEnable" switch inline @change="preOrderSwitchChange">
+                <b-form-checkbox v-model="orderAheadEnable" switch inline @change="preOrderSwitchChange">
                 </b-form-checkbox>
             </div>
             <div class="color999 mt-2">*如果开启支持提前点餐功能，则客户将可以提前下单未来一周内的订单，如果关闭，则仅营业中的时候支持下单</div>
@@ -93,15 +93,15 @@
             <div class="d-flex mt-2 color999 ">
                 <div class="mr-40">
                     <div class="mb-8">首页-顶部背景图</div>
-                    <PUpload :limit="1" :fileList.sync="homeFileList" cropper @onSuccess="" />
+                    <PUpload :limit="1" :fileList.sync="homeFileList" cropper @update:fileList="homePageImg" />
                 </div>
                 <div>
                     <div class="mb-8">点餐页-顶部背景图</div>
-                    <PUpload :limit="1" :fileList.sync="orderFileList" cropper @onSuccess="" />
+                    <PUpload :limit="1" :fileList.sync="orderFileList" cropper @update:fileList="orderPageImg" />
                 </div>
             </div>
             <div class="color999 mt-2">图片支持格式：JPG、BMP、PNG,文件大小：5M以下</div>
-            <b-button class="w-94 mt-2" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
+            <b-button class="w-94 mt-2" variant="primary" @click="saveImgBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 订单备注 -->
         <OrderNotes></OrderNotes>
@@ -162,7 +162,7 @@ export default {
             language: '',
             homeFileList: [],
             orderFileList: [],
-            preOrderEnable: false,
+            orderAheadEnable: false,
             langSwitchEnable: false,
         }
     },
@@ -185,14 +185,17 @@ export default {
             }
             online_setting_get(params).then(res => {
                 console.log(res, '页面配置');
-                let { deliveryEnable, driveThruPickupEnable, pickupEnable } = res.onlineOrderBaseSettingVO
+                let { deliveryEnable, driveThruPickupEnable, pickupEnable, orderAheadEnable, langSwitchEnable } = res.onlineOrderBaseSettingVO
                 let { dayAvailableTimeVO, weekAvailableTimeVO } = res.businessTimeSettingVO
                 this.tableList[0].deliveryEnable = deliveryEnable === 1
                 this.tableList[0].pickupEnable = pickupEnable === 1
-                this.tableList[0].driveThruPickupEnable = driveThruPickupEnable === 1
+                this.tableList[0].curbsideEnable = driveThruPickupEnable === 1
+                this.orderAheadEnable = orderAheadEnable === 1
+                this.langSwitchEnable === langSwitchEnable === 1
+
 
                 //按天或按周
-                // this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.availableType)
+                this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.availableType)
                 //按天
                 if (dayAvailableTimeVO?.length) {
                     this.setDayAvailableTimeVO(dayAvailableTimeVO)
@@ -204,7 +207,7 @@ export default {
 
 
 
-                console.log(res, '线上设置-基础设置11111111', this.tableList);
+
             }).catch(err => {
 
             })
@@ -215,6 +218,7 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 type: 4,
             }
+            console.log(baseParams, 'baseParams');
             if (this.limitTmeType.type === 'day') {
                 this.$refs['DaySet'].checkFrom().then(res => {
                     this.dayBusiness(baseParams)
@@ -259,13 +263,13 @@ export default {
         //预点餐
         preOrderSwitchChange(val) {
             let params = {
-                preOrderEnable: val ? 1 : 0,
+                orderAheadEnable: val ? 1 : 0,
                 merchantId: this.userInfo.merchantId,
             }
             order_online_base_post(params).then(res => {
                 this.$message.success()
-            }).catch(err =>{
-                this.preOrderEnable = !val
+            }).catch(err => {
+                this.orderAheadEnable = !val
             })
         },
 
@@ -290,7 +294,29 @@ export default {
         toggleDetails(row) {
             // this.tableList.filter(item => item[row.field.key] = row.value ?  1 : 0)
         },
-        
+        //
+        homePageImg(file) {
+            this.homeFileList = file
+            console.log(this.homeFileList, file, '?');
+        },
+        orderPageImg(file) {
+            this.orderFileList = file
+        },
+        saveImgBtn() {
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                homePageImg: JSON.stringify(this.homeFileList),
+                orderPageImg: JSON.stringify(this.orderFileList)
+            }
+            console.log(data, 'data');
+            order_online_base_post(data).then(res => {
+                this.$message.success()
+            })
+        },
+        fastSwitchChange(val) {
+            this.fastNoteEnable = val
+        }
+
 
 
     }
