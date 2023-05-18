@@ -23,7 +23,7 @@ export default {
       state.curSecondGroup = curSecondGroup
     },
     SET_CUR_TERTIARY_GROUP(state, cueTertiaryGroup) {
-      state.tertiaryGroup = cueTertiaryGroup
+      state.cueTertiaryGroup = cueTertiaryGroup
     }
   },
   actions: {

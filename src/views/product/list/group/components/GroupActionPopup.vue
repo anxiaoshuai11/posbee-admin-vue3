@@ -155,15 +155,15 @@
           Object.assign(this.$data, this.$options.data())
           return
         }
-        //滚动到对应的节点
-        if(newVal.scrollNode) {
-          this.$refs.subNav.toPageNodeFun(newVal.scrollNode, 2000)
-        }
         //详情
         this.popupStep = newVal?.menuId ? 2 : 1
         if(newVal.menuId) {
           menu_detail(newVal.menuId).then(res => {
             this.itemDetail = res
+            //滚动到对应的节点
+            if(newVal.scrollNode) {
+              this.$refs.subNav.toPageNodeFun(newVal.scrollNode)
+            }
           })
         }
         if(this.popupStep === 1) {

@@ -44,7 +44,7 @@
             v-if="item.menuId"
             iconSize="16"
             @edit="editFun(item.menuId)"
-            @delete="deleteFun(item.menuId)">
+            @delete="deleteFun([item.menuId])">
           </Dropdown>
         </div>
       </draggable>
@@ -91,17 +91,7 @@
           if (!newVal?.menuId) {
             return
           }
-          //查询下一级分组
-          menu_list_next(newVal.menuId).then(res => {
-            this.subgroupList = [{
-              menuId: '',
-              name: '全部子分组',
-              active: true
-            }, ...res?.map(item => {
-              item.active = false
-              return item
-            })]
-          })
+          this.getSecondMenuList()
         },
         immediate: true
       }
@@ -114,20 +104,44 @@
       window.removeEventListener('resize', this.initDraggableClass)
     },
     methods: {
+      //获取第二级分组列表
+      getSecondMenuList() {
+        const {curFirstGroup} = this
+        //查询下一级分组
+        menu_list_next(curFirstGroup.menuId).then(res => {
+          this.subgroupList = [{
+            menuId: '',
+            name: '全部子分组',
+            active: true
+          }, ...res?.map(item => {
+            item.active = false
+            return item
+          })]
+        })
+      },
       editFun(menuId) {
         this.$store.commit('groupList/SET_ACTION_POPUP', {
           visible: true,
           menuId
         })
       },
-      deleteFun(menuId) {
+      deleteFun(ids) {
         const {merchantDetail} = this
-        menu_remove({
-          ids: [menuId],
-          merchantId: merchantDetail.merchantId
-        }).then(res => {
-          this.$message.success()
-          this.$bus.$emit('menuListFirst')
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: '确认要将该分组从菜单中移除？',
+          confirmCallback: ({hideModal, showSubmitLoading}) => {
+            showSubmitLoading(true)
+            menu_remove({
+              ids,
+              merchantId: merchantDetail.merchantId
+            }).then(res => {
+              this.$message.success()
+              this.getTertiaryMenuList()
+              hideModal()
+              showSubmitLoading()
+            })
+          }
         })
       },
       //设置多行分组的样式

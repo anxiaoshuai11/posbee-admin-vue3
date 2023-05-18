@@ -142,13 +142,10 @@
         let containerEle = document.getElementById(this.scrollContainerId)
         containerEle.scrollTo({ top: 0, behavior: "smooth" });
       },
-      //滚动到指定的节点
-      toPageNodeFun(type, delay=0) {
-        clearTimeout(this.timeOut)
-        this.timeOut = setTimeout(() => {
-          let ele = document.getElementById(type)
-          ele && this.containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
-        }, delay)
+      //滚动到指定的节点type为对应节点的id
+      toPageNodeFun(type) {
+        let ele = document.getElementById(type)
+        ele && this.containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
       },
       visibleChange() {
 

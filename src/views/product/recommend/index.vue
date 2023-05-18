@@ -207,6 +207,7 @@
       this.$bus.$off('mealListRecommendMenu')
     },
     methods: {
+      //获取table列表数据
       mealListRecommendMenu(newVal) {
         newVal = newVal || this.tableParams
         meal_list_recommend_menu({

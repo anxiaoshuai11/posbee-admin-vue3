@@ -24,7 +24,7 @@
           v-if="item.menuId"
           iconSize="16"
           @edit="editFun(item.menuId)"
-          @delete="deleteFun(item.menuId)">
+          @delete="deleteFun([item.menuId])">
         </Dropdown>
       </div>
     </draggable>
@@ -37,7 +37,8 @@
   import {mapState} from 'vuex'
   import {
     menu_list_next,
-    menu_sort
+    menu_sort,
+    menu_remove
   } from '@/api/modules/product'
 
   export default {
@@ -58,27 +59,32 @@
     watch: {
       curSecondGroup(newVal) {
         if(newVal?.menuId) {
-          //查询下一级分组
-          menu_list_next(newVal.menuId).then(res => {
-            if(res?.length){
-              this.tertiaryGroup = [{
-                menuId: '',
-                name: '全部子分组',
-                active: true
-              }, ...res?.map(item => {
-                item.active = false
-                return item
-              })]
-            }else {
-              this.tertiaryGroup = []
-            }
-          })
+         this.getTertiaryMenuList()
         }else {
           this.tertiaryGroup = []
         }
       }
     },
     methods: {
+      //获取第三级的分组
+      getTertiaryMenuList() {
+        const {curSecondGroup} = this
+        //查询下一级分组
+        menu_list_next(curSecondGroup.menuId).then(res => {
+          if(res?.length){
+            this.tertiaryGroup = [{
+              menuId: '',
+              name: '全部子分组',
+              active: true
+            }, ...res?.map(item => {
+              item.active = false
+              return item
+            })]
+          }else {
+            this.tertiaryGroup = []
+          }
+        })
+      },
       clickTertiaryGroupFun(item) {
         this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', item)
         this.tertiaryGroup = this.tertiaryGroup.map(obj => {
@@ -114,6 +120,25 @@
           }
         }).then(res => {
           this.$message.success()
+        })
+      },
+      deleteFun(ids) {
+        const {merchantDetail} = this
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: '确认要将该分组从菜单中移除？',
+          confirmCallback: ({hideModal, showSubmitLoading}) => {
+            showSubmitLoading(true)
+            menu_remove({
+              ids,
+              merchantId: merchantDetail.merchantId
+            }).then(res => {
+              this.$message.success()
+              this.getTertiaryMenuList()
+              hideModal()
+              showSubmitLoading()
+            })
+          }
         })
       }
     }

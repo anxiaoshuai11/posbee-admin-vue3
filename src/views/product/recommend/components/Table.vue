@@ -100,7 +100,7 @@
       moveGroupFun(item) {
         this.curItem = item
         this.$refs.MoveGroupModal.visible = true
-      },
+      }
     }
   }
 
