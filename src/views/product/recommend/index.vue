@@ -31,7 +31,7 @@
         <!--分组-->
         <Subgroup v-if="!isSearch"></Subgroup>
         <!--分组列表-->
-        <template  v-if="!firstGroupEmpty">
+        <template  v-if="tableData.length">
           <TableHeader
             @sortBtn="sortVisible = true"
             @newMealBtn="newMealBtnFun('new')"
@@ -43,12 +43,12 @@
             @moveBtn="productMoveFun">
           </Table>
         </template>
-        <div v-if="firstGroupEmpty" class="w-100 groupEmpty d-flex flex-column align-items-center justify-content-center">
+        <div v-if="!tableData.length" class="w-100 groupEmpty d-flex flex-column align-items-center justify-content-center">
           <b-button
             size="md"
             style="min-width: 160px;"
             variant="outline-primary"
-            @click="newMealBtnFun('add')">
+            @click="newMealBtnFun('new')">
             添加新餐品
           </b-button>
           <b-button
@@ -56,7 +56,7 @@
             style="min-width: 160px;"
             class="mt-40"
             variant="outline-primary"
-            @click="">
+            @click="newMealBtnFun('select')">
             添加已有餐品
           </b-button>
         </div>
@@ -123,8 +123,6 @@
         {key: 'name', label: '餐品名称'}
       ]
       return{
-        //一级分组下无数据
-        firstGroupEmpty: false,
         isSearch: false,
         //搜索关键字
         keywords: '',
@@ -133,31 +131,46 @@
         sortTable: [],
         //添加的餐品分组路径
         addMealPath: [],
+        //表格的参数
+        tableParams: {},
+        tableGroupName: ''
       }
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
-      ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'cueTertiaryGroup']),
-      tableGroupName() {
-        return '===='
-      }
+      ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'cueTertiaryGroup'])
     },
     watch: {
       curFirstGroup: {
         handler(newVal) {
           if(newVal.menuId){
-            this.firstGroupEmpty = false
-          }else {
-            this.firstGroupEmpty = true
+            this.tableParams = {
+              ...newVal,
+              menuId: newVal.menuId,
+              sortType: 1
+            }
+            this.mealListRecommendMenu(this.tableParams)
           }
         },
         immediate: true
       },
       sortVisible(newVal){
-        if(!newVal){
+        if(!newVal) {
           return
         }
         this.$nextTick(() => {
+          const {
+            curFirstGroup,
+            curSecondGroup,
+            cueTertiaryGroup
+          } = this
+          if(cueTertiaryGroup){
+            this.tableGroupName = cueTertiaryGroup.menuName
+          }else if(curSecondGroup) {
+            this.tableGroupName = curSecondGroup.menuName
+          }else {
+            this.tableGroupName = curFirstGroup.menuName
+          }
           this.sortTable = [...this.tableData]
         })
       },
@@ -166,31 +179,34 @@
         if(!newVal) {
           return
         }
-        let params = {
+        this.tableParams = {
           ...newVal,
-          menuId: newVal.menuId || this.curFirstGroup.menuId
+          menuId: newVal.menuId || this.curFirstGroup.menuId,
+          sortType: newVal.menuId ? 2 : 1
         }
-        this.mealListRecommendMenu(params)
+        this.mealListRecommendMenu(this.tableParams)
       },
       //三级
       cueTertiaryGroup(newVal) {
         if(!newVal) {
           return
         }
-        let params = {
+        this.tableParams = {
           ...newVal,
-          menuId: newVal.menuId || this.curSecondGroup.menuId
+          menuId: newVal.menuId || this.curSecondGroup.menuId,
+          sortType: newVal.menuId ? 2 : 1
         }
-        this.mealListRecommendMenu(params)
+        this.mealListRecommendMenu(this.tableParams)
       }
     },
     methods: {
       mealListRecommendMenu(newVal) {
+        newVal = newVal || this.tableParams
         meal_list_recommend_menu({
           mealName: this.keywords,
           menuId: newVal.menuId,
           //全部子分组:1 单个子分组:2
-          // sortType: newVal.menuId ? 2 : 1
+          sortType: newVal.sortType
         }).then(res => {
           this.tableData = res
         })
@@ -227,10 +243,6 @@
         let menuMealSortArr = this.tableData.map(item => {
           return item.menuMealSort
         })
-        //获取排序前的assId顺序
-        let assIdArr = this.tableData.map(item => {
-          return item.assId
-        })
 
         let menuIdArr = [...new Set(this.tableData.map(item => {
           return item.menuId
@@ -246,31 +258,40 @@
         })
         //先将排序后的还原成排序前
         list = list.map((item, index) => {
-          item.assId = assIdArr[index]
           item.menuMealSort = menuMealSortArr[index]
           return item
         })
         //进行餐品组内排序
         for (let menuId in menuIdObj) {
-          let arr = list.filter(item => item.menuId === menuId)
+          let arr = list.filter(item => item.menuId == menuId)
           arr = arr.map((item, index)  => {
             item.mealSort = menuIdObj[menuId][index]
             return item
           })
           list = list.map(item => {
-            if(arr.some(obj => obj.sort === item.sort)) {
-              return obj
-            }
-            return item
+            let hasObj = arr.find(obj => obj.sort === item.sort)
+            return hasObj ? hasObj : item
           })
         }
-        meal_menu_sort(list).then(res => {
+        let sortList = list.map(item => {
+          return {
+            assId: item.assId,
+            mealSort: item.mealSort,
+            menuMealSort: item.menuMealSort
+          }
+        })
+        meal_menu_sort({
+          sortList,
+          merchantId: this.merchantDetail.merchantId
+        }).then(res => {
+          this.mealListRecommendMenu()
           this.$message.success()
+          this.sortVisible = false
         })
       },
       mealSubmitFun(val) {
         let mealIds = val.map(item => {
-          return item.id
+          return item.mealId
         })
         let lastPath = this.addMealPath[this.addMealPath.length - 1]
 
@@ -280,6 +301,7 @@
             menuId: lastPath.menuId,
             merchantId: this.merchantDetail.merchantId
           }).then(res => {
+            this.mealListRecommendMenu()
             this.$message.success()
             this.$refs.MealModal.visible = false
           })

@@ -34,7 +34,7 @@
                 <b-form-checkbox
                   style="width: 90%"
                   v-model="selectedArr"
-                  :value="item.id"
+                  :value="item.mealId"
                 >
                   <div>
                     <span>{{item.name}}</span>
@@ -157,12 +157,12 @@
           })
         }
       },
-      selectedArr() {
-        if(!this.selectedArr.length) {
+      selectedArr(newVal) {
+        if(!newVal.length) {
           this.selectedTable = []
         }else {
-          this.selectedTable = this.selectedArr.map(item => {
-            return this.mealTable.find(obj => obj.id === item)
+          this.selectedTable = newVal.map(mealId => {
+            return this.mealTable.find(item => item.mealId === mealId)
           })
         }
       }
@@ -191,7 +191,7 @@
         this.$emit('submit', this.selectedTable, hideModal)
       },
       deleteSelectFun(item) {
-        this.selectedArr = this.selectedArr.filter(val => val !== item.id)
+        this.selectedArr = this.selectedArr.filter(val => val !== item.mealId)
       }
     }
   }

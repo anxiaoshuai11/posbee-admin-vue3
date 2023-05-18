@@ -28,6 +28,16 @@ export function meal_menu_ass_create(data) {
   })
 }
 
+//获取商家所有菜单及对应所有子分组/menu/all/list/{merchantId}
+export function menu_all_list(merchantId) {
+  return request({
+    url: `menu/all/list/${merchantId}`,
+    method: 'post'
+  })
+}
+
+
+
 /*====================菜单(列表)===========================*/
 
 //新建菜单/menu/create

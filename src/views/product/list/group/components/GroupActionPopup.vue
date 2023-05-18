@@ -231,13 +231,17 @@
           this.showLoading = true
 
           let baseForm = this.$refs.BaseSetting.baseForm
-          let mealOfMenuList = this.$refs.Meal.sortList.map(item => {
+          let mealOfMenuList = this.$refs.Meal.sortList.map((item, sort) => {
             item.priceStrategyType = 1
             item.priceStrategyJson = ""
             //将id改为mealId
             if(item.hasOwnProperty('id')) {
               item.mealId = item.id
               delete item.id
+            }
+            if(item.hasOwnProperty('sort')){
+              item.mealSort = sort
+              delete item.sort
             }
             return item
           })

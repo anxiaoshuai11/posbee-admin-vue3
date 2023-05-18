@@ -16,7 +16,7 @@
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
           variant="flat-primary"
           class="p-0 ml-40"
-          @click=""
+          @click="moveGroupFun(item)"
         >移动
         </b-button>
         <b-button
@@ -29,19 +29,22 @@
       </div>
     </div>
     <MealActionPopup></MealActionPopup>
+    <!--移动分组-->
+    <MoveGroupModal ref="MoveGroupModal" :curItem="curItem"></MoveGroupModal>
   </section>
 </template>
 
 <script>
   import Dropdown from './Dropdown'
   import MealActionPopup from '../../list/meal/components/MealActionPopup'
-  import {mapState} from 'vuex'
+  import MoveGroupModal from '../components/MoveGroupModal'
   import {meal_list_recommend_menu} from '@/api/modules/product'
 
   export default {
     components: {
       Dropdown,
-      MealActionPopup
+      MealActionPopup,
+      MoveGroupModal
     },
     props: {
       tableData: {
@@ -52,6 +55,7 @@
     data() {
       return {
         // tableData: [],
+        curItem: {}
       }
     },
     methods: {
@@ -75,8 +79,12 @@
       editFun(item) {
         this.$store.commit('mealList/SET_ACTION_POPUP', {
           visible: true,
-          id: item.id
+          id: item.mealId
         })
+      },
+      moveGroupFun(item) {
+        this.curItem = item
+        this.$refs.MoveGroupModal.visible = true
       }
     }
   }

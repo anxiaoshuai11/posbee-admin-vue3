@@ -131,7 +131,7 @@
       },
       addNewMealFun() {
         this.sortList.push({
-          sort: this.sortList.length + 1,
+          sort: this.sortList.length,
           name: '',
           basePrice: '',
           isCopy: false
