@@ -63,6 +63,7 @@
     </div>
     <AddTimeModal
       ref="AddTimeModal"
+      :showPrice="false"
       :availableType.sync="availableType"
       :modalTitle="modalTitle"
       @cancel="timeModalCancelFun"

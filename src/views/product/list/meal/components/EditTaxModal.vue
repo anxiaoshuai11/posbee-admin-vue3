@@ -16,7 +16,7 @@
         >
           <div class="p-28 h-24vh">
             <b-form-checkbox-group v-model="mealIds" class="d-flex flex-column">
-              <b-form-checkbox class="mb-28" :value="item.id" v-for="item in checkedList" :key="item.id">
+              <b-form-checkbox class="mb-28" :value="item.mealId" v-for="item in checkedList" :key="item.mealId">
                 {{item.name}}
               </b-form-checkbox>
             </b-form-checkbox-group>
@@ -82,8 +82,9 @@
           mealName: '',
           merchantId: this.merchantDetail.merchantId
         }).then(res => {
+          console.log('==checkedList==', res)
           this.checkedList = this.tableChecked.map(id => {
-            return res.find(item => item.id === id)
+            return res.find(item => item.mealId === id)
           })
         })
         paymant_setting_tax({

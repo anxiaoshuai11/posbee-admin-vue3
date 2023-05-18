@@ -23,7 +23,7 @@
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
           variant="flat-primary"
           class="p-0 ml-40"
-          @click=""
+          @click="deleteFun([item.mealId])"
         >移除
         </b-button>
       </div>
@@ -38,7 +38,11 @@
   import Dropdown from './Dropdown'
   import MealActionPopup from '../../list/meal/components/MealActionPopup'
   import MoveGroupModal from '../components/MoveGroupModal'
-  import {meal_list_recommend_menu} from '@/api/modules/product'
+  import {mapState} from 'vuex'
+  import {
+    meal_list_recommend_menu,
+    meal_remove
+  } from '@/api/modules/product'
 
   export default {
     components: {
@@ -58,14 +62,25 @@
         curItem: {}
       }
     },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
     methods: {
-      deleteFun() {
+      deleteFun(ids) {
         this.$bus.$emit('confirmModal', {
           visible: true,
-          //确认要将该分组从菜单中移除？
-          content: '确认要将该分组从菜单中移除？',
-          confirmCallback: () => {
-
+          content: '确认要移除该餐品？',
+          confirmCallback: ({hideModal, showSubmitLoading}) => {
+            showSubmitLoading(true)
+            meal_remove({
+              ids,
+              merchantId: this.merchantDetail.merchantId
+            }).then(res => {
+              this.$message.success()
+              this.$bus.$emit('mealListRecommendMenu')
+              hideModal()
+              showSubmitLoading(false)
+            })
           }
         })
       },
@@ -85,7 +100,7 @@
       moveGroupFun(item) {
         this.curItem = item
         this.$refs.MoveGroupModal.visible = true
-      }
+      },
     }
   }
 

@@ -26,9 +26,9 @@
               v-model="daySetTimeArr"
               :options="{
                 titleWrp: true,
-                timePickerClass: 'w-lg-160 w-md-160 w-sm-200'
+                timePickerClass: showPrice ? 'w-lg-160 w-md-160 w-sm-200' : ''
               }">
-              <template v-slot:endAfter="{data}">
+              <template v-slot:endAfter="{data}" v-if="showPrice">
                 <b-input-group
                   prepend="$"
                   append=""
@@ -46,10 +46,10 @@
               ref="WeekSet"
               v-model="weekSetTimeArr"
               :options="{
-                timePickerClass: 'w-lg-160 w-md-160 w-sm-200'
+                timePickerClass: showPrice ? 'w-lg-160 w-md-160 w-sm-200' : ''
               }">
             >
-              <template v-slot:endAfter="{data}">
+              <template v-slot:endAfter="{data}" v-if="showPrice">
                 <b-input-group
                   prepend="$"
                   append=""
@@ -90,6 +90,10 @@
         type: String,
         default: ''
       },
+      showPrice: {
+        type: Boolean,
+        default: true
+      }
     },
     mixins: [businessHours],
     data() {

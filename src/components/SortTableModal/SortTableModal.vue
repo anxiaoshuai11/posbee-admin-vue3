@@ -17,7 +17,7 @@
         >
           <b-table
             ref="dragTable"
-            class="position-relative"
+            class="position-relative sort-table-class"
             :items="sortList"
             responsive="lg"
             :fields="columns"
@@ -92,8 +92,13 @@
 
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
   .h-24vh{
     height: 60vh;
+  }
+  .sort-table-class{
+    [aria-label="Sort"]{
+      width: 70px;
+    }
   }
 </style>

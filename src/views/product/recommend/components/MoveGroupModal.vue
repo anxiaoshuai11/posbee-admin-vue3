@@ -24,11 +24,16 @@
             <v-select
               v-model="group"
               :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-              label="name"
               :options="groupOption"
-              :clearable="false"
               placeholder="一级分组"
-            />
+              :clearable="false"
+              label="name"
+              @option:selecting="selectedOptionFun"
+            >
+              <template #option="{name, level}">
+                <span :class="optionClassFun(level)">{{name}}</span>
+              </template>
+            </v-select>
           </b-col>
         </b-row>
       </b-col>
@@ -37,7 +42,10 @@
 </template>
 
 <script>
-  import {menu_all_list} from '@/api/modules/product'
+  import {
+    menu_all_list,
+    meal_move
+  } from '@/api/modules/product'
   import {mapState} from 'vuex'
 
   export default {
@@ -50,7 +58,9 @@
     data() {
       return {
         visible: false,
-        group: null,
+        group: '',
+        //保存旧的已选中的数据
+        oldGroup: '',
         groupOption: []
       }
     },
@@ -63,15 +73,22 @@
           return
         }
         menu_all_list(this.merchantDetail.merchantId).then(res => {
-          this.groupOption = (res || []).map(item => {
-            return `${item.name}`
-          })
+          this.groupOption = res || []
+          this.group = this.oldGroup = this.groupOption.find(item => item.id === this.curItem.menuId)
         })
       }
     },
     methods: {
       submitFun() {
-
+        meal_move({
+          mealId: this.curItem.mealId,
+          menuId: this.group.id,
+          merchantId: this.merchantDetail.merchantId
+        }).then(res => {
+          this.$bus.$emit('mealListRecommendMenu')
+          this.visible = false
+          this.$message.success()
+        })
       },
       priceTextFun() {
         const {curItem} = this
@@ -79,6 +96,22 @@
           return  `$${curItem.minPrice} - $${curItem.maxPrice}`
         }else {
           return curItem.basePrice && `$${curItem.basePrice}`
+        }
+      },
+      optionClassFun(level) {
+        if(level === 2) {
+          return 'pl-20'
+        }
+        if(level === 3) {
+          return 'pl-40'
+        }
+        return ''
+      },
+      selectedOptionFun(val) {
+        if(val.level === 0) {
+          this.group =  this.oldGroup
+        }else {
+          this.oldGroup = this.group
         }
       }
     }

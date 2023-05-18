@@ -75,7 +75,7 @@
       :tableData="sortTable"
       @confirm="confirmMealSortFun">
       <div class="mb-20" slot="description">
-        <span class="font-weight-bolder">{{tableGroupName}}</span>
+        <span class="font-weight-bolder">{{sortModalName}}</span>
         <span class="ml-8">进行餐品排序</span>
       </div>
     </SortTableModal>
@@ -133,7 +133,7 @@
         addMealPath: [],
         //表格的参数
         tableParams: {},
-        tableGroupName: ''
+        sortModalName: ''
       }
     },
     computed: {
@@ -164,12 +164,13 @@
             curSecondGroup,
             cueTertiaryGroup
           } = this
-          if(cueTertiaryGroup){
-            this.tableGroupName = cueTertiaryGroup.menuName
-          }else if(curSecondGroup) {
-            this.tableGroupName = curSecondGroup.menuName
+
+          if(cueTertiaryGroup?.menuId){
+            this.sortModalName = cueTertiaryGroup.menuName
+          }else if(curSecondGroup?.menuId) {
+            this.sortModalName = curSecondGroup.name
           }else {
-            this.tableGroupName = curFirstGroup.menuName
+            this.sortModalName = curFirstGroup.menuName
           }
           this.sortTable = [...this.tableData]
         })
@@ -198,6 +199,12 @@
         }
         this.mealListRecommendMenu(this.tableParams)
       }
+    },
+    created() {
+      this.$bus.$on('mealListRecommendMenu', this.mealListRecommendMenu)
+    },
+    beforeDestroy() {
+      this.$bus.$off('mealListRecommendMenu')
     },
     methods: {
       mealListRecommendMenu(newVal) {

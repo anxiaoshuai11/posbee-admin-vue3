@@ -252,6 +252,15 @@ export function meal_list_recommend_menu(data) {
   })
 }
 
+//移动餐品到分组中/meal/move
+export function meal_move(data) {
+  return request({
+    url: `meal/move`,
+    method: 'post',
+    data
+  })
+}
+
 /*====================口味加料库===========================*/
 
 //添加口味加料库[新建/编辑口味加料库]/material/create
