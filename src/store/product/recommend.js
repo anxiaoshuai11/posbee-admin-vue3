@@ -12,9 +12,19 @@ export default {
     //当前选中的二级分组
     curSecondGroup: {},
     //当前选中的三级分组
-    cueTertiaryGroup: {},
+    curTertiaryGroup: {},
   },
-  getters: {},
+  getters: {
+    curTableGroup(state) {
+      if(state.curTertiaryGroup.menuId) {
+        return state.curTertiaryGroup
+      }
+      if(state.curSecondGroup.menuId) {
+        return state.curSecondGroup
+      }
+      return state.curFirstGroup
+    }
+  },
   mutations: {
     SET_CUR_FIRST_GROUP(state, curFirstGroup) {
       state.curFirstGroup = curFirstGroup
@@ -22,8 +32,8 @@ export default {
     SET_CUR_SECOND_GROUP(state, curSecondGroup) {
       state.curSecondGroup = curSecondGroup
     },
-    SET_CUR_TERTIARY_GROUP(state, cueTertiaryGroup) {
-      state.cueTertiaryGroup = cueTertiaryGroup
+    SET_CUR_TERTIARY_GROUP(state, curTertiaryGroup) {
+      state.curTertiaryGroup = curTertiaryGroup
     }
   },
   actions: {

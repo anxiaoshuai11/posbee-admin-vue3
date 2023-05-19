@@ -11,6 +11,7 @@
         </b-col>
         <b-col lg="6" md="6" sm="12" class="d-flex align-items-center justify-content-end p-0">
           <b-button
+            v-if="curTableGroup.level !== 3"
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
             @click="manageGroupFun"
@@ -57,7 +58,7 @@
   import draggable from 'vuedraggable'
   import Dropdown from './Dropdown'
   import TertiaryGroup from './TertiaryGroup'
-  import {mapState} from 'vuex'
+  import {mapState, mapGetters} from 'vuex'
   import {
     menu_list_next,
     menu_remove,
@@ -79,8 +80,9 @@
       }
     },
     computed: {
-      ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'cueTertiaryGroup']),
+      ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'curTertiaryGroup']),
       ...mapState('user', ['merchantDetail']),
+      ...mapGetters('recommend', ['curTableGroup']),
       wrapClass() {
         return this.isWrap ? 'mb-20' : ''
       }
@@ -91,6 +93,8 @@
           if (!newVal?.menuId) {
             return
           }
+          this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {})
+          this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', {})
           this.getSecondMenuList()
         },
         immediate: true
@@ -112,7 +116,8 @@
           this.subgroupList = [{
             menuId: '',
             name: '全部子分组',
-            active: true
+            active: true,
+            level: 2
           }, ...res?.map(item => {
             item.active = false
             return item
@@ -169,6 +174,7 @@
       },
       clickSubgroupFun(obj) {
         this.$store.commit('recommend/SET_CUR_SECOND_GROUP', obj)
+        this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', {})
         this.subgroupList = this.subgroupList.map(item => {
           item.active = item.menuId === obj.menuId
           return item
@@ -196,23 +202,11 @@
       },
       //管理子分组
       manageGroupFun() {
-        const {
-          curFirstGroup,
-          curSecondGroup,
-          cueTertiaryGroup
-        } = this
-
-        let menuId = curFirstGroup.menuId
-        if (cueTertiaryGroup?.menuId) {
-          menuId = cueTertiaryGroup.menuId
-        } else if (curSecondGroup?.menuId) {
-          menuId = curSecondGroup.menuId
-        }
         this.$store.commit('groupList/SET_ACTION_POPUP', {
           visible: true,
-          menuId,
+          menuId: this.curTableGroup.menuId,
           //滚动到对应的节点
-          scrollNode: 'groupSubGroup'
+          scrollNode: 'groupSubGroup',
         })
       }
     }

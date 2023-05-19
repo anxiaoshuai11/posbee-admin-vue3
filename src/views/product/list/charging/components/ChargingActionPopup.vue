@@ -115,6 +115,11 @@
         deep: true
       }
     },
+    created() {
+      this.$store.commit('chargingList/SET_ACTION_POPUP', {
+        visible: false
+      })
+    },
     methods: {
       //查询详情
       materialDetailFun(id) {

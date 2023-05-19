@@ -102,6 +102,11 @@
         this.getMenuDetailFun(newVal)
       }
     },
+    created() {
+      this.$store.commit('menuList/SET_ACTION_POPUP', {
+        visible: false
+      })
+    },
     methods: {
       //获取菜单详情
       getMenuDetailFun(menuId)  {

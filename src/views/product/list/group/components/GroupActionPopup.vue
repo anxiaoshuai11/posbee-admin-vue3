@@ -69,7 +69,13 @@
               <!--餐品-->
               <Meal :class="posClass" id="groupMeal" ref="Meal" :initData="itemDetail"></Meal>
               <!--子分组-->
-              <SubGroup :class="posClass" id="groupSubGroup" ref="SubGroup" :initData="itemDetail"></SubGroup>
+              <SubGroup
+                v-if="itemDetail.level !== 3"
+                :class="posClass"
+                id="groupSubGroup"
+                ref="SubGroup"
+                :initData="itemDetail">
+              </SubGroup>
               <!--税-->
               <Tax :class="posClass" id="groupTax" ref="Tax" :initData="itemDetail"></Tax>
               <!--点餐渠道-->
@@ -118,7 +124,6 @@
     },
     mixins: [pagePosition],
     data() {
-      this.menusNav = [...navOptions]
       return {
         //弹窗的步骤
         popupStep: 1,
@@ -135,7 +140,8 @@
           secondGroup: null
         },
         showLoading: false,
-        itemDetail: {}
+        itemDetail: {},
+        menusNav: [...navOptions]
       }
     },
     computed: {
@@ -159,6 +165,10 @@
         this.popupStep = newVal?.menuId ? 2 : 1
         if(newVal.menuId) {
           menu_detail(newVal.menuId).then(res => {
+            //过虐掉子分组的节点
+            this.menusNav = navOptions.filter(item => {
+              return item.type !== 'groupSubGroup'
+            })
             this.itemDetail = res
             //滚动到对应的节点
             if(newVal.scrollNode) {
@@ -246,10 +256,15 @@
             return item
           })
           let removeMealAssIds = this.$refs.Meal.removeMealAssIds
-          let childMenuList = this.$refs.SubGroup.sortList
           let channelIds = this.$refs.Channel.channelIds
           let taxForm = this.$refs.Tax.taxForm
           let setForm = this.$refs.AdvancedSetting.setForm
+
+          let childMenuList = []
+          //如果为三级分组，则不需要子分组
+          if(this.itemDetail.level !== 3) {
+            childMenuList = this.$refs.SubGroup.sortList
+          }
 
           let params = {
             assMealMenu: {

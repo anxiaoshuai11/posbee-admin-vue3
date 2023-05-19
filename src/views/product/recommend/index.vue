@@ -138,7 +138,7 @@
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
-      ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'cueTertiaryGroup'])
+      ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'curTertiaryGroup'])
     },
     watch: {
       curFirstGroup: {
@@ -162,11 +162,11 @@
           const {
             curFirstGroup,
             curSecondGroup,
-            cueTertiaryGroup
+            curTertiaryGroup
           } = this
 
-          if(cueTertiaryGroup?.menuId){
-            this.sortModalName = cueTertiaryGroup.menuName
+          if(curTertiaryGroup?.menuId){
+            this.sortModalName = curTertiaryGroup.menuName
           }else if(curSecondGroup?.menuId) {
             this.sortModalName = curSecondGroup.name
           }else {
@@ -188,7 +188,7 @@
         this.mealListRecommendMenu(this.tableParams)
       },
       //三级
-      cueTertiaryGroup(newVal) {
+      curTertiaryGroup(newVal) {
         if(!newVal) {
           return
         }

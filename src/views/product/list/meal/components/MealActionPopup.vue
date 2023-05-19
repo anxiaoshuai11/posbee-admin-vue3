@@ -111,6 +111,11 @@
         }
       },
     },
+    created() {
+      this.$store.commit('mealList/SET_ACTION_POPUP', {
+        visible: false
+      })
+    },
     methods: {
       submitFun() {
         this.$refs.mealForm.validate().then(success => {
@@ -138,7 +143,7 @@
             ...setForm,
             ...priceTaxForm.form,
             salesClassId: setForm.salesClassExtendEnable === 1 ? '' : setForm.salesClassId,
-            printerNums: setForm.printerExtendEnable === 1 ? '' : JSON.stringify(setForm.printerNums),
+            printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify('') : JSON.stringify(setForm.printerNums),
             showSort: this.showSort,
           }
           //编辑

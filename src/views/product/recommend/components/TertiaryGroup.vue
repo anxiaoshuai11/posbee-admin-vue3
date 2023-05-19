@@ -75,13 +75,18 @@
             this.tertiaryGroup = [{
               menuId: '',
               name: '全部子分组',
-              active: true
+              active: true,
+              level: 3
             }, ...res?.map(item => {
               item.active = false
               return item
             })]
+            //默认选中全部
+            this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', this.tertiaryGroup[0])
           }else {
             this.tertiaryGroup = []
+            //没有三级菜单的时候显示空
+            this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', {})
           }
         })
       },
@@ -139,6 +144,12 @@
               showSubmitLoading()
             })
           }
+        })
+      },
+      editFun(menuId) {
+        this.$store.commit('groupList/SET_ACTION_POPUP', {
+          visible: true,
+          menuId
         })
       }
     }
