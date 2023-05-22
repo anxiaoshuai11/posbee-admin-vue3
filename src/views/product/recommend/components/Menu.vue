@@ -23,9 +23,9 @@
     <template v-if="groupMenuArr.length && !emptyData">
       <div class="py-28 px-40 d-flex justify-content-between align-items-center" >
         <b-form-checkbox
-          v-model="allMenu"
-          value="A"
+          :checked="checkAllMenu"
           class="custom-control-primary user-select-none"
+          @change="(val) => $emit('update:checkAllMenu', val)"
         >全部菜单
         </b-form-checkbox>
         <div @click="sortVisible = true">
@@ -43,7 +43,7 @@
           v-for="(item, index) in groupMenuArr"
           :key="index"
           :curItem="item"
-          @addBtn="addGroupFun"
+          @addGroupBtn="addGroupFun(item)"
           @change="groupChangeFun"
         >
         </GroupItem>
@@ -86,13 +86,18 @@
       MenuActionPopup,
       GroupActionPopup
     },
+    props: {
+      checkAllMenu: {
+        type: Boolean,
+        default: false
+      }
+    },
     data() {
       this.sortColumns = [
         {key: 'sort', label: ''},
         {key: 'name', label: '菜单名称'}
       ]
       return {
-        allMenu: false,
         //搜索内容
         menuName: '',
         //没有搜索到内容
@@ -163,9 +168,15 @@
           }
         })
       },
-      addGroupFun() {
+      addGroupFun(obj) {
         this.$store.commit('groupList/SET_ACTION_POPUP', {
-          visible: true
+          visible: true,
+          pathForm: {
+            menu: {
+              ...obj,
+              name: obj.menuName
+            }
+          }
         })
       },
       groupChangeFun(val) {
@@ -178,6 +189,8 @@
         })
         //设置当前选中的分组
         this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
+        //取消勾选全部菜单
+        this.$emit('update:checkAllMenu', false)
       },
       enterKeyFun(e) {
         if(e.keyCode === 13 || e.code === 'Enter') {

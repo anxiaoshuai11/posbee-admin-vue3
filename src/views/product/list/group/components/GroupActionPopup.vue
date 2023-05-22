@@ -176,6 +176,13 @@
             }
           })
         }
+        //是否有默认路径
+        if(newVal.pathForm) {
+          this.popupStep = 2
+          for (let key in this.pathForm) {
+            this.pathForm[key] = newVal.pathForm[key]
+          }
+        }
         if(this.popupStep === 1) {
           //获取所有的菜单
           menu_parents({

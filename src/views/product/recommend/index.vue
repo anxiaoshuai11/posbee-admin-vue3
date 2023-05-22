@@ -1,6 +1,6 @@
 <template>
   <div class="recommend">
-    <Menu></Menu>
+    <Menu :checkAllMenu.sync="checkAllMenu"></Menu>
     <vue-perfect-scrollbar
       :settings="{maxScrollbarLength: 150}"
       class="w-100 position-relative"
@@ -8,7 +8,7 @@
       <b-row class="w-100 d-flex align-items-center justify-content-between py-40 m-0">
         <b-col lg="4" md=6 sm="6" class="pl-40">
           <b-input-group class="input-group-merge">
-            <b-input-group-prepend is-text>
+            <b-input-group-prepend is-text class="cursor-pointer" @click="searchMealFun">
               <feather-icon icon="SearchIcon" size="20" style="color: #D9D9D9"/>
             </b-input-group-prepend>
             <b-form-input v-model="keywords" placeholder="搜索菜单" style="height: 38px"/>
@@ -27,11 +27,32 @@
         <div class="line"></div>
         <div class="w-100 h-100 d-flex justify-content-center align-items-center font-medium-4">请选择菜单分组</div>
       </div>
-      <template v-if="curFirstGroup.menuId">
+      <!--全部菜单分组列表-->
+      <template  v-if="checkAllMenu && allMenuTable.length">
+        <section v-for="(item, index) in allMenuTable" :key="index">
+          <TableHeader
+            :curItem="item"
+            :title="item.name"
+            @sortBtn="sortVisible = true"
+            @newMealBtn="newMealBtnFun('new')"
+            @selectMealBtn="newMealBtnFun('select')"
+          >
+          </TableHeader>
+          <Table
+            :tableData="item.mealList"
+            @moveBtn="productMoveFun">
+          </Table>
+        </section>
+      </template>
+      <!--没有搜索到内容-->
+      <template v-if="checkAllMenu && !allMenuTable.length">
+        <div class="emptyWrp d-flex justify-content-center align-items-center font-weight-bolder font-medium-1">没有搜索到内容</div>
+      </template>
+      <template v-if="!checkAllMenu && curFirstGroup.menuId">
         <!--分组-->
         <Subgroup v-if="!isSearch"></Subgroup>
         <!--分组列表-->
-        <template  v-if="tableData.length">
+        <template v-if="tableData.length">
           <TableHeader
             @sortBtn="sortVisible = true"
             @newMealBtn="newMealBtnFun('new')"
@@ -103,7 +124,8 @@
   import {
     meal_list_recommend_menu,
     meal_menu_ass_create,
-    meal_menu_sort
+    meal_menu_sort,
+    menu_list_recommend
   } from '@/api/modules/product'
 
   export default {
@@ -133,7 +155,11 @@
         addMealPath: [],
         //表格的参数
         tableParams: {},
-        sortModalName: ''
+        sortModalName: '',
+        //是否勾选全部菜单
+        checkAllMenu: false,
+        //勾选全部后对应的table列表数据
+        allMenuTable: []
       }
     },
     computed: {
@@ -143,7 +169,7 @@
     watch: {
       curFirstGroup: {
         handler(newVal) {
-          if(newVal.menuId){
+          if(newVal.menuId) {
             this.tableParams = {
               ...newVal,
               menuId: newVal.menuId,
@@ -198,13 +224,20 @@
           sortType: newVal.menuId ? 2 : 1
         }
         this.mealListRecommendMenu(this.tableParams)
+      },
+      checkAllMenu(newVal) {
+        if(newVal) {
+          this.searchMealFun()
+        }
       }
     },
     created() {
       this.$bus.$on('mealListRecommendMenu', this.mealListRecommendMenu)
+      this.$bus.$on('searchMealFun', this.searchMealFun)
     },
     beforeDestroy() {
       this.$bus.$off('mealListRecommendMenu')
+      this.$bus.$off('searchMealFun')
     },
     methods: {
       //获取table列表数据
@@ -216,8 +249,41 @@
           //全部子分组:1 单个子分组:2
           sortType: newVal.sortType
         }).then(res => {
+          this.allMenuTable = []
           this.tableData = res
         })
+      },
+      //勾选了全部菜单之后调用这个查询接口
+      menuListRecommend() {
+        menu_list_recommend({
+          mealName: this.keywords,
+          menuId: '',
+          merchantId: this.merchantDetail.merchantId
+        }).then(res => {
+          this.allMenuTable = []
+          this.tableData = []
+          this.flatteningFun(res)
+        })
+      },
+      flatteningFun(arr) {
+        arr.map(item => {
+          if(item.mealList){
+            this.allMenuTable.push(item)
+          }
+          if(item.childMenuList?.length) {
+            this.flatteningFun(item.childMenuList)
+            delete item.childMenuList
+          }
+        })
+      },
+      //搜索餐品
+      searchMealFun() {
+        if(this.checkAllMenu) {
+          this.checkAllMenu = true
+          this.menuListRecommend()
+        }else {
+          this.mealListRecommendMenu()
+        }
       },
       selectConfirmFun(path) {
         this.addMealPath = path
