@@ -18,6 +18,7 @@ import menuList from './product/menuList'
 import groupList from './product/groupList'
 import chargingList from './product/chargingList'
 import mealList from './product/mealList'
+import pay from './pay'
 
 Vue.use(Vuex)
 
@@ -37,6 +38,7 @@ export default new Vuex.Store({
     groupList,
     chargingList,
     mealList,
+    pay,
     'app-ecommerce': ecommerceStoreModule,
   },
   strict: process.env.DEV,

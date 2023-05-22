@@ -1,5 +1,5 @@
 <template>
-    <PSidebar :visible.sync="visible" title="税" route="菜单/一级菜单分组/二级菜单分组">
+    <PSidebar :visible.sync="visible" title="税" route="菜单/一级菜单分组/二级菜单分组" @cancelFun="cancelFun">
         <div class="wrapper">
             <div class="contentWrp">
                 <validation-observer class="formWrp" ref="formWrp" tag="form">
@@ -8,82 +8,101 @@
                         <LineTitle title="基础设置" class="mb-2"></LineTitle>
                         <b-row>
                             <b-col lg="10" md="12" sm="12">
-                                <!-- 方式一(税率) -->
-                                <b-table v-show="checkedStatus === false" class="border-e6e6e6 w-100" :items="taxList1"
-                                    responsive="lg" :fields="taxTableColumns1" show-empty primary-key="id" no-sort-reset
-                                    hover :empty-text="$t('tableNoData')">
+                                <!-- 方式一(统一税) -->
+                                <b-table v-show="type === 1" class="border-e6e6e6 w-100" :items="taxList1" responsive="lg"
+                                    :fields="taxTableColumns1" show-empty primary-key="id" no-sort-reset hover
+                                    :empty-text="$t('tableNoData')">
                                     <template #cell(index)="{ item, index }">
-                                        <div v-if="index + 1 == taxList1.length">免税</div>
+                                        <div v-if="index === taxList1.length - 1">免税</div>
                                         <div v-else>{{ index + 1 }}</div>
                                     </template>
                                     <!-- 税名称 -->
                                     <template #cell(taxName)="{ item }">
-                                        <b-form-input v-model="item.taxName" placeholder="税名称" />
+                                        <validation-provider #default="{ errors }" name="taxName" rules="required">
+                                            <b-input-group>
+                                                <b-form-input v-model="item.taxName" placeholder="税名称" />
+                                            </b-input-group>
+                                            <small class="text-danger">{{ errors[0] }}</small>
+                                        </validation-provider>
                                     </template>
                                     <!-- 税率 -->
-                                    <template #cell(lv)="{ item }">
-                                        <b-input-group append="%" class="input-group-merge">
-                                            <b-form-input :readonly="item.readonly" type="number" v-model="item.lv"
-                                                :placeholder="$t('enterContent')" />
-                                        </b-input-group>
+                                    <template #cell(taxRate)="{ item,index }">
+                                        <validation-provider #default="{ errors }" name="taxRate" rules="positive">
+                                            <b-input-group append="%" class="input-group-merge">
+                                                <b-form-input v-if="index === taxList1.length - 1" :readonly="true"
+                                                    v-model="item.taxRate" />
+                                                    <b-form-input v-else v-model="item.taxRate" />
+                                            </b-input-group>
+                                            <small class="text-danger">{{ errors[0] }}</small>
+                                        </validation-provider>
                                     </template>
                                     <!-- 备注 -->
-                                    <template #cell(notes)="{ item }">
-                                        <b-form-input v-model="item.notes" placeholder="备注" />
+                                    <template #cell(remark)="{ item }">
+                                        <b-form-input v-model="item.remark" placeholder="备注" />
                                     </template>
                                     <!-- 操作 -->
                                     <template #cell(actions)="{ item, index }">
-                                        <b-form-checkbox v-if="item.id === '免税'" v-model="item.status" name="check-button"
-                                            switch inline>
+                                        <b-form-checkbox v-if="index === taxList1.length - 1" v-model="item.isTaxExempt" name="check-button"
+                                            switch inline @change="feeTaxSwtichBtn(1,item.isTaxExempt)">
                                         </b-form-checkbox>
                                         <b-button v-else variant="flat-danger" class="p-0"
-                                            @click="deleteGroup(index)">删除</b-button>
+                                            @click="deleteGroup(index, item.taxId)">删除</b-button>
                                     </template>
                                 </b-table>
-                                <!-- 方式二(堂食、自提、外卖) -->
-                                <b-table v-show="checkedStatus === true" class="border-e6e6e6 w-100" :items="taxList2"
-                                    responsive="lg" :fields="taxTableColumns2" show-empty primary-key="id" no-sort-reset
-                                    hover :empty-text="$t('tableNoData')">
+                                <!-- 方式二(按渠道设置) -->
+                                <b-table v-show="type === 2" class="border-e6e6e6 w-100" :items="taxList2" responsive="lg"
+                                    :fields="taxTableColumns2" show-empty primary-key="id" no-sort-reset hover
+                                    :empty-text="$t('tableNoData')">
                                     <template #cell(index)="{ item, index }">
-                                        <div v-if="index + 1 == taxList2.length">免税</div>
+                                        <div v-if="index === taxList2.length - 1">免税</div>
                                         <div v-else>{{ index + 1 }}</div>
                                     </template>
                                     <!-- 税名称 -->
                                     <template #cell(taxName)="{ item }">
-                                        <b-form-input v-model="item.taxName" placeholder="税名称" />
+                                        <validation-provider #default="{ errors }" name="taxName" rules="required">
+                                            <b-input-group>
+                                                <b-form-input v-model="item.taxName" placeholder="税名称" />
+                                            </b-input-group>
+                                            <small class="text-danger">{{ errors[0] }}</small>
+                                        </validation-provider>
                                     </template>
+
                                     <!-- 堂食 -->
-                                    <template #cell(a)="{ item }">
+                                    <template #cell(dineInRate)="{ item,index }">
                                         <b-input-group append="%" class="input-group-merge">
-                                            <b-form-input :readonly="item.readonly" type="number" v-model="item.a"
-                                                :placeholder="$t('enterContent')" />
+                                            <b-form-input v-if="index === taxList2.length - 1" :readonly="true"
+                                                v-model="item.dineInRate" />
+                                                <b-form-input v-else type="number"
+                                                v-model="item.dineInRate" />
                                         </b-input-group>
                                     </template>
                                     <!-- 自提/车道自提 -->
-                                    <template #cell(b)="{ item }">
+                                    <template #cell(pickupRate)="{ item,index }">
                                         <b-input-group append="%" class="input-group-merge">
-                                            <b-form-input :readonly="item.readonly" type="number" v-model="item.b"
-                                                :placeholder="$t('enterContent')" />
+                                            <b-form-input  v-if="index === taxList2.length - 1" :readonly="true"
+                                                v-model="item.pickupRate" />
+                                                <b-form-input  v-else type="number"
+                                                v-model="item.pickupRate" />
                                         </b-input-group>
                                     </template>
                                     <!-- 外卖 -->
-                                    <template #cell(c)="{ item }">
+                                    <template #cell(deliveryRate)="{ item,index }">
                                         <b-input-group append="%" class="input-group-merge">
-                                            <b-form-input :readonly="item.readonly" type="number" v-model="item.c"
-                                                :placeholder="$t('enterContent')" />
+                                            <b-form-input v-if="index === taxList2.length - 1" :readonly="true"  v-model="item.deliveryRate" />
+                                            <b-form-input v-else  v-model="item.deliveryRate" />
                                         </b-input-group>
                                     </template>
                                     <!-- 备注 -->
-                                    <template #cell(notes)="{ item }">
-                                        <b-form-input v-model="item.notes" placeholder="备注" />
+                                    <template #cell(remark)="{ item }">
+                                        <b-form-input v-model="item.remark" placeholder="备注" />
                                     </template>
                                     <!-- 操作 -->
                                     <template #cell(actions)="{ item, index }">
-                                        <b-form-checkbox v-if="item.id === '免税'" v-model="item.status" name="check-button"
-                                            switch inline>
+                                        <b-form-checkbox v-if="index === taxList2.length - 1" v-model="item.isTaxExempt"
+                                            name="check-button" switch inline  @change="feeTaxSwtichBtn(2,item.isTaxExempt)">
                                         </b-form-checkbox>
                                         <b-button v-else variant="flat-danger" class="p-0"
-                                            @click="deleteGroup(index)">删除</b-button>
+                                            @click="deleteGroup(index, item.taxId)">删除</b-button>
 
                                     </template>
                                 </b-table>
@@ -93,16 +112,16 @@
                         <b-button variant="outline-primary" class="w-280" @click="addNewGroup">新建税</b-button>
                         <!-- 按就餐方式分开设置 -->
                         <div class="d-sm-flex align-items-center mt-2">
-                            <b-form-checkbox v-model="checkedStatus" value="true" unchecked-value="false"
-                                @change="selectCheckChange">按就餐方式分开设置</b-form-checkbox>
+                            <b-form-checkbox v-model.sync="type" value="2" unchecked-value="1"
+                                @change="selectTypeChange">按就餐方式分开设置</b-form-checkbox>
                         </div>
                     </div>
                     <!-- 计算方式 -->
                     <div class="default-card mt-12 menuGroup">
                         <LineTitle title="计算方式"></LineTitle>
                         <div class="d-flex mt-28">
-                            <b-form-radio v-for="item in modeOptions" v-model="selectMode" class="mr-20" :value="item.value"
-                                :key="item.value">
+                            <b-form-radio v-for="item in modeOptions" v-model="taxCalculateType" class="mr-20"
+                                :value="item.value" :key="item.value">
                                 {{ item.text }}
                             </b-form-radio>
                         </div>
@@ -112,7 +131,7 @@
                         <LineTitle title="取整方式"></LineTitle>
                         <div class="font-medium-1 my-16">{{ $t('roundingMode') }}</div>
                         <div class="font-small-4 color999">{{ $t('roundingModeRemark') }}</div>
-                        <b-form-radio class="mt-20" v-for="item in roundingModeOptions" v-model="roundingModeValue"
+                        <b-form-radio class="mt-20" v-for="item in roundingModeOptions" v-model="roundingType"
                             name="menu-print-indep" :value="item.value" :key="item.value" @change="roundingModeChange">
                             {{ item.text }}
                         </b-form-radio>
@@ -137,134 +156,242 @@
     </PSidebar>
 </template>
 <script>
+import { mapState } from 'vuex'
+import {
+    payment_tax,
+    payment_tax_get,
+    payment_tax_delete
+} from '@/api/modules/pay'
 export default {
+    props: {
+        taxType: {
+            type: [Number, String],
+            default: 1
+        },
+        verifyCode: {
+            type: String,
+            default: ''
+        }
+    },
     data() {
         return {
             visible: false,
-            checkedStatus: false,
+            roundingType: null,
+            taxCalculateType: null,
+            noTaxEnable: false,
             taxTableColumns1: [
                 { key: 'index', label: '#' },
                 { key: 'taxName', label: '税名称' },
-                { key: 'lv', label: '税率' },
-                { key: 'notes', label: '备注' },
+                { key: 'taxRate', label: '税率' },
+                { key: 'remark', label: '备注' },
                 { key: 'actions', label: '操作' },
             ],
             taxTableColumns2: [
                 { key: 'index', label: '#' },
                 { key: 'taxName', label: '税名称' },
-                { key: 'a', label: '堂食' },
-                { key: 'b', label: '自提/车道自提' },
-                { key: 'c', label: '外卖' },
-                { key: 'notes', label: '备注' },
+                { key: 'dineInRate', label: '堂食' },
+                { key: 'pickupRate', label: '自提/车道自提' },
+                { key: 'deliveryRate', label: '外卖' },
+                { key: 'remark', label: '备注' },
                 { key: 'actions', label: '操作' },
             ],
-            taxList1: [
-                { id: 1, taxName: 'Tax1', lv: "", notes: "销售税" },
-                { id: 2, taxName: 'Tax2', lv: "", notes: "当地酒类" },
-                { id: 3, taxName: 'Tax3', lv: "", notes: "当地健康、环境等" },
-                { id: "免税", taxName: '免税', lv: "0", notes: "免税", status: true, readonly: true },
-            ],
-            taxList2: [
-                { id: 1, taxName: 'Tax1', a: "", b: '', c: "", notes: "销售税" },
-                { id: 2, taxName: 'Tax1', a: "", b: '', c: "", notes: "当地酒类" },
-                { id: 3, taxName: 'Tax1', a: "", b: '', c: "", notes: "当地健康、环境等" },
-                { id: "免税", taxName: '免税', a: "", b: '', c: "", notes: "免税", status: true, readonly: true },
-            ],
+            taxList1: [],
+            taxList2: [],
             modeOptions: [
                 { text: "按优惠前金额计算", value: 1 },
                 { text: "按优惠后金额计算", value: 2 }
             ],
-            selectMode: 2,
+            // 取整方式
             roundingModeOptions: [
                 { text: "半偶数舍入", value: 1 },
                 { text: "四舍五入", value: 2 },
                 { text: "向下取整", value: 3 },
                 { text: "向上取整", value: 4 },
             ],
-            roundingModeValue: 2,
             roundingCardOptions: [
                 { title: "半偶数舍入", a: "$1.112 -> $1.11" },
                 { title: "四舍五入", a: "$1.112 -> $1.11" },
                 { title: "向下取整", a: "$1.112 -> $1.11" },
                 { title: "向上取整", a: "$1.112 -> $1.11" },
             ],
-            roundingCardActive: 2,
-        };
+            roundingCardActive: null,
+        }
     },
-    // watch: {
-    //     checkedStatus: {
-    //         handler(newVal) {
-    //             this.checkedStatus = newVal
-    //         },
-    //         immediate: true,
-    //     },
-    // },
+    computed: {
+        // ...mapState('user', ['userInfo']),
+        ...mapState('user', ['merchantList']),
+        type: {
+            get() {
+                return this.taxType
+            },
+            set(val) {
+                this.$emit('update:taxType', val);
+            }
+        }
+    },
+    created() {
+        this.getTax()
+    },
     methods: {
+        getTax() {
+            let params = {
+                // merchantId: this.userInfo.merchantId
+                merchantId: this.merchantList[1].merchantId
+            }
+            payment_tax_get(params).then(res => {
+                this.type = res.taxType
+                this.taxList1 = res.taxListMap[1].map(e => {
+                    e.isTaxExempt = e.isTaxExempt === 1
+                    return e
+                })
+                this.taxList2 = res.taxListMap[2].map(e => {
+                    e.isTaxExempt = e.isTaxExempt === 1
+                    return e
+                })         
+
+                this.taxCalculateType = res.calculateType
+                this.roundingType = res.roundingType
+                this.roundingCardActive = res.roundingType
+            })
+        },
         //新建一行税
         addNewGroup() {
-            if (this.checkedStatus === true) {
+            if (this.type === 2) {
+                // 按渠道
                 this.taxList2.splice(this.taxList2.length - 1, 0, {
-                    id: this.taxList2.length - 1 + 1,
                     taxName: '',
-                    a: '',
-                    b: '',
-                    c: '',
-                    notes: ''
+                    taxRate: null,
+                    dineInRate: null,
+                    pickupRate: null,
+                    deliveryRate: null,
+                    remark: ''
                 })
             } else {
-                // 表一
+                // 统一税
                 this.taxList1.splice(this.taxList1.length - 1, 0, {
-                    id: this.taxList1.length - 1 + 1,
                     taxName: '',
-                    notes: ''
+                    taxRate: null,
+                    remark: ''
                 })
             }
         },
-        //删除一行税
-        deleteGroup(index) {
-            if (this.checkedStatus === true) {
-                //表二
-                this.taxList2.splice(index, 1)
+        //删除税
+        deleteGroup(index, taxId) {
+            // 按渠道
+            if (this.type === 2) {
+                // 从服务端删除
+                if (taxId) {
+                    let data = {
+                        merchantId: this.merchantList[1].merchantId,
+                        taxId
+                    }
+                    this.deleteTax(data)
+                } else {
+                    this.taxList2.splice(index, 1)
+                }
             } else {
-                this.taxList1.splice(index, 1)
+                if (taxId) {
+                    let data = {
+                        merchantId: this.merchantList[1].merchantId,
+                        taxId
+                    }
+                    this.deleteTax(data)
+                } else {
+                    this.taxList1.splice(index, 1)
+                }
             }
+        },
+        deleteTax(data) {
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                title: "确认提示",
+                content: "删除该税后，菜单、分组或者餐品中如果有使用到该选项，则税选项的配置将会移除，请谨慎操作",
+                confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                    showSubmitLoading(true)
+                    payment_tax_delete(data).then(res => {
+                        this.$message.success()
+                        showSubmitLoading(false)
+                        hideModal()
+                        this.getTax()
+                    }).catch(err => {
+                        showSubmitLoading(false)
+                        hideModal()
+                    })
+                },
+            })
         },
         //按就餐方式
-        selectCheckChange(value) {
-            if (value === "true") {
+        selectTypeChange(value) {
+            if (value === "2") {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     title: "重要提示",
-                    colorFF3A3A: true,
-                    modalType: "onlyOK",
                     //重要提示
                     content: "请谨慎配置税配置项中每一个输入框及按钮，它将会影响您的税收入",
                     confirmCallback: () => {
-                        console.log('0000');
-                        this.checkedStatus = true;
+                        this.type = 2;
                         this.$bus.$emit('confirmModal', { visible: false })
 
                     },
                 })
             } else {
-                this.checkedStatus = false;
+                this.type = 1;
             }
         },
         //取整方式
         roundingModeChange(e) {
             this.roundingCardActive = e
         },
+        //免税开关
+        feeTaxSwtichBtn(type, val) {
+            if (!val) {
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    title: "确认提示",
+                    content: "免税开关关闭后，菜单、分组或者餐品中如果有使用到免税选项，则税选项中的免税配置将会被移除。请谨慎操作",
+                    confirmCallback: () => {
+                        this.$bus.$emit('confirmModal', { visible: false })
+                        this.noTaxEnable = val
+                    },
+                    cancelCallback: () => {
+                        this.noTaxEnable = !val
+                    }
+                })
+            }
+        },
         //保存
         submitBtn() {
+            let data = {
+                // merchantId: this.userInfo.merchantId,
+                merchantId: this.merchantList[1].merchantId,
+                noTaxEnable: this.noTaxEnable,
+                roundingType: this.roundingType,
+                taxCalculateType: this.taxCalculateType,
+                type: this.type,
+                taxDTOList: this.type == 1 ? this.taxList1 : this.taxList2,
+                verifyCode: this.verifyCode || ''
+            }
+            console.log(data, '保存');
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 title: "重要提示",
                 //重要提示
                 content: "是否已经认真检查过？确认要保存吗？",
-                confirmCallback: () => {
-                    this.$bus.$emit('confirmModal', { visible: false })
+                confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                    showSubmitLoading(true)
+                    payment_tax(data).then(res => {
+                        this.$message.success()
+                        showSubmitLoading(false)
+                        hideModal()
+                    }).catch(err => {
+                        showSubmitLoading(false)
+                        hideModal()
+                    })
                 },
             })
+        },
+        cancelFun() {
+            this.$emit('cancelFun')
         }
 
     }

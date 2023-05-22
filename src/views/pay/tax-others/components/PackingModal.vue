@@ -1,21 +1,31 @@
 <template>
-    <Modal v-model="packingModal" title="编辑小费" @confirm="confirm" @cancel="cancel">
+    <Modal v-model="visible" title="编辑小费" @confirm="confirm" @cancel="cancel">
 
         <b-row class="px-40">
             <b-col cols="12" md="12">
                 <div class="font-medium-2 mt-2">打包费</div>
-                <b-form-radio class="my-2" v-model="selected" name="some-radios" value="A">固定金额（单笔订单）
-                    <b-input-group prepend="$" class="input-group-merge mt-1">
-                        <b-form-input :disabled="disabledA"></b-form-input>
-                    </b-input-group>
-                </b-form-radio>
-                <b-form-radio class="" v-model="selected" name="some-radios" value="B">订单金额的百分比（单笔订单）
-                    <b-input-group append="%" class="input-group-merge mt-1">
-                        <b-form-input :disabled="disabledB"></b-form-input>
-                    </b-input-group>
-                </b-form-radio>
+                <validation-observer ref="packfeeForm">
+                    <b-form-radio class="my-2" v-model="selected" name="some-radios" value="1">固定金额（单笔订单）
+                        <validation-provider #default="{ errors }" name="packFeeCents" vid="packFeeCents"
+                            rules="postivedigits">
+                            <b-input-group prepend="$" class="input-group-merge mt-1">
+                                <b-form-input :disabled="disabledA" v-model="packFeeCents"></b-form-input>
+                            </b-input-group>
+                            <small class="text-danger">{{ errors[0] }}</small>
+                        </validation-provider>
+                    </b-form-radio>
+                    <b-form-radio class="" v-model="selected" name="some-radios" value="2">订单金额的百分比（单笔订单）
+                        <validation-provider #default="{ errors }" name="packFeeCents" vid="packFeeCents"
+                            rules="postivedigits">
+                            <b-input-group append="%" class="input-group-merge mt-1">
+                                <b-form-input :disabled="disabledB" v-model="packFeePercent"></b-form-input>
+                            </b-input-group>
+                            <small class="text-danger">{{ errors[0] }}</small>
+                        </validation-provider>
+                    </b-form-radio>
+                </validation-observer>
 
-                <div v-show="selected === 'B'">
+                <div v-show="selected === '2'">
                     <div class="font-medium-2 my-2">计算方式</div>
                     <div class="">
                         <b-form-radio v-for="item in modeOptions" :key="item.value" :value="item.value" class="mb-20"
@@ -29,50 +39,66 @@
     </Modal>
 </template>
 <script>
+import { get } from 'sortablejs';
+import { ValidationProvider, ValidationObserver } from 'vee-validate'
 export default {
-    props: {
-        packingModal: {
-            type: Boolean,
-            default: false
-        }
+    components: {
+        ValidationProvider,
+        ValidationObserver,
+    },
+    data() {
+        return {
+            visible: false,
+            modeValue: 2,
+            packFeeCents: '',
+            packFeePercent: '',
+            modeOptions: [
+                { text: '按优惠前金额计算', value: 2 },
+                { text: '按优惠后金额计算', value: 3 },
+            ],
+            selected: "1",
+            disabledA: false,
+            disabledB: true,
+        };
     },
     watch: {
-        packingModal: {
-            handler(newVal) {
-                this.packingModal = newVal
-            },
-            immediate: true,
-        },
-
         selected(newVal) {
             console.log(newVal, ">>>>>");
-            if (newVal === 'A') {
+            if (newVal === '1') {
                 this.disabledB = true
                 this.disabledA = false
-            } else if (newVal === 'B') {
+            } else if (newVal === '2') {
                 this.disabledA = true
                 this.disabledB = false
             }
         }
     },
-    data() {
-        return {
-            modeValue: 2,
-            modeOptions: [
-                { text: '按优惠前金额计算', value: 1 },
-                { text: '按优惠后金额计算', value: 2 },
-            ],
-            selected: "A",
-            disabledA: false,
-            disabledB: true,
-        };
-    },
     methods: {
-        confirm() {
-            this.$emit('confirm');
+        confirm({ hideModal, showSubmitLoading }) {
+            this.$refs.packfeeForm.validate().then(success => {
+                if (!success) {
+                    return
+                }
+                let type = ''
+                if (this.selected == 1) { // 固定金额
+                    type = 1
+                } else if (this.selected == 2) { // 订单百分比
+                    //  type->2 优惠前金额  type->3 优惠后金额
+                    this.modeValue == 2 ? type = 2 : type = 3
+                }
+                let data = {
+                    type: type,
+                    packFeeCents: this.packFeeCents,
+                    packFeePercent: this.packFeePercent,
+                }
+                this.$emit('confirm', { hideModal, showSubmitLoading }, data);
+            })
         },
         cancel() {
-            this.$emit('cancel')
+            this.visible = false
+            this.selected = '1'
+            this.packFeeCents = ''
+            this.packFeePercent = ''
         }
     }
 }

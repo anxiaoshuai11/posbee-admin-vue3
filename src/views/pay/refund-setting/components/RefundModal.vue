@@ -3,14 +3,13 @@
         <div class="p-lg-20 p-md-20">
             <b-row>
                 <b-col lg="12" md="12" sm="12">
-                    <b-table v-show="sortList.length" ref="dragTable" class="border-e6e6e6 w-100" :items="sortList"
-                        responsive="lg" :fields="tableColumns" primary-key="id" no-sort-reset hover
-                        :empty-text="$t('tableNoData')">
+                    <b-table ref="dragTable" class="border-e6e6e6 w-100" :items="sortList" responsive="lg"
+                        :fields="tableColumns" primary-key="id" no-sort-reset hover :empty-text="$t('tableNoData')">
                         <template #cell(sort)="{ item }">
                             <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
                         </template>
-                        <template #cell(refundReason)="{ item }">
-                            <b-form-input v-model="item.refundReason" placeholder="退款原因" />
+                        <template #cell(name)="{ item }">
+                            <b-form-input v-model="item.name" placeholder="退款原因" />
                         </template>
                         <template #cell(actions)="{ item, index }">
                             <div class="d-flex align-items-center w-lg-112 w-md-90 ml-2 xs-dis-none">
@@ -37,57 +36,60 @@
 import { sortTable } from '@/mixins/sortTable'
 import { mapState } from 'vuex'
 import {
-    payment_refund_get
+    quick_online_post
 } from '@/api/modules/pay'
 export default {
     mixins: [sortTable],
     data() {
         this.tableColumns = [
             { key: 'sort', label: '' },
-            { key: 'refundReason', label: '退款原因' },
+            { key: 'name', label: '退款原因' },
             { key: 'actions', label: '' },
         ]
         return {
             visible: false,
-            sortList: [],
+            sortList: [
+                {
+                    sort: 0,
+                    name: '',
+                }
+            ],
         };
     },
     computed: {
         ...mapState('user', ['userInfo']),
     },
-    mounted(){
+    mounted() {
         this.getRefund()
     },
     methods: {
-        beforeOpen(){
-            this.$nextTick(() =>{
+        beforeOpen() {
+            this.$nextTick(() => {
                 this.initSort(this.$refs.dragTable)
-            });  
-        },
-        close(){
-            this.$emit('close')
+            });
         },
         addBtn() {
             this.sortList.push({
-                id: this.sortList.length + 1,
-                refundReason: ''
+                sort:this.sortList.length + 1,
+                name: ''
             })
         },
         deleteBtn(index) {
             this.sortList.splice(index, 1)
         },
-        saveReasonBtn(){
+        saveReasonBtn() {
             this.$emit('saveBtn', this.sortList)
         },
         getRefund() {
-            let params = {
-                merchantId: this.userInfo.merchantId
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                type: 2
             }
-            payment_refund_get(params).then(res => {
-                this.sortList = JSON.parse(res.refundReason)
+            quick_online_post(data).then(res => {
+                this.sortList = res
             })
         },
-     
+
 
     }
 }

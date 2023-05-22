@@ -34,7 +34,7 @@
                         responsive="lg" :fields="tableColumns1" show-empty primary-key="id" no-sort-reset hover
                         :empty-text="$t('tableNoData')">
                         <template #cell(option)="{ item }">
-                            {{ item.refundReason }}
+                            {{ item.name }}
                         </template>
                     </b-table>
                 </b-col>
@@ -42,7 +42,7 @@
         </div>
 
         <!-- 退款弹层 -->
-        <RefundModal ref="refundModal" @saveBtn="saveBtn"></RefundModal>
+        <RefundModal ref="refundModal" @saveBtn="saveRefundReasonBtn"></RefundModal>
 
 
     </div>
@@ -51,8 +51,9 @@
 import {
     payment_refund_post,
     payment_refund_get,
-    quick_online_post
+    quick_online_post,
 } from '@/api/modules/pay'
+import {order_online_base_post} from '@/api/modules/order'
 import { mapState } from 'vuex'
 import { sortTable } from '@/mixins/sortTable'
 import RefundModal from "./components/RefundModal.vue"
@@ -72,7 +73,6 @@ export default {
         ]
         return {
             refundReasonList: [],
-            sortList: [],
             refundSwitchData: [
                 { key: 'name', label: '' },
                 { key: 'deliveryEnable', label: '自营外卖' },
@@ -90,31 +90,37 @@ export default {
     },
     mounted() {
         this.getRefund()
+        this.getReason()
     },
     methods: {
-        //获取页面设置
+        //获取开关
         getRefund() {
             let params = {
                 merchantId: this.userInfo.merchantId
             }
             payment_refund_get(params).then(res => {
-                this.refundSwitchList = [
-                    {
-                        deliveryEnable: res.deliveryEnable === 1,
-                        dineinEnable: res.dineinEnable === 1,
-                        driveThruEnable: res.driveThruEnable === 1,
-                        pickupEnable: res.pickupEnable === 1
-                    }
-                ]
-
-                this.refundReasonList = JSON.parse(res.refundReason)
+                this.refundSwitchList[0].deliveryEnable = res.deliveryEnable === 1,
+                this.refundSwitchList[0].dineinEnable = res.dineinEnable === 1,
+                this.refundSwitchList[0].driveThruEnable = res.driveThruEnable === 1,
+                this.refundSwitchList[0].pickupEnable = res.pickupEnable === 1
             })
         },
+        //获取退款原因
+        getReason() {
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                type: 2
+            }
+            quick_online_post(data).then(res => {
+                this.refundReasonList = res
+            })
+        },
+        // 切换开关
         toggleDetails(data) {
             this.refundSwitchList.map(item => item[data.field.key] = data.value)
         },
+        // 退款功能开关
         saveIntervalBtn() {
-
             let { deliveryEnable, dineinEnable, driveThruEnable, pickupEnable } = this.refundSwitchList[0]
             let data = {
                 merchantId: this.userInfo.merchantId,
@@ -125,24 +131,36 @@ export default {
             }
             payment_refund_post(data).then(res => {
                 this.$message.success()
+                this.getRefund()
             }).catch(err => {
 
             })
-            // console.log(this.refundSwitchList, 'refundSwitchList');
         },
         openDailog() {
+            console.log('//');
             this.$refs.refundModal.visible = true
         },
-        saveBtn(val) {
+        //退款原因 保存
+        saveRefundReasonBtn(val) {
+            let updateQuickTabsDTOList = val.map((v, i) => {
+                let obj = {
+                    merchantId: this.userInfo.merchantId,
+                    name: v.name,
+                    sort: v.sort,
+                    tabId: v.id || null,
+                    type: 2
+                }
+                return obj
+            })
             let data = {
                 merchantId: this.userInfo.merchantId,
-                type: 2
+                updateQuickTabsDTOList: updateQuickTabsDTOList
             }
-            quick_online_post(data).then(res => {
-                // this.$message.success()
-                // this.$refs.refundModal.visible = false
-                // this.getRefund()
-                console.log(res, '??');
+            console.log( 'val', updateQuickTabsDTOList);
+            order_online_base_post(data).then(res => {
+                this.$message.success()
+                this.$refs.refundModal.visible = false
+                this.getReason()
             })
         }
     }

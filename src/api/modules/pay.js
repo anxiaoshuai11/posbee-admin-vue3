@@ -1,7 +1,7 @@
 import request from '../index'
 
 
-/*====================支付===========================*/
+/*================================================================支付渠道*/
 
 //获取支付渠道（支付方式）
 export function payment_channel(params) {
@@ -21,10 +21,86 @@ export function payment_channel_Enable(data) {
     })
 }
 
+// =============================================================税&其他费用
+
+// 获取 税&其他费用 相关设置
+export function payment_setting_get(params) {
+    return request({
+        url: 'payment/setting',
+        method: 'get',
+        params,
+    })
+}
+
+
+
+// 保存手续费名
+export function payment_transaction_name(data) {
+    return request({
+        url: 'payment/setting/transaction/name',
+        method: 'post',
+        data,
+    })
+}
+
+// 密码验证
+export function account_pwd_ver(data) {
+    return request({
+        url: 'merchant/account/ver/pwd',
+        method: 'post',
+        data,
+    })
+}
+
+// 保存税相关设置
+export function payment_tax(data) {
+    return request({
+        url: 'payment/setting/update/tax',
+        method: 'post',
+        data,
+    })
+}
+
+// 获取税
+export function payment_tax_get(params) {
+    return request({
+        url: 'payment/setting/tax',
+        method: 'get',
+        params,
+    })
+}
+
+// 删除税
+export function payment_tax_delete(data) {
+    return request({
+        url: 'payment/setting/delete/tax',
+        method: 'post',
+        data,
+    })
+}
+
+// 保存小费
+export function payment_tip(data) {
+    return request({
+        url: 'payment/setting/tip',
+        method: 'post',
+        data,
+    })
+}
+
+// 保存打包费
+export function payment_packfee(data) {
+    return request({
+        url: 'payment/setting/packfee',
+        method: 'post',
+        data,
+    })
+}
+
 
 //==============================================================退款设置
 
-// 获取退款相关设置
+// 获取退款功能开关设置
 export function payment_refund_get(params) {
     return request({
         url: 'payment/setting/refund',
@@ -32,7 +108,7 @@ export function payment_refund_get(params) {
         params,
     })
 }
-// 保存退款相关设置
+// 保存退款功能开关设置
 export function payment_refund_post(data) {
     return request({
         url: 'payment/setting/refund',
@@ -41,10 +117,10 @@ export function payment_refund_post(data) {
     })
 }
 
-// 获取在线点餐 快捷备注 type:1 订单备注  type：2 退款原因
+// 获取退款原因选项  type:1 订单备注  type：2 退款原因
 export function quick_online_post(data) {
     return request({
-        url: 'quick/tabs/online/list',
+        url: 'quick/tabs/list',
         method: 'post',
         data,
     })
