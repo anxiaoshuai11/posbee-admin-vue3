@@ -114,7 +114,7 @@
 <script>
   import Menu from './components/Menu'
   import SelectedGroupModal from '../components/SelectedGroupModal'
-  import EffectiveDate from './components/EffectiveDate'
+  import EffectiveDate from '../components/EffectiveDate'
   import Subgroup from './components/Subgroup'
   import Table from './components/Table'
   import TableHeader from './components/TableHeader'

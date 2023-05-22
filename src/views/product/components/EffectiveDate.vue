@@ -4,7 +4,7 @@
     title="选择生效日期"
     size="md"
     confirmText="确认"
-    @confirm=""
+    @confirm="updateFun"
     @cancel="visible = false"
   >
     <b-row class="my-40">
@@ -32,6 +32,8 @@
 </template>
 
 <script>
+  import {mapState} from 'vuex'
+  import {publish_updates} from '@/api/modules/product'
 
   export default {
     data() {
@@ -43,7 +45,7 @@
       const threeMonthsLater = new Date(today.getFullYear(), today.getMonth() + 3, today.getDate(), today.getHours(), today.getMinutes(), today.getSeconds());
       this.pickrOption = {
         enableTime: true,
-        dateFormat: 'd/m/Y H:i K',
+        dateFormat: 'm/d/Y h:i K',
         allowInput: true,
         defaultDate: Date.now(),
         minDate: Date.now(),
@@ -53,11 +55,25 @@
       return{
         visible: false,
         effect: {label: '立即', value: 1},
-        effectDate: ''
+        effectDate: Date.now()
       }
     },
     computed: {
-
+      ...mapState('user', ['merchantDetail'])
+    },
+    methods: {
+      updateFun({hideModal,showSubmitLoading}) {
+        publish_updates({
+          merchantId: this.merchantDetail.merchantId,
+          publishTime: this.effect.value === 1 ? '' : new Date(this.effectDate).getTime(),
+          //发布类型 1:立即发布 2:定时发布
+          type: this.effect.value
+        }).then(res => {
+          hideModal()
+          showSubmitLoading(false)
+          this.$message.success()
+        })
+      }
     }
   }
 

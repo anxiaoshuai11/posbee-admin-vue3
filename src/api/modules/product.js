@@ -328,3 +328,14 @@ export function material_all(data) {
     data
   })
 }
+
+/*====================发布更新===========================*/
+
+//创建发布任务/publish
+export function publish_updates(data) {
+  return request({
+    url: `publish`,
+    method: 'post',
+    data
+  })
+}
