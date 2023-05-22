@@ -75,15 +75,7 @@
         this.contraction = val
       },
       itemClass(group) {
-        if(group.highlight) {
-          //高亮
-          return 'highlight'
-        }
-        if(group.active) {
-          //选中
-          return 'item-active'
-        }
-        return ''
+        return group.highlight ? 'highlight' : (group.active ? 'item-active' : '')
       },
       deleteFun() {
         const {curItem, merchantDetail} = this

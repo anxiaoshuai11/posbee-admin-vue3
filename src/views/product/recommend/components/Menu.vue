@@ -141,6 +141,20 @@
         }).then(res => {
           this.sortTable = res
         })
+      },
+      checkAllMenu(newVal) {
+        if(!newVal) {
+          return
+        }
+        //设置当前选中的分组
+        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', {})
+        this.groupMenuArr = this.groupMenuArr.map(menu => {
+          menu.childs = menu.childs.map(item => {
+            item.active = false
+            return item
+          })
+          return menu
+        })
       }
     },
     created() {
@@ -156,8 +170,21 @@
           menuName: this.menuName,
           merchantId: this.merchantDetail.merchantId
         }).then((res) => {
-          this.groupMenuArr = res || []
-          //判断缓存中是否已经有选中的对象，有的话则高亮
+          //对搜索的内容进行高亮显示
+          this.groupMenuArr = res?.map(menu => {
+            if(this.menuName && menu.menuName.includes(this.menuName)){
+              menu.highlight = true
+            }
+            menu.childs = menu.childs.map(child => {
+              if(this.menuName && child.menuName.includes(this.menuName)){
+                child.highlight = true
+              }
+              return child
+            })
+            return menu
+          })
+
+          //判断vuex中是否已经有选中的对象，有的话则高亮
           if(this.curFirstGroup?.menuId){
             this.groupChangeFun(this.curFirstGroup)
           }
@@ -180,6 +207,10 @@
         })
       },
       groupChangeFun(val) {
+        //设置当前选中的分组
+        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
+        //取消勾选全部菜单
+        this.$emit('update:checkAllMenu', false)
         this.groupMenuArr = this.groupMenuArr.map(menu => {
           menu.childs = menu.childs.map(item => {
             item.active = val.menuName === item.menuName
@@ -187,10 +218,6 @@
           })
           return menu
         })
-        //设置当前选中的分组
-        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
-        //取消勾选全部菜单
-        this.$emit('update:checkAllMenu', false)
       },
       enterKeyFun(e) {
         if(e.keyCode === 13 || e.code === 'Enter') {
