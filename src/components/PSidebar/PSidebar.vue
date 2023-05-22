@@ -22,10 +22,12 @@
         type: Boolean,
         default: false
       },
+      //标题
       title: {
         type: String,
         default: ''
       },
+      //副标题
       router: {
         type: String,
         default: ''
@@ -34,7 +36,7 @@
       cancelFun: {
         type: [String, Function],
         default: ''
-      }
+      },
     },
     computed: {
       toggleClass() {

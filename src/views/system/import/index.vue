@@ -14,7 +14,6 @@
             <div class="color999 my-2">您可以先导出已存在的语言，然后修改上传。<span class="color695AFF">下载多语言</span></div>
             <b-button class="w-136 mt-2" variant="primary" @click="handleClick">上传并继续</b-button>
         </div>
-
     </div>
 </template>
 <script>
@@ -25,7 +24,6 @@ export default {
         };
     },
     mounted() {
-
 
     },
     methods: {
@@ -77,6 +75,6 @@ export default {
 //     top: 50%;
 //     left: 50%;
 //     transform: translate(-50%,-50%);
-   
+
 // }
 </style>

@@ -74,24 +74,24 @@ export default [
       ]
     },
   },
-  // {
-  //   path: '/import',
-  //   name: 'import',
-  //   component: () => import('@/views/system/import/index.vue'),
-  //   meta: {
-  //     resource: 'import',
-  //     action: 'read',
-  //     contentClass: 'bg-f5f5f5',
-  //     breadcrumb: [
-  //       {
-  //         text: '系统',
-  //         to: '/system'
-  //       },
-  //       {
-  //         text: '导入',
-  //         active: true
-  //       }
-  //     ]
-  //   },
-  // },
+  {
+    path: '/import',
+    name: 'import',
+    component: () => import('@/views/system/import/index.vue'),
+    meta: {
+      resource: 'import',
+      action: 'read',
+      contentClass: 'bg-f5f5f5',
+      breadcrumb: [
+        {
+          text: '系统',
+          to: '/system'
+        },
+        {
+          text: '导入',
+          active: true
+        }
+      ]
+    },
+  }
 ]

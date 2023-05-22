@@ -116,6 +116,8 @@
     <ChargingActionPopup ref="ChargingActionPopup"></ChargingActionPopup>
     <!--发布更新-->
     <EffectiveDate ref="EffectiveDate"></EffectiveDate>
+    <!--导入导出-->
+    <ImportExportPopup ref="ImportExportPopup"></ImportExportPopup>
   </div>
 </template>
 
@@ -129,6 +131,7 @@
   import GroupActionPopup from './group/components/GroupActionPopup'
   import ChargingActionPopup from './charging/components/ChargingActionPopup'
   import EffectiveDate from '../components/EffectiveDate'
+  import ImportExportPopup from '../components/ImportExportPopup'
 
   export default {
     components: {
@@ -140,7 +143,8 @@
       MealActionPopup,
       GroupActionPopup,
       ChargingActionPopup,
-      EffectiveDate
+      EffectiveDate,
+      ImportExportPopup
     },
     data() {
       return{

@@ -34,7 +34,7 @@
 </template>
 
 <script>
-
+  /*暂时没用到，之后考虑封装*/
   export default {
     props: {
       //table列表的数据

@@ -1,0 +1,129 @@
+<template>
+  <div>
+    <el-upload
+      drag
+      :file-list="fileList"
+      action="#"
+      :accept="accept"
+      :before-upload="beforeUploadFun"
+      :show-file-list="false"
+    >
+      <div class="iconWrp" v-show="!fileList.length">
+        <feather-icon size="40" icon="PlusIcon" style="color: #D9D9D9"/>
+        <div class="el-upload__text mt-20">将文件拖到此处，或<em> 点击上传</em></div>
+      </div>
+      <div class="fileWrp">
+        <div class="w-100 d-flex justify-content-center" v-for="(item, index) in fileList" :key="index">{{item.name}}</div>
+      </div>
+    </el-upload>
+  </div>
+</template>
+
+<script>
+  import {common_upload} from '@/api/modules/upload'
+  export default {
+    props: {
+      //限制文件个数(目前只支持上传单个文件)
+      limit: {
+        type: [String, Number],
+        default: 1
+      },
+      //接受上传的文件类型（thumbnail-mode 模式下此参数无效）
+      accept: {
+        type: String,
+        default: '.xlsx,.xls'
+      },
+      //是否自动上传到服务器(默认手动调用commonUpload方法)
+      autoUpload: {
+        type: Boolean,
+        default: false
+      },
+      //指定文件夹路径
+      folder: {
+        type: String,
+        default: 'uploadExcel'
+      }
+    },
+    data() {
+      return {
+        fileList: [],
+        //文件格式
+        fileFormat: []
+      }
+    },
+    watch: {
+      accept: {
+        handler(newVal) {
+          this.fileFormat = newVal.split(',')?.map(item => {
+            return item.trim()
+          })
+        },
+        immediate: true
+      }
+    },
+    methods: {
+      beforeUploadFun(file) {
+        const fileName = file.name.split('.')
+        //上传的文件格式
+        const suffix = `.${fileName[fileName.length -1].toLowerCase()}`
+        const format = this.fileFormat.some(item => item === suffix)
+        const limitMB = file.size / 1024 / 1024 < 100
+        if(!format) {
+          this.$message.error('上传文件格式不正确')
+          return false
+        }
+        if (!limitMB) {
+          this.$message.error('上传文件大小不能超过 100MB!')
+          return false
+        }
+        let obj = {
+          name: file.name,
+          url: ''
+        }
+        if(this.limit === 1){
+          this.fileList = [obj]
+        }else{
+          this.fileList.push(obj)
+        }
+        //自动上传服务器
+        if(this.autoUpload){
+          this.commonUpload()
+        }
+        return false
+      },
+      //上传服务器
+      commonUpload(callback) {
+        this.fileList.map(item => {
+          const formData = new FormData();
+          formData.append('file', data, item.name) //将文件添加至表单数据中
+          //上传的文件夹路径
+          formData.append('folder', this.folder)
+          common_upload(formData).then(res => {
+            callback && callback(res)
+          })
+        })
+      }
+    }
+  }
+
+</script>
+
+<style lang="scss" scoped>
+  .iconWrp{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .fileWrp{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+ /* ::v-deep .el-upload-list{
+    display: none;
+  }*/
+</style>

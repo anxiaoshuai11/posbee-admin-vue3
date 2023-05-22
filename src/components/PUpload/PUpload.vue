@@ -113,6 +113,11 @@
       fileList: {
         type: Array,
         default: () => []
+      },
+      //指定文件夹路径
+      folder: {
+        type: String,
+        default: 'product'
       }
     },
     data() {
@@ -144,7 +149,8 @@
           let fileName = `${Date.now()}.jpeg`
           const formData = new FormData();
           formData.append('file', data, fileName); //将文件添加至表单数据中
-          formData.append('folder', 'product');
+          //上传的文件夹路径
+          formData.append('folder', this.folder);
           common_upload(formData).then(res => {
             this.$emit('update:fileList', [...this.fileList, { name:fileName, url: res}])
             this.showLoading = false
