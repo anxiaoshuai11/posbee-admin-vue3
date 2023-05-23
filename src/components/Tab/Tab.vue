@@ -1,6 +1,6 @@
 <template>
-  <b-row class="m-0 tabWrp pb-12">
-    <b-col lg="7" md="12" sm="12" class="d-flex ">
+  <b-row class="m-0 tabWrp pb-12" :class="removePaddingXClass">
+    <b-col lg="7" md="12" sm="12" class="d-flex" :class="removePaddingXClass">
       <div
         ref="tab"
         class="tab mx-8 px-8 cursor-pointer user-select-none color666 font-medium-2"
@@ -11,7 +11,7 @@
         <div class="line-active" :style="`width: ${item.width}px;`" v-if="item.active"></div>
       </div>
     </b-col>
-    <b-col lg="5" md="12" sm="12" class="d-flex justify-content-lg-end mt-md-40">
+    <b-col lg="5" md="12" sm="12" class="d-flex justify-content-lg-end mt-md-40" :class="removePaddingXClass">
       <slot name="right"></slot>
     </b-col>
   </b-row>
@@ -29,11 +29,21 @@
       activeIndex: {
         type: [String, Number],
         default: 0
+      },
+      //去除tab两侧的padding
+      removePaddingX: {
+        type: Boolean,
+        default: false
       }
     },
     data() {
       return {
 
+      }
+    },
+    computed: {
+      removePaddingXClass() {
+        return this.removePaddingX ? 'px-0' : ''
       }
     },
     mounted() {

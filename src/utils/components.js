@@ -21,6 +21,7 @@ import TableSet from '@/components/TableSet/TableSet.vue'
 import PTable from '@/components/PTable/PTable.vue'
 import PSidebar from '@/components/PSidebar/PSidebar.vue'
 import PUpload from '@/components/PUpload/PUpload.vue'
+import PDragUpload from '@/components/PDragUpload/PDragUpload.vue'
 import SubmitButton from '@/components/SubmitButton/SubmitButton.vue'
 import vSelect from 'vue-select'
 
@@ -45,5 +46,6 @@ Vue.component('TableSet', TableSet)
 Vue.component('PTable', PTable)
 Vue.component('PSidebar', PSidebar)
 Vue.component('PUpload', PUpload)
+Vue.component('PDragUpload', PDragUpload)
 Vue.component('SubmitButton', SubmitButton)
 Vue.component('v-select', vSelect)

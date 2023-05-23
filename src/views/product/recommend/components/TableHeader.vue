@@ -1,19 +1,19 @@
 <template>
-  <b-row class="py-20 m-0 headerWrp">
+  <b-row class="py-20 m-0 headerWrp px-28">
     <b-col
       lg="6"
       md="6"
       sm="12"
-      v-if="groupTitle"
+      v-if="title"
       class="d-flex align-items-center justify-content-start"
     >
       <div class="d-flex">
-        <div class="font-medium-4 font-weight-bolder ws-noWrp">一级分组</div>
-        <Dropdown @edit="" @delete=""></Dropdown>
+        <div class="font-medium-4 font-weight-bolder ws-noWrp">{{title}}</div>
+        <Dropdown @edit="editFun" @delete="deleteFun"></Dropdown>
       </div>
     </b-col>
     <b-col
-      :lg="groupTitle ? 6 : 12"
+      :lg="title ? 6 : 12"
       md="6"
       sm="12"
       class="header d-flex align-items-center justify-content-end">
@@ -45,6 +45,9 @@
 </template>
 
 <script>
+  import Dropdown from './Dropdown'
+  import {mapState} from 'vuex'
+  import {menu_remove} from '@/api/modules/product'
 
   export default {
     props: {
@@ -52,18 +55,48 @@
         type: Object,
         default: () => {}
       },
-      groupTitle: {
+      title: {
         type: String,
         default: ''
       },
+    },
+    components: {
+      Dropdown
     },
     data() {
       return {
 
       }
     },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
     methods: {
-
+      editFun() {
+        const {curItem} = this
+        this.$store.commit('groupList/SET_ACTION_POPUP', {
+          visible: true,
+          menuId: curItem.id
+        })
+      },
+      deleteFun() {
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          content: '确认要将该分组从菜单中移除？',
+          confirmCallback: ({hideModal, showSubmitLoading}) => {
+            showSubmitLoading(true)
+            menu_remove({
+              ids: [this.curItem.id],
+              merchantId: this.merchantDetail.merchantId
+            }).then(res => {
+              this.$message.success()
+              this.$bus.$emit('searchMealFun')
+              hideModal()
+              showSubmitLoading()
+            })
+          }
+        })
+      }
     }
   }
 

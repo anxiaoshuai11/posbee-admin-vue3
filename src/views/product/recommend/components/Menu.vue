@@ -23,9 +23,9 @@
     <template v-if="groupMenuArr.length && !emptyData">
       <div class="py-28 px-40 d-flex justify-content-between align-items-center" >
         <b-form-checkbox
-          v-model="allMenu"
-          value="A"
+          :checked="checkAllMenu"
           class="custom-control-primary user-select-none"
+          @change="(val) => $emit('update:checkAllMenu', val)"
         >全部菜单
         </b-form-checkbox>
         <div @click="sortVisible = true">
@@ -43,7 +43,7 @@
           v-for="(item, index) in groupMenuArr"
           :key="index"
           :curItem="item"
-          @addBtn="addGroupFun"
+          @addGroupBtn="addGroupFun(item)"
           @change="groupChangeFun"
         >
         </GroupItem>
@@ -86,13 +86,18 @@
       MenuActionPopup,
       GroupActionPopup
     },
+    props: {
+      checkAllMenu: {
+        type: Boolean,
+        default: false
+      }
+    },
     data() {
       this.sortColumns = [
         {key: 'sort', label: ''},
         {key: 'name', label: '菜单名称'}
       ]
       return {
-        allMenu: false,
         //搜索内容
         menuName: '',
         //没有搜索到内容
@@ -136,6 +141,20 @@
         }).then(res => {
           this.sortTable = res
         })
+      },
+      checkAllMenu(newVal) {
+        if(!newVal) {
+          return
+        }
+        //设置当前选中的分组
+        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', {})
+        this.groupMenuArr = this.groupMenuArr.map(menu => {
+          menu.childs = menu.childs.map(item => {
+            item.active = false
+            return item
+          })
+          return menu
+        })
       }
     },
     created() {
@@ -151,8 +170,21 @@
           menuName: this.menuName,
           merchantId: this.merchantDetail.merchantId
         }).then((res) => {
-          this.groupMenuArr = res || []
-          //判断缓存中是否已经有选中的对象，有的话则高亮
+          //对搜索的内容进行高亮显示
+          this.groupMenuArr = res?.map(menu => {
+            if(this.menuName && menu.menuName.includes(this.menuName)){
+              menu.highlight = true
+            }
+            menu.childs = menu.childs.map(child => {
+              if(this.menuName && child.menuName.includes(this.menuName)){
+                child.highlight = true
+              }
+              return child
+            })
+            return menu
+          })
+
+          //判断vuex中是否已经有选中的对象，有的话则高亮
           if(this.curFirstGroup?.menuId){
             this.groupChangeFun(this.curFirstGroup)
           }
@@ -163,12 +195,22 @@
           }
         })
       },
-      addGroupFun() {
+      addGroupFun(obj) {
         this.$store.commit('groupList/SET_ACTION_POPUP', {
-          visible: true
+          visible: true,
+          pathForm: {
+            menu: {
+              ...obj,
+              name: obj.menuName
+            }
+          }
         })
       },
       groupChangeFun(val) {
+        //设置当前选中的分组
+        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
+        //取消勾选全部菜单
+        this.$emit('update:checkAllMenu', false)
         this.groupMenuArr = this.groupMenuArr.map(menu => {
           menu.childs = menu.childs.map(item => {
             item.active = val.menuName === item.menuName
@@ -176,8 +218,6 @@
           })
           return menu
         })
-        //设置当前选中的分组
-        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
       },
       enterKeyFun(e) {
         if(e.keyCode === 13 || e.code === 'Enter') {

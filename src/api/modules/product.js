@@ -36,6 +36,14 @@ export function menu_all_list(merchantId) {
   })
 }
 
+//根据餐品名称获取对应菜单分组中的餐品/meal/list/recommend
+export function menu_list_recommend(data) {
+  return request({
+    url: `meal/list/recommend`,
+    method: 'post',
+    data
+  })
+}
 
 
 /*====================菜单(列表)===========================*/
@@ -316,6 +324,17 @@ export function material_remove(data) {
 export function material_all(data) {
   return request({
     url: `material/all`,
+    method: 'post',
+    data
+  })
+}
+
+/*====================发布更新===========================*/
+
+//创建发布任务/publish
+export function publish_updates(data) {
+  return request({
+    url: `publish`,
     method: 'post',
     data
   })

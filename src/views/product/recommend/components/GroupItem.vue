@@ -34,7 +34,7 @@
       size="md"
       class="w-100 mt-24 mb-40 d-flex align-items-center justify-content-center"
       variant="outline-primary"
-      @click="$emit('addBtn', curItem)">
+      @click="$emit('addGroupBtn', curItem)">
       <feather-icon icon="PlusIcon" size="18"/>
       <span class="ml-12">添加分组</span>
     </b-button>
@@ -75,15 +75,7 @@
         this.contraction = val
       },
       itemClass(group) {
-        if(group.highlight) {
-          //高亮
-          return 'highlight'
-        }
-        if(group.active) {
-          //选中
-          return 'item-active'
-        }
-        return ''
+        return group.highlight ? 'highlight' : (group.active ? 'item-active' : '')
       },
       deleteFun() {
         const {curItem, merchantDetail} = this
