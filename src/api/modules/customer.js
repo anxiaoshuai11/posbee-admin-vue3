@@ -44,7 +44,7 @@ export function addCustomerTag(params) {
   })
 }
 
-// 客户添加标签
+// 修改用户信息
 export function updateCustomer(data) {
   return request({
     url: 'user/update/detail',
@@ -88,6 +88,53 @@ export function customer_black_delete(data) {
   return request({
     url: 'mobile/black/remove/',
     method: 'delete',
+    data,
+  })
+}
+
+// =======================================================  积分 
+
+// 商家积分列表
+export function point_merchant_list(data) {
+  return request({
+    url: 'point/merchant/list',
+    method: 'post',
+    data,
+  })
+}
+
+// 保存积分设置
+export function point_setting_post(data) {
+  return request({
+    url: 'point/setting',
+    method: 'post',
+    data,
+  })
+}
+
+// 获取积分设置
+export function point_setting_get(params) {
+  return request({
+    url: 'point/setting',
+    method: 'get',
+    params,
+  })
+}
+
+// 根据手机号获取客户积分
+export function point_user_mobile(params) {
+  return request({
+    url: 'point/user/mobile',
+    method: 'get',
+    params,
+  })
+}
+
+// 积分删减操作
+export function point_option_post(data) {
+  return request({
+    url: 'point/option',
+    method: 'post',
     data,
   })
 }

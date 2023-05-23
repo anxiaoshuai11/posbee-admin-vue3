@@ -1,86 +1,138 @@
 <template>
     <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28 p-40">
-        <b-form @submit="onSubmit" @reset="onReset">
-            <b-row>
-                <b-col cols="12" md="6">
-                    <b-form-group id="input-group-1" label="客户手机号" label-for="input-1">
-                        <b-form-input id="input-1" v-model="form.email" type="number" required
-                            placeholder="必填，正确的客户手机号"></b-form-input>
-                    </b-form-group>
-                </b-col>
-                <b-col cols="12" md="6">
-                    <b-form-group id="input-group-3" label="客户手机号" label-for="input-3">
-                        <b-form-input class="mt-1" id="input-3" v-model="form.email" type="number"
-                            required placeholder="2255531115"></b-form-input>
-                            <small class="form-text color695AFF">Anna Lin(剩余积分300)</small>
-                    </b-form-group>
-                </b-col>
-            </b-row>
+        <validation-observer ref="integralForm" #default="{ invalid }">
+            <b-form  @submit.prevent="onSubmit">
+                <b-row>
+                    <b-col cols="12" md="4">
+                        <b-form-group label="客户手机号">
+                            <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" rules="required">
+                                <b-form-input v-model="mobile" type="number" required placeholder="必填，正确的客户手机号"
+                                    @blur="onFocus"></b-form-input>
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </validation-provider>
+                        </b-form-group>
+                    </b-col>
+                    <b-col>
+                        <span class="form-text color695AFF mt-3" v-if="customerInfo">
+                            {{ customerInfo.username }}(剩余积分{{ customerInfo.totalPoints ? customerInfo.totalPoints : 0 }})
+                        </span>
+                    </b-col>
+                </b-row>
+                <b-row>
+                    <b-col cols="12" md="4">
+                        <b-form-group class="mt-1" label="增减类型">
+                            <v-select v-model="orderStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                label="label" :options="orderStatusOPtions" :clearable="false" />
+                        </b-form-group>
+                    </b-col>
+                </b-row>
+                <b-row>
+                    <b-col cols="12" md="4">
+                        <b-form-group label="积分值">
+                            <validation-provider #default="{ errors }" name="points" vid="points"
+                                rules="required|positive|integer">
+                                <b-form-input v-model="points" type="number" required placeholder="积分值"></b-form-input>
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </validation-provider>
+                        </b-form-group>
+                    </b-col>
+                </b-row>
+                <b-row>
+                    <b-col cols="12" md="4">
+                        <b-form-group label="备注">
+                            <b-form-input v-model="note" required placeholder="备注说明"></b-form-input>
+                        </b-form-group>
+                    </b-col>
+                </b-row>
 
-            <b-row>
-                <b-col cols="12" md="6">
-                    <b-form-group id="input-group-2" label="增减类型" label-for="input-2">
-                        <v-select id="input-2" v-model="orderStatus" :options="orderStatusOPtions" :clearable="false" />
-                    </b-form-group>
-                </b-col>
-            </b-row>
-            <b-row>
-                <b-col cols="12" md="6">
-                    <b-form-group id="input-group-3" label="积分值" label-for="input-3">
-                        <b-form-input id="input-3" v-model="form.email" type="number" required
-                            placeholder="积分值"></b-form-input>
-                    </b-form-group>
-                </b-col>
-            </b-row>
-            <b-row>
-                <b-col cols="12" md="6">
-                    <b-form-group id="input-group-3" label="备注" label-for="input-3">
-                        <b-form-input id="input-3" v-model="form.email" type="number" required
-                            placeholder="备注说明"></b-form-input>
-                    </b-form-group>
-                </b-col>
-            </b-row>
+                <b-button class="mt-2 w-94" variant="primary" :disabled="invalid" type="submit">{{ $t('save') }}</b-button>
 
-            <b-button class="mt-2 w-94" variant="primary" @click="queryList">{{ $t('save') }}</b-button>
-
-        </b-form>
-
+            </b-form>
+        </validation-observer>
     </div>
 </template>
 
 <script>
 import vSelect from 'vue-select'
+import { mapState } from 'vuex'
+import { point_user_mobile, point_option_post } from '@/api/modules/customer'
 export default {
     components: {
         vSelect
     },
     data() {
         return {
-            form: {
-                email: '',
-                name: '',
-            },
+            note: '',
+            points: '',
+            mobile: '',
+            orderStatusOPtions: [
+                { label: '增加', value: 1 },
+                { label: '减少', value: 2 }
+            ],
+            orderStatus: { label: '增加', value: 1 },
+            customerInfo: null
 
         }
     },
-    methods: {
-        onSubmit(evt) {
-            evt.preventDefault()
-            alert(JSON.stringify(this.form))
-        },
-        onReset(evt) {
-            evt.preventDefault()
-            // Reset our form values
-            this.form.email = ''
-            this.form.name = ''
-            this.form.food = null
-            this.form.checked = []
-            // Trick to reset/clear native browser form validation state
-            this.show = false
-            this.$nextTick(() => {
-                this.show = true
-            })
+    computed: {
+        ...mapState('user', ['userInfo']),
+        creaseType() {
+            let obj = this.orderStatusOPtions.find(item => item.label === this.orderStatus.label)
+            return obj?.value || null
         }
+    },
+    methods: {
+        // 失焦 获取客户积分
+        onFocus() {
+            if (!this.mobile) {
+                return
+            }
+            let params = {
+                merchantId: this.userInfo.merchantId,
+                mobile: this.mobile
+            }
+            point_user_mobile(params).then(res => {
+                if (res) {
+                    this.$message.success()
+                    this.customerInfo = res
+                } else {
+                    this.$message.show({
+                        title: '该客户不存在',
+                        icon: 'none',
+                        variant: 'secondary'
+                    })
+                }
+
+            })
+        },
+        onSubmit() {
+            this.$refs.integralForm.validate().then(success => {
+                if (success) {
+                    console.log(success, 'ppp');
+                    if (!this.customerInfo) {
+                        this.$message.show({
+                            title: '该客户不存在',
+                            icon: 'none',
+                            variant: 'secondary'
+                        })
+                        return
+                    }
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        userId: this.customerInfo.userId,
+                        // type: this.creaseType,
+                        points: +this.points,
+                        note: this.note
+                    }
+                    point_option_post(data).then(res => {
+                        this.$message.success()
+                    })
+                    console.log(data, '...');
+                }
+            })
+
+
+        },
     }
 }
 </script>

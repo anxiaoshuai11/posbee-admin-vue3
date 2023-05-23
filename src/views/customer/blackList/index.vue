@@ -39,6 +39,11 @@
           <b-form-checkbox :value="item.id"></b-form-checkbox>
         </b-form-checkbox-group>
       </template>
+      <template #cell(createTime)="{ item }">
+        <div class="ws-noWrp">
+          <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+        </div>
+      </template>
       <!-- Column: Actions -->
       <template #cell(actions)="{ item }">
         <b-button variant="flat-primary" class="p-0" @click="editbtn(item)">编辑</b-button>
@@ -58,6 +63,7 @@ import {
   customer_black_update,
   customer_black_delete
 } from '@/api/modules/customer'
+import { formatAMPM } from '@/utils/time'
 import { tableCheck } from '@/mixins/tableCheck'
 import { mapState } from 'vuex'
 export default {
@@ -71,7 +77,7 @@ export default {
         { key: 'check', label: '', width: '50px' },
         { key: 'mobile', label: this.$t('mobile') },
         { key: 'remark', label: this.$t('remark') },
-        { key: 'createTime', label: this.$t('createdTime') },
+        { key: 'createTime', label: this.$t('creatTime') },
         { key: 'actions', label: this.$t('actions') },
       ],
       tableData: [],
@@ -87,6 +93,9 @@ export default {
       },
       totalRows: 0
     };
+  },
+  filters: {
+    formatAMPM
   },
   computed: {
     ...mapState('user', ['userInfo', 'merchantList']),
