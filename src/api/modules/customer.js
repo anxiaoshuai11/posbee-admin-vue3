@@ -52,3 +52,42 @@ export function updateCustomer(data) {
     data,
   })
 }
+
+
+// =================================== 客户 黑名单
+
+// 用户黑名单列表
+export function customer_list(data) {
+  return request({
+    url: 'mobile/black/page',
+    method: 'post',
+    data,
+  })
+}
+
+// 用户黑名单   新增
+export function customer_black_add(data) {
+  return request({
+    url: 'mobile/black/create',
+    method: 'post',
+    data,
+  })
+}
+
+// 用户黑名单   修改
+export function customer_black_update(data) {
+  return request({
+    url: 'mobile/black/update',
+    method: 'put',
+    data,
+  })
+}
+
+// 用户黑名单   删除
+export function customer_black_delete(data) {
+  return request({
+    url: 'mobile/black/remove/',
+    method: 'delete',
+    data,
+  })
+}

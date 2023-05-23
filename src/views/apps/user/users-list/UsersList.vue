@@ -9,16 +9,19 @@
                 placeholder="Search..."
               /> -->
         <!--群发消息-->
-        <b-button class="mr-2" variant="primary" @click="groupMsgBtn">
-          <!--Group message-->
+        <!-- <b-button class="mr-2" variant="primary" @click="groupMsgBtn">
           <span class="text-nowrap">{{ $t('groupMessage') }}</span>
-        </b-button>
+        </b-button> -->
         <b-link :to="{ name: 'apps-users-add' }">
           <b-button variant="primary" @click="isAddNewUserSidebarActive = true">
             <!--Add Customer-->
             <span class="text-nowrap">{{ $t('addCustomer') }}</span>
           </b-button>
         </b-link>
+        <b-dropdown id="dropdown-1" text="批量操作" variant="primary" class="m-md-2">
+          <b-dropdown-item>导入</b-dropdown-item>
+          <b-dropdown-item>导出</b-dropdown-item>
+        </b-dropdown>
       </div>
     </div>
 
@@ -29,14 +32,14 @@
         <b-col cols="12" md="4">
           <!--客户信息-->
           <b-form-group :label="$t('customerInfo')" label-for="input-default">
-            <b-form-input v-model="kewords" :placeholder="$t('placeholder.nameAndMobile')" />
+            <b-form-input v-model="queryParams.info" :placeholder="$t('placeholder.nameAndMobile')" />
           </b-form-group>
         </b-col>
         <b-col cols="12" md="4">
           <!--客户类型-->
-          <b-form-group :label="$t('orderStatus')" label-for="input-default">
-            <v-select v-model="orderStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-              :options="orderStatusOPtions" :clearable="false" />
+          <b-form-group label="客户类型" label-for="input-default">
+            <v-select v-model="type" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
+              :options="typeOPtions" :clearable="false" />
           </b-form-group>
         </b-col>
         <b-col cols="12" lg="4" md="4">
@@ -45,8 +48,9 @@
           <!--提交时间-->
           <b-form-group :label="$t('firstActiveTime')" label-for="input-default" class="xs-dis-none">
             <!--开始日期 / 结束日期-->
-            <el-date-picker v-model="datePicker" type="datetimerange" align="right" :start-placeholder="$t('startDate')"
-              :end-placeholder="$t('endDate')" format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
+            <el-date-picker v-model="firstdatePicker" type="datetimerange" align="right"
+              :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')" format="yyyy-MM-dd hh:mm:ss A"
+              :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </b-form-group>
         </b-col>
@@ -58,8 +62,9 @@
           <!--提交时间-->
           <b-form-group :label="$t('lastActiveTime')" label-for="input-default" class="xs-dis-none">
             <!--开始日期 / 结束日期-->
-            <el-date-picker v-model="datePicker" type="datetimerange" align="right" :start-placeholder="$t('startDate')"
-              :end-placeholder="$t('endDate')" format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
+            <el-date-picker v-model="lastdatePicker" type="datetimerange" align="right"
+              :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')" format="yyyy-MM-dd hh:mm:ss A"
+              :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </b-form-group>
           <div class="ml-lg-4 ml-md-1 ml-sm-0">
@@ -80,10 +85,10 @@
 
     <b-table ref="refUserListTable" class="position-relative" :items="list" responsive :fields="tableColumns"
       primary-key="id" show-empty :empty-text="$t('tableNoData')">
-      <template v-slot:head(check)="{item}">
-        <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+      <template v-slot:head(check)="{ item }">
+        <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
-      <template #cell(check)="{item}">
+      <template #cell(check)="{ item }">
         <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
           <b-form-checkbox :value="item.id"></b-form-checkbox>
         </b-form-checkbox-group>
@@ -169,7 +174,7 @@
         </b-col>
       </b-row>
     </div>
-   
+
 
 
 
@@ -198,21 +203,6 @@
 
 <script>
 import { getCustomerList } from '@/api/modules/customer'
-import {
-  BCard,
-  BRow,
-  BCol,
-  BFormInput,
-  BButton,
-  BTable,
-  BMedia,
-  BAvatar,
-  BLink,
-  BBadge,
-  BDropdown,
-  BDropdownItem,
-  BPagination,
-} from 'bootstrap-vue'
 import vSelect from 'vue-select'
 import store from '@/store'
 import { ref, onUnmounted } from '@vue/composition-api'
@@ -226,21 +216,6 @@ export default {
   components: {
     UsersListFilters,
     UserListAddNew,
-
-    BCard,
-    BRow,
-    BCol,
-    BFormInput,
-    BButton,
-    BTable,
-    BMedia,
-    BAvatar,
-    BLink,
-    BBadge,
-    BDropdown,
-    BDropdownItem,
-    BPagination,
-
     vSelect,
   },
   data() {
@@ -254,27 +229,38 @@ export default {
           pageNum: 1,
           pageSize: 10,
         },
+
+        info: ''
       },
+      type: '',
+      firstdatePicker: [],
+      lastdatePicker: [],
+      selectedArr: [],
+      isCheckAll: false,
       totalUsers: 0,
       list: [],
       tableColumns: [
         { key: 'check', label: '', width: '50px' },
         //Name
-        { key: 'username', label: this.$t('userName') },
+        { key: 'username', label: this.$t('userName'), sortable: true },
         //Mobile
         { key: 'mobile', label: this.$t('mobile') },
         { key: 'type', label: "客户类型" },
         { key: 'emil', label: this.$t('email') },
-        { key: 'inter', label:"积分" },
-         //Visit Nums
-         { key: 'visitNum', label: this.$t('visitNums') },
+        { key: 'inter', label: "积分" },
+        //Visit Nums
+        { key: 'visitNum', label: this.$t('activeNums') },
         //First Active Time
-        {key: 'firstActive', label: this.$t('firstActiveTime'),},
+        { key: 'firstActive', label: this.$t('firstActiveTime'), },
         //Last Active Time
-        { key: 'lastActive', label: this.$t('lastActiveTime'),},
+        { key: 'lastActive', label: this.$t('lastActiveTime'), },
         //actions
         { key: 'actions', label: this.$t('actions'), },
       ],
+      typeOPtions: [
+        { label: '普通客户', value: 1 },
+        { label: '注册会员', value: 2 },
+      ]
     }
   },
   computed: {
@@ -315,6 +301,34 @@ export default {
         of: this.totalUsers,
       }
     },
+    firstActStart() {
+      if (this.firstdatePicker?.length) {
+        return this.firstdatePicker[0]?.getTime()
+      }
+      return null
+    },
+    firstActEnd() {
+      if (this.firstdatePicker?.length) {
+        return this.firstdatePicker[1]?.getTime()
+      }
+      return null
+    },
+    lastActStart() {
+      if (this.lastdatePicker?.length) {
+        return this.lastdatePicker[0]?.getTime()
+      }
+      return null
+    },
+    lastActEnd() {
+      if (this.lastdatePicker?.length) {
+        return this.lastdatePicker[1]?.getTime()
+      }
+      return null
+    },
+    userType() {
+      let obj = this.typeOPtions.find(item => item.label === this.type.label)
+      return obj?.value || ''
+    }
   },
   watch: {
     isOpenSms() {
@@ -332,7 +346,15 @@ export default {
   },
   methods: {
     getCustomerList() {
-      const params = JSON.parse(JSON.stringify(this.queryParams))
+      let data = {
+        firstActBegin: this.firstActStart,
+        firstActEnd: this.firstActEnd,
+        lastActBegin: this.lastActStart,
+        lastActEnd: this.lastActEnd,
+        type: this.userType,
+        ...this.queryParams
+      }
+      const params = JSON.parse(JSON.stringify(data))
       //All
       if (params.isOpenSms == this.$t('all')) {
         params.isOpenSms = 2
@@ -343,6 +365,7 @@ export default {
         //No
         params.isOpenSms = 0
       }
+      console.log(params, '查询');
       getCustomerList(params).then((res) => {
         this.totalUsers = res.total
         // this.list = res.records
@@ -354,7 +377,36 @@ export default {
       this.$router.push({
         path: '/apps/users/group'
       })
-    }
+    },
+    queryList() {
+      this.getCustomerList()
+    },
+    mobileDateChange(val) {
+      if (val.hasOwnProperty('beginDate') || val.hasOwnProperty('endDate')) {
+        this.datePicker = [
+          val.beginDate,
+          val.endDate
+        ]
+      }
+    },
+    resetSearchBtn() {
+        this.$refs['MobileDatePicker'].clearDate()
+        this.firstdatePicker = [],
+        this.lastdatePicker = [],
+        this.type = null,
+        this.queryParams = {
+          isOpenSms: this.$t('all'),
+          merchantId: this.$store.state.user.userInfo.merchantId,
+          pageVO: {
+            pageNum: 1,
+            pageSize: 10,
+          },
+          info: ''
+        }
+      this.getCustomerList()
+    },
+    checkAllChange() { },
+    checkboxChangeFun() { },
   },
 }
 </script>

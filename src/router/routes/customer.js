@@ -41,6 +41,7 @@ export default [
       breadcrumb: [
         {
           text: 'customer',
+          to: '/apps/users/list'
         },
         {
           text: 'details',
@@ -58,6 +59,7 @@ export default [
       breadcrumb: [
         {
           text: 'customer',
+          to: '/apps/users/list'
         },
         {
           text: 'edit',
@@ -75,7 +77,7 @@ export default [
       breadcrumb: [
         {
           text: 'customer',
-          to: '/customer'
+          to: '/apps/users/list'
         },
         {
           text: 'add',
@@ -93,6 +95,7 @@ export default [
       breadcrumb: [
         {
           text: 'customer',
+          // to: '/apps/users/list'
         },
         {
           text: 'groupMessage',

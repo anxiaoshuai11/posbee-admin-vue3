@@ -399,7 +399,7 @@
   "SMSOpen": "开启短信",
   "groupMessage": "分组消息",
   "addCustomer": "新增客户",
-  "visitNums": "访问次数",
+  "activeNums": "活跃次数",
   "firstActiveTime": "首次活跃时间",
   "lastActiveTime": "最近活跃时间",
   "addNewUser": "新增用户",

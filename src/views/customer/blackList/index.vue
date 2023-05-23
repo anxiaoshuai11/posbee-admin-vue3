@@ -3,8 +3,8 @@
     <div class="w-100 px-40 pt-40 d-flex justify-content-between">
       <SubTitle title="黑名单"></SubTitle>
       <div>
-        <b-button class="mr-2" size="md" variant="primary" @click="isAddModal = true">添加黑名单</b-button>
-        <b-button size="md" variant="primary">解除黑名单</b-button>
+        <b-button class="mr-2" size="md" variant="primary" @click="$refs.addModal.isAddModal = true">添加黑名单</b-button>
+        <b-button size="md" variant="primary" @click="removeBtn(0)">解除黑名单</b-button>
       </div>
     </div>
     <!-- search form-->
@@ -13,12 +13,11 @@
         <b-col class="d-flex align-items-center flex-wrap">
           <!--手机号-->
           <b-form-group :label="$t('mobile')" label-for="input-default">
-            <b-form-input v-model="kewords" :placeholder="$t('placeholder.nameAndMobile')"/>
+            <b-form-input v-model="mobile" :placeholder="$t('placeholder.nameAndMobile')" />
           </b-form-group>
           <div class="ml-lg-4 ml-md-1 ml-sm-0">
             <!--查询-->
-            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
-                      @click="queryList">
+            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
               {{ $t('query') }}
             </b-button>
             <!--重置-->
@@ -30,67 +29,162 @@
       </b-row>
     </b-form>
     <!-- table -->
-    <b-table ref="blackListTable" class="position-relative" :items="list" responsive :fields="tableColumns"
-             primary-key="id" show-empty :empty-text="$t('tableNoData')">
+    <b-table ref="blackListTable" class="position-relative" :items="tableData" responsive :fields="tableColumns"
+      primary-key="id" show-empty :empty-text="$t('tableNoData')">
       <template v-slot:head(check)="{ item }">
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{ item }">
-        <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
+        <b-form-checkbox-group v-model="tableChecked">
           <b-form-checkbox :value="item.id"></b-form-checkbox>
         </b-form-checkbox-group>
       </template>
       <!-- Column: Actions -->
-      <template #cell(actions)="data">
-        <b-button variant="flat-primary" class="p-0" @click="editbtn">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="">解除黑名单</b-button>
+      <template #cell(actions)="{ item }">
+        <b-button variant="flat-primary" class="p-0" @click="editbtn(item)">编辑</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="removeBtn([item.id])">解除黑名单</b-button>
       </template>
     </b-table>
-    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => { }"/>
+    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => { }" />
 
-    <AddModal :isAddModal="isAddModal"></AddModal>
+    <AddModal ref="addModal" @confirm="confirmBtn"></AddModal>
   </div>
 </template>
 <script>
-  import AddModal from "./components/Add.vue";
-
-  export default {
-    components: {
-      AddModal
-    },
-    data() {
-      return {
-        tableColumns: [
-          {key: 'check', label: '', width: '50px'},
-          {key: 'mobile', label: this.$t('mobile')},
-          {key: 'notes', label: this.$t('notes')},
-          {key: 'createdTime', label: this.$t('createdTime')},
-          {key: 'actions', label: this.$t('actions')},
-        ],
-        list: [
-          {mobile: "2552146-44", notes: "霸王餐", createdTime: "2022-12-09 09:26 PM"},
-          {mobile: "2552146-44", notes: "霸王餐", createdTime: "2022-12-09 09:26 PM"},
-        ],
-        isAddModal: false,
-        kewords: '',
-        orderStatusOptions: [],
-        orderStatus: '',
-        datePicker: [],
-        isCheckAll: false
-      };
-    },
-    methods: {
-      editbtn() {
+import AddModal from "./components/Add.vue";
+import {
+  customer_list,
+  customer_black_add,
+  customer_black_update,
+  customer_black_delete
+} from '@/api/modules/customer'
+import { tableCheck } from '@/mixins/tableCheck'
+import { mapState } from 'vuex'
+export default {
+  components: {
+    AddModal
+  },
+  mixins: [tableCheck],
+  data() {
+    return {
+      tableColumns: [
+        { key: 'check', label: '', width: '50px' },
+        { key: 'mobile', label: this.$t('mobile') },
+        { key: 'remark', label: this.$t('remark') },
+        { key: 'createTime', label: this.$t('createdTime') },
+        { key: 'actions', label: this.$t('actions') },
+      ],
+      tableData: [],
+      mobile: '',
+      orderStatusOptions: [],
+      orderStatus: '',
+      datePicker: [],
+      // isCheckAll: false,
+      tableChecked: [],
+      pagination: {
+        pageSize: 10,
+        pageNum: 1,
       },
-      mobileDataChange() {
-      },
+      totalRows: 0
+    };
+  },
+  computed: {
+    ...mapState('user', ['userInfo', 'merchantList']),
+  },
+  mounted() {
+    this.getList()
+  },
+  methods: {
+    getList() {
+      let data = {
+        condition: {
+          isDelete: 0,
+          merchantId: this.userInfo.merchantId,
+          mobile: this.mobile
+        },
+        // order:{  排序  asc：false 倒序 
+        //   asc:false,
+        //   column: 'mobile'
+        // },
+        ...this.pagination
+      }
+      customer_list(data).then(res => {
+        console.log(res, '黑名单');
+        this.tableData = res.list
+        this.totalRows = res.total
+      })
+    },
+    queryList() {
+      this.getList()
+    },
+    resetSearchBtn() {
+      this.mobile = ''
+      this.getList()
+    },
+    //编辑
+    editbtn(val) {
+      this.$refs.addModal.paramsList = val
+      this.$refs.addModal.isAddModal = true
+    },
+    //删除/批量删除
+    removeBtn(id) {
+      let ids = id || this.tableChecked
+      if (!ids.length) {
+        this.$message.show({
+          title: '请先勾选相关内容',
+          icon: 'none',
+          variant: 'secondary'
+        })
+        return
+      }
+      console.log(ids, 'remove');
+      this.$bus.$emit('confirmModal', {
+        visible: true,
+        content: '确认要将客户解除黑名单？解除后客户将可以正常使用客户相关功能',
+        confirmCallback: ({ hideModal, showSubmitLoading }) => {
+          showSubmitLoading(true)
+          customer_black_delete({
+            merchantId: this.userInfo.merchantId,
+            ids
+          }).then(() => {
+            this.getList()
+            showSubmitLoading(false)
+            hideModal()
+            this.$message.success()
+          })
+        },
+      })
+    },
+    checkAllChange() { },
+    // 添加黑名单
+    confirmBtn({ hideModal, showSubmitLoading }, val) {
+      let data = {
+        ...val,
+        merchantId: this.userInfo.merchantId,
+      }
+      showSubmitLoading(true)
+      if (val.id) {
+        customer_black_update(data).then(res => {
+          this.$message.success()
+          showSubmitLoading(false)
+          hideModal()
+        })
+      } else {
+        customer_black_add(data).then(res => {
+          this.$message.success()
+          showSubmitLoading(false)
+          hideModal()
+        })
+      }
+      this.getList()
     }
   }
+}
 
 
 </script>
 <style lang="scss" scoped>
-  .resetBtn {
-    margin-left: 20px;
-  }
+.resetBtn {
+  margin-left: 20px;
+}
 </style>
