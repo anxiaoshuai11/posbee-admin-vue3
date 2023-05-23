@@ -38,6 +38,11 @@
         type: Boolean,
         default: false
       },
+      //当前文件列表
+      fileList: {
+        type: Array,
+        default: () => []
+      },
       //指定文件夹路径
       folder: {
         type: String,
@@ -46,7 +51,7 @@
     },
     data() {
       return {
-        fileList: [],
+        // fileList: [],
         //文件格式
         fileFormat: []
       }
@@ -80,10 +85,10 @@
           name: file.name,
           url: ''
         }
-        if(this.limit === 1){
-          this.fileList = [obj]
+        if(this.limit === 1) {
+          this.$emit('update:fileList', [obj])
         }else{
-          this.fileList.push(obj)
+          //暂时支持单个文件上传
         }
         //自动上传服务器
         if(this.autoUpload){
