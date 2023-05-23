@@ -339,3 +339,13 @@ export function publish_updates(data) {
     data
   })
 }
+
+//导入口味加料库/material/import
+export function material_import(data) {
+  return request({
+    url: `material/import`,
+    method: 'post',
+    data
+  })
+}
+

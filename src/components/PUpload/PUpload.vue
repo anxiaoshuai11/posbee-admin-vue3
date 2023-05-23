@@ -145,18 +145,29 @@
           return
         }
         this.showLoading = true
-        this.$refs.cropper.getCropBlob(data => {
+        this.$refs.cropper.getCropBlob(blob => {
           let fileName = `${Date.now()}.jpeg`
-          const formData = new FormData();
-          formData.append('file', data, fileName); //将文件添加至表单数据中
-          //上传的文件夹路径
-          formData.append('folder', this.folder);
-          common_upload(formData).then(res => {
-            this.$emit('update:fileList', [...this.fileList, { name:fileName, url: res}])
-            this.showLoading = false
-            this.cropperVisible = false
-            this.imgURL = ''
+
+          this.blobToFile(blob, fileName).then(file => {
+            common_upload(file, this.folder).then(res => {
+              console.log('====获取到图片链接了', res)
+              this.$emit('update:fileList', [...this.fileList, { name:fileName, url: res.Location}])
+              this.showLoading = false
+              this.cropperVisible = false
+              this.imgURL = ''
+            })
           })
+          // const formData = new FormData();
+          // formData.append('file', blob, fileName); //将文件添加至表单数据中
+          //上传的文件夹路径
+          // formData.append('folder', this.folder);
+        })
+      },
+      blobToFile(theBlob, fileName) {
+        return new Promise((resolve, reject) => {
+          theBlob.lastModifiedDate = new Date();
+          theBlob.name = fileName;
+          resolve(theBlob)
         })
       },
       beforeUploadFun(file) {

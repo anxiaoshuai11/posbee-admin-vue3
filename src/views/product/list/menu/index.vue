@@ -116,7 +116,7 @@
       ...mapState('user', ['merchantDetail']),
       orders() {
         return  {
-          asc: this.sortDesc,
+          asc: !this.sortDesc,
           column: this.sortBy
         }
       }

@@ -105,7 +105,6 @@
         tableChecked: [],
         //排序类型
         sortBy: 'createTime',
-        //默认降序
         sortDesc: true,
         pagination: {
           pageNum: 1,
@@ -118,7 +117,7 @@
       ...mapState('user', ['merchantDetail']),
       orders() {
         return  {
-          asc: this.sortDesc,
+          asc: !this.sortDesc,
           column: this.sortBy
         }
       }

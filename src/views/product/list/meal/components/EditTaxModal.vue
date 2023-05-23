@@ -82,7 +82,6 @@
           mealName: '',
           merchantId: this.merchantDetail.merchantId
         }).then(res => {
-          console.log('==checkedList==', res)
           this.checkedList = this.tableChecked.map(id => {
             return res.find(item => item.mealId === id)
           })

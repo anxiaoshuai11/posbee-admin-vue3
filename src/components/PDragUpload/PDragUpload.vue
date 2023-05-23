@@ -10,7 +10,9 @@
     >
       <div class="iconWrp" v-show="!fileList.length">
         <feather-icon size="40" icon="PlusIcon" style="color: #D9D9D9"/>
-        <div class="el-upload__text mt-20">将文件拖到此处，或<em> 点击上传</em></div>
+        <div class="el-upload__text mt-20" v-if="!$slots.default">将文件拖到此处，或<em> 点击上传</em></div>
+        <!--自定义上传输入框的文案-->
+        <slot slot="upload_text"></slot>
       </div>
       <div class="fileWrp">
         <div class="w-100 d-flex justify-content-center" v-for="(item, index) in fileList" :key="index">{{item.name}}</div>
@@ -21,6 +23,7 @@
 
 <script>
   import {common_upload} from '@/api/modules/upload'
+
   export default {
     props: {
       //限制文件个数(目前只支持上传单个文件)
@@ -46,7 +49,7 @@
       //指定文件夹路径
       folder: {
         type: String,
-        default: 'uploadExcel'
+        default: 'uploadExcel/common'
       }
     },
     data() {
@@ -83,7 +86,8 @@
         }
         let obj = {
           name: file.name,
-          url: ''
+          url: '',
+          file
         }
         if(this.limit === 1) {
           this.$emit('update:fileList', [obj])
@@ -98,14 +102,28 @@
       },
       //上传服务器
       commonUpload(callback) {
+        let proArr = []
+        let list = []
         this.fileList.map(item => {
-          const formData = new FormData();
-          formData.append('file', data, item.name) //将文件添加至表单数据中
-          //上传的文件夹路径
-          formData.append('folder', this.folder)
-          common_upload(formData).then(res => {
-            callback && callback(res)
-          })
+          proArr.push(new Promise((resolve, reject) => {
+            // const formData = new FormData();
+            // formData.append('file', item.file, item.name) //将文件添加至表单数据中
+            //上传的文件夹路径
+            // formData.append('folder', this.folder)
+            common_upload(item.file, this.folder).then(res => {
+              item.url = res?.Location || ''
+              list.push(item)
+              resolve(res)
+            }).catch(err => {
+              reject(err)
+            })
+          }))
+        })
+        Promise.all(proArr).then(res => {
+          callback && callback(list)
+          this.$emit('update:fileList', list)
+        }).catch(err => {
+          callback && callback(err)
         })
       }
     }
