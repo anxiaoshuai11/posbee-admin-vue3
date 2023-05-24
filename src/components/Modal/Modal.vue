@@ -5,6 +5,7 @@
     :no-close-on-backdrop="noCloseOnBackdrop"
     centered
     :size="size"
+    :modal-class="modalClass"
   >
     <template v-slot:modal-header>
       <div class="d-flex w-100 justify-content-between align-items-center">
@@ -19,10 +20,7 @@
         >
       </div>
     </template>
-    <div
-      v-if="modalType === 'confirm'"
-      class="mt-8 mb-28"
-    >
+    <div v-if="modalType === 'confirm'" class="mt-8 mb-28">
       {{ content }}
     </div>
     <slot v-if="modalType !== 'confirm'" />
@@ -88,7 +86,7 @@ export default {
       type: Boolean,
       default: true,
     },
-    // modal的尺寸
+    // modal的尺寸:sm\md\lg\xl
     size: {
       type: String,
       default: 'lg',
@@ -101,6 +99,11 @@ export default {
     cancelText: {
       type: String,
       default: '',
+    },
+    //modal对话框容器样式
+    modalClass: {
+      type: String,
+      default: ''
     },
     value: {
       type: Boolean,
@@ -168,9 +171,10 @@ export default {
     height: 2rem;
     cursor: pointer;
   }
-/*  @media (min-width: 992px) {
-    .modal-dialog {
-      max-width: 1000px;
+/*  .modal-class{
+    .modal-lg{
+      max-width: 1200px !important;
     }
   }*/
+
 </style>

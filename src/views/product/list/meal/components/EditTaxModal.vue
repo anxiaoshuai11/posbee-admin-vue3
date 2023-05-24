@@ -17,14 +17,16 @@
           <div class="p-28 h-24vh">
             <b-form-checkbox-group v-model="mealIds" class="d-flex flex-column">
               <b-form-checkbox class="mb-28" :value="item.mealId" v-for="item in checkedList" :key="item.mealId">
-                {{item.name}}
+                <span>{{item.name}}</span>
+                <span v-if="item.taxExtendEnable">（税继承父级）</span>
               </b-form-checkbox>
             </b-form-checkbox-group>
           </div>
         </vue-perfect-scrollbar>
+        <div class="mt-20 color999">*餐品的税设置如果为继承父级，如果选择的选项与父级的不一致，则点击确认后会将对应的餐品的税设置调整为独立配置。</div>
       </b-col>
     </b-row>
-    <b-row class="d-flex justify-content-center my-40">
+    <b-row class="d-flex justify-content-center">
       <b-col lg="9" md="10" sm="12">
         <div class="mb-20">税</div>
         <vue-perfect-scrollbar
@@ -82,7 +84,6 @@
           mealName: '',
           merchantId: this.merchantDetail.merchantId
         }).then(res => {
-          console.log('==checkedList==', res)
           this.checkedList = this.tableChecked.map(id => {
             return res.find(item => item.mealId === id)
           })

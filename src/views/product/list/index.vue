@@ -7,6 +7,7 @@
           v-show="activeIndex !== 0"
           size="md"
           variant="primary"
+          @click="$refs.ImportExportPopup.visible = true"
         >导入导出</b-button>
         <b-button
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"

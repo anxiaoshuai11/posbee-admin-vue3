@@ -46,6 +46,13 @@
         return this.removePaddingX ? 'px-0' : ''
       }
     },
+    watch: {
+      activeIndex(newVal) {
+        this.$nextTick(() => {
+          this.tabChange(newVal)
+        })
+      }
+    },
     mounted() {
       let nodeArr = this.$refs['tab']
       let arr = this.tabArr.map((item, index) => {
