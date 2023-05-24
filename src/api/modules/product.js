@@ -277,6 +277,14 @@ export function meal_import(data) {
     data
   })
 }
+//同名餐品则需要手动选择所需要更新的数据/meal/import/update
+export function meal_import_update(data) {
+  return request({
+    url: `meal/import/update`,
+    method: 'post',
+    data
+  })
+}
 
 /*====================口味加料库===========================*/
 

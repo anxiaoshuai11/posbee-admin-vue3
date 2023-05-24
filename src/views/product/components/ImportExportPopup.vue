@@ -72,18 +72,26 @@
       @confirm="importFun"
       @cancel="closeTypeModalFun">
     </TypeModal>
-    <!--解决冲突-->
+    <!--口味加料库冲突-->
     <ChargingConflictModal
       ref="ChargingConflictModal"
       :conflictTable="conflictTable"
       @conflictChange="chargingConflictChange"
     ></ChargingConflictModal>
+    <!--餐品冲突-->
+    <MealConflictModal
+      ref="MealConflictModal"
+      :conflictTable="conflictTable"
+      @conflictChange="mealConflictChange"
+    >
+    </MealConflictModal>
   </PSidebar>
 </template>
 
 <script>
   import TypeModal from './TypeModal'
   import ChargingConflictModal from './ChargingConflictModal'
+  import MealConflictModal from './MealConflictModal'
   import {mapState} from 'vuex'
   import {
     material_import,
@@ -93,7 +101,8 @@
   export default {
     components: {
       TypeModal,
-      ChargingConflictModal
+      ChargingConflictModal,
+      MealConflictModal
     },
     data() {
       this.modeOptions = [
@@ -174,10 +183,10 @@
           type: this.importType,
           xlsUrl: this.xlsUrl
         }).then(res => {
-          clearInterval(this.progressInter)
           this.importStatus = 'success'
           //是否有冲突
           if(res?.length) {
+            clearInterval(this.progressInter)
             this.conflictTable = res || []
             this.$refs.ChargingConflictModal.visible = true
           }else {
@@ -194,7 +203,10 @@
           type: this.importType,
           xlsUrl: this.xlsUrl
         }).then(res => {
-
+          if(res?.length) {
+            this.conflictTable = res || []
+            this.$refs.MealConflictModal.visible = true
+          }
         })
       },
       typeChangeFun(val) {
@@ -211,7 +223,14 @@
         }
         this.progressNum()
         this.$refs.ChargingConflictModal.visible = false
-      }
+      },
+      mealConflictChange(val) {
+        if(val.length) {
+          return
+        }
+        this.progressNum()
+        this.$refs.ChargingConflictModal.visible = false
+      },
     }
   }
 

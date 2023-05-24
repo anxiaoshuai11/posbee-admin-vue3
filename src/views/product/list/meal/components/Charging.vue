@@ -52,7 +52,7 @@
     data() {
       this.tableColumns = [
         {key: 'sort', label: ''},
-        {key: 'name', label: '口味加料库名称'},
+        {key: 'materialName', label: '口味加料库名称'},
         {key: 'optionListText', label: '口味加料库选项'},
         {key: 'actions', label: '操作'},
       ]
@@ -62,7 +62,12 @@
     },
     watch: {
       initData(newVal) {
-        this.sortList = newVal.materialAssList || []
+        this.sortList = (newVal.materialAssList || []).map(item => {
+          item.optionListText = item.optionList?.map(obj => {
+            return `${obj.name}(¥${Number(obj.price) / 100})`
+          }).join('、')
+          return item
+        })
       }
     },
     mounted() {
