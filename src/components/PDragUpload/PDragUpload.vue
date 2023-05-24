@@ -56,10 +56,10 @@
         type: Boolean,
         default: false
       },
-      //指定文件夹路径
+      //指定文件夹路径(必填)
       folder: {
         type: String,
-        default: 'uploadExcel/common'
+        default: 'common-files'
       }
     },
     data() {
@@ -90,7 +90,7 @@
           })
         },
         immediate: true
-      }
+      },
     },
     methods: {
       beforeUploadFun(file) {

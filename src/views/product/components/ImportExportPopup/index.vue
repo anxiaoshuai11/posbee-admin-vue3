@@ -9,8 +9,7 @@
       <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" removePaddingX>
         <template slot="right">
           <b-button
-            @click=""
-            class=""
+            @click="menuExportFun"
             variant="success"
           >导出菜单
           </b-button>
@@ -25,6 +24,8 @@
 <script>
   import ImportMenu from './ImportMenu'
   import ImportMealImage from './ImportMealImage'
+  import {mapState} from 'vuex'
+  import {menu_product_export} from '@/api/modules/product'
 
   export default {
     components: {
@@ -41,6 +42,9 @@
         activeIndex: 0,
       }
     },
+    computed: {
+      ...mapState('user', ['merchantDetail'])
+    },
     watch: {
       visible(newVal) {
         if(!newVal) {
@@ -56,6 +60,12 @@
       closePopup() {
         this.visible = false
       },
+      menuExportFun() {
+        const {merchantId} = this.merchantDetail
+        menu_product_export(merchantId).then(res => {
+          console.log("===res===r", res)
+        })
+      }
     }
   }
 

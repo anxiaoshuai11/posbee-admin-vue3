@@ -4,7 +4,11 @@
       <b-col lg="6" md="10" sm="12">
         <section v-show="step === 1">
           <div class="d-flex flex-column align-items-center mt-10vh" >
-            <PDragUpload ref="fileUpload" folder="uploadExcel/product" :fileList.sync="fileList"></PDragUpload>
+            <PDragUpload
+              ref="fileUpload"
+              folder="uploadExcel/product"
+              :fileList.sync="fileList">
+            </PDragUpload>
             <div class="mt-40">
               <span>请根据模版格式导入餐品，</span>
               <a href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/%E5%AF%BC%E5%85%A5%E8%8F%9C%E5%8D%95.xlsx">下载Excel模版</a>

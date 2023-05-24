@@ -146,6 +146,13 @@ export function menu_update(data) {
     data
   })
 }
+//导出菜单[批量处理-导出导入]/menu/product/menu/export/{merchantId}
+export function menu_product_export(merchantId) {
+  return request({
+    url: `menu/product/menu/export/${merchantId}`,
+    method: 'get'
+  })
+}
 
 /*====================菜单分组===========================*/
 //分页获取菜单分组列表/menu/page/child
@@ -311,6 +318,16 @@ export function meal_image_import_list(data) {
     data
   })
 }
+
+//批量导入修改对应餐品ids的图片地址[批量操作-导入餐品图片]/meal/image/import/batch
+export function meal_image_import_batch(data) {
+  return request({
+    url: `meal/image/import/batch`,
+    method: 'post',
+    data
+  })
+}
+
 
 /*====================口味加料库===========================*/
 
