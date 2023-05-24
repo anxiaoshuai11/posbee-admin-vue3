@@ -1,7 +1,7 @@
 <template>
   <Modal
     v-model="visible"
-    title="口味加料库"
+    title="餐品"
     size="lg"
     cancelText="跳过"
     confirmText="确认"
@@ -11,7 +11,7 @@
   >
     <b-row class="d-flex justify-content-center mb-40">
       <b-col lg="11" md="12" sm="12">
-        <div class="my-20">口味加料库：同名口味加料库则需要您手动选择所要更新的数据。</div>
+        <div class="my-20">餐品：同名餐品需要您手动选择所要更新的数据。</div>
         <div class="table-header d-flex align-items-center">
           <div
             class="px-20 ws-noWrp"
@@ -34,7 +34,7 @@
             </div>
             <div class="px-20 my-12">
               <div class="promptWrp px-20 py-12">
-                <span class="text-danger">后台已存在该同名口味加料库，您想要更新以下后台对应中的哪一条？请选择：</span>
+                <span class="text-danger">后台已存在该同名餐品，您想要更新以下后台对应中的哪一条？请选择：</span>
               </div>
             </div>
             <div class="conflict-item" v-for="(item, index) in table.conflictList" :key="index">
@@ -95,14 +95,15 @@
         {key: 'actions', label: '操作',width: '80px'}
       ]
       return {
-        visible: true
+        visible: false
       }
     },
     computed: {
       ...mapState('user', ['merchantDetail'])
     },
     methods: {
-      submitFun() {
+      submitFun({showSubmitLoading}) {
+        showSubmitLoading(true)
         let list = []
         //保存当前勾选冲突加料库对应的父rowIndex
         let fatherRowIndex = []
@@ -122,6 +123,7 @@
           list,
           merchantId: this.merchantDetail.merchantId
         }).then(res => {
+          showSubmitLoading(false)
           this.$message.success()
           //过滤掉已经操作过的
           let newConflictArr = this.conflictTable.filter(item => {
@@ -129,6 +131,8 @@
           })
           //更新处理的进度
           this.$emit('conflictChange', newConflictArr)
+        }).catch(err => {
+          showSubmitLoading(false)
         })
       },
       showDefaultColumnFun(column) {

@@ -24,8 +24,8 @@
                   <b-form-radio-group
                     v-model="importType"
                     :options="modeOptions"
-                    class=""
                     @change="typeChangeFun"
+                    :disabled="importStatus === 'success'"
                   />
                 </b-form-group>
               </div>
@@ -43,8 +43,8 @@
               <b-progress v-model="importProgress" show-value animated max="100"/>
             </div>
             <div class="mt-120" v-show="importStatus">
-              <b-button class="cancel-btn px-32" variant="outline-primary" @click="step = 1">返回</b-button>
-              <b-button v-if="importStatus === 'error'" class="px-32 ml-40"  variant="primary" @click="">重试</b-button>
+              <b-button class="cancel-btn px-32" variant="outline-primary" @click="goBackFun">返回</b-button>
+              <b-button v-if="importStatus === 'error'" class="px-32 ml-40"  variant="primary" @click="retryFun">重试</b-button>
             </div>
           </div>
         </section>
@@ -80,7 +80,8 @@
     material_import_update,
     material_import,
     meal_import,
-    menu_import
+    menu_import,
+    menu_child_import
   } from '@/api/modules/product'
 
   export default {
@@ -169,6 +170,8 @@
             clearInterval(this.progressInter)
             this.conflictTable = res || []
             this.$refs.MealConflictModal.visible = true
+          }else {
+            this.menuImport()
           }
         }).catch(err => {
           this.importStatus = 'error'
@@ -177,7 +180,20 @@
       //导入菜单
       menuImport() {
         menu_import(this.importParams).then(res => {
-
+          this.menuChildImport()
+        }).catch(err => {
+          this.importStatus = 'error'
+        })
+      },
+      //导入菜单分组
+      menuChildImport() {
+        menu_child_import(this.importParams).then(res => {
+          this.importProgress = 100
+          setTimeout(() => {
+            this.importStatus = 'success'
+          }, 1000)
+        }).catch(err => {
+          this.importStatus = 'error'
         })
       },
       typeChangeFun(val) {
@@ -201,8 +217,22 @@
           return
         }
         this.progressNum()
+        this.menuImport()
         this.$refs.MealConflictModal.visible = false
       },
+      //返回
+      goBackFun() {
+        ['importStatus', 'importType', 'conflictTable', 'importProgress'].map(key => {
+          this[key] = this.$options.data()[key]
+        })
+        this.step = 1
+      },
+      retryFun() {
+        ['importStatus', 'importType', 'conflictTable', 'importProgress'].map(key => {
+          this[key] = this.$options.data()[key]
+        })
+        this.importFun()
+      }
     }
   }
 

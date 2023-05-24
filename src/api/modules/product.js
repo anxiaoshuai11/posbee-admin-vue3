@@ -173,6 +173,14 @@ export function menu_batch_update_channel(data) {
     data
   })
 }
+//导入菜单分组/menu/child/import
+export function menu_child_import(data) {
+  return request({
+    url: `menu/child/import`,
+    method: 'post',
+    data
+  })
+}
 
 
 /*====================餐品===========================*/

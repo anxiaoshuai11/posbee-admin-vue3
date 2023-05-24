@@ -91,7 +91,8 @@
       ...mapState('user', ['merchantDetail'])
     },
     methods: {
-      submitFun() {
+      submitFun({showSubmitLoading}) {
+        showSubmitLoading(true)
         let list = []
         //保存当前勾选冲突加料库对应的父rowIndex
         let fatherRowIndex = []
@@ -111,6 +112,7 @@
           list,
           merchantId: this.merchantDetail.merchantId
         }).then(res => {
+          showSubmitLoading(false)
           this.$message.success()
           //过滤掉已经操作过的
           let newConflictArr = this.conflictTable.filter(item => {
@@ -118,6 +120,8 @@
           })
           //更新处理的进度
           this.$emit('conflictChange', newConflictArr)
+        }).catch(err => {
+          showSubmitLoading(false)
         })
       }
     }
