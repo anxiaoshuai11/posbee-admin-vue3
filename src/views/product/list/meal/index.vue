@@ -101,7 +101,7 @@
       </template>
       <template #cell(image)="{item}">
         <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
-          <img v-if="item.image" :src="item.image" alt="">
+          <b-img width="50px" v-if="item.image" :src="item.image" alt=""/>
         </b-link>
       </template>
       <template #cell(name)="{item}">

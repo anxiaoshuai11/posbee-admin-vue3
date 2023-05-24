@@ -64,10 +64,10 @@
                 </b-form-checkbox-group>
               </template>
               <template #cell(imageUrl)="{item}">
-                <img style="width: 50px; height: 50px;" :src="item.imageUrl" alt="">
+                <b-img width="50px" :src="item.imageUrl" alt=""/>
               </template>
               <template #cell(name)="{item}">
-                <b-form-input v-model="item.name" placeholder="请输入口味加料库名称"/>
+                <b-form-input v-model="item.name" :disabled="item.disabled" placeholder="请输入口味加料库名称"/>
               </template>
               <template #cell(assMeal)="{item}">
                 <div>{{item.assMeal || '—'}}</div>
@@ -202,6 +202,9 @@
         })
       },
       importBatchFun() {
+        if(!this.tableChecked){
+          return
+        }
         this.submitLoading = true
         let importList = this.tableChecked.map(ind => {
           return this.tableData.find(item => item.index === ind)
@@ -226,10 +229,24 @@
             type: this.importType,
             merchantId: this.merchantDetail.merchantId
           }).then(res => {
+            this.$message.success('导入处理成功')
             this.submitLoading = false
+            this.setImportState(importList)
           }).catch(err => {
             this.submitLoading = false
           })
+        })
+      },
+      //标记导入的状态
+      setImportState(list) {
+        this.tableData = this.tableData.map(item => {
+          let obj = list.find(val => val.index === item.index)
+          if(obj){
+            item.importState = '处理成功'
+            item.disabled = true
+            this.tableChecked = this.tableChecked.filter(ind => ind !== item.index)
+          }
+          return item
         })
       }
     }

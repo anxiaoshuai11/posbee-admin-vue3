@@ -78,7 +78,7 @@
         return {
           typeName: this.isImage ? '图片' : '文件',
           acceptText: accept ? accept : (type === 'image' ? 'image/jpeg,image/jpg,image/png,image/gif,image/bmp' : '.xlsx,.xls'),
-          limitMB: this.isImage ? 10 : 20
+          limitMB: this.isImage ? 20 : 40
         }
       }
     },
