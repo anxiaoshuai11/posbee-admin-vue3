@@ -36,6 +36,7 @@
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"
       hover
+      borderless
       :empty-text="$t('tableNoData')"
     >
       <b-thead>

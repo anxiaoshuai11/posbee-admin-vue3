@@ -67,21 +67,33 @@
         </b-col>
       </b-row>
     </div>
-    <TypeModal ref="TypeModal" @confirm="importFun" @cancel="closeTypeModalFun"></TypeModal>
-    <SameModal ref="SameModal"></SameModal>
+    <TypeModal
+      ref="TypeModal"
+      @confirm="importFun"
+      @cancel="closeTypeModalFun">
+    </TypeModal>
+    <!--解决冲突-->
+    <ChargingConflictModal
+      ref="ChargingConflictModal"
+      :conflictTable="conflictTable"
+      @conflictChange="chargingConflictChange"
+    ></ChargingConflictModal>
   </PSidebar>
 </template>
 
 <script>
   import TypeModal from './TypeModal'
-  import SameModal from './SameModal'
+  import ChargingConflictModal from './ChargingConflictModal'
   import {mapState} from 'vuex'
-  import {material_import} from '@/api/modules/product'
+  import {
+    material_import,
+    meal_import
+  } from '@/api/modules/product'
 
   export default {
     components: {
       TypeModal,
-      SameModal
+      ChargingConflictModal
     },
     data() {
       this.modeOptions = [
@@ -101,7 +113,11 @@
         importType: 1,
         //导入进度
         importProgress: 0,
-        importStatus: ''
+        importStatus: '',
+        //冲突的数组
+        conflictTable: [],
+        //上传文件的url
+        xlsUrl: ''
       }
     },
     computed: {
@@ -137,35 +153,48 @@
         }
         this.progressNum()
         this.$refs.fileUpload.commonUpload((val) => {
-          this.materialImport(val[0].url)
+          this.xlsUrl = val[0].url
+          this.materialImport()
         })
       },
       progressNum() {
         clearInterval(this.progressInter)
         this.progressInter = setInterval(() => {
-          if(this.importProgress > 95) {
+          if(this.importProgress > 85) {
             clearInterval(this.progressInter)
           }else{
             this.importProgress = Number(this.importProgress) + Number(parseInt(Math.random() * 5))
           }
-        }, 200)
+        }, 150)
       },
       //导入口味加料库
-      materialImport(xlsUrl) {
+      materialImport() {
         material_import({
           merchantId: this.merchantDetail.merchantId,
           type: this.importType,
-          xlsUrl
+          xlsUrl: this.xlsUrl
         }).then(res => {
           clearInterval(this.progressInter)
-          this.importProgress = 100
-          setTimeout(() => {
-            this.importStatus = 'success'
-
-            // this.$refs.SameModal.visible = true
-          }, 1000)
+          this.importStatus = 'success'
+          //是否有冲突
+          if(res?.length) {
+            this.conflictTable = res || []
+            this.$refs.ChargingConflictModal.visible = true
+          }else {
+            this.mealImport()
+          }
         }).catch(err => {
           this.importStatus = 'error'
+        })
+      },
+      //导入餐品
+      mealImport() {
+        meal_import({
+          merchantId: this.merchantDetail.merchantId,
+          type: this.importType,
+          xlsUrl: this.xlsUrl
+        }).then(res => {
+
         })
       },
       typeChangeFun(val) {
@@ -175,6 +204,13 @@
       },
       closeTypeModalFun() {
         this.importType = 1
+      },
+      chargingConflictChange(val) {
+        if(val.length) {
+          return
+        }
+        this.progressNum()
+        this.$refs.ChargingConflictModal.visible = false
       }
     }
   }

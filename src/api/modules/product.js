@@ -269,6 +269,15 @@ export function meal_move(data) {
   })
 }
 
+//导入餐品/meal/import
+export function meal_import(data) {
+  return request({
+    url: `meal/import`,
+    method: 'post',
+    data
+  })
+}
+
 /*====================口味加料库===========================*/
 
 //添加口味加料库[新建/编辑口味加料库]/material/create
@@ -324,6 +333,15 @@ export function material_remove(data) {
 export function material_all(data) {
   return request({
     url: `material/all`,
+    method: 'post',
+    data
+  })
+}
+
+//同名口味加料库则需要手动选择更新数据/material/import/update
+export function material_import_update(data) {
+  return request({
+    url: `material/import/update`,
     method: 'post',
     data
   })
