@@ -16,8 +16,8 @@
           </b-button>
         </template>
       </Tab>
-      <ImportMenu v-show="activeIndex === 0"></ImportMenu>
-      <ImportMealImage v-show="activeIndex === 1"></ImportMealImage>
+      <ImportMenu v-if="activeIndex === 0"></ImportMenu>
+      <ImportMealImage v-if="activeIndex === 1"></ImportMealImage>
     </div>
   </PSidebar>
 </template>
@@ -33,7 +33,7 @@
     },
     data() {
       return {
-        visible: false,
+        visible: true,
         tabArr: [
           { text: '导入菜单'},
           { text: '导入餐品图片'}

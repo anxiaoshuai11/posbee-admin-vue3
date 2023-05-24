@@ -303,6 +303,15 @@ export function meal_import_update(data) {
   })
 }
 
+//查找商家同个餐品名称对应的餐品信息[批量操作-导入餐品图片]/meal/image/import/list
+export function meal_image_import_list(data) {
+  return request({
+    url: `meal/image/import/list`,
+    method: 'post',
+    data
+  })
+}
+
 /*====================口味加料库===========================*/
 
 //添加口味加料库[新建/编辑口味加料库]/material/create

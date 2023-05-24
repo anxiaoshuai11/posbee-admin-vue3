@@ -51,6 +51,11 @@
         type: Array,
         default: () => []
       },
+      //是否需要生成本地的可访问的链接地址
+      needLocalUrl: {
+        type: Boolean,
+        default: false
+      },
       //指定文件夹路径
       folder: {
         type: String,
@@ -65,12 +70,15 @@
       }
     },
     computed: {
+      isImage() {
+        return this.type === 'image'
+      },
       options() {
         const {type, accept} = this
         return {
-          typeName: type === 'image' ? '图片' : '文件',
+          typeName: this.isImage ? '图片' : '文件',
           acceptText: accept ? accept : (type === 'image' ? 'image/jpeg,image/jpg,image/png,image/gif,image/bmp' : '.xlsx,.xls'),
-          limitMB: type === 'image' ? 10 : 20
+          limitMB: this.isImage ? 10 : 20
         }
       }
     },
@@ -86,30 +94,50 @@
     },
     methods: {
       beforeUploadFun(file) {
-        const fileName = file.name.split('.')
-        //上传的文件格式
-        const suffix = `.${fileName[fileName.length -1].toLowerCase()}`
-        const format = this.fileFormat.some(item => item === suffix)
+        let format = false
+        if(this.isImage) {
+          format = this.fileFormat.some(item => item === file.type)
+        }else {
+          const fileName = file.name.split('.')
+          //上传的文件格式
+          const suffix = `.${fileName[fileName.length -1].toLowerCase()}`
+          format = this.fileFormat.some(item => item === suffix)
+        }
+
         const limitMB = file.size / 1024 / 1024 < this.options.limitMB
         if(!format) {
           this.$message.error('上传文件格式不正确')
           return false
         }
+
         if (!limitMB) {
           this.$message.error(`上传文件大小不能超过 ${this.options.limitMB}MB!`)
           return false
         }
+
         let obj = {
           name: file.name,
           url: '',
           file
         }
+        if(this.needLocalUrl) {
+          const reader = new FileReader();
+          reader.readAsDataURL(file)
+          reader.onloadend = () => {
+            obj.base64Url = reader.result
+            this.$emit('upload', obj)
+          }
+        }else {
+          //拿到图片的信息
+          this.$emit('upload', obj)
+        }
+
         if(this.limit === 1) {
           this.$emit('update:fileList', [obj])
         }else{
           //暂时支持单个文件上传
         }
-        //自动上传服务器
+
         if(this.autoUpload){
           this.commonUpload()
         }
@@ -125,8 +153,14 @@
             // formData.append('file', item.file, item.name) //将文件添加至表单数据中
             //上传的文件夹路径
             // formData.append('folder', this.folder)
+
             common_upload(item.file, this.folder).then(res => {
               item.url = res?.Location || ''
+
+              //如果url有值，则删除本地的base64地址
+              if(item.url && item.base64Url){
+                delete item.base64Url
+              }
               list.push(item)
               resolve(res)
             }).catch(err => {
@@ -137,6 +171,9 @@
         Promise.all(proArr).then(res => {
           callback && callback(list)
           this.$emit('update:fileList', list)
+
+          //上传成功（m每上传成功一次执行一次）
+          this.$emit('onSuccess', list)
         }).catch(err => {
           callback && callback(err)
         })

@@ -1,36 +1,202 @@
 <template>
   <section>
     <div class="d-flex flex-column justify-content-center mt-20vh" v-if="step === 1">
-      <PDragUpload class="m-auto" ref="fileUpload" type="image" folder="uploadExcel/product" :fileList.sync="fileList"></PDragUpload>
+      <PDragUpload
+        class="m-auto"
+        ref="fileUpload"
+        type="image"
+        folder="uploadExcel/product"
+        @upload="uploadFileFun"
+        needLocalUrl
+        :fileList.sync="fileList">
+      </PDragUpload>
       <div class="d-flex justify-content-center color999 mt-20">支持图片格式：JPG、BMP、PNG、GIF，文件大小：5MB以下</div>
     </div>
-    <b-row v-if="step === 2">
-      <b-col lg="10" md="12" sm="12">
+    <b-row v-if="step === 2" class="d-flex justify-content-center mt-40">
+      <b-col lg="11" md="12" sm="12">
         <b-row>
           <b-col class="d-flex align-items-center">
-            <div class="font-weight-bolder">导入餐品图片：2</div>
-            <b-badge variant="light-success ml-20">正确：1</b-badge>
-            <b-badge variant="light-danger ml-20">错误：1</b-badge>
+            <div class="font-weight-bolder">导入餐品图片：{{tableData.length}}</div>
+            <b-badge variant="light-success ml-20">已匹配：{{match.already}}</b-badge>
+            <b-badge variant="light-danger ml-20">未匹配：{{match.unmatched}}</b-badge>
           </b-col>
-          <b-col>
-            <b-button class="cancel-btn" variant="outline-primary">
+          <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
+            <b-button class="cancel-btn position-relative" target="continue-upload-img" variant="outline-primary">
               <feather-icon icon="PlusIcon" size="14"/>
               <span class="ml-8">继续上传</span>
+              <b-form-file
+                id="continue-upload-img"
+                class="file-btn"
+                v-model="file"
+                accept="image/jpeg,image/jpg,image/png,image/gif,image/bmp"
+                plain
+              />
             </b-button>
           </b-col>
         </b-row>
+        <b-row class="mt-40">
+          <b-col>
+            <b-form-radio-group
+              v-model="importType"
+              :options="modeOptions"
+              @change="typeChangeFun"
+            />
+            <div class="mt-12 text-danger">*如果餐品已经存在图片，则导入后图片不会进行替换</div>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col>
+            <b-table
+              class="mt-40"
+              :items="tableData"
+              responsive="lg"
+              :fields="tableColumns"
+              show-empty
+              primary-key="id"
+              no-sort-reset
+              hover
+              no-local-sorting
+              :empty-text="$t('tableNoData')"
+            >
+              <template v-slot:head(check)="{item}">
+                <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+              </template>
+              <template #cell(check)="{item}">
+                <b-form-checkbox-group v-model="tableChecked">
+                  <b-form-checkbox :value="item.index"></b-form-checkbox>
+                </b-form-checkbox-group>
+              </template>
+              <template #cell(imageUrl)="{item}">
+                <img style="width: 50px; height: 50px;" :src="item.imageUrl" alt="">
+              </template>
+              <template #cell(name)="{item}">
+                <b-form-input v-model="item.name" placeholder="请输入口味加料库名称"/>
+              </template>
+              <template #cell(assMeal)="{item}">
+                <div>{{item.assMeal || '—'}}</div>
+                <div class="color999" v-if="item.assMeal">匹配到 {{item.ids.length}} 个同名餐品</div>
+              </template>
+            </b-table>
+          </b-col>
+        </b-row>
+        <div class="d-flex justify-content-center">
+          <b-button
+            v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+            variant="primary"
+            class="px-40"
+          >导入
+          </b-button>
+        </div>
       </b-col>
     </b-row>
   </section>
 </template>
 
 <script>
+  import {mapState} from 'vuex'
+  import {tableCheck} from '@/mixins/tableCheck'
+  import {meal_image_import_list} from '@/api/modules/product'
 
   export default {
+    // mixins: [tableCheck],
     data() {
+      this.modeOptions = [
+        { text: '跳过已存在图片的餐品', value: 1 },
+        { text: '更新已存在图片的餐品', value: 2 },
+      ]
+      this.tableColumns = [
+        {key: 'check', label: ''},
+        {key: 'imageUrl', label: '图片'},
+        {key: 'name', label: '名称'},
+        {key: 'assMeal', label: '关联餐品'},
+        {key: 'importState', label: '导入状态'},
+      ]
       return {
         fileList: [],
-        step: 2
+        step: 2,
+        tableChecked: [],
+        importType: 1,
+        tableData: [
+          // {
+          //   name: '121212',
+          //   imageUrl: 'https://s3.us-east-2.amazonaws.com/www.posbee.com/1683314097556823078.png',
+          //
+          // }
+        ],
+        //匹配状态
+        match: {
+          already: 0,
+          unmatched: 0
+        },
+        file: null
+      }
+    },
+    computed: {
+      ...mapState('user', ['merchantDetail']),
+      isCheckAll: {
+        get() {
+          const {tableData, tableChecked} = this
+          return tableData.length && tableChecked.length === tableData?.length
+        },
+        set(val) {
+          if (val) {
+            this.tableChecked = this.tableData.map(item => {
+              return item.index
+            })
+          }
+        }
+      }
+    },
+    watch: {
+      file(newVal) {
+        const reader = new FileReader()
+        reader.readAsDataURL(newVal)
+        reader.onloadend = () => {
+
+          this.uploadFileFun({
+            name: newVal.name,
+            base64Url: reader.result,
+            file: newVal
+          })
+        }
+      }
+    },
+    methods: {
+      checkAllChange(val) {
+        //取消全选的时候清除tableChecked
+        if (!val) {
+          this.tableChecked = []
+        }
+      },
+      typeChangeFun(val) {
+
+      },
+      uploadFileFun(val) {
+        this.step = 2
+        let imgName = val.name.split('.')[0]
+        meal_image_import_list({
+          mealName: imgName,
+          merchantId: this.merchantDetail.merchantId
+        }).then(res => {
+          this.step = 2
+          let index = this.tableData.length
+          let obj = {
+            index,
+            name: imgName,
+            imageUrl: val.base64Url,
+            ids: res.ids || []
+          }
+          if(res.ids?.length) {
+            this.match.already += 1
+            obj.assMeal = imgName
+            this.tableChecked.push(index)
+          }else {
+            obj.assMeal = ''
+            obj.importState = '未找到对应的餐品'
+            this.match.unmatched += 1
+          }
+          this.tableData.push(obj)
+        })
       }
     }
   }
@@ -38,6 +204,14 @@
 </script>
 
 <style lang="scss" scoped>
+  .file-btn{
+    width: 120px;
+    height: 40px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
   .mt-20vh{
     margin-top: 20vh;
   }
