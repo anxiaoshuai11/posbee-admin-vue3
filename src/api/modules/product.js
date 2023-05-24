@@ -48,6 +48,15 @@ export function menu_list_recommend(data) {
 
 /*====================菜单(列表)===========================*/
 
+//导入菜单/menu/import
+export function menu_import(data) {
+  return request({
+    url: `menu/import`,
+    method: 'post',
+    data
+  })
+}
+
 //新建菜单/menu/create
 export function menu_creat(data) {
   return request({

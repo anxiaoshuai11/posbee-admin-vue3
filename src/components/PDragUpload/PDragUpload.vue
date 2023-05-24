@@ -4,13 +4,13 @@
       drag
       :file-list="fileList"
       action="#"
-      :accept="accept"
+      :accept="options.acceptText"
       :before-upload="beforeUploadFun"
       :show-file-list="false"
     >
       <div class="iconWrp" v-show="!fileList.length">
         <feather-icon size="40" icon="PlusIcon" style="color: #D9D9D9"/>
-        <div class="el-upload__text mt-20" v-if="!$slots.default">将文件拖到此处，或<em> 点击上传</em></div>
+        <div class="el-upload__text mt-20" v-if="!$slots.default">将{{options.typeName}}拖到此处，或<em> 点击上传</em></div>
         <!--自定义上传输入框的文案-->
         <slot slot="upload_text"></slot>
       </div>
@@ -26,6 +26,11 @@
 
   export default {
     props: {
+      //上传的类型，比如：file,image,会显示不同的文案
+      type: {
+        type: String,
+        default: 'file'
+      },
       //限制文件个数(目前只支持上传单个文件)
       limit: {
         type: [String, Number],
@@ -34,7 +39,7 @@
       //接受上传的文件类型（thumbnail-mode 模式下此参数无效）
       accept: {
         type: String,
-        default: '.xlsx,.xls'
+        default: ''
       },
       //是否自动上传到服务器(默认手动调用commonUpload方法)
       autoUpload: {
@@ -59,8 +64,18 @@
         fileFormat: []
       }
     },
+    computed: {
+      options() {
+        const {type, accept} = this
+        return {
+          typeName: type === 'image' ? '图片' : '文件',
+          acceptText: accept ? accept : (type === 'image' ? 'image/jpeg,image/jpg,image/png,image/gif,image/bmp' : '.xlsx,.xls'),
+          limitMB: type === 'image' ? 10 : 20
+        }
+      }
+    },
     watch: {
-      accept: {
+      'options.acceptText': {
         handler(newVal) {
           this.fileFormat = newVal.split(',')?.map(item => {
             return item.trim()
@@ -75,13 +90,13 @@
         //上传的文件格式
         const suffix = `.${fileName[fileName.length -1].toLowerCase()}`
         const format = this.fileFormat.some(item => item === suffix)
-        const limitMB = file.size / 1024 / 1024 < 100
+        const limitMB = file.size / 1024 / 1024 < this.options.limitMB
         if(!format) {
           this.$message.error('上传文件格式不正确')
           return false
         }
         if (!limitMB) {
-          this.$message.error('上传文件大小不能超过 100MB!')
+          this.$message.error(`上传文件大小不能超过 ${this.options.limitMB}MB!`)
           return false
         }
         let obj = {

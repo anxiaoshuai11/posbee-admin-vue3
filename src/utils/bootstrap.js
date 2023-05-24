@@ -44,7 +44,8 @@ import {
   BImg,
   BOverlay,
   BSpinner,
-  BProgress
+  BProgress,
+  BBadge
 } from 'bootstrap-vue'
 import flatPickr from 'vue-flatpickr-component'
 // import 'flatpickr/dist/flatpickr.css'; // 引入他的css样式
@@ -101,5 +102,6 @@ Vue.component('b-tfoot', BTfoot)
 Vue.component('b-overlay', BOverlay)
 Vue.component('b-spinner', BSpinner)
 Vue.component('b-progress', BProgress)
+Vue.component('b-badge', BBadge)
 
 Vue.component('vue-perfect-scrollbar', VuePerfectScrollbar)

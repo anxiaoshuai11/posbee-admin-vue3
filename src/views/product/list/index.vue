@@ -132,7 +132,7 @@
   import GroupActionPopup from './group/components/GroupActionPopup'
   import ChargingActionPopup from './charging/components/ChargingActionPopup'
   import EffectiveDate from '../components/EffectiveDate'
-  import ImportExportPopup from '../components/ImportExportPopup'
+  import ImportExportPopup from '../components/ImportExportPopup/index'
 
   export default {
     components: {

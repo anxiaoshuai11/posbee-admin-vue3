@@ -10,19 +10,26 @@
       />
     </b-form-group>
     <!--单规格-->
-    <b-row v-show="priceStrategyType === 1" class="px-40 mx-0">
+    <b-row v-if="priceStrategyType === 1" class="px-40 mx-0">
       <b-col lg="2" md="6" sm="12">
-        <b-input-group
-          prepend="$"
-          append=""
-          class="input-group-merge"
+        <validation-provider
+          #default="{ errors }"
+          name="价格"
+          rules="required"
         >
-          <b-form-input type="number" v-model="basePrice" placeholder="" />
-        </b-input-group>
+          <b-input-group
+            prepend="$"
+            append=""
+            class="input-group-merge"
+          >
+            <b-form-input type="number" v-model="basePrice"/>
+          </b-input-group>
+          <small class="text-danger">{{ errors[0] }}</small>
+        </validation-provider>
       </b-col>
     </b-row>
     <!--多规格-->
-    <b-row v-show="priceStrategyType === 2" class="px-40 mx-0">
+    <b-row v-if="priceStrategyType === 2" class="px-40 mx-0">
       <b-col lg="6" md="6" sm="12">
         <b-table
           class="w-100 mt-20 mb-0 border-e6e6e6"
@@ -65,19 +72,26 @@
       </b-col>
     </b-row>
     <!--指定时间价格-->
-    <b-row v-show="priceStrategyType === 3" class="mt-32 px-40 mx-0">
+    <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
       <b-col lg="3" md="12" sm="12" class="d-flex align-items-center">
         <div class="mr-20 ws-noWrp">基础价格</div>
-        <b-input-group
-          prepend="$"
-          append=""
-          class="input-group-merge"
+        <validation-provider
+          #default="{ errors }"
+          name="价格"
+          rules="required"
         >
-          <b-form-input type="number"  placeholder="" />
-        </b-input-group>
+          <b-input-group
+            prepend="$"
+            append=""
+            class="input-group-merge"
+          >
+            <b-form-input type="number" v-model="basePrice"  placeholder=""/>
+          </b-input-group>
+          <small class="text-danger">{{ errors[0] }}</small>
+        </validation-provider>
       </b-col>
     </b-row>
-    <b-row v-show="priceStrategyType === 3" class="mt-32 px-40 mx-0">
+    <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
       <b-col lg="6" md="12" sm="12">
         <div class="d-flex align-items-center">
           <div>时间价格</div>
@@ -194,7 +208,11 @@
         priceStrategyType: 1,
         //基础价格
         basePrice: '',
-        mealSpecificationList: [],
+        mealSpecificationList: [
+          {name: 'Small', price: ''},
+          {name: 'Medium', price: ''},
+          {name: 'Large', price: ''},
+        ],
         timeTable: [],
         //继承父级税收设置
         taxExtendEnable: 1,

@@ -150,7 +150,6 @@
 
           this.blobToFile(blob, fileName).then(file => {
             common_upload(file, this.folder).then(res => {
-              console.log('====获取到图片链接了', res)
               this.$emit('update:fileList', [...this.fileList, { name:fileName, url: res.Location}])
               this.showLoading = false
               this.cropperVisible = false

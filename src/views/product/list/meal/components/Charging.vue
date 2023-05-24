@@ -20,7 +20,7 @@
             <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
           </template>
           <template #cell(actions)="{item, index}">
-            <b-button variant="flat-primary" class="p-0" @click="deleteFun(index)">删除</b-button>
+            <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="deleteFun(index)">删 除</b-button>
           </template>
         </b-table>
       </b-col>
@@ -52,7 +52,7 @@
     data() {
       this.tableColumns = [
         {key: 'sort', label: ''},
-        {key: 'materialName', label: '口味加料库名称'},
+        {key: 'name', label: '口味加料库名称'},
         {key: 'optionListText', label: '口味加料库选项'},
         {key: 'actions', label: '操作'},
       ]
@@ -63,6 +63,7 @@
     watch: {
       initData(newVal) {
         this.sortList = (newVal.materialAssList || []).map(item => {
+          item.name = item.materialName
           item.optionListText = item.optionList?.map(obj => {
             return `${obj.name}(¥${Number(obj.price) / 100})`
           }).join('、')

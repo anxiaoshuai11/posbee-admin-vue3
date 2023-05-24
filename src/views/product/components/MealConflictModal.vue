@@ -40,11 +40,23 @@
             <div class="conflict-item" v-for="(item, index) in table.conflictList" :key="index">
               <div
                 class="px-20"
-                v-for="(column, index) in tableColumns"
-                :key="index"
+                v-for="(column, columnI) in tableColumns"
+                :key="columnI"
                 :style="`width:${column.width}`"
               >
-                <span v-if="column.key !== 'rowIndex'">{{item[column.key]}}</span>
+                <span v-if="showDefaultColumnFun(column)">{{item[column.key]}}</span>
+                <!--税-->
+                <div class="d-flex" v-if="item[column.key] === 'YES' && column.key === 'taxNames'">
+                  <span>{{item[column.key] === 'YES' ? '继承上级' : item[column.key]}}</span>
+                  <div :id="`meal-conflict-tip-${index}`" class="popover-icon ml-8"></div>
+                  <b-popover
+                    :target="`meal-conflict-tip-${index}`"
+                    triggers="hover"
+                    placement="top"
+                  >
+                    <span>{{item.taxDetails}}</span>
+                  </b-popover>
+                </div>
                 <b-form-radio
                   v-if="column.key === 'actions'"
                   v-model="table.checkedConflictId"
@@ -76,14 +88,14 @@
       this.tableColumns = [
         {key: 'rowIndex', label: '行号', width: '50px'},
         {key: 'name', label: '餐品名称', width: '200px'},
-        {key: 'priceDes', label: '价格', width: '200px'},
-        {key: 'taxNames', label: '税',width: '60px'},
-        {key: 'materialDes', label: '口味加料库',width: '60px'},
+        {key: 'priceDes', label: '价格', width: '100px'},
+        {key: 'taxNames', label: '税',width: '150px'},
+        {key: 'materialDes', label: '口味加料库',width: '220px'},
         {key: 'channelOrderingNames', label: '点餐渠道',width: '262px'},
         {key: 'actions', label: '操作',width: '80px'}
       ]
       return {
-        visible: false,
+        visible: true
       }
     },
     computed: {
@@ -113,11 +125,14 @@
           this.$message.success()
           //过滤掉已经操作过的
           let newConflictArr = this.conflictTable.filter(item => {
-            return fatherRowIndex.some(rowIndex => rowIndex === item.rowIndex)
+            return fatherRowIndex.some(rowIndex => rowIndex !== item.rowIndex)
           })
           //更新处理的进度
           this.$emit('conflictChange', newConflictArr)
         })
+      },
+      showDefaultColumnFun(column) {
+        return !['rowIndex', 'taxNames'].some(key => key === column.key)
       }
     }
   }

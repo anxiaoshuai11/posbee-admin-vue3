@@ -118,6 +118,8 @@
     },
     methods: {
       submitFun() {
+        // this.$refs.PriceTax.tableForm()
+
         this.$refs.mealForm.validate().then(success => {
           if(!success){
             return

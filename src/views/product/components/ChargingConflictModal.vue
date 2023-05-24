@@ -40,8 +40,8 @@
             <div class="conflict-item" v-for="(item, index) in table.conflictList" :key="index">
               <div
                 class="px-20"
-                v-for="(column, index) in tableColumns"
-                :key="index"
+                v-for="(column, columnI) in tableColumns"
+                :key="columnI"
                 :style="`width:${column.width}`"
               >
                 <span v-if="column.key !== 'rowIndex'">{{item[column.key]}}</span>
@@ -114,7 +114,7 @@
           this.$message.success()
           //过滤掉已经操作过的
           let newConflictArr = this.conflictTable.filter(item => {
-            return fatherRowIndex.some(rowIndex => rowIndex === item.rowIndex)
+            return fatherRowIndex.some(rowIndex => rowIndex !== item.rowIndex)
           })
           //更新处理的进度
           this.$emit('conflictChange', newConflictArr)
