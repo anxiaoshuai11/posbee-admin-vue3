@@ -3,7 +3,7 @@ export default [
   {
     path: '/product',
     name: 'product',
-    component: () => import('@/views/sub-menu/index.vue'),
+    component: () => import('@/views/product/home/index.vue'),
     meta: {
       resource: 'product',
       contentClass: 'bg-FAFAFA',

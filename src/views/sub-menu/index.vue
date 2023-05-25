@@ -14,40 +14,26 @@
         </Card>
       </div>
     </div>
-    <!--菜单-导入导出-->
-    <ImportExportPopup ref="ImportExportPopup" v-if="$route.name === 'product'"></ImportExportPopup>
-    <!--菜单-修改价格-->
-    <EditPricePopup ref="EditPricePopup" v-if="$route.name === 'product'"></EditPricePopup>
+
   </div>
 </template>
 
 <script>
   import Card from './componets/Card'
   import {pagePosition} from '@/mixins/pagePosition'
-  import {productOptions} from './config/product'
   import {waitPreOptions} from "./config/wait-pre"
   import {orderOption} from "./config/order"
   import {customerOption} from "./config/customer"
   import {payOption} from "./config/pay"
   import {systemOption} from "./config/system"
 
-  import ImportExportPopup from '../product/components/ImportExportPopup'
-  import EditPricePopup from '../product/components/EditPricePopup'
-
   export default {
     components: {
       Card,
-      ImportExportPopup,
-      EditPricePopup
     },
     mixins: [pagePosition],
     data(){
       this.routerArr = [
-        {
-          title: '菜单',
-          name: 'product',
-          options: JSON.parse(JSON.stringify(productOptions))
-        },
         {
           title: '等位&预约',
           name: 'wait-pre',

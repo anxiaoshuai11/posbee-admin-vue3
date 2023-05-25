@@ -24,6 +24,7 @@ import PUpload from '@/components/PUpload/PUpload.vue'
 import PDragUpload from '@/components/PDragUpload/PDragUpload.vue'
 import SubmitButton from '@/components/SubmitButton/SubmitButton.vue'
 import PCropperModal from '@/components/PCropperModal/PCropperModal.vue'
+import HomeMenu from '@/components/HomeMenu/HomeMenu.vue'
 import vSelect from 'vue-select'
 
 Vue.component('AppendInput', AppendInput)
@@ -50,4 +51,5 @@ Vue.component('PUpload', PUpload)
 Vue.component('PDragUpload', PDragUpload)
 Vue.component('SubmitButton', SubmitButton)
 Vue.component('PCropperModal', PCropperModal)
+Vue.component('HomeMenu', HomeMenu)
 Vue.component('v-select', vSelect)
