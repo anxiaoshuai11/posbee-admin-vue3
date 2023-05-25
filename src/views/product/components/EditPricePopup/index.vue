@@ -6,12 +6,12 @@
     :cancelFun="cancelFun"
   >
     <b-row class="d-flex justify-content-center">
-      <b-col lg="10" md="10" sm="12" class="pt-20">
+      <b-col lg="10" md="10" sm="12" class="pt-40">
         <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" removePaddingX></Tab>
+        <!--但规格餐品-->
+        <SingleSpecification v-if="activeIndex === 0"></SingleSpecification>
       </b-col>
     </b-row>
-    <!--但规格餐品-->
-    <SingleSpecification v-if="activeIndex === 0"></SingleSpecification>
   </PSidebar>
 </template>
 

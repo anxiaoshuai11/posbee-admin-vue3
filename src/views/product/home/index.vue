@@ -11,7 +11,7 @@
 <script>
   import {productOptions} from './option'
   import ImportExportPopup from '../components/ImportExportPopup'
-  import EditPricePopup from '../components/ImportExportPopup'
+  import EditPricePopup from '../components/EditPricePopup'
 
   export default {
     components: {

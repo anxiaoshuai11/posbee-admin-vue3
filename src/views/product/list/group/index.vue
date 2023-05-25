@@ -53,7 +53,7 @@
       <b-tbody>
         <b-tr v-for="(item, index) in tableData" :key="index">
           <b-td>
-            <b-form-checkbox-group v-if="showMenuNameFun(item)"  v-model="tableChecked" @change="checkboxChangeFun">
+            <b-form-checkbox-group v-if="showMenuNameFun(item)"  v-model="tableChecked">
               <b-form-checkbox :value="item.childMenuId"></b-form-checkbox>
             </b-form-checkbox-group>
           </b-td>
@@ -62,7 +62,7 @@
           </b-td>
           <b-td>
             <div class="d-flex" :class="spanClassFun(item.childMenuLevel)">
-              <b-form-checkbox-group v-if="!showMenuNameFun(item)"  v-model="tableChecked" @change="checkboxChangeFun">
+              <b-form-checkbox-group v-if="!showMenuNameFun(item)"  v-model="tableChecked">
                 <b-form-checkbox :value="item.childMenuId"></b-form-checkbox>
               </b-form-checkbox-group>
               <b-link @click="editFun(item)">{{item.childMenuName}}</b-link>
@@ -159,9 +159,6 @@
       paginationFun(val) {
         this.pagination = val
         this.getMenuChildList()
-      },
-      checkboxChangeFun() {
-        // console.log('===this',this.tableChecked)
       },
       editFun(item) {
         this.$store.commit('groupList/SET_ACTION_POPUP', {

@@ -418,3 +418,13 @@ export function material_import(data) {
   })
 }
 
+/*====================价格===========================*/
+//查找商家下某一规格的餐品列表[批量操作-价格修改]/meal/list/price/type
+export function meal_list_price_type(data) {
+  return request({
+    url: `meal/list/price/type`,
+    method: 'post',
+    data
+  })
+}
+
