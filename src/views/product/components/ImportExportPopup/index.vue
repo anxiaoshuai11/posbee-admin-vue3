@@ -34,7 +34,7 @@
     },
     data() {
       return {
-        visible: true,
+        visible: false,
         tabArr: [
           { text: '导入菜单'},
           { text: '导入餐品图片'}

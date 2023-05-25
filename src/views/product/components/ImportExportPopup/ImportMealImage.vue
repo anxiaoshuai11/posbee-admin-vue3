@@ -17,20 +17,19 @@
         <b-row>
           <b-col class="d-flex align-items-center">
             <div class="font-weight-bolder">导入餐品图片：{{tableData.length}}</div>
-            <b-badge variant="light-success ml-20">已匹配：{{match.already}}</b-badge>
-            <b-badge variant="light-danger ml-20">未匹配：{{match.unmatched}}</b-badge>
+            <b-badge variant="light-success ml-20">已匹配：{{matchAlready}}</b-badge>
+            <b-badge variant="light-danger ml-20">未匹配：{{matchUnmatched}}</b-badge>
           </b-col>
           <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
             <b-button class="cancel-btn position-relative" target="continue-upload-img" variant="outline-primary">
               <feather-icon icon="PlusIcon" size="14"/>
               <span class="ml-8">继续上传</span>
-              <b-form-file
-                id="continue-upload-img"
-                class="file-btn"
-                v-model="file"
-                accept="image/jpeg,image/jpg,image/png,image/gif,image/bmp"
-                plain
-              />
+              <input
+                type="file"
+                class="file-input cursor-pointer"
+                accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp"
+                @input="changeImageFun"
+              >
             </b-button>
           </b-col>
         </b-row>
@@ -60,14 +59,18 @@
               </template>
               <template #cell(check)="{item}">
                 <b-form-checkbox-group v-model="tableChecked">
-                  <b-form-checkbox :disabled="item.disabled" :value="item.index"></b-form-checkbox>
+                  <b-form-checkbox :disabled="item.disabledCheck" :value="item.index"></b-form-checkbox>
                 </b-form-checkbox-group>
               </template>
               <template #cell(imageUrl)="{item}">
                 <b-img width="50px" :src="item.imageUrl" alt=""/>
               </template>
               <template #cell(name)="{item}">
-                <b-form-input v-model="item.name" :disabled="item.disabled" placeholder="请输入口味加料库名称"/>
+                <b-form-input
+                  v-model="item.name"
+                  :disabled="item.disabledInput"
+                  @change="nameChangeFun(item)"
+                  placeholder="请输入口味加料库名称"/>
               </template>
               <template #cell(assMeal)="{item}">
                 <div>{{item.assMeal || '—'}}</div>
@@ -107,23 +110,15 @@
       ]
       return {
         fileList: [],
-        step: 2,
+        step: 1,
         tableChecked: [],
         importType: 1,
-        tableData: [
-          // {
-          //   name: '121212',
-          //   imageUrl: 'https://s3.us-east-2.amazonaws.com/www.posbee.com/1683314097556823078.png',
-          //
-          // }
-        ],
-        //匹配状态
+        tableData: [],
+        submitLoading: false,
         match: {
           already: 0,
           unmatched: 0
-        },
-        file: null,
-        submitLoading: false
+        }
       }
     },
     computed: {
@@ -147,20 +142,12 @@
       },
       typeRemark() {
         return this.importType === 2 ? '*如果餐品已经存在图片，则导入后图片将会替换为最新的图片。' : '*如果餐品已经存在图片，则导入后图片不会进行替换。'
-      }
-    },
-    watch: {
-      file(newVal) {
-        const reader = new FileReader()
-        reader.readAsDataURL(newVal)
-        reader.onloadend = () => {
-
-          this.uploadFileFun({
-            name: newVal.name,
-            base64Url: reader.result,
-            file: newVal
-          })
-        }
+      },
+      matchAlready() {
+        return this.tableData.filter(item => item.ids.length).length
+      },
+      matchUnmatched() {
+        return this.tableData.filter(item => !item.ids.length).length
       }
     },
     methods: {
@@ -179,24 +166,22 @@
         }).then(res => {
           this.step = 2
           let index = this.tableData.length
-
           let obj = {
             index,
             name: imgName,
             imageUrl: val.base64Url,
             ids: res.ids || [],
-            disabled: false,
+            disabledInput: false,
+            disabledCheck: false,
             file: val.file
           }
           if(res.ids?.length) {
-            this.match.already += 1
             obj.assMeal = imgName
             this.tableChecked.push(index)
           }else {
             obj.assMeal = ''
             obj.importState = '未找到对应的餐品'
-            obj.disabled = true
-            this.match.unmatched += 1
+            obj.disabledCheck = true
           }
           this.tableData.push(obj)
         })
@@ -241,12 +226,45 @@
       setImportState(list) {
         this.tableData = this.tableData.map(item => {
           let obj = list.find(val => val.index === item.index)
-          if(obj){
+          if(obj) {
             item.importState = '处理成功'
-            item.disabled = true
+            item.disabledInput = true
+            item.disabledCheck = true
             this.tableChecked = this.tableChecked.filter(ind => ind !== item.index)
           }
           return item
+        })
+      },
+      changeImageFun(e) {
+        let file = e.target.files[0]
+        const reader = new FileReader()
+        reader.readAsDataURL(file)
+        reader.onloadend = () => {
+          this.uploadFileFun({
+            name: file.name,
+            base64Url: reader.result,
+            file: file
+          })
+        }
+      },
+      nameChangeFun(item) {
+        console.log("===item", item)
+        // this.uploadFileFun(item)
+        meal_image_import_list({
+          mealName: item.name,
+          merchantId: this.merchantDetail.merchantId
+        }).then(res => {
+          item.ids = res.ids
+          if(res.ids?.length) {
+            item.assMeal = item.name
+            this.tableChecked.push(item.index)
+          }else {
+            item.assMeal = ''
+            item.importState = '未找到对应的餐品'
+            item.disabledCheck = true
+            this.tableChecked = this.tableChecked.filter(ind => ind !== item.index)
+          }
+          this.$set(this.tableData, item.index, item)
         })
       }
     }
@@ -255,12 +273,14 @@
 </script>
 
 <style lang="scss" scoped>
-  .file-btn{
-    width: 120px;
-    height: 40px;
+  .file-input{
+    width: inherit;
+    height: inherit;
     position: absolute;
     top: 0;
     left: 0;
+    right: 0;
+    bottom: 0;
     opacity: 0;
   }
   .mt-20vh{

@@ -1,0 +1,105 @@
+.bg-f5f5f5{
+  background-color: #f5f5f5;
+}
+.bg-FAFAFA{
+  background-color: #FAFAFA;
+}
+
+/*关闭按钮*/
+.cancel-btn{
+  background-color: #ffffff;
+  border: 1px solid #E6E6E6 !important;
+  color: #000000;
+}
+//默认输入框的边框
+.border-e6e6e6{
+  border: 1px solid #E6E6E6;
+  border-radius: 0.357rem;
+  display: inline-block;
+}
+
+//不换行(主要是给table用)
+.ws-noWrp{
+  white-space: nowrap;
+}
+//分割线
+.line{
+  width: 100%;
+  height: 1px;
+  background-color: #E6E6E6;
+}
+//popover-icon
+.popover-icon{
+  width: 1.4rem;
+  height: 1.4rem;
+  cursor: pointer;
+  background-image: url("../../assets/image/svg/help-circle.svg");
+  background-size: 1.4rem 1.4rem;
+  background-repeat: no-repeat;
+  img{
+    width: 1.4rem;
+    height: 1.4rem;
+    margin: 0;
+  }
+}
+.border-btn{
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #E6E6E6;
+  background-color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  &:hover{
+    transform: scale(1.1);
+  }
+}
+
+.default-card{
+  width: 100%;
+  background-color: #FFFFFF;
+}
+
+/*颜色*/
+.color333{
+  color: #333333;
+}
+.color999{
+  color: #999999;
+}
+.color695AFF{
+  color: #695AFF;
+}
+.color000{
+  color: #000000;
+}
+.color666{
+  color: #666666;
+}
+.colorFF3A3A{
+  color: #FF3A3A;
+}
+
+/*background-color*/
+.bgF5F5FA{
+  background-color: #F5F5FA;
+}
+.bgFAFAFF{
+  background-color: #FAFAFF;
+}
+//线
+.line{
+  width: 100%;
+  height: 1px;
+  background-color: #E6E6E6;
+}
+//设置全局table头的字体颜色
+[role="columnheader"]{
+  color: #999999 !important;
+}
+//设置全局table中checkbox的宽度
+[aria-label="Check"]{
+  width: 36px;
+}

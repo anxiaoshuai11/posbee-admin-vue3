@@ -149,7 +149,7 @@ export function menu_update(data) {
 //导出菜单[批量处理-导出导入]/menu/product/menu/export/{merchantId}
 export function menu_product_export(merchantId) {
   return request({
-    url: `menu/product/menu/export/${merchantId}`,
+    url: `menu/export/${merchantId}`,
     method: 'get'
   })
 }
