@@ -26,12 +26,17 @@
       loading: {
         type: Boolean,
         default: false
+      },
+      //loading的文案
+      loadingText: {
+        type: String,
+        default: ''
       }
     },
     computed: {
       btnText() {
         if(this.loading){
-          return '提交中'
+          return this.loadingText ? this.loadingText : '提交中'
         }
         return this.text
       }
@@ -41,7 +46,11 @@
         if(this.loading) {
           return
         }
-        this.$emit('click')
+        const {showSubmitLoading} = this
+        this.$emit('click', {showSubmitLoading})
+      },
+      showSubmitLoading(val) {
+        this.$emit('update:loading', val)
       }
     }
   }

@@ -5,19 +5,22 @@
     title="导入导出"
     :cancelFun="closePopup"
   >
-    <div class="pt-20 popWrp">
-      <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" removePaddingX>
-        <template slot="right">
-          <b-button
-            @click="menuExportFun"
-            variant="success"
-          >导出菜单
-          </b-button>
-        </template>
-      </Tab>
-      <ImportMenu v-if="activeIndex === 0"></ImportMenu>
-      <ImportMealImage v-if="activeIndex === 1"></ImportMealImage>
-    </div>
+    <b-row class="d-flex justify-content-center">
+      <b-col lg="10" md="10" sm="12" class="pt-20">
+        <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" removePaddingX>
+          <template slot="right">
+            <SubmitButton
+              :loading="exportLoading"
+              variant="success"
+              loadingText="导出中"
+              text="导出菜单"
+              @click="menuExportFun"/>
+          </template>
+        </Tab>
+        <ImportMenu v-if="activeIndex === 0"></ImportMenu>
+        <ImportMealImage v-if="activeIndex === 1"></ImportMealImage>
+      </b-col>
+    </b-row>
   </PSidebar>
 </template>
 
@@ -40,6 +43,7 @@
           { text: '导入餐品图片'}
         ],
         activeIndex: 0,
+        exportLoading: false
       }
     },
     computed: {
@@ -62,8 +66,9 @@
       },
       menuExportFun() {
         const {merchantId} = this.merchantDetail
+        this.exportLoading = true
         menu_product_export(merchantId).then(res => {
-          console.log("===res===r", res)
+          this.exportLoading = false
         })
       }
     }
@@ -72,10 +77,5 @@
 </script>
 
 <style lang="scss" scoped>
-  .popWrp{
-    width: 100%;
-    padding-left: 120px;
-    padding-right: 120px;
-    box-sizing: border-box;
-  }
+
 </style>

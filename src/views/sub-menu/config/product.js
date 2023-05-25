@@ -33,11 +33,13 @@ export const productOptions = [
     list: [
       {
         label: '价格修改',
-        remark: '支持批量修改菜单中的餐品的价格'
+        remark: '支持批量修改菜单中的餐品的价格',
+        popupRef: 'EditPricePopup'
       },
       {
         label: '导入/导出',
-        remark: '支持批量导入导出菜单、显示分组、餐品、口味加料库'
+        remark: '支持批量导入导出菜单、显示分组、餐品、口味加料库',
+        popupRef: 'ImportExportPopup'
       },
       {
         label: '修改税',

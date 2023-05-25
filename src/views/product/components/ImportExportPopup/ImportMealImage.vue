@@ -248,8 +248,6 @@
         }
       },
       nameChangeFun(item) {
-        console.log("===item", item)
-        // this.uploadFileFun(item)
         meal_image_import_list({
           mealName: item.name,
           merchantId: this.merchantDetail.merchantId

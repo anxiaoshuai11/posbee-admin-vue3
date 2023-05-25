@@ -4,9 +4,20 @@
     <div class="contentWrp">
       <SubNav :menus="menus" :scrollContainerId="scrollContainerId" :positionId="positionId"></SubNav>
       <div class="modeWrp" :id="scrollContainerId">
-        <Card :class="posClass" v-for="(item) in options" :key="item.type" :data="item"></Card>
+        <Card
+          :class="posClass"
+          v-for="(item) in options"
+          :key="item.type"
+          :data="item"
+          @clickItem="clickItemFun"
+        >
+        </Card>
       </div>
     </div>
+    <!--菜单-导入导出-->
+    <ImportExportPopup ref="ImportExportPopup" v-if="$route.name === 'product'"></ImportExportPopup>
+    <!--菜单-修改价格-->
+    <EditPricePopup ref="EditPricePopup" v-if="$route.name === 'product'"></EditPricePopup>
   </div>
 </template>
 
@@ -20,9 +31,14 @@
   import {payOption} from "./config/pay"
   import {systemOption} from "./config/system"
 
+  import ImportExportPopup from '../product/components/ImportExportPopup'
+  import EditPricePopup from '../product/components/EditPricePopup'
+
   export default {
     components: {
-      Card
+      Card,
+      ImportExportPopup,
+      EditPricePopup
     },
     mixins: [pagePosition],
     data(){
@@ -83,6 +99,17 @@
           }
         },
         immediate: true
+      }
+    },
+    methods: {
+      clickItemFun(item) {
+        if(item.name){
+          this.$router.push({
+            name: item.name,
+          })
+        }else if(item.popupRef) {
+          this.$refs[item.popupRef].visible = true
+        }
       }
     }
   }
