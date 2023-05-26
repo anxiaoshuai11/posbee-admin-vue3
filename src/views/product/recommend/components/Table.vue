@@ -86,9 +86,9 @@
       },
       priceTextFun(obj) {
         if(obj.priceStrategyType === 2) {
-          return  `$${obj.minPrice} - $${obj.maxPrice}`
+          return  `$${Number(obj.minPrice) / 100} - $${(obj.maxPrice) / 100}`
         }else {
-          return obj.basePrice && `$${obj.basePrice}`
+          return obj.basePrice && `$${Number(obj.basePrice) / 100}`
         }
       },
       editFun(item) {

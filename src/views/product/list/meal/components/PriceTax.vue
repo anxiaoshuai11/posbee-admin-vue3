@@ -249,7 +249,7 @@
         })
         return {
           form: {
-            basePrice: priceStrategyType !== 2 ? basePrice : '',
+            basePrice: priceStrategyType !== 2 ? Number(basePrice) * 100 : '',
             priceStrategyType,
             taxExtendEnable,
             //指定时间
@@ -269,7 +269,7 @@
     },
     watch: {
       initData(newVal) {
-        this.basePrice = newVal.basePrice
+        this.basePrice = Number(newVal.basePrice) / 100
         this.priceStrategyType = newVal.priceStrategyType
         this.mealSpecificationList = newVal.mealSpecificationList || []
         this.taxExtendEnable = newVal.taxExtendEnable

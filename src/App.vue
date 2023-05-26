@@ -119,6 +119,9 @@ export default {
       }
     })
   },
+  beforeDestroy() {
+    this.$bus.$off('confirmModal')
+  },
   setup() {
     const { skin, skinClasses } = useAppConfig()
     const { enableScrollToTop } = $themeConfig.layout

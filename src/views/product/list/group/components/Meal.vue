@@ -168,7 +168,7 @@
           this.sortList = [...this.sortList, ...val.map(item => {
             //非但规格的显示价格区间
             if (item.priceStrategyType !== 1) {
-              item.priceRange = `$${item.minPrice} - $${item.maxPrice}`
+              item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
             }
             item.isCopy = false
 

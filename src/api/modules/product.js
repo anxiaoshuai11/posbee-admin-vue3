@@ -427,4 +427,11 @@ export function meal_list_price_type(data) {
     data
   })
 }
-
+//批量修改餐品价格[批量操作-价格修改]/meal/batch/update/price
+export function meal_batch_update_price(data) {
+  return request({
+    url: `meal/batch/update/price`,
+    method: 'put',
+    data
+  })
+}

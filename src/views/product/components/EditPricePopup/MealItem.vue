@@ -3,13 +3,15 @@
     <div class="d-flex align-items-center">
       <b-form-checkbox
         class="mr-12"
-        v-model="tableChecked"
-        :value="meal.id">
+        :checked="checked"
+        :value="meal.mealId"
+        @change="checkChangeFun"
+      >
       </b-form-checkbox>
       <img style="width: 50px" v-if="meal.image" :src="item.image" alt="">
       <span>{{meal.name}}</span>
     </div>
-    <div class="price-header d-flex align-items-center">2222</div>
+    <div class="price-header d-flex align-items-center">{{priceText}}</div>
   </div>
 </template>
 
@@ -20,11 +22,50 @@
       meal: {
         type: Object,
         default: () => {}
+      },
+      tableChecked: {
+        type: Array,
+        default: () => []
       }
     },
-    data() {
-      return{
-        tableChecked: []
+    data(){
+      return {
+        checked: null
+      }
+    },
+    watch: {
+      tableChecked: {
+        handler(newVal) {
+          if(!newVal.length){
+            this.checked = null
+            return
+          }
+          //取消了勾选
+          if(!newVal.includes(this.meal.mealId)) {
+            this.checked = null
+          }else if(newVal.includes(this.meal.mealId) && !this.checked) {
+            this.checked = this.meal.mealId
+          }
+        },
+        immediate: true
+      }
+    },
+    computed: {
+      priceText() {
+        const {meal} = this
+        if(meal.priceStrategyType === 2) {
+          return  `$${Number(meal.minPrice) / 100} - $${Number(meal.maxPrice) / 100}`
+        }else {
+          return meal.basePrice && `$${Number(meal.basePrice) / 100}`
+        }
+      }
+    },
+    methods: {
+      checkChangeFun(val) {
+        this.$emit('checked', {
+          mealId: this.meal.mealId,
+          checked: typeof val === 'number'
+        })
       }
     }
   }

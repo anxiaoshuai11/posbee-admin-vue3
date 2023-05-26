@@ -15,7 +15,7 @@
                 v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                 variant="primary"
                 class="px-32"
-                @click="searchBtnFun"
+                @click="mealListPriceType"
               >查询
               </b-button>
               <b-button
@@ -29,100 +29,59 @@
         </b-form-group>
       </b-col>
       <b-col lg="4" md="4" sm="12" class="p-0 m-0 d-flex justify-content-end align-items-center">
-        <span class="mr-20">已选择 <span class="text-danger">5</span> 个餐品</span>
+        <span class="mr-20">已选择 <span class="text-danger">{{mealIds.length}}</span> 个餐品</span>
         <b-button
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
           variant="danger"
           class="px-32"
-          @click="searchBtnFun"
+          @click="$refs.ChangePriceModal.visible = true"
         >改价
         </b-button>
       </b-col>
     </b-row>
-    <!--table-->
-    <div class="table-header mt-40 d-flex align-items-center justify-content-between px-20">
-      <div class="check-header d-flex align-items-center">
-        <b-form-checkbox v-model="isCheckAll" @change="checkAllChange" class="color999">全选</b-form-checkbox>
-      </div>
-      <div class="color999 price-header">价格</div>
-    </div>
-    <vue-perfect-scrollbar
-      :settings="{maxScrollbarLength: 150}"
-      class="tableScrollWrp"
-    >
-      <div v-for="(zero, zi) in tableData" :key="zi" class="px-20">
-        <GroupItem :group="zero" @toggle="zero.contraction = !zero.contraction"></GroupItem>
-
-        <template v-if="zero.contraction">
-          <!--一级-->
-          <div v-for="(one, oi) in zero.childMenuList" :key="oi">
-            <GroupItem :group="one" class="ml-40" @toggle="one.contraction = !one.contraction"></GroupItem>
-
-            <template v-if="one.contraction">
-              <div v-for="(meal, mei) in one.mealList" :key="mei + '1'" >
-                <MealItem :meal="meal"></MealItem>
-              </div>
-              <!--二级-->
-              <div v-for="(two, ti) in one.childMenuList" :key="ti">
-                <GroupItem :group="two" class="pl-80" @toggle="two.contraction = !two.contraction"></GroupItem>
-
-                <template v-if="two.contraction">
-                  <div v-for="(meal, mei) in two.mealList" :key="mei + '2'" >
-                    <MealItem :meal="meal" class="pl-120"></MealItem>
-                  </div>
-                  <!--三级-->
-                  <div v-for="(three, ei) in two.childMenuList" :key="ei">
-                    <GroupItem :group="three" class="pl-120" @toggle="three.contraction = !three.contraction"></GroupItem>
-
-                    <template v-if="three.contraction">
-                      <div v-for="(meal, mei) in three.mealList" :key="mei + '3'" >
-                        <MealItem :meal="meal" class="pl-160"></MealItem>
-                      </div>
-                    </template>
-                  </div>
-                </template>
-              </div>
-            </template>
-
-          </div>
-        </template>
-      </div>
-    </vue-perfect-scrollbar>
+    <Table
+      :tableData="tableData"
+      :allTableMealIds="allTableMealIds"
+      @checkChange="tableCheckChangeFun">
+    </Table>
+    <ChangePriceModal ref="ChangePriceModal" :optionType="1" :mealIds="mealIds"></ChangePriceModal>
   </section>
 </template>
 
 <script>
-  import MealItem from './MealItem'
-  import GroupItem from './GroupItem'
-  import {tableCheck} from '@/mixins/tableCheck'
+  import Table from './Table'
+  import ChangePriceModal from './ChangePriceModal'
   import {mapState} from 'vuex'
   import {
-    meal_list_price_type
+    meal_list_price_type,
   } from '@/api/modules/product'
 
   export default {
     components: {
-      MealItem,
-      GroupItem
+      Table,
+      ChangePriceModal
     },
-    mixins: [tableCheck],
     data() {
       return {
         kewords: '',
-        tableData: [
-          {name: '===', price: '22222'}
-        ],
-        tableChecked: []
+        tableData: [],
+        mealIds: [],
+        //保存列表所有的餐品id
+        allTableMealIds: []
       }
     },
     computed: {
-      ...mapState('user', ['merchantDetail'])
+      ...mapState('user', ['merchantDetail']),
     },
     created() {
-      this.searchBtnFun()
+      this.mealListPriceType()
+      this.$bus.$on('mealListPriceType', this.mealListPriceType)
+    },
+    beforeDestroy() {
+      this.$bus.off('mealListPriceType')
     },
     methods: {
-      searchBtnFun() {
+      mealListPriceType() {
         meal_list_price_type({
           merchantId: this.merchantDetail.merchantId,
           mealName: this.kewords,
@@ -130,17 +89,27 @@
           priceStrategyType: 1
         }).then(res => {
           this.tableData = this.setContractionFun(res)
-          console.log("==tableData===", this.tableData)
         })
       },
       setContractionFun(val) {
         return val.map(item => {
-          item.contraction = true
-          if(item.childMenuList) {
+          item.contraction = false
+
+          //获取列表中所有的餐品id
+          if(item.mealList?.length) {
+            item.mealList.map(item => {
+              this.allTableMealIds.push(item.mealId)
+            })
+          }
+
+          if(item.childMenuList?.length) {
             item.childMenuList = this.setContractionFun(item.childMenuList)
           }
           return item
         })
+      },
+      tableCheckChangeFun(list) {
+        this.mealIds = list
       }
     }
   }
@@ -148,32 +117,5 @@
 </script>
 
 <style lang="scss" scoped>
-  .table-header{
-    width: 100%;
-    background-color: #F5F5FA;
-  }
-  .check-header{
-    min-width: 150px;
-  }
-  .price-header{
-    width: 200px;
-  }
-  .tableScrollWrp{
-    height: 60vh;
-  }
-  .min-h-60{
-    min-height: 60px;
-  }
-  .pl-80{
-    padding-left: 80px;
-  }
-  .pl-120{
-    padding-left: 120px;
-  }
-  .pl-160{
-    padding-left: 160px;
-  }
-/*  .pl-80{
-    padding-left: 80px;
-  }*/
+
 </style>
