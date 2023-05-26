@@ -45,7 +45,12 @@
       :allTableMealIds="allTableMealIds"
       @checkChange="tableCheckChangeFun">
     </Table>
-    <ChangePriceModal ref="ChangePriceModal" :optionType="1" :mealIds="mealIds" :activeIndex="activeIndex"></ChangePriceModal>
+    <ChangePriceModal
+      ref="ChangePriceModal"
+      :optionType="1"
+      :checkIds="mealIds"
+      :activeIndex="activeIndex">
+    </ChangePriceModal>
   </section>
 </template>
 
@@ -100,7 +105,7 @@
       this.$bus.$on('mealListPriceType', this.mealListPriceType)
     },
     beforeDestroy() {
-      this.$bus.off('mealListPriceType')
+      this.$bus.$off('mealListPriceType')
     },
     methods: {
       changePriceFun() {

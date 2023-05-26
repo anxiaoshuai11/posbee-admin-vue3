@@ -64,7 +64,7 @@
         default: 1
       },
       //餐品的ids
-      mealIds: {
+      checkIds: {
         type: Array,
         default: () => []
       },
@@ -90,12 +90,14 @@
     },
     watch: {
       visible(newVal) {
-        if(!newVal) {
-          Object.assign(this.$data, this.$options.data())
+        if(newVal){
+          this.priceType = newVal > 0 ? 2 : 1
         }
-      },
-      activeIndex(newVal) {
-        this.priceType = newVal + 1
+        if(!newVal) {
+          this.unifyPrice = ''
+          this.fixedPrice = ''
+          this.percentage = ''
+        }
       }
     },
     methods: {
@@ -124,7 +126,7 @@
             }
             showSubmitLoading(true)
             meal_batch_update_price({
-              ids: [...new Set(this.mealIds)],
+              ids: [...new Set(this.checkIds)],
               merchantId: this.merchantDetail.merchantId,
               //选项类型 1:按餐品改价 2:按菜单改价
               optionType: this.optionType,

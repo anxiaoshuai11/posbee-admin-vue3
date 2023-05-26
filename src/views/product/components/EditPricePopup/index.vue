@@ -11,7 +11,7 @@
         <!--单规格餐品-->
         <MealPriceTab v-if="activeIndex !== 2" :activeIndex="activeIndex"></MealPriceTab>
         <!--菜单改价-->
-        <!--<MenuPriceTab v-if="activeIndex === 2"></MenuPriceTab>-->
+        <MenuPriceTab v-if="activeIndex === 2" :activeIndex="activeIndex"></MenuPriceTab>
       </b-col>
     </b-row>
   </PSidebar>
@@ -28,7 +28,7 @@
     },
     data() {
       return {
-        visible: true,
+        visible: false,
         activeIndex: 0,
         tabArr: [
           { text: '按单规格餐品改价'},

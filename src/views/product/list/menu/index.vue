@@ -45,9 +45,7 @@
         <b-form-checkbox  v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{item}">
-        <b-form-checkbox-group v-model="tableChecked">
-          <b-form-checkbox :value="item.id"></b-form-checkbox>
-        </b-form-checkbox-group>
+        <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
       </template>
       <template #cell(actions)="{item}">
         <b-button variant="flat-primary" class="p-0" @click="editFun(item)">编辑</b-button>

@@ -3,7 +3,7 @@
     <!--table-->
     <div class="table-header mt-40 d-flex align-items-center justify-content-between px-20">
       <div class="check-header d-flex align-items-center">
-        <b-form-checkbox v-model="isCheckAll" @change="checkAllChange" class="color999">
+        <b-form-checkbox v-model="isCheckAll" @change="checkAllChange">
           <span  class="color999">全选</span>
         </b-form-checkbox>
       </div>
