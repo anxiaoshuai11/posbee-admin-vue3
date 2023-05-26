@@ -8,7 +8,7 @@
     @cancel="">
       <b-row class="d-flex justify-content-center my-40">
         <b-col lg="8" md="10" sm="12">
-          <div class="d-flex align-items-center">
+          <div class="d-flex align-items-center" v-if="activeIndex === 0">
             <b-form-radio
               v-model="priceType"
               name="some-radios"
@@ -67,6 +67,10 @@
       mealIds: {
         type: Array,
         default: () => []
+      },
+      activeIndex: {
+        type: [String, Number],
+        default: 0
       }
     },
     data() {
@@ -89,6 +93,9 @@
         if(!newVal) {
           Object.assign(this.$data, this.$options.data())
         }
+      },
+      activeIndex(newVal) {
+        this.priceType = newVal + 1
       }
     },
     methods: {
@@ -103,6 +110,7 @@
               fixedPrice,
               percentage
             } = this
+
             let price = ''
             if(priceType === 1) {
               price = Number(unifyPrice)  * 100

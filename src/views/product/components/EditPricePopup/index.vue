@@ -8,18 +8,23 @@
     <b-row class="d-flex justify-content-center">
       <b-col lg="10" md="10" sm="12" class="pt-40">
         <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" removePaddingX></Tab>
-        <!--但规格餐品-->
-        <SingleSpecification v-if="activeIndex === 0"></SingleSpecification>
+        <!--单规格餐品-->
+        <MealPriceTab v-if="activeIndex !== 2" :activeIndex="activeIndex"></MealPriceTab>
+        <!--菜单改价-->
+        <!--<MenuPriceTab v-if="activeIndex === 2"></MenuPriceTab>-->
       </b-col>
     </b-row>
   </PSidebar>
 </template>
 
 <script>
-  import SingleSpecification from './SingleSpecification'
+  import MealPriceTab from './MealPriceTab'
+  import MenuPriceTab from './MenuPriceTab'
+
   export default {
     components: {
-      SingleSpecification
+      MealPriceTab,
+      MenuPriceTab
     },
     data() {
       return {

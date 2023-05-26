@@ -136,6 +136,9 @@
       }
     },
     methods: {
+      initTable(){
+        Object.assign(this.$data, this.$options.data())
+      },
       checkAllChange(val) {
         //取消全选的时候清除tableChecked
         if (!val) {
@@ -199,7 +202,7 @@
 </script>
 
 <style lang="scss" scoped>
-  .table-header{
+  .table-header {
     width: 100%;
     background-color: #F5F5FA;
   }

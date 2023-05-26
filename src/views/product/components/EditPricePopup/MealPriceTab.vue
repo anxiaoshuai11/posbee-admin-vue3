@@ -8,7 +8,7 @@
         >
           <b-row class="m-0 ">
             <b-col lg="3" md="6" sm="12" class="p-0">
-              <b-form-input v-model="kewords" placeholder="请输入菜单名称"/>
+              <b-form-input v-model="kewords" placeholder="请输入餐品名称"/>
             </b-col>
             <b-col lg="9" md="6" sm="12" class="pl-40">
               <b-button
@@ -34,17 +34,18 @@
           v-ripple.400="'rgba(255, 255, 255, 0.15)'"
           variant="danger"
           class="px-32"
-          @click="$refs.ChangePriceModal.visible = true"
+          @click="changePriceFun"
         >改价
         </b-button>
       </b-col>
     </b-row>
     <Table
+      ref="mealTable"
       :tableData="tableData"
       :allTableMealIds="allTableMealIds"
       @checkChange="tableCheckChangeFun">
     </Table>
-    <ChangePriceModal ref="ChangePriceModal" :optionType="1" :mealIds="mealIds"></ChangePriceModal>
+    <ChangePriceModal ref="ChangePriceModal" :optionType="1" :mealIds="mealIds" :activeIndex="activeIndex"></ChangePriceModal>
   </section>
 </template>
 
@@ -61,17 +62,38 @@
       Table,
       ChangePriceModal
     },
+    props: {
+      activeIndex: {
+        type: [String, Number],
+        default: 0
+      }
+    },
     data() {
       return {
         kewords: '',
         tableData: [],
         mealIds: [],
         //保存列表所有的餐品id
-        allTableMealIds: []
+        allTableMealIds: [],
+        //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格,空的话查询所有餐品
+        priceStrategyType: 1
       }
     },
     computed: {
       ...mapState('user', ['merchantDetail']),
+    },
+    watch: {
+      activeIndex(newVal) {
+        if(newVal === 0) {
+          this.priceStrategyType = 1
+        }
+        if(newVal === 1) {
+          this.priceStrategyType = ''
+        }
+        if(newVal !== 2) {
+          this.$refs['mealTable'].initTable()
+        }
+      }
     },
     created() {
       this.mealListPriceType()
@@ -81,12 +103,22 @@
       this.$bus.off('mealListPriceType')
     },
     methods: {
+      changePriceFun() {
+        if(!this.mealIds.length) {
+          this.$message.show({
+            title: '请先勾选相关内容',
+            icon: 'none',
+            variant: 'secondary'
+          })
+          return
+        }
+        this.$refs.ChangePriceModal.visible = true
+      },
       mealListPriceType() {
         meal_list_price_type({
           merchantId: this.merchantDetail.merchantId,
           mealName: this.kewords,
-          //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格
-          priceStrategyType: 1
+          priceStrategyType: this.priceStrategyType
         }).then(res => {
           this.tableData = this.setContractionFun(res)
         })
