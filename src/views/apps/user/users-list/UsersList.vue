@@ -3,7 +3,7 @@
     <div class="w-100 px-40 pt-40 d-flex justify-content-between">
       <SubTitle title="客户管理"></SubTitle>
       <div class="d-flex align-items-center justify-content-end">
-        <!-- <b-form-input
+             <!-- <b-form-input
                 v-model="searchQuery"
                 class="d-inline-block mr-1"
                 placeholder="Search..."
@@ -19,7 +19,7 @@
           </b-button>
         </b-link>
         <b-dropdown id="dropdown-1" text="批量操作" variant="primary" class="m-md-2">
-          <b-dropdown-item>导入</b-dropdown-item>
+          <b-dropdown-item @click="$refs.ImportUserPopup.visible = true">导入</b-dropdown-item>
           <b-dropdown-item>导出</b-dropdown-item>
         </b-dropdown>
       </div>
@@ -80,9 +80,7 @@
 
       </b-row>
     </b-form>
-    <!-- <b-card no-body class="mb-0"> -->
-
-
+   
     <b-table ref="refUserListTable" class="position-relative" :items="list" responsive :fields="tableColumns"
       primary-key="id" show-empty :empty-text="$t('tableNoData')">
       <template v-slot:head(check)="{ item }">
@@ -160,7 +158,7 @@
             >-->
         </b-col>
         <!-- Pagination -->
-        <b-col cols="12" sm="6" class="d-flex align-items-center justify-content-center justify-content-sm-end">
+        <!-- <b-col cols="12" sm="6" class="d-flex align-items-center justify-content-center justify-content-sm-end">
           <b-pagination v-model="queryParams.pageVO.pageNum" :total-rows="totalUsers"
             :per-page="queryParams.pageVO.pageSize" first-number last-number class="mb-0 mt-1 mt-sm-0"
             prev-class="prev-item" next-class="next-item">
@@ -171,14 +169,15 @@
               <feather-icon icon="ChevronRightIcon" size="18" />
             </template>
           </b-pagination>
-        </b-col>
+        </b-col> -->
+       
       </b-row>
     </div>
+    <Pagination :tableData="list" :totalRows="totalUsers" @pagination="paginationFun" />
 
 
-
-
-    <!-- <div class="m-2">
+    <ImportUserPopup ref="ImportUserPopup"></ImportUserPopup>
+     <!-- <div class="m-2">
       <b-row>
         
         <b-col cols="12" md="3" sm="12" class="d-flex align-items-center justify-content-start mb-1 mb-md-0">
@@ -202,10 +201,9 @@
 </template>
 
 <script>
+import ImportUserPopup from '@/views/apps/user/users-list/components/ImportUserPopup.vue'
 import { getCustomerList } from '@/api/modules/customer'
 import vSelect from 'vue-select'
-import store from '@/store'
-import { ref, onUnmounted } from '@vue/composition-api'
 import { avatarText } from '@core/utils/filter'
 import UsersListFilters from './UsersListFilters.vue'
 import useUsersList from './useUsersList'
@@ -217,6 +215,7 @@ export default {
     UsersListFilters,
     UserListAddNew,
     vSelect,
+    ImportUserPopup
   },
   data() {
     //'All', 'Yes', 'No'
@@ -278,12 +277,6 @@ export default {
         }).format(new Date(date + timeZone * 60 * 60 * 1000))
       }
     },
-    pageSize() {
-      return this.queryParams.pageVO.pageSize
-    },
-    pageNum() {
-      return this.queryParams.pageVO.pageNum
-    },
     isOpenSms() {
       return this.queryParams.isOpenSms
     },
@@ -333,13 +326,7 @@ export default {
   watch: {
     isOpenSms() {
       this.getCustomerList()
-    },
-    pageNum() {
-      this.getCustomerList()
-    },
-    pageSize() {
-      this.getCustomerList()
-    },
+    }
   },
   mounted() {
     this.getCustomerList()
@@ -390,8 +377,8 @@ export default {
       }
     },
     resetSearchBtn() {
-        this.$refs['MobileDatePicker'].clearDate()
-        this.firstdatePicker = [],
+      this.$refs['MobileDatePicker'].clearDate()
+      this.firstdatePicker = [],
         this.lastdatePicker = [],
         this.type = null,
         this.queryParams = {
@@ -407,6 +394,10 @@ export default {
     },
     checkAllChange() { },
     checkboxChangeFun() { },
+    paginationFun(val) {
+        this.pagination = val
+        this.getCustomerList()
+      },
   },
 }
 </script>

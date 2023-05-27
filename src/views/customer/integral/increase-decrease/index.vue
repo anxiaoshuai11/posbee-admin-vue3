@@ -45,8 +45,7 @@
                     </b-col>
                 </b-row>
 
-                <b-button class="mt-2 w-94" variant="primary" :disabled="invalid" type="submit">{{ $t('save') }}</b-button>
-
+                <b-button class="mt-2 w-94" variant="primary" :disabled="invalid"  type="submit">{{ $t('save') }}</b-button>
             </b-form>
         </validation-observer>
     </div>
@@ -108,7 +107,6 @@ export default {
         onSubmit() {
             this.$refs.integralForm.validate().then(success => {
                 if (success) {
-                    console.log(success, 'ppp');
                     if (!this.customerInfo) {
                         this.$message.show({
                             title: '该客户不存在',
@@ -117,17 +115,22 @@ export default {
                         })
                         return
                     }
+                    if(this.creaseType === 2){ // 减少
+                        this.points = -Number(this.points)
+                        console.log(-Number(this.points), '积分');
+                    }else if(this.creaseType === 1){ // 增加
+                        this.points = Number(this.points)
+                    }
                     let data = {
                         merchantId: this.userInfo.merchantId,
                         userId: this.customerInfo.userId,
-                        // type: this.creaseType,
-                        points: +this.points,
+                        points: this.points,
                         note: this.note
                     }
                     point_option_post(data).then(res => {
                         this.$message.success()
+                        this.onFocus()
                     })
-                    console.log(data, '...');
                 }
             })
 
