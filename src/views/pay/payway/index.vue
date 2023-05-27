@@ -2,33 +2,6 @@
     <div class="default-card p-md-40 p-lg-40 mt-2">
         <LineTitle title="线上支付方式"></LineTitle>
         <ul class="mt-1">
-            <!-- <b-media tag="li" class="email-media-list-item" vertical-align="center">
-                <template v-slot:aside>
-                    <b-form-checkbox v-model="inStoreSwitch" />
-                </template>
-                <h5 class="mt-0 mb-1">店内支付</h5>
-                <p class="mb-0 color999">
-                    选中店内支付后，客户需要到店内进行支付
-                </p>
-            </b-media>
-
-            <b-media tag="li" class="email-media-list-item" vertical-align="center">
-                <template v-slot:aside>
-                    <b-form-checkbox v-model="cardPointSwitch" :disabled="cardPointSwitchDisabled" />
-                </template>
-
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <h5 class="mt-0 mb-1">CardPointe</h5>
-                        <p class="mb-0 colorFF3A3A">
-                            该功能还未开启，请咨询您的客服经理，协助您开启功能
-                        </p>
-                    </div>
-                    <div @click="visible = true">
-                        <i class="el-icon-service color695AFF"></i>
-                    </div>
-                </div>
-            </b-media> -->
             <b-media v-for="(item, index) in channelList" tag="li" class="email-media-list-item" vertical-align="center">
                 <template v-slot:aside>
                     <b-form-checkbox v-model="item.enable" @change="checkboxChangeFun(item)" :disabled="item.payChannelType === 2 && item.extent === null" />

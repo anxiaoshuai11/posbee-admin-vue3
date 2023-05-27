@@ -223,7 +223,7 @@ export default {
         waitSwitchChange() { },
         //获取页面数据
         getSetting() {
-            console.log('setting');
+            console.log('setting', this.list);
             let { packFeeVO, taxVO, tipVO, transactionFeeName } = this.list
             this.name = transactionFeeName
             this.taxTable = taxVO.taxType === 1 ? taxVO.taxListMap[1] : taxVO.taxListMap[2]
@@ -231,7 +231,7 @@ export default {
             Object.keys(JSON.parse(tipVO.deliveryOption)).forEach(i => {
                 str += i + '%,'
             })
-            this.tipTable[0].options = str.substring(1,str.length - 2)
+            this.tipTable[0].options = str.substring(1, str.length - 2)
             this.tipEnable = tipVO.tipEnable === 1
             this.packFeeEnable = packFeeVO.packFeeEnable === 1
             this.packTable[0].type = packFeeVO.packFeeType

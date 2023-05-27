@@ -82,16 +82,18 @@ export default {
     // })
   },
   methods: {
-    submitFun() {
+    submitFun({ hideModal, showSubmitLoading }) {
       this.$refs.nameRules.validate().then(success => {
         if (!success) {
           return
         }
         const { username } = this
+        showSubmitLoading(true)
         edit_username({ username }).then(() => {
-          this.visible = false
+          hideModal()
           this.$store.commit('user/UPDATE_USERINFO', { username: this.username })
           this.$message.success()
+          showSubmitLoading(false)
         })
       })
     },
