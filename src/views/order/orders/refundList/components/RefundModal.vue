@@ -16,14 +16,14 @@
                 <small class="color999">实付金额:$39.99，最多可退<span class="colorFF3A3A">$20.99</span></small>
 
                 <b-form-group  label="退款原因" class="mt-2">
-                    <v-select v-model="form.food" label="label" :options="refundWayOptions" :clearable="false" @input="refundOptionChange" />
+                    <v-select v-model="refundReason" label="label" :options="refundWayOptions" :clearable="false" @input="refundOptionChange" />
                 </b-form-group>
                 <b-form-group  label="其他原因" class="mt-2" v-show="refundOtherReason">
                     <b-form-input placeholder="请输入" />
                 </b-form-group>
 
                 <b-form-group label="退款方式"  class="mt-2">
-                    <v-select v-model="form.refundMethods" label="label" :options="foods" :clearable="false" />
+                    <v-select v-model="refundChannel" label="label" :options="modeOption" :clearable="false" />
                 </b-form-group>
             </b-form>
 
@@ -55,11 +55,13 @@ export default {
                 food: null,
                 checked: []
             },
+            modeOption:[],
+            refundReason:'',
             foods: [{ text: 'Select One', value: null }, 'Carrots', 'Beans', 'Tomatoes', 'Corn'],
             show: true,
             refundWayOptions:[{ text: 'Select One', value: null }, 'Carrots', 'Beans', 'Tomatoes', '其他原因'],
             refundOtherReason: false,
-
+            refundChannel:'',
             refundAmount:null,
         };
     },
@@ -94,9 +96,5 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-::v-deep #modal-1___BV_modal_outer_ >>> #modal-1 {
-    position: absolute !important;
-    left: -100px !important;
-}
     
 </style>

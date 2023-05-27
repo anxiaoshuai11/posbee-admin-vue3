@@ -41,8 +41,8 @@
     <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => $bus.$emit('updateOrderList', val)" />
 
     <!-- 详情弹层 -->
-    <DetailModal ref="detailNodal"></DetailModal>
-    <!-- 退款填写窗口 -->
+    <DetailModal ref="detailModal"></DetailModal>
+    <!-- 退款 和 详情 -->
     <RefundModal ref="refundModal"></RefundModal>
 
 
@@ -55,7 +55,7 @@ import {
   order_list_detail
 } from '@/api/modules/order'
 import DetailModal from './DetailModal.vue'
-import RefundModal from "../../refundList/components/RefundModal.vue"
+import RefundModal from "../../refundList/components/RefundAndDetailModal.vue"
 import { mapState } from 'vuex'
 import { formatAMPM } from '@/utils/time'
 export default {
@@ -144,7 +144,7 @@ export default {
     //退款
     refundBtn() {
       this.$refs.refundModal.visible = true
-      this.$refs.detailNodal11.visible = true
+      
     }
   }
 }

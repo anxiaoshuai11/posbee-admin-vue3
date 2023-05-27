@@ -16,15 +16,16 @@
             <LineTitle :title="$t('onlineOrderLanguage')"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
                 <span class="mr-1">{{ $t('multiLanguageSwitch') }}</span>
-                <b-form-checkbox v-model="langSwitchEnable" switch inline @change="">
+                <b-form-checkbox v-model="langSwitchEnable" switch inline @change="langSwitchChange">
                 </b-form-checkbox>
             </div>
             <div class="color999 mt-2">*如果开启多语言切换功能，则点餐页面会提供切换语言的功能</div>
+
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">{{ langSwitchEnable ? '选择语言' : '默认语言' }}</div>
                 <b-form-group class="w-160 mt-1">
-                    <v-select style="min-width: 12rem" v-model="language" label="label" :options="foods" :clearable="false"
-                        v-show="!langSwitchEnable"></v-select>
+                    <v-select style="min-width: 12rem" v-model="language" label="name" :options="langueOptions"
+                        :clearable="true" v-show="!langSwitchEnable" placeholder="请选择语言"></v-select>
 
                     <b-form-tags v-model="langOption" no-outer-focus v-show="langSwitchEnable">
                         <template v-slot="{ tags }">
@@ -32,11 +33,11 @@
                                 <template v-slot:button-content>
                                     {{ languageContent }}
                                 </template>
-                                <draggable v-model="foods" class="list-group list-group-flush cursor-move">
-                                    <b-dropdown-item v-for="option in foods" :key="option" tag="li"
+                                <draggable v-model="langueOptions" class="list-group list-group-flush cursor-move">
+                                    <b-dropdown-item v-for="option in langueOptions" :key="option.id" tag="li"
                                         @click="onOptionClick(option)">
                                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" />
-                                        {{ option }}
+                                        {{ option.name }}
                                     </b-dropdown-item>
                                 </draggable>
                             </b-dropdown>
@@ -44,12 +45,12 @@
                     </b-form-tags>
                 </b-form-group>
             </div>
-
-
+            <!-- 展示标签 -->
             <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption.length !== 0">
                 <div class="color333 mr-1">已选择</div>
-                <el-tag v-for="item in langOption" :key="item" :type="item" closable class="mx-8" @close="deleteTags(item)">
-                    {{ item }}
+                <el-tag v-for="(item,index) in langOption" :key="index" closable class="mx-8" @close="deleteTags(item)">
+                    <span v-if="index === 0">{{ item }}(默认)</span>
+                    <span v-else>{{ item }}</span>
                 </el-tag>
             </div>
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
@@ -93,11 +94,11 @@
             <div class="d-flex mt-2 color999 ">
                 <div class="mr-40">
                     <div class="mb-8">首页-顶部背景图</div>
-                    <PUpload :limit="1" :fileList.sync="homeFileList" cropper @update:fileList="homePageImg" />
+                    <PUpload :limit="1" :fileList.sync="homeFileList" croppe />
                 </div>
                 <div>
                     <div class="mb-8">点餐页-顶部背景图</div>
-                    <PUpload :limit="1" :fileList.sync="orderFileList" cropper @update:fileList="orderPageImg" />
+                    <PUpload :limit="1" :fileList.sync="orderFileList" cropper />
                 </div>
             </div>
             <div class="color999 mt-2">图片支持格式：JPG、BMP、PNG,文件大小：5M以下</div>
@@ -122,9 +123,8 @@ import {
     order_online_base_post,
     online_setting_get
 } from '@/api/modules/order'
-import {
-    merchant_business
-} from '@/api/modules/wait'
+import { merchant_business } from '@/api/modules/wait'
+import { language_list } from '@/api/modules/language'
 
 export default {
     components: {
@@ -146,19 +146,19 @@ export default {
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
             fields: [
                 { key: 'name', label: '名称' },
-                { key: 'pickupEnable', label: '自提' },
-                { key: 'curbsideEnable', label: '车道自提' },
+                { key: 'dineinEnable', label: '堂食' },
+                { key: 'pickupEnable', label: '自提/车道自提' },
                 { key: 'deliveryEnable', label: '外卖' },
             ],
             tableList: [
-                { pickupEnable: false, curbsideEnable: false, deliveryEnable: false },
+                { pickupEnable: false, dineinEnable: false, deliveryEnable: false },
             ],
-            foods: ["英文(默认)", "简体中文", "俄语"],
-            //语言选项
-            langOption: [],
+            langueOptions: [], // 语言下拉框
+            langOption: [], // 选中的需要展示的标签语言
+            selectTags: [], // 提交的已选择语言标签对象
 
             // ---------
-            languageContent: '默认语言',
+            languageContent: '请选择语言',
             language: '',
             homeFileList: [],
             orderFileList: [],
@@ -171,11 +171,12 @@ export default {
     },
     watch: {
         langOption() {
-            this.languageContent = '已选择' + this.langOption.length + '项'
+            this.langOption.length === 0 ? this.languageContent = '请选择语言' : this.languageContent = '已选择' + this.langOption.length + '项'
         }
     },
     mounted() {
         this.getOnlineBaseSet()
+        this.getDefaultLangue()
     },
     methods: {
         //获取页面配置
@@ -184,18 +185,19 @@ export default {
                 merchantId: this.userInfo.merchantId
             }
             online_setting_get(params).then(res => {
-                console.log(res, '页面配置');
-                let { deliveryEnable, driveThruPickupEnable, pickupEnable, orderAheadEnable, langSwitchEnable } = res.onlineOrderBaseSettingVO
-                let { dayAvailableTimeVO, weekAvailableTimeVO } = res.businessTimeSettingVO
+                let { deliveryEnable, dineinEnable, pickupEnable, orderAheadEnable, langSwitchEnable, langOption, homePageImg, orderPageImg } = res.onlineOrderBaseSettingVO
+                let { dayAvailableTimeVO, weekAvailableTimeVO, availableType } = res.businessTimeSettingVO
                 this.tableList[0].deliveryEnable = deliveryEnable === 1
                 this.tableList[0].pickupEnable = pickupEnable === 1
-                this.tableList[0].curbsideEnable = driveThruPickupEnable === 1
+                this.tableList[0].dineinEnable = dineinEnable === 1
                 this.orderAheadEnable = orderAheadEnable === 1
-                this.langSwitchEnable === langSwitchEnable === 1
-
+                this.langSwitchEnable = langSwitchEnable === 1
+                this.langOption = JSON.parse(langOption).map(item => item.name)
+                this.homeFileList = JSON.parse(homePageImg)
+                this.orderFileList = JSON.parse(orderPageImg)
 
                 //按天或按周
-                this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.availableType)
+                this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === availableType)
                 //按天
                 if (dayAvailableTimeVO?.length) {
                     this.setDayAvailableTimeVO(dayAvailableTimeVO)
@@ -204,9 +206,6 @@ export default {
                 if (weekAvailableTimeVO?.length) {
                     this.setWeekAvailableTimeVO(weekAvailableTimeVO)
                 }
-
-
-
 
             }).catch(err => {
 
@@ -218,7 +217,6 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 type: 4,
             }
-            console.log(baseParams, 'baseParams');
             if (this.limitTmeType.type === 'day') {
                 this.$refs['DaySet'].checkFrom().then(res => {
                     this.dayBusiness(baseParams)
@@ -259,7 +257,40 @@ export default {
                 this.$message.success()
             })
         },
-        saveIntervalBtn() { },
+        //获取默认语言
+        getDefaultLangue() {
+            language_list(this.userInfo.merchantId).then(res => {
+                this.langueOptions = res
+            })
+        },
+        //保存选中的语言选项
+        saveIntervalBtn() {
+            this.selectTags[0].isDefault = 1
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                langSwitchEnable: this.langSwitchEnable ? 1 : 0,
+                langOption: this.langSwitchEnable ? JSON.stringify(this.selectTags) : JSON.stringify(this.language)
+            }
+            order_online_base_post(data).then(res => {
+                this.$message.success()
+            }).catch(err => {
+                this.langSwitchEnable = !val
+                this.langOption = []
+                this.language = ''
+            })
+        },
+        langSwitchChange() {
+            // this.langOption = []
+            // this.language = ''
+        },
+        deleteTags(tag) {
+            this.langOption.splice(this.langOption.indexOf(tag), 1);
+            this.selectTags.splice(this.langOption.indexOf(tag), 1);
+        },
+        onOptionClick(option) {
+            this.selectTags.push(option)
+            this.langOption.push(option.name)
+        },
         //预点餐
         preOrderSwitchChange(val) {
             let params = {
@@ -271,13 +302,6 @@ export default {
             }).catch(err => {
                 this.orderAheadEnable = !val
             })
-        },
-
-        deleteTags(tag) {
-            this.langOption.splice(this.langOption.indexOf(tag), 1);
-        },
-        onOptionClick(option) {
-            this.langOption.push(option)
         },
         //线上点餐开关
         saveLangSwitchBtn() {
@@ -294,14 +318,6 @@ export default {
         toggleDetails(row) {
             // this.tableList.filter(item => item[row.field.key] = row.value ?  1 : 0)
         },
-        //
-        homePageImg(file) {
-            this.homeFileList = file
-            console.log(this.homeFileList, file, '?');
-        },
-        orderPageImg(file) {
-            this.orderFileList = file
-        },
         saveImgBtn() {
             let data = {
                 merchantId: this.userInfo.merchantId,
@@ -313,9 +329,11 @@ export default {
                 this.$message.success()
             })
         },
+        //快速备注按钮
         fastSwitchChange(val) {
             this.fastNoteEnable = val
-        }
+        },
+    
 
 
 

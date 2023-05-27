@@ -44,10 +44,12 @@ export default {
                 merchantId: this.userInfo.merchantId
             }
             online_setting_get(params).then(res =>{
+              if(res){
                 let {onlineOrderSmsSettingVO} = res
                 this.SMSsetting = onlineOrderSmsSettingVO
                 this.orderSuccessSwitch = onlineOrderSmsSettingVO.confirmSmsEnable === 1
                 this.orderReadySwitch = onlineOrderSmsSettingVO.pickupReadySmsEnable === 1
+              }
             })
         },
         saveBtn(val, type) {

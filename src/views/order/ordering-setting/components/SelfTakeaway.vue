@@ -135,72 +135,52 @@ export default {
     methods: {
         //地图初始化
         initMap() {
-            let center = {
-                lat: 40.71428,
-                lng: -73.998672
-            }
             loader.load().then((google) => {
                 this.google = google
-                this.map = new google.maps.Map(document.getElementById('map'), {
-                    center: center,
-                    zoom: 14,
-                })
+                // 获取当前位置
 
-                this.marker = new google.maps.Marker({
-                    position: center,
-                    map: this.map
-                })
-                new google.maps.Circle({
-                    strokeColor: '#25b2ee',
-                    strokeOpactiy: 0.9,
-                    strokeWeight: 2,
-                    fillColor: '#25b2ee',
-                    fillOpactiy: 0.2,
-                    map: this.map,
-                    center: center,
-                    radius: this.maxDeliveryRange * 1000 || 1000,
-                })
-                //  获取当前位置
-                // this.infoWindow = new google.maps.InfoWindow();
-                // const locationButton = document.createElement("button");
-                // locationButton.textContent = "Pan to Current Location";
-                // locationButton.classList.add("custom-map-control-button");
-                // this.map.controls[google.maps.ControlPosition.TOP_CENTER].push(locationButton);
-                // locationButton.addEventListener("click", () => {
-                //     if (navigator.geolocation) {
-                //         navigator.geolocation.getCurrentPosition(
-                //             (position) => {
-                //                 const pos = {
-                //                     lat: position.coords.latitude,
-                //                     lng: position.coords.longitude,
-                //                 };
+                const locationButton = document.createElement("button");
+                locationButton.textContent = "Pan to Current Location";
+                locationButton.classList.add("custom-map-control-button");
+                this.map.controls[google.maps.ControlPosition.TOP_CENTER].push(locationButton);
+                locationButton.addEventListener("click", () => {
+                    if (navigator.geolocation) {
+                        console.log(navigator.geolocation, 'position');
+                        navigator.geolocation.getCurrentPosition(
+                            (position) => {
+                                const pos = {
+                                    lat: position.coords.latitude,
+                                    lng: position.coords.longitude,
+                                };
+                                this.map = new google.maps.Map(document.getElementById('map'), {
+                                    center: pos,
+                                    zoom: 14,
+                                })
+                                this.marker = new google.maps.Marker({
+                                    position: pos,
+                                    map: this.map
+                                })
+                                new google.maps.Circle({
+                                    strokeColor: '#25b2ee',
+                                    strokeOpactiy: 0.9,
+                                    strokeWeight: 2,
+                                    fillColor: '#25b2ee',
+                                    fillOpactiy: 0.2,
+                                    map: this.map,
+                                    center: pos,
+                                    radius: this.maxDeliveryRange * 1000 || 1000,
+                                })
+                               
+                            }
+                        );
+                    }
+                });
 
-                //                 this.infoWindow.setPosition(pos);
-                //                 this.infoWindow.setContent("Location found.");
-                //                 this.infoWindow.open(map);
-                //                 this.map.setCenter(pos);
-                //             },
-                //             () => {
-                //                 this.handleLocationError(true, this.infoWindow, this.map.getCenter());
-                //             }
-                //         );
-                //     } else {
-                //         this.handleLocationError(false, this.infoWindow, this.map.getCenter());
-                //     }
-                // });
+
             }).catch(e => { })
 
 
         },
-        // handleLocationError(browserHasGeolocation, infoWindow, pos) {
-        //     infoWindow.setPosition(pos);
-        //     infoWindow.setContent(
-        //         browserHasGeolocation
-        //             ? "Error: The Geolocation service failed."
-        //             : "Error: Your browser doesn't support geolocation."
-        //     );
-        //     infoWindow.open(map);
-        // },
         //地图初始化
         singleMap() {
             let center = {

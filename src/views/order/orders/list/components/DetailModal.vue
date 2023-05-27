@@ -1,4 +1,5 @@
 <template>
+    <!-- scrollable属性  b-modal 内容滚动 -->
     <Modal v-model="visible" title="订单详情" confirmText="确认" @confirm="visible = false" @cancel="visible = false"
         id="modal-2">
         <LineTitle title="订单详情"></LineTitle>
