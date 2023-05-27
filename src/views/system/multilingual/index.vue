@@ -15,20 +15,22 @@
 
 
         <!-- 菜单 -->
-        <Menu v-show="activeIndex === 0"></Menu>
-        <!-- 就餐方式 -->
+        <MenuTab v-show="activeIndex === 0"></MenuTab>
+        <!-- 就餐方式 快速备注 退款原因 -->
         <TableList v-show="activeIndex !== 0" :activeIndex="activeIndex"></TableList>
+
+
         <!-- 管理语言 -->
         <LanguageModal ref="languageModal"></LanguageModal>
     </div>
 </template>
 <script>
-import Menu from "./components/MenuTab.vue"
+import MenuTab from "./components/MenuTab.vue"
 import TableList from "./components/TableStyle01.vue"
 import LanguageModal from "./components/LanguageModal.vue"
 export default {
     components: {
-        Menu,
+        MenuTab,
         TableList,
         LanguageModal
     },
