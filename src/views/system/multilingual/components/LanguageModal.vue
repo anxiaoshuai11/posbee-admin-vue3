@@ -1,34 +1,31 @@
 <template>
-    <el-dialog title="管理语言" :visible.sync="visible" width="40%" @open="beforeOpen('dragTable')" @close="visible = false">
+    <el-dialog title="管理语言" :visible.sync="visible" width="40%" @open="beforeOpen('dragTable')" @close="close">
         <div class="p-lg-20 p-md-20">
             <LineTitle title="语言"></LineTitle>
             <div class="color999 mb-2">该语言名称将会应用在点餐相关界面，会被服务员、客户所浏览</div>
             <b-row>
                 <b-col lg="12" md="12" sm="12">
-                    <b-table v-show="sortList.length" ref="dragTable" class="border-e6e6e6 w-100" :items="sortList"
-                        responsive="lg" :fields="tableColumns" primary-key="id" no-sort-reset hover
-                        :empty-text="$t('tableNoData')">
+                    <b-table ref="dragTable" class="border-e6e6e6 w-100" :items="sortList" responsive="lg"
+                        :fields="tableColumns" primary-key="sort" no-sort-reset hover :empty-text="$t('tableNoData')">
                         <template #cell(sort)="{ item }">
                             <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
                         </template>
-                        <template #cell(groupName)="{ item }">
+                        <template #cell(name)="{ item }">
                             <b-input-group>
-                                <b-form-input placeholder="输入描述" />
+                                <b-form-input v-model="item.name" placeholder="输入描述" />
                                 <b-input-group-append>
-                                    <b-dropdown text="请选择语言" variant="outline-secondary" right>
-                                        <b-dropdown-item>English </b-dropdown-item>
-                                        <b-dropdown-item>简体中文</b-dropdown-item>
-                                    </b-dropdown>
+                                    <v-select v-model="item.code" class="w-120"
+                                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" :clearable="false"
+                                        :options="codeOptions" @input="(val) => codeChange(val)" placeholder="请选择语言" />
                                 </b-input-group-append>
-
                             </b-input-group>
                         </template>
                         <template #cell(actions)="{ item, index }">
-                            <div class="d-flex align-items-center w-lg-112 w-md-90 ml-2 xs-dis-none">
+                            <div class="d-flex align-items-center w-lg-112 w-md-90 xs-dis-none">
                                 <div class="reasonset--item-btn" @click="addBtn(index)">
                                     <feather-icon size="20" icon="PlusIcon" />
                                 </div>
-                                <div class="reasonset--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="deleteBtn(index)"
+                                <div class="reasonset--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="deleteBtn(index, item.id)"
                                     v-show="sortList.length > 1">
                                     <feather-icon size="20" icon="XIcon" />
                                 </div>
@@ -39,57 +36,129 @@
             </b-row>
         </div>
         <span slot="footer" class="dialog-footer">
-            <el-button @click="visible = false">取 消</el-button>
-            <el-button type="primary" @click="visible = false">确 定</el-button>
+            <b-button variant="outline-primary" class="mr-1" @click="visible = false">取 消</b-button>
+            <SubmitButton :loading="submitLoading" :text="$t('confirmBtn')" @click="savaMoreBtn" />
         </span>
     </el-dialog>
 </template>
 <script>
+import {
+    language_list,
+    language_create,
+    language_update,
+    language_remove,
+    language_sort
+} from '@/api/modules/language'
+import { mapState, mapActions } from 'vuex'
+import vSelect from 'vue-select'
+import Sortable from "sortablejs";
 import { sortTable } from '@/mixins/sortTable'
 export default {
-    props: {
-        // dialogVisible: {
-        //     type: Boolean,
-        //     default: false
-        // }
+    components: {
+        vSelect
     },
     mixins: [sortTable],
     data() {
-        this.tableColumns = [
-            { key: 'sort', label: '' },
-            { key: 'groupName', label: '' },
-            { key: 'actions', label: '' },
-        ]
         return {
             visible: false,
             sortList: [
-                { id: 1, groupName: '服务质量问题' },
-                { id: 2, groupName: '出餐太慢' },
-                { id: 3, groupName: '客户不满意' },
+                {
+                    sort: 1,
+                    name: '',
+                }
             ],
+            codeOptions: ['zh', 'en', 'fr', '自定义'],
+            submitLoading: false,
+            tableColumns: [
+                { key: 'sort', label: '排序' },
+                { key: 'name', label: '语言' },
+                { key: 'actions', label: '操作' },
+            ]
         };
     },
+    computed: {
+        ...mapState('user', ['userInfo']),
+        ...mapState('system', ['list']),
+    },
+    mounted() {
+    },
     methods: {
+        ...mapActions('system', ['getLanguageList', 'removeLanguage']),
         beforeOpen() {
+            if (this.sortList.length === 0) {
+                console.log('...', this.sortList);
+                this.sortList.push({
+                    sort: this.sortList.length + 1,
+                    name: '',
+                    merchantId: this.userInfo.merchantId
+                })
+            }
             this.$nextTick(() => {
                 this.initSort(this.$refs.dragTable)
+                //管理语言 列表
+                this.sortList = this.list
             });
+
         },
         close() {
             this.$emit('close')
         },
         addBtn() {
             this.sortList.push({
-                id: this.sortList.length + 1,
-                groupName: ''
+                sort: this.sortList.length + 1,
+                name: '',
+                merchantId: this.userInfo.merchantId
             })
         },
-        deleteBtn(index) {
-            this.sortList.splice(index, 1)
+        deleteBtn(index, id) {
+            if (id) {
+                this.removeLanguage([id])
+                this.$emit('update:list')
+            } else {
+                this.sortList.splice(index, 1)
+            }
         },
+        // 语言下拉框
+        codeChange(val) {
+            console.log(val, ' ,,,,', this.sortList);
+            let obj
+            obj = this.sortList.find(item => item.code === val.value)
+            if (val.value === '自定义') {
+                obj = false
+            }
+            if (obj) {
+                this.$message.show({
+                    title: '该语言已添加过',
+                    icon: 'none',
+                    variant: 'secondary'
+                })
+
+            }
+            return
+        },
+        //保存
+        savaMoreBtn() {
+            let arr = this.sortList.filter(item => !item.id)
+            if (arr.length !== 0) { // 新增
+                this.submitLoading = true
+                language_create(arr).then(res => {
+                    this.submitLoading = false
+                    this.$message.success()
+                    this.visible = false
+                }).catch(err => this.submitLoading = false)
+            } else { //更新
+                this.submitLoading = true
+                language_update(this.sortList).then(res => {
+                    this.submitLoading = false
+                    this.$message.success()
+                    this.visible = false
+                }).catch(err => this.submitLoading = false)
+            }
+
+        }
 
 
-    }
+    },
 }
 
 

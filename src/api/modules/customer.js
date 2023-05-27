@@ -53,6 +53,15 @@ export function updateCustomer(data) {
   })
 }
 
+// 导入商家用户数据
+export function user_import(data) {
+  return request({
+    url: 'user/import',
+    method: 'post',
+    data,
+  })
+}
+
 
 // =================================== 客户 黑名单
 

@@ -72,6 +72,7 @@ export const customerOption = [
             {
                 label: '',
                 remark: '支持查看给客户发送的信息记录',
+                name: 'apps-chat'
             }
         ]
     }
