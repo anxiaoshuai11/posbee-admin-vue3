@@ -61,9 +61,6 @@
           return item.menus
         }) || []
       },
-    },
-    methods: {
-
     }
   }
 

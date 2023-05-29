@@ -52,5 +52,24 @@ export default [
         }
       ]
     }
+  },
+  {
+    path: '/product/sales',
+    name: 'product-sales',
+    component: () => import('@/views/product/sales/index.vue'),
+    meta: {
+      resource: 'product-sales',
+      contentClass: 'bg-FAFAFA',
+      breadcrumb: [
+        {
+          text: '菜单',
+          to: '/product'
+        },
+        {
+          text: '销售分类',
+          active: true
+        }
+      ]
+    }
   }
 ]

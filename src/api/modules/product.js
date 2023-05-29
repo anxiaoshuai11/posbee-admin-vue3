@@ -435,3 +435,45 @@ export function meal_batch_update_price(data) {
     data
   })
 }
+
+/*====================销售分类===========================*/
+//分页获取销售分类/salesclass/page
+export function sales_class_page(data) {
+  return request({
+    url: `salesclass/page`,
+    method: 'post',
+    data
+  })
+}
+//新建销售分类/salesclass/create
+export function salesclass_create(data) {
+  return request({
+    url: `salesclass/create`,
+    method: 'post',
+    data
+  })
+}
+//编辑销售分类/salesclass/update
+export function salesclass_update(data) {
+  return request({
+    url: `salesclass/update`,
+    method: 'put',
+    data
+  })
+}
+//获取销售分类详情/salesclass/detail/{id}
+export function salesclass_detail(id) {
+  return request({
+    url: `salesclass/detail/${id}`,
+    method: 'post'
+  })
+}
+
+//删除销售分类/salesclass/remove
+export function salesclass_remove(data) {
+  return request({
+    url: `salesclass/remove`,
+    method: 'delete',
+    data
+  })
+}

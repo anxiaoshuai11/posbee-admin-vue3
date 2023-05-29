@@ -43,11 +43,21 @@ export const productOptions = [
       },
       {
         label: '修改税',
-        remark: '支持批量修改餐品的税'
+        remark: '支持批量修改餐品的税',
+        name: 'product-list',
+        //传参
+        params: {
+          tabIndex: 2
+        }
       },
       {
         label: '修改餐品描述',
-        remark: '支持批量修改餐品的描述'
+        remark: '支持批量修改餐品的描述',
+        name: 'product-list',
+        //传参
+        params: {
+          tabIndex: 2
+        }
       }
     ]
   },
@@ -60,7 +70,8 @@ export const productOptions = [
     list: [
       {
         label: '销售分类',
-        remark: '销售分类作用于报表中，用来区分餐品销售情况'
+        remark: '销售分类作用于报表中，用来区分餐品销售情况',
+        name: 'product-sales'
       }
     ]
   }

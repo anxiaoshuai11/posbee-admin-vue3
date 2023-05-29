@@ -27,7 +27,7 @@
       clickItemFun(item) {
         if(item.name){
           this.$router.push({
-            name: item.name,
+            ...item
           })
         }else if(item.popupRef) {
           this.$refs[item.popupRef].visible = true

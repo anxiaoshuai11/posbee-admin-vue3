@@ -158,6 +158,9 @@
         activeIndex: 0
       }
     },
+    created() {
+      this.activeIndex = this.$route.params?.tabIndex
+    },
     methods: {
       //新建菜单
       addNewMenuFun() {
