@@ -23,7 +23,7 @@
             <b-form-input v-model="item.name" placeholder="分组名称"/>
           </template>
           <template #cell(actions)="{item, index}">
-            <b-button variant="flat-primary" class="p-0 mr-20" @click="toEditPage">查看</b-button>
+            <b-button v-if="item.menuId" variant="flat-primary" class="p-0 mr-20" @click="toEditPage(item)">查看</b-button>
             <b-button variant="flat-primary" class="p-0" @click="deleteGroup(index)">删除</b-button>
           </template>
         </b-table>
@@ -72,6 +72,16 @@
         ],
       }
     },
+    computed: {
+      childMenuList() {
+        let list = this.sortList.filter(item => item.name)
+        list = list.map((item, index) => {
+          item.sort = index
+          return item
+        })
+        return list
+      }
+    },
     watch: {
       initData(newVal) {
         this.sortList = newVal.sortList.map((item) => {
@@ -101,13 +111,20 @@
       deleteGroup(index) {
         this.sortList.splice(index, 1)
       },
-      toEditPage() {
+      toEditPage(val) {
         this.$bus.$emit('confirmModal', {
           visible: true,
           title: '确认要离开该界面？',
           content: '如果要离开该界面，将不会保存您的以上修改。',
-          confirmCallback: () => {
-
+          confirmCallback: ({hideModal}) => {
+            hideModal()
+            this.$store.commit('menuList/SET_ACTION_POPUP', {
+              visible: false
+            })
+            this.$store.commit('groupList/SET_ACTION_POPUP', {
+              visible: true,
+              menuId: val.menuId
+            })
           }
         })
       },

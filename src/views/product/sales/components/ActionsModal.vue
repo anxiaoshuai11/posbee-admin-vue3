@@ -111,7 +111,7 @@
       salesclassCreate() {
         return new Promise((resolve, reject) => {
           salesclass_create(this.params).then(res => {
-            this.$bus.$emit('salesClassPage')
+            this.$emit('onSuccess')
             this.$message.success()
             resolve(res)
           }).catch(err => {
@@ -120,8 +120,11 @@
         })
       },
       salesclassUpdate() {
-        salesclass_update(this.params).then(res => {
-          this.$bus.$emit('salesClassPage')
+        salesclass_update({
+          id: this.salesId,
+          ...this.params
+        }).then(res => {
+          this.$emit('onSuccess')
           this.$message.success()
           this.visible = false
         })

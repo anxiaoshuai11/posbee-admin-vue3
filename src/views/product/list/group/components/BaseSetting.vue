@@ -3,23 +3,23 @@
   <div class="default-card p-40">
     <div class="color333 font-weight-bolder font-medium-4 mb-40">基础信息</div>
     <b-row>
-      <b-col lg="3" md="12" sm="12">
+      <b-col lg="4" md="6" sm="12">
         <b-form-group label="菜单分组名称">
           <validation-provider
             #default="{ errors }"
             name="菜单分组名称"
             rules="required"
           >
-            <b-form-input v-model="baseForm.name" placeholder="必填，菜单分组名称"/>
+            <b-form-input v-model="baseForm.name" maxlength="100" placeholder="必填，菜单分组名称"/>
             <small class="text-danger">{{ errors[0] }}</small>
           </validation-provider>
         </b-form-group>
       </b-col>
     </b-row>
     <b-row>
-      <b-col lg="3" md="12" sm="12">
+      <b-col lg="4" md="6" sm="12">
         <b-form-group label="POS名称（按需填写）">
-          <b-form-input v-model="baseForm.posName" placeholder="POS上展示的名称"/>
+          <b-form-input v-model="baseForm.posName" maxlength="100" placeholder="POS上展示的名称"/>
         </b-form-group>
       </b-col>
     </b-row>
@@ -50,7 +50,8 @@
             id="textarea-default"
             v-model="baseForm.description"
             placeholder="分组描述"
-            rows="3"
+            rows="4"
+            maxlength="800"
           />
         </b-form-group>
       </b-col>

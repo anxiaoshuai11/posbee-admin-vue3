@@ -42,6 +42,11 @@
         type: [String, Number],
         default: 1000
       },
+      //限制图片的大小
+      limitMB: {
+        type: [String, Number],
+        default: 5
+      },
       action: {
         type: String,
         default: '#'
@@ -91,13 +96,13 @@
       },
       beforeUploadFun(file) {
         const format = this.imgFormat.some(item => item === file.type)
-        const limitMB = file.size / 1024 / 1024 < 20
+        const limitMB = file.size / 1024 / 1024 < this.limitMB
         if(!format) {
           this.$message.error('上传图片格式不正确')
           return false
         }
         if (!limitMB) {
-          this.$message.error('上传图片大小不能超过 20MB!')
+          this.$message.error(`上传图片大小不能超过 ${this.limitMB}MB!`)
           return false
         }
         if(this.cropper){

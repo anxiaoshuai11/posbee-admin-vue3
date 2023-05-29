@@ -1,7 +1,7 @@
 <template>
   <section class="px-40">
     <div class="item w-100 p-20 mb-12 d-flex align-items-center" v-for="(item, index) in tableData" :key="index">
-      <img class="image" v-if="item.image" :src="item.image" alt="">
+      <b-img class="image" :src="item.image || imageEmpty" alt=""/>
       <div style="width: 50%;" class="mx-20">{{item.name}}</div>
       <div style="width: 20%;">{{priceTextFun(item)}}</div>
       <div style="width: 30%" class="d-flex justify-content-end">
@@ -58,7 +58,7 @@
     },
     data() {
       return {
-        // tableData: [],
+        imageEmpty: require('../../../../assets/image/common/image-empty.png'),
         curItem: {}
       }
     },

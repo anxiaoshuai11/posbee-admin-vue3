@@ -46,7 +46,11 @@
       </b-col>
     </b-row>
     <Table :kewords="kewords" @edit="editFun"></Table>
-    <ActionsModal ref="ActionsModal" :salesId="salesId"></ActionsModal>
+    <ActionsModal
+      ref="ActionsModal"
+      :salesId="salesId"
+      @onSuccess="$bus.$emit('salesClassPage')">
+    </ActionsModal>
   </div>
 </template>
 

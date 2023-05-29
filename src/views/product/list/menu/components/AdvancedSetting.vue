@@ -69,12 +69,15 @@
       @cancel="timeModalCancelFun"
       :timeTable.sync="timeTable"
     ></AddTimeModal>
+    <ActionsModal ref="ActionsModal" @onSuccess="getSalesClass"></ActionsModal>
   </div>
 </template>
 
 <script>
   import {salesclass_list} from '@/api/modules/product'
+  import {product_printing_list} from '@/api/modules/print'
   import AddTimeModal from '../../../components/AddTimeModal'
+  import ActionsModal from '../../../sales/components/ActionsModal'
   import TimeTable from '../../../components/TimeTable'
   import {mapState} from 'vuex'
   import {formatAMPM} from '@/utils/time'
@@ -82,7 +85,8 @@
   export default {
     components: {
       AddTimeModal,
-      TimeTable
+      TimeTable,
+      ActionsModal
     },
     props: {
       //初始化数据
@@ -152,10 +156,10 @@
       }
     },
     watch: {
-      salesClassId(newVal) {
+      salesClassId(newVal, oldVal) {
         if(!newVal.id){
-          this.salesClassId = null
-          alert("跳转到新建分类窗口")
+          this.salesClassId = oldVal
+          this.$refs.ActionsModal.visible = true
         }
       },
       initData(newVal) {
@@ -172,19 +176,38 @@
         }
       }
     },
-    mounted() {
-      salesclass_list(this.merchantDetail.merchantId).then(res => {
-        res.push({
-          id: '',
-          description: '',
-          name: '+ 新建销售分类'
-        })
-        this.salesclassOptions = res
-      })
-    },
     methods: {
       resetData() {
         Object.assign(this.$data, this.$options.data())
+        this.getSalesClass()
+        // this.productPrintingList()
+      },
+      //获取销售分类
+      getSalesClass() {
+        salesclass_list(this.merchantDetail.merchantId).then(res => {
+          //如果salesClassId有默认值，则无需重新赋值
+          if(res.length && !this.salesClassId) {
+            this.salesClassId = res[0]
+          }
+          res.push({
+            id: '',
+            description: '',
+            name: '+ 新建销售分类'
+          })
+          this.salesclassOptions = res || []
+        })
+      },
+      //获取商家打印方案列表
+      productPrintingList() {
+        product_printing_list({
+          dingStyleId: 0,
+          merchantId: this.merchantDetail.merchantId,
+          name: '',
+          //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
+          type: 2
+        }).then(res => {
+          this.kitchenCheckBox = res || []
+        })
       },
       deleteTimeFun() {
         this.$bus.$emit('confirmModal', {
