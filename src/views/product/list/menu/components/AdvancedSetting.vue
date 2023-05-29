@@ -12,6 +12,7 @@
         :clearable="false"
         :options="salesclassOptions"
         placeholder="请选择销售分类"
+        @input="salesChangeFun"
       />
 
       <LineTitle title="售卖时间" class="mt-40 mb-20 menuPopupPos" id="menuSalesTime"></LineTitle>
@@ -54,11 +55,11 @@
       <b-form-checkbox
         class="mt-20"
         v-for="item in kitchenCheckBox"
-        v-model="kitchenSelected"
-        :value="item.value"
+        v-model="printerNums"
+        :value="item.id"
         @change="kitchenCheckChange"
       >
-        {{item.text}}
+        {{item.name}}
       </b-form-checkbox>
     </div>
     <AddTimeModal
@@ -114,13 +115,11 @@
         availableType: 1,
         timeTable: [],
         salesClassId: null,
+        oldSalesClass: null,
         //是否隐藏口味加料库选项的价格
         materialPriceHideEnable: 1,
-        kitchenSelected: [],
+        printerNums: [],
         kitchenCheckBox: [
-          {text: '选项一', value: 1},
-          {text: '选项二', value: 2},
-          {text: '选项三', value: 3},
           {text: '无需打印', value: 4}
         ],
         //销售分类
@@ -134,7 +133,9 @@
         const {
           materialPriceHideEnable,
           salesTimeType,
-          availableType
+          availableType,
+          printerNums,
+          salesClassId
         } = this
 
         //处理价格，价格为分
@@ -145,31 +146,26 @@
 
         return {
           materialPriceHideEnable,
-          salesClassId: this.salesClassId || '',
+          salesClassId: salesClassId ? salesClassId.id : '',
           salesTimeType,
           //售卖时间json
           salesTime: JSON.stringify({
             availableType,
             list
-          })
+          }),
+          printerNums: JSON.stringify(printerNums)
         }
       }
     },
     watch: {
-      salesClassId(newVal, oldVal) {
-        if(!newVal.id){
-          this.salesClassId = oldVal
-          this.$refs.ActionsModal.visible = true
-        }
-      },
       initData(newVal) {
-        if(newVal.salesTime){
+        if(newVal.salesTime) {
           let obj = JSON.parse(newVal.salesTime)
           this.availableType = obj.availableType
 
           this.timeTable = obj.list
         }
-        for (let key in newVal){
+        for (let key in newVal) {
           if(this.hasOwnProperty(key)){
             this[key] = newVal[key]
           }
@@ -180,14 +176,20 @@
       resetData() {
         Object.assign(this.$data, this.$options.data())
         this.getSalesClass()
-        // this.productPrintingList()
+        this.productPrintingList()
       },
       //获取销售分类
       getSalesClass() {
         salesclass_list(this.merchantDetail.merchantId).then(res => {
-          //如果salesClassId有默认值，则无需重新赋值
-          if(res.length && !this.salesClassId) {
-            this.salesClassId = res[0]
+          const {initData} = this
+          //编辑的时候回填
+          if(initData?.salesClassId) {
+            this.salesClassId = res.find(item => item.id === initData.salesClassId)
+          }else {
+            //如果salesClassId有默认值，则无需重新赋值
+            if(res.length && !this.salesClassId) {
+              this.salesClassId = this.oldSalesClass = res[0]
+            }
           }
           res.push({
             id: '',
@@ -206,7 +208,14 @@
           //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
           type: 2
         }).then(res => {
-          this.kitchenCheckBox = res || []
+          res.push({
+            dingStyleIds: '',
+            id: 0,
+            name: "无需打印",
+            //1:网口 2:USB 3:蓝牙
+            printerType: 1
+          })
+          this.kitchenCheckBox = res
         })
       },
       deleteTimeFun() {
@@ -225,10 +234,10 @@
         this.$refs.AddTimeModal.visible = true
       },
       kitchenCheckChange(val) {
-        if(val[val.length - 1] === 4) {
-          this.kitchenSelected = [4]
+        if(val[val.length - 1] === 0) {
+          this.printerNums = [0]
         }else {
-          this.kitchenSelected = val.filter(item => item !== 4)
+          this.printerNums = val.filter(item => item !== 0)
         }
       },
       saleTimeChange(val) {
@@ -243,6 +252,12 @@
       timeModalCancelFun() {
         if(this.timeTable?.length === 0) {
           this.salesTimeType = 1
+        }
+      },
+      salesChangeFun(val) {
+        if(!val.id) {
+          this.salesClassId = this.oldSalesClass
+          this.$refs.ActionsModal.visible = true
         }
       }
     }

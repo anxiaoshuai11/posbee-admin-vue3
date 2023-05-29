@@ -67,14 +67,12 @@
         {key: 'actions', label: '操作'},
       ]
       return {
-        sortList: [
-          // {sort: 1, name: '1111'},
-        ],
+        sortList: [],
       }
     },
     computed: {
       childMenuList() {
-        let list = this.sortList.filter(item => item.name)
+        let list = this.sortList?.filter(item => item.name) || []
         list = list.map((item, index) => {
           item.sort = index
           return item
@@ -84,12 +82,14 @@
     },
     watch: {
       initData(newVal) {
-        this.sortList = newVal.sortList.map((item) => {
-          delete item.paths
-          item.isCopy = false
-          item.isDelete = 0
-          return item
-        })
+        if(newVal.sortList?.length) {
+          this.sortList = newVal.sortList?.map((item) => {
+            delete item.paths
+            item.isCopy = false
+            item.isDelete = 0
+            return item
+          })
+        }
       }
     },
     mounted() {
@@ -144,7 +144,7 @@
             name = `${obj.childMenuName}copy`
           }
           this.sortList.push({
-            sort: this.sortList.length + 1,
+            sort: this.sortList?.length + 1,
             name,
             isCopy: true,
             isDelete: 0,

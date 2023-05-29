@@ -176,6 +176,9 @@
             //继承隐藏口味加料库选项的价格
             materialPriceHideExtendEnable: 0,
             merchantId: this.merchantDetail.merchantId,
+            //继承选择打印机设置
+            // printerExtendEnable: '',
+            //打印机编号集,数组
             ...setForm,
           }
           if(this.actionPopup.menuId){

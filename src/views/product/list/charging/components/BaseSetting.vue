@@ -3,21 +3,21 @@
   <div class="default-card p-40" id="menuBaseInfo">
     <div class="color333 font-weight-bolder font-medium-4 mb-40">基础信息</div>
     <b-row>
-      <b-col lg="3" md="12" sm="12">
+      <b-col lg="4" md="6" sm="12">
         <b-form-group label="口味加料库名称">
           <validation-provider
             #default="{ errors }"
             name="口味加料库名称"
             rules="required"
           >
-            <b-form-input v-model="baseForm.name" placeholder="必填，口味加料库名称"/>
+            <b-form-input v-model="baseForm.name"  maxlength="100" placeholder="必填，口味加料库名称"/>
             <small class="text-danger">{{ errors[0] }}</small>
           </validation-provider>
         </b-form-group>
       </b-col>
     </b-row>
     <b-row>
-      <b-col lg="3" md="12" sm="12">
+      <b-col lg="4" md="6" sm="12">
         <b-form-group label="POS名称（按需填写）">
           <b-form-input v-model="baseForm.posName" placeholder="POS上展示的名称"/>
         </b-form-group>
