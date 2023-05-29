@@ -2,7 +2,7 @@ export default [
   {
     path: '/wait-pre',
     name: 'wait-pre',
-    component: () => import('@/views/sub-menu/index.vue'),
+    component: () => import('@/views/wait-pre/home/index.vue'),
     meta: {
       // resource: 'wait-pre',
       action: 'read',

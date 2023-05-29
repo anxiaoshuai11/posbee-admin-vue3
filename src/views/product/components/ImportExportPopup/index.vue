@@ -67,7 +67,21 @@
       menuExportFun() {
         const {merchantId} = this.merchantDetail
         this.exportLoading = true
-        menu_product_export(merchantId).then(res => {
+
+        menu_product_export(merchantId).then(response => {
+          let blob = new Blob([response], { type: "application/vnd.ms-excel;charset=utf-8" })
+          let url = window.URL.createObjectURL(blob)
+          let downloadElement = document.createElement('a');
+
+          downloadElement.href = url;
+          downloadElement.download = 'Menu_export.xls'
+          document.body.appendChild(downloadElement);
+          downloadElement.click(); //点击下载
+          document.body.removeChild(downloadElement); //下载完成移除元素
+          window.URL.revokeObjectURL(url);
+
+          this.exportLoading = false
+        }).catch(err => {
           this.exportLoading = false
         })
       }

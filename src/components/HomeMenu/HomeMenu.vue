@@ -13,13 +13,13 @@
         >
           <div class="title">{{item.menus.label}}</div>
           <div
-            class="itemWrp cursor-pointer user-select-none"
+            class="itemWrp py-20 cursor-pointer user-select-none"
             v-for="(obj, index) in item.list"
             :key="index"
             @click="$emit('clickItem', obj)"
           >
             <div class="menuWrp">
-              <div class="text">{{obj.label}}</div>
+              <div class="text" v-if="obj.label">{{obj.label}}</div>
               <div class="remark">{{obj.remark}}</div>
             </div>
             <div class="iconWrp">
@@ -119,7 +119,7 @@
     }
     .itemWrp{
       width: 100%;
-      height: 114px;
+      /*height: 114px;*/
       display: flex;
       align-items: center;
       border-bottom: 1px solid #E6E6E6;
@@ -139,7 +139,6 @@
           font-weight: 400;
           font-size: 16px;
           line-height: 24px;
-          margin-top: 10px;
         }
       }
       .iconWrp{

@@ -2,7 +2,7 @@ export default [
     {
       path: '/order',
       name: 'order',
-      component: () => import('@/views/sub-menu/index.vue'),
+      component: () => import('@/views/order/home/index.vue'),
       meta: {
         action: 'read',
         contentClass: 'bg-f5f5f5',
@@ -60,7 +60,7 @@ export default [
     },
     /**
     *@author: Kristine
-    *@date: 2023-04-25 
+    *@date: 2023-04-25
     *@description: 点餐设置
     *@param:
     */

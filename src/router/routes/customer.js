@@ -2,7 +2,7 @@ export default [
   {
     path: '/customer',
     name: 'customer',
-    component: () => import('@/views/sub-menu/index.vue'),
+    component: () => import('@/views/customer/home/index.vue'),
     meta: {
       action: 'read',
       contentClass: 'bg-f5f5f5',
@@ -126,7 +126,7 @@ export default [
   },
   /**
     *@author: Kristine
-    *@date: 2023-04-28 
+    *@date: 2023-04-28
     *@description: 黑名单
     *@param:
     */

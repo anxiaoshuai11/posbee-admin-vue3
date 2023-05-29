@@ -1,9 +1,9 @@
 /**
-*@author: Jarvan
-*@date: 2023-04-24 10:55:41
-*@description: 等位预约
-*@param:
-*/
+ *@author: Jarvan
+ *@date: 2023-04-24 10:55:41
+ *@description: 等位预约
+ *@param:
+ */
 export const waitPreOptions = [
   {
     menus: {

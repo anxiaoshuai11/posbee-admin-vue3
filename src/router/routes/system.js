@@ -2,7 +2,7 @@ export default [
   {
     path: '/system',
     name: 'system',
-    component: () => import('@/views/sub-menu/index.vue'),
+    component: () => import('@/views/system/home/index.vue'),
     meta: {
       action: 'read',
       contentClass: 'bg-f5f5f5',
