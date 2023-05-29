@@ -153,7 +153,8 @@
             availableType,
             list
           }),
-          printerNums: JSON.stringify(printerNums)
+          // printerExtendEnable: 1,
+          printerNums:  JSON.stringify(printerNums)
         }
       }
     },
@@ -164,6 +165,9 @@
           this.availableType = obj.availableType
 
           this.timeTable = obj.list
+        }
+        if(newVal.printerNums) {
+          newVal.printerNums = JSON.parse(newVal.printerNums)
         }
         for (let key in newVal) {
           if(this.hasOwnProperty(key)){

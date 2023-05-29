@@ -16,15 +16,15 @@
             tag="form"
           >
             <!--基础信息-->
-            <BaseSetting :class="posClass" ref="BaseSetting" :initData="baseData"></BaseSetting>
+            <BaseSetting :class="posClass" ref="BaseSetting" :initData="groupDetail"></BaseSetting>
             <!--菜单分组-->
-            <Group :class="posClass" ref="Group" :initData="groupData"></Group>
+            <Group :class="posClass" ref="Group" :initData="groupDetail"></Group>
             <!--价格&税-->
-            <Tax :class="posClass" ref="Tax" :initData="taxData"></Tax>
+            <Tax :class="posClass" ref="Tax" :initData="groupDetail"></Tax>
             <!--点餐渠道-->
-            <Channel id="menuChannel" :class="posClass" ref="Channel" :initData="channelData"></Channel>
+            <Channel id="menuChannel" :class="posClass" ref="Channel" :initData="groupDetail"></Channel>
             <!--高级配置-->
-            <AdvancedSetting ref="AdvancedSetting" :initData="advancedData"></AdvancedSetting>
+            <AdvancedSetting ref="AdvancedSetting" :initData="groupDetail"></AdvancedSetting>
           </validation-observer>
         </div>
         <div class="footerWrp">
@@ -69,11 +69,7 @@
         sortNum: '',
         showLoading: false,
         //编辑
-        baseData: {},
-        groupData: {},
-        taxData: {},
-        channelData: {},
-        advancedData: {}
+        groupDetail: {}
       }
     },
     computed: {
@@ -111,42 +107,7 @@
       //获取菜单详情
       getMenuDetailFun(menuId)  {
         menu_detail(menuId).then(res => {
-          const {
-            name,
-            posButtonColor,
-            posName,
-            description,
-            image,
-            childMenuList,
-            taxList,
-            channelList,
-            materialPriceHideEnable,
-            salesClassId,
-            salesTimeType,
-            salesTime
-          } = res
-          this.baseData = {
-            name,
-            posButtonColor,
-            posName,
-            description,
-            image
-          }
-          this.groupData = {
-            childMenuList
-          }
-          this.taxData = {
-            taxList
-          }
-          this.channelData = {
-            channelList
-          }
-          this.advancedData = {
-            materialPriceHideEnable,
-            salesClassId,
-            salesTimeType,
-            salesTime
-          }
+          this.groupDetail = res
         })
       },
       submitFun() {

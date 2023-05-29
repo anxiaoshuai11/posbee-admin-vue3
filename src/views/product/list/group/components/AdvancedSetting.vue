@@ -83,7 +83,8 @@
             v-for="item in kitchenCheckBox"
             v-model="setForm.printerNums"
             :value="item.id"
-          >{{item.text}}
+            @change="kitchenCheckChange"
+          >{{item.name}}
           </b-form-checkbox>
         </b-col>
       </b-row>
@@ -114,6 +115,7 @@
 </template>
 
 <script>
+  import {product_printing_list} from '@/api/modules/print'
   import {salesclass_list} from '@/api/modules/product'
   import {mapState} from 'vuex'
 
@@ -140,12 +142,8 @@
         {text: '否，需要独立做配置', value: 0}
       ]
       return {
-        kitchenCheckBox: [
-          {text: '选项一', value: 1},
-          {text: '选项二', value: 2},
-          {text: '选项三', value: 3},
-          {text: '无需打印', value: 4},
-        ],
+        //后台打印机选项
+        kitchenCheckBox: [],
         salesclassOptions: [],
         salesClass: {},
         setForm: {
@@ -160,7 +158,7 @@
           //继承选择打印机设置
           printerExtendEnable: 1,
           //打印机编号集,数组
-          // printerNums: []
+          printerNums: []
         }
       }
     },
@@ -172,6 +170,9 @@
         this.setForm.salesClassId = newVal ? newVal.id : ''
       },
       initData(newVal) {
+        if(newVal.printerNums) {
+          newVal.printerNums = JSON.parse(newVal.printerNums)
+        }
         for(let key in this.setForm) {
           this.setForm[key] = newVal[key]
         }
@@ -197,6 +198,33 @@
       },
       resetData() {
         Object.assign(this.$data,  this.$options.data())
+        this.productPrintingList()
+      },
+      kitchenCheckChange(val) {
+        if(val[val.length - 1] === 0) {
+          this.setForm.printerNums = [0]
+        }else {
+          this.setForm.printerNums = val.filter(item => item !== 0)
+        }
+      },
+      //获取商家打印方案列表
+      productPrintingList() {
+        product_printing_list({
+          dingStyleId: 0,
+          merchantId: this.merchantDetail.merchantId,
+          name: '',
+          //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
+          type: 2
+        }).then(res => {
+          res.push({
+            dingStyleIds: '',
+            id: 0,
+            name: "无需打印",
+            //1:网口 2:USB 3:蓝牙
+            printerType: 1
+          })
+          this.kitchenCheckBox = res
+        })
       },
     }
   }

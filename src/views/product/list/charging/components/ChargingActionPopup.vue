@@ -21,17 +21,17 @@
             tag="form"
           >
             <!--基础信息-->
-            <BaseSetting :class="posClass" id="chargingBase" ref="BaseSetting" :initData="baseData"></BaseSetting>
+            <BaseSetting :class="posClass" id="chargingBase" ref="BaseSetting" :initData="chargingDetail"></BaseSetting>
             <!--口味加料库选项-->
-            <FeedOptions :class="posClass" id="chargingOp" ref="FeedOptions" :initData="feedData"></FeedOptions>
+            <FeedOptions :class="posClass" id="chargingOp" ref="FeedOptions" :initData="chargingDetail"></FeedOptions>
             <!--选项设置-->
-            <OptionSetting :class="posClass" id="chargingSet" ref="OptionSetting" :initData="optionsData"></OptionSetting>
+            <OptionSetting :class="posClass" id="chargingSet" ref="OptionSetting" :initData="chargingDetail"></OptionSetting>
             <!--关联餐品-->
-            <AssociatedMeal :class="posClass" id="chargingAssociated" ref="AssociatedMeal" :initData="mealData"></AssociatedMeal>
+            <AssociatedMeal :class="posClass" id="chargingAssociated" ref="AssociatedMeal" :initData="chargingDetail"></AssociatedMeal>
             <!--点餐渠道-->
-            <Channel :class="posClass" id="chargingChannel" ref="Channel" :initData="channelData"></Channel>
+            <Channel :class="posClass" id="chargingChannel" ref="Channel" :initData="chargingDetail"></Channel>
             <!--打印相关-->
-            <Print :class="posClass" id="chargingPrint" ref="Print"></Print>
+            <Print :class="posClass" id="chargingPrint" ref="Print" :initData="chargingDetail"></Print>
           </validation-observer>
         </div>
         <div class="footerWrp">
@@ -80,11 +80,7 @@
 
         showLoading: false,
         //编辑
-        baseData: {},
-        feedData: {},
-        optionsData: {},
-        mealData: {},
-        channelData: {},
+        chargingDetail: {},
       }
     },
     computed: {
@@ -124,36 +120,7 @@
       //查询详情
       materialDetailFun(id) {
         material_detail(id).then(res => {
-          const {
-            name,
-            posButtonColor,
-            posName,
-            optionList,
-            minNum,
-            maxNum,
-            multipleEnable,
-            mealList,
-            channelList
-          } = res
-          this.baseData = {
-            name,
-            posButtonColor,
-            posName
-          }
-          this.feedData = {
-            optionList
-          }
-          this.optionsData = {
-            minNum,
-            maxNum,
-            multipleEnable
-          }
-          this.mealData = {
-            mealList
-          }
-          this.channelData = {
-            channelList
-          }
+          this.chargingDetail = res
         })
       },
       submitFun() {
@@ -167,6 +134,7 @@
           let optionForm = this.$refs.OptionSetting.optionForm
           let mealList = this.$refs.AssociatedMeal.sortList
           let channelIds = this.$refs.Channel.channelIds
+          let printerNums = this.$refs.Print.printerNums
 
           optionList = optionList.map(item => {
             if(this.actionPopup.id) {
@@ -191,7 +159,7 @@
             ...optionForm,
             merchantId: this.merchantDetail.merchantId,
             //打印机编号集,数组[1,2,3]
-            // printerNums: JSON.stringify([])
+            printerNums: JSON.stringify(printerNums)
           }
           if(this.actionPopup.id) {
             this.materialUpdateFun(params)

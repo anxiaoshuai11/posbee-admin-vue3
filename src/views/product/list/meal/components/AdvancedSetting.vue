@@ -118,8 +118,8 @@
             v-for="item in kitchenCheckBox"
             v-model="setForm.printerNums"
             :value="item.id"
-          >
-            {{item.text}}
+            @change="kitchenCheckChange"
+          >{{item.name}}
           </b-form-checkbox>
         </b-col>
       </b-row>
@@ -154,6 +154,7 @@
     salesclass_list,
     meal_barcode_create
   } from '@/api/modules/product'
+  import {product_printing_list} from '@/api/modules/print'
   import {mapState} from 'vuex'
 
   export default {
@@ -189,12 +190,7 @@
         {text: '否，需要独立做配置', value: 0}
       ]
       return {
-        kitchenCheckBox: [
-          {text: '选项一', id: 1},
-          {text: '选项二', id: 2},
-          {text: '选项三', id: 3},
-          {text: '无需打印', id: 4},
-        ],
+        kitchenCheckBox: [],
         //销售分类配置
         salesclassOptions: [],
         salesClass: '',
@@ -264,11 +260,31 @@
     methods: {
       resetData() {
         Object.assign(this.$data, this.$options.data())
+        this.productPrintingList()
       },
       salesInputFun(val) {
         if(!val.id) {
           this.salesClass = ''
         }
+      },
+      //获取商家打印方案列表
+      productPrintingList() {
+        product_printing_list({
+          dingStyleId: 0,
+          merchantId: this.merchantDetail.merchantId,
+          name: '',
+          //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
+          type: 2
+        }).then(res => {
+          res.push({
+            dingStyleIds: '',
+            id: 0,
+            name: "无需打印",
+            //1:网口 2:USB 3:蓝牙
+            printerType: 1
+          })
+          this.c = res
+        })
       }
     }
   }
