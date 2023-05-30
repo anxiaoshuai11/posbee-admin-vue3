@@ -27,7 +27,8 @@
         label="name"
         :options="salesclassOptions"
         placeholder="请选择销售分类"
-        @input="salesInputFun"
+        @input="salesChangeFun"
+        :clearable="false"
       />
 
       <LineTitle title="打印相关" class="mt-40 mb-20 groupAddPos" id="groupPrint"></LineTitle>
@@ -111,15 +112,20 @@
     >
       <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（选项1、选项3）；DRINKS/Wine/Bottle/Red Wine（无需打印）。</span>
     </b-popover>
+    <ActionsModal ref="ActionsModal" @onSuccess="getSalesClass"></ActionsModal>
   </div>
 </template>
 
 <script>
+  import ActionsModal from '../../../sales/components/ActionsModal'
   import {product_printing_list} from '@/api/modules/print'
   import {salesclass_list} from '@/api/modules/product'
   import {mapState} from 'vuex'
 
   export default {
+    components: {
+      ActionsModal
+    },
     props: {
       initData: {
         type: Object,
@@ -146,6 +152,7 @@
         kitchenCheckBox: [],
         salesclassOptions: [],
         salesClass: {},
+        oldSalesClass: null,
         setForm: {
           //独立配置
           salesClassId: '',
@@ -167,7 +174,10 @@
     },
     watch: {
       salesClass(newVal) {
-        this.setForm.salesClassId = newVal ? newVal.id : ''
+        if(newVal.id){
+          this.oldSalesClass = newVal
+          this.setForm.salesClassId = newVal ? newVal.id : ''
+        }
       },
       initData(newVal) {
         if(newVal.printerNums) {
@@ -178,26 +188,27 @@
         }
       }
     },
-    created() {
-      salesclass_list(this.merchantDetail.merchantId).then(res => {
-        //默认选中第一个
-        this.salesClass = res ? res[0] : {}
-        res.push({
-          id: '',
-          description: '',
-          name: '+ 新建销售分类'
-        })
-        this.salesclassOptions = res
-      })
-    },
     methods: {
-      salesInputFun(val) {
-        if(!val.id) {
-          this.salesClass = ''
-        }
+      getSalesClass() {
+        salesclass_list(this.merchantDetail.merchantId).then(res => {
+          const {setForm} = this
+          if(setForm.salesClassId) {
+            this.salesClass = res.find(item => item.id === setForm.salesClassId)
+          }else {
+            //默认选中第一个
+            this.salesClass = res ? res[0] : {}
+          }
+          res.push({
+            id: '',
+            description: '',
+            name: '+ 新建销售分类'
+          })
+          this.salesclassOptions = res
+        })
       },
       resetData() {
         Object.assign(this.$data,  this.$options.data())
+        this.getSalesClass()
         this.productPrintingList()
       },
       kitchenCheckChange(val) {
@@ -226,6 +237,12 @@
           this.kitchenCheckBox = res
         })
       },
+      salesChangeFun(val) {
+        if(!val.id) {
+          this.salesClass = this.oldSalesClass
+          this.$refs.ActionsModal.visible = true
+        }
+      }
     }
   }
 

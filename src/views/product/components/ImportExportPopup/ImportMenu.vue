@@ -10,8 +10,8 @@
               :fileList.sync="fileList">
             </PDragUpload>
             <div class="mt-40">
-              <span>请根据模版格式导入餐品，</span>
-              <a href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/%E5%AF%BC%E5%85%A5%E8%8F%9C%E5%8D%95.xlsx">下载Excel模版</a>
+              <span class="color999">请根据模版格式导入餐品，</span>
+              <a href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/Menu_template.xlsx">下载Excel模版</a>
             </div>
             <b-button class="px-40 mt-90" variant="primary" :disabled="nextDisabled" @click="step = 2">上传并继续</b-button>
           </div>

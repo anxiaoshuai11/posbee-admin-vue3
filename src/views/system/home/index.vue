@@ -1,14 +1,18 @@
 <template>
   <section>
     <HomeMenu title="系统" :options="menuOptions" @clickItem="clickItemFun"></HomeMenu>
+    <!--多语言导入-->
+    <ImportPopup ref="ImportPopup"></ImportPopup>
   </section>
 </template>
 
 <script>
   import {systemOption} from './option'
+  import ImportPopup from '../components/ImportPopup'
 
   export default {
     components: {
+      ImportPopup
     },
     data() {
       return {
