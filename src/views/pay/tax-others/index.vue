@@ -107,7 +107,7 @@
                             </b-form-checkbox>
                         </template>
                         <template #cell(actions)="{ item, index }">
-                            <b-button variant="flat-primary" class="p-0 mr-20" @click="toEditPacking">{{ $t('edit')
+                            <b-button variant="flat-primary" class="p-0 mr-20" @click="toEditPacking(item)">{{ $t('edit')
                             }}</b-button>
                         </template>
                     </b-table>
@@ -206,12 +206,16 @@ export default {
         };
     },
     computed: {
-        // ...mapState('user', ['userInfo']),
-        ...mapState('user', ['merchantList']),
+        ...mapState('user', ['userInfo']),
         ...mapState('pay', ['list']),
     },
+    watch:{
+        list(newVal){
+            this.getSetting(newVal)
+        }
+    },
     mounted() {
-        this.getList({ merchantId: this.merchantList[1].merchantId })
+        this.getList({ merchantId: this.userInfo.merchantId })
         this.getSetting()
     },
     methods: {
@@ -222,17 +226,19 @@ export default {
         },
         waitSwitchChange() { },
         //获取页面数据
-        getSetting() {
-            console.log('setting', this.list);
-            let { packFeeVO, taxVO, tipVO, transactionFeeName } = this.list
+        getSetting(newVal) {
+            let { packFeeVO, taxVO, tipVO, transactionFeeName } = newVal ? newVal : this.list
             this.name = transactionFeeName
             this.taxTable = taxVO.taxType === 1 ? taxVO.taxListMap[1] : taxVO.taxListMap[2]
-            let str = '';
-            Object.keys(JSON.parse(tipVO.deliveryOption)).forEach(i => {
-                str += i + '%,'
-            })
-            this.tipTable[0].options = str.substring(1, str.length - 2)
-            this.tipEnable = tipVO.tipEnable === 1
+            if (tipVO) {
+                let objK = Object.keys(JSON.parse(tipVO.deliveryOption)).toString()
+                let a =  objK.slice(0,2) + '%' + objK.slice(2) 
+                let b = a.slice(0,6) + '%' + a.slice(6)
+                this.tipTable[0].options = b.slice(0,10) + '%' + b.slice(10)
+                this.tipEnable = tipVO.tipEnable === 1
+
+            }
+
             this.packFeeEnable = packFeeVO.packFeeEnable === 1
             this.packTable[0].type = packFeeVO.packFeeType
             this.packTable[0].packFeeType = packFeeVO.packFeeType
@@ -241,7 +247,7 @@ export default {
         // 税名称 - 保存
         taxNameSave() {
             let data = {
-                merchantId: this.merchantList[1].merchantId,
+                merchantId: this.userInfo.merchantId,
                 name: this.name
             }
             payment_transaction_name(data).then(res => {
@@ -249,7 +255,6 @@ export default {
             })
         },
         taxEditBtn(val) {
-            console.log(val, '编辑？');
             this.taxType = val
             this.visible = true
         },
@@ -275,10 +280,9 @@ export default {
             let data = {
                 ...val,
                 tipEnable: this.tipEnable ? 1 : 0,
-                merchantId: this.merchantList[1].merchantId
+                merchantId: this.userInfo.merchantId
             }
             showSubmitLoading(true)
-            console.log(data, '小费');
             payment_tip(data).then(res => {
                 this.$message.success()
                 this.getSetting()
@@ -293,11 +297,11 @@ export default {
         savePackfeeBtn({ hideModal, showSubmitLoading }, val) {
             let obj = {
                 type: val.type,
-                merchantId: this.merchantList[1].merchantId,
+                merchantId: this.userInfo.merchantId,
                 packFeeEnable: this.packFeeEnable ? 1 : 0
             }
             let data;
-            if (val.type === '1') {
+            if (val.type === 1) {
                 data = {
                     ...obj,
                     packFeeCents: val.packFeeCents,
@@ -308,16 +312,16 @@ export default {
                     packFeePercent: val.packFeePercent
                 }
             }
+        
             showSubmitLoading(true)
             payment_packfee(data).then(res => {
                 this.$message.success()
                 hideModal()
                 showSubmitLoading(false)
-                this.getSetting()
+                this.getList({ merchantId: this.userInfo.merchantId })
             })
         },
         cancelFun() {
-            this.getSetting()
             this.$refs.packFee.visible = true
         }
     }

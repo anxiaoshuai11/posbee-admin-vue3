@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="visible" title="编辑小费" @confirm="confirm" @cancel="cancel">
+    <Modal v-model="visible" title="编辑打包费" @confirm="confirm" @cancel="cancel">
 
         <b-row class="px-40">
             <b-col cols="12" md="12">

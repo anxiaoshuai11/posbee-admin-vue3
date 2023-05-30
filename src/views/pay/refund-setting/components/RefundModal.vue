@@ -86,7 +86,10 @@ export default {
                 type: 2
             }
             quick_online_post(data).then(res => {
-                this.sortList = res
+                if(res.length !== 0){
+                    this.sortList = res
+                }
+                
             })
         },
 

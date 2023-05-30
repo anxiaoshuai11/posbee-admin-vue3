@@ -53,7 +53,7 @@ import {
     payment_refund_get,
     quick_online_post,
 } from '@/api/modules/pay'
-import {order_online_base_post} from '@/api/modules/order'
+import { order_online_base_post } from '@/api/modules/order'
 import { mapState } from 'vuex'
 import { sortTable } from '@/mixins/sortTable'
 import RefundModal from "./components/RefundModal.vue"
@@ -75,10 +75,12 @@ export default {
             refundReasonList: [],
             refundSwitchData: [
                 { key: 'name', label: '' },
+                { key: 'pickupEnable', label: '门店自提' },
+                { key: 'driveThruEnable', label: '车道自提' },
                 { key: 'deliveryEnable', label: '自营外卖' },
                 { key: 'dineinEnable', label: '堂食' },
-                { key: 'driveThruEnable', label: '车道自提' },
-                { key: 'pickupEnable', label: '自提' },
+               
+                
             ],
             refundSwitchList: [
                 { deliveryEnable: false, dineinEnable: false, driveThruEnable: false, pickupEnable: false }
@@ -99,10 +101,12 @@ export default {
                 merchantId: this.userInfo.merchantId
             }
             payment_refund_get(params).then(res => {
-                this.refundSwitchList[0].deliveryEnable = res.deliveryEnable === 1,
-                this.refundSwitchList[0].dineinEnable = res.dineinEnable === 1,
-                this.refundSwitchList[0].driveThruEnable = res.driveThruEnable === 1,
-                this.refundSwitchList[0].pickupEnable = res.pickupEnable === 1
+                if (res) {
+                    this.refundSwitchList[0].deliveryEnable = res.deliveryEnable === 1,
+                        this.refundSwitchList[0].dineinEnable = res.dineinEnable === 1,
+                        this.refundSwitchList[0].driveThruEnable = res.driveThruEnable === 1,
+                        this.refundSwitchList[0].pickupEnable = res.pickupEnable === 1
+                }
             })
         },
         //获取退款原因
@@ -137,7 +141,6 @@ export default {
             })
         },
         openDailog() {
-            console.log('//');
             this.$refs.refundModal.visible = true
         },
         //退款原因 保存
@@ -156,7 +159,7 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 updateQuickTabsDTOList: updateQuickTabsDTOList
             }
-            console.log( 'val', updateQuickTabsDTOList);
+            console.log('val', updateQuickTabsDTOList);
             order_online_base_post(data).then(res => {
                 this.$message.success()
                 this.$refs.refundModal.visible = false
@@ -170,28 +173,5 @@ export default {
 
 
 <style lang="scss" scoped>
-.reasonset {
-    &--item {
-        /*width: 100%;*/
-        background-color: #F5F5FA;
-        border-radius: 4px;
-        padding: 17px 20px;
 
-        &-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 2px solid #E6E6E6;
-            background-color: #ffffff;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            &:hover {
-                transform: scale(1.1);
-            }
-        }
-    }
-}
 </style>

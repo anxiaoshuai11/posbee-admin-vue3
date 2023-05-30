@@ -64,8 +64,7 @@ export default {
         };
     },
     computed: {
-        // ...mapState('user', ['userInfo']),
-        ...mapState('user', ['merchantList']),
+        ...mapState('user', ['userInfo']),
         ...mapState('pay', ['list']),
     },
     watch:{
@@ -76,7 +75,7 @@ export default {
         }
     },
     created(){
-        this.getList({ merchantId: this.merchantList[1].merchantId })
+        this.getList({ merchantId: this.userInfo.merchantId })
     },
     methods: {
         ...mapActions('pay', ['getList']),
@@ -96,6 +95,7 @@ export default {
             this.$emit('confirm', { hideModal, showSubmitLoading }, data);
         },
         getSetting(tipVO) {
+         if(tipVO){
             let arr1 = [], arr2 = [], arr3 = []
             let a = JSON.parse(tipVO.dineInOption)
             let b = JSON.parse(tipVO.pickupOption)
@@ -132,6 +132,7 @@ export default {
                     return cc
                 }
             }).filter(item => item !== undefined)
+         }
            
 
         }
