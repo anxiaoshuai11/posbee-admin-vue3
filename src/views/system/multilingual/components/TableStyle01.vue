@@ -32,9 +32,8 @@
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(item.id)">{{ $t('reset')
-                                    }}</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(item.id)">清空</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleReset(item)">填入默认语言</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(item)">清空</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>
@@ -56,8 +55,9 @@
 <script>
 import {
     language_menu_list, // 菜单
-    language_meal_list, // 餐品名称
     langue_cell_create, // 创建单元格字段配置
+    language_colcell_remove, // 清空
+    language_colcell_reset  // 重置
 } from '@/api/modules/language'
 import { refund_list } from '@/api/modules/order';
 import { mapState, mapActions } from 'vuex'
@@ -102,9 +102,13 @@ export default {
     },
     mounted() {
         this.getTableColumn()
+        this.$on('query', function () {
+            console.log('>>>>我是谁');
+        })
     },
     methods: {
         ...mapActions('system', ['getLanguageList']),
+
         // 表头
         getTableColumn() {
             this.getLanguageList(this.userInfo.merchantId).then((res) => {
@@ -112,17 +116,18 @@ export default {
             })
         },
         //列表
-        getList() {
+        getList(val) {
+            this.queryParams = val
             let data = {
-                consition: {
+                condition: {
                     merchantId: this.userInfo.merchantId,
-                    name: ''
+                    name: val?.meunname || ''
                 },
                 ...this.pageVO
             }
             language_menu_list(data).then(res => {
                 this.totalRows = res.total
-               
+
                 let h_group = this.grouded(this.tableColumns, 'id')
                 let tableList = [];
                 res.list.forEach(item => {
@@ -159,7 +164,6 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 value: val
             }
-            console.log(data, 'keyup');
             langue_cell_create(data).then(res => {
                 this.$message.success()
             })
@@ -167,17 +171,46 @@ export default {
         },
         paginationFun(val) {
             this.pageVO = val
-            this.getList();
+            this.getList(this.queryParams);
         },
-        handleEmpty(colId) {
-            this.tableData = this.tableData.map(item => {
-                item[colId] = ''
-                return item
+        handleEmpty(val) {
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: `确认要清空【${val.name}】输入框内容？`,
+                confirmCallback: () => {
+                    this.$bus.$emit('confirmModal', { visible: false, })
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        keyType: 1,
+                        languageId: val.id
+                    }
+                    console.log(data, '清空哪一列');
+                    language_colcell_remove(data).then(res => {
+                        this.$message.success()
+                        this.getList()
+                    })
+                },
             })
-            console.log(colId, '列id');
+
         },
-        handleReset() {
-            this.getList()
+        handleReset(val) {
+            console.log(val, 'val??');
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: `【${val.name}】确认要填入默认语言？`,
+                confirmCallback: () => {
+                    this.$bus.$emit('confirmModal', { visible: false, })
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        keyType: 1,
+                        languageId: val.id
+                    }
+                    language_colcell_reset(data).then(res => {
+                        this.getList()
+                    })
+                },
+            })
+
         }
 
     }

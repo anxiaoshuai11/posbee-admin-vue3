@@ -12,9 +12,8 @@
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(item.id)">{{ $t('reset')
-                                    }}</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(item.id)">清空</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleReset(item)">填入默认语言</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(item)">清空</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>
@@ -37,11 +36,13 @@
 import {
     language_meal_list, // 餐品名称
     langue_cell_create, // 创建单元格字段配置
+    language_colcell_remove,
+    language_colcell_reset
 } from '@/api/modules/language'
 import { mapState, mapActions } from 'vuex'
 export default {
     props: {
-
+       
     },
     data() {
         return {
@@ -68,7 +69,6 @@ export default {
             })
             tab = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
             this.tableColumns = tab;
-            console.log('000000000000000', this.tableColumns);
 
         },
     },
@@ -80,24 +80,21 @@ export default {
         // 表头
         getTableColumn() {
             this.getLanguageList(this.userInfo.merchantId).then((res) => {
-                let tab = []
-                res.forEach(item => {
-                    item['key'] = String(item.id);
-                })
-                tab = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
-                this.tableColumns = tab;
-                // this.getList();
+                this.getList();
             })
         },
         //列表
-        getList() {
+        getList(val) {
+            this.queryParams = val
             let data = {
-                consition: {
+                condition: {
                     merchantId: this.userInfo.merchantId,
-                    name: ''
+                    name: val?.mealname || '',
+                    menuId: val?.menuId?.id || 0
                 },
                 ...this.pageVO
             }
+
             language_meal_list(data).then(res => {
                 if (res) {
                     this.totalRows = res.total
@@ -136,7 +133,7 @@ export default {
         onKeyup(rowId, colId, val) {
             let data = {
                 keyId: rowId,
-                keyType: 1,
+                keyType: 3,
                 languageId: colId,
                 merchantId: this.userInfo.merchantId,
                 value: val
@@ -149,17 +146,46 @@ export default {
         },
         paginationFun(val) {
             this.pageVO = val
-            this.getList();
+            this.getList(this.queryParams);
         },
-        handleEmpty(colId) {
-            this.tableData = this.tableData.map(item => {
-                item[colId] = ''
-                return item
+        handleEmpty(val) {
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: `确认要清空【${val.name}】输入框内容？`,
+                confirmCallback: () => {
+                    this.$bus.$emit('confirmModal', { visible: false, })
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        keyType: 3,
+                        languageId: val.id
+                    }
+                    console.log(data, '清空哪一列');
+                    language_colcell_remove(data).then(res => {
+                        this.$message.success()
+                        this.getList()
+                    })
+                },
             })
-            console.log(colId, '列id');
+
         },
-        handleReset() {
-            this.getList()
+        handleReset(val) {
+            console.log(val, 'val??');
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: `【${val.name}】确认要填入默认语言？`,
+                confirmCallback: () => {
+                    this.$bus.$emit('confirmModal', { visible: false, })
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        keyType: 3,
+                        languageId: val.id
+                    }
+                    language_colcell_reset(data).then(res => {
+                        this.getList()
+                    })
+                },
+            })
+
         }
 
     }

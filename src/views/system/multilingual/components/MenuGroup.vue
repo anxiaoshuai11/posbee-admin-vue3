@@ -1,0 +1,198 @@
+<template>
+    <div class="mt-2 px-2">
+        <el-table :data="tableData" row-key="id"
+            :tree-props="{ children: 'childMenuLevel', hasChildren: 'childMenuLevel' }">
+            <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
+                <template #header>
+                    <div class="d-flex align-items-center">
+                        <div class="mr-2">{{ item.name }}</div>
+                        <div v-if="item.name !== '默认内容'">
+                            <el-dropdown trigger="click">
+                                <span class="el-dropdown-link">
+                                    <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
+                                </span>
+                                <el-dropdown-menu slot="dropdown">
+                                    <el-dropdown-item @click.native="handleReset(item)">填入默认语言</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(item)">清空</el-dropdown-item>
+                                </el-dropdown-menu>
+                            </el-dropdown>
+                        </div>
+                    </div>
+                </template>
+                <template slot-scope="scope">
+                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"></b-form-input>
+                    <div v-else :class="spanClassFun(scope.row.childMenuLevel)"> {{ scope.row.childMenuName }}</div>
+                </template>
+            </el-table-column>
+        </el-table>
+        <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+    </div>
+</template>
+
+<script>
+import {
+    language_menu_group, // 菜单分组
+    langue_cell_create, // 创建单元格字段配置
+    language_colcell_remove,
+    language_colcell_reset
+} from '@/api/modules/language'
+import { mapState, mapActions } from 'vuex'
+export default {
+
+    data() {
+        return {
+            tableData: [],
+            tableColumns: [],
+            totalRows: 0,
+            pageVO: {
+                pageNum: 1,
+                pageSize: 10
+            },
+
+        };
+    },
+    watch: {
+        list(res) {
+            let tab = []
+            res.forEach(item => {
+                item['key'] = String(item.id);
+            })
+            tab = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
+            this.tableColumns = tab;
+
+        },
+    },
+    computed: {
+        ...mapState('user', ['userInfo']),
+        ...mapState('system', ['list']),
+    },
+    mounted() {
+        this.getTableColumn()
+    },
+    methods: {
+        ...mapActions('system', ['getLanguageList']),
+        // 表头
+        getTableColumn() {
+            this.getLanguageList(this.userInfo.merchantId).then((res) => {
+                this.getList();
+            })
+        },
+        //列表
+        getList(val) {
+            this.queryParams = val
+            let data = {
+                condition: {
+                    merchantId: this.userInfo.merchantId,
+                    name: val?.menugroup || ''
+                },
+                ...this.pageVO
+            }
+
+            language_menu_group(data).then(res => {
+                console.log(res, '菜单分组');
+                if (res) {
+                    this.totalRows = res.total
+
+                    let h_group = this.grouded(this.tableColumns, 'id')
+                    let tableList = [];
+                    res.list.forEach(item => {
+                        let obj = {};
+                        for (let i in h_group) {
+                            obj[i] = ''  // 把值设为 ''
+                        };
+                        obj.menuName = item.menuName;
+                        obj.childMenuName = item.childMenuName
+                        obj.childMenuLevel = item.childMenuLevel
+                        obj.keyId = item.id
+                        item.languageList.forEach(a => {
+                            obj[String(a.languageId)] = a.value;
+                        });
+                        tableList.push(obj)
+                    });
+                    this.tableData = tableList
+                }
+            }).catch(err => {
+                this.tableData = []
+            })
+        },
+        grouded(arr, type) {
+            let b = arr.reduce((result, item) => {
+                const key = item[type];
+                if (!result[key]) {
+                    result[key] = []
+                }
+                result[key].push(item)
+                return result
+            })
+            return b
+        },
+        onKeyup(rowId, colId, val) {
+            let data = {
+                keyId: rowId,
+                keyType: 2,
+                languageId: colId,
+                merchantId: this.userInfo.merchantId,
+                value: val
+            }
+            langue_cell_create(data).then(res => {
+                this.$message.success()
+            })
+
+        },
+        paginationFun(val) {
+            this.pageVO = val
+            this.getList(this.queryParams);
+        },
+        handleEmpty(val) {
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: `确认要清空【${val.name}】输入框内容？`,
+                confirmCallback: () => {
+                    this.$bus.$emit('confirmModal', { visible: false, })
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        keyType: 2,
+                        languageId: val.id
+                    }
+                    console.log(data, '清空哪一列');
+                    language_colcell_remove(data).then(res => {
+                        this.$message.success()
+                        this.getList()
+                    })
+                },
+            })
+
+        },
+        handleReset(val) {
+            console.log(val, 'val??');
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: `【${val.name}】确认要填入默认语言？`,
+                confirmCallback: () => {
+                    this.$bus.$emit('confirmModal', { visible: false, })
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        keyType: 2,
+                        languageId: val.id
+                    }
+                    language_colcell_reset(data).then(res => {
+                        this.getList()
+                    })
+                },
+            })
+
+        },
+        spanClassFun(childMenuLevel) {
+            return childMenuLevel === 2 ? 'pl-40' : childMenuLevel === 3 ? 'pl-80' : ''
+        }
+    }
+}
+
+
+</script>
+
+<style lang="scss" scoped>
+::v-deep .el-table .cell {
+    display: flex !important;
+}
+</style>

@@ -53,6 +53,7 @@ import { mapState, mapActions } from 'vuex'
 import vSelect from 'vue-select'
 import Sortable from "sortablejs";
 import { sortTable } from '@/mixins/sortTable'
+import { promiseTimeout } from '@vueuse/core';
 export default {
     components: {
         vSelect
@@ -113,10 +114,10 @@ export default {
         deleteBtn(index, id) {
             if (id) {
                 this.removeLanguage([id])
-                this.$emit('update:list')
-            } else {
-                this.sortList.splice(index, 1)
+                this.$emit('update:list',list)
             }
+            this.sortList.splice(index, 1)
+
         },
         // 语言下拉框
         codeChange(val) {
@@ -138,22 +139,57 @@ export default {
         },
         //保存
         savaMoreBtn() {
-            let arr = this.sortList.filter(item => !item.id)
-            if (arr.length !== 0) { // 新增
+            let arr = this.sortList.filter(item => !item.id) // 没有id的数据
+            let arr2 = this.sortList.filter(item => item.id) // 有id的数据
+
+            let curIndex = 0
+            let maxIndex = 0
+            if (arr.length) {
+                maxIndex++
                 this.submitLoading = true
                 language_create(arr).then(res => {
+                    curIndex++
+                    if (curIndex === maxIndex) {
+                        //
+                        this.$emit('update:list',list)
+                    }
                     this.submitLoading = false
                     this.$message.success()
                     this.visible = false
-                }).catch(err => this.submitLoading = false)
-            } else { //更新
+                }).catch( )
+            }
+            if (arr2.length) {
+                maxIndex++
                 this.submitLoading = true
                 language_update(this.sortList).then(res => {
+                    curIndex++
+                    if (curIndex === maxIndex) {
+                        //
+                        this.$emit('update:list',list )
+                    }
                     this.submitLoading = false
                     this.$message.success()
                     this.visible = false
-                }).catch(err => this.submitLoading = false)
+                }).catch( )
+
             }
+            
+            // if (arr.length !== 0) { // 新增
+            //     this.submitLoading = true
+            //     language_create(arr).then(res => {
+            //         this.submitLoading = false
+            //         this.$message.success()
+            //         this.visible = false
+            //     }).catch(err => this.submitLoading = false)
+            // } else { //更新
+            //     this.submitLoading = true
+            //     language_update(this.sortList).then(res => {
+            //         this.submitLoading = false
+            //         this.$message.success()
+            //         this.visible = false
+            //     }).catch(err => this.submitLoading = false)
+            // }
+
 
         }
 

@@ -3,8 +3,8 @@
         <div class="w-100 px-40 pt-40 d-flex justify-content-between">
             <SubTitle title="多语言管理"></SubTitle>
             <div>
-                <b-button size="md" variant="primary" class="mr-1">导入</b-button>
-                <b-button size="md" variant="success">导出</b-button>
+                <b-button size="md" variant="primary" class="mr-1" @click="handleImport">导入</b-button>
+                <b-button size="md" variant="success" @click="handleExport">导出</b-button>
             </div>
         </div>
         <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3">
@@ -16,8 +16,10 @@
 
         <!-- 菜单 -->
         <MenuTab v-show="activeIndex === 0"></MenuTab>
-        <!-- 就餐方式 快速备注 退款原因 -->
-        <TableList v-show="activeIndex !== 0" :activeIndex="activeIndex"></TableList>
+        <!-- 就餐方式 -->
+        <DingstyleTab v-if="activeIndex === 1"></DingstyleTab>
+        <!-- 快速备注 退款原因 -->
+        <TableList v-show="activeIndex == 2" :activeIndex="activeIndex"></TableList>
 
 
         <!-- 管理语言 -->
@@ -25,14 +27,20 @@
     </div>
 </template>
 <script>
+import {
+    language_export
+} from '@/api/modules/language'
+import { mapState } from 'vuex'
 import MenuTab from "./components/MenuTab.vue"
 import TableList from "./components/TableStyle01.vue"
 import LanguageModal from "./components/LanguageModal.vue"
+import DingstyleTab from './components/Dingstyle.vue'
 export default {
     components: {
         MenuTab,
         TableList,
-        LanguageModal
+        LanguageModal,
+        DingstyleTab
     },
     data() {
         return {
@@ -45,9 +53,20 @@ export default {
             activeIndex: 0
         };
     },
-    methods:{
-        languageManager(){
+    computed: {
+        ...mapState('user', ['userInfo']),
+    },
+    methods: {
+        languageManager() {
             this.$refs.languageModal.visible = true
+        },
+        handleImport() {
+            this.$router.push({ name: 'import' })
+        },
+        handleExport() {
+            language_export(this.userInfo.merchantId).then(res => {
+                console.log(res,'导出');
+            })
         }
     }
 }
