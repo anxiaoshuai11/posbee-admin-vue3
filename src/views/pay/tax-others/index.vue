@@ -11,7 +11,7 @@
                 <div class="d-flex align-items-center mt-xs-12 ml-16 ml-xs-0">
                     <validation-provider #default="{ errors }" name="name" rules="required">
                         <b-input-group class="input-group-merge mr-16 ">
-                            <b-form-input type="text" v-model="name" placeholder="Other Free" />
+                            <b-form-input type="text" v-model="name" placeholder="Other Free"/>
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
@@ -25,7 +25,7 @@
             <b-row>
                 <b-col lg="6" md="12" sm="12">
                     <b-table-simple class="w-100 mb-0 border-e6e6e6 mt-16" responsive="lg" show-empty primary-key="id"
-                        :empty-text="$t('tableNoData')">
+                                    :empty-text="$t('tableNoData')">
                         <b-thead>
                             <b-tr>
                                 <b-th>名称</b-th>
@@ -38,13 +38,14 @@
                                 <b-td>{{ item.taxName }}</b-td>
                                 <b-td v-if="taxType === 1">{{ item.taxRate ? item.taxRate : 0 }}%</b-td>
                                 <b-td v-else>堂食 {{ item.dineInRate ? item.dineInRate : 0 }}%, 自提/车道自提{{
-                                    item.pickupRate ? item.pickupRate : 0 }}%, 外卖{{ item.deliveryRate ? item.deliveryRate :
-        0
-    }}%</b-td>
+                                    item.pickupRate ? item.pickupRate : 0 }}%, 外卖{{ item.deliveryRate ?
+                                    item.deliveryRate : 0 }}%
+                                </b-td>
                                 <b-th rowspan="999" v-if="index === 0">
                                     <b-button variant="flat-primary" class="p-0 mr-20" @click="taxEditBtn(item.type)">{{
                                         $t('edit')
-                                    }}</b-button>
+                                        }}
+                                    </b-button>
                                 </b-th>
                             </b-tr>
                         </b-tbody>
@@ -57,8 +58,9 @@
             <LineTitle :title="$t('tip')"></LineTitle>
             <b-row>
                 <b-col lg="6" md="12" sm="12">
-                    <b-table class="border-e6e6e6 w-100 mt-2" :items="tipTable" responsive="lg" :fields="tipTableColumns"
-                        show-empty primary-key="id" no-sort-reset hover :empty-text="$t('tableNoData')">
+                    <b-table class="border-e6e6e6 w-100 mt-2" :items="tipTable" responsive="lg"
+                             :fields="tipTableColumns"
+                             show-empty primary-key="id" no-sort-reset hover :empty-text="$t('tableNoData')">
                         <template #head(tipEnable)>
                             <div class="d-flex align-items-center">
                                 <div>{{ $t('status') }}</div>
@@ -67,12 +69,13 @@
                         </template>
                         <template #cell(tipEnable)="{ item, index }">
                             <b-form-checkbox v-model="tipEnable" name="check-button" switch inline
-                                @change="waitSwitchChange">
+                                             @change="waitSwitchChange">
                             </b-form-checkbox>
                         </template>
                         <template #cell(actions)="{ item, index }">
                             <b-button variant="flat-primary" class="p-0 mr-20" @click="toTipModal">{{ $t('edit')
-                            }}</b-button>
+                                }}
+                            </b-button>
                         </template>
                     </b-table>
                 </b-col>
@@ -83,8 +86,9 @@
             <LineTitle :title="$t('packingFee')"></LineTitle>
             <b-row>
                 <b-col lg="6" md="12" sm="12">
-                    <b-table class="border-e6e6e6 w-100 mt-2" :items="packTable" responsive="lg" :fields="packTableColumns"
-                        show-empty primary-key="id" no-sort-reset hover :empty-text="$t('tableNoData')">
+                    <b-table class="border-e6e6e6 w-100 mt-2" :items="packTable" responsive="lg"
+                             :fields="packTableColumns"
+                             show-empty primary-key="id" no-sort-reset hover :empty-text="$t('tableNoData')">
                         <template #head(packFeeEnable)>
                             <div class="d-flex align-items-center">
                                 <div>{{ $t('status') }}</div>
@@ -103,12 +107,13 @@
 
                         <template #cell(packFeeEnable)="{ item, index }">
                             <b-form-checkbox v-model="packFeeEnable" name="check-button" switch inline
-                                @change="waitSwitchChange">
+                                             @change="waitSwitchChange">
                             </b-form-checkbox>
                         </template>
                         <template #cell(actions)="{ item, index }">
                             <b-button variant="flat-primary" class="p-0 mr-20" @click="toEditPacking">{{ $t('edit')
-                            }}</b-button>
+                                }}
+                            </b-button>
                         </template>
                     </b-table>
                 </b-col>
@@ -129,20 +134,7 @@
             <span>{{ $t('packPopover') }}</span>
         </b-popover>
         <!-- 密码验证 -->
-        <Modal v-model="visible" @cancel="visible = false" title="密码验证" size="md" confirmText="验证" @confirm="pwsconfirm">
-            <b-row class="mb-20 mt-20 px-40">
-                <b-col cols="12" md="10" lg="10">
-                    <b-form @submit.stop.prevent>
-                        <label for="text-password">请输入您的密码进行验证</label>
-                        <b-form-input type="password" id="text-password" class="mb-1 mt-1" v-model="password"
-                            placeholder="请输入您的密码"></b-form-input>
-
-                        <small class="color695AFF" @click="goForget">忘记密码</small>
-                    </b-form>
-                </b-col>
-            </b-row>
-        </Modal>
-
+        <PswAuthModal ref="PswAuthModal" @onSuccess="checkPswSuccessFun" @onError=""></PswAuthModal>
         <!-- 编辑税 -->
         <TaxPopup ref="taxPopup" :taxType.sync="taxType" :verifyCode="verifyCode" @cancelFun="cancelFun"></TaxPopup>
         <!-- 编辑小费 -->
@@ -152,184 +144,174 @@
     </div>
 </template>
 <script>
-import {
-    payment_transaction_name,
-    account_pwd_ver,
-    payment_setting_get,
-    payment_packfee,
-    payment_tip
-} from '@/api/modules/pay'
-import { mapState, mapActions } from 'vuex'
-import md5 from 'js-md5'
-import TaxPopup from "./components/TaxPopup.vue"
-import TipModal from "./components/TipModal.vue"
-import PackingModal from "./components/PackingModal.vue"
-export default {
-    components: {
-        TaxPopup,
-        TipModal,
-        PackingModal
-    },
-    data() {
-        this.tableColumns = [
-            { key: 'taxName', label: '名称' },
-            { key: 'taxRate', label: '税率' },
-            { key: 'actions', label: '操作' },
-        ]
-        this.tipTableColumns = [
-            { key: 'options', label: '小费选项' },
-            { key: 'tipEnable', label: '状态' },
-            { key: 'actions', label: '操作' },
-        ]
-        this.packTableColumns = [
-            { key: 'type', label: '打包费类型' },
-            { key: 'packfee', label: '打包费' },
-            { key: 'packFeeType', label: '计算方式' },
-            { key: 'packFeeEnable', label: '状态' },
-            { key: 'actions', label: '操作' },
-        ]
+    import {
+        payment_transaction_name,
+        account_pwd_ver,
+        payment_setting_get,
+        payment_packfee,
+        payment_tip
+    } from '@/api/modules/pay'
+    import {mapState, mapActions} from 'vuex'
+    import md5 from 'js-md5'
+    import TaxPopup from "./components/TaxPopup.vue"
+    import TipModal from "./components/TipModal.vue"
+    import PackingModal from "./components/PackingModal.vue"
 
-        return {
-            visible: false,
-            taxType: 1,
-            // 密码验证成功后返回的code
-            verifyCode: '',
-            password: '',
-            //税名称
-            name: 'Other Fee',
-            taxTable: [],
-            tipTable: [{ id: 1, options: '' }],
-            packTable: [{ id: 1, type: '', packfee: "", packFeeType: "" }],
-            packFeeEnable: true,
-            tipEnable: true,
-            packFeeStatus: [' ', '-', '按优惠前金额', '按优惠后金额'],
-        };
-    },
-    computed: {
-        // ...mapState('user', ['userInfo']),
-        ...mapState('user', ['merchantList']),
-        ...mapState('pay', ['list']),
-    },
-    mounted() {
-        this.getList({ merchantId: this.merchantList[1].merchantId })
-        this.getSetting()
-    },
-    methods: {
-        ...mapActions('pay', ['getList']),
-        toTipModal() {
-            this.$refs.tipModal.visible = true
-            this.$refs.tipModal.getSetting()
+    export default {
+        components: {
+            TaxPopup,
+            TipModal,
+            PackingModal
         },
-        waitSwitchChange() { },
-        //获取页面数据
-        getSetting() {
-            console.log('setting', this.list);
-            let { packFeeVO, taxVO, tipVO, transactionFeeName } = this.list
-            this.name = transactionFeeName
-            this.taxTable = taxVO.taxType === 1 ? taxVO.taxListMap[1] : taxVO.taxListMap[2]
-            let str = '';
-            Object.keys(JSON.parse(tipVO.deliveryOption)).forEach(i => {
-                str += i + '%,'
-            })
-            this.tipTable[0].options = str.substring(1, str.length - 2)
-            this.tipEnable = tipVO.tipEnable === 1
-            this.packFeeEnable = packFeeVO.packFeeEnable === 1
-            this.packTable[0].type = packFeeVO.packFeeType
-            this.packTable[0].packFeeType = packFeeVO.packFeeType
-            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + packFeeVO.packFeeCents : packFeeVO.packFeePercent + '%'
+        data() {
+            this.tableColumns = [
+                {key: 'taxName', label: '名称'},
+                {key: 'taxRate', label: '税率'},
+                {key: 'actions', label: '操作'},
+            ]
+            this.tipTableColumns = [
+                {key: 'options', label: '小费选项'},
+                {key: 'tipEnable', label: '状态'},
+                {key: 'actions', label: '操作'},
+            ]
+            this.packTableColumns = [
+                {key: 'type', label: '打包费类型'},
+                {key: 'packfee', label: '打包费'},
+                {key: 'packFeeType', label: '计算方式'},
+                {key: 'packFeeEnable', label: '状态'},
+                {key: 'actions', label: '操作'},
+            ]
+
+            return {
+                visible: false,
+                taxType: 1,
+                // 密码验证成功后返回的code
+                verifyCode: '',
+                password: '',
+                //税名称
+                name: 'Other Fee',
+                taxTable: [],
+                tipTable: [{id: 1, options: ''}],
+                packTable: [{id: 1, type: '', packfee: "", packFeeType: ""}],
+                packFeeEnable: true,
+                tipEnable: true,
+                packFeeStatus: [' ', '-', '按优惠前金额', '按优惠后金额'],
+            };
         },
-        // 税名称 - 保存
-        taxNameSave() {
-            let data = {
-                merchantId: this.merchantList[1].merchantId,
-                name: this.name
-            }
-            payment_transaction_name(data).then(res => {
-                this.$message.success()
-            })
+        computed: {
+            // ...mapState('user', ['userInfo']),
+            ...mapState('user', ['merchantList']),
+            ...mapState('pay', ['list']),
         },
-        taxEditBtn(val) {
-            console.log(val, '编辑？');
-            this.taxType = val
-            this.visible = true
-        },
-        //编辑税 - 密码验证
-        pwsconfirm({ hideModal, showSubmitLoading }) {
-            let data = {
-                password: md5(this.password + process.env.VUE_APP_PSW_KEY)
-            }
-            showSubmitLoading(true)
-            account_pwd_ver(data).then(res => {
-                this.verifyCode = res
-                this.$message.success()
-                showSubmitLoading(false)
-                hideModal()
-                this.$refs.taxPopup.visible = true
-            })
-        },
-        goForget() {
-            this.$router.push({ name: 'auth-forget-password' })
-        },
-        //小费
-        tipModalConfirm({ hideModal, showSubmitLoading }, val) {
-            let data = {
-                ...val,
-                tipEnable: this.tipEnable ? 1 : 0,
-                merchantId: this.merchantList[1].merchantId
-            }
-            showSubmitLoading(true)
-            console.log(data, '小费');
-            payment_tip(data).then(res => {
-                this.$message.success()
-                this.getSetting()
-                showSubmitLoading(false)
-                hideModal()
-            })
-        },
-        //打包费modal
-        toEditPacking() {
-            this.$refs.packFee.visible = true
-        },
-        savePackfeeBtn({ hideModal, showSubmitLoading }, val) {
-            let obj = {
-                type: val.type,
-                merchantId: this.merchantList[1].merchantId,
-                packFeeEnable: this.packFeeEnable ? 1 : 0
-            }
-            let data;
-            if (val.type === '1') {
-                data = {
-                    ...obj,
-                    packFeeCents: val.packFeeCents,
-                }
-            } else {
-                data = {
-                    ...obj,
-                    packFeePercent: val.packFeePercent
-                }
-            }
-            showSubmitLoading(true)
-            payment_packfee(data).then(res => {
-                this.$message.success()
-                hideModal()
-                showSubmitLoading(false)
-                this.getSetting()
-            })
-        },
-        cancelFun() {
+        mounted() {
+            this.getList({merchantId: this.merchantList[1].merchantId})
             this.getSetting()
-            this.$refs.packFee.visible = true
+        },
+        methods: {
+            ...mapActions('pay', ['getList']),
+            toTipModal() {
+                this.$refs.tipModal.visible = true
+                this.$refs.tipModal.getSetting()
+            },
+            waitSwitchChange() {
+            },
+            //获取页面数据
+            getSetting() {
+                console.log('setting', this.list);
+                let {packFeeVO, taxVO, tipVO, transactionFeeName} = this.list
+                this.name = transactionFeeName
+                this.taxTable = taxVO.taxType === 1 ? taxVO.taxListMap[1] : taxVO.taxListMap[2]
+                let str = '';
+                Object.keys(JSON.parse(tipVO.deliveryOption)).forEach(i => {
+                    str += i + '%,'
+                })
+                this.tipTable[0].options = str.substring(1, str.length - 2)
+                this.tipEnable = tipVO.tipEnable === 1
+                this.packFeeEnable = packFeeVO.packFeeEnable === 1
+                this.packTable[0].type = packFeeVO.packFeeType
+                this.packTable[0].packFeeType = packFeeVO.packFeeType
+                this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + packFeeVO.packFeeCents : packFeeVO.packFeePercent + '%'
+            },
+            // 税名称 - 保存
+            taxNameSave() {
+                let data = {
+                    merchantId: this.merchantList[1].merchantId,
+                    name: this.name
+                }
+                payment_transaction_name(data).then(res => {
+                    this.$message.success()
+                })
+            },
+            taxEditBtn(val) {
+                console.log(val, '编辑？');
+                this.taxType = val
+                this.visible = true
+            },
+            //小费
+            tipModalConfirm({hideModal, showSubmitLoading}, val) {
+                let data = {
+                    ...val,
+                    tipEnable: this.tipEnable ? 1 : 0,
+                    merchantId: this.merchantList[1].merchantId
+                }
+                showSubmitLoading(true)
+                console.log(data, '小费');
+                payment_tip(data).then(res => {
+                    this.$message.success()
+                    this.getSetting()
+                    showSubmitLoading(false)
+                    hideModal()
+                })
+            },
+            //打包费modal
+            toEditPacking() {
+                this.$refs.packFee.visible = true
+            },
+            savePackfeeBtn({hideModal, showSubmitLoading}, val) {
+                let obj = {
+                    type: val.type,
+                    merchantId: this.merchantList[1].merchantId,
+                    packFeeEnable: this.packFeeEnable ? 1 : 0
+                }
+                let data;
+                if (val.type === '1') {
+                    data = {
+                        ...obj,
+                        packFeeCents: val.packFeeCents,
+                    }
+                } else {
+                    data = {
+                        ...obj,
+                        packFeePercent: val.packFeePercent
+                    }
+                }
+                showSubmitLoading(true)
+                payment_packfee(data).then(res => {
+                    this.$message.success()
+                    hideModal()
+                    showSubmitLoading(false)
+                    this.getSetting()
+                })
+            },
+            cancelFun() {
+                this.getSetting()
+                this.$refs.packFee.visible = true
+            },
+
+            //密码验证成功的回调
+            checkPswSuccessFun(val) {
+                this.verifyCode = val
+                this.$refs.taxPopup.visible = true
+            }
         }
     }
-}
-
 
 
 </script>
 
 <style lang="scss" scoped>
-::v-deep label {
-    font-size: 1.2rem;
-    font-weight: 700;
-}
+    ::v-deep label {
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
 </style>
