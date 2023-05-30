@@ -10,9 +10,9 @@
     >
       <div class="iconWrp" v-show="!fileList.length">
         <feather-icon size="40" icon="PlusIcon" style="color: #D9D9D9"/>
-        <div class="el-upload__text mt-20" v-if="!$slots.default">将{{options.typeName}}拖到此处，或<em> 点击上传</em></div>
+        <div class="el-upload__text mt-20" v-if="!$slots['upload-text']">将{{options.typeName}}拖到此处，或<em> 点击上传</em></div>
         <!--自定义上传输入框的文案-->
-        <slot slot="upload_text"></slot>
+        <slot name="upload-text"></slot>
       </div>
       <div class="fileWrp">
         <div class="w-100 d-flex justify-content-center" v-for="(item, index) in fileList" :key="index">{{item.name}}</div>

@@ -58,20 +58,15 @@ request.interceptors.request.use(config => {
 
 // 设置相应拦截器
 request.interceptors.response.use(response => {
-  // 返回数据即可
-  const { data } = response
-  // 判断自定义状态码
-  let isError = true
-  if (String(data.code) === '200') {
-    isError = false
+  const { data, headers } = response
+
+  //一般不是json的话就是流文件
+  if(headers['content-type'] !== "application/json"){
+    return Promise.resolve(data)
   }
-  // 自定义状态码异常处理
-  if (isError) {
-    // 弹窗提示错误信息
-    // message({
-    //   type: 'error',
-    //   message: data.msg,
-    // })
+  // 返回数据即可
+  // 判断自定义状态码
+  if (String(data.code) !== '200') {
     Vue.prototype.$toast(
       {
         component: ToastificationContent,
@@ -92,6 +87,7 @@ request.interceptors.response.use(response => {
     }
     return Promise.reject(data)
   }
+
   return Promise.resolve(data.data)
 }, errorHandler)
 

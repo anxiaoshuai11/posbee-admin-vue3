@@ -13,9 +13,10 @@
       v-model="visible"
       :title="title"
       :content="content"
-      :colorFF3A3A="colorFF3A3A"
       size="md"
       modal-type="confirm"
+      :confirm-text="confirmText"
+      :cancel-text="cancelText"
       @cancel="cancelCallback"
       @confirm="confirmCallback"
     />
@@ -106,11 +107,12 @@ export default {
   mounted() {
     this.setBodyFontFamily()
     // 定义全局的确认弹窗
-    this.$bus.$on('confirmModal', ({visible,title,colorFF3A3A, content, confirmCallback, cancelCallback,}) => {
+    this.$bus.$on('confirmModal', ({visible,title, content, confirmCallback, cancelCallback,confirmText='', cancelText}) => {
       this.visible = visible
       this.title = title
       this.content = content
-      this.colorFF3A3A = colorFF3A3A
+      this.confirmText = confirmText || ''
+      this.cancelText = cancelText || ''
       if (confirmCallback) {
         this.confirmCallback = confirmCallback
       }
@@ -155,7 +157,8 @@ export default {
       content: '',
       visible: false,
       title: '',
-      colorFF3A3A: '',
+      confirmText: '',
+      cancelText: '',
       confirmCallback: () => {},
       cancelCallback: () => {},
     }
