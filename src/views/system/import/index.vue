@@ -29,7 +29,6 @@ export default {
                 title: '重要提示',
                 content: '上传后将会把已有的语言包替换为最新的内容，请再次确认',
                 confirmCallback: () => {
-                    this.$bus.$emit('confirmModal', { visible: false })
 
                 }
             })

@@ -62,7 +62,8 @@
         label="name"
         :options="salesclassOptions"
         placeholder="请选择销售分类"
-        @input="salesInputFun"
+        @input="salesChangeFun"
+        :clearable="false"
       />
 
       <LineTitle title="打印相关" class="mt-40 mb-20 mealAddPos" id="mealPrintSetting"></LineTitle>
@@ -146,18 +147,23 @@
     >
       <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（选项1、选项3）；DRINKS/Wine/Bottle/Red Wine（无需打印）。</span>
     </b-popover>
+    <ActionsModal ref="ActionsModal" @onSuccess="getSalesClass"></ActionsModal>
   </div>
 </template>
 
 <script>
+  import ActionsModal from '../../../sales/components/ActionsModal'
+  import {product_printing_list} from '@/api/modules/print'
+  import {mapState} from 'vuex'
   import {
     salesclass_list,
     meal_barcode_create
   } from '@/api/modules/product'
-  import {product_printing_list} from '@/api/modules/print'
-  import {mapState} from 'vuex'
 
   export default {
+    components: {
+      ActionsModal
+    },
     props: {
       initData: {
         type: Object,
@@ -194,6 +200,7 @@
         //销售分类配置
         salesclassOptions: [],
         salesClass: '',
+        oldSalesClass: null,
         setForm: {
           //库存类型 1:有货，不限库存 2:有货，限库存 3:缺货
           repertoryType: 1,
@@ -225,7 +232,10 @@
     },
     watch: {
       salesClass(newVal) {
-        this.setForm.salesClassId = newVal ? newVal.id : ''
+        if(newVal.id){
+          this.oldSalesClass = newVal
+          this.setForm.salesClassId = newVal ? newVal.id : ''
+        }
       },
       initData(newVal) {
         for(let key in this.setForm) {
@@ -244,28 +254,28 @@
         }
       }
     },
-    mounted() {
-      salesclass_list(this.merchantDetail.merchantId).then(res => {
-        //默认选中第一个
-        this.salesClass = res ? res[0] : {}
-        res.push({
-          id: '',
-          description: '',
-          name: '+ 新建销售分类'
-        })
-        this.salesclassOptions = res
-      })
-
-    },
     methods: {
       resetData() {
         Object.assign(this.$data, this.$options.data())
+        this.getSalesClass()
         this.productPrintingList()
       },
-      salesInputFun(val) {
-        if(!val.id) {
-          this.salesClass = ''
-        }
+      getSalesClass() {
+        salesclass_list(this.merchantDetail.merchantId).then(res => {
+          const {setForm} = this
+          if(setForm.salesClassId) {
+            this.salesClass = res.find(item => item.id === setForm.salesClassId)
+          }else {
+            //默认选中第一个
+            this.salesClass = res ? res[0] : {}
+          }
+          res.push({
+            id: '',
+            description: '',
+            name: '+ 新建销售分类'
+          })
+          this.salesclassOptions = res
+        })
       },
       //获取商家打印方案列表
       productPrintingList() {
@@ -283,8 +293,14 @@
             //1:网口 2:USB 3:蓝牙
             printerType: 1
           })
-          this.c = res
+          this.kitchenCheckBox = res
         })
+      },
+      salesChangeFun(val) {
+        if(!val.id) {
+          this.salesClass = this.oldSalesClass
+          this.$refs.ActionsModal.visible = true
+        }
       }
     }
   }

@@ -150,7 +150,8 @@ export function menu_update(data) {
 export function menu_product_export(merchantId) {
   return request({
     url: `menu/export/${merchantId}`,
-    method: 'get'
+    method: 'get',
+    responseType: 'blob'
   })
 }
 

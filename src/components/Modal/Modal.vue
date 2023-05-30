@@ -20,9 +20,7 @@
         >
       </div>
     </template>
-    <div v-if="modalType === 'confirm'" class="mt-8 mb-28">
-      {{ content }}
-    </div>
+    <div v-if="modalType === 'confirm'" class="mt-8 mb-28" v-html="content"></div>
     <slot v-if="modalType !== 'confirm'" />
     <!--footer插槽-->
     <template v-slot:modal-footer>
@@ -33,11 +31,11 @@
           class="resetBtn ws-noWrp cancel-btn mr-20"
           variant="outline-primary"
           @click="cancelBtn"
-        >{{ $t('cancel') }}
+        >{{cancelText || $t('cancel') }}
         </b-button>
         <SubmitButton
           :loading="submitLoading"
-          :text="$t('confirmBtn')"
+          :text="confirmText || $t('confirmBtn')"
           @click="$emit('confirm', {hideModal, showSubmitLoading})"
         />
       </div>

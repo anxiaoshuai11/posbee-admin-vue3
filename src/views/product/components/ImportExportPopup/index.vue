@@ -74,7 +74,7 @@
           let downloadElement = document.createElement('a');
 
           downloadElement.href = url;
-          downloadElement.download = 'Menu_export.xls'
+          downloadElement.download = 'Menu_export.xlsx'
           document.body.appendChild(downloadElement);
           downloadElement.click(); //点击下载
           document.body.removeChild(downloadElement); //下载完成移除元素
