@@ -5,7 +5,7 @@
             <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                 <template #header>
                     <div class="d-flex align-items-center">
-                        <div class="mr-2">{{ item.name }}</div>
+                        <div class="mr-2">{{ item.name }} </div>
                         <div v-if="item.name !== '默认内容'">
                             <el-dropdown trigger="click">
                                 <span class="el-dropdown-link">
@@ -20,8 +20,17 @@
                     </div>
                 </template>
                 <template slot-scope="scope">
-                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"></b-form-input>
-                    <div v-else :class="spanClassFun(scope.row.childMenuLevel)"> {{ scope.row.childMenuName }}</div>
+                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"  @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
+                    <div v-else :class="spanClassFun(scope.row.childMenuLevel)" class="d-flex">
+                        {{ scope.row.childMenuName }}
+                       
+                        <el-popover title="关联菜单/分组:" width="200"
+                            v-if="spancellNum(tableData)[scope.row.childMenuName] && spancellNum(tableData)[scope.row.childMenuName] > 1"
+                            placement="top" trigger="hover" >
+                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" class="text-primary mb-1" >{{ el }}</div>
+                            <div slot="reference" class="popover-icon ml-8"></div>
+                        </el-popover>
+                    </div>
                 </template>
             </el-table-column>
         </el-table>
@@ -98,12 +107,12 @@ export default {
                     res.list.forEach(item => {
                         let obj = {};
                         for (let i in h_group) {
-                            obj[i] = ''  // 把值设为 ''
+                            obj[i] = ''
                         };
-                        obj.menuName = item.menuName;
+                        obj.paths = item.paths;
                         obj.childMenuName = item.childMenuName
                         obj.childMenuLevel = item.childMenuLevel
-                        obj.keyId = item.id
+                        obj.keyId = item.childMenuId
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
                         });
@@ -184,6 +193,31 @@ export default {
         },
         spanClassFun(childMenuLevel) {
             return childMenuLevel === 2 ? 'pl-40' : childMenuLevel === 3 ? 'pl-80' : ''
+        },
+        spancellNum(arr) {
+            const obj = {}
+            arr.forEach(item => {
+                if (obj[item.childMenuName]) {
+                    obj[item.childMenuName]++
+                } else {
+                    obj[item.childMenuName] = 1
+                }
+                return obj
+            })
+            return obj
+        },
+        spanCellPath(val) {
+            if(!val){
+                val = []
+            }
+            let arr = val.map(item => {
+                let str = ''
+                item.map(el => {
+                    return str += el + '/'
+                })
+                return str.substring(0,str.length - 1)
+            })
+            return arr
         }
     }
 }

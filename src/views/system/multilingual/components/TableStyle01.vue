@@ -21,7 +21,7 @@
             </b-row>
         </b-form>
 
-        <el-table :data="tableData" row-key="id" v-if="tableData && !!tableData.length">
+        <el-table :data="tableData" row-key="id">
             <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                 <template #header>
                     <div class="d-flex align-items-center">

@@ -22,7 +22,14 @@
                 <template slot-scope="scope">
                     <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
                         @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
-                    <div v-else>{{ scope.row.description }}</div>
+                    <div v-else class="d-flex">{{ scope.row.description }}
+                        <el-popover width="200" title="关联餐品："
+                            v-if="spancellNum(tableData)[scope.row.description] && spancellNum(tableData)[scope.row.description] > 1"
+                            placement="top" trigger="hover" >
+                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" class="text-primary mb-1" >{{ el }}</div>
+                            <div slot="reference" class="popover-icon ml-8"></div>
+                        </el-popover>
+                    </div>
 
                 </template>
             </el-table-column>
@@ -105,11 +112,12 @@ export default {
                     res.list.forEach(item => {
                         let obj = {};
                         for (let i in h_group) {
-                            obj[i] = ''  // 把值设为 ''
+                            obj[i] = '' 
                         };
-                        obj.name = item.name;
-                        obj.description = item.description
-                        obj.keyId = item.id
+                        obj.name = item.name; // 餐品名称
+                        obj.description = item.description //餐品描述
+                        obj.keyId = item.id //餐品id
+                        obj.paths = item.paths // 关联餐品
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
                         });
@@ -188,6 +196,31 @@ export default {
                 },
             })
 
+        },
+        spancellNum(arr) {
+            const obj = {}
+            arr.forEach(item => {
+                if (obj[item.description]) {
+                    obj[item.description]++
+                } else {
+                    obj[item.description] = 1
+                }
+                return obj
+            })
+            return obj
+        },
+        spanCellPath(val) {
+            if(!val){
+                val = []
+            }
+            let arr = val.map(item => {
+                let str = ''
+                item.map(el => {
+                    return str += el + '/'
+                })
+                return str.substring(0,str.length - 1)
+            })
+            return arr
         }
 
     }

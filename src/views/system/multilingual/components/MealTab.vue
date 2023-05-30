@@ -22,7 +22,16 @@
                 <template slot-scope="scope">
                     <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
                         @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
-                    <div v-else>{{ scope.row.name }}</div>
+                    <div v-else class="d-flex">
+                        {{ scope.row.name }}
+                         <el-popover width="250"
+                            v-if="scope.row.paths.length"
+                            placement="top" trigger="hover" >
+                            <h6>关联了{{ spanCellPath(scope.row.paths).length }}个菜单分组:</h6>
+                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" class="text-primary mb-1" >{{ el }}</div>
+                            <div slot="reference" class="popover-icon ml-8"></div>
+                        </el-popover>
+                    </div>
 
                 </template>
             </el-table-column>
@@ -90,7 +99,7 @@ export default {
                 condition: {
                     merchantId: this.userInfo.merchantId,
                     name: val?.mealname || '',
-                    menuId: val?.menuId?.id || 0
+                    menuId: val?.menuId?.id || ''
                 },
                 ...this.pageVO
             }
@@ -104,10 +113,11 @@ export default {
                     res.list.forEach(item => {
                         let obj = {};
                         for (let i in h_group) {
-                            obj[i] = ''  // 把值设为 ''
+                            obj[i] = '' 
                         };
-                        obj.name = item.name;
-                        obj.keyId = item.id
+                        obj.name = item.name; // 餐品名称
+                        obj.keyId = item.id  // 餐品id
+                        obj.paths = item.paths // 关联的菜单分组
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
                         });
@@ -186,6 +196,19 @@ export default {
                 },
             })
 
+        },
+        spanCellPath(val) {
+            if(!val){
+                val = []
+            }
+            let arr = val.map(item => {
+                let str = ''
+                item.map(el => {
+                    return str += el + '/'
+                })
+                return str.substring(0,str.length - 1)
+            })
+            return arr
         }
 
     }

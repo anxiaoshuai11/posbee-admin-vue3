@@ -19,7 +19,7 @@
         <!-- 就餐方式 -->
         <DingstyleTab v-if="activeIndex === 1"></DingstyleTab>
         <!-- 快速备注 退款原因 -->
-        <TableList v-show="activeIndex == 2" :activeIndex="activeIndex"></TableList>
+        <QuickTabs v-show="activeIndex == 2 || activeIndex == 3" :activeIndex="activeIndex"></QuickTabs>
 
 
         <!-- 管理语言 -->
@@ -32,13 +32,13 @@ import {
 } from '@/api/modules/language'
 import { mapState } from 'vuex'
 import MenuTab from "./components/MenuTab.vue"
-import TableList from "./components/TableStyle01.vue"
+import QuickTabs from "./components/QuickTabs.vue"
 import LanguageModal from "./components/LanguageModal.vue"
 import DingstyleTab from './components/Dingstyle.vue'
 export default {
     components: {
         MenuTab,
-        TableList,
+        QuickTabs,
         LanguageModal,
         DingstyleTab
     },

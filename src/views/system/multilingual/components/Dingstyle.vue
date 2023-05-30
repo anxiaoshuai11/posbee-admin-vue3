@@ -103,10 +103,10 @@ export default {
                     res.list.forEach(item => {
                         let obj = {};
                         for (let i in h_group) {
-                            obj[i] = ''  // 把值设为 ''
+                            obj[i] = ''  
                         };
-                        obj.name = item.name;
-                        obj.keyId = item.id
+                        obj.name = item.name; // 就餐方式名称
+                        obj.keyId = item.id // 就餐方式id
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
                         });
@@ -137,7 +137,6 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 value: val
             }
-            console.log(data, 'keyup');
             langue_cell_create(data).then(res => {
                 this.$message.success()
             })
@@ -147,15 +146,42 @@ export default {
             this.pageVO = val
             this.getList();
         },
-        handleEmpty(colId) {
-            this.tableData = this.tableData.map(item => {
-                item[colId] = ''
-                return item
+        handleEmpty(val) {
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: `确认要清空【${val.name}】输入框内容？`,
+                confirmCallback: () => {
+                    this.$bus.$emit('confirmModal', { visible: false, })
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        keyType: 8,
+                        languageId: val.id
+                    }
+                    language_colcell_remove(data).then(res => {
+                        this.$message.success()
+                        this.getList()
+                    })
+                },
             })
-            console.log(colId, '列id');
+
         },
-        handleReset() {
-            this.getList()
+        handleReset(val) {
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: `【${val.name}】确认要填入默认语言？`,
+                confirmCallback: () => {
+                    this.$bus.$emit('confirmModal', { visible: false, })
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        keyType: 8,
+                        languageId: val.id
+                    }
+                    language_colcell_reset(data).then(res => {
+                        this.getList()
+                    })
+                },
+            })
+
         }
 
     }

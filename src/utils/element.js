@@ -16,6 +16,7 @@ import {
   Dropdown,
   DropdownMenu,
   DropdownItem,
+  Popover
 } from 'element-ui'
 import langEN from 'element-ui/lib/locale/lang/en' // 引入英文语言包
 import localezhhans from 'element-ui/lib/locale/lang/zh-CN' // 引入英文语言包
@@ -43,3 +44,4 @@ Vue.component(TableColumn.name, TableColumn)
 Vue.use(Dropdown);
 Vue.use(DropdownMenu);
 Vue.use(DropdownItem);
+Vue.use(Popover);

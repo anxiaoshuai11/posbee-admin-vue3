@@ -1,0 +1,224 @@
+<template>
+    <div class="mt-2 px-2">
+        <b-form class="pb-20" v-show="activeIndex === 2">
+            <b-row>
+                <b-col cols="12" lg="3" md="4">
+                    <!--备注-->
+                    <b-form-group label="备注" label-for="input-default">
+                        <b-form-input v-model="name" />
+                    </b-form-group>
+                </b-col>
+                <b-col cols="12" lg="3" md="4" class="d-flex align-items-center">
+                    <!--查询-->
+                    <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
+                        {{ $t('query') }}
+                    </b-button>
+                    <!--重置-->
+                    <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary"  @click="resetList">
+                        {{ $t('reset') }}
+                    </b-button>
+                </b-col>
+            </b-row>
+        </b-form>
+
+        <el-table :data="tableData" row-key="id">
+            <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
+                <template #header>
+                    <div class="d-flex align-items-center">
+                        <div class="mr-2">{{ item.name }}</div>
+                        <div v-if="item.name !== '默认内容'">
+                            <el-dropdown trigger="click">
+                                <span class="el-dropdown-link">
+                                    <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
+                                </span>
+                                <el-dropdown-menu slot="dropdown">
+                                    <el-dropdown-item @click.native="handleReset(item)">填入默认语言</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(item)">清空</el-dropdown-item>
+                                </el-dropdown-menu>
+                            </el-dropdown>
+                        </div>
+                    </div>
+                </template>
+                <template slot-scope="scope">
+                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
+                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
+                    <div v-else>{{ scope.row.name }}</div>
+
+                </template>
+            </el-table-column>
+        </el-table>
+        <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+
+    </div>
+</template>
+
+<script>
+import {
+    language_quicktabs_list, // 快速备注 / 退款原因
+    langue_cell_create, // 创建单元格字段配置
+    language_colcell_remove, // 清空
+    language_colcell_reset  // 重置
+} from '@/api/modules/language'
+import { mapState, mapActions } from 'vuex'
+export default {
+    props: {
+        activeIndex: {
+            type: Number,
+            dafault: null,
+        },
+    },
+    data() {
+        return {
+            tableColumns: [],
+            tableData: [],
+            totalRows: 0,
+            name: '',
+            pageVO: {
+                pageNum: 1,
+                pageSize: 10
+            },
+        };
+    },
+    computed: {
+        ...mapState('user', ['userInfo']),
+        ...mapState('system', ['list']),
+    },
+    watch: {
+        list(res) {
+            let tab = []
+            res.forEach(item => {
+                item['key'] = String(item.id);
+            })
+            tab = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
+            this.tableColumns = tab;
+        },
+        activeIndex(newVal){
+            console.log(newVal, '??这是几');
+            this.getList();
+        }
+    },
+    mounted() {
+        this.getTableColumn()
+    },
+    methods: {
+        ...mapActions('system', ['getLanguageList']),
+
+        // 表头
+        getTableColumn() {
+            this.getLanguageList(this.userInfo.merchantId).then((res) => {
+                this.getList();
+            })
+        },
+        //列表
+        getList() {
+            let data = {
+                condition: {
+                    merchantId: this.userInfo.merchantId,
+                    name: this.activeIndex === 2 ? this.name : '',
+                    type: this.activeIndex === 3 ? 2 : 1
+                },
+                ...this.pageVO
+            }
+            language_quicktabs_list(data).then(res => {
+                this.totalRows = res.total
+                console.log(res, '快速');
+                let h_group = this.grouded(this.tableColumns, 'id')
+                let tableList = [];
+                res.list.forEach(item => {
+                    let obj = {};
+                    for (let i in h_group) {
+                        obj[i] = '' 
+                    };
+                    obj.name = item.name;
+                    obj.keyId = item.id
+                    item.languageList.forEach(a => {
+                        obj[String(a.languageId)] = a.value;
+                    });
+                    tableList.push(obj)
+                });
+                this.tableData = tableList
+            })
+        },
+        grouded(arr, type) {
+            let b = arr.reduce((result, item) => {
+                const key = item[type];
+                if (!result[key]) {
+                    result[key] = []
+                }
+                result[key].push(item)
+                return result
+            })
+            return b
+        },
+        onKeyup(rowId, colId, val) {
+            let data = {
+                keyId: rowId,
+                keyType: 9,  // 退款原因和快速备注都是9
+                languageId: colId,
+                merchantId: this.userInfo.merchantId,
+                value: val
+            }
+            langue_cell_create(data).then(res => {
+                this.$message.success()
+            })
+
+        },
+        paginationFun(val) {
+            this.pageVO = val
+            this.getList();
+        },
+        handleEmpty(val) {
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: `确认要清空【${val.name}】输入框内容？`,
+                confirmCallback: () => {
+                    this.$bus.$emit('confirmModal', { visible: false, })
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        keyType: 9,
+                        languageId: val.id
+                    }
+                    console.log(data, '清空哪一列');
+                    language_colcell_remove(data).then(res => {
+                        this.$message.success()
+                        this.getList()
+                    })
+                },
+            })
+
+        },
+        handleReset(val) {
+            console.log(val, 'val??');
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: `【${val.name}】确认要填入默认语言？`,
+                confirmCallback: () => {
+                    this.$bus.$emit('confirmModal', { visible: false, })
+                    let data = {
+                        merchantId: this.userInfo.merchantId,
+                        keyType: 9,
+                        languageId: val.id
+                    }
+                    language_colcell_reset(data).then(res => {
+                        this.getList()
+                    })
+                },
+            })
+
+        },
+        queryList(){
+            this.getList()
+        },
+        resetList(){
+            this.name = ''
+        }
+
+    }
+}
+
+
+</script>
+
+<style lang="scss" scoped>
+
+</style>
