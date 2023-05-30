@@ -1,8 +1,7 @@
 import request from '../index'
 
 
-
-//================================================================ 多语言管理
+/*============================多语言管理====================================*/
 
 // 管理语言  --创建商家语言
 export function language_create(data) {
@@ -48,7 +47,7 @@ export function language_sort(data) {
     })
 }
 
-// 创建多语言  单元格 
+// 创建多语言  单元格
 export function langue_cell_create(data) {
     return request({
         url: `language/detail/create`,
@@ -66,7 +65,7 @@ export function language_menu_list(data) {
     })
 }
 
-// 获取 菜单/菜单列表
+// 获取菜单/菜单列表
 export function language_meal_list(data) {
     return request({
         url: `language/meal/page`,
@@ -74,3 +73,13 @@ export function language_meal_list(data) {
         data
     })
 }
+
+//导入多语言/language/detail/import/{merchantId}
+export function language_import(merchantId, data) {
+    return request({
+        url: `language/detail/import/${merchantId}`,
+        method: 'post',
+        data
+    })
+}
+
