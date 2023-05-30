@@ -26,12 +26,12 @@
                                         </validation-provider>
                                     </template>
                                     <!-- 税率 -->
-                                    <template #cell(taxRate)="{ item,index }">
+                                    <template #cell(taxRate)="{ item, index }">
                                         <validation-provider #default="{ errors }" name="taxRate" rules="positive">
                                             <b-input-group append="%" class="input-group-merge">
                                                 <b-form-input v-if="index === taxList1.length - 1" :readonly="true"
                                                     v-model="item.taxRate" />
-                                                    <b-form-input v-else v-model="item.taxRate" />
+                                                <b-form-input v-else v-model="item.taxRate" />
                                             </b-input-group>
                                             <small class="text-danger">{{ errors[0] }}</small>
                                         </validation-provider>
@@ -42,8 +42,8 @@
                                     </template>
                                     <!-- 操作 -->
                                     <template #cell(actions)="{ item, index }">
-                                        <b-form-checkbox v-if="index === taxList1.length - 1" v-model="item.isTaxExempt" name="check-button"
-                                            switch inline @change="feeTaxSwtichBtn(1,item.isTaxExempt)">
+                                        <b-form-checkbox v-if="index === taxList1.length - 1" v-model="item.isTaxExempt"
+                                            name="check-button" switch inline @change="feeTaxSwtichBtn(1, item.isTaxExempt)">
                                         </b-form-checkbox>
                                         <b-button v-else variant="flat-danger" class="p-0"
                                             @click="deleteGroup(index, item.taxId)">删除</b-button>
@@ -68,28 +68,27 @@
                                     </template>
 
                                     <!-- 堂食 -->
-                                    <template #cell(dineInRate)="{ item,index }">
+                                    <template #cell(dineInRate)="{ item, index }">
                                         <b-input-group append="%" class="input-group-merge">
                                             <b-form-input v-if="index === taxList2.length - 1" :readonly="true"
                                                 v-model="item.dineInRate" />
-                                                <b-form-input v-else type="number"
-                                                v-model="item.dineInRate" />
+                                            <b-form-input v-else type="number" v-model="item.dineInRate" />
                                         </b-input-group>
                                     </template>
                                     <!-- 自提/车道自提 -->
-                                    <template #cell(pickupRate)="{ item,index }">
+                                    <template #cell(pickupRate)="{ item, index }">
                                         <b-input-group append="%" class="input-group-merge">
-                                            <b-form-input  v-if="index === taxList2.length - 1" :readonly="true"
+                                            <b-form-input v-if="index === taxList2.length - 1" :readonly="true"
                                                 v-model="item.pickupRate" />
-                                                <b-form-input  v-else type="number"
-                                                v-model="item.pickupRate" />
+                                            <b-form-input v-else type="number" v-model="item.pickupRate" />
                                         </b-input-group>
                                     </template>
                                     <!-- 外卖 -->
-                                    <template #cell(deliveryRate)="{ item,index }">
+                                    <template #cell(deliveryRate)="{ item, index }">
                                         <b-input-group append="%" class="input-group-merge">
-                                            <b-form-input v-if="index === taxList2.length - 1" :readonly="true"  v-model="item.deliveryRate" />
-                                            <b-form-input v-else  v-model="item.deliveryRate" />
+                                            <b-form-input v-if="index === taxList2.length - 1" :readonly="true"
+                                                v-model="item.deliveryRate" />
+                                            <b-form-input v-else v-model="item.deliveryRate" />
                                         </b-input-group>
                                     </template>
                                     <!-- 备注 -->
@@ -99,7 +98,7 @@
                                     <!-- 操作 -->
                                     <template #cell(actions)="{ item, index }">
                                         <b-form-checkbox v-if="index === taxList2.length - 1" v-model="item.isTaxExempt"
-                                            name="check-button" switch inline  @change="feeTaxSwtichBtn(2,item.isTaxExempt)">
+                                            name="check-button" switch inline @change="feeTaxSwtichBtn(2, item.isTaxExempt)">
                                         </b-form-checkbox>
                                         <b-button v-else variant="flat-danger" class="p-0"
                                             @click="deleteGroup(index, item.taxId)">删除</b-button>
@@ -242,6 +241,18 @@ export default {
                     e.isTaxExempt = e.isTaxExempt === 1
                     return e
                 })
+
+                // console.log(, '11');
+                if (res.taxListMap[2].at(-1).isTaxExempt === 0) {
+                    res.taxListMap[2].push({
+                        deliveryRate: 0,
+                        dineInRate:0,
+                        isTaxExempt: 0,
+                        pickupRate:0,
+                        remark: '',
+                        taxName: '免税'
+                    })
+                }
                 this.taxList2 = res.taxListMap[2].map(e => {
                     e.isTaxExempt = e.isTaxExempt === 1
                     return e

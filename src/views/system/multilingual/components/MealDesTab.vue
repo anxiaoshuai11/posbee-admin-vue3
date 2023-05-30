@@ -199,7 +199,9 @@ export default {
         },
         spancellNum(arr) {
             const obj = {}
-            arr.forEach(item => {
+            let val = arr.filter(el => el.description !== '')
+            console.log(val, 'item');
+            val.forEach(item => {
                 if (obj[item.description]) {
                     obj[item.description]++
                 } else {
