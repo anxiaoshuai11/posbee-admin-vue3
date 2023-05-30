@@ -87,6 +87,7 @@ export function language_export(merchantId) {
     return request({
         url: `language/detail/export/${merchantId}`,
         method: 'get',
+        responseType: 'blob'
     })
 }
 

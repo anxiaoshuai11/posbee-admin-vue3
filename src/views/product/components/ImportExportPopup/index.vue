@@ -71,7 +71,6 @@
 
                 menu_product_export(merchantId).then(response => {
                     exportFileFun(response, 'Menu_export.xlsx')
-
                     this.exportLoading = false
                 }).catch(err => {
                     this.exportLoading = false

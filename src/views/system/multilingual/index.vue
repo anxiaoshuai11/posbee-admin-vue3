@@ -9,12 +9,14 @@
                     @click="$refs.ImportPopup.visible = true"
                 >导入
                 </b-button>
-                <b-button
-                    variant="success"
+                <SubmitButton
+                    text="导出"
                     class="px-40"
+                    variant="success"
+                    :loading="exportLoading"
                     @click="exportFun"
-                >导出
-                </b-button>
+                    loadingText="导出中">
+                </SubmitButton>
             </div>
         </div>
         <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3">
@@ -38,6 +40,7 @@
     import ImportPopup from '../components/ImportPopup'
     import {mapState} from 'vuex'
     import {language_export} from '@/api/modules/language'
+    import {exportFileFun} from '@/utils/export'
 
     export default {
         components: {
@@ -54,7 +57,8 @@
                     {text: '快速备注'},
                     {text: '退款原因'},
                 ],
-                activeIndex: 0
+                activeIndex: 0,
+                exportLoading: false
             };
         },
         computed: {
@@ -65,9 +69,13 @@
                 this.$refs.languageModal.visible = true
             },
             exportFun() {
+                this.exportLoading = true
                 const {merchantId} = this.merchantDetail
-                language_export(merchantId).then(res => {
-
+                language_export(merchantId).then(response => {
+                    exportFileFun(response, 'Language_export.xlsx')
+                    this.exportLoading = false
+                }).catch(err => {
+                    this.exportLoading = false
                 })
             }
         }
