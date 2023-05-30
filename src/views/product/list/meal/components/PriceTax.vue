@@ -172,6 +172,7 @@
             :modalTitle="modalTitle"
             :timeTable.sync="timeTable"
         ></AddTimeModal>
+        <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
     </div>
 </template>
 
@@ -341,6 +342,23 @@
                         hideModal()
                     }
                 })
+            },
+            manageTaxFun() {
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: `<div class="font-weight-bolder">确认要离开该界面？</div><div class="mt-20">如果要离开该界面，将不会保存您的以上修改。</div>`,
+                    confirmCallback: ({hideModal}) => {
+                        hideModal()
+                        this.$refs.PswAuthModal.visible = true
+                    }
+                })
+            },
+            checkSuccessFun(val) {
+                if(val) {
+                    this.$router.push({
+                        name: 'tax-others'
+                    })
+                }
             }
         }
     }

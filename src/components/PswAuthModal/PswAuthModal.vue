@@ -58,6 +58,7 @@
                     this.$emit('onSuccess', res)
                     this.$message.success()
                     this.submitLoading = false
+                    this.visible = false
                 }).catch(err => {
                     this.$emit('onError', err)
                     this.submitLoading = false

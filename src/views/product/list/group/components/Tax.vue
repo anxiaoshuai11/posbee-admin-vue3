@@ -5,7 +5,7 @@
                 <div class="color333 font-weight-bolder font-medium-4">税</div>
             </b-col>
             <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
-                <b-button variant="outline-primary">管理税</b-button>
+                <b-button variant="outline-primary" @click="manageTaxFun">管理税</b-button>
             </b-col>
         </b-row>
         <div class="px-40">继承父级税设置</div>
@@ -38,6 +38,7 @@
                 </b-form-checkbox>
             </b-col>
         </b-row>
+        <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
     </div>
 </template>
 
@@ -91,6 +92,23 @@
                     this.taxForm.taxIds = [this.isTaxExemptId]
                 } else {
                     this.taxForm.taxIds = val.filter(item => item !== this.isTaxExemptId)
+                }
+            },
+            manageTaxFun() {
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: `<div class="font-weight-bolder">确认要离开该界面？</div><div class="mt-20">如果要离开该界面，将不会保存您的以上修改。</div>`,
+                    confirmCallback: ({hideModal}) => {
+                        hideModal()
+                        this.$refs.PswAuthModal.visible = true
+                    }
+                })
+            },
+            checkSuccessFun(val) {
+                if(val) {
+                    this.$router.push({
+                        name: 'tax-others'
+                    })
                 }
             }
         }
