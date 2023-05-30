@@ -120,7 +120,6 @@
             </b-row>
         </div>
 
-
         <b-popover target="displayName-popover" triggers="hover" placement="top">
             <!--信用卡手续费-->
             <span>{{ $t('displayNamePopover') }}</span>

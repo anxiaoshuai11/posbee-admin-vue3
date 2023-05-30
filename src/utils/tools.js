@@ -70,3 +70,4 @@ export function throttleFun(func, delay = 1000) {
     }
   }
 }
+

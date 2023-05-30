@@ -82,4 +82,11 @@ export function language_import(merchantId, data) {
         data
     })
 }
+//多语言导出/language/detail/export/{merchantId}
+export function language_export(merchantId) {
+    return request({
+        url: `language/detail/export/${merchantId}`,
+        method: 'get',
+    })
+}
 
