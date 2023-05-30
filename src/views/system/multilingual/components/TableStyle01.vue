@@ -59,7 +59,6 @@ import {
     language_colcell_remove, // 清空
     language_colcell_reset  // 重置
 } from '@/api/modules/language'
-import { refund_list } from '@/api/modules/order';
 import { mapState, mapActions } from 'vuex'
 export default {
     props: {
@@ -78,12 +77,6 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
-            //排序类型
-            sortBy: 'creatTime',
-            //默认降序
-            sortDesc: true,
-            value: '',
-            defaultTableList: []
         };
     },
     computed: {
@@ -102,9 +95,6 @@ export default {
     },
     mounted() {
         this.getTableColumn()
-        this.$on('query', function () {
-            console.log('>>>>我是谁');
-        })
     },
     methods: {
         ...mapActions('system', ['getLanguageList']),

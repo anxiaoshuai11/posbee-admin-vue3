@@ -115,16 +115,17 @@ export default {
                         })
                         return
                     }
+                    let points = '';
                     if(this.creaseType === 2){ // 减少
-                        this.points = -Number(this.points)
+                        points = -Number(this.points)
                         console.log(-Number(this.points), '积分');
                     }else if(this.creaseType === 1){ // 增加
-                        this.points = Number(this.points)
+                        points = Number(this.points)
                     }
                     let data = {
                         merchantId: this.userInfo.merchantId,
                         userId: this.customerInfo.userId,
-                        points: this.points,
+                        points: points,
                         note: this.note
                     }
                     point_option_post(data).then(res => {

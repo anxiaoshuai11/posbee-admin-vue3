@@ -32,6 +32,8 @@
 import {
     language_charge_list, // 口味加料库
     langue_cell_create, // 创建单元格字段配置
+    language_colcell_remove, // 清空
+    language_colcell_reset  // 重置
 } from '@/api/modules/language'
 import { mapState, mapActions } from 'vuex'
 export default {
