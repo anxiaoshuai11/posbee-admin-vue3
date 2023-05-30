@@ -154,10 +154,31 @@ import TaxPopup from "./components/TaxPopup.vue"
 import TipModal from "./components/TipModal.vue"
 import PackingModal from "./components/PackingModal.vue"
 export default {
-
+    components: {
+        TaxPopup,
+        TipModal,
+        PackingModal
+    },
     data() {
+        this.tableColumns = [
+            { key: 'taxName', label: '名称' },
+            { key: 'taxRate', label: '税率' },
+            { key: 'actions', label: '操作' },
+        ]
+        this.tipTableColumns = [
+            { key: 'options', label: '小费选项' },
+            { key: 'tipEnable', label: '状态' },
+            { key: 'actions', label: '操作' },
+        ]
+        this.packTableColumns = [
+            { key: 'type', label: '打包费类型' },
+            { key: 'packfee', label: '打包费' },
+            { key: 'packFeeType', label: '计算方式' },
+            { key: 'packFeeEnable', label: '状态' },
+            { key: 'actions', label: '操作' },
+        ]
         return {
-            visible: false,
+           
             taxType: 1,
             // 密码验证成功后返回的code
             verifyCode: '',
@@ -223,24 +244,13 @@ export default {
         },
         taxEditBtn(val) {
             this.taxType = val
-            this.visible = true
+            this.$refs.PswAuthModal.visible = true
         },
         //编辑税 - 密码验证
-        pwsconfirm({ hideModal, showSubmitLoading }) {
-            let data = {
-                password: md5(this.password + process.env.VUE_APP_PSW_KEY)
-            }
-            showSubmitLoading(true)
-            account_pwd_ver(data).then(res => {
-                this.verifyCode = res
-                this.$message.success()
-                showSubmitLoading(false)
-                hideModal()
-                this.$refs.taxPopup.visible = true
-            })
-        },
-        goForget() {
-            this.$router.push({ name: 'auth-forget-password' })
+        checkPswSuccessFun(res){
+            this.verifyCode = res
+            console.log(res,'res');
+            this.$refs.taxPopup.visible = true
         },
         //小费
         tipModalConfirm({ hideModal, showSubmitLoading }, val) {

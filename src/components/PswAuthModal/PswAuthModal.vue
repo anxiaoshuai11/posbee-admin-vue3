@@ -65,7 +65,7 @@
                 })
             },
             goForget() {
-                this.$router.push({name: 'auth-forget-password'})
+                this.$router.push({ name: 'auth-forgot-password' })
             },
         }
     }
