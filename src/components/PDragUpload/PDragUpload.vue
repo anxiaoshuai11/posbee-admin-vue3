@@ -158,7 +158,7 @@
               item.url = res?.Location || ''
 
               //如果url有值，则删除本地的base64地址
-              if(item.url && item.base64Url){
+              if(item.url && item.base64Url) {
                 delete item.base64Url
               }
               list.push(item)

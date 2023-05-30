@@ -101,7 +101,7 @@ export function customer_black_delete(data) {
   })
 }
 
-// =======================================================  积分 
+// =======================================================  积分
 
 // 商家积分列表
 export function point_merchant_list(data) {
@@ -147,3 +147,22 @@ export function point_option_post(data) {
     data,
   })
 }
+
+//导出用户表头信息（下载模板）/user/export/template
+export function user_export_template() {
+    return request({
+        url: `user/export/template`,
+        method: 'get',
+        responseType: 'blob'
+    })
+}
+//导出用户信息/user/export
+export function user_export(data) {
+    return request({
+        url: 'user/export',
+        method: 'post',
+        responseType: 'blob',
+        data
+    })
+}
+

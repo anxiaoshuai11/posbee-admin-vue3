@@ -6,131 +6,134 @@
                     <section>
                         <div class="d-flex flex-column align-items-center mt-10vh">
                             <PDragUpload ref="fileUpload" :fileList.sync="fileList">
+                                <template slot="upload-text">
+                                    <div class="el-upload__text mt-20">将Excel文件拖到此，或者<em> 点击上传</em></div>
+                                </template>
                             </PDragUpload>
-                            <div class="mt-40">
-                                <a href="#">下载客户模版</a>
-                            </div>
+                            <b-button variant="flat-primary" class="p-0 mt-40" @click="downloadTemplateFun">下载客户模版</b-button>
                             <div class="d-flex">
-                                <b-button class="mx-40 px-40 mt-90" variant="primary" @click="closePopup">关闭</b-button>
-                                <b-button class="mx-40 px-40 mt-90" variant="primary" :disabled="nextDisabled"
-                                    @click="confirmModalVisible = true">确认导入</b-button>
+                                <b-button
+                                    class="px-40 mt-90 cancel-btn"
+                                    variant="outline-primary"
+                                    @click="closePopup"
+                                >关闭
+                                </b-button>
+                                <b-button
+                                    class="ml-40 px-40 mt-90"
+                                    variant="primary"
+                                    :disabled="nextDisabled"
+                                    @click="$refs.ConfirmModal.visible = true"
+                                >确认导入
+                                </b-button>
                             </div>
                         </div>
-
                     </section>
                 </b-col>
             </b-row>
         </div>
-        <Modal v-model="confirmModalVisible" title="重要提示" size="md" confirmText="确认" @confirm="confirmBtn"
-            @cancel="confirmModalVisible = false">
-            <div class="mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
-                <h3 class="mb-4">确认要导入客户？</h3>
-                <b-form-group class="m-0" label="导入方式：">
-                    <b-form-radio-group class="mt-1 " label="导入方式：" v-model="importType" :options="modeOptions" />
-                </b-form-group>
-            </div>
-        </Modal>
+        <ConfirmModal
+            ref="ConfirmModal"
+            :importType.sync="importType"
+            @submit="confirmBtn"
+        >
+        </ConfirmModal>
     </PSidebar>
 </template>
-  
+
 <script>
-import { mapState } from 'vuex'
-import {
-    user_import
-} from '@/api/modules/customer'
+    import ConfirmModal from './ConfirmModal'
+    import {mapState} from 'vuex'
+    import {exportFileFun} from '@/utils/export'
+    import {
+        user_import,
+        user_export_template
+    } from '@/api/modules/customer'
 
-export default {
-
-    data() {
-        this.modeOptions = [
-            { text: '过滤相同电话号码数据', value: 1 },
-            { text: '更新相同电话号码数据', value: 2 },
-        ]
-        return {
-            visible: false,
-            confirmModalVisible: false,
-
-            fileList: [],
-            //当前步骤
-            step: 2,
-            importType: null,
-            //导入进度
-            importProgress: 0,
-            importStatus: '',
-            //冲突的数组
-            conflictTable: [],
-            //上传文件的url
-            xlsUrl: ''
-        }
-    },
-    computed: {
-        ...mapState('user', ['merchantDetail']),
-        fileName() {
-            return this.fileList[0]?.name
+    export default {
+        components: {
+            ConfirmModal
         },
-        nextDisabled() {
-            return !(this.fileList[0] && this.fileList[0].hasOwnProperty('name'))
-        },
-    },
-    methods: {
-        closePopup() {
-            this.fileList = []
-            this.visible = false
-        },
-        confirmBtn({ hideModal, showSubmitLoading }) {
-            if (!this.importType) {
-                this.$message.show({
-                    title: '请选择导入方式',
-                    icon: 'none',
-                    variant: 'secondary'
-                })
-                return
+        data() {
+            return {
+                visible: false,
+                fileList: [],
+                //当前步骤
+                step: 2,
+                importType: null,
+                //导入进度
+                importProgress: 0,
+                importStatus: '',
+                //冲突的数组
+                conflictTable: []
             }
-            showSubmitLoading(true)
-            this.$refs.fileUpload.commonUpload(val => {
-                this.xlsUrl = val[0].url
-                this.userImport({ hideModal })
-            })
         },
-        userImport({ hideModal }) {
-            user_import({
-                file: this.xlsUrl,
-                merchantId: this.merchantDetail.merchantId,
-                type: this.importType
-            }).then(res => {
-                hideModal()
-            })
+        computed: {
+            ...mapState('user', ['merchantDetail']),
+            fileName() {
+                return this.fileList[0]?.name
+            },
+            nextDisabled() {
+                return !(this.fileList[0] && this.fileList[0].hasOwnProperty('name'))
+            },
+        },
+        methods: {
+            closePopup() {
+                this.fileList = []
+                this.visible = false
+            },
+            confirmBtn() {
+                if (!this.importType) {
+                    this.$message.show({
+                        title: '请选择导入方式',
+                        icon: 'none',
+                        variant: 'secondary'
+                    })
+                    return
+                }
+                const {fileList} = this
+                let formData = new FormData()
+                formData.append('file', fileList[0].file, fileList[0].file.name)
+
+                user_import({
+                    file: formData,
+                    merchantId: this.merchantDetail.merchantId,
+                    type: this.importType
+                }).then(res => {
+                    this.$refs.ConfirmModal.visible = true
+                })
+            },
+            downloadTemplateFun() {
+                user_export_template().then(response => {
+                    exportFileFun(response, 'Customer_template.xlsx')
+                })
+            }
         }
-
-
     }
-}
 
 </script>
-  
+
 <style lang="scss" scoped>
-.popWrp {
-    width: 100%;
-    padding-left: 120px;
-    padding-right: 120px;
-    box-sizing: border-box;
-}
+    .popWrp {
+        width: 100%;
+        padding-left: 120px;
+        padding-right: 120px;
+        box-sizing: border-box;
+    }
 
-.progressWrp {
-    width: 100%;
-    height: 40px;
-}
+    .progressWrp {
+        width: 100%;
+        height: 40px;
+    }
 
-.mt-90 {
-    margin-top: 90px;
-}
+    .mt-90 {
+        margin-top: 90px;
+    }
 
-.mt-10vh {
-    margin-top: 10vh;
-}
+    .mt-10vh {
+        margin-top: 10vh;
+    }
 
-.mt-120 {
-    margin-top: 120px;
-}
+    .mt-120 {
+        margin-top: 120px;
+    }
 </style>
-  

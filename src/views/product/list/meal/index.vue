@@ -3,11 +3,11 @@
     <b-row class="m-0 pl-28">
       <b-col lg="2" md="6" sm="12">
         <b-form-group
-          label="菜单分组"
+          label="餐品"
           label-for="input-default"
           class="m-0"
         >
-          <b-form-input v-model="keyword" placeholder="请输入菜单分组名称"/>
+          <b-form-input v-model="keyword" placeholder="请输入餐品名称"/>
         </b-form-group>
       </b-col>
       <b-col lg="2" md="6" sm="12">
