@@ -1,353 +1,362 @@
 <template>
-  <div class="default-card mt-12 py-40" id="mealPriceTax">
-    <div class="color333 font-weight-bolder font-medium-4 mb-24 px-40">价格&税</div>
-    <b-form-group class="px-40">
-      <b-form-radio-group
-        v-model="priceStrategyType"
-        :options="options"
-        class="demo-inline-spacing"
-        name="radio-inline"
-      />
-    </b-form-group>
-    <!--单规格-->
-    <b-row v-if="priceStrategyType === 1" class="px-40 mx-0">
-      <b-col lg="2" md="6" sm="12">
-        <validation-provider
-          #default="{ errors }"
-          name="价格"
-          rules="required"
-        >
-          <b-input-group
-            prepend="$"
-            append=""
-            class="input-group-merge"
-          >
-            <b-form-input type="number" v-model="basePrice"/>
-          </b-input-group>
-          <small class="text-danger">{{ errors[0] }}</small>
-        </validation-provider>
-      </b-col>
-    </b-row>
-    <!--多规格-->
-    <b-row v-if="priceStrategyType === 2" class="px-40 mx-0">
-      <b-col lg="6" md="6" sm="12">
-        <b-table
-          class="w-100 mt-20 mb-0 border-e6e6e6"
-          :items="mealSpecificationList"
-          responsive="lg"
-          :fields="priceColumns"
-          show-empty
-          primary-key="id"
-          :empty-text="$t('tableNoData')"
-        >
-          <template #cell(name)="{item, index}">
-            <b-form-input v-model="item.name" placeholder="如：小份、中份，大份" />
-          </template>
-          <template #cell(price)="{item, index}">
-            <b-input-group
-              prepend="$"
-              append=""
-              class="input-group-merge"
+    <div class="default-card mt-12 py-40" id="mealPriceTax">
+        <div class="color333 font-weight-bolder font-medium-4 mb-24 px-40">价格&税</div>
+        <b-form-group class="px-40">
+            <b-form-radio-group
+                v-model="priceStrategyType"
+                :options="options"
+                class="demo-inline-spacing"
+                name="radio-inline"
+            />
+        </b-form-group>
+        <!--单规格-->
+        <b-row v-if="priceStrategyType === 1" class="px-40 mx-0">
+            <b-col lg="2" md="6" sm="12">
+                <validation-provider
+                    #default="{ errors }"
+                    name="价格"
+                    rules="required"
+                >
+                    <b-input-group
+                        prepend="$"
+                        append=""
+                        class="input-group-merge"
+                    >
+                        <b-form-input type="number" v-model="basePrice"/>
+                    </b-input-group>
+                    <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
+            </b-col>
+        </b-row>
+        <!--多规格-->
+        <b-row v-if="priceStrategyType === 2" class="px-40 mx-0">
+            <b-col lg="6" md="6" sm="12">
+                <b-table
+                    class="w-100 mt-20 mb-0 border-e6e6e6"
+                    :items="mealSpecificationList"
+                    responsive="lg"
+                    :fields="priceColumns"
+                    show-empty
+                    primary-key="id"
+                    :empty-text="$t('tableNoData')"
+                >
+                    <template #cell(name)="{item, index}">
+                        <b-form-input v-model="item.name" placeholder="如：小份、中份，大份"/>
+                    </template>
+                    <template #cell(price)="{item, index}">
+                        <b-input-group
+                            prepend="$"
+                            append=""
+                            class="input-group-merge"
+                        >
+                            <b-form-input type="number" v-model="item.price" placeholder="输入价格"/>
+                        </b-input-group>
+                    </template>
+                    <template #cell(actions)="{item, index}">
+                        <b-button
+                            variant="flat-primary"
+                            class="p-0 ws-noWrp"
+                            @click="deleteSpecFun(index)"
+                        >{{$t('delete')}}
+                        </b-button>
+                    </template>
+                </b-table>
+                <div class="w-100 h-76 d-flex align-items-center justify-content-start">
+                    <b-button
+                        style="min-width: 200px;"
+                        variant="outline-primary"
+                        @click="addSpecFun"
+                    >添加规格
+                    </b-button>
+                </div>
+            </b-col>
+        </b-row>
+        <!--指定时间价格-->
+        <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
+            <b-col lg="3" md="12" sm="12" class="d-flex align-items-center">
+                <div class="mr-20 ws-noWrp">基础价格</div>
+                <validation-provider
+                    #default="{ errors }"
+                    name="价格"
+                    rules="required"
+                >
+                    <b-input-group
+                        prepend="$"
+                        append=""
+                        class="input-group-merge"
+                    >
+                        <b-form-input type="number" v-model="basePrice" placeholder=""/>
+                    </b-input-group>
+                    <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
+            </b-col>
+        </b-row>
+        <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
+            <b-col lg="6" md="12" sm="12">
+                <div class="d-flex align-items-center">
+                    <div>时间价格</div>
+                    <b-button
+                        v-show="!timeTable.length"
+                        style="min-width: 200px;"
+                        class="ml-20"
+                        variant="outline-primary"
+                        @click="$refs.AddTimeModal.visible = true"
+                    >添加时间
+                    </b-button>
+                </div>
+                <TimeTable
+                    v-show="timeTable.length"
+                    :tableData="timeTable"
+                    @edit="editTimeFun"
+                    @delete="deleteTimeFun"
+                ></TimeTable>
+            </b-col>
+        </b-row>
+        <div class="line mt-40"></div>
+        <b-row class="mt-40 px-40 mx-0 mb-20">
+            <b-col lg="8" md="8" sm="12" class="p-0">
+                <span class="font-weight-bolder font-medium-2">继承父级税设置</span>
+            </b-col>
+            <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
+                <b-button variant="outline-primary">管理税</b-button>
+            </b-col>
+        </b-row>
+        <div class="px-40">
+            <b-form-radio
+                v-for="item in inheritOptions"
+                class="mb-20"
+                v-model="taxExtendEnable"
+                name="inherit-radios"
+                :value="item.value"
+                :key="item.value"
             >
-              <b-form-input type="number" v-model="item.price" placeholder="输入价格" />
-            </b-input-group>
-          </template>
-          <template #cell(actions)="{item, index}">
-            <b-button
-              variant="flat-primary"
-              class="p-0 ws-noWrp"
-              @click="deleteSpecFun(index)"
-            >{{$t('delete')}}
-            </b-button>
-          </template>
-        </b-table>
-        <div class="w-100 h-76 d-flex align-items-center justify-content-start">
-          <b-button
-            style="min-width: 200px;"
-            variant="outline-primary"
-            @click="addSpecFun"
-          >添加规格
-          </b-button>
+                <div class="d-flex">
+                    <span>{{item.text}}</span>
+                    <div v-show="item.value === 1 && initData.id && initData.extendList.length" id="tax-father-tip" class="popover-icon ml-8"></div>
+                </div>
+            </b-form-radio>
         </div>
-      </b-col>
-    </b-row>
-    <!--指定时间价格-->
-    <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
-      <b-col lg="3" md="12" sm="12" class="d-flex align-items-center">
-        <div class="mr-20 ws-noWrp">基础价格</div>
-        <validation-provider
-          #default="{ errors }"
-          name="价格"
-          rules="required"
-        >
-          <b-input-group
-            prepend="$"
-            append=""
-            class="input-group-merge"
-          >
-            <b-form-input type="number" v-model="basePrice"  placeholder=""/>
-          </b-input-group>
-          <small class="text-danger">{{ errors[0] }}</small>
-        </validation-provider>
-      </b-col>
-    </b-row>
-    <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
-      <b-col lg="6" md="12" sm="12">
-        <div class="d-flex align-items-center">
-          <div>时间价格</div>
-          <b-button
-            v-show="!timeTable.length"
-            style="min-width: 200px;"
-            class="ml-20"
-            variant="outline-primary"
-            @click="$refs.AddTimeModal.visible = true"
-          >添加时间
-          </b-button>
-        </div>
-        <TimeTable
-          v-show="timeTable.length"
-          :tableData="timeTable"
-          @edit="editTimeFun"
-          @delete="deleteTimeFun"
-        ></TimeTable>
-      </b-col>
-    </b-row>
-    <div class="line mt-40"></div>
-    <b-row class="mt-40 px-40 mx-0 mb-20">
-      <b-col lg="8" md="8" sm="12" class="p-0">
-        <span class="font-weight-bolder font-medium-2">继承父级税设置</span>
-      </b-col>
-      <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
-        <b-button variant="outline-primary">管理税</b-button>
-      </b-col>
-    </b-row>
-    <div class="px-40">
-      <b-form-radio
-        v-for="item in inheritOptions"
-        class="mb-20"
-        v-model="taxExtendEnable"
-        name="inherit-radios"
-        :value="item.value"
-        :key="item.value"
-      >
-        <div class="d-flex">
-          <span>{{item.text}}</span>
-          <div v-show="item.value === 1" id="tax-father-tip" class="popover-icon ml-8"></div>
-        </div>
-      </b-form-radio>
-    </div>
-    <b-row class="px-40 mx-0" v-show="taxExtendEnable === 0">
-      <b-col lg="5" md="6" sm="12" class="d-flex bgFAFAFF py-24 pl-20">
-        <b-form-checkbox
-          class="mr-28"
-          v-for="(item, index) in taxListMap"
-          v-model="taxIds"
-          :value="item.taxId"
-          :key="index"
-          @change="taxChangeFun"
-        >
+        <b-row class="px-40 mx-0" v-show="taxExtendEnable === 0">
+            <b-col lg="5" md="6" sm="12" class="d-flex bgFAFAFF py-24 pl-20">
+                <b-form-checkbox
+                    class="mr-28"
+                    v-for="(item, index) in taxListMap"
+                    v-model="taxIds"
+                    :value="item.taxId"
+                    :key="index"
+                    @change="taxChangeFun"
+                >
           <span v-if="item.taxRate">
             <span>{{item.taxName}}</span>
             <span>({{item.taxRate}}%)</span>
           </span>
-        </b-form-checkbox>
-      </b-col>
-    </b-row>
-    <b-popover
-      target="tax-father-tip"
-      triggers="hover"
-      placement="top"
-    >
-      <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（税1、税2）；DRINKS/Wine/Bottle/Red Wine（税1、税2）。</span>
-    </b-popover>
-    <AddTimeModal
-      ref="AddTimeModal"
-      :availableType.sync="availableType"
-      :modalTitle="modalTitle"
-      :timeTable.sync="timeTable"
-    ></AddTimeModal>
-  </div>
+                </b-form-checkbox>
+            </b-col>
+        </b-row>
+        <b-popover
+            v-if="initData.extendList && initData.extendList.length"
+            target="tax-father-tip"
+            triggers="hover"
+            placement="top"
+        >
+            <div>
+                <div>该餐品关联了{{initData.extendList.length}}个分组及对应的配置：</div>
+                <div v-for="(item, index) in initData.extendList" :key="index" class="mt-12">
+                   <span>{{item.path.join('/')}}</span> <span v-if="item.taxNames">（{{item.taxNames}}）</span>
+                </div>
+            </div>
+        </b-popover>
+        <AddTimeModal
+            ref="AddTimeModal"
+            :availableType.sync="availableType"
+            :modalTitle="modalTitle"
+            :timeTable.sync="timeTable"
+        ></AddTimeModal>
+    </div>
 </template>
 
 <script>
-  import {mapState} from 'vuex'
-  import AddTimeModal from '../../../components/AddTimeModal'
-  import TimeTable from '../../../components/TimeTable'
-  import {paymant_setting_tax} from '@/api/modules/product'
+    import {mapState} from 'vuex'
+    import AddTimeModal from '../../../components/AddTimeModal'
+    import TimeTable from '../../../components/TimeTable'
+    import {paymant_setting_tax} from '@/api/modules/product'
 
-  export default {
-    components: {
-      AddTimeModal,
-      TimeTable
-    },
-    props: {
-      initData: {
-        type: Object,
-        default: () => {}
-      }
-    },
-    data() {
-      this.options = [
-        { text: '单规格价格', value: 1 },
-        { text: '多规格价格', value: 2 },
-        { text: '指定时间价格', value: 3 }
-      ]
-      this.priceColumns = [
-        //选项标题
-        { key: 'name', label: '规格选项'},
-        { key: 'price', label: '价格'},
-        //操作
-        { key: 'actions' , label: '操作'},
-      ]
-      this.inheritOptions = [
-        {text: '是', value: 1},
-        {text: '否，需要独立做配置', value: 0},
-      ]
-      return {
-        //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格
-        priceStrategyType: 1,
-        //基础价格
-        basePrice: '',
-        mealSpecificationList: [
-          {name: 'Small', price: ''},
-          {name: 'Medium', price: ''},
-          {name: 'Large', price: ''},
-        ],
-        timeTable: [],
-        //继承父级税收设置
-        taxExtendEnable: 1,
-        //税收独立配置
-        taxIds: [],
-        //按周还是按天
-        availableType: 1,
-        modalTitle: '添加时间',
-        //独立设置税收选项
-        taxListMap: []
-      }
-    },
-    computed: {
-      ...mapState('user', ['merchantDetail']),
-      ...mapState('mealList', ['actionPopup']),
-      //提交的表单信息
-      priceTaxForm() {
-        const {
-          priceStrategyType,
-          taxExtendEnable,
-          mealSpecificationList,
-          taxIds,
-          basePrice,
-          availableType
-        } = this
-        //处理价格，价格为分
-        let list = this.timeTable.map(item => {
-          item.price = parseInt(Number(item.price) * 100)
-          return item
-        })
-        let priceStrategyJson = JSON.stringify({
-          availableType,
-          list
-        })
-        return {
-          form: {
-            basePrice: priceStrategyType !== 2 ? Number(basePrice) * 100 : '',
-            priceStrategyType,
-            taxExtendEnable,
-            //指定时间
-            priceStrategyJson: priceStrategyType === 3 ? priceStrategyJson : '',
-          },
-          assMealDTO: {
-            taxIds: taxExtendEnable === 1 ? [] : taxIds,
-            //多规格
-            mealSpecificationList: priceStrategyType === 2 ? mealSpecificationList : [],
-          }
-        }
-      },
-      //免税的id
-      isTaxExemptId() {
-        return this.taxListMap.find(item => item.isTaxExempt === 1)
-      }
-    },
-    watch: {
-      initData(newVal) {
-        this.basePrice = Number(newVal.basePrice) / 100
-        this.priceStrategyType = newVal.priceStrategyType
-        this.mealSpecificationList = newVal.mealSpecificationList || []
-        this.taxExtendEnable = newVal.taxExtendEnable
+    export default {
+        components: {
+            AddTimeModal,
+            TimeTable
+        },
+        props: {
+            initData: {
+                type: Object,
+                default: () => {
+                }
+            }
+        },
+        data() {
+            this.options = [
+                {text: '单规格价格', value: 1},
+                {text: '多规格价格', value: 2},
+                {text: '指定时间价格', value: 3}
+            ]
+            this.priceColumns = [
+                //选项标题
+                {key: 'name', label: '规格选项'},
+                {key: 'price', label: '价格'},
+                //操作
+                {key: 'actions', label: '操作'},
+            ]
+            this.inheritOptions = [
+                {text: '是', value: 1},
+                {text: '否，需要独立做配置', value: 0},
+            ]
+            return {
+                //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格
+                priceStrategyType: 1,
+                //基础价格
+                basePrice: '',
+                mealSpecificationList: [
+                    {name: 'Small', price: ''},
+                    {name: 'Medium', price: ''},
+                    {name: 'Large', price: ''},
+                ],
+                timeTable: [],
+                //继承父级税收设置
+                taxExtendEnable: 1,
+                //税收独立配置
+                taxIds: [],
+                //按周还是按天
+                availableType: 1,
+                modalTitle: '添加时间',
+                //独立设置税收选项
+                taxListMap: []
+            }
+        },
+        computed: {
+            ...mapState('user', ['merchantDetail']),
+            ...mapState('mealList', ['actionPopup']),
+            //提交的表单信息
+            priceTaxForm() {
+                const {
+                    priceStrategyType,
+                    taxExtendEnable,
+                    mealSpecificationList,
+                    taxIds,
+                    basePrice,
+                    availableType
+                } = this
+                //处理价格，价格为分
+                let list = this.timeTable.map(item => {
+                    item.price = parseInt(Number(item.price) * 100)
+                    return item
+                })
+                let priceStrategyJson = JSON.stringify({
+                    availableType,
+                    list
+                })
+                return {
+                    form: {
+                        basePrice: priceStrategyType !== 2 ? Number(basePrice) * 100 : '',
+                        priceStrategyType,
+                        taxExtendEnable,
+                        //指定时间
+                        priceStrategyJson: priceStrategyType === 3 ? priceStrategyJson : '',
+                    },
+                    assMealDTO: {
+                        taxIds: taxExtendEnable === 1 ? [] : taxIds,
+                        //多规格
+                        mealSpecificationList: priceStrategyType === 2 ? mealSpecificationList : [],
+                    }
+                }
+            },
+            //免税的id
+            isTaxExemptId() {
+                return this.taxListMap.find(item => item.isTaxExempt === 1)
+            }
+        },
+        watch: {
+            initData(newVal) {
+                this.basePrice = Number(newVal.basePrice) / 100
+                this.priceStrategyType = newVal.priceStrategyType
+                this.mealSpecificationList = newVal.mealSpecificationList || []
+                this.taxExtendEnable = newVal.taxExtendEnable
 
-        if(newVal.taxList) {
-          let taxIds = newVal.taxList?.filter(item => item.isChange)
-          this.taxIds = taxIds?.map(item => {
-            return item.id
-          })
+                if (newVal.taxList) {
+                    let taxIds = newVal.taxList?.filter(item => item.isChange)
+                    this.taxIds = taxIds?.map(item => {
+                        return item.id
+                    })
+                }
+                if (newVal.priceStrategyJson) {
+                    let obj = JSON.parse(newVal.priceStrategyJson)
+                    this.availableType = obj.availableType
+                    this.timeTable = obj.list || []
+                }
+            },
+            'actionPopup.visible'(newVal) {
+                if (!newVal) {
+                    return
+                }
+                paymant_setting_tax({
+                    merchantId: this.merchantDetail.merchantId
+                }).then(res => {
+                    this.taxListMap = res.taxListMap[res.taxType] || []
+                })
+            }
+        },
+        methods: {
+            resetData() {
+                Object.assign(this.$data, this.$options.data())
+            },
+            taxChangeFun(val) {
+                if (val[val.length - 1] === this.isTaxExemptId) {
+                    this.taxIds = [this.isTaxExemptId]
+                } else {
+                    this.taxIds = val.filter(item => item !== this.isTaxExemptId)
+                }
+            },
+            addSpecFun() {
+                this.mealSpecificationList.push({
+                    isDelete: 0,
+                    merchantId: this.merchantDetail.merchantId,
+                    name: '',
+                    price: '',
+                    // id: '',
+                    // mealId: ''
+                })
+            },
+            deleteSpecFun(index) {
+                this.mealSpecificationList.splice(index, 1)
+            },
+            editTimeFun() {
+                this.modalTitle = '编辑时间'
+                this.$refs.AddTimeModal.visible = true
+            },
+            deleteTimeFun() {
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: '确认要删除该指定时间？',
+                    confirmCallback: ({hideModal}) => {
+                        this.timeTable = []
+                        hideModal()
+                    }
+                })
+            }
         }
-        if(newVal.priceStrategyJson) {
-          let obj = JSON.parse(newVal.priceStrategyJson)
-          this.availableType = obj.availableType
-          this.timeTable = obj.list || []
-        }
-      },
-      'actionPopup.visible'(newVal) {
-        if(!newVal) {
-          return
-        }
-        paymant_setting_tax({
-          merchantId: this.merchantDetail.merchantId
-        }).then(res => {
-          this.taxListMap = res.taxListMap[res.taxType] || []
-        })
-      }
-    },
-    methods: {
-      resetData() {
-        Object.assign(this.$data, this.$options.data())
-      },
-      taxChangeFun(val) {
-        if(val[val.length - 1] === this.isTaxExemptId){
-          this.taxIds = [this.isTaxExemptId]
-        }else {
-          this.taxIds = val.filter(item => item !== this.isTaxExemptId)
-        }
-      },
-      addSpecFun() {
-        this.mealSpecificationList.push({
-          isDelete: 0,
-          merchantId: this.merchantDetail.merchantId,
-          name: '',
-          price: '',
-          // id: '',
-          // mealId: ''
-        })
-      },
-      deleteSpecFun(index) {
-        this.mealSpecificationList.splice(index, 1)
-      },
-      editTimeFun() {
-        this.modalTitle = '编辑时间'
-        this.$refs.AddTimeModal.visible = true
-      },
-      deleteTimeFun() {
-        this.$bus.$emit('confirmModal', {
-          visible: true,
-          content: '确认要删除该指定时间？',
-          confirmCallback: ({hideModal}) => {
-            this.timeTable = []
-            hideModal()
-          }
-        })
-      },
     }
-  }
 
 </script>
 
 <style lang="scss" scoped>
-  .h-76{
-    height: 76px;
-  }
-  .h-40{
-    height: 40px;
-  }
-  ::v-deep .custom-radio{
-    margin-top: 20px;
-  }
+    .h-76 {
+        height: 76px;
+    }
+
+    .h-40 {
+        height: 40px;
+    }
+
+    ::v-deep .custom-radio {
+        margin-top: 20px;
+    }
 </style>

@@ -154,7 +154,7 @@
             list
           }),
           // printerExtendEnable: 1,
-          printerNums:  JSON.stringify(printerNums)
+          printerNums: printerNums ? JSON.stringify(printerNums) : JSON.stringify('[]')
         }
       }
     },
