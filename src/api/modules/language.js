@@ -1,24 +1,8 @@
 import request from '../index'
 
 
+/*============================多语言管理====================================*/
 
-//================================================================ 多语言管理
-
-// 多语言导入
-export function language_import(merchantId) {
-    return request({
-        url: `language/detail/import/${merchantId}`,
-        method: 'get',
-    })
-}
-
-// 多语言导出
-export function language_export(merchantId) {
-    return request({
-        url: `language/detail/export/${merchantId}`,
-        method: 'get',
-    })
-}
 
 // 管理语言  --创建商家语言
 export function language_create(data) {
@@ -64,7 +48,7 @@ export function language_sort(data) {
     })
 }
 
-// 创建多语言  单元格 
+// 创建多语言  单元格
 export function langue_cell_create(data) {
     return request({
         url: `language/detail/create`,
@@ -162,3 +146,20 @@ export function language_colcell_reset(data) {
         data
     })
 }
+//多语言导出/language/detail/export/{merchantId}
+export function language_export(merchantId) {
+    return request({
+        url: `language/detail/export/${merchantId}`,
+        method: 'get',
+        responseType: 'blob'
+    })
+}
+//导入多语言/language/detail/import/{merchantId}
+export function language_import(merchantId, data) {
+    return request({
+        url: `language/detail/import/${merchantId}`,
+        method: 'post',
+        data
+    })
+}
+

@@ -10,94 +10,92 @@ axios.defaults.baseURL = process.env.VUE_APP_BASE_API
 
 // 异常处理
 function errorHandler(error) {
-  Vue.prototype.$toast(
-    {
-      component: ToastificationContent,
-      props: {
-        title: 'Error',
-        icon: 'InfoIcon',
-        text: `${error}`,
-        variant: 'danger',
-      },
-    },
-    {
-      position: 'top-center',
-    },
-  )
-  // 弹窗提示错误信息
-  // message({
-  //   type: 'error',
-  //   message: error.message,
-  // })
-  return Promise.reject(error)
+    Vue.prototype.$toast(
+        {
+            component: ToastificationContent,
+            props: {
+                title: 'Error',
+                icon: 'InfoIcon',
+                text: `${error}`,
+                variant: 'danger',
+            },
+        },
+        {
+            position: 'top-center',
+        },
+    )
+    // 弹窗提示错误信息
+    // message({
+    //   type: 'error',
+    //   message: error.message,
+    // })
+    return Promise.reject(error)
 }
 
 // 创建axio例
 const request = axios.create({
-  // 基本URL(纯MOCKJS情况下无效)
-  // baseURL: process.env.VUE_APP_API_BASE_URL,
-  // 请求超时时间
-  timeout: 30000,
+    // 基本URL(纯MOCKJS情况下无效)
+    // baseURL: process.env.VUE_APP_API_BASE_URL,
+    // 请求超时时间
+    timeout: 30000,
 })
 
 // 设置请求拦截器
 request.interceptors.request.use(config => {
-  // 设置多语言
-  config.headers.lang = Vue.prototype.$bus.$i18n.locale
-  // 获取本地token
-  if (store.state.user.userInfo) {
-    // 如果本地有TOEKN则携带
-    config.headers.token = store.state.user.userInfo.token
-  }
-  // 静默登录
-  if (store.state.user.visitToken) {
-    config.headers.visit = store.state.user.visitToken
-  }
-  return config
+    // 设置多语言
+    config.headers.lang = Vue.prototype.$bus.$i18n.locale
+    // 获取本地token
+    if (store.state.user.userInfo) {
+        // 如果本地有TOEKN则携带
+        config.headers.token = store.state.user.userInfo.token
+    }
+    // 静默登录
+    if (store.state.user.visitToken) {
+        config.headers.visit = store.state.user.visitToken
+    }
+    return config
 }, errorHandler)
 
 // 设置相应拦截器
 request.interceptors.response.use(response => {
-  const { data, headers } = response
+    const {data, headers} = response
 
-  //一般不是json的话就是流文件
-  if(headers['content-type'] !== "application/json"){
-    return Promise.resolve(data)
-  }
-  // 返回数据即可
-  // 判断自定义状态码
-  if (String(data.code) !== '200') {
-    Vue.prototype.$toast(
-      {
-        component: ToastificationContent,
-        props: {
-          title: 'Error',
-          icon: 'InfoIcon',
-          text: `${data.msg}`,
-          variant: 'danger',
-        },
-      },
-      {
-        position: 'top-center',
-      },
-    )
+    // 判断自定义状态码
+    if (data.code && String(data.code) !== '200') {
+        Vue.prototype.$toast(
+            {
+                component: ToastificationContent,
+                props: {
+                    title: 'Error',
+                    icon: 'InfoIcon',
+                    text: `${data.msg}`,
+                    variant: 'danger',
+                },
+            },
+            {
+                position: 'top-center',
+            },
+        )
 
-    if (data.code === 'auth.token_has_exipred') {
-      router.push('/login')
+        if (data.code === 'auth.token_has_exipred') {
+            router.push('/login')
+        }
+        return Promise.reject(data)
     }
-    return Promise.reject(data)
-  }
-
-  return Promise.resolve(data.data)
+    //一般不是json的话就是流文件,流文件直接返回data
+    if (headers['content-type'] !== "application/json") {
+        return Promise.resolve(data)
+    }
+    return Promise.resolve(data.data)
 }, errorHandler)
 
 // 请求拦截器
 request.interceptors.request.use(config => {
-  if (store.state.user && store.state.user.token) {
-    config.headers.Authorization = `Bearer ${store.state.user.token}`
-  }
-  // console.log('config', config)
-  return config
+    if (store.state.user && store.state.user.token) {
+        config.headers.Authorization = `Bearer ${store.state.user.token}`
+    }
+    // console.log('config', config)
+    return config
 })
 
 export default request
