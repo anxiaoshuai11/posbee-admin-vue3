@@ -10,13 +10,14 @@
                         <template #cell()="{ item }">
                             <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
                         </template>
-                        <template #cell(name)="{ item,index }">
+                        <template #cell(name)="{ item, index }">
                             <b-input-group>
                                 <b-form-input v-model="item.name" placeholder="输入描述" />
                                 <b-input-group-append>
                                     <v-select v-model="item.code" class="w-120"
                                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" :clearable="false"
-                                        :options="codeOptions" @input="(val) => codeChange(val,index)" placeholder="请选择语言" />
+                                        :options="codeOptions" @input="(val) => codeChange(val, index)"
+                                        placeholder="请选择语言" />
                                 </b-input-group-append>
                             </b-input-group>
                         </template>
@@ -117,20 +118,18 @@ export default {
 
         },
         // 语言下拉框切换
-        codeChange(val,index) {
-            let obj = this.codeOptionsSelected.includes(val)
-            if(val === '自定义'){
-                obj = false
-            }
-            if (!obj) {
-                this.codeOptionsSelected.push(val)
-            } else {
+        codeChange(val, index) {
+            if (this.codeOptionsSelected.includes(val)) {
                 this.$message.show({
                     title: '该语言已添加过',
                     icon: 'none',
                     variant: 'secondary'
                 })
                 this.sortList[index].code = ''
+            }else{
+                if(val !== '自定义'){
+                    this.codeOptionsSelected.push(val)
+                }
             }
         },
         //保存
