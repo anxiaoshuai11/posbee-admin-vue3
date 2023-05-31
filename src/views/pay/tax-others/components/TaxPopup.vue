@@ -140,8 +140,8 @@
                             <b-card v-for="(item, index) in roundingCardOptions" :key="index" class="roundingCard"
                                 :class="roundingCardActive == index + 1 ? 'roundingCardActive' : ''" :title="item.title">
                                 <div class="card-text">{{ item.a }}</div>
-                                <div class="card-text">{{ item.a }}</div>
-                                <div class="card-text">{{ item.a }}</div>
+                                <div class="card-text">{{ item.b }}</div>
+                                <div class="card-text">{{ item.c }}</div>
                             </b-card>
                         </div>
                     </div>
@@ -210,10 +210,10 @@ export default {
                 { text: "向上取整", value: 4 },
             ],
             roundingCardOptions: [
-                { title: "半偶数舍入", a: "$1.112 -> $1.11" },
-                { title: "四舍五入", a: "$1.112 -> $1.11" },
-                { title: "向下取整", a: "$1.112 -> $1.11" },
-                { title: "向上取整", a: "$1.112 -> $1.11" },
+                { title: "半偶数舍入", a: "$0.112 -> $0.11",b: '$0.115 -> $0.12', c: '$0.125 -> $0.12' },
+                { title: "四舍五入", a: "$0.112 -> $0.11",b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
+                { title: "向下取整", a: "$0.112 -> $0.11",b: '$0.115 -> $0.11', c: '$0.125 -> $0.12' },
+                { title: "向上取整", a: "$0.112 -> $0.12",b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
             ],
             roundingCardActive: null,
         }
@@ -347,7 +347,7 @@ export default {
                     visible: true,
                     title: "重要提示",
                     //重要提示
-                    content: "请谨慎配置税配置项中每一个输入框及按钮，它将会影响您的税收入",
+                    content: `<span class='text-danger'>请谨慎配置税配置项中每一个输入框及按钮，它将会影响您的税收入</span>`,
                     confirmCallback: () => {
                         this.type = 2;
                         this.$bus.$emit('confirmModal', { visible: false })

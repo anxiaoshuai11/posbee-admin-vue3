@@ -64,6 +64,11 @@
           <small class="text-muted">+{{ data.item.mobile }}</small>
         </b-media>
       </template>
+      <template #cell(createTime)="{ item }">
+        <div class="ws-noWrp">
+          <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+        </div>
+      </template>
       <template #cell(earnType)="{ item }">
         {{ status[item.earnType] }}
       </template>
@@ -90,7 +95,7 @@
 import vSelect from 'vue-select'
 import { mapState } from 'vuex'
 import { point_merchant_list } from '@/api/modules/customer'
-
+import { formatAMPM } from '@/utils/time'
 export default {
   components: {
     vSelect,
@@ -126,36 +131,11 @@ export default {
         { label: '退款退回获得积分', value: 5 },
         { label: '因下单使用的积分退回', value: 6 },
         { label: '过期', value: 7 },
-      ],
-      res: [
-        {
-          createTime: "9/14/22 9:26 PM",
-          earnType: 7,
-          id: 0,
-          mobile: 1254545,
-          note: "备注",
-          operatorId: 335555555,
-          operatorName: "小王",
-          points: 100,
-          remainPoint: 150,
-          userId: 0,
-          username:'Lucy'
-        },
-        {
-          createTime: "9/14/22 9:26 PM",
-          earnType: 6,
-          id: 1,
-          mobile: 1254545,
-          note: "备注",
-          operatorId: 335555555,
-          operatorName: "小李",
-          points: 100,
-          remainPoint: 150,
-          userId: 0,
-          username:'Rose'
-        }
       ]
     };
+  },
+  filters: {
+    formatAMPM
   },
   computed: {
     ...mapState('user', ['userInfo']),
@@ -189,13 +169,10 @@ export default {
         earnType: this.earntype,
         pageVO: this.pageVO
       }
-      console.log(data, 'cha');
-      // point_merchant_list(data).then((res) => {
-      // this.totalRows = res.total
-
-      this.list = this.res
-
-      // })
+      point_merchant_list(data).then((res) => {
+        this.totalRows = res.total
+        this.list = res.list
+      })
     },
     checkboxChangeFun() {
     },
@@ -204,7 +181,7 @@ export default {
     },
     resetSearchBtn() {
       this.keyword = '',
-        this.datePicker = []
+      this.datePicker = []
       this.earnType = ''
       this.pageVO = {
         pageNum: 1,
