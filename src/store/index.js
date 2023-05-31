@@ -20,35 +20,37 @@ import chargingList from './product/chargingList'
 import mealList from './product/mealList'
 import pay from './pay'
 import system from './system'
+import print from './system/print'
 
 Vue.use(Vuex)
 
 export default new Vuex.Store({
-  modules: {
-    app,
-    appConfig,
-    verticalMenu,
-    user,
-    menu,
-    im,
-    merchant,
-    wait,
-    pre,
-    recommend,
-    menuList,
-    groupList,
-    chargingList,
-    mealList,
-    pay,
-    system,
-    'app-ecommerce': ecommerceStoreModule,
-  },
-  strict: process.env.DEV,
-  // 配置
-  plugins: [
-    persistedState({
-      // 默认使用localStorage来固化数据，也可使用sessionStorage，配置一样
-      storage: window.sessionStorage,
-    }),
-  ],
+    modules: {
+        app,
+        appConfig,
+        verticalMenu,
+        user,
+        menu,
+        im,
+        merchant,
+        wait,
+        pre,
+        recommend,
+        menuList,
+        groupList,
+        chargingList,
+        mealList,
+        pay,
+        system,
+        print,
+        'app-ecommerce': ecommerceStoreModule,
+    },
+    strict: process.env.DEV,
+    // 配置
+    plugins: [
+        persistedState({
+            // 默认使用localStorage来固化数据，也可使用sessionStorage，配置一样
+            storage: window.sessionStorage,
+        }),
+    ],
 })

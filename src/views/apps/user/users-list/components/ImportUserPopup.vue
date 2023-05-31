@@ -34,7 +34,8 @@
         <ConfirmModal
             ref="ConfirmModal"
             :importType.sync="importType"
-            @submit="confirmBtn"
+            :fileList="fileList"
+            @onSuccess="importSuccessFun"
         >
         </ConfirmModal>
     </PSidebar>
@@ -42,10 +43,8 @@
 
 <script>
     import ConfirmModal from './ConfirmModal'
-    import {mapState} from 'vuex'
     import {exportFileFun} from '@/utils/export'
     import {
-        user_import,
         user_export_template
     } from '@/api/modules/customer'
 
@@ -68,7 +67,6 @@
             }
         },
         computed: {
-            ...mapState('user', ['merchantDetail']),
             fileName() {
                 return this.fileList[0]?.name
             },
@@ -81,31 +79,13 @@
                 this.fileList = []
                 this.visible = false
             },
-            confirmBtn() {
-                if (!this.importType) {
-                    this.$message.show({
-                        title: '请选择导入方式',
-                        icon: 'none',
-                        variant: 'secondary'
-                    })
-                    return
-                }
-                const {fileList} = this
-                let formData = new FormData()
-                formData.append('file', fileList[0].file, fileList[0].file.name)
-
-                user_import({
-                    file: formData,
-                    merchantId: this.merchantDetail.merchantId,
-                    type: this.importType
-                }).then(res => {
-                    this.$refs.ConfirmModal.visible = true
-                })
-            },
             downloadTemplateFun() {
                 user_export_template().then(response => {
                     exportFileFun(response, 'Customer_template.xlsx')
                 })
+            },
+            importSuccessFun() {
+                this.visible  = false
             }
         }
     }
