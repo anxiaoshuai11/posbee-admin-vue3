@@ -79,7 +79,7 @@
         created() {
             this.$store.commit('print/SET_TYPE_OPTION', [
                 {label: '前台打印方案', value: 1},
-                {label: '后台打印方案', value: 2},
+                {label: '后厨打印方案', value: 2},
                 {label: '标签打印方案', value: 3}
             ])
             this.$store.commit('print/SET_DINING_STYLE_OPTION', [

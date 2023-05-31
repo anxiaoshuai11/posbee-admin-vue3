@@ -20,7 +20,7 @@
                                     name="方案名称"
                                     rules="required"
                                 >
-                                    <b-form-input v-model="scheme" placeholder="必填，设备名称"/>
+                                    <b-form-input maxlength="100" v-model="schemeName" placeholder="必填，设备名称"/>
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
                             </b-form-group>
@@ -28,7 +28,7 @@
                         <b-col lg="6" md="6" sm="12">
                             <b-form-group label="方案类型">
                                 <v-select
-                                    v-model="type"
+                                    v-model="schemeType"
                                     :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                                     label="label"
                                     :options="typeOption"
@@ -135,64 +135,89 @@
                         </b-row>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
-                </validation-observer>
-                <b-row class="mt-20">
-                    <b-col lg="4" md="4" sm="12" class="d-flex align-items-center">
-                        <div>线上打印订单</div>
-                        <div id="online-print-order-tip" class="popover-icon ml-8"></div>
-                        <b-form-checkbox
-                            class="ml-20"
-                            checked="true"
-                            name="online-order"
-                            switch
-                            inline
-                        >
-                        </b-form-checkbox>
-                    </b-col>
-                    <b-col lg="4" md="4" sm="12" class="d-flex align-items-center">
-                        <div>图片模式</div>
-                        <div id="print-image-tip" class="popover-icon ml-8"></div>
-                        <b-form-checkbox
-                            class="ml-20"
-                            checked="true"
-                            name="print-image"
-                            switch
-                            inline
-                        >
-                        </b-form-checkbox>
-                    </b-col>
-                </b-row>
-                <validation-provider
-                    #default="{ errors }"
-                    name="小票"
-                    rules="required"
-                >
+
+                    <b-row class="mt-40">
+                        <b-col lg="4" md="4" sm="12" class="d-flex align-items-center" v-if="schemeType && schemeType.value === 1">
+                            <div>线上打印订单</div>
+                            <div id="online-print-order-tip" class="popover-icon ml-8"></div>
+                            <b-form-checkbox
+                                class="ml-20"
+                                checked="true"
+                                name="online-order"
+                                switch
+                                inline
+                            >
+                            </b-form-checkbox>
+                        </b-col>
+                        <b-col lg="4" md="4" sm="12" class="d-flex align-items-center">
+                            <div>图片模式</div>
+                            <div id="print-image-tip" class="popover-icon ml-8"></div>
+                            <b-form-checkbox
+                                class="ml-20"
+                                checked="true"
+                                name="print-image"
+                                switch
+                                inline
+                            >
+                            </b-form-checkbox>
+                        </b-col>
+                        <b-col lg="4" md="4" sm="12" class="d-flex align-items-center" v-if="schemeType && schemeType.value === 2">
+                            <div>单品打印</div>
+                            <div id="single-print-tip" class="popover-icon ml-8"></div>
+                            <b-form-checkbox
+                                class="ml-20"
+                                checked="true"
+                                switch
+                                inline
+                            >
+                            </b-form-checkbox>
+                        </b-col>
+                    </b-row>
                     <b-row class="mt-40">
                         <b-col>
                             <div class="font-weight-bolder">涉及小票</div>
-                            <div class="d-flex align-items-center mt-20" v-for="(item, index) in receiptOptions">
-                                <b-form-checkbox
-                                    :key="index"
-                                    v-model="receipt"
-                                    :value="item.value"
-                                    name="receipt-check"
-                                >{{item.label}}
-                                </b-form-checkbox>
-                                <div class="d-flex align-items-center">
-                                    <span class="ml-40">签字栏下划线展示</span>
-                                    <b-form-checkbox
-                                        class="ml-20"
-                                        checked="true"
-                                        name="print-image"
-                                        switch
-                                        inline
-                                    ></b-form-checkbox>
+                            <validation-provider
+                                v-if="schemeType && schemeType.value === 1"
+                                #default="{ errors }"
+                                name="小票"
+                                rules="required"
+                            >
+                                <div class="d-flex align-items-center mt-20" v-for="item in receiptOptions" :key="item.value">
+                                    <b-form-checkbox-group  v-model="receipt">
+                                        <b-form-checkbox :value="item.value">
+                                            <span>{{item.label}}</span>
+                                        </b-form-checkbox>
+                                    </b-form-checkbox-group>
+                                    <div class="d-flex align-items-center">
+                                        <span class="ml-40">签字栏下划线展示</span>
+                                        <b-form-checkbox
+                                            class="ml-20"
+                                            :checked="item.checked"
+                                            name="print-image"
+                                            switch
+                                            inline
+                                        ></b-form-checkbox>
+                                    </div>
                                 </div>
-                            </div>
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </validation-provider>
+                            <b-form-checkbox
+                                class="mt-20"
+                                v-if="schemeType && schemeType.value === 2"
+                                v-model="receipt"
+                                :value="3"
+                            >后厨菜单小票
+                            </b-form-checkbox>
+                            <b-form-checkbox
+                                class="mt-20"
+                                v-if="schemeType && schemeType.value === 3"
+                                v-model="receipt"
+                                :value="4"
+                            >餐品标签小票
+                            </b-form-checkbox>
                         </b-col>
                     </b-row>
-                    <small class="text-danger">{{ errors[0] }}</small>
-                </validation-provider>
+                </validation-observer>
             </b-col>
         </b-row>
         <b-popover
@@ -234,11 +259,12 @@
                 {label: '顾客联', value: 2, checked: false},
             ]
             return {
-                visible: true,
+                visible: false,
                 languageOption: [],
-
-                scheme: undefined,
-                type: undefined,
+                //方案名称
+                schemeName: undefined,
+                //方案类型
+                schemeType: undefined,
                 diningStyle: undefined,
                 printSize: "3 1/8'' X 230'",
                 cueTone:  {label: '无提示音', value: 0},
@@ -261,10 +287,8 @@
             visible(newVal) {
                 if(newVal){
                     this.getLanguageList()
+                    this.schemeType = this.typeOption[0]
                 }
-            },
-            'form.language'(newVal) {
-                console.log('====newVal', newVal)
             }
         },
         created() {
@@ -293,6 +317,7 @@
             },
             submitFun() {
                 this.$refs['newPrint'].validate().then(success => {
+                    console.log("====success", success)
                     if(!success) {
                         return
                     }
