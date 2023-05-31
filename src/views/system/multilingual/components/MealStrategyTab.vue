@@ -27,7 +27,7 @@
                         <el-popover width="200" title="关联餐品："
                             v-if="spancellNum(tableData)[scope.row.name] && spancellNum(tableData)[scope.row.name] > 1"
                             placement="top" trigger="hover" >
-                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" class="text-primary mb-1" >{{ el }}</div>
+                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" :data-id="curUpdateKey" class="text-primary mb-1" >{{ el }}</div>
                             <div slot="reference" class="popover-icon ml-8"></div>
                         </el-popover>
                     </div>
@@ -63,6 +63,7 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
+            curUpdateKey:''
 
         };
     },
@@ -173,6 +174,7 @@ export default {
         paginationFun(val) {
             this.pageVO = val
             this.getList(this.queryParams);
+            this.curUpdateKey = val.pageNum
         },
         handleEmpty(val) {
             this.$bus.$emit('confirmModal', {

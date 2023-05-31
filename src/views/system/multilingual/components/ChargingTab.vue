@@ -24,9 +24,9 @@
                         @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row.optionId, scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
                     <div v-else> {{ scope.row.name }}
 
-                        <el-popover width="250" v-if="scope.row.paths.length" placement="top" trigger="hover">
+                        <el-popover width="250" v-if="spancellNum(tableData)[scope.row.name] && spancellNum(tableData)[scope.row.name] > 1" placement="top" trigger="hover">
                             <h6>关联了{{ spanCellPath(scope.row.paths).length }}个菜单分组:</h6>
-                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index"
+                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" :data-id="curUpdateKey"
                                 class="text-primary mb-1">{{ el }}</div>
                             <div slot="reference" class="popover-icon ml-8"></div>
                         </el-popover>
@@ -58,6 +58,7 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
+            curUpdateKey:''
 
         };
     },
@@ -202,6 +203,7 @@ export default {
         paginationFun(val) {
             this.pageVO = val
             this.getList(this.queryParams);
+            this.curUpdateKey = val.pageNum;
         },
         handleEmpty(val) {
             this.$bus.$emit('confirmModal', {
@@ -240,6 +242,18 @@ export default {
                 },
             })
 
+        },
+        spancellNum(arr) {
+            const obj = {}
+            arr.forEach(item => {
+                if (obj[item.name]) {
+                    obj[item.name]++
+                } else {
+                    obj[item.name] = 1
+                }
+                return obj
+            })
+            return obj
         },
         spanCellPath(val) {
             if (!val) {

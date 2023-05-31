@@ -28,7 +28,7 @@
                         <el-popover title="关联菜单/分组:" width="200"
                             v-if="spancellNum(tableData)[scope.row.childMenuName] && spancellNum(tableData)[scope.row.childMenuName] > 1"
                             placement="top" trigger="hover">
-                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index"
+                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" :data-id='curUpdateKey'
                                 class="text-primary mb-1">{{ el }}</div>
                             <div slot="reference" class="popover-icon ml-8"></div>
                         </el-popover>
@@ -60,6 +60,7 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
+            curUpdateKey:''
 
         };
     },
@@ -169,6 +170,8 @@ export default {
         paginationFun(val) {
             this.pageVO = val
             this.getList(this.queryParams);
+            this.curUpdateKey = val.pageNum
+            console.log(this.curUpdateKey, '>>>');
         },
         handleEmpty(val) {
             this.$bus.$emit('confirmModal', {
@@ -181,7 +184,6 @@ export default {
                         keyType: 2,
                         languageId: val.id
                     }
-                    console.log(data, '清空哪一列');
                     language_colcell_remove(data).then(res => {
                         this.$message.success()
                         this.getList()
@@ -191,7 +193,6 @@ export default {
 
         },
         handleReset(val) {
-            console.log(val, 'val??');
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 content: `【${val.name}】确认要填入默认语言？`,
@@ -213,6 +214,7 @@ export default {
             return childMenuLevel === 2 ? 'pl-40' : childMenuLevel === 3 ? 'pl-80' : ''
         },
         spancellNum(arr) {
+            console.log(arr, '翻页触发了吗');
             const obj = {}
             arr.forEach(item => {
                 if (obj[item.childMenuName]) {
@@ -225,6 +227,8 @@ export default {
             return obj
         },
         spanCellPath(val) {
+            console.log(val, '翻页触发了吗--------??');
+
             if (!val) {
                 val = []
             }

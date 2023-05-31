@@ -107,7 +107,7 @@ export default {
                 { text: '餐品规格' },
                 { text: '口味加料库' },
             ],
-            meunTabIndex: 0,
+            meunTabIndex: 2,
             menuOptions: [],
 
         };

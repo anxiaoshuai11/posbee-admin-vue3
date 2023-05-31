@@ -125,7 +125,6 @@ export default {
             return b
         },
         onKeyup(rowId, colId, cellId, val) {
-            console.log(cellId, 'danyuange??');
             if (cellId) { //修改
                 let data = {
                     id: cellId,
@@ -168,7 +167,6 @@ export default {
                         keyType: 1,
                         languageId: val.id
                     }
-                    console.log(data, '清空哪一列');
                     language_colcell_remove(data).then(res => {
                         this.$message.success()
                         this.getList()
@@ -178,7 +176,6 @@ export default {
 
         },
         handleReset(val) {
-            console.log(val, 'val??');
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 content: `【${val.name}】确认要填入默认语言？`,
