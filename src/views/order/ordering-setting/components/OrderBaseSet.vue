@@ -136,13 +136,11 @@ export default {
             }
             order_base_get({
                 ...params
-
             }).then(res => {
+                this.propertyPrarms = res
                 res.noticeMobile = JSON.parse(res.noticeMobile)
                 res.noticeEmail = JSON.parse(res.noticeEmail)
-                this.propertyPrarms = res
-                // console.log(this.propertyPrarms, 'pp');
-
+               
             }).catch(err => {
                 this.showLoading = false
             })

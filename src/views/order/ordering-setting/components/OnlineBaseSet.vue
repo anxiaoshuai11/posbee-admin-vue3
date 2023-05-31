@@ -94,7 +94,7 @@
             <div class="d-flex mt-2 color999 ">
                 <div class="mr-40">
                     <div class="mb-8">首页-顶部背景图</div>
-                    <PUpload :limit="1" :fileList.sync="homeFileList" croppe />
+                    <PUpload :limit="1" :fileList.sync="homeFileList" cropper />
                 </div>
                 <div>
                     <div class="mb-8">点餐页-顶部背景图</div>
@@ -193,8 +193,8 @@ export default {
                 this.orderAheadEnable = orderAheadEnable === 1
                 this.langSwitchEnable = langSwitchEnable === 1
                 this.langOption = JSON.parse(langOption).map(item => item.name)
-                this.homeFileList = JSON.parse(homePageImg)
-                this.orderFileList = JSON.parse(orderPageImg)
+                this.homeFileList = JSON.parse(homePageImg) instanceof Array ? JSON.parse(homePageImg) : []
+                this.orderFileList = JSON.parse(orderPageImg) instanceof Array ? JSON.parse(orderPageImg) : []
 
                 //按天或按周
                 this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === availableType)

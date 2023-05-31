@@ -43,8 +43,8 @@ export default {
             let params = {
                 merchantId: this.userInfo.merchantId
             }
-            online_setting_get(params).then(res =>{
-              if(res){
+            online_setting_get(params).then(res =>{            
+              if(res.onlineOrderSmsSettingVO){
                 let {onlineOrderSmsSettingVO} = res
                 this.SMSsetting = onlineOrderSmsSettingVO
                 this.orderSuccessSwitch = onlineOrderSmsSettingVO.confirmSmsEnable === 1
