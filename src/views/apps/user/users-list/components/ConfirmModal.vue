@@ -32,12 +32,19 @@
 </template>
 
 <script>
-
+    import {mapState} from 'vuex'
+    import {
+        user_import
+    } from '@/api/modules/customer'
     export default {
         props: {
             importType: {
                 type: Number,
                 default: null
+            },
+            fileList: {
+                type: Array,
+                default: () => []
             }
         },
         data() {
@@ -45,8 +52,11 @@
                 visible: false,
             }
         },
+        computed: {
+            ...mapState('user', ['merchantDetail']),
+        },
         methods: {
-            confirmFun() {
+            confirmFun({showSubmitLoading}) {
                 if(!this.importType) {
                     this.$message.show({
                         title: '请选择导入方式',
@@ -55,7 +65,19 @@
                     })
                     return
                 }
-                this.$emit('submit')
+                showSubmitLoading(true)
+
+                let formData = new FormData()
+                formData.append('file', this.fileList[0].file)
+                formData.append('merchantId', this.merchantDetail.merchantId)
+                formData.append('type', this.importType)
+
+                user_import(formData).then(res => {
+                    showSubmitLoading(false)
+                    this.$message.success()
+                    this.visible = false
+                    this.$emit('onSuccess')
+                })
             },
             typeChangeFun(val) {
                 this.$emit('update:importType', val)
