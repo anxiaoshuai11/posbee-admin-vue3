@@ -20,14 +20,16 @@
                     </div>
                 </template>
                 <template slot-scope="scope">
-                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"  @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
+                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
+                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id,scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
                     <div v-else :class="spanClassFun(scope.row.childMenuLevel)" class="d-flex">
                         {{ scope.row.childMenuName }}
-                       
+
                         <el-popover title="关联菜单/分组:" width="200"
                             v-if="spancellNum(tableData)[scope.row.childMenuName] && spancellNum(tableData)[scope.row.childMenuName] > 1"
-                            placement="top" trigger="hover" >
-                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" class="text-primary mb-1" >{{ el }}</div>
+                            placement="top" trigger="hover">
+                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index"
+                                class="text-primary mb-1">{{ el }}</div>
                             <div slot="reference" class="popover-icon ml-8"></div>
                         </el-popover>
                     </div>
@@ -42,6 +44,7 @@
 import {
     language_menu_group, // 菜单分组
     langue_cell_create, // 创建单元格字段配置
+    langue_cell_update,
     language_colcell_remove,
     language_colcell_reset
 } from '@/api/modules/language'
@@ -98,7 +101,6 @@ export default {
             }
 
             language_menu_group(data).then(res => {
-                console.log(res, '菜单分组');
                 if (res) {
                     this.totalRows = res.total
 
@@ -115,6 +117,7 @@ export default {
                         obj.keyId = item.childMenuId
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
+                            obj[String(`${a.languageId}_id`)] = a.id
                         });
                         tableList.push(obj)
                     });
@@ -135,17 +138,32 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, val) {
-            let data = {
-                keyId: rowId,
-                keyType: 2,
-                languageId: colId,
-                merchantId: this.userInfo.merchantId,
-                value: val
+        onKeyup(rowId, colId, cellId, val) {
+            if (cellId) {
+                let data = {
+                    id:cellId,
+                    keyId: rowId,
+                    keyType: 2,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_update(data).then(res => {
+                    this.$message.success()
+                })
+            } else {
+                let data = {
+                    keyId: rowId,
+                    keyType: 2,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_create(data).then(res => {
+                    this.$message.success()
+                })
             }
-            langue_cell_create(data).then(res => {
-                this.$message.success()
-            })
+
 
         },
         paginationFun(val) {
@@ -207,7 +225,7 @@ export default {
             return obj
         },
         spanCellPath(val) {
-            if(!val){
+            if (!val) {
                 val = []
             }
             let arr = val.map(item => {
@@ -215,7 +233,7 @@ export default {
                 item.map(el => {
                     return str += el + '/'
                 })
-                return str.substring(0,str.length - 1)
+                return str.substring(0, str.length - 1)
             })
             return arr
         }

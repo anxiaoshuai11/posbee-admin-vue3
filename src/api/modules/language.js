@@ -57,6 +57,15 @@ export function langue_cell_create(data) {
     })
 }
 
+// 修改多语言  单元格
+export function langue_cell_update(data) {
+    return request({
+        url: `language/detail/update`,
+        method: 'post',
+        data
+    })
+}
+
 // 获取 菜单/菜单列表
 export function language_menu_list(data) {
     return request({

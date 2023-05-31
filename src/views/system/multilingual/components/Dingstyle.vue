@@ -22,7 +22,7 @@
                 </template>
                 <template slot-scope="scope">
                     <b-form-input v-if="item.name !== 'key'" v-model="scope.row[item.id]"
-                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
+                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id,scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
                     <div v-else>{{ scope.row.name }}</div>
 
                 </template>
@@ -37,6 +37,9 @@
 import {
     language_dingstyle_list, // 餐品描述
     langue_cell_create, // 创建单元格字段配置
+    langue_cell_update,
+    language_colcell_remove,
+    language_colcell_reset
 } from '@/api/modules/language'
 import { mapState, mapActions } from 'vuex'
 export default {
@@ -68,7 +71,6 @@ export default {
             })
             tab = [{ name: 'key', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
             this.tableColumns = tab;
-            console.log(tab, '表头');
 
         },
     },
@@ -94,7 +96,7 @@ export default {
                 ...this.pageVO
             }
             language_dingstyle_list(data).then(res => {
-                console.log(res,'就餐方式');
+                console.log(res, '就餐方式');
                 if (res) {
                     this.totalRows = res.total
 
@@ -103,18 +105,19 @@ export default {
                     res.list.forEach(item => {
                         let obj = {};
                         for (let i in h_group) {
-                            obj[i] = ''  
+                            obj[i] = ''
                         };
                         obj.name = item.name; // 就餐方式名称
                         obj.keyId = item.id // 就餐方式id
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
+                            obj[String(`${a.languageId}_id`)] = a.id;
                         });
                         tableList.push(obj)
                     });
                     this.tableData = tableList
                 }
-            }).catch(err =>{
+            }).catch(err => {
                 this.tableData = []
             })
         },
@@ -129,17 +132,31 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, val) {
-            let data = {
-                keyId: rowId,
-                keyType: 8,
-                languageId: colId,
-                merchantId: this.userInfo.merchantId,
-                value: val
+        onKeyup(rowId, colId, cellId, val) {
+            if (cellId) {
+                let data = {
+                    id: cellId,
+                    keyId: rowId,
+                    keyType: 8,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_update(data).then(res => {
+                    this.$message.success()
+                })
+            } else {
+                let data = {
+                    keyId: rowId,
+                    keyType: 8,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_create(data).then(res => {
+                    this.$message.success()
+                })
             }
-            langue_cell_create(data).then(res => {
-                this.$message.success()
-            })
 
         },
         paginationFun(val) {
@@ -190,5 +207,4 @@ export default {
 
 </script>
 
-<style lang="scss" scoped>
-</style>
+<style lang="scss" scoped></style>

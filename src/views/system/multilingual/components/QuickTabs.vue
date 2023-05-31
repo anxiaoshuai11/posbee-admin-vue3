@@ -14,7 +14,7 @@
                         {{ $t('query') }}
                     </b-button>
                     <!--重置-->
-                    <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary"  @click="resetList">
+                    <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary" @click="resetList">
                         {{ $t('reset') }}
                     </b-button>
                 </b-col>
@@ -41,7 +41,7 @@
                 </template>
                 <template slot-scope="scope">
                     <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
-                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
+                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
                     <div v-else>{{ scope.row.name }}</div>
 
                 </template>
@@ -56,6 +56,7 @@
 import {
     language_quicktabs_list, // 快速备注 / 退款原因
     langue_cell_create, // 创建单元格字段配置
+    langue_cell_update,
     language_colcell_remove, // 清空
     language_colcell_reset  // 重置
 } from '@/api/modules/language'
@@ -92,9 +93,8 @@ export default {
             tab = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
             this.tableColumns = tab;
         },
-        activeIndex(newVal){
-            console.log(newVal, '??这是几');
-            this.getList();
+        activeIndex(newVal) {
+            this.getTableColumn()
         }
     },
     mounted() {
@@ -127,12 +127,13 @@ export default {
                 res.list.forEach(item => {
                     let obj = {};
                     for (let i in h_group) {
-                        obj[i] = '' 
+                        obj[i] = ''
                     };
                     obj.name = item.name;
                     obj.keyId = item.id
                     item.languageList.forEach(a => {
                         obj[String(a.languageId)] = a.value;
+                        obj[String(`${a.languageId}_id`)] = a.id;
                     });
                     tableList.push(obj)
                 });
@@ -150,17 +151,31 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, val) {
-            let data = {
-                keyId: rowId,
-                keyType: 9,  // 退款原因和快速备注都是9
-                languageId: colId,
-                merchantId: this.userInfo.merchantId,
-                value: val
+        onKeyup(rowId, colId, cellId, val) {
+            if (cellId) {
+                let data = {
+                    id: cellId,
+                    keyId: rowId,
+                    keyType: 9,  // 退款原因和快速备注都是9
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_update(data).then(res => {
+                    this.$message.success()
+                })
+            } else {
+                let data = {
+                    keyId: rowId,
+                    keyType: 9,  // 退款原因和快速备注都是9
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_create(data).then(res => {
+                    this.$message.success()
+                })
             }
-            langue_cell_create(data).then(res => {
-                this.$message.success()
-            })
 
         },
         paginationFun(val) {
@@ -206,10 +221,10 @@ export default {
             })
 
         },
-        queryList(){
+        queryList() {
             this.getList()
         },
-        resetList(){
+        resetList() {
             this.name = ''
         }
 
@@ -219,6 +234,4 @@ export default {
 
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

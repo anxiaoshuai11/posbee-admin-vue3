@@ -22,7 +22,7 @@
                 </template>
                 <template slot-scope="scope">
                     <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
-                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
+                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
                     <div v-else class="d-flex">{{ scope.row.name }}
                         <el-popover width="200" title="关联餐品："
                             v-if="spancellNum(tableData)[scope.row.name] && spancellNum(tableData)[scope.row.name] > 1"
@@ -44,6 +44,9 @@
 import {
     language_meal_strategy_list, // 餐品规格
     langue_cell_create, // 创建单元格字段配置
+    langue_cell_update,
+    language_colcell_remove,
+    language_colcell_reset
 } from '@/api/modules/language'
 import { mapState, mapActions } from 'vuex'
 export default {
@@ -119,6 +122,7 @@ export default {
                         obj.paths = item.paths  // 餐品关联
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
+                            obj[String(`${a.languageId}_id`)] = a.id;
                         });
                         tableList.push(obj)
                     });
@@ -139,7 +143,20 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, val) {
+        onKeyup(rowId, colId,cellId, val) {
+         if(cellId){
+            let data = {
+                id:cellId,
+                keyId: rowId,
+                keyType: 5,
+                languageId: colId,
+                merchantId: this.userInfo.merchantId,
+                value: val,
+            }
+            langue_cell_update(data).then(res => {
+                this.$message.success()
+            })
+         }else{
             let data = {
                 keyId: rowId,
                 keyType: 5,
@@ -147,10 +164,10 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 value: val,
             }
-            console.log(data, 'keyup');
             langue_cell_create(data).then(res => {
                 this.$message.success()
             })
+         }
 
         },
         paginationFun(val) {

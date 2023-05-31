@@ -19,9 +19,14 @@
                     </div>
                 </template>
                 <template slot-scope="scope">
+                    <!-- scope.row.keyId: 第一列默认内容id
+                        item.id： 语言id
+                        scope.row[`${item.id}_id`]：已创建的单元格的语言id
+                        scope.row[item.id])：输入框内容
+                     -->
                     <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
-                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
-                    <div v-else>{{ scope.row.name }}</div>
+                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
+                    <div v-else>{{ scope.row.name }} </div>
                 </template>
             </el-table-column>
         </el-table>
@@ -34,6 +39,7 @@
 import {
     language_menu_list, // 菜单
     langue_cell_create, // 创建单元格字段配置
+    langue_cell_update, // 修改单元格字段
     language_colcell_remove, // 清空
     language_colcell_reset  // 重置
 } from '@/api/modules/language'
@@ -100,7 +106,7 @@ export default {
                     obj.keyId = item.id
                     item.languageList.forEach(a => {
                         obj[String(a.languageId)] = a.value;
-                        obj.language_id = a.id
+                        obj[String(`${a.languageId}_id`)] = a.id
                     });
                     tableList.push(obj)
                 });
@@ -118,17 +124,33 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, val) {
-            let data = {
-                keyId: rowId,
-                keyType: 1,
-                languageId: colId,
-                merchantId: this.userInfo.merchantId,
-                value: val
+        onKeyup(rowId, colId, cellId, val) {
+            console.log(cellId, 'danyuange??');
+            if (cellId) { //修改
+                let data = {
+                    id: cellId,
+                    keyId: rowId,
+                    keyType: 1,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_update(data).then(res => {
+                    this.$message.success()
+                })
+            } else { // 新增
+                let data = {
+                    keyId: rowId,
+                    keyType: 1,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_create(data).then(res => {
+                    this.$message.success()
+                })
             }
-            langue_cell_create(data).then(res => {
-                this.$message.success()
-            })
+
 
         },
         paginationFun(val) {

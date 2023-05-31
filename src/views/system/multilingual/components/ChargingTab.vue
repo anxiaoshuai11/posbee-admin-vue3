@@ -1,6 +1,7 @@
 <template>
     <div class="mt-2 px-2" v-cloak>
-        <el-table :data="tableData" row-key="rowId" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" default-expand-all>
+        <el-table :data="tableData" row-key="rowId" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+            default-expand-all>
             <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                 <template #header>
                     <div class="d-flex align-items-center">
@@ -19,14 +20,14 @@
                     </div>
                 </template>
                 <template slot-scope="scope">
-                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]" @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row.optionId, scope.row[item.id])"></b-form-input>
+                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
+                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row.optionId, scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
                     <div v-else> {{ scope.row.name }}
-                    
-                        <el-popover width="250"
-                            v-if="scope.row.paths.length"
-                            placement="top" trigger="hover" >
+
+                        <el-popover width="250" v-if="scope.row.paths.length" placement="top" trigger="hover">
                             <h6>关联了{{ spanCellPath(scope.row.paths).length }}个菜单分组:</h6>
-                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" class="text-primary mb-1" >{{ el }}</div>
+                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index"
+                                class="text-primary mb-1">{{ el }}</div>
                             <div slot="reference" class="popover-icon ml-8"></div>
                         </el-popover>
                     </div>
@@ -41,6 +42,7 @@
 import {
     language_charge_list, // 口味加料库
     langue_cell_create, // 创建单元格字段配置
+    langue_cell_update,
     language_colcell_remove, // 清空
     language_colcell_reset  // 重置
 } from '@/api/modules/language'
@@ -110,10 +112,10 @@ export default {
                                 paths
                             }
                         }
-                        if(item.optionId){
+                        if (item.optionId) {
                             dataInfo[id].children.push(item)
                         }
-                        
+
                     })
                     let list = Object.values(dataInfo)
                     let h_group = this.grouded(this.tableColumns, 'id')
@@ -126,23 +128,25 @@ export default {
                         obj.name = item.name; // 口味加料库名称
                         obj.keyId = item.id // 口味加料库id
                         obj.paths = item.paths // 关联
-                        obj.rowId = Date.now() + (Math.random()*3+1) // 树形节点id
+                        obj.rowId = Date.now() + (Math.random() * 3 + 1) // 树形节点id
                         obj.children = []
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
+                            obj[String(`${a.languageId}_id`)] = a.id;
                         });
 
                         item.children.forEach(cc => {
                             let ob = {}
                             for (let i in h_group) {
-                                ob[i] = '' 
+                                ob[i] = ''
                             };
                             ob.name = cc.optionName; // 选项集名称
                             ob.optionId = cc.optionId // 选项集id
                             ob.paths = cc.paths
-                            ob.rowId = Date.now() + (Math.random()*2+1)
+                            ob.rowId = Date.now() + (Math.random() * 2 + 1)
                             cc.languageList.forEach(a => {
                                 ob[String(a.languageId)] = a.value;
+                                ob[String(`${a.languageId}_id`)] = a.id;
                             });
                             obj.children.push(ob)
                         })
@@ -150,7 +154,7 @@ export default {
                     });
 
                     this.tableData = tableList
-                   
+
 
                 }
             }).catch(err => {
@@ -168,17 +172,31 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, optionId, val) {
-            let data = {
-                keyId: rowId ? rowId : optionId,
-                keyType: optionId ? 7 : 6,
-                languageId: colId,
-                merchantId: this.userInfo.merchantId,
-                value: val
+        onKeyup(rowId, colId, optionId, cellId, val) {
+            if (cellId) {
+                let data = {
+                    id: cellId,
+                    keyId: rowId ? rowId : optionId,
+                    keyType: optionId ? 7 : 6,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_update(data).then(res => {
+                    this.$message.success()
+                })
+            } else {
+                let data = {
+                    keyId: rowId ? rowId : optionId,
+                    keyType: optionId ? 7 : 6,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_create(data).then(res => {
+                    this.$message.success()
+                })
             }
-            langue_cell_create(data).then(res => {
-                this.$message.success()
-            })
 
         },
         paginationFun(val) {
@@ -224,7 +242,7 @@ export default {
 
         },
         spanCellPath(val) {
-            if(!val){
+            if (!val) {
                 val = []
             }
             let arr = val.map(item => {
@@ -232,7 +250,7 @@ export default {
                 item.map(el => {
                     return str += el + '/'
                 })
-                return str.substring(0,str.length - 1)
+                return str.substring(0, str.length - 1)
             })
             return arr
         }
@@ -246,10 +264,11 @@ export default {
 ::v-deep .el-table .cell {
     display: flex !important;
 }
-::v-deep .el-table__expand-icon{
+
+::v-deep .el-table__expand-icon {
     display: none !important;
 }
- [v-cloak]{
+
+[v-cloak] {
     display: none !important;
- }
-</style>
+}</style>

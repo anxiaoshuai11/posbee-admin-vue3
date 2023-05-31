@@ -21,14 +21,13 @@
                 </template>
                 <template slot-scope="scope">
                     <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
-                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
+                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
                     <div v-else class="d-flex">
                         {{ scope.row.name }}
-                         <el-popover width="250"
-                            v-if="scope.row.paths.length"
-                            placement="top" trigger="hover" >
+                        <el-popover width="250" v-if="scope.row.paths.length" placement="top" trigger="hover">
                             <h6>关联了{{ spanCellPath(scope.row.paths).length }}个菜单分组:</h6>
-                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" class="text-primary mb-1" >{{ el }}</div>
+                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index"
+                                class="text-primary mb-1">{{ el }}</div>
                             <div slot="reference" class="popover-icon ml-8"></div>
                         </el-popover>
                     </div>
@@ -45,13 +44,14 @@
 import {
     language_meal_list, // 餐品名称
     langue_cell_create, // 创建单元格字段配置
+    langue_cell_update,
     language_colcell_remove,
     language_colcell_reset
 } from '@/api/modules/language'
 import { mapState, mapActions } from 'vuex'
 export default {
     props: {
-       
+
     },
     data() {
         return {
@@ -113,19 +113,20 @@ export default {
                     res.list.forEach(item => {
                         let obj = {};
                         for (let i in h_group) {
-                            obj[i] = '' 
+                            obj[i] = ''
                         };
                         obj.name = item.name; // 餐品名称
                         obj.keyId = item.id  // 餐品id
                         obj.paths = item.paths // 关联的菜单分组
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
+                            obj[String(`${a.languageId}_id`)] = a.id;
                         });
                         tableList.push(obj)
                     });
                     this.tableData = tableList
                 }
-            }).catch(err =>{
+            }).catch(err => {
                 this.tableData = []
             })
         },
@@ -140,18 +141,32 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, val) {
-            let data = {
-                keyId: rowId,
-                keyType: 3,
-                languageId: colId,
-                merchantId: this.userInfo.merchantId,
-                value: val
+        onKeyup(rowId, colId, cellId, val) {
+            if (cellId) {
+                let data = {
+                    id: cellId,
+                    keyId: rowId,
+                    keyType: 3,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_update(data).then(res => {
+                    this.$message.success()
+                })
+            } else {
+                let data = {
+                    keyId: rowId,
+                    keyType: 3,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
+                }
+                langue_cell_create(data).then(res => {
+                    this.$message.success()
+                })
             }
-            console.log(data, 'keyup');
-            langue_cell_create(data).then(res => {
-                this.$message.success()
-            })
+
 
         },
         paginationFun(val) {
@@ -198,7 +213,7 @@ export default {
 
         },
         spanCellPath(val) {
-            if(!val){
+            if (!val) {
                 val = []
             }
             let arr = val.map(item => {
@@ -206,7 +221,7 @@ export default {
                 item.map(el => {
                     return str += el + '/'
                 })
-                return str.substring(0,str.length - 1)
+                return str.substring(0, str.length - 1)
             })
             return arr
         }

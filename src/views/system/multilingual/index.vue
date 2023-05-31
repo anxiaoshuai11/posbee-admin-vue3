@@ -26,8 +26,10 @@
         </Tab>
         <!-- 菜单 -->
         <MenuTab v-show="activeIndex === 0"></MenuTab>
-        <!-- 就餐方式 快速备注 退款原因 -->
-        <TableList v-show="activeIndex !== 0" :activeIndex="activeIndex"></TableList>
+        <!-- 就餐方式  -->
+        <Dingstyle v-show="activeIndex === 1"></Dingstyle>
+        <!-- 快速备注 退款原因 -->
+        <QuickTasb v-show="activeIndex === 2 || activeIndex === 3" :activeIndex="activeIndex"></QuickTasb>
         <!-- 管理语言 -->
         <LanguageModal ref="languageModal"></LanguageModal>
         <ImportPopup ref="ImportPopup"></ImportPopup>
@@ -35,7 +37,8 @@
 </template>
 <script>
     import MenuTab from "./components/MenuTab.vue"
-    import TableList from "./components/TableStyle01.vue"
+    import Dingstyle from "./components/Dingstyle.vue"
+    import QuickTasb from './components/QuickTabs.vue'
     import LanguageModal from "./components/LanguageModal.vue"
     import ImportPopup from '../components/ImportPopup'
     import {mapState} from 'vuex'
@@ -45,9 +48,10 @@
     export default {
         components: {
             MenuTab,
-            TableList,
+            Dingstyle,
             LanguageModal,
-            ImportPopup
+            ImportPopup,
+            QuickTasb
         },
         data() {
             return {
