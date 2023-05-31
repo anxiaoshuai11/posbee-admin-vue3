@@ -43,7 +43,8 @@
                                     <!-- 操作 -->
                                     <template #cell(actions)="{ item, index }">
                                         <b-form-checkbox v-if="index === taxList1.length - 1" v-model="item.isTaxExempt"
-                                            name="check-button" switch inline @change="feeTaxSwtichBtn(1, item.isTaxExempt)">
+                                            name="check-button" switch inline
+                                            @change="feeTaxSwtichBtn(1, item.isTaxExempt)">
                                         </b-form-checkbox>
                                         <b-button v-else variant="flat-danger" class="p-0"
                                             @click="deleteGroup(index, item.taxId)">删除</b-button>
@@ -98,7 +99,8 @@
                                     <!-- 操作 -->
                                     <template #cell(actions)="{ item, index }">
                                         <b-form-checkbox v-if="index === taxList2.length - 1" v-model="item.isTaxExempt"
-                                            name="check-button" switch inline @change="feeTaxSwtichBtn(2, item.isTaxExempt)">
+                                            name="check-button" switch inline
+                                            @change="feeTaxSwtichBtn(2, item.isTaxExempt)">
                                         </b-form-checkbox>
                                         <b-button v-else variant="flat-danger" class="p-0"
                                             @click="deleteGroup(index, item.taxId)">删除</b-button>
@@ -177,7 +179,7 @@ export default {
             visible: false,
             roundingType: null,
             taxCalculateType: null,
-            noTaxEnable: false,
+            noTaxEnable: true,
             taxTableColumns1: [
                 { key: 'index', label: '#' },
                 { key: 'taxName', label: '税名称' },
@@ -237,26 +239,35 @@ export default {
             }
             payment_tax_get(params).then(res => {
                 this.type = res.taxType
-                this.taxList1 = res.taxListMap[1].map(e => {
-                    e.isTaxExempt = e.isTaxExempt === 1
-                    return e
-                })
+
 
                 // console.log(, '11');
-                if (res.taxListMap[2].at(-1).isTaxExempt === 0) {
+                if (res.taxListMap[2].at(-1).isTaxExempt === 0 && ('免税', 'tax exempt') in res.taxListMap[2].at(-1)) {
                     res.taxListMap[2].push({
                         deliveryRate: 0,
-                        dineInRate:0,
-                        isTaxExempt: 0,
-                        pickupRate:0,
+                        dineInRate: 0,
+                        isTaxExempt: 1,
+                        pickupRate: 0,
                         remark: '',
                         taxName: '免税'
                     })
                 }
+                if (res.taxListMap[1].at(-1).isTaxExempt === 0 && ('免税', 'tax exempt') in res.taxListMap[1].at(-1)) {
+                    res.taxListMap[1].push({
+                        taxName: '免税',
+                        taxRate: 0,
+                        remark: '',
+                        isTaxExempt: 1,
+                    })
+                }
+                this.taxList1 = res.taxListMap[1].map(e => {
+                    e.isTaxExempt = e.isTaxExempt === 1
+                    return e
+                })
                 this.taxList2 = res.taxListMap[2].map(e => {
                     e.isTaxExempt = e.isTaxExempt === 1
                     return e
-                })         
+                })
 
                 this.taxCalculateType = res.calculateType
                 this.roundingType = res.roundingType
@@ -352,7 +363,8 @@ export default {
             this.roundingCardActive = e
         },
         //免税开关
-        feeTaxSwtichBtn(type, val) {
+        feeTaxSwtichBtn(index, val) {
+            console.log('开启', val);
             if (!val) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
@@ -366,20 +378,27 @@ export default {
                         this.noTaxEnable = !val
                     }
                 })
+            } else {
+                this.noTaxEnable = val
             }
         },
         //保存
         submitBtn() {
+            let tax1 = JSON.parse(JSON.stringify(this.taxList1))
+            let tax2 = JSON.parse(JSON.stringify(this.taxList2))
+            tax1.at(-1).isTaxExempt === true ? tax1.at(-1).isTaxExempt = 1 : tax1.at(-1).isTaxExempt = 0
+            tax2.at(-1).isTaxExempt === true ? tax2.at(-1).isTaxExempt = 1 : tax2.at(-1).isTaxExempt = 0
             let data = {
                 merchantId: this.userInfo.merchantId,
-                noTaxEnable: this.noTaxEnable,
+                noTaxEnable: this.noTaxEnable ? 1 : 0,
                 roundingType: this.roundingType,
                 taxCalculateType: this.taxCalculateType,
                 type: this.type,
-                taxDTOList: this.type == 1 ? this.taxList1 : this.taxList2,
+                taxDTOList: this.type == 1 ? tax1 : tax2,
                 verifyCode: this.verifyCode || ''
             }
             console.log(data, '保存');
+            return
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 title: "重要提示",

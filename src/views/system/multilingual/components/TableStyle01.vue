@@ -1,26 +1,5 @@
 <template>
     <div class="mt-2 px-2">
-        <b-form class="pb-20" v-show="activeIndex === 2">
-            <b-row>
-                <b-col cols="12" lg="3" md="4">
-                    <!--备注-->
-                    <b-form-group label="备注" label-for="input-default">
-                        <b-form-input v-model="form.keyword" placeholder="餐品名称" />
-                    </b-form-group>
-                </b-col>
-                <b-col cols="12" lg="3" md="4" class="d-flex align-items-center">
-                    <!--查询-->
-                    <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="">
-                        {{ $t('query') }}
-                    </b-button>
-                    <!--重置-->
-                    <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary">
-                        {{ $t('reset') }}
-                    </b-button>
-                </b-col>
-            </b-row>
-        </b-form>
-
         <el-table :data="tableData" row-key="id">
             <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                 <template #header>
@@ -43,7 +22,6 @@
                     <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
                         @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[item.id])"></b-form-input>
                     <div v-else>{{ scope.row.name }}</div>
-
                 </template>
             </el-table-column>
         </el-table>
@@ -61,18 +39,11 @@ import {
 } from '@/api/modules/language'
 import { mapState, mapActions } from 'vuex'
 export default {
-    props: {
-        activeIndex: {
-            type: Number,
-            dafault: null,
-        },
-    },
     data() {
         return {
             tableColumns: [],
             tableData: [],
             totalRows: 0,
-            form: {},
             pageVO: {
                 pageNum: 1,
                 pageSize: 10
@@ -129,6 +100,7 @@ export default {
                     obj.keyId = item.id
                     item.languageList.forEach(a => {
                         obj[String(a.languageId)] = a.value;
+                        obj.language_id = a.id
                     });
                     tableList.push(obj)
                 });
