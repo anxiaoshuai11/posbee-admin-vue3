@@ -9,7 +9,7 @@ export default {
         //提示音
         cueToneOption: [],
         //打印份数
-        copiesOption: []
+        copiesOption: [],
     },
     getters: {},
     mutations: {
@@ -28,5 +28,5 @@ export default {
     },
     actions: {
 
-    },
+    }
 }

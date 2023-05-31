@@ -146,10 +146,8 @@
                     :key="index"
                     @change="taxChangeFun"
                 >
-          <span v-if="item.taxRate">
-            <span>{{item.taxName}}</span>
-            <span>({{item.taxRate}}%)</span>
-          </span>
+                    <span>{{item.taxName}}</span>
+                    <span v-if="item.taxRate">({{item.taxRate}}%)</span>
                 </b-form-checkbox>
             </b-col>
         </b-row>

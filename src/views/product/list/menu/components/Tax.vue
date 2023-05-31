@@ -16,10 +16,8 @@
                     :key="index"
                     @change="taxChangeFun"
                 >
-                    <span v-if="item.taxRate">
-                        <span>{{item.taxName}}</span>
-                        <span>({{item.taxRate}}%)</span>
-                    </span>
+                    <span>{{item.taxName}}</span>
+                    <span v-if="item.taxRate">({{item.taxRate}}%)</span>
                 </b-form-checkbox>
             </b-col>
         </b-row>
@@ -50,7 +48,8 @@
             ...mapState('user', ['merchantDetail']),
             //免税的id
             isTaxExemptId() {
-                return this.taxListMap.find(item => item.isTaxExempt === 1)
+                let obj = this.taxListMap.find(item => item.isTaxExempt === 1)
+                return obj ? obj.taxId : null
             }
         },
         watch: {

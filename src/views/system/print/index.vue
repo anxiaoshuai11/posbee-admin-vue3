@@ -2,7 +2,7 @@
     <div class="default-card">
         <div class="py-24 px-40 d-flex align-items-center justify-content-between">
             <SubTitle title="打印设置" remark="打印方案新建成功后，请到门店Pad端绑定打印机"/>
-            <b-button class="" variant="primary" @click="">
+            <b-button class="" variant="primary" @click="$refs.ActionModal.visible = true">
                 <feather-icon icon="PlusIcon" size="14"/>
                 <span class="ml-8">新建打印方案</span>
             </b-button>
@@ -99,7 +99,7 @@
                     //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
                     type: searchForm.type?.value || ''
                 }).then(res => {
-                    console.log("===res=====", res)
+                    this.tableData = res || []
                 })
             },
             paginationFun(val) {
