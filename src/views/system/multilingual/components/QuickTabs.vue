@@ -191,7 +191,8 @@ export default {
                     let data = {
                         merchantId: this.userInfo.merchantId,
                         keyType: 9,
-                        languageId: val.id
+                        languageId: val.id,
+                        type: this.activeIndex === 2 ? 1 : 2
                     }
                     console.log(data, '清空哪一列');
                     language_colcell_remove(data).then(res => {
@@ -212,7 +213,8 @@ export default {
                     let data = {
                         merchantId: this.userInfo.merchantId,
                         keyType: 9,
-                        languageId: val.id
+                        languageId: val.id,
+                        type: this.activeIndex === 2 ? 1 : 2
                     }
                     language_colcell_reset(data).then(res => {
                         this.getList()

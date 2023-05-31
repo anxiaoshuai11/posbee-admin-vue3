@@ -12,9 +12,8 @@
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(item.id)">{{ $t('reset')
-                                    }}</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(item.id)">清空</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleReset(item)">填入默认语言</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(item)">清空</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>
