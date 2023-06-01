@@ -290,7 +290,7 @@
                         materialPriceHideExtendEnable: 0,
                         merchantId: this.merchantDetail.merchantId,
                         ...setForm,
-                        printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify('[]') : JSON.stringify(setForm.printerNums)
+                        printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify([]) : JSON.stringify(setForm.printerNums)
                     }
                     if (this.actionPopup.menuId) {
                         this.updateMenuFun(params)

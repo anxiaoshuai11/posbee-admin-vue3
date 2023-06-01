@@ -145,7 +145,7 @@
                         ...setForm,
                         ...priceTaxForm.form,
                         salesClassId: setForm.salesClassExtendEnable === 1 ? '' : setForm.salesClassId,
-                        printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify('[]') : JSON.stringify(setForm.printerNums),
+                        printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify([]) : JSON.stringify(setForm.printerNums),
                         showSort: this.showSort,
                     }
                     //编辑

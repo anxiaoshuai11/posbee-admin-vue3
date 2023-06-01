@@ -41,14 +41,21 @@
                     <b-row>
                         <b-col lg="6" md="6" sm="12">
                             <b-form-group label="就餐方式">
-                                <v-select
-                                    v-model="diningStyle"
-                                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                                    label="label"
-                                    :options="diningStyleOption"
-                                    placeholder="方案类型"
-                                    multiple
-                                />
+                                <validation-provider
+                                    #default="{ errors }"
+                                    name="就餐方式"
+                                    rules="required"
+                                >
+                                    <v-select
+                                        v-model="diningStyle"
+                                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                        label="label"
+                                        :options="diningStyleOption"
+                                        placeholder="就餐方式"
+                                        multiple
+                                    />
+                                    <small class="text-danger">{{ errors[0] }}</small>
+                                </validation-provider>
                             </b-form-group>
                         </b-col>
                         <b-col lg="6" md="6" sm="12">
@@ -102,6 +109,13 @@
                                     placeholder="请选择语言"
                                     multiple
                                 />
+                                <b-popover
+                                    target="language-select-tip"
+                                    triggers="hover"
+                                    placement="top"
+                                >
+                                    <div>已选择的语言，长按后支持切换语言的位置</div>
+                                </b-popover>
                             </b-col>
                         </b-row>
                         <b-row class="mt-20" v-show="language.length">
@@ -148,6 +162,13 @@
                                 inline
                             >
                             </b-form-checkbox>
+                            <b-popover
+                                target="online-print-order-tip"
+                                triggers="hover"
+                                placement="top"
+                            >
+                                <div>启动线上订单打印后，该打印方案关联的打印机将可以打印线上订单。</div>
+                            </b-popover>
                         </b-col>
                         <b-col lg="4" md="4" sm="12" class="d-flex align-items-center">
                             <div>图片模式</div>
@@ -160,6 +181,13 @@
                                 inline
                             >
                             </b-form-checkbox>
+                            <b-popover
+                                target="print-image-tip"
+                                triggers="hover"
+                                placement="top"
+                            >
+                                <div>如果您打印出来会出现乱码或者字体大小出现变形等，可以选择图片模式。</div>
+                            </b-popover>
                         </b-col>
                         <b-col lg="4" md="4" sm="12" class="d-flex align-items-center" v-if="schemeType && schemeType.value === 2">
                             <div>单品打印</div>
@@ -171,6 +199,13 @@
                                 inline
                             >
                             </b-form-checkbox>
+                            <b-popover
+                                target="single-print-tip"
+                                triggers="hover"
+                                placement="top"
+                            >
+                                <div>单品打印：为一个订单中每个菜品分单打印。如果不开启单品打印，则一个订单即整单打印。</div>
+                            </b-popover>
                         </b-col>
                     </b-row>
                     <b-row class="mt-40">
@@ -192,7 +227,7 @@
                                         <span class="ml-40">签字栏下划线展示</span>
                                         <b-form-checkbox
                                             class="ml-20"
-                                            :checked="item.checked"
+                                            v-model="item.checked"
                                             name="print-image"
                                             switch
                                             inline
@@ -204,43 +239,25 @@
                             <b-form-checkbox
                                 class="mt-20"
                                 v-if="schemeType && schemeType.value === 2"
+                                v-for="item in receiptOptions"
+                                :key="item.value"
                                 v-model="receipt"
-                                :value="3"
-                            >后厨菜单小票
+                                :value="item.value"
+                            >{{item.label}}
                             </b-form-checkbox>
                             <b-form-checkbox
                                 class="mt-20"
                                 v-if="schemeType && schemeType.value === 3"
+                                v-for="item in receiptOptions"
                                 v-model="receipt"
-                                :value="4"
-                            >餐品标签小票
+                                :value="item.value"
+                            >{{item.label}}
                             </b-form-checkbox>
                         </b-col>
                     </b-row>
                 </validation-observer>
             </b-col>
         </b-row>
-        <b-popover
-            target="language-select-tip"
-            triggers="hover"
-            placement="top"
-        >
-           <div>已选择的语言，长按后支持切换语言的位置</div>
-        </b-popover>
-        <b-popover
-            target="online-print-order-tip"
-            triggers="hover"
-            placement="top"
-        >
-            <div>启动线上订单打印后，该打印方案关联的打印机将可以打印线上订单。</div>
-        </b-popover>
-        <b-popover
-            target="print-image-tip"
-            triggers="hover"
-            placement="top"
-        >
-            <div>如果您打印出来会出现乱码或者字体大小出现变形等，可以选择图片模式。</div>
-        </b-popover>
     </Modal>
 </template>
 
@@ -248,15 +265,18 @@
     import draggable from 'vuedraggable'
     import {mapState} from 'vuex'
     import {language_list} from '@/api/modules/language'
+    import {printing_create} from '@/api/modules/print'
 
     export default {
         components: {
             draggable
         },
         data() {
-            this.receiptOptions = [
-                {label: '商家联', value: 1, checked: false},
-                {label: '顾客联', value: 2, checked: false},
+            this.receiptArr = [
+                {schemeType: 1, label: '商家联', value: 1, checked: false},
+                {schemeType: 1, label: '顾客联', value: 2, checked: false},
+                {schemeType: 2, label: '后厨菜单小票', value: 3},
+                {schemeType: 3, label: '餐品标签小票', value: 4},
             ]
             return {
                 visible: false,
@@ -265,13 +285,15 @@
                 schemeName: undefined,
                 //方案类型
                 schemeType: undefined,
+                //就餐方式
                 diningStyle: undefined,
                 printSize: "3 1/8'' X 230'",
                 cueTone:  {label: '无提示音', value: 0},
                 copies:  {label: '1份', value: 1},
                 language: [],
                 //小票
-                receipt: undefined
+                receipt: undefined,
+                receiptOptions: []
             }
         },
         computed:  {
@@ -288,6 +310,16 @@
                 if(newVal){
                     this.getLanguageList()
                     this.schemeType = this.typeOption[0]
+                    this.diningStyle = JSON.parse(JSON.stringify(this.diningStyleOption))
+                }else {
+                    Object.assign(this.$data, this.$options.data())
+                }
+            },
+            schemeType() {
+                const {schemeType} = this
+                this.receipt = []
+                if(schemeType) {
+                    this.receiptOptions = this.receiptArr.filter(item => item.schemeType === schemeType.value)
                 }
             }
         },
@@ -317,10 +349,47 @@
             },
             submitFun() {
                 this.$refs['newPrint'].validate().then(success => {
-                    console.log("====success", success)
                     if(!success) {
                         return
                     }
+                    const {
+                        cueTone,
+                        copies,
+                        printSize,
+                        schemeType,
+                        receipt,
+                        receiptOptions
+                    } = this
+
+                    let extendJson = JSON.stringify({
+                        cueTone,
+                        copies,
+                        printSize,
+                        receiptOptions,
+                        receipt,
+                        type: schemeType?.value
+                    })
+                    let dingStyleIds = JSON.stringify(this.diningStyle?.map(item => {
+                        return item.value
+                    }))
+                    let languageIds = JSON.stringify(this.language.map(item => {
+                        return item.id
+                    }))
+                    printing_create({
+                        //就餐方式ids
+                        dingStyleIds,
+                        //扩展json
+                        extendJson,
+                        languageIds,
+                        merchantId: this.merchantDetail.merchantId,
+                        name: this.schemeName,
+                        type: schemeType?.value,
+                        // printerType: 1,
+                        // printerIp: ''
+                    }).then(res => {
+                        this.$message.success()
+                        this.visible = false
+                    })
                 })
             },
             dragStartFun() {

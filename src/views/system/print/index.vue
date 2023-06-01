@@ -48,7 +48,7 @@
     import Search from './components/Search'
     import ActionModal from './components/ActionModal'
     import {mapState} from 'vuex'
-    import {product_printing_list} from '@/api/modules/print'
+    import {printing_list} from '@/api/modules/print'
 
     export default {
         components: {
@@ -92,7 +92,7 @@
         methods: {
             productPrintingList() {
                 const {searchForm, merchantDetail} = this
-                product_printing_list({
+                printing_list({
                     dingStyleId: searchForm.diningStyle?.value || '',
                     merchantId: merchantDetail.merchantId,
                     name: searchForm.name,

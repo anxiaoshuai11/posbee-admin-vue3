@@ -76,7 +76,7 @@
 
 <script>
   import {salesclass_list} from '@/api/modules/product'
-  import {product_printing_list} from '@/api/modules/print'
+  import {printing_list} from '@/api/modules/print'
   import AddTimeModal from '../../../components/AddTimeModal'
   import ActionsModal from '../../../sales/components/ActionsModal'
   import TimeTable from '../../../components/TimeTable'
@@ -154,7 +154,7 @@
             list
           }),
           // printerExtendEnable: 1,
-          printerNums: printerNums ? JSON.stringify(printerNums) : JSON.stringify('[]')
+          printerNums: printerNums ? JSON.stringify(printerNums) : JSON.stringify([])
         }
       }
     },
@@ -205,7 +205,7 @@
       },
       //获取商家打印方案列表
       productPrintingList() {
-        product_printing_list({
+        printing_list({
           dingStyleId: 0,
           merchantId: this.merchantDetail.merchantId,
           name: '',

@@ -16,7 +16,7 @@
 
 <script>
   import {mapState} from 'vuex'
-  import {product_printing_list} from '@/api/modules/print'
+  import {printing_list} from '@/api/modules/print'
   export default {
     props: {
       initData: {
@@ -54,7 +54,7 @@
       },
       //获取商家打印方案列表
       productPrintingList() {
-        product_printing_list({
+        printing_list({
           dingStyleId: 0,
           merchantId: this.merchantDetail.merchantId,
           name: '',

@@ -153,7 +153,7 @@
 
 <script>
     import ActionsModal from '../../../sales/components/ActionsModal'
-    import {product_printing_list} from '@/api/modules/print'
+    import {printing_list} from '@/api/modules/print'
     import {mapState} from 'vuex'
     import {
         salesclass_list,
@@ -280,7 +280,7 @@
             },
             //获取商家打印方案列表
             productPrintingList() {
-                product_printing_list({
+                printing_list({
                     dingStyleId: 0,
                     merchantId: this.merchantDetail.merchantId,
                     name: '',
