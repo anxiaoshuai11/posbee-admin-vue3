@@ -79,8 +79,11 @@
           ...mapState('print', ['typeOption', 'diningStyleOption'])
         },
         watch: {
-            form(newVal) {
-                this.$emit('input', newVal)
+            form: {
+                handler(newVal) {
+                    this.$emit('input', newVal)
+                },
+                deep: true
             }
         },
         methods: {

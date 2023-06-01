@@ -159,7 +159,7 @@
             ...optionForm,
             merchantId: this.merchantDetail.merchantId,
             //打印机编号集,数组[1,2,3]
-            printerNums:printerNums ? JSON.stringify(printerNums) : JSON.stringify('[]')
+            printerNums:printerNums ? JSON.stringify(printerNums) : JSON.stringify([])
           }
           if(this.actionPopup.id) {
             this.materialUpdateFun(params)
