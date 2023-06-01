@@ -17,3 +17,12 @@ export function printing_create(data) {
         data
     })
 }
+
+//删除商家打印方案[打印机-打印方案列表]/printing/remove
+export function printing_remove(data) {
+    return request({
+        url: `printing/remove`,
+        method: 'delete',
+        data
+    })
+}

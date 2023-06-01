@@ -218,7 +218,7 @@
                                 rules="required"
                             >
                                 <div class="d-flex align-items-center mt-20" v-for="item in receiptOptions" :key="item.value">
-                                    <b-form-checkbox-group  v-model="receipt">
+                                    <b-form-checkbox-group  v-model="receiptIds">
                                         <b-form-checkbox :value="item.value">
                                             <span>{{item.label}}</span>
                                         </b-form-checkbox>
@@ -241,7 +241,7 @@
                                 v-if="schemeType && schemeType.value === 2"
                                 v-for="item in receiptOptions"
                                 :key="item.value"
-                                v-model="receipt"
+                                v-model="receiptIds"
                                 :value="item.value"
                             >{{item.label}}
                             </b-form-checkbox>
@@ -249,7 +249,7 @@
                                 class="mt-20"
                                 v-if="schemeType && schemeType.value === 3"
                                 v-for="item in receiptOptions"
-                                v-model="receipt"
+                                v-model="receiptIds"
                                 :value="item.value"
                             >{{item.label}}
                             </b-form-checkbox>
@@ -292,7 +292,7 @@
                 copies:  {label: '1份', value: 1},
                 language: [],
                 //小票
-                receipt: undefined,
+                receiptIds: undefined,
                 receiptOptions: []
             }
         },
@@ -317,7 +317,7 @@
             },
             schemeType() {
                 const {schemeType} = this
-                this.receipt = []
+                this.receiptIds = []
                 if(schemeType) {
                     this.receiptOptions = this.receiptArr.filter(item => item.schemeType === schemeType.value)
                 }
@@ -341,7 +341,7 @@
                 const {merchantId} = this.merchantDetail
 
                 language_list(merchantId).then(res => {
-                    if(res?.length){
+                    if(res?.length) {
                         this.languageOption = res
                         this.language = [res[0]]
                     }
@@ -357,7 +357,7 @@
                         copies,
                         printSize,
                         schemeType,
-                        receipt,
+                        receiptIds,
                         receiptOptions
                     } = this
 
@@ -366,7 +366,7 @@
                         copies,
                         printSize,
                         receiptOptions,
-                        receipt,
+                        receiptIds,
                         type: schemeType?.value
                     })
                     let dingStyleIds = JSON.stringify(this.diningStyle?.map(item => {
@@ -387,6 +387,7 @@
                         // printerType: 1,
                         // printerIp: ''
                     }).then(res => {
+                        this.$bus.$emit('productPrintingList')
                         this.$message.success()
                         this.visible = false
                     })
