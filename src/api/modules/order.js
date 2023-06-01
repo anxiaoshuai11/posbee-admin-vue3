@@ -22,6 +22,24 @@ export function order_refund_post(data) {
     })
 }
 
+//获取退款信息
+export function order_refund_info(params) {
+    return request({
+        url: `order/refund/info`,
+        method: 'get',
+        params,
+    })
+}
+
+//更新订单状态
+export function order_status_update(data) {
+    return request({
+        url: `order/status`,
+        method: 'post',
+        data,
+    })
+}
+
 
 //==================================================================订单 基础设置
 
