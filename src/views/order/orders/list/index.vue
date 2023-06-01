@@ -115,11 +115,11 @@ export default {
       ],
       tableColumns: [
         { key: 'check', label: '', i18Label: '' },
-        { key: 'createTime', label: '创建时间', i18Label: '创建时间', active: true },
+        { key: 'createTime', label: '下单时间', i18Label: '下单时间', active: true },
         { key: 'orderSort', label: '订单序号', i18Label: '订单序号', active: true },
         { key: 'orderSn', label: '订单号', i18Label: '订单号', active: true },
         { key: 'userInfo', label: '客户信息', i18Label: 'customerInfo', active: true },
-        { key: 'orderDetail', label: '订单详情', i18Label: 'orderDetail', active: true },
+        // { key: 'orderDetail', label: '订单详情', i18Label: 'orderDetail', active: true },
         { key: 'totalAmount', label: '总计', i18Label: '总计', active: true },
         { key: 'orderStatus', label: '订单状态', i18Label: 'orderStatus', active: true },
         { key: 'payType', label: '支付方式', i18Label: '支付方式', active: true },
@@ -127,18 +127,22 @@ export default {
         { key: 'actions', label: '操作', i18Label: 'actions', stickyColumn: true },
       ],
       tableData: [
-        {
-          userInfo: { username: "lili", mobile: "215011" },
-          orderId: "212111654",
-          orderDetail: "#1",
-          orderSort: "#1",
-          orderSn: '01',
-          createTime: 1684131101728,
-          orderDetail: '',
-          totalAmount: '$60',
-          orderStatus: { orderType: 4, payStatus: 2 },
-          payType: 2,
-        },
+        // 假数据
+        // {
+        //   mobile: "215011",
+        //   username: "lili",
+        //   orderId: "212111654",
+        //   orderDetail: "#1",
+        //   orderSort: "#1",
+        //   orderSn: '01',
+        //   createTime: 1684131101728,
+        //   orderDetail: '',
+        //   totalAmount: '$60',
+        //   orderType: 2,
+        //   payStatus: 2,
+        //   payType: 2,
+        //   note:'wu'
+        // },
       ],
       defaultColumns: [],
       totalRows: 0,
@@ -263,10 +267,10 @@ export default {
         }
 
       }
-      console.log(params, 'params');
       order_list(params).then(res => {
-        if (res) {
-          this.tableData = res.allList
+        if (res.list) {
+      
+          this.tableData = res.list
           this.totalRows = res.total || 0
         }
       })
