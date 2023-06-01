@@ -33,3 +33,19 @@ export function printing_copy(id) {
         method: 'post',
     })
 }
+//获取商家打印方案详情[打印机-编辑打印方案]/printing/detail/{id}
+export function printing_detail(id) {
+    return request({
+        url: `printing/detail/${id}`,
+        method: 'post',
+    })
+}
+
+//修改商家打印方案[打印机-编辑打印方案]/printing/update
+export function printing_update(data) {
+    return request({
+        url: `printing/update`,
+        method: 'put',
+        data
+    })
+}
