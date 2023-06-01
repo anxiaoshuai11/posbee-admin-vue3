@@ -3,18 +3,9 @@
         <div class="w-100 px-40 pt-40 d-flex justify-content-between">
             <SubTitle title="多语言管理"></SubTitle>
             <div>
-                <b-button
-                    variant="primary"
-                    class="mr-20 px-40"
-                    @click="$refs.ImportPopup.visible = true"
-                >导入
+                <b-button variant="primary" class="mr-20 px-40" @click="$refs.ImportPopup.visible = true">导入
                 </b-button>
-                <SubmitButton
-                    text="导出"
-                    class="px-40"
-                    variant="success"
-                    :loading="exportLoading"
-                    @click="exportFun"
+                <SubmitButton text="导出" class="px-40" variant="success" :loading="exportLoading" @click="exportFun"
                     loadingText="导出中">
                 </SubmitButton>
             </div>
@@ -36,52 +27,52 @@
     </div>
 </template>
 <script>
-    import MenuTab from "./components/MenuTab.vue"
-    import Dingstyle from "./components/Dingstyle.vue"
-    import QuickTasb from './components/QuickTabs.vue'
-    import LanguageModal from "./components/LanguageModal.vue"
-    import ImportPopup from '../components/ImportPopup'
-    import {mapState} from 'vuex'
-    import {language_export} from '@/api/modules/language'
-    import {exportFileFun} from '@/utils/export'
+import MenuTab from "./components/MenuTab.vue"
+import Dingstyle from "./components/Dingstyle.vue"
+import QuickTasb from './components/QuickTabs.vue'
+import LanguageModal from "./components/LanguageModal.vue"
+import ImportPopup from '../components/ImportPopup'
+import { language_export } from '@/api/modules/language'
+import { exportFileFun } from '@/utils/export'
+import { mapState } from 'vuex'
 
-    export default {
-        components: {
-            MenuTab,
-            Dingstyle,
-            LanguageModal,
-            ImportPopup,
-            QuickTasb
+export default {
+    components: {
+        MenuTab,
+        Dingstyle,
+        LanguageModal,
+        ImportPopup,
+        QuickTasb
+    },
+    data() {
+        return {
+            tabArr: [
+                { text: '菜单' },
+                { text: '就餐方式' },
+                { text: '快速备注' },
+                { text: '退款原因' },
+            ],
+            activeIndex: 0,
+            exportLoading: false,
+        };
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+    },
+    methods: {
+        languageManager() {
+            this.$refs.languageModal.visible = true
         },
-        data() {
-            return {
-                tabArr: [
-                    {text: '菜单'},
-                    {text: '就餐方式'},
-                    {text: '快速备注'},
-                    {text: '退款原因'},
-                ],
-                activeIndex: 0,
-                exportLoading: false
-            };
+        exportFun() {
+            this.exportLoading = true
+            const { merchantId } = this.merchantDetail
+            language_export(merchantId).then(response => {
+                exportFileFun(response, 'Language_export.xlsx')
+                this.exportLoading = false
+            }).catch(err => {
+                this.exportLoading = false
+            })
         },
-        computed: {
-          ...mapState('user', ['merchantDetail'])
-        },
-        methods: {
-            languageManager() {
-                this.$refs.languageModal.visible = true
-            },
-            exportFun() {
-                this.exportLoading = true
-                const {merchantId} = this.merchantDetail
-                language_export(merchantId).then(response => {
-                    exportFileFun(response, 'Language_export.xlsx')
-                    this.exportLoading = false
-                }).catch(err => {
-                    this.exportLoading = false
-                })
-            }
-        }
     }
+}
 </script>
