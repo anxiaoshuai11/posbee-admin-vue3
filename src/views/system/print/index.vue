@@ -22,7 +22,7 @@
             :empty-text="$t('tableNoData')"
         >
             <template #cell(actions)="{item}">
-                <b-button variant="flat-primary" class="p-0" @click="">复制</b-button>
+                <b-button variant="flat-primary" class="p-0" @click="copyFun(item.id)">复制</b-button>
                 <b-button variant="flat-primary" class="p-0 ml-24" @click="">编辑</b-button>
                 <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item.id)">删除</b-button>
             </template>
@@ -37,7 +37,8 @@
     import {mapState} from 'vuex'
     import {
         printing_list,
-        printing_remove
+        printing_remove,
+        printing_copy
     } from '@/api/modules/print'
 
     export default {
@@ -138,6 +139,21 @@
                             id: val,
                             merchantId: this.merchantDetail.merchantId
                         }).then(res => {
+                            showSubmitLoading(false)
+                            hideModal()
+                            this.$message.success()
+                            this.productPrintingList()
+                        })
+                    }
+                })
+            },
+            copyFun(id) {
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: '确认要复制该打印机方案？',
+                    confirmCallback: ({hideModal, showSubmitLoading}) => {
+                        showSubmitLoading(true)
+                        printing_copy(id).then(res => {
                             showSubmitLoading(false)
                             hideModal()
                             this.$message.success()

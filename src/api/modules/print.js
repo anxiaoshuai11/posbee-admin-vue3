@@ -26,3 +26,10 @@ export function printing_remove(data) {
         data
     })
 }
+//复制已有商家打印方案[打印机-打印方案列表]/printing/copy/{id}
+export function printing_copy(id) {
+    return request({
+        url: `printing/copy/${id}`,
+        method: 'post',
+    })
+}
