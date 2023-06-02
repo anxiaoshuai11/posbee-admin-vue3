@@ -13,7 +13,7 @@
                                     :fields="taxTableColumns1" show-empty primary-key="id" no-sort-reset hover
                                     :empty-text="$t('tableNoData')">
                                     <template #cell(index)="{ item, index }">
-                                        <div v-if="index === taxList1.length - 1">免税</div>
+                                        <div v-if="item.isTaxExempt">免税</div>
                                         <div v-else>{{ index + 1 }}</div>
                                     </template>
                                     <!-- 税名称 -->
@@ -29,7 +29,7 @@
                                     <template #cell(taxRate)="{ item, index }">
                                         <validation-provider #default="{ errors }" name="taxRate" rules="positive">
                                             <b-input-group append="%" class="input-group-merge">
-                                                <b-form-input v-if="index === taxList1.length - 1" :readonly="true"
+                                                <b-form-input v-if="item.isTaxExempt" :readonly="true"
                                                     v-model="item.taxRate" />
                                                 <b-form-input v-else v-model="item.taxRate" />
                                             </b-input-group>
@@ -42,9 +42,8 @@
                                     </template>
                                     <!-- 操作 -->
                                     <template #cell(actions)="{ item, index }">
-                                        <b-form-checkbox v-if="index === taxList1.length - 1" v-model="item.isTaxExempt"
-                                            name="check-button" switch inline
-                                            @change="feeTaxSwtichBtn(1, item.isTaxExempt)">
+                                        <b-form-checkbox v-if="item.isTaxExempt" v-model="item.taxEnable"
+                                            name="check-button" switch inline @change="feeTaxSwtichBtn(1, item.taxEnable)">
                                         </b-form-checkbox>
                                         <b-button v-else variant="flat-danger" class="p-0"
                                             @click="deleteGroup(index, item.taxId)">删除</b-button>
@@ -55,7 +54,7 @@
                                     :fields="taxTableColumns2" show-empty primary-key="id" no-sort-reset hover
                                     :empty-text="$t('tableNoData')">
                                     <template #cell(index)="{ item, index }">
-                                        <div v-if="index === taxList2.length - 1">免税</div>
+                                        <div v-if="item.isTaxExempt">免税</div>
                                         <div v-else>{{ index + 1 }}</div>
                                     </template>
                                     <!-- 税名称 -->
@@ -71,7 +70,7 @@
                                     <!-- 堂食 -->
                                     <template #cell(dineInRate)="{ item, index }">
                                         <b-input-group append="%" class="input-group-merge">
-                                            <b-form-input v-if="index === taxList2.length - 1" :readonly="true"
+                                            <b-form-input v-if="item.isTaxExempt" :readonly="true"
                                                 v-model="item.dineInRate" />
                                             <b-form-input v-else type="number" v-model="item.dineInRate" />
                                         </b-input-group>
@@ -79,7 +78,7 @@
                                     <!-- 自提/车道自提 -->
                                     <template #cell(pickupRate)="{ item, index }">
                                         <b-input-group append="%" class="input-group-merge">
-                                            <b-form-input v-if="index === taxList2.length - 1" :readonly="true"
+                                            <b-form-input v-if="item.isTaxExempt" :readonly="true"
                                                 v-model="item.pickupRate" />
                                             <b-form-input v-else type="number" v-model="item.pickupRate" />
                                         </b-input-group>
@@ -87,7 +86,7 @@
                                     <!-- 外卖 -->
                                     <template #cell(deliveryRate)="{ item, index }">
                                         <b-input-group append="%" class="input-group-merge">
-                                            <b-form-input v-if="index === taxList2.length - 1" :readonly="true"
+                                            <b-form-input v-if="item.isTaxExempt" :readonly="true"
                                                 v-model="item.deliveryRate" />
                                             <b-form-input v-else v-model="item.deliveryRate" />
                                         </b-input-group>
@@ -98,9 +97,8 @@
                                     </template>
                                     <!-- 操作 -->
                                     <template #cell(actions)="{ item, index }">
-                                        <b-form-checkbox v-if="index === taxList2.length - 1" v-model="item.isTaxExempt"
-                                            name="check-button" switch inline
-                                            @change="feeTaxSwtichBtn(2, item.isTaxExempt)">
+                                        <b-form-checkbox v-if="item.isTaxExempt" v-model="item.taxEnable"
+                                            name="check-button" switch inline @change="feeTaxSwtichBtn(2, item.taxEnable)">
                                         </b-form-checkbox>
                                         <b-button v-else variant="flat-danger" class="p-0"
                                             @click="deleteGroup(index, item.taxId)">删除</b-button>
@@ -175,19 +173,14 @@ export default {
         }
     },
     data() {
-        return {
-            visible: false,
-            roundingType: null,
-            taxCalculateType: null,
-            noTaxEnable: true,
-            taxTableColumns1: [
-                { key: 'index', label: '#' },
-                { key: 'taxName', label: '税名称' },
-                { key: 'taxRate', label: '税率' },
-                { key: 'remark', label: '备注' },
-                { key: 'actions', label: '操作' },
-            ],
-            taxTableColumns2: [
+        this.taxTableColumns1 = [
+            { key: 'index', label: '#' },
+            { key: 'taxName', label: '税名称' },
+            { key: 'taxRate', label: '税率' },
+            { key: 'remark', label: '备注' },
+            { key: 'actions', label: '操作' },
+        ],
+            this.taxTableColumns2 = [
                 { key: 'index', label: '#' },
                 { key: 'taxName', label: '税名称' },
                 { key: 'dineInRate', label: '堂食' },
@@ -195,7 +188,12 @@ export default {
                 { key: 'deliveryRate', label: '外卖' },
                 { key: 'remark', label: '备注' },
                 { key: 'actions', label: '操作' },
-            ],
+            ]
+        return {
+            visible: false,
+            roundingType: null,
+            taxCalculateType: null,
+            noTaxEnable: true,
             taxList1: [],
             taxList2: [],
             modeOptions: [
@@ -210,10 +208,10 @@ export default {
                 { text: "向上取整", value: 4 },
             ],
             roundingCardOptions: [
-                { title: "半偶数舍入", a: "$0.112 -> $0.11",b: '$0.115 -> $0.12', c: '$0.125 -> $0.12' },
-                { title: "四舍五入", a: "$0.112 -> $0.11",b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
-                { title: "向下取整", a: "$0.112 -> $0.11",b: '$0.115 -> $0.11', c: '$0.125 -> $0.12' },
-                { title: "向上取整", a: "$0.112 -> $0.12",b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
+                { title: "半偶数舍入", a: "$0.112 -> $0.11", b: '$0.115 -> $0.12', c: '$0.125 -> $0.12' },
+                { title: "四舍五入", a: "$0.112 -> $0.11", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
+                { title: "向下取整", a: "$0.112 -> $0.11", b: '$0.115 -> $0.11', c: '$0.125 -> $0.12' },
+                { title: "向上取整", a: "$0.112 -> $0.12", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
             ],
             roundingCardActive: null,
         }
@@ -235,37 +233,20 @@ export default {
     methods: {
         getTax() {
             let params = {
-                merchantId: this.userInfo.merchantId
+                merchantId: this.userInfo.merchantId,
+                isAll: true
             }
             payment_tax_get(params).then(res => {
                 this.type = res.taxType
 
 
-                // console.log(, '11');
-                if (res.taxListMap[2].at(-1).isTaxExempt === 0 && ('免税', 'tax exempt') in res.taxListMap[2].at(-1)) {
-                    res.taxListMap[2].push({
-                        deliveryRate: 0,
-                        dineInRate: 0,
-                        isTaxExempt: 1,
-                        pickupRate: 0,
-                        remark: '',
-                        taxName: '免税'
-                    })
-                }
-                if (res.taxListMap[1].at(-1).isTaxExempt === 0 && ('免税', 'tax exempt') in res.taxListMap[1].at(-1)) {
-                    res.taxListMap[1].push({
-                        taxName: '免税',
-                        taxRate: 0,
-                        remark: '',
-                        isTaxExempt: 1,
-                    })
-                }
+
                 this.taxList1 = res.taxListMap[1].map(e => {
-                    e.isTaxExempt = e.isTaxExempt === 1
+                    e.taxEnable = e.taxEnable === 1
                     return e
                 })
                 this.taxList2 = res.taxListMap[2].map(e => {
-                    e.isTaxExempt = e.isTaxExempt === 1
+                    e.taxEnable = e.taxEnable === 1
                     return e
                 })
 
@@ -280,7 +261,6 @@ export default {
                 // 按渠道
                 this.taxList2.splice(this.taxList2.length - 1, 0, {
                     taxName: '',
-                    taxRate: null,
                     dineInRate: null,
                     pickupRate: null,
                     deliveryRate: null,
@@ -351,8 +331,10 @@ export default {
                     confirmCallback: () => {
                         this.type = 2;
                         this.$bus.$emit('confirmModal', { visible: false })
-
                     },
+                    cancelCallback: () => {
+                        this.type = 1;
+                    }
                 })
             } else {
                 this.type = 1;
@@ -376,6 +358,7 @@ export default {
                     },
                     cancelCallback: () => {
                         this.noTaxEnable = !val
+                        this.type === 2 ? this.taxList2.at(-1).taxEnable = !val : this.taxList1.at(-1).taxEnable = !val
                     }
                 })
             } else {
@@ -384,21 +367,18 @@ export default {
         },
         //保存
         submitBtn() {
-            let tax1 = JSON.parse(JSON.stringify(this.taxList1))
-            let tax2 = JSON.parse(JSON.stringify(this.taxList2))
-            tax1.at(-1).isTaxExempt === true ? tax1.at(-1).isTaxExempt = 1 : tax1.at(-1).isTaxExempt = 0
-            tax2.at(-1).isTaxExempt === true ? tax2.at(-1).isTaxExempt = 1 : tax2.at(-1).isTaxExempt = 0
+            let taxArr;
+            this.type === 1 ? taxArr = JSON.parse(JSON.stringify(this.taxList1)) : taxArr = JSON.parse(JSON.stringify(this.taxList2))
+            taxArr.at(-1).taxEnable ? taxArr.at(-1).taxEnable = 1 : taxArr.at(-1).taxEnable = 0
             let data = {
                 merchantId: this.userInfo.merchantId,
                 noTaxEnable: this.noTaxEnable ? 1 : 0,
                 roundingType: this.roundingType,
                 taxCalculateType: this.taxCalculateType,
                 type: this.type,
-                taxDTOList: this.type == 1 ? tax1 : tax2,
+                taxDTOList: taxArr,
                 verifyCode: this.verifyCode || ''
             }
-            console.log(data, '保存');
-            return
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 title: "重要提示",

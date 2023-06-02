@@ -52,7 +52,8 @@
                         <LineTitle title="配送范围" class="mt-2"></LineTitle>
                         <validation-provider #default="{ errors }" name="deliveryRange" rules="required|postivedigits">
                             <b-input-group append="miles" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="number" v-model="list.deliveryRange" />
+                                <b-form-input type="number" v-model="list.deliveryRange"
+                                    @input="(val) => handleRangeChange(val)" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
@@ -107,10 +108,6 @@ export default {
         return {
             map: '',
             editMap: '',
-            marker: '',
-            google: '',
-            infoWindow: '',
-
             dialogVisible: false,
             //起送价
             minOrderAmount: null,
@@ -136,79 +133,74 @@ export default {
         //地图初始化
         initMap() {
             loader.load().then((google) => {
-                this.google = google
-                // 获取当前位置
-
-                const locationButton = document.createElement("button");
-                locationButton.textContent = "Pan to Current Location";
-                locationButton.classList.add("custom-map-control-button");
-                this.map.controls[google.maps.ControlPosition.TOP_CENTER].push(locationButton);
-                locationButton.addEventListener("click", () => {
-                    if (navigator.geolocation) {
-                        console.log(navigator.geolocation, 'position');
-                        navigator.geolocation.getCurrentPosition(
-                            (position) => {
-                                const pos = {
-                                    lat: position.coords.latitude,
-                                    lng: position.coords.longitude,
-                                };
-                                this.map = new google.maps.Map(document.getElementById('map'), {
-                                    center: pos,
-                                    zoom: 14,
-                                })
-                                this.marker = new google.maps.Marker({
-                                    position: pos,
-                                    map: this.map
-                                })
-                                new google.maps.Circle({
-                                    strokeColor: '#25b2ee',
-                                    strokeOpactiy: 0.9,
-                                    strokeWeight: 2,
-                                    fillColor: '#25b2ee',
-                                    fillOpactiy: 0.2,
-                                    map: this.map,
-                                    center: pos,
-                                    radius: this.maxDeliveryRange * 1000 || 1000,
-                                })
-                               
-                            }
-                        );
+                navigator.geolocation.getCurrentPosition(pos => {
+                    let curPos = {
+                        lat: pos.coords.latitude,
+                        lng: pos.coords.longitude
                     }
-                });
+                    this.map = new google.maps.Map(document.getElementById('map'), {
+                        center: curPos,
+                        zoom: 12,
+                    })
+                    new google.maps.Marker({
+                        position: curPos,
+                        map: this.map
+                    })
+                    new google.maps.Circle({
+                        strokeColor: '#25b2ee',
+                        strokeOpactiy: 0.9,
+                        strokeWeight: 2,
+                        fillColor: '#25b2ee',
+                        fillOpactiy: 0.2,
+                        map: this.map,
+                        center: curPos,
+                        radius: this.maxDeliveryRange * 1000 || 1000,
 
-
+                    })
+                })
             }).catch(e => { })
 
 
         },
-        //地图初始化
-        singleMap() {
-            let center = {
-                lat: 40.71428,
-                lng: -73.998672
-            }
+        //编辑地图初始化
+        singleMap(val) {
             loader.load().then((google) => {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    let curPos = {
+                        lat: pos.coords.latitude,
+                        lng: pos.coords.longitude
+                    }
+                    this.editMap = new google.maps.Map(document.getElementById('editMap'), {
+                        center: curPos,
+                        zoom: 12,
+                    })
+                    new google.maps.Marker({
+                        position: curPos,
+                        map: this.editMap
+                    })
+                    new google.maps.Circle({
+                        strokeColor: '#25b2ee',
+                        strokeOpactiy: 0.9,
+                        strokeWeight: 2,
+                        fillColor: '#25b2ee',
+                        fillOpactiy: 0.2,
+                        map: this.editMap,
+                        center: curPos,
+                        radius: this.list.deliveryRange * 1000 || val * 1000 || 1000,
+                        editable: true
+                    })
+                    google.maps.event.addListener(circle, 'radius_changed', () => {
+                        let range = (circle.getRadius() / 1000).toFixed(2)
+                        this.list.deliveryRange = range
 
-                this.editMap = new google.maps.Map(document.getElementById('editMap'), {
-                    center: center,
-                    zoom: 14,
+                    })
                 })
-                this.marker = new google.maps.Marker({
-                    position: center,
-                    map: this.editMap
-                })
-                new google.maps.Circle({
-                    strokeColor: '#25b2ee',
-                    strokeOpactiy: 0.9,
-                    strokeWeight: 2,
-                    fillColor: '#25b2ee',
-                    fillOpactiy: 0.2,
-                    map: this.editMap,
-                    center: center,
-                    radius: this.maxDeliveryRange * 1000 || 1000,
-                })
-                console.log(this.editMap, '>>>>>');
             }).catch(e => { })
+        },
+        handleRangeChange(val) {
+            setTimeout(() => {
+                this.singleMap(val)
+            }, 1500);
         },
         //获取数据
         getDeliver() {

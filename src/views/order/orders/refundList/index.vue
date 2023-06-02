@@ -124,7 +124,7 @@
                 </template>
 
             </b-table>
-            <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => { }" />
+            <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
         </div>
 
@@ -156,7 +156,7 @@ import {
 import { mapState } from 'vuex'
 import { formatAMPM } from '@/utils/time'
 import vSelect from 'vue-select'
-import RefundModal from './components/RefundModal.vue'
+import RefundModal from './components/RefundAndDetailModal.vue'
 export default {
     components: {
         vSelect,
@@ -178,21 +178,7 @@ export default {
             refundType: '',
             reufndReason: '',
             selectedArr: [],
-            tableData: [
-                {
-                    mobile: "22553355",
-                    orderId: 0,
-                    orderSn: "#222222111545",
-                    refundAmount: 30.99,
-                    refundId: 0,
-                    refundReason: "不想要了",
-                    refundSn: "#222222222222",
-                    refundStatus: 3,
-                    refundType: 2,
-                    username: "Test 11",
-                    createTime: 1685079509882
-                }
-            ],
+            tableData: [],
             defaultColumns: [],
             tableColumns: [
                 { key: 'check', label: '' },
@@ -277,7 +263,7 @@ export default {
 
     mounted() {
         this.defaultColumns = this.tableColumns
-        // this.getList()
+        this.getList()
     },
     methods: {
         mobileDateChange() { },
@@ -326,7 +312,11 @@ export default {
         },
         refundRetry(){
             this.$refs.RefundModal.visible = true
-        }
+        },
+        paginationFun(val) {
+        this.pagination = val
+        this.getList()
+      },
     }
 }
 

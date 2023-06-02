@@ -6,17 +6,18 @@
             <b-row>
                 <b-col lg="12" md="12" sm="12">
                     <b-table ref="dragTable" class="border-e6e6e6 w-100" :items="sortList" responsive="lg"
-                        :fields="tableColumns" primary-key="sort" no-sort-reset hover :empty-text="$t('tableNoData')">
-                        <template #cell(sort)="{ item }">
+                        :fields="tableColumns" primary-key="_tabId" no-sort-reset hover :empty-text="$t('tableNoData')">
+                        <template #cell()="{ item }">
                             <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
                         </template>
-                        <template #cell(name)="{ item }">
+                        <template #cell(name)="{ item, index }">
                             <b-input-group>
                                 <b-form-input v-model="item.name" placeholder="输入描述" />
                                 <b-input-group-append>
                                     <v-select v-model="item.code" class="w-120"
                                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" :clearable="false"
-                                        :options="codeOptions" @input="(val) => codeChange(val)" placeholder="请选择语言" />
+                                        :options="codeOptions" @input="(val) => codeChange(val, index)"
+                                        placeholder="请选择语言" />
                                 </b-input-group-append>
                             </b-input-group>
                         </template>
@@ -62,13 +63,9 @@ export default {
     data() {
         return {
             visible: false,
-            sortList: [
-                {
-                    sort: 1,
-                    name: '',
-                }
-            ],
-            codeOptions: ['zh', 'en', 'fr', '自定义'],
+            sortList: [],
+            codeOptions: ['zh', 'en', '自定义'],
+            codeOptionsSelected: [],
             submitLoading: false,
             tableColumns: [
                 { key: 'sort', label: '排序' },
@@ -87,9 +84,8 @@ export default {
         ...mapActions('system', ['getLanguageList', 'removeLanguage']),
         beforeOpen() {
             if (this.sortList.length === 0) {
-                console.log('...', this.sortList);
                 this.sortList.push({
-                    sort: this.sortList.length + 1,
+                    _tabId: Date.now(),
                     name: '',
                     merchantId: this.userInfo.merchantId
                 })
@@ -98,6 +94,7 @@ export default {
                 this.initSort(this.$refs.dragTable)
                 //管理语言 列表
                 this.sortList = this.list
+                this.codeOptionsSelected = this.list.map(item => item.code)
             });
 
         },
@@ -106,7 +103,7 @@ export default {
         },
         addBtn() {
             this.sortList.push({
-                sort: this.sortList.length + 1,
+                _tabId: Date.now(),
                 name: '',
                 merchantId: this.userInfo.merchantId
             })
@@ -114,28 +111,26 @@ export default {
         deleteBtn(index, id) {
             if (id) {
                 this.removeLanguage([id])
-                this.$emit('update:list',list)
+                this.$emit('update:list', list)
             }
             this.sortList.splice(index, 1)
+            this.codeOptionsSelected.splice(index, 1)
 
         },
-        // 语言下拉框
-        codeChange(val) {
-            console.log(val, ' ,,,,', this.sortList);
-            let obj
-            obj = this.sortList.find(item => item.code === val.value)
-            if (val.value === '自定义') {
-                obj = false
-            }
-            if (obj) {
+        // 语言下拉框切换
+        codeChange(val, index) {
+            if (this.codeOptionsSelected.includes(val)) {
                 this.$message.show({
                     title: '该语言已添加过',
                     icon: 'none',
                     variant: 'secondary'
                 })
-
+                this.sortList[index].code = ''
+            }else{
+                if(val !== '自定义'){
+                    this.codeOptionsSelected.push(val)
+                }
             }
-            return
         },
         //保存
         savaMoreBtn() {
@@ -144,19 +139,23 @@ export default {
 
             let curIndex = 0
             let maxIndex = 0
+
+            console.log(this.sortList, '???');
+
+            return
             if (arr.length) {
                 maxIndex++
                 this.submitLoading = true
                 language_create(arr).then(res => {
                     curIndex++
                     if (curIndex === maxIndex) {
-                        //
-                        this.$emit('update:list',list)
+                        this.$emit('update:list', list)
+                        this.submitLoading = false
+                        this.$message.success()
+                        this.visible = false
                     }
-                    this.submitLoading = false
-                    this.$message.success()
-                    this.visible = false
-                }).catch( )
+
+                }).catch()
             }
             if (arr2.length) {
                 maxIndex++
@@ -164,31 +163,14 @@ export default {
                 language_update(this.sortList).then(res => {
                     curIndex++
                     if (curIndex === maxIndex) {
-                        //
-                        this.$emit('update:list',list )
+                        this.$emit('update:list', list)
+                        this.submitLoading = false
+                        this.$message.success()
+                        this.visible = false
                     }
-                    this.submitLoading = false
-                    this.$message.success()
-                    this.visible = false
-                }).catch( )
+                }).catch()
 
             }
-            
-            // if (arr.length !== 0) { // 新增
-            //     this.submitLoading = true
-            //     language_create(arr).then(res => {
-            //         this.submitLoading = false
-            //         this.$message.success()
-            //         this.visible = false
-            //     }).catch(err => this.submitLoading = false)
-            // } else { //更新
-            //     this.submitLoading = true
-            //     language_update(this.sortList).then(res => {
-            //         this.submitLoading = false
-            //         this.$message.success()
-            //         this.visible = false
-            //     }).catch(err => this.submitLoading = false)
-            // }
 
 
         }

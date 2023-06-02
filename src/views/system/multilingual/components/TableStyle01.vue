@@ -62,12 +62,8 @@ export default {
     },
     watch: {
         list(res) {
-            let tab = []
-            res.forEach(item => {
-                item['key'] = String(item.id);
-            })
-            tab = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
-            this.tableColumns = tab;
+            console.log(res,'????咋了');
+            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(res);
         },
     },
     mounted() {
