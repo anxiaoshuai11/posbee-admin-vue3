@@ -118,7 +118,6 @@ export default {
         ...this.pagination
       }
       customer_list(data).then(res => {
-        console.log(res, '黑名单');
         this.tableData = res.list
         this.totalRows = res.total
       })
