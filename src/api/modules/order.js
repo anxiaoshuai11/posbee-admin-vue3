@@ -31,10 +31,28 @@ export function order_refund_info(params) {
     })
 }
 
-//更新订单状态
+//更新订单状态(接单 2 -> 取消接单 9)
 export function order_status_update(data) {
     return request({
         url: `order/status`,
+        method: 'post',
+        data,
+    })
+}
+
+//退款列表 退款重试 根据refundId
+export function refund_retry(data) {
+    return request({
+        url: `order/refund/retry`,
+        method: 'post',
+        data,
+    })
+}
+
+//订单列表 退款重试 根据orderId
+export function order_retry_batch(data) {
+    return request({
+        url: `order/refund/retry/batch`,
         method: 'post',
         data,
     })
