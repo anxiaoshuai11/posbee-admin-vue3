@@ -3,7 +3,7 @@
         <b-col lg="7" md="7" sm="12" class="d-flex" :class="removePaddingXClass">
             <div
                 ref="tab"
-                class="tab mx-8 px-12 cursor-pointer user-select-none color666 font-medium-2"
+                class="tab mx-8 px-20 cursor-pointer user-select-none color666 font-medium-2"
                 @click="tabChange(i)"
                 v-for="(item, i) in tabArr"
                 :key="i">

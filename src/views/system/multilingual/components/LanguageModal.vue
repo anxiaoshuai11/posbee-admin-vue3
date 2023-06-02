@@ -113,7 +113,7 @@
             ,
             selectLanguageFun(option, rowIndex) {
                 let curItem = this.sortList[rowIndex]
-
+                //判断是否已经添加过该语言
                 let already = this.sortList.some(item => {
                     if (item.code === 'diy') {
                         return false
@@ -121,6 +121,7 @@
                         return true
                     }
                 })
+
                 if (already) {
                     this.$message.show({
                         title: '该语言已添加过',
