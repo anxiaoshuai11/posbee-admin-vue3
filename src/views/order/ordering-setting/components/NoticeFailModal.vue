@@ -3,7 +3,7 @@
         <div class="p-lg-20 p-md-20">
             <b-row>
                 <b-col lg="12" md="12" sm="12">
-                    <!-- <validation-observer ref="modalTable" #default="{ invalid }"> -->
+                    <validation-observer ref="modalTable" #default="{ invalid }">
                     <b-table v-show="tableList.length" class="border-e6e6e6 w-100" :items="tableList" responsive="lg"
                         :fields="tableColumns" primary-key="id" hover>
                         <template #cell(mobile)="{ item }">
@@ -26,7 +26,7 @@
                             </div>
                         </template>
                     </b-table>
-                    <!-- </validation-observer> -->
+                    </validation-observer>
                 </b-col>
             </b-row>
             <b-button class="px-40" variant="outline-primary" @click="addNewFun">
@@ -82,20 +82,20 @@ export default {
             }).catch(err => { })
         },
         //保存
-        addMobileConfirm() {
+        addMobileConfirm({ hideModal, showSubmitLoading }) {
             let data = {
                 merchantId: this.userInfo.merchantId,
-
             }
             this.$refs.modalTable.validate().then(success => {
-                console.log(JSON.stringify(this.tableList), 'll');
+                showSubmitLoading(true)
                 if (this.title.includes('电话')) {
                     order_base_post({
                         ...data,
                         noticeMobile: JSON.stringify(this.tableList)
                     }).then(res => {
+                        showSubmitLoading(false)
                         this.$message.success()
-                        this.visible = false
+                        hideModal()
                         this.$parent.getOrderBase()
                     }).catch(err => {
 
@@ -105,8 +105,9 @@ export default {
                         ...data,
                         noticeEmail: JSON.stringify(this.tableList)
                     }).then(res => {
+                        showSubmitLoading(false)
                         this.$message.success()
-                        this.visible = false
+                        hideModal()
                         this.$parent.getOrderBase()
                     }).catch(err => {
 

@@ -34,7 +34,7 @@
             <LineTitle :title="$t('numberManage')"></LineTitle>
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">{{ $t('numberManageTip') }}</div>
-                <validation-provider #default="{ errors }" vid="startNum" :name="$t('startNum')" rules="positive|integer">
+                <validation-provider #default="{ errors }" :name="$t('startNum')" rules="positive|integer">
                     <b-form-input class="w-112" id="startNum" type="number" v-model="propertyPrarms.startNum"
                         placeholder="1~999" />
                     <small class="text-danger">{{ errors[0] }}</small>
@@ -109,7 +109,7 @@ export default {
             propertyPrarms: {
                 estimatesTime: 20,
                 autoAccept: 1,
-                startNum: 1,
+                startNum: '',
                 noticeMobile: '',
                 noticeEmail: ''
             },
@@ -140,36 +140,28 @@ export default {
                 this.propertyPrarms = res
                 res.noticeMobile = JSON.parse(res.noticeMobile)
                 res.noticeEmail = JSON.parse(res.noticeEmail)
-               
-            }).catch(err => {
-                this.showLoading = false
-            })
+
+            }).catch(err => { })
         },
         //保存单号
         saveIntervalBtn() {
+            let data = {
+                startNum: Number(this.propertyPrarms.startNum),
+                merchantId: this.userInfo.merchantId
+            }
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 //确认单号
                 content: '如果您今天已经有了订单，则该规则将于第二天生效',
-                confirmCallback: () => {
-                    this.save()
+                confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                    showSubmitLoading(true)
+                    order_base_post(data).then(res => {
+                        showSubmitLoading(false)
+                        this.$message.success()
+                        this.getOrderBase()
+                        hideModal()
+                    }).catch(err => { })
                 }
-            })
-        },
-        save() {
-            let data = {
-                ...this.propertyPrarms,
-                merchantId: this.userInfo.merchantId
-            }
-            this.showLoading = true
-            order_base_post({
-                ...data
-
-            }).then(res => {
-                this.$message.success()
-                this.getOrderBase()
-            }).catch(err => {
-                this.showLoading = false
             })
         },
 
