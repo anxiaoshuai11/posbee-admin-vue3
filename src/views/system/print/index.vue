@@ -1,5 +1,5 @@
 <template>
-    <div class="default-card">
+    <div class="default-card pb-20">
         <div class="py-24 px-40 d-flex align-items-center justify-content-between">
             <SubTitle title="打印设置" remark="打印方案新建成功后，请到门店Pad端绑定打印机"/>
             <b-button class="" variant="primary" @click="$refs.ActionModal.visible = true">
@@ -10,7 +10,7 @@
         <div class="line"></div>
         <Search v-model="searchForm" @search="productPrintingList"></Search>
         <b-table
-            class="mt-40"
+            class="mt-20"
             :items="tableData"
             responsive="lg"
             :fields="tableColumns"
@@ -23,17 +23,21 @@
         >
             <template #cell(actions)="{item}">
                 <b-button variant="flat-primary" class="p-0" @click="copyFun(item.id)">复制</b-button>
-                <b-button variant="flat-primary" class="p-0 ml-24" @click="">编辑</b-button>
+                <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
                 <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item.id)">删除</b-button>
             </template>
         </b-table>
+        <!--新建打印方案-->
         <ActionModal ref="ActionModal"></ActionModal>
+        <!--前台打印方案-->
+        <ForegroundPrintPopup ref="ForegroundPrintPopup" :curId="curId"></ForegroundPrintPopup>
     </div>
 </template>
 
 <script>
     import Search from './components/Search'
     import ActionModal from './components/ActionModal'
+    import ForegroundPrintPopup from './components/ForegroundPrintPopup/index'
     import {mapState} from 'vuex'
     import {
         printing_list,
@@ -44,7 +48,8 @@
     export default {
         components: {
             Search,
-            ActionModal
+            ActionModal,
+            ForegroundPrintPopup
         },
         data() {
             this.tableColumns = [
@@ -57,7 +62,8 @@
             ]
             return {
                 tableData: [],
-                searchForm: {}
+                searchForm: {},
+                curId: undefined
             }
         },
         computed: {
@@ -77,6 +83,17 @@
                 {label: '自营外卖', value: 2},
                 {label: '门店自提', value: 3},
                 {label: '车道自提', value: 4}
+            ])
+            this.$store.commit('print/SET_CUE_TONE_OPTION', [
+                {label: '无提示音', value: 0},
+                {label: '1声', value: 1},
+                {label: '2声', value: 2},
+                {label: '3声', value: 3},
+            ])
+            this.$store.commit('print/SET_COPIES_OPTION', [
+                {label: '1份', value: 1},
+                {label: '2份', value: 2},
+                {label: '3份', value: 3}
             ])
             this.productPrintingList()
             this.$bus.$on('productPrintingList', this.productPrintingList)
@@ -161,6 +178,16 @@
                         })
                     }
                 })
+            },
+            editFun(val) {
+                this.curId = val.id
+                if(val.type === 1){
+                    this.$refs['ForegroundPrintPopup'].visible = true
+                }else if(val.type === 2) {
+
+                }else if(val.type === 3) {
+
+                }
             }
         }
     }

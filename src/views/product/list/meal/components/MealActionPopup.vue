@@ -199,7 +199,7 @@
     .wrapper {
         width: 100%;
         height: 100vh;
-        padding: 0 120px;
+        padding: 0 8vw;
         box-sizing: border-box;
 
         .contentWrp {

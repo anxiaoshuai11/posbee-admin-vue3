@@ -26,6 +26,8 @@ import SubmitButton from '@/components/SubmitButton/SubmitButton.vue'
 import PCropperModal from '@/components/PCropperModal/PCropperModal.vue'
 import HomeMenu from '@/components/HomeMenu/HomeMenu.vue'
 import NumRangeLimit from '@/components/NumRangeLimit/NumRangeLimit.vue'
+import PlusIcon from '@/components/PlusIcon/PlusIcon.vue'
+import XIcon from '@/components/XIcon/XIcon.vue'
 import PswAuthModal from '@/components/PswAuthModal/PswAuthModal.vue'
 import vSelect from 'vue-select'
 
@@ -56,4 +58,6 @@ Vue.component('PCropperModal', PCropperModal)
 Vue.component('HomeMenu', HomeMenu)
 Vue.component('NumRangeLimit', NumRangeLimit)
 Vue.component('PswAuthModal', PswAuthModal)
+Vue.component('PlusIcon', PlusIcon)
+Vue.component('XIcon', XIcon)
 Vue.component('v-select', vSelect)

@@ -13,15 +13,6 @@ export function language_create(data) {
     })
 }
 
-// 管理语言  --修改商家语言
-export function language_update(data) {
-    return request({
-        url: `language/update`,
-        method: 'put',
-        data,
-    })
-}
-
 // 管理语言  --获取商家语言列表  (表头 也是管理语言弹框)
 export function language_list(merchantId) {
     return request({
@@ -39,14 +30,6 @@ export function language_remove(data) {
     })
 }
 
-// 管理语言  --排序商家语言
-export function language_sort(data) {
-    return request({
-        url: `language/sort`,
-        method: 'post',
-        data
-    })
-}
 
 // 创建多语言  单元格
 export function langue_cell_create(data) {
@@ -138,7 +121,7 @@ export function language_quicktabs_list(data) {
     })
 }
 
-// 清空多语言 
+// 清空多语言
 export function language_colcell_remove(data) {
     return request({
         url: `language/detail/remove`,
@@ -147,7 +130,7 @@ export function language_colcell_remove(data) {
     })
 }
 
-// 重置多语言 
+// 重置多语言
 export function language_colcell_reset(data) {
     return request({
         url: `language/detail/reset`,
