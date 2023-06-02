@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="isAddModal" title="添加黑名单" confirmText="加入黑名单" @confirm="confirm" @cancel="isAddModal = false">
+    <Modal v-model="isAddModal" title="添加黑名单" confirmText="加入黑名单" @confirm="confirm" @cancel="cancel">
         <validation-observer ref="addNewRules">
             <b-form @submit.prevent>
                 <b-row>
@@ -49,6 +49,10 @@ export default {
                 this.$emit('confirm', { hideModal, showSubmitLoading }, this.paramsList)
             })
 
+        },
+        cancel(){
+            this.isAddModal = false
+            this.paramsList = {}
         }
     }
 }
