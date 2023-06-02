@@ -32,7 +32,8 @@
                 <b-col cols="12" md="4">
                     <!--退款原因-->
                     <b-form-group label="退款原因" label-for="input-default">
-                        <b-form-input v-model="reufndReason" />
+                        <v-select v-model="reufndReason" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="name"
+                            :options="reufndReasonOPtions" :clearable="false" />
                     </b-form-group>
                 </b-col>
                 <!-- <b-col cols="12" md="4">  暂不需要
@@ -120,7 +121,8 @@
                 <template #cell(refundAmount)="{ item }"> $ {{ item.refundAmount }}</template>
                 <template #cell(actions)="{ item }">
                     <b-button variant="flat-primary" class="p-0" @click="handleDetail(item)">详情</b-button>
-                    <b-button v-if="item.refundStatus === 3" variant="flat-primary" @click="refundRetry">退款重试</b-button>
+                    <b-button v-if="item.refundStatus === 3" variant="flat-primary"
+                        @click="refundRetry(item)">退款重试</b-button>
                 </template>
 
             </b-table>
@@ -134,10 +136,13 @@
                 <b-row>
                     <b-col cols="12" v-for="(item, index) in refundInfoForm" :key="index">
                         <b-form-group :label="item.label" label-for="h-first-name" label-cols-md="2">
-                            <div v-if="item.prop === 'customerInfo'">{{ refundInfo.username }} (+ {{ refundInfo.mobile }})</div>
+                            <div v-if="item.prop === 'customerInfo'">{{ refundInfo.username }} (+ {{ refundInfo.mobile }})
+                            </div>
                             <div v-else-if="item.prop === 'refundStatus'">{{ status[0][refundInfo[item.prop]] }}</div>
                             <div v-else-if="item.prop === 'refundType'">{{ status[1][refundInfo[item.prop]] }}</div>
-                            <div v-else-if="item.prop === 'createTime'">{{ refundInfo[item.prop] | formatAMPM() }}</div>
+                            <div v-else-if="item.prop === 'createTime'">
+                                <span v-if="refundInfo[item.prop]">{{ refundInfo[item.prop] | formatAMPM() }}</span>
+                            </div>
                             <div v-else>{{ refundInfo[item.prop] }}</div>
                         </b-form-group>
                     </b-col>
@@ -145,22 +150,24 @@
             </b-form>
         </Modal>
 
-        <RefundModal ref="RefundModal"></RefundModal>
+        <!-- 提示语 -->
+        <showTipCallBack ref="showTipCallBack" :showTipCallBack="refundCallBackInfo"></showTipCallBack>
     </div>
 </template>
 <script>
 import {
     refund_list,
-    order_refund_post
+    refund_retry
 } from '@/api/modules/order'
+import { quick_online_post } from '@/api/modules/pay'
 import { mapState } from 'vuex'
 import { formatAMPM } from '@/utils/time'
 import vSelect from 'vue-select'
-import RefundModal from './components/RefundAndDetailModal.vue'
+import showTipCallBack from './components/DetailFormList.vue'
 export default {
     components: {
         vSelect,
-        RefundModal
+        showTipCallBack
     },
     filters: {
         formatAMPM
@@ -178,6 +185,9 @@ export default {
             refundType: '',
             reufndReason: '',
             selectedArr: [],
+            reufndReasonOPtions: [],
+            refundId: '',
+            list: {},
             tableData: [],
             defaultColumns: [],
             tableColumns: [
@@ -203,7 +213,7 @@ export default {
                 { label: '积分说明', prop: "" },
                 { label: '提交时间', prop: "createTime" },
             ],
-            refundInfo:{},
+            refundInfo: {},
             refundStatusOPtions: [
                 { label: '部分退款', value: '1' },
                 { label: '全部退款', value: '2' },
@@ -221,6 +231,7 @@ export default {
                 pageSize: 10,
                 pageNum: 1,
             },
+            refundCallBackInfo: {}
 
         };
     },
@@ -264,6 +275,7 @@ export default {
     mounted() {
         this.defaultColumns = this.tableColumns
         this.getList()
+        this.getRefundReason()
     },
     methods: {
         mobileDateChange() { },
@@ -274,14 +286,15 @@ export default {
                 keyword: this.keyword,
                 refundStatus: this.refundstatus,
                 refundType: this.refundtype,
-                reufndReason: this.reufndReason,
+                refundReason: this.reufndReason.name,
                 createEndTime: this.endTime,
                 createStartTime: this.startTime,
-                pageVo: {
+                pageVO: {
                     ...this.pagination
                 }
             }
             refund_list(data).then(res => {
+                console.log(res, '退款列表');
                 if (res) {
                     this.tableData = res.list
                     this.totalRows = res.total || 0
@@ -305,18 +318,105 @@ export default {
 
 
         },
-        handleDetail(val) { 
+        //获取退款原因
+        getRefundReason() {
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                type: 2
+            }
+            quick_online_post(data).then(res => {
+                this.reufndReasonOPtions = res
+            })
+        },
+        handleDetail(val) {
             this.visible = true
             this.refundInfo = val
-            console.log(this.refundInfo, '11');
         },
-        refundRetry(){
-            this.$refs.RefundModal.visible = true
+        refundRetry(val) {
+
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                refundId: val.refundId
+            }
+            refund_retry(data).then(res => {
+                this.refundCallBackInfo = res
+                console.log(res, 'cshi1');
+                this.$refs.showTipCallBack.showtip = true
+            }).catch(err => {
+                this.refundCallBackInfo = err
+                console.log(err, 'cshi1');
+                this.$refs.showTipCallBack.showtip = true
+            })
+        },
+        getDetail(val) {
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                orderId: val.orderId
+            }
+            // 假数据
+            let res = {
+                accountMobile: 1235552,
+                accountUsername: "lili",
+                address: "100 S San GAbriel Blvd ",
+                merchantId: 7,
+                boxFee: 60,
+                createTime: "12/8/2022, 8:58:11 AM",
+                deliveryFee: 12,
+                discountAmount: 10,
+                estimatesTime: '12/8/2022, 8:58:11 AM',
+                mealAmount: 90,
+                mobile: '2002121002',
+                modifierAmount: 67,
+                note: '无',
+                orderId: 112,
+                orderSn: "012244242",
+                orderSort: "1",
+                orderStatus: 1,
+                orderType: 1,
+                payType: 1,
+                payStatus: 2,
+                mealType: 2,
+                subTotal: 200,
+                ticketNum: 22,
+                taxFee: 15,
+                taxFeeVOList: {
+                    rate: "8%",
+                    taxFee: "12"
+                },
+                tip: 11,
+                transactionFee: 13,
+                userId: 3,
+                username: 'lili',
+                convFee: 12,
+                orderMealInfoVOList: [
+                    { mealName: "水煮牛肉", mealId: 1, note: '不要辣', orderId: 1, orderModifierInfoVOList: [{ modifierName: 1, quantify: 2 }], quantity: 2, taxFee: 1, totalAmount: 122, unitPrice: 12 },
+                ],
+                orderRefundVO: [
+                    {
+                        refundAmount: "112",
+                        orderId: 1,
+                        refundReason: '超时',
+                        refundStatus: 1,
+                        refundTime: 222222,
+                        refundType: 1
+                    }
+                ]
+            }
+
+            res.userInfo = `${res.username}(${res.mobile})`
+            this.list = res
+            // order_list_detail(data).then(res => {
+            //   if (res.data) {
+            //     res.data.userInfo = `${res.data.username}(${res.data.mobile})`
+            //     this.list = res.data
+            //   }
+
+            // }).catch(err => { })
         },
         paginationFun(val) {
-        this.pagination = val
-        this.getList()
-      },
+            this.pagination = val
+            this.getList()
+        },
     }
 }
 

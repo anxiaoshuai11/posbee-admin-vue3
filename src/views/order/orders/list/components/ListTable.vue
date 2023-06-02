@@ -1,6 +1,6 @@
 <template>
   <div>
-    <b-table class="mt-10" :items="tableData" responsive stacked="true" :fields="tableColumns" show-empty primary-key="id"
+    <b-table class="table_1" :items="tableData" responsive  :fields="tableColumns" show-empty primary-key="id"
       :empty-text="$t('tableNoData')">
       <template v-slot:head(check)="{ item }">
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
@@ -15,13 +15,25 @@
           <div class="color333">{{ item.createTime | formatAMPM() }}</div>
         </div>
       </template>
+      <template #cell(orderSort)="{ item }">
+        #{{ item.orderSort }}
+      </template>
       <template #cell(userInfo)="data">
         <div>{{ data.item.username }}</div>
         <small class="text-muted">+{{ data.item.mobile }}</small>
       </template>
+      <template #cell(orderWay)="data">
+        <div>在线点餐</div>
+      </template>
       <template #cell(orderStatus)="data">
-        <div>{{ status[0][data.item.orderType] }}</div>
-        <div>{{ status[1][data.item.payStatus] }}</div>
+        <div v-if="data.item.refundStatus">{{ status[3][data.item.refundStatus] }}
+          <small class="text-danger md-ellipsis">({{ data.item.refundResptext }})</small>
+        </div>
+        <div v-else>
+          <div>{{ status[0][data.item.orderType] }}</div>
+          <div>{{ status[1][data.item.payStatus] }}</div>
+        </div>
+
       </template>
       <template #cell(orderDetail)="data">
         <div>{{ data.item.address }}</div>
@@ -30,21 +42,22 @@
         <div>{{ status[2][data.item.payType] }}</div>
       </template>
       <template #cell(actions)="{ item }">
-        <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">详情</b-button>
-        <!-- v-if="item.orderType !== 2 || item.payStatus !== 1" -->
-        <b-dropdown variant="flat-primary" id="dropdown-1" text="更多" >
+        <div class="ws-noWrp">
+          <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">详情</b-button>
+        <b-dropdown variant="flat-primary" id="dropdown-1" text="更多" v-if="item.payStatus !== 5">
           <div v-if="item.orderType === 1">
             <b-dropdown-item @click="receiveOrderBtn(item.orderId)">接单</b-dropdown-item>
             <b-dropdown-item @click="cancelOrderBtn(item.orderId)">取消接单</b-dropdown-item>
           </div>
-          <div v-if="item.payStatus === 2">
-            <b-dropdown-item @click="refundBtn(1,item)">退款</b-dropdown-item>
+          <div v-if="item.payStatus === 2 && !item.refundStatus">
+            <b-dropdown-item @click="refundBtn(item)">退款</b-dropdown-item>
           </div>
-          <div v-if="item.payStatus === 3 || item.payStatus === 4">
-            <b-dropdown-item @click="refundBtn(2,item)">退款重试</b-dropdown-item>
+          <div v-if="item.refundStatus">
+            <b-dropdown-item @click="refundRetry(item)">退款重试</b-dropdown-item>
           </div>
 
         </b-dropdown>
+        </div>
       </template>
     </b-table>
     <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => $bus.$emit('updateOrderList', val)" />
@@ -52,26 +65,29 @@
     <!-- 详情弹层 -->
     <DetailModal ref="detailModal" :formData="list"></DetailModal>
     <!-- 退款 和 详情 -->
-    <RefundModal ref="refundModal" :formData="list" :refundtype="refundtype"></RefundModal>
+    <RefundModal ref="refundModal" :formData="list" :refundtype.sync="refundtype" :orderId.sync="orderId"></RefundModal>
 
-
-
+    <!--  -->
+    <showTipCallBack ref="showTipCallBack" :showTipCallBack="refundCallBackInfo"></showTipCallBack>
   </div>
 </template>
 
 <script>
 import {
   order_status_update,
-  order_list_detail
+  order_list_detail,
+  order_retry_batch
 } from '@/api/modules/order'
 import DetailModal from './DetailModal.vue'
 import RefundModal from "../../refundList/components/RefundAndDetailModal.vue"
+import showTipCallBack from '../../refundList/components/DetailFormList.vue'
 import { mapState } from 'vuex'
 import { formatAMPM } from '@/utils/time'
 export default {
   components: {
     DetailModal,
-    RefundModal
+    RefundModal,
+    showTipCallBack
   },
   props: {
     tableColumns: {
@@ -102,14 +118,23 @@ export default {
       },
       status: [
         // 订单状态
-        { 1: '待接单', 2: '已接单', 3: '待取餐', 4: '已关闭', 5: '已完成', 6: '已取消' },
+        { 1: '待接单', 2: '已接单', 3: '已预定', 4: '制作中', 5: '待取餐', 6: '已交付', 7: '已关闭', 8: '已完成', 9: '已取消' },
         //支付状态
         { 1: '未支付', 2: '已支付', 3: '退款中', 4: '部分退款', 5: '全部退款' },
         //支付方式
-        { 1: '现金', 2: 'cardPoint' }
+        { 1: '现金', 2: 'cardPoint' },
+        //退款状态  为null就是没有退款
+        { '1': '部分退款', '2': '全部退款', '3': '退款失败' },
+        // 就餐方式
+        { 1: '堂食', 2: '自提', 3: '车道自提', 4: '外卖' },
       ],
       list: {},
-      refundtype:null
+      refundtype: null,
+      orderId: '',
+      refundCallBackInfo: {},
+
+
+      orderID: ''
     };
   },
   computed: {
@@ -120,9 +145,13 @@ export default {
     checkboxChangeFun() { },
     // 详情
     detailBtn(item) {
-      this.getDetail(item)
-      this.$refs.detailModal.visible = true
+
+      this.$refs.detailModal.getForm(item)
+      setTimeout(() => {
+        this.$refs.detailModal.visible = true
+      }, 1000);
     },
+
     //接单
     receiveOrderBtn(val) {
       let data = {
@@ -167,78 +196,35 @@ export default {
       })
     },
     //退款
-    refundBtn(type, item) {
-      this.refundtype = type
-      this.getDetail(item)
+    refundBtn(item) {
       this.$refs.refundModal.getRefundInfo({ orderId: item.orderId })
-      this.$refs.refundModal.visible = true
+      this.$refs.refundModal.getForm(item)
+      setTimeout(() => {
+        this.$refs.refundModal.visible = true
+      }, 1000);
     },
-    getDetail(val) {
+    refundRetry(val) {
       let data = {
         merchantId: this.userInfo.merchantId,
         orderId: val.orderId
       }
-      // 假数据
-      // let res = {
-      //   accountMobile: 1235552,
-      //   accountUsername: "lili",
-      //   address: "100 S San GAbriel Blvd ",
-      //   merchantId: 7,
-      //   boxFee: 60,
-      //   createTime: "12/8/2022, 8:58:11 AM",
-      //   deliveryFee: 12,
-      //   discountAmount: 10,
-      //   estimatesTime: '12/8/2022, 8:58:11 AM',
-      //   mealAmount: 90,
-      //   mobile: '2002121002',
-      //   modifierAmount: 67,
-      //   note: '无',
-      //   orderId: 112,
-      //   orderSn: "012244242",
-      //   orderSort: "1",
-      //   orderStatus: 1,
-      //   orderType: 1,
-      //   payType: 1,
-      //   payStatus: 2,
-      //   mealType: 2,
-      //   subTotal: 200,
-      //   ticketNum: 22,
-      //   taxFee: 15,
-      //   taxFeeVOList: {
-      //     rate: "8%",
-      //     taxFee: "12"
-      //   },
-      //   tip: 11,
-      //   transactionFee: 13,
-      //   userId: 3,
-      //   username: 'lili',
-      //   convFee: 12,
-      //   orderMealInfoVOList: [
-      //     { mealName: "水煮牛肉", mealId: 1, note: '不要辣', orderId: 1, orderModifierInfoVOList: [{ modifierName: 1, quantify: 2 }], quantity: 2, taxFee: 1, totalAmount: 122, unitPrice: 12 },
-      //   ],
-      //   orderRefundVO: [
-      //     {
-      //       refundAmount: "112",
-      //       orderId: 1,
-      //       refundReason: '超时',
-      //       refundStatus: 1,
-      //       refundTime: 222222,
-      //       refundType: 1
-      //     }
-      //   ]
-      // }
+      order_retry_batch(data).then(res => {
+        this.refundCallBackInfo = res
+        console.log(res, 'cshi1');
+        this.$refs.showTipCallBack.showtip = true
+      }).catch(err => {
+        this.refundCallBackInfo = err
+        console.log(err, 'cshi1');
+        this.$refs.showTipCallBack.showtip = true
+      })
+    },
 
-      // res.userInfo = `${res.username}(${res.mobile})`
-      // this.list = res
-      order_list_detail(data).then(res => {
-        if (res.data) {
-          res.data.userInfo = `${res.data.username}(${res.data.mobile})`
-          this.list = res.data
-        }
-
-      }).catch(err => { })
-    }
   }
 }
 
 </script>
+
+
+<style lang="scss" scoped>
+</style>
+
