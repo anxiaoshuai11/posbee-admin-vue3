@@ -18,7 +18,8 @@
                 </Tab>
                 <b-row class="mt-40">
                     <b-col lg="8" md="12" sm="12" class="pr-10vw">
-                        <BaseSetting ref="BaseSetting" :detail="detailObj"></BaseSetting>
+                        <BaseSetting v-show="activeIndex === 0" ref="BaseSetting" :detail="detailObj"></BaseSetting>
+                        <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
                     <b-col lg="4" md="12" sm="12">
 
@@ -32,6 +33,7 @@
 <script>
     /*前台打印方案*/
     import BaseSetting from '../BaseSetting'
+    import StyleConfig from './StyleConfig'
     import {
         printing_detail,
         printing_update
@@ -39,7 +41,8 @@
 
     export default {
         components: {
-            BaseSetting
+            BaseSetting,
+            StyleConfig
         },
         props: {
             curId: {
@@ -49,8 +52,8 @@
         },
         data() {
             return {
-                visible: false,
-                activeIndex: 0,
+                visible: true,
+                activeIndex: 1,
                 tabArr: [
                     { text: '基础配置'},
                     { text: '样式配置'},

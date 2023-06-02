@@ -37,7 +37,7 @@
 <script>
     import Search from './components/Search'
     import ActionModal from './components/ActionModal'
-    import ForegroundPrintPopup from './components/ForegroundPrintPopup'
+    import ForegroundPrintPopup from './components/ForegroundPrintPopup/index'
     import {mapState} from 'vuex'
     import {
         printing_list,
