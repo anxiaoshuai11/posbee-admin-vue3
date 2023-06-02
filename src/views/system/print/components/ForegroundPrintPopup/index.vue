@@ -52,8 +52,8 @@
         },
         data() {
             return {
-                visible: true,
-                activeIndex: 1,
+                visible: false,
+                activeIndex: 0,
                 tabArr: [
                     { text: '基础配置'},
                     { text: '样式配置'},

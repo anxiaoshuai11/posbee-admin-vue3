@@ -11,6 +11,13 @@
                         <div class="color999">JPG、BMP、PNG、GIF，文件大小：5MB以下</div>
                     </b-form-checkbox>
                     <b-form-input class="mt-20" maxlength="2" v-model="receiptPicture.description" placeholder="请输入小票描述" />
+                    <PUpload
+                        class="mt-20"
+                        :limit="1"
+                        :fileList.sync="fileList"
+                        folder=""
+                        @onSuccess=""
+                    />
                     <b-form-checkbox class="mt-40" v-model="bottomCopy.checked">底部文案</b-form-checkbox>
                     <b-form-textarea
                         class="mt-20"
@@ -69,6 +76,7 @@
                     checked: true,
                     description: ''
                 },
+                fileList: [],
                 //底部文案
                 bottomCopy: {
                     checked: true,

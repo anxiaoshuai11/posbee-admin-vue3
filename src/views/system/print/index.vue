@@ -31,6 +31,8 @@
         <ActionModal ref="ActionModal"></ActionModal>
         <!--前台打印方案-->
         <ForegroundPrintPopup ref="ForegroundPrintPopup" :curId="curId"></ForegroundPrintPopup>
+        <!--后厨打印方案-->
+        <KitchenPrintPopup ref="KitchenPrintPopup" :curId="curId"></KitchenPrintPopup>
     </div>
 </template>
 
@@ -38,6 +40,7 @@
     import Search from './components/Search'
     import ActionModal from './components/ActionModal'
     import ForegroundPrintPopup from './components/ForegroundPrintPopup/index'
+    import KitchenPrintPopup from './components/KitchenPrintPopup/index'
     import {mapState} from 'vuex'
     import {
         printing_list,
@@ -49,7 +52,8 @@
         components: {
             Search,
             ActionModal,
-            ForegroundPrintPopup
+            ForegroundPrintPopup,
+            KitchenPrintPopup
         },
         data() {
             this.tableColumns = [
@@ -181,10 +185,10 @@
             },
             editFun(val) {
                 this.curId = val.id
-                if(val.type === 1){
+                if(val.type === 1) {
                     this.$refs['ForegroundPrintPopup'].visible = true
                 }else if(val.type === 2) {
-
+                    this.$refs['KitchenPrintPopup'].visible = true
                 }else if(val.type === 3) {
 
                 }

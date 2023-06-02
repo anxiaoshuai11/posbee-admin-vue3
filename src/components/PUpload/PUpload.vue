@@ -1,122 +1,137 @@
 <template>
-  <div>
-    <el-upload
-      :limit="limit"
-      :action="action"
-      :file-list="fileList"
-      list-type="picture-card"
-      :accept="accept"
-      :on-preview="handlePreviewFun"
-      :on-remove="handleRemoveFun"
-      :before-upload="beforeUploadFun"
-      :disabled="disabled"
-    >
-      <i class="el-icon-plus"></i>
-    </el-upload>
-    <PCropperModal
-      ref="PCropperModal"
-      :imgURL.sync="imgURL"
-      autoUpload
-      @submit="cropperSubmit">
-    </PCropperModal>
-    <!--预览-->
-    <Modal
-      v-model="previewVisible"
-      title=""
-      size="lg"
-      confirm-text="确认"
-      @cancel="previewVisible = false"
-      @confirm="previewVisible = false"
-    >
-      <div class="w-100 d-flex justify-content-center my-40">
-        <img :src="previewUrl" alt="">
-      </div>
-    </Modal>
-  </div>
+    <div>
+        <el-upload
+            :limit="limit"
+            :action="action"
+            :file-list="fileList"
+            list-type="picture-card"
+            :accept="accept"
+            :on-preview="handlePreviewFun"
+            :on-remove="handleRemoveFun"
+            :before-upload="beforeUploadFun"
+            :disabled="disabled"
+        >
+            <i class="el-icon-plus"></i>
+        </el-upload>
+        <PCropperModal
+            ref="PCropperModal"
+            :imgURL.sync="imgURL"
+            autoUpload
+            @submit="cropperSubmit">
+        </PCropperModal>
+        <!--预览-->
+        <Modal
+            v-model="previewVisible"
+            title=""
+            size="lg"
+            confirm-text="确认"
+            @cancel="previewVisible = false"
+            @confirm="previewVisible = false"
+        >
+            <div class="w-100 d-flex justify-content-center my-40">
+                <img :src="previewUrl" alt="">
+            </div>
+        </Modal>
+    </div>
 </template>
 
 <script>
-  export default {
-    props: {
-      limit: {
-        type: [String, Number],
-        default: 1000
-      },
-      //限制图片的大小
-      limitMB: {
-        type: [String, Number],
-        default: 5
-      },
-      action: {
-        type: String,
-        default: '#'
-      },
-      disabled: {
-        type: Boolean,
-        default: false
-      },
-      //是否需要裁剪
-      cropper: {
-        type: Boolean,
-        default: false
-      },
-      //接受上传的文件类型（thumbnail-mode 模式下此参数无效）
-      accept: {
-        type: String,
-        default: 'image/jpeg,image/jpg,image/png,image/gif,image/bmp'
-      },
-      //当前文件列表
-      fileList: {
-        type: Array,
-        default: () => []
-      },
-      //指定文件夹路径
-      folder: {
-        type: String,
-        default: 'product'
-      }
-    },
-    data() {
-      //图片格式
-      this.imgFormat = this.accept.split(',')
-      return {
-        imgURL: '',
-        //预览
-        previewVisible: false,
-        previewUrl: ''
-      }
-    },
-    methods: {
-      handleRemoveFun(file, arr) {
-        this.$emit('update:fileList', arr)
-      },
-      handlePreviewFun(file) {
-        this.previewUrl = this.fileList.find(item => item.name === file.name)?.url
-        this.previewVisible = true
-      },
-      beforeUploadFun(file) {
-        const format = this.imgFormat.some(item => item === file.type)
-        const limitMB = file.size / 1024 / 1024 < this.limitMB
-        if(!format) {
-          this.$message.error('上传图片格式不正确')
-          return false
+    import {common_upload} from '@/api/modules/upload'
+
+    export default {
+        props: {
+            limit: {
+                type: [String, Number],
+                default: 1000
+            },
+            //限制图片的大小
+            limitMB: {
+                type: [String, Number],
+                default: 5
+            },
+            action: {
+                type: String,
+                default: '#'
+            },
+            disabled: {
+                type: Boolean,
+                default: false
+            },
+            //是否需要裁剪
+            cropper: {
+                type: Boolean,
+                default: false
+            },
+            //接受上传的文件类型（thumbnail-mode 模式下此参数无效）
+            accept: {
+                type: String,
+                default: 'image/jpeg,image/jpg,image/png,image/gif,image/bmp'
+            },
+            //当前文件列表
+            fileList: {
+                type: Array,
+                default: () => []
+            },
+            //指定文件夹路径
+            folder: {
+                type: String,
+                default: 'common-files'
+            },
+            //是否自动上传服务器
+            autoUpload: {
+                type: Boolean,
+                default: false
+            }
+        },
+        data() {
+            //图片格式
+            this.imgFormat = this.accept.split(',')
+            return {
+                imgURL: '',
+                //预览
+                previewVisible: false,
+                previewUrl: ''
+            }
+        },
+        methods: {
+            handleRemoveFun(file, arr) {
+                this.$emit('update:fileList', arr)
+            },
+            handlePreviewFun(file) {
+                this.previewUrl = this.fileList.find(item => item.name === file.name)?.url
+                this.previewVisible = true
+            },
+            beforeUploadFun(file) {
+                const format = this.imgFormat.some(item => item === file.type)
+                const limitMB = file.size / 1024 / 1024 < this.limitMB
+                if (!format) {
+                    this.$message.error('上传图片格式不正确')
+                    return false
+                }
+                if (!limitMB) {
+                    this.$message.error(`上传图片大小不能超过 ${this.limitMB}MB!`)
+                    return false
+                }
+                if (this.cropper) {
+                    this.imgURL = window.URL.createObjectURL(file)
+                    this.$refs.PCropperModal.cropperVisible = true
+                    return false
+                }
+                if(this.autoUpload) {
+                    this.autoUploadFun(file)
+                }
+                return true
+            },
+            autoUploadFun(file) {
+                common_upload(file, this.folder).then(res => {
+                    console.log("上传到服务器了====", res)
+                })
+            },
+            cropperSubmit(val) {
+                this.$emit('update:fileList', [...this.fileList, {name: val.name, url: val.url}])
+            }
         }
-        if (!limitMB) {
-          this.$message.error(`上传图片大小不能超过 ${this.limitMB}MB!`)
-          return false
-        }
-        if(this.cropper){
-          this.imgURL = window.URL.createObjectURL(file)
-          this.$refs.PCropperModal.cropperVisible = true
-          return false
-        }
-        return true
-      },
-      cropperSubmit(val) {
-        this.$emit('update:fileList', [...this.fileList, { name:val.name, url: val.url}])
-      }
     }
-  }
 
 </script>
 

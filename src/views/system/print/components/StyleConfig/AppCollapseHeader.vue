@@ -37,4 +37,7 @@
         justify-content: space-between;
         align-items: center;
     }
+    .contraction{
+        transform: rotate(-90deg);
+    }
 </style>

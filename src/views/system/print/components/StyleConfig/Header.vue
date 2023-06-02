@@ -137,7 +137,5 @@
 </script>
 
 <style lang="scss" scoped>
-    .contraction{
-        transform: rotate(-90deg);
-    }
+
 </style>
