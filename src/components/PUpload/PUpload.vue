@@ -2,7 +2,7 @@
     <div>
         <el-upload
             :limit="limit"
-            :action="action"
+            action=""
             :file-list="fileList"
             list-type="picture-card"
             :accept="accept"
@@ -10,6 +10,7 @@
             :on-remove="handleRemoveFun"
             :before-upload="beforeUploadFun"
             :disabled="disabled"
+            :http-request="httpRequest"
         >
             <i class="el-icon-plus"></i>
         </el-upload>
@@ -42,16 +43,12 @@
         props: {
             limit: {
                 type: [String, Number],
-                default: 1000
+                default: 1
             },
             //限制图片的大小
             limitMB: {
                 type: [String, Number],
                 default: 5
-            },
-            action: {
-                type: String,
-                default: '#'
             },
             disabled: {
                 type: Boolean,
@@ -94,6 +91,19 @@
             }
         },
         methods: {
+            httpRequest(val) {
+                const {file} = val
+                if(this.autoUpload) {
+                    console.log("=====httpRequest====", this.fileList)
+                    // common_upload(file, this.folder).then(res => {
+                    //     console.log("=====httpRequest====", this.fileList)
+                    //
+                    //     this.$emit('update:fileList', [...this.fileList, {name: file.name, url: res.Location}])
+                    // }).catch(err => {
+                    //     this.$message.error('图片上传失败')
+                    // })
+                }
+            },
             handleRemoveFun(file, arr) {
                 this.$emit('update:fileList', arr)
             },
@@ -117,15 +127,8 @@
                     this.$refs.PCropperModal.cropperVisible = true
                     return false
                 }
-                if(this.autoUpload) {
-                    this.autoUploadFun(file)
-                }
+                console.log("=====beforeUploadFun===", this.fileList)
                 return true
-            },
-            autoUploadFun(file) {
-                common_upload(file, this.folder).then(res => {
-                    console.log("上传到服务器了====", res)
-                })
             },
             cropperSubmit(val) {
                 this.$emit('update:fileList', [...this.fileList, {name: val.name, url: val.url}])
