@@ -60,13 +60,15 @@ export default {
         ...mapState('user', ['userInfo']),
     },
     mounted() {
-        this.getRefund()
+        
     },
     methods: {
         beforeOpen() {
             this.$nextTick(() => {
                 this.initSort(this.$refs.dragTable)
+                this.getRefund()
             });
+            
         },
         addBtn() {
             this.sortList.push({
