@@ -35,6 +35,9 @@ export default {
             activeIndex: 0
         };
     },
+    created(){
+        this.activeIndex = this.$route.params?.tabIndex
+    }
 }
 
 

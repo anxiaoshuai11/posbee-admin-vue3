@@ -35,19 +35,28 @@ export const orderOption = [
         label: '基础设置',
         remark: '提供预约取餐时间、商家接单方式、单号管理等基础设置',
         name: 'order-base-setting',
-        indexID: 0
+        indexID: 0,
+        params:{
+          tabIndex:0
+        }
       },
       {
         label: '线上点餐设置',
         remark: '提供点餐开关、语言设置、营业时间、点餐短信等相关设置',
         name: 'order-base-setting',
-        indexID: 1
+        indexID: 1,
+        params:{
+          tabIndex:1
+        }
       },
       {
         label: '自营外卖设置',
         remark: '提供自营外卖起送价、配送范围、配送费等设置',
         name: 'order-base-setting',
-        indexID: 2
+        indexID: 2,
+        params:{
+          tabIndex:2
+        }
       }
     ]
   },
