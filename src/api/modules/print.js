@@ -49,3 +49,11 @@ export function printing_update(data) {
         data
     })
 }
+
+//取所有打印机方案需要展示的菜单/餐品列表[打印机编辑详情-餐品选择]/printing/all/meal/list/{merchantId}
+export function printing_all_meal_list(merchantId) {
+    return request({
+        url: `printing/all/meal/list/${merchantId}`,
+        method: 'post'
+    })
+}

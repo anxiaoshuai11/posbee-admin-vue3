@@ -18,8 +18,8 @@
                 </Tab>
                 <b-row class="mt-40">
                     <b-col lg="8" md="12" sm="12" class="pr-10vw">
-                        <BaseSetting v-show="activeIndex === 0" ref="BaseSetting" :detail="detailObj"></BaseSetting>
-                        <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
+                        <BaseSetting v-if="activeIndex === 0" ref="BaseSetting" :detail="detailObj"></BaseSetting>
+                        <StyleConfig v-if="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
                     <b-col lg="4" md="12" sm="12">
 
@@ -52,11 +52,12 @@
         },
         data() {
             return {
-                visible: true,
+                visible: false,
                 activeIndex: 0,
                 tabArr: [
                     {text: '基础配置'},
                     {text: '样式配置'},
+                    {text: '食品选择'},
                     {text: '加料选择'}
                 ],
                 detailObj: {}
