@@ -13,9 +13,9 @@
                     <b-form-input class="mt-20" maxlength="2" v-model="receiptPicture.description" placeholder="请输入小票描述" />
                     <PUpload
                         class="mt-20"
-                        :limit="1"
                         :fileList.sync="fileList"
-                        folder=""
+                        autoUpload
+                        folder="product"
                         @onSuccess=""
                     />
                     <b-form-checkbox class="mt-40" v-model="bottomCopy.checked">底部文案</b-form-checkbox>
