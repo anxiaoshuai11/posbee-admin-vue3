@@ -48,7 +48,7 @@
             <!-- 展示标签 -->
             <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption.length !== 0">
                 <div class="color333 mr-1">已选择</div>
-                <el-tag v-for="(item,index) in langOption" :key="index" closable class="mx-8" @close="deleteTags(item)">
+                <el-tag v-for="(item, index) in langOption" :key="index" closable class="mx-8" @close="deleteTags(item)">
                     <span v-if="index === 0">{{ item }}(默认)</span>
                     <span v-else>{{ item }}</span>
                 </el-tag>
@@ -151,7 +151,7 @@ export default {
                 { key: 'deliveryEnable', label: '外卖' },
             ],
             tableList: [
-                { pickupEnable: false, dineinEnable: false, deliveryEnable: false },
+                { dineinEnable: false, pickupEnable: false, deliveryEnable: false },
             ],
             langueOptions: [], // 语言下拉框
             langOption: [], // 选中的需要展示的标签语言
@@ -305,9 +305,10 @@ export default {
         },
         //线上点餐开关
         saveLangSwitchBtn() {
-            let data = this.tableList[0]
             order_online_base_post({
-                ...data,
+                dineinEnable: this.tableList[0].dineinEnable ? 1 : 0,
+                pickupEnable: this.tableList[0].pickupEnable ? 1 : 0,
+                deliveryEnable: this.tableList[0].deliveryEnable ? 1 : 0,
                 merchantId: this.userInfo.merchantId
             }).then(res => {
                 this.$message.success()
@@ -316,7 +317,7 @@ export default {
         },
         //切换点餐开关
         toggleDetails(row) {
-            // this.tableList.filter(item => item[row.field.key] = row.value ?  1 : 0)
+            this.tableList.filter(item => item[row.field.key] = row.value)
         },
         saveImgBtn() {
             let data = {
@@ -333,7 +334,7 @@ export default {
         fastSwitchChange(val) {
             this.fastNoteEnable = val
         },
-    
+
 
 
 
