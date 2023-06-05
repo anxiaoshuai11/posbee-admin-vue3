@@ -137,9 +137,11 @@ export default {
         },
         openDailog() {
             this.$refs.refundModal.visible = true
+            this.$refs.refundModal.getRefund()
         },
         //退款原因 保存
-        saveRefundReasonBtn(val) {
+        saveRefundReasonBtn(val,{showSubmitLoading}) {
+            showSubmitLoading(true)
             let updateQuickTabsDTOList = val.map((v, i) => {
                 let obj = {
                     merchantId: this.userInfo.merchantId,
@@ -154,11 +156,11 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 updateQuickTabsDTOList: updateQuickTabsDTOList
             }
-            console.log('val', updateQuickTabsDTOList);
             order_online_base_post(data).then(res => {
                 this.$message.success()
                 this.$refs.refundModal.visible = false
                 this.getReason()
+                showSubmitLoading(false)
             })
         }
     }
