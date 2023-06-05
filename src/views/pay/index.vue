@@ -1,0 +1,45 @@
+<template>
+    <div >
+        <div class="default-card">
+            <div class="w-100 px-40 pt-40">
+                <SubTitle :title="title"></SubTitle>
+            </div>
+            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab>
+        </div>
+
+        <!-- 支付方式 -->
+        <PayWay v-show="activeIndex === 0"></PayWay>
+        <!-- 税& -->
+        <TaxOthers v-show="activeIndex === 1"></TaxOthers>
+        <!-- 退款设置 -->
+        <RefundSetting v-show="activeIndex === 2"></RefundSetting>
+    </div>
+</template>
+
+<script>
+import PayWay from './payway/index.vue';
+import TaxOthers from './tax-others/index.vue'
+import RefundSetting from './refund-setting/index.vue'
+export default {
+    components: {
+        PayWay,
+        TaxOthers,
+        RefundSetting
+    },
+    data() {
+        return {
+            tabArr: [
+                { text: '支付方式' },
+                { text: '税&其他费用' },
+                { text: '退款设置' },
+            ],
+            activeIndex: 0,
+            title:'支付方式'
+        };
+    },
+    created() {
+        this.activeIndex = this.$route.params?.tabIndex
+    }
+}
+
+</script>

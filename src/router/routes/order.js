@@ -65,7 +65,7 @@ export default [
     *@param:
     */
     {
-      path: '/order-base-setting/:id',
+      path: '/order-base-setting',
       name: 'order-base-setting',
       component: () => import('@/views/order/ordering-setting/index.vue'),
       meta: {

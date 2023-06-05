@@ -1,5 +1,5 @@
 <template>
-    <div class="default-card p-md-40 p-lg-40 mt-2">
+    <div class="default-card p-md-40 p-lg-40">
         <LineTitle title="线上支付方式"></LineTitle>
         <ul class="mt-1">
             <b-media v-for="(item, index) in channelList" tag="li" class="email-media-list-item" vertical-align="center">
