@@ -52,8 +52,8 @@ export default {
         ...mapState('user', ['userInfo']),
     },
     methods: {
-        addBtn() {
-            this.sortList.push({
+        addBtn(rowIndex) {
+            this.sortList.splice(rowIndex + 1, 0, {
                 sort: this.sortList.length + 1,
                 name: ''
             })
