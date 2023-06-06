@@ -44,7 +44,7 @@
         item.deliveryRate : 0 }}%
                                 </b-td>
                                 <b-th rowspan="999" v-if="index === 0">
-                                    <b-button variant="flat-primary" class="p-0 mr-20" @click="taxEditBtn(item.type)">{{
+                                    <b-button variant="flat-primary" class="p-0 mr-20" @click="taxEditBtn(item.taxType)">{{
                                         $t('edit')
                                     }}
                                     </b-button>
@@ -220,6 +220,7 @@ export default {
             let { packFeeVO, taxVO, tipVO, transactionFeeName } = newVal ? newVal : this.list
             this.name = transactionFeeName
             this.taxTable = taxVO.taxType === 1 ? taxVO.taxListMap[1] : taxVO.taxListMap[2]
+            this.taxType = taxVO.taxType
             if (tipVO) {
                 let objK = Object.keys(JSON.parse(tipVO.deliveryOption)).toString()
                 let a = objK.slice(0, 2) + '%' + objK.slice(2)
@@ -244,8 +245,7 @@ export default {
                 this.$message.success()
             })
         },
-        taxEditBtn(val) {
-            this.taxType = val
+        taxEditBtn() {
             this.$refs.PswAuthModal.visible = true
         },
         //编辑税 - 密码验证
