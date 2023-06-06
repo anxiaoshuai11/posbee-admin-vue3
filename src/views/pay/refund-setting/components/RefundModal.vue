@@ -3,8 +3,8 @@
         <validation-observer #default="{ saveReasonBtn }" ref="addForm">
             <draggable v-model="sortList" group="categoryArr" animation="300" dragClass="dragClass" ghostClass="ghostClass"
                 chosenClass="chosenClass" filter=".disableDrag">
-                <validation-provider #default="{ errors }" name="reason" rules="max:100">
-                    <div class="drag-item-001" v-for="(item, rowIndex) in sortList" :key="rowIndex">
+                <div class="drag-item-001" v-for="(item, rowIndex) in sortList" :key="rowIndex">
+                    <validation-provider #default="{ errors }" name="reason" rules="required|max:100">
                         <div class="drag-item">
                             <feather-icon icon="ListIcon" size="32" class="cursor-pointer" />
                             <b-input-group class="mx-20">
@@ -18,8 +18,8 @@
                         <div>
                             <small class="text-danger ml-4">{{ errors[0] }}</small>
                         </div>
+                    </validation-provider>
                     </div>
-                </validation-provider>
             </draggable>
         </validation-observer>
     </Modal>
@@ -65,6 +65,7 @@ export default {
 
             this.$refs.addForm.validate().then(success => {
                 if (!success) {
+                    console.log('???');
                     return
                 }
                 let arr = this.sortList.filter(item => item.name)
