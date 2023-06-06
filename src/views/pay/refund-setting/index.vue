@@ -140,7 +140,7 @@ export default {
             this.$refs.refundModal.getRefund()
         },
         //退款原因 保存
-        saveRefundReasonBtn(val,{showSubmitLoading}) {
+        saveRefundReasonBtn(val, deleteVal, {showSubmitLoading}) {
             showSubmitLoading(true)
             let updateQuickTabsDTOList = val.map((v, i) => {
                 let obj = {
@@ -148,14 +148,16 @@ export default {
                     name: v.name,
                     sort: v.sort,
                     tabId: v.id || null,
-                    type: 2
+                    type: 2,
+                    isDelete:0
                 }
                 return obj
             })
             let data = {
                 merchantId: this.userInfo.merchantId,
-                updateQuickTabsDTOList: updateQuickTabsDTOList
+                updateQuickTabsDTOList: updateQuickTabsDTOList.concat(deleteVal)
             }
+    
             order_online_base_post(data).then(res => {
                 this.$message.success()
                 this.$refs.refundModal.visible = false

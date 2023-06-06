@@ -1,24 +1,25 @@
 <template>
     <Modal v-model="visible" title="编辑退款原因" size="lg" cancel-text="取消" @confirm="saveReasonBtn" @cancel="visible = false">
         <validation-observer #default="{ saveReasonBtn }" ref="addForm">
-            <draggable v-model="sortList" class="list-group" handle=".handle">
+            <draggable v-model="sortList" class="list-group" handle=".handle" :sort="true" @end="onEnd">
                 <div class="drag-item-001" v-for="(item, rowIndex) in sortList" :key="rowIndex">
                     <validation-provider #default="{ errors }" name="reason" rules="required|max:100">
                         <div class="drag-item">
-                            <feather-icon icon="ListIcon" size="32" class="cursor-pointer handle"  />
+                            <feather-icon icon="ListIcon" size="32" class="cursor-pointer handle" />
                             <b-input-group class="mx-20">
                                 <b-form-input id="reason" v-model="item.name" placeholder="退款原因" />
                             </b-input-group>
                             <div class="d-flex align-items-center ml-12">
                                 <PlusIcon @click="addBtn(rowIndex)"></PlusIcon>
-                                <XIcon class="ml-12" @click="deleteBtn(rowIndex, item.id)"></XIcon>
+                                <XIcon v-if="sortList.length > 1" class="ml-12" @click="deleteBtn(rowIndex, item.id)">
+                                </XIcon>
                             </div>
                         </div>
                         <div>
                             <small class="text-danger ml-4">{{ errors[0] }}</small>
                         </div>
                     </validation-provider>
-                    </div>
+                </div>
             </draggable>
         </validation-observer>
     </Modal>
@@ -45,6 +46,7 @@ export default {
                     name: '',
                 }
             ],
+            deleteSortList: []
         };
     },
     computed: {
@@ -53,12 +55,15 @@ export default {
     methods: {
         addBtn(rowIndex) {
             this.sortList.splice(rowIndex + 1, 0, {
-                sort: this.sortList.length + 1,
+                sort: this.sortList.length,
                 name: ''
             })
         },
         deleteBtn(index) {
-            this.sortList.splice(index, 1)
+            let arr = this.sortList.splice(index, 1)
+            if (arr[0].id) {
+                this.deleteSortList.push(...arr)
+            }
         },
         saveReasonBtn({ showSubmitLoading }) {
 
@@ -67,7 +72,19 @@ export default {
                     return
                 }
                 let arr = this.sortList.filter(item => item.name)
-                this.$emit('saveBtn', arr, { showSubmitLoading })
+            
+                let delVal = this.deleteSortList.map((v, i) => {
+                    let obj = {
+                        merchantId: this.userInfo.merchantId,
+                        name: v.name,
+                        sort: v.sort,
+                        tabId: v.id,
+                        type: 2,
+                        isDelete: 1
+                    }
+                    return obj
+                })
+                this.$emit('saveBtn', arr, delVal, { showSubmitLoading })
             })
         },
         getRefund() {
@@ -82,6 +99,14 @@ export default {
 
             })
         },
+
+        //
+        onEnd() {
+            this.sortList = this.sortList.map((item, index) => {
+                item.sort = index
+                return item
+            })
+        }
 
 
     }
