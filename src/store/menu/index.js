@@ -26,7 +26,7 @@ export default {
       },
       {
         //订单
-        title: '订单',
+        title: 'order',
         icon: require('../../assets/image/menus/feedback.svg'),
         activeIcon: require('../../assets/image/menus/feedback-active.svg'),
         route: 'order',
@@ -52,7 +52,7 @@ export default {
       // },
       {
         //客户
-        title: '客户',
+        title: 'customer',
         icon: require('../../assets/image/menus/customer.svg'),
         activeIcon: require('../../assets/image/menus/customer-active.svg'),
         route: 'customer',

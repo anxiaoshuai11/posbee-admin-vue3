@@ -508,5 +508,6 @@
   "backgroundImage": "Background Image",
   "orderNoteManage":"Order notes management",
   "quickNotes": "Quick notes",
-  "itemNotes": "Item notes"
+  "itemNotes": "Item notes",
+  "order":"Order"
 }
