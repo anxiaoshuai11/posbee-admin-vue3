@@ -237,6 +237,7 @@ export default {
                 isAll: true
             }
             payment_tax_get(params).then(res => {
+                console.log(res,'编辑税', this.type);
                 this.type = res.taxType
            
                 this.taxList1 = res.taxListMap[1]
