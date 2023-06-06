@@ -2,7 +2,7 @@
     <div >
         <div class="default-card">
             <div class="w-100 px-40 pt-40">
-                <SubTitle :title="title"></SubTitle>
+                <SubTitle title="支付"></SubTitle>
             </div>
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab>
         </div>
@@ -33,8 +33,7 @@ export default {
                 { text: '税&其他费用' },
                 { text: '退款设置' },
             ],
-            activeIndex: 0,
-            title:'支付方式'
+            activeIndex: 0
         };
     },
     created() {
