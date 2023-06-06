@@ -3,21 +3,23 @@
         <!--信用卡手续费-->
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('displayNamePopover')"></LineTitle>
-            <div class="d-sm-flex align-items-center mb-20 mt-40 flex-wrap">
-                <div class="d-flex align-items-center">
-                    <div class="color333">{{ $t('displayName') }}</div>
-                    <div id="displayName-popover" class="popover-icon ml-8"></div>
+            <validation-observer #default="{ invalid }" ref="nameObserver">
+                <div class="d-sm-flex align-items-center mb-20 mt-40 flex-wrap">
+                    <div class="d-flex align-items-center">
+                        <div class="color333">{{ $t('displayName') }}</div>
+                        <div id="displayName-popover" class="popover-icon ml-8"></div>
+                    </div>
+                    <div class="d-flex align-items-center mt-xs-12 ml-16 ml-xs-0">
+                        <validation-provider #default="{ errors }" name="name" rules="required|max:50">
+                            <b-input-group class="input-group-merge mr-16 ">
+                                <b-form-input type="text" v-model="name" placeholder="Other Free" />
+                            </b-input-group>
+                            <small class="text-danger">{{ errors[0] }}</small>
+                        </validation-provider>
+                    </div>
                 </div>
-                <div class="d-flex align-items-center mt-xs-12 ml-16 ml-xs-0">
-                    <validation-provider #default="{ errors }" name="name" rules="required">
-                        <b-input-group class="input-group-merge mr-16 ">
-                            <b-form-input type="text" v-model="name" placeholder="Other Free" />
-                        </b-input-group>
-                        <small class="text-danger">{{ errors[0] }}</small>
-                    </validation-provider>
-                </div>
-            </div>
-            <b-button class="w-94 mt-xs-12" variant="primary" @click="taxNameSave">{{ $t('save') }}</b-button>
+                <b-button class="w-94 mt-xs-12" :disabled="invalid" variant="primary" @click="taxNameSave">{{ $t('save') }}</b-button>
+            </validation-observer>
         </div>
         <!-- 税 -->
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28 mt-1">
@@ -178,7 +180,7 @@ export default {
             { key: 'actions', label: '操作' },
         ]
         return {
-           
+
             taxType: 1,
             // 密码验证成功后返回的code
             verifyCode: '',
@@ -247,9 +249,9 @@ export default {
             this.$refs.PswAuthModal.visible = true
         },
         //编辑税 - 密码验证
-        checkPswSuccessFun(res){
+        checkPswSuccessFun(res) {
             this.verifyCode = res
-            console.log(res,'res');
+            console.log(res, 'res');
             this.$refs.taxPopup.visible = true
         },
         //小费

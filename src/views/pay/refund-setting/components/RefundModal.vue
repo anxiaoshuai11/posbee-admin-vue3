@@ -1,45 +1,37 @@
 <template>
-    <el-dialog title="编辑退款原因" :visible.sync="visible" width="40%" @open="beforeOpen('dragTable')" @close="visible = false">
-        <div class="p-lg-20 p-md-20">
-            <b-row>
-                <b-col lg="12" md="12" sm="12">
-                    <b-table ref="dragTable" class="border-e6e6e6 w-100" :items="sortList" responsive="lg"
-                        :fields="tableColumns" primary-key="id" no-sort-reset hover :empty-text="$t('tableNoData')">
-                        <template #cell(sort)="{ item }">
-                            <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
-                        </template>
-                        <template #cell(name)="{ item }">
-                            <b-form-input v-model="item.name" placeholder="退款原因" />
-                        </template>
-                        <template #cell(actions)="{ item, index }">
-                            <div class="d-flex align-items-center w-lg-112 w-md-90 ml-2 xs-dis-none">
-                                <div class="reasonset--item-btn" @click="addBtn(index)">
-                                    <feather-icon size="20" icon="PlusIcon" />
-                                </div>
-                                <div class="reasonset--item-btn ml-lg-2 ml-md-2 ml-sm-1" @click="deleteBtn(index)"
-                                    v-show="sortList.length > 1">
-                                    <feather-icon size="20" icon="XIcon" />
-                                </div>
+    <Modal v-model="visible" title="编辑退款原因" size="lg" cancel-text="取消" @confirm="saveReasonBtn" @cancel="visible = false">
+        <validation-observer #default="{ saveReasonBtn }" ref="addForm">
+            <draggable v-model="sortList" group="categoryArr" animation="300" dragClass="dragClass" ghostClass="ghostClass"
+                chosenClass="chosenClass" filter=".disableDrag">
+                <validation-provider #default="{ errors }" name="reason" rules="max:100">
+                    <div class="drag-item-001" v-for="(item, rowIndex) in sortList" :key="rowIndex">
+                        <div class="drag-item">
+                            <feather-icon icon="ListIcon" size="32" class="cursor-pointer" />
+                            <b-input-group class="mx-20">
+                                <b-form-input id="reason" v-model="item.name" placeholder="退款原因" />
+                            </b-input-group>
+                            <div class="d-flex align-items-center ml-12">
+                                <PlusIcon @click="addBtn(rowIndex)"></PlusIcon>
+                                <XIcon class="ml-12" @click="deleteBtn(rowIndex, item.id)"></XIcon>
                             </div>
-                        </template>
-                    </b-table>
-                </b-col>
-            </b-row>
-        </div>
-        <span slot="footer" class="dialog-footer">
-            <el-button @click="visible = false">取 消</el-button>
-            <el-button type="primary" @click="saveReasonBtn">确 定</el-button>
-        </span>
-    </el-dialog>
+                        </div>
+                        <div>
+                            <small class="text-danger ml-4">{{ errors[0] }}</small>
+                        </div>
+                    </div>
+                </validation-provider>
+            </draggable>
+        </validation-observer>
+    </Modal>
 </template>
 <script>
-import { sortTable } from '@/mixins/sortTable'
 import { mapState } from 'vuex'
-import {
-    quick_online_post
-} from '@/api/modules/pay'
+import { quick_online_post } from '@/api/modules/pay'
+import draggable from 'vuedraggable'
 export default {
-    mixins: [sortTable],
+    components: {
+        draggable
+    },
     data() {
         this.tableColumns = [
             { key: 'sort', label: '' },
@@ -59,26 +51,25 @@ export default {
     computed: {
         ...mapState('user', ['userInfo']),
     },
-    mounted() {
-        this.getRefund()
-    },
     methods: {
-        beforeOpen() {
-            this.$nextTick(() => {
-                this.initSort(this.$refs.dragTable)
-            });
-        },
         addBtn() {
             this.sortList.push({
-                sort:this.sortList.length + 1,
+                sort: this.sortList.length + 1,
                 name: ''
             })
         },
         deleteBtn(index) {
             this.sortList.splice(index, 1)
         },
-        saveReasonBtn() {
-            this.$emit('saveBtn', this.sortList)
+        saveReasonBtn({ showSubmitLoading }) {
+
+            this.$refs.addForm.validate().then(success => {
+                if (!success) {
+                    return
+                }
+                let arr = this.sortList.filter(item => item.name)
+                this.$emit('saveBtn', arr, { showSubmitLoading })
+            })
         },
         getRefund() {
             let data = {
@@ -86,10 +77,10 @@ export default {
                 type: 2
             }
             quick_online_post(data).then(res => {
-                if(res.length !== 0){
+                if (res.length !== 0) {
                     this.sortList = res
                 }
-                
+
             })
         },
 
@@ -101,28 +92,28 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.reasonset {
-    &--item {
-        /*width: 100%;*/
-        background-color: #F5F5FA;
-        border-radius: 4px;
-        padding: 17px 20px;
+::v-deep .vs__dropdown-toggle {
+    border-radius: 0;
+}
 
-        &-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 2px solid #E6E6E6;
-            background-color: #ffffff;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+.drag-item-001 {
+    background-color: #f5f5fa;
+    padding: 0 20px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
 
-            &:hover {
-                transform: scale(1.1);
-            }
-        }
-    }
+.drag-item {
+    height: 76px;
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.tableWrp {
+    width: 100%;
+    height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 </style>

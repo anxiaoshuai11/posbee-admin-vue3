@@ -78,12 +78,9 @@ export default {
                 { key: 'pickupEnable', label: '门店自提' },
                 { key: 'driveThruEnable', label: '车道自提' },
                 { key: 'deliveryEnable', label: '自营外卖' },
-                { key: 'dineinEnable', label: '堂食' },
-               
-                
             ],
             refundSwitchList: [
-                { deliveryEnable: false, dineinEnable: false, driveThruEnable: false, pickupEnable: false }
+                { deliveryEnable: false, driveThruEnable: false, pickupEnable: false }
             ],
         };
     },
@@ -102,8 +99,7 @@ export default {
             }
             payment_refund_get(params).then(res => {
                 if (res) {
-                    this.refundSwitchList[0].deliveryEnable = res.deliveryEnable === 1,
-                        this.refundSwitchList[0].dineinEnable = res.dineinEnable === 1,
+                        this.refundSwitchList[0].deliveryEnable = res.deliveryEnable === 1,
                         this.refundSwitchList[0].driveThruEnable = res.driveThruEnable === 1,
                         this.refundSwitchList[0].pickupEnable = res.pickupEnable === 1
                 }
@@ -125,11 +121,10 @@ export default {
         },
         // 退款功能开关
         saveIntervalBtn() {
-            let { deliveryEnable, dineinEnable, driveThruEnable, pickupEnable } = this.refundSwitchList[0]
+            let { deliveryEnable, driveThruEnable, pickupEnable } = this.refundSwitchList[0]
             let data = {
                 merchantId: this.userInfo.merchantId,
                 deliveryEnable: deliveryEnable ? 1 : 0,
-                dineinEnable: dineinEnable ? 1 : 0,
                 driveThruEnable: driveThruEnable ? 1 : 0,
                 pickupEnable: pickupEnable ? 1 : 0
             }
@@ -142,9 +137,11 @@ export default {
         },
         openDailog() {
             this.$refs.refundModal.visible = true
+            this.$refs.refundModal.getRefund()
         },
         //退款原因 保存
-        saveRefundReasonBtn(val) {
+        saveRefundReasonBtn(val,{showSubmitLoading}) {
+            showSubmitLoading(true)
             let updateQuickTabsDTOList = val.map((v, i) => {
                 let obj = {
                     merchantId: this.userInfo.merchantId,
@@ -159,11 +156,11 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 updateQuickTabsDTOList: updateQuickTabsDTOList
             }
-            console.log('val', updateQuickTabsDTOList);
             order_online_base_post(data).then(res => {
                 this.$message.success()
                 this.$refs.refundModal.visible = false
                 this.getReason()
+                showSubmitLoading(false)
             })
         }
     }

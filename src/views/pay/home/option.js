@@ -15,17 +15,26 @@ export const payOption = [
       {
         label: '支付方式',
         remark: '支持配置客户点餐订单支付时可以使用的支付方式',
-        name: 'pay-way'
+        name: 'pay-set',
+        params: {
+          tabIndex: 0
+        }
       },
       {
         label: '税&其他费用',
-        remark: '支持配置客户点餐订单支付时可以使用的支付方式',
-        name: 'tax-others'
+        remark: '支持配置税、小费、打包费等费用信息',
+        name: 'pay-set',
+        params: {
+          tabIndex: 1
+        }
       },
       {
         label: '退款设置',
-        remark: '提供退款开关的展示，退款原因的设置',
-        name: 'refund-set'
+        remark: '提供退款开关的展示、退款原因的设置',
+        name: 'pay-set',
+        params: {
+          tabIndex: 2
+        }
       }
     ]
   },

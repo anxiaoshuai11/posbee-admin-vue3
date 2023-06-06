@@ -15,7 +15,7 @@
                 </div>
             </validation-provider>
             <!--保存-->
-            <b-button class="w-94 mt-2" variant="primary" @click="save">{{ $t('save') }}</b-button>
+            <b-button class="w-94 mt-2" variant="primary" @click="saveTakePackTime">{{ $t('save') }}</b-button>
         </div>
 
         <!-- 商家接单方式 -->
@@ -27,7 +27,7 @@
             </b-form-group>
             <div class="color999" v-show="propertyPrarms.autoAccept === 1">自动接单为客户下单后，商家不需要确认订单，直接把订单下发给厨房</div>
             <div class="color999" v-show="propertyPrarms.autoAccept === 0">手动接单为客户下单后，商家需要手动确认下单后，才会把订单下发给厨房</div>
-            <b-button class="w-94 mt-2" variant="primary" @click="save">{{ $t('save') }}</b-button>
+            <b-button class="w-94 mt-2" variant="primary" @click="saveAutoAccept">{{ $t('save') }}</b-button>
         </div>
         <!-- 单号管理 -->
         <div class="default-card mt-1 p-lg-40 p-md-40 p-sm-32 p-xs-28">
@@ -162,6 +162,27 @@ export default {
                         hideModal()
                     }).catch(err => { })
                 }
+            })
+        },
+
+        //预计取餐时间
+        saveTakePackTime(){
+            let data = {
+                estimatesTime: this.propertyPrarms.estimatesTime,
+                merchantId: this.userInfo.merchantId
+            }
+            order_base_post(data).then(res =>{
+                this.$message.success()
+            })
+        },
+        //自动接单
+        saveAutoAccept(){
+            let data = {
+                autoAccept: this.propertyPrarms.autoAccept,
+                merchantId: this.userInfo.merchantId
+            }
+            order_base_post(data).then(res =>{
+                this.$message.success()
             })
         },
 

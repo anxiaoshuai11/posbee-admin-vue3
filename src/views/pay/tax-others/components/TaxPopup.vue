@@ -42,7 +42,7 @@
                                     </template>
                                     <!-- 操作 -->
                                     <template #cell(actions)="{ item, index }">
-                                        <b-form-checkbox v-if="item.isTaxExempt" v-model="item.taxEnable"
+                                        <b-form-checkbox v-if="item.isTaxExempt" v-model="item.taxEnable" :value="1" :unchecked-value="0"
                                             name="check-button" switch inline @change="feeTaxSwtichBtn(1, item.taxEnable)">
                                         </b-form-checkbox>
                                         <b-button v-else variant="flat-danger" class="p-0"
@@ -97,7 +97,7 @@
                                     </template>
                                     <!-- 操作 -->
                                     <template #cell(actions)="{ item, index }">
-                                        <b-form-checkbox v-if="item.isTaxExempt" v-model="item.taxEnable"
+                                        <b-form-checkbox v-if="item.isTaxExempt" v-model="item.taxEnable" :value="1" :unchecked-value="0"
                                             name="check-button" switch inline @change="feeTaxSwtichBtn(2, item.taxEnable)">
                                         </b-form-checkbox>
                                         <b-button v-else variant="flat-danger" class="p-0"
@@ -238,17 +238,9 @@ export default {
             }
             payment_tax_get(params).then(res => {
                 this.type = res.taxType
-
-
-
-                this.taxList1 = res.taxListMap[1].map(e => {
-                    e.taxEnable = e.taxEnable === 1
-                    return e
-                })
-                this.taxList2 = res.taxListMap[2].map(e => {
-                    e.taxEnable = e.taxEnable === 1
-                    return e
-                })
+           
+                this.taxList1 = res.taxListMap[1]
+                this.taxList2 = res.taxListMap[2]
 
                 this.taxCalculateType = res.calculateType
                 this.roundingType = res.roundingType
@@ -369,7 +361,7 @@ export default {
         submitBtn() {
             let taxArr;
             this.type === 1 ? taxArr = JSON.parse(JSON.stringify(this.taxList1)) : taxArr = JSON.parse(JSON.stringify(this.taxList2))
-            taxArr.at(-1).taxEnable ? taxArr.at(-1).taxEnable = 1 : taxArr.at(-1).taxEnable = 0
+            // taxArr.at(-1).taxEnable ? taxArr.at(-1).taxEnable = 1 : taxArr.at(-1).taxEnable = 0
             let data = {
                 merchantId: this.userInfo.merchantId,
                 noTaxEnable: this.noTaxEnable ? 1 : 0,
