@@ -146,12 +146,12 @@ export default {
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
             fields: [
                 { key: 'name', label: '名称' },
-                { key: 'dineinEnable', label: '堂食' },
-                { key: 'pickupEnable', label: '自提/车道自提' },
-                { key: 'deliveryEnable', label: '外卖' },
+                { key: 'pickupEnable', label: '门店自提' },
+                { key: 'curbsideEnable', label: '车道自提' },
+                { key: 'deliveryEnable', label: '自营外卖' },
             ],
             tableList: [
-                { dineinEnable: false, pickupEnable: false, deliveryEnable: false },
+                { pickupEnable: false, curbsideEnable: false, deliveryEnable: false },
             ],
             langueOptions: [], // 语言下拉框
             langOption: [], // 选中的需要展示的标签语言
@@ -185,11 +185,11 @@ export default {
                 merchantId: this.userInfo.merchantId
             }
             online_setting_get(params).then(res => {
-                let { deliveryEnable, dineinEnable, pickupEnable, orderAheadEnable, langSwitchEnable, langOption, homePageImg, orderPageImg } = res.onlineOrderBaseSettingVO
+                let { deliveryEnable, driveThruPickupEnable, pickupEnable, orderAheadEnable, langSwitchEnable, langOption, homePageImg, orderPageImg } = res.onlineOrderBaseSettingVO
                 let { dayAvailableTimeVO, weekAvailableTimeVO, availableType } = res.businessTimeSettingVO
                 this.tableList[0].deliveryEnable = deliveryEnable === 1
                 this.tableList[0].pickupEnable = pickupEnable === 1
-                this.tableList[0].dineinEnable = dineinEnable === 1
+                this.tableList[0].curbsideEnable = driveThruPickupEnable === 1
                 this.orderAheadEnable = orderAheadEnable === 1
                 this.langSwitchEnable = langSwitchEnable === 1
                 this.langOption = JSON.parse(langOption).map(item => item.name)
@@ -306,7 +306,7 @@ export default {
         //线上点餐开关
         saveLangSwitchBtn() {
             order_online_base_post({
-                dineinEnable: this.tableList[0].dineinEnable ? 1 : 0,
+                curbsideEnable: this.tableList[0].curbsideEnable ? 1 : 0,
                 pickupEnable: this.tableList[0].pickupEnable ? 1 : 0,
                 deliveryEnable: this.tableList[0].deliveryEnable ? 1 : 0,
                 merchantId: this.userInfo.merchantId
