@@ -1,12 +1,11 @@
 <template>
     <Modal v-model="visible" title="编辑退款原因" size="lg" cancel-text="取消" @confirm="saveReasonBtn" @cancel="visible = false">
         <validation-observer #default="{ saveReasonBtn }" ref="addForm">
-            <draggable v-model="sortList" group="categoryArr" animation="300" dragClass="dragClass" ghostClass="ghostClass"
-                chosenClass="chosenClass" filter=".disableDrag">
+            <draggable v-model="sortList" class="list-group" handle=".handle">
                 <div class="drag-item-001" v-for="(item, rowIndex) in sortList" :key="rowIndex">
                     <validation-provider #default="{ errors }" name="reason" rules="required|max:100">
                         <div class="drag-item">
-                            <feather-icon icon="ListIcon" size="32" class="cursor-pointer" />
+                            <feather-icon icon="ListIcon" size="32" class="cursor-pointer handle"  />
                             <b-input-group class="mx-20">
                                 <b-form-input id="reason" v-model="item.name" placeholder="退款原因" />
                             </b-input-group>
@@ -65,7 +64,6 @@ export default {
 
             this.$refs.addForm.validate().then(success => {
                 if (!success) {
-                    console.log('???');
                     return
                 }
                 let arr = this.sortList.filter(item => item.name)
