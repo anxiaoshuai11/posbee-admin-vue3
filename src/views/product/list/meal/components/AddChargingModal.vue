@@ -109,8 +109,11 @@
         methods: {
             submitFun() {
                 this.visible = false
-                let list = this.tableChecked.map(id => {
-                    return this.tableData.find(item => item.id === id)
+                let list = this.tableChecked.map((id, index) => {
+                    return {
+                        ...this.tableData.find(item => item.id === id),
+                        sort: index
+                    }
                 })
                 this.$emit('update:sortList', list)
             },
