@@ -23,7 +23,7 @@
             <!--<b-form-input class="w-160" type="number" v-model="setForm.barCode" placeholder="0123456789"/>-->
 
             <LineTitle title="快捷键（方便服务员点餐）" class="mt-40 mb-20 mealAddPos" id="mealShortcutKey"></LineTitle>
-            <b-form-input class="w-160" v-model="setForm.shortcutKey" placeholder="非必填，输入纯数字"/>
+            <b-form-input class="w-160" type="number" v-model="setForm.shortcutKey" placeholder="非必填，输入纯数字"/>
 
             <LineTitle title="打折" class="mt-40 mb-20" id="mealDiscount"></LineTitle>
             <div class="d-flex">

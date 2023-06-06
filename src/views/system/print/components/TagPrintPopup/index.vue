@@ -50,7 +50,7 @@
         },
         data() {
             return {
-                visible: true,
+                visible: false,
                 activeIndex: 2,
                 tabArr: [
                     {text: '基础配置'},

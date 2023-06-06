@@ -170,7 +170,7 @@
         },
         created() {
             this.menuListFirst()
-            this.$bus.$on('menuListFirst')
+            this.$bus.$on('menuListFirst', this.menuListFirst)
         },
         beforeDestroy() {
             this.$bus.$off('menuListFirst')
