@@ -38,7 +38,12 @@
                                 >
                                     <div>
                                         <span>{{item.name}}</span>
-                                        <span v-if="item.mealSpecificationText">（{{item.mealSpecificationText.join('；')}}）</span>
+                                        <!--单规格价格-->
+                                        <span v-if="item.priceStrategyType === 1">（${{Number(item.basePrice) / 100}}）</span>
+                                        <!--多规格价格-->
+                                        <span v-if="item.mealSpecificationText && item.priceStrategyType === 2">（{{item.mealSpecificationText.join('；')}}）</span>
+                                        <!--指定时间价格-->
+                                        <span v-if="item.priceStrategyType === 3">${{Number(item.minPrice) / 100}} - ${{Number(item.maxPrice) / 100}}</span>
                                     </div>
                                 </b-form-checkbox>
                                 <div style="width: 10%" class="d-flex justify-content-end" v-if="item.assDetail">
@@ -64,8 +69,11 @@
                                             <div class="mb-8">关联了 {{item.assDetail.materialNameList.length}} 个口味加料库
                                             </div>
                                             <div>
-                                                <span class="mr-12" v-for="(text, i) in item.assDetail.materialNameList"
-                                                      :key="i">{{text}}</span>
+                                                <span
+                                                    class="mr-12"
+                                                    v-for="(text, i) in item.assDetail.materialNameList"
+                                                    :key="i">{{text}}
+                                                </span>
                                             </div>
                                         </div>
                                     </b-popover>
@@ -182,7 +190,7 @@
                     this.mealTable = (res || []).map(item => {
                         if (item.mealSpecificationList?.length) {
                             item.mealSpecificationText = item.mealSpecificationList.map(obj => {
-                                return `${obj.name}：${obj.price}`
+                                return `${obj.name}：$${Number(obj.price) / 100}`
                             })
                         }
                         return item

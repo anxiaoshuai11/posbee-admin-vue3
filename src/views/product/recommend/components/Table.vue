@@ -1,124 +1,125 @@
 <template>
-  <section class="px-40">
-    <div class="item w-100 p-20 mb-12 d-flex align-items-center" v-for="(item, index) in tableData" :key="index">
-      <b-img class="image" :src="item.image || imageEmpty" alt=""/>
-      <div style="width: 50%;" class="mx-20">{{item.name}}</div>
-      <div style="width: 20%;">{{priceTextFun(item)}}</div>
-      <div style="width: 30%" class="d-flex justify-content-end">
-        <b-button
-          v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-          variant="flat-primary"
-          class="p-0"
-          @click="editFun(item)"
-        >编辑
-        </b-button>
-        <b-button
-          v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-          variant="flat-primary"
-          class="p-0 ml-40"
-          @click="moveGroupFun(item)"
-        >移动
-        </b-button>
-        <b-button
-          v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-          variant="flat-primary"
-          class="p-0 ml-40"
-          @click="deleteFun([item.mealId])"
-        >移除
-        </b-button>
-      </div>
-    </div>
-    <MealActionPopup></MealActionPopup>
-    <!--移动分组-->
-    <MoveGroupModal ref="MoveGroupModal" :curItem="curItem"></MoveGroupModal>
-  </section>
+    <section class="px-40">
+        <div class="item w-100 p-20 mb-12 d-flex align-items-center" v-for="(item, index) in tableData" :key="index">
+            <b-img class="image" :src="item.image || imageEmpty" alt=""/>
+            <div style="width: 50%;" class="mx-20">{{item.name}}</div>
+            <div style="width: 20%;">{{priceTextFun(item)}}</div>
+            <div style="width: 30%" class="d-flex justify-content-end">
+                <b-button
+                    v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+                    variant="flat-primary"
+                    class="p-0"
+                    @click="editFun(item)"
+                >编辑
+                </b-button>
+                <b-button
+                    v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+                    variant="flat-primary"
+                    class="p-0 ml-40"
+                    @click="moveGroupFun(item)"
+                >移动
+                </b-button>
+                <b-button
+                    v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+                    variant="flat-primary"
+                    class="p-0 ml-40"
+                    @click="deleteFun([item.mealId])"
+                >移除
+                </b-button>
+            </div>
+        </div>
+        <MealActionPopup></MealActionPopup>
+        <!--移动分组-->
+        <MoveGroupModal ref="MoveGroupModal" :curItem="curItem"></MoveGroupModal>
+    </section>
 </template>
 
 <script>
-  import Dropdown from './Dropdown'
-  import MealActionPopup from '../../list/meal/components/MealActionPopup'
-  import MoveGroupModal from '../components/MoveGroupModal'
-  import {mapState} from 'vuex'
-  import {
-    meal_list_recommend_menu,
-    meal_remove
-  } from '@/api/modules/product'
+    import Dropdown from './Dropdown'
+    import MealActionPopup from '../../list/meal/components/MealActionPopup'
+    import MoveGroupModal from '../components/MoveGroupModal'
+    import {mapState} from 'vuex'
+    import {
+        meal_list_recommend_menu,
+        meal_remove
+    } from '@/api/modules/product'
 
-  export default {
-    components: {
-      Dropdown,
-      MealActionPopup,
-      MoveGroupModal
-    },
-    props: {
-      tableData: {
-        type: Array,
-        default: () => []
-      }
-    },
-    data() {
-      return {
-        imageEmpty: require('../../../../assets/image/common/image-empty.png'),
-        curItem: {}
-      }
-    },
-    computed: {
-      ...mapState('user', ['merchantDetail'])
-    },
-    methods: {
-      deleteFun(ids) {
-        this.$bus.$emit('confirmModal', {
-          visible: true,
-          content: '确认要移除该餐品？',
-          confirmCallback: ({hideModal, showSubmitLoading}) => {
-            showSubmitLoading(true)
-            meal_remove({
-              ids,
-              merchantId: this.merchantDetail.merchantId
-            }).then(res => {
-              this.$message.success()
-              this.$bus.$emit('mealListRecommendMenu')
-              hideModal()
-              showSubmitLoading(false)
-            })
-          }
-        })
-      },
-      priceTextFun(obj) {
-        if(obj.priceStrategyType === 2) {
-          return  `$${Number(obj.minPrice) / 100} - $${(obj.maxPrice) / 100}`
-        }else {
-          return obj.basePrice && `$${Number(obj.basePrice) / 100}`
+    export default {
+        components: {
+            Dropdown,
+            MealActionPopup,
+            MoveGroupModal
+        },
+        props: {
+            tableData: {
+                type: Array,
+                default: () => []
+            }
+        },
+        data() {
+            return {
+                imageEmpty: require('../../../../assets/image/common/image-empty.png'),
+                curItem: {}
+            }
+        },
+        computed: {
+            ...mapState('user', ['merchantDetail'])
+        },
+        methods: {
+            deleteFun(ids) {
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: '确认要移除该餐品？',
+                    confirmCallback: ({hideModal, showSubmitLoading}) => {
+                        showSubmitLoading(true)
+                        meal_remove({
+                            ids,
+                            merchantId: this.merchantDetail.merchantId
+                        }).then(res => {
+                            this.$message.success()
+                            this.$bus.$emit('mealListRecommendMenu')
+                            hideModal()
+                            showSubmitLoading(false)
+                        })
+                    }
+                })
+            },
+            priceTextFun(obj) {
+                if (obj.priceStrategyType === 2) {
+                    return `$${Number(obj.minPrice) / 100} - $${(obj.maxPrice) / 100}`
+                } else {
+                    return obj.basePrice && `$${Number(obj.basePrice) / 100}`
+                }
+            },
+            editFun(item) {
+                this.$store.commit('mealList/SET_ACTION_POPUP', {
+                    visible: true,
+                    id: item.mealId
+                })
+            },
+            moveGroupFun(item) {
+                this.curItem = item
+                this.$refs.MoveGroupModal.visible = true
+            }
         }
-      },
-      editFun(item) {
-        this.$store.commit('mealList/SET_ACTION_POPUP', {
-          visible: true,
-          id: item.mealId
-        })
-      },
-      moveGroupFun(item) {
-        this.curItem = item
-        this.$refs.MoveGroupModal.visible = true
-      }
     }
-  }
 
 </script>
 
 <style lang="scss" scoped>
-  .header {
-    height: 72px;
-    position: sticky;
-    top: 0;
-    background-color: #ffffff;
-  }
-  .item {
-    background-color: #FBFAFF;
-
-    .image {
-      width: 40px;
-      height: 40px;
+    .header {
+        height: 72px;
+        position: sticky;
+        top: 0;
+        background-color: #ffffff;
     }
-  }
+
+    .item {
+        background-color: #FBFAFF;
+
+        .image {
+            width: 40px;
+            height: 40px;
+        }
+    }
 </style>
