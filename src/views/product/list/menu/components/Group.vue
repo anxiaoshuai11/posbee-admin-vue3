@@ -23,8 +23,12 @@
                         <b-form-input v-model="item.name" placeholder="分组名称"/>
                     </template>
                     <template #cell(actions)="{item, index}">
-                        <b-button v-if="item.menuId" variant="flat-primary" class="p-0 mr-20" @click="toEditPage(item)">
-                            查看
+                        <b-button
+                            v-if="item.menuId"
+                            variant="flat-primary"
+                            class="p-0 mr-20"
+                            @click="toEditPage(item)"
+                        >查看
                         </b-button>
                         <b-button variant="flat-primary" class="p-0" @click="deleteGroup(index)">删除</b-button>
                     </template>
@@ -122,13 +126,15 @@
                     content: '如果要离开该界面，将不会保存您的以上修改。',
                     confirmCallback: ({hideModal}) => {
                         hideModal()
-                        this.$store.commit('menuList/SET_ACTION_POPUP', {
+                        this.$store.commit('groupList/SET_ACTION_POPUP', {
                             visible: false
                         })
-                        this.$store.commit('groupList/SET_ACTION_POPUP', {
-                            visible: true,
-                            menuId: val.menuId
-                        })
+                        setTimeout(() => {
+                            this.$store.commit('groupList/SET_ACTION_POPUP', {
+                                visible: true,
+                                menuId: val.menuId
+                            })
+                        }, 100)
                     }
                 })
             },

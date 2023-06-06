@@ -24,8 +24,19 @@
                     </template>
                     <template #cell(actions)="{item, index}">
                         <div class="ws-noWrp">
-                            <b-button variant="flat-primary" class="p-0" @click="deleteFun">查看</b-button>
-                            <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">删除</b-button>
+                            <b-button
+                                v-if="item.menuId"
+                                variant="flat-primary"
+                                class="p-0"
+                                @click="toEditPage(item)"
+                            >查看
+                            </b-button>
+                            <b-button
+                                variant="flat-primary"
+                                class="p-0 ml-20"
+                                @click="deleteFun(index)"
+                            >删除
+                            </b-button>
                         </div>
                     </template>
                 </b-table>
@@ -34,8 +45,8 @@
         <b-button
             class="px-40"
             variant="outline-primary"
-            @click="addNewGroupFun">
-            添加分组
+            @click="addNewGroupFun"
+        >添加分组
         </b-button>
         <b-button
             v-show="sortList.length"
@@ -119,6 +130,23 @@
                         menuId: obj.childMenuId,
                         copyCount
                     })
+                })
+            },
+            toEditPage(val) {
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    title: '确认要离开该界面？',
+                    content: '如果要离开该界面，将不会保存您的以上修改。',
+                    confirmCallback: ({hideModal}) => {
+                        hideModal()
+                        this.$store.commit('menuList/SET_ACTION_POPUP', {
+                            visible: false
+                        })
+                        this.$store.commit('groupList/SET_ACTION_POPUP', {
+                            visible: true,
+                            menuId: val.menuId
+                        })
+                    }
                 })
             }
         }
