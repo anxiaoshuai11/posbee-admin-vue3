@@ -123,7 +123,7 @@
     import TableHeader from './components/TableHeader'
     import MealActionPopup from '../list/meal/components/MealActionPopup'
     import CopyMealModal from '../components/CopyMealModal'
-    import {mapState} from 'vuex'
+    import {mapState, mapGetters} from 'vuex'
     import {
         meal_list_recommend_menu,
         meal_menu_ass_create,
@@ -167,7 +167,8 @@
         },
         computed: {
             ...mapState('user', ['merchantDetail']),
-            ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'curTertiaryGroup'])
+            ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'curTertiaryGroup']),
+            ...mapGetters('recommend', ['curTableGroup'])
         },
         watch: {
             curFirstGroup: {
@@ -312,12 +313,14 @@
                 let router = path.map(item => {
                     return item.menuName || item.name
                 })
+                //添加新餐品
                 if (this.btnType === 'new') {
                     this.$store.commit('mealList/SET_ACTION_POPUP', {
                         visible: true,
                         router: router.join('/')
                     })
                 } else if (this.btnType === 'select') {
+                    //添加已有餐品
                     this.$refs.MealModal.visible = true
                 }
             },

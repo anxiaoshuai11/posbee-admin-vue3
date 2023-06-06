@@ -75,6 +75,10 @@
             sortList: {
                 type: Array,
                 default: () => []
+            },
+            deleteList: {
+                type: Array,
+                default: () => []
             }
         },
         mixins: [tableCheck],
@@ -104,14 +108,45 @@
                     return item.id
                 })
                 this.searchFun()
+            },
+            tableChecked(newVal, oldVal) {
+                //删除
+                if(!newVal.length){
+                    return
+                }
+                if(newVal.length < oldVal.length) {
+                    let delData = oldVal.filter((oldId) => {
+                        return !newVal.some(newId => oldId === newId)
+                    })
+                    delData?.map(id => {
+
+                        //如果有assId，表示是服务器下发，需要修改isDelete
+                        let obj = this.sortList.find(item => item.id === id)
+                        if(obj?.assId) {
+                            //判断数组中是否已经存在
+                            if(!this.deleteList.some(del => del.id === obj.id)) {
+
+                                this.$emit('update:deleteList', [...this.deleteList, {
+                                    ...obj,
+                                    isDelete: 1
+                                }])
+                            }
+                        }
+                    })
+                }
             }
         },
         methods: {
             submitFun() {
                 this.visible = false
                 let list = this.tableChecked.map((id, index) => {
+                    //先从detail接口中拿数据，判断是否是已有的数据
+                    let obj = this.sortList.find(item => item.id === id)
+                    if(!obj) {
+                        obj = this.tableData.find(item => item.id === id)
+                    }
                     return {
-                        ...this.tableData.find(item => item.id === id),
+                        ...obj,
                         sort: index
                     }
                 })

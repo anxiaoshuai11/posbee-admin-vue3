@@ -31,7 +31,7 @@
             @click="$refs.AddChargingModal.visible = true">
             添加口味加料库
         </b-button>
-        <AddChargingModal ref="AddChargingModal" :sortList.sync="sortList"></AddChargingModal>
+        <AddChargingModal ref="AddChargingModal" :sortList.sync="sortList" :deleteList.sync="deleteList"></AddChargingModal>
     </div>
 </template>
 
@@ -65,10 +65,10 @@
         },
         computed: {
             materialAssList() {
-                return {
-                    ...this.sortList,
-                    ...this.deleteList
-                }
+                return [
+                    ...this.deleteList,
+                    ...this.sortList
+                ]
             }
         },
         watch: {
@@ -85,20 +85,6 @@
                         sort: index
                     }
                 })
-                this.materialAssList = JSON.parse(JSON.stringify(this.sortList))
-            },
-            sortList(newVal, oldVal) {
-                if(newVal.length < oldVal.length) {
-                    //删除
-                    let delData = oldVal.filter((oldItem) => {
-                        return !newVal.some(newItem => oldItem?.id === newItem?.id)
-                    })
-                    delData.map(item => {
-                        if(item.assId) {
-                            this.deleteList.push(item)
-                        }
-                    })
-                }
             }
         },
         mounted() {
@@ -106,6 +92,16 @@
         },
         methods: {
             deleteFun(val, index) {
+                //如果有assId，表示是服务器下发，需要修改isDelete
+                if(val.assId) {
+                    //判断数组中是否已经存在
+                    if(!this.deleteList.some(item => item.id === val.id)) {
+                        this.deleteList.push({
+                            ...val,
+                            isDelete: 1
+                        })
+                    }
+                }
                 this.sortList.splice(index, 1)
             },
             resetData() {
