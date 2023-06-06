@@ -142,7 +142,7 @@
                 },
                 showLoading: false,
                 itemDetail: {},
-                menusNav: [...navOptions]
+                menusNav: []
             }
         },
         computed: {
@@ -160,16 +160,19 @@
                 if (!newVal.visible) {
                     this.$refs.subNav.toPageTopFun()
                     Object.assign(this.$data, this.$options.data())
+                    this.menusNav = JSON.parse(JSON.stringify(navOptions))
                     return
                 }
                 //详情
                 this.popupStep = newVal?.menuId ? 2 : 1
                 if (newVal.menuId) {
                     menu_detail(newVal.menuId).then(res => {
-                        //过虐掉子分组的节点
-                        this.menusNav = navOptions.filter(item => {
-                            return item.type !== 'groupSubGroup'
-                        })
+                        if(res.level === 3) {
+                            //过虐掉子分组的节点
+                            this.menusNav = navOptions.filter(item => {
+                                return item.type !== 'groupSubGroup'
+                            })
+                        }
                         this.itemDetail = res
                         //滚动到对应的节点
                         if (newVal.scrollNode) {
@@ -285,6 +288,7 @@
                             mealOfMenuList,
                             removeMealAssIds
                         },
+                        taxExtengEnable: taxForm.taxExtengEnable,
                         ...baseForm,
                         //继承隐藏口味加料库选项的价格
                         materialPriceHideExtendEnable: 0,

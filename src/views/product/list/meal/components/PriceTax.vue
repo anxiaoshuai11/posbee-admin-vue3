@@ -136,10 +136,10 @@
                 </div>
             </b-form-radio>
         </div>
-        <b-row class="px-40 mx-0" v-show="taxExtendEnable === 0">
-            <b-col lg="5" md="6" sm="12" class="d-flex bgFAFAFF py-24 pl-20">
+        <template v-show="taxExtendEnable === 0">
+            <div class="d-flex bgFAFAFF py-24 pl-20 ml-40 tax-extend">
                 <b-form-checkbox
-                    class="mr-28"
+                    class="mr-28 "
                     v-for="(item, index) in taxListMap"
                     v-model="taxIds"
                     :value="item.taxId"
@@ -149,8 +149,8 @@
                     <span>{{item.taxName}}</span>
                     <span v-if="item.taxRate">({{item.taxRate}}%)</span>
                 </b-form-checkbox>
-            </b-col>
-        </b-row>
+            </div>
+        </template>
         <b-popover
             v-if="initData.extendList && initData.extendList.length"
             target="tax-father-tip"
@@ -188,8 +188,7 @@
         props: {
             initData: {
                 type: Object,
-                default: () => {
-                }
+                default: () => {}
             }
         },
         data() {
@@ -270,7 +269,8 @@
             },
             //免税的id
             isTaxExemptId() {
-                return this.taxListMap.find(item => item.isTaxExempt === 1)
+                let obj = this.taxListMap.find(item => item.isTaxExempt === 1)
+                return obj ? obj.taxId : null
             }
         },
         watch: {
@@ -280,12 +280,10 @@
                 this.mealSpecificationList = newVal.mealSpecificationList || []
                 this.taxExtendEnable = newVal.taxExtendEnable
 
-                if (newVal.taxList) {
-                    let taxIds = newVal.taxList?.filter(item => item.isChange)
-                    this.taxIds = taxIds?.map(item => {
-                        return item.id
-                    })
-                }
+                let list = newVal.taxList?.filter(item => item.isChange)
+                this.taxIds = list?.map(item => {
+                    return item.taxId
+                })
                 if (newVal.priceStrategyJson) {
                     let obj = JSON.parse(newVal.priceStrategyJson)
                     this.availableType = obj.availableType
@@ -374,5 +372,8 @@
 
     ::v-deep .custom-radio {
         margin-top: 20px;
+    }
+    .tax-extend{
+        width: fit-content;
     }
 </style>

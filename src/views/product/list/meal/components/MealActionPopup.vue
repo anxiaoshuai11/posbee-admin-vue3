@@ -127,7 +127,20 @@
                     this.showLoading = true
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let priceTaxForm = this.$refs.PriceTax.priceTaxForm
-                    let materilalAddList = this.$refs.Charging.sortList
+
+                    //口味加料库
+                    let materilalAddList = this.$refs.Charging.sortList?.map(item => {
+                        return {
+                            //关联id
+                            assId: item.assId || null,
+                            //是否删除
+                            isDelete: 0,
+                            //添加的口味加料库id
+                            materialId: item.id,
+                            //排序
+                            sort: item.sort
+                        }
+                    })
                     let channelIds = this.$refs.Channel.channelIds
                     let setForm = this.$refs.AdvancedSetting.setForm
 
