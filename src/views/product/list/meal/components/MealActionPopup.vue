@@ -129,12 +129,12 @@
                     let priceTaxForm = this.$refs.PriceTax.priceTaxForm
 
                     //口味加料库
-                    let materilalAddList = this.$refs.Charging.sortList?.map(item => {
+                    let materilalAddList = this.$refs.Charging.materialAssList?.map(item => {
                         return {
                             //关联id
                             assId: item.assId || null,
                             //是否删除
-                            isDelete: 0,
+                            isDelete: item.isDelete || 0,
                             //添加的口味加料库id
                             materialId: item.id,
                             //排序
