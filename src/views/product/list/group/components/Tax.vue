@@ -13,7 +13,7 @@
             <b-form-radio
                 v-for="item in inheritOptions"
                 class="mb-20"
-                v-model="taxForm.taxExtendEnable"
+                v-model="taxForm.taxExtengEnable"
                 name="inherit-radios"
                 :value="item.value"
                 :key="item.value"
@@ -21,8 +21,8 @@
                 <span>{{item.text}}</span>
             </b-form-radio>
         </div>
-        <b-row class="px-40 mx-0" v-show="taxForm.taxExtendEnable === 0">
-            <b-col lg="5" md="6" sm="12" class="d-flex bgFAFAFF py-24 pl-20">
+        <template v-if="taxForm.taxExtengEnable === 0">
+            <div class="px-40 ml-40 d-flex bgFAFAFF py-24 pl-20 tax-extend">
                 <b-form-checkbox
                     class="mr-28"
                     v-for="(item, index) in taxListMap"
@@ -34,8 +34,8 @@
                     <span>{{item.taxName}}</span>
                     <span v-if="item.taxRate">({{item.taxRate}}%)</span>
                 </b-form-checkbox>
-            </b-col>
-        </b-row>
+            </div>
+        </template>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
     </div>
 </template>
@@ -45,6 +45,12 @@
     import {mapState} from 'vuex'
 
     export default {
+        props: {
+            initData: {
+                type: Object,
+                default: () => {}
+            }
+        },
         data() {
             this.inheritOptions = [
                 {text: '是', value: 1},
@@ -53,7 +59,7 @@
             return {
                 taxForm: {
                     //继承父级税收设置
-                    taxExtendEnable: 1,
+                    taxExtengEnable: 1,
                     //税收独立配置
                     taxIds: []
                 },
@@ -65,7 +71,8 @@
             ...mapState('groupList', ['actionPopup']),
             //免税的id
             isTaxExemptId() {
-                return this.taxListMap.find(item => item.isTaxExempt === 1)
+                let obj = this.taxListMap.find(item => item.isTaxExempt === 1)
+                return obj ? obj.taxId : null
             }
         },
         watch: {
@@ -78,6 +85,16 @@
                     merchantId: this.merchantDetail.merchantId
                 }).then(res => {
                     this.taxListMap = res.taxListMap[res.taxType] || []
+                })
+            },
+            initData(newVal) {
+                if(!newVal.name) {
+                    return
+                }
+                this.taxForm.taxExtengEnable = newVal.taxExtengEnable
+                let list = newVal.taxList?.filter(item => item.isChange)
+                this.taxForm.taxIds = list.map(item => {
+                    return item.taxId
                 })
             }
         },
@@ -125,5 +142,8 @@
 
     ::v-deep .custom-radio {
         margin-top: 20px;
+    }
+    .tax-extend{
+        width: fit-content;
     }
 </style>
