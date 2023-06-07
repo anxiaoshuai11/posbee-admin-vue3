@@ -6,44 +6,44 @@
                 <!--菜单名称-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 0">
                     <b-form-group label="菜单名称">
-                        <b-form-input v-model="form.meunname" />
+                        <b-form-input v-model="form.meunname" placeholder="请输入菜单名称" />
                     </b-form-group>
                 </b-col>
                 <!--菜单分组名称-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 1">
                     <b-form-group label="菜单分组名称">
-                        <b-form-input v-model="form.menugroup" />
+                        <b-form-input v-model="form.menugroup" placeholder="请输入菜单分组名称" />
                     </b-form-group>
                 </b-col>
                 <!--餐品名称-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2 || meunTabIndex === 3 || meunTabIndex === 4">
                     <b-form-group label="餐品名称">
-                        <b-form-input v-model="form.mealname" />
+                        <b-form-input v-model="form.mealname" placeholder="请输入餐品名称" />
                     </b-form-group>
                 </b-col>
                 <!--菜单名称 下拉框-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2">
                     <b-form-group label="菜单">
                         <v-select :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" v-model="form.menuId"
-                        label="name"  :options="menuOptions" class="w-100" />
+                        label="name"  :options="menuOptions" class="w-100" placeholder="请选择菜单" />
                     </b-form-group>
                 </b-col>
                 <!--餐品描述-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 3">
                     <b-form-group label="餐品描述">
-                        <b-form-input v-model="form.mealdes" />
+                        <b-form-input v-model="form.mealdes" placeholder="请输入餐品描述" />
                     </b-form-group>
                 </b-col>
                 <!--规格名称-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 4">
                     <b-form-group label="规格名称">
-                        <b-form-input v-model="form.stratename" />
+                        <b-form-input v-model="form.stratename" placeholder="请输入餐品规格" />
                     </b-form-group>
                 </b-col>
                 <!--口味加料库-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 5">
                     <b-form-group label="口味加料库名称">
-                        <b-form-input v-model="form.chargename" />
+                        <b-form-input v-model="form.chargename" placeholder="请输入口味加料库名称" />
                     </b-form-group>
                 </b-col>
 
