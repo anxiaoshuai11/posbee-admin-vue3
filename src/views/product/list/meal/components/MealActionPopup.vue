@@ -125,6 +125,8 @@
                         return
                     }
                     this.showLoading = true
+                    const {actionPopup} = this
+
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let priceTaxForm = this.$refs.PriceTax.priceTaxForm
 
@@ -149,7 +151,7 @@
                             channelIds,
                             materilalAddList,
                             // mealSpecificationList,
-                            // menuId
+                            // menuId: '',
                             //menuPId,
                             ...priceTaxForm.assMealDTO
                         },
@@ -161,8 +163,13 @@
                         printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify([]) : JSON.stringify(setForm.printerNums),
                         showSort: this.showSort,
                     }
+                    //判断是否需要关联到某个分组
+                    if(actionPopup?.addMealPath) {
+                        let lastPathObj = actionPopup.addMealPath[actionPopup.addMealPath.length - 1]
+                        params.assMealDTO.menuId = lastPathObj.menuId
+                    }
                     //编辑
-                    if (this.actionPopup.id) {
+                    if (actionPopup.id) {
                         //如果条形码未发生变化则不提交
                         if (this.detailData.barCode === setForm.barCode) {
                             delete params.barCode
@@ -175,6 +182,8 @@
             },
             mealCreatFun(params) {
                 meal_create(params).then(res => {
+                    //刷新推荐菜单的餐品列表
+                    this.$bus.$emit('mealListRecommendMenu')
                     this.$bus.$emit('getMealPage')
                     this.showLoading = false
                     this.$message.success()

@@ -323,7 +323,8 @@
                 if (this.btnType === 'new') {
                     this.$store.commit('mealList/SET_ACTION_POPUP', {
                         visible: true,
-                        router: router.join('/')
+                        router: router.join('/'),
+                        addMealPath: path
                     })
                 } else if (this.btnType === 'select') {
                     //获取当前选中分组下的详情

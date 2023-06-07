@@ -51,7 +51,7 @@
             >
                 <div class="d-flex">
                     <span>{{item.text}}</span>
-                    <div v-show="item.value === 1 && initData.id" id="meal-sale-tip" class="popover-icon ml-8"></div>
+                    <div v-show="item.value === 1" id="meal-sale-tip" class="popover-icon ml-8"></div>
                 </div>
             </b-form-radio>
             <v-select
@@ -78,7 +78,7 @@
             >
                 <div class="d-flex">
                     <span>{{item.text}}</span>
-                    <div v-show="item.value === 1 && initData.id" id="meal-print-tip" class="popover-icon ml-8"></div>
+                    <div v-show="item.value === 1" id="meal-print-tip" class="popover-icon ml-8"></div>
                 </div>
             </b-form-radio>
             <b-row class="mt-20" v-show="setForm.materialPriceHideExtendEnable === 0">
@@ -108,7 +108,7 @@
             >
                 <div class="d-flex">
                     <span>{{item.text}}</span>
-                    <div v-show="item.value === 1 && initData.id" id="meal-kitchen-print-tip" class="popover-icon ml-8"></div>
+                    <div v-show="item.value === 1" id="meal-kitchen-print-tip" class="popover-icon ml-8"></div>
                 </div>
             </b-form-radio>
             <b-row class="mt-20" v-show="setForm.printerExtendEnable === 0">
