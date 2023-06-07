@@ -61,9 +61,10 @@ export default {
         ...mapState('system', ['list']),
     },
     watch: {
-        list(res) {
-            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(res);
-        },
+        // list(res) {
+        //     console.log(res[res.length - 1].name, '表头');
+        //     this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+        // },
     },
     mounted() {
         this.getTableColumn()
@@ -74,6 +75,7 @@ export default {
         // 表头
         getTableColumn() {
             this.getLanguageList(this.userInfo.merchantId).then((res) => {
+                this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(res)
                 this.getList();
             })
         },

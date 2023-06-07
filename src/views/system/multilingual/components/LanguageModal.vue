@@ -32,11 +32,8 @@
 </template>
 <script>
 import {
-    language_list,
     language_create,
-    language_update,
     language_remove,
-    language_sort
 } from '@/api/modules/language'
 import draggable from 'vuedraggable'
 import { mapState, mapActions } from 'vuex'
@@ -54,10 +51,10 @@ export default {
         return {
             visible: false,
             sortList: [
-                {
-                    sort: 1,
-                    name: '',
-                }
+                // {
+                //     sort: 1,
+                //     name: '',
+                // }
             ],
         }
     },
@@ -81,7 +78,7 @@ export default {
         }
     },
     methods: {
-        ...mapActions('system', ['getLanguageList', 'removeLanguage']),
+        ...mapActions('system', ['getLanguageList']),
         addBtn() {
             this.sortList.push({
                 sort: this.sortList.length + 1,
@@ -92,7 +89,9 @@ export default {
         ,
         deleteBtn(index,id) {
             if(id){
-                this.removeLanguage([id])
+                language_remove([id]).then(res =>{
+                    this.$message.success()
+                })
             }
             this.sortList.splice(index, 1)
         }
@@ -151,7 +150,6 @@ export default {
             })
             language_create(list).then(res => {
                 showSubmitLoading(false)
-                this.getLanguageList(this.merchantDetail.merchantId)
                 this.visible = false
                 this.$message.success()
             }).catch(err => {
