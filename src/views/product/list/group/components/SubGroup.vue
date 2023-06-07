@@ -24,8 +24,8 @@
                     </template>
                     <template #cell(actions)="{item, index}">
                         <div class="ws-noWrp">
-                            <b-button variant="flat-primary" class="p-0" @click="toDetailFun(item)">查看</b-button>
-                            <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">删除</b-button>
+                            <b-button v-if="item.menuId" variant="flat-primary" class="p-0" @click="toDetailFun(item)">查看</b-button>
+                            <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(item, index)">删除</b-button>
                         </div>
                     </template>
                 </b-table>
@@ -59,8 +59,7 @@
         props: {
             initData: {
                 type: Object,
-                default: () => {
-                }
+                default: () => {}
             }
         },
         mixins: [sortTable],
@@ -71,7 +70,17 @@
                 {key: 'actions', label: '操作'},
             ]
             return {
-                sortList: []
+                sortList: [],
+                //删除的数组
+                deleteList: []
+            }
+        },
+        computed: {
+            childMenuList() {
+                return [
+                    ...this.deleteList,
+                    ...this.sortList
+                ]
             }
         },
         mounted() {
@@ -80,21 +89,37 @@
         watch: {
             initData(newVal) {
                 if (newVal.childMenuList) {
-                    this.sortList = newVal.childMenuList
+                    this.deleteList = []
+                    this.sortList = newVal.childMenuList.map(item => {
+                        //标识是detail接口下发的数据
+                        item.isServer = true
+                        return item
+                    })
                 }
             }
         },
         methods: {
             resetData() {
-                Object.assign(this.$data, this.$options.data())
+                this.sortList = []
+                this.deleteList = []
             },
-            deleteFun(index) {
+            deleteFun(item, index) {
+                //menuId有数值，代表是服务端返回,需要修改isDelete
+                if(item?.menuId && item.isServer) {
+                    this.deleteList.push({
+                        ...item,
+                        isDelete: 1
+                    })
+                }
                 this.sortList.splice(index, 1)
             },
             addNewGroupFun() {
                 this.sortList.push({
-                    id: this.sortList.length + 1,
+                    sort: this.sortList.length,
                     name: '',
+                    isDelete: 0,
+                    isCopy: false,
+                    menuId: ''
                 })
             },
             copyGroupFun(arr) {
@@ -113,7 +138,7 @@
                         name = `${obj.childMenuName}copy`
                     }
                     this.sortList.push({
-                        sort: this.sortList.length + 1,
+                        sort: this.sortList.length,
                         name,
                         isCopy: true,
                         isDelete: 0,

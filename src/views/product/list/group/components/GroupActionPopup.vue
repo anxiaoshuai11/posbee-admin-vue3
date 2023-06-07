@@ -249,7 +249,7 @@
                     if (!success) {
                         return
                     }
-                    this.showLoading = true
+                    // this.showLoading = true
 
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let mealOfMenuList = this.$refs.Meal.sortList.map((item, sort) => {
@@ -262,7 +262,8 @@
                             name: item.name,
                             isCopy: item.isCopy,
                             //如果是快捷创建的，则需要basePrice
-                            basePrice: item.mealId ? '' : Number(item.basePrice) * 100
+                            basePrice: item.mealId ? '' : Number(item.basePrice) * 100,
+                            menuMealSort: item.menuMealSort
                         }
                     })
                     let removeMealAssIds = this.$refs.Meal.removeMealAssIds
@@ -273,8 +274,10 @@
                     let childMenuList = []
                     //如果为三级分组，则不需要子分组
                     if (this.itemDetail.level !== 3) {
-                        childMenuList = this.$refs.SubGroup.sortList
+                        childMenuList = this.$refs.SubGroup.childMenuList
                     }
+
+                    console.log("=childMenuList===", childMenuList)
 
                     let params = {
                         assMealMenu: {
@@ -295,11 +298,11 @@
                         ...setForm,
                         printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify([]) : JSON.stringify(setForm.printerNums)
                     }
-                    // if (this.actionPopup.menuId) {
-                    //     this.updateMenuFun(params)
-                    // } else {
-                    //     this.creatMenuFun(params)
-                    // }
+                    if (this.actionPopup.menuId) {
+                        this.updateMenuFun(params)
+                    } else {
+                        this.creatMenuFun(params)
+                    }
                 })
             },
             //新建菜单分组
