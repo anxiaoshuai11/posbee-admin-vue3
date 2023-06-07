@@ -11,7 +11,13 @@
                         <b-input-group-prepend is-text class="cursor-pointer" @click="searchMealFun">
                             <feather-icon icon="SearchIcon" size="20" style="color: #D9D9D9"/>
                         </b-input-group-prepend>
-                        <b-form-input v-model="keywords" placeholder="搜索菜单" style="height: 38px"/>
+                        <b-form-input
+                            trim
+                            v-model="keywords"
+                            @blur="searchMealFun"
+                            @keyup.enter.native="searchMealFun"
+                            placeholder="搜索餐品"
+                            style="height: 38px;"/>
                     </b-input-group>
                 </b-col>
                 <b-col lg="4" md="6" sm="12" class="d-flex justify-content-end pr-28">
