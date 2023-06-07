@@ -23,7 +23,7 @@
                     </b-button>
                 </b-col>
             </b-row>
-            <div v-if="!curFirstGroup.menuId" class="w-100 emptyWrp">
+            <div v-if="!curFirstGroup.menuId && !checkAllMenu" class="w-100 emptyWrp">
                 <div class="line"></div>
                 <div class="w-100 h-100 d-flex justify-content-center align-items-center font-medium-4">请选择菜单分组</div>
             </div>
@@ -89,7 +89,8 @@
         <!--选择分组-->
         <SelectedGroupModal
             ref="SelectedGroupModal"
-            @confirm="selectConfirmFun">
+            @confirm="selectConfirmFun"
+        >
         </SelectedGroupModal>
         <EffectiveDate ref="EffectiveDate"></EffectiveDate>
         <SortTableModal
@@ -108,6 +109,7 @@
         <!--添加已有餐品 -->
         <CopyMealModal
             ref="MealModal"
+            :defaultSelected="defaultSelected"
             modalTitle="添加已有餐品"
             @submit="mealSubmitFun"
         ></CopyMealModal>
@@ -128,7 +130,8 @@
         meal_list_recommend_menu,
         meal_menu_ass_create,
         meal_menu_sort,
-        menu_list_recommend
+        menu_list_recommend,
+        menu_detail
     } from '@/api/modules/product'
 
     export default {
@@ -162,7 +165,9 @@
                 //是否勾选全部菜单
                 checkAllMenu: false,
                 //勾选全部后对应的table列表数据
-                allMenuTable: []
+                allMenuTable: [],
+                //添加已有餐品的默认选中餐品的id
+                defaultSelected: []
             }
         },
         computed: {
@@ -313,6 +318,7 @@
                 let router = path.map(item => {
                     return item.menuName || item.name
                 })
+
                 //添加新餐品
                 if (this.btnType === 'new') {
                     this.$store.commit('mealList/SET_ACTION_POPUP', {
@@ -320,6 +326,13 @@
                         router: router.join('/')
                     })
                 } else if (this.btnType === 'select') {
+                    //获取当前选中分组下的详情
+                    let menuId = path[path.length - 1]?.menuId
+                    menu_detail(menuId).then(res => {
+                        this.defaultSelected = (res.mealList || []).map(item => {
+                            return item.mealId
+                        })
+                    })
                     //添加已有餐品
                     this.$refs.MealModal.visible = true
                 }

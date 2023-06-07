@@ -45,7 +45,7 @@
                                                 <!--多规格价格-->
                                                 <span v-if="item.mealSpecificationText && item.priceStrategyType === 2">（{{item.mealSpecificationText.join('；')}}）</span>
                                                 <!--指定时间价格-->
-                                                <span v-if="item.priceStrategyType === 3">${{Number(item.minPrice) / 100}} - ${{Number(item.maxPrice) / 100}}</span>
+                                                <span v-if="item.priceStrategyType === 3">（${{setPriceFun(item)}}）</span>
                                             </div>
                                         </b-form-checkbox>
                                         <div style="width: 10%" class="d-flex justify-content-end" v-if="item.assDetail">
@@ -227,6 +227,12 @@
             }
         },
         methods: {
+            setPriceFun(val) {
+                if(val.minPrice === val.maxPrice) {
+                    return Number(item.basePrice) / 100
+                }
+                return `$${Number(val.minPrice) / 100} - $${Number(val.maxPrice) / 100}`
+            },
             showPopoverFun(item) {
                 return item.assDetail?.materialNameList?.length || item.assDetail?.paths?.length
             },
