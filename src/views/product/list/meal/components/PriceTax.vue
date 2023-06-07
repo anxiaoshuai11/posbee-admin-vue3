@@ -140,7 +140,7 @@
                 </div>
             </b-form-radio>
         </div>
-        <template v-show="taxExtendEnable === 0">
+        <template v-if="taxExtendEnable === 0">
             <div class="d-flex bgFAFAFF py-24 pl-20 ml-40 tax-extend">
                 <b-form-checkbox
                     class="mr-28 "
@@ -299,10 +299,12 @@
                 })
                 this.taxExtendEnable = newVal.taxExtendEnable
 
-                let list = newVal.taxList?.filter(item => item.isChange)
-                this.taxIds = list?.map(item => {
-                    return item.taxId
-                })
+                if(newVal.taxList?.length) {
+                    let list = newVal.taxList?.filter(item => item.isChange)
+                    this.taxIds = list?.map(item => {
+                        return item.taxId
+                    })
+                }
                 if (newVal.priceStrategyJson) {
                     let obj = JSON.parse(newVal.priceStrategyJson)
                     this.availableType = obj.availableType

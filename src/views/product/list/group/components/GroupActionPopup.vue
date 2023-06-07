@@ -249,22 +249,22 @@
                     if (!success) {
                         return
                     }
-                    this.showLoading = true
+                    // this.showLoading = true
 
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let mealOfMenuList = this.$refs.Meal.sortList.map((item, sort) => {
-                        item.priceStrategyType = 1
-                        item.priceStrategyJson = ""
-                        //将id改为mealId
-                        if (item.hasOwnProperty('id')) {
-                            item.mealId = item.id
-                            delete item.id
+                        return {
+                            assId: item.assId || null,
+                            priceStrategyType: 1,
+                            priceStrategyJson: null,
+                            mealId: item.mealId,
+                            mealSort: item.sort,
+                            name: item.name,
+                            isCopy: item.isCopy,
+                            //如果是快捷创建的，则需要basePrice
+                            basePrice: item.mealId ? '' : Number(item.basePrice) * 100,
+                            menuMealSort: item.menuMealSort
                         }
-                        if (item.hasOwnProperty('sort')) {
-                            item.mealSort = sort
-                            delete item.sort
-                        }
-                        return item
                     })
                     let removeMealAssIds = this.$refs.Meal.removeMealAssIds
                     let channelIds = this.$refs.Channel.channelIds
@@ -274,7 +274,7 @@
                     let childMenuList = []
                     //如果为三级分组，则不需要子分组
                     if (this.itemDetail.level !== 3) {
-                        childMenuList = this.$refs.SubGroup.sortList
+                        childMenuList = this.$refs.SubGroup.childMenuList
                     }
 
                     let params = {
