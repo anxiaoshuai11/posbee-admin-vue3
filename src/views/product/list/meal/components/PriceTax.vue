@@ -118,7 +118,7 @@
                 <span class="font-weight-bolder font-medium-2">继承父级税设置</span>
             </b-col>
             <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
-                <b-button variant="outline-primary">管理税</b-button>
+                <b-button variant="outline-primary" @click="manageTaxFun">管理税</b-button>
             </b-col>
         </b-row>
         <div class="px-40">
@@ -383,10 +383,13 @@
             checkSuccessFun(val) {
                 if(val) {
                     this.$router.push({
-                        name: 'tax-others'
+                        name: 'pay-set',
+                        params: {
+                            tabIndex: 1
+                        }
                     })
                 }
-            }
+            },
         }
     }
 
