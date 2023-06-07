@@ -76,17 +76,6 @@
             }
         },
         watch: {
-            'actionPopup.visible'(newVal) {
-                if (!newVal) {
-                    Object.assign(this.$data, this.$options.data())
-                    return
-                }
-                paymant_setting_tax({
-                    merchantId: this.merchantDetail.merchantId
-                }).then(res => {
-                    this.taxListMap = res.taxListMap[res.taxType] || []
-                })
-            },
             initData(newVal) {
                 if(!newVal.name) {
                     return
@@ -101,6 +90,14 @@
         methods: {
             resetData() {
                 Object.assign(this.$data, this.$options.data())
+                this.taxListMapFun()
+            },
+            taxListMapFun() {
+                paymant_setting_tax({
+                    merchantId: this.merchantDetail.merchantId
+                }).then(res => {
+                    this.taxListMap = res.taxListMap[res.taxType] || []
+                })
             },
             taxChangeFun(val) {
                 if (val[val.length - 1] === this.isTaxExemptId) {
