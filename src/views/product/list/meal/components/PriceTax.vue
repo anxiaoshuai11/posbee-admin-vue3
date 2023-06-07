@@ -132,7 +132,11 @@
             >
                 <div class="d-flex">
                     <span>{{item.text}}</span>
-                    <div v-show="item.value === 1 && initData.id && initData.extendList.length" id="tax-father-tip" class="popover-icon ml-8"></div>
+                    <div
+                        v-show="item.value === 1 && initData.id && initData.extendList.length"
+                        id="tax-father-tip" class="popover-icon ml-8"
+                    >
+                    </div>
                 </div>
             </b-form-radio>
         </div>

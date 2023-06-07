@@ -52,7 +52,6 @@
         },
         watch: {
             initData(newVal) {
-                this.optionForm = newVal
                 this.multipleEnable = newVal.multipleEnable === 1
             },
         },

@@ -1,114 +1,148 @@
 <template>
-  <div class="default-card p-40 mt-12">
-    <div class="color333 font-weight-bolder font-medium-4 mb-40">口味加料库选项</div>
-    <b-row>
-      <b-col lg="6" md="12" sm="12">
-        <b-table
-          v-show="optionList.length"
-          ref="dragTable"
-          class="border-e6e6e6 w-100"
-          :items="optionList"
-          responsive="lg"
-          :fields="tableColumns"
-          show-empty
-          primary-key="id"
-          no-sort-reset
-          hover
-          :empty-text="$t('tableNoData')"
-        >
-          <template #cell(sort)="{item}">
-            <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
-          </template>
-          <template #cell(name)="{item}">
-            <b-form-input v-model="item.name" placeholder="输入选项"/>
-          </template>
-          <template #cell(price)="{item}">
-            <b-input-group
-              prepend="$"
-              append=""
-              class="input-group-merge"
-            >
-              <b-form-input
-                type="number"
-                v-model="item.price"
-                placeholder="价格" />
-            </b-input-group>
-          </template>
-          <template #cell(actions)="{item, index}">
-            <div class="ws-noWrp">
-              <b-button
-                variant="flat-primary"
-                class="p-0 ml-20"
-                @click="deleteFun(index)"
-              >删除
-              </b-button>
-            </div>
-          </template>
-        </b-table>
-      </b-col>
-    </b-row>
-    <b-button
-      class="px-40"
-      variant="outline-primary"
-      @click="addNewFun">
-      添加选项
-    </b-button>
-  </div>
+    <div class="default-card p-40 mt-12">
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">口味加料库选项</div>
+        <b-row>
+            <b-col lg="6" md="12" sm="12">
+                <b-table
+                    v-show="feedOptions && feedOptions.length"
+                    ref="dragTable"
+                    class="border-e6e6e6 w-100"
+                    :items="feedOptions"
+                    responsive="lg"
+                    :fields="tableColumns"
+                    show-empty
+                    primary-key="id"
+                    no-sort-reset
+                    hover
+                    :empty-text="$t('tableNoData')"
+                >
+                    <template #cell(sort)="{item}">
+                        <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
+                    </template>
+                    <template #cell(name)="{item}">
+                        <b-form-input v-model="item.name" placeholder="输入选项"/>
+                    </template>
+                    <template #cell(price)="{item}">
+                        <b-input-group
+                            prepend="$"
+                            append=""
+                            class="input-group-merge"
+                        >
+                            <b-form-input
+                                type="number"
+                                v-model="item.price"
+                                placeholder="价格"/>
+                        </b-input-group>
+                    </template>
+                    <template #cell(actions)="{item, index}">
+                        <div class="ws-noWrp">
+                            <b-button
+                                variant="flat-primary"
+                                class="p-0"
+                                @click="deleteFun(item, index)"
+                            >删除
+                            </b-button>
+                        </div>
+                    </template>
+                </b-table>
+            </b-col>
+        </b-row>
+        <b-button
+            class="px-40"
+            variant="outline-primary"
+            @click="addNewFun">
+            添加选项
+        </b-button>
+    </div>
 </template>
 
 <script>
-  import {sortTable} from '@/mixins/sortTable'
+    import {sortTable} from '@/mixins/sortTable'
+    import {mapState} from 'vuex'
 
-  export default {
-    props: {
-      initData: {
-        type: Object,
-        default: () => {}
-      }
-    },
-    mixins: [sortTable],
-    data() {
-      this.tableColumns = [
-        {key: 'sort', label: ''},
-        {key: 'name', label: '选项'},
-        {key: 'price', label: '价格'},
-        {key: 'actions', label: '操作'},
-      ]
-      return {
-        optionList: [],
-      }
-    },
-    watch: {
-      initData(newVal) {
-        this.optionList = newVal.optionList?.map(item => {
-          item.price = Number(item.price) / 100
-          return item
-        })
-      }
-    },
-    mounted() {
-      this.initSort(this.$refs.dragTable)
-    },
-    methods: {
-      resetData() {
-        Object.assign(this.$data, this.$options.data())
-      },
-      addNewFun() {
-        this.optionList.push({
-          sort: this.optionList.length + 1,
-          name: '',
-          price: '',
-          isDelete: 0,
-          // merchantId: this.merchantDetail.merchantId
-          // materialId: ''
-          //id
-        })
-      },
-      deleteFun(index) {
-        this.optionList.splice(index, 1)
-      },
+    export default {
+        props: {
+            initData: {
+                type: Object,
+                default: () => {}
+            }
+        },
+        mixins: [sortTable],
+        data() {
+            this.tableColumns = [
+                {key: 'sort', label: ''},
+                {key: 'name', label: '选项'},
+                {key: 'price', label: '价格'},
+                {key: 'actions', label: '操作'},
+            ]
+            return {
+                feedOptions: [],
+                //删除的口味加料库
+                deleteList: []
+            }
+        },
+        computed: {
+            ...mapState('user', ['merchantDetail']),
+            ...mapState('chargingList', ['actionPopup']),
+            optionList() {
+                return [
+                    ...this.deleteList,
+                    ...this.feedOptions.map((item, sort) => {
+                        return {
+                            id: item.id || null,
+                            isDelete: 0,
+                            merchantId: this.merchantDetail.merchantId,
+                            price: parseInt(Number(item.price) * 100),
+                            materialId: this.actionPopup?.id || null,
+                            name: item.name,
+                            sort
+                        }
+                    })
+                ]
+            }
+        },
+        watch: {
+            initData(newVal) {
+                if(!newVal.optionList){
+                    return
+                }
+                this.feedOptions = newVal.optionList?.map(item => {
+                    item.price = Number(item.price) / 100
+                    return item
+                })
+            }
+        },
+        mounted() {
+            this.initSort(this.$refs.dragTable)
+        },
+        methods: {
+            resetData() {
+                Object.assign(this.$data, this.$options.data())
+            },
+            addNewFun() {
+                this.feedOptions.push({
+                    sort: this.feedOptions.length + 1,
+                    name: '',
+                    price: '',
+                    isDelete: 0,
+                    // merchantId: this.merchantDetail.merchantId
+                    // materialId: ''
+                    //id
+                })
+            },
+            deleteFun(val, index) {
+                const {actionPopup} = this
+                //是编辑且当前的item有id，表示是服务端返回的,isDelete改为1
+                if(actionPopup.id && val?.id) {
+                    this.deleteList.push({
+                        ...val,
+                        isDelete: 1
+                    })
+                }
+                this.feedOptions.splice(index, 1)
+            },
+        }
     }
-  }
 
 </script>
 

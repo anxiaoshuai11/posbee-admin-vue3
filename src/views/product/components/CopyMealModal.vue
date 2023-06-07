@@ -141,6 +141,11 @@
             defaultSelected: {
                 type: Array,
                 default: () => []
+            },
+            //已有的餐品数组
+            defaultMealArr: {
+                type: Array,
+                default: () => []
             }
         },
         data() {
@@ -149,7 +154,9 @@
                 keyword: '',
                 selectedArr: [],
                 mealTable: [],
-                selectedTable: []
+                selectedTable: [],
+                //保存删除的数组
+                deleteList: []
             }
         },
         computed: {
@@ -163,17 +170,45 @@
                             this[key] = this.$options.data()[key]
                         }
                     }
+                    this.deleteList = []
                     this.searchFun(() => {
                         this.selectedArr = this.defaultSelected
                     })
                 }
             },
-            selectedArr(newVal) {
-                if (!newVal.length) {
+            selectedArr(newVal, oldVal) {
+                //取消勾选的时候执行
+                if(newVal.length === oldVal.length){
+                    return
+                }
+                if(newVal.length < oldVal.length) {
+                    //删除
+                    let delData = oldVal.filter((oldId) => {
+                        return !newVal.includes(oldId)
+                    })
+                    delData.map(mealId => {
+                        //如果有assId，表示是服务器下发，需要修改isDelete
+                        let obj = this.defaultMealArr.find(item => item.mealId === mealId)
+
+                        if(obj?.assId && !this.deleteList.some(item => item.mealId === obj.mealId)) {
+                            this.deleteList.push({
+                                ...obj,
+                                isDelete: 1
+                            })
+                        }
+                    })
+                }
+
+                if(!newVal.length) {
                     this.selectedTable = []
-                } else {
+                }else {
                     this.selectedTable = newVal.map(mealId => {
-                        return this.mealTable.find(item => item.mealId === mealId)
+                        //如果有传入默认的餐品数组，则优先从默认的数组中查找
+                        let obj = this.defaultMealArr.find(item => item.mealId === mealId)
+                        if(!obj) {
+                            obj = this.mealTable.find(item => item.mealId === mealId)
+                        }
+                        return obj
                     })
                 }
             }
@@ -199,6 +234,7 @@
                 })
             },
             submitFun({hideModal}) {
+                this.$emit('deleteChange', this.deleteList)
                 this.$emit('submit', this.selectedTable, hideModal)
             },
             deleteSelectFun(item) {
