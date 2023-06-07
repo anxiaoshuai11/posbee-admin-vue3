@@ -56,7 +56,7 @@
                         <b-button
                             variant="flat-primary"
                             class="p-0 ws-noWrp"
-                            @click="deleteSpecFun(index)"
+                            @click="deleteSpecFun(item, index)"
                         >{{$t('delete')}}
                         </b-button>
                     </template>
@@ -231,7 +231,9 @@
                 availableType: 1,
                 modalTitle: '添加时间',
                 //独立设置税收选项
-                taxListMap: []
+                taxListMap: [],
+                //删除的多规格数组
+                deleteSpecification: []
             }
         },
         computed: {
@@ -256,6 +258,16 @@
                     availableType,
                     list
                 })
+                let specificationList = []
+                //多规格
+                if(priceStrategyType === 2) {
+                    specificationList = mealSpecificationList.map(item => {
+                        return {
+                            ...item,
+                            price: Number(item.price) * 100
+                        }
+                    })
+                }
                 return {
                     form: {
                         basePrice: priceStrategyType !== 2 ? Number(basePrice) * 100 : '',
@@ -267,7 +279,7 @@
                     assMealDTO: {
                         taxIds: taxExtendEnable === 1 ? [] : taxIds,
                         //多规格
-                        mealSpecificationList: priceStrategyType === 2 ? mealSpecificationList : [],
+                        mealSpecificationList: [...this.deleteSpecification, ...specificationList],
                     }
                 }
             },
@@ -281,7 +293,10 @@
             initData(newVal) {
                 this.basePrice = Number(newVal.basePrice) / 100
                 this.priceStrategyType = newVal.priceStrategyType
-                this.mealSpecificationList = newVal.mealSpecificationList || []
+                this.mealSpecificationList = (newVal.mealSpecificationList || []).map(item => {
+                    item.price = Number(item.price) / 100
+                    return item
+                })
                 this.taxExtendEnable = newVal.taxExtendEnable
 
                 let list = newVal.taxList?.filter(item => item.isChange)
@@ -326,7 +341,17 @@
                     // mealId: ''
                 })
             },
-            deleteSpecFun(index) {
+            deleteSpecFun(val, index) {
+                const {deleteSpecification} = this
+                //判断删除数组中是否已经有了该对象
+                if(val.id){
+                    if(!deleteSpecification.some(item => item.id === val.id)) {
+                        this.deleteSpecification.push({
+                            ...val,
+                            isDelete: 1
+                        })
+                    }
+                }
                 this.mealSpecificationList.splice(index, 1)
             },
             editTimeFun() {
