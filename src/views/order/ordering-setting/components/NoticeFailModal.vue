@@ -4,28 +4,29 @@
             <b-row>
                 <b-col lg="12" md="12" sm="12">
                     <validation-observer ref="modalTable" #default="{ invalid }">
-                    <b-table v-show="tableList.length" class="border-e6e6e6 w-100" :items="tableList" responsive="lg"
-                        :fields="tableColumns" primary-key="id" hover>
-                        <template #cell(mobile)="{ item }">
-                            <validation-provider #default="{ errors }" vid="mobile" :name="$t('mobile')" rules="required">
-                                <b-form-input id="mobile" v-model="item.mobile" placeholder="输入电话号码" />
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </validation-provider>
+                        <b-table v-show="tableList.length" class="border-e6e6e6 w-100" :items="tableList" responsive="lg"
+                            :fields="tableColumns" primary-key="id" hover>
+                            <template #cell(mobile)="{ item }">
+                                <validation-provider #default="{ errors }" vid="mobile" :name="$t('mobile')"
+                                    rules="required">
+                                    <b-form-input id="mobile" v-model="item.mobile" placeholder="输入电话号码" />
+                                    <small class="text-danger">{{ errors[0] }}</small>
+                                </validation-provider>
 
-                        </template>
-                        <template #cell(email)="{ item }">
-                            <validation-provider #default="{ errors }" vid="email" :name="$t('email')" rules="email">
-                                <b-form-input id="email" v-model="item.email" placeholder="输入邮箱" />
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </validation-provider>
-                        </template>
-                        <template #cell(actions)="{ item, index }">
-                            <div class="ws-noWrp">
-                                <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">删除
-                                </b-button>
-                            </div>
-                        </template>
-                    </b-table>
+                            </template>
+                            <template #cell(email)="{ item }">
+                                <validation-provider #default="{ errors }" vid="email" :name="$t('email')" rules="email">
+                                    <b-form-input id="email" v-model="item.email" placeholder="输入邮箱" />
+                                    <small class="text-danger">{{ errors[0] }}</small>
+                                </validation-provider>
+                            </template>
+                            <template #cell(actions)="{ item, index }">
+                                <div class="ws-noWrp">
+                                    <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">删除
+                                    </b-button>
+                                </div>
+                            </template>
+                        </b-table>
                     </validation-observer>
                 </b-col>
             </b-row>
@@ -75,9 +76,9 @@ export default {
 
             }).then(res => {
                 if (this.title.includes('电话')) {
-                    this.tableList = JSON.parse(res.noticeMobile)
-                }else{
-                    this.tableList = JSON.parse(res.noticeEmail)
+                    this.tableList = res.noticeMobile ? JSON.parse(res.noticeMobile) : []
+                } else {
+                    this.tableList = res.noticeEmail ? JSON.parse(res.noticeEmail) : []
                 }
             }).catch(err => { })
         },
@@ -87,6 +88,9 @@ export default {
                 merchantId: this.userInfo.merchantId,
             }
             this.$refs.modalTable.validate().then(success => {
+                if (!success) {
+                    return
+                }
                 showSubmitLoading(true)
                 if (this.title.includes('电话')) {
                     order_base_post({

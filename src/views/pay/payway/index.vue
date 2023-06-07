@@ -4,12 +4,12 @@
         <ul class="mt-1">
             <b-media v-for="(item, index) in channelList" tag="li" class="email-media-list-item" vertical-align="center">
                 <template v-slot:aside>
-                    <b-form-checkbox v-model="item.enable" @change="checkboxChangeFun(item)" :disabled="item.payChannelType === 2 && item.extent === null" />
+                    <b-form-checkbox v-model="item.enable" :value="1" :unchecked-value="0"
+                        :disabled="item.payChannelType === 2 && item.extent === null" />
                 </template>
 
-
                 <div v-if="item.payChannelType === 1">
-                    <h5 class="mt-0 mb-1">{{item.payChannelName}}</h5>
+                    <h5 class="mt-0 mb-1">{{ item.payChannelName }}</h5>
                     <p class="mb-0 color999">
                         选中店内支付后，客户需要到店内进行支付
                     </p>
@@ -32,13 +32,15 @@
 
 
         <!-- 客服电话 -->
-        <Modal v-model="visible" title="客服电话" size="md" confirmText="我知道了" @confirm="visible = false"
-            @cancel="visible = false">
+        <Modal v-model="visible" title="客服电话" size="md">
             <b-row class="mb-20 mt-20 servePhone">
                 <b-col cols="12" md="12">
-                    <b-link class="font-weight-bolder" style="font-size: 1.5rem;">123456789</b-link>
+                    <b-link class="font-weight-bolder" style="font-size: 1.5rem;">{{ serviceMobile }}</b-link>
                 </b-col>
             </b-row>
+            <div slot="footer">
+                <b-button variant="outline-primary" @click="visible = false">我知道了</b-button>
+            </div>
         </Modal>
     </div>
 </template>
@@ -48,6 +50,8 @@ import {
     payment_channel,
     payment_channel_Enable
 } from '@/api/modules/pay'
+import { get_common_dictionary } from '@/api/modules/wait'
+import { flat } from 'postcss-rtl/lib/affected-props';
 import { mapState } from 'vuex'
 export default {
     components: {},
@@ -58,9 +62,10 @@ export default {
             cardPointSwitchDisabled: true,
             visible: false,
             channelList: [
-                {enable: 0, extent:null, merchantId: null, payChannelName: '店内支付', payChannelType: 1, type: 1},
-                {enable: 0, extent:null, merchantId: null, payChannelName: 'cardPoint', payChannelType: 2, type: 1}
-            ]
+                { enable: 0, extent: null, merchantId: null, payChannelName: '店内支付', payChannelType: 1, type: 1 },
+                { enable: 0, extent: null, merchantId: null, payChannelName: 'cardPoint', payChannelType: 2, type: 1 }
+            ],
+            serviceMobile: ''
 
         };
     },
@@ -70,6 +75,7 @@ export default {
     mounted() {
         this.showLoading = true
         this.getPaymentChannel()
+        this.getCustomerPhone()
     },
     methods: {
         //获取支付方式
@@ -78,30 +84,21 @@ export default {
                 merchantId: this.userInfo.merchantId
             }
             payment_channel(params).then(res => {
-                res.forEach(item =>{
-                    item.enable = item.enable === 1 
-                    return item
-                })
-                this.channelList = res                
+                this.channelList = res
             })
         },
-        checkboxChangeFun(e){
-            console.log(e, "选中？");
-            let data = {
-                enable: e.enable ? 1 : 0,
-                merchantId: this.userInfo.merchantId,
-                payChannelType: e.payChannelType,
-                type: 1
-            }
-            payment_channel_Enable({
-                ...data
-            }).then(res =>{
-                this.$message.success()
+        //获取客服电话
+        getCustomerPhone() {
+            get_common_dictionary({ code: 'CUSTOMER_SERVICE_MOBILE' }).then(res => {
+                this.serviceMobile = res.codeValue[0].value
             })
         },
         saveIntervalBtn() {
-        //    this.checkboxChangeFun()
-         }
+            let data = this.channelList
+            payment_channel_Enable(data).then(res => {
+                this.$message.success()
+            })
+        }
     }
 
 }

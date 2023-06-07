@@ -21,8 +21,8 @@
                 <span>{{item.text}}</span>
             </b-form-radio>
         </div>
-        <div class="px-40 mx-0" v-show="taxForm.taxExtengEnable === 0">
-            <div class="d-flex flex-wrap bgFAFAFF py-24 pl-20 tax-Exteng">
+        <template v-if="taxForm.taxExtengEnable === 0">
+            <div class="px-40 ml-40 d-flex bgFAFAFF py-24 pl-20 tax-extend">
                 <b-form-checkbox
                     class="mr-28"
                     v-for="(item, index) in taxListMap"
@@ -35,7 +35,7 @@
                     <span v-if="item.taxRate">({{item.taxRate}}%)</span>
                 </b-form-checkbox>
             </div>
-        </div>
+        </template>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
     </div>
 </template>
@@ -71,7 +71,8 @@
             ...mapState('groupList', ['actionPopup']),
             //免税的id
             isTaxExemptId() {
-                return this.taxListMap.find(item => item.isTaxExempt === 1)
+                let obj = this.taxListMap.find(item => item.isTaxExempt === 1)
+                return obj ? obj.taxId : null
             }
         },
         watch: {
@@ -87,12 +88,11 @@
                 })
             },
             initData(newVal) {
-                if(!newVal.name){
+                if(!newVal.name) {
                     return
                 }
                 this.taxForm.taxExtengEnable = newVal.taxExtengEnable
-                //对已选中的税id进行赋值
-                let list = newVal.taxList.filter(item => item.isChange)
+                let list = newVal.taxList?.filter(item => item.isChange)
                 this.taxForm.taxIds = list.map(item => {
                     return item.taxId
                 })
@@ -143,7 +143,7 @@
     ::v-deep .custom-radio {
         margin-top: 20px;
     }
-    .tax-Exteng{
+    .tax-extend{
         width: fit-content;
     }
 </style>

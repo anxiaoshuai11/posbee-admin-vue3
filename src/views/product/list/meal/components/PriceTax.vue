@@ -56,7 +56,7 @@
                         <b-button
                             variant="flat-primary"
                             class="p-0 ws-noWrp"
-                            @click="deleteSpecFun(index)"
+                            @click="deleteSpecFun(item, index)"
                         >{{$t('delete')}}
                         </b-button>
                     </template>
@@ -132,14 +132,18 @@
             >
                 <div class="d-flex">
                     <span>{{item.text}}</span>
-                    <div v-show="item.value === 1 && initData.id && initData.extendList.length" id="tax-father-tip" class="popover-icon ml-8"></div>
+                    <div
+                        v-show="item.value === 1 && initData.id && initData.extendList.length"
+                        id="tax-father-tip" class="popover-icon ml-8"
+                    >
+                    </div>
                 </div>
             </b-form-radio>
         </div>
-        <b-row class="px-40 mx-0" v-show="taxExtendEnable === 0">
-            <b-col lg="5" md="6" sm="12" class="d-flex bgFAFAFF py-24 pl-20">
+        <template v-show="taxExtendEnable === 0">
+            <div class="d-flex bgFAFAFF py-24 pl-20 ml-40 tax-extend">
                 <b-form-checkbox
-                    class="mr-28"
+                    class="mr-28 "
                     v-for="(item, index) in taxListMap"
                     v-model="taxIds"
                     :value="item.taxId"
@@ -149,8 +153,8 @@
                     <span>{{item.taxName}}</span>
                     <span v-if="item.taxRate">({{item.taxRate}}%)</span>
                 </b-form-checkbox>
-            </b-col>
-        </b-row>
+            </div>
+        </template>
         <b-popover
             v-if="initData.extendList && initData.extendList.length"
             target="tax-father-tip"
@@ -188,8 +192,7 @@
         props: {
             initData: {
                 type: Object,
-                default: () => {
-                }
+                default: () => {}
             }
         },
         data() {
@@ -228,7 +231,9 @@
                 availableType: 1,
                 modalTitle: '添加时间',
                 //独立设置税收选项
-                taxListMap: []
+                taxListMap: [],
+                //删除的多规格数组
+                deleteSpecification: []
             }
         },
         computed: {
@@ -253,6 +258,16 @@
                     availableType,
                     list
                 })
+                let specificationList = []
+                //多规格
+                if(priceStrategyType === 2) {
+                    specificationList = mealSpecificationList.map(item => {
+                        return {
+                            ...item,
+                            price: Number(item.price) * 100
+                        }
+                    })
+                }
                 return {
                     form: {
                         basePrice: priceStrategyType !== 2 ? Number(basePrice) * 100 : '',
@@ -264,28 +279,30 @@
                     assMealDTO: {
                         taxIds: taxExtendEnable === 1 ? [] : taxIds,
                         //多规格
-                        mealSpecificationList: priceStrategyType === 2 ? mealSpecificationList : [],
+                        mealSpecificationList: [...this.deleteSpecification, ...specificationList],
                     }
                 }
             },
             //免税的id
             isTaxExemptId() {
-                return this.taxListMap.find(item => item.isTaxExempt === 1)
+                let obj = this.taxListMap.find(item => item.isTaxExempt === 1)
+                return obj ? obj.taxId : null
             }
         },
         watch: {
             initData(newVal) {
                 this.basePrice = Number(newVal.basePrice) / 100
                 this.priceStrategyType = newVal.priceStrategyType
-                this.mealSpecificationList = newVal.mealSpecificationList || []
+                this.mealSpecificationList = (newVal.mealSpecificationList || []).map(item => {
+                    item.price = Number(item.price) / 100
+                    return item
+                })
                 this.taxExtendEnable = newVal.taxExtendEnable
 
-                if (newVal.taxList) {
-                    let taxIds = newVal.taxList?.filter(item => item.isChange)
-                    this.taxIds = taxIds?.map(item => {
-                        return item.id
-                    })
-                }
+                let list = newVal.taxList?.filter(item => item.isChange)
+                this.taxIds = list?.map(item => {
+                    return item.taxId
+                })
                 if (newVal.priceStrategyJson) {
                     let obj = JSON.parse(newVal.priceStrategyJson)
                     this.availableType = obj.availableType
@@ -324,7 +341,17 @@
                     // mealId: ''
                 })
             },
-            deleteSpecFun(index) {
+            deleteSpecFun(val, index) {
+                const {deleteSpecification} = this
+                //判断删除数组中是否已经有了该对象
+                if(val.id){
+                    if(!deleteSpecification.some(item => item.id === val.id)) {
+                        this.deleteSpecification.push({
+                            ...val,
+                            isDelete: 1
+                        })
+                    }
+                }
                 this.mealSpecificationList.splice(index, 1)
             },
             editTimeFun() {
@@ -374,5 +401,8 @@
 
     ::v-deep .custom-radio {
         margin-top: 20px;
+    }
+    .tax-extend{
+        width: fit-content;
     }
 </style>

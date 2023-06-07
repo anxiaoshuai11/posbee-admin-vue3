@@ -15,7 +15,7 @@
                         </validation-provider>
                     </b-form-radio>
                     <b-form-radio class="" v-model="selected" name="some-radios" value="2">订单金额的百分比（单笔订单）
-                        <validation-provider #default="{ errors }" name="packFeeCents" vid="packFeeCents"
+                        <validation-provider #default="{ errors }" name="packFeePercent" vid="packFeePercent"
                             rules="postivedigits">
                             <b-input-group append="%" class="input-group-merge mt-1">
                                 <b-form-input :disabled="disabledB" v-model="packFeePercent"></b-form-input>
@@ -63,13 +63,14 @@ export default {
     },
     watch: {
         selected(newVal) {
-            console.log(newVal, ">>>>>");
             if (newVal === '1') {
                 this.disabledB = true
                 this.disabledA = false
+                this.packFeePercent = ''
             } else if (newVal === '2') {
                 this.disabledA = true
                 this.disabledB = false
+                this.packFeeCents = ''
             }
         }
     },
@@ -88,7 +89,7 @@ export default {
                 }
                 let data = {
                     type: type,
-                    packFeeCents: this.packFeeCents,
+                    packFeeCents: Number(this.packFeeCents) * 100,
                     packFeePercent: this.packFeePercent,
                 }
                 this.$emit('confirm', { hideModal, showSubmitLoading }, data);

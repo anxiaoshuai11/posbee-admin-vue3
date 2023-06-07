@@ -40,7 +40,6 @@
                 type: Array,
                 default: () => []
             },
-            //是否显示价格
             showPrice: {
                 type: Boolean,
                 default: true

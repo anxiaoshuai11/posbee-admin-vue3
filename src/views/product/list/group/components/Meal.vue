@@ -68,7 +68,11 @@
         </b-button>
         <CopyMealModal
             ref="MealModal"
+            :showSort="false"
+            :defaultSelected="defaultSelected"
+            :defaultMealArr="sortList"
             :modalTitle="modalTitle"
+            @deleteChange="deleteChangeFun"
             @submit="mealModalConfirmFun"
         ></CopyMealModal>
     </div>
@@ -85,8 +89,7 @@
         props: {
             initData: {
                 type: Object,
-                default: () => {
-                }
+                default: () => {}
             }
         },
         mixins: [sortTable],
@@ -107,12 +110,32 @@
         computed: {
             modalTitle() {
                 return this.mealModalType === 'copy' ? '复制已有餐品' : '添加已有餐品'
+            },
+            defaultSelected() {
+                if(this.mealModalType === 'copy') {
+                    return []
+                }else {
+                    //mealId
+                    let list = this.sortList.filter(item => item?.mealId)
+                    return list.map(item => {
+                        return item.mealId
+                    })
+                }
             }
         },
         watch: {
             initData(newVal) {
                 if (newVal.mealList) {
-                    this.sortList = newVal.mealList
+                    this.sortList = newVal.mealList.map(item => {
+                        item.maxPrice = Number(item.maxPrice) * 100
+                        item.minPrice = Number(item.minPrice) * 100
+                        item.basePrice = Number(item.basePrice) * 100
+                        //非但规格的显示价格区间
+                        if (item.priceStrategyType !== 1) {
+                            item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
+                        }
+                        return item
+                    })
                 }
             }
         },
@@ -124,7 +147,7 @@
                 Object.assign(this.$data, this.$options.data())
             },
             deleteFun(item, index) {
-                //有mealId代表是删除
+                //有assId代表是删除
                 if (item?.assId) {
                     this.removeMealAssIds.push(item.assId)
                 }
@@ -147,36 +170,56 @@
                 this.$refs.MealModal.visible = true
             },
             mealModalConfirmFun(val, hideModal) {
+                const {sortList} = this
                 //复制
                 if (this.mealModalType === 'copy') {
-                    val.map(item => {
-                        let sameArr = this.sortList.filter(obj => obj.id === item.id)
+                    val.map(meal => {
+                        //非但规格的显示价格区间
+                        if (meal.priceStrategyType !== 1 && !meal.assId) {
+                            meal.priceRange = `$${Number(meal.minPrice) / 100} - $${(meal.maxPrice) / 100}`
+                        }
+                        let sameArr = this.sortList.filter(obj => obj.mealId === meal.mealId)
                         let count = sameArr.length > 0 ? sameArr.length : ''
-                        item.name = `${item.name}copy${count}`
-                        item.isCopy = true
-                        this.sortList.push(item)
+                        this.sortList.push({
+                            ...meal,
+                            name: `${meal.name}copy${count}`,
+                            isCopy: true
+                        })
                     })
                     hideModal()
                     return
                 }
-                let hasObj = val.find(item => {
-                    return this.sortList.some(obj => obj.id === item.id)
-                })
-                //重复餐品
-                if (hasObj) {
-                    this.$message.error(`餐品 [ ${hasObj.name} ] 已存在`)
-                } else {
-                    this.sortList = [...this.sortList, ...val.map(item => {
-                        //非但规格的显示价格区间
-                        if (item.priceStrategyType !== 1) {
-                            item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
-                        }
-                        item.isCopy = false
 
-                        return item
-                    })]
-                    hideModal()
+                //添加已有餐品
+                val.map(meal => {
+                    //判断table列表中是否已经存在，不存在则添加
+                    if(!sortList.some(item => meal.mealId === item.mealId)) {
+                        //非但规格的显示价格区间
+                        if (meal.priceStrategyType !== 1 && !meal.assId) {
+                            meal.priceRange = `$${Number(meal.minPrice) / 100} - $${(meal.maxPrice) / 100}`
+                        }
+                        meal.isCopy = false
+                        this.sortList.push(meal)
+                    }
+                })
+                hideModal()
+            },
+            deleteChangeFun(val, delData) {
+                //如果是复制，以下代码不执行
+                if(this.mealModalType === 'copy'){
+                    return
                 }
+                val.map(item => {
+                    this.removeMealAssIds.push(item.assId)
+                })
+                //拿到所有的删除列表
+                let list = JSON.parse(JSON.stringify(this.sortList))
+                delData.map(del => {
+                    list = list.filter(item => {
+                        return !del.mealId === item.mealId
+                    })
+                })
+                this.sortList = list
             }
         }
     }

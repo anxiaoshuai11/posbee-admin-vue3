@@ -172,14 +172,14 @@
                 {label: '所有', value: 0},
                 {label: '有货，不限库存', value: 1},
                 {label: '有货，限库存', value: 2},
-                {label: '缺货', value: 3},
+                {label: '特定时间价格', value: 3},
             ]
             return {
                 tableColumns: [
                     {key: 'check', label: ''},
                     {key: 'image', label: '餐品图片', i18Label: '餐品图片', active: true},
                     {key: 'name', label: '餐品', i18Label: '餐品', sortable: true, active: true},
-                    {key: 'basePrice', label: '价格', i18Label: '价格', active: true},
+                    {key: 'priceRange', label: '价格', i18Label: '价格', active: true},
                     {key: 'repertoryNum', label: '今日库存', i18Label: '今日库存', active: true},
                     {key: 'usableSaleNum', label: '今日可用库存', i18Label: '今日可用库存', active: true},
                     {key: 'shortcutKey', label: '快捷键', i18Label: '快捷键', active: true},
@@ -253,6 +253,11 @@
                             item.usableSaleNum = item.repertoryNum = '不限'
                         } else if (item.repertoryType === 3) {
                             item.usableSaleNum = item.repertoryNum = '缺货'
+                        }
+                        if (item.priceStrategyType !== 1) {
+                            item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
+                        }else {
+                            item.priceRange = `${Number(item.basePrice) / 100}`
                         }
                         return item
                     })

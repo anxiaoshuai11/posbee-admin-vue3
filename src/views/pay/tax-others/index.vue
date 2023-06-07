@@ -38,10 +38,11 @@
                         <b-tbody>
                             <b-tr v-for="(item, index) in taxTable" :key="index">
                                 <b-td>{{ item.taxName }}</b-td>
-                                <b-td v-if="taxType === 1">{{ item.taxRate ? item.taxRate : 0 }}%</b-td>
-                                <b-td v-else>堂食 {{ item.dineInRate ? item.dineInRate : 0 }}%, 自提/车道自提{{
-                                    item.pickupRate ? item.pickupRate : 0 }}%, 外卖{{ item.deliveryRate ?
-        item.deliveryRate : 0 }}%
+                                <b-td v-if="taxType === 1">{{ item.taxRate ? item.taxRate + '%' : '' }}</b-td>
+                                <b-td v-else>
+                                    堂食 {{ item.dineInRate ? item.dineInRate + '%,' : '' }}
+                                    自提/车道自提{{ item.pickupRate ? item.pickupRate + '%,' : '' }}
+                                    外卖{{ item.deliveryRate ? item.deliveryRate + '%' : '' }}
                                 </b-td>
                                 <b-th rowspan="999" v-if="index === 0">
                                     <b-button variant="flat-primary" class="p-0 mr-20" @click="taxEditBtn(item.taxType)">{{
@@ -222,18 +223,22 @@ export default {
             this.taxTable = taxVO.taxType === 1 ? taxVO.taxListMap[1] : taxVO.taxListMap[2]
             this.taxType = taxVO.taxType
             if (tipVO) {
-                let objK = Object.keys(JSON.parse(tipVO.deliveryOption)).toString()
-                let a = objK.slice(0, 2) + '%' + objK.slice(2)
-                let b = a.slice(0, 6) + '%' + a.slice(6)
-                this.tipTable[0].options = b.slice(0, 10) + '%' + b.slice(10)
+                let objK = Object.keys(JSON.parse(tipVO.deliveryOption)).toString().split(',')
+                objK = objK.map(el =>{
+                    el = el.split('_')[0]
+                    el === '' ?  el = el : isNaN(el) ? el = el : el = el + '%'
+                    return el
+                })
+                 this.tipTable[0].options = objK.filter(el => el !== '').join(',')
                 this.tipEnable = tipVO.tipEnable === 1
-
             }
 
             this.packFeeEnable = packFeeVO.packFeeEnable === 1
             this.packTable[0].type = packFeeVO.packFeeType
             this.packTable[0].packFeeType = packFeeVO.packFeeType
-            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + packFeeVO.packFeeCents : packFeeVO.packFeePercent + '%'
+
+            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + packFeeVO.packFeeCents / 100 : packFeeVO.packFeePercent + '%'
+         
         },
         // 税名称 - 保存
         taxNameSave() {
@@ -264,7 +269,7 @@ export default {
             showSubmitLoading(true)
             payment_tip(data).then(res => {
                 this.$message.success()
-                this.getSetting()
+                this.getList({ merchantId: this.userInfo.merchantId })
                 showSubmitLoading(false)
                 hideModal()
             })

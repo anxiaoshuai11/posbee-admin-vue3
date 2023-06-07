@@ -115,13 +115,14 @@
                     if (!success) {
                         return
                     }
+                    this.showLoading = true
+
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let childMenuList = this.$refs.Group.childMenuList
                     let taxIds = this.$refs.Tax.taxIds
                     let channelIds = this.$refs.Channel.channelIds
                     let setForm = this.$refs.AdvancedSetting.setForm
 
-                    this.showLoading = true
                     let params = {
                         assMealMenu: {
                             //勾选的渠道ids
@@ -177,8 +178,6 @@
             ajaxSuccess() {
                 //刷新菜单列表
                 this.$bus.$emit('menuTableList')
-                //刷新菜单管理列表的分组
-                this.$bus.$emit('menuListFirst')
                 this.$message.success()
                 this.cancelFun()
                 this.showLoading = false

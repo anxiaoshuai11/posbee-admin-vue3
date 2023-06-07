@@ -54,7 +54,7 @@
                         <span class="mr-2">短信</span>
                         <b-button variant="outline-primary" @click="mobileBtn(1)"><feather-icon icon="PlusIcon" size="16"
                                 class="mr-1" />添加电话</b-button>
-                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeMobile"
+                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeMobile.length >= 1"
                             @click="mobileBtn(2)">编辑</b-button>
                         <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeMobile">
                             <li v-for="(tag, index) in propertyPrarms.noticeMobile" :key="index" class="list-inline-item">
@@ -72,7 +72,7 @@
                         <span class="mr-2">邮箱</span>
                         <b-button variant="outline-primary" @click="emilBtn(1)"><feather-icon icon="PlusIcon" size="16"
                                 class="mr-1" />添加邮箱</b-button>
-                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeEmail"
+                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeEmail.length >= 1"
                             @click="emilBtn(2)">编辑</b-button>
                         <ul class="list-inline d-block mt-1">
                             <li v-for="(tag, index) in propertyPrarms.noticeEmail" :key="index" class="list-inline-item">
@@ -138,9 +138,9 @@ export default {
                 ...params
             }).then(res => {
                 this.propertyPrarms = res
-                res.noticeMobile = JSON.parse(res.noticeMobile)
-                res.noticeEmail = JSON.parse(res.noticeEmail)
-
+                res.noticeMobile = res.noticeMobile ? JSON.parse(res.noticeMobile) : []
+                res.noticeEmail = res.noticeEmail ? JSON.parse(res.noticeEmail) : []
+                console.log(res.noticeMobile.length,'res.noticeMobile', res.noticeEmail);
             }).catch(err => { })
         },
         //保存单号

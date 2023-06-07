@@ -5,21 +5,19 @@
  *@param:
  */
 export default {
-  namespaced: true,
-  state: {
-    actionPopup: {
-      visible: false,
-      id: null,
-      route: ''
+    namespaced: true,
+    state: {
+        actionPopup: {
+            visible: false,
+            id: null,
+            route: ''
+        },
     },
-  },
-  getters: {},
-  mutations: {
-    SET_ACTION_POPUP(state, actionPopup) {
-      state.actionPopup = actionPopup
-    }
-  },
-  actions: {
-
-  },
+    getters: {},
+    mutations: {
+        SET_ACTION_POPUP(state, actionPopup) {
+            state.actionPopup = actionPopup
+        }
+    },
+    actions: {},
 }

@@ -24,19 +24,8 @@
                     </template>
                     <template #cell(actions)="{item, index}">
                         <div class="ws-noWrp">
-                            <b-button
-                                v-if="item.menuId"
-                                variant="flat-primary"
-                                class="p-0"
-                                @click="toEditPage(item)"
-                            >查看
-                            </b-button>
-                            <b-button
-                                variant="flat-primary"
-                                class="p-0 ml-20"
-                                @click="deleteFun(index)"
-                            >删除
-                            </b-button>
+                            <b-button v-if="item.menuId" variant="flat-primary" class="p-0" @click="toDetailFun(item)">查看</b-button>
+                            <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(item, index)">删除</b-button>
                         </div>
                     </template>
                 </b-table>
@@ -45,8 +34,8 @@
         <b-button
             class="px-40"
             variant="outline-primary"
-            @click="addNewGroupFun"
-        >添加分组
+            @click="addNewGroupFun">
+            添加分组
         </b-button>
         <b-button
             v-show="sortList.length"
@@ -81,7 +70,23 @@
                 {key: 'actions', label: '操作'},
             ]
             return {
-                sortList: []
+                sortList: [],
+                //删除的数组
+                deleteList: []
+            }
+        },
+        computed: {
+            childMenuList() {
+                let list = this.sortList.filter(item => item.name !== '')
+                return [
+                    ...this.deleteList,
+                    ...list.map((item, sort) => {
+                        return {
+                            ...item,
+                            sort
+                        }
+                    })
+                ]
             }
         },
         mounted() {
@@ -89,22 +94,40 @@
         },
         watch: {
             initData(newVal) {
-                if (newVal.childMenuList) {
-                    this.sortList = newVal.childMenuList
+                if (newVal.childMenuList?.length) {
+                    this.deleteList = []
+                    this.sortList = newVal.childMenuList.map(item => {
+                        //标识是detail接口下发的数据
+                        item.isServer = true
+                        item.isCopy = false
+                        item.isDelete = 0
+                        return item
+                    })
                 }
             }
         },
         methods: {
             resetData() {
-                Object.assign(this.$data, this.$options.data())
+                this.sortList = []
+                this.deleteList = []
             },
-            deleteFun(index) {
+            deleteFun(item, index) {
+                //menuId有数值，代表是服务端返回,需要修改isDelete
+                if(item?.menuId && item.isServer) {
+                    this.deleteList.push({
+                        ...item,
+                        isDelete: 1
+                    })
+                }
                 this.sortList.splice(index, 1)
             },
             addNewGroupFun() {
                 this.sortList.push({
-                    sort: this.sortList.length + 1,
+                    sort: this.sortList.length,
                     name: '',
+                    isDelete: 0,
+                    isCopy: false,
+                    menuId: ''
                 })
             },
             copyGroupFun(arr) {
@@ -123,7 +146,7 @@
                         name = `${obj.childMenuName}copy`
                     }
                     this.sortList.push({
-                        sort: this.sortList.length + 1,
+                        sort: this.sortList.length,
                         name,
                         isCopy: true,
                         isDelete: 0,
@@ -132,20 +155,21 @@
                     })
                 })
             },
-            toEditPage(val) {
+            toDetailFun(val) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    title: '确认要离开该界面？',
-                    content: '如果要离开该界面，将不会保存您的以上修改。',
+                    content: '确认是否要离开该界面',
                     confirmCallback: ({hideModal}) => {
                         hideModal()
-                        this.$store.commit('menuList/SET_ACTION_POPUP', {
+                        this.$store.commit('groupList/SET_ACTION_POPUP', {
                             visible: false
                         })
-                        this.$store.commit('groupList/SET_ACTION_POPUP', {
-                            visible: true,
-                            menuId: val.menuId
-                        })
+                        setTimeout(() => {
+                            this.$store.commit('groupList/SET_ACTION_POPUP', {
+                                visible: true,
+                                menuId: val.menuId
+                            })
+                        }, 100)
                     }
                 })
             }

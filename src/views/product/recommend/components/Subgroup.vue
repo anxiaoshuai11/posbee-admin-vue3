@@ -1,233 +1,236 @@
 <template>
-  <div class="w-100">
-    <div class="subgroup w-100 mb-20">
-      <b-row class="w-100 pt-20 pb-24 m-0 px-40">
-        <b-col lg="6" md="6" sm="12" class="p-0">
-          <div>菜单分组</div>
-          <div class="d-flex align-items-center mt-8">
-            <span class="font-weight-bolder font-medium-4 mr-12">{{curFirstGroup.menuName}}</span>
-            <Dropdown @edit="editFun(curFirstGroup.menuId)" @delete="deleteFun"></Dropdown>
-          </div>
-        </b-col>
-        <b-col lg="6" md="6" sm="12" class="d-flex align-items-center justify-content-end p-0">
-          <b-button
-            v-if="curTableGroup.level !== 3"
-            v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-            variant="primary"
-            @click="manageGroupFun"
-          >管理子分组
-          </b-button>
-        </b-col>
-      </b-row>
-      <draggable
-        v-if="subgroupList.length"
-        v-model="subgroupList"
-        id="subDraggable"
-        class="d-flex flex-wrap pl-40 pr-20"
-        group="subgroupList"
-        animation="300"
-        dragClass="dragClass"
-        ghostClass="ghostClass"
-        chosenClass="chosenClass"
-        filter=".disableDrag"
-        @start=""
-        @end="groupDragEndFun"
-        :move="dragMoveFun"
-      >
-        <div
-          :class="[...setSubItemFun(item), wrapClass]"
-          class="secondary-group px-16 cursor-pointer mr-12 user-select-none"
-          @click.stop="clickSubgroupFun(item)"
-          v-for="(item, index) in subgroupList" :key="index">
-          <feather-icon class="canDragon mr-8" icon="ListIcon" size="20" v-if="item.menuId"/>
-          <span>{{item.name}}</span>
-          <Dropdown
-            v-if="item.menuId"
-            iconSize="16"
-            @edit="editFun(item.menuId)"
-            @delete="deleteFun([item.menuId])">
-          </Dropdown>
+    <div class="w-100">
+        <div class="subgroup w-100 mb-20">
+            <b-row class="w-100 pt-20 pb-24 m-0 px-40">
+                <b-col lg="6" md="6" sm="12" class="p-0">
+                    <div>菜单分组</div>
+                    <div class="d-flex align-items-center mt-8">
+                        <span class="font-weight-bolder font-medium-4 mr-12">{{curFirstGroup.menuName}}</span>
+                        <Dropdown @edit="editFun(curFirstGroup.menuId)" @delete="deleteFun"></Dropdown>
+                    </div>
+                </b-col>
+                <b-col lg="6" md="6" sm="12" class="d-flex align-items-center justify-content-end p-0">
+                    <b-button
+                        v-if="curTableGroup.level !== 3"
+                        v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+                        variant="primary"
+                        @click="manageGroupFun"
+                    >管理子分组
+                    </b-button>
+                </b-col>
+            </b-row>
+            <draggable
+                v-if="subgroupList.length"
+                v-model="subgroupList"
+                id="subDraggable"
+                class="d-flex flex-wrap pl-40 pr-20"
+                group="subgroupList"
+                animation="300"
+                dragClass="dragClass"
+                ghostClass="ghostClass"
+                chosenClass="chosenClass"
+                filter=".disableDrag"
+                @start=""
+                @end="groupDragEndFun"
+                :move="dragMoveFun"
+            >
+                <div
+                    :class="[...setSubItemFun(item), wrapClass]"
+                    class="secondary-group px-16 cursor-pointer mr-12 user-select-none"
+                    @click.stop="clickSubgroupFun(item)"
+                    v-for="(item, index) in subgroupList" :key="index">
+                    <feather-icon class="canDragon mr-8" icon="ListIcon" size="20" v-if="item.menuId"/>
+                    <span>{{item.name}}</span>
+                    <Dropdown
+                        v-if="item.menuId"
+                        iconSize="16"
+                        @edit="editFun(item.menuId)"
+                        @delete="deleteFun([item.menuId])">
+                    </Dropdown>
+                </div>
+            </draggable>
         </div>
-      </draggable>
+        <TertiaryGroup></TertiaryGroup>
     </div>
-    <TertiaryGroup></TertiaryGroup>
-  </div>
 </template>
 
 <script>
-  import draggable from 'vuedraggable'
-  import Dropdown from './Dropdown'
-  import TertiaryGroup from './TertiaryGroup'
-  import {mapState, mapGetters} from 'vuex'
-  import {
-    menu_list_next,
-    menu_remove,
-    menu_sort
-  } from '@/api/modules/product'
+    import draggable from 'vuedraggable'
+    import Dropdown from './Dropdown'
+    import TertiaryGroup from './TertiaryGroup'
+    import {mapState, mapGetters} from 'vuex'
+    import {
+        menu_list_next,
+        menu_remove,
+        menu_sort
+    } from '@/api/modules/product'
 
-  export default {
-    components: {
-      draggable,
-      Dropdown,
-      TertiaryGroup,
-    },
-    data() {
-      return {
-        //二级菜单
-        subgroupList: [],
-        //是否换行了
-        isWrap: false
-      }
-    },
-    computed: {
-      ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'curTertiaryGroup']),
-      ...mapState('user', ['merchantDetail']),
-      ...mapGetters('recommend', ['curTableGroup']),
-      wrapClass() {
-        return this.isWrap ? 'mb-20' : ''
-      }
-    },
-    watch: {
-      curFirstGroup: {
-        handler(newVal) {
-          if (!newVal?.menuId) {
-            return
-          }
-          this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {})
-          this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', {})
-          this.getSecondMenuList()
+    export default {
+        components: {
+            draggable,
+            Dropdown,
+            TertiaryGroup,
         },
-        immediate: true
-      }
-    },
-    mounted() {
-      this.initDraggableClass()
-      window.addEventListener('resize', this.initDraggableClass)
-    },
-    beforeDestroy() {
-      window.removeEventListener('resize', this.initDraggableClass)
-    },
-    methods: {
-      //获取第二级分组列表
-      getSecondMenuList() {
-        const {curFirstGroup} = this
-        //查询下一级分组
-        menu_list_next(curFirstGroup.menuId).then(res => {
-          this.subgroupList = [{
-            menuId: '',
-            name: '全部子分组',
-            active: true,
-            level: 2
-          }, ...res?.map(item => {
-            item.active = false
-            return item
-          })]
-        })
-      },
-      editFun(menuId) {
-        this.$store.commit('groupList/SET_ACTION_POPUP', {
-          visible: true,
-          menuId
-        })
-      },
-      deleteFun(ids) {
-        const {merchantDetail} = this
-        this.$bus.$emit('confirmModal', {
-          visible: true,
-          content: '确认要将该分组从菜单中移除？',
-          confirmCallback: ({hideModal, showSubmitLoading}) => {
-            showSubmitLoading(true)
-            menu_remove({
-              ids,
-              merchantId: merchantDetail.merchantId
-            }).then(res => {
-              this.$message.success()
-              this.getTertiaryMenuList()
-              hideModal()
-              showSubmitLoading()
-            })
-          }
-        })
-      },
-      //设置多行分组的样式
-      initDraggableClass() {
-        this.debounceFun(() => {
-          //判断拖拽的是否换行
-          const draggableNode = document.getElementById('subDraggable')
-          if (draggableNode?.clientHeight < 60) {
-            this.isWrap = false
-          }
-          if (draggableNode?.clientHeight > 60 && !this.isWrap) {
-            this.isWrap = true
-          }
-        }, 500)()
-      },
-      setSubItemFun(item) {
-        let classArr = []
-        if (item.key === 0) {
-          classArr.push('disableDrag')
+        data() {
+            return {
+                //二级菜单
+                subgroupList: [],
+                //是否换行了
+                isWrap: false
+            }
+        },
+        computed: {
+            ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'curTertiaryGroup']),
+            ...mapState('user', ['merchantDetail']),
+            ...mapGetters('recommend', ['curTableGroup']),
+            wrapClass() {
+                return this.isWrap ? 'mb-20' : ''
+            }
+        },
+        watch: {
+            curFirstGroup: {
+                handler(newVal) {
+                    if (!newVal?.menuId) {
+                        return
+                    }
+                    this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {})
+                    this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', {})
+                    this.getSecondMenuList()
+                },
+                immediate: true
+            }
+        },
+        mounted() {
+            this.initDraggableClass()
+            window.addEventListener('resize', this.initDraggableClass)
+        },
+        beforeDestroy() {
+            window.removeEventListener('resize', this.initDraggableClass)
+        },
+        methods: {
+            //获取第二级分组列表
+            getSecondMenuList() {
+                const {curFirstGroup} = this
+                //查询下一级分组
+                menu_list_next(curFirstGroup.menuId).then(res => {
+                    this.subgroupList = [{
+                        menuId: '',
+                        name: '全部子分组',
+                        active: true,
+                        level: 2
+                    }, ...res?.map(item => {
+                        item.active = false
+                        return item
+                    })]
+                })
+            },
+            editFun(menuId) {
+                this.$store.commit('groupList/SET_ACTION_POPUP', {
+                    visible: true,
+                    menuId
+                })
+            },
+            deleteFun(ids) {
+                const {merchantDetail} = this
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: '确认要将该分组从菜单中移除？',
+                    confirmCallback: ({hideModal, showSubmitLoading}) => {
+                        showSubmitLoading(true)
+                        menu_remove({
+                            ids,
+                            merchantId: merchantDetail.merchantId
+                        }).then(res => {
+                            this.$message.success()
+                            this.getTertiaryMenuList()
+                            hideModal()
+                            showSubmitLoading()
+                        })
+                    }
+                })
+            },
+            //设置多行分组的样式
+            initDraggableClass() {
+                this.debounceFun(() => {
+                    //判断拖拽的是否换行
+                    const draggableNode = document.getElementById('subDraggable')
+                    if (draggableNode?.clientHeight < 60) {
+                        this.isWrap = false
+                    }
+                    if (draggableNode?.clientHeight > 60 && !this.isWrap) {
+                        this.isWrap = true
+                    }
+                }, 500)()
+            },
+            setSubItemFun(item) {
+                let classArr = []
+                if (!item.menuId) {
+                    classArr.push('disableDrag')
+                }
+                if (item.active) {
+                    classArr.push('secondary-group-active')
+                }
+                return classArr
+            },
+            clickSubgroupFun(obj) {
+                this.$store.commit('recommend/SET_CUR_SECOND_GROUP', obj)
+                this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', {})
+                this.subgroupList = this.subgroupList.map(item => {
+                    item.active = item.menuId === obj.menuId
+                    return item
+                })
+            },
+            dragMoveFun(e) {
+                //relatedContext: 将停靠的对象,设置为false表示不允许停靠和拖拽
+                return e.relatedContext.element.menuId !== ''
+            },
+            groupDragEndFun(val) {
+                if(val.newIndex === val.oldIndex) {
+                    return
+                }
+                let sorts = this.subgroupList.map((item, sort) => {
+                    return {
+                        id: item.menuId,
+                        sort
+                    }
+                })
+                menu_sort({
+                    merchantId: this.merchantDetail.merchantId,
+                    pbSortDTO: {
+                        sorts
+                    }
+                }).then(res => {
+                    this.$message.success()
+                })
+            },
+            //管理子分组
+            manageGroupFun() {
+                this.$store.commit('groupList/SET_ACTION_POPUP', {
+                    visible: true,
+                    menuId: this.curTableGroup.menuId,
+                    //滚动到对应的节点
+                    scrollNode: 'groupSubGroup',
+                })
+            }
         }
-        if (item.active) {
-          classArr.push('secondary-group-active')
-        }
-        return classArr
-      },
-      clickSubgroupFun(obj) {
-        this.$store.commit('recommend/SET_CUR_SECOND_GROUP', obj)
-        this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', {})
-        this.subgroupList = this.subgroupList.map(item => {
-          item.active = item.menuId === obj.menuId
-          return item
-        })
-      },
-      dragMoveFun(e) {
-        //relatedContext: 将停靠的对象,设置为false表示不允许停靠和拖拽
-        return e.relatedContext.element.key !== 0
-      },
-      groupDragEndFun() {
-        let sorts = this.subgroupList.map((item, sort) => {
-          return {
-            id: item.menuId,
-            sort
-          }
-        })
-        menu_sort({
-          merchantId: this.merchantDetail.merchantId,
-          pbSortDTO: {
-            sorts
-          }
-        }).then(res => {
-          this.$message.success()
-        })
-      },
-      //管理子分组
-      manageGroupFun() {
-        this.$store.commit('groupList/SET_ACTION_POPUP', {
-          visible: true,
-          menuId: this.curTableGroup.menuId,
-          //滚动到对应的节点
-          scrollNode: 'groupSubGroup',
-        })
-      }
     }
-  }
 
 </script>
 
 <style lang="scss" scoped>
-  .subgroup {
-    background-color: #F5F5FA;
-  }
+    .subgroup {
+        background-color: #F5F5FA;
+    }
 
-  .secondary-group {
-    width: fit-content;
-    height: 38px;
-    display: flex;
-    align-items: center;
-  }
+    .secondary-group {
+        width: fit-content;
+        height: 38px;
+        display: flex;
+        align-items: center;
+    }
 
-  .secondary-group-active {
-    background-color: #ffffff;
-  }
+    .secondary-group-active {
+        background-color: #ffffff;
+    }
 
 </style>

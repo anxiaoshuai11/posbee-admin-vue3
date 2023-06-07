@@ -51,7 +51,7 @@
             >
                 <div class="d-flex">
                     <span>{{item.text}}</span>
-                    <div v-show="item.value === 1" id="meal-sale-tip" class="popover-icon ml-8"></div>
+                    <div v-show="item.value === 1 && initData.id" id="meal-sale-tip" class="popover-icon ml-8"></div>
                 </div>
             </b-form-radio>
             <v-select
@@ -78,7 +78,7 @@
             >
                 <div class="d-flex">
                     <span>{{item.text}}</span>
-                    <div v-show="item.value === 1" id="meal-print-tip" class="popover-icon ml-8"></div>
+                    <div v-show="item.value === 1 && initData.id" id="meal-print-tip" class="popover-icon ml-8"></div>
                 </div>
             </b-form-radio>
             <b-row class="mt-20" v-show="setForm.materialPriceHideExtendEnable === 0">
@@ -108,7 +108,7 @@
             >
                 <div class="d-flex">
                     <span>{{item.text}}</span>
-                    <div v-show="item.value === 1" id="meal-kitchen-print-tip" class="popover-icon ml-8"></div>
+                    <div v-show="item.value === 1 && initData.id" id="meal-kitchen-print-tip" class="popover-icon ml-8"></div>
                 </div>
             </b-form-radio>
             <b-row class="mt-20" v-show="setForm.printerExtendEnable === 0">
@@ -131,21 +131,37 @@
             triggers="hover"
             placement="top"
         >
-            <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（FOOD）；DRINKS/Wine/Bottle/Red Wine（DRINKS）。</span>
+            <div>该餐品关联了{{extendList.length}}个分组及对应的配置：</div>
+            <template v-if="extendList.length">
+                <div class="mt-12" v-for="(item, index) in extendList" :key="index">
+                    <span>{{item.path.join('/')}} <span v-if="item.salesClassId">（{{item.salesClassName}}）</span>；</span>
+                </div>
+            </template>
         </b-popover>
         <b-popover
             target="meal-print-tip"
             triggers="hover"
             placement="top"
         >
-            <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（是的，隐藏起来不展示相关价格）；DRINKS/Wine/Bottle/Red Wine（不，不隐藏相关价格）。</span>
+            <div>该餐品关联了{{extendList.length}}个分组及对应的配置：</div>
+            <template v-if="extendList.length">
+                <div class="mt-12" v-for="(item, index) in extendList" :key="index">
+                    <span>{{item.path.join('/')}}（{{item.materialPriceHideEnable ? '是的，隐藏起来不展示相关价格' : '不，不隐藏相关价格'}}；</span>
+                </div>
+            </template>
         </b-popover>
         <b-popover
             target="meal-kitchen-print-tip"
             triggers="hover"
             placement="top"
         >
-            <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（选项1、选项3）；DRINKS/Wine/Bottle/Red Wine（无需打印）。</span>
+            <div>该餐品关联了{{extendList.length}}个分组及对应的配置：</div>
+            <template v-if="extendList.length">
+                <div class="mt-12" v-for="(item, index) in extendList" :key="index">
+                    <span>{{item.path.join('/')}}（{{item.printerNumsText}}）；</span>
+                </div>
+            </template>
+            <!--<span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（选项1、选项3）；DRINKS/Wine/Bottle/Red Wine（无需打印）。</span>-->
         </b-popover>
         <ActionsModal ref="ActionsModal" @onSuccess="getSalesClass"></ActionsModal>
     </div>
@@ -200,7 +216,8 @@
                 kitchenCheckBox: [],
                 //销售分类配置
                 salesclassOptions: [],
-                salesClass: '',
+                showPopover: false,
+                salesClass: null,
                 oldSalesClass: null,
                 setForm: {
                     //库存类型 1:有货，不限库存 2:有货，限库存 3:缺货
@@ -230,17 +247,36 @@
         computed: {
             ...mapState('user', ['merchantDetail']),
             ...mapState('mealList', ['actionPopup']),
+            extendList() {
+                return (this.initData.extendList || []).map(item => {
+                    item.printerNums = JSON.parse(item.printerNums)
+                    //打印机的id和名字进行匹配
+                    if(item.printerNums?.length) {
+                        let list = []
+                        item.printerNums.map(num => {
+                            let obj = this.kitchenCheckBox?.find(option => option.id === num)?.name || ''
+                            if(obj){
+                                list.push(obj)
+                            }
+                        })
+                        item.printerNumsText = list.join('、')
+                    }
+                    return item
+                })
+            }
         },
         watch: {
             salesClass(newVal) {
-                if (newVal.id) {
+                if (newVal?.id) {
                     this.oldSalesClass = newVal
                     this.setForm.salesClassId = newVal ? newVal.id : ''
                 }
             },
             initData(newVal) {
                 for (let key in this.setForm) {
-                    this.setForm[key] = newVal[key]
+                    if(key !== 'salesClassId') {
+                        this.setForm[key] = newVal[key]
+                    }
                 }
                 //自定义配置
                 if (newVal.salesClassExtendEnable === 0) {
@@ -309,7 +345,7 @@
                 } else {
                     this.setForm.printerNums = val.filter(item => item !== 0)
                 }
-            },
+            }
         }
     }
 

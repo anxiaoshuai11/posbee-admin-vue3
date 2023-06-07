@@ -123,7 +123,7 @@
     import TableHeader from './components/TableHeader'
     import MealActionPopup from '../list/meal/components/MealActionPopup'
     import CopyMealModal from '../components/CopyMealModal'
-    import {mapState} from 'vuex'
+    import {mapState, mapGetters} from 'vuex'
     import {
         meal_list_recommend_menu,
         meal_menu_ass_create,
@@ -167,11 +167,17 @@
         },
         computed: {
             ...mapState('user', ['merchantDetail']),
-            ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'curTertiaryGroup'])
+            ...mapState('recommend', ['curFirstGroup', 'curSecondGroup', 'curTertiaryGroup']),
+            ...mapGetters('recommend', ['curTableGroup'])
         },
         watch: {
             curFirstGroup: {
                 handler(newVal) {
+                    const {curSecondGroup} = this
+                    //如果下一级有选项，则当前代码不执行
+                    if(curSecondGroup.hasOwnProperty('menuId')) {
+                        return
+                    }
                     if (newVal.menuId) {
                         this.tableParams = {
                             ...newVal,
@@ -206,25 +212,38 @@
             },
             //二级
             curSecondGroup(newVal) {
-                if (!newVal.menuId) {
+                const {curFirstGroup, curTertiaryGroup} = this
+                //如果下一级有选项，则当前代码不执行
+                if(!newVal.hasOwnProperty('menuId') && curTertiaryGroup.hasOwnProperty('menuId')) {
                     return
                 }
                 this.tableParams = {
                     ...newVal,
-                    menuId: newVal.menuId || this.curFirstGroup.menuId,
                     sortType: newVal.menuId ? 2 : 1
+                }
+                if (!newVal.menuId && newVal?.active) {
+                    //全部子分组
+                    this.tableParams.menuId = curFirstGroup.menuId || curFirstGroup.menuId
+                }else{
+                    this.tableParams.menuId =  newVal.menuId || curFirstGroup.menuId
                 }
                 this.mealListRecommendMenu(this.tableParams)
             },
             //三级
             curTertiaryGroup(newVal) {
-                if (!newVal.menuId) {
+                if(!newVal.hasOwnProperty('menuId')) {
                     return
                 }
+                const {curSecondGroup} = this
                 this.tableParams = {
                     ...newVal,
-                    menuId: newVal.menuId || this.curSecondGroup.menuId,
                     sortType: newVal.menuId ? 2 : 1
+                }
+                if (!newVal.menuId && newVal?.active) {
+                    //全部子分组
+                    this.tableParams.menuId = curSecondGroup.menuId || curSecondGroup.menuId
+                }else{
+                    this.tableParams.menuId =  newVal.menuId || curSecondGroup.menuId
                 }
                 this.mealListRecommendMenu(this.tableParams)
             },
@@ -294,12 +313,14 @@
                 let router = path.map(item => {
                     return item.menuName || item.name
                 })
+                //添加新餐品
                 if (this.btnType === 'new') {
                     this.$store.commit('mealList/SET_ACTION_POPUP', {
                         visible: true,
                         router: router.join('/')
                     })
                 } else if (this.btnType === 'select') {
+                    //添加已有餐品
                     this.$refs.MealModal.visible = true
                 }
             },

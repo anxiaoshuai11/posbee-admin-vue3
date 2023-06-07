@@ -172,7 +172,7 @@
                     newVal.printerNums = JSON.parse(newVal.printerNums)
                 }
                 for (let key in newVal) {
-                    if (this.hasOwnProperty(key) && key !== 'salesClassId') {
+                    if (this.hasOwnProperty(key)) {
                         this[key] = newVal[key]
                     }
                 }
@@ -190,7 +190,7 @@
                     const {initData} = this
                     //编辑的时候回填
                     if (initData?.salesClassId) {
-                        this.salesClassId = this.oldSalesClass = res.find(item => item.id === initData.salesClassId)
+                        this.salesClassId = res.find(item => item.id === initData.salesClassId)
                     } else {
                         //如果salesClassId有默认值，则无需重新赋值
                         if (res.length && !this.salesClassId) {
