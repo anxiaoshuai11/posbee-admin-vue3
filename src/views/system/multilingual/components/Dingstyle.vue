@@ -95,7 +95,6 @@ export default {
                 ...this.pageVO
             }
             language_dingstyle_list(data).then(res => {
-                console.log(res, '就餐方式');
                 if (res) {
                     this.totalRows = res.total
 

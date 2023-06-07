@@ -62,7 +62,6 @@ export default {
     },
     watch: {
         list(res) {
-            console.log(res,'????咋了');
             this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(res);
         },
     },

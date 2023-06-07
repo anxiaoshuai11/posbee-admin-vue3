@@ -121,7 +121,6 @@ export default {
             }
             language_quicktabs_list(data).then(res => {
                 this.totalRows = res.total
-                console.log(res, '快速');
                 let h_group = this.grouded(this.tableColumns, 'id')
                 let tableList = [];
                 res.list.forEach(item => {
@@ -194,7 +193,6 @@ export default {
                         languageId: val.id,
                         type: this.activeIndex === 2 ? 1 : 2
                     }
-                    console.log(data, '清空哪一列');
                     language_colcell_remove(data).then(res => {
                         this.$message.success()
                         this.getList()
@@ -204,7 +202,6 @@ export default {
 
         },
         handleReset(val) {
-            console.log(val, 'val??');
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 content: `【${val.name}】确认要填入默认语言？`,

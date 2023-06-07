@@ -106,7 +106,6 @@ export default {
             }
 
             language_meal_des_list(data).then(res => {
-                console.log(res, '餐品描述');
                 if (res) {
                     this.totalRows = res.total
 
@@ -187,7 +186,6 @@ export default {
                         keyType: 4,
                         languageId: val.id
                     }
-                    console.log(data, '清空哪一列');
                     language_colcell_remove(data).then(res => {
                         this.$message.success()
                         this.getList()
@@ -197,7 +195,6 @@ export default {
 
         },
         handleReset(val) {
-            console.log(val, 'val??');
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 content: `【${val.name}】确认要填入默认语言？`,
@@ -218,7 +215,6 @@ export default {
         spancellNum(arr) {
             const obj = {}
             let val = arr.filter(el => el.description !== '')
-            console.log(val, 'item');
             val.forEach(item => {
                 if (obj[item.description]) {
                     obj[item.description]++
