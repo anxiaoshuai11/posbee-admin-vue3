@@ -277,8 +277,6 @@
                         childMenuList = this.$refs.SubGroup.childMenuList
                     }
 
-                    console.log("=childMenuList===", childMenuList)
-
                     let params = {
                         assMealMenu: {
                             //勾选的渠道ids

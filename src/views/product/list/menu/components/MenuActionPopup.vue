@@ -115,13 +115,14 @@
                     if (!success) {
                         return
                     }
+                    this.showLoading = true
+
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let childMenuList = this.$refs.Group.childMenuList
                     let taxIds = this.$refs.Tax.taxIds
                     let channelIds = this.$refs.Channel.channelIds
                     let setForm = this.$refs.AdvancedSetting.setForm
 
-                    this.showLoading = true
                     let params = {
                         assMealMenu: {
                             //勾选的渠道ids

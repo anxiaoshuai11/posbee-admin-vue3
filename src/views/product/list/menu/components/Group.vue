@@ -26,7 +26,7 @@
                         <b-button v-if="item.menuId" variant="flat-primary" class="p-0 mr-20" @click="toEditPage(item)">
                             查看
                         </b-button>
-                        <b-button variant="flat-primary" class="p-0" @click="deleteGroup(index)">删除</b-button>
+                        <b-button variant="flat-primary" class="p-0" @click="deleteGroup(item, index)">删除</b-button>
                     </template>
                 </b-table>
             </b-col>
@@ -72,23 +72,31 @@
             ]
             return {
                 sortList: [],
+                //删除的数组
+                deleteList: []
             }
         },
         computed: {
             childMenuList() {
-                let list = this.sortList?.filter(item => item.name) || []
-                list = list.map((item, index) => {
-                    item.sort = index
-                    return item
-                })
-                return list
+                let list = this.sortList.filter(item => item.name !== '')
+                return [
+                    ...this.deleteList,
+                    ...list.map((item, sort) => {
+                        return {
+                            ...item,
+                            sort
+                        }
+                    })
+                ]
             }
         },
         watch: {
             initData(newVal) {
                 if (newVal.childMenuList?.length) {
+                    this.deleteList = []
                     this.sortList = newVal.childMenuList?.map((item) => {
-                        delete item.paths
+                        //标识是detail接口下发的数据
+                        item.isServer = true
                         item.isCopy = false
                         item.isDelete = 0
                         return item
@@ -101,18 +109,26 @@
         },
         methods: {
             resetData() {
-                Object.assign(this.$data, this.$options.data())
+                this.sortList = []
+                this.deleteList = []
             },
             addNewGroup() {
                 this.sortList.push({
                     sort: this.sortList.length,
                     name: '',
+                    isDelete: 0,
                     isCopy: false,
-                    isDelete: 0
-                    //menuId: ''
+                    menuId: ''
                 })
             },
-            deleteGroup(index) {
+            deleteGroup(item, index) {
+                //menuId有数值，代表是服务端返回,需要修改isDelete
+                if(item?.menuId && item.isServer) {
+                    this.deleteList.push({
+                        ...item,
+                        isDelete: 1
+                    })
+                }
                 this.sortList.splice(index, 1)
             },
             toEditPage(val) {

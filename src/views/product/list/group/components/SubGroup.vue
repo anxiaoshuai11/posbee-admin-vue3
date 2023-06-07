@@ -77,9 +77,15 @@
         },
         computed: {
             childMenuList() {
+                let list = this.sortList.filter(item => item.name !== '')
                 return [
                     ...this.deleteList,
-                    ...this.sortList
+                    ...list.map((item, sort) => {
+                        return {
+                            ...item,
+                            sort
+                        }
+                    })
                 ]
             }
         },
@@ -88,11 +94,13 @@
         },
         watch: {
             initData(newVal) {
-                if (newVal.childMenuList) {
+                if (newVal.childMenuList?.length) {
                     this.deleteList = []
                     this.sortList = newVal.childMenuList.map(item => {
                         //标识是detail接口下发的数据
                         item.isServer = true
+                        item.isCopy = false
+                        item.isDelete = 0
                         return item
                     })
                 }
