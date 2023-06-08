@@ -257,7 +257,7 @@
                         if (item.priceStrategyType !== 1) {
                             item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
                         }else {
-                            item.priceRange = `${Number(item.basePrice) / 100}`
+                            item.priceRange = `$${Number(item.basePrice) / 100}`
                         }
                         return item
                     })

@@ -8,7 +8,7 @@
                 class="mt-24 h-46"
                 ref="searchInput"
                 @blur="menuListFirst"
-                @keydown="enterKeyFun"
+                @keyup.enter.native="menuListFirst"
                 placeholder="搜索菜单/菜单分组"/>
             <b-button
                 size="md"
@@ -55,11 +55,11 @@
             </vue-perfect-scrollbar>
         </template>
         <div
-            v-if="!groupMenuArr.length && !emptyData"
+            v-if="!groupMenuArr.length && !menuName"
             class="listWrp font-medium-4 d-flex align-items-center justify-content-center"
         >请新建菜单
         </div>
-        <div v-if="emptyData" class="pt-20 px-40 listWrp">
+        <div v-if="menuName && !groupMenuArr.length" class="pt-20 px-40 listWrp">
             <div>搜索结果</div>
             <div class="w-100 h-100 d-flex justify-content-center align-items-center font-weight-bolder font-medium-1">
                 没有搜索到内容
@@ -111,8 +111,6 @@
             return {
                 //搜索内容
                 menuName: '',
-                //没有搜索到内容
-                emptyData: false,
                 groupMenuArr: [
                     // {
                     //   menuName: '菜单名称',
@@ -170,7 +168,7 @@
         },
         created() {
             this.menuListFirst()
-            this.$bus.$on('menuListFirst')
+            this.$bus.$on('menuListFirst', this.menuListFirst)
         },
         beforeDestroy() {
             this.$bus.$off('menuListFirst')
@@ -199,11 +197,6 @@
                     if (this.curFirstGroup?.menuId) {
                         this.groupChangeFun(this.curFirstGroup)
                     }
-                    if (this.groupMenuArr?.length === 0) {
-                        this.emptyData = true
-                    } else {
-                        this.emptyData = false
-                    }
                 })
             },
             addGroupFun(obj) {
@@ -229,11 +222,6 @@
                     })
                     return menu
                 })
-            },
-            enterKeyFun(e) {
-                if (e.keyCode === 13 || e.code === 'Enter') {
-                    this.$refs['searchInput'].blur()
-                }
             },
             creatMenuFun() {
                 this.$store.commit('menuList/SET_ACTION_POPUP', {

@@ -23,7 +23,7 @@
                     v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                     variant="flat-primary"
                     class="p-0 ml-40"
-                    @click="deleteFun([item.mealId])"
+                    @click="deleteFun([item.assId])"
                 >移除
                 </b-button>
             </div>
@@ -41,7 +41,7 @@
     import {mapState} from 'vuex'
     import {
         meal_list_recommend_menu,
-        meal_remove
+        meal_menu_ass_remove
     } from '@/api/modules/product'
 
     export default {
@@ -72,7 +72,8 @@
                     content: '确认要移除该餐品？',
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
-                        meal_remove({
+
+                        meal_menu_ass_remove({
                             ids,
                             merchantId: this.merchantDetail.merchantId
                         }).then(res => {

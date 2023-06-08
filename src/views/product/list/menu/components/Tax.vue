@@ -93,7 +93,10 @@
             checkSuccessFun(val) {
                 if(val) {
                     this.$router.push({
-                        name: 'tax-others'
+                        name: 'pay-set',
+                        params: {
+                            tabIndex: 1
+                        }
                     })
                 }
             }

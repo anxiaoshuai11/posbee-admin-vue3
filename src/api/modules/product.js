@@ -46,6 +46,14 @@ export function menu_list_recommend(data) {
     })
 }
 
+//移除关联ids[移除关联ids]/meal/menu/ass/remove
+export function meal_menu_ass_remove(data) {
+    return request({
+        url: `meal/menu/ass/remove`,
+        method: 'delete',
+        data
+    })
+}
 
 /*====================菜单(列表)===========================*/
 
