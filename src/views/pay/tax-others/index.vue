@@ -18,7 +18,8 @@
                         </validation-provider>
                     </div>
                 </div>
-                <b-button class="w-94 mt-xs-12" :disabled="invalid" variant="primary" @click="taxNameSave">{{ $t('save') }}</b-button>
+                <b-button class="w-94 mt-xs-12" :disabled="invalid" variant="primary" @click="taxNameSave">{{ $t('save')
+                }}</b-button>
             </validation-observer>
         </div>
         <!-- 税 -->
@@ -38,11 +39,11 @@
                         <b-tbody>
                             <b-tr v-for="(item, index) in taxTable" :key="index">
                                 <b-td>{{ item.taxName }}</b-td>
-                                <b-td v-if="taxType === 1">{{ item.taxRate ? item.taxRate + '%' : '' }}</b-td>
+                                <b-td v-if="taxType === 1">{{ item.taxRate }} %</b-td>
                                 <b-td v-else>
-                                    堂食 {{ item.dineInRate ? item.dineInRate + '%,' : '' }}
-                                    自提/车道自提{{ item.pickupRate ? item.pickupRate + '%,' : '' }}
-                                    外卖{{ item.deliveryRate ? item.deliveryRate + '%' : '' }}
+                                    堂食 {{ item.dineInRate }} %,
+                                    自提/车道自提{{ item.pickupRate }} %,
+                                    外卖{{ item.deliveryRate }} %
                                 </b-td>
                                 <b-th rowspan="999" v-if="index === 0">
                                     <b-button variant="flat-primary" class="p-0 mr-20" @click="taxEditBtn(item.taxType)">{{
@@ -71,7 +72,7 @@
                         </template>
                         <template #cell(tipEnable)="{ item, index }">
                             <b-form-checkbox v-model="tipEnable" name="check-button" switch inline
-                                @change="waitSwitchChange">
+                                @change="(val) => waitSwitchChange('tip', val)">
                             </b-form-checkbox>
                         </template>
                         <template #cell(actions)="{ item, index }">
@@ -108,7 +109,7 @@
 
                         <template #cell(packFeeEnable)="{ item, index }">
                             <b-form-checkbox v-model="packFeeEnable" name="check-button" switch inline
-                                @change="waitSwitchChange">
+                                @change="(val) => waitSwitchChange('pack', val, item.packFeeType)">
                             </b-form-checkbox>
                         </template>
                         <template #cell(actions)="{ item, index }">
@@ -215,7 +216,6 @@ export default {
             this.$refs.tipModal.visible = true
             this.$refs.tipModal.getSetting()
         },
-        waitSwitchChange() { },
         //获取页面数据
         getSetting(newVal) {
             let { packFeeVO, taxVO, tipVO, transactionFeeName } = newVal ? newVal : this.list
@@ -224,12 +224,12 @@ export default {
             this.taxType = taxVO.taxType
             if (tipVO) {
                 let objK = Object.keys(JSON.parse(tipVO.deliveryOption)).toString().split(',')
-                objK = objK.map(el =>{
+                objK = objK.map(el => {
                     el = el.split('_')[0]
-                    el === '' ?  el = el : isNaN(el) ? el = el : el = el + '%'
+                    el === '' ? el = el : isNaN(el) ? el = el : el = el + '%'
                     return el
                 })
-                 this.tipTable[0].options = objK.filter(el => el !== '').join(',')
+                this.tipTable[0].options = objK.filter(el => el !== '').join(',')
                 this.tipEnable = tipVO.tipEnable === 1
             }
 
@@ -238,7 +238,7 @@ export default {
             this.packTable[0].packFeeType = packFeeVO.packFeeType
 
             this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + packFeeVO.packFeeCents / 100 : packFeeVO.packFeePercent + '%'
-         
+
         },
         // 税名称 - 保存
         taxNameSave() {
@@ -258,6 +258,31 @@ export default {
             this.verifyCode = res
             console.log(res, 'res');
             this.$refs.taxPopup.visible = true
+        },
+        waitSwitchChange(type, val, packFeeType) {
+            console.log(type, val);
+            if (type === 'tip') {
+                let data = {
+                    tipEnable: val ? 1 : 0,
+                    merchantId: this.userInfo.merchantId
+                }
+                payment_tip(data).then(res => {
+                    this.$message.success()
+                }).catch(err =>{
+                    this.tipEnable = !val
+                })
+            } else if (type === 'pack') {
+                let data = {
+                    merchantId: this.userInfo.merchantId,
+                    packFeeEnable: val ? 1 : 0,
+                    type: packFeeType
+                }
+                payment_packfee(data).then(res => {
+                    this.$message.success()
+                }).catch(err =>{
+                    this.packFeeEnable = !val
+                })
+            }
         },
         //小费
         tipModalConfirm({ hideModal, showSubmitLoading }, val) {
