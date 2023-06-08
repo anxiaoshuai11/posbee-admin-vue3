@@ -234,12 +234,12 @@
         methods: {
             setPriceFun(val) {
                 if(val.minPrice === val.maxPrice) {
-                    return Number(item.basePrice) / 100
+                    return Number(val.basePrice) / 100
                 }
                 return `$${Number(val.minPrice) / 100} - $${Number(val.maxPrice) / 100}`
             },
-            showPopoverFun(item) {
-                return item.assDetail?.materialNameList?.length || item.assDetail?.paths?.length
+            showPopoverFun(val) {
+                return val.assDetail?.materialNameList?.length || val.assDetail?.paths?.length
             },
             searchFun(callback) {
                 meal_all({
