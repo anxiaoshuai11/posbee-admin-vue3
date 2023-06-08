@@ -18,6 +18,7 @@
       <template #cell(orderSort)="{ item }">
         #{{ item.orderSort }}
       </template>
+      <template #cell(totalAmount)="{ item }"> {{ item.totalAmount / 100 }} </template>
       <template #cell(userInfo)="data">
         <div>{{ data.item.username }}</div>
         <small class="text-muted">+{{ data.item.mobile }}</small>
