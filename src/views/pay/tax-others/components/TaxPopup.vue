@@ -338,7 +338,6 @@ export default {
         },
         //免税开关
         feeTaxSwtichBtn(index, val) {
-            console.log('开启', val);
             if (!val) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
@@ -349,8 +348,8 @@ export default {
                         this.noTaxEnable = val
                     },
                     cancelCallback: () => {
-                        this.noTaxEnable = !val
-                        this.type === 2 ? this.taxList2.at(-1).taxEnable = !val : this.taxList1.at(-1).taxEnable = !val
+                        this.noTaxEnable = 1
+                        this.type === 2 ? this.taxList2.at(-1).taxEnable = 1 : this.taxList1.at(-1).taxEnable = 1
                     }
                 })
             } else {
@@ -361,7 +360,6 @@ export default {
         submitBtn() {
             let taxArr;
             this.type === 1 ? taxArr = JSON.parse(JSON.stringify(this.taxList1)) : taxArr = JSON.parse(JSON.stringify(this.taxList2))
-            // taxArr.at(-1).taxEnable ? taxArr.at(-1).taxEnable = 1 : taxArr.at(-1).taxEnable = 0
             let data = {
                 merchantId: this.userInfo.merchantId,
                 noTaxEnable: this.noTaxEnable ? 1 : 0,
