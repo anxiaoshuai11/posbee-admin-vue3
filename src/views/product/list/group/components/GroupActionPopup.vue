@@ -327,7 +327,8 @@
                 menu_update({
                     ...params,
                     id: this.actionPopup.menuId,
-                    level: this.itemDetail.level
+                    level: this.itemDetail.level,
+                    pid: this.itemDetail.pid
                 }).then(res => {
                     this.ajaxSuccess()
                 }).catch(err => {

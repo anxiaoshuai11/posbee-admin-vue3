@@ -13,7 +13,7 @@
                     <b-form-group label="口味加料库名称" class="w-100 p-0">
                         <b-row class="p-0 m-0">
                             <b-col lg="6" md="6" sm="12" class="p-0">
-                                <b-form-input v-model="keyword" placeholder="请输入口味加料库名称"/>
+                                <b-form-input v-model="keyword" @keydown.enter.native="searchFun" placeholder="请输入口味加料库名称"/>
                             </b-col>
                             <b-col lg="4" md="6" sm="6" class="ml-16">
                                 <b-button
@@ -57,6 +57,9 @@
                             <b-form-checkbox-group v-model="tableChecked">
                                 <b-form-checkbox :value="item.id"></b-form-checkbox>
                             </b-form-checkbox-group>
+                        </template>
+                        <template #cell(optionListText)="{item}">
+                            <div class="optionWrp">{{item.optionListText}}</div>
                         </template>
                     </b-table>
                 </b-col>
@@ -158,7 +161,11 @@
                     name: this.keyword
                 }).then(res => {
                     this.tableData = res?.map(item => {
-                        item.optionListText = item.optionList?.map(obj => {
+                        //价格为0的不显示
+                        let list = item.optionList.filter(item => {
+                            return item.price
+                        })
+                        item.optionListText = list?.map(obj => {
                             return `${obj.name}(¥${Number(obj.price) / 100})`
                         }).join('、')
                         return item
@@ -171,5 +178,12 @@
 </script>
 
 <style lang="scss" scoped>
-
+    .optionWrp{
+        word-break: break-all;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
 </style>

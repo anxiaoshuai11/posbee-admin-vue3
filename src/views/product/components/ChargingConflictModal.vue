@@ -7,7 +7,7 @@
         confirmText="确认"
         modal-class="same-modal"
         @confirm="submitFun"
-        @cancel=""
+        @cancel="visible = false"
     >
         <b-row class="d-flex justify-content-center mb-40">
             <b-col lg="11" md="12" sm="12">
@@ -16,7 +16,8 @@
                     <div
                         class="px-20 ws-noWrp"
                         v-for="(column, index) in tableColumns"
-                        :key="index" :style="`width:${column.width}`"
+                        :key="index"
+                        :style="`width:${column.width}`"
                     >{{column.label}}
                     </div>
                 </div>

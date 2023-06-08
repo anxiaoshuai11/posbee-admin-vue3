@@ -2,7 +2,7 @@
 *@author: Jarvan
 *@date: 2023-06-08 09:15:22
 *@description: 限制input只能输入整正整数和小数
-*@param: event对象；输入的值
+*@param: event对象；输入的值,与@keydown="keyDownFun"一起使用
 */
 export function positiveInteger(event, val) {
     // 获取用户按下的键码

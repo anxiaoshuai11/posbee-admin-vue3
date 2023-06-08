@@ -183,7 +183,7 @@
     import AddTimeModal from '../../../components/AddTimeModal'
     import TimeTable from '../../../components/TimeTable'
     import {paymant_setting_tax} from '@/api/modules/product'
-    import {positiveInteger} from '@/utils/input'
+    import {positiveInteger} from '@/utils/validators'
 
     export default {
         components: {

@@ -36,7 +36,7 @@
 </template>
 
 <script>
-    import AddChargingModal from "./AddChargingModal"
+    import AddChargingModal from "../components/AddChargingModal"
     import {sortTable} from '@/mixins/sortTable'
 
     export default {
