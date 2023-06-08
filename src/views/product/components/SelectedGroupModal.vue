@@ -33,7 +33,7 @@
                 <v-select
                     v-model="pathForm.thirdGroup"
                     :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                    label="menuName"
+                    label="name"
                     :options="thirdOptions"
                     placeholder="三级分组"
                 />
@@ -93,7 +93,7 @@
                 })
             },
             secondaryChangeFun(val) {
-                if(val?.menuId){
+                if(val?.menuId) {
                     menu_list_next(val.menuId).then(res => {
                         this.thirdOptions = res || []
                     })

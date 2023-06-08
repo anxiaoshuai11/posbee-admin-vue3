@@ -22,7 +22,7 @@
                         append=""
                         class="input-group-merge"
                     >
-                        <b-form-input type="number" v-model="basePrice"/>
+                        <b-form-input type="number" @keydown="keyDownFun" v-model="basePrice"/>
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -41,7 +41,7 @@
                     :empty-text="$t('tableNoData')"
                 >
                     <template #cell(name)="{item, index}">
-                        <b-form-input v-model="item.name" placeholder="如：小份、中份，大份"/>
+                        <b-form-input maxlength="50" v-model="item.name" placeholder="如：小份、中份，大份"/>
                     </template>
                     <template #cell(price)="{item, index}">
                         <b-input-group
@@ -49,7 +49,7 @@
                             append=""
                             class="input-group-merge"
                         >
-                            <b-form-input type="number" v-model="item.price" placeholder="输入价格"/>
+                            <b-form-input type="number" @keydown="keyDownFun" v-model="item.price" placeholder="输入价格"/>
                         </b-input-group>
                     </template>
                     <template #cell(actions)="{item, index}">
@@ -85,7 +85,7 @@
                         append=""
                         class="input-group-merge"
                     >
-                        <b-form-input type="number" v-model="basePrice" placeholder=""/>
+                        <b-form-input type="number" @keydown="keyDownFun" v-model="basePrice" placeholder=""/>
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -140,7 +140,7 @@
                 </div>
             </b-form-radio>
         </div>
-        <template v-show="taxExtendEnable === 0">
+        <template v-if="taxExtendEnable === 0">
             <div class="d-flex bgFAFAFF py-24 pl-20 ml-40 tax-extend">
                 <b-form-checkbox
                     class="mr-28 "
@@ -183,6 +183,7 @@
     import AddTimeModal from '../../../components/AddTimeModal'
     import TimeTable from '../../../components/TimeTable'
     import {paymant_setting_tax} from '@/api/modules/product'
+    import {positiveInteger} from '@/utils/validators'
 
     export default {
         components: {
@@ -299,10 +300,12 @@
                 })
                 this.taxExtendEnable = newVal.taxExtendEnable
 
-                let list = newVal.taxList?.filter(item => item.isChange)
-                this.taxIds = list?.map(item => {
-                    return item.taxId
-                })
+                if(newVal.taxList?.length) {
+                    let list = newVal.taxList?.filter(item => item.isChange)
+                    this.taxIds = list?.map(item => {
+                        return item.taxId
+                    })
+                }
                 if (newVal.priceStrategyJson) {
                     let obj = JSON.parse(newVal.priceStrategyJson)
                     this.availableType = obj.availableType
@@ -381,9 +384,15 @@
             checkSuccessFun(val) {
                 if(val) {
                     this.$router.push({
-                        name: 'tax-others'
+                        name: 'pay-set',
+                        params: {
+                            tabIndex: 1
+                        }
                     })
                 }
+            },
+            keyDownFun(event) {
+                positiveInteger(event, this.basePrice)
             }
         }
     }

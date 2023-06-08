@@ -32,9 +32,25 @@ export const validatorUrlValidator = val => {
 }
 
 export const validatorPostiveDigits = val => {
-  /* eslint-disable no-useless-escape */
+  /*两位小数点 */
   const reg = /^\d+(\.\d{0,2})?$/
   /* eslint-enable no-useless-escape */
   const validPostiveDigits = reg.test(val)
   return validPostiveDigits
+}
+
+export const validatorThreeDigits = val => {
+  /*包含1~3位小数的正实数 */
+  const reg = /^[0-9]+(.[0-9]{1,3})?$/
+  /* eslint-enable no-useless-escape */
+  const validThreeDigits = reg.test(val)
+  return validThreeDigits
+}
+
+export const validatorPostiveInteger = val => {
+  /*正整数 */
+  const reg = /^[+]{0,1}(\d+)$/
+  /* eslint-enable no-useless-escape */
+  const validPostiveInteger = reg.test(val)
+  return validPostiveInteger
 }

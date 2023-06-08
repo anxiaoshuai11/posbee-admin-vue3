@@ -1,261 +1,232 @@
 <template>
-  <!--高级配置-->
-  <div class="default-card mt-12">
-    <div class="color333 font-weight-bolder font-medium-4 p-40">高级配置</div>
-    <div class="line"></div>
-    <div class="p-40">
-      <LineTitle title="销售分类" class="mb-20 groupAddPos" id="groupSales"></LineTitle>
-      <div>继承父级销售设置</div>
-      <b-form-radio
-        class="mt-20"
-        v-for="(item, index) in options"
-        v-model="setForm.salesClassExtendEnable"
-        name="sales-radios"
-        :value="item.value"
-        :key="index + 'mealS'"
-      >
-        <div class="d-flex">
-          <span>{{item.text}}</span>
-          <div v-show="item.value === 1" id="sales-tip" class="popover-icon ml-8"></div>
-        </div>
-      </b-form-radio>
-      <v-select
-        class="mt-24 w-200"
-        v-show="setForm.salesClassExtendEnable === 0"
-        v-model="salesClass"
-        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-        label="name"
-        :options="salesclassOptions"
-        placeholder="请选择销售分类"
-        @input="salesChangeFun"
-        :clearable="false"
-      />
+    <!--高级配置-->
+    <div class="default-card mt-12">
+        <div class="color333 font-weight-bolder font-medium-4 p-40">高级配置</div>
+        <div class="line"></div>
+        <div class="p-40">
+            <LineTitle title="销售分类" class="mb-20 groupAddPos" id="groupSales"></LineTitle>
+            <div>继承父级销售设置</div>
+            <b-form-radio
+                class="mt-20"
+                v-for="(item, index) in options"
+                v-model="setForm.salesClassExtendEnable"
+                name="sales-radios"
+                :value="item.value"
+                :key="index + 'mealS'"
+            >
+                <span>{{item.text}}</span>
+            </b-form-radio>
+            <v-select
+                class="mt-24 w-200"
+                v-show="setForm.salesClassExtendEnable === 0"
+                v-model="salesClass"
+                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                label="name"
+                :options="salesclassOptions"
+                placeholder="请选择销售分类"
+                @input="salesChangeFun"
+                :clearable="false"
+            />
 
-      <LineTitle title="打印相关" class="mt-40 mb-20 groupAddPos" id="groupPrint"></LineTitle>
-      <div class="font-medium-1">继承父级隐藏口味加料库选项设置</div>
-      <b-form-radio
-        class="mt-20"
-        v-for="item in options"
-        v-model="setForm.materialPriceHideExtendEnable"
-        name="print-radios"
-        :value="item.value"
-        :key="item.value + 'mealP'"
-      >
-        <div class="d-flex">
-          <span>{{item.text}}</span>
-          <div v-show="item.value === 1" id="print-tip" class="popover-icon ml-8"></div>
-        </div>
-      </b-form-radio>
-      <b-row class="mt-20" v-show="setForm.materialPriceHideExtendEnable === 0">
-        <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
-          <div>隐藏口味加料库选项的价格</div>
-          <b-form-radio
-            class="mt-20"
-            v-for="item in hideoptions"
-            v-model="setForm.materialPriceHideEnable"
-            name="print-indep-radios"
-            :value="item.value"
-            :key="item.value"
-          >
-            {{item.text}}
-          </b-form-radio>
-        </b-col>
-      </b-row>
+            <LineTitle title="打印相关" class="mt-40 mb-20 groupAddPos" id="groupPrint"></LineTitle>
+            <div class="font-medium-1">继承父级隐藏口味加料库选项设置</div>
+            <b-form-radio
+                class="mt-20"
+                v-for="item in options"
+                v-model="setForm.materialPriceHideExtendEnable"
+                name="print-radios"
+                :value="item.value"
+                :key="item.value + 'mealP'"
+            >
+                <span>{{item.text}}</span>
+            </b-form-radio>
+            <b-row class="mt-20" v-show="setForm.materialPriceHideExtendEnable === 0">
+                <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
+                    <div>隐藏口味加料库选项的价格</div>
+                    <b-form-radio
+                        class="mt-20"
+                        v-for="item in hideoptions"
+                        v-model="setForm.materialPriceHideEnable"
+                        name="print-indep-radios"
+                        :value="item.value"
+                        :key="item.value"
+                    >
+                        {{item.text}}
+                    </b-form-radio>
+                </b-col>
+            </b-row>
 
-      <div class="mt-40 font-medium-1">后厨打印机，继承打印机设置</div>
-      <b-form-radio
-        class="mt-20"
-        v-for="item in printerExtendEnableOptions"
-        v-model="setForm.printerExtendEnable"
-        name="kitchen-print-radios"
-        :value="item.value"
-        :key="item.value"
-      >
-        <div class="d-flex">
-          <span>{{item.text}}</span>
-          <div v-show="item.value === 1" id="kitchen-print-tip" class="popover-icon ml-8"></div>
+            <div class="mt-40 font-medium-1">后厨打印机，继承打印机设置</div>
+            <b-form-radio
+                class="mt-20"
+                v-for="item in printerExtendEnableOptions"
+                v-model="setForm.printerExtendEnable"
+                name="kitchen-print-radios"
+                :value="item.value"
+                :key="item.value"
+            >
+                <span>{{item.text}}</span>
+            </b-form-radio>
+            <b-row class="mt-20" v-show="setForm.printerExtendEnable === 0">
+                <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
+                    <div>选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。</div>
+                    <b-form-checkbox
+                        class="mt-20"
+                        v-for="item in kitchenCheckBox"
+                        v-model="setForm.printerNums"
+                        :value="item.id"
+                        @change="kitchenCheckChange"
+                    >{{item.name}}
+                    </b-form-checkbox>
+                </b-col>
+            </b-row>
         </div>
-      </b-form-radio>
-      <b-row class="mt-20"v-show="setForm.printerExtendEnable === 0">
-        <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
-          <div>选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。</div>
-          <b-form-checkbox
-            class="mt-20"
-            v-for="item in kitchenCheckBox"
-            v-model="setForm.printerNums"
-            :value="item.id"
-            @change="kitchenCheckChange"
-          >{{item.name}}
-          </b-form-checkbox>
-        </b-col>
-      </b-row>
+        <ActionsModal ref="ActionsModal" @onSuccess="getSalesClass"></ActionsModal>
     </div>
-
-    <b-popover
-      target="sales-tip"
-      triggers="hover"
-      placement="top"
-    >
-      <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（FOOD）；DRINKS/Wine/Bottle/Red Wine（DRINKS）。</span>
-    </b-popover>
-    <b-popover
-      target="print-tip"
-      triggers="hover"
-      placement="top"
-    >
-      <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（是的，隐藏起来不展示相关价格）；DRINKS/Wine/Bottle/Red Wine（不，不隐藏相关价格）。</span>
-    </b-popover>
-    <b-popover
-      target="kitchen-print-tip"
-      triggers="hover"
-      placement="top"
-    >
-      <span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（选项1、选项3）；DRINKS/Wine/Bottle/Red Wine（无需打印）。</span>
-    </b-popover>
-    <ActionsModal ref="ActionsModal" @onSuccess="getSalesClass"></ActionsModal>
-  </div>
 </template>
 
 <script>
-  import ActionsModal from '../../../sales/components/ActionsModal'
-  import {printing_list} from '@/api/modules/print'
-  import {salesclass_list} from '@/api/modules/product'
-  import {mapState} from 'vuex'
+    import ActionsModal from '../../../sales/components/ActionsModal'
+    import {printing_list} from '@/api/modules/print'
+    import {salesclass_list} from '@/api/modules/product'
+    import {mapState} from 'vuex'
 
-  export default {
-    components: {
-      ActionsModal
-    },
-    props: {
-      initData: {
-        type: Object,
-        default: () => {}
-      }
-    },
-    data() {
-      this.options = [
-        {text: '是', value: 1},
-        {text: '否，需要独立做配置', value: 0},
-      ]
-      //打印相关配置
-      this.hideoptions = [
-        {text: '是的，隐藏起来不展示相关价格', value: 1},
-        {text: '不，不隐藏相关价格', value: 0}
-      ]
-      //后厨打印机，继承打印机设置
-      this.printerExtendEnableOptions = [
-        {text: '是', value: 1},
-        {text: '否，需要独立做配置', value: 0}
-      ]
-      return {
-        //后台打印机选项
-        kitchenCheckBox: [],
-        salesclassOptions: [],
-        salesClass: {},
-        oldSalesClass: null,
-        setForm: {
-          //独立配置
-          salesClassId: '',
-          //销售分类继承
-          salesClassExtendEnable: 1,
-          //继承父级隐藏口味加料库选项设置
-          materialPriceHideExtendEnable: 1,
-          //是否隐藏口味加料库选项的价格
-          materialPriceHideEnable: 1,
-          //继承选择打印机设置
-          printerExtendEnable: 1,
-          //打印机编号集,数组
-          printerNums: []
+    export default {
+        components: {
+            ActionsModal
+        },
+        props: {
+            initData: {
+                type: Object,
+                default: () => {}
+            }
+        },
+        data() {
+            this.options = [
+                {text: '是', value: 1},
+                {text: '否，需要独立做配置', value: 0},
+            ]
+            //打印相关配置
+            this.hideoptions = [
+                {text: '是的，隐藏起来不展示相关价格', value: 1},
+                {text: '不，不隐藏相关价格', value: 0}
+            ]
+            //后厨打印机，继承打印机设置
+            this.printerExtendEnableOptions = [
+                {text: '是', value: 1},
+                {text: '否，需要独立做配置', value: 0}
+            ]
+            return {
+                //后台打印机选项
+                kitchenCheckBox: [],
+                salesclassOptions: [],
+                salesClass: {},
+                oldSalesClass: null,
+                setForm: {
+                    //独立配置
+                    salesClassId: '',
+                    //销售分类继承
+                    salesClassExtendEnable: 1,
+                    //继承父级隐藏口味加料库选项设置
+                    materialPriceHideExtendEnable: 1,
+                    //是否隐藏口味加料库选项的价格
+                    materialPriceHideEnable: 1,
+                    //继承选择打印机设置
+                    printerExtendEnable: 1,
+                    //打印机编号集,数组
+                    printerNums: []
+                }
+            }
+        },
+        computed: {
+            ...mapState('user', ['merchantDetail'])
+        },
+        watch: {
+            salesClass(newVal) {
+                if (newVal.id) {
+                    this.oldSalesClass = newVal
+                    this.setForm.salesClassId = newVal ? newVal.id : ''
+                }
+            },
+            initData(newVal) {
+                if (newVal.printerNums) {
+                    newVal.printerNums = JSON.parse(newVal.printerNums)
+                }
+                for (let key in this.setForm) {
+                    this.setForm[key] = newVal[key]
+                }
+            }
+        },
+        methods: {
+            getSalesClass() {
+                salesclass_list(this.merchantDetail.merchantId).then(res => {
+                    const {setForm} = this
+                    if (setForm.salesClassId) {
+                        this.salesClass = res.find(item => item.id === setForm.salesClassId)
+                    } else {
+                        //默认选中第一个
+                        this.salesClass = res ? res[0] : {}
+                    }
+                    res.push({
+                        id: '',
+                        description: '',
+                        name: '+ 新建销售分类'
+                    })
+                    this.salesclassOptions = res
+                })
+            },
+            resetData() {
+                Object.assign(this.$data, this.$options.data())
+                this.getSalesClass()
+                this.productPrintingList()
+            },
+            kitchenCheckChange(val) {
+                if (val[val.length - 1] === 0) {
+                    this.setForm.printerNums = [0]
+                } else {
+                    this.setForm.printerNums = val.filter(item => item !== 0)
+                }
+            },
+            //获取商家打印方案列表
+            productPrintingList() {
+                printing_list({
+                    dingStyleId: 0,
+                    merchantId: this.merchantDetail.merchantId,
+                    name: '',
+                    //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
+                    type: 2
+                }).then(res => {
+                    res.push({
+                        dingStyleIds: '',
+                        id: 0,
+                        name: "无需打印",
+                        //1:网口 2:USB 3:蓝牙
+                        printerType: 1
+                    })
+                    this.kitchenCheckBox = res
+                })
+            },
+            salesChangeFun(val) {
+                if (!val.id) {
+                    this.salesClass = this.oldSalesClass
+                    this.$refs.ActionsModal.visible = true
+                }
+            }
         }
-      }
-    },
-    computed: {
-      ...mapState('user', ['merchantDetail'])
-    },
-    watch: {
-      salesClass(newVal) {
-        if(newVal.id){
-          this.oldSalesClass = newVal
-          this.setForm.salesClassId = newVal ? newVal.id : ''
-        }
-      },
-      initData(newVal) {
-        if(newVal.printerNums) {
-          newVal.printerNums = JSON.parse(newVal.printerNums)
-        }
-        for(let key in this.setForm) {
-          this.setForm[key] = newVal[key]
-        }
-      }
-    },
-    methods: {
-      getSalesClass() {
-        salesclass_list(this.merchantDetail.merchantId).then(res => {
-          const {setForm} = this
-          if(setForm.salesClassId) {
-            this.salesClass = res.find(item => item.id === setForm.salesClassId)
-          }else {
-            //默认选中第一个
-            this.salesClass = res ? res[0] : {}
-          }
-          res.push({
-            id: '',
-            description: '',
-            name: '+ 新建销售分类'
-          })
-          this.salesclassOptions = res
-        })
-      },
-      resetData() {
-        Object.assign(this.$data,  this.$options.data())
-        this.getSalesClass()
-        this.productPrintingList()
-      },
-      kitchenCheckChange(val) {
-        if(val[val.length - 1] === 0) {
-          this.setForm.printerNums = [0]
-        }else {
-          this.setForm.printerNums = val.filter(item => item !== 0)
-        }
-      },
-      //获取商家打印方案列表
-      productPrintingList() {
-        printing_list({
-          dingStyleId: 0,
-          merchantId: this.merchantDetail.merchantId,
-          name: '',
-          //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
-          type: 2
-        }).then(res => {
-          res.push({
-            dingStyleIds: '',
-            id: 0,
-            name: "无需打印",
-            //1:网口 2:USB 3:蓝牙
-            printerType: 1
-          })
-          this.kitchenCheckBox = res
-        })
-      },
-      salesChangeFun(val) {
-        if(!val.id) {
-          this.salesClass = this.oldSalesClass
-          this.$refs.ActionsModal.visible = true
-        }
-      }
     }
-  }
 
 </script>
 
 <style lang="scss" scoped>
-  .w-160{
-    width: 160px;
-  }
-  .w-fit{
-    width: fit-content;
-  }
-  ::v-deep .custom-radio{
-    margin-top: 20px;
-  }
+    .w-160 {
+        width: 160px;
+    }
+
+    .w-fit {
+        width: fit-content;
+    }
+
+    ::v-deep .custom-radio {
+        margin-top: 20px;
+    }
 </style>

@@ -10,7 +10,9 @@ export default {
         actionPopup: {
             visible: false,
             id: null,
-            route: ''
+            route: '',
+            //关联的分组路径信息
+            addMealPath: null
         },
     },
     getters: {},

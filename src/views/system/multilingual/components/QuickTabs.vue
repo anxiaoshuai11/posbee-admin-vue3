@@ -21,7 +21,7 @@
             </b-row>
         </b-form>
 
-        <el-table :data="tableData" row-key="id">
+        <el-table :data="tableData" row-key="id" v-if="showTable">
             <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                 <template #header>
                     <div class="d-flex align-items-center">
@@ -78,6 +78,7 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
+            showTable:true
         };
     },
     computed: {
@@ -86,12 +87,11 @@ export default {
     },
     watch: {
         list(res) {
-            let tab = []
-            res.forEach(item => {
-                item['key'] = String(item.id);
-            })
-            tab = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
-            this.tableColumns = tab;
+            this.showTable = false
+            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            setTimeout(() => {
+                this.showTable = true
+            }, 100); 
         },
         activeIndex(newVal) {
             this.getTableColumn()
@@ -121,7 +121,6 @@ export default {
             }
             language_quicktabs_list(data).then(res => {
                 this.totalRows = res.total
-                console.log(res, '快速');
                 let h_group = this.grouded(this.tableColumns, 'id')
                 let tableList = [];
                 res.list.forEach(item => {
@@ -194,7 +193,6 @@ export default {
                         languageId: val.id,
                         type: this.activeIndex === 2 ? 1 : 2
                     }
-                    console.log(data, '清空哪一列');
                     language_colcell_remove(data).then(res => {
                         this.$message.success()
                         this.getList()
@@ -204,7 +202,6 @@ export default {
 
         },
         handleReset(val) {
-            console.log(val, 'val??');
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 content: `【${val.name}】确认要填入默认语言？`,

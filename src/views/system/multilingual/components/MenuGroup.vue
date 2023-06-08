@@ -1,6 +1,6 @@
 <template>
     <div class="mt-2 px-2">
-        <el-table :data="tableData" row-key="id"
+        <el-table :data="tableData" row-key="id" v-if="showTable"
             :tree-props="{ children: 'childMenuLevel', hasChildren: 'childMenuLevel' }">
             <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                 <template #header>
@@ -60,19 +60,18 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
-            curUpdateKey:''
+            curUpdateKey:'',
+            showTable:true
 
         };
     },
     watch: {
         list(res) {
-            let tab = []
-            res.forEach(item => {
-                item['key'] = String(item.id);
-            })
-            tab = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
-            this.tableColumns = tab;
-
+            this.showTable = false
+            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            setTimeout(() => {
+                this.showTable = true
+            }, 100); 
         },
     },
     computed: {
@@ -171,7 +170,6 @@ export default {
             this.pageVO = val
             this.getList(this.queryParams);
             this.curUpdateKey = val.pageNum
-            console.log(this.curUpdateKey, '>>>');
         },
         handleEmpty(val) {
             this.$bus.$emit('confirmModal', {
@@ -214,7 +212,6 @@ export default {
             return childMenuLevel === 2 ? 'pl-40' : childMenuLevel === 3 ? 'pl-80' : ''
         },
         spancellNum(arr) {
-            console.log(arr, '翻页触发了吗');
             const obj = {}
             arr.forEach(item => {
                 if (obj[item.childMenuName]) {
@@ -227,7 +224,6 @@ export default {
             return obj
         },
         spanCellPath(val) {
-            console.log(val, '翻页触发了吗--------??');
 
             if (!val) {
                 val = []

@@ -18,7 +18,7 @@ import ar from 'vee-validate/dist/locale/ar.json'
 import en from 'vee-validate/dist/locale/en.json'
 
 // eslint-disable-next-line object-curly-newline
-import { validatorPositive, validatorUrlValidator, validatorPassword, validatorCreditCard, validatorPostiveDigits } from './validators'
+import { validatorPositive, validatorUrlValidator, validatorPassword, validatorCreditCard, validatorPostiveDigits, validatorPostiveInteger, validatorThreeDigits } from './validators'
 
 // ////////////////////////////////////////////////////////
 // General
@@ -73,6 +73,16 @@ export const url = extend('url', {
 export const postivedigits = extend('postivedigits', {
   validate: validatorPostiveDigits,
   message: 'It is supports positive numbers and two decimal points',
+})
+
+export const postiveinteger = extend('postiveinteger', {
+  validate: validatorPostiveInteger,
+  message: 'Please enter positive integer',
+})
+
+export const threedigits = extend('threedigits', {
+  validate: validatorThreeDigits,
+  message: 'Please enter 1~3 decimal positive real number',
 })
 
 // Install English and Arabic localizations.

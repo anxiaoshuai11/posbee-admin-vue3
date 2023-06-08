@@ -8,7 +8,7 @@
                         <template #cell(options)="{ item, index }">
                             <div v-if="index === 3 || index === 4">{{ item.options }}</div>
                             <validation-provider v-else #default="{ errors }" :vid="item.rules" :name="item.rules"
-                                rules="positive|integer">
+                                rules="postiveinteger">
                                 <b-input-group append="%">
                                     <b-form-input :id="item.rules" v-model="item.options" type="number" />
                                 </b-input-group>

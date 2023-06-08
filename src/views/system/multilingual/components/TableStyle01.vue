@@ -1,6 +1,6 @@
 <template>
     <div class="mt-2 px-2">
-        <el-table :data="tableData" row-key="id">
+        <el-table :data="tableData" row-key="id" v-if="showTable">
             <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                 <template #header>
                     <div class="d-flex align-items-center">
@@ -54,6 +54,7 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
+            showTable:true
         };
     },
     computed: {
@@ -62,8 +63,11 @@ export default {
     },
     watch: {
         list(res) {
-            console.log(res,'????咋了');
-            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(res);
+            this.showTable = false
+            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            setTimeout(() => {
+                this.showTable = true
+            }, 100); 
         },
     },
     mounted() {

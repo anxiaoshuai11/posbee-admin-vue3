@@ -196,6 +196,17 @@
                         this.menuOptions = res
                     })
                 }
+            },
+            popupStep(newVal) {
+                if(newVal === 2) {
+                    this.$refs.groupForm.reset()
+                    this.$refs.BaseSetting.resetData()
+                    this.$refs.Meal.resetData()
+                    this.$refs.SubGroup.resetData()
+                    this.$refs.Tax.resetData()
+                    this.$refs.Channel.resetData()
+                    this.$refs.AdvancedSetting.resetData()
+                }
             }
         },
         created() {
@@ -218,13 +229,7 @@
                 return pathForm.menu?.name || ''
             },
             nextBtn() {
-                this.$refs.groupForm.reset()
-                this.$refs.BaseSetting.resetData()
-                this.$refs.Meal.resetData()
-                this.$refs.SubGroup.resetData()
-                this.$refs.Tax.resetData()
-                this.$refs.Channel.resetData()
-                this.$refs.AdvancedSetting.resetData()
+
                 this.popupStep = 2
             },
             menuChangeFun(val) {
@@ -249,7 +254,7 @@
                     if (!success) {
                         return
                     }
-                    // this.showLoading = true
+                    this.showLoading = true
 
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let mealOfMenuList = this.$refs.Meal.sortList.map((item, sort) => {
@@ -296,6 +301,7 @@
                         ...setForm,
                         printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify([]) : JSON.stringify(setForm.printerNums)
                     }
+
                     if (this.actionPopup.menuId) {
                         this.updateMenuFun(params)
                     } else {
@@ -313,7 +319,6 @@
                     level: this.getPidFun().level,
                 }).then(res => {
                     this.ajaxSuccess()
-
                 }).catch(err => {
                     this.showLoading = false
                 })
@@ -322,7 +327,8 @@
                 menu_update({
                     ...params,
                     id: this.actionPopup.menuId,
-                    level: this.itemDetail.level
+                    level: this.itemDetail.level,
+                    pid: this.itemDetail.pid
                 }).then(res => {
                     this.ajaxSuccess()
                 }).catch(err => {
@@ -330,6 +336,8 @@
                 })
             },
             ajaxSuccess() {
+                //刷新推荐菜单的列表
+                this.$bus.$emit('menuListFirst')
                 //刷新菜单列表
                 this.$bus.$emit('getMenuChildList')
                 this.$message.success()
@@ -351,7 +359,7 @@
                     }
                 }
                 return {
-                    pid: pathForm.menu.id,
+                    pid: pathForm.menu.menuId,
                     level: 1
                 }
             },

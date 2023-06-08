@@ -53,6 +53,10 @@
         watch: {
             initData(newVal) {
                 this.multipleEnable = newVal.multipleEnable === 1
+                this.numFrom = {
+                    minNum: newVal.minNum,
+                    maxNum: newVal.maxNum
+                }
             },
         },
         computed: {

@@ -1,6 +1,5 @@
 import {
     language_list,
-    language_remove
 } from '@/api/modules/language'
 export default {
     namespaced: true,
@@ -21,16 +20,6 @@ export default {
                     commit('UPDATE_LIST', res)
                     resolve(res)
                 } else {
-                    reject()
-                }
-            })
-        },
-        removeLanguage({ commit }, id){
-            return new Promise(async (resolve, reject) => {
-                const res = await language_remove(id)
-                if(res){
-                    resolve()
-                }else{
                     reject()
                 }
             })

@@ -1,7 +1,7 @@
 <template>
     <div class="mt-2 px-2">
         <!-- v-if="tableData && !!tableData.length" -->
-        <el-table :data="tableData" row-key="id">
+        <el-table :data="tableData" row-key="id" v-if="showTable">
             <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                 <template #header>
                     <div class="d-flex align-items-center">
@@ -63,7 +63,8 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
-            curUpdateKey:''
+            curUpdateKey:'',
+            showTable:true
 
         };
     },
@@ -73,13 +74,11 @@ export default {
     },
     watch: {
         list(res) {
-            let tab = []
-            res.forEach(item => {
-                item['key'] = String(item.id);
-            })
-            tab = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
-            this.tableColumns = tab;
-
+            this.showTable = false
+            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            setTimeout(() => {
+                this.showTable = true
+            }, 100); 
         },
     },
     mounted() {
@@ -106,7 +105,6 @@ export default {
             }
 
             language_meal_strategy_list(data).then(res => {
-                console.log(res,'餐品规格');
                 if (res) {
                     this.totalRows = res.total
 
@@ -187,7 +185,6 @@ export default {
                         keyType: 5,
                         languageId: val.id
                     }
-                    console.log(data, '清空哪一列');
                     language_colcell_remove(data).then(res => {
                         this.$message.success()
                         this.getList()
@@ -197,7 +194,6 @@ export default {
 
         },
         handleReset(val) {
-            console.log(val, 'val??');
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 content: `【${val.name}】确认要填入默认语言？`,

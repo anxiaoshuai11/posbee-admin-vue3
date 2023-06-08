@@ -55,8 +55,7 @@
         props: {
             curItem: {
                 type: Object,
-                default: () => {
-                }
+                default: () => {}
             }
         },
         data() {
