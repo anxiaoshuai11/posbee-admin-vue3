@@ -16,7 +16,9 @@
                 <b-form-input
                     v-show="item.value === 2 && setForm.repertoryType === 2"
                     class="w-160 mt-20"
+                    type="number"
                     v-model="setForm.repertoryNum"
+                    @keydown="numKeyDownFun"
                     placeholder="库存数量"/>
             </b-form-radio>
             <!--<LineTitle title="条形码" class="mt-40 mb-20 mealAddPos" id="mealBarCode"></LineTitle>-->
@@ -170,6 +172,7 @@
 <script>
     import ActionsModal from '../../../sales/components/ActionsModal'
     import {printing_list} from '@/api/modules/print'
+    import {positiveInteger} from '@/utils/validators'
     import {mapState} from 'vuex'
     import {
         salesclass_list,
@@ -346,6 +349,9 @@
                 } else {
                     this.setForm.printerNums = val.filter(item => item !== 0)
                 }
+            },
+            numKeyDownFun(event) {
+                positiveInteger(event)
             }
         }
     }

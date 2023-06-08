@@ -70,7 +70,7 @@
             },
             //配置
             options: {
-                type: [Object],
+                type: Object,
                 default: () => {
                     return {
                         //picker的class

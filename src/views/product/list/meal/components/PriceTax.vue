@@ -183,7 +183,7 @@
     import AddTimeModal from '../../../components/AddTimeModal'
     import TimeTable from '../../../components/TimeTable'
     import {paymant_setting_tax} from '@/api/modules/product'
-    import {positiveInteger} from '@/utils/validators'
+    import {positiveIntegerFractionalPart} from '@/utils/validators'
 
     export default {
         components: {
@@ -250,10 +250,12 @@
                     basePrice,
                     availableType
                 } = this
-                //处理价格，价格为分
+                //处理价格*100，价格为分
                 let list = this.timeTable.map(item => {
-                    item.price = parseInt(Number(item.price) * 100)
-                    return item
+                    return {
+                        ...item,
+                        price: parseInt(Number(item.price) * 100)
+                    }
                 })
                 let priceStrategyJson = JSON.stringify({
                     availableType,
@@ -309,7 +311,11 @@
                 if (newVal.priceStrategyJson) {
                     let obj = JSON.parse(newVal.priceStrategyJson)
                     this.availableType = obj.availableType
-                    this.timeTable = obj.list || []
+                    //价格统一除以100
+                    this.timeTable = (obj.list || []).map(item => {
+                        item.price = Number(item.price) / 100
+                        return item
+                    })
                 }
             },
             'actionPopup.visible'(newVal) {
@@ -392,7 +398,7 @@
                 }
             },
             keyDownFun(event) {
-                positiveInteger(event, this.basePrice)
+                positiveIntegerFractionalPart(event, this.basePrice)
             }
         }
     }
