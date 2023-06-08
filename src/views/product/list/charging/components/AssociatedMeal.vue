@@ -19,6 +19,11 @@
                     <template #cell(sort)="{item}">
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                     </template>
+                    <template #cell(price)="{item}">
+                        <!--多规格-->
+                        <span v-if="item.priceStrategyType === 2">{{`$${Number(item.minPrice) / 100} - $${Number(item.maxPrice) / 100}`}}</span>
+                        <span v-else>{{`$${item.basePrice}`}}</span>
+                    </template>
                     <template #cell(actions)="{item, index}">
                         <div class="ws-noWrp">
                             <b-button variant="flat-primary" class="p-0 ml-20" @click="toDetailFun(item)">查看</b-button>
@@ -65,7 +70,7 @@
             this.tableColumns = [
                 {key: 'sort', label: ''},
                 {key: 'name', label: '餐品'},
-                {key: 'priceText', label: '价格'},
+                {key: 'price', label: '价格'},
                 {key: 'actions', label: '操作'},
             ]
             return {
@@ -115,19 +120,10 @@
             },
             addMealConfirmFun(val, hideModal) {
                 this.sortList = val.map((item, sort) => {
-                    let arr = []
-                    item.minPrice && arr.push(`$${item.minPrice}`)
-                    item.maxPrice && arr.push(`$${item.maxPrice}`)
-
                     return {
+                        ...item,
                         sort,
-                        assId: item.assId,
-                        mealId: item.mealId,
-                        name: item.name,
                         isDelete: 0,
-                        minPrice: item.minPrice,
-                        maxPrice: item.maxPrice,
-                        priceText: arr.join(' - ')
                     }
                 })
                 hideModal()

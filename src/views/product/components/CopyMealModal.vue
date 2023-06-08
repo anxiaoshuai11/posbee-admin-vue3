@@ -24,7 +24,12 @@
                                 <b-input-group-prepend is-text @click="searchFun" class="cursor-pointer">
                                     <feather-icon icon="SearchIcon" style="color: #D9D9D9"/>
                                 </b-input-group-prepend>
-                                <b-form-input v-model="keyword" placeholder="请输入餐品名称"/>
+                                <b-form-input
+                                    trim
+                                    v-model="keyword"
+                                    @blur="searchFun"
+                                    @keyup.enter.native="searchFun"
+                                    placeholder="请输入餐品名称"/>
                             </b-input-group>
                             <vue-perfect-scrollbar :settings="{maxScrollbarLength: 150}" class="optionalWrp">
                                 <div class="bg-f5f5f5">

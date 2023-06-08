@@ -20,7 +20,7 @@
             </b-button>
         </div>
         <div class="line"></div>
-        <template v-if="groupMenuArr.length && !emptyData">
+        <template v-if="groupMenuArr.length && !menuName">
             <div class="py-28 px-40 d-flex justify-content-between align-items-center">
                 <b-form-checkbox
                     :checked="checkAllMenu"

@@ -113,15 +113,17 @@
                 const {curFirstGroup} = this
                 //查询下一级分组
                 menu_list_next(curFirstGroup.menuId).then(res => {
-                    this.subgroupList = [{
-                        menuId: '',
-                        name: '全部子分组',
-                        active: true,
-                        level: 2
-                    }, ...res?.map(item => {
-                        item.active = false
-                        return item
-                    })]
+                    if(res?.length) {
+                        this.subgroupList = [{
+                            menuId: '',
+                            name: '全部子分组',
+                            active: true,
+                            level: 2
+                        }, ...res?.map(item => {
+                            item.active = false
+                            return item
+                        })]
+                    }
                 })
             },
             editFun(menuId) {

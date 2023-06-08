@@ -22,7 +22,7 @@
                         append=""
                         class="input-group-merge"
                     >
-                        <b-form-input type="number" v-model="basePrice"/>
+                        <b-form-input type="number" @keydown="keyDownFun" v-model="basePrice"/>
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -41,7 +41,7 @@
                     :empty-text="$t('tableNoData')"
                 >
                     <template #cell(name)="{item, index}">
-                        <b-form-input v-model="item.name" placeholder="如：小份、中份，大份"/>
+                        <b-form-input maxlength="50" v-model="item.name" placeholder="如：小份、中份，大份"/>
                     </template>
                     <template #cell(price)="{item, index}">
                         <b-input-group
@@ -49,7 +49,7 @@
                             append=""
                             class="input-group-merge"
                         >
-                            <b-form-input type="number" v-model="item.price" placeholder="输入价格"/>
+                            <b-form-input type="number" @keydown="keyDownFun" v-model="item.price" placeholder="输入价格"/>
                         </b-input-group>
                     </template>
                     <template #cell(actions)="{item, index}">
@@ -85,7 +85,7 @@
                         append=""
                         class="input-group-merge"
                     >
-                        <b-form-input type="number" v-model="basePrice" placeholder=""/>
+                        <b-form-input type="number" @keydown="keyDownFun" v-model="basePrice" placeholder=""/>
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -183,6 +183,7 @@
     import AddTimeModal from '../../../components/AddTimeModal'
     import TimeTable from '../../../components/TimeTable'
     import {paymant_setting_tax} from '@/api/modules/product'
+    import {positiveInteger} from '@/utils/input'
 
     export default {
         components: {
@@ -390,6 +391,9 @@
                     })
                 }
             },
+            keyDownFun(event) {
+                positiveInteger(event, this.basePrice)
+            }
         }
     }
 
