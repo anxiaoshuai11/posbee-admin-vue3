@@ -495,7 +495,7 @@
   "emailNotBound": "Email not bound",
   "bindEmail": "Link Email",
   "paymentStatus":"Payment status",
-  "paymentMethods":"Payment methods",
+  "paymentMethods":"Payment Method",
   "timeofOrder":"Time of order",
   "estimatedPickupTime": "EstimatedPickupTime(Pickup/lane pickup)",
   "merchantsTakeOrdersMethods": "How merchants take order",

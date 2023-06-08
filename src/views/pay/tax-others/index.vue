@@ -30,9 +30,9 @@
                         :empty-text="$t('tableNoData')">
                         <b-thead>
                             <b-tr>
-                                <b-th>名称</b-th>
+                                <b-th>{{ $t('userName') }}</b-th>
                                 <b-th>税率</b-th>
-                                <b-th>操作</b-th>
+                                <b-th>{{ $t('actions') }}</b-th>
                             </b-tr>
                         </b-thead>
                         <b-tbody>
@@ -170,15 +170,15 @@ export default {
         ]
         this.tipTableColumns = [
             { key: 'options', label: '小费选项' },
-            { key: 'tipEnable', label: '状态' },
-            { key: 'actions', label: '操作' },
+            { key: 'tipEnable', label: this.$t('status') },
+            { key: 'actions', label: this.$t('actions') },
         ]
         this.packTableColumns = [
             { key: 'type', label: '打包费类型' },
             { key: 'packfee', label: '打包费' },
             { key: 'packFeeType', label: '计算方式' },
-            { key: 'packFeeEnable', label: '状态' },
-            { key: 'actions', label: '操作' },
+            { key: 'packFeeEnable', label: this.$t('status') },
+            { key: 'actions', label: this.$t('actions') },
         ]
         return {
 
