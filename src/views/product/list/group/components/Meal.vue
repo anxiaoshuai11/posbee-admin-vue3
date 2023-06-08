@@ -130,7 +130,7 @@
                         item.maxPrice = Number(item.maxPrice) / 100
                         item.minPrice = Number(item.minPrice) / 100
                         item.basePrice = Number(item.basePrice) / 100
-                        //非但规格的显示价格区间
+                        //非单规格的显示价格区间
                         if (item.priceStrategyType !== 1) {
                             item.priceRange = `$${item.minPrice} - $${item.maxPrice}`
                         }
