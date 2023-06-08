@@ -178,6 +178,7 @@
         </div>
       </div>
     </div>
+    <PswAuthModal ref="PswAuthModal" @onSuccess="checkPswSuccessFun" @onError=""></PswAuthModal>
   </PSidebar>
 </template>
 <script>
@@ -240,6 +241,8 @@ export default {
         { title: "向上取整", a: "$0.112 -> $0.12", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
       ],
       roundingCardActive: null,
+      // 弹窗打开的时间
+      visibleOpenTime: null
     }
   },
   computed: {
@@ -255,6 +258,14 @@ export default {
   },
   created() {
     this.getTax()
+  },
+  watch: {
+    visible(val) {
+      if (val) {
+        this.visibleOpenTime = new Date().getTime()
+        console.log(val, '监听到弹窗打开----', new Date().getTime(), '打开时间--');
+      }
+    }
   },
   methods: {
     getTax() {
@@ -382,8 +393,23 @@ export default {
         this.noTaxEnable = val
       }
     },
+    checkPswSuccessFun(val) {
+      if (val) { // 验证成功
+        this.save()
+      }
+    },
     //保存
     submitBtn() {
+      let opentime = this.visibleOpenTime  // 弹窗打开的时间
+      let savetime = new Date().getTime()  // 点击保存的时间
+      let vis_timeout = 15 * 60 * 1000  // 15分钟  超过时间
+      if ((savetime - opentime) > vis_timeout) { // 超过15分钟 ==> 验证密码
+        this.$refs.PswAuthModal.visible = true
+      } else { // 未超过 直接保存
+        this.save()
+      }
+    },
+    save() {
       if (this.type === 1) {
         this.$refs.modalTable01.validate().then(success => {
           if (!success) {
@@ -401,7 +427,6 @@ export default {
           this.$bus.$emit('confirmModal', {
             visible: true,
             title: "重要提示",
-            //重要提示
             content: "是否已经认真检查过？确认要保存吗？",
             confirmCallback: ({ hideModal, showSubmitLoading }) => {
               showSubmitLoading(true)
@@ -411,9 +436,6 @@ export default {
                 hideModal()
                 this.$parent.getList({ merchantId: this.userInfo.merchantId })
                 this.visible = false
-              }).catch(err => {
-                showSubmitLoading(false)
-                hideModal()
               })
             },
           })
@@ -436,7 +458,6 @@ export default {
           this.$bus.$emit('confirmModal', {
             visible: true,
             title: "重要提示",
-            //重要提示
             content: "是否已经认真检查过？确认要保存吗？",
             confirmCallback: ({ hideModal, showSubmitLoading }) => {
               showSubmitLoading(true)
@@ -446,9 +467,6 @@ export default {
                 hideModal()
                 this.visible = false
                 this.$parent.getList({ merchantId: this.userInfo.merchantId })
-              }).catch(err => {
-                showSubmitLoading(false)
-                hideModal()
               })
             },
           })

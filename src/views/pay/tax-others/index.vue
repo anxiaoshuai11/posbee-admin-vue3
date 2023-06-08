@@ -109,7 +109,7 @@
 
                         <template #cell(packFeeEnable)="{ item, index }">
                             <b-form-checkbox v-model="packFeeEnable" name="check-button" switch inline
-                                @change="(val) => waitSwitchChange('pack', val, item.packFeeType)">
+                                @change="(val) => waitSwitchChange('pack', val)">
                             </b-form-checkbox>
                         </template>
                         <template #cell(actions)="{ item, index }">
@@ -259,8 +259,7 @@ export default {
             console.log(res, 'res');
             this.$refs.taxPopup.visible = true
         },
-        waitSwitchChange(type, val, packFeeType) {
-            console.log(type, val);
+        waitSwitchChange(type, val) {
             if (type === 'tip') {
                 let data = {
                     tipEnable: val ? 1 : 0,
@@ -275,7 +274,6 @@ export default {
                 let data = {
                     merchantId: this.userInfo.merchantId,
                     packFeeEnable: val ? 1 : 0,
-                    type: packFeeType
                 }
                 payment_packfee(data).then(res => {
                     this.$message.success()
