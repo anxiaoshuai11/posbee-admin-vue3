@@ -1,7 +1,7 @@
 <template>
     <div class="mt-2 px-2" v-cloak>
         <el-table :data="tableData" row-key="rowId" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-            default-expand-all>
+            default-expand-all v-if="showTable">
             <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                 <template #header>
                     <div class="d-flex align-items-center">
@@ -58,19 +58,18 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
-            curUpdateKey:''
+            curUpdateKey:'',
+            showTable:true
 
         };
     },
     watch: {
         list(res) {
-            let tab = []
-            res.forEach(item => {
-                item['key'] = String(item.id);
-            })
-            tab = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res || [])));
-            this.tableColumns = tab;
-
+            this.showTable = false
+            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            setTimeout(() => {
+                this.showTable = true
+            }, 100); 
         },
     },
     computed: {
