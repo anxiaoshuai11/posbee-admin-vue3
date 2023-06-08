@@ -59,7 +59,6 @@ request.interceptors.request.use(config => {
 // 设置相应拦截器
 request.interceptors.response.use(response => {
     const {data, headers} = response
-
     // 判断自定义状态码
     if (data.code && String(data.code) !== '200') {
         Vue.prototype.$toast(

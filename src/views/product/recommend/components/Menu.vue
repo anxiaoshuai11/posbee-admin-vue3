@@ -236,6 +236,7 @@
                         sorts: [...list]
                     }
                 }).then(res => {
+                    this.menuListFirst()
                     showSubmitLoading(false)
                     this.sortVisible = false
                     this.$message.success()

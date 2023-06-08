@@ -213,6 +213,7 @@
                         sorts: [...list]
                     }
                 }).then(res => {
+                    this.menuTableList()
                     this.sortVisible = false
                     this.$message.success()
                 })
