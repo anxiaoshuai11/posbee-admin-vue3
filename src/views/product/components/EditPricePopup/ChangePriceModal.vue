@@ -1,149 +1,169 @@
 <template>
-  <Modal
-    v-model="visible"
-    title="单规格餐品改价"
-    confirm-text="确认"
-    cancel-text="取消"
-    @confirm="submitFun"
-    @cancel="">
-      <b-row class="d-flex justify-content-center my-40">
-        <b-col lg="8" md="10" sm="12">
-          <div class="d-flex align-items-center" v-if="activeIndex === 0">
-            <b-form-radio
-              v-model="priceType"
-              name="some-radios"
-              :value="1"
-            >
-              <span>统一改价</span>
-            </b-form-radio>
-            <b-input-group prepend="$" class="input-group-merge w-160 ml-20">
-              <b-form-input type="number" v-model="unifyPrice"/>
-            </b-input-group>
-          </div>
-          <div class="d-flex align-items-center mt-40">
-            <b-form-radio
-              v-model="priceType"
-              name="some-radios"
-              :value="2"
-            >
-              <span>按固定金额增减</span>
-            </b-form-radio>
-            <b-input-group prepend="$" class="input-group-merge w-160 ml-20">
-              <b-form-input type="number" v-model="fixedPrice"/>
-            </b-input-group>
-          </div>
-          <div class="color999 mt-20 pl-20">如餐品价格为10，固定金额增加为2，则最终价格调整为10+2=12</div>
-          <div class="d-flex align-items-center mt-40">
-            <b-form-radio
-              v-model="priceType"
-              name="some-radios"
-              :value="3"
-            >
-              <span>按百分比增减</span>
-            </b-form-radio>
-            <b-input-group append="%" class="input-group-merge w-160 ml-20">
-              <b-form-input type="number" v-model="percentage"/>
-            </b-input-group>
-          </div>
-          <div class="color999 mt-20 pl-20">如餐品价格为10，百分比增加20%，则最终价格调整为10+10*20%=12</div>
-        </b-col>
-      </b-row>
-  </Modal>
+    <Modal
+        v-model="visible"
+        title="单规格餐品改价"
+        confirm-text="确认"
+        cancel-text="取消"
+        @confirm="submitFun"
+        @cancel="visible = false">
+        <b-row class="d-flex justify-content-center my-40">
+            <b-col lg="8" md="10" sm="12">
+                <div class="d-flex align-items-center" v-if="activeIndex === 0">
+                    <b-form-radio
+                        v-model="priceType"
+                        name="some-radios"
+                        :value="1"
+                    >
+                        <span>统一改价</span>
+                    </b-form-radio>
+                    <b-input-group prepend="$" class="input-group-merge w-160 ml-20">
+                        <b-form-input type="number" v-model="unifyPrice"/>
+                    </b-input-group>
+                </div>
+                <div class="d-flex align-items-center mt-40">
+                    <b-form-radio
+                        v-model="priceType"
+                        name="some-radios"
+                        :value="2"
+                    >
+                        <span>按固定金额增减</span>
+                    </b-form-radio>
+                    <b-input-group prepend="$" class="input-group-merge w-160 ml-20">
+                        <b-form-input type="number" v-model="fixedPrice"/>
+                    </b-input-group>
+                </div>
+                <div class="color999 mt-20 pl-20">如餐品价格为10，固定金额增加为2，则最终价格调整为10+2=12</div>
+                <div class="d-flex align-items-center mt-40">
+                    <b-form-radio
+                        v-model="priceType"
+                        name="some-radios"
+                        :value="3"
+                    >
+                        <span>按百分比增减</span>
+                    </b-form-radio>
+                    <b-input-group append="%" class="input-group-merge w-160 ml-20">
+                        <b-form-input type="number" v-model="percentage"/>
+                    </b-input-group>
+                </div>
+                <div class="color999 mt-20 pl-20">如餐品价格为10，百分比增加20%，则最终价格调整为10+10*20%=12</div>
+            </b-col>
+        </b-row>
+    </Modal>
 </template>
 
 <script>
-  import {mapState} from 'vuex'
-  import {
-    meal_batch_update_price
-  } from '@/api/modules/product'
-  export default {
-    props: {
-      //选项类型 1:按餐品改价 2:按菜单改价
-      optionType: {
-        type: [String, Number],
-        default: 1
-      },
-      //餐品的ids
-      checkIds: {
-        type: Array,
-        default: () => []
-      },
-      activeIndex: {
-        type: [String, Number],
-        default: 0
-      }
-    },
-    data() {
-      return {
-        visible: false,
-        //统一改价
-        unifyPrice: '',
-        //按固定金额增减
-        fixedPrice: '',
-        //按百分比增减
-        percentage: '',
-        priceType: 1
-      }
-    },
-    computed: {
-      ...mapState('user', ['merchantDetail'])
-    },
-    watch: {
-      visible(newVal) {
-        if(newVal){
-          this.priceType = newVal > 0 ? 2 : 1
-        }
-        if(!newVal) {
-          this.unifyPrice = ''
-          this.fixedPrice = ''
-          this.percentage = ''
-        }
-      }
-    },
-    methods: {
-      submitFun() {
-        this.$bus.$emit('confirmModal', {
-          visible: true,
-          content: '是否要修改价格，请再次确认！',
-          confirmCallback: ({hideModal, showSubmitLoading}) => {
-            const {
-              priceType,
-              unifyPrice,
-              fixedPrice,
-              percentage
-            } = this
+    import {mapState} from 'vuex'
+    import {
+        meal_batch_update_price
+    } from '@/api/modules/product'
 
-            let price = ''
-            if(priceType === 1) {
-              price = Number(unifyPrice)  * 100
-            }else if(priceType === 2) {
-              price = Number(fixedPrice) * 100
-            }else if(priceType === 3) {
-              price = Number(percentage) / 100
+    export default {
+        props: {
+            //选项类型 1:按餐品改价 2:按菜单改价
+            optionType: {
+                type: [String, Number],
+                default: 1
+            },
+            //餐品的ids
+            checkIds: {
+                type: Array,
+                default: () => []
+            },
+            activeIndex: {
+                type: [String, Number],
+                default: 0
             }
-            if(!price){
-              return
+        },
+        data() {
+            return {
+                visible: false,
+                //统一改价
+                unifyPrice: '',
+                //按固定金额增减
+                fixedPrice: '',
+                //按百分比增减
+                percentage: '',
+                priceType: 1
             }
-            showSubmitLoading(true)
-            meal_batch_update_price({
-              ids: [...new Set(this.checkIds)],
-              merchantId: this.merchantDetail.merchantId,
-              //选项类型 1:按餐品改价 2:按菜单改价
-              optionType: this.optionType,
-              price,
-              priceType
-            }).then(res => {
-              this.$bus.$emit('mealListPriceType')
-              hideModal()
-              showSubmitLoading(false)
-              this.visible = false
-              this.$message.success()
-            })
-          }
-        })
-      }
+        },
+        computed: {
+            ...mapState('user', ['merchantDetail'])
+        },
+        watch: {
+            visible(newVal) {
+                if (newVal) {
+                    this.priceType = newVal > 0 ? 2 : 1
+                }
+                if (!newVal) {
+                    this.unifyPrice = ''
+                    this.fixedPrice = ''
+                    this.percentage = ''
+                }
+            }
+        },
+        methods: {
+            submitFun() {
+                const {
+                    priceType,
+                    unifyPrice,
+                    fixedPrice,
+                    percentage
+                } = this
+
+                let error = false
+                let price = ''
+                if(priceType === 1) {
+                    if(!unifyPrice) {
+                        error = true
+                    }
+                    price = Number(unifyPrice) * 100
+                }else if(priceType === 2) {
+                    if(!fixedPrice) {
+                        error = true
+                    }
+                    price = Number(fixedPrice) * 100
+                }else if(priceType === 3) {
+                    if(!percentage) {
+                        error = true
+                    }
+                    price = Number(percentage) / 100
+                }
+                if(error) {
+                    this.$message.show({
+                        title: '请输入数值',
+                        icon: 'none',
+                        variant: 'secondary'
+                    })
+                    return
+                }
+
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: '是否要修改价格，请再次确认！',
+                    confirmCallback: ({hideModal, showSubmitLoading}) => {
+                        if (!price) {
+                            return
+                        }
+                        showSubmitLoading(true)
+                        meal_batch_update_price({
+                            ids: [...new Set(this.checkIds)],
+                            merchantId: this.merchantDetail.merchantId,
+                            //选项类型 1:按餐品改价 2:按菜单改价
+                            optionType: this.optionType,
+                            price,
+                            priceType
+                        }).then(res => {
+                            this.$bus.$emit('mealListPriceType')
+                            hideModal()
+                            showSubmitLoading(false)
+                            this.visible = false
+                            this.$message.success()
+                        })
+                    }
+                })
+            }
+        }
     }
-  }
 
 </script>
 
