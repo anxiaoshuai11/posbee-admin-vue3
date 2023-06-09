@@ -1,6 +1,6 @@
 <template>
     <div class="default-card p-md-40 p-lg-40">
-        <LineTitle title="线上支付方式"></LineTitle>
+        <LineTitle :title="$('onlinePayWay')"></LineTitle>
         <ul class="mt-1">
             <b-media v-for="(item, index) in channelList" tag="li" class="email-media-list-item" vertical-align="center">
                 <template v-slot:aside>
@@ -11,14 +11,14 @@
                 <div v-if="item.payChannelType === 1">
                     <h5 class="mt-0 mb-1">{{ item.payChannelName }}</h5>
                     <p class="mb-0 color999">
-                        选中店内支付后，客户需要到店内进行支付
+                       {{$t('template.payInStoreContent')}}
                     </p>
                 </div>
                 <div class="d-flex justify-content-between align-items-center" v-if="item.payChannelType === 2">
                     <div>
                         <h5 class="mt-0 mb-1">{{ item.payChannelName }}</h5>
                         <p class="mb-0 colorFF3A3A">
-                            该功能还未开启，请咨询您的客服经理，协助您开启功能
+                           {{ $t('template.payInCardConent') }}
                         </p>
                     </div>
                     <div @click="visible = true">
@@ -32,14 +32,14 @@
 
 
         <!-- 客服电话 -->
-        <Modal v-model="visible" title="客服电话" size="md">
+        <Modal v-model="visible" :title="$t('serviceMobile')" size="md">
             <b-row class="mb-20 mt-20 servePhone">
                 <b-col cols="12" md="12">
                     <b-link class="font-weight-bolder" style="font-size: 1.5rem;">{{ serviceMobile }}</b-link>
                 </b-col>
             </b-row>
             <div slot="footer">
-                <b-button variant="outline-primary" @click="visible = false">我知道了</b-button>
+                <b-button variant="outline-primary" @click="visible = false">{{$t('iKnow')}}</b-button>
             </div>
         </Modal>
     </div>

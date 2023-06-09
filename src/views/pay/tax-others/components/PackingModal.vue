@@ -1,11 +1,11 @@
 <template>
-    <Modal v-model="visible" title="编辑打包费" @confirm="confirm" @cancel="cancel">
+    <Modal v-model="visible" :title="$t('editPackage')" @confirm="confirm" @cancel="cancel">
 
         <b-row class="px-40">
             <b-col cols="12" md="12">
-                <div class="font-medium-2 mt-2">打包费</div>
+                <div class="font-medium-2 mt-2">{{$t('package')}}</div>
                 <validation-observer ref="packfeeForm">
-                    <b-form-radio class="my-2" v-model="selected" name="some-radios" value="1">固定金额（单笔订单）
+                    <b-form-radio class="my-2" v-model="selected" name="some-radios" value="1">{{$t('fixedPrice')}}（{{$t('singleOrder')}}）
                         <validation-provider #default="{ errors }" name="packFeeCents" vid="packFeeCents"
                             rules="postivedigits">
                             <b-input-group prepend="$" class="input-group-merge mt-1">
@@ -14,7 +14,7 @@
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
                     </b-form-radio>
-                    <b-form-radio class="" v-model="selected" name="some-radios" value="2">订单金额的百分比（单笔订单）
+                    <b-form-radio class="" v-model="selected" name="some-radios" value="2">{{$t('pricePercent')}}（{{$t('singleOrder')}}）
                         <validation-provider #default="{ errors }" name="packFeePercent" vid="packFeePercent"
                             rules="postivedigits">
                             <b-input-group append="%" class="input-group-merge mt-1">
@@ -26,7 +26,7 @@
                 </validation-observer>
 
                 <div v-show="selected === '2'">
-                    <div class="font-medium-2 my-2">计算方式</div>
+                    <div class="font-medium-2 my-2">{{$t('caluWay')}}</div>
                     <div class="">
                         <b-form-radio v-for="item in modeOptions" :key="item.value" :value="item.value" class="mb-20"
                             v-model="modeValue">
@@ -53,8 +53,8 @@ export default {
             packFeeCents: '',
             packFeePercent: '',
             modeOptions: [
-                { text: '按优惠前金额计算', value: 2 },
-                { text: '按优惠后金额计算', value: 3 },
+                { text: this.$t('beforeDiscount'), value: 2 },
+                { text: this.$t('afterDiscount'), value: 3 },
             ],
             selected: "1",
             disabledA: false,

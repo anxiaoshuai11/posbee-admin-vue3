@@ -32,7 +32,7 @@
                         <b-thead>
                             <b-tr>
                                 <b-th>{{ $t('userName') }}</b-th>
-                                <b-th>税率</b-th>
+                                <b-th>{{ $t('taxRate') }}</b-th>
                                 <b-th>{{ $t('actions') }}</b-th>
                             </b-tr>
                         </b-thead>
@@ -41,9 +41,9 @@
                                 <b-td>{{ item.taxName }}</b-td>
                                 <b-td v-if="taxType === 1">{{ item.taxRate }} %</b-td>
                                 <b-td v-else>
-                                    堂食 {{ item.dineInRate }} %,
-                                    自提/车道自提{{ item.pickupRate }} %,
-                                    外卖{{ item.deliveryRate }} %
+                                    {{$t('dine')}} {{ item.dineInRate }} %,
+                                    {{$t('pickupAndCar')}}{{ item.pickupRate }} %,
+                                    {{$t('delivery')}}{{ item.deliveryRate }} %
                                 </b-td>
                                 <b-th rowspan="999" v-if="index === 0">
                                     <b-button variant="flat-primary" class="p-0 mr-20" @click="taxEditBtn(item.taxType)">{{
@@ -98,7 +98,7 @@
                             </div>
                         </template>
                         <template #cell(type)="{ item }">
-                            {{ item.type === 1 ? '固定金额' : '订单金额百分比' }}
+                            {{ item.type === 1 ?  $t('fixedPrice')  : $t('pricePercent') }}
                         </template>
                         <template #cell(packfee)="{ item }">
                             {{ item.packfee }}
@@ -165,19 +165,19 @@ export default {
     },
     data() {
         this.tableColumns = [
-            { key: 'taxName', label: '名称' },
-            { key: 'taxRate', label: '税率' },
-            { key: 'actions', label: '操作' },
+            { key: 'taxName', label: this.$t('taxName') },
+            { key: 'taxRate', label: this.$t('taxRate') },
+            { key: 'actions', label: this.$t('actions') },
         ]
         this.tipTableColumns = [
-            { key: 'options', label: '小费选项' },
+            { key: 'options', label: this.$t('tipOP') },
             { key: 'tipEnable', label: this.$t('status') },
             { key: 'actions', label: this.$t('actions') },
         ]
         this.packTableColumns = [
-            { key: 'type', label: '打包费类型' },
-            { key: 'packfee', label: '打包费' },
-            { key: 'packFeeType', label: '计算方式' },
+            { key: 'type', label: this.$t('packageType') },
+            { key: 'packfee', label: this.$t('package') },
+            { key: 'packFeeType', label: this.$t('caluWay') },
             { key: 'packFeeEnable', label: this.$t('status') },
             { key: 'actions', label: this.$t('actions') },
         ]
@@ -194,7 +194,7 @@ export default {
             packTable: [{ id: 1, type: '', packfee: "", packFeeType: "" }],
             packFeeEnable: true,
             tipEnable: true,
-            packFeeStatus: [' ', '-', '按优惠前金额', '按优惠后金额'],
+            packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('beforeDiscount')],
         };
     },
     computed: {

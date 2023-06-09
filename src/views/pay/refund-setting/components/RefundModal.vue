@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="visible" title="编辑退款原因" size="lg" cancel-text="取消" @confirm="saveReasonBtn" @cancel="visible = false">
+    <Modal v-model="visible" :title="$t('editRefundReason')" size="lg" cancel-text="$t('cancel')" @confirm="saveReasonBtn" @cancel="visible = false">
         <validation-observer #default="{ saveReasonBtn }" ref="addForm">
             <draggable v-model="sortList" class="list-group" handle=".handle" :sort="true" @end="onEnd">
                 <div class="drag-item-001" v-for="(item, rowIndex) in sortList" :key="rowIndex">
@@ -7,7 +7,7 @@
                         <div class="drag-item">
                             <feather-icon icon="ListIcon" size="32" class="cursor-pointer handle" />
                             <b-input-group class="mx-20">
-                                <b-form-input id="reason" v-model="item.name" placeholder="退款原因" />
+                                <b-form-input id="reason" v-model="item.name" :placeholder="$t('refundReason')" />
                             </b-input-group>
                             <div class="d-flex align-items-center ml-12">
                                 <PlusIcon @click="addBtn(rowIndex)"></PlusIcon>
@@ -35,7 +35,7 @@ export default {
     data() {
         this.tableColumns = [
             { key: 'sort', label: '' },
-            { key: 'name', label: '退款原因' },
+            { key: 'name', label: this.$t('refundReason') },
             { key: 'actions', label: '' },
         ]
         return {

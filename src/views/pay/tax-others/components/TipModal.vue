@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="visible" title="编辑小费" @confirm="confirm" @cancel="visible = false">
+    <Modal v-model="visible" :title="$t('editTip')" @confirm="confirm" @cancel="visible = false">
         <b-row>
             <b-col lg="12" md="12" sm="12">
                 <validation-observer ref="modalTable21212" #default="{ invalid }">
@@ -30,7 +30,7 @@
         </b-row>
         <div class="mt-12 tipTable">
             <div class="d-flex mt-28">
-                <div class="mr-2 font-weight-bolder font-medium-2">小费计算方式</div>
+                <div class="mr-2 font-weight-bolder font-medium-2">{{$t('tipCalu')}}</div>
                 <b-form-radio v-for="item in modeOptions" v-model="calculateType" class="mr-20" :value="item.value"
                     :key="item.value">
                     {{ item.text }}
@@ -44,10 +44,10 @@ import { mapState, mapActions } from 'vuex'
 export default {
     data() {
         this.tipTableColumns = [
-            { key: 'options', label: '小费选项' },
-            { key: 'dineInTip', label: '堂食' },
-            { key: 'pickupTip', label: '自提/车道自提' },
-            { key: 'deliveryTip', label: '外卖' },
+            { key: 'options', label: this.$t('tipOP') },
+            { key: 'dineInTip', label: this.$t('dine') },
+            { key: 'pickupTip', label: this.$t('pickupAndCar') },
+            { key: 'deliveryTip', label: this.$t('delivery') },
         ]
         return {
             visible: false,
@@ -55,12 +55,12 @@ export default {
                 { options: "18", dineInTip: "true", pickupTip: "true", deliveryTip: "true", rules: 'op1' },
                 { options: "20", dineInTip: "true", pickupTip: "true", deliveryTip: "true", rules: 'op2' },
                 { options: "25", dineInTip: "true", pickupTip: "true", deliveryTip: "true", rules: 'op3' },
-                { options: "无小费", dineInTip: "true", pickupTip: "true", deliveryTip: "true" },
-                { options: "自定义小费", dineInTip: "true", pickupTip: "true", deliveryTip: "true" },
+                { options: this.$t('noTip'), dineInTip: "true", pickupTip: "true", deliveryTip: "true" },
+                { options: this.$t('diyTip'), dineInTip: "true", pickupTip: "true", deliveryTip: "true" },
             ],
             modeOptions: [
-                { text: "按税前金额计算", value: 1 },
-                { text: "按税后金额计算", value: 2 }
+                { text: this.$t('beforeTax'), value: 1 },
+                { text: this.$t('afterTax'), value: 2 }
             ],
             calculateType: 1
         };

@@ -1,11 +1,11 @@
 <template>
-  <PSidebar :visible.sync="visible" title="税" route="菜单/一级菜单分组/二级菜单分组" @cancelFun="cancelFun">
+  <PSidebar :visible.sync="visible" :title="$t('tax')"  @cancelFun="cancelFun">
     <div class="wrapper">
       <div class="contentWrp">
         <validation-observer class="formWrp" ref="formWrp" tag="form">
           <!-- 基础设置 -->
           <div class="default-card mt-12 menuGroup">
-            <LineTitle title="基础设置" class="mb-2"></LineTitle>
+            <LineTitle :title="$t('baseSetting')" class="mb-2"></LineTitle>
             <b-row>
               <b-col lg="10" md="12" sm="12">
                 <!-- 方式一(统一税) -->
@@ -14,14 +14,14 @@
                     :fields="taxTableColumns1" show-empty primary-key="id" no-sort-reset hover
                     :empty-text="$t('tableNoData')">
                     <template #cell(index)="{ item, index }">
-                      <div v-if="item.isTaxExempt">免税</div>
+                      <div v-if="item.isTaxExempt">{{ $t('taxEmpty') }}</div>
                       <div v-else>{{ index + 1 }}</div>
                     </template>
                     <!-- 税名称 -->
                     <template #cell(taxName)="{ item }">
                       <validation-provider #default="{ errors }" name="taxName" :vid="item.taxName"
                         rules="required|max:50">
-                        <b-form-input id="taxName" v-model="item.taxName" placeholder="税名称" />
+                        <b-form-input id="taxName" v-model="item.taxName" :placeholder="$t('taxName')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
                     </template>
@@ -42,7 +42,7 @@
                     <!-- 备注 -->
                     <template #cell(remark)="{ item }">
                       <validation-provider #default="{ errors }" :vid="item.remark" name="remark" rules="max:50">
-                        <b-form-input id="remark" v-model="item.remark" placeholder="备注" />
+                        <b-form-input id="remark" v-model="item.remark" :placeholder="$t('remark')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
                     </template>
@@ -52,7 +52,7 @@
                         name="check-button" switch inline @change="feeTaxSwtichBtn(1, item.taxEnable)">
                       </b-form-checkbox>
                       <b-button v-else variant="flat-danger" class="p-0"
-                        @click="deleteGroup(index, item.taxId)">删除</b-button>
+                        @click="deleteGroup(index, item.taxId)">{{$t('delete')}}</b-button>
                     </template>
                   </b-table>
                 </validation-observer>
@@ -61,7 +61,7 @@
                   <b-table v-show="type === 2" class="border-e6e6e6 w-100" :items="taxList2" responsive="lg"
                     :fields="taxTableColumns2" primary-key="id" hover>
                     <template #cell(index)="{ item, index }">
-                      <div v-if="item.isTaxExempt">免税</div>
+                      <div v-if="item.isTaxExempt">{{ $t('taxEmpty') }}</div>
                       <div v-else>{{ index + 1 }}</div>
                     </template>
                     <!-- 税名称 -->
@@ -69,7 +69,7 @@
                       <validation-provider #default="{ errors }" name="taxName" :vid="item.taxName"
                         rules="required|max:50">
                         <b-input-group>
-                          <b-form-input id="taxName" v-model="item.taxName" placeholder="税名称" />
+                          <b-form-input id="taxName" v-model="item.taxName" :placeholder="$t('taxName')" />
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
@@ -117,7 +117,7 @@
                     <!-- 备注 -->
                     <template #cell(remark)="{ item }">
                       <validation-provider #default="{ errors }" :vid="item.remark" name="remark" rules="max:50">
-                        <b-form-input id="remark" v-model="item.remark" placeholder="备注" />
+                        <b-form-input id="remark" v-model="item.remark" :placeholder="$t('remark')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
                     </template>
@@ -127,7 +127,7 @@
                         name="check-button" switch inline @change="feeTaxSwtichBtn(2, item.taxEnable)">
                       </b-form-checkbox>
                       <b-button v-else variant="flat-danger" class="p-0"
-                        @click="deleteGroup(index, item.taxId)">删除</b-button>
+                        @click="deleteGroup(index, item.taxId)">{{$t('delete')}}</b-button>
 
                     </template>
                   </b-table>
@@ -135,16 +135,16 @@
               </b-col>
             </b-row>
             <!-- 新建税 -->
-            <b-button variant="outline-primary" class="w-280" @click="addNewGroup">新建税</b-button>
+            <b-button variant="outline-primary" class="w-280" @click="addNewGroup">{{$t('addNewTax')}}</b-button>
             <!-- 按就餐方式分开设置 -->
             <div class="d-sm-flex align-items-center mt-2">
               <b-form-checkbox v-model.sync="type" value="2" unchecked-value="1"
-                @change="selectTypeChange">按就餐方式分开设置</b-form-checkbox>
+                @change="selectTypeChange">{{ $t('eatwaySet') }}</b-form-checkbox>
             </div>
           </div>
           <!-- 计算方式 -->
           <div class="default-card mt-12 menuGroup">
-            <LineTitle title="计算方式"></LineTitle>
+            <LineTitle :title="$t('caluWay')"></LineTitle>
             <div class="d-flex mt-28">
               <b-form-radio v-for="item in modeOptions" v-model="taxCalculateType" class="mr-20" :value="item.value"
                 :key="item.value">
@@ -154,7 +154,7 @@
           </div>
           <!-- 取整方式 -->
           <div class="default-card mt-12 menuGroup">
-            <LineTitle title="取整方式"></LineTitle>
+            <LineTitle :title="$t('roundingMode')"></LineTitle>
             <div class="font-medium-1 my-16">{{ $t('roundingMode') }}</div>
             <div class="font-small-4 color999">{{ $t('roundingModeRemark') }}</div>
             <b-form-radio class="mt-20" v-for="item in roundingModeOptions" v-model="roundingType" name="menu-print-indep"
@@ -174,7 +174,7 @@
       </div>
       <div class="footerWrp">
         <div class="btnWrp pt-20 d-flex justify-content-end align-items-center">
-          <b-button variant="primary" @click="submitBtn">保存</b-button>
+          <b-button variant="primary" @click="submitBtn">{{$t('save')}}</b-button>
         </div>
       </div>
     </div>
@@ -202,19 +202,19 @@ export default {
   data() {
     this.taxTableColumns1 = [
       { key: 'index', label: '#' },
-      { key: 'taxName', label: '税名称' },
-      { key: 'taxRate', label: '税率' },
-      { key: 'remark', label: '备注' },
-      { key: 'actions', label: '操作' },
+      { key: 'taxName', label: this.$t('taxName') },
+      { key: 'taxRate', label: this.$t('taxRate') },
+      { key: 'remark', label: this.$t('remark') },
+      { key: 'actions', label: this.$t('actions') },
     ],
       this.taxTableColumns2 = [
         { key: 'index', label: '#' },
-        { key: 'taxName', label: '税名称' },
-        { key: 'dineInRate', label: '堂食' },
-        { key: 'pickupRate', label: '自提/车道自提' },
-        { key: 'deliveryRate', label: '外卖' },
-        { key: 'remark', label: '备注' },
-        { key: 'actions', label: '操作' },
+        { key: 'taxName', label: this.$t('taxName') },
+        { key: 'dineInRate', label: this.$t('dine') },
+        { key: 'pickupRate', label: this.$t('pickupAndCar') },
+        { key: 'deliveryRate', label: this.$t('delivery') },
+        { key: 'remark', label: this.$t('remark') },
+        { key: 'actions', label: this.$t('actions') },
       ]
     return {
       visible: false,
@@ -224,21 +224,21 @@ export default {
       taxList1: [],
       taxList2: [],
       modeOptions: [
-        { text: "按优惠前金额计算", value: 1 },
-        { text: "按优惠后金额计算", value: 2 }
+        { text: this.$t('beforeDiscount'), value: 1 },
+        { text: this.$t('afterDiscount'), value: 2 }
       ],
       // 取整方式
       roundingModeOptions: [
-        { text: "半偶数舍入", value: 1 },
-        { text: "四舍五入", value: 2 },
-        { text: "向下取整", value: 3 },
-        { text: "向上取整", value: 4 },
+        { text: this.$t('haleCalu'), value: 1 },
+        { text: this.$t('halfUP'), value: 2 },
+        { text: this.$t('alwaysDown'), value: 3 },
+        { text: this.$t('alwaysUp'), value: 4 },
       ],
       roundingCardOptions: [
-        { title: "半偶数舍入", a: "$0.112 -> $0.11", b: '$0.115 -> $0.12', c: '$0.125 -> $0.12' },
-        { title: "四舍五入", a: "$0.112 -> $0.11", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
-        { title: "向下取整", a: "$0.112 -> $0.11", b: '$0.115 -> $0.11', c: '$0.125 -> $0.12' },
-        { title: "向上取整", a: "$0.112 -> $0.12", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
+        { title: this.$t('haleCalu'), a: "$0.112 -> $0.11", b: '$0.115 -> $0.12', c: '$0.125 -> $0.12' },
+        { title: this.$t('halfUP'), a: "$0.112 -> $0.11", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
+        { title: this.$t('alwaysDown'), a: "$0.112 -> $0.11", b: '$0.115 -> $0.11', c: '$0.125 -> $0.12' },
+        { title: this.$t('alwaysUp'), a: "$0.112 -> $0.12", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
       ],
       roundingCardActive: null,
       // 弹窗打开的时间
@@ -333,8 +333,8 @@ export default {
     deleteTax(data) {
       this.$bus.$emit('confirmModal', {
         visible: true,
-        title: "确认提示",
-        content: "删除该税后，菜单、分组或者餐品中如果有使用到该选项，则税选项的配置将会移除，请谨慎操作",
+        title: this.$t('confirmTitle'),
+        content: this.$t('deleteTaxToolTip'),
         confirmCallback: ({ hideModal, showSubmitLoading }) => {
           showSubmitLoading(true)
           payment_tax_delete(data).then(res => {
@@ -354,9 +354,9 @@ export default {
       if (value === "2") {
         this.$bus.$emit('confirmModal', {
           visible: true,
-          title: "重要提示",
+          title: this.$t('importantTitle'),
           //重要提示
-          content: `<span class='text-danger'>请谨慎配置税配置项中每一个输入框及按钮，它将会影响您的税收入</span>`,
+          content: `<span class='text-danger'>{{$t('template.taxSetToolTip')}}</span>`,
           confirmCallback: () => {
             this.type = 2;
             this.$bus.$emit('confirmModal', { visible: false })
@@ -378,8 +378,8 @@ export default {
       if (!val) {
         this.$bus.$emit('confirmModal', {
           visible: true,
-          title: "确认提示",
-          content: "免税开关关闭后，菜单、分组或者餐品中如果有使用到免税选项，则税选项中的免税配置将会被移除。请谨慎操作",
+          title: this.$t('confirmTitle'),
+          content: this.$t('template.taxSwitchToolTip'),
           confirmCallback: () => {
             this.$bus.$emit('confirmModal', { visible: false })
             this.noTaxEnable = val
@@ -426,8 +426,8 @@ export default {
           }
           this.$bus.$emit('confirmModal', {
             visible: true,
-            title: "重要提示",
-            content: "是否已经认真检查过？确认要保存吗？",
+            title: this.$t('importantTitle'),
+            content: this.$t('template.importantToolTip'),
             confirmCallback: ({ hideModal, showSubmitLoading }) => {
               showSubmitLoading(true)
               payment_tax(data).then(res => {
@@ -457,8 +457,8 @@ export default {
           }
           this.$bus.$emit('confirmModal', {
             visible: true,
-            title: "重要提示",
-            content: "是否已经认真检查过？确认要保存吗？",
+            title: this.$t('importantTitle'),
+            content: this.$t('template.importantToolTip'),
             confirmCallback: ({ hideModal, showSubmitLoading }) => {
               showSubmitLoading(true)
               payment_tax(data).then(res => {
