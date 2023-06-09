@@ -23,10 +23,19 @@
                         <b-form-input v-model="item.name" placeholder="分组名称"/>
                     </template>
                     <template #cell(actions)="{item, index}">
-                        <b-button v-if="item.menuId" variant="flat-primary" class="p-0 mr-20" @click="toEditPage(item)">
-                            查看
+                        <b-button
+                            v-if="item.menuId"
+                            variant="flat-primary"
+                            class="p-0 mr-20"
+                            @click="toEditPage(item)"
+                        >查看
                         </b-button>
-                        <b-button variant="flat-primary" class="p-0" @click="deleteGroup(item, index)">删除</b-button>
+                        <b-button
+                            variant="flat-primary"
+                            class="p-0"
+                            @click="deleteGroup(item, index)"
+                        >删除
+                        </b-button>
                     </template>
                 </b-table>
             </b-col>

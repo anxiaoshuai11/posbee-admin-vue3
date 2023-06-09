@@ -265,12 +265,19 @@
             }
         },
         created() {
-            this.$bus.$on('mealListRecommendMenu', this.mealListRecommendMenu)
             this.$bus.$on('searchMealFun', this.searchMealFun)
+            //刷新列表
+            this.$bus.$on('updateRecommendMenuList', () => {
+                if(this.checkAllMenu) {
+                    this.menuListRecommend()
+                }else {
+                    this.mealListRecommendMenu()
+                }
+            })
         },
         beforeDestroy() {
-            this.$bus.$off('mealListRecommendMenu')
             this.$bus.$off('searchMealFun')
+            this.$bus.$off('updateRecommendMenuList')
         },
         methods: {
             //获取table列表数据
