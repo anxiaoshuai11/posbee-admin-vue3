@@ -58,7 +58,12 @@
                                     append=""
                                     class="input-group-merge w-120 ml-20"
                                 >
-                                    <b-form-input type="number" class="h-40" v-model="data.price" placeholder="价格"/>
+                                    <b-form-input
+                                        type="number"
+                                        class="h-40"
+                                        v-model="data.price"
+                                        @keydown="(event) => priceKeyDownFun(event, data.price)"
+                                        placeholder="价格"/>
                                 </b-input-group>
                             </template>
                         </WeekSet>
@@ -73,6 +78,7 @@
     import DaySet from '@/components/BusinessHours/DaySet'
     import WeekSet from '@/components/BusinessHours/WeekSet'
     import {businessHours} from '@/mixins/businessHours'
+    import {positiveIntegerFractionalPart} from '@/utils/validators'
 
     export default {
         components: {
@@ -152,6 +158,9 @@
             cancelBtnFun() {
                 this.$emit('cancel')
                 this.visible = false
+            },
+            priceKeyDownFun(event, val) {
+                positiveIntegerFractionalPart(event, val)
             }
         }
     }

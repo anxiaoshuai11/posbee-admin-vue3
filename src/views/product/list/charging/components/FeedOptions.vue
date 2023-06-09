@@ -20,7 +20,10 @@
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                     </template>
                     <template #cell(name)="{item}">
-                        <b-form-input v-model="item.name" placeholder="输入选项"/>
+                        <b-form-input
+                            v-model="item.name"
+                            maxlength="100"
+                            placeholder="输入选项"/>
                     </template>
                     <template #cell(price)="{item}">
                         <b-input-group
@@ -31,6 +34,7 @@
                             <b-form-input
                                 type="number"
                                 v-model="item.price"
+                                @keydown="(event)  => priceKeyDownFun(event, item.price)"
                                 placeholder="价格"/>
                         </b-input-group>
                     </template>
@@ -59,6 +63,7 @@
 <script>
     import {sortTable} from '@/mixins/sortTable'
     import {mapState} from 'vuex'
+    import {positiveIntegerFractionalPart} from '@/utils/validators'
 
     export default {
         props: {
@@ -141,6 +146,9 @@
                 }
                 this.sortList.splice(index, 1)
             },
+            priceKeyDownFun(event, val) {
+                positiveIntegerFractionalPart(event, val)
+            }
         }
     }
 

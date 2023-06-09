@@ -4,6 +4,7 @@
         <NumRangeLimit
             v-model="numFrom"
             text="客户选择的总份数限制"
+            :ruleErrorMsg="ruleErrorMsg"
             target="customer-limit-tip">
         </NumRangeLimit>
         <div class="d-flex align-items-center mt-40">
@@ -32,7 +33,6 @@
 </template>
 
 <script>
-
     export default {
         props: {
             initData: {
@@ -41,6 +41,10 @@
             }
         },
         data() {
+            this.ruleErrorMsg = {
+                maxLimit: '最多可选份数不能为0',
+                minMaxLimit: '最多可选份数不能小于最少可选分数'
+            }
             return {
                 multipleEnable: false,
                 minMaxLimitError: '',

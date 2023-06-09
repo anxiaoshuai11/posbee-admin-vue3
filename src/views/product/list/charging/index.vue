@@ -55,13 +55,15 @@
             </template>
             <template #cell(createTime)="{item}">
                 <div class="ws-noWrp">
-                    <div class="color333">{{item.createTime | formatAMPM}}</div>
+                    <div class="color333 ws-noWrp">{{item.createTime | formatAMPM}}</div>
                 </div>
             </template>
             <template #cell(actions)="{item}">
-                <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
-                <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item.id)">编辑</b-button>
-                <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
+                <div class="ws-noWrp">
+                    <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
+                    <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item.id)">编辑</b-button>
+                    <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
+                </div>
             </template>
         </b-table>
         <Pagination
