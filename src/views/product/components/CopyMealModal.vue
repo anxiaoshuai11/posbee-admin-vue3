@@ -118,8 +118,7 @@
                                         <div class="ml-32" style="width: 70%">
                                             <div>{{item.name}}</div>
                                         </div>
-                                        <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(item)">删除
-                                        </b-button>
+                                        <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(item)">删除</b-button>
                                     </div>
                                 </draggable>
                             </vue-perfect-scrollbar>
@@ -234,12 +233,12 @@
         methods: {
             setPriceFun(val) {
                 if(val.minPrice === val.maxPrice) {
-                    return Number(item.basePrice) / 100
+                    return Number(val.basePrice) / 100
                 }
                 return `$${Number(val.minPrice) / 100} - $${Number(val.maxPrice) / 100}`
             },
-            showPopoverFun(item) {
-                return item.assDetail?.materialNameList?.length || item.assDetail?.paths?.length
+            showPopoverFun(val) {
+                return val.assDetail?.materialNameList?.length || val.assDetail?.paths?.length
             },
             searchFun(callback) {
                 meal_all({

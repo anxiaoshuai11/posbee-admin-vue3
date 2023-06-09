@@ -5,6 +5,7 @@
         title="密码验证"
         size="md"
         confirmText="验证"
+        @cancel="handleClose"
         >
         <b-row class="mb-20 mt-20 px-40">
             <b-col cols="12" md="10" lg="10">
@@ -68,6 +69,9 @@
             goForget() {
                 this.$router.push({ name: 'auth-forgot-password' })
             },
+            handleClose(){
+                this.password = ''
+            }
         }
     }
 

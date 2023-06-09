@@ -2,20 +2,23 @@
     <div>
         <!-- 预计取餐时间 -->
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
-            <LineTitle :title="$t('estimatedPickupTime')"></LineTitle>
-            <validation-provider #default="{ errors }" vid="estimatesTime" :name="$t('estimatesTime')"
-                rules="positive|integer">
-                <div>
-                    <b-input-group :append="$t('minutes')" class="input-group-merge w-112 mt-2">
-                        <!--时长-->
-                        <b-form-input type="number" id="estimatesTime" v-model="propertyPrarms.estimatesTime"
-                            :placeholder="$t('duration')" />
-                    </b-input-group>
-                    <small class="text-danger">{{ errors[0] }}</small>
-                </div>
-            </validation-provider>
-            <!--保存-->
-            <b-button class="w-94 mt-2" variant="primary" @click="saveTakePackTime">{{ $t('save') }}</b-button>
+            <validation-observer #default="{ invalid }">
+                <LineTitle :title="$t('estimatedPickupTime')"></LineTitle>
+                <validation-provider #default="{ errors }" vid="estimatesTime" :name="$t('estimatesTime')"
+                    rules="positive|integer">
+                    <div>
+                        <b-input-group :append="$t('minutes')" class="input-group-merge w-112 mt-2">
+                            <!--时长-->
+                            <b-form-input type="number" id="estimatesTime" v-model="propertyPrarms.estimatesTime"
+                                :placeholder="$t('duration')" />
+                        </b-input-group>
+                        <small class="text-danger">{{ errors[0] }}</small>
+                    </div>
+                </validation-provider>
+                <!--保存-->
+                <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveTakePackTime">{{ $t('save')
+                }}</b-button>
+            </validation-observer>
         </div>
 
         <!-- 商家接单方式 -->
@@ -31,17 +34,20 @@
         </div>
         <!-- 单号管理 -->
         <div class="default-card mt-1 p-lg-40 p-md-40 p-sm-32 p-xs-28">
-            <LineTitle :title="$t('numberManage')"></LineTitle>
-            <div class="d-flex align-items-center mt-2">
-                <div class="color333 mr-1">{{ $t('numberManageTip') }}</div>
-                <validation-provider #default="{ errors }" :name="$t('startNum')" rules="positive|integer">
-                    <b-form-input class="w-112" id="startNum" type="number" v-model="propertyPrarms.startNum"
-                        placeholder="1~999" />
-                    <small class="text-danger">{{ errors[0] }}</small>
-                </validation-provider>
-            </div>
-            <!--保存-->
-            <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+            <validation-observer #default="{ invalid }">
+                <LineTitle :title="$t('numberManage')"></LineTitle>
+                <div class="d-flex align-items-center mt-2">
+                    <div class="color333 mr-1">{{ $t('numberManageTip') }}</div>
+                    <validation-provider #default="{ errors }" :name="$t('startNum')" rules="positive|integer|between:1,999">
+                        <b-form-input class="w-112" id="startNum" type="number" v-model="propertyPrarms.startNum"
+                            placeholder="1~999" />
+                        <small class="text-danger">{{ errors[0] }}</small>
+                    </validation-provider>
+                </div>
+                <!--保存-->
+                <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save')
+                }}</b-button>
+            </validation-observer>
         </div>
 
         <!-- 订单通知设备失败 -->
@@ -140,7 +146,7 @@ export default {
                 this.propertyPrarms = res
                 res.noticeMobile = res.noticeMobile ? JSON.parse(res.noticeMobile) : []
                 res.noticeEmail = res.noticeEmail ? JSON.parse(res.noticeEmail) : []
-                console.log(res.noticeMobile.length,'res.noticeMobile', res.noticeEmail);
+                console.log(res.noticeMobile.length, 'res.noticeMobile', res.noticeEmail);
             }).catch(err => { })
         },
         //保存单号
@@ -166,22 +172,22 @@ export default {
         },
 
         //预计取餐时间
-        saveTakePackTime(){
+        saveTakePackTime() {
             let data = {
                 estimatesTime: this.propertyPrarms.estimatesTime,
                 merchantId: this.userInfo.merchantId
             }
-            order_base_post(data).then(res =>{
+            order_base_post(data).then(res => {
                 this.$message.success()
             })
         },
         //自动接单
-        saveAutoAccept(){
+        saveAutoAccept() {
             let data = {
                 autoAccept: this.propertyPrarms.autoAccept,
                 merchantId: this.userInfo.merchantId
             }
-            order_base_post(data).then(res =>{
+            order_base_post(data).then(res => {
                 this.$message.success()
             })
         },

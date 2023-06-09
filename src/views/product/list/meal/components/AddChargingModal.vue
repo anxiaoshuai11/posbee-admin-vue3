@@ -13,7 +13,8 @@
                     <b-form-group label="口味加料库名称" class="w-100 p-0">
                         <b-row class="p-0 m-0">
                             <b-col lg="6" md="6" sm="12" class="p-0">
-                                <b-form-input v-model="keyword" @keydown.enter.native="searchFun" placeholder="请输入口味加料库名称"/>
+                                <b-form-input v-model="keyword" @keydown.enter.native="searchFun"
+                                              placeholder="请输入口味加料库名称"/>
                             </b-col>
                             <b-col lg="4" md="6" sm="6" class="ml-16">
                                 <b-button
@@ -52,6 +53,40 @@
                     >
                         <template v-slot:head(check)="{item}">
                             <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+                        </template>
+                        <template #cell(name)="{item}">
+                            <div class="d-flex align-items-center">
+                                <div>{{item.name}}</div>
+                                <div style="width:20px;height:20px;" class="ml-8" v-if="item.assList && item.assList.length">
+                                    <feather-icon
+                                        icon="AlertCircleIcon"
+                                        size="16"
+                                        :id="`select-meal-${index}-tip`"
+                                        class="cursor-pointer"
+                                        style="color: #57C3FF"/>
+                                </div>
+                            </div>
+                            <b-popover
+                                v-if="item.assList && item.assList.length"
+                                :target="`select-meal-${index}-tip`"
+                                triggers="hover"
+                                placement="top"
+                            >
+                                <div v-if="item.assList && item.assList.paths && item.assList.paths.length">
+                                    <div class="mb-8">关联在 {{item.assList.paths.length}} 个餐菜单分组中</div>
+                                    <div>{{item.assList.paths.join('/')}}</div>
+                                </div>
+                                <div class="mt-20" v-if="item.assList && item.assList.length">
+                                    <div class="mb-8">关联了 {{item.assList.length}} 个餐品</div>
+                                    <div>
+                                        <span
+                                            class="mr-12 color999"
+                                            v-for="(ass, i) in item.assList"
+                                            :key="i">{{ass.name}}
+                                        </span>
+                                    </div>
+                                </div>
+                            </b-popover>
                         </template>
                         <template #cell(check)="{item}">
                             <b-form-checkbox-group v-model="tableChecked">
@@ -114,10 +149,10 @@
             },
             tableChecked(newVal, oldVal) {
                 //删除
-                if(!newVal.length){
+                if (!newVal.length) {
                     return
                 }
-                if(newVal.length < oldVal.length) {
+                if (newVal.length < oldVal.length) {
                     let delData = oldVal.filter((oldId) => {
                         return !newVal.some(newId => oldId === newId)
                     })
@@ -125,9 +160,9 @@
 
                         //如果有assId，表示是服务器下发，需要修改isDelete
                         let obj = this.sortList.find(item => item.id === id)
-                        if(obj?.assId) {
+                        if (obj?.assId) {
                             //判断数组中是否已经存在
-                            if(!this.deleteList.some(del => del.id === obj.id)) {
+                            if (!this.deleteList.some(del => del.id === obj.id)) {
 
                                 this.$emit('update:deleteList', [...this.deleteList, {
                                     ...obj,
@@ -145,7 +180,7 @@
                 let list = this.tableChecked.map((id, index) => {
                     //先从detail接口中拿数据，判断是否是已有的数据
                     let obj = this.sortList.find(item => item.id === id)
-                    if(!obj) {
+                    if (!obj) {
                         obj = this.tableData.find(item => item.id === id)
                     }
                     return {
@@ -178,7 +213,7 @@
 </script>
 
 <style lang="scss" scoped>
-    .optionWrp{
+    .optionWrp {
         word-break: break-all;
         text-overflow: ellipsis;
         display: -webkit-box;

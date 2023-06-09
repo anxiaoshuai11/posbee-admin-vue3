@@ -22,7 +22,7 @@
                         append=""
                         class="input-group-merge"
                     >
-                        <b-form-input type="number" @keydown="keyDownFun" v-model="basePrice"/>
+                        <b-form-input type="number" @keydown="(event) => keyDownFun(event, basePrice)" v-model="basePrice"/>
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -49,7 +49,11 @@
                             append=""
                             class="input-group-merge"
                         >
-                            <b-form-input type="number" @keydown="keyDownFun" v-model="item.price" placeholder="输入价格"/>
+                            <b-form-input
+                                type="number"
+                                @keydown="(event) => keyDownFun(event,item.price)"
+                                v-model="item.price"
+                                placeholder="输入价格"/>
                         </b-input-group>
                     </template>
                     <template #cell(actions)="{item, index}">
@@ -85,7 +89,11 @@
                         append=""
                         class="input-group-merge"
                     >
-                        <b-form-input type="number" @keydown="keyDownFun" v-model="basePrice" placeholder=""/>
+                        <b-form-input
+                            type="number"
+                            @keydown="(event) => keyDownFun(event, basePrice)"
+                            v-model="basePrice"
+                            placeholder=""/>
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -183,7 +191,7 @@
     import AddTimeModal from '../../../components/AddTimeModal'
     import TimeTable from '../../../components/TimeTable'
     import {paymant_setting_tax} from '@/api/modules/product'
-    import {positiveInteger} from '@/utils/validators'
+    import {positiveIntegerFractionalPart} from '@/utils/validators'
 
     export default {
         components: {
@@ -250,10 +258,12 @@
                     basePrice,
                     availableType
                 } = this
-                //处理价格，价格为分
+                //处理价格*100，价格为分
                 let list = this.timeTable.map(item => {
-                    item.price = parseInt(Number(item.price) * 100)
-                    return item
+                    return {
+                        ...item,
+                        price: parseInt(Number(item.price) * 100)
+                    }
                 })
                 let priceStrategyJson = JSON.stringify({
                     availableType,
@@ -309,7 +319,11 @@
                 if (newVal.priceStrategyJson) {
                     let obj = JSON.parse(newVal.priceStrategyJson)
                     this.availableType = obj.availableType
-                    this.timeTable = obj.list || []
+                    //价格统一除以100
+                    this.timeTable = (obj.list || []).map(item => {
+                        item.price = Number(item.price) / 100
+                        return item
+                    })
                 }
             },
             'actionPopup.visible'(newVal) {
@@ -391,8 +405,8 @@
                     })
                 }
             },
-            keyDownFun(event) {
-                positiveInteger(event, this.basePrice)
+            keyDownFun(event, val) {
+                positiveIntegerFractionalPart(event, val)
             }
         }
     }

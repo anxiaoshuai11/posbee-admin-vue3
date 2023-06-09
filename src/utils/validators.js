@@ -1,10 +1,11 @@
 /**
 *@author: Jarvan
 *@date: 2023-06-08 09:15:22
-*@description: 限制input只能输入整正整数和小数
-*@param: event对象；输入的值,与@keydown="keyDownFun"一起使用
+*@description: 限制input只能输入整正整数和小数后两位（一般试用于价格）
+*@param: event对象；输入的值,与@keydown=""一起使用
+*@param: val为输入框的值
 */
-export function positiveInteger(event, val) {
+export function positiveIntegerFractionalPart(event, val) {
     // 获取用户按下的键码
     const key = event.key;
 
@@ -24,3 +25,20 @@ export function positiveInteger(event, val) {
         event.stopPropagation();
     }
 }
+/**
+ *@author: Jarvan
+ *@date: 2023-06-08 09:15:22
+ *@description: 限制input只能输入整数
+ *@param: event对象；输入的值,与@keydown=""一起使用
+ */
+export function positiveInteger(event) {
+    // 获取用户按下的键码
+    const key = event.key;
+    // 允许数字、退格、删除和箭头键
+    if (!/^[0-9]$/.test(key) && key !== "Backspace" && key !== "Delete" && key !== "ArrowLeft" && key !== "ArrowRight") {
+        // 阻止默认事件和传播
+        event.preventDefault();
+        event.stopPropagation();
+    }
+}
+

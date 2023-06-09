@@ -286,7 +286,13 @@
     "merchantDeleteAuto": "商家删除预约订单，自动发送该信息",
     "arrivalPoint": "预约的时间已到点，发送该消息",
     "orderSuccess":"客户下单成功，自动发送该消息",
-    "orderReady": "自提/车道自提:订单已准备就绪，自动发送该信息"
+    "orderReady": "自提/车道自提:订单已准备就绪，自动发送该信息",
+    "orderRecord":"可以查看、管理所有在线点餐订单记录",
+    "refundOrderRecord":"可以查看点餐订单申请了退款的记录",
+    "orderBaseSet": "提供预约取餐时间、商家接单方式、单号管理等基础设置",
+    "onlineOrderSet": "提供点餐开关、语言设置、营业时间、点餐短信等相关设置",
+    "takeoutSet":"提供自营外卖起送价、配送范围、配送费等设置",
+    "numberManageTip":"自定义每天起始订单，可输入范围1-999"
   },
 
   "position": {
@@ -326,7 +332,8 @@
     "enterCategoryName": "请输入分类名称",
     "smsTemplate": "输入短信内容，可混合插入变量",
     "enterContent": "请输入内容",
-    "orderNumber":"请输入订单号"
+    "orderNumber":"请输入订单号",
+    "startAndEndTime":"请选择开始时间~结束时间"
   },
   "enterDeviceCodeMobile": "输入接收设备码的手机号码",
 
@@ -490,13 +497,15 @@
   "tableNoData": "没有数据",
   "emailNotBound": "还未绑定邮箱",
   "bindEmail": "绑定邮箱",
+
+  
   "paymentStatus": "支付状态",
   "paymentMethods": "支付方式",
   "timeofOrder": "下单时间",
   "estimatedPickupTime": "预计取餐时间(自提/车道自提)",
   "merchantsTakeOrdersMethods": "商家接单方式",
   "numberManage": "单号管理",
-  "numberManageTip":"自定义每天起始订单，可输入范围1-999",
+  
   "onlineOrderSwitchSetting":"线上点餐开关设置",
   "onlineOrderLanguage":"线上点餐语言",
   "multiLanguageSwitch":"多语言切换功能",
@@ -505,5 +514,15 @@
   "orderNoteManage": "订单备注管理",
   "quickNotes": "快速备注",
   "itemNotes": "单品备注",
-  "order":"订单"
+  "order":"订单",
+  "pay":"支付",
+  "menu":"菜单",
+  "realTimeSMS":"实时短信",
+  "myPackage":"我的套餐",
+  "packageContent":"套餐内容",
+  "smsSet":"SMS短信信息设置",
+  "price":"金额",
+  "ordering":"点餐订单",
+  "orderSet":"点餐设置",
+  "onlineOrder":"在线点餐订单"
 }

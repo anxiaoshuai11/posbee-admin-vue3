@@ -116,9 +116,11 @@
             </template>
 
             <template #cell(actions)="{item}">
-                <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
-                <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
-                <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
+               <div class="ws-noWrp">
+                   <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
+                   <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
+                   <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
+               </div>
             </template>
         </b-table>
         <Pagination
@@ -254,7 +256,8 @@
                         } else if (item.repertoryType === 3) {
                             item.usableSaleNum = item.repertoryNum = '缺货'
                         }
-                        if (item.priceStrategyType !== 1) {
+                        //除了单规格，并且最大最小值不相等时
+                        if (item.priceStrategyType !== 1 && item.minPrice !== item.maxPrice) {
                             item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
                         }else {
                             item.priceRange = `$${Number(item.basePrice) / 100}`

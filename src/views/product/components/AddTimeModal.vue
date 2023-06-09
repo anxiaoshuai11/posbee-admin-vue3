@@ -25,16 +25,20 @@
                             ref="DaySet"
                             v-model="daySetTimeArr"
                             :options="{
-                titleWrp: true,
-                timePickerClass: showPrice ? 'w-lg-160 w-md-160 w-sm-200' : ''
-              }">
+                                titleWrp: true,
+                                timePickerClass: showPrice ? 'w-lg-160 w-md-160 w-sm-200' : ''
+                             }">
                             <template v-slot:endAfter="{data}" v-if="showPrice">
                                 <b-input-group
                                     prepend="$"
                                     append=""
                                     class="input-group-merge w-120 ml-20"
                                 >
-                                    <b-form-input type="number" class="h-40" v-model="data.price" placeholder="价格"/>
+                                    <b-form-input
+                                        type="number"
+                                        class="h-40"
+                                        v-model="data.price"
+                                        placeholder="价格"/>
                                 </b-input-group>
                             </template>
                         </DaySet>
@@ -46,16 +50,20 @@
                             ref="WeekSet"
                             v-model="weekSetTimeArr"
                             :options="{
-                timePickerClass: showPrice ? 'w-lg-160 w-md-160 w-sm-200' : ''
-              }">
-                            >
+                                timePickerClass: showPrice ? 'w-lg-160 w-md-160 w-sm-200' : ''
+                             }">
                             <template v-slot:endAfter="{data}" v-if="showPrice">
                                 <b-input-group
                                     prepend="$"
                                     append=""
                                     class="input-group-merge w-120 ml-20"
                                 >
-                                    <b-form-input type="number" class="h-40" v-model="data.price" placeholder="价格"/>
+                                    <b-form-input
+                                        type="number"
+                                        class="h-40"
+                                        v-model="data.price"
+                                        @keydown="(event) => priceKeyDownFun(event, data.price)"
+                                        placeholder="价格"/>
                                 </b-input-group>
                             </template>
                         </WeekSet>
@@ -70,6 +78,7 @@
     import DaySet from '@/components/BusinessHours/DaySet'
     import WeekSet from '@/components/BusinessHours/WeekSet'
     import {businessHours} from '@/mixins/businessHours'
+    import {positiveIntegerFractionalPart} from '@/utils/validators'
 
     export default {
         components: {
@@ -149,6 +158,9 @@
             cancelBtnFun() {
                 this.$emit('cancel')
                 this.visible = false
+            },
+            priceKeyDownFun(event, val) {
+                positiveIntegerFractionalPart(event, val)
             }
         }
     }

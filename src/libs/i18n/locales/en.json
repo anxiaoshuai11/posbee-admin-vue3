@@ -242,7 +242,7 @@
   "consignee": "Consignee",
   "number": "Number",
   "total": "Total",
-  "orderDetail": "Order detail",
+  "orderDetail": "Order Details",
   "eatWay": "Eat manner",
   "pointsChanges": "Points changes",
   "excess":"Points remaining",
@@ -286,7 +286,13 @@
     "merchantDeleteAuto": "When a merchant deletes a reservation order, this information is automatically sent",
     "arrivalPoint": "Remind ready message",
     "orderSuccess": "The customer placed an order successfully",
-    "orderReady": "Order to be ready"
+    "orderReady": "Order to be ready",
+    "orderRecord":"可以查看、管理所有在线点餐订单记录",
+    "refundOrderRecord":"可以查看点餐订单申请了退款的记录",
+    "orderBaseSet": "提供预约取餐时间、商家接单方式、单号管理等基础设置",
+    "onlineOrderSet": "提供点餐开关、语言设置、营业时间、点餐短信等相关设置",
+    "takeoutSet":"提供自营外卖起送价、配送范围、配送费等设置",
+    "numberManageTip":"自定义每天起始订单，可输入范围1-999"
   },
 
   "position": {
@@ -327,7 +333,8 @@
     "enterCategoryName": "Please enter the category name",
     "smsTemplate": "Compose the SMS content and insert variables in any order",
     "enterContent": "Please enter the content",
-    "orderNumber": "Please enter the order number"
+    "orderNumber": "Please enter your order number",
+    "startAndEndTime":"Please select your time"
   },
   "enterDeviceCodeMobile": "Please enter the phone number",
 
@@ -494,13 +501,16 @@
   "tableNoData": "No matching records found",
   "emailNotBound": "Email not bound",
   "bindEmail": "Link Email",
+
+
+  
   "paymentStatus":"Payment status",
   "paymentMethods":"Payment Method",
-  "timeofOrder":"Time of order",
+  "timeofOrder":"下单时间",
   "estimatedPickupTime": "EstimatedPickupTime(Pickup/lane pickup)",
   "merchantsTakeOrdersMethods": "How merchants take order",
   "numberManage": "Tracking number management",
-  "numberManageTip":"Custom daily starting orders, can enter the range 1-999",
+  
   "onlineOrderSwitchSetting": "Online ordering switch setting",
   "onlineOrderLanguage":"Online ordering language",
   "multiLanguageSwitch": "Multi-language switching function",
@@ -509,5 +519,15 @@
   "orderNoteManage":"Order notes management",
   "quickNotes": "Quick notes",
   "itemNotes": "Item notes",
-  "order":"Order"
+  "order":"订单",
+  "pay":"Payment",
+  "menu":"菜单",
+  "realTimeSMS":"Real-time SMS",
+  "myPackage":"Service Plan",
+  "packageContent":"Service Plan Details",
+  "smsSet":"SMS Setting",
+  "price":"Price",
+  "ordering":"点餐订单",
+  "orderSet":"点餐设置",
+  "onlineOrder":"在线点餐订单"
 }

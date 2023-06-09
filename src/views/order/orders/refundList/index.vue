@@ -118,7 +118,7 @@
                 <template #cell(refundType)="{ item }">
                     {{ status[1][item.refundType] }}
                 </template>
-                <template #cell(refundAmount)="{ item }"> $ {{ item.refundAmount }}</template>
+                <template #cell(refundAmount)="{ item }"> $ {{ item.refundAmount / 100 }}</template>
                 <template #cell(actions)="{ item }">
                     <b-button variant="flat-primary" class="p-0" @click="handleDetail(item)">详情</b-button>
                     <b-button v-if="item.refundStatus === 3" variant="flat-primary"

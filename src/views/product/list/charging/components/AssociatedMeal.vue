@@ -19,6 +19,9 @@
                     <template #cell(sort)="{item}">
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                     </template>
+                    <template #cell(name)="{item}">
+                        <b-form-input v-model="item.name" placeholder="必填，菜单分组名称"/>
+                    </template>
                     <template #cell(price)="{item}">
                         <!--多规格-->
                         <span v-if="item.priceStrategyType === 2">{{`$${Number(item.minPrice) / 100} - $${Number(item.maxPrice) / 100}`}}</span>
@@ -88,16 +91,38 @@
                 })
             },
             mealList() {
-                console.log("=deleteList===", this.deleteList)
+                let list = this.sortList.filter(item => {
+                    return item.name
+                })
                 return[
                     ...this.deleteList,
-                    ...this.sortList
+                    ...list.map((item, sort) => {
+                        return {
+                            ...item,
+                            minPrice:  Number(item.minPrice) * 100,
+                            maxPrice: Number(item.maxPrice) * 100,
+                            basePrice:  Number(item.basePrice) * 100,
+                            sort,
+                            isDelete: 0
+                        }
+                    })
                 ]
             }
         },
         watch: {
             initData(newVal) {
-                this.sortList = newVal.mealList
+                if(newVal.mealList?.length) {
+                    this.sortList = newVal.mealList?.map(item => {
+                        item.maxPrice = Number(item.maxPrice) / 100
+                        item.minPrice = Number(item.minPrice) / 100
+                        item.basePrice = Number(item.basePrice) / 100
+                        //非单规格的显示价格区间
+                        if (item.priceStrategyType !== 1) {
+                            item.priceRange = `$${item.minPrice} - $${item.maxPrice}`
+                        }
+                        return item
+                    })
+                }
             }
         },
         mounted() {
@@ -120,6 +145,11 @@
             },
             addMealConfirmFun(val, hideModal) {
                 this.sortList = val.map((item, sort) => {
+                    item.basePrice = Number(item.basePrice) / 100
+                    //非但规格的显示价格区间
+                    if (item.priceStrategyType !== 1 && !item.assId) {
+                        item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
+                    }
                     return {
                         ...item,
                         sort,

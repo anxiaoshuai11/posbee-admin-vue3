@@ -32,7 +32,12 @@
                         <div class="default-card px-40 pb-40" :class="posClass">
                             <div class=" d-flex align-items-center ">
                                 <div class="mr-20">排序</div>
-                                <b-form-input style="width: 160px" type="number" v-model="showSort"></b-form-input>
+                                <b-form-input
+                                    style="width: 160px"
+                                    type="number"
+                                    @keydown="sortKeySortFun"
+                                    v-model="showSort">
+                                </b-form-input>
                             </div>
                             <div class="color999 mt-16 pl-40">打印出来的票据上，餐品展示排序</div>
                         </div>
@@ -56,6 +61,7 @@
     import Channel from '../../../components/Channel'
     import AdvancedSetting from './AdvancedSetting'
     import {pagePosition} from '@/mixins/pagePosition'
+    import {positiveInteger} from '@/utils/validators'
     import {
         meal_create,
         meal_detail,
@@ -211,6 +217,9 @@
                 this.$store.commit('mealList/SET_ACTION_POPUP', {
                     visible: false
                 })
+            },
+            sortKeySortFun(event) {
+                positiveInteger(event)
             }
         }
     }

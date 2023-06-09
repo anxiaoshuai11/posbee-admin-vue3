@@ -4,10 +4,10 @@
         <b-row>
             <b-col lg="6" md="12" sm="12">
                 <b-table
-                    v-show="feedOptions && feedOptions.length"
+                    v-show="sortList && sortList.length"
                     ref="dragTable"
                     class="border-e6e6e6 w-100"
-                    :items="feedOptions"
+                    :items="sortList"
                     responsive="lg"
                     :fields="tableColumns"
                     show-empty
@@ -20,7 +20,10 @@
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                     </template>
                     <template #cell(name)="{item}">
-                        <b-form-input v-model="item.name" placeholder="输入选项"/>
+                        <b-form-input
+                            v-model="item.name"
+                            maxlength="100"
+                            placeholder="输入选项"/>
                     </template>
                     <template #cell(price)="{item}">
                         <b-input-group
@@ -31,6 +34,7 @@
                             <b-form-input
                                 type="number"
                                 v-model="item.price"
+                                @keydown="(event)  => priceKeyDownFun(event, item.price)"
                                 placeholder="价格"/>
                         </b-input-group>
                     </template>
@@ -59,6 +63,7 @@
 <script>
     import {sortTable} from '@/mixins/sortTable'
     import {mapState} from 'vuex'
+    import {positiveIntegerFractionalPart} from '@/utils/validators'
 
     export default {
         props: {
@@ -76,7 +81,7 @@
                 {key: 'actions', label: '操作'},
             ]
             return {
-                feedOptions: [],
+                sortList: [],
                 //删除的口味加料库
                 deleteList: []
             }
@@ -87,7 +92,7 @@
             optionList() {
                 return [
                     ...this.deleteList,
-                    ...this.feedOptions.map((item, sort) => {
+                    ...this.sortList.map((item, sort) => {
                         return {
                             id: item.id || null,
                             isDelete: 0,
@@ -106,7 +111,7 @@
                 if(!newVal.optionList){
                     return
                 }
-                this.feedOptions = newVal.optionList?.map(item => {
+                this.sortList = newVal.optionList?.map(item => {
                     item.price = Number(item.price) / 100
                     return item
                 })
@@ -120,8 +125,8 @@
                 Object.assign(this.$data, this.$options.data())
             },
             addNewFun() {
-                this.feedOptions.push({
-                    sort: this.feedOptions.length + 1,
+                this.sortList.push({
+                    sort: this.sortList.length + 1,
                     name: '',
                     price: '',
                     isDelete: 0,
@@ -139,8 +144,11 @@
                         isDelete: 1
                     })
                 }
-                this.feedOptions.splice(index, 1)
+                this.sortList.splice(index, 1)
             },
+            priceKeyDownFun(event, val) {
+                positiveIntegerFractionalPart(event, val)
+            }
         }
     }
 
