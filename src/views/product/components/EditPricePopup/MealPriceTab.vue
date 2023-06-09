@@ -93,11 +93,12 @@
                     this.priceStrategyType = 1
                 }
                 if (newVal === 1) {
-                    this.priceStrategyType = ''
+                    this.priceStrategyType = null
                 }
                 if (newVal !== 2) {
                     this.$refs['mealTable'].initTable()
                 }
+                this.mealListPriceType()
             }
         },
         created() {
