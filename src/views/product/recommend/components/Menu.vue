@@ -213,6 +213,8 @@
             groupChangeFun(val) {
                 //设置当前选中的分组
                 this.$store.commit('recommend/SET_CUR_FIRST_GROUP', val)
+                this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {})
+                this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', {})
                 //取消勾选全部菜单
                 this.$emit('update:checkAllMenu', false)
                 this.groupMenuArr = this.groupMenuArr.map(menu => {
