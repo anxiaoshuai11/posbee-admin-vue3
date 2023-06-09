@@ -118,8 +118,7 @@
                                         <div class="ml-32" style="width: 70%">
                                             <div>{{item.name}}</div>
                                         </div>
-                                        <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(item)">删除
-                                        </b-button>
+                                        <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(item)">删除</b-button>
                                     </div>
                                 </draggable>
                             </vue-perfect-scrollbar>
