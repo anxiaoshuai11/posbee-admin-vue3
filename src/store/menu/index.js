@@ -86,9 +86,9 @@ export default {
     },
     getters: {},
     mutations: {
-        UPDATE_CHAT_TAG(state, tag) {
-            state.meuns[3].tag = tag
-        },
+        // UPDATE_CHAT_TAG(state, tag) {
+        //     state.meuns[3].tag = tag
+        // },
     },
     actions: {},
 }

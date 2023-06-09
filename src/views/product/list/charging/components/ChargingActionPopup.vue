@@ -3,7 +3,7 @@
         :visible.sync="actionPopup.visible"
         :title="popupTitle"
         :cancelFun="cancelFun"
-        route="菜单/一级菜单分组/二级菜单分组"
+        router=""
     >
         <div class="wrapper mt-40 d-flex">
             <SubNav
