@@ -139,6 +139,7 @@ export default {
         //地图初始化
         initMap() {
             loader.load().then((google) => {
+                console.log(google, 'google--');
                 navigator.geolocation.getCurrentPosition(pos => {
                     let curPos = {
                         lat: pos.coords.latitude,
