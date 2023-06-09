@@ -11,6 +11,7 @@
             :before-upload="beforeUploadFun"
             :disabled="disabled"
             :http-request="httpRequest"
+            :class="fileList.length >= limit ? 'hideupload' : ''"
         >
             <i class="el-icon-plus"></i>
         </el-upload>
@@ -139,5 +140,7 @@
 </script>
 
 <style lang="scss" scoped>
-
+::v-deep .hideupload  .el-upload--picture-card{
+    display: none;
+}
 </style>
