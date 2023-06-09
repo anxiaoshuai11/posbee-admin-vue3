@@ -86,11 +86,10 @@
                 })
             },
             priceTextFun(val) {
-                if (val.priceStrategyType === 2) {
-                    return `$${Number(val.minPrice) / 100} - $${(val.maxPrice) / 100}`
-                } else {
+                if(val.minPrice === val.maxPrice || val.priceStrategyType === 1) {
                     return val.basePrice && `$${Number(val.basePrice) / 100}`
                 }
+                return `$${Number(val.minPrice) / 100} - $${Number(val.maxPrice) / 100}`
             },
             editFun(item) {
                 this.$store.commit('mealList/SET_ACTION_POPUP', {

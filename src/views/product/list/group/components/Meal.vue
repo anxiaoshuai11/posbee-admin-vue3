@@ -169,7 +169,7 @@
                 this.mealModalType = 'copy'
                 this.$refs.MealModal.visible = true
             },
-            mealModalConfirmFun(val, hideModal) {
+            mealModalConfirmFun(val, {hideModal}) {
                 const {sortList} = this
                 //复制
                 if (this.mealModalType === 'copy') {

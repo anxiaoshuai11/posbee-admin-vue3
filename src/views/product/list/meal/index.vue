@@ -256,11 +256,11 @@
                         } else if (item.repertoryType === 3) {
                             item.usableSaleNum = item.repertoryNum = '缺货'
                         }
-                        //除了单规格，并且最大最小值不相等时
-                        if (item.priceStrategyType !== 1 && item.minPrice !== item.maxPrice) {
-                            item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
-                        }else {
+                        //单规格，或者最大最小值相等时
+                        if(item.priceStrategyType === 1 || item.minPrice === item.maxPrice) {
                             item.priceRange = `$${Number(item.basePrice) / 100}`
+                        }else{
+                            item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
                         }
                         return item
                     })

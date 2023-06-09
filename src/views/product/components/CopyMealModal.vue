@@ -258,9 +258,9 @@
                     callback && callback()
                 })
             },
-            submitFun({hideModal}) {
+            submitFun({hideModal, showSubmitLoading}) {
                 this.$emit('deleteChange', this.deleteList, this.delData)
-                this.$emit('submit', this.selectedTable, hideModal)
+                this.$emit('submit', this.selectedTable, {hideModal, showSubmitLoading})
             },
             deleteSelectFun(item) {
                 this.selectedArr = this.selectedArr.filter(val => val !== item.mealId)

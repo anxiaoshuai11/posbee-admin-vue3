@@ -134,7 +134,7 @@
     import {mapState, mapGetters} from 'vuex'
     import {
         meal_list_recommend_menu,
-        meal_menu_ass_create,
+        meal_menu_ass_create_update,
         meal_menu_sort,
         menu_list_recommend,
         menu_detail
@@ -343,7 +343,8 @@
                     //获取当前选中分组下的详情
                     let menuId = path[path.length - 1]?.menuId
                     menu_detail(menuId).then(res => {
-                        this.defaultSelected = (res.mealList || []).map(item => {
+
+                        this.defaultSelected = res.mealList?.map(item => {
                             return item.mealId
                         })
                     })
@@ -414,21 +415,21 @@
                     this.sortVisible = false
                 })
             },
-            mealSubmitFun(val) {
-                let mealIds = val.map(item => {
-                    return item.mealId
-                })
+            mealSubmitFun(val, {hideModal, showSubmitLoading}) {
                 let lastPath = this.addMealPath[this.addMealPath.length - 1]
-
                 if (lastPath) {
-                    meal_menu_ass_create({
-                        mealIds,
+                    showSubmitLoading(true)
+                    meal_menu_ass_create_update({
+                        mealList: val,
                         menuId: lastPath.menuId,
                         merchantId: this.merchantDetail.merchantId
                     }).then(res => {
+                        showSubmitLoading(false)
                         this.mealListRecommendMenu()
                         this.$message.success()
                         this.$refs.MealModal.visible = false
+                    }).catch(err => {
+                        showSubmitLoading(false)
                     })
                 }
             }
