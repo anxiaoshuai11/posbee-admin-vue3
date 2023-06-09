@@ -20,7 +20,7 @@ export default {
             },
             {
                 //菜单管理
-                title: '菜单',
+                title: 'menu',
                 icon: require('../../assets/image/menus/home.svg'),
                 activeIcon: require('../../assets/image/menus/home-active.svg'),
                 route: 'product',
@@ -34,7 +34,7 @@ export default {
             },
             //支付
             {
-                title: '支付',
+                title: 'pay',
                 icon: require('../../assets/image/menus/customer.svg'),
                 activeIcon: require('../../assets/image/menus/customer-active.svg'),
                 route: 'pay',
