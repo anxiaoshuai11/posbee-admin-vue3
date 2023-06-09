@@ -33,7 +33,7 @@ export const validatorUrlValidator = val => {
 
 export const validatorPostiveDigits = val => {
   /*两位小数点 */
-  const reg = /^\d+(\.\d{0,2})?$/
+  const reg = /^(0|[1-9][0-9]*)+(.[0-9]{1,2})?$/
   /* eslint-enable no-useless-escape */
   const validPostiveDigits = reg.test(val)
   return validPostiveDigits

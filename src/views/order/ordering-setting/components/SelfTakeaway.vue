@@ -1,74 +1,79 @@
 <template>
     <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
-        <!-- 起送价 -->
-        <LineTitle title="起送价"></LineTitle>
-        <validation-provider #default="{ errors }" name="minOrderAmount" rules="postivedigits">
-            <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
-                <b-form-input type="number" v-model="minOrderAmount" />
-            </b-input-group>
-            <small class="text-danger">{{ errors[0] }}</small>
-        </validation-provider>
-        <!-- 配送范围最大距离 -->
-        <LineTitle title="配送范围最大距离" class="mt-2"></LineTitle>
-        <validation-provider #default="{ errors }" name="maxDeliveryRange" rules="postivedigits">
-            <b-input-group append="miles" class="input-group-merge w-220 mt-2">
-                <b-form-input type="number" v-model="maxDeliveryRange" />
-            </b-input-group>
-            <small class="text-danger">{{ errors[0] }}</small>
-        </validation-provider>
-        <!-- 配送范围 -->
-        <LineTitle title="配送范围" class="mt-2"></LineTitle>
-        <div class="d-flex justify-content-start align-content-center flex-wrap">
-            <div class="w-560 mt-2">
-                <div id="map"></div>
-            </div>
-            <div class="mt-2 ml-8 rangewrap p-lg-20 p-md-24 p-sm-20 p-xs-20">
-                <div class="d-sm-flex align-items-center justify-content-between">
-                    <div class="d-flex align-items-center">
-                        <div class="color333 font-weight-bolder">配送范围({{ deliveryOptionDTOList.length }})</div>
+        <validation-observer #default="{ invalid }">
+            <!-- 起送价 -->
+            <LineTitle title="起送价"></LineTitle>
+            <validation-provider #default="{ errors }" name="minOrderAmount" rules="postivedigits">
+                <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
+                    <b-form-input type="number" v-model="minOrderAmount" />
+                </b-input-group>
+                <small class="text-danger">{{ errors[0] }}</small>
+            </validation-provider>
+            <!-- 配送范围最大距离 -->
+            <LineTitle title="配送范围最大距离" class="mt-2"></LineTitle>
+            <validation-provider #default="{ errors }" name="maxDeliveryRange" rules="postivedigits">
+                <b-input-group append="miles" class="input-group-merge w-220 mt-2">
+                    <b-form-input type="number" v-model="maxDeliveryRange" />
+                </b-input-group>
+                <small class="text-danger">{{ errors[0] }}</small>
+            </validation-provider>
+            <!-- 配送范围 -->
+            <LineTitle title="配送范围" class="mt-2"></LineTitle>
+            <div class="d-flex justify-content-start align-content-center flex-wrap">
+                <div class="w-560 mt-2">
+                    <div id="map"></div>
+                </div>
+                <div class="mt-2 ml-8 rangewrap p-lg-20 p-md-24 p-sm-20 p-xs-20">
+                    <div class="d-sm-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="color333 font-weight-bolder">配送范围({{ deliveryOptionDTOList.length }})</div>
+                        </div>
+                        <div class="mt-xs-12 ml-16 ml-xs-0">
+                            <b-button class="w-120 mt-xs-12" @click="editDialog" variant="primary">{{ $t('add')
+                            }}</b-button>
+                        </div>
                     </div>
-                    <div class="mt-xs-12 ml-16 ml-xs-0">
-                        <b-button class="w-120 mt-xs-12" @click="editDialog" variant="primary">{{ $t('add')
-                        }}</b-button>
+                    <div class="mt-1">
+                        <div v-for="(item, index) in deliveryOptionDTOList" :key="index">
+                            <ScopeItem :item="item" @editBtn="editScopeItem" @deleteBtn="deleteSopeItem"></ScopeItem>
+                        </div>
                     </div>
                 </div>
-                <div class="mt-1">
-                    <div v-for="(item, index) in deliveryOptionDTOList" :key="index">
-                        <ScopeItem :item="item" @editBtn="editScopeItem" @deleteBtn="deleteSopeItem"></ScopeItem>
-                    </div>
-                </div>
             </div>
-        </div>
-        <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
-
+            <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save')
+            }}</b-button>
+        </validation-observer>
         <!-- dialog -->
-        <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="60%" ref="deliveryModal">
+        <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="60%">
             <div class="d-flex justify-content-start align-content-center flex-wrap">
                 <div style="width:60rem;height:600px">
                     <div id="editMap"></div>
                 </div>
                 <div class="ml-8 p-lg-20 p-md-24 p-sm-20 p-xs-20">
-                    <validation-observer ref="deliveryForm" tag="form">
+                    <validation-observer ref="deliveryForm" #default="{ invalid }">
                         <LineTitle title="配送范围" class="mt-2"></LineTitle>
-                        <validation-provider #default="{ errors }" name="deliveryRange" rules="required|postivedigits">
+                        <validation-provider #default="{ errors }" name="deliveryRange" :vid="list.deliveryRange"
+                            rules="required|postivedigits">
                             <b-input-group append="miles" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="number" v-model="list.deliveryRange"
+                                <b-form-input type="number" v-model="list.deliveryRange" id="deliveryRange"
                                     @input="(val) => handleRangeChange(val)" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
                         <LineTitle title="配送费" class="mt-2"></LineTitle>
-                        <validation-provider #default="{ errors }" name="deliveryFee" rules="required|positive|integer">
+                        <validation-provider #default="{ errors }" name="deliveryFee" vid="deliveryFee"
+                            rules="required|positive|integer">
                             <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="number" v-model="list.deliveryFee" />
+                                <b-form-input type="number" v-model="list.deliveryFee" id="deliveryFee" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
 
                         <LineTitle title="配送时长" class="mt-2"></LineTitle>
-                        <validation-provider #default="{ errors }" name="deliveryTime" rules="required|positive|integer">
+                        <validation-provider #default="{ errors }" name="deliveryTime" vid="deliveryTime"
+                            rules="required|positive|integer">
                             <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="number" v-model="list.deliveryTime" />
+                                <b-form-input type="number" v-model="list.deliveryTime" id="deliveryTime" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
@@ -80,6 +85,7 @@
                 <el-button type="primary" @click="singleSaveBtn">确 定</el-button>
             </span>
         </el-dialog>
+
     </div>
 </template>
 <script>
@@ -178,7 +184,7 @@ export default {
                         position: curPos,
                         map: this.editMap
                     })
-                    new google.maps.Circle({
+                    let circle = new google.maps.Circle({
                         strokeColor: '#25b2ee',
                         strokeOpactiy: 0.9,
                         strokeWeight: 2,
@@ -198,9 +204,10 @@ export default {
             }).catch(e => { })
         },
         handleRangeChange(val) {
-            setTimeout(() => {
+            this.debounceFun(() => {
                 this.singleMap(val)
-            }, 1500);
+            }, 1000)()
+
         },
         //获取数据
         getDeliver() {
@@ -263,7 +270,6 @@ export default {
                 }
             })
 
-
         },
         //编辑单个外卖范围
         editScopeItem(val) {
@@ -291,6 +297,12 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.refund-modal {
+    .modal-xl {
+        max-width: 60px !important;
+    }
+}
+
 .rangewrap {
     width: 28rem;
     height: 350px;
