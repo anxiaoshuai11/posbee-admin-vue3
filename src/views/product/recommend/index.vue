@@ -182,24 +182,6 @@
             ...mapGetters('recommend', ['curTableGroup'])
         },
         watch: {
-            curFirstGroup: {
-                handler(newVal) {
-                    const {curSecondGroup} = this
-                    //如果下一级有选项，则当前代码不执行
-                    if(curSecondGroup.hasOwnProperty('menuId')) {
-                        return
-                    }
-                    if (newVal.menuId) {
-                        this.tableParams = {
-                            ...newVal,
-                            menuId: newVal.menuId,
-                            sortType: 1
-                        }
-                        this.mealListRecommendMenu(this.tableParams)
-                    }
-                },
-                immediate: true
-            },
             sortVisible(newVal) {
                 if (!newVal) {
                     return
@@ -220,6 +202,24 @@
                     }
                     this.sortTable = [...this.tableData]
                 })
+            },
+            curFirstGroup: {
+                handler(newVal) {
+                    const {curSecondGroup} = this
+                    //如果下一级有选项，则当前代码不执行
+                    if(curSecondGroup.hasOwnProperty('menuId')) {
+                        return
+                    }
+                    if (newVal.menuId) {
+                        this.tableParams = {
+                            ...newVal,
+                            menuId: newVal.menuId,
+                            sortType: 1
+                        }
+                        this.mealListRecommendMenu(this.tableParams)
+                    }
+                },
+                immediate: true
             },
             //二级
             curSecondGroup(newVal) {

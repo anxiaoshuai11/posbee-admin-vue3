@@ -259,13 +259,8 @@
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let mealOfMenuList = this.$refs.Meal.sortList.map((item, sort) => {
                         return {
-                            assId: item.assId || null,
-                            priceStrategyType: 1,
-                            priceStrategyJson: null,
-                            mealId: item.mealId,
-                            mealSort: item.sort,
-                            name: item.name,
-                            isCopy: item.isCopy,
+                            ...item,
+                            mealSort: sort,
                             //如果是快捷创建的，则需要basePrice
                             basePrice: item.mealId ? '' : Number(item.basePrice) * 100,
                             menuMealSort: item.menuMealSort
