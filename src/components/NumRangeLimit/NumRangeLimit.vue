@@ -67,6 +67,11 @@
             value: {
                 type: Object,
                 default: () => {}
+            },
+            //校验的错误提示
+            ruleErrorMsg: {
+                type: Object,
+                default: () => {}
             }
         },
         data() {
@@ -90,12 +95,14 @@
             }
         },
         created() {
+            const {ruleErrorMsg} = this
+
             this.$extend('maxLimit', {
                 validate: (val) => {
                     return String(val) !== '0'
                 },
                 //最大值不能为0
-                message: this.$t('maxConnot0')
+                message: ruleErrorMsg?.maxLimit ||  this.$t('maxConnot0')
             })
             this.$extend('minMaxLimit', {
                 validate: (val) => {
@@ -103,7 +110,7 @@
                     return Number(val) >= Number(form.minNum)
                 },
                 //最多可选数量不能小于最少可选数量
-                message: this.$t('waitConfigLimitMsg')
+                message: ruleErrorMsg?.minMaxLimit || this.$t('waitConfigLimitMsg')
             })
         },
         methods: {

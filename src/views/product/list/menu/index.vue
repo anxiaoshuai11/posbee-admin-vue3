@@ -51,8 +51,10 @@
                 <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">{{item.name}}</b-link>
             </template>
             <template #cell(actions)="{item}">
-                <b-button variant="flat-primary" class="p-0" @click="editFun(item)">编辑</b-button>
-                <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
+                <div class="ws-noWrp">
+                    <b-button variant="flat-primary" class="p-0" @click="editFun(item)">编辑</b-button>
+                    <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
+                </div>
             </template>
         </b-table>
         <Pagination

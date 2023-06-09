@@ -216,7 +216,7 @@
     }
 
     .tableScrollWrp {
-        height: 60vh;
+        height: 56vh;
     }
 
     .min-h-60 {
