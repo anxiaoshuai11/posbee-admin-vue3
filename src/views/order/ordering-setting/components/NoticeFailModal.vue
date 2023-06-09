@@ -100,7 +100,7 @@ export default {
                         showSubmitLoading(false)
                         this.$message.success()
                         hideModal()
-                        this.$parent.getOrderBase()
+                        this.$parent.getMobileEmail()
                     }).catch(err => {
 
                     })
@@ -112,7 +112,7 @@ export default {
                         showSubmitLoading(false)
                         this.$message.success()
                         hideModal()
-                        this.$parent.getOrderBase()
+                        this.$parent.getMobileEmail()
                     }).catch(err => {
 
                     })
