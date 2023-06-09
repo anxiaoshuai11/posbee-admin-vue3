@@ -34,7 +34,11 @@
                             append=""
                             class="input-group-merge"
                         >
-                            <b-form-input v-model="item.basePrice" placeholder=""/>
+                            <b-form-input
+                                type="number"
+                                v-model="item.basePrice"
+                                @keydown="(event) => keyDownFun(event, item.basePrice)"
+                                placeholder=""/>
                         </b-input-group>
                     </template>
                     <template #cell(actions)="{item, index}">
@@ -80,6 +84,7 @@
 <script>
     import {sortTable} from '@/mixins/sortTable'
     import CopyMealModal from '../../../components/CopyMealModal'
+    import {positiveIntegerFractionalPart} from '@/utils/validators'
 
     export default {
         components: {
@@ -217,6 +222,9 @@
                     })
                 })
                 this.sortList = list
+            },
+            keyDownFun(event, val) {
+                positiveIntegerFractionalPart(event, val)
             }
         }
     }

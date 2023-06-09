@@ -3,7 +3,7 @@
         <b-row class="px-0 pt-40 m-0 align-items-center">
             <b-col class="p-0 m-0" lg="8" md="8" sm="12">
                 <b-form-group
-                    label="餐品名称"
+                    label="菜单名称"
                     label-for="input-default"
                 >
                     <b-row class="m-0 ">
@@ -15,7 +15,7 @@
                                 v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                                 variant="primary"
                                 class="px-32"
-                                @click=""
+                                @click="getMenuParents"
                             >查询
                             </b-button>
                             <b-button
