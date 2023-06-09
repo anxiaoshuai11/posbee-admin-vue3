@@ -53,7 +53,10 @@
                                                 <span v-if="item.priceStrategyType === 3">（${{setPriceFun(item)}}）</span>
                                             </div>
                                         </b-form-checkbox>
-                                        <div style="width: 10%" class="d-flex justify-content-end" v-if="item.assDetail">
+                                        <div
+                                            style="width: 10%"
+                                            class="d-flex justify-content-end"
+                                            v-if="showPopoverFun(item)">
                                             <feather-icon
                                                 icon="AlertCircleIcon"
                                                 size="20"
@@ -61,7 +64,6 @@
                                                 class="cursor-pointer"
                                                 style="color: #57C3FF"/>
                                             <b-popover
-                                                v-if="showPopoverFun(item)"
                                                 :target="`correlation-tip-${index}`"
                                                 triggers="hover"
                                                 placement="top"
