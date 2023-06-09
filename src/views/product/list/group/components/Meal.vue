@@ -39,8 +39,7 @@
                     </template>
                     <template #cell(actions)="{item, index}">
                         <div class="ws-noWrp text-right">
-                            <b-button v-if="item.id" variant="flat-primary" class="p-0 mr-20" @click="deleteFun">查看
-                            </b-button>
+                            <b-button v-if="item.mealId" variant="flat-primary" class="p-0 mr-20" @click="deleteFun">查看</b-button>
                             <b-button variant="flat-primary" class="p-0" @click="deleteFun(item, index)">删除</b-button>
                         </div>
                     </template>
