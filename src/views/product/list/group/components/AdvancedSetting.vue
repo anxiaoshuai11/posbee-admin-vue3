@@ -120,7 +120,7 @@
                 //后台打印机选项
                 kitchenCheckBox: [],
                 salesclassOptions: [],
-                salesClass: {},
+                salesClass: null,
                 oldSalesClass: null,
                 setForm: {
                     //独立配置
@@ -164,8 +164,11 @@
                     if (setForm.salesClassId) {
                         this.salesClass = res.find(item => item.id === setForm.salesClassId)
                     } else {
-                        //默认选中第一个
-                        this.salesClass = res ? res[0] : {}
+                        //如果是编辑，则不是默认选择第一个，直接显示空
+                        if(!this.initData.name) {
+                            //默认选中第一个
+                            this.salesClass = res ? res[0] : null
+                        }
                     }
                     res.push({
                         id: '',
