@@ -29,7 +29,7 @@
                 </b-form-group>
             </b-col>
             <b-col lg="4" md="4" sm="12" class="p-0 m-0 d-flex justify-content-end align-items-center">
-                <span class="mr-20">已选择 <span class="text-danger">5</span> 个餐品</span>
+                <span class="mr-20">已选择 <span class="text-danger">{{tableChecked.length}}</span> 个餐品</span>
                 <b-button
                     v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                     variant="danger"
