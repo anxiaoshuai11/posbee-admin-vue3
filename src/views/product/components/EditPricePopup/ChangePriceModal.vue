@@ -141,9 +141,6 @@
                     visible: true,
                     content: '是否要修改价格，请再次确认！',
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
-                        if (!price) {
-                            return
-                        }
                         showSubmitLoading(true)
                         meal_batch_update_price({
                             ids: [...new Set(this.checkIds)],

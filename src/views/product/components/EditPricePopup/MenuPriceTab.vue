@@ -128,7 +128,7 @@
     }
 
     .tableScrollWrp {
-        height: 60vh;
+        height: 56vh;
     }
 
     .table-item {
