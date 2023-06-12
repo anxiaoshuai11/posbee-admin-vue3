@@ -6,7 +6,7 @@
                 <template #header>
                     <div class="d-flex align-items-center">
                         <div class="mr-2">{{ item.name }}</div>
-                        <div v-if="item.name !== '默认内容'">
+                        <div v-if="item.name !== $t('defalutContent')">
                             <el-dropdown trigger="click">
                                 <span class="el-dropdown-link">
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
@@ -16,6 +16,7 @@
                                     <el-dropdown-item @click.native="handleEmpty">清空</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
+                            
                         </div>
                     </div>
                 </template>

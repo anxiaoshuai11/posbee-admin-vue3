@@ -244,7 +244,7 @@
   "number": "Number",
   "total": "Total",
   "orderDetail": "Order Details",
-  "eatWay": "Eat manner",
+  "eatWay": "就餐方式",
   "pointsChanges": "Points changes",
   "excess":"Points remaining",
   "operationDetails": "Operation details",
@@ -524,7 +524,7 @@
   "onlineBussinessHours": "Online business hours",
   "backgroundImage": "Background Image",
   "orderNoteManage":"Order notes management",
-  "quickNotes": "Quick notes",
+  "quickNotes": "快速备注",
   "itemNotes": "Item notes",
   "order":"订单",
   "pay":"Payment",
@@ -576,5 +576,11 @@
   "beforeTax":"按税前金额计算",
   "afterTax":"按税后金额计算",
   "taxAndother":"税&其他费用",
-  "refundSet":"退款设置"
+  "refundSet":"退款设置",
+  "multilang":"多语言管理",
+  "import":"导入",
+  "export":"导出",
+  "exporting":"导出中",
+  "manageLang":"管理语言",
+  "defalutContent":"默认内容"
 }

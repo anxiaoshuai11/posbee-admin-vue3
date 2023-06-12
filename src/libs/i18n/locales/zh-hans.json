@@ -571,7 +571,13 @@
   "beforeTax":"按税前金额计算",
   "afterTax":"按税后金额计算",
   "taxAndother":"税&其他费用",
-  "refundSet":"退款设置"
+  "refundSet":"退款设置",
+  "multilang":"多语言管理",
+  "import":"导入",
+  "export":"导出",
+  "exporting":"导出中",
+  "manageLang":"管理语言",
+  "defalutContent":"默认内容"
 
   
 }
