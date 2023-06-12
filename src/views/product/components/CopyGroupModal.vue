@@ -47,7 +47,6 @@
                                 <b-form-checkbox
                                     v-model="selectedArr"
                                     :value="item.childMenuId"
-                                    @change="checkBoxChangeFun"
                                 >
                                     <div>{{item.childMenuName}}</div>
                                     <div class="color999">{{item.pathText}}</div>
@@ -86,8 +85,7 @@
                                     <div>{{item.childMenuName}}</div>
                                     <div class="color999">{{item.pathText}}</div>
                                 </div>
-                                <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(index)">删除
-                                </b-button>
+                                <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(item.childMenuId)">删除</b-button>
                             </div>
                         </draggable>
                     </vue-perfect-scrollbar>
@@ -125,6 +123,16 @@
                 } else {
                     Object.assign(this.$data, this.$options.data())
                 }
+            },
+            selectedArr(newVal) {
+                if(!newVal.length) {
+                    this.selectedTable = []
+                    return
+                }
+                const {optionalTable} = this
+                this.selectedTable = newVal.map(childMenuId => {
+                    return optionalTable.find(item => item.childMenuId === childMenuId)
+                })
             }
         },
         methods: {
@@ -135,18 +143,15 @@
                 }).then(res => {
                     this.optionalTable = res.map(item => {
                         item.checked = false
+                        //只要显示到父级分组，当前自己的分组需要删除
+                        item.path.splice(item.path.length - 1, 1)
                         item.pathText = item.path.join('/')
                         return item
                     })
                 })
             },
-            deleteSelectFun(index) {
-                this.selectedTable.splice(index, 1)
-            },
-            checkBoxChangeFun(arr) {
-                this.selectedTable = this.optionalTable.filter(item => {
-                    return arr.some(val => item.childMenuId === val)
-                })
+            deleteSelectFun(childMenuId) {
+                this.selectedArr = this.selectedArr.filter(id => id !== childMenuId)
             },
             submitFun() {
                 if (this.selectedTable.length) {

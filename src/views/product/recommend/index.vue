@@ -134,7 +134,7 @@
     import {mapState, mapGetters} from 'vuex'
     import {
         meal_list_recommend_menu,
-        meal_menu_ass_create,
+        meal_menu_ass_create_update,
         meal_menu_sort,
         menu_list_recommend,
         menu_detail
@@ -182,24 +182,6 @@
             ...mapGetters('recommend', ['curTableGroup'])
         },
         watch: {
-            curFirstGroup: {
-                handler(newVal) {
-                    const {curSecondGroup} = this
-                    //如果下一级有选项，则当前代码不执行
-                    if(curSecondGroup.hasOwnProperty('menuId')) {
-                        return
-                    }
-                    if (newVal.menuId) {
-                        this.tableParams = {
-                            ...newVal,
-                            menuId: newVal.menuId,
-                            sortType: 1
-                        }
-                        this.mealListRecommendMenu(this.tableParams)
-                    }
-                },
-                immediate: true
-            },
             sortVisible(newVal) {
                 if (!newVal) {
                     return
@@ -220,6 +202,24 @@
                     }
                     this.sortTable = [...this.tableData]
                 })
+            },
+            curFirstGroup: {
+                handler(newVal) {
+                    const {curSecondGroup} = this
+                    //如果下一级有选项，则当前代码不执行
+                    if(curSecondGroup.hasOwnProperty('menuId')) {
+                        return
+                    }
+                    if (newVal.menuId) {
+                        this.tableParams = {
+                            ...newVal,
+                            menuId: newVal.menuId,
+                            sortType: 1
+                        }
+                        this.mealListRecommendMenu(this.tableParams)
+                    }
+                },
+                immediate: true
             },
             //二级
             curSecondGroup(newVal) {
@@ -265,12 +265,19 @@
             }
         },
         created() {
-            this.$bus.$on('mealListRecommendMenu', this.mealListRecommendMenu)
             this.$bus.$on('searchMealFun', this.searchMealFun)
+            //刷新列表
+            this.$bus.$on('updateRecommendMenuList', () => {
+                if(this.checkAllMenu) {
+                    this.menuListRecommend()
+                }else {
+                    this.mealListRecommendMenu()
+                }
+            })
         },
         beforeDestroy() {
-            this.$bus.$off('mealListRecommendMenu')
             this.$bus.$off('searchMealFun')
+            this.$bus.$off('updateRecommendMenuList')
         },
         methods: {
             //获取table列表数据
@@ -336,7 +343,8 @@
                     //获取当前选中分组下的详情
                     let menuId = path[path.length - 1]?.menuId
                     menu_detail(menuId).then(res => {
-                        this.defaultSelected = (res.mealList || []).map(item => {
+
+                        this.defaultSelected = res.mealList?.map(item => {
                             return item.mealId
                         })
                     })
@@ -407,21 +415,21 @@
                     this.sortVisible = false
                 })
             },
-            mealSubmitFun(val) {
-                let mealIds = val.map(item => {
-                    return item.mealId
-                })
+            mealSubmitFun(val, {hideModal, showSubmitLoading}) {
                 let lastPath = this.addMealPath[this.addMealPath.length - 1]
-
                 if (lastPath) {
-                    meal_menu_ass_create({
-                        mealIds,
+                    showSubmitLoading(true)
+                    meal_menu_ass_create_update({
+                        mealList: val,
                         menuId: lastPath.menuId,
                         merchantId: this.merchantDetail.merchantId
                     }).then(res => {
+                        showSubmitLoading(false)
                         this.mealListRecommendMenu()
                         this.$message.success()
                         this.$refs.MealModal.visible = false
+                    }).catch(err => {
+                        showSubmitLoading(false)
                     })
                 }
             }

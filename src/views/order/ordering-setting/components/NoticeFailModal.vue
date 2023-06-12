@@ -8,14 +8,14 @@
                             :fields="tableColumns" primary-key="id" hover>
                             <template #cell(mobile)="{ item }">
                                 <validation-provider #default="{ errors }" vid="mobile" :name="$t('mobile')"
-                                    rules="required">
-                                    <b-form-input id="mobile" v-model="item.mobile" placeholder="输入电话号码" />
+                                    rules="required|length:10">
+                                    <b-form-input id="mobile" type="number" v-model="item.mobile" placeholder="输入电话号码" onkeyup="value = value.replace(/[^\d]/g, '')" />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
 
                             </template>
                             <template #cell(email)="{ item }">
-                                <validation-provider #default="{ errors }" vid="email" :name="$t('email')" rules="email">
+                                <validation-provider #default="{ errors }" vid="email" :name="$t('email')" rules="required|email">
                                     <b-form-input id="email" v-model="item.email" placeholder="输入邮箱" />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
@@ -91,8 +91,18 @@ export default {
                 if (!success) {
                     return
                 }
-                showSubmitLoading(true)
+                
                 if (this.title.includes('电话')) {
+                    const newtabLength = new Set(this.tableList.map(item => item.mobile)).size
+                    if (this.tableList.length > newtabLength) {
+                        this.$message.show({
+                            title: '电话号码重复',
+                            icon: 'none',
+                            variant: 'secondary'
+                        })
+                        return
+                    }
+                    showSubmitLoading(true)
                     order_base_post({
                         ...data,
                         noticeMobile: JSON.stringify(this.tableList)
@@ -100,11 +110,21 @@ export default {
                         showSubmitLoading(false)
                         this.$message.success()
                         hideModal()
-                        this.$parent.getOrderBase()
+                        this.$parent.getMobileEmail()
                     }).catch(err => {
 
                     })
                 } else {
+                    const newtabLength = new Set(this.tableList.map(item => item.email)).size
+                    if (this.tableList.length > newtabLength) {
+                        this.$message.show({
+                            title: '邮箱重复',
+                            icon: 'none',
+                            variant: 'secondary'
+                        })
+                        return
+                    }
+                    showSubmitLoading(true)
                     order_base_post({
                         ...data,
                         noticeEmail: JSON.stringify(this.tableList)
@@ -112,7 +132,7 @@ export default {
                         showSubmitLoading(false)
                         this.$message.success()
                         hideModal()
-                        this.$parent.getOrderBase()
+                        this.$parent.getMobileEmail()
                     }).catch(err => {
 
                     })

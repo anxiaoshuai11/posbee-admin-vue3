@@ -43,7 +43,7 @@
         data() {
             this.ruleErrorMsg = {
                 maxLimit: '最多可选份数不能为0',
-                minMaxLimit: '最多可选份数不能小于最少可选分数'
+                minMaxLimit: '最多可选份数不能小于最少可选份数'
             }
             return {
                 multipleEnable: false,

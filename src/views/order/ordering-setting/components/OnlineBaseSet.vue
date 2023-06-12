@@ -107,6 +107,52 @@
         <!-- 订单备注 -->
         <OrderNotes></OrderNotes>
 
+        <!-- 订单通知设备失败 -->
+        <div class="default-card mt-1 p-lg-40 p-md-40 p-sm-32 p-xs-28">
+            <LineTitle title="订单通知设备失败"></LineTitle>
+            <b-form-group class="color999 mt-1"
+                label="当门店pad设备状态处于离线，或其他原因导致系统无法通知门店pad打印小票的时候，系统将会根据您配置的电话号码、邮箱给您及时发送订单信息">
+                <b-form-tags no-outer-focus class="pt-1">
+                    <template v-slot="{ removeTag }">
+                        <span class="mr-2">短信</span>
+                        <b-button variant="outline-primary" @click="mobileBtn(1)"><feather-icon icon="PlusIcon" size="16"
+                                class="mr-1" />添加电话</b-button>
+                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeMobile.length >= 1"
+                            @click="mobileBtn(2)">编辑</b-button>
+                        <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeMobile">
+                            <li v-for="(tag, index) in propertyPrarms.noticeMobile" :key="index" class="list-inline-item">
+                                <el-tag :key="index">
+                                    {{ tag.mobile }}
+                                </el-tag>
+                            </li>
+                        </ul>
+                    </template>
+                </b-form-tags>
+            </b-form-group>
+            <b-form-group class="color999 mt-1">
+                <b-form-tags no-outer-focus class="pt-1">
+                    <template v-slot="{ removeTag }">
+                        <span class="mr-2">邮箱</span>
+                        <b-button variant="outline-primary" @click="emilBtn(1)"><feather-icon icon="PlusIcon" size="16"
+                                class="mr-1" />添加邮箱</b-button>
+                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeEmail.length >= 1"
+                            @click="emilBtn(2)">编辑</b-button>
+                        <ul class="list-inline d-block mt-1">
+                            <li v-for="(tag, index) in propertyPrarms.noticeEmail" :key="index" class="list-inline-item">
+                                <el-tag :key="index" @close="removeTag(tag)">
+                                    {{ tag.email }}
+                                </el-tag>
+                            </li>
+                        </ul>
+                    </template>
+                </b-form-tags>
+            </b-form-group>
+
+
+        </div>
+        <NoticeFailModal ref="OrderNoticeFail" :tableColumns="tableColumns"></NoticeFailModal>
+        <NoticeFailModal ref="OrderNoticeFail2" :tableColumns="tableColumns"></NoticeFailModal>
+
     </div>
 </template>
  
@@ -121,10 +167,13 @@ import { mapState } from 'vuex'
 import { businessHours } from '@/mixins/businessHours'
 import {
     order_online_base_post,
-    online_setting_get
+    online_setting_get,
+    order_base_get,
+    order_base_post
 } from '@/api/modules/order'
 import { merchant_business } from '@/api/modules/wait'
 import { language_list } from '@/api/modules/language'
+import NoticeFailModal from './NoticeFailModal.vue'
 
 export default {
     components: {
@@ -132,7 +181,8 @@ export default {
         DaySet,
         WeekSet,
         OrderNotes,
-        draggable
+        draggable,
+        NoticeFailModal
     },
     mixins: [businessHours],
     data() {
@@ -164,6 +214,12 @@ export default {
             orderFileList: [],
             orderAheadEnable: false,
             langSwitchEnable: false,
+            //订单通知设备失败
+            tableColumns: [],
+            propertyPrarms: {
+                noticeMobile: '',
+                noticeEmail: ''
+            },
         }
     },
     computed: {
@@ -177,6 +233,7 @@ export default {
     mounted() {
         this.getOnlineBaseSet()
         this.getDefaultLangue()
+        this.getMobileEmail()
     },
     methods: {
         //获取页面配置
@@ -210,6 +267,33 @@ export default {
             }).catch(err => {
 
             })
+        },
+        //获取电话、邮箱设置
+        getMobileEmail() {
+            let params = {
+                merchantId: this.userInfo.merchantId
+            }
+            order_base_get({
+                ...params
+            }).then(res => {
+                res.noticeMobile = res.noticeMobile ? JSON.parse(res.noticeMobile) : []
+                res.noticeEmail = res.noticeEmail ? JSON.parse(res.noticeEmail) : []
+                this.propertyPrarms = res
+            }).catch(err => { })
+        },
+        //添加电话
+        mobileBtn(val) {
+            val === 1 ? this.$refs.OrderNoticeFail.title = '添加电话' : this.$refs.OrderNoticeFail.title = '编辑电话'
+            this.tableColumns = [{ key: 'mobile', label: '电话号码' }, { key: 'actions', label: '' }]
+            this.$refs.OrderNoticeFail.visible = true
+            this.$refs.OrderNoticeFail.getTableList()
+        },
+        //添加邮箱
+        emilBtn(val) {
+            val === 1 ? this.$refs.OrderNoticeFail2.title = '添加邮箱' : this.$refs.OrderNoticeFail2.title = '编辑邮箱'
+            this.tableColumns = [{ key: 'email', label: '邮箱' }, { key: 'actions', label: '' }]
+            this.$refs.OrderNoticeFail2.visible = true
+            this.$refs.OrderNoticeFail2.getTableList()
         },
         saveBusinessBtn() {
             let baseParams = {

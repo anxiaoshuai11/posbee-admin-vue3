@@ -148,7 +148,7 @@
             <div>该餐品关联了{{extendList.length}}个分组及对应的配置：</div>
             <template v-if="extendList.length">
                 <div class="mt-12" v-for="(item, index) in extendList" :key="index">
-                    <span>{{item.path.join('/')}}（{{item.materialPriceHideEnable ? '是的，隐藏起来不展示相关价格' : '不，不隐藏相关价格'}}；</span>
+                    <span>{{item.path.join('/')}}（{{item.materialPriceHideEnable ? '是的，隐藏起来不展示相关价格' : '不，不隐藏相关价格'}}）；</span>
                 </div>
             </template>
         </b-popover>
@@ -163,7 +163,6 @@
                     <span>{{item.path.join('/')}}（{{item.printerNumsText}}）；</span>
                 </div>
             </template>
-            <!--<span>该餐品关联了2个分组及对应的配置：DRINKS/Wine/Bottle/Red Wine（选项1、选项3）；DRINKS/Wine/Bottle/Red Wine（无需打印）。</span>-->
         </b-popover>
         <ActionsModal ref="ActionsModal" @onSuccess="getSalesClass"></ActionsModal>
     </div>
@@ -186,8 +185,7 @@
         props: {
             initData: {
                 type: Object,
-                default: () => {
-                }
+                default: () => {}
             }
         },
         data() {

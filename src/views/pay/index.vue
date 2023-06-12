@@ -2,7 +2,7 @@
     <div >
         <div class="default-card">
             <div class="w-100 px-40 pt-40">
-                <SubTitle title="支付"></SubTitle>
+                <SubTitle :title="$t('pay')"></SubTitle>
             </div>
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab>
         </div>
@@ -29,9 +29,9 @@ export default {
     data() {
         return {
             tabArr: [
-                { text: '支付方式' },
-                { text: '税&其他费用' },
-                { text: '退款设置' },
+                { text: this.$t('paymentMethods') },
+                { text: this.$t('taxAndother') },
+                { text: this.$t('refundSet') },
             ],
             activeIndex: 0
         };

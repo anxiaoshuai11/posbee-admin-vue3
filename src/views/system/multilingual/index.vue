@@ -1,18 +1,18 @@
 <template>
     <div class="default-card pb-40">
         <div class="w-100 px-40 pt-40 d-flex justify-content-between">
-            <SubTitle title="多语言管理"></SubTitle>
+            <SubTitle :title="$t('multilang')"></SubTitle>
             <div>
-                <b-button variant="primary" class="mr-20 px-40" @click="$refs.ImportPopup.visible = true">导入
+                <b-button variant="primary" class="mr-20 px-40" @click="$refs.ImportPopup.visible = true">{{$t('import')}}
                 </b-button>
-                <SubmitButton text="导出" class="px-40" variant="success" :loading="exportLoading" @click="exportFun"
-                    loadingText="导出中">
+                <SubmitButton text="$t('export')" class="px-40" variant="success" :loading="exportLoading" @click="exportFun"
+                    loadingText="$t('exporting')">
                 </SubmitButton>
             </div>
         </div>
         <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3">
             <template slot="right">
-                <b-button variant="outline-secondary" @click="languageManager">管理语言</b-button>
+                <b-button variant="outline-secondary" @click="languageManager">{{$t('manageLang')}}</b-button>
             </template>
         </Tab>
         <!-- 菜单 -->
@@ -47,10 +47,10 @@ export default {
     data() {
         return {
             tabArr: [
-                { text: '菜单' },
-                { text: '就餐方式' },
-                { text: '快速备注' },
-                { text: '退款原因' },
+                { text: this.$t('menu') },
+                { text: this.$t('eatWay') },
+                { text: this.$t('quickNotes') },
+                { text: this.$t('refundReason') },
             ],
             activeIndex: 0,
             exportLoading: false,

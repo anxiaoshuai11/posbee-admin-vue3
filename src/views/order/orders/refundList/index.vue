@@ -89,10 +89,10 @@
             <b-table class="mt-40" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
                 no-sort-reset hover :empty-text="$t('tableNoData')">
                 <template v-slot:head(check)="{ item }">
-                    <b-form-checkbox v-model="keyword" @change=""></b-form-checkbox>
+                    <b-form-checkbox v-model="isCheckAll" @change="checkboxChangeFun"></b-form-checkbox>
                 </template>
                 <template #cell(check)="{ item }">
-                    <b-form-checkbox-group>
+                    <b-form-checkbox-group v-model="selectedArr">
                         <b-form-checkbox :value="item.id"></b-form-checkbox>
                     </b-form-checkbox-group>
                 </template>
@@ -184,6 +184,7 @@ export default {
             refundStatus: '',
             refundType: '',
             reufndReason: '',
+            isCheckAll: false,
             selectedArr: [],
             reufndReasonOPtions: [],
             refundId: '',
@@ -300,6 +301,8 @@ export default {
                     this.totalRows = res.total || 0
                 }
             })
+        },
+        checkboxChangeFun(arr) {
         },
         queryList() {
             this.getList()

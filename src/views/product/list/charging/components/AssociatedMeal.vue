@@ -143,7 +143,7 @@
                 }
                 this.sortList.splice(index, 1)
             },
-            addMealConfirmFun(val, hideModal) {
+            addMealConfirmFun(val, {hideModal}) {
                 this.sortList = val.map((item, sort) => {
                     item.basePrice = Number(item.basePrice) / 100
                     //非但规格的显示价格区间

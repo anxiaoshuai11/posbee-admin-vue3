@@ -54,6 +54,14 @@ export function meal_menu_ass_remove(data) {
         data
     })
 }
+//添加更新关联ids[菜单管理（推荐）新增存在餐品]/meal/menu/ass/create/update
+export function meal_menu_ass_create_update(data) {
+    return request({
+        url: `meal/menu/ass/create/update`,
+        method: 'post',
+        data
+    })
+}
 
 /*====================菜单(列表)===========================*/
 

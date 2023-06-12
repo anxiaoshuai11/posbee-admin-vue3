@@ -30,7 +30,12 @@
                             @click="toEditPage(item)"
                         >查看
                         </b-button>
-                        <b-button variant="flat-primary" class="p-0" @click="deleteGroup(item, index)">删除</b-button>
+                        <b-button
+                            variant="flat-primary"
+                            class="p-0"
+                            @click="deleteGroup(item, index)"
+                        >删除
+                        </b-button>
                     </template>
                 </b-table>
             </b-col>
@@ -142,15 +147,13 @@
                     content: '如果要离开该界面，将不会保存您的以上修改。',
                     confirmCallback: ({hideModal}) => {
                         hideModal()
-                        this.$store.commit('groupList/SET_ACTION_POPUP', {
+                        this.$store.commit('menuList/SET_ACTION_POPUP', {
                             visible: false
                         })
-                        setTimeout(() => {
-                            this.$store.commit('groupList/SET_ACTION_POPUP', {
-                                visible: true,
-                                menuId: val.menuId
-                            })
-                        }, 100)
+                        this.$store.commit('groupList/SET_ACTION_POPUP', {
+                            visible: true,
+                            menuId: val.menuId
+                        })
                     }
                 })
             },

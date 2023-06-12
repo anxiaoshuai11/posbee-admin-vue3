@@ -6,7 +6,7 @@
                     <div>菜单分组</div>
                     <div class="d-flex align-items-center mt-8">
                         <span class="font-weight-bolder font-medium-4 mr-12">{{curFirstGroup.menuName}}</span>
-                        <Dropdown @edit="editFun(curFirstGroup.menuId)" @delete="deleteFun"></Dropdown>
+                        <Dropdown @edit="editFun(curFirstGroup.menuId)" @delete="deleteFun([curFirstGroup.menuId], 1)"></Dropdown>
                     </div>
                 </b-col>
                 <b-col lg="6" md="6" sm="12" class="d-flex align-items-center justify-content-end p-0">
@@ -45,7 +45,7 @@
                         v-if="item.menuId"
                         iconSize="16"
                         @edit="editFun(item.menuId)"
-                        @delete="deleteFun([item.menuId])">
+                        @delete="deleteFun([item.menuId], 2)">
                     </Dropdown>
                 </div>
             </draggable>
@@ -123,6 +123,10 @@
                             item.active = false
                             return item
                         })]
+                    }else {
+                        this.subgroupList = []
+                        //没有二级菜单的时候显示空
+                        this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {})
                     }
                 })
             },
@@ -132,7 +136,7 @@
                     menuId
                 })
             },
-            deleteFun(ids) {
+            deleteFun(ids, level) {
                 const {merchantDetail} = this
                 this.$bus.$emit('confirmModal', {
                     visible: true,
@@ -143,10 +147,19 @@
                             ids,
                             merchantId: merchantDetail.merchantId
                         }).then(res => {
+                            if(level === 1) {
+                                //一级分组
+                                this.$store.commit('recommend/SET_CUR_FIRST_GROUP', {})
+                                this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {})
+                                this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', {})
+                                this.$bus.$emit('menuListFirst')
+                            }else if(level === 2) {
+                                //二级分组
+                                this.getSecondMenuList()
+                            }
                             this.$message.success()
-                            this.getTertiaryMenuList()
                             hideModal()
-                            showSubmitLoading()
+                            showSubmitLoading(false)
                         })
                     }
                 })

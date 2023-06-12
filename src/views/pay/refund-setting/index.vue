@@ -2,12 +2,12 @@
     <div>
         <!-- 退款开关设置 -->
         <div class="default-card p-lg-40 p-md-40">
-            <LineTitle title="退款开关设置"></LineTitle>
+            <LineTitle :title="$t('refundSwitchSet')"></LineTitle>
             <b-row>
                 <b-col cols="12" lg="6" md="6" sm="6">
                     <b-card no-body class="border mt-1">
                         <b-table :items="refundSwitchList" :fields="refundSwitchData" responsive class="mb-0">
-                            <template v-slot:cell(name)="data">退款功能</template>
+                            <template v-slot:cell(name)="data">{{$t('refundFun')}}</template>
                             <template v-slot:cell()="data">
                                 <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
                             </template>
@@ -22,7 +22,7 @@
             <b-row>
                 <b-col cols="12" lg="6" md="6" sm="6">
                     <div class="d-flex justify-content-between">
-                        <LineTitle title="退款原因设置"></LineTitle>
+                        <LineTitle :title="$t('refundReasonSet')"></LineTitle>
                         <b-button class="w-94 mt-2" variant="outline-primary" @click="openDailog">{{ $t('edit')
                         }}</b-button>
                     </div>
@@ -64,20 +64,20 @@ export default {
     mixins: [sortTable],
     data() {
         this.tableColumns1 = [
-            { key: 'option', label: '退款原因' },
+            { key: 'option', label: this.$t('refundReason') },
         ]
         this.tableColumns = [
             { key: 'sort', label: '' },
-            { key: 'groupName', label: '退款原因' },
+            { key: 'groupName', label: this.$t('refundReason') },
             { key: 'actions', label: '' },
         ]
         return {
             refundReasonList: [],
             refundSwitchData: [
                 { key: 'name', label: '' },
-                { key: 'pickupEnable', label: '门店自提' },
-                { key: 'driveThruEnable', label: '车道自提' },
-                { key: 'deliveryEnable', label: '自营外卖' },
+                { key: 'pickupEnable', label: this.$t('pickup') },
+                { key: 'driveThruEnable', label: this.$t('carPickUp') },
+                { key: 'deliveryEnable', label: this.$t('delivery') },
             ],
             refundSwitchList: [
                 { deliveryEnable: false, driveThruEnable: false, pickupEnable: false }
