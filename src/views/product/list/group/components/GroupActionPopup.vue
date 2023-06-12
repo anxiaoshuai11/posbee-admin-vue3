@@ -342,6 +342,7 @@
             },
             getPidFun() {
                 const {pathForm} = this
+                console.log("=pathForm==", pathForm)
                 if (pathForm.secondGroup) {
                     return {
                         pid: pathForm.secondGroup.menuId,
@@ -355,7 +356,7 @@
                     }
                 }
                 return {
-                    pid: pathForm.menu.menuId,
+                    pid: pathForm.menu.id,
                     level: 1
                 }
             },
