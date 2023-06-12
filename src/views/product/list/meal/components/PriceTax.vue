@@ -149,17 +149,22 @@
             </b-form-radio>
         </div>
         <template v-if="taxExtendEnable === 0">
-            <div class="d-flex bgFAFAFF py-24 pl-20 ml-40 tax-extend">
+            <div class="d-flex flex-wrap bgFAFAFF pt-24 pb-8 pl-20 ml-40 tax-extend">
                 <b-form-checkbox
-                    class="mr-28 "
+                    class="mr-28 mb-16"
                     v-for="(item, index) in taxListMap"
                     v-model="taxIds"
                     :value="item.taxId"
                     :key="index"
                     @change="taxChangeFun"
                 >
-                    <span>{{item.taxName}}</span>
-                    <span v-if="item.taxRate">({{item.taxRate}}%)</span>
+                    <span>{{item.taxName}} </span>
+                    <!--统一税-->
+                    <span v-if="!item.isTaxExempt && item.type === 1">({{item.taxRate}}%)</span>
+                    <!--按就餐方式区分-->
+                    <span v-if="!item.isTaxExempt && item.type === 2">
+                        (堂食：{{item.dineInRate}}%，自提/车道自提：{{item.pickupRate}}%，外卖：{{item.deliveryRate}}%)
+                    </span>
                 </b-form-checkbox>
             </div>
         </template>

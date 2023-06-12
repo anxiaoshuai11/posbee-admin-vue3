@@ -105,10 +105,10 @@
             },
             priceTextFun() {
                 const {curItem} = this
-                if (curItem.priceStrategyType === 2) {
+                if(curItem.priceStrategyType === 1) {
+                    return `$${Number(curItem.basePrice) / 100}`
+                }else {
                     return `$${Number(curItem.minPrice) / 100} - $${Number(curItem.maxPrice) / 100}`
-                } else {
-                    return curItem.basePrice && `$${Number(curItem.basePrice) / 100}`
                 }
             },
             optionClassFun(level) {

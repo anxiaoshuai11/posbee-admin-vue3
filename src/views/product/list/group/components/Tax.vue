@@ -21,9 +21,9 @@
                 <span>{{item.text}}</span>
             </b-form-radio>
         </div>
-        <div class="px-40 ml-40 d-flex bgFAFAFF py-24 pl-20 tax-extend">
+        <div class="px-40 ml-40 d-flex flex-wrap bgFAFAFF pt-24 pb-8 pl-20 tax-extend">
             <b-form-checkbox
-                    class="mr-28"
+                    class="mr-28 mb-16"
                     v-for="(item, index) in taxListMap"
                     v-model="taxForm.taxIds"
                     :value="item.taxId"
@@ -31,8 +31,13 @@
                     @change="taxChangeFun"
                     :disabled="taxForm.taxExtengEnable === 1"
             >
-                <span>{{item.taxName}}</span>
-                <span v-if="item.taxRate">({{item.taxRate}}%)</span>
+                <span>{{item.taxName}} </span>
+                <!--统一税-->
+                <span v-if="!item.isTaxExempt && item.type === 1">({{item.taxRate}}%)</span>
+                <!--按就餐方式区分-->
+                <span v-if="!item.isTaxExempt && item.type === 2">
+                    (堂食：{{item.dineInRate}}%，自提/车道自提：{{item.pickupRate}}%，外卖：{{item.deliveryRate}}%)
+                </span>
             </b-form-checkbox>
         </div>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>

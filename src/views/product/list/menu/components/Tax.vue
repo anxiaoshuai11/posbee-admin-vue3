@@ -16,8 +16,13 @@
                     :key="index"
                     @change="taxChangeFun"
                 >
-                    <span>{{item.taxName}}</span>
-                    <span v-if="item.taxRate">({{item.taxRate}}%)</span>
+                    <span>{{item.taxName}} </span>
+                    <!--统一税-->
+                    <span v-if="!item.isTaxExempt && item.type === 1">({{item.taxRate}}%)</span>
+                    <!--按就餐方式区分-->
+                    <span v-if="!item.isTaxExempt && item.type === 2">
+                        (堂食：{{item.dineInRate}}%，自提/车道自提：{{item.pickupRate}}%，外卖：{{item.deliveryRate}}%)
+                    </span>
                 </b-form-checkbox>
             </b-col>
         </b-row>
