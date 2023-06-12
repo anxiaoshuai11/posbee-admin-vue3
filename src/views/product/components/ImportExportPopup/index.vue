@@ -18,7 +18,7 @@
                     </template>
                 </Tab>
                 <ImportMenu v-if="activeIndex === 0"></ImportMenu>
-                <ImportMealImage v-if="activeIndex === 1"></ImportMealImage>
+                <ImportMealImage v-if="activeIndex === 1" @closePopup="closePopup"></ImportMealImage>
             </b-col>
         </b-row>
     </PSidebar>

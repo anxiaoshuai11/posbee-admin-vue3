@@ -182,15 +182,19 @@
         watch: {
             visible(newVal) {
                 if (newVal) {
+
+                    this.searchFun(() => {
+                        this.selectedArr = this.defaultSelected
+                    })
+                }else {
+                    this.deleteList = []
+                    this.delData = []
+                    this.selectedArr = []
                     for (let key in this.$data) {
                         if (key !== 'visible') {
                             this[key] = this.$options.data()[key]
                         }
                     }
-                    this.deleteList = []
-                    this.searchFun(() => {
-                        this.selectedArr = this.defaultSelected
-                    })
                 }
             },
             selectedArr(newVal, oldVal) {

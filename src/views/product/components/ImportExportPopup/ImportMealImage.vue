@@ -242,7 +242,7 @@
             },
             //标记导入的状态
             setImportState(list) {
-                this.tableData = this.tableData.map(item => {
+                let table = this.tableData.map(item => {
                     let obj = list.find(val => val.index === item.index)
                     if (obj) {
                         //处理成功
@@ -253,6 +253,11 @@
                     }
                     return item
                 })
+                //所有的都导入之后，自动关闭导入导出弹窗
+                if(table.every(item => item.disabledInput)) {
+                    this.$emit('closePopup')
+                }
+                this.tableData = table
             },
             changeImageFun(e) {
                 Array.from(e.target.files).map(file => {
