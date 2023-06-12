@@ -11,7 +11,7 @@
                     v-for="item in options"
                     :key="item.menus.type"
                 >
-                    <div class="title">{{item.menus.label}}</div>
+                    <div class="title">{{ $t(`${item.menus.label}`)}}</div>
                     <div
                         class="itemWrp py-20 cursor-pointer user-select-none"
                         v-for="(obj, index) in item.list"
@@ -19,8 +19,8 @@
                         @click="$emit('clickItem', obj)"
                     >
                         <div class="menuWrp">
-                            <div class="text" v-if="obj.label">{{obj.label}}</div>
-                            <div class="remark">{{obj.remark}}</div>
+                            <div class="text" v-if="obj.label">{{ $t(`${obj.label}`)}}</div>
+                            <div class="remark">{{$t(`${obj.remark}`)}}</div>
                         </div>
                         <div class="iconWrp">
                             <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
