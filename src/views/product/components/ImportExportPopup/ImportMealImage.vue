@@ -2,13 +2,15 @@
     <section>
         <div class="d-flex flex-column justify-content-center mt-20vh" v-if="step === 1">
             <PDragUpload
-                class="m-auto"
-                ref="fileUpload"
-                type="image"
-                folder="product"
-                @upload="uploadFileFun"
-                needLocalUrl
-                :fileList.sync="fileList">
+                    :limit="10000"
+                    multiple
+                    class="m-auto"
+                    ref="fileUpload"
+                    type="image"
+                    folder="product"
+                    @upload="uploadFileFun"
+                    needLocalUrl
+                    :fileList.sync="fileList">`
             </PDragUpload>
             <div class="d-flex justify-content-center color999 mt-20">支持图片格式：JPG、BMP、PNG、GIF，文件大小：5MB以下</div>
         </div>
@@ -33,6 +35,7 @@
                                 class="file-input cursor-pointer"
                                 accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp"
                                 @input="changeImageFun"
+                                multiple
                             >
                         </b-button>
                     </b-col>
@@ -81,6 +84,10 @@
                                 <div>{{item.assMeal || '—'}}</div>
                                 <div class="color999" v-if="item.assMeal">匹配到 {{item.ids.length}} 个同名餐品</div>
                             </template>
+                            <template #cell(importState)="{item}">
+                                <span v-if="item.importState === 1">未找到对应的餐品</span>
+                                <span v-if="item.importState === 2">处理成功</span>
+                            </template>
                         </b-table>
                     </b-col>
                 </b-row>
@@ -111,6 +118,7 @@
                 {key: 'imageUrl', label: '图片'},
                 {key: 'name', label: '名称'},
                 {key: 'assMeal', label: '关联餐品'},
+                //importState  0为空，1为未匹配 2为匹配
                 {key: 'importState', label: '导入状态'},
             ]
             return {
@@ -128,9 +136,12 @@
         },
         computed: {
             ...mapState('user', ['merchantDetail']),
-            //可以选择的数组
+            //可以选择的数组(过滤已经上传和未匹配的)
             canCheckArr() {
-                return this.tableData.filter(item => !item.disabled)
+                return this.tableData.filter(item => {
+                    //非禁用并且匹配到的
+                    return !item.disabledCheck && item.ids?.length
+                })
             },
             isCheckAll: {
                 get() {
@@ -185,7 +196,8 @@
                         this.tableChecked.push(index)
                     } else {
                         obj.assMeal = ''
-                        obj.importState = '未找到对应的餐品'
+                        //未找到对应的餐品
+                        obj.importState = 1
                         obj.disabledCheck = true
                     }
                     this.tableData.push(obj)
@@ -196,6 +208,7 @@
                     return
                 }
                 this.submitLoading = true
+                //需要导入的列表
                 let importList = this.tableChecked.map(ind => {
                     return this.tableData.find(item => item.index === ind)
                 })
@@ -232,7 +245,8 @@
                 this.tableData = this.tableData.map(item => {
                     let obj = list.find(val => val.index === item.index)
                     if (obj) {
-                        item.importState = '处理成功'
+                        //处理成功
+                        item.importState = 2
                         item.disabledInput = true
                         item.disabledCheck = true
                         this.tableChecked = this.tableChecked.filter(ind => ind !== item.index)
@@ -241,22 +255,22 @@
                 })
             },
             changeImageFun(e) {
-                const file = e.target.files[0]
-                const limitMB = file.size / 1024 / 1024 < 5
-
-                if(!limitMB) {
-                    this.$message.error(`上传图片大小不能超过 5MB!`)
-                    return
-                }
-                const reader = new FileReader()
-                reader.readAsDataURL(file)
-                reader.onloadend = () => {
-                    this.uploadFileFun({
-                        name: file.name,
-                        base64Url: reader.result,
-                        file: file
-                    })
-                }
+                Array.from(e.target.files).map(file => {
+                    const limitMB = file.size / 1024 / 1024 < 5
+                    if(!limitMB) {
+                        this.$message.error(`上传图片大小不能超过 5MB!`)
+                        return
+                    }
+                    const reader = new FileReader()
+                    reader.readAsDataURL(file)
+                    reader.onloadend = () => {
+                        this.uploadFileFun({
+                            name: file.name,
+                            base64Url: reader.result,
+                            file: file
+                        })
+                    }
+                })
             },
             nameChangeFun(item) {
                 meal_image_import_list({
@@ -266,12 +280,14 @@
                     item.ids = res.ids
                     if (res.ids?.length) {
                         item.assMeal = item.name
-                        item.importState = ''
+                        //空
+                        item.importState = 0
                         item.disabledCheck = false
                         this.tableChecked.push(item.index)
                     } else {
                         item.assMeal = ''
-                        item.importState = '未找到对应的餐品'
+                        //未找到对应的餐品
+                        item.importState = 1
                         item.disabledCheck = true
                         this.tableChecked = this.tableChecked.filter(ind => ind !== item.index)
                     }

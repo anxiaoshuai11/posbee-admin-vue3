@@ -2,11 +2,13 @@
     <div>
         <el-upload
             drag
+            :limit="limit"
             :file-list="fileList"
             action="#"
             :accept="options.acceptText"
             :before-upload="beforeUploadFun"
             :show-file-list="false"
+            :multiple="multiple"
         >
             <div class="iconWrp" v-show="!fileList.length">
                 <feather-icon size="40" icon="PlusIcon" style="color: #D9D9D9"/>
@@ -64,6 +66,11 @@
             folder: {
                 type: String,
                 default: 'common-files'
+            },
+            //是否支持多选
+            multiple: {
+                type: Boolean,
+                default: false
             }
         },
         data() {
@@ -126,7 +133,8 @@
                 let obj = {
                     name: file.name,
                     url: '',
-                    file
+                    file,
+                    base64Url: ''
                 }
                 if (this.needLocalUrl) {
                     const reader = new FileReader();
@@ -143,7 +151,8 @@
                 if (this.limit === 1) {
                     this.$emit('update:fileList', [obj])
                 } else {
-                    //暂时支持单个文件上传
+                    //上传多个
+                    this.$emit('update:fileList', [...this.fileList, obj])
                 }
 
                 if (this.autoUpload) {
