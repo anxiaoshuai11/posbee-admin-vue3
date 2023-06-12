@@ -299,7 +299,8 @@
     "deleteTaxToolTip":"删除该税后，菜单、分组或者餐品中如果有使用到该选项，则税选项的配置将会移除，请谨慎操作",
     "taxSetToolTip":"请谨慎配置税配置项中每一个输入框及按钮，它将会影响您的税收入",
     "taxSwitchToolTip":"免税开关关闭后，菜单、分组或者餐品中如果有使用到免税选项，则税选项中的免税配置将会被移除。请谨慎操作",
-    "importantToolTip":"是否已经认真检查过？确认要保存吗？"
+    "importantToolTip":"是否已经认真检查过？确认要保存吗？",
+    "langToolTip":"该语言名称将会应用在点餐相关界面，会被服务员、客户所浏览"
 
   },
 
@@ -348,7 +349,8 @@
     "selectmenu":"请选择菜单",
     "inputmealDes":"请输入餐品描述",
     "inputmealStrate":"请输入餐品规格",
-    "inputchargeName":"请输入口味加料库名称"
+    "inputchargeName":"请输入口味加料库名称",
+    "inputDes":"输入描述"
   },
   "enterDeviceCodeMobile": "Please enter the phone number",
 
@@ -598,5 +600,17 @@
   "chargeName":"口味加料库名称",
   "charge":"口味加料库",
   "menugroup":"菜单分组",
-  "mealStrate":"餐品规格"
+  "mealStrate":"餐品规格",
+  "inputDefaultLang":"填入默认语言",
+  "empty":"清空",
+  "showRelated":"关联了{xx}个菜单分组：",
+  "confirmLangContent":"确认要清空【{xx}】输入框内容？",
+  "confirmInputContent":"【{xx}】确认要填入默认语言？",
+  "language":"语言",
+  "zh-hans":"简体中文",
+  "diy":"自定义",
+  "hasAddLang":"该语言已添加过",
+  "selectLang":"请选择语言",
+  "relatedMeal":"关联餐品：",
+  "relateMenuAndGroup":"关联菜单/分组:"
 }

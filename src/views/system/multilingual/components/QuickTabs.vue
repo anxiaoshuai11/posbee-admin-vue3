@@ -4,7 +4,7 @@
             <b-row>
                 <b-col cols="12" lg="3" md="4">
                     <!--备注-->
-                    <b-form-group label="备注" label-for="input-default">
+                    <b-form-group :label="$t('remark')" label-for="input-default">
                         <b-form-input v-model="name" />
                     </b-form-group>
                 </b-col>
@@ -26,21 +26,21 @@
                 <template #header>
                     <div class="d-flex align-items-center">
                         <div class="mr-2">{{ item.name }}</div>
-                        <div v-if="item.name !== '默认内容'">
+                        <div v-if="item.name !== $t('defalutContent')">
                             <el-dropdown trigger="click">
                                 <span class="el-dropdown-link">
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(item)">填入默认语言</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(item)">清空</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleReset(item)">{{$t('inputDefaultLang')}}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(item)">{{$t('empty')}}</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>
                     </div>
                 </template>
                 <template slot-scope="scope">
-                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
+                    <b-form-input v-if="item.name !== $t('defalutContent')" v-model="scope.row[item.id]"
                         @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
                     <div v-else>{{ scope.row.name }}</div>
 
@@ -88,7 +88,7 @@ export default {
     watch: {
         list(res) {
             this.showTable = false
-            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            this.tableColumns = [{ name: this.$t('defalutContent'), key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
             setTimeout(() => {
                 this.showTable = true
             }, 100); 
@@ -184,7 +184,7 @@ export default {
         handleEmpty(val) {
             this.$bus.$emit('confirmModal', {
                 visible: true,
-                content: `确认要清空【${val.name}】输入框内容？`,
+                content: this.langReplace(this.$t('confirmEmptyContent'), val.name),
                 confirmCallback: () => {
                     this.$bus.$emit('confirmModal', { visible: false, })
                     let data = {
@@ -204,7 +204,7 @@ export default {
         handleReset(val) {
             this.$bus.$emit('confirmModal', {
                 visible: true,
-                content: `【${val.name}】确认要填入默认语言？`,
+                content: this.langReplace(this.$t('confirmInputContent'), val.name),
                 confirmCallback: () => {
                     this.$bus.$emit('confirmModal', { visible: false, })
                     let data = {
