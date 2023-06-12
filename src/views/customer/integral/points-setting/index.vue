@@ -48,36 +48,34 @@
                     @change="pointsSwitchChange(2, redeemEnable)">
                 </b-form-checkbox>
             </div>
-            <div class="mt-2 font-small-2 color999">如果关闭该功能后，则客户下单的时候将无法使用积分抵现</div>
+            <div class="mt-2 font-small-2 color999">{{ $t('creditSwitchTip') }}</div>
         </div>
         <!--积分规则-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
-            <LineTitle title="积分规则"></LineTitle>
+            <LineTitle :title="$t('pointRule')"></LineTitle>
             <validation-provider #default="{ errors }" name="earnNum" rules="positive">
                 <div class="d-flex align-items-center mt-2">
-                    <div class="color333 mr-1">下单获取</div>
+                    <div class="color333 mr-1">{{ $t('orderACQ') }}</div>
                     <b-input-group prepend="$" class="input-group-merge w-220">
-                        <b-form-input type="number" v-model="earnNum" placeholder="多少钱获取积分" />
+                        <b-form-input type="number" v-model="earnNum" :placeholder="$t('placeholder.howMoneyGet')" />
                     </b-input-group>
-                    <div class="mx-2"> = 1 积分 </div>
+                    <div class="mx-2"> = {{ $t('onePoints') }} </div>
                 </div>
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
-            <div class="color999 mt-2 font-small-2">客户下单后，以实付金额计算，按照以上的配置获取到对应的积分。<br />
-                如配置$10=1积分(不满10元不获取积分),则客户下单实付金额为$33,则获取到3积分
+            <div class="color999 mt-2 font-small-2">{{ $t('pointCoinRuleTip') }}
             </div>
             <validation-provider #default="{ errors }" name="redeemNum" rules="positive">
                 <div class="d-flex align-items-center mt-2">
-                    <div class="color333 mr-1">下单抵现</div>
-                    <b-input-group append="积分" class="input-group-merge w-220">
-                        <b-form-input type="number" v-model="redeemNum" placeholder="多少积分抵扣一块钱" />
+                    <div class="color333 mr-1">{{$t('orderCredit')}}</div>
+                    <b-input-group :append="$t('integral')" class="input-group-merge w-220">
+                        <b-form-input type="number" v-model="redeemNum" :placeholder="$t('placeholder.howMoneyCut')" />
                     </b-input-group>
-                    <div class="mx-2"> = $1 </div>
+                    <div class="mx-2"> = {{ '$' + $t('one') }} </div>
                 </div>
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
-            <div class="color999 mt-2 font-small-2">客户下单时，可以使用积分抵现。抵现比例按照以上的配置进行抵现。<br />
-                如配置200积分=$1(不满200积分不进行抵现),则客户积分330,则可以抵现1元,剩余130积分</div>
+            <div class="color999 mt-2 font-small-2">{{ $t('pointCreditTip') }}</div>
             <!--保存-->
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
         </div>
@@ -85,8 +83,8 @@
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('integralExpirationRule')"></LineTitle>
             <b-form-group class="mt-2">
-                <b-form-radio v-model="expireType" value="1">积分不会过期，可永久使用</b-form-radio>
-                <b-form-radio class="mt-2" v-model="expireType" value="2">积分会过期，需要配置清零日期</b-form-radio>
+                <b-form-radio v-model="expireType" value="1">{{$t('notPointAging')}}</b-form-radio>
+                <b-form-radio class="mt-2" v-model="expireType" value="2">{{ $t('hasPointAging') }}</b-form-radio>
             </b-form-group>
             <!-- 设定时间 -->
             <div v-show="expireType === '2'">
@@ -105,12 +103,12 @@
         <!--订单退款自动扣除客户积分-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <div class="d-flex color333 flex-start">
-                <LineTitle title="订单退款自动扣除客户积分"></LineTitle>
+                <LineTitle :title="$t('refundAutoCheck')"></LineTitle>
                 <b-form-checkbox class="ml-1" v-model="orderRefundDeductEnable" switch inline
                     @change="pointsSwitchChange(3, orderRefundDeductEnable)">
                 </b-form-checkbox>
             </div>
-            <div class="mt-2 font-small-2 color999">如果关闭该功能后，则客户订单退款时将不会自动扣除客户积分</div>
+            <div class="mt-2 font-small-2 color999">{{ $t('closedAutoSwitch') }}</div>
         </div>
     </div>
 </template>

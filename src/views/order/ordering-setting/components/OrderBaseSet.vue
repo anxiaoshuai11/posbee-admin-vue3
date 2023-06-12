@@ -37,7 +37,7 @@
             <validation-observer #default="{ invalid }">
                 <LineTitle :title="$t('numberManage')"></LineTitle>
                 <div class="d-flex align-items-center mt-2">
-                    <div class="color333 mr-1">{{ $t('numberManageTip') }}</div>
+                    <div class="color333 mr-1"> {{ $t('template.numberManageTip') }} </div>
                     <validation-provider #default="{ errors }" :name="$t('startNum')" rules="positive|integer|between:1,999">
                         <b-form-input class="w-112" id="startNum" type="number" v-model="propertyPrarms.startNum"
                             placeholder="1~999" />

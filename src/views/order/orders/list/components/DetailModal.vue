@@ -111,7 +111,7 @@
                 </b-form>
             </div>
             <div class="line mt-1 mb-1"></div>
-            <div v-if="formData.orderRefundVO.length !== 0">
+            <div v-if="formData.orderRefundVO && formData.orderRefundVO.length !== 0">
                 <LineTitle :title="$t('refundDetails')"></LineTitle>
                 <b-form @submit.prevent class="mt-1" v-for="(refundVo, index) in formData.orderRefundVO" :key="index">
                     <b-row>

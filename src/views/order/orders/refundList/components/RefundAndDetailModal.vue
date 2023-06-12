@@ -15,7 +15,7 @@
               </b-input-group>
             </b-form-group>
             <small v-if="formData && formData.subTotal" class="color999">
-              {{ $t('actuallyPaid') }}: $ {{ formData.subTotal }}，
+              {{ $t('actuallyPaid') }}: {{ '$' + formData.subTotal }}，
               {{ $t('upToReturn') }}
               <span v-if="!formData.refundStatus" class="colorFF3A3A">$ {{ formData.subTotal }}</span>
               <span v-else class="colorFF3A3A">$ {{ refunInfo.balanceAmount }}</span>
@@ -26,7 +26,7 @@
                 @input="refundOptionChange" />
             </b-form-group>
             <b-form-group :label="$t('otherReason')" class="mt-2" v-show="refundOtherReason">
-              <b-form-input :placeholder="$('placeholder.enterContent')" v-model="otherRefundReason" />
+              <b-form-input :placeholder="$t('placeholder.enterContent')" v-model="otherRefundReason" />
             </b-form-group>
 
             <b-form-group :label="$t('refundWay')" class="mt-2">
@@ -147,7 +147,7 @@
               </b-form>
             </div>
             <div class="line mt-1 mb-1"></div>
-            <div v-if="formData.orderRefundVO.length !== 0">
+            <div v-if="formData.orderRefundVO && formData.orderRefundVO.length !== 0">
               <LineTitle :title="$t('refundDetails')"></LineTitle>
               <b-form @submit.prevent class="mt-1" v-for="(refundVo, index) in formData.orderRefundVO" :key="index">
                 <b-row>

@@ -1,29 +1,29 @@
 <template>
     <Modal
         v-model="visible"
-        title="重要提示"
+        :title="$t('importantTitle')"
         size="md"
-        confirmText="确认"
+        :confirmText="$t('confirmBtn')"
         @confirm="confirmFun"
         @cancel="visible = false">
         <b-row class="d-flex justify-content-center my-40">
             <b-col lg="8" md="11" sm="12">
-                <div class="font-weight-bolder font-medium-2 mb-32">确认要导入客户？</div>
-                <div class="font-medium-1">导入方式</div>
+                <div class="font-weight-bolder font-medium-2 mb-32">{{ $t('confirmImportCust') }}</div>
+                <div class="font-medium-1">{{ $t('importWay') }}</div>
                 <b-form-group>
                     <b-form-radio
                         class="mt-20"
                         name="export-mode"
                         :value="1"
                         @change="typeChangeFun"
-                    >过滤相同电话号码数据
+                    >{{ $t('filterSameMobile') }}
                     </b-form-radio>
                     <b-form-radio
                         class="mt-20"
                         name="export-mode"
                         :value="2"
                         @change="typeChangeFun"
-                    >更新相同电话号码数据
+                    >{{$t('updateSameMobile')}}
                     </b-form-radio>
                 </b-form-group>
             </b-col>
@@ -59,7 +59,7 @@
             confirmFun({showSubmitLoading}) {
                 if(!this.importType) {
                     this.$message.show({
-                        title: '请选择导入方式',
+                        title: this.$t('selectedImportWay'),
                         icon: 'none',
                         variant: 'secondary'
                     })

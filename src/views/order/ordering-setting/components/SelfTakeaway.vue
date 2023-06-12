@@ -126,7 +126,7 @@ export default {
                 deliveryFee: null,
                 deliveryTime: 30
             },
-            dialogTitle: $t('deliverArea'),
+            dialogTitle: this.$t('deliverArea'),
 
         }
     },
@@ -237,7 +237,7 @@ export default {
         // 打开modal
         editDialog() {
             this.dialogVisible = true
-            this.dialogTitle = $t('deliverArea')
+            this.dialogTitle = this.$t('deliverArea')
             this.$nextTick(() => {
                 this.singleMap()
             })
@@ -255,7 +255,7 @@ export default {
                 if (!success) {
                     return
                 }
-                if (this.dialogTitle === $t('deliverArea')) {
+                if (this.dialogTitle === this.$t('deliverArea')) {
                     data = {
                         ...this.list,
                         optionId: ''

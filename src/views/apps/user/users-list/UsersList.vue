@@ -1,7 +1,7 @@
 <template>
     <div class="default-card pb-24">
         <div class="w-100 px-40 pt-40 d-flex justify-content-between">
-            <SubTitle title="客户管理"></SubTitle>
+            <SubTitle :title="$t('customerManagement')"></SubTitle>
             <div class="d-flex align-items-center justify-content-end">
                 <!-- <b-form-input
                    v-model="searchQuery"
@@ -18,9 +18,9 @@
                         <span class="text-nowrap">{{ $t('addCustomer') }}</span>
                     </b-button>
                 </b-link>
-                <b-dropdown id="dropdown-1" text="批量操作" variant="primary" class="m-md-2">
-                    <b-dropdown-item @click="$refs.ImportUserPopup.visible = true">导入</b-dropdown-item>
-                    <b-dropdown-item @click="exportFun">导出</b-dropdown-item>
+                <b-dropdown id="dropdown-1" :text="$t('batchActions')" variant="primary" class="m-md-2">
+                    <b-dropdown-item @click="$refs.ImportUserPopup.visible = true">{{$t('import')}}</b-dropdown-item>
+                    <b-dropdown-item @click="exportFun">{{ $t('export') }}</b-dropdown-item>
                 </b-dropdown>
             </div>
         </div>
@@ -37,13 +37,13 @@
                 </b-col>
                 <b-col cols="12" md="4">
                     <!--客户类型-->
-                    <b-form-group label="客户类型" label-for="input-default">
+                    <b-form-group :label="$t('customerType')" label-for="input-default">
                         <v-select
                             v-model="type"
                             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                             label="label"
                             :options="typeOPtions" :clearable="false"
-                            placeholder="客户类型"
+                            :placeholder="$t('customerType')"
                         />
                     </b-form-group>
                 </b-col>
@@ -266,9 +266,9 @@
                     {key: 'username', label: this.$t('userName'), sortable: true},
                     //Mobile
                     {key: 'mobile', label: this.$t('mobile')},
-                    {key: 'type', label: "客户类型"},
+                    {key: 'type', label: this.$t('customerType')},
                     {key: 'emil', label: this.$t('email')},
-                    {key: 'inter', label: "积分"},
+                    {key: 'inter', label: this.$t('integral')},
                     //Visit Nums
                     {key: 'visitNum', label: this.$t('activeNums')},
                     //First Active Time
@@ -279,8 +279,8 @@
                     {key: 'actions', label: this.$t('actions'),},
                 ],
                 typeOPtions: [
-                    {label: '普通客户', value: 1},
-                    {label: '注册会员', value: 2},
+                    {label: this.$t('commomCust'), value: 1},
+                    {label: this.$t('registerMember'), value: 2},
                 ]
             }
         },

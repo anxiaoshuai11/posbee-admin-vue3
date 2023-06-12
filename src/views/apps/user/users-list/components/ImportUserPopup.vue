@@ -7,23 +7,23 @@
                         <div class="d-flex flex-column align-items-center mt-10vh">
                             <PDragUpload ref="fileUpload" :fileList.sync="fileList">
                                 <template slot="upload-text">
-                                    <div class="el-upload__text mt-20">将Excel文件拖到此，或者<em> 点击上传</em></div>
+                                    <div class="el-upload__text mt-20">{{ $t('importToolTip') }}<em> {{ $t('clickImport') }}</em></div>
                                 </template>
                             </PDragUpload>
-                            <b-button variant="flat-primary" class="p-0 mt-40" @click="downloadTemplateFun">下载客户模版</b-button>
+                            <b-button variant="flat-primary" class="p-0 mt-40" @click="downloadTemplateFun">{{ $t('downCustTemplete') }}</b-button>
                             <div class="d-flex">
                                 <b-button
                                     class="px-40 mt-90 cancel-btn"
                                     variant="outline-primary"
                                     @click="closePopup"
-                                >关闭
+                                >{{ $t('closeBtn') }}
                                 </b-button>
                                 <b-button
                                     class="ml-40 px-40 mt-90"
                                     variant="primary"
                                     :disabled="nextDisabled"
                                     @click="$refs.ConfirmModal.visible = true"
-                                >确认导入
+                                >{{ $t('confirImport') }}
                                 </b-button>
                             </div>
                         </div>

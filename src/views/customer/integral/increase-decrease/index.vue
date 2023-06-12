@@ -4,9 +4,9 @@
             <b-form  @submit.prevent="onSubmit">
                 <b-row>
                     <b-col cols="12" md="4">
-                        <b-form-group label="客户手机号">
+                        <b-form-group :label="$t('customerMobile')">
                             <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" rules="required">
-                                <b-form-input v-model="mobile" type="number" required placeholder="必填，正确的客户手机号"
+                                <b-form-input v-model="mobile" type="number" required :placeholder="$t('placeholder.enterCustomerPhone')"
                                     @blur="onFocus"></b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
@@ -14,13 +14,13 @@
                     </b-col>
                     <b-col>
                         <span class="form-text color695AFF mt-3" v-if="customerInfo">
-                            {{ customerInfo.username }}(剩余积分{{ customerInfo.totalPoints ? customerInfo.totalPoints : 0 }})
+                            {{ customerInfo.username }}({{ $t('excess')}}{{ customerInfo.totalPoints ? customerInfo.totalPoints : 0 }})
                         </span>
                     </b-col>
                 </b-row>
                 <b-row>
                     <b-col cols="12" md="4">
-                        <b-form-group class="mt-1" label="增减类型">
+                        <b-form-group class="mt-1" :label="$t('addAndReduceType')">
                             <v-select v-model="orderStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                                 label="label" :options="orderStatusOPtions" :clearable="false" />
                         </b-form-group>
@@ -28,10 +28,10 @@
                 </b-row>
                 <b-row>
                     <b-col cols="12" md="4">
-                        <b-form-group label="积分值">
+                        <b-form-group :label="$t('inteValue')">
                             <validation-provider #default="{ errors }" name="points" vid="points"
                                 rules="required|positive|integer">
-                                <b-form-input v-model="points" type="number" required placeholder="积分值"></b-form-input>
+                                <b-form-input v-model="points" type="number" required :placeholder="$t('inteValue')"></b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </b-form-group>
@@ -39,8 +39,8 @@
                 </b-row>
                 <b-row>
                     <b-col cols="12" md="4">
-                        <b-form-group label="备注">
-                            <b-form-input v-model="note" required placeholder="备注说明"></b-form-input>
+                        <b-form-group :label="$t('remark')">
+                            <b-form-input v-model="note" required :placeholder="$t('remarkExplain')"></b-form-input>
                         </b-form-group>
                     </b-col>
                 </b-row>
@@ -65,10 +65,10 @@ export default {
             points: '',
             mobile: '',
             orderStatusOPtions: [
-                { label: '增加', value: 1 },
-                { label: '减少', value: 2 }
+                { label: this.$t('increase'), value: 1 },
+                { label: this.$t('reduce'), value: 2 }
             ],
-            orderStatus: { label: '增加', value: 1 },
+            orderStatus: { label: this.$t('increase'), value: 1 },
             customerInfo: null
 
         }
@@ -96,7 +96,7 @@ export default {
                     this.customerInfo = res
                 } else {
                     this.$message.show({
-                        title: '该客户不存在',
+                        title: this.$t('customer404'),
                         icon: 'none',
                         variant: 'secondary'
                     })
@@ -109,7 +109,7 @@ export default {
                 if (success) {
                     if (!this.customerInfo) {
                         this.$message.show({
-                            title: '该客户不存在',
+                            title: this.$t('customer404'),
                             icon: 'none',
                             variant: 'secondary'
                         })

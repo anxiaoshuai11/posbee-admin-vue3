@@ -1,10 +1,10 @@
 <template>
   <div class="default-card pb-24">
     <div class="w-100 px-40 pt-40 d-flex justify-content-between">
-      <SubTitle title="黑名单"></SubTitle>
+      <SubTitle :title="$t('blackList')"></SubTitle>
       <div>
-        <b-button class="mr-2" size="md" variant="primary" @click="$refs.addModal.isAddModal = true">添加黑名单</b-button>
-        <b-button size="md" variant="primary" @click="removeBtn(0)">解除黑名单</b-button>
+        <b-button class="mr-2" size="md" variant="primary" @click="$refs.addModal.isAddModal = true">{{$t('addBlackList')}}</b-button>
+        <b-button size="md" variant="primary" @click="removeBtn(0)">{{$t('removeBlackList')}}</b-button>
       </div>
     </div>
     <!-- search form-->
@@ -46,8 +46,8 @@
       </template>
       <!-- Column: Actions -->
       <template #cell(actions)="{ item }">
-        <b-button variant="flat-primary" class="p-0" @click="editbtn(item)">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="removeBtn([item.id])">解除黑名单</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="editbtn(item)">{{$t('edit')}}</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="removeBtn([item.id])">{{$t('removeBlackList')}}</b-button>
       </template>
     </b-table>
     <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => { }" />
@@ -139,7 +139,7 @@ export default {
       let ids = id || this.tableChecked
       if (!ids.length) {
         this.$message.show({
-          title: '请先勾选相关内容',
+          title: this.$t('selectedItems'),
           icon: 'none',
           variant: 'secondary'
         })
@@ -148,7 +148,7 @@ export default {
       console.log(ids, 'remove');
       this.$bus.$emit('confirmModal', {
         visible: true,
-        content: '确认要将客户解除黑名单？解除后客户将可以正常使用客户相关功能',
+        content: this.$t('removeBlackTip'),
         confirmCallback: ({ hideModal, showSubmitLoading }) => {
           showSubmitLoading(true)
           customer_black_delete({
