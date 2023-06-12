@@ -311,7 +311,23 @@
     "confirmReceive":"确认要接单？",
     "refundSuccessTip":"预计3-5个工作日，退款金额将返回到客户帐上",
     "onlineLangTip":"*如果开启多语言切换功能，则点餐页面会提供切换语言的功能",
-    "pushBlackListTip":"*添加为黑名单后，该手机号将无法进行点餐、等位、预约等操作，请谨慎操作"
+    "pushBlackListTip":"*添加为黑名单后，该手机号将无法进行点餐、等位、预约等操作，请谨慎操作",
+    "payWaySet":"支持配置客户点餐订单支付时可以使用的支付方式",
+    "taxAndTipAndPackage":"支持配置税、小费、打包费等费用信息",
+    "refundSetting":"提供退款开关的展示、退款原因的设置",
+    "managerCust":"可以查看、管理客户",
+    "blackManager":"管理黑名单用户",
+    "customerTagManager":"提供客户标签设置",
+    "pointManager":"支持查看客户的积分明细",
+    "pointSetManager":"提供积分的规则设置",
+    "pointA&R":"如果客户积分出现异常或者需要进行调整,提供给管理员手动增减客户积分功能",
+    "SMSManager":"支持查看给客户发送的信息记录",
+    "userInfoEdit":"支持修改账号的昵称、邮箱、手机号、密码",
+    "lookRecord":"提供查看套餐信息、账单记录",
+    "deceivedManager":"支持设备管理",
+    "mutliManger":"提供餐品、就餐方式、单品备注、退款原因、进行多语言管理",
+    "multiImportTip":"提供了多语言的导入、导出功能",
+    "supportPrint":"支持打印机管理"
   },
 
   "position": {
@@ -765,5 +781,15 @@
   "remarkExplain":"备注说明",
   "increase":"增加",
   "reduce":"减少",
-  "customer404":"该客户不存在"
+  "customer404":"该客户不存在",
+  "customerList":"客户列表",
+  "integrateSystem":"积分系统",
+  "integrateDetail":"积分明细",
+  "ruleSetting":"规则设置",
+  "pointAddAndReduce":"积分增减",
+  "smsRecord":"短信记录",
+  "multiLang":"多语言",
+  "multiLangManager":"多语言管理",
+  "importAndExport":"导入/导出",
+  "print":"打印机"
 }
