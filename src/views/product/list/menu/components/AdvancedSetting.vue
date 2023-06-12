@@ -176,24 +176,30 @@
                         this[key] = newVal[key]
                     }
                 }
+                this.getSalesClass()
             }
         },
         methods: {
             resetData() {
                 Object.assign(this.$data, this.$options.data())
-                this.getSalesClass()
                 this.productPrintingList()
+                //新建
+                if(!this.initData?.name) {
+                    this.getSalesClass()
+                }
             },
             //获取销售分类
             getSalesClass() {
-                salesclass_list(this.merchantDetail.merchantId).then(res => {
-                    const {initData} = this
+                const {initData, salesClassId, merchantDetail} = this
+
+                salesclass_list(merchantDetail.merchantId).then(res => {
                     //编辑的时候回填
-                    if (initData?.salesClassId) {
+                    if (salesClassId) {
                         this.salesClassId = res.find(item => item.id === initData.salesClassId)
                     } else {
-                        //如果salesClassId有默认值，则无需重新赋值
-                        if (res.length && !this.salesClassId) {
+                        //如果是编辑，则不是默认选择第一个，直接显示空
+                        if(!initData.name) {
+                            //默认选中第一个
                             this.salesClassId = this.oldSalesClass = res[0]
                         }
                     }
