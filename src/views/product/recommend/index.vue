@@ -40,8 +40,8 @@
                         :curItem="item"
                         :title="item.name"
                         @sortBtn="sortVisible = true"
-                        @newMealBtn="newMealBtnFun('new')"
-                        @selectMealBtn="newMealBtnFun('select')"
+                        @newMealBtn="newMealBtnFun('new', item)"
+                        @selectMealBtn="newMealBtnFun('select', item)"
                     >
                     </TableHeader>
                     <Table
@@ -205,9 +205,9 @@
             },
             curFirstGroup: {
                 handler(newVal) {
-                    const {curSecondGroup} = this
+                    const {curSecondGroup, checkAllMenu} = this
                     //如果下一级有选项，则当前代码不执行
-                    if(curSecondGroup.hasOwnProperty('menuId')) {
+                    if(curSecondGroup.hasOwnProperty('menuId') || checkAllMenu) {
                         return
                     }
                     if (newVal.menuId) {
@@ -223,7 +223,10 @@
             },
             //二级
             curSecondGroup(newVal) {
-                const {curFirstGroup, curTertiaryGroup} = this
+                const {curFirstGroup, curTertiaryGroup, checkAllMenu} = this
+                if(checkAllMenu) {
+                    return
+                }
                 //如果下一级有选项，则当前代码不执行
                 if(!newVal.hasOwnProperty('menuId') && curTertiaryGroup.hasOwnProperty('menuId')) {
                     return
@@ -242,6 +245,10 @@
             },
             //三级
             curTertiaryGroup(newVal) {
+                const {checkAllMenu} = this
+                if(checkAllMenu) {
+                    return
+                }
                 if(!newVal.hasOwnProperty('menuId')) {
                     return
                 }
@@ -353,7 +360,15 @@
                 }
             },
             //添加餐品
-            newMealBtnFun(type) {
+            newMealBtnFun(type, val) {
+                if(val) {
+                    //一级分组
+                    this.$store.commit('recommend/SET_CUR_FIRST_GROUP', {
+                        childs: val.childMenuList,
+                        menuId: val.id,
+                        menuName: val.name
+                    })
+                }
                 this.btnType = type
                 this.$refs.SelectedGroupModal.visible = true
             },

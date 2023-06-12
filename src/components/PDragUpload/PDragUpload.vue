@@ -10,8 +10,9 @@
         >
             <div class="iconWrp" v-show="!fileList.length">
                 <feather-icon size="40" icon="PlusIcon" style="color: #D9D9D9"/>
-                <div class="el-upload__text mt-20" v-if="!$slots['upload-text']">将{{options.typeName}}拖到此处，或<em>
-                    点击上传</em></div>
+                <div class="el-upload__text mt-20" v-if="!$slots['upload-text']">
+                    将{{options.typeName}}拖到此处，或<em>点击上传</em>
+                </div>
                 <!--自定义上传输入框的文案-->
                 <slot name="upload-text"></slot>
             </div>
@@ -81,7 +82,7 @@
                 return {
                     typeName: this.isImage ? '图片' : '文件',
                     acceptText: accept ? accept : (type === 'image' ? 'image/jpeg,image/jpg,image/png,image/gif,image/bmp' : '.xlsx,.xls'),
-                    limitMB: this.isImage ? 20 : 40
+                    limitMB: this.isImage ? 5 : 20
                 }
             }
         },
@@ -114,7 +115,11 @@
                 }
 
                 if (!limitMB) {
-                    this.$message.error(`上传文件大小不能超过 ${this.options.limitMB}MB!`)
+                    if(this.isImage) {
+                        this.$message.error(`上传图片大小不能超过 ${this.options.limitMB}MB!`)
+                    }else{
+                        this.$message.error(`上传文件大小不能超过 ${this.options.limitMB}MB!`)
+                    }
                     return false
                 }
 
