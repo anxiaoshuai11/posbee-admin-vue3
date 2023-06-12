@@ -129,6 +129,7 @@
                     mealName: this.kewords,
                     priceStrategyType: this.priceStrategyType
                 }).then(res => {
+                    this.allTableMealIds = []
                     this.tableData = this.setContractionFun(res)
                 })
             },
