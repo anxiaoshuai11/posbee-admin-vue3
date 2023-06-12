@@ -300,8 +300,10 @@
     "taxSetToolTip":"请谨慎配置税配置项中每一个输入框及按钮，它将会影响您的税收入",
     "taxSwitchToolTip":"免税开关关闭后，菜单、分组或者餐品中如果有使用到免税选项，则税选项中的免税配置将会被移除。请谨慎操作",
     "importantToolTip":"是否已经认真检查过？确认要保存吗？",
-    "langToolTip":"该语言名称将会应用在点餐相关界面，会被服务员、客户所浏览"
-
+    "langToolTip":"该语言名称将会应用在点餐相关界面，会被服务员、客户所浏览",
+    "importToolTip":"将Excel文件拖到此，或者",
+    "importingTip":"您可以先导出已存在的语言，然后进行修改后上传。",
+    "importReplace":"上传后将会把已有的语言包替换为最新的内容，请再次确认"
   },
 
   "position": {
@@ -607,6 +609,10 @@
   "hasAddLang":"该语言已添加过",
   "selectLang":"请选择语言",
   "relatedMeal":"关联餐品：",
-  "relateMenuAndGroup":"关联菜单/分组:"
-  
+  "relateMenuAndGroup":"关联菜单/分组:",
+  "multLangImport":"多语言导入",
+  "clickImport":"点击上传",
+  "downMultLang":"下载多语言",
+  "importAndGo":"上传并继续",
+  "confirmUpload":"确认上传"
 }
