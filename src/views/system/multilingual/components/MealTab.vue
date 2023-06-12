@@ -5,26 +5,26 @@
                 <template #header>
                     <div class="d-flex align-items-center">
                         <div class="mr-2">{{ item.name }}</div>
-                        <div v-if="item.name !== '默认内容'">
+                        <div v-if="item.name !== $t('defalutContent')">
                             <el-dropdown trigger="click">
                                 <span class="el-dropdown-link">
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(item)">填入默认语言</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(item)">清空</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleReset(item)">{{$t('inputDefaultLang')}}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(item)">{{$t('empty')}}</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>
                     </div>
                 </template>
                 <template slot-scope="scope">
-                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
+                    <b-form-input v-if="item.name !== $t('defalutContent')" v-model="scope.row[item.id]"
                         @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
                     <div v-else class="d-flex">
                         {{ scope.row.name }}
                         <el-popover width="250" v-if="spancellNum(tableData)[scope.row.name] && spancellNum(tableData)[scope.row.name] > 1" placement="top" trigger="hover" >
-                            <h6>关联了{{ spanCellPath(scope.row.paths).length }}个菜单分组:</h6>
+                            <h6> {{langReplace($t('showRelated'), String(spanCellPath(scope.row.paths).length) )}}</h6>
                             <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" :data-id="curUpdateKey"
                                 class="text-primary mb-1">{{ el }}</div>
                             <div slot="reference" class="popover-icon ml-8"></div>
@@ -74,7 +74,7 @@ export default {
     watch: {
         list(res) {
             this.showTable = false
-            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            this.tableColumns = [{ name: this.$t('defalutContent'), key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
             setTimeout(() => {
                 this.showTable = true
             }, 100); 
@@ -176,7 +176,7 @@ export default {
         handleEmpty(val) {
             this.$bus.$emit('confirmModal', {
                 visible: true,
-                content: `确认要清空【${val.name}】输入框内容？`,
+                content: this.langReplace(this.$t('confirmEmptyContent'), val.name),
                 confirmCallback: () => {
                     this.$bus.$emit('confirmModal', { visible: false, })
                     let data = {
@@ -195,7 +195,7 @@ export default {
         handleReset(val) {
             this.$bus.$emit('confirmModal', {
                 visible: true,
-                content: `【${val.name}】确认要填入默认语言？`,
+                content: this.langReplace(this.$t('confirmInputContent'), val.name),
                 confirmCallback: () => {
                     this.$bus.$emit('confirmModal', { visible: false, })
                     let data = {
@@ -243,6 +243,12 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+
+::v-deep .el-table td.el-table_cell div{
+    display: flex !important;
+    align-items: center !important;
+}
+
 .tableBox {
     margin-bottom: 20px;
 }

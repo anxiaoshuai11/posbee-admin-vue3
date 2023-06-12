@@ -5,45 +5,45 @@
             <b-row>
                 <!--菜单名称-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 0">
-                    <b-form-group label="菜单名称">
-                        <b-form-input v-model="form.meunname" placeholder="请输入菜单名称" />
+                    <b-form-group :label="$t('menuName')">
+                        <b-form-input v-model="form.meunname" :placeholder="$t('placeholder.inputmenuName')" />
                     </b-form-group>
                 </b-col>
                 <!--菜单分组名称-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 1">
-                    <b-form-group label="菜单分组名称">
-                        <b-form-input v-model="form.menugroup" placeholder="请输入菜单分组名称" />
+                    <b-form-group :label="$t('menugroupName')">
+                        <b-form-input v-model="form.menugroup" :placeholder="$t('placeholder.inputmenugroupName')" />
                     </b-form-group>
                 </b-col>
                 <!--餐品名称-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2 || meunTabIndex === 3 || meunTabIndex === 4">
-                    <b-form-group label="餐品名称">
-                        <b-form-input v-model="form.mealname" placeholder="请输入餐品名称" />
+                    <b-form-group :label="$t('mealName')">
+                        <b-form-input v-model="form.mealname" :placeholder="$t('placeholder.inputmenugroupName')" />
                     </b-form-group>
                 </b-col>
                 <!--菜单名称 下拉框-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2">
-                    <b-form-group label="菜单">
+                    <b-form-group :label="$t('menu')">
                         <v-select :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" v-model="form.menuId"
-                        label="name"  :options="menuOptions" class="w-100" placeholder="请选择菜单" />
+                        label="name"  :options="menuOptions" class="w-100" :placeholder="$t('placeholder.selectmenu')" />
                     </b-form-group>
                 </b-col>
                 <!--餐品描述-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 3">
-                    <b-form-group label="餐品描述">
-                        <b-form-input v-model="form.mealdes" placeholder="请输入餐品描述" />
+                    <b-form-group :label="$t('mealDes')">
+                        <b-form-input v-model="form.mealdes" :placeholder="$t('placeholder.inputmealDes')" />
                     </b-form-group>
                 </b-col>
                 <!--规格名称-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 4">
-                    <b-form-group label="规格名称">
-                        <b-form-input v-model="form.stratename" placeholder="请输入餐品规格" />
+                    <b-form-group :label="$t('strateName')">
+                        <b-form-input v-model="form.stratename" :placeholder="$t('placeholder.inputmealStrate')" />
                     </b-form-group>
                 </b-col>
                 <!--口味加料库-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 5">
-                    <b-form-group label="口味加料库名称">
-                        <b-form-input v-model="form.chargename" placeholder="请输入口味加料库名称" />
+                    <b-form-group :label="$t('chargeName')">
+                        <b-form-input v-model="form.chargename" :placeholder="$t('placeholder.inputchargeName')" />
                     </b-form-group>
                 </b-col>
 
@@ -100,12 +100,12 @@ export default {
         return {
             form: {},
             tabArr: [
-                { text: '菜单' },
-                { text: '菜单分组' },
-                { text: '餐品名称' },
-                { text: '餐品描述' },
-                { text: '餐品规格' },
-                { text: '口味加料库' },
+                { text: this.$t('menu') },
+                { text: this.$t('menugroup') },
+                { text: this.$t('mealName') },
+                { text: this.$t('mealDes') },
+                { text: this.$t('mealStrate') },
+                { text: this.$t('charge') },
             ],
             meunTabIndex: 0,
             menuOptions: [],

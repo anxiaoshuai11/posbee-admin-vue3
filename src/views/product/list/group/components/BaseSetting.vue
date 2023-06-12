@@ -89,7 +89,7 @@
                 for (let key in this.baseForm) {
                     this.baseForm[key] = newVal[key]
                 }
-                if(newVal.hasOwnProperty('image')) {
+                if(newVal.image) {
                     this.fileList = [{
                         name: '',
                         url: newVal.image

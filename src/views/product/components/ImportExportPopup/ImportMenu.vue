@@ -218,6 +218,7 @@
             },
             closeTypeModalFun() {
                 this.importType = 1
+                this.$refs.TypeModal.visible = false
             },
             chargingConflictChange(val) {
                 if (val.length) {

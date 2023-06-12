@@ -1,6 +1,5 @@
 <template>
     <div class="mt-2 px-2">
-        <!-- v-if="tableData && !!tableData.length" -->
         <el-table :data="tableData" row-key="id" v-if="showTable">
             <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                 <template #header>
@@ -12,8 +11,8 @@
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(item)">填入默认语言</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(item)">清空</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleReset(item)">{{ $t('inputDefaultLang') }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty') }}</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>
@@ -66,7 +65,7 @@ export default {
     watch: {
         list(res) {
             this.showTable = false
-            this.tableColumns = [{ name: '默认内容', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            this.tableColumns = [{ name: this.$t('defalutContent'), key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
             setTimeout(() => {
                 this.showTable = true
             }, 100); 
@@ -163,7 +162,7 @@ export default {
         handleEmpty(val) {
             this.$bus.$emit('confirmModal', {
                 visible: true,
-                content: `确认要清空【${val.name}】输入框内容？`,
+                content: this.langReplace(this.$t('confirmEmptyContent'), val.name),
                 confirmCallback: () => {
                     this.$bus.$emit('confirmModal', { visible: false, })
                     let data = {
@@ -182,7 +181,7 @@ export default {
         handleReset(val) {
             this.$bus.$emit('confirmModal', {
                 visible: true,
-                content: `【${val.name}】确认要填入默认语言？`,
+                content: this.langReplace(this.$t('confirmInputContent'), val.name),
                 confirmCallback: () => {
                     this.$bus.$emit('confirmModal', { visible: false, })
                     let data = {

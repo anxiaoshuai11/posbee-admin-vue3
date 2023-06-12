@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="visible" :title="$t('editRefundReason')" size="lg" cancel-text="$t('cancel')" @confirm="saveReasonBtn" @cancel="visible = false">
+    <Modal v-model="visible" :title="$t('editRefundReason')" size="lg" :cancel-text="$t('cancel')" @confirm="saveReasonBtn" @cancel="visible = false">
         <validation-observer #default="{ saveReasonBtn }" ref="addForm">
             <draggable v-model="sortList" class="list-group" handle=".handle" :sort="true" @end="onEnd">
                 <div class="drag-item-001" v-for="(item, rowIndex) in sortList" :key="rowIndex">

@@ -1,16 +1,16 @@
 <template>
-    <Modal v-model="visible" title="管理语言" size="lg" cancel-text="取消" @confirm="submitFun" @cancel="visible = false">
+    <Modal v-model="visible" :title="$t('manageLang')" size="lg" :cancel-text="$t('cancel')" @confirm="submitFun" @cancel="visible = false">
         <b-row class="d-flex justify-content-center my-20">
             <b-col lg="9" md="10" sm="12">
-                <div class="font-weight-bolder">语言</div>
-                <div class="color999 mb-2">该语言名称将会应用在点餐相关界面，会被服务员、客户所浏览</div>
+                <div class="font-weight-bolder">{{ $t('language') }}</div>
+                <div class="color999 mb-2">{{ $t('template.langToolTip') }}</div>
                 <div class="tableWrp">
                     <draggable v-model="sortList" group="categoryArr" animation="300" dragClass="dragClass"
                         ghostClass="ghostClass" chosenClass="chosenClass" filter=".disableDrag">
                         <div class="drag-item" v-for="(item, rowIndex) in sortList" :key="rowIndex">
                             <feather-icon icon="ListIcon" size="32" class="cursor-pointer" />
                             <b-input-group class="mx-20">
-                                <b-form-input maxlength="50" v-model="item.name" placeholder="输入描述" />
+                                <b-form-input maxlength="50" v-model="item.name" :placeholder="$t('placeholder.inputDes')" />
                                 <b-input-group-append>
                                     <b-dropdown :text="setLangText(item.code)" variant="outline-primary">
                                         <b-dropdown-item v-for="(option, opIndex) in codeOptions" :key="opIndex"
@@ -44,9 +44,9 @@ export default {
     },
     data() {
         this.codeOptions = [
-            { code: 'zh-hans', codeText: 'zh-hans', name: '简体中文' },
+            { code: 'zh-hans', codeText: 'zh-hans', name: this.$t('zh-hans') },
             { code: 'en', codeText: 'en', name: 'English' },
-            { code: 'diy', codeText: '自定义', name: '自定义' },
+            { code: 'diy', codeText: this.$t('diy'), name: this.$t('diy') },
         ]
         return {
             visible: false,
@@ -109,7 +109,7 @@ export default {
 
             if (already) {
                 this.$message.show({
-                    title: '该语言已添加过',
+                    title: this.$t('hasAddLang'),
                     icon: 'none',
                     variant: 'secondary'
                 })
@@ -128,9 +128,9 @@ export default {
         ,
         setLangText(code) {
             if (code === 'diy') {
-                return '自定义'
+                return this.$t('diy')
             }
-            return code ? code : '请选择语言'
+            return code ? code : this.$t('selectLang')
         }
         ,
         submitFun({ showSubmitLoading }) {

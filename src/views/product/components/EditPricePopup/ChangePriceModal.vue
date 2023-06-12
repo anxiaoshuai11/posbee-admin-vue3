@@ -70,6 +70,11 @@
                 type: Array,
                 default: () => []
             },
+            //所有餐品对象数组
+            allMealTable: {
+                type: Array,
+                default: () => []
+            },
             activeIndex: {
                 type: [String, Number],
                 default: 0
@@ -113,6 +118,9 @@
 
                 let error = false
                 let price = ''
+                //金额是否小于0
+                let priceZero = false
+
                 if(priceType === 1) {
                     if(!unifyPrice) {
                         error = true
@@ -137,27 +145,69 @@
                     })
                     return
                 }
-
+                //input输入的是负数,则需要弹出确认弹窗
+                if(price < 0) {
+                    //获取餐品id对应的对象信息
+                    let checkList = this.checkIds.map(mealId => {
+                        return this.allMealTable.find(item => item.mealId === mealId)
+                    })
+                    checkList.map(item => {
+                        //按固定金额加减
+                        if(priceType === 2) {
+                            if(Number(item.minPrice) - Math.abs(price)  < 0) {
+                                priceZero = true
+                            }
+                        }else if(priceType === 3) {
+                            //按百分比增减
+                            if(Number(item.minPrice) * (1- Math.abs(price)) < 0) {
+                                priceZero = true
+                            }
+                        }
+                    })
+                }
+                let params = {
+                    ids: [...new Set(this.checkIds)],
+                    merchantId: this.merchantDetail.merchantId,
+                    //选项类型 1:按餐品改价 2:按菜单改价
+                    optionType: this.optionType,
+                    price,
+                    priceType
+                }
+                //价格小于0
+                if(priceZero) {
+                    this.priceZeroCConfirmFun(params)
+                }else {
+                    this.priceConfirmFun(params)
+                }
+            },
+            //价格低于0时的确认弹窗
+            priceZeroCConfirmFun(params) {
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: '部分餐品的减少的金额高于原价，相关餐品金额将会变为0元。',
+                    confirmCallback: ({hideModal, showSubmitLoading}) => {
+                        showSubmitLoading(true)
+                        this.mealBatchUpdatePrice(params, {hideModal, showSubmitLoading})
+                    }
+                })
+            },
+            priceConfirmFun(params) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     content: '是否要修改价格，请再次确认！',
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
-                        meal_batch_update_price({
-                            ids: [...new Set(this.checkIds)],
-                            merchantId: this.merchantDetail.merchantId,
-                            //选项类型 1:按餐品改价 2:按菜单改价
-                            optionType: this.optionType,
-                            price,
-                            priceType
-                        }).then(res => {
-                            this.$bus.$emit('mealListPriceType')
-                            hideModal()
-                            showSubmitLoading(false)
-                            this.visible = false
-                            this.$message.success()
-                        })
+                        this.mealBatchUpdatePrice(params, {hideModal, showSubmitLoading})
                     }
+                })
+            },
+            mealBatchUpdatePrice(params, {hideModal, showSubmitLoading}) {
+                meal_batch_update_price(params).then(res => {
+                    this.$bus.$emit('mealListPriceType')
+                    hideModal()
+                    showSubmitLoading(false)
+                    this.visible = false
+                    this.$message.success()
                 })
             },
             priceKeyDowFun(event) {
