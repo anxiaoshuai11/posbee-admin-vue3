@@ -86,10 +86,16 @@
                 })
             },
             priceTextFun(val) {
-                if(val.minPrice === val.maxPrice || val.priceStrategyType === 1) {
-                    return val.basePrice && `$${Number(val.basePrice) / 100}`
+                if(val.priceStrategyType === 1) {
+                    return `$${Number(val.basePrice) / 100}`
+                }else {
+                    //多规格
+                    if(val.minPrice === val.maxPrice) {
+                        return  `$${Number(val.minPrice) / 100}`
+                    }else {
+                        return `$${Number(val.minPrice) / 100} - $${Number(val.maxPrice) / 100}`
+                    }
                 }
-                return `$${Number(val.minPrice) / 100} - $${Number(val.maxPrice) / 100}`
             },
             editFun(item) {
                 this.$store.commit('mealList/SET_ACTION_POPUP', {

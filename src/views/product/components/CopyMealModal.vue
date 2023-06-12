@@ -50,7 +50,7 @@
                                                 <!--多规格价格-->
                                                 <span v-if="item.mealSpecificationText && item.priceStrategyType === 2">（{{item.mealSpecificationText.join('；')}}）</span>
                                                 <!--指定时间价格-->
-                                                <span v-if="item.priceStrategyType === 3">（${{setPriceFun(item)}}）</span>
+                                                <span v-if="item.priceStrategyType === 3">（{{setPriceFun(item)}}）</span>
                                             </div>
                                         </b-form-checkbox>
                                         <div

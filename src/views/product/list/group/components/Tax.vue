@@ -21,21 +21,20 @@
                 <span>{{item.text}}</span>
             </b-form-radio>
         </div>
-        <template v-if="taxForm.taxExtengEnable === 0">
-            <div class="px-40 ml-40 d-flex bgFAFAFF py-24 pl-20 tax-extend">
-                <b-form-checkbox
+        <div class="px-40 ml-40 d-flex bgFAFAFF py-24 pl-20 tax-extend">
+            <b-form-checkbox
                     class="mr-28"
                     v-for="(item, index) in taxListMap"
                     v-model="taxForm.taxIds"
                     :value="item.taxId"
                     :key="index"
                     @change="taxChangeFun"
-                >
-                    <span>{{item.taxName}}</span>
-                    <span v-if="item.taxRate">({{item.taxRate}}%)</span>
-                </b-form-checkbox>
-            </div>
-        </template>
+                    :disabled="taxForm.taxExtengEnable === 1"
+            >
+                <span>{{item.taxName}}</span>
+                <span v-if="item.taxRate">({{item.taxRate}}%)</span>
+            </b-form-checkbox>
+        </div>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
     </div>
 </template>
