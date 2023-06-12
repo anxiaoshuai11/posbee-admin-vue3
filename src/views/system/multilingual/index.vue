@@ -5,8 +5,8 @@
             <div>
                 <b-button variant="primary" class="mr-20 px-40" @click="$refs.ImportPopup.visible = true">{{$t('import')}}
                 </b-button>
-                <SubmitButton text="$t('export')" class="px-40" variant="success" :loading="exportLoading" @click="exportFun"
-                    loadingText="$t('exporting')">
+                <SubmitButton :text="$t('export')" class="px-40" variant="success" :loading="exportLoading" @click="exportFun"
+                    :loadingText="$t('exporting')">
                 </SubmitButton>
             </div>
         </div>

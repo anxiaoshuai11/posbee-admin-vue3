@@ -16,12 +16,12 @@
                                     <el-dropdown-item @click.native="handleEmpty">清空</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
-                            
+
                         </div>
                     </div>
                 </template>
                 <template slot-scope="scope">
-                    <b-form-input v-if="item.name !== '默认内容'" v-model="scope.row[item.id]"
+                    <b-form-input v-if="item.name !== $t('defalutContent')" v-model="scope.row[item.id]"
                         @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row.optionId, scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
                     <div v-else> {{ scope.row.name }}
 

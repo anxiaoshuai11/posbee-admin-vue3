@@ -300,6 +300,7 @@
     "taxSetToolTip":"请谨慎配置税配置项中每一个输入框及按钮，它将会影响您的税收入",
     "taxSwitchToolTip":"免税开关关闭后，菜单、分组或者餐品中如果有使用到免税选项，则税选项中的免税配置将会被移除。请谨慎操作",
     "importantToolTip":"是否已经认真检查过？确认要保存吗？"
+
   },
 
   "position": {
@@ -340,7 +341,13 @@
     "smsTemplate": "输入短信内容，可混合插入变量",
     "enterContent": "请输入内容",
     "orderNumber":"请输入订单号",
-    "startAndEndTime":"请选择开始时间~结束时间"
+    "startAndEndTime":"请选择开始时间~结束时间",
+    "inputmenuName":"请输入菜单名称",
+    "inputmenugroupName":"请输入菜单分组名称",
+    "selectmenu":"请选择菜单",
+    "inputmealDes":"请输入餐品描述",
+    "inputmealStrate":"请输入餐品规格",
+    "inputchargeName":"请输入口味加料库名称"
   },
   "enterDeviceCodeMobile": "输入接收设备码的手机号码",
 
@@ -572,12 +579,20 @@
   "afterTax":"按税后金额计算",
   "taxAndother":"税&其他费用",
   "refundSet":"退款设置",
-  "multilang":"多语言管理",
+  "multilang":"多语言管理en",
   "import":"导入",
   "export":"导出",
   "exporting":"导出中",
   "manageLang":"管理语言",
-  "defalutContent":"默认内容"
-
+  "defalutContent":"默认内容",
+  "menuName":"菜单名称",
+  "menugroupName":"菜单分组名称",
+  "mealName":"餐品名称",
+  "mealDes":"餐品描述",
+  "strateName":"规格名称",
+  "chargeName":"口味加料库名称",
+  "charge":"口味加料库",
+  "menugroup":"菜单分组",
+  "mealStrate":"餐品规格"
   
 }

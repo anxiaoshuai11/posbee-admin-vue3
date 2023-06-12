@@ -1,6 +1,6 @@
 <template>
     <div class="default-card p-md-40 p-lg-40">
-        <LineTitle :title="$('onlinePayWay')"></LineTitle>
+        <LineTitle :title="$t('onlinePayWay')"></LineTitle>
         <ul class="mt-1">
             <b-media v-for="(item, index) in channelList" tag="li" class="email-media-list-item" vertical-align="center">
                 <template v-slot:aside>
@@ -62,7 +62,7 @@ export default {
             cardPointSwitchDisabled: true,
             visible: false,
             channelList: [
-                { enable: 0, extent: null, merchantId: null, payChannelName: '店内支付', payChannelType: 1, type: 1 },
+                { enable: 0, extent: null, merchantId: null, payChannelName: 'Pay In Store', payChannelType: 1, type: 1 },
                 { enable: 0, extent: null, merchantId: null, payChannelName: 'cardPoint', payChannelType: 2, type: 1 }
             ],
             serviceMobile: ''
