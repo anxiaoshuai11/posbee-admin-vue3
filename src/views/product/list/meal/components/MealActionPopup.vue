@@ -189,7 +189,7 @@
             mealCreatFun(params) {
                 meal_create(params).then(res => {
                     //刷新推荐菜单的餐品列表
-                    this.$bus.$emit('mealListRecommendMenu')
+                    this.$bus.$emit('updateRecommendMenuList')
                     this.$bus.$emit('getMealPage')
                     this.showLoading = false
                     this.$message.success()
@@ -204,6 +204,8 @@
                     ...params,
                 }).then(res => {
                     this.$bus.$emit('getMealPage')
+                    //刷新推荐的列表
+                    this.$bus.$emit('updateRecommendMenuList')
                     this.showLoading = false
                     this.$message.success()
                     this.$store.commit('mealList/SET_ACTION_POPUP', {

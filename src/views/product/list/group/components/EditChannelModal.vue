@@ -1,7 +1,7 @@
 <template>
     <Modal
         v-model="visible"
-        title="批量修改税"
+        title="修改点餐渠道"
         size="lg"
         confirm-text="确认"
         @confirm="submitFun"
@@ -16,8 +16,11 @@
                 >
                     <div class="p-28 h-24vh">
                         <b-form-checkbox-group v-model="tableIds" class="d-flex flex-column">
-                            <b-form-checkbox class="mb-28" :value="item.childMenuId" v-for="item in tableList"
-                                             :key="item.childMenuId">
+                            <b-form-checkbox
+                                class="mb-28"
+                                :value="item.childMenuId"
+                                v-for="item in tableList"
+                                :key="item.childMenuId">
                                 {{item.childMenuName}}
                             </b-form-checkbox>
                         </b-form-checkbox-group>

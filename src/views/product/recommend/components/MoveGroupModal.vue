@@ -12,7 +12,7 @@
                 <b-row>
                     <div class="mealWrp py-12 px-20 d-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center">
-                            <img src="" alt="">
+                            <img class="meal-image" :src="curItem.image || imageEmpty" alt="">
                             <span class="ml-20">{{curItem.name}}</span>
                         </div>
                         <div>{{priceTextFun()}}</div>
@@ -56,6 +56,7 @@
             }
         },
         data() {
+            this.imageEmpty = require('../../../../assets/image/common/image-empty.png')
             return {
                 visible: false,
                 group: null,
@@ -88,7 +89,7 @@
                     menuId: this.group.id,
                     merchantId: this.merchantDetail.merchantId
                 }).then(res => {
-                    this.$bus.$emit('mealListRecommendMenu')
+                    this.$bus.$emit('updateRecommendMenuList')
                     this.visible = false
                     this.$message.success()
                 })
@@ -126,7 +127,6 @@
                 this.$nextTick(() =>  {
                     if (val.level === 0) {
                         this.group = JSON.parse(JSON.stringify(this.oldGroup))
-                        console.log("this.group==", this.group)
                     } else {
                         this.oldGroup = JSON.parse(JSON.stringify(this.group))
                     }
@@ -142,7 +142,7 @@
         width: 100%;
         background-color: #FBFAFF;
 
-        img {
+        .meal-image {
             width: 40px;
             height: 40px;
         }

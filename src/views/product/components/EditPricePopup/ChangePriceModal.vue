@@ -17,7 +17,7 @@
                         <span>统一改价</span>
                     </b-form-radio>
                     <b-input-group prepend="$" class="input-group-merge w-160 ml-20">
-                        <b-form-input type="number" v-model="unifyPrice"/>
+                        <b-form-input type="number" @keydown="priceKeyDowFun" v-model="unifyPrice"/>
                     </b-input-group>
                 </div>
                 <div class="d-flex align-items-center mt-40">
@@ -53,6 +53,7 @@
 
 <script>
     import {mapState} from 'vuex'
+    import {positiveIntegerFractionalPart} from '@/utils/validators'
     import {
         meal_batch_update_price
     } from '@/api/modules/product'
@@ -141,9 +142,6 @@
                     visible: true,
                     content: '是否要修改价格，请再次确认！',
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
-                        if (!price) {
-                            return
-                        }
                         showSubmitLoading(true)
                         meal_batch_update_price({
                             ids: [...new Set(this.checkIds)],
@@ -161,6 +159,9 @@
                         })
                     }
                 })
+            },
+            priceKeyDowFun(event) {
+                positiveIntegerFractionalPart(event, this.unifyPrice)
             }
         }
     }

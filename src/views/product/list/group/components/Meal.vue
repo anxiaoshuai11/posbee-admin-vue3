@@ -34,13 +34,16 @@
                             append=""
                             class="input-group-merge"
                         >
-                            <b-form-input v-model="item.basePrice" placeholder=""/>
+                            <b-form-input
+                                type="number"
+                                v-model="item.basePrice"
+                                @keydown="(event) => keyDownFun(event, item.basePrice)"
+                                placeholder=""/>
                         </b-input-group>
                     </template>
                     <template #cell(actions)="{item, index}">
                         <div class="ws-noWrp text-right">
-                            <b-button v-if="item.id" variant="flat-primary" class="p-0 mr-20" @click="deleteFun">查看
-                            </b-button>
+                            <b-button v-if="item.mealId" variant="flat-primary" class="p-0 mr-20" @click="deleteFun">查看</b-button>
                             <b-button variant="flat-primary" class="p-0" @click="deleteFun(item, index)">删除</b-button>
                         </div>
                     </template>
@@ -81,6 +84,7 @@
 <script>
     import {sortTable} from '@/mixins/sortTable'
     import CopyMealModal from '../../../components/CopyMealModal'
+    import {positiveIntegerFractionalPart} from '@/utils/validators'
 
     export default {
         components: {
@@ -169,7 +173,7 @@
                 this.mealModalType = 'copy'
                 this.$refs.MealModal.visible = true
             },
-            mealModalConfirmFun(val, hideModal) {
+            mealModalConfirmFun(val, {hideModal}) {
                 const {sortList} = this
                 //复制
                 if (this.mealModalType === 'copy') {
@@ -218,6 +222,9 @@
                     })
                 })
                 this.sortList = list
+            },
+            keyDownFun(event, val) {
+                positiveIntegerFractionalPart(event, val)
             }
         }
     }

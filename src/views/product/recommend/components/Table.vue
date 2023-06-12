@@ -78,19 +78,18 @@
                             merchantId: this.merchantDetail.merchantId
                         }).then(res => {
                             this.$message.success()
-                            this.$bus.$emit('mealListRecommendMenu')
+                            this.$bus.$emit('updateRecommendMenuList')
                             hideModal()
                             showSubmitLoading(false)
                         })
                     }
                 })
             },
-            priceTextFun(obj) {
-                if (obj.priceStrategyType === 2) {
-                    return `$${Number(obj.minPrice) / 100} - $${(obj.maxPrice) / 100}`
-                } else {
-                    return obj.basePrice && `$${Number(obj.basePrice) / 100}`
+            priceTextFun(val) {
+                if(val.minPrice === val.maxPrice || val.priceStrategyType === 1) {
+                    return val.basePrice && `$${Number(val.basePrice) / 100}`
                 }
+                return `$${Number(val.minPrice) / 100} - $${Number(val.maxPrice) / 100}`
             },
             editFun(item) {
                 this.$store.commit('mealList/SET_ACTION_POPUP', {
