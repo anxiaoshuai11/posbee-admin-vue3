@@ -43,7 +43,7 @@
                     </template>
                     <template #cell(actions)="{item, index}">
                         <div class="ws-noWrp text-right">
-                            <b-button v-if="item.mealId" variant="flat-primary" class="p-0 mr-20" @click="deleteFun">查看</b-button>
+                            <b-button v-if="item.mealId" variant="flat-primary" class="p-0 mr-20" @click="toDetailPageFun(item)">查看</b-button>
                             <b-button variant="flat-primary" class="p-0" @click="deleteFun(item, index)">删除</b-button>
                         </div>
                     </template>
@@ -225,6 +225,22 @@
             },
             keyDownFun(event, val) {
                 positiveIntegerFractionalPart(event, val)
+            },
+            toDetailPageFun(val) {
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: '确认是否要离开该界面',
+                    confirmCallback: ({hideModal}) => {
+                        hideModal()
+                        this.$store.commit('groupList/SET_ACTION_POPUP', {
+                            visible: false
+                        })
+                        this.$store.commit('mealList/SET_ACTION_POPUP', {
+                            visible: true,
+                            id: val.mealId
+                        })
+                    }
+                })
             }
         }
     }

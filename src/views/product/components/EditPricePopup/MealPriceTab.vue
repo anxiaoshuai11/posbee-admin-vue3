@@ -49,6 +49,7 @@
             ref="ChangePriceModal"
             :optionType="1"
             :checkIds="mealIds"
+            :allMealTable="allMealTable"
             :activeIndex="activeIndex">
         </ChangePriceModal>
     </section>
@@ -80,12 +81,14 @@
                 mealIds: [],
                 //保存列表所有的餐品id
                 allTableMealIds: [],
+                //保存所有的餐品对象
+                allMealTable: [],
                 //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格,空的话查询所有餐品
                 priceStrategyType: 1
             }
         },
         computed: {
-            ...mapState('user', ['merchantDetail']),
+            ...mapState('user', ['merchantDetail'])
         },
         watch: {
             activeIndex(newVal) {
@@ -137,6 +140,7 @@
                     if (item.mealList?.length) {
                         item.mealList.map(item => {
                             this.allTableMealIds.push(item.mealId)
+                            this.allMealTable.push(item)
                         })
                     }
 
