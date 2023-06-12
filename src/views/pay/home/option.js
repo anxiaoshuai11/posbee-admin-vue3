@@ -9,7 +9,7 @@ export const payOption = [
     menus: {
       id: 1,
       type: 'pay',
-      label: '支付'
+      label: 'pay'
     },
     list: [
       {

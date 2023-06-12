@@ -1,6 +1,6 @@
 <template>
   <section>
-    <HomeMenu title="订单" :options="menuOptions" @clickItem="clickItemFun"></HomeMenu>
+    <HomeMenu :title="$t('order')" :options="menuOptions" @clickItem="clickItemFun"></HomeMenu>
   </section>
 </template>
 

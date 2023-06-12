@@ -1,6 +1,6 @@
 <template>
   <section>
-    <HomeMenu title="等位&预约" :options="menuOptions" @clickItem="clickItemFun"></HomeMenu>
+    <HomeMenu :title="$t('waitAndReservation')" :options="menuOptions" @clickItem="clickItemFun"></HomeMenu>
   </section>
 </template>
 
