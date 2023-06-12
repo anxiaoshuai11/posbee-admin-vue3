@@ -1,35 +1,35 @@
 <template>
-  <Modal v-model="visible" size="lg" title="退款" modal-class="refund-modal">
+  <Modal v-model="visible" size="lg" :title="$t('refunded')" modal-class="refund-modal">
     <div class="container">
       <b-col cols="12" lg="5" md="6" sm="12">
         <div class="left">
           <b-form>
-            <b-form-group label="退款金额">
+            <b-form-group :label="$t('refundPrice')">
               <b-input-group>
                 <b-form-input v-model="refundAmount" />
                 <b-input-group-append>
                   <b-button variant="outline-primary" @click="handleMaxReturn">
-                    最多可退
+                    {{ $t('upToReturn') }}
                   </b-button>
                 </b-input-group-append>
               </b-input-group>
             </b-form-group>
             <small v-if="formData && formData.subTotal" class="color999">
-              实付金额: $ {{ formData.subTotal }}，
-              最多可退
+              {{ $t('actuallyPaid') }}: $ {{ formData.subTotal }}，
+              {{ $t('upToReturn') }}
               <span v-if="!formData.refundStatus" class="colorFF3A3A">$ {{ formData.subTotal }}</span>
               <span v-else class="colorFF3A3A">$ {{ refunInfo.balanceAmount }}</span>
             </small>
 
-            <b-form-group label="退款原因" class="mt-2">
+            <b-form-group :label="$t('refundReason')" class="mt-2">
               <v-select v-model="refundReason" label="name" :options="refundWayOptions" :clearable="false"
                 @input="refundOptionChange" />
             </b-form-group>
-            <b-form-group label="其他原因" class="mt-2" v-show="refundOtherReason">
-              <b-form-input placeholder="请输入" v-model="otherRefundReason" />
+            <b-form-group :label="$t('otherReason')" class="mt-2" v-show="refundOtherReason">
+              <b-form-input :placeholder="$('placeholder.enterContent')" v-model="otherRefundReason" />
             </b-form-group>
 
-            <b-form-group label="退款方式" class="mt-2">
+            <b-form-group :label="$t('refundWay')" class="mt-2">
               <v-select v-model="refundChannel" label="label" :options="modeOption" :clearable="false" />
             </b-form-group>
           </b-form>
@@ -38,49 +38,49 @@
       <b-col cols="12" md="6" sm="12">
         <div class="right">
           <div v-if="formData">
-            <LineTitle title="订单详情"></LineTitle>
+            <LineTitle :title="$t('orderDetail')"></LineTitle>
             <b-form @submit.prevent>
               <b-row>
                 <b-col cols="12">
-                  <b-form-group label="订单号" label-cols-md="2">
+                  <b-form-group :label="$t('orderNumber')" label-cols-md="2">
                     <div class="mt-half"> {{ formData.orderSn }}</div>
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="单号" label-cols-md="2">
+                  <b-form-group :label="$t('number')" label-cols-md="2">
                     <div class="mt-half"># {{ formData.orderSort }}</div>
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="客户信息" label-cols-md="2">
+                  <b-form-group :label="$t('customerInfo')" label-cols-md="2">
                     <div class="mt-half" v-if="formData.orderType != 1"> {{ formData.username }}(+ {{
                       formData.mobile }})</div>
                     <div v-else class="mt-half">----</div>
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="点餐渠道" label-cols-md="2">
-                    <div class="mt-half">在线点餐</div>
+                  <b-form-group :label="$t('orderWay')" label-cols-md="2">
+                    <div class="mt-half">{{ $t('onlineOrder') }}</div>
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="就餐方式" label-cols-md="2">
+                  <b-form-group :label="$t('eatWay')" label-cols-md="2">
                     <div class="mt-half">{{ status[2][formData.orderType] }}</div>
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="订单状态" label-cols-md="2">
+                  <b-form-group :label="$t('orderStatus')" label-cols-md="2">
                     <div class="mt-half">{{ status[0][formData.orderStatus] }}</div>
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="取餐码" label-cols-md="2">
+                  <b-form-group :label="$t('foodCode')" label-cols-md="2">
                     <div class="mt-half" v-if="formData.ticketNum">{{ formData.ticketNum }}</div>
                     <div v-else class="mt-half">----</div>
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="预计取餐时间" label-cols-md="3" label-for="vi-first-name">
+                  <b-form-group :label="$t('pickupTime')" label-cols-md="3" label-for="vi-first-name">
                     <b-input-group class="input-group-merge">
                       <b-input-group-prepend is-text>
                         <div id="popover-time" class="popover-icon ml-8"></div>
@@ -90,29 +90,29 @@
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="联系信息" label-cols-md="2">
+                  <b-form-group :label="$t('cancatInfo')" label-cols-md="2">
                     <div class="mt-half"> {{ formData.accountUsername }}(+ {{ formData.accountMobile }})</div>
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="支付状态" label-cols-md="2">
+                  <b-form-group :label="$t('paymentStatus')" label-cols-md="2">
                     <div class="mt-half">{{ status[1][formData.payStatus] }}</div>
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="支付方式" label-cols-md="2">
+                  <b-form-group :label="$t('paymentMethods')" label-cols-md="2">
                     <div class="mt-half">{{ status[2][formData.payType] }}</div>
                   </b-form-group>
                 </b-col>
                 <b-col cols="12">
-                  <b-form-group label="下单时间" label-cols-md="2">
+                  <b-form-group :label="$t('timeofOrder')" label-cols-md="2">
                     <div class="mt-half">{{ formData.createTime }}</div>
                   </b-form-group>
                 </b-col>
               </b-row>
             </b-form>
 
-            <LineTitle title="餐品详情"></LineTitle>
+            <LineTitle :title="$t('mealDetails')"></LineTitle>
             <b-media class="my-1 p-16" v-for="(meal, index) in formData.orderMealInfoVOList" :key="index"
               style="border:1px solid #ccc;">
               <template v-slot:aside>
@@ -131,7 +131,7 @@
               </div>
               <div class="color999 mt-1">{{ meal.note }}</div>
             </b-media>
-            <div class="notes" v-if="formData.note">备注: {{ formData.note }}</div>
+            <div class="notes" v-if="formData.note">{{ $t('remark') }}: {{ formData.note }}</div>
             <div class="line mt-1"></div>
             <div class="mt-1">
               <b-form @submit.prevent id="payForm">
@@ -148,36 +148,36 @@
             </div>
             <div class="line mt-1 mb-1"></div>
             <div v-if="formData.orderRefundVO.length !== 0">
-              <LineTitle title="退款详情"></LineTitle>
+              <LineTitle :title="$t('refundDetails')"></LineTitle>
               <b-form @submit.prevent class="mt-1" v-for="(refundVo, index) in formData.orderRefundVO" :key="index">
                 <b-row>
                   <b-col cols="12">
-                    <b-form-group label="退款订单" label-cols-md="2">
+                    <b-form-group :label="$t('refundList')" label-cols-md="2">
                       <div class="mt-half">{{ formData.orderSn }}</div>
                     </b-form-group>
                   </b-col>
                   <b-col cols="12">
-                    <b-form-group label="退款时间" label-cols-md="2">
+                    <b-form-group :label="$t('refundTime')" label-cols-md="2">
                       <div class="mt-half">{{ refundVo.refundTime }}</div>
                     </b-form-group>
                   </b-col>
                   <b-col cols="12">
-                    <b-form-group label="退款金额" label-cols-md="2">
+                    <b-form-group :label="$t('refundPrice')" label-cols-md="2">
                       <div class="mt-half">{{ refundVo.refundAmount }}</div>
                     </b-form-group>
                   </b-col>
                   <b-col cols="12">
-                    <b-form-group label="退款状态" label-cols-md="2">
+                    <b-form-group :label="$t('refundStatus')" label-cols-md="2">
                       <div class="mt-half">{{ refundVo.refundStatus }}</div>
                     </b-form-group>
                   </b-col>
                   <b-col cols="12">
-                    <b-form-group label="退款方式" label-cols-md="2">
+                    <b-form-group :label="$t('refundWay')" label-cols-md="2">
                       <div class="mt-half">{{ status[3][refundVo.refundType] }}</div>
                     </b-form-group>
                   </b-col>
                   <b-col cols="12">
-                    <b-form-group label="退款原因" label-cols-md="2">
+                    <b-form-group :label="$t('refundReason')" label-cols-md="2">
                       <div class="mt-half">{{ refundVo.refundReason }}</div>
                     </b-form-group>
                   </b-col>
@@ -187,7 +187,7 @@
             </div>
 
             <b-popover target="popover-time" triggers="hover" placement="top">
-              <span>原预计时间{{ formData.estimatesTime }}</span>
+              <span>{{ $t('originalTime') }}{{ formData.estimatesTime }}</span>
             </b-popover>
           </div>
         </div>
@@ -195,14 +195,14 @@
     </div>
 
     <div slot="footer">
-      <b-button variant="outline-primary" @click="onReset">关闭</b-button>
+      <b-button variant="outline-primary" @click="onReset">{{$t('closeBtn')}}</b-button>
       <b-button variant="outline-primary" class="ml-1" @click="onSubmit">
-        退款金额
+        {{ $t('refundPrice') }}
       </b-button>
     </div>
 
     <!-- 提示语 -->
-      <showTipCallBack ref="showTipCallBack" :showTipCallBack="showTipCallBack"></showTipCallBack>
+    <showTipCallBack ref="showTipCallBack" :showTipCallBack="showTipCallBack"></showTipCallBack>
 
   </Modal>
 </template>
@@ -230,10 +230,10 @@ export default {
   data() {
     return {
       visible: false,
-      showtip:false,
+      showtip: false,
       modeOption: [
-        { label: '现金', value: 1 },
-        { label: 'cardPoint', value: 2 }
+        { label: this.$t('money'), value: 1 },
+        { label: this.$t('CardPoint'), value: 2 }
       ],
       formData: {},
       refundAmount: '',
@@ -246,30 +246,29 @@ export default {
       refundOtherReason: false,
       //其他退款原因
       otherRefundReason: '',
-      showTipCallBack:{},
+      showTipCallBack: {},
       payInfoForm: [
-        { label: '积分抵现', prop: "discountAmount" },
-        { label: '优惠券', prop: "discountAmount" },
-        { label: '小计', prop: "modifierAmount" },
-        { label: '税', prop: "taxFee" },
-        { label: '小费', prop: "tip" },
-        { label: '打包费', prop: "boxFee" },
-        { label: '配送费', prop: "deliveryFee" },
-        { label: '平台费用', prop: "convFee" },
-        { label: '信用卡手续费', prop: "transactionFee" },
-        { label: '总计', prop: "mealAmount" },
+        { label: this.$t('creditForPoint'), prop: "discountAmount" },
+        { label: this.$t('subtotal'), prop: "modifierAmount" },
+        { label: this.$t('tax'), prop: "taxFee" },
+        { label: this.$t('tip'), prop: "tip" },
+        { label: this.$t('package'), prop: "boxFee" },
+        { label: this.$t('deliveryFee'), prop: "deliveryFee" },
+        { label: this.$t('convFee'), prop: "convFee" },
+        { label: this.$t('displayNamePopover'), prop: "transactionFee" },
+        { label: this.$t('amount'), prop: "subTotal" },
       ],
       status: [
-        // 订单状态 orderStatus
-        { 0: '', 1: '待接单', 2: '已接单', 3: '已预定', 4: '制作中', 5: '待取餐', 6: '已交付', 7: '已关闭', 8: '已完成', 9: '已取消' },
-        //支付状态 payStatus
-        { 0: '', 1: '未支付', 2: '已支付', 3: '退款中', 4: '部分退款', 5: '全部退款' },
-        //支付方式 payType
-        { 1: '现金', 2: 'cardPoint' },
+        // 订单状态
+        { 1: this.$t('pendingOrder'), 2: this.$t('receiveOrder'), 3: this.$t('bebooked'), 4: this.$t('inProduct'), 5: this.$t('waitMeal'), 6: this.$t('delivered'), 7: this.$t('closed'), 8: this.$t('completed'), 9: this.$t('cancelled') },
+        //支付状态
+        { 1: this.$t('unpaid'), 2: this.$t('paid'), 3: this.$t('refunding'), 4: this.$t('rebates'), 5: this.$t('fullRefund') },
+        //支付方式
+        { 1: this.$t('money'), 2: this.$t('CardPoint') },
         //退款状态  为null就是没有退款
-        { 0: '', '1': '部分退款', '2': '全部退款', '3': '退款失败' },
-        // 就餐方式  orderType
-        { 0: '', 1: '堂食', 2: '自提', 3: '车道自提', 4: '外卖' },
+        { '1': this.$t('rebates'), '2': this.$t('fullRefund'), '3': this.$t('refundFailed') },
+        // 就餐方式
+        { 1: this.$t('dine'), 2: this.$t('pickup'), 3: this.$t('carPickUp'), 4: this.$t('delivery') },
       ],
       list: {},
       refunInfo: {}
@@ -305,7 +304,6 @@ export default {
     getRefundInfo(params) {
       order_refund_info(params).then(res => {
         if (res) {
-          console.log(res, '退款信息');
           this.refunInfo = res
         }
       })
@@ -317,7 +315,7 @@ export default {
         type: 2
       }
       quick_online_post(data).then(res => {
-        res.push({ id: 0, name: '其他原因' })
+        res.push({ id: 0, name: this.$t('otherReason') })
         this.refundWayOptions = res
       })
     },
@@ -330,18 +328,17 @@ export default {
         refundAmount: this.refundAmount,
         refundChannel: this.channel,
         reasonId: this.refundReason.id,
-        refundText: this.reason === '其他原因' ? this.otherRefundReason : this.reason,
+        refundText: this.reason === this.$t('otherReason') ? this.otherRefundReason : this.reason,
       }
       this.$bus.$emit('confirmModal', {
-        visible: true,
-        content: `确认使用[${this.refundChannel.label}]方式退款？`,
+        visible: true, 
+        content: this.langReplace(this.$t('refundConfirmText'), this.refundChannel.label),
         confirmCallback: ({ hideModal, showSubmitLoading }) => {
           showSubmitLoading(true)
           order_refund_post(data).then(res => {
             showSubmitLoading(false)
             this.$message.success()
             hideModal()
-            console.log(res, 'this.退款');
             this.showTipCallBack = res
             this.$refs.showTipCallBack.showtip = true
           })
@@ -355,7 +352,7 @@ export default {
       this.visible = false
     },
     refundOptionChange(val) {
-      if (val.name === '其他原因') {
+      if (val.name === this.$t('otherReason')) {
         this.refundOtherReason = true
       } else {
         this.refundOtherReason = false

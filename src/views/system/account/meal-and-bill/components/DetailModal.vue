@@ -3,7 +3,7 @@
   <Modal
     v-model="visible"
     modalType="detail"
-    title="账单详情"
+    :title="$t('billDetail')"
     @confirm=""
     @cancel="visible = false"
   >

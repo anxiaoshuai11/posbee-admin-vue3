@@ -1,7 +1,7 @@
 <template>
   <div class="scopeWrap mt-1 d-flex justify-content-between"
     :style="{ 'border-left-color': colorList[Math.floor(Math.random() * colorList.length)] }">
-    <div>{{ item.deliveryRange }}公里/ {{ item.deliveryTime }}分钟/ ${{ item.deliveryFee }}</div>
+    <div>{{ item.deliveryRange }}{{$t('kilo')}}/ {{ item.deliveryTime }} {{$t('minutes')}}/ ${{ item.deliveryFee }}</div>
     <div>
       <span>
         <b-dropdown variant="link" toggle-class="text-decoration-none" no-caret>
@@ -10,11 +10,11 @@
           </template>
           <b-dropdown-item @click="editlBtn(item)">
             <feather-icon icon="Edit2Icon" class="mr-75" />
-            <span>编辑</span>
+            <span>{{$t('edit')}}</span>
           </b-dropdown-item>
           <b-dropdown-item @click="deleteBtn(item)">
             <feather-icon icon="TrashIcon" class="mr-75" />
-            <span>删除</span>
+            <span>{{$t('delete')}}</span>
           </b-dropdown-item>
         </b-dropdown>
       </span>

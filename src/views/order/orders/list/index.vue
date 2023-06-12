@@ -1,9 +1,9 @@
 <template>
     <div class="default-card pb-24">
         <div class="w-100 px-40 pt-40 d-flex justify-content-between">
-            <SubTitle title="在线点餐订单"></SubTitle>
+            <SubTitle :title="$t('onlineOrderList')"></SubTitle>
             <div>
-                <b-button size="md" variant="primary">导出</b-button>
+                <b-button size="md" variant="primary">{{ $t('export') }}</b-button>
             </div>
         </div>
 
@@ -80,12 +80,12 @@
         </b-form>
 
         <div class="orderList">
-            <div class="d-flex justify-content-between algin-items-center mr-2 mt-1 orderList--header">
-                <b-tabs>
+            <div class="d-flex justify-content-end algin-items-center mr-2 mb-1 orderList--header">
+                <!-- <b-tabs>
                     <b-tab :title-item-class="['w-lg-120', 'w-md-112', 'w-sm-90']" :title="item.title" :active="item.active"
                         v-for="(item, index) in statusTabs" :key="index" @click="changeTableTab(index)">
-                    </b-tab>
-                </b-tabs>
+                    </b-tab> 本期不需要
+                </b-tabs> -->
                 <TableSet :headerType="4" :defaultColumns="defaultColumns" @change="(val) => tableColumns = val"></TableSet>
 
             </div>
@@ -111,25 +111,25 @@ export default {
     },
     data() {
         return {
-            statusTabs: [
-                { status: '', title: '全部记录', active: true },
-                { status: '1', title: '在线点餐', active: false },
-                { status: '2', title: '门店POS点餐', active: false },
-            ],
+            // statusTabs: [ 本期不需要
+            //     { status: '', title: '全部记录', active: true },
+            //     { status: '1', title: '在线点餐', active: false },
+            //     { status: '2', title: '门店POS点餐', active: false },
+            // ],
             tableColumns: [
                 { key: 'check', label: '', i18Label: '' },
-                { key: 'createTime', label: '下单时间', i18Label: '下单时间', active: true },
-                { key: 'orderSort', label: '单号', i18Label: '单号', active: true },
-                { key: 'orderSn', label: '订单号', i18Label: '订单号', active: true },
-                { key: 'userInfo', label: '客户信息', i18Label: 'customerInfo', active: true },
-                { key: 'mealName', label: '餐品名称', i18Label: '餐品名称', active: true },
-                { key: 'totalAmount', label: '总计', i18Label: '总计', active: true },
-                { key: '', label: '就餐方式', i18Label: '', active: true },
-                { key: 'orderWay', label: '点餐渠道', i18Label: '点餐渠道', active: true },
-                { key: 'orderStatus', label: '订单状态', i18Label: 'orderStatus', active: true },
-                { key: 'payType', label: '支付方式', i18Label: '支付方式', active: true },
-                { key: 'note', label: '备注', i18Label: '备注', active: true },
-                { key: 'actions', label: '操作', i18Label: 'actions', stickyColumn: true },
+                { key: 'createTime', label: this.$t('timeofOrder'), i18Label: 'timeofOrder', active: true },
+                { key: 'orderSort', label: this.$t('number'), i18Label: 'number', active: true },
+                { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: true },
+                { key: 'userInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
+                { key: 'mealName', label: this.$t('mealName'), i18Label: 'mealName', active: true },
+                { key: 'totalAmount', label: this.$t('total'), i18Label: 'total', active: true },
+                { key: '', label: this.$t('eatWay'), i18Label: 'eatWay', active: true },
+                { key: 'orderWay', label: this.$t('orderWay'), i18Label: 'orderWay', active: true },
+                { key: 'orderStatus', label: this.$t('orderStatus'), i18Label: 'orderStatus', active: true },
+                { key: 'payType', label: this.$t('paymentMethods'), i18Label: 'paymentMethods', active: true },
+                { key: 'note', label: this.$t('remark'), i18Label: 'remark', active: true },
+                { key: 'actions', label: this.$t('actions'), i18Label: 'actions', stickyColumn: true },
             ],
             tableData: [],
             defaultColumns: [],
@@ -138,38 +138,38 @@ export default {
             // 订单状态
             orderStatus: { label: this.$t('allStates') },
             orderStatusOPtions: [
-                { label: '待接单', value: '1' },
-                { label: '已接单', value: '2' },
-                { label: '已预定', value: '3' },
-                { label: '制作中', value: '4' },
-                { label: '待取餐', value: '5' },
-                { label: '已交付', value: '6' },
-                { label: '已关闭', value: '7' },
-                { label: '已完成', value: '8' },
-                { label: '已取消', value: '9' },
+                { label: this.$t('pendingOrder'), value: '1' },
+                { label: this.$t('receiveOrder'), value: '2' },
+                { label: this.$t('bebooked'), value: '3' },
+                { label: this.$t('inProduct'), value: '4' },
+                { label: this.$t('waitMeal'), value: '5' },
+                { label: this.$t('delivered'), value: '6' },
+                { label: this.$t('closed'), value: '7' },
+                { label: this.$t('completed'), value: '8' },
+                { label: this.$t('cancelled'), value: '9' },
             ],
             // 支付方式
             payType: '',
             payTypeOption: [
-                { label: '到店支付', value: '1' },
-                { label: 'CardPoint', value: '2' },
+                { label: this.$t('payInStore'), value: '1' },
+                { label: this.$t('CardPoint'), value: '2' },
             ],
             // 支付状态
             payStatus: '',
             payStatusOptions: [
-                { label: '未支付', value: '1' },
-                { label: '已支付', value: '2' },
-                { label: '退款中', value: '3' },
-                { label: '部分退款', value: '4' },
-                { label: '全部退款', value: '5' },
+                { label: this.$t('unpaid'), value: '1' },
+                { label: this.$t('paid'), value: '2' },
+                { label: this.$t('refunding'), value: '3' },
+                { label: this.$t('rebates'), value: '4' },
+                { label: this.$t('fullRefund'), value: '5' },
             ],
             // 就餐方式
             mealType: '',
             mealTypeOPtions: [
-                { label: '堂食', value: '1' },
-                { label: '自提', value: '2' },
-                { label: '车道自提', value: '3' },
-                { label: '外卖', value: '4' },
+                { label: this.$t('dine'), value: '1' },
+                { label: this.$t('pickup'), value: '2' },
+                { label: this.$t('carPickUp'), value: '3' },
+                { label: this.$t('delivery'), value: '4' },
             ],
             datePicker: [],
             pagination: {

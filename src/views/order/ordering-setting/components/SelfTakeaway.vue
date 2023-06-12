@@ -2,7 +2,7 @@
     <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
         <validation-observer #default="{ invalid }">
             <!-- 起送价 -->
-            <LineTitle title="起送价"></LineTitle>
+            <LineTitle :title="$t('liftPrice')"></LineTitle>
             <validation-provider #default="{ errors }" name="minOrderAmount" rules="postivedigits">
                 <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
                     <b-form-input type="number" v-model="minOrderAmount" />
@@ -10,7 +10,7 @@
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
             <!-- 配送范围最大距离 -->
-            <LineTitle title="配送范围最大距离" class="mt-2"></LineTitle>
+            <LineTitle :title="$t('maxRange')" class="mt-2"></LineTitle>
             <validation-provider #default="{ errors }" name="maxDeliveryRange" rules="postivedigits">
                 <b-input-group append="miles" class="input-group-merge w-220 mt-2">
                     <b-form-input type="number" v-model="maxDeliveryRange" />
@@ -18,7 +18,7 @@
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
             <!-- 配送范围 -->
-            <LineTitle title="配送范围" class="mt-2"></LineTitle>
+            <LineTitle :title="$t('deliverArea')" class="mt-2"></LineTitle>
             <div class="d-flex justify-content-start align-content-center flex-wrap">
                 <div class="w-560 mt-2">
                     <div id="map"></div>
@@ -26,7 +26,7 @@
                 <div class="mt-2 ml-8 rangewrap p-lg-20 p-md-24 p-sm-20 p-xs-20">
                     <div class="d-sm-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center">
-                            <div class="color333 font-weight-bolder">配送范围({{ deliveryOptionDTOList.length }})</div>
+                            <div class="color333 font-weight-bolder">{{$t('deliverArea')}}({{ deliveryOptionDTOList.length }})</div>
                         </div>
                         <div class="mt-xs-12 ml-16 ml-xs-0">
                             <b-button class="w-120 mt-xs-12" @click="editDialog" variant="primary">{{ $t('add')
@@ -51,7 +51,7 @@
                 </div>
                 <div class="ml-8 p-lg-20 p-md-24 p-sm-20 p-xs-20">
                     <validation-observer ref="deliveryForm" #default="{ invalid }">
-                        <LineTitle title="配送范围" class="mt-2"></LineTitle>
+                        <LineTitle :title="$t('deliverArea')" class="mt-2"></LineTitle>
                         <validation-provider #default="{ errors }" name="deliveryRange" :vid="list.deliveryRange"
                             rules="required|postivedigits">
                             <b-input-group append="miles" class="input-group-merge w-220 mt-2">
@@ -60,7 +60,7 @@
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
-                        <LineTitle title="配送费" class="mt-2"></LineTitle>
+                        <LineTitle :title="$t('deliveryFee')" class="mt-2"></LineTitle>
                         <validation-provider #default="{ errors }" name="deliveryFee" vid="deliveryFee"
                             rules="required|positive|integer">
                             <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
@@ -69,7 +69,7 @@
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
 
-                        <LineTitle title="配送时长" class="mt-2"></LineTitle>
+                        <LineTitle :title="$t('deliveryTime')" class="mt-2"></LineTitle>
                         <validation-provider #default="{ errors }" name="deliveryTime" vid="deliveryTime"
                             rules="required|positive|integer">
                             <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
@@ -81,8 +81,8 @@
                 </div>
             </div>
             <span slot="footer" class="dialog-footer">
-                <el-button @click="dialogVisible = false">取 消</el-button>
-                <el-button type="primary" @click="singleSaveBtn">确 定</el-button>
+                <el-button @click="dialogVisible = false">{{ $t('cancel') }}</el-button>
+                <el-button type="primary" @click="singleSaveBtn">{{ $t('confirmBtn') }}</el-button>
             </span>
         </el-dialog>
 
@@ -126,7 +126,7 @@ export default {
                 deliveryFee: null,
                 deliveryTime: 30
             },
-            dialogTitle: '配送范围',
+            dialogTitle: $t('deliverArea'),
 
         }
     },
@@ -237,7 +237,7 @@ export default {
         // 打开modal
         editDialog() {
             this.dialogVisible = true
-            this.dialogTitle = '配送范围'
+            this.dialogTitle = $t('deliverArea')
             this.$nextTick(() => {
                 this.singleMap()
             })
@@ -255,14 +255,14 @@ export default {
                 if (!success) {
                     return
                 }
-                if (this.dialogTitle === '配送范围') {
+                if (this.dialogTitle === $t('deliverArea')) {
                     data = {
                         ...this.list,
                         optionId: ''
                     }
                     this.deliveryOptionDTOList.push(data)
                     this.dialogVisible = false
-                } else if (this.dialogTitle === '编辑范围') {
+                } else if (this.dialogTitle === this.$t('editDelivery')) {
                     data = this.list
                     delete_single_delivery_option(data).then(res => {
                         this.$message.success()
@@ -278,12 +278,11 @@ export default {
             this.$nextTick(() => {
                 this.singleMap()
             })
-            this.dialogTitle = '编辑范围'
+            this.dialogTitle = this.$t('editDelivery')
             this.dialogVisible = true
         },
         //删除单个外卖范围
         deleteSopeItem(val) {
-            console.log(val, '删除单个');
             let data = {
                 merchantId: this.userInfo.merchantId,
                 optionId: val.optionId

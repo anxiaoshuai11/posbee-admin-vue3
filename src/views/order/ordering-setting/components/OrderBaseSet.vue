@@ -28,8 +28,8 @@
                 <b-form-radio-group v-model="propertyPrarms.autoAccept"
                     :options="takeOrdersMethodsOptions"></b-form-radio-group>
             </b-form-group>
-            <div class="color999" v-show="propertyPrarms.autoAccept === 1">自动接单为客户下单后，商家不需要确认订单，直接把订单下发给厨房</div>
-            <div class="color999" v-show="propertyPrarms.autoAccept === 0">手动接单为客户下单后，商家需要手动确认下单后，才会把订单下发给厨房</div>
+            <div class="color999" v-show="propertyPrarms.autoAccept === 1">{{ $t('autoAccessTip') }}</div>
+            <div class="color999" v-show="propertyPrarms.autoAccept === 0">{{ $t('notAutoAccessTip') }}</div>
             <b-button class="w-94 mt-2" variant="primary" @click="saveAutoAccept">{{ $t('save') }}</b-button>
         </div>
         <!-- 单号管理 -->
@@ -71,8 +71,8 @@ export default {
                 noticeEmail: ''
             },
             takeOrdersMethodsOptions: [
-                { text: '自动接单', value: 1 },
-                { text: '手动接单', value: 0 }
+                { text: this.$t('autoAccess'), value: 1 },
+                { text: this.$t('notAutoAccess'), value: 0 }
             ],
           
         };
@@ -108,7 +108,7 @@ export default {
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 //确认单号
-                content: '如果您今天已经有了订单，则该规则将于第二天生效',
+                content: this.$t('setNumberTip'),
                 confirmCallback: ({ hideModal, showSubmitLoading }) => {
                     showSubmitLoading(true)
                     order_base_post(data).then(res => {

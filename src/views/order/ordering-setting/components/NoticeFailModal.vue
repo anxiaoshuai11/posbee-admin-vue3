@@ -9,20 +9,20 @@
                             <template #cell(mobile)="{ item }">
                                 <validation-provider #default="{ errors }" vid="mobile" :name="$t('mobile')"
                                     rules="required|length:10">
-                                    <b-form-input id="mobile" type="number" v-model="item.mobile" placeholder="输入电话号码" onkeyup="value = value.replace(/[^\d]/g, '')" />
+                                    <b-form-input id="mobile" type="number" v-model="item.mobile" :placeholder="$t('placeholder.inputMobile')" onkeyup="value = value.replace(/[^\d]/g, '')" />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
 
                             </template>
                             <template #cell(email)="{ item }">
                                 <validation-provider #default="{ errors }" vid="email" :name="$t('email')" rules="required|email">
-                                    <b-form-input id="email" v-model="item.email" placeholder="输入邮箱" />
+                                    <b-form-input id="email" v-model="item.email" :placeholder="$t('placeholder.inputEmail')" />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
                             </template>
                             <template #cell(actions)="{ item, index }">
                                 <div class="ws-noWrp">
-                                    <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">删除
+                                    <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">{{ $t('delete') }}
                                     </b-button>
                                 </div>
                             </template>
@@ -31,7 +31,7 @@
                 </b-col>
             </b-row>
             <b-button class="px-40" variant="outline-primary" @click="addNewFun">
-                添加选项
+                {{ $t('addOption') }}
             </b-button>
         </div>
     </Modal>
@@ -75,7 +75,7 @@ export default {
                 ...params
 
             }).then(res => {
-                if (this.title.includes('电话')) {
+                if (this.title.includes(this.$t('phoneNumber'))) {
                     this.tableList = res.noticeMobile ? JSON.parse(res.noticeMobile) : []
                 } else {
                     this.tableList = res.noticeEmail ? JSON.parse(res.noticeEmail) : []
@@ -92,11 +92,11 @@ export default {
                     return
                 }
                 
-                if (this.title.includes('电话')) {
+                if (this.title.includes(this.$t('phoneNumber'))) {
                     const newtabLength = new Set(this.tableList.map(item => item.mobile)).size
                     if (this.tableList.length > newtabLength) {
                         this.$message.show({
-                            title: '电话号码重复',
+                            title: this.$t('phoneRepeat'),
                             icon: 'none',
                             variant: 'secondary'
                         })
@@ -118,7 +118,7 @@ export default {
                     const newtabLength = new Set(this.tableList.map(item => item.email)).size
                     if (this.tableList.length > newtabLength) {
                         this.$message.show({
-                            title: '邮箱重复',
+                            title: this.$t('emailRepeat'),
                             icon: 'none',
                             variant: 'secondary'
                         })
@@ -140,7 +140,7 @@ export default {
             })
         },
         addNewFun() {
-            if (this.title.includes('电话')) {
+            if (this.title.includes(this.$t('phoneNumber'))) {
                 this.tableList.push({
                     mobile: '',
                 })

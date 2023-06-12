@@ -130,7 +130,7 @@ export default {
             if (code === 'diy') {
                 return this.$t('diy')
             }
-            return code ? code : this.$t('selectLang')
+            return code ? code : this.$t('selectLangPlease')
         }
         ,
         submitFun({ showSubmitLoading }) {
