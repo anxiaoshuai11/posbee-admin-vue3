@@ -74,7 +74,6 @@
         handler(newVal) {
           if(newVal.length) {
             this.menusArr = newVal.map((item, index) => {
-              console.log(item,'item---');
               item.active = index === 0
               item.label = this.$t(`${item.label}`)
 
