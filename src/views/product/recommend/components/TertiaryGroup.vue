@@ -54,7 +54,7 @@
         },
         computed: {
             ...mapState('user', ['merchantDetail']),
-            ...mapState('recommend', ['curSecondGroup'])
+            ...mapState('recommend', ['curSecondGroup', 'curTertiaryGroup'])
         },
         watch: {
             curSecondGroup(newVal) {
@@ -65,24 +65,34 @@
                 }
             }
         },
+        created() {
+            this.$bus.$on('getTertiaryMenuList', this.getTertiaryMenuList)
+        },
+        beforeDestroy() {
+            this.$bus.$off('getTertiaryMenuList')
+        },
         methods: {
             //获取第三级的分组
             getTertiaryMenuList() {
-                const {curSecondGroup} = this
+                const {curSecondGroup, curTertiaryGroup} = this
                 //查询下一级分组
                 menu_list_next(curSecondGroup.menuId).then(res => {
                     if (res?.length) {
+                        //vuex中有第三分组的数据时，则默认选中该分组
+                        let list = res?.map(item => {
+                            item.active = item.menuId === curTertiaryGroup.menuId
+                            return item
+                        })
                         this.tertiaryGroup = [{
                             menuId: '',
                             name: '全部子分组',
-                            active: true,
+                            active: !list.some(item => item.active),
                             level: 3
-                        }, ...res?.map(item => {
-                            item.active = false
-                            return item
-                        })]
-                        //默认选中全部
-                        this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', this.tertiaryGroup[0])
+                        }, ...list]
+                        if(!curTertiaryGroup.menuId) {
+                            //默认选中全部
+                            this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', this.tertiaryGroup[0])
+                        }
                     } else {
                         this.tertiaryGroup = []
                         //没有三级菜单的时候显示空
