@@ -143,7 +143,7 @@
         },
         watch: {
             salesClass(newVal) {
-                if (newVal.id) {
+                if (newVal?.id) {
                     this.oldSalesClass = newVal
                     this.setForm.salesClassId = newVal ? newVal.id : ''
                 }
