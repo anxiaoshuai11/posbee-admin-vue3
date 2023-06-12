@@ -179,24 +179,26 @@
                     menuName: this.menuName,
                     merchantId: this.merchantDetail.merchantId
                 }).then((res) => {
+                    const {curFirstGroup} = this
                     //对搜索的内容进行高亮显示
                     this.groupMenuArr = res?.map(menu => {
                         if (this.menuName && menu.menuName.includes(this.menuName)) {
                             menu.highlight = true
                         }
+                        //遍历一级分组
                         menu.childs = menu.childs.map(child => {
                             if (this.menuName && child.menuName.includes(this.menuName)) {
                                 child.highlight = true
+                            }
+                            //判断vuex中是否已经有选中的对象，有的话则高亮
+                            if (curFirstGroup?.menuId && child.menuId === curFirstGroup.menuId) {
+                                child.active = true
+                                this.groupChangeFun(child)
                             }
                             return child
                         })
                         return menu
                     })
-
-                    //判断vuex中是否已经有选中的对象，有的话则高亮
-                    if (this.curFirstGroup?.menuId) {
-                        this.groupChangeFun(this.curFirstGroup)
-                    }
                 })
             },
             addGroupFun(obj) {

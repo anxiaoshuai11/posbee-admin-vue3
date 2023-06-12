@@ -332,8 +332,15 @@
                 })
             },
             ajaxSuccess() {
+                const {itemDetail} = this
                 //刷新推荐菜单的列表
-                this.$bus.$emit('menuListFirst')
+                if(itemDetail.level === 3) {
+                    this.$bus.$emit('getTertiaryMenuList')
+                }else if(itemDetail.level === 2) {
+                    this.$bus.$emit('getSecondMenuList')
+                }else if(itemDetail.level === 1) {
+                    this.$bus.$emit('menuListFirst')
+                }
                 //刷新菜单列表
                 this.$bus.$emit('getMenuChildList')
                 this.$message.success()
@@ -342,7 +349,6 @@
             },
             getPidFun() {
                 const {pathForm} = this
-                console.log("=pathForm==", pathForm)
                 if (pathForm.secondGroup) {
                     return {
                         pid: pathForm.secondGroup.menuId,
