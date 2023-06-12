@@ -24,7 +24,7 @@
                     </template>
                     <template #cell(basePrice)="{item}">
                         <b-form-input
-                            v-if="item.priceStrategyType === 2 || item.priceStrategyType === 3"
+                            v-if="item.priceStrategyType === 2"
                             disabled
                             v-model="item.priceRange"
                             placeholder=""/>
