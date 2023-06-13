@@ -141,6 +141,7 @@
                     secondGroup: null
                 },
                 showLoading: false,
+                //详情
                 itemDetail: {},
                 menusNav: []
             }
@@ -254,10 +255,21 @@
                     if (!success) {
                         return
                     }
-                    this.showLoading = true
 
                     let baseForm = this.$refs.BaseSetting.baseForm
-                    let mealOfMenuList = this.$refs.Meal.sortList.map((item, sort) => {
+                    let mealOfMenuList = this.$refs.Meal.sortList
+
+                    //判断餐品的价格是否全部填写了
+                    if(mealOfMenuList.some(item => !item.basePrice)){
+                        this.$message.error('餐品中有部分餐品没有填写价格，请输入餐品价格')
+                        return
+                    }
+                    //判断餐品的名称是否全部填写了
+                    if(mealOfMenuList.some(item => !item.name)) {
+                        this.$message.error('餐品中有部分餐品没有名称，请输入餐品名称')
+                        return
+                    }
+                    mealOfMenuList = mealOfMenuList.map((item, sort) => {
                         return {
                             ...item,
                             mealSort: sort,
@@ -278,6 +290,7 @@
                         childMenuList = this.$refs.SubGroup.childMenuList
                     }
 
+                    this.showLoading = true
                     let params = {
                         assMealMenu: {
                             //勾选的渠道ids
@@ -297,12 +310,12 @@
                         ...setForm,
                         printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify([]) : JSON.stringify(setForm.printerNums)
                     }
-
-                    if (this.actionPopup.menuId) {
-                        this.updateMenuFun(params)
-                    } else {
-                        this.creatMenuFun(params)
-                    }
+                    //
+                    // if (this.actionPopup.menuId) {
+                    //     this.updateMenuFun(params)
+                    // } else {
+                    //     this.creatMenuFun(params)
+                    // }
                 })
             },
             //新建菜单分组
@@ -333,16 +346,23 @@
             },
             ajaxSuccess() {
                 const {itemDetail} = this
-                //刷新推荐菜单的列表
-                if(itemDetail.level === 3) {
-                    this.$bus.$emit('getTertiaryMenuList')
-                }else if(itemDetail.level === 2) {
-                    this.$bus.$emit('getSecondMenuList')
-                }else if(itemDetail.level === 1) {
+                //编辑
+                if(itemDetail.name) {
+                    //刷新推荐菜单的列表
+                    if(itemDetail.level === 3) {
+                        this.$bus.$emit('getTertiaryMenuList')
+                    }else if(itemDetail.level === 2) {
+                        this.$bus.$emit('getSecondMenuList')
+                    }else if(itemDetail.level === 1) {
+                        this.$bus.$emit('menuListFirst')
+                    }
+                }else {
+                    //刷新菜单列表
+                    this.$bus.$emit('getMenuChildList')
+                    //刷新推荐页面的菜单列表
                     this.$bus.$emit('menuListFirst')
                 }
-                //刷新菜单列表
-                this.$bus.$emit('getMenuChildList')
+
                 this.$message.success()
                 this.cancelFun()
                 this.showLoading = false
