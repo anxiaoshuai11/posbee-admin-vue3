@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="visible" :title="$t('editCustomer')">
+    <Modal v-model="visible" :title="$t('editCustomer')" @cancel="cancel" @confirm="updateCustomer">
         <validation-observer ref="addForm" #default="{ invalid }">
             <b-form class="mt-1" @submit.prevent="updateCustomer">
                 <b-row>
@@ -16,7 +16,7 @@
 
                     <!-- Field: Mobile -->
                     <b-col cols="12" md="6" lg="6">
-                        <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" rules="required">
+                        <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" rules="">
                             <b-form-group :label="$t('mobile')" label-for="mobile">
                                 <b-form-input id="mobile" v-model="form.mobile" disabled
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('mobile')" />
@@ -28,17 +28,20 @@
                     <b-col cols="12" md="6" lg="6">
                         <validation-provider #default="{ errors }" :name="$t('email')" vid="email" rules="email">
                             <b-form-group :label="$t('email')" label-for="email">
-                                <b-form-input id="email" v-model="form.email"
+                                <b-form-input id="email" v-model="form.email" @input="handleCheckEmail"
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('email')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group></validation-provider>
                     </b-col>
                     <!--Birth Date-->
                     <b-col cols="12" md="6" lg="6">
-                        <b-form-group :label="$t('birthDate')" label-for="birth-date">
-                            <flat-pickr v-model="form.birthday" class="form-control" :config="{ dateFormat: 'Y-m-d' }"
-                                placeholder="YYYY-MM-DD" />
-                        </b-form-group>
+                        <validation-provider #default="{ errors }" :name="$t('birthDate')" vid="birthDate" rules="required">
+                            <b-form-group :label="$t('birthDate')" label-for="birth-date">
+                                <flat-pickr id="birthDate" v-model="form.birthday" class="form-control"
+                                    :config="{ dateFormat: 'Y-m-d' }" placeholder="YYYY-MM-DD" />
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </b-form-group>
+                        </validation-provider>
                     </b-col>
 
                     <!-- Field: Contact Options -->
@@ -90,24 +93,9 @@
                         <b-form-tags v-model="form.tags" input-id="tags-basic" class="mb-2" :placeholder="$t('addTag')" />
                     </b-col>
                 </b-row>
-
-                <!-- <b-row class="mt-2">
-                    <b-col>
-                       
-                        <b-button type="submit" variant="primary" :disabled="invalid" class="mb-1 mb-sm-0 mr-0 mr-sm-1"
-                            :block="$store.getters['app/currentBreakPoint'] === 'xs'">
-                            {{ $t('save') }}
-                        </b-button>
-                        
-                        <b-button variant="outline-secondary" :block="$store.getters['app/currentBreakPoint'] === 'xs'"
-                            @click="getCustomerDetail">
-                            {{ $t('reset') }}
-                        </b-button>
-                    </b-col>
-                </b-row> -->
             </b-form>
         </validation-observer>
-        <div slot="footer">
+        <!-- <div slot="footer">
             <b-button variant="outline-secondary" class="mb-1 mb-sm-0 mr-0 mr-sm-1"
                 :block="$store.getters['app/currentBreakPoint'] === 'xs'" @click="visible = false">
                 {{ $t('cancel') }}
@@ -115,12 +103,12 @@
             <b-button variant="primary" :block="$store.getters['app/currentBreakPoint'] === 'xs'" @click="updateCustomer">
                 {{ $t('save') }}
             </b-button>
-        </div>
+        </div> -->
     </Modal>
 </template>
 
 <script>
-import { updateCustomer, getCustomerDetail } from '@/api/modules/customer'
+import { updateCustomer, getCustomerDetail, checkEmail } from '@/api/modules/customer'
 import { mapState } from 'vuex'
 import flatPickr from 'vue-flatpickr-component'
 export default {
@@ -141,7 +129,8 @@ export default {
                 sex: 1,
                 tags: [],
             },
-            visible: false
+            visible: false,
+            emailCheck: true
         }
     },
     computed: {
@@ -149,45 +138,73 @@ export default {
     },
     methods: {
         getCustomerDetail(id) {
-
             let params = {
                 userId: id ? id : this.updateId,
                 merchantId: this.userInfo.merchantId,
             }
-            console.log('111', params);
             getCustomerDetail(params).then(
                 (res) => {
                     this.form.username = res.username
                     this.form.mobile = res.mobile
-                    this.form.birthday = res.birthday
+                    this.form.birthday = res.birthday ? res.birthday : ''
                     this.form.sex = res.sex
                     this.form.isOpenSms = res.smsOpen
+                    this.form.email = res.email
                     this.form.tags = res.posbeeUserTagList?.map((x) => x.tag)
                 }
             )
         },
-        updateCustomer({hideModal, showSubmitLoading}) {
+        updateCustomer({ hideModal, showSubmitLoading }) {
             this.$refs.addForm.validate().then((success) => {
                 if (success) {
+                    if (!this.emailCheck) {
+                        return
+                    }
+                    console.log(this.emailCheck,'??');
+
                     showSubmitLoading(true)
                     updateCustomer({
                         birthday: this.form.birthday,
                         isOpen: this.form.isOpenSms,
                         userId: this.updateId,
                         userName: this.form.username,
-                        tags: this.form.tags.join(','),
+                        tags: this.form.tags?.join(','),
                         sex: this.form.sex,
                         //v1.0.1新增
                         merchantId: this.userInfo.merchantId,
-                       
+                        email: this.form.email
                     }).then((res) => {
+                        this.$message.success()
                         showSubmitLoading(false)
-                        this.$router.replace({ name: 'apps-users-list' })
+                        this.$parent.getCustomerList()
                         hideModal()
                     })
+
+
                 }
             })
         },
+        handleCheckEmail(val) {
+            this.debounceFun(() => {
+                checkEmail({ email: val }).then(res => {
+                    this.emailCheck = true
+                }).catch(err => {
+                    this.emailCheck = false
+                })
+            }, 600)()
+        },
+        cancel(){
+            this.form = {
+                username: '',
+                isOpenSms: 1,
+                merchantId: this.$store.state.user.userInfo.merchantId,
+                mobile: '',
+                birthday: '',
+                sex: 1,
+                tags: [],
+            },
+            this.visible = false
+        }
     }
 }
 </script>

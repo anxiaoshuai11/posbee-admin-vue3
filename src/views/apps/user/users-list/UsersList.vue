@@ -243,7 +243,7 @@ export default {
                 //Mobile
                 { key: 'mobile', label: this.$t('mobile') },
                 { key: 'type', label: this.$t('customerType') },
-                { key: 'emil', label: this.$t('email') },
+                { key: 'email', label: this.$t('email') },
                 { key: 'inter', label: this.$t('integral') },
                 //Visit Nums
                 { key: 'visitNum', label: this.$t('activeNums') },

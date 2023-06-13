@@ -78,6 +78,7 @@ export default {
     resetForm() {
       this.form = {
         mobiles: '',
+        birthday:'',
         merchantId: this.$store.state.user.userInfo.merchantId,
         tags: [],
       }
@@ -94,7 +95,7 @@ export default {
             merchantId: this.userInfo.merchantId,
           }).then((res) => {
             this.$message.success()
-            this.$parent.visible = false
+            this.$emit('update:visible', false)
           })
         }
       })

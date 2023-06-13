@@ -1,10 +1,5 @@
 <template>
     <div>
-        <!-- <div class="d-flex">
-      <feather-icon icon="UserIcon" size="19" />
-      <h4 class="mb-0 ml-50">{{ $t('customerInformation') }}</h4>
-    </div> -->
-
         <validation-observer ref="addForm" #default="{ invalid }">
             <b-form class="mt-1" @submit.prevent="addCustomer">
                 <b-row>
@@ -134,34 +129,34 @@ export default {
                 isOpenSms: 1,
                 merchantId: this.$store.state.user.userInfo.merchantId,
                 mobile: '',
-                email: ""
+                email: "",
+                birthday:''
             }
         },
         addCustomer() {
             this.$refs.addForm.validate().then(success => {
                 if (success) {
-                    this.CheckEmail()
-                    return
+                    if (this.form.email) {
+                        checkEmail({ email: this.form.email }).then(res => {
+
+                        }).catch(err => {
+                            return
+                        })
+                    }
+
                     const form = JSON.parse(JSON.stringify(this.form))
                     form.tags = form.tags.join(',')
                     addCustomer(form).then(res => {
                         this.$message.success()
-                        this.$parent.visible = false
+                        this.$emit('update:visible', false)
                     })
                 }
-            })
-        },
-        CheckEmail() {
-            let params = {
-                email: this.form.email
-            }
-            console.log(params, 'input');
-            checkEmail(params).then(res => {
-                console.log(res);
             })
         }
     },
 }
 </script>
 
-<style lang="scss">@import '@core/scss/vue/libs/vue-flatpicker.scss';</style>
+<style lang="scss">
+@import '@core/scss/vue/libs/vue-flatpicker.scss';
+</style>
