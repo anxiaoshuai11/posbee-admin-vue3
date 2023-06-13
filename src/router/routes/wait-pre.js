@@ -147,7 +147,7 @@ export default [
   {
     path: '/pre-list',
     name: 'pre-list',
-    component: () => import('@/views/wait-pre/pre/list/index.vue'),
+    component: () => import('@/views/wait-pre/pre/index.vue'),
     meta: {
       // resource: 'pre-list',
       action: 'read',
@@ -164,44 +164,44 @@ export default [
       ]
     }
   },
-  {
-    path: '/pre-base-setting',
-    name: 'pre-base-setting',
-    component: () => import('@/views/wait-pre/pre/base-setting/index.vue'),
-    meta: {
-      // resource: 'pre-list',
-      action: 'read',
-      contentClass: 'bg-f5f5f5',
-      breadcrumb: [
-        {
-          text: '等位&预约',
-          to: '/wait-pre'
-        },
-        {
-          text: '基础设置',
-          active: true
-        }
-      ]
-    }
-  },
-  {
-    path: '/pre-sms',
-    name: 'pre-sms',
-    component: () => import('@/views/wait-pre/pre/SMS/index.vue'),
-    meta: {
-      // resource: 'wait-sms',
-      action: 'read',
-      contentClass: 'bg-f5f5f5',
-      breadcrumb: [
-        {
-          text: '等位&预约',
-          to: '/wait-pre'
-        },
-        {
-          text: 'SMS信息设置',
-          active: true
-        }
-      ]
-    }
-  },
+  // {
+  //   path: '/pre-base-setting',
+  //   name: 'pre-base-setting',
+  //   component: () => import('@/views/wait-pre/pre/base-setting/index.vue'),
+  //   meta: {
+  //     // resource: 'pre-list',
+  //     action: 'read',
+  //     contentClass: 'bg-f5f5f5',
+  //     breadcrumb: [
+  //       {
+  //         text: '等位&预约',
+  //         to: '/wait-pre'
+  //       },
+  //       {
+  //         text: '基础设置',
+  //         active: true
+  //       }
+  //     ]
+  //   }
+  // },
+  // {
+  //   path: '/pre-sms',
+  //   name: 'pre-sms',
+  //   component: () => import('@/views/wait-pre/pre/SMS/index.vue'),
+  //   meta: {
+  //     // resource: 'wait-sms',
+  //     action: 'read',
+  //     contentClass: 'bg-f5f5f5',
+  //     breadcrumb: [
+  //       {
+  //         text: '等位&预约',
+  //         to: '/wait-pre'
+  //       },
+  //       {
+  //         text: 'SMS信息设置',
+  //         active: true
+  //       }
+  //     ]
+  //   }
+  // },
 ]

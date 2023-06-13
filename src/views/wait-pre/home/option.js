@@ -64,17 +64,26 @@ export const waitPreOptions = [
       {
         label: 'reservationOrder',
         remark: 'template.preOrderManage',
-        name: 'pre-list'
+        name: 'pre-list',
+        params: {
+          tabIndex: 0
+        }
       },
       {
         label: 'baseSetting',
         remark: 'template.preBaseSetManage',
-        name: 'pre-base-setting'
+        name: 'pre-list',
+        params: {
+          tabIndex: 1
+        }
       },
       {
         label: 'smsInfoSet',
         remark: 'template.preMsgManage',
-        name: 'pre-sms'
+        name: 'pre-list',
+        params: {
+          tabIndex: 2
+        }
       }
     ]
   },
