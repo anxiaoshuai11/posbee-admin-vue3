@@ -33,6 +33,7 @@
         <ForegroundPrintPopup ref="ForegroundPrintPopup" :curId="curId"></ForegroundPrintPopup>
         <!--后厨打印方案-->
         <KitchenPrintPopup ref="KitchenPrintPopup" :curId="curId"></KitchenPrintPopup>
+        <!--标签打印方案-->
     </div>
 </template>
 

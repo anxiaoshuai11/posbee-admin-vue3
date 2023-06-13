@@ -17,12 +17,15 @@
                     </template>
                 </Tab>
                 <b-row class="mt-40">
-                    <b-col lg="8" md="12" sm="12" class="pr-10vw">
+                    <b-col lg="8" md="12" sm="12" class="pr-10vw" v-if="activeIndex !== 2">
                         <BaseSetting v-show="activeIndex === 0" ref="BaseSetting" :detail="detailObj"></BaseSetting>
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
-                    <b-col lg="4" md="12" sm="12">
+                    <b-col lg="4" md="12" sm="12" v-if="activeIndex !== 2">
 
+                    </b-col>
+                    <b-col lg="12" md="12" sm="12" v-if="activeIndex === 2">
+                        <ChargingSelect ref="ChargingSelect"></ChargingSelect>
                     </b-col>
                 </b-row>
             </b-col>
@@ -34,6 +37,7 @@
     /*前台打印方案*/
     import BaseSetting from '../BaseSetting'
     import StyleConfig from './StyleConfig'
+    import ChargingSelect from '../ChargingSelect'
     import {
         printing_detail,
         printing_update
@@ -42,7 +46,8 @@
     export default {
         components: {
             BaseSetting,
-            StyleConfig
+            StyleConfig,
+            ChargingSelect
         },
         props: {
             curId: {
