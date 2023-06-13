@@ -284,6 +284,7 @@
                 if (newVal.salesClassExtendEnable === 0) {
                     this.salesClass = this.salesclassOptions.find(item => item.id === newVal.salesClassId)
                 }
+                this.getSalesClass()
             },
             actionPopup(newVal) {
                 if (newVal.visible && !newVal.id) {
@@ -296,17 +297,20 @@
         methods: {
             resetData() {
                 Object.assign(this.$data, this.$options.data())
-                this.getSalesClass()
                 this.productPrintingList()
+                //创建
+                if(!this.initData.name) {
+                    this.getSalesClass()
+                }
             },
             getSalesClass() {
                 salesclass_list(this.merchantDetail.merchantId).then(res => {
                     const {setForm} = this
                     if (setForm.salesClassId) {
                         this.salesClass = res.find(item => item.id === setForm.salesClassId)
-                    } else {
+                    } else if(!this.initData.name) {
                         //默认选中第一个
-                        this.salesClass = res ? res[0] : {}
+                        this.salesClass = res ? res[0] : null
                     }
                     res.push({
                         id: '',
