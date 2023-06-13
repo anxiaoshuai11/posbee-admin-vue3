@@ -131,16 +131,21 @@ export default {
 
         }
     },
-    mounted() {
+    created(){
         this.initMap()
-
         this.getDeliver()
+
+    },
+    mounted() {
+        // this.initMap()
+
+        // this.getDeliver()
     },
     methods: {
         //地图初始化
         initMap() {
             loader.load().then((google) => {
-                console.log(google, 'google--',navigator.geolocation.getCurrentPosition());
+                console.log(google, 'google--');
                 navigator.geolocation.getCurrentPosition(pos => {
                     let curPos = {
                         lat: pos.coords.latitude,
@@ -150,6 +155,7 @@ export default {
                         center: curPos,
                         zoom: 12,
                     })
+                    console.log(this.map, curPos, '--------------');
                     new google.maps.Marker({
                         position: curPos,
                         map: this.map
