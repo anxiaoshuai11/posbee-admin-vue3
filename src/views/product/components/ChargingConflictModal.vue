@@ -7,7 +7,7 @@
         confirmText="确认"
         modal-class="same-modal"
         @confirm="submitFun"
-        @cancel="visible = false"
+        @cancel="$emit('cancel')"
     >
         <b-row class="d-flex justify-content-center mb-40">
             <b-col lg="11" md="12" sm="12">

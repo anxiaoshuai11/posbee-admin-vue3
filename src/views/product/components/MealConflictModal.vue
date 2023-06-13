@@ -7,7 +7,7 @@
         confirmText="确认"
         modal-class="same-modal"
         @confirm="submitFun"
-        @cancel=""
+        @cancel="$emit('cancel')"
     >
         <b-row class="d-flex justify-content-center mb-40">
             <b-col lg="11" md="12" sm="12">
@@ -56,7 +56,7 @@
                                         triggers="hover"
                                         placement="top"
                                     >
-                                        <span>{{item.taxDetails}}</span>
+                                        <span style="white-space: pre-wrap">{{item.taxDetails}}</span>
                                     </b-popover>
                                 </div>
                                 <b-form-radio
