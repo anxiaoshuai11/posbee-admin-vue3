@@ -2,7 +2,7 @@
     <PSidebar
         style="background-color: #ffffff"
         :visible.sync="visible"
-        title="后厨打印方案"
+        :title="detailObj.name"
     >
         <b-row class="d-flex justify-content-center mt-40">
             <b-col lg="10" md="10" sm="12">
@@ -17,12 +17,18 @@
                     </template>
                 </Tab>
                 <b-row class="mt-40">
-                    <b-col lg="8" md="12" sm="12" class="pr-10vw">
+                    <b-col lg="8" md="12" sm="12" class="pr-10vw" v-if="activeIndex !== 2">
                         <BaseSetting v-show="activeIndex === 0" ref="BaseSetting" :detail="detailObj"></BaseSetting>
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
-                    <b-col lg="4" md="12" sm="12">
+                    <b-col lg="4" md="12" sm="12" v-if="activeIndex !== 2">
 
+                    </b-col>
+                    <b-col lg="12" md="12" sm="12" v-if="activeIndex === 2">
+                        <MealSelect ref="MealSelect"></MealSelect>
+                    </b-col>
+                    <b-col lg="12" md="12" sm="12" v-if="activeIndex === 3">
+                        <ChargingSelect ref="ChargingSelect"></ChargingSelect>
                     </b-col>
                 </b-row>
             </b-col>
@@ -34,6 +40,8 @@
     /*后厨打印方案*/
     import BaseSetting from '../BaseSetting'
     import StyleConfig from './StyleConfig'
+    import ChargingSelect from '../ChargingSelect'
+    import MealSelect from '../MealSelect'
     import {
         printing_detail,
         printing_update
@@ -42,7 +50,9 @@
     export default {
         components: {
             BaseSetting,
-            StyleConfig
+            StyleConfig,
+            ChargingSelect,
+            MealSelect
         },
         props: {
             curId: {
@@ -52,11 +62,12 @@
         },
         data() {
             return {
-                visible: true,
+                visible: false,
                 activeIndex: 0,
                 tabArr: [
                     {text: '基础配置'},
                     {text: '样式配置'},
+                    {text: '食品选择'},
                     {text: '加料选择'}
                 ],
                 detailObj: {}

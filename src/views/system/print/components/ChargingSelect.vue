@@ -1,0 +1,75 @@
+<template>
+    <div class="w-100">
+        <div class="pb-20 font-weight-bold">口味加料库</div>
+        <div class="line"></div>
+        <div class="p-20 bg-FAFAFA mt-24">
+            <b-form-checkbox
+                v-model="isCheckAll"
+                :indeterminate="indeterminate"
+            >全部口味加料库
+            </b-form-checkbox>
+        </div>
+        <div class="line bg-FAFAFA"></div>
+        <vue-perfect-scrollbar :settings="{maxScrollbarLength: 150}" style="height: 60vh">
+            <div class="px-40 bg-FAFAFA py-20" v-for="(charging, charIndex) in tableData" :key="charIndex">
+                <b-form-checkbox
+                    v-model="tableChecked"
+                    :value="charging.id"
+                >{{charging.name}}
+                </b-form-checkbox>
+                <div class="pl-40 d-flex flex-wrap">
+                    <span
+                        class="mr-32 mt-20"
+                        v-for="(option, opIndex) in charging.optionList"
+                        :key="opIndex"
+                    >{{option.name}}
+                    </span>
+                </div>
+            </div>
+        </vue-perfect-scrollbar>
+    </div>
+</template>
+
+<script>
+    import {printing_all_material_list} from '@/api/modules/print'
+    import {mapState} from 'vuex'
+
+    export default {
+        data() {
+            return {
+                tableData: [],
+                tableChecked: []
+            }
+        },
+        computed: {
+            ...mapState('user', ['merchantDetail']),
+            isCheckAll: {
+                get() {
+                    return this.tableData.length === this.tableChecked.length
+                },
+                set(val) {
+                    this.tableChecked = val ? this.tableData.map(item => item.id) : []
+                }
+            },
+            indeterminate() {
+                const {tableData, tableChecked} = this
+                return (tableChecked.length !== 0 && tableChecked.length < tableData.length)
+            }
+        },
+        created() {
+            this.printingAllMaterialList()
+        },
+        methods: {
+            printingAllMaterialList() {
+                printing_all_material_list(this.merchantDetail.merchantId).then(res => {
+                    this.tableData = res || []
+                })
+            }
+        }
+    }
+
+</script>
+
+<style>
+
+</style>
