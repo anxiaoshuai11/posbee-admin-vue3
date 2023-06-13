@@ -26,7 +26,8 @@
                 <div class="mt-2 ml-8 rangewrap p-lg-20 p-md-24 p-sm-20 p-xs-20">
                     <div class="d-sm-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center">
-                            <div class="color333 font-weight-bolder">{{$t('deliverArea')}}({{ deliveryOptionDTOList.length }})</div>
+                            <div class="color333 font-weight-bolder">{{ $t('deliverArea') }}({{ deliveryOptionDTOList.length
+                            }})</div>
                         </div>
                         <div class="mt-xs-12 ml-16 ml-xs-0">
                             <b-button class="w-120 mt-xs-12" @click="editDialog" variant="primary">{{ $t('add')
@@ -130,7 +131,7 @@ export default {
 
         }
     },
-    created() {
+    mounted() {
         this.initMap()
 
         this.getDeliver()
@@ -139,7 +140,7 @@ export default {
         //地图初始化
         initMap() {
             loader.load().then((google) => {
-                console.log(google, 'google--');
+                console.log(google, 'google--',navigator.geolocation.getCurrentPosition());
                 navigator.geolocation.getCurrentPosition(pos => {
                     let curPos = {
                         lat: pos.coords.latitude,

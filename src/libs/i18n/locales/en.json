@@ -327,7 +327,22 @@
     "deceivedManager":"支持设备管理",
     "mutliManger":"提供餐品、就餐方式、单品备注、退款原因、进行多语言管理",
     "multiImportTip":"提供了多语言的导入、导出功能",
-    "supportPrint":"支持打印机管理"
+    "supportPrint":"支持打印机管理",
+    "waitOrderRecord":"可以查看、管理所有等位订单记录",
+    "waitBaseSetManager":"提供等位开关、就餐人数限制、等位时间限制、客户等位时长区间限制等设置",
+    "waitSmsSetManager":"提供等位短信信息相关的设置",
+    "sendMsgManager":"提供门店pad端手动发送信息设置",
+    "waitPeopleManage":"提供等位人数规模设置",
+    "preOrderManage":"可以查看、管理所有预约订单记录",
+    "preBaseSetManage":"提供预约功能开关、就餐人数限制、预约时间限制等设置",
+    "preMsgManage":"提供预约短信信息相关的设置",
+    "oneStopMenuManage":"支持菜单一站式管理，提高工作效率",
+    "menuListManage":"提供菜单、显示分组、餐品、口味加料库便捷式管理系统",
+    "batchPriceManage":"支持批量修改菜单中的餐品的价格",
+    "batchExportMeal":"支持批量导入导出菜单、显示分组、餐品、口味加料库",
+    "batchChangeTax":"支持批量修改餐品的税",
+    "batchChangeDes":"支持批量修改餐品的描述",
+    "saleClassManage":"销售分类作用于报表中，用来区分餐品销售情况"
 
   },
 
@@ -796,5 +811,13 @@
   "multiLang":"多语言",
   "multiLangManager":"多语言管理",
   "importAndExport":"导入/导出",
-  "print":"打印机"
+  "print":"打印机",
+  "menuManage":"菜单管理",
+  "menuRecommend":"菜单管理（推荐）",
+  "menuManageList":"菜单管理（列表）",
+  "priceChange":"价格修改",
+  "taxChannge":"修改税",
+  "changeMealDes":"修改餐品描述",
+  "set":"设置",
+  "saleClass":"销售分类"
 }
