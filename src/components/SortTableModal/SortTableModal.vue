@@ -3,7 +3,7 @@
         v-model="value"
         :title="title"
         size="md"
-        @confirm="(val) => $emit('confirm', sortList, val)"
+        @confirm="modalConfirmFun"
         @cancel="$emit('input', false)"
     >
         <b-row class="my-32">
@@ -78,15 +78,22 @@
             },
             tableData: {
                 handler(newVal) {
-                    this.sortList = JSON.parse(JSON.stringify(newVal)).map((item, index) => {
-                        item.sort = index
-                        return item
+                    this.sortList = JSON.parse(JSON.stringify(newVal)).map((item, sort) => {
+                        return {
+                            ...item,
+                            sort
+                        }
                     })
                     if (this.value) {
                         this.initSort(this.$refs.dragTable)
                     }
                 },
                 immediate: true
+            }
+        },
+        methods: {
+            modalConfirmFun(val) {
+                this.$emit('confirm', this.sortList, val)
             }
         }
     }

@@ -30,9 +30,11 @@ export const sortTable = {
                         newList.splice(oldIndex, 1)
                         newList.splice(newIndex, 0, temp)
                         this.$nextTick(() => {
-                            this.sortList = newList.map((item, index) => {
-                                item.sort = index
-                                return item
+                            this.sortList = newList.map((item, sort) => {
+                                return {
+                                    ...item,
+                                    sort
+                                }
                             })
                         })
                     },
