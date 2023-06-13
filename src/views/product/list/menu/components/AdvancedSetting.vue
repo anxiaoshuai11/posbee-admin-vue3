@@ -196,12 +196,9 @@
                     //编辑的时候回填
                     if (salesClassId) {
                         this.salesClassId = res.find(item => item.id === initData.salesClassId)
-                    } else {
+                    } else if(!initData.name) {
                         //如果是编辑，则不是默认选择第一个，直接显示空
-                        if(!initData.name) {
-                            //默认选中第一个
-                            this.salesClassId = this.oldSalesClass = res[0]
-                        }
+                        this.salesClassId = this.oldSalesClass = res[0]
                     }
                     res.push({
                         id: '',

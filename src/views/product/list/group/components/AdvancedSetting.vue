@@ -157,6 +157,7 @@
                 for (let key in this.setForm) {
                     this.setForm[key] = newVal[key]
                 }
+                this.getSalesClass()
             }
         },
         methods: {
@@ -165,12 +166,9 @@
                     const {setForm} = this
                     if (setForm.salesClassId) {
                         this.salesClass = res.find(item => item.id === setForm.salesClassId)
-                    } else {
-                        //如果是编辑，则不是默认选择第一个，直接显示空
-                        if(!this.initData.name) {
-                            //默认选中第一个
-                            this.salesClass = res ? res[0] : null
-                        }
+                    } else if(!this.initData.name) {
+                        //如果不是编辑，则默认选中第一个
+                        this.salesClass = res ? res[0] : null
                     }
                     res.push({
                         id: '',
@@ -182,8 +180,11 @@
             },
             resetData() {
                 Object.assign(this.$data, this.$options.data())
-                this.getSalesClass()
                 this.productPrintingList()
+                //创建
+                if(!this.initData.name) {
+                    this.getSalesClass()
+                }
             },
             kitchenCheckChange(val) {
                 if (val[val.length - 1] === 0) {

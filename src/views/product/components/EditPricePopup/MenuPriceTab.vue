@@ -60,6 +60,7 @@
         <ChangePriceModal
             ref="ChangePriceModal"
             :optionType="2"
+            :allMealTable="tableData"
             :checkIds="tableChecked"
             :activeIndex="activeIndex">
         </ChangePriceModal>

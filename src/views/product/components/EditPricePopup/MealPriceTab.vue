@@ -91,21 +91,25 @@
             ...mapState('user', ['merchantDetail'])
         },
         watch: {
-            activeIndex(newVal) {
-                if (newVal === 0) {
-                    this.priceStrategyType = 1
-                }
-                if (newVal === 1) {
-                    this.priceStrategyType = null
-                }
-                if (newVal !== 2) {
-                    this.$refs['mealTable'].initTable()
-                }
-                this.mealListPriceType()
+            activeIndex: {
+                handler(newVal) {
+                    if (newVal === 0) {
+                        this.priceStrategyType = 1
+                    }
+                    if (newVal === 1) {
+                        this.priceStrategyType = null
+                    }
+                    if (newVal !== 2) {
+                        this.$nextTick(() => {
+                            this.$refs['mealTable'].initTable()
+                        })
+                    }
+                    this.mealListPriceType()
+                },
+                immediate: true
             }
         },
         created() {
-            this.mealListPriceType()
             this.$bus.$on('mealListPriceType', this.mealListPriceType)
         },
         beforeDestroy() {
