@@ -51,24 +51,6 @@ export default [
     },
   },
   {
-    path: '/apps/users/edit/:id',
-    name: 'apps-users-edit',
-    component: () => import('@/views/apps/user/users-edit/UsersEdit.vue'),
-    meta: {
-      pageTitle: 'customer',
-      breadcrumb: [
-        {
-          text: 'customer',
-          to: '/apps/users/list'
-        },
-        {
-          text: 'edit',
-          active: true,
-        },
-      ],
-    },
-  },
-  {
     path: '/apps/users/group',
     name: 'apps-users-group',
     component: () => import('@/views/apps/user/group-message/index.vue'),

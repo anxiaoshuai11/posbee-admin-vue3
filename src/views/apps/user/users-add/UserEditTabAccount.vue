@@ -93,7 +93,8 @@ export default {
             //v1.0.1新增
             merchantId: this.userInfo.merchantId,
           }).then((res) => {
-            this.$router.replace({ name: 'apps-users-list' })
+            this.$message.success()
+            this.$parent.visible = false
           })
         }
       })

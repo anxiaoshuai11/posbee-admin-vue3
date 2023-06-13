@@ -17,6 +17,15 @@ export function addCustomerBatch(data) {
   })
 }
 
+//校验邮箱是否重复
+export function checkEmail(params) {
+  return request({
+    url: 'user/email/check',
+    method: 'get',
+    params,
+  })
+}
+
 // 获取客户详情
 export function getCustomerDetail(params) {
   return request({

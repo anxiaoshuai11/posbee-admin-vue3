@@ -131,19 +131,11 @@
                         <span class="align-middle ml-50">{{ $t('details') }}</span>
                     </b-dropdown-item>
 
-                    <b-dropdown-item :to="{
-                        name: 'apps-users-edit',
-                        params: { id: data.item.userId },
-                    }">
+                    <b-dropdown-item @click="handleEditUser(data.item.userId)">
+                    <!-- params: { id: data.item.userId }, -->
                         <feather-icon icon="EditIcon" />
-                        <!--Edit-->
                         <span class="align-middle ml-50">{{ $t('edit') }}</span>
                     </b-dropdown-item>
-
-                    <!-- <b-dropdown-item>
-                        <feather-icon icon="TrashIcon" />
-                        <span class="align-middle ml-50">Delete</span>
-                      </b-dropdown-item> -->
                 </b-dropdown>
             </template>
         </b-table>
@@ -196,12 +188,14 @@
          </b-row>
        </div> -->
        <UserAddModal ref="useraddModal"></UserAddModal>
+       <UserEditModal ref="editCustomerModal" :updateId="updateId"></UserEditModal>
     </div>
 </template>
 
 <script>
 import ImportUserPopup from '@/views/apps/user/users-list/components/ImportUserPopup.vue'
 import UserAddModal from "../users-add/UsersAdd.vue"
+import UserEditModal from "../users-edit/UsersEdit.vue"
 import {
     getCustomerList,
     user_export
@@ -219,7 +213,8 @@ export default {
         UsersListFilters,
         UserListAddNew,
         ImportUserPopup,
-        UserAddModal
+        UserAddModal,
+        UserEditModal
     },
     data() {
         //'All', 'Yes', 'No'
@@ -262,7 +257,8 @@ export default {
             typeOPtions: [
                 { label: this.$t('commomCust'), value: 1 },
                 { label: this.$t('registerMember'), value: 2 },
-            ]
+            ],
+            updateId:null
         }
     },
     computed: {
@@ -416,6 +412,11 @@ export default {
             }).then(response => {
                 exportFileFun(response, 'Customer.xlsx')
             })
+        },
+        handleEditUser(id){
+            this.updateId = id
+            this.$refs.editCustomerModal.getCustomerDetail(id)
+            this.$refs.editCustomerModal.visible = true  
         }
     },
 }
