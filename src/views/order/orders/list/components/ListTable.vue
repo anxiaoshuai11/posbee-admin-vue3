@@ -46,10 +46,10 @@
         <div class="ws-noWrp">
           <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{$t('details')}}</b-button>
         <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="item.payStatus !== 5">
-          <div v-if="item.orderType === 1">
-            <b-dropdown-item @click="receiveOrderBtn(item.orderId)">{{$t('received')}}</b-dropdown-item>
-            <b-dropdown-item @click="cancelOrderBtn(item.orderId)">{{$t('cancelReceive')}}</b-dropdown-item>
-          </div>
+          <!-- <div v-if="item.orderType === 1"> -->
+            <b-dropdown-item  v-if="item.orderType === 1" @click="receiveOrderBtn(item.orderId)">{{$t('received')}}</b-dropdown-item>
+            <b-dropdown-item v-if="item.orderType === 1 || item.payStatus === 1" @click="cancelOrderBtn(item.orderId)">{{$t('cancelReceive')}}</b-dropdown-item>
+          <!-- </div> -->
           <div v-if="item.payStatus === 2 && !item.refundStatus">
             <b-dropdown-item @click="refundBtn(item)">{{ $t('refunded') }}</b-dropdown-item>
           </div>

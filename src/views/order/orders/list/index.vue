@@ -3,7 +3,7 @@
         <div class="w-100 px-40 pt-40 d-flex justify-content-between">
             <SubTitle :title="$t('onlineOrderList')"></SubTitle>
             <div>
-                <b-button size="md" variant="primary">{{ $t('export') }}</b-button>
+                <b-button size="md" variant="primary" @click="handleExport">{{ $t('export') }}</b-button>
             </div>
         </div>
 
@@ -98,12 +98,13 @@
 
 <script>
 import {
-    order_list
+    order_list,
+    export_order_list
 } from '@/api/modules/order'
 import AllistTable from './components/ListTable.vue'
 import TableSet from '@/components/TableSet/TableSet'
 import { mapState } from 'vuex'
-// import RefundList from './components/refundList.vue'
+import { exportFileFun } from '@/utils/export'
 export default {
     components: {
         AllistTable,
@@ -240,7 +241,7 @@ export default {
             this.getOrderList()
         },
         //获取列表
-        getOrderList(status) {
+        getOrderList() {
             let params = {
                 endTime: this.endTime,
                 keyword: this.keyword,
@@ -288,6 +289,24 @@ export default {
                 return item
             })
         },
+        handleExport() {
+            let params = {
+                endTime: this.endTime,
+                keyword: this.keyword,
+                merchantId: this.userInfo.merchantId,
+                orderStatus: this.orderstatus,
+                orderType: this.mealtype,
+                payStatus: this.paystatus,
+                payType: this.paytype,
+                startTime: this.startTime,
+                pageVO: {
+                    ...this.pagination
+                }
+            }
+            export_order_list(params).then(response => {
+                exportFileFun(response, 'Order.xlsx')
+            })
+        }
 
     }
 }
@@ -308,4 +327,5 @@ export default {
         padding: 0 24px;
         box-sizing: border-box;
     }
-}</style>
+}
+</style>
