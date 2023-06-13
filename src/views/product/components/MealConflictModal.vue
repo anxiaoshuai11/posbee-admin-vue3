@@ -46,7 +46,7 @@
                                 :key="columnI"
                                 :style="`width:${column.width}`"
                             >
-                                <span v-if="showDefaultColumnFun(column)">{{item[column.key]}}</span>
+                                <span v-if="showDefaultColumnFun(column)" class="d-flex flex-wrap">{{item[column.key]}}</span>
                                 <!--税-->
                                 <div class="d-flex" v-if="item[column.key] === 'YES' && column.key === 'taxNames'">
                                     <span>{{item[column.key] === 'YES' ? '继承上级' : item[column.key]}}</span>
