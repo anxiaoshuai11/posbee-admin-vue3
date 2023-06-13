@@ -124,17 +124,19 @@
         },
         methods: {
             submitFun() {
-                // this.$refs.PriceTax.tableForm()
-
                 this.$refs.mealForm.validate().then(success => {
                     if (!success) {
                         return
                     }
-                    this.showLoading = true
                     const {actionPopup} = this
 
-                    let baseForm = this.$refs.BaseSetting.baseForm
+                    //判度价格税中是否有未填写的价格
                     let priceTaxForm = this.$refs.PriceTax.priceTaxForm
+                    if(priceTaxForm.assMealDTO.mealSpecificationList.some(item => !item.basePrice)) {
+                        this.$message.error('多规格价格中有部分规格没有填写价格，请输入价格')
+                        return
+                    }
+                    let baseForm = this.$refs.BaseSetting.baseForm
 
                     //口味加料库
                     let materilalAddList = this.$refs.Charging.materialAssList?.map(item => {
@@ -152,6 +154,7 @@
                     let channelIds = this.$refs.Channel.channelIds
                     let setForm = this.$refs.AdvancedSetting.setForm
 
+                    this.showLoading = true
                     let params = {
                         assMealDTO: {
                             channelIds,

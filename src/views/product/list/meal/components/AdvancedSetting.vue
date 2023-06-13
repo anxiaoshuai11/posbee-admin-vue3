@@ -6,21 +6,30 @@
         <div class="p-40">
             <LineTitle title="库存" class="mb-20" id="mealInventory"></LineTitle>
             <b-form-radio
-                class="mb-20"
-                v-for="item in repertoryOptions"
-                v-model="setForm.repertoryType"
-                name="inherit-num-radios"
-                :value="item.value"
+                    class="mb-20"
+                    v-for="item in repertoryOptions"
+                    v-model="setForm.repertoryType"
+                    name="inherit-num-radios"
+                    :value="item.value"
             >
                 <div>{{item.text}}</div>
-                <b-form-input
-                    v-show="item.value === 2 && setForm.repertoryType === 2"
-                    class="w-160 mt-20"
-                    type="number"
-                    v-model="setForm.repertoryNum"
-                    @keydown="numKeyDownFun"
-                    placeholder="库存数量"/>
+                <validation-provider
+                    v-if="item.value === 2 && setForm.repertoryType === 2"
+                    #default="{ errors }"
+                    name="库存数量"
+                    rules="required"
+                >
+                    <b-form-input
+                        class="w-160 mt-20"
+                        type="number"
+                        v-model="setForm.repertoryNum"
+                        @keydown="numKeyDownFun"
+                        placeholder="库存数量"
+                    />
+                    <small class="text-danger">{{errors[0]}}</small>
+                </validation-provider>
             </b-form-radio>
+
             <!--<LineTitle title="条形码" class="mt-40 mb-20 mealAddPos" id="mealBarCode"></LineTitle>-->
             <!--<b-form-input class="w-160" type="number" v-model="setForm.barCode" placeholder="0123456789"/>-->
 
@@ -224,10 +233,10 @@
                     //库存类型 1:有货，不限库存 2:有货，限库存 3:缺货
                     repertoryType: 1,
                     //库存数量
-                    repertoryNum: '',
+                    repertoryNum: undefined,
                     //条形码
                     // barCode: '',
-                    shortcutKey: '',
+                    shortcutKey: undefined,
                     //折扣类型 0:不支持打折 1:支持打折
                     discountType: 1,
                     //销售分类
@@ -276,9 +285,10 @@
             },
             initData(newVal) {
                 for (let key in this.setForm) {
-                    if(key !== 'salesClassId') {
-                        this.setForm[key] = newVal[key]
+                    if(key === 'salesClassId') {
+                        return
                     }
+                    this.setForm[key] = newVal[key]
                 }
                 //自定义配置
                 if (newVal.salesClassExtendEnable === 0) {
@@ -309,7 +319,7 @@
                     if (setForm.salesClassId) {
                         this.salesClass = res.find(item => item.id === setForm.salesClassId)
                     } else if(!this.initData.name) {
-                        //默认选中第一个
+                        //创建默认选中第一个
                         this.salesClass = res ? res[0] : null
                     }
                     res.push({

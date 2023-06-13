@@ -207,6 +207,7 @@
                     pathForm: {
                         menu: {
                             ...obj,
+                            id: obj.menuId,
                             name: obj.menuName
                         }
                     }
