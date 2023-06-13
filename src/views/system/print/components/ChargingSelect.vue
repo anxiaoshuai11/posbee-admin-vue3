@@ -1,24 +1,32 @@
 <template>
     <div class="w-100">
-        <div class="py-20 font-weight-bold">口味加料库</div>
+        <div class="pb-20 font-weight-bold">口味加料库</div>
         <div class="line"></div>
         <div class="p-20 bg-FAFAFA mt-24">
             <b-form-checkbox
                 v-model="isCheckAll"
                 :indeterminate="indeterminate"
-                @change="checkAllChange"
             >全部口味加料库
             </b-form-checkbox>
         </div>
         <div class="line bg-FAFAFA"></div>
-        <div class="px-40 bg-FAFAFA py-20">
-            <b-form-checkbox v-model="tableChecked" @change="">口味加料库</b-form-checkbox>
-            <div class="pl-40 mt-20">
-                <span class="mr-20">斜眼笑</span>
-                <span class="mr-20">斜眼笑</span>
-                <span class="mr-20">斜眼笑</span>
+        <vue-perfect-scrollbar :settings="{maxScrollbarLength: 150}" style="height: 60vh">
+            <div class="px-40 bg-FAFAFA py-20" v-for="(charging, charIndex) in tableData" :key="charIndex">
+                <b-form-checkbox
+                    v-model="tableChecked"
+                    :value="charging.id"
+                >{{charging.name}}
+                </b-form-checkbox>
+                <div class="pl-40 d-flex flex-wrap">
+                    <span
+                        class="mr-32 mt-20"
+                        v-for="(option, opIndex) in charging.optionList"
+                        :key="opIndex"
+                    >{{option.name}}
+                    </span>
+                </div>
             </div>
-        </div>
+        </vue-perfect-scrollbar>
     </div>
 </template>
 
@@ -37,19 +45,15 @@
             ...mapState('user', ['merchantDetail']),
             isCheckAll: {
                 get() {
-                    const {tableData, tableChecked} = this
-                    return tableData.length === tableChecked.length
+                    return this.tableData.length === this.tableChecked.length
                 },
                 set(val) {
-                    if(val) {
-                        this.tableChecked = this.tableData.map(item => item.value)
-                    }
+                    this.tableChecked = val ? this.tableData.map(item => item.id) : []
                 }
             },
             indeterminate() {
-                return false
                 const {tableData, tableChecked} = this
-                return (tableData.length && tableChecked.length < tableData.length)
+                return (tableChecked.length !== 0 && tableChecked.length < tableData.length)
             }
         },
         created() {
@@ -58,11 +62,8 @@
         methods: {
             printingAllMaterialList() {
                 printing_all_material_list(this.merchantDetail.merchantId).then(res => {
-                    // this.tableData = res || []
+                    this.tableData = res || []
                 })
-            },
-            checkAllChange() {
-
             }
         }
     }

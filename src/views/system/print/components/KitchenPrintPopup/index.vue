@@ -2,7 +2,7 @@
     <PSidebar
         style="background-color: #ffffff"
         :visible.sync="visible"
-        title="后厨打印方案"
+        :title="detailObj.name"
     >
         <b-row class="d-flex justify-content-center mt-40">
             <b-col lg="10" md="10" sm="12">
@@ -62,7 +62,7 @@
         },
         data() {
             return {
-                visible: true,
+                visible: false,
                 activeIndex: 0,
                 tabArr: [
                     {text: '基础配置'},

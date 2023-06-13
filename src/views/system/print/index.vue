@@ -34,6 +34,7 @@
         <!--后厨打印方案-->
         <KitchenPrintPopup ref="KitchenPrintPopup" :curId="curId"></KitchenPrintPopup>
         <!--标签打印方案-->
+        <TagPrintPopup ref="TagPrintPopup" :curId="curId"></TagPrintPopup>
     </div>
 </template>
 
@@ -42,6 +43,7 @@
     import ActionModal from './components/ActionModal'
     import ForegroundPrintPopup from './components/ForegroundPrintPopup/index'
     import KitchenPrintPopup from './components/KitchenPrintPopup/index'
+    import TagPrintPopup from './components/TagPrintPopup/index'
     import {mapState} from 'vuex'
     import {
         printing_list,
@@ -54,7 +56,8 @@
             Search,
             ActionModal,
             ForegroundPrintPopup,
-            KitchenPrintPopup
+            KitchenPrintPopup,
+            TagPrintPopup
         },
         data() {
             this.tableColumns = [
@@ -191,7 +194,7 @@
                 }else if(val.type === 2) {
                     this.$refs['KitchenPrintPopup'].visible = true
                 }else if(val.type === 3) {
-
+                    this.$refs['TagPrintPopup'].visible = true
                 }
             }
         }
