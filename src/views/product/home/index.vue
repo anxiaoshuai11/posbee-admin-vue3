@@ -1,6 +1,6 @@
 <template>
   <section>
-    <HomeMenu title="菜单" :options="menuOptions" @clickItem="clickItemFun"></HomeMenu>
+    <HomeMenu :title="$t('menu')" :options="menuOptions" @clickItem="clickItemFun"></HomeMenu>
     <!--菜单-导入导出-->
     <ImportExportPopup ref="ImportExportPopup"></ImportExportPopup>
     <!--菜单-修改价格-->

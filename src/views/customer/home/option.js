@@ -9,17 +9,17 @@ export const customerOption = [
     menus: {
       id: 1,
       type: 'manage',
-      label: '客户管理'
+      label: 'customerManagement'
     },
     list: [
       {
-        label: '客户列表',
-        remark: '可以查看、管理客户',
+        label: 'customerList',
+        remark: 'template.managerCust',
         name: "apps-users-list"
       },
       {
-        label: '黑名单',
-        remark: '管理黑名单用户',
+        label: 'blackList',
+        remark: 'template.blackManager',
         name:"blacklist"
       }
     ]
@@ -28,12 +28,12 @@ export const customerOption = [
     menus: {
       id: 2,
       type: 'tag',
-      label: '客户标签'
+      label: 'customerTags'
     },
     list: [
       {
         label: '',
-        remark: '提供客户标签设置',
+        remark: 'template.customerTagManager',
         name:"customer-tags"
       }
     ]
@@ -42,22 +42,22 @@ export const customerOption = [
     menus: {
       id: 3,
       type: 'integral',
-      label: '积分系统'
+      label: 'integrateSystem'
     },
     list: [
       {
-        label: '积分明细',
-        remark: '支持查看客户的积分明细',
+        label: 'integrateDetail',
+        remark: 'template.pointManager',
         name:"integral-detail"
       },
       {
-        label: '规则设置',
-        remark: '提供积分的规则设置',
+        label: 'ruleSetting',
+        remark: 'template.pointSetManager',
         name:"integral-setting"
       },
       {
-        label: '积分增减',
-        remark: '如果客户积分出现异常或者需要进行调整,提供给管理员手动增减客户积分功能',
+        label: 'pointAddAndReduce',
+        remark: 'template.pointA&R',
         name:"integral-changes"
       },
     ]
@@ -66,12 +66,12 @@ export const customerOption = [
     menus: {
       id: 4,
       type: 'SMS',
-      label: '短信记录'
+      label: 'smsRecord'
     },
     list: [
       {
         label: '',
-        remark: '支持查看给客户发送的信息记录',
+        remark: 'template.SMSManager',
         name: 'apps-chat'
       }
     ]

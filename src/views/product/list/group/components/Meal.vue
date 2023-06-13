@@ -178,6 +178,7 @@
                 //复制
                 if (this.mealModalType === 'copy') {
                     val.map(meal => {
+                        meal.basePrice = Number(meal.basePrice) / 100
                         //非但规格的显示价格区间
                         if (meal.priceStrategyType !== 1 && !meal.assId) {
                             meal.priceRange = `$${Number(meal.minPrice) / 100} - $${(meal.maxPrice) / 100}`
@@ -195,6 +196,7 @@
                     val.map(meal => {
                         //判断table列表中是否已经存在，不存在则添加
                         if(!sortList.some(item => meal.mealId === item.mealId)) {
+                            meal.basePrice = Number(meal.basePrice) / 100
                             //非但规格的显示价格区间
                             if (meal.priceStrategyType !== 1 && !meal.assId) {
                                 meal.priceRange = `$${Number(meal.minPrice) / 100} - $${(meal.maxPrice) / 100}`

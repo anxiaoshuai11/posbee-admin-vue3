@@ -4,7 +4,7 @@
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('onlineOrderSwitchSetting')"></LineTitle>
             <b-table :items="tableList" :fields="fields" outlined responsive="lg" class="mt-2 w-560">
-                <template v-slot:cell(name)="data">点餐功能</template>
+                <template v-slot:cell(name)="data">{{$t('orderFun')}}</template>
                 <template v-slot:cell()="data">
                     <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
                 </template>
@@ -19,13 +19,13 @@
                 <b-form-checkbox v-model="langSwitchEnable" switch inline @change="langSwitchChange">
                 </b-form-checkbox>
             </div>
-            <div class="color999 mt-2">*如果开启多语言切换功能，则点餐页面会提供切换语言的功能</div>
+            <div class="color999 mt-2">{{ $t('template.onlineLangTip') }}</div>
 
             <div class="d-flex align-items-center mt-2">
-                <div class="color333 mr-1">{{ langSwitchEnable ? '选择语言' : '默认语言' }}</div>
+                <div class="color333 mr-1">{{ langSwitchEnable ? $t('selectedLang') : $t('defaultLang') }}</div>
                 <b-form-group class="w-160 mt-1">
                     <v-select style="min-width: 12rem" v-model="language" label="name" :options="langueOptions"
-                        :clearable="true" v-show="!langSwitchEnable" placeholder="请选择语言"></v-select>
+                        :clearable="true" v-show="!langSwitchEnable" :placeholder="$t('selectLangPlease')"></v-select>
 
                     <b-form-tags v-model="langOption" no-outer-focus v-show="langSwitchEnable">
                         <template v-slot="{ tags }">
@@ -74,34 +74,34 @@
                     <WeekSet ref="WeekSet" v-model="weekSetTimeArr"></WeekSet>
                 </b-col>
             </b-row>
-            <div class="mt-2 font-small-2 color999">*设置成功后，线上点餐时间将根据营业时间做限制</div>
+            <div class="mt-2 font-small-2 color999">{{ $t('setSuccessTip') }}</div>
             <!--保存-->
             <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 预点单 -->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
-            <LineTitle title="线上提前点餐设置"></LineTitle>
+            <LineTitle :title="$t('preOrderSet')"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
-                <span class="mr-1">支持提前点餐</span>
+                <span class="mr-1">{{$t('supportPreOrder')}}</span>
                 <b-form-checkbox v-model="orderAheadEnable" switch inline @change="preOrderSwitchChange">
                 </b-form-checkbox>
             </div>
-            <div class="color999 mt-2">*如果开启支持提前点餐功能，则客户将可以提前下单未来一周内的订单，如果关闭，则仅营业中的时候支持下单</div>
+            <div class="color999 mt-2">{{ $t('preOrderTip') }}</div>
         </div>
         <!-- 背景图 -->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('backgroundImage')"></LineTitle>
             <div class="d-flex mt-2 color999 ">
                 <div class="mr-40">
-                    <div class="mb-8">首页-顶部背景图</div>
+                    <div class="mb-8">{{ $t('homeImg') }}</div>
                     <PUpload :limit="1" :fileList.sync="homeFileList" cropper />
                 </div>
                 <div>
-                    <div class="mb-8">点餐页-顶部背景图</div>
+                    <div class="mb-8">{{ $t('orderImg') }}</div>
                     <PUpload :limit="1" :fileList.sync="orderFileList" cropper />
                 </div>
             </div>
-            <div class="color999 mt-2">图片支持格式：JPG、BMP、PNG,文件大小：5M以下</div>
+            <div class="color999 mt-2">{{ $t('supportImgFormat') }}</div>
             <b-button class="w-94 mt-2" variant="primary" @click="saveImgBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 订单备注 -->
@@ -109,16 +109,16 @@
 
         <!-- 订单通知设备失败 -->
         <div class="default-card mt-1 p-lg-40 p-md-40 p-sm-32 p-xs-28">
-            <LineTitle title="订单通知设备失败"></LineTitle>
+            <LineTitle :title="$t('orderNoticeFail')"></LineTitle>
             <b-form-group class="color999 mt-1"
-                label="当门店pad设备状态处于离线，或其他原因导致系统无法通知门店pad打印小票的时候，系统将会根据您配置的电话号码、邮箱给您及时发送订单信息">
+                :label="$t('noticeFailedTip')">
                 <b-form-tags no-outer-focus class="pt-1">
                     <template v-slot="{ removeTag }">
-                        <span class="mr-2">短信</span>
+                        <span class="mr-2">{{ $t('SMS') }}</span>
                         <b-button variant="outline-primary" @click="mobileBtn(1)"><feather-icon icon="PlusIcon" size="16"
-                                class="mr-1" />添加电话</b-button>
+                                class="mr-1" />{{$t('addMobile')}}</b-button>
                         <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeMobile.length >= 1"
-                            @click="mobileBtn(2)">编辑</b-button>
+                            @click="mobileBtn(2)">{{$t('edit')}}</b-button>
                         <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeMobile">
                             <li v-for="(tag, index) in propertyPrarms.noticeMobile" :key="index" class="list-inline-item">
                                 <el-tag :key="index">
@@ -132,11 +132,11 @@
             <b-form-group class="color999 mt-1">
                 <b-form-tags no-outer-focus class="pt-1">
                     <template v-slot="{ removeTag }">
-                        <span class="mr-2">邮箱</span>
+                        <span class="mr-2">{{$t('email')}}</span>
                         <b-button variant="outline-primary" @click="emilBtn(1)"><feather-icon icon="PlusIcon" size="16"
-                                class="mr-1" />添加邮箱</b-button>
+                                class="mr-1" />{{$t('addEmail')}}</b-button>
                         <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeEmail.length >= 1"
-                            @click="emilBtn(2)">编辑</b-button>
+                            @click="emilBtn(2)">{{$t('edit')}}</b-button>
                         <ul class="list-inline d-block mt-1">
                             <li v-for="(tag, index) in propertyPrarms.noticeEmail" :key="index" class="list-inline-item">
                                 <el-tag :key="index" @close="removeTag(tag)">
@@ -195,10 +195,10 @@ export default {
         return {
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
             fields: [
-                { key: 'name', label: '名称' },
-                { key: 'pickupEnable', label: '门店自提' },
-                { key: 'curbsideEnable', label: '车道自提' },
-                { key: 'deliveryEnable', label: '自营外卖' },
+                { key: 'name', label: this.$t('taxName') },
+                { key: 'pickupEnable', label: this.$t('pickup') },
+                { key: 'curbsideEnable', label: this.$t('carPickUp') },
+                { key: 'deliveryEnable', label: this.$t('delivery') },
             ],
             tableList: [
                 { pickupEnable: false, curbsideEnable: false, deliveryEnable: false },
@@ -208,7 +208,7 @@ export default {
             selectTags: [], // 提交的已选择语言标签对象
 
             // ---------
-            languageContent: '请选择语言',
+            languageContent: '',
             language: '',
             homeFileList: [],
             orderFileList: [],
@@ -227,7 +227,7 @@ export default {
     },
     watch: {
         langOption() {
-            this.langOption.length === 0 ? this.languageContent = '请选择语言' : this.languageContent = '已选择' + this.langOption.length + '项'
+            this.langOption.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
         }
     },
     mounted() {
@@ -283,15 +283,15 @@ export default {
         },
         //添加电话
         mobileBtn(val) {
-            val === 1 ? this.$refs.OrderNoticeFail.title = '添加电话' : this.$refs.OrderNoticeFail.title = '编辑电话'
-            this.tableColumns = [{ key: 'mobile', label: '电话号码' }, { key: 'actions', label: '' }]
+            val === 1 ? this.$refs.OrderNoticeFail.title = this.$t('addMobile') : this.$refs.OrderNoticeFail.title = this.$t('editPhone')
+            this.tableColumns = [{ key: 'mobile', label: this.$t('phoneNumber') }, { key: 'actions', label: '' }]
             this.$refs.OrderNoticeFail.visible = true
             this.$refs.OrderNoticeFail.getTableList()
         },
         //添加邮箱
         emilBtn(val) {
-            val === 1 ? this.$refs.OrderNoticeFail2.title = '添加邮箱' : this.$refs.OrderNoticeFail2.title = '编辑邮箱'
-            this.tableColumns = [{ key: 'email', label: '邮箱' }, { key: 'actions', label: '' }]
+            val === 1 ? this.$refs.OrderNoticeFail2.title = this.$t('addEmail') : this.$refs.OrderNoticeFail2.title = this.$t('editMail')
+            this.tableColumns = [{ key: 'email', label: this.$t('email') }, { key: 'actions', label: '' }]
             this.$refs.OrderNoticeFail2.visible = true
             this.$refs.OrderNoticeFail2.getTableList()
         },
@@ -305,13 +305,11 @@ export default {
                 this.$refs['DaySet'].checkFrom().then(res => {
                     this.dayBusiness(baseParams)
                 }).catch(error => {
-                    console.log('按天设置校验失败', error)
                 })
             } else if (this.limitTmeType.type === 'week') {
                 this.$refs['WeekSet'].checkFrom().then(res => {
                     this.weekBusiness(baseParams)
                 }).catch(error => {
-                    console.log('按周设置校验失败', error)
                 })
             }
         },

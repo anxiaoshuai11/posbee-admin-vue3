@@ -18,7 +18,6 @@
             </b-form-radio>
             <v-select
                 class="mt-24 w-200"
-                v-show="setForm.salesClassExtendEnable === 0"
                 v-model="salesClass"
                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                 label="name"
@@ -26,6 +25,7 @@
                 placeholder="请选择销售分类"
                 @input="salesChangeFun"
                 :clearable="false"
+                :disabled="setForm.salesClassExtendEnable === 1"
             />
 
             <LineTitle title="打印相关" class="mt-40 mb-20 groupAddPos" id="groupPrint"></LineTitle>
@@ -40,7 +40,7 @@
             >
                 <span>{{item.text}}</span>
             </b-form-radio>
-            <b-row class="mt-20" v-show="setForm.materialPriceHideExtendEnable === 0">
+            <b-row class="mt-20">
                 <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
                     <div>隐藏口味加料库选项的价格</div>
                     <b-form-radio
@@ -50,6 +50,7 @@
                         name="print-indep-radios"
                         :value="item.value"
                         :key="item.value"
+                        :disabled="setForm.materialPriceHideExtendEnable === 1"
                     >
                         {{item.text}}
                     </b-form-radio>
@@ -67,7 +68,7 @@
             >
                 <span>{{item.text}}</span>
             </b-form-radio>
-            <b-row class="mt-20" v-show="setForm.printerExtendEnable === 0">
+            <b-row class="mt-20">
                 <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
                     <div>选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。</div>
                     <b-form-checkbox
@@ -75,6 +76,7 @@
                         v-for="item in kitchenCheckBox"
                         v-model="setForm.printerNums"
                         :value="item.id"
+                        :disabled="setForm.printerExtendEnable === 1"
                         @change="kitchenCheckChange"
                     >{{item.name}}
                     </b-form-checkbox>
@@ -155,6 +157,7 @@
                 for (let key in this.setForm) {
                     this.setForm[key] = newVal[key]
                 }
+                this.getSalesClass()
             }
         },
         methods: {
@@ -163,12 +166,9 @@
                     const {setForm} = this
                     if (setForm.salesClassId) {
                         this.salesClass = res.find(item => item.id === setForm.salesClassId)
-                    } else {
-                        //如果是编辑，则不是默认选择第一个，直接显示空
-                        if(!this.initData.name) {
-                            //默认选中第一个
-                            this.salesClass = res ? res[0] : null
-                        }
+                    } else if(!this.initData.name) {
+                        //如果不是编辑，则默认选中第一个
+                        this.salesClass = res ? res[0] : null
                     }
                     res.push({
                         id: '',
@@ -180,8 +180,11 @@
             },
             resetData() {
                 Object.assign(this.$data, this.$options.data())
-                this.getSalesClass()
                 this.productPrintingList()
+                //创建
+                if(!this.initData.name) {
+                    this.getSalesClass()
+                }
             },
             kitchenCheckChange(val) {
                 if (val[val.length - 1] === 0) {

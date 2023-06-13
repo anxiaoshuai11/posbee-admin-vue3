@@ -6,7 +6,7 @@
         <b-col cols="12" md="4">
           <!--客户信息 / 关联订单-->
           <b-form-group :label="$t('customerInfo')" label-for="input-default">
-            <b-form-input v-model="keyword" placeholder="请输入姓名/手机号/邮箱/相关订单号信息" />
+            <b-form-input v-model="keyword" :placeholder="$t('integralInput')" />
           </b-form-group>
         </b-col>
         <b-col cols="12" md="4">
@@ -78,13 +78,16 @@
         <div v-else> - {{ item.points }}</div>
       </template>
       <template #cell(operationDetails)="{ item }">
-        <div v-if="item.earnType === 1"> 管理员{{ item.operatorName }}操作，积分增加{{ item.points }}。{{ item.note }}</div>
-        <div v-else-if="item.earnType === 2"> 管理员{{ item.operatorName }}操作，积分减少{{ item.points }}。{{ item.note }}</div>
-        <div v-else-if="item.earnType === 3"> 订单号【{{ item.operatorId }}】，下单获取{{ item.points }}积分奖励。</div>
-        <div v-else-if="item.earnType === 4"> 订单号【{{ item.operatorId }}】，下单积分抵现使用{{ item.points }}积分。</div>
-        <div v-else-if="item.earnType === 5"> 订单号【{{ item.operatorId }}】退款，下单获取积分扣除{{ item.points }}积分。</div>
-        <div v-else-if="item.earnType === 6"> 订单号【{{ item.operatorId }}】退款，下单抵现积分退回{{ item.points }}积分。</div>
-        <div v-else-if="item.earnType === 7"> {{ item.points }}积分过期</div>
+        <div v-if="item.earnType === 1"> {{ langReplace($t('rootActionIntegralAdd'), [item.operatorName, item.points,
+        item.note ? item.note : '']) }} </div>
+        <div v-else-if="item.earnType === 2"> {{ langReplace($t('rootActionIngeReduce'), [item.operatorName, item.points,
+        item.note ? item.note : '']) }} </div>
+        <div v-else-if="item.earnType === 3">{{ langReplace($t('orderGet'), [item.operatorId, item.points]) }} </div>
+        <div v-else-if="item.earnType === 4"> {{ langReplace($t('orderDCF'), [item.operatorId, item.points]) }}</div>
+        <div v-else-if="item.earnType === 5"> {{ langReplace($t('orderRefund'), [item.operatorId, item.points]) }}</div>
+        <div v-else-if="item.earnType === 6"> {{ langReplace($t('orderDCFRefund'), [ item.operatorId, item.points]) }}</div>
+          
+        <div v-else-if="item.earnType === 7"> {{ item.points }}{{ $t('pointPast') }}</div>
       </template>
     </b-table>
     <Pagination :tableData="list" :totalRows="totalRows" @pagination="(val) => { }" />
@@ -122,15 +125,15 @@ export default {
       ],
       isCheckAll: false,
       selectedArr: [],
-      status: ['', '管理员添加', '管理员减少', '下单获取', '下单使用', '退款退回获得积分', '因下单使用的积分退回', '过期'],
+      status: ['', this.$t('rootAdd'), this.$t('rootCut'), this.$t('orderACQ'), this.$t('orderUse'), this.$t('refundGet'), this.$t('orderUseBack'), this.$t('pastDue')],
       earnTypeOPtions: [
-        { label: '管理员添加', value: 1 },
-        { label: '管理员减少', value: 2 },
-        { label: '下单获取', value: 3 },
-        { label: '下单使用', value: 4 },
-        { label: '退款退回获得积分', value: 5 },
-        { label: '因下单使用的积分退回', value: 6 },
-        { label: '过期', value: 7 },
+        { label: this.$t('rootAdd'), value: 1 },
+        { label: this.$t('rootCut'), value: 2 },
+        { label: this.$t('orderACQ'), value: 3 },
+        { label: this.$t('orderUse'), value: 4 },
+        { label: this.$t('refundGet'), value: 5 },
+        { label: this.$t('orderUseBack'), value: 6 },
+        { label: this.$t('pastDue'), value: 7 },
       ]
     };
   },
@@ -181,7 +184,7 @@ export default {
     },
     resetSearchBtn() {
       this.keyword = '',
-      this.datePicker = []
+        this.datePicker = []
       this.earnType = ''
       this.pageVO = {
         pageNum: 1,

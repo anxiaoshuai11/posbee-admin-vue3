@@ -1,9 +1,9 @@
 <template>
     <div class="defalut-card pb-24">
         <div class="w-100 px-40 pt-40 d-flex justify-content-between">
-            <SubTitle title="退款订单"></SubTitle>
+            <SubTitle :title="$t('refundList')"></SubTitle>
             <div>
-                <b-button size="md" variant="primary">导出</b-button>
+                <b-button size="md" variant="primary">{{$t('export')}}</b-button>
             </div>
         </div>
         <!-- search -->
@@ -12,26 +12,26 @@
                 <b-col cols="12" md="4">
                     <!--客户信息、订单号-->
                     <b-form-group :label="$t('customerInfo')" label-for="input-default">
-                        <b-form-input v-model="keyword" placeholder="请输入客户名称/手机或订单号" />
+                        <b-form-input v-model="keyword" :placeholder="$t('placeholder.nameMobileAndOrder')" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" md="4">
                     <!--退款状态-->
-                    <b-form-group label="退款状态" label-for="input-default">
+                    <b-form-group :label="$t('refundStatus')" label-for="input-default">
                         <v-select v-model="refundStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
                             :options="refundStatusOPtions" :clearable="false" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" md="4">
                     <!--退款方式-->
-                    <b-form-group label="退款方式" label-for="input-default">
+                    <b-form-group :label="$t('refundWay')" label-for="input-default">
                         <v-select v-model="refundType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
                             :options="refundTypeOPtions" :clearable="false" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" md="4">
                     <!--退款原因-->
-                    <b-form-group label="退款原因" label-for="input-default">
+                    <b-form-group :label="$t('refundReason')" label-for="input-default">
                         <v-select v-model="reufndReason" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="name"
                             :options="reufndReasonOPtions" :clearable="false" />
                     </b-form-group>
@@ -98,7 +98,7 @@
                 </template>
                 <template v-slot:head(actions)="{ item }">
                     <div class="d-flex justify-content-between">
-                        <span>操作</span>
+                        <span>{{ $t('actions') }}</span>
                         <TableSet :headerType="5" :defaultColumns="defaultColumns" @change="(val) => tableColumns = val">
                         </TableSet>
                     </div>
@@ -120,9 +120,9 @@
                 </template>
                 <template #cell(refundAmount)="{ item }"> $ {{ item.refundAmount / 100 }}</template>
                 <template #cell(actions)="{ item }">
-                    <b-button variant="flat-primary" class="p-0" @click="handleDetail(item)">详情</b-button>
+                    <b-button variant="flat-primary" class="p-0" @click="handleDetail(item)">{{$t('details')}}</b-button>
                     <b-button v-if="item.refundStatus === 3" variant="flat-primary"
-                        @click="refundRetry(item)">退款重试</b-button>
+                        @click="refundRetry(item)">{{ $t('refundRetry') }}</b-button>
                 </template>
 
             </b-table>
@@ -130,8 +130,8 @@
 
         </div>
 
-        <Modal v-model="visible" title="退款详情页" confirmText="确定" @confirm="visible = false" @cancel="visible = false">
-            <LineTitle title="退款订单详情"></LineTitle>
+        <Modal v-model="visible" :title="$t('refundDetails')" :confirmText="$t('confirmBtn')" @confirm="visible = false" @cancel="visible = false">
+            <LineTitle :title="$t('refundOrderDetail')"></LineTitle>
             <b-form @submit.prevent class="mt-1" inline>
                 <b-row>
                     <b-col cols="12" v-for="(item, index) in refundInfoForm" :key="index">
@@ -193,15 +193,15 @@ export default {
             defaultColumns: [],
             tableColumns: [
                 { key: 'check', label: '' },
-                { key: 'createTime', label: '提交时间', i18Label: '提交时间', active: true },
-                { key: 'refundSn', label: '退款单号', i18Label: '退款单号', active: true },
-                { key: 'orderSn', label: '订单号', i18Label: '订单号', active: true },
-                { key: 'customerInfo', label: '客户信息', i18Label: '客户信息', active: true },
-                { key: 'refundAmount', label: '退款金额', i18Label: '退款金额', active: true },
-                { key: 'refundStatus', label: '退款状态', i18Label: '退款状态', active: true },
-                { key: 'refundType', label: '退款方式', i18Label: '退款方式', active: true },
-                { key: 'refundReason', label: '退款原因', i18Label: '退款原因', active: true },
-                { key: 'actions', label: '操作', i18Label: 'actions' },
+                { key: 'createTime', label: this.$t('creatTime'), i18Label: 'creatTime', active: true },
+                { key: 'refundSn', label: this.$t('refundNumber'), i18Label: 'refundNumber', active: true },
+                { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: true },
+                { key: 'customerInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
+                { key: 'refundAmount', label: this.$t('refundPrice'), i18Label: 'refundPrice', active: true },
+                { key: 'refundStatus', label: this.$t('refundStatus'), i18Label: 'refundStatus', active: true },
+                { key: 'refundType', label: this.$t('refundWay'), i18Label: 'refundWay', active: true },
+                { key: 'refundReason', label: this.$t('refundReason'), i18Label: 'refundReason', active: true },
+                { key: 'actions', label: this.$t('actions'), i18Label: 'actions' },
             ],
             refundInfoForm: [
                 { label: '退款单号', prop: "refundSn" },
@@ -216,17 +216,17 @@ export default {
             ],
             refundInfo: {},
             refundStatusOPtions: [
-                { label: '部分退款', value: '1' },
-                { label: '全部退款', value: '2' },
-                { label: '退款失败', value: '3' },
+                { label: this.$t('rebates'), value: '1' },
+                { label: this.$t('fullRefund'), value: '2' },
+                { label: this.$t('refundFailed'), value: '3' },
             ],
             status: [
-                { 1: '部分退款', 2: '全部退款', 3: '退款失败' },
-                { 1: '现金', 2: 'cardPoint' }
+                { 1: this.$t('rebates'), 2: this.$t('fullRefund'), 3: this.$t('refundFailed') },
+                { 1: this.$t('money'), 2: this.$t('CardPoint') }
             ],
             refundTypeOPtions: [
-                { label: '现金', value: '1' },
-                { label: 'cardPoint', value: '2' },
+                { label: this.$t('money'), value: '1' },
+                { label: this.$t('CardPoint'), value: '2' },
             ],
             pagination: {
                 pageSize: 10,
@@ -250,7 +250,7 @@ export default {
             }
             return null
         },
-        //--------- 退款时间， 暂时不展示
+        //--------- 退款时间，本期不需要
         // refundstartTime() {
         //     if (this.refunDatePicker?.length) {
         //         return this.refunDatePicker[0]?.getTime()
@@ -295,7 +295,6 @@ export default {
                 }
             }
             refund_list(data).then(res => {
-                console.log(res, '退款列表');
                 if (res) {
                     this.tableData = res.list
                     this.totalRows = res.total || 0
@@ -356,65 +355,14 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 orderId: val.orderId
             }
-            // 假数据
-            let res = {
-                accountMobile: 1235552,
-                accountUsername: "lili",
-                address: "100 S San GAbriel Blvd ",
-                merchantId: 7,
-                boxFee: 60,
-                createTime: "12/8/2022, 8:58:11 AM",
-                deliveryFee: 12,
-                discountAmount: 10,
-                estimatesTime: '12/8/2022, 8:58:11 AM',
-                mealAmount: 90,
-                mobile: '2002121002',
-                modifierAmount: 67,
-                note: '无',
-                orderId: 112,
-                orderSn: "012244242",
-                orderSort: "1",
-                orderStatus: 1,
-                orderType: 1,
-                payType: 1,
-                payStatus: 2,
-                mealType: 2,
-                subTotal: 200,
-                ticketNum: 22,
-                taxFee: 15,
-                taxFeeVOList: {
-                    rate: "8%",
-                    taxFee: "12"
-                },
-                tip: 11,
-                transactionFee: 13,
-                userId: 3,
-                username: 'lili',
-                convFee: 12,
-                orderMealInfoVOList: [
-                    { mealName: "水煮牛肉", mealId: 1, note: '不要辣', orderId: 1, orderModifierInfoVOList: [{ modifierName: 1, quantify: 2 }], quantity: 2, taxFee: 1, totalAmount: 122, unitPrice: 12 },
-                ],
-                orderRefundVO: [
-                    {
-                        refundAmount: "112",
-                        orderId: 1,
-                        refundReason: '超时',
-                        refundStatus: 1,
-                        refundTime: 222222,
-                        refundType: 1
-                    }
-                ]
-            }
+      
+            order_list_detail(data).then(res => {
+              if (res.data) {
+                res.data.userInfo = `${res.data.username}(${res.data.mobile})`
+                this.list = res.data
+              }
 
-            res.userInfo = `${res.username}(${res.mobile})`
-            this.list = res
-            // order_list_detail(data).then(res => {
-            //   if (res.data) {
-            //     res.data.userInfo = `${res.data.username}(${res.data.mobile})`
-            //     this.list = res.data
-            //   }
-
-            // }).catch(err => { })
+            }).catch(err => { })
         },
         paginationFun(val) {
             this.pagination = val

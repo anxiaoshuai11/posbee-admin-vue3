@@ -39,9 +39,9 @@
                     <TableHeader
                         :curItem="item"
                         :title="item.name"
-                        @sortBtn="sortVisible = true"
-                        @newMealBtn="newMealBtnFun('new')"
-                        @selectMealBtn="newMealBtnFun('select')"
+                        @sortBtn="sortBtnFun(item)"
+                        @newMealBtn="newMealBtnFun('new', item)"
+                        @selectMealBtn="newMealBtnFun('select', item)"
                     >
                     </TableHeader>
                     <Table
@@ -173,7 +173,9 @@
                 //勾选全部后对应的table列表数据
                 allMenuTable: [],
                 //添加已有餐品的默认选中餐品的id
-                defaultSelected: []
+                defaultSelected: [],
+                //全部菜单按钮勾选的情况下，当前选中的分组信息
+                curGroupObj: {}
             }
         },
         computed: {
@@ -187,27 +189,14 @@
                     return
                 }
                 this.$nextTick(() => {
-                    const {
-                        curFirstGroup,
-                        curSecondGroup,
-                        curTertiaryGroup
-                    } = this
-
-                    if (curTertiaryGroup?.menuId) {
-                        this.sortModalName = curTertiaryGroup.menuName
-                    } else if (curSecondGroup?.menuId) {
-                        this.sortModalName = curSecondGroup.name
-                    } else {
-                        this.sortModalName = curFirstGroup.menuName
-                    }
-                    this.sortTable = [...this.tableData]
+                    this.setSortTableFun()
                 })
             },
             curFirstGroup: {
                 handler(newVal) {
-                    const {curSecondGroup} = this
+                    const {curSecondGroup, checkAllMenu} = this
                     //如果下一级有选项，则当前代码不执行
-                    if(curSecondGroup.hasOwnProperty('menuId')) {
+                    if(curSecondGroup.hasOwnProperty('menuId') || checkAllMenu) {
                         return
                     }
                     if (newVal.menuId) {
@@ -223,7 +212,10 @@
             },
             //二级
             curSecondGroup(newVal) {
-                const {curFirstGroup, curTertiaryGroup} = this
+                const {curFirstGroup, curTertiaryGroup, checkAllMenu} = this
+                if(checkAllMenu) {
+                    return
+                }
                 //如果下一级有选项，则当前代码不执行
                 if(!newVal.hasOwnProperty('menuId') && curTertiaryGroup.hasOwnProperty('menuId')) {
                     return
@@ -242,6 +234,10 @@
             },
             //三级
             curTertiaryGroup(newVal) {
+                const {checkAllMenu} = this
+                if(checkAllMenu) {
+                    return
+                }
                 if(!newVal.hasOwnProperty('menuId')) {
                     return
                 }
@@ -280,6 +276,31 @@
             this.$bus.$off('updateRecommendMenuList')
         },
         methods: {
+            setSortTableFun() {
+                if(this.checkAllMenu) {
+                    this.sortTable = [...this.curGroupObj.mealList]
+                }else{
+                    const {
+                        curFirstGroup,
+                        curSecondGroup,
+                        curTertiaryGroup
+                    } = this
+
+                    if (curTertiaryGroup?.menuId) {
+                        this.sortModalName = curTertiaryGroup.menuName
+                    } else if (curSecondGroup?.menuId) {
+                        this.sortModalName = curSecondGroup.name
+                    } else {
+                        this.sortModalName = curFirstGroup.menuName
+                    }
+                    this.sortTable = [...this.tableData]
+                }
+            },
+            sortBtnFun(val) {
+                this.sortModalName = val.name
+                this.curGroupObj = val
+                this.sortVisible = true
+            },
             //获取table列表数据
             mealListRecommendMenu(newVal) {
                 newVal = newVal || this.tableParams
@@ -353,7 +374,15 @@
                 }
             },
             //添加餐品
-            newMealBtnFun(type) {
+            newMealBtnFun(type, val) {
+                if(val) {
+                    //一级分组
+                    this.$store.commit('recommend/SET_CUR_FIRST_GROUP', {
+                        childs: val.childMenuList,
+                        menuId: val.id,
+                        menuName: val.name
+                    })
+                }
                 this.btnType = type
                 this.$refs.SelectedGroupModal.visible = true
             },
@@ -365,19 +394,23 @@
                 this.$refs.EffectiveDate.visible = true
             },
             confirmMealSortFun(list) {
+                const {curGroupObj} = this
+
+                let tableArr = this.checkAllMenu ? curGroupObj.mealList :this.tableData
+                tableArr = tableArr || []
+
                 //获取排序前的menuMealSort顺序
-                let menuMealSortArr = this.tableData.map(item => {
+                let menuMealSortArr = tableArr.map(item => {
                     return item.menuMealSort
                 })
 
-                let menuIdArr = [...new Set(this.tableData.map(item => {
+                let menuIdArr = [...new Set(tableArr.map(item => {
                     return item.menuId
                 }))]
-
                 //{85: [mealSort], 54: [mealSort]}; 85为menuId
                 let menuIdObj = {}
                 menuIdArr.map(menuId => {
-                    let arr = this.tableData.filter(item => item.menuId === menuId)
+                    let arr = tableArr.filter(item => item.menuId === menuId)
                     menuIdObj[menuId] = arr.map(item => {
                         return item.mealSort
                     })
@@ -406,11 +439,14 @@
                         menuMealSort: item.menuMealSort
                     }
                 })
+                this.mealSortListFun(sortList)
+            },
+            mealSortListFun(sortList) {
                 meal_menu_sort({
                     sortList,
                     merchantId: this.merchantDetail.merchantId
                 }).then(res => {
-                    this.mealListRecommendMenu()
+                    this.$bus.$emit('updateRecommendMenuList')
                     this.$message.success()
                     this.sortVisible = false
                 })

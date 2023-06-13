@@ -100,29 +100,36 @@
                 immediate: true
             }
         },
+        created() {
+          this.$bus.$on('getSecondMenuList', this.getSecondMenuList)
+        },
         mounted() {
             this.initDraggableClass()
             window.addEventListener('resize', this.initDraggableClass)
         },
         beforeDestroy() {
             window.removeEventListener('resize', this.initDraggableClass)
+            this.$bus.$off('getSecondMenuList')
         },
         methods: {
             //获取第二级分组列表
             getSecondMenuList() {
-                const {curFirstGroup} = this
+                const {curFirstGroup, curSecondGroup} = this
                 //查询下一级分组
                 menu_list_next(curFirstGroup.menuId).then(res => {
                     if(res?.length) {
+                        let list = res?.map(item => {
+                            item.active = item.menuId === curSecondGroup.menuId
+                            return item
+                        })
+
                         this.subgroupList = [{
                             menuId: '',
                             name: '全部子分组',
-                            active: true,
+                            //如果list中没有active，则默认选中全部子分组
+                            active: !list.some(item => item.active),
                             level: 2
-                        }, ...res?.map(item => {
-                            item.active = false
-                            return item
-                        })]
+                        }, ...list]
                     }else {
                         this.subgroupList = []
                         //没有二级菜单的时候显示空

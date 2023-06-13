@@ -7,8 +7,8 @@
             <b-form-checkbox v-model="fastNoteEnable" switch inline>
             </b-form-checkbox>
         </div>
-        <div class="color999 mt-1 mb-2">开启后，顾客直接快速选择备注选项</div>
-        <b-form-tags v-show="fastNoteEnable" v-model="fastNoteOption" class="mb-2 w-560" placeholder="按回车新建标签" />
+        <div class="color999 mt-1 mb-2">{{ $t('quickNoteTip') }}</div>
+        <b-form-tags v-show="fastNoteEnable" v-model="fastNoteOption" class="mb-2 w-560" :placeholder="$t('enterBackspace')" />
 
 
         <!-- 单品备注 -->
@@ -17,7 +17,7 @@
             <b-form-checkbox v-model="itemNoteEnable" switch inline>
             </b-form-checkbox>
         </div>
-        <div class="color999 mt-1">开启后，顾客可以针对每个餐品进行备注</div>
+        <div class="color999 mt-1">{{ $t('singleNotes') }}</div>
         <b-button class="w-94 mt-2" variant="primary" @click="saveNoteBtn">{{ $t('save') }}</b-button>
     </div>
 </template>

@@ -24,7 +24,7 @@
         <small class="text-muted">+{{ data.item.mobile }}</small>
       </template>
       <template #cell(orderWay)="data">
-        <div>在线点餐</div>
+        <div>{{ $t('onlineOrder') }}</div>
       </template>
       <template #cell(orderStatus)="data">
         <div v-if="data.item.refundStatus">{{ status[3][data.item.refundStatus] }}
@@ -44,17 +44,17 @@
       </template>
       <template #cell(actions)="{ item }">
         <div class="ws-noWrp">
-          <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">详情</b-button>
-        <b-dropdown variant="flat-primary" id="dropdown-1" text="更多" v-if="item.payStatus !== 5">
+          <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{$t('details')}}</b-button>
+        <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="item.payStatus !== 5">
           <div v-if="item.orderType === 1">
-            <b-dropdown-item @click="receiveOrderBtn(item.orderId)">接单</b-dropdown-item>
-            <b-dropdown-item @click="cancelOrderBtn(item.orderId)">取消接单</b-dropdown-item>
+            <b-dropdown-item @click="receiveOrderBtn(item.orderId)">{{$t('received')}}</b-dropdown-item>
+            <b-dropdown-item @click="cancelOrderBtn(item.orderId)">{{$t('cancelReceive')}}</b-dropdown-item>
           </div>
           <div v-if="item.payStatus === 2 && !item.refundStatus">
-            <b-dropdown-item @click="refundBtn(item)">退款</b-dropdown-item>
+            <b-dropdown-item @click="refundBtn(item)">{{ $t('refunded') }}</b-dropdown-item>
           </div>
           <div v-if="item.refundStatus">
-            <b-dropdown-item @click="refundRetry(item)">退款重试</b-dropdown-item>
+            <b-dropdown-item @click="refundRetry(item)">{{ $t('refundRetry') }}</b-dropdown-item>
           </div>
 
         </b-dropdown>
@@ -119,15 +119,15 @@ export default {
       },
       status: [
         // 订单状态
-        { 1: '待接单', 2: '已接单', 3: '已预定', 4: '制作中', 5: '待取餐', 6: '已交付', 7: '已关闭', 8: '已完成', 9: '已取消' },
+        { 1: this.$t('pendingOrder'), 2: this.$t('receiveOrder'), 3: this.$t('bebooked'), 4: this.$t('inProduct'), 5: this.$t('waitMeal'), 6: this.$t('delivered'), 7: this.$t('closed'), 8: this.$t('completed'), 9: this.$t('cancelled') },
         //支付状态
-        { 1: '未支付', 2: '已支付', 3: '退款中', 4: '部分退款', 5: '全部退款' },
+        { 1: this.$t('unpaid'), 2: this.$t('paid'), 3: this.$t('refunding'), 4: this.$t('rebates'), 5: this.$t('fullRefund') },
         //支付方式
-        { 1: '现金', 2: 'cardPoint' },
+        { 1: this.$t('money'), 2: this.$t('CardPoint') },
         //退款状态  为null就是没有退款
-        { '1': '部分退款', '2': '全部退款', '3': '退款失败' },
+        { '1': this.$t('rebates'), '2': this.$t('fullRefund'), '3': this.$t('refundFailed') },
         // 就餐方式
-        { 1: '堂食', 2: '自提', 3: '车道自提', 4: '外卖' },
+        { 1: this.$t('dine'), 2: this.$t('pickup'), 3: this.$t('carPickUp'), 4: this.$t('delivery') },
       ],
       list: {},
       refundtype: null,
@@ -163,7 +163,7 @@ export default {
       this.$bus.$emit('confirmModal', {
         visible: true,
         // 是否确认接单
-        content: "确认要接单？",
+        content: this.$t('template.confirmReceive'),
         confirmCallback: ({ hideModal, showSubmitLoading }) => {
           showSubmitLoading(true)
           order_status_update(data).then(res => {
@@ -185,7 +185,7 @@ export default {
       this.$bus.$emit('confirmModal', {
         visible: true,
         // 是否取消接单
-        content: "确认取消接单？",
+        content: this.$t('template.confirmCancelOrder'),
         confirmCallback: ({ hideModal, showSubmitLoading }) => {
           showSubmitLoading(true)
           order_status_update(data).then(res => {

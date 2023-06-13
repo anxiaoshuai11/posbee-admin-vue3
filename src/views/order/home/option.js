@@ -9,17 +9,17 @@ export const orderOption = [
     menus: {
       id: 1,
       type: 'order',
-      label: '点餐订单'
+      label: 'ordering'
     },
     list: [
       {
-        label: '在线点餐订单',
-        remark: '可以查看、管理所有在线点餐订单记录',
+        label: 'onlineOrderList',
+        remark: 'template.orderRecord',
         name: 'order-list'
       },
       {
-        label: '退款订单',
-        remark: '可以查看点餐订单申请了退款的记录',
+        label: 'refundList',
+        remark: 'template.refundOrderRecord',
         name: 'order-refund-list'
       },
     ]
@@ -28,12 +28,12 @@ export const orderOption = [
     menus: {
       id: 2,
       type: 'setting',
-      label: '点餐设置'
+      label: 'orderSet'
     },
     list: [
       {
-        label: '基础设置',
-        remark: '提供预约取餐时间、商家接单方式、单号管理等基础设置',
+        label: 'baseSetting',
+        remark: 'template.orderBaseSet',
         name: 'order-base-setting',
         indexID: 0,
         params:{
@@ -41,8 +41,8 @@ export const orderOption = [
         }
       },
       {
-        label: '线上点餐设置',
-        remark: '提供点餐开关、语言设置、营业时间、点餐短信等相关设置',
+        label: 'onlineOrderSet',
+        remark: 'template.onlineOrderSet',
         name: 'order-base-setting',
         indexID: 1,
         params:{
@@ -50,8 +50,8 @@ export const orderOption = [
         }
       },
       {
-        label: '自营外卖设置',
-        remark: '提供自营外卖起送价、配送范围、配送费等设置',
+        label: 'takeWaySetting',
+        remark: 'template.takeoutSet',
         name: 'order-base-setting',
         indexID: 2,
         params:{

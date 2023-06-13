@@ -44,6 +44,7 @@ module.exports = {
         },
       },
     },
+    devtool:'inline-source-map'
   },
   chainWebpack: config => {
     config.module

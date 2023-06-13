@@ -1,7 +1,7 @@
 <template>
     <Modal
         v-model="visible"
-        title="单规格餐品改价"
+        :title="modalTitle"
         confirm-text="确认"
         cancel-text="取消"
         @confirm="submitFun"
@@ -93,7 +93,17 @@
             }
         },
         computed: {
-            ...mapState('user', ['merchantDetail'])
+            ...mapState('user', ['merchantDetail']),
+            modalTitle() {
+                const {activeIndex} = this
+                if(activeIndex === 0)  {
+                    return '按单规格餐品改价'
+                }else if(activeIndex === 1) {
+                    return '按餐品改价'
+                }else {
+                    return '按菜单改价'
+                }
+            }
         },
         watch: {
             visible(newVal) {

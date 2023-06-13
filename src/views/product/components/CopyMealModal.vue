@@ -50,7 +50,7 @@
                                                 <!--多规格价格-->
                                                 <span v-if="item.mealSpecificationText && item.priceStrategyType === 2">（{{item.mealSpecificationText.join('；')}}）</span>
                                                 <!--指定时间价格-->
-                                                <span v-if="item.priceStrategyType === 3">（${{setPriceFun(item)}}）</span>
+                                                <span v-if="item.priceStrategyType === 3">（{{setPriceFun(item)}}）</span>
                                             </div>
                                         </b-form-checkbox>
                                         <div
@@ -182,15 +182,19 @@
         watch: {
             visible(newVal) {
                 if (newVal) {
+
+                    this.searchFun(() => {
+                        this.selectedArr = this.defaultSelected
+                    })
+                }else {
+                    this.deleteList = []
+                    this.delData = []
+                    this.selectedArr = []
                     for (let key in this.$data) {
                         if (key !== 'visible') {
                             this[key] = this.$options.data()[key]
                         }
                     }
-                    this.deleteList = []
-                    this.searchFun(() => {
-                        this.selectedArr = this.defaultSelected
-                    })
                 }
             },
             selectedArr(newVal, oldVal) {

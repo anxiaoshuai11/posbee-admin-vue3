@@ -9,32 +9,32 @@ export const waitPreOptions = [
     menus: {
       id: 1,
       type: 'wait',
-      label: '等位管理'
+      label: 'waitManagement'
     },
     list: [
       {
-        label: '等位订单',
-        remark: '可以查看、管理所有等位订单记录',
+        label: 'waitOrder',
+        remark: 'template.waitOrderRecord',
         name: 'wait-list'
       },
       {
-        label: '基础设置',
-        remark: '提供等位开关、就餐人数限制、等位时间限制、客户等位时长区间限制等设置',
+        label: 'baseSetting',
+        remark: 'template.waitBaseSetManager',
         name: 'wait-base-setting'
       },
       {
-        label: 'SMS信息设置',
-        remark: '提供等位短信信息相关的设置',
+        label: 'smsInfoSet',
+        remark: 'template.waitSmsSetManager',
         name: 'wait-sms'
       },
       {
-        label: '手动发送信息设置',
-        remark: '提供门店pad端手动发送信息设置',
+        label: 'manualTransmission',
+        remark: 'template.sendMsgManager',
         name: 'wait-send-msg'
       },
       {
-        label: '人数规模设置',
-        remark: '提供等位人数规模设置',
+        label: 'populationSize',
+        remark: 'template.waitPeopleManage',
         name: 'wait-people'
       },
     ]
@@ -43,22 +43,22 @@ export const waitPreOptions = [
     menus: {
       id: 2,
       type: 'pre',
-      label: '预约管理'
+      label: 'preManagement'
     },
     list: [
       {
-        label: '预约订单',
-        remark: '可以查看、管理所有预约订单记录',
+        label: 'reservationOrder',
+        remark: 'template.preOrderManage',
         name: 'pre-list'
       },
       {
-        label: '基础设置',
-        remark: '提供预约功能开关、就餐人数限制、预约时间限制等设置',
+        label: 'baseSetting',
+        remark: 'template.preBaseSetManage',
         name: 'pre-base-setting'
       },
       {
-        label: 'SMS信息设置',
-        remark: '提供预约短信信息相关的设置',
+        label: 'smsInfoSet',
+        remark: 'template.preMsgManage',
         name: 'pre-sms'
       }
     ]

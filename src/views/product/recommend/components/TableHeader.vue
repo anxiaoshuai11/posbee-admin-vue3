@@ -53,8 +53,7 @@
         props: {
             curItem: {
                 type: Object,
-                default: () => {
-                }
+                default: () => {}
             },
             title: {
                 type: String,

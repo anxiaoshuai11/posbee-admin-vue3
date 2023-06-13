@@ -493,7 +493,7 @@ export default {
 }
 
 .roundingCard {
-  width: 180px;
+  width: 17rem;
   height: 150px;
   margin-right: 1.5rem;
   background-color: #fafafa !important;

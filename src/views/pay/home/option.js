@@ -9,28 +9,28 @@ export const payOption = [
     menus: {
       id: 1,
       type: 'pay',
-      label: '支付'
+      label: 'pay'
     },
     list: [
       {
-        label: '支付方式',
-        remark: '支持配置客户点餐订单支付时可以使用的支付方式',
+        label: 'paymentMethods',
+        remark: 'template.payWaySet',
         name: 'pay-set',
         params: {
           tabIndex: 0
         }
       },
       {
-        label: '税&其他费用',
-        remark: '支持配置税、小费、打包费等费用信息',
+        label: 'taxAndother',
+        remark: 'template.taxAndTipAndPackage',
         name: 'pay-set',
         params: {
           tabIndex: 1
         }
       },
       {
-        label: '退款设置',
-        remark: '提供退款开关的展示、退款原因的设置',
+        label: 'refundSet',
+        remark: 'template.refundSetting',
         name: 'pay-set',
         params: {
           tabIndex: 2

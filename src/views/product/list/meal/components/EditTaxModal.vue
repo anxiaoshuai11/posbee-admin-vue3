@@ -43,8 +43,15 @@
                                 class="mb-28"
                                 :value="item.taxId"
                                 v-for="item in taxList"
-                                :key="item.taxId">
-                                {{item.taxName}}({{item.taxRate}}%)
+                                :key="item.taxId"
+                            >
+                                <span>{{item.taxName}} </span>
+                                <!--统一税-->
+                                <span v-if="!item.isTaxExempt && item.type === 1">({{item.taxRate}}%)</span>
+                                <!--按就餐方式区分-->
+                                <span v-if="!item.isTaxExempt && item.type === 2">
+                                    (堂食：{{item.dineInRate}}%，自提/车道自提：{{item.pickupRate}}%，外卖：{{item.deliveryRate}}%)
+                                </span>
                             </b-form-checkbox>
                         </b-form-checkbox-group>
                     </div>

@@ -2,16 +2,19 @@
     <div>
         <el-upload
             drag
+            :limit="limit"
             :file-list="fileList"
             action="#"
             :accept="options.acceptText"
             :before-upload="beforeUploadFun"
             :show-file-list="false"
+            :multiple="multiple"
         >
             <div class="iconWrp" v-show="!fileList.length">
                 <feather-icon size="40" icon="PlusIcon" style="color: #D9D9D9"/>
-                <div class="el-upload__text mt-20" v-if="!$slots['upload-text']">将{{options.typeName}}拖到此处，或<em>
-                    点击上传</em></div>
+                <div class="el-upload__text mt-20" v-if="!$slots['upload-text']">
+                    将{{options.typeName}}拖到此处，或<em>点击上传</em>
+                </div>
                 <!--自定义上传输入框的文案-->
                 <slot name="upload-text"></slot>
             </div>
@@ -63,6 +66,11 @@
             folder: {
                 type: String,
                 default: 'common-files'
+            },
+            //是否支持多选
+            multiple: {
+                type: Boolean,
+                default: false
             }
         },
         data() {
@@ -81,7 +89,7 @@
                 return {
                     typeName: this.isImage ? '图片' : '文件',
                     acceptText: accept ? accept : (type === 'image' ? 'image/jpeg,image/jpg,image/png,image/gif,image/bmp' : '.xlsx,.xls'),
-                    limitMB: this.isImage ? 20 : 40
+                    limitMB: this.isImage ? 5 : 20
                 }
             }
         },
@@ -114,14 +122,19 @@
                 }
 
                 if (!limitMB) {
-                    this.$message.error(`上传文件大小不能超过 ${this.options.limitMB}MB!`)
+                    if(this.isImage) {
+                        this.$message.error(`上传图片大小不能超过 ${this.options.limitMB}MB!`)
+                    }else{
+                        this.$message.error(`上传文件大小不能超过 ${this.options.limitMB}MB!`)
+                    }
                     return false
                 }
 
                 let obj = {
                     name: file.name,
                     url: '',
-                    file
+                    file,
+                    base64Url: ''
                 }
                 if (this.needLocalUrl) {
                     const reader = new FileReader();
@@ -138,7 +151,8 @@
                 if (this.limit === 1) {
                     this.$emit('update:fileList', [obj])
                 } else {
-                    //暂时支持单个文件上传
+                    //上传多个
+                    this.$emit('update:fileList', [...this.fileList, obj])
                 }
 
                 if (this.autoUpload) {
