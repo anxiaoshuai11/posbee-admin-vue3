@@ -34,7 +34,7 @@
         <!--后厨打印方案-->
         <KitchenPrintPopup ref="KitchenPrintPopup" :curId="curId"></KitchenPrintPopup>
         <!--标签打印方案-->
-        <TagPrintPopup ref="TagPrintPopup"></TagPrintPopup>
+        <TagPrintPopup ref="TagPrintPopup" :curId="curId"></TagPrintPopup>
     </div>
 </template>
 

@@ -48,17 +48,26 @@ export const customerOption = [
       {
         label: 'integrateDetail',
         remark: 'template.pointManager',
-        name:"integral-detail"
+        name:"integral-detail",
+        params: {
+          tabIndex: 0
+        }
       },
       {
         label: 'ruleSetting',
         remark: 'template.pointSetManager',
-        name:"integral-setting"
+        name:"integral-detail",
+        params: {
+          tabIndex: 1
+        }
       },
       {
         label: 'pointAddAndReduce',
         remark: 'template.pointA&R',
-        name:"integral-changes"
+        name:"integral-detail",
+        params: {
+          tabIndex: 2
+        }
       },
     ]
   },

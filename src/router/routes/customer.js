@@ -121,7 +121,7 @@ export default [
   {
     path: '/integral/detail',
     name: 'integral-detail',
-    component: () => import('@/views/customer/integral/points-detail/index.vue'),
+    component: () => import('@/views/customer/integral/index.vue'),
     meta: {
       contentClass: 'bg-f5f5f5',
       breadcrumb: [
@@ -135,41 +135,5 @@ export default [
         }
       ]
     }
-  },
-  {
-    path: '/integral/setting',
-    name: 'integral-setting',
-    component: () => import('@/views/customer/integral/points-setting/index.vue'),
-    meta: {
-      contentClass: 'bg-f5f5f5',
-      breadcrumb: [
-        {
-          text: '客户管理',
-          to: '/customer'
-        },
-        {
-          text: '积分设置',
-          active: true
-        }
-      ]
-    }
-  },
-  {
-    path: '/integral/changes',
-    name: 'integral-changes',
-    component: () => import('@/views/customer/integral/increase-decrease/index.vue'),
-    meta: {
-      contentClass: 'bg-f5f5f5',
-      breadcrumb: [
-        {
-          text: '客户管理',
-          to: '/customer'
-        },
-        {
-          text: '积分增减',
-          active: true
-        }
-      ]
-    }
-  },
+  }
 ]

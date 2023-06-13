@@ -2,35 +2,26 @@
     <div>
         <!-- Table Container Card -->
         <b-card no-body class="mb-0">
-            <div class="m-2">
-                <!-- Table Top -->
-                <b-row>
-                    <!-- Per Page -->
-                    <!-- <b-col
-            cols="12"
-            md="6"
-            class="d-flex align-items-center justify-content-start mb-1 mb-md-0"
-          >
-            Merchant
-          </b-col> -->
-
-                    <!-- Search -->
-                    <b-col cols="12" md="12">
-                        <div class="d-flex align-items-center justify-content-end">
-                            <!-- <b-form-input
-                v-model="searchQuery"
-                class="d-inline-block mr-1"
-                placeholder="Search..."
-              /> -->
-                            <b-link :to="{ name: 'apps-merchant-add' }">
-                                <b-button variant="primary">
-                                    <!--Add Merchant-->
-                                    <span class="text-nowrap">{{ $t('addMerchant') }}</span>
-                                </b-button></b-link>
-                        </div>
-                    </b-col>
-                </b-row>
+            <div>
+                <div class="w-100 px-40 pt-40">
+                    <SubTitle :title="$t('merchant')"></SubTitle>
+                </div>
+                <div class="m-2">
+                    <b-row>
+                        <b-col cols="12" md="12">
+                            <div class="d-flex align-items-center justify-content-end">
+                                <b-link :to="{ name: 'apps-merchant-add' }">
+                                    <b-button variant="primary">
+                                       
+                                        <span class="text-nowrap">{{ $t('addMerchant') }}</span>
+                                    </b-button>
+                                </b-link>
+                            </div>
+                        </b-col>
+                    </b-row>
+                </div>
             </div>
+
 
             <b-table ref="refUserListTable" class="position-relative" :items="merchantList" responsive
                 :fields="tableColumns" primary-key="id" show-empty :empty-text="$t('tableNoData')">
@@ -105,25 +96,6 @@
 </template>
 
 <script>
-import {
-    BCard,
-    BRow,
-    BCol,
-    BFormInput,
-    BButton,
-    BTable,
-    BMedia,
-    BAvatar,
-    BLink,
-    BBadge,
-    BDropdown,
-    BDropdownItem,
-    BPagination,
-} from 'bootstrap-vue'
-import vSelect from 'vue-select'
-import store from '@/store'
-import { ref, onUnmounted } from '@vue/composition-api'
-import { avatarText } from '@core/utils/filter'
 import UsersListFilters from './UsersListFilters.vue'
 import useUsersList from './useUsersList'
 import userStoreModule from '../userStoreModule'
@@ -133,22 +105,6 @@ export default {
     components: {
         UsersListFilters,
         UserListAddNew,
-
-        BCard,
-        BRow,
-        BCol,
-        BFormInput,
-        BButton,
-        BTable,
-        BMedia,
-        BAvatar,
-        BLink,
-        BBadge,
-        BDropdown,
-        BDropdownItem,
-        BPagination,
-
-        vSelect,
     },
     data() {
         return {
