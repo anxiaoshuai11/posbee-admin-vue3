@@ -1,0 +1,48 @@
+<template>
+    <div>
+        <div class="default-card">
+            <div class="w-100 px-40 pt-40">
+                <SubTitle :title="$t('waitManagement')"></SubTitle>
+            </div>
+            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab>
+        </div>
+
+        <WaitList v-show="activeIndex === 0"></WaitList>
+        <BaseSetting v-show="activeIndex === 1"></BaseSetting>
+        <SMS v-show="activeIndex === 2"></SMS>
+        <SendMsg v-show="activeIndex === 3"></SendMsg>
+        <PeopleScale v-show="activeIndex === 4"></PeopleScale>
+    </div>
+</template>
+<script>
+import WaitList from "./list/index.vue"
+import BaseSetting from "./base-setting/index.vue"
+import SMS from "./SMS/index.vue"
+import SendMsg from "./send-msg/index.vue"
+import PeopleScale from "./people/index.vue"
+export default {
+    components: {
+        WaitList,
+        BaseSetting,
+        SMS,
+        SendMsg,
+        PeopleScale
+    },
+    data() {
+        return {
+            tabArr: [
+                { text: this.$t('waitList') },
+                { text: this.$t('baseSetting') },
+                { text: this.$t('smsInfoSet') },
+                { text: this.$t('manualTransmission') },
+                { text: this.$t('populationSize') },
+            ],
+            activeIndex: 0
+        };
+    },
+    created() {
+        this.activeIndex = this.$route.params?.tabIndex
+    }
+}
+
+</script>

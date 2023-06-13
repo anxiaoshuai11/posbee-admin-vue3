@@ -15,27 +15,42 @@ export const waitPreOptions = [
       {
         label: 'waitOrder',
         remark: 'template.waitOrderRecord',
-        name: 'wait-list'
+        name: 'wait-list',
+        params: {
+          tabIndex: 0
+        }
       },
       {
         label: 'baseSetting',
         remark: 'template.waitBaseSetManager',
-        name: 'wait-base-setting'
+        name: 'wait-list',
+        params: {
+          tabIndex: 1
+        }
       },
       {
         label: 'smsInfoSet',
         remark: 'template.waitSmsSetManager',
-        name: 'wait-sms'
+        name: 'wait-list',
+        params: {
+          tabIndex: 2
+        }
       },
       {
         label: 'manualTransmission',
         remark: 'template.sendMsgManager',
-        name: 'wait-send-msg'
+        name: 'wait-list',
+        params: {
+          tabIndex: 3
+        }
       },
       {
         label: 'populationSize',
         remark: 'template.waitPeopleManage',
-        name: 'wait-people'
+        name: 'wait-list',
+        params: {
+          tabIndex: 4
+        }
       },
     ]
   },
