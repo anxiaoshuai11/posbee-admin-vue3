@@ -176,6 +176,8 @@
                 })
             },
             ajaxSuccess() {
+                //刷新推荐页面的菜单列表
+                this.$bus.$emit('menuListFirst')
                 //刷新菜单列表
                 this.$bus.$emit('menuTableList')
                 this.$message.success()

@@ -7,7 +7,7 @@
                         <div class="d-flex flex-column align-items-center mt-10vh">
                             <PDragUpload ref="fileUpload" :fileList.sync="fileList">
                                 <template slot="upload-text">
-                                    <div class="el-upload__text mt-20">{{ $t('importToolTip') }}<em> {{ $t('clickImport') }}</em></div>
+                                    <div class="el-upload__text mt-20">{{ $t('template.importToolTip') }}<em> {{ $t('clickImport') }}</em></div>
                                 </template>
                             </PDragUpload>
                             <b-button variant="flat-primary" class="p-0 mt-40" @click="downloadTemplateFun">{{ $t('downCustTemplete') }}</b-button>

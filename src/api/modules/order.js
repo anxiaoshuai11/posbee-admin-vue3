@@ -59,7 +59,7 @@ export function order_retry_batch(data) {
 }
 
 
-//==================================================================订单 基础设置
+//==================================================================订单 列表、基础设置
 
 
 //获取订单列表
@@ -68,6 +68,15 @@ export function order_list(data) {
         url: `order/list`,
         method: 'post',
         data,
+    })
+}
+
+//导出订单列表
+export function export_order_list(params) {
+    return request({
+        url: `order/export/list`,
+        method: 'get',
+        params,
     })
 }
 

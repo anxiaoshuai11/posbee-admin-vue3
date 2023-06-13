@@ -71,8 +71,7 @@
                     <b-td>{{item.createTime | formatAMPM}}</b-td>
                     <b-th>
                         <b-button variant="flat-primary" class="p-0" @click="editFun(item)">编辑</b-button>
-                        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.childMenuId])">删除
-                        </b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.childMenuId])">删除</b-button>
                     </b-th>
                 </b-tr>
             </b-tbody>

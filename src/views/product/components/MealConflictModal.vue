@@ -7,7 +7,7 @@
         confirmText="确认"
         modal-class="same-modal"
         @confirm="submitFun"
-        @cancel=""
+        @cancel="$emit('cancel')"
     >
         <b-row class="d-flex justify-content-center mb-40">
             <b-col lg="11" md="12" sm="12">
@@ -46,7 +46,7 @@
                                 :key="columnI"
                                 :style="`width:${column.width}`"
                             >
-                                <span v-if="showDefaultColumnFun(column)">{{item[column.key]}}</span>
+                                <span v-if="showDefaultColumnFun(column)" class="d-flex flex-wrap">{{item[column.key]}}</span>
                                 <!--税-->
                                 <div class="d-flex" v-if="item[column.key] === 'YES' && column.key === 'taxNames'">
                                     <span>{{item[column.key] === 'YES' ? '继承上级' : item[column.key]}}</span>
@@ -56,7 +56,7 @@
                                         triggers="hover"
                                         placement="top"
                                     >
-                                        <span>{{item.taxDetails}}</span>
+                                        <span style="white-space: pre-wrap">{{item.taxDetails}}</span>
                                     </b-popover>
                                 </div>
                                 <b-form-radio

@@ -1,81 +1,65 @@
 <template>
-  <b-card>
-    <b-tabs pills>
-      <!-- Tab: Information -->
-      <b-tab active>
-        <template #title>
-          <feather-icon icon="UserIcon" size="16" class="mr-0 mr-sm-50" />
-          <!--Add-->
-          <span class="d-none d-sm-inline">{{$t('add')}}</span>
-        </template>
-        <user-edit-tab-information class="mt-2 pt-75" />
-      </b-tab>
-      <!-- Tab: Account -->
+  <Modal v-model.sync="visible" :title="$t('addCustomer')">
+    <!-- <b-card> -->
+    <b-tabs pills v-model="tabIndex">
+      <!-- Tab: Information 单-->
       <b-tab>
         <template #title>
           <feather-icon icon="UserIcon" size="16" class="mr-0 mr-sm-50" />
-          <!--Batch Add-->
-          <span class="d-none d-sm-inline">{{$t('batchAdd')}}</span>
+          <span class="d-none d-sm-inline">{{ $t('add') }}</span>
         </template>
-        <user-edit-tab-account class="mt-2 pt-75" />
+        <user-edit-tab-information class="mt-2 pt-75" ref="useraddInfo" :visible.sync="visible" />
       </b-tab>
-    </b-tabs></b-card>
+      <!-- Tab: Account 批量-->
+      <b-tab>
+        <template #title>
+          <feather-icon icon="UserIcon" size="16" class="mr-0 mr-sm-50" />
+          <span class="d-none d-sm-inline">{{ $t('batchAdd') }}</span>
+        </template>
+        <user-edit-tab-account class="mt-2 pt-75" ref="useraddInfoBatch" :visible.sync="visible" />
+      </b-tab>
+    </b-tabs>
+    <!-- </b-card> -->
+    <div slot="footer">
+      <b-button variant="outline-secondary" class="mb-1 mb-sm-0 mr-0 mr-sm-1" :block="$store.getters['app/currentBreakPoint'] === 'xs'" @click="cancel">
+        {{ $t('cancel') }}
+      </b-button>
+      <b-button variant="primary" :block="$store.getters['app/currentBreakPoint'] === 'xs'" @click="addCustomer">
+        {{ $t('save') }}
+      </b-button>
+    </div>
+  </Modal>
 </template>
 
 <script>
-import { BTab, BTabs, BCard, BAlert, BLink } from 'bootstrap-vue'
-import { ref, onUnmounted } from '@vue/composition-api'
-import router from '@/router'
-import store from '@/store'
-import userStoreModule from '../userStoreModule'
 import UserEditTabAccount from './UserEditTabAccount.vue'
 import UserEditTabInformation from './UserEditTabInformation.vue'
-import UserEditTabSocial from './UserEditTabSocial.vue'
-
 export default {
   components: {
-    BTab,
-    BTabs,
-    BCard,
-    BAlert,
-    BLink,
-
     UserEditTabAccount,
     UserEditTabInformation,
-    UserEditTabSocial,
   },
-  // setup() {
-  //   const userData = ref(null)
-
-  //   const USER_APP_STORE_MODULE_NAME = 'app-user'
-
-  //   // Register module
-  //   if (!store.hasModule(USER_APP_STORE_MODULE_NAME)) {
-  //     store.registerModule(USER_APP_STORE_MODULE_NAME, userStoreModule)
-  //   }
-
-  //   // UnRegister on leave
-  //   onUnmounted(() => {
-  //     if (store.hasModule(USER_APP_STORE_MODULE_NAME)) {
-  //       store.unregisterModule(USER_APP_STORE_MODULE_NAME)
-  //     }
-  //   })
-
-  //   store
-  //     .dispatch('app-user/fetchUser', { id: router.currentRoute.params.id })
-  //     .then((response) => {
-  //       userData.value = response.data
-  //     })
-  //     .catch((error) => {
-  //       if (error.response.status === 404) {
-  //         userData.value = undefined
-  //       }
-  //     })
-
-  //   return {
-  //     userData,
-  //   }
-  // },
+  data() {
+    return {
+      visible: false,
+      tabIndex:0
+    };
+  },
+  methods:{
+    addCustomer(){
+      if(this.tabIndex === 1){
+        this.$refs.useraddInfoBatch.addCustomerBatch()
+      }else{
+        this.$refs.useraddInfo.addCustomer()
+      }
+    },
+    cancel(){
+      this.$refs.useraddInfo.resetForm()
+      this.$refs.useraddInfoBatch.resetForm()
+      this.visible = false
+      this.tabIndex = 0
+    }
+  }
 }
 </script>
 

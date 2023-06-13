@@ -267,7 +267,7 @@
                 let list = this.timeTable.map(item => {
                     return {
                         ...item,
-                        price: parseInt(Number(item.price) * 100)
+                        price: item.price ? parseInt(Number(item.price) * 100) : undefined
                     }
                 })
                 let priceStrategyJson = JSON.stringify({
@@ -280,7 +280,7 @@
                     specificationList = mealSpecificationList.map(item => {
                         return {
                             ...item,
-                            price: Number(item.price) * 100
+                            price: item.price ? Number(item.price) * 100 : undefined
                         }
                     })
                 }

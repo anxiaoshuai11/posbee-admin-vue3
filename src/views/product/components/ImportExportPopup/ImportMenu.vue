@@ -74,12 +74,14 @@
             ref="ChargingConflictModal"
             :conflictTable="conflictTable"
             @conflictChange="chargingConflictChange"
+            @cancel="chargingCancelFun"
         ></ChargingConflictModal>
         <!--餐品冲突-->
         <MealConflictModal
             ref="MealConflictModal"
             :conflictTable="conflictTable"
             @conflictChange="mealConflictChange"
+            @cancel="mealCancelFun"
         >
         </MealConflictModal>
     </div>
@@ -248,6 +250,18 @@
                     this[key] = this.$options.data()[key]
                 })
                 this.importFun()
+            },
+            //跳过口味加料库
+            chargingCancelFun() {
+                this.progressNum()
+                this.mealImport()
+                this.$refs.ChargingConflictModal.visible = false
+            },
+            //跳过餐品
+            mealCancelFun() {
+                this.progressNum()
+                this.menuImport()
+                this.$refs.MealConflictModal.visible = false
             }
         }
     }
