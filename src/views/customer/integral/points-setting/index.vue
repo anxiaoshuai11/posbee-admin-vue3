@@ -82,7 +82,8 @@
                 </validation-provider>
                 <div class="color999 mt-2 font-small-2">{{ $t('pointCreditTip') }}</div>
                 <!--保存-->
-                <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+                <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save')
+                }}</b-button>
             </validation-observer>
         </div>
         <!--积分过期规则-->
@@ -96,7 +97,7 @@
             <div v-show="expireType === '2'">
                 <validation-provider #default="{ errors }" name="expireTime" rules="required">
                     <b-form-group>
-                        <el-date-picker v-model="expireTime" type="date" format="MM/dd 11:59 A" value-format="timestamp">
+                        <el-date-picker v-model="expireTime" type="date" format="MM/dd [11:59 PM]" value-format="timestamp">
                         </el-date-picker>
                     </b-form-group>
                     <small class="text-danger">{{ errors[0] }}</small>
@@ -120,8 +121,6 @@
   
 <script>
 import vSelect from 'vue-select'
-
-
 import { formatAMPM } from '@/utils/time'
 import { mapState } from 'vuex'
 import {
@@ -133,11 +132,9 @@ import { businessHours } from '@/mixins/businessHours'
 export default {
     components: {
         vSelect,
-
     },
     mixins: [businessHours],
     data() {
-
         return {
             waitSwitch: false,
             pointsEnable: false,
