@@ -3,8 +3,9 @@
     <div class="w-100 px-40 pt-40 d-flex justify-content-between">
       <SubTitle :title="$t('blackList')"></SubTitle>
       <div>
-        <b-button class="mr-2" size="md" variant="primary" @click="$refs.addModal.isAddModal = true">{{$t('addBlackList')}}</b-button>
-        <b-button size="md" variant="primary" @click="removeBtn(0)">{{$t('removeBlackList')}}</b-button>
+        <b-button class="mr-2" size="md" variant="primary"
+          @click="$refs.addModal.isAddModal = true">{{ $t('addBlackList') }}</b-button>
+        <b-button size="md" variant="primary" @click="removeBtn(0)">{{ $t('removeBlackList') }}</b-button>
       </div>
     </div>
     <!-- search form-->
@@ -46,11 +47,12 @@
       </template>
       <!-- Column: Actions -->
       <template #cell(actions)="{ item }">
-        <b-button variant="flat-primary" class="p-0" @click="editbtn(item)">{{$t('edit')}}</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="removeBtn([item.id])">{{$t('removeBlackList')}}</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="editbtn(item)">{{ $t('edit') }}</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24"
+          @click="removeBtn([item.id])">{{ $t('removeBlackList') }}</b-button>
       </template>
     </b-table>
-    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => { }" />
+    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
     <AddModal ref="addModal" @confirm="confirmBtn"></AddModal>
   </div>
@@ -145,7 +147,6 @@ export default {
         })
         return
       }
-      console.log(ids, 'remove');
       this.$bus.$emit('confirmModal', {
         visible: true,
         content: this.$t('removeBlackTip'),
@@ -185,7 +186,11 @@ export default {
         })
       }
       this.getList()
-    }
+    },
+    paginationFun(val) {
+      this.pagination = val
+      this.getList()
+    },
   }
 }
 
