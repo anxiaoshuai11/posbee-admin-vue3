@@ -12,7 +12,7 @@
                         </validation-provider>
                     </b-col>
                     <b-col cols="12" class="mt-2">
-                        <validation-provider #default="{ errors }" name="remark" rules="required">
+                        <validation-provider #default="{ errors }" name="remark" rules="required|max:500">
                             <b-form-group :label="$t('remark')">
                                 <b-form-textarea class="mt-2" v-model="paramsList.remark" size="sm"
                                     :placeholder="$t('placeholder.enterBlackReason')"></b-form-textarea>
