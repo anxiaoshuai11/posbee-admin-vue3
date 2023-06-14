@@ -541,7 +541,6 @@
   "feedback": "反馈",
   "enterYourMessage": "输入您的信息",
   "customerEnterPlaceholder": "请输入客户的姓名、电话号码，具体格式：\n 1.电话号码填写在'()'中，如:Lucy(9876543210) \n 2.不同的客户之间使用','隔开，如: Lucy(9876543210),Lili(9876543211)",
-  "enterContent": "请输入内容",
   "maxConnot0": "最大值不能为0",
   "all": "全部",
   "welcomePosbee": "欢迎使用POSBEE！",

@@ -30,7 +30,7 @@
           <b-form-textarea
             v-model="form.content"
             :class="errors.length > 0 ? 'is-invalid' : null"
-            :placeholder="$t('enterContent')"
+            :placeholder="$t('placeholder.enterContent')"
             rows="5"
           />
           <small class="text-danger">{{ errors[0] }}</small>
