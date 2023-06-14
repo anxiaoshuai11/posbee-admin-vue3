@@ -314,7 +314,9 @@ export default {
     },
     methods: {
         selectDictLabel(val){
-            console.log(val,'val');
+            if(val == null){
+                return ''
+            }
             let actions = []
             let datas = this.typeOPtions
             Object.keys(datas).some(key =>{
@@ -323,6 +325,9 @@ export default {
                     return true
                 }
             })
+            if(actions.length === 0){
+                actions.push(val)
+            }
             return actions.join('')
         },
         getCustomerList() {
