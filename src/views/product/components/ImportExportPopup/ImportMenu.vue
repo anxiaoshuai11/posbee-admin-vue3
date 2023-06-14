@@ -240,15 +240,11 @@
             },
             //返回
             goBackFun() {
-                ['importStatus', 'importType', 'conflictTable', 'importProgress'].map(key => {
-                    this[key] = this.$options.data()[key]
-                })
                 this.step = 1
+                Object.assign(this.$data, this.$options.data())
             },
             retryFun() {
-                ['importStatus', 'importType', 'conflictTable', 'importProgress'].map(key => {
-                    this[key] = this.$options.data()[key]
-                })
+                Object.assign(this.$data, this.$options.data())
                 this.importFun()
             },
             //跳过口味加料库
