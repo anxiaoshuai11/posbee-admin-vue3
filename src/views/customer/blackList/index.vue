@@ -14,7 +14,7 @@
         <b-col class="d-flex align-items-center flex-wrap">
           <!--手机号-->
           <b-form-group :label="$t('mobile')" label-for="input-default">
-            <b-form-input v-model="mobile" :placeholder="$t('placeholder.nameAndMobile')" />
+            <b-form-input v-model="mobile" :placeholder="$t('placeholder.inputMobile')" />
           </b-form-group>
           <div class="ml-lg-4 ml-md-1 ml-sm-0">
             <!--查询-->

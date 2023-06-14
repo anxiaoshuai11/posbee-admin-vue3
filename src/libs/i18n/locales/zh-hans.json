@@ -393,7 +393,7 @@
     "inputDes":"输入描述",
     "inputEmail":"请输入邮箱",
     "nameMobileAndOrder": "请输入客户名称/电话或者订单号",
-    "inputMobile":"输入电话号码",
+    "inputMobile":"请输入手机号",
     "enterBlackMobile":"必填，请输入加入黑名单手机号",
     "enterBlackReason":"必填，请输入加入黑名单的原因",
     "integralInput":"请输入姓名/手机号/邮箱/相关订单号信息",
