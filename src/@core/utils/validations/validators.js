@@ -39,6 +39,14 @@ export const validatorPostiveDigits = val => {
   return validPostiveDigits
 }
 
+export const validatorOneDigits = val => {
+  /*两位小数点 */
+  const reg = /^(0|[1-9][0-9]*)+(.[0-9]{1})?$/
+  /* eslint-enable no-useless-escape */
+  const validOneDigits = reg.test(val)
+  return validOneDigits
+}
+
 export const validatorThreeDigits = val => {
   /*包含1~3位小数的正实数 */
   const reg = /^[0-9]+(.[0-9]{1,3})?$/

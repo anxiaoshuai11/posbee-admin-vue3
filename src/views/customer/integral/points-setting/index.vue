@@ -33,13 +33,15 @@
                     <validation-provider #default="{ errors }" name="obtainTime" rules="required|postiveinteger">
                         <b-input-group :append="$t('hours')" class="input-group-merge w-112 mt-2">
                             <!--时长-->
-                            <b-form-input type="number" v-model="obtainTime" :placeholder="$t('duration')" onkeyup="value = value.replace(/[^\d]/g,'')" />
+                            <b-form-input type="number" v-model="obtainTime" :placeholder="$t('duration')"
+                                onkeyup="value = value.replace(/[^\d]/g,'')" />
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
                 </div>
                 <!--保存-->
-                <b-button class="w-94 mt-4" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+                <b-button class="w-94 mt-4" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save')
+                }}</b-button>
             </validation-observer>
         </div>
         <!--积分下单抵现-->
@@ -54,32 +56,34 @@
         </div>
         <!--积分规则-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
-            <LineTitle :title="$t('pointRule')"></LineTitle>
-            <validation-provider #default="{ errors }" name="earnNum" rules="positive">
-                <div class="d-flex align-items-center mt-2">
-                    <div class="color333 mr-1">{{ $t('orderACQ') }}</div>
-                    <b-input-group prepend="$" class="input-group-merge w-220">
-                        <b-form-input type="number" v-model="earnNum" :placeholder="$t('placeholder.howMoneyGet')" />
-                    </b-input-group>
-                    <div class="mx-2"> = {{ $t('onePoints') }} </div>
+            <validation-observer #default="{ invalid }">
+                <LineTitle :title="$t('pointRule')"></LineTitle>
+                <validation-provider #default="{ errors }" name="earnNum" rules="onedigits|positive">
+                    <div class="d-flex align-items-center mt-2">
+                        <div class="color333 mr-1">{{ $t('orderACQ') }}</div>
+                        <b-input-group prepend="$" class="input-group-merge w-220">
+                            <b-form-input type="number" v-model="earnNum" :placeholder="$t('placeholder.howMoneyGet')" />
+                        </b-input-group>
+                        <div class="mx-2"> = {{ $t('onePoints') }} </div>
+                    </div>
+                    <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
+                <div class="color999 mt-2 font-small-2">{{ $t('pointCoinRuleTip') }}
                 </div>
-                <small class="text-danger">{{ errors[0] }}</small>
-            </validation-provider>
-            <div class="color999 mt-2 font-small-2">{{ $t('pointCoinRuleTip') }}
-            </div>
-            <validation-provider #default="{ errors }" name="redeemNum" rules="positive">
-                <div class="d-flex align-items-center mt-2">
-                    <div class="color333 mr-1">{{ $t('orderCredit') }}</div>
-                    <b-input-group :append="$t('integral')" class="input-group-merge w-220">
-                        <b-form-input type="number" v-model="redeemNum" :placeholder="$t('placeholder.howMoneyCut')" />
-                    </b-input-group>
-                    <div class="mx-2"> = {{ '$' + $t('one') }} </div>
-                </div>
-                <small class="text-danger">{{ errors[0] }}</small>
-            </validation-provider>
-            <div class="color999 mt-2 font-small-2">{{ $t('pointCreditTip') }}</div>
-            <!--保存-->
-            <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+                <validation-provider #default="{ errors }" name="redeemNum" rules="onedigits|positive">
+                    <div class="d-flex align-items-center mt-2">
+                        <div class="color333 mr-1">{{ $t('orderCredit') }}</div>
+                        <b-input-group :append="$t('integral')" class="input-group-merge w-220">
+                            <b-form-input type="number" v-model="redeemNum" :placeholder="$t('placeholder.howMoneyCut')" />
+                        </b-input-group>
+                        <div class="mx-2"> = {{ '$' + $t('one') }} </div>
+                    </div>
+                    <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
+                <div class="color999 mt-2 font-small-2">{{ $t('pointCreditTip') }}</div>
+                <!--保存-->
+                <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+            </validation-observer>
         </div>
         <!--积分过期规则-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
