@@ -24,14 +24,15 @@
                     :settings="{maxScrollbarLength: 150}"
                     class="scrollWrp"
                 >
-                    <div class="table-content mt-20" v-for="(table, index) in conflictTable" :key="index">
+                    <div class="table-content mt-20" v-for="(table, cIndex) in conflictTable" :key="cIndex">
                         <div class="same-item">
                             <div
                                 class="px-20"
-                                v-for="(column, index) in tableColumns"
-                                :key="index"
+                                v-for="(column, tIndex) in tableColumns"
+                                :key="tIndex"
                                 :style="`width:${column.width}`"
-                            >{{table[column.key]}}
+                            >
+                                {{table[column.key]}}
                             </div>
                         </div>
                         <div class="px-20 my-12">
@@ -39,25 +40,22 @@
                                 <span class="text-danger">后台已存在该同名餐品，您想要更新以下后台对应中的哪一条？请选择：</span>
                             </div>
                         </div>
-                        <div class="conflict-item" v-for="(item, index) in table.conflictList" :key="index">
+                        <div class="conflict-item" v-for="(item, liIndex) in table.conflictList" :key="liIndex">
                             <div
                                 class="px-20"
                                 v-for="(column, columnI) in tableColumns"
                                 :key="columnI"
                                 :style="`width:${column.width}`"
                             >
-                                <span v-if="showDefaultColumnFun(column)" class="d-flex flex-wrap">{{item[column.key]}}</span>
+                                <span v-if="showDefaultColumnFun(column)">{{item[column.key]}}</span>
                                 <!--税-->
                                 <div class="d-flex" v-if="item[column.key] === 'YES' && column.key === 'taxNames'">
                                     <span>{{item[column.key] === 'YES' ? '继承上级' : item[column.key]}}</span>
-                                    <div :id="`meal-conflict-tip-${index}`" class="popover-icon ml-8"></div>
-                                    <b-popover
-                                        :target="`meal-conflict-tip-${index}`"
-                                        triggers="hover"
-                                        placement="top"
-                                    >
-                                        <span style="white-space: pre-wrap">{{item.taxDetails}}</span>
-                                    </b-popover>
+                                    <div
+                                        v-if="item.taxDetails"
+                                        :id="`meal-conflict-tip-${item.id}-${liIndex}`"
+                                        class="popover-icon ml-8">
+                                    </div>
                                 </div>
                                 <b-form-radio
                                     v-if="column.key === 'actions'"
@@ -66,6 +64,14 @@
                                     :value="item.id"
                                 >
                                 </b-form-radio>
+                                <b-popover
+                                    v-if="item.taxDetails"
+                                    :target="`meal-conflict-tip-${item.id}-${liIndex}`"
+                                    triggers="hover"
+                                    placement="top"
+                                >
+                                    <span style="white-space: pre-wrap">{{item.taxDetails}}</span>
+                                </b-popover>
                             </div>
                         </div>
                     </div>
@@ -91,10 +97,10 @@
             this.tableColumns = [
                 {key: 'rowIndex', label: '行号', width: '50px'},
                 {key: 'name', label: '餐品名称', width: '200px'},
-                {key: 'priceDes', label: '价格', width: '100px'},
+                {key: 'priceDes', label: '价格', width: '160px'},
                 {key: 'taxNames', label: '税', width: '150px'},
                 {key: 'materialDes', label: '口味加料库', width: '220px'},
-                {key: 'channelOrderingNames', label: '点餐渠道', width: '262px'},
+                {key: 'channelOrderingNames', label: '点餐渠道', width: '202px'},
                 {key: 'actions', label: '操作', width: '80px'}
             ]
             return {
@@ -181,9 +187,13 @@
 
         .same-item {
             min-height: 60px;
+            padding: 8px 0;
+            box-sizing: border-box;
             background-color: #F5F5FA;
             display: flex;
             align-items: center;
+            word-wrap: break-word;
+            word-break: normal;
         }
 
         .promptWrp {
@@ -195,6 +205,10 @@
             min-height: 60px;
             display: flex;
             align-items: center;
+            padding: 8px 0;
+            box-sizing: border-box;
+            word-wrap: break-word;
+            word-break: normal;
         }
     }
 

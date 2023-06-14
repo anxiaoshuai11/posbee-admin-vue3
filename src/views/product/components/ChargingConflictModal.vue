@@ -157,9 +157,13 @@
 
         .sameItem {
             min-height: 40px;
+            padding: 8px 0;
+            box-sizing: border-box;
             display: flex;
             align-items: center;
             justify-content: center;
+            word-wrap: break-word;
+            word-break: normal;
         }
     }
 
@@ -182,6 +186,10 @@
             min-height: 60px;
             display: flex;
             align-items: center;
+            word-wrap: break-word;
+            word-break: normal;
+            padding: 8px 0;
+            box-sizing: border-box;
         }
     }
 
