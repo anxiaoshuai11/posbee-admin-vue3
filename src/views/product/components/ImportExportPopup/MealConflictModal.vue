@@ -134,12 +134,18 @@
                 }).then(res => {
                     showSubmitLoading(false)
                     this.$message.success()
+
                     //过滤掉已经操作过的
                     let newConflictArr = this.conflictTable.filter(item => {
-                        return fatherRowIndex.some(rowIndex => rowIndex !== item.rowIndex)
+                        return !fatherRowIndex.includes(item.rowIndex)
                     })
-                    //更新处理的进度
-                    this.$emit('conflictChange', newConflictArr)
+
+                    this.$emit('update:conflictTable', newConflictArr)
+                    //没有处理的数据
+                    if(!newConflictArr.length) {
+                        //更新处理的进度条
+                        this.$emit('conflictChange', newConflictArr)
+                    }
                 }).catch(err => {
                     showSubmitLoading(false)
                 })

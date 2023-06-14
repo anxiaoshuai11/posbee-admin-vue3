@@ -72,14 +72,14 @@
         <!--口味加料库冲突-->
         <ChargingConflictModal
             ref="ChargingConflictModal"
-            :conflictTable="conflictTable"
+            :conflictTable.sync="conflictTable"
             @conflictChange="chargingConflictChange"
             @cancel="chargingCancelFun"
         ></ChargingConflictModal>
         <!--餐品冲突-->
         <MealConflictModal
             ref="MealConflictModal"
-            :conflictTable="conflictTable"
+            :conflictTable.sync="conflictTable"
             @conflictChange="mealConflictChange"
             @cancel="mealCancelFun"
         >
@@ -89,8 +89,8 @@
 
 <script>
     import TypeModal from '../TypeModal'
-    import ChargingConflictModal from '../ChargingConflictModal'
-    import MealConflictModal from '../MealConflictModal'
+    import ChargingConflictModal from './ChargingConflictModal'
+    import MealConflictModal from './MealConflictModal'
     import {mapState} from 'vuex'
     import {
         material_import_update,
@@ -231,9 +231,6 @@
                 this.$refs.ChargingConflictModal.visible = false
             },
             mealConflictChange(val) {
-                if (val.length) {
-                    return
-                }
                 this.progressNum()
                 this.menuImport()
                 this.$refs.MealConflictModal.visible = false
