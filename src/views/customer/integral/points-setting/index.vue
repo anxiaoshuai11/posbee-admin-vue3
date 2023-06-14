@@ -28,17 +28,19 @@
                 <b-form-radio class="mt-2" v-model="obtainType" value="2">{{ $t('spell') }}</b-form-radio>
             </b-form-group>
             <!-- 设定时间 -->
-            <div v-show="obtainType === '2'">
-                <validation-provider #default="{ errors }" name="obtainTime" rules="required|positive|integer">
-                    <b-input-group :append="$t('hours')" class="input-group-merge w-112 mt-2">
-                        <!--时长-->
-                        <b-form-input type="number" v-model="obtainTime" :placeholder="$t('duration')" />
-                    </b-input-group>
-                    <small class="text-danger">{{ errors[0] }}</small>
-                </validation-provider>
-            </div>
-            <!--保存-->
-            <b-button class="w-94 mt-4" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+            <validation-observer #default="{ invalid }">
+                <div v-show="obtainType === '2'">
+                    <validation-provider #default="{ errors }" name="obtainTime" rules="required|postiveinteger">
+                        <b-input-group :append="$t('hours')" class="input-group-merge w-112 mt-2">
+                            <!--时长-->
+                            <b-form-input type="number" v-model="obtainTime" :placeholder="$t('duration')" onkeyup="value = value.replace(/[^\d]/g,'')" />
+                        </b-input-group>
+                        <small class="text-danger">{{ errors[0] }}</small>
+                    </validation-provider>
+                </div>
+                <!--保存-->
+                <b-button class="w-94 mt-4" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+            </validation-observer>
         </div>
         <!--积分下单抵现-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
@@ -67,7 +69,7 @@
             </div>
             <validation-provider #default="{ errors }" name="redeemNum" rules="positive">
                 <div class="d-flex align-items-center mt-2">
-                    <div class="color333 mr-1">{{$t('orderCredit')}}</div>
+                    <div class="color333 mr-1">{{ $t('orderCredit') }}</div>
                     <b-input-group :append="$t('integral')" class="input-group-merge w-220">
                         <b-form-input type="number" v-model="redeemNum" :placeholder="$t('placeholder.howMoneyCut')" />
                     </b-input-group>
@@ -83,15 +85,14 @@
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('integralExpirationRule')"></LineTitle>
             <b-form-group class="mt-2">
-                <b-form-radio v-model="expireType" value="1">{{$t('notPointAging')}}</b-form-radio>
+                <b-form-radio v-model="expireType" value="1">{{ $t('notPointAging') }}</b-form-radio>
                 <b-form-radio class="mt-2" v-model="expireType" value="2">{{ $t('hasPointAging') }}</b-form-radio>
             </b-form-group>
             <!-- 设定时间 -->
             <div v-show="expireType === '2'">
                 <validation-provider #default="{ errors }" name="expireTime" rules="required">
                     <b-form-group>
-                        <el-date-picker v-model="expireTime" type="date"  format="MM/dd 11:59 A"
-                            value-format="timestamp">
+                        <el-date-picker v-model="expireTime" type="date" format="MM/dd 11:59 A" value-format="timestamp">
                         </el-date-picker>
                     </b-form-group>
                     <small class="text-danger">{{ errors[0] }}</small>
@@ -190,7 +191,7 @@ export default {
                 this.expireType = JSON.stringify(res.expireType)
                 this.expireTime = res.expireTime
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1
-                console.log(this.expireTime,'>>>', formatAMPM(res.expireTime, 'MM/dd'), );
+                console.log(this.expireTime, '>>>', formatAMPM(res.expireTime, 'MM/dd'),);
             })
 
         },
