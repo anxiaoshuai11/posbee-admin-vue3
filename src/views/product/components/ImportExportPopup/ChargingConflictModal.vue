@@ -105,8 +105,10 @@
                     let obj = table.conflictList.find(item => table.checkedConflictId === item.id)
                     if (obj) {
                         fatherRowIndex.push(table.rowIndex)
-                        obj.ids = [obj.id]
-                        list.push(obj)
+                        list.push({
+                            ...table,
+                            ids: [obj.id]
+                        })
                     }
                 })
                 if (!list.length) {

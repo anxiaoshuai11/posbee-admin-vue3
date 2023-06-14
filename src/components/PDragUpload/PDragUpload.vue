@@ -13,7 +13,8 @@
             <div class="iconWrp" v-show="!fileList.length">
                 <feather-icon size="40" icon="PlusIcon" style="color: #D9D9D9"/>
                 <div class="el-upload__text mt-20" v-if="!$slots['upload-text']">
-                    将{{options.typeName}}拖到此处，或<em>点击上传</em>
+                    <span v-if="isImage" v-html="`将图片拖到此处，或<em>点击上传</em>`"></span>
+                    <span v-else v-html="`将文件拖到此处，或<em>点击上传</em>`"></span>
                 </div>
                 <!--自定义上传输入框的文案-->
                 <slot name="upload-text"></slot>
@@ -87,7 +88,6 @@
             options() {
                 const {type, accept} = this
                 return {
-                    typeName: this.isImage ? '图片' : '文件',
                     acceptText: accept ? accept : (type === 'image' ? 'image/jpeg,image/jpg,image/png,image/gif,image/bmp' : '.xlsx,.xls'),
                     limitMB: this.isImage ? 5 : 20
                 }
