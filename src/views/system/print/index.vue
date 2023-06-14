@@ -168,6 +168,8 @@
                             hideModal()
                             this.$message.success()
                             this.productPrintingList()
+                        }).catch(err => {
+                            showSubmitLoading(false)
                         })
                     }
                 })
@@ -183,6 +185,8 @@
                             hideModal()
                             this.$message.success()
                             this.productPrintingList()
+                        }).catch(err => {
+                            showSubmitLoading(false)
                         })
                     }
                 })

@@ -56,7 +56,7 @@
                         <template v-slot:head(check)="{item}">
                             <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
                         </template>
-                        <template #cell(name)="{item}">
+                        <template #cell(name)="{item, index}">
                             <div class="d-flex align-items-center">
                                 <div>{{item.name}}</div>
                                 <div style="width:20px;height:20px;" class="ml-8" v-if="item.assList && item.assList.length">
