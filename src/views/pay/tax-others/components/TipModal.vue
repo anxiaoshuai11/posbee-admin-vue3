@@ -3,7 +3,7 @@
         <b-row>
             <b-col lg="12" md="12" sm="12">
                 <validation-observer ref="modalTable21212" #default="{ invalid }">
-                    <b-table class="border-e6e6e6  mt-2 tipTable" :items="tipTable" responsive
+                    <b-table class="border-e6e6e6 w-560  mt-2 tipTable ws-noWrp" :items="tipTable" responsive
                         :fields="tipTableColumns" primary-key="id" hover>
                         <template #cell(options)="{ item, index }">
                             <div v-if="index === 3 || index === 4">{{ item.options }}</div>
@@ -157,6 +157,6 @@ export default {
 
 <style lang="scss" scoped>
 .tipTable {
-    margin: 0 120px;
+    margin: 0 100px;
 }
 </style>
