@@ -58,6 +58,7 @@
             </vue-perfect-scrollbar>
         </div>
         <ChangePriceModal
+            mode="menu"
             ref="ChangePriceModal"
             :optionType="2"
             :allMealTable="tableData"
