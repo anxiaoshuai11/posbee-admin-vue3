@@ -108,7 +108,7 @@
                 </b-media>
             </template>
             <template #cell(type)="{item}">
-                {{ item.type }}
+                {{ selectDictLabel(item.type) }}
             </template>
             <template #cell(firstActive)="data">
                 {{ utc2currTime(data.item.firstActive) }}
@@ -307,12 +307,24 @@ export default {
     watch: {
         isOpenSms() {
             this.getCustomerList()
-        }
+        },
     },
     mounted() {
         this.getCustomerList()
     },
     methods: {
+        selectDictLabel(val){
+            console.log(val,'val');
+            let actions = []
+            let datas = this.typeOPtions
+            Object.keys(datas).some(key =>{
+                if(datas[key].value == ('' + val)){
+                    actions.push(datas[key].label)
+                    return true
+                }
+            })
+            return actions.join('')
+        },
         getCustomerList() {
             getCustomerList({
                 ...this.listParams,
