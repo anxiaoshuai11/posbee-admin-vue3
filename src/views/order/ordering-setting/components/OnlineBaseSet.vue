@@ -4,7 +4,7 @@
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <LineTitle :title="$t('onlineOrderSwitchSetting')"></LineTitle>
             <b-table :items="tableList" :fields="fields" outlined responsive="lg" class="mt-2 w-560">
-                <template v-slot:cell(name)="data">{{$t('orderFun')}}</template>
+                <template v-slot:cell(name)="data">{{ $t('orderFun') }}</template>
                 <template v-slot:cell()="data">
                     <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
                 </template>
@@ -27,19 +27,19 @@
                     <v-select style="min-width: 12rem" v-model="language" label="name" :options="langueOptions"
                         :clearable="true" v-show="!langSwitchEnable" :placeholder="$t('selectLangPlease')"></v-select>
 
-                    <b-form-tags v-model="langOption" no-outer-focus v-show="langSwitchEnable">
+                    <b-form-tags no-outer-focus v-show="langSwitchEnable">
                         <template v-slot="{ tags }">
                             <b-dropdown size="sm" variant="flat-secondary" block>
                                 <template v-slot:button-content>
                                     {{ languageContent }}
                                 </template>
-                                <draggable v-model="langueOptions" class="list-group list-group-flush cursor-move">
-                                    <b-dropdown-item v-for="option in langueOptions" :key="option.id" tag="li"
-                                        @click="onOptionClick(option)">
-                                        <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" />
-                                        {{ option.name }}
-                                    </b-dropdown-item>
-                                </draggable>
+                                <!-- <draggable v-model="langueOptions" class="list-group list-group-flush cursor-move"> -->
+                                <b-dropdown-item v-for="option in langueOptions" :key="option.id" tag="li"
+                                    @click="onOptionClick(option)">
+                                    <!-- <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" /> -->
+                                    {{ option.name }}
+                                </b-dropdown-item>
+                                <!-- </draggable> -->
                             </b-dropdown>
                         </template>
                     </b-form-tags>
@@ -48,12 +48,19 @@
             <!-- 展示标签 -->
             <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption.length !== 0">
                 <div class="color333 mr-1">已选择</div>
-                <el-tag v-for="(item, index) in langOption" :key="index" closable class="mx-8" @close="deleteTags(item)">
-                    <span v-if="index === 0">{{ item }}(默认)</span>
-                    <span v-else>{{ item }}</span>
-                </el-tag>
+                <draggable animation="300" dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass"
+                    @start="onStart" @end="(val) => onEnd(val)">
+                    <el-tag v-for="(tag, index) in langOption" :key="index" closable class="mx-8" @close="deleteTags(tag)">
+                        <span v-if="index === 0">{{ tag.name }}(默认)</span>
+                        <span v-else>{{ tag.name }}</span>
+                    </el-tag>
+                </draggable>
+
             </div>
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
+
+
+
         </div>
         <!-- 线上营业时间 -->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
@@ -82,7 +89,7 @@
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('preOrderSet')"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
-                <span class="mr-1">{{$t('supportPreOrder')}}</span>
+                <span class="mr-1">{{ $t('supportPreOrder') }}</span>
                 <b-form-checkbox v-model="orderAheadEnable" switch inline @change="preOrderSwitchChange">
                 </b-form-checkbox>
             </div>
@@ -110,15 +117,14 @@
         <!-- 订单通知设备失败 -->
         <div class="default-card mt-1 p-lg-40 p-md-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('orderNoticeFail')"></LineTitle>
-            <b-form-group class="color999 mt-1"
-                :label="$t('noticeFailedTip')">
+            <b-form-group class="color999 mt-1" :label="$t('noticeFailedTip')">
                 <b-form-tags no-outer-focus class="pt-1">
                     <template v-slot="{ removeTag }">
                         <span class="mr-2">{{ $t('SMS') }}</span>
                         <b-button variant="outline-primary" @click="mobileBtn(1)"><feather-icon icon="PlusIcon" size="16"
-                                class="mr-1" />{{$t('addMobile')}}</b-button>
+                                class="mr-1" />{{ $t('addMobile') }}</b-button>
                         <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeMobile.length >= 1"
-                            @click="mobileBtn(2)">{{$t('edit')}}</b-button>
+                            @click="mobileBtn(2)">{{ $t('edit') }}</b-button>
                         <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeMobile">
                             <li v-for="(tag, index) in propertyPrarms.noticeMobile" :key="index" class="list-inline-item">
                                 <el-tag :key="index">
@@ -132,11 +138,11 @@
             <b-form-group class="color999 mt-1">
                 <b-form-tags no-outer-focus class="pt-1">
                     <template v-slot="{ removeTag }">
-                        <span class="mr-2">{{$t('email')}}</span>
+                        <span class="mr-2">{{ $t('email') }}</span>
                         <b-button variant="outline-primary" @click="emilBtn(1)"><feather-icon icon="PlusIcon" size="16"
-                                class="mr-1" />{{$t('addEmail')}}</b-button>
+                                class="mr-1" />{{ $t('addEmail') }}</b-button>
                         <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeEmail.length >= 1"
-                            @click="emilBtn(2)">{{$t('edit')}}</b-button>
+                            @click="emilBtn(2)">{{ $t('edit') }}</b-button>
                         <ul class="list-inline d-block mt-1">
                             <li v-for="(tag, index) in propertyPrarms.noticeEmail" :key="index" class="list-inline-item">
                                 <el-tag :key="index" @close="removeTag(tag)">
@@ -174,6 +180,7 @@ import {
 import { merchant_business } from '@/api/modules/wait'
 import { language_list } from '@/api/modules/language'
 import NoticeFailModal from './NoticeFailModal.vue'
+// import { Draggable } from '@fullcalendar/interaction'
 
 export default {
     components: {
@@ -182,7 +189,8 @@ export default {
         WeekSet,
         OrderNotes,
         draggable,
-        NoticeFailModal
+        NoticeFailModal,
+        // Draggable
     },
     mixins: [businessHours],
     data() {
@@ -249,7 +257,7 @@ export default {
                 this.tableList[0].curbsideEnable = driveThruPickupEnable === 1
                 this.orderAheadEnable = orderAheadEnable === 1
                 this.langSwitchEnable = langSwitchEnable === 1
-                this.langOption = JSON.parse(langOption).map(item => item.name)
+                this.langOption = JSON.parse(langOption)
                 this.homeFileList = JSON.parse(homePageImg) instanceof Array ? JSON.parse(homePageImg) : []
                 this.orderFileList = JSON.parse(orderPageImg) instanceof Array ? JSON.parse(orderPageImg) : []
 
@@ -345,22 +353,6 @@ export default {
                 this.langueOptions = res
             })
         },
-        //保存选中的语言选项
-        saveIntervalBtn() {
-            this.selectTags[0].isDefault = 1
-            let data = {
-                merchantId: this.userInfo.merchantId,
-                langSwitchEnable: this.langSwitchEnable ? 1 : 0,
-                langOption: this.langSwitchEnable ? JSON.stringify(this.selectTags) : JSON.stringify(this.language)
-            }
-            order_online_base_post(data).then(res => {
-                this.$message.success()
-            }).catch(err => {
-                this.langSwitchEnable = !val
-                this.langOption = []
-                this.language = ''
-            })
-        },
         langSwitchChange() {
             // this.langOption = []
             // this.language = ''
@@ -371,7 +363,7 @@ export default {
         },
         onOptionClick(option) {
             this.selectTags.push(option)
-            this.langOption.push(option.name)
+            this.langOption.push(option)
         },
         //预点餐
         preOrderSwitchChange(val) {
@@ -416,7 +408,53 @@ export default {
         fastSwitchChange(val) {
             this.fastNoteEnable = val
         },
-
+        //保存选中的语言选项
+        saveIntervalBtn() {
+            this.langOption.forEach((item,index) =>{
+                console.log(item.sort,item.name, index);
+            })
+            console.log(this.langOption, 'this.langOption');
+            
+            this.selectTags[0].isDefault = 1
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                langSwitchEnable: this.langSwitchEnable ? 1 : 0,
+                langOption: this.langSwitchEnable ? JSON.stringify(this.langOption) : JSON.stringify(this.language)
+            }
+            order_online_base_post(data).then(res => {
+                this.$message.success()
+            }).catch(err => {
+                this.langSwitchEnable = !val
+                this.langOption = []
+                this.language = ''
+            })
+        },
+        onStart() { },
+        onEnd(val) {
+             this.langOption.forEach((item, index) => {
+                console.log(item.name);
+            })
+            console.log( '??', this.langOption);
+            // const { tagList, categoryId, color, categoryName, merchantId } = item
+            //编辑
+            // let params = {
+            //     categoryName,
+            //     color,
+            //     categoryId,
+            //     merchantId,
+            //     tagInfoList: [
+            //         ...tagList.map((item, index) => {
+            //             item.sort = index + 1
+            //             return item
+            //         })
+            //     ]
+            // }
+            // edit_category_tag(params).then(() => {
+            //     this.$message.success()
+            // }).catch(() => {
+            //     this.getTagCategoryList()
+            // })
+        },
 
 
 
@@ -453,6 +491,16 @@ export default {
     width: 100%;
     align-items: center;
     font-size: 22em;
+}
+
+.tag {
+    padding: 0.28rem 0.57rem;
+    border-radius: 0.28rem;
+    background-color: pink;
+
+    span {
+        line-height: 1.28rem;
+    }
 }
 </style>
   

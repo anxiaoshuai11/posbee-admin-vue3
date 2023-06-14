@@ -42,7 +42,7 @@ export const systemOption = [
         menus: {
             id: 3,
             type: 'multilingual',
-            label: 'multiLang'
+            label: 'multilang'
         },
         list: [
             {

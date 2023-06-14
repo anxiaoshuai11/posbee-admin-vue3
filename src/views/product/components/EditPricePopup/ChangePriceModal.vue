@@ -60,6 +60,11 @@
 
     export default {
         props: {
+            //模式：餐品meal、菜单menu
+            mode: {
+                type: String,
+                default: 'meal'
+            },
             //选项类型 1:按餐品改价 2:按菜单改价
             optionType: {
                 type: [String, Number],
@@ -157,10 +162,19 @@
                 }
                 //input输入的是负数,则需要弹出确认弹窗
                 if(price < 0) {
-                    //获取餐品id对应的对象信息
-                    let checkList = this.checkIds.map(mealId => {
-                        return this.allMealTable.find(item => item.mealId === mealId)
-                    })
+                    let checkList = []
+                    if(this.mode === 'menu') {
+                        //获取菜单id对应的对象信息
+                        checkList = this.checkIds.map(menuId => {
+                            return this.allMealTable.find(item => item.id === menuId)
+                        })
+                    }else {
+                        //获取餐品id对应的对象信息
+                        checkList = this.checkIds.map(mealId => {
+                            return this.allMealTable.find(item => item.mealId === mealId)
+                        })
+                    }
+
                     checkList.map(item => {
                         //按固定金额加减
                         if(priceType === 2) {

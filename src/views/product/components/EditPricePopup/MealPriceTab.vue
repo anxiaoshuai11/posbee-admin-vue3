@@ -46,6 +46,7 @@
             @checkChange="tableCheckChangeFun">
         </Table>
         <ChangePriceModal
+            mode="meal"
             ref="ChangePriceModal"
             :optionType="1"
             :checkIds="mealIds"

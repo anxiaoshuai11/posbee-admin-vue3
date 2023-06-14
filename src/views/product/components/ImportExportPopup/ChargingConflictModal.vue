@@ -1,7 +1,7 @@
 <template>
     <Modal
         v-model="visible"
-        title="餐品"
+        title="口味加料库"
         size="lg"
         cancelText="跳过"
         confirmText="确认"
@@ -11,12 +11,13 @@
     >
         <b-row class="d-flex justify-content-center mb-40">
             <b-col lg="11" md="12" sm="12">
-                <div class="my-20">餐品：同名餐品需要您手动选择所要更新的数据。</div>
+                <div class="my-20">口味加料库：同名口味加料库则需要您手动选择所要更新的数据。</div>
                 <div class="table-header d-flex align-items-center">
                     <div
                         class="px-20 ws-noWrp"
                         v-for="(column, index) in tableColumns"
-                        :key="index" :style="`width:${column.width}`"
+                        :key="index"
+                        :style="`width:${column.width}`"
                     >{{column.label}}
                     </div>
                 </div>
@@ -36,7 +37,7 @@
                         </div>
                         <div class="px-20 my-12">
                             <div class="promptWrp px-20 py-12">
-                                <span class="text-danger">后台已存在该同名餐品，您想要更新以下后台对应中的哪一条？请选择：</span>
+                                <span class="text-danger">后台已存在该同名口味加料库，您想要更新以下后台对应中的哪一条？请选择：</span>
                             </div>
                         </div>
                         <div class="conflict-item" v-for="(item, index) in table.conflictList" :key="index">
@@ -46,19 +47,7 @@
                                 :key="columnI"
                                 :style="`width:${column.width}`"
                             >
-                                <span v-if="showDefaultColumnFun(column)" class="d-flex flex-wrap">{{item[column.key]}}</span>
-                                <!--税-->
-                                <div class="d-flex" v-if="item[column.key] === 'YES' && column.key === 'taxNames'">
-                                    <span>{{item[column.key] === 'YES' ? '继承上级' : item[column.key]}}</span>
-                                    <div :id="`meal-conflict-tip-${index}`" class="popover-icon ml-8"></div>
-                                    <b-popover
-                                        :target="`meal-conflict-tip-${index}`"
-                                        triggers="hover"
-                                        placement="top"
-                                    >
-                                        <span style="white-space: pre-wrap">{{item.taxDetails}}</span>
-                                    </b-popover>
-                                </div>
+                                <span v-if="column.key !== 'rowIndex'">{{item[column.key]}}</span>
                                 <b-form-radio
                                     v-if="column.key === 'actions'"
                                     v-model="table.checkedConflictId"
@@ -77,7 +66,7 @@
 
 <script>
     import {mapState} from 'vuex'
-    import {meal_import_update} from '@/api/modules/product'
+    import {material_import_update} from '@/api/modules/product'
 
     export default {
         props: {
@@ -90,15 +79,16 @@
         data() {
             this.tableColumns = [
                 {key: 'rowIndex', label: '行号', width: '50px'},
-                {key: 'name', label: '餐品名称', width: '200px'},
-                {key: 'priceDes', label: '价格', width: '100px'},
-                {key: 'taxNames', label: '税', width: '150px'},
-                {key: 'materialDes', label: '口味加料库', width: '220px'},
+                {key: 'name', label: '口味加料库名称', width: '200px'},
+                {key: 'optionListDes', label: '口味加料库选项', width: '200px'},
+                {key: 'minNum', label: 'Min', width: '60px'},
+                {key: 'maxNum', label: 'Max', width: '60px'},
+                {key: 'multipleEnableDes', label: '单个选项支持多选', width: '150px'},
                 {key: 'channelOrderingNames', label: '点餐渠道', width: '262px'},
                 {key: 'actions', label: '操作', width: '80px'}
             ]
             return {
-                visible: false
+                visible: false,
             }
         },
         computed: {
@@ -115,14 +105,16 @@
                     let obj = table.conflictList.find(item => table.checkedConflictId === item.id)
                     if (obj) {
                         fatherRowIndex.push(table.rowIndex)
-                        obj.ids = [obj.id]
-                        list.push(obj)
+                        list.push({
+                            ...table,
+                            ids: [obj.id]
+                        })
                     }
                 })
                 if (!list.length) {
                     return
                 }
-                meal_import_update({
+                material_import_update({
                     list,
                     merchantId: this.merchantDetail.merchantId
                 }).then(res => {
@@ -130,16 +122,18 @@
                     this.$message.success()
                     //过滤掉已经操作过的
                     let newConflictArr = this.conflictTable.filter(item => {
-                        return fatherRowIndex.some(rowIndex => rowIndex !== item.rowIndex)
+                        return !fatherRowIndex.includes(item.rowIndex)
                     })
-                    //更新处理的进度
-                    this.$emit('conflictChange', newConflictArr)
+
+                    this.$emit('update:conflictTable', newConflictArr)
+                    //没有处理的数据
+                    if(!newConflictArr.length) {
+                        //更新处理的进度
+                        this.$emit('conflictChange', newConflictArr)
+                    }
                 }).catch(err => {
                     showSubmitLoading(false)
                 })
-            },
-            showDefaultColumnFun(column) {
-                return !['rowIndex', 'taxNames'].some(key => key === column.key)
             }
         }
     }
@@ -170,9 +164,13 @@
 
         .sameItem {
             min-height: 40px;
+            padding: 8px 0;
+            box-sizing: border-box;
             display: flex;
             align-items: center;
             justify-content: center;
+            word-wrap: break-word;
+            word-break: normal;
         }
     }
 
@@ -195,6 +193,10 @@
             min-height: 60px;
             display: flex;
             align-items: center;
+            word-wrap: break-word;
+            word-break: normal;
+            padding: 8px 0;
+            box-sizing: border-box;
         }
     }
 

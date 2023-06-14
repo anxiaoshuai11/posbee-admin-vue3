@@ -10,76 +10,40 @@
         <b-row>
           <!-- Field: Mobile -->
           <b-col cols="12" md="6" lg="4">
-            <validation-provider
-              #default="{ errors }"
-              :name="$t('userName')"
-              vid="username"
-              rules="required"
-            >
+            <validation-provider #default="{ errors }" :name="$t('userName')" vid="username" rules="required">
               <b-form-group :label="$t('userName')" label-for="username">
-                <b-form-input
-                  id="username"
-                  v-model="form.username"
-                  :class="errors.length > 0 ? 'is-invalid' : null"
-                  :placeholder="$t('userName')"
-                />
+                <b-form-input id="username" v-model="form.username" :class="errors.length > 0 ? 'is-invalid' : null"
+                  :placeholder="$t('userName')" />
                 <small class="text-danger">{{ errors[0] }}</small>
               </b-form-group>
             </validation-provider>
           </b-col>
 
           <!-- Field: Mobile -->
-          <b-col cols="12" md="6" lg="4"
-            ><validation-provider
-              #default="{ errors }"
-              :name="$t('mobile')"
-              vid="mobile"
-              rules="required"
-            >
+          <b-col cols="12" md="6" lg="4"><validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile"
+              rules="required">
               <b-form-group :label="$t('mobile')" label-for="mobile">
-                <b-form-input
-                  id="mobile"
-                  v-model="form.mobile"
-                  :class="errors.length > 0 ? 'is-invalid' : null"
-                  :placeholder="$t('mobile')"
-                />
+                <b-form-input id="mobile" v-model="form.mobile" :class="errors.length > 0 ? 'is-invalid' : null"
+                  :placeholder="$t('mobile')" />
                 <small class="text-danger">{{ errors[0] }}</small>
-              </b-form-group></validation-provider
-            >
+              </b-form-group></validation-provider>
           </b-col>
 
           <b-col cols="12" md="6" lg="4">
             <b-form-group label="Birth Date" label-for="birth-date">
-              <flat-pickr
-                v-model="form.birthday"
-                class="form-control"
-                :config="{ dateFormat: 'Y-m-d' }"
-                placeholder="YYYY-MM-DD"
-              />
+              <flat-pickr v-model="form.birthday" class="form-control" :config="{ dateFormat: 'Y-m-d' }"
+                placeholder="YYYY-MM-DD" />
             </b-form-group>
           </b-col>
 
           <!-- Field: Contact Options -->
           <b-col cols="12" md="6" lg="4">
-            <b-form-group
-              label="Gender"
-              label-for="gender-options"
-              label-class="mb-1"
-            >
+            <b-form-group label="Gender" label-for="gender-options" label-class="mb-1">
               <div style="display: flex">
-                <b-form-radio
-                  v-model="form.sex"
-                  name="gender-radios"
-                  :value="1"
-                >
+                <b-form-radio v-model="form.sex" name="gender-radios" :value="1">
                   Male
                 </b-form-radio>
-                <b-form-radio
-                  v-model="form.sex"
-                  style="margin-left: 20px"
-                  name="gender-radios"
-                  :value="0"
-                >
+                <b-form-radio v-model="form.sex" style="margin-left: 20px" name="gender-radios" :value="0">
                   Female
                 </b-form-radio>
               </div>
@@ -87,25 +51,12 @@
           </b-col>
 
           <b-col cols="12" md="6" lg="4">
-            <b-form-group
-              label="Open SMS"
-              label-for="open-sms-options"
-              label-class="mb-1"
-            >
+            <b-form-group label="Open SMS" label-for="open-sms-options" label-class="mb-1">
               <div style="display: flex">
-                <b-form-radio
-                  v-model="form.isOpenSms"
-                  name="some-radios"
-                  :value="1"
-                >
+                <b-form-radio v-model="form.isOpenSms" name="some-radios" :value="1">
                   Yes
                 </b-form-radio>
-                <b-form-radio
-                  v-model="form.isOpenSms"
-                  style="margin-left: 20px"
-                  name="some-radios"
-                  :value="0"
-                >
+                <b-form-radio v-model="form.isOpenSms" style="margin-left: 20px" name="some-radios" :value="0">
                   No
                 </b-form-radio>
               </div>
@@ -116,37 +67,24 @@
         <!-- Header: Personal Info -->
         <div class="d-flex mt-2">
           <feather-icon icon="TagIcon" size="19" />
-          <h4 class="mb-0 ml-50">{{$t('customerTags')}}</h4>
+          <h4 class="mb-0 ml-50">{{ $t('customerTags') }}</h4>
         </div>
 
         <b-row class="mt-1">
           <!-- Field: Mobile -->
           <b-col cols="12">
-            <b-form-tags
-              v-model="form.tags"
-              input-id="tags-basic"
-              class="mb-2"
-              :placeholder="$t('addTag')"
-            />
+            <b-form-tags v-model="form.tags" input-id="tags-basic" class="mb-2" :placeholder="$t('addTag')" />
           </b-col>
         </b-row>
 
         <b-row class="mt-2">
           <b-col>
-            <b-button
-              type="submit"
-              variant="primary"
-              :disabled="invalid"
-              class="mb-1 mb-sm-0 mr-0 mr-sm-1"
-              :block="$store.getters['app/currentBreakPoint'] === 'xs'"
-            >
+            <b-button type="submit" variant="primary" :disabled="invalid" class="mb-1 mb-sm-0 mr-0 mr-sm-1"
+              :block="$store.getters['app/currentBreakPoint'] === 'xs'">
               Save
             </b-button>
-            <b-button
-              variant="outline-secondary"
-              :block="$store.getters['app/currentBreakPoint'] === 'xs'"
-              @click="resetForm"
-            >
+            <b-button variant="outline-secondary" :block="$store.getters['app/currentBreakPoint'] === 'xs'"
+              @click="resetForm">
               Reset
             </b-button>
           </b-col>

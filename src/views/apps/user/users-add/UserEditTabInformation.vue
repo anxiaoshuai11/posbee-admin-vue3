@@ -3,10 +3,10 @@
         <validation-observer ref="addForm" #default="{ invalid }">
             <b-form class="mt-1" @submit.prevent="addCustomer">
                 <b-row>
-                    <!-- Field: Mobile -->
+                    <!-- Field: userName -->
                     <b-col cols="12" md="6" lg="6">
                         <validation-provider #default="{ errors }" :name="$t('userName')" vid="username" rules="required">
-                            <b-form-group :label="$t('userName')" label-for="username">
+                            <b-form-group :label="$t('userName')">
                                 <b-form-input id="username" v-model="form.username"
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('userName')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
@@ -17,7 +17,7 @@
                     <!-- Field: Mobile -->
                     <b-col cols="12" md="6" lg="6"><validation-provider #default="{ errors }" :name="$t('mobile')"
                             vid="mobile" rules="required">
-                            <b-form-group :label="$t('mobile')" label-for="mobile">
+                            <b-form-group :label="$t('mobile')" >
                                 <b-form-input id="mobile" v-model="form.mobile"
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('mobile')"
                                     type="number" />
@@ -27,7 +27,7 @@
 
                     <b-col cols="12" md="6" lg="6">
                         <validation-provider #default="{ errors }" :name="$t('email')" vid="email" rules="email">
-                            <b-form-group :label="$t('email')" label-for="email">
+                            <b-form-group :label="$t('email')">
                                 <b-form-input id="email" v-model="form.email"
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('email')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
@@ -36,16 +36,17 @@
                     </b-col>
 
                     <b-col cols="12" md="6" lg="6">
-                        <b-form-group :label="$t('birthDate')" label-for="birth-date">
+                        <b-form-group :label="$t('birthDate')" >
                             <flat-pickr v-model="form.birthday" class="form-control" :config="pickrConfig"
                                 placeholder="YYYY-MM-DD" />
                         </b-form-group>
                     </b-col>
 
-                    <!-- Field: Contact Options -->
+                    <!-- Field: Contact Options  -->
                     <b-col cols="12" md="6" lg="6">
-                        <b-form-group :label="$t('gender')" label-for="gender-options" label-class="mb-1">
-                            <div style="display: flex">
+                        <b-form-group label-class="mb-1">
+                            <div class="d-flex mt-1">
+                                <div class="mr-2">{{ $t('gender') }}</div>
                                 <b-form-radio v-model="form.sex" name="gender-radios" :value="1">
                                     {{ $t('male') }}
                                 </b-form-radio>
@@ -63,8 +64,9 @@
                     </b-col>
 
                     <b-col cols="12" md="6" lg="6">
-                        <b-form-group :label="$t('openSMS')" label-for="open-sms-options" label-class="mb-1">
-                            <div style="display: flex">
+                        <b-form-group  label-class="mb-1">
+                            <div class="d-flex mt-1">
+                                <div class="mr-2">{{ $t('openSMS') }}</div>
                                 <b-form-radio v-model="form.isOpenSms" name="some-radios" :value="1">
                                     {{ $t('Yes') }}
                                 </b-form-radio>
@@ -79,8 +81,6 @@
 
                 <!-- Header: Personal Info -->
                 <div class="d-flex mt-2">
-                    <feather-icon icon="TagIcon" size="19" />
-                    <!--Customer Tags-->
                     <h4 class="mb-0 ml-50">{{ $t('customerTags') }}</h4>
                 </div>
 
