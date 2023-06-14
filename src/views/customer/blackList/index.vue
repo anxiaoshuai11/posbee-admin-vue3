@@ -36,9 +36,7 @@
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{ item }">
-        <b-form-checkbox-group v-model="tableChecked">
-          <b-form-checkbox :value="item.id"></b-form-checkbox>
-        </b-form-checkbox-group>
+          <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
       </template>
       <template #cell(createTime)="{ item }">
         <div class="ws-noWrp">
@@ -66,7 +64,7 @@ import {
   customer_black_delete
 } from '@/api/modules/customer'
 import { formatAMPM } from '@/utils/time'
-import { tableCheck } from '@/mixins/tableCheck'
+import {tableCheck} from '@/mixins/tableCheck'
 import { mapState } from 'vuex'
 export default {
   components: {
@@ -164,7 +162,6 @@ export default {
         },
       })
     },
-    checkAllChange() { },
     // 添加黑名单
     confirmBtn({ hideModal, showSubmitLoading }, val) {
       let data = {
