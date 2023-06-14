@@ -107,7 +107,9 @@
                     <!-- <small class="text-muted">@{{ data.item.username }}</small> -->
                 </b-media>
             </template>
-
+            <template #cell(type)="{item}">
+                {{ item.type }}
+            </template>
             <template #cell(firstActive)="data">
                 {{ utc2currTime(data.item.firstActive) }}
             </template>
@@ -139,54 +141,12 @@
                 </b-dropdown>
             </template>
         </b-table>
-        <div class="mx-2 mb-2">
-            <b-row>
-                <b-col cols="12" sm="6" class="d-flex align-items-center justify-content-center justify-content-sm-start">
-                    <!--Showing xxx to xxx of xx entries-->
-                    <!--<span class="text-muted">Showing {{ dataMeta.from }} to {{ dataMeta.to }} of
-                        {{ dataMeta.of }} entries</span
-                      >-->
-                </b-col>
-                <!-- Pagination -->
-                <!-- <b-col cols="12" sm="6" class="d-flex align-items-center justify-content-center justify-content-sm-end">
-                  <b-pagination v-model="queryParams.pageVO.pageNum" :total-rows="totalUsers"
-                    :per-page="queryParams.pageVO.pageSize" first-number last-number class="mb-0 mt-1 mt-sm-0"
-                    prev-class="prev-item" next-class="next-item">
-                    <template #prev-text>
-                      <feather-icon icon="ChevronLeftIcon" size="18" />
-                    </template>
-                    <template #next-text>
-                      <feather-icon icon="ChevronRightIcon" size="18" />
-                    </template>
-                  </b-pagination>
-                </b-col> -->
 
-            </b-row>
-        </div>
         <Pagination :tableData="list" :totalRows="totalUsers" @pagination="paginationFun" />
 
 
         <ImportUserPopup ref="ImportUserPopup"></ImportUserPopup>
-        <!-- <div class="m-2">
-         <b-row>
-
-           <b-col cols="12" md="3" sm="12" class="d-flex align-items-center justify-content-start mb-1 mb-md-0">
-
-             <label>{{ $t('show') }}</label>
-             <v-select v-model="queryParams.pageVO.pageSize" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-               :options="[10, 25, 50, 100]" :clearable="false" class="per-page-selector d-inline-block mx-50" />
-
-             <label>{{ $t('entries') }}</label>
-           </b-col>
-           <b-col cols="12" md="3" sm="12" class="d-flex align-items-center justify-content-start mb-1 mb-md-0">
-
-             <label>{{ $t('SMSOpen') }}</label>
-             <v-select v-model="queryParams.isOpenSms" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-               :options="smsOptions" :clearable="false" class="per-page-selector d-inline-block" />
-           </b-col>
-
-         </b-row>
-       </div> -->
+    
        <UserAddModal ref="useraddModal"></UserAddModal>
        <UserEditModal ref="editCustomerModal" :updateId="updateId"></UserEditModal>
     </div>
@@ -401,7 +361,7 @@ export default {
         checkboxChangeFun() {
         },
         paginationFun(val) {
-            this.pagination = val
+            this.queryParams.pageVO = val
             this.getCustomerList()
         },
         exportFun() {

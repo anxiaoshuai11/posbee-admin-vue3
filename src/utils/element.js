@@ -16,7 +16,8 @@ import {
   Dropdown,
   DropdownMenu,
   DropdownItem,
-  Popover
+  Popover,
+  Cascader
 } from 'element-ui'
 import langEN from 'element-ui/lib/locale/lang/en' // 引入英文语言包
 import localezhhans from 'element-ui/lib/locale/lang/zh-CN' // 引入英文语言包
@@ -40,6 +41,7 @@ Vue.component(ColorPicker.name, ColorPicker)
 Vue.component(Upload.name, Upload)
 Vue.component(Table.name, Table)
 Vue.component(TableColumn.name, TableColumn)
+Vue.component(Cascader.name, Cascader)
 
 Vue.use(Dropdown);
 Vue.use(DropdownMenu);
