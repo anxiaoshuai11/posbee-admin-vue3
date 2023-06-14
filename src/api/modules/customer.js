@@ -3,7 +3,7 @@ import request from '../index'
 // 添加用户
 export function addCustomer(data) {
   return request({
-    url: 'user/add',
+    url: 'user/create/new',
     method: 'post',
     data,
   })
