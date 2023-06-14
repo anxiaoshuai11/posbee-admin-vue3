@@ -235,7 +235,7 @@ export default {
     },
     watch: {
         langOption() {
-            this.langOption.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
+            this.langOption?.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
         }
     },
     mounted() {
