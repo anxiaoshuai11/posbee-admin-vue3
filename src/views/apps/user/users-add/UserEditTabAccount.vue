@@ -1,8 +1,6 @@
 <template>
   <div>
     <div class="d-flex">
-      <feather-icon icon="PhoneIcon" size="19" />
-      <!--Customer Contacts-->
       <h4 class="mb-0 ml-50">{{$t('customerContacts')}}</h4>
     </div>
 
@@ -32,8 +30,6 @@
 
         <!-- Header: Personal Info -->
         <div class="d-flex mt-2">
-          <feather-icon icon="TagIcon" size="19" />
-          <!--Customer Tags-->
           <h4 class="mb-0 ml-50">{{$t('customerTags')}}</h4>
         </div>
 

@@ -6,7 +6,7 @@
                     <!-- Field: Username -->
                     <b-col cols="12" md="6" lg="6">
                         <validation-provider #default="{ errors }" :name="$t('userName')" vid="username" rules="required">
-                            <b-form-group :label="$t('userName')" label-for="username">
+                            <b-form-group :label="$t('userName')">
                                 <b-form-input id="username" v-model="form.username"
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('userName')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
@@ -17,7 +17,7 @@
                     <!-- Field: Mobile -->
                     <b-col cols="12" md="6" lg="6">
                         <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" rules="">
-                            <b-form-group :label="$t('mobile')" label-for="mobile">
+                            <b-form-group :label="$t('mobile')">
                                 <b-form-input id="mobile" v-model="form.mobile" disabled
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('mobile')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
@@ -27,7 +27,7 @@
                     <!-- Field: email -->
                     <b-col cols="12" md="6" lg="6">
                         <validation-provider #default="{ errors }" :name="$t('email')" vid="email" rules="email">
-                            <b-form-group :label="$t('email')" label-for="email">
+                            <b-form-group :label="$t('email')">
                                 <b-form-input id="email" v-model="form.email" @input="handleCheckEmail"
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('email')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
@@ -35,20 +35,18 @@
                     </b-col>
                     <!--Birth Date-->
                     <b-col cols="12" md="6" lg="6">
-                        <validation-provider #default="{ errors }" :name="$t('birthDate')" vid="birthDate" rules="required">
-                            <b-form-group :label="$t('birthDate')" label-for="birth-date">
-                                <flat-pickr id="birthDate" v-model="form.birthday" class="form-control"
+                            <b-form-group :label="$t('birthDate')">
+                                <flat-pickr v-model="form.birthday" class="form-control"
                                     :config="{ dateFormat: 'Y-m-d' }" placeholder="YYYY-MM-DD" />
-                                <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
-                        </validation-provider>
                     </b-col>
 
                     <!-- Field: Contact Options -->
                     <!--Gender-->
                     <b-col cols="12" md="6" lg="6">
-                        <b-form-group :label="$t('gender')" label-for="gender-options" label-class="mb-1">
-                            <div style="display: flex">
+                        <b-form-group>
+                            <div class="d-flex mt-1">
+                                <div class="mr-2">{{ $t('gender') }}</div>
                                 <!--Male-->
                                 <b-form-radio v-model="form.sex" name="gender-radios" :value="1">
                                     {{ $t('male') }}
@@ -66,8 +64,9 @@
                     </b-col>
 
                     <b-col cols="12" md="6" lg="6">
-                        <b-form-group :label="$t('openSMS')" label-for="open-sms-options" label-class="mb-1">
-                            <div style="display: flex">
+                        <b-form-group>
+                            <div class="d-flex mt-1">
+                                <div class="mr-2">{{ $t('openSMS') }}</div>
                                 <b-form-radio v-model="form.isOpenSms" name="some-radios" :value="1">
                                     {{ $t('Yes') }}
                                 </b-form-radio>

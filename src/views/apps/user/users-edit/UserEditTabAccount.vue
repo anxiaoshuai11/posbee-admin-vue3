@@ -4,44 +4,21 @@
     <!-- Media -->
     <b-media class="mb-2">
       <template #aside>
-        <b-avatar
-          ref="previewEl"
-          :src="userData.avatar"
-          :text="avatarText(userData.fullName)"
-          :variant="`light-${resolveUserRoleVariant(userData.role)}`"
-          size="90px"
-          rounded
-        />
+        <b-avatar ref="previewEl" :src="userData.avatar" :text="avatarText(userData.fullName)"
+          :variant="`light-${resolveUserRoleVariant(userData.role)}`" size="90px" rounded />
       </template>
       <h4 class="mb-1">
         {{ userData.fullName }}
       </h4>
       <div class="d-flex flex-wrap">
-        <b-button
-          variant="primary"
-          @click="$refs.refInputEl.click()"
-        >
-          <input
-            ref="refInputEl"
-            type="file"
-            class="d-none"
-            @input="inputImageRenderer"
-          >
+        <b-button variant="primary" @click="$refs.refInputEl.click()">
+          <input ref="refInputEl" type="file" class="d-none" @input="inputImageRenderer">
           <span class="d-none d-sm-inline">Update</span>
-          <feather-icon
-            icon="EditIcon"
-            class="d-inline d-sm-none"
-          />
+          <feather-icon icon="EditIcon" class="d-inline d-sm-none" />
         </b-button>
-        <b-button
-          variant="outline-secondary"
-          class="ml-1"
-        >
+        <b-button variant="outline-secondary" class="ml-1">
           <span class="d-none d-sm-inline">Remove</span>
-          <feather-icon
-            icon="TrashIcon"
-            class="d-inline d-sm-none"
-          />
+          <feather-icon icon="TrashIcon" class="d-inline d-sm-none" />
         </b-button>
       </div>
     </b-media>
@@ -51,107 +28,46 @@
       <b-row>
 
         <!-- Field: Username -->
-        <b-col
-          cols="12"
-          md="4"
-        >
-          <b-form-group
-            :label="$t('userName')"
-            label-for="username"
-          >
-            <b-form-input
-              id="username"
-              v-model="userData.username"
-            />
+        <b-col cols="12" md="4">
+          <b-form-group :label="$t('userName')" label-for="username">
+            <b-form-input id="username" v-model="userData.username" />
           </b-form-group>
         </b-col>
 
         <!-- Field: Full Name -->
-        <b-col
-          cols="12"
-          md="4"
-        >
-          <b-form-group
-            label="Name"
-            label-for="full-name"
-          >
-            <b-form-input
-              id="full-name"
-              v-model="userData.fullName"
-            />
+        <b-col cols="12" md="4">
+          <b-form-group label="Name" label-for="full-name">
+            <b-form-input id="full-name" v-model="userData.fullName" />
           </b-form-group>
         </b-col>
 
         <!-- Field: Email -->
-        <b-col
-          cols="12"
-          md="4"
-        >
-          <b-form-group
-            label="Email"
-            label-for="email"
-          >
-            <b-form-input
-              id="email"
-              v-model="userData.email"
-              type="email"
-            />
+        <b-col cols="12" md="4">
+          <b-form-group label="Email" label-for="email">
+            <b-form-input id="email" v-model="userData.email" type="email" />
           </b-form-group>
         </b-col>
 
         <!-- Field: Status -->
-        <b-col
-          cols="12"
-          md="4"
-        >
-          <b-form-group
-            label="Status"
-            label-for="user-status"
-          >
-            <v-select
-              v-model="userData.status"
-              :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-              :options="statusOptions"
-              :reduce="val => val.value"
-              :clearable="false"
-              input-id="user-status"
-            />
+        <b-col cols="12" md="4">
+          <b-form-group label="Status" label-for="user-status">
+            <v-select v-model="userData.status" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+              :options="statusOptions" :reduce="val => val.value" :clearable="false" input-id="user-status" />
           </b-form-group>
         </b-col>
 
         <!-- Field: Role -->
-        <b-col
-          cols="12"
-          md="4"
-        >
-          <b-form-group
-            label="User Role"
-            label-for="user-role"
-          >
-            <v-select
-              v-model="userData.role"
-              :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-              :options="roleOptions"
-              :reduce="val => val.value"
-              :clearable="false"
-              input-id="user-role"
-            />
+        <b-col cols="12" md="4">
+          <b-form-group label="User Role" label-for="user-role">
+            <v-select v-model="userData.role" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" :options="roleOptions"
+              :reduce="val => val.value" :clearable="false" input-id="user-role" />
           </b-form-group>
         </b-col>
 
         <!-- Field: Email -->
-        <b-col
-          cols="12"
-          md="4"
-        >
-          <b-form-group
-            label="Company"
-            label-for="company"
-          >
-            <b-form-input
-              id="company"
-              v-model="userData.company"
-            />
+        <b-col cols="12" md="4">
+          <b-form-group label="Company" label-for="company">
+            <b-form-input id="company" v-model="userData.company" />
           </b-form-group>
         </b-col>
 
@@ -159,25 +75,14 @@
     </b-form>
 
     <!-- PERMISSION TABLE -->
-    <b-card
-      no-body
-      class="border mt-1"
-    >
+    <b-card no-body class="border mt-1">
       <b-card-header class="p-1">
         <b-card-title class="font-medium-2">
-          <feather-icon
-            icon="LockIcon"
-            size="18"
-          />
+          <feather-icon icon="LockIcon" size="18" />
           <span class="align-middle ml-50">Permission</span>
         </b-card-title>
       </b-card-header>
-      <b-table
-        striped
-        responsive
-        class="mb-0"
-        :items="permissionsData"
-      >
+      <b-table striped responsive class="mb-0" :items="permissionsData">
         <template #cell(module)="data">
           {{ data.value }}
         </template>
@@ -188,18 +93,11 @@
     </b-card>
 
     <!-- Action Buttons -->
-    <b-button
-      variant="primary"
-      class="mb-1 mb-sm-0 mr-0 mr-sm-1"
-      :block="$store.getters['app/currentBreakPoint'] === 'xs'"
-    >
+    <b-button variant="primary" class="mb-1 mb-sm-0 mr-0 mr-sm-1"
+      :block="$store.getters['app/currentBreakPoint'] === 'xs'">
       Save Changes
     </b-button>
-    <b-button
-      variant="outline-secondary"
-      type="reset"
-      :block="$store.getters['app/currentBreakPoint'] === 'xs'"
-    >
+    <b-button variant="outline-secondary" type="reset" :block="$store.getters['app/currentBreakPoint'] === 'xs'">
       Reset
     </b-button>
   </div>
