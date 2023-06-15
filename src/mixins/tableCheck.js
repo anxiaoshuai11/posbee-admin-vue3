@@ -22,7 +22,7 @@ export const tableCheck = {
             set(val) {
                 if (val) {
                     this.tableChecked = this.tableData.map(item => {
-                        return item.id
+                        return item.id ? item.id : item.userId
                     })
                 }
             }

@@ -85,7 +85,6 @@ export default {
       orderStatusOptions: [],
       orderStatus: '',
       datePicker: [],
-      // isCheckAll: false,
       tableChecked: [],
       pagination: {
         pageSize: 10,
