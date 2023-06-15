@@ -396,7 +396,7 @@
     "inputMobile":"请输入手机号",
     "enterBlackMobile":"必填，请输入加入黑名单手机号",
     "enterBlackReason":"必填，请输入加入黑名单的原因",
-    "integralInput":"请输入姓名/手机号/邮箱/相关订单号信息",
+    "integralInput":"请输入姓名/手机号/邮箱",
     "howMoneyGet":"多少钱获取积分",
     "howMoneyCut":"多少积分抵扣一块钱",
     "enterCustomerPhone":"必填，正确的客户手机号"

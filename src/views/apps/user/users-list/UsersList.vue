@@ -26,7 +26,7 @@
                 <b-col cols="12" md="4">
                     <!--客户信息-->
                     <b-form-group :label="$t('customerInfo')" label-for="input-default">
-                        <b-form-input v-model="queryParams.info" :placeholder="$t('placeholder.nameAndMobile')" />
+                        <b-form-input v-model="queryParams.info" :placeholder="$t('placeholder.integralInput')" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" md="4">

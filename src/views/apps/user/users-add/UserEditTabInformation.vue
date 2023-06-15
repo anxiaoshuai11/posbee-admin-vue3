@@ -169,7 +169,8 @@ export default {
                 mobile: '',
                 email: "",
                 birthday: '',
-                tagList: []
+                tagList: [],
+                sex:1
             }
         },
         addCustomer() {
