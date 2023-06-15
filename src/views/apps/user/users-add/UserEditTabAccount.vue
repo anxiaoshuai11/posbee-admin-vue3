@@ -83,7 +83,7 @@ export default {
       this.$refs.addForm.validate().then((success) => {
         if (success) {
           const form = JSON.parse(JSON.stringify(this.form))
-          form.mobiles = form.mobiles.split(',')
+          form.mobiles = form.mobiles.replace(/，/ig, ',').split(',').filter(el => el)
           addCustomerBatch({
             mobileList: form.mobiles,
             tagList: form.tags,
