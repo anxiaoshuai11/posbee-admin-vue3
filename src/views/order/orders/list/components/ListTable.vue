@@ -1,6 +1,6 @@
 <template>
   <div>
-    <b-table class="table_1" :items="tableData" responsive  :fields="tableColumns" show-empty primary-key="id"
+    <b-table class="table_1" :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
       :empty-text="$t('tableNoData')">
       <template v-slot:head(check)="{ item }">
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
@@ -31,8 +31,8 @@
           <small class="text-danger md-ellipsis">({{ data.item.refundResptext }})</small>
         </div>
         <div v-else>
-          <div>{{ status[0][data.item.orderType] }}</div>
-          <div>{{ status[1][data.item.payStatus] }}</div>
+          <div>{{ selectDictLabel(orderStatusOPtions, data.item.orderStatus) }}</div>
+          <div>{{ selectDictLabel(payStatusOptions, data.item.payStatus) }}</div>
         </div>
 
       </template>
@@ -40,24 +40,26 @@
         <div>{{ data.item.address }}</div>
       </template>
       <template #cell(payType)="data">
-        <div>{{ status[2][data.item.payType] }}</div>
+        <div>{{ selectDictLabel(payTypeOption, data.item.payType) }}</div>
       </template>
       <template #cell(actions)="{ item }">
         <div class="ws-noWrp">
-          <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{$t('details')}}</b-button>
-        <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="item.payStatus !== 5">
-          <!-- <div v-if="item.orderType === 1"> -->
-            <b-dropdown-item  v-if="item.orderType === 1" @click="receiveOrderBtn(item.orderId)">{{$t('received')}}</b-dropdown-item>
-            <b-dropdown-item v-if="item.orderType === 1 || item.payStatus === 1" @click="cancelOrderBtn(item.orderId)">{{$t('cancelReceive')}}</b-dropdown-item>
-          <!-- </div> -->
-          <div v-if="item.payStatus === 2 && !item.refundStatus">
-            <b-dropdown-item @click="refundBtn(item)">{{ $t('refunded') }}</b-dropdown-item>
-          </div>
-          <div v-if="item.refundStatus">
-            <b-dropdown-item @click="refundRetry(item)">{{ $t('refundRetry') }}</b-dropdown-item>
-          </div>
+          <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }}</b-button>
+          <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="item.payStatus !== 5">
+            <!-- <div v-if="item.orderType === 1"> -->
+            <b-dropdown-item v-if="item.orderType === 1" @click="receiveOrderBtn(item.orderId)">{{ $t('received')
+            }}</b-dropdown-item>
+            <b-dropdown-item v-if="item.orderType === 1 || item.payStatus === 1" @click="cancelOrderBtn(item.orderId)">{{
+              $t('cancelReceive') }}</b-dropdown-item>
+            <!-- </div> -->
+            <div v-if="item.payStatus === 2 && !item.refundStatus">
+              <b-dropdown-item @click="refundBtn(item)">{{ $t('refunded') }}</b-dropdown-item>
+            </div>
+            <div v-if="item.refundStatus">
+              <b-dropdown-item @click="refundRetry(item)">{{ $t('refundRetry') }}</b-dropdown-item>
+            </div>
 
-        </b-dropdown>
+          </b-dropdown>
         </div>
       </template>
     </b-table>
@@ -84,6 +86,7 @@ import RefundModal from "../../refundList/components/RefundAndDetailModal.vue"
 import showTipCallBack from '../../refundList/components/DetailFormList.vue'
 import { mapState } from 'vuex'
 import { formatAMPM } from '@/utils/time'
+import { orderAllStatus } from '@/mixins/orderStatus'
 export default {
   components: {
     DetailModal,
@@ -107,8 +110,8 @@ export default {
   filters: {
     formatAMPM
   },
+  mixins: [orderAllStatus],
   data() {
-
     return {
       isCheckAll: false,
       selectedArr: [],
@@ -118,21 +121,14 @@ export default {
         pageNum: 1
       },
       status: [
-        // 订单状态
-        { 1: this.$t('pendingOrder'), 2: this.$t('receiveOrder'), 3: this.$t('bebooked'), 4: this.$t('inProduct'), 5: this.$t('waitMeal'), 6: this.$t('delivered'), 7: this.$t('closed'), 8: this.$t('completed'), 9: this.$t('cancelled') },
-        //支付状态
-        { 1: this.$t('unpaid'), 2: this.$t('paid'), 3: this.$t('refunding'), 4: this.$t('rebates'), 5: this.$t('fullRefund') },
-        //支付方式
-        { 1: this.$t('money'), 2: this.$t('CardPoint') },
         //退款状态  为null就是没有退款
-        { '1': this.$t('rebates'), '2': this.$t('fullRefund'), '3': this.$t('refundFailed') },
-        // 就餐方式
-        { 1: this.$t('dine'), 2: this.$t('pickup'), 3: this.$t('carPickUp'), 4: this.$t('delivery') },
+        { '1': this.$t('rebates'), '2': this.$t('fullRefund'), '3': this.$t('refundFailed') }
       ],
       list: {},
       refundtype: null,
       orderId: '',
       refundCallBackInfo: {},
+
 
 
       orderID: ''
@@ -226,6 +222,5 @@ export default {
 </script>
 
 
-<style lang="scss" scoped>
-</style>
+<style lang="scss" scoped></style>
 

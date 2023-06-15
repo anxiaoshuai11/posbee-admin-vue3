@@ -71,3 +71,22 @@ export function throttleFun(func, delay = 1000) {
     }
 }
 
+
+// 字典回显
+export function selectDictLabel(datas, val) {
+    if (val == null) {
+        return ''
+    }
+    let actions = []
+    Object.keys(datas).some(key => {
+        if (datas[key].value == ('' + val)) {
+            actions.push(datas[key].label)
+            return true
+        }
+    })
+    if (actions.length === 0) {
+        actions.push(val)
+    }
+    return actions.join('')
+}
+

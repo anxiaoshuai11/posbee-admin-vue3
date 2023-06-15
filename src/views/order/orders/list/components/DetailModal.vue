@@ -160,6 +160,7 @@
 import {
     order_list_detail
 } from '@/api/modules/order'
+import { mapState } from 'vuex'
 export default {
     data() {
         return {
@@ -189,6 +190,9 @@ export default {
                 { 1: this.$t('dine'), 2: this.$t('pickup'), 3: this.$t('carPickUp'), 4: this.$t('delivery') },
             ],
         };
+    },
+    computed: {
+        ...mapState('user', ['userInfo']),
     },
     methods: {
         getForm(val) {
