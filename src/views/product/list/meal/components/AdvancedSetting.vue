@@ -286,7 +286,7 @@
             initData(newVal) {
                 for (let key in this.setForm) {
                     if(key === 'salesClassId') {
-                        return
+                        continue
                     }
                     this.setForm[key] = newVal[key]
                 }
