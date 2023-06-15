@@ -81,16 +81,16 @@ export default {
                     return
                 }
                 let type = ''
-                if (this.selected == 1) { // 固定金额
+                if (this.selected == 1) { // 固定金额 
                     type = 1
                 } else if (this.selected == 2) { // 订单百分比
-                    //  type->2 优惠前金额  type->3 优惠后金额
+                    //  type->2 优惠前金额  type->3 优惠后金额  
                     this.modeValue == 2 ? type = 2 : type = 3
                 }
                 let data = {
                     type: type,
                     packFeeCents: Number(this.packFeeCents) * 100,
-                    packFeePercent: this.packFeePercent,
+                    packFeePercent: this.packFeePercent / 100,
                 }
                 this.$emit('confirm', { hideModal, showSubmitLoading }, data);
             })

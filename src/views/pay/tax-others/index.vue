@@ -41,9 +41,9 @@
                                 <b-td>{{ item.taxName }}</b-td>
                                 <b-td v-if="taxType === 1">{{ item.taxRate }} %</b-td>
                                 <b-td v-else>
-                                    {{$t('dine')}} {{ item.dineInRate }} %,
-                                    {{$t('pickupAndCar')}}{{ item.pickupRate }} %,
-                                    {{$t('delivery')}}{{ item.deliveryRate }} %
+                                    {{ $t('dine') }} {{ item.dineInRate }} %,
+                                    {{ $t('pickupAndCar') }}{{ item.pickupRate }} %,
+                                    {{ $t('delivery') }}{{ item.deliveryRate }} %
                                 </b-td>
                                 <b-th rowspan="999" v-if="index === 0">
                                     <b-button variant="flat-primary" class="p-0 mr-20" @click="taxEditBtn(item.taxType)">{{
@@ -98,7 +98,7 @@
                             </div>
                         </template>
                         <template #cell(type)="{ item }">
-                            {{ item.type === 1 ?  $t('fixedPrice')  : $t('pricePercent') }}
+                            {{ item.type === 1 ? $t('fixedPrice') : $t('pricePercent') }}
                         </template>
                         <template #cell(packfee)="{ item }">
                             {{ item.packfee }}
@@ -220,7 +220,19 @@ export default {
         getSetting(newVal) {
             let { packFeeVO, taxVO, tipVO, transactionFeeName } = newVal ? newVal : this.list
             this.name = transactionFeeName
-            this.taxTable = taxVO.taxType === 1 ? taxVO.taxListMap[1] : taxVO.taxListMap[2]
+            if (taxVO?.taxType === 1) {
+                this.taxTable = taxVO.taxListMap[1].map(el => {
+                    el.taxRate = el.taxRate * 100
+                    return el
+                })
+            } else {
+                this.taxTable = taxVO.taxListMap[2].map(el => {
+                    el.dineInRate = el.dineInRate * 100
+                    el.pickupRate = el.pickupRate * 100
+                    el.deliveryRate = el.deliveryRate * 100
+                    return el
+                })
+            }
             this.taxType = taxVO.taxType
             if (tipVO) {
                 let objK = Object.keys(JSON.parse(tipVO.deliveryOption)).toString().split(',')
@@ -237,7 +249,7 @@ export default {
             this.packTable[0].type = packFeeVO.packFeeType
             this.packTable[0].packFeeType = packFeeVO.packFeeType
 
-            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + packFeeVO.packFeeCents / 100 : packFeeVO.packFeePercent + '%'
+            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + packFeeVO.packFeeCents / 100 : (packFeeVO.packFeePercent * 100) + '%'
 
         },
         // 税名称 - 保存
@@ -267,7 +279,7 @@ export default {
                 }
                 payment_tip(data).then(res => {
                     this.$message.success()
-                }).catch(err =>{
+                }).catch(err => {
                     this.tipEnable = !val
                 })
             } else if (type === 'pack') {
@@ -277,7 +289,7 @@ export default {
                 }
                 payment_packfee(data).then(res => {
                     this.$message.success()
-                }).catch(err =>{
+                }).catch(err => {
                     this.packFeeEnable = !val
                 })
             }
