@@ -77,6 +77,7 @@ export function export_order_list(params) {
         url: `order/export/list`,
         method: 'get',
         params,
+        responseType: 'blob'
     })
 }
 
