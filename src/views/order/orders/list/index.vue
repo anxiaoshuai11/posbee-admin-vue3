@@ -216,6 +216,8 @@ export default {
     },
     mounted() {
         this.defaultColumns = this.tableColumns
+        let routerMobile = this.$route.params?.mobile
+        this.keyword = routerMobile
         this.$bus.$on('updateOrderList', (pagination, orderby) => {
             if (pagination) {
                 this.pagination = pagination
@@ -241,10 +243,10 @@ export default {
             this.getOrderList()
         },
         //获取列表
-        getOrderList() {
+        getOrderList(routerMobile) {
             let params = {
                 endTime: this.endTime,
-                keyword: this.keyword,
+                keyword: this.keyword || routerMobile,
                 orderStatus: this.orderstatus,
                 orderType: this.mealtype,
                 merchantId: this.userInfo.merchantId,

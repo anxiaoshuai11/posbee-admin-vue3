@@ -16,29 +16,10 @@
     <template v-if="userData">
       <!-- First Row -->
       <b-row>
-        <b-col cols="12" xl="9" lg="12">
+        <b-col cols="12" xl="12" lg="12">
           <user-view-user-info-card :user-data="userData" />
         </b-col>
-        <!-- <b-col
-          cols="12"
-          md="5"
-          xl="3"
-          lg="4"
-        >
-          <user-view-user-plan-card />
-        </b-col> -->
       </b-row>
-
-      <!-- <b-row>
-        <b-col cols="12" lg="6">
-          <user-view-user-timeline-card />
-        </b-col>
-        <b-col cols="12" lg="6">
-          <user-view-user-permissions-card />
-        </b-col>
-      </b-row>
-
-      <invoice-list /> -->
     </template>
   </div>
 </template>
