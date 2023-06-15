@@ -164,7 +164,7 @@ export default {
                 orderObtainEnable: this.orderObtainEnable ? 1 : 0,
                 obtainType: this.obtainType ? Number(this.obtainType) : 1,
                 obtainTime: this.obtainTime ? Number(this.obtainTime) : '',
-                earnNum: this.earnNum ? Number(this.earnNum) : '',
+                earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
                 expireType: this.expireType ? Number(this.expireType) : 1,
                 expireTime: this.expireTime,
@@ -181,18 +181,16 @@ export default {
                 merchantId: this.userInfo.merchantId
             }
             point_setting_get(params).then(res => {
-                console.log(res, '获取');
                 this.pointsEnable = res.pointsEnable === 1
                 this.orderObtainEnable = res.orderObtainEnable === 1
                 this.obtainType = JSON.stringify(res.obtainType)
                 this.obtainTime = res.obtainTime
                 this.redeemEnable = res.redeemEnable === 1
-                this.earnNum = res.earnNum
+                this.earnNum = res.earnNum / 100
                 this.redeemNum = res.redeemNum
                 this.expireType = JSON.stringify(res.expireType)
                 this.expireTime = res.expireTime
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1
-                console.log(this.expireTime, '>>>', formatAMPM(res.expireTime, 'MM/dd'),);
             })
 
         },
