@@ -289,6 +289,7 @@
                         return
                     }
                     this.setForm[key] = newVal[key]
+                    this.setForm.materialPriceHideExtendEnable = newVal.materialPriceHideExtendEnable
                 }
                 //自定义配置
                 if (newVal.salesClassExtendEnable === 0) {
