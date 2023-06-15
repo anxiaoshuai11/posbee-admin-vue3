@@ -815,5 +815,6 @@
   "changeMealDes":"修改餐品描述",
   "set":"设置",
   "saleClass":"销售分类",
-  "userDetail":"客户详情"
+  "userDetail":"客户详情",
+  "lookOrder":"查看订单"
 }

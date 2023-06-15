@@ -159,7 +159,6 @@ export default {
                     if (!this.emailCheck) {
                         return
                     }
-                    console.log(this.emailCheck,'??');
 
                     showSubmitLoading(true)
                     updateCustomer({
@@ -175,7 +174,7 @@ export default {
                     }).then((res) => {
                         this.$message.success()
                         showSubmitLoading(false)
-                        this.$parent.getCustomerList()
+                        // this.$parent.getCustomerList() ? this.$parent.getCustomerList() : this.$parent.getCustomerDetail()
                         hideModal()
                     })
 
