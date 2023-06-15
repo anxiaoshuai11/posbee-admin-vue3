@@ -127,7 +127,7 @@ export default {
                 { key: 'userInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
                 { key: 'mealName', label: this.$t('mealName'), i18Label: 'mealName', active: true },
                 { key: 'totalAmount', label: this.$t('total'), i18Label: 'total', active: true },
-                { key: '', label: this.$t('eatWay'), i18Label: 'eatWay', active: true },
+                { key: 'orderType', label: this.$t('eatWay'), i18Label: 'eatWay', active: true },
                 { key: 'orderWay', label: this.$t('orderWay'), i18Label: 'orderWay', active: true },
                 { key: 'orderStatus', label: this.$t('orderStatus'), i18Label: 'orderStatus', active: true },
                 { key: 'payType', label: this.$t('paymentMethods'), i18Label: 'paymentMethods', active: true },

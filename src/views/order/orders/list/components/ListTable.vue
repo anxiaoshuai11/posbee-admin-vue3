@@ -1,18 +1,18 @@
 <template>
   <div>
-    <b-table class="table_1" :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
+    <!-- class="table_1" -->
+    <b-table :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id" class="ws-noWrp"
       :empty-text="$t('tableNoData')">
       <template v-slot:head(check)="{ item }">
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{ item }">
-        <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
-          <b-form-checkbox :value="item.id"></b-form-checkbox>
-        </b-form-checkbox-group>
+        <b-form-checkbox v-model="tableChecked" :value="item.orderId"></b-form-checkbox>
       </template>
       <template #cell(createTime)="{ item }">
         <div class="ws-noWrp">
-          <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+          <div class="color333">{{ setCreatTime(item).hhss }}</div>
+          <div class="color999">{{ setCreatTime(item).year }}</div>
         </div>
       </template>
       <template #cell(orderSort)="{ item }">
@@ -21,23 +21,25 @@
       <template #cell(totalAmount)="{ item }"> {{ item.totalAmount / 100 }} </template>
       <template #cell(userInfo)="data">
         <div>{{ data.item.username }}</div>
-        <small class="text-muted">+{{ data.item.mobile }}</small>
+        <div class="color999">+{{ data.item.mobile }}</div>
       </template>
       <template #cell(orderWay)="data">
         <div>{{ $t('onlineOrder') }}</div>
       </template>
       <template #cell(orderStatus)="data">
-        <div v-if="data.item.refundStatus">{{ selectDictLabel(refundOPtions, data.item.refundStatus)}}
+        <div v-if="data.item.refundStatus">{{ selectDictLabel(refundOPtions, data.item.refundStatus) }}
           <small class="text-danger md-ellipsis">({{ data.item.refundResptext }})</small>
         </div>
         <div v-else>
           <div>{{ selectDictLabel(orderStatusOPtions, data.item.orderStatus) }}</div>
           <div>{{ selectDictLabel(payStatusOptions, data.item.payStatus) }}</div>
         </div>
-
       </template>
-      <template #cell(orderDetail)="data">
-        <div>{{ data.item.address }}</div>
+      <template #cell(mealName)="{ item }">
+        <div class="mealClass">{{ item.mealName }}</div>
+      </template>
+      <template #cell(orderType)="data">
+        <div>{{ selectDictLabel(mealTypeOPtions, data.item.orderType) }}</div>
       </template>
       <template #cell(payType)="data">
         <div>{{ selectDictLabel(payTypeOption, data.item.payType) }}</div>
@@ -85,7 +87,11 @@ import DetailModal from './DetailModal.vue'
 import RefundModal from "../../refundList/components/RefundAndDetailModal.vue"
 import showTipCallBack from '../../refundList/components/DetailFormList.vue'
 import { mapState } from 'vuex'
-import { formatAMPM } from '@/utils/time'
+import { tableCheck } from '@/mixins/tableCheck'
+import {
+  formatAMPM,
+  dateFormate
+} from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
 export default {
   components: {
@@ -107,15 +113,11 @@ export default {
       default: 0
     }
   },
-  filters: {
-    formatAMPM
-  },
-  mixins: [orderAllStatus],
+  mixins: [orderAllStatus, tableCheck],
   data() {
     return {
-      isCheckAll: false,
-      selectedArr: [],
       isShowDialog: false,
+      tableChecked: [],
       pagination: {
         pageSize: 10,
         pageNum: 1
@@ -134,8 +136,12 @@ export default {
     ...mapState('user', ['userInfo']),
   },
   methods: {
-    checkAllChange() { },
-    checkboxChangeFun() { },
+    setCreatTime(item) {
+      return {
+        hhss: formatAMPM(new Date(item.createTime), 'hh:mm:ss am/pm'),
+        year: dateFormate(new Date(item.createTime), 'yyyy-MM-dd'),
+      }
+    },
     // 详情
     detailBtn(item) {
 
@@ -218,5 +224,12 @@ export default {
 </script>
 
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.mealClass {
+  width: 6rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+</style>
 
