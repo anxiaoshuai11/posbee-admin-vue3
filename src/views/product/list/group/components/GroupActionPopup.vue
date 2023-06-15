@@ -258,9 +258,10 @@
 
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let mealOfMenuList = this.$refs.Meal.sortList
-
-                    //判断餐品的价格是否全部填写了
-                    if(mealOfMenuList.some(item => !item.basePrice)){
+                    //过滤掉不可编辑的多规格
+                    let priceList = mealOfMenuList.filter(item => item.priceStrategyType !== 2)
+                    //判断可编辑餐品的价格是否全部填写了
+                    if(priceList.some(item => !item.basePrice)){
                         this.$message.error('餐品中有部分餐品没有填写价格，请输入餐品价格')
                         return
                     }
