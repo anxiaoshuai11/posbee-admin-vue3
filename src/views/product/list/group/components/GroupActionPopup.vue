@@ -310,12 +310,12 @@
                         ...setForm,
                         printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify([]) : JSON.stringify(setForm.printerNums)
                     }
-                    //
-                    // if (this.actionPopup.menuId) {
-                    //     this.updateMenuFun(params)
-                    // } else {
-                    //     this.creatMenuFun(params)
-                    // }
+
+                    if (this.actionPopup.menuId) {
+                        this.updateMenuFun(params)
+                    } else {
+                        this.creatMenuFun(params)
+                    }
                 })
             },
             //新建菜单分组
