@@ -23,7 +23,7 @@ export const orderAllStatus = {
             ],
             //支付方式
             payTypeOption: [
-                { label: this.$t('allStates'), value: '' },
+                { label: this.$t('all'), value: '' },
                 { label: this.$t('money'), value: '1' },
                 { label: this.$t('CardPoint'), value: '2' },
             ],
@@ -38,7 +38,7 @@ export const orderAllStatus = {
             ],
             //就餐方式
             mealTypeOPtions: [
-                { label: this.$t('allStates'), value: '' },
+                { label: this.$t('all'), value: '' },
                 { label: this.$t('dine'), value: '1' },
                 { label: this.$t('pickup'), value: '2' },
                 { label: this.$t('carPickUp'), value: '3' },
