@@ -12,7 +12,7 @@
                 <b-col cols="12" md="4">
                     <!--订单号-->
                     <b-form-group :label="$t('orderNumber')" label-for="input-default">
-                        <b-form-input v-model="orderId" :placeholder="$t('placeholder.orderNumber')" />
+                        <b-form-input v-model="orderSn" :placeholder="$t('placeholder.orderNumber')" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" md="4">
@@ -141,18 +141,18 @@ export default {
             // 订单状态
             orderStatus: { label: this.$t('allStates') },
             // 支付方式
-            payType: '',
+            payType: { label: this.$t('paymentMethods') },
             // 支付状态
-            payStatus: '',
+            payStatus: { label: this.$t('allStates') },
             // 就餐方式
-            mealType: '',
+            mealType: { label: this.$t('eatWay') },
             datePicker: [],
             pagination: {
                 pageSize: 10,
                 pageNum: 1,
             },
             // 搜索
-            orderId: '',
+            orderSn: '',
             keyword: '',
             status: ''
         };
@@ -218,10 +218,10 @@ export default {
         },
         //获取列表
         getOrderList(routerMobile) {
-            let keyword = this.keyword ? this.keyword + ',' : '' 
             let params = {
                 endTime: this.endTime,
-                keyword: keyword + this.orderId || routerMobile,
+                orderSn: this.orderSn,
+                keyword: this.keyword || routerMobile,
                 orderStatus: this.orderstatus,
                 orderType: this.mealtype,
                 merchantId: this.userInfo.merchantId,
@@ -247,11 +247,11 @@ export default {
         resetSearchBtn() {
             this.$refs['MobileDatePicker'].clearDate()
             this.orderStatus = { label: this.$t('allStates') }
-            this.mealType = ''
-            this.payStatus = ''
-            this.payType = ''
+            this.mealType = { label: this.$t('eatWay') }
+            this.payStatus = { label: this.$t('allStates') }
+            this.payType = { label: this.$t('paymentMethods') }
             this.keyword = ''
-            this.orderId = ''
+            this.orderSn = ''
             this.datePicker = []
             this.getOrderList()
         },

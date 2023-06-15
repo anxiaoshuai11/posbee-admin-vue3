@@ -27,7 +27,7 @@
         <div>{{ $t('onlineOrder') }}</div>
       </template>
       <template #cell(orderStatus)="data">
-        <div v-if="data.item.refundStatus">{{ status[3][data.item.refundStatus] }}
+        <div v-if="data.item.refundStatus">{{ selectDictLabel(refundOPtions, data.item.refundStatus)}}
           <small class="text-danger md-ellipsis">({{ data.item.refundResptext }})</small>
         </div>
         <div v-else>
@@ -120,10 +120,6 @@ export default {
         pageSize: 10,
         pageNum: 1
       },
-      status: [
-        //退款状态  为null就是没有退款
-        { '1': this.$t('rebates'), '2': this.$t('fullRefund'), '3': this.$t('refundFailed') }
-      ],
       list: {},
       refundtype: null,
       orderId: '',

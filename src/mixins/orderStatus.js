@@ -10,6 +10,7 @@ export const orderAllStatus = {
         return {
             //订单状态
             orderStatusOPtions: [
+                { label: this.$t('allStates'), value: '' },
                 { label: this.$t('pendingOrder'), value: '1' },
                 { label: this.$t('receiveOrder'), value: '2' },
                 { label: this.$t('bebooked'), value: '3' },
@@ -22,11 +23,13 @@ export const orderAllStatus = {
             ],
             //支付方式
             payTypeOption: [
-                { label: this.$t('payInStore'), value: '1' },
+                { label: this.$t('allStates'), value: '' },
+                { label: this.$t('money'), value: '1' },
                 { label: this.$t('CardPoint'), value: '2' },
             ],
             //支付状态
             payStatusOptions: [
+                { label: this.$t('allStates'), value: '' },
                 { label: this.$t('unpaid'), value: '1' },
                 { label: this.$t('paid'), value: '2' },
                 { label: this.$t('refunding'), value: '3' },
@@ -35,10 +38,17 @@ export const orderAllStatus = {
             ],
             //就餐方式
             mealTypeOPtions: [
+                { label: this.$t('allStates'), value: '' },
                 { label: this.$t('dine'), value: '1' },
                 { label: this.$t('pickup'), value: '2' },
                 { label: this.$t('carPickUp'), value: '3' },
                 { label: this.$t('delivery'), value: '4' },
+            ],
+            //退款状态
+            refundOPtions: [
+                { label: this.$t('rebates'), value: '1' },
+                { label: this.$t('fullRefund'), value: '2' },
+                { label: this.$t('refundFailed'), value: '3' },
             ],
         };
     },
