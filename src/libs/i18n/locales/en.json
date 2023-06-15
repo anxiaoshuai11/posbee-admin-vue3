@@ -819,5 +819,6 @@
   "taxChannge":"Tax Modification",
   "changeMealDes":"Modify Item Descriptions",
   "set":"设置",
-  "saleClass":"Sales Category"
+  "saleClass":"Sales Category",
+  "userDetail":"客户详情"
 }
