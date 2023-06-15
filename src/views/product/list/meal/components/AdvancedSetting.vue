@@ -286,10 +286,9 @@
             initData(newVal) {
                 for (let key in this.setForm) {
                     if(key === 'salesClassId') {
-                        return
+                        continue
                     }
                     this.setForm[key] = newVal[key]
-                    this.setForm.materialPriceHideExtendEnable = newVal.materialPriceHideExtendEnable
                 }
                 //自定义配置
                 if (newVal.salesClassExtendEnable === 0) {
