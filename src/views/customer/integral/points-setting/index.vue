@@ -97,7 +97,8 @@
             <div v-show="expireType === '2'">
                 <validation-provider #default="{ errors }" name="expireTime" rules="required">
                     <b-form-group>
-                        <el-date-picker v-model="expireTime" type="date" format="MM/dd [11:59 PM]" value-format="timestamp">
+                        <el-date-picker v-model="expireTime" type="date" format="MM/dd [11:59PM]"
+                            value-format="yyyy-MM-dd [23:59:59]">
                         </el-date-picker>
                     </b-form-group>
                     <small class="text-danger">{{ errors[0] }}</small>
@@ -121,7 +122,7 @@
   
 <script>
 import vSelect from 'vue-select'
-import { formatAMPM } from '@/utils/time'
+import { timeStamp, format24AMPM } from '@/utils/time'
 import { mapState } from 'vuex'
 import {
     point_setting_post,
@@ -167,8 +168,9 @@ export default {
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
                 expireType: this.expireType ? Number(this.expireType) : 1,
-                expireTime: this.expireTime,
+                expireTime: timeStamp(this.expireTime),
             }
+            console.log(data, 'data', this.expireTime);
             point_setting_post(data).then(res => {
                 this.$message.success()
                 this.getSetting()
@@ -189,7 +191,7 @@ export default {
                 this.earnNum = res.earnNum / 100
                 this.redeemNum = res.redeemNum
                 this.expireType = JSON.stringify(res.expireType)
-                this.expireTime = res.expireTime
+                this.expireTime = format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss')
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1
             })
 
@@ -230,6 +232,7 @@ export default {
             }
 
         },
+
     }
 }
 

@@ -29,6 +29,36 @@ export function formatAMPM(timestamp, format='MM/dd/yyyy hh:mm AM/PM') {
   return formattedDate
 }
 
+/**
+ *@author: 
+ *@date: 2023-6-15 
+ *@description: 时间格式化：24h制(积分规则设置)
+ *@param:
+ */
+export function format24AMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
+  const date = new Date(timestamp)
+  const year = date.getFullYear()
+  const month = (date.getMonth() + 1).toString().padStart(2, '0')
+  const day = date.getDate().toString().padStart(2, '0')
+  let hours = date.getHours()
+  const ampm = hours >= 12 ? 'pm' : 'am'
+  hours = hours || '00'
+  const minutes = date.getMinutes().toString().padStart(2, '0')
+  const seconds = date.getSeconds().toString().padStart(2, '0')
+
+  const formattedDate = format
+      .replace('yyyy', year)
+      .replace('MM', month)
+      .replace('dd', day)
+      .replace('hh', hours.toString().padStart(2, '0'))
+      .replace('mm', minutes)
+      .replace('ss', seconds)
+      .replace('am/pm', ampm)
+      .replace('AM/PM', String(ampm).toLocaleUpperCase())
+
+  return formattedDate
+}
+
 
 /**
 *@author: Jarvan
