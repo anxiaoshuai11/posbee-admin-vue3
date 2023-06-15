@@ -31,7 +31,7 @@ export function order_refund_info(params) {
     })
 }
 
-//更新订单状态(接单 2 -> 取消接单 9)
+//更新订单状态(接单 2 -> 取消订单 9)
 export function order_status_update(data) {
     return request({
         url: `order/status`,

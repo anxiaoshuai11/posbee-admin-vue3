@@ -79,15 +79,13 @@
             </b-row>
         </b-form>
 
-        <b-table ref="refUserListTable" class="position-relative" :items="list" responsive :fields="tableColumns"
+        <b-table ref="refUserListTable" class="position-relative" :items="tableData" responsive :fields="tableColumns"
             primary-key="id" show-empty :empty-text="$t('tableNoData')">
             <template v-slot:head(check)="{ item }">
                 <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
             </template>
             <template #cell(check)="{ item }">
-                <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
-                    <b-form-checkbox :value="item.id"></b-form-checkbox>
-                </b-form-checkbox-group>
+                <b-form-checkbox v-model="tableChecked" :value="item.userId"></b-form-checkbox>
             </template>
             <!-- Column: User -->
             <template #cell(username)="data">
@@ -107,7 +105,9 @@
                     <!-- <small class="text-muted">@{{ data.item.username }}</small> -->
                 </b-media>
             </template>
-
+            <template #cell(type)="{ item }">
+                {{ selectDictLabel(item.type) }}
+            </template>
             <template #cell(firstActive)="data">
                 {{ utc2currTime(data.item.firstActive) }}
             </template>
@@ -132,63 +132,21 @@
                     </b-dropdown-item>
 
                     <b-dropdown-item @click="handleEditUser(data.item.userId)">
-                    <!-- params: { id: data.item.userId }, -->
+                        <!-- params: { id: data.item.userId }, -->
                         <feather-icon icon="EditIcon" />
                         <span class="align-middle ml-50">{{ $t('edit') }}</span>
                     </b-dropdown-item>
                 </b-dropdown>
             </template>
         </b-table>
-        <div class="mx-2 mb-2">
-            <b-row>
-                <b-col cols="12" sm="6" class="d-flex align-items-center justify-content-center justify-content-sm-start">
-                    <!--Showing xxx to xxx of xx entries-->
-                    <!--<span class="text-muted">Showing {{ dataMeta.from }} to {{ dataMeta.to }} of
-                        {{ dataMeta.of }} entries</span
-                      >-->
-                </b-col>
-                <!-- Pagination -->
-                <!-- <b-col cols="12" sm="6" class="d-flex align-items-center justify-content-center justify-content-sm-end">
-                  <b-pagination v-model="queryParams.pageVO.pageNum" :total-rows="totalUsers"
-                    :per-page="queryParams.pageVO.pageSize" first-number last-number class="mb-0 mt-1 mt-sm-0"
-                    prev-class="prev-item" next-class="next-item">
-                    <template #prev-text>
-                      <feather-icon icon="ChevronLeftIcon" size="18" />
-                    </template>
-                    <template #next-text>
-                      <feather-icon icon="ChevronRightIcon" size="18" />
-                    </template>
-                  </b-pagination>
-                </b-col> -->
 
-            </b-row>
-        </div>
-        <Pagination :tableData="list" :totalRows="totalUsers" @pagination="paginationFun" />
+        <Pagination :tableData="tableData" :totalRows="totalUsers" @pagination="paginationFun" />
 
 
         <ImportUserPopup ref="ImportUserPopup"></ImportUserPopup>
-        <!-- <div class="m-2">
-         <b-row>
 
-           <b-col cols="12" md="3" sm="12" class="d-flex align-items-center justify-content-start mb-1 mb-md-0">
-
-             <label>{{ $t('show') }}</label>
-             <v-select v-model="queryParams.pageVO.pageSize" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-               :options="[10, 25, 50, 100]" :clearable="false" class="per-page-selector d-inline-block mx-50" />
-
-             <label>{{ $t('entries') }}</label>
-           </b-col>
-           <b-col cols="12" md="3" sm="12" class="d-flex align-items-center justify-content-start mb-1 mb-md-0">
-
-             <label>{{ $t('SMSOpen') }}</label>
-             <v-select v-model="queryParams.isOpenSms" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-               :options="smsOptions" :clearable="false" class="per-page-selector d-inline-block" />
-           </b-col>
-
-         </b-row>
-       </div> -->
-       <UserAddModal ref="useraddModal"></UserAddModal>
-       <UserEditModal ref="editCustomerModal" :updateId="updateId"></UserEditModal>
+        <UserAddModal ref="useraddModal"></UserAddModal>
+        <UserEditModal ref="editCustomerModal" :updateId="updateId"></UserEditModal>
     </div>
 </template>
 
@@ -200,14 +158,11 @@ import {
     getCustomerList,
     user_export
 } from '@/api/modules/customer'
-import { avatarText } from '@core/utils/filter'
 import UsersListFilters from './UsersListFilters.vue'
-import useUsersList from './useUsersList'
-import userStoreModule from '../userStoreModule'
 import UserListAddNew from './UserListAddNew.vue'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
-
+import {tableCheck} from '@/mixins/tableCheck'
 export default {
     components: {
         UsersListFilters,
@@ -216,6 +171,7 @@ export default {
         UserAddModal,
         UserEditModal
     },
+    mixins: [tableCheck],
     data() {
         //'All', 'Yes', 'No'
         this.smsOptions = [this.$t('all'), this.$t('Yes'), this.$t('No')]
@@ -232,10 +188,9 @@ export default {
             type: '',
             firstdatePicker: [],
             lastdatePicker: [],
-            selectedArr: [],
-            isCheckAll: false,
             totalUsers: 0,
-            list: [],
+            tableData: [],
+            tableChecked:[],
             tableColumns: [
                 { key: 'check', label: '', width: '50px' },
                 //Name
@@ -258,7 +213,7 @@ export default {
                 { label: this.$t('commomCust'), value: 1 },
                 { label: this.$t('registerMember'), value: 2 },
             ],
-            updateId:null
+            updateId: null,
         }
     },
     computed: {
@@ -281,7 +236,7 @@ export default {
             return this.queryParams.isOpenSms
         },
         dataMeta() {
-            const localItemsCount = this.list?.length
+            const localItemsCount = this.tableData?.length
             return {
                 from:
                     this.queryParams.pageVO.pageSize *
@@ -347,20 +302,36 @@ export default {
     watch: {
         isOpenSms() {
             this.getCustomerList()
-        }
+        },
     },
     mounted() {
         this.getCustomerList()
     },
     methods: {
+        selectDictLabel(val) {
+            if (val == null) {
+                return ''
+            }
+            let actions = []
+            let datas = this.typeOPtions
+            Object.keys(datas).some(key => {
+                if (datas[key].value == ('' + val)) {
+                    actions.push(datas[key].label)
+                    return true
+                }
+            })
+            if (actions.length === 0) {
+                actions.push(val)
+            }
+            return actions.join('')
+        },
         getCustomerList() {
             getCustomerList({
                 ...this.listParams,
                 pageVO: this.queryParams.pageVO
             }).then((res) => {
                 this.totalUsers = res.total
-                // this.list = res.records
-                this.list = res.list
+                this.tableData = res.list
             })
         },
         //群发消息
@@ -396,12 +367,10 @@ export default {
                 }
             this.getCustomerList()
         },
-        checkAllChange() {
-        },
         checkboxChangeFun() {
         },
         paginationFun(val) {
-            this.pagination = val
+            this.queryParams.pageVO = val
             this.getCustomerList()
         },
         exportFun() {
@@ -413,10 +382,10 @@ export default {
                 exportFileFun(response, 'Customer.xlsx')
             })
         },
-        handleEditUser(id){
+        handleEditUser(id) {
             this.updateId = id
             this.$refs.editCustomerModal.getCustomerDetail(id)
-            this.$refs.editCustomerModal.visible = true  
+            this.$refs.editCustomerModal.visible = true
         }
     },
 }

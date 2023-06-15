@@ -175,7 +175,7 @@ export default {
         },
       })
     },
-    //取消接单
+    //取消订单
     cancelOrderBtn(val) {
       let data = {
         merchantId: this.userInfo.merchantId,
@@ -184,7 +184,7 @@ export default {
       }
       this.$bus.$emit('confirmModal', {
         visible: true,
-        // 是否取消接单
+        // 是否取消订单
         content: this.$t('template.confirmCancelOrder'),
         confirmCallback: ({ hideModal, showSubmitLoading }) => {
           showSubmitLoading(true)

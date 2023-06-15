@@ -17,7 +17,7 @@
                     <!-- Field: Mobile -->
                     <b-col cols="12" md="6" lg="6"><validation-provider #default="{ errors }" :name="$t('mobile')"
                             vid="mobile" rules="required">
-                            <b-form-group :label="$t('mobile')" >
+                            <b-form-group :label="$t('mobile')">
                                 <b-form-input id="mobile" v-model="form.mobile"
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('mobile')"
                                     type="number" />
@@ -36,7 +36,7 @@
                     </b-col>
 
                     <b-col cols="12" md="6" lg="6">
-                        <b-form-group :label="$t('birthDate')" >
+                        <b-form-group :label="$t('birthDate')">
                             <flat-pickr v-model="form.birthday" class="form-control" :config="pickrConfig"
                                 placeholder="YYYY-MM-DD" />
                         </b-form-group>
@@ -64,7 +64,7 @@
                     </b-col>
 
                     <b-col cols="12" md="6" lg="6">
-                        <b-form-group  label-class="mb-1">
+                        <b-form-group label-class="mb-1">
                             <div class="d-flex mt-1">
                                 <div class="mr-2">{{ $t('openSMS') }}</div>
                                 <b-form-radio v-model="form.isOpenSms" name="some-radios" :value="1">
@@ -87,7 +87,21 @@
                 <b-row class="mt-1">
                     <!-- Field: Mobile -->
                     <b-col cols="12">
-                        <b-form-tags v-model="form.tags" input-id="tags-basic" class="mb-2" :placeholder="$t('addTag')" />
+                        <el-cascader ref="cascader" class="w-100" v-model.sync="form.tagList" :options="categoryArr"
+                            :props="props" :show-all-levels="false" collapse-tags :placeholder="$t('addTag')"></el-cascader>
+
+                        <!-- 展示标签 -->
+                        <div class="d-flex align-items-center mt-2" v-if="form.tagList.length">
+                            <div class="color333 ml-50 mr-1">已选择</div>
+                            <draggable animation="300" dragClass="dragClass" ghostClass="ghostClass"
+                                chosenClass="chosenClass" @end="(val) => onEnd(val)">
+                                <el-tag v-for="(tag, index) in form.tagList" :key="index" closable class="mx-8"
+                                    @close="deleteTags(tag)">
+                                    <span>{{ tag }}</span>
+                                </el-tag>
+                            </draggable>
+
+                        </div>
                     </b-col>
                 </b-row>
             </b-form>
@@ -99,10 +113,13 @@
 import { addCustomer, checkEmail } from '@/api/modules/customer'
 import flatPickr from 'vue-flatpickr-component'
 import { Mandarin } from 'flatpickr/dist/l10n/zh.js';	//引入普通话语言包
-
+import { get_tag_category } from '@/api/modules/setting'
+import { mapState } from 'vuex'
+import draggable from 'vuedraggable'
 export default {
     components: {
         flatPickr,
+        draggable
     },
     data() {
         this.pickrConfig = {
@@ -117,12 +134,33 @@ export default {
                 mobile: '',
                 birthday: '',
                 sex: 1,
-                tags: [],
+                tagList: [],
                 email: ""
             },
+            categoryArr: [],
+            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false },
+            flag: false,
         }
     },
+    computed: {
+        ...mapState('user', ['userInfo'])
+    },
+    mounted() {
+        this.getTagCategoryList()
+    },
     methods: {
+        getTagCategoryList() {
+            get_tag_category({
+                merchantId: this.userInfo.merchantId
+            }).then(res => {
+                this.categoryArr = res.map(item => {
+                    item.tagName = item.categoryName
+                    item.tagId = item.categoryId
+                    item.tagList = item?.tagList || []
+                    return item
+                })
+            })
+        },
         resetForm() {
             this.form = {
                 username: '',
@@ -130,28 +168,35 @@ export default {
                 merchantId: this.$store.state.user.userInfo.merchantId,
                 mobile: '',
                 email: "",
-                birthday:''
+                birthday: '',
+                tagList: []
             }
         },
         addCustomer() {
-            this.$refs.addForm.validate().then(success => {
+            this.$refs.addForm.validate().then(async (success) => {
                 if (success) {
                     if (this.form.email) {
-                        checkEmail({ email: this.form.email }).then(res => {
-
-                        }).catch(err => {
-                            return
-                        })
+                        let res = await checkEmail({ email: this.form.email })
+                        console.log(res, 'res');
+                        res?.code === 500 ? this.flag = true : this.flag = false
                     }
-
+                    if (this.flag) {
+                        return
+                    }
+                    console.log(this.flag, 'this.flag');
                     const form = JSON.parse(JSON.stringify(this.form))
-                    form.tags = form.tags.join(',')
+                    console.log(form, 'from');
                     addCustomer(form).then(res => {
                         this.$message.success()
                         this.$emit('update:visible', false)
                     })
                 }
             })
+        },
+        onEnd() { },
+        deleteTags(tag) {
+            this.form.tagList.splice(this.form.tagList.indexOf(tag), 1);
+            // console.log(tagRef, 'ref--', tag, this.options.indexOf(tag)); 
         }
     },
 }
@@ -159,4 +204,12 @@ export default {
 
 <style lang="scss">
 @import '@core/scss/vue/libs/vue-flatpicker.scss';
+
+::v-deep .el-cascader .el-cascader__tags {
+    display: none !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months span, .flatpickr-current-month .numInputWrapper span{
+    display: block !important;
+}
 </style>

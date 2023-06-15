@@ -3,8 +3,9 @@
     <div class="w-100 px-40 pt-40 d-flex justify-content-between">
       <SubTitle :title="$t('blackList')"></SubTitle>
       <div>
-        <b-button class="mr-2" size="md" variant="primary" @click="$refs.addModal.isAddModal = true">{{$t('addBlackList')}}</b-button>
-        <b-button size="md" variant="primary" @click="removeBtn(0)">{{$t('removeBlackList')}}</b-button>
+        <b-button class="mr-2" size="md" variant="primary"
+          @click="$refs.addModal.isAddModal = true">{{ $t('addBlackList') }}</b-button>
+        <b-button size="md" variant="primary" @click="removeBtn(0)">{{ $t('removeBlackList') }}</b-button>
       </div>
     </div>
     <!-- search form-->
@@ -13,7 +14,7 @@
         <b-col class="d-flex align-items-center flex-wrap">
           <!--手机号-->
           <b-form-group :label="$t('mobile')" label-for="input-default">
-            <b-form-input v-model="mobile" :placeholder="$t('placeholder.nameAndMobile')" />
+            <b-form-input v-model="mobile" :placeholder="$t('placeholder.inputMobile')" />
           </b-form-group>
           <div class="ml-lg-4 ml-md-1 ml-sm-0">
             <!--查询-->
@@ -35,9 +36,7 @@
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{ item }">
-        <b-form-checkbox-group v-model="tableChecked">
-          <b-form-checkbox :value="item.id"></b-form-checkbox>
-        </b-form-checkbox-group>
+          <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
       </template>
       <template #cell(createTime)="{ item }">
         <div class="ws-noWrp">
@@ -46,11 +45,12 @@
       </template>
       <!-- Column: Actions -->
       <template #cell(actions)="{ item }">
-        <b-button variant="flat-primary" class="p-0" @click="editbtn(item)">{{$t('edit')}}</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="removeBtn([item.id])">{{$t('removeBlackList')}}</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="editbtn(item)">{{ $t('edit') }}</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24"
+          @click="removeBtn([item.id])">{{ $t('removeBlackList') }}</b-button>
       </template>
     </b-table>
-    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => { }" />
+    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
     <AddModal ref="addModal" @confirm="confirmBtn"></AddModal>
   </div>
@@ -64,7 +64,7 @@ import {
   customer_black_delete
 } from '@/api/modules/customer'
 import { formatAMPM } from '@/utils/time'
-import { tableCheck } from '@/mixins/tableCheck'
+import {tableCheck} from '@/mixins/tableCheck'
 import { mapState } from 'vuex'
 export default {
   components: {
@@ -85,7 +85,6 @@ export default {
       orderStatusOptions: [],
       orderStatus: '',
       datePicker: [],
-      // isCheckAll: false,
       tableChecked: [],
       pagination: {
         pageSize: 10,
@@ -145,7 +144,6 @@ export default {
         })
         return
       }
-      console.log(ids, 'remove');
       this.$bus.$emit('confirmModal', {
         visible: true,
         content: this.$t('removeBlackTip'),
@@ -163,7 +161,6 @@ export default {
         },
       })
     },
-    checkAllChange() { },
     // 添加黑名单
     confirmBtn({ hideModal, showSubmitLoading }, val) {
       let data = {
@@ -185,7 +182,11 @@ export default {
         })
       }
       this.getList()
-    }
+    },
+    paginationFun(val) {
+      this.pagination = val
+      this.getList()
+    },
   }
 }
 
