@@ -46,7 +46,7 @@
                                 <span class="font-weight-bold">{{ $t('birthday') }}</span>
                             </th>
                             <td class="pb-50 text-capitalize">
-                                {{ utc2currTime(userData.birthday) }}
+                                {{ userData.birthday }}
                             </td>
                         </tr>
                         <tr>
@@ -139,19 +139,19 @@ export default {
     },
     computed: {
         ...mapState('user', ['visitTimeObj']),
-        utc2currTime() {
-            return (timestr) => {
-                if (!timestr) return ''
-                const date =
-                    typeof timestr === 'number'
-                        ? timestr
-                        : new Date(timestr.replace(/-/g, '/')).getTime()
-                const { timeZone } = this.$store.state.user
-                return new Intl.DateTimeFormat('en-US', {
-                    dateStyle: 'medium',
-                }).format(new Date(date + timeZone * 60 * 60 * 1000))
-            }
-        },
+        // utc2currTime() {
+        //     return (timestr) => {
+        //         if (!timestr) return ''
+        //         const date =
+        //             typeof timestr === 'number'
+        //                 ? timestr
+        //                 : new Date(timestr.replace(/-/g, '/')).getTime()
+        //         const { timeZone } = this.$store.state.user
+        //         return new Intl.DateTimeFormat('en-US', {
+        //             dateStyle: 'medium',
+        //         }).format(new Date(date + timeZone * 60 * 60 * 1000))
+        //     }
+        // },
         tableData() {
             return this.visitTimeObj.list || []
         },
