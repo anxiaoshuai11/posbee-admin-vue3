@@ -276,13 +276,13 @@ export default {
         this.type = res.taxType
 
         this.taxList1 = res.taxListMap[1].map(el => {
-          el.taxRate = el.taxRate * 100
+          el.taxRate = parseFloat((el.taxRate * 100).toFixed(10))
           return el
         })
         this.taxList2 = res.taxListMap[2].map(el => {
-          el.dineInRate = el.dineInRate * 100
-          el.pickupRate = el.pickupRate * 100
-          el.deliveryRate = el.deliveryRate * 100
+          el.dineInRate = parseFloat((el.dineInRate * 100).toFixed(10))
+          el.pickupRate = parseFloat((el.pickupRate * 100).toFixed(10))
+          el.deliveryRate = parseFloat((el.deliveryRate * 100).toFixed(10))
           return el
         })
 
@@ -424,7 +424,7 @@ export default {
           }
           let arr1 = JSON.parse(JSON.stringify(this.taxList1))
           arr1.map(el => {
-            el.taxRate = el.taxRate / 100
+            el.taxRate = parseFloat((el.taxRate / 100).toFixed(10))
             return el
           })
           let data = {
@@ -460,9 +460,9 @@ export default {
           }
           let arr2 = JSON.parse(JSON.stringify(this.taxList2))
           arr2.map(el => {
-            el.dineInRate = el.dineInRate / 100
-            el.pickupRate = el.pickupRate / 100
-            el.deliveryRate = el.deliveryRate / 100
+            el.dineInRate = parseFloat((el.dineInRate / 100).toFixed(10))
+            el.pickupRate = parseFloat((el.pickupRate / 100).toFixed(10))
+            el.deliveryRate = parseFloat((el.deliveryRate / 100).toFixed(10))
             return el
           })
           let data = {
