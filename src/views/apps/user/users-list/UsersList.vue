@@ -91,7 +91,7 @@
             <template #cell(username)="data">
                 <b-media vertical-align="center" style="align-items: center">
                     <template #aside>
-                        <b-avatar size="32" :src="data.item.avatar" variant="light-primary" :to="{
+                        <b-avatar size="32" :src="data.item.headImg" variant="light-primary" :to="{
                             name: 'apps-users-view',
                             params: { id: data.item.userId },
                         }" />
@@ -102,7 +102,6 @@
                     }" class="font-weight-bold d-block text-nowrap">
                         {{ data.item.username }}
                     </b-link>
-                    <!-- <small class="text-muted">@{{ data.item.username }}</small> -->
                 </b-media>
             </template>
             <template #cell(type)="{ item }">
