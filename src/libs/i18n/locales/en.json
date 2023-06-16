@@ -401,7 +401,8 @@
     "integralInput":"请输入姓名/手机号/邮箱/相关订单号信息",
     "howMoneyGet":"多少钱获取积分",
     "howMoneyCut":"多少积分抵扣一块钱",
-    "enterCustomerPhone":"必填，正确的客户手机号"
+    "enterCustomerPhone":"必填，正确的客户手机号",
+    "relatedOrderNumber":"Please enter the related order number information"
   },
   "enterDeviceCodeMobile": "Please enter the phone number",
 
@@ -822,5 +823,6 @@
   "saleClass":"Sales Category",
   "userDetail":"客户详情",
   "lookOrder":"查看订单",
-  "allMethods":"全部方式"
+  "allMethods":"全部方式",
+  "relatedOrder":"关联订单"
 }

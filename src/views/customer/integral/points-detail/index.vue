@@ -4,9 +4,15 @@
     <b-form class="px-40 pt-40">
       <b-row>
         <b-col cols="12" md="4">
-          <!--客户信息 / 关联订单-->
+          <!--客户信息-->
           <b-form-group :label="$t('customerInfo')" label-for="input-default">
             <b-form-input v-model="keyword" :placeholder="$t('placeholder.integralInput')" />
+          </b-form-group>
+        </b-col>
+        <b-col cols="12" md="4">
+          <!--关联订单-->
+          <b-form-group :label="$t('relatedOrder')" label-for="input-default">
+            <b-form-input v-model="num" :placeholder="$t('placeholder.relatedOrderNumber')" />
           </b-form-group>
         </b-col>
         <b-col cols="12" md="4">
@@ -107,6 +113,7 @@ export default {
   data() {
     return {
       keyword: '',
+      num:'',
       earnType: {},
       pageVO: {
         pageNum: 1,
@@ -153,7 +160,7 @@ export default {
     },
     endTime() {
       if (this.datePicker?.length) {
-        return this.datePicker[0]?.getTime()
+        return this.datePicker[1]?.getTime()
       }
       return null
     },
@@ -166,6 +173,7 @@ export default {
       let data = {
         merchantId: this.userInfo.merchantId,
         keyword: this.keyword,
+        num:this.num,
         startTime: this.startTime,
         endTime: this.endTime,
         earnType: this.earntype,
@@ -183,6 +191,7 @@ export default {
     },
     resetSearchBtn() {
       this.keyword = '',
+      this.num = ''
         this.datePicker = []
       this.earnType = ''
       this.pageVO = {
