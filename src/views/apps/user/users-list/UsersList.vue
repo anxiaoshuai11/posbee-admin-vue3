@@ -162,7 +162,7 @@ import UsersListFilters from './UsersListFilters.vue'
 import UserListAddNew from './UserListAddNew.vue'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
-import {tableCheck} from '@/mixins/tableCheck'
+import { tableCheck } from '@/mixins/tableCheck'
 export default {
     components: {
         UsersListFilters,
@@ -190,7 +190,7 @@ export default {
             lastdatePicker: [],
             totalUsers: 0,
             tableData: [],
-            tableChecked:[],
+            tableChecked: [],
             tableColumns: [
                 { key: 'check', label: '', width: '50px' },
                 //Name
@@ -199,7 +199,7 @@ export default {
                 { key: 'mobile', label: this.$t('mobile') },
                 { key: 'type', label: this.$t('customerType') },
                 { key: 'email', label: this.$t('email') },
-                { key: 'inter', label: this.$t('integral') },
+                { key: 'totalPoints', label: this.$t('integral') },
                 //Visit Nums
                 { key: 'visitNum', label: this.$t('activeNums') },
                 //First Active Time
@@ -274,7 +274,7 @@ export default {
             return ''
         },
         userType() {
-            let obj = this.typeOPtions.find(item => item.label === this.type.label)
+            let obj = this.typeOPtions.find(item => item.label === this.type?.label)
             return obj?.value || ''
         },
         listParams() {
@@ -308,23 +308,6 @@ export default {
         this.getCustomerList()
     },
     methods: {
-        // selectDictLabel(val) {
-        //     if (val == null) {
-        //         return ''
-        //     }
-        //     let actions = []
-        //     let datas = this.typeOPtions
-        //     Object.keys(datas).some(key => {
-        //         if (datas[key].value == ('' + val)) {
-        //             actions.push(datas[key].label)
-        //             return true
-        //         }
-        //     })
-        //     if (actions.length === 0) {
-        //         actions.push(val)
-        //     }
-        //     return actions.join('')
-        // },
         getCustomerList() {
             getCustomerList({
                 ...this.listParams,
