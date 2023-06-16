@@ -61,7 +61,7 @@
             <b-avatar size="32" :src="data.item.avatar" variant="light-primary" />
           </template>
           <div>{{ data.item.username }}</div>
-          <small class="text-muted">+{{ data.item.mobile }}</small>
+          <div class="color999">{{ data.item.mobile }}</div>
         </b-media>
       </template>
       <template #cell(createTime)="{ item }">
