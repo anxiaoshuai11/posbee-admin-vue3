@@ -44,15 +44,13 @@
     </b-form>
 
     <!-- table -->
-    <b-table ref="refUserListTable" class="position-relative" :items="list" responsive :fields="tableColumns"
+    <b-table ref="refUserListTable" class="position-relative" :items="tableData" responsive :fields="tableColumns"
       primary-key="id" show-empty :empty-text="$t('tableNoData')">
       <template v-slot:head(check)="{ item }">
-        <b-form-checkbox v-model="isCheckAll" @change=""></b-form-checkbox>
+        <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{ item }">
-        <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
-          <b-form-checkbox :value="item.id"></b-form-checkbox>
-        </b-form-checkbox-group>
+        <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
       </template>
       <!-- Column: User -->
       <template #cell(customerInfo)="data">
@@ -85,24 +83,27 @@
         <div v-else-if="item.earnType === 3">{{ langReplace($t('orderGet'), [item.operatorId, item.points]) }} </div>
         <div v-else-if="item.earnType === 4"> {{ langReplace($t('orderDCF'), [item.operatorId, item.points]) }}</div>
         <div v-else-if="item.earnType === 5"> {{ langReplace($t('orderRefund'), [item.operatorId, item.points]) }}</div>
-        <div v-else-if="item.earnType === 6"> {{ langReplace($t('orderDCFRefund'), [ item.operatorId, item.points]) }}</div>
-          
+        <div v-else-if="item.earnType === 6"> {{ langReplace($t('orderDCFRefund'), [item.operatorId, item.points]) }}
+        </div>
+
         <div v-else-if="item.earnType === 7"> {{ item.points }}{{ $t('pointPast') }}</div>
       </template>
     </b-table>
-    <Pagination :tableData="list" :totalRows="totalRows" @pagination="(val) => { }" />
+    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => { }" />
 
   </div>
 </template>
 <script>
 import vSelect from 'vue-select'
 import { mapState } from 'vuex'
+import { tableCheck } from '@/mixins/tableCheck'
 import { point_merchant_list } from '@/api/modules/customer'
 import { formatAMPM } from '@/utils/time'
 export default {
   components: {
     vSelect,
   },
+  mixins: [tableCheck],
   data() {
     return {
       keyword: '',
@@ -113,7 +114,8 @@ export default {
       },
       totalRows: 0,
       datePicker: [],
-      list: [],
+      tableChecked: [],
+      tableData: [],
       tableColumns: [
         { key: 'check', label: '', width: '50px' },
         { key: 'customerInfo', label: this.$t('customerInfo') },
@@ -123,8 +125,6 @@ export default {
         { key: 'createTime', label: this.$t('dayTime') },
         { key: 'operationDetails', label: this.$t('operationDetails'), },
       ],
-      isCheckAll: false,
-      selectedArr: [],
       status: ['', this.$t('rootAdd'), this.$t('rootCut'), this.$t('orderACQ'), this.$t('orderUse'), this.$t('refundGet'), this.$t('orderUseBack'), this.$t('pastDue')],
       earnTypeOPtions: [
         { label: this.$t('rootAdd'), value: 1 },
@@ -174,7 +174,7 @@ export default {
       }
       point_merchant_list(data).then((res) => {
         this.totalRows = res.total
-        this.list = res.list
+        this.tableData = res.list
       })
     },
     checkboxChangeFun() {
