@@ -30,11 +30,11 @@
             <!-- 设定时间 -->
             <validation-observer #default="{ invalid }">
                 <div v-show="obtainType === '2'">
-                    <validation-provider #default="{ errors }" name="obtainTime" rules="required|postiveinteger">
+                    <validation-provider #default="{ errors }" name="obtainTime" rules="required|positive|integer">
                         <b-input-group :append="$t('hours')" class="input-group-merge w-112 mt-2">
                             <!--时长-->
                             <b-form-input type="number" v-model="obtainTime" :placeholder="$t('duration')"
-                                onkeyup="value = value.replace(/[^\d]/g,'')" />
+                            onkeyup="value = value.replace(/[^\d]/g,'')" />
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
