@@ -21,7 +21,7 @@
                     <template #cell(taxName)="{ item }">
                       <validation-provider #default="{ errors }" name="taxName" :vid="item.taxName"
                         rules="required|max:50">
-                        <b-form-input id="taxName" v-model="item.taxName" :placeholder="$t('taxName')" />
+                        <b-form-input :id="item.taxName" v-model="item.taxName" :placeholder="$t('taxName')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
                     </template>
@@ -33,7 +33,7 @@
                       <validation-provider v-else #default="{ errors }" name="taxRate" :vid="String(item.taxRate)"
                         rules="required|threedigits">
                         <b-input-group append="%" class="input-group-merge">
-                          <b-form-input v-model="item.taxRate" />
+                          <b-form-input :id="String(item.taxRate)" v-model="item.taxRate" />
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
@@ -42,7 +42,7 @@
                     <!-- 备注 -->
                     <template #cell(remark)="{ item }">
                       <validation-provider #default="{ errors }" :vid="item.remark" name="remark" rules="max:50">
-                        <b-form-input id="remark" v-model="item.remark" :placeholder="$t('remark')" />
+                        <b-form-input :id="item.remark" v-model="item.remark" :placeholder="$t('remark')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
                     </template>
