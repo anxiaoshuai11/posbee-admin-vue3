@@ -1,5 +1,5 @@
 <template>
-  <PSidebar :visible.sync="visible" :title="$t('tax')"  @cancelFun="cancelFun">
+  <PSidebar :visible.sync="visible" :title="$t('tax')" @cancelFun="cancelFun">
     <div class="wrapper">
       <div class="contentWrp">
         <validation-observer class="formWrp" ref="formWrp" tag="form">
@@ -51,8 +51,8 @@
                       <b-form-checkbox v-if="item.isTaxExempt" v-model="item.taxEnable" :value="1" :unchecked-value="0"
                         name="check-button" switch inline @change="feeTaxSwtichBtn(1, item.taxEnable)">
                       </b-form-checkbox>
-                      <b-button v-else variant="flat-danger" class="p-0"
-                        @click="deleteGroup(index, item.taxId)">{{$t('delete')}}</b-button>
+                      <b-button v-else variant="flat-danger" class="p-0" @click="deleteGroup(index, item.taxId)">{{
+                        $t('delete') }}</b-button>
                     </template>
                   </b-table>
                 </validation-observer>
@@ -126,8 +126,8 @@
                       <b-form-checkbox v-if="item.isTaxExempt" v-model="item.taxEnable" :value="1" :unchecked-value="0"
                         name="check-button" switch inline @change="feeTaxSwtichBtn(2, item.taxEnable)">
                       </b-form-checkbox>
-                      <b-button v-else variant="flat-danger" class="p-0"
-                        @click="deleteGroup(index, item.taxId)">{{$t('delete')}}</b-button>
+                      <b-button v-else variant="flat-danger" class="p-0" @click="deleteGroup(index, item.taxId)">{{
+                        $t('delete') }}</b-button>
 
                     </template>
                   </b-table>
@@ -135,11 +135,11 @@
               </b-col>
             </b-row>
             <!-- 新建税 -->
-            <b-button variant="outline-primary" class="w-280" @click="addNewGroup">{{$t('addNewTax')}}</b-button>
+            <b-button variant="outline-primary" class="w-280" @click="addNewGroup">{{ $t('addNewTax') }}</b-button>
             <!-- 按就餐方式分开设置 -->
             <div class="d-sm-flex align-items-center mt-2">
-              <b-form-checkbox v-model.sync="type" value="2" unchecked-value="1"
-                @change="selectTypeChange">{{ $t('eatwaySet') }}</b-form-checkbox>
+              <b-form-checkbox v-model.sync="type" value="2" unchecked-value="1" @change="selectTypeChange">{{
+                $t('eatwaySet') }}</b-form-checkbox>
             </div>
           </div>
           <!-- 计算方式 -->
@@ -174,7 +174,7 @@
       </div>
       <div class="footerWrp">
         <div class="btnWrp pt-20 d-flex justify-content-end align-items-center">
-          <b-button variant="primary" @click="submitBtn">{{$t('save')}}</b-button>
+          <b-button variant="primary" @click="submitBtn">{{ $t('save') }}</b-button>
         </div>
       </div>
     </div>
@@ -242,7 +242,7 @@ export default {
       ],
       roundingCardActive: null,
       // 弹窗打开的时间
-      visibleOpenTime: null
+      visibleOpenTime: null,
     }
   },
   computed: {
@@ -263,7 +263,6 @@ export default {
     visible(val) {
       if (val) {
         this.visibleOpenTime = new Date().getTime()
-        console.log(val, '监听到弹窗打开----', new Date().getTime(), '打开时间--');
       }
     }
   },
@@ -276,8 +275,16 @@ export default {
       payment_tax_get(params).then(res => {
         this.type = res.taxType
 
-        this.taxList1 = res.taxListMap[1]
-        this.taxList2 = res.taxListMap[2]
+        this.taxList1 = res.taxListMap[1].map(el => {
+          el.taxRate = el.taxRate * 100
+          return el
+        })
+        this.taxList2 = res.taxListMap[2].map(el => {
+          el.dineInRate = el.dineInRate * 100
+          el.pickupRate = el.pickupRate * 100
+          el.deliveryRate = el.deliveryRate * 100
+          return el
+        })
 
         this.taxCalculateType = res.calculateType
         this.roundingType = res.roundingType
@@ -356,7 +363,7 @@ export default {
           visible: true,
           title: this.$t('importantTitle'),
           //重要提示
-          content: `<span class='text-danger'>{{$t('template.taxSetToolTip')}}</span>`,
+          content: `<span class='text-danger'>${this.$t('template.taxSetToolTip')}</span>`,
           confirmCallback: () => {
             this.type = 2;
             this.$bus.$emit('confirmModal', { visible: false })
@@ -415,13 +422,18 @@ export default {
           if (!success) {
             return
           }
+          let arr1 = JSON.parse(JSON.stringify(this.taxList1))
+          arr1.map(el => {
+            el.taxRate = el.taxRate / 100
+            return el
+          })
           let data = {
             merchantId: this.userInfo.merchantId,
             noTaxEnable: this.noTaxEnable ? 1 : 0,
             roundingType: this.roundingType,
             taxCalculateType: this.taxCalculateType,
             type: this.type,
-            taxDTOList: JSON.parse(JSON.stringify(this.taxList1)),
+            taxDTOList: JSON.parse(JSON.stringify(arr1)),
             verifyCode: this.verifyCode || ''
           }
           this.$bus.$emit('confirmModal', {
@@ -446,13 +458,20 @@ export default {
           if (!success) {
             return
           }
+          let arr2 = JSON.parse(JSON.stringify(this.taxList2))
+          arr2.map(el => {
+            el.dineInRate = el.dineInRate / 100
+            el.pickupRate = el.pickupRate / 100
+            el.deliveryRate = el.deliveryRate / 100
+            return el
+          })
           let data = {
             merchantId: this.userInfo.merchantId,
             noTaxEnable: this.noTaxEnable ? 1 : 0,
             roundingType: this.roundingType,
             taxCalculateType: this.taxCalculateType,
             type: this.type,
-            taxDTOList: JSON.parse(JSON.stringify(this.taxList2)),
+            taxDTOList: JSON.parse(JSON.stringify(arr2)),
             verifyCode: this.verifyCode || ''
           }
           this.$bus.$emit('confirmModal', {
@@ -472,6 +491,7 @@ export default {
           })
         })
       }
+      console.log(this.validFlag, 'flag');
     },
     cancelFun() {
       this.$emit('cancelFun')

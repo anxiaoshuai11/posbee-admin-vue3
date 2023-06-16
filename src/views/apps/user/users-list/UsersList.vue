@@ -106,7 +106,7 @@
                 </b-media>
             </template>
             <template #cell(type)="{ item }">
-                {{ selectDictLabel(item.type) }}
+                {{ selectDictLabel(typeOPtions, item.type) }}
             </template>
             <template #cell(firstActive)="data">
                 {{ utc2currTime(data.item.firstActive) }}
@@ -308,23 +308,23 @@ export default {
         this.getCustomerList()
     },
     methods: {
-        selectDictLabel(val) {
-            if (val == null) {
-                return ''
-            }
-            let actions = []
-            let datas = this.typeOPtions
-            Object.keys(datas).some(key => {
-                if (datas[key].value == ('' + val)) {
-                    actions.push(datas[key].label)
-                    return true
-                }
-            })
-            if (actions.length === 0) {
-                actions.push(val)
-            }
-            return actions.join('')
-        },
+        // selectDictLabel(val) {
+        //     if (val == null) {
+        //         return ''
+        //     }
+        //     let actions = []
+        //     let datas = this.typeOPtions
+        //     Object.keys(datas).some(key => {
+        //         if (datas[key].value == ('' + val)) {
+        //             actions.push(datas[key].label)
+        //             return true
+        //         }
+        //     })
+        //     if (actions.length === 0) {
+        //         actions.push(val)
+        //     }
+        //     return actions.join('')
+        // },
         getCustomerList() {
             getCustomerList({
                 ...this.listParams,

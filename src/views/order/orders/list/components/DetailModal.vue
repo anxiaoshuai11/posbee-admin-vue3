@@ -29,12 +29,12 @@
                     </b-col>
                     <b-col cols="12">
                         <b-form-group :label="$t('eatWay')" label-cols-md="2">
-                            <div class="mt-half">{{ status[2][formData.orderType] }}</div>
+                            <div class="mt-half">{{ selectDictLabel(mealTypeOPtions, formData.orderType) }}</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12">
                         <b-form-group :label="$t('orderStatus')" label-cols-md="2">
-                            <div class="mt-half">{{ status[0][formData.orderStatus] }}</div>
+                            <div class="mt-half">{{ selectDictLabel(orderStatusOPtions, formData.orderStatus) }}</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12">
@@ -60,12 +60,12 @@
                     </b-col>
                     <b-col cols="12">
                         <b-form-group :label="$t('paymentStatus')" label-cols-md="2">
-                            <div class="mt-half">{{ status[1][formData.payStatus] }}</div>
+                            <div class="mt-half">{{ selectDictLabel(payStatusOptions, formData.payStatus) }}</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12">
                         <b-form-group :label="$t('paymentMethods')" label-cols-md="2">
-                            <div class="mt-half">{{ status[3][formData.payType] }}</div>
+                            <div class="mt-half">{{ selectDictLabel(payTypeOption, formData.payType) }}</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12">
@@ -137,7 +137,7 @@
                         </b-col>
                         <b-col cols="12">
                             <b-form-group :label="$t('refundWay')" label-cols-md="2">
-                                <div class="mt-half">{{ status[3][refundVo.refundType] }}</div>
+                                <div class="mt-half">{{ selectDictLabel(refundOPtions, refundVo.refundType) }}</div>
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
@@ -160,7 +160,10 @@
 import {
     order_list_detail
 } from '@/api/modules/order'
+import { orderAllStatus } from '@/mixins/orderStatus'
+import { mapState } from 'vuex'
 export default {
+    mixins: [orderAllStatus],
     data() {
         return {
             visible: false,
@@ -176,19 +179,22 @@ export default {
                 { label: this.$t('displayNamePopover'), prop: "transactionFee" },
                 { label: this.$t('amount'), prop: "subTotal" },
             ],
-            status: [
-                // 订单状态
-                { 1: this.$t('pendingOrder'), 2: this.$t('receiveOrder'), 3: this.$t('bebooked'), 4: this.$t('inProduct'), 5: this.$t('waitMeal'), 6: this.$t('delivered'), 7: this.$t('closed'), 8: this.$t('completed'), 9: this.$t('cancelled') },
-                //支付状态
-                { 1: this.$t('unpaid'), 2: this.$t('paid'), 3: this.$t('refunding'), 4: this.$t('rebates'), 5: this.$t('fullRefund') },
-                //支付方式
-                { 1: this.$t('money'), 2: this.$t('CardPoint') },
-                //退款状态  为null就是没有退款
-                { '1': this.$t('rebates'), '2': this.$t('fullRefund'), '3': this.$t('refundFailed') },
-                // 就餐方式
-                { 1: this.$t('dine'), 2: this.$t('pickup'), 3: this.$t('carPickUp'), 4: this.$t('delivery') },
-            ],
+            // status: [
+            //     // 订单状态
+            //     { 1: this.$t('pendingOrder'), 2: this.$t('receiveOrder'), 3: this.$t('bebooked'), 4: this.$t('inProduct'), 5: this.$t('waitMeal'), 6: this.$t('delivered'), 7: this.$t('closed'), 8: this.$t('completed'), 9: this.$t('cancelled') },
+            //     //支付状态
+            //     { 1: this.$t('unpaid'), 2: this.$t('paid'), 3: this.$t('refunding'), 4: this.$t('rebates'), 5: this.$t('fullRefund') },
+            //     //支付方式
+            //     { 1: this.$t('money'), 2: this.$t('CardPoint') },
+            //     //退款状态  为null就是没有退款
+            //     { '1': this.$t('rebates'), '2': this.$t('fullRefund'), '3': this.$t('refundFailed') },
+            //     // 就餐方式
+            //     { 1: this.$t('dine'), 2: this.$t('pickup'), 3: this.$t('carPickUp'), 4: this.$t('delivery') },
+            // ],
         };
+    },
+    computed: {
+        ...mapState('user', ['userInfo']),
     },
     methods: {
         getForm(val) {

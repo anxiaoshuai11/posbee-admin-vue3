@@ -41,11 +41,12 @@ import './utils/element'
 // 全局引入自定义组件
 import './utils/components'
 
-import { langReplace, debounceFun, throttleFun } from './utils/tools'
+import { langReplace, debounceFun, throttleFun, selectDictLabel } from './utils/tools'
 
 Vue.prototype.langReplace = langReplace
 Vue.prototype.debounceFun = debounceFun
 Vue.prototype.throttleFun = throttleFun
+Vue.prototype.selectDictLabel = selectDictLabel
 
 // BSV Plugin Registration
 Vue.use(ToastPlugin)

@@ -65,7 +65,7 @@ export default {
     watch: {
         list(res) {
             this.showTable = false
-            this.tableColumns = [{ name: this.$t('defalutContent'), key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            this.tableColumns = [{ name: 'key', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
             setTimeout(() => {
                 this.showTable = true
             }, 100); 
@@ -88,7 +88,7 @@ export default {
             let data = {
                 condition: {
                     merchantId: this.userInfo.merchantId,
-                    name: ''
+                    parentId: 1
                 },
                 ...this.pageVO
             }

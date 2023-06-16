@@ -12,7 +12,7 @@
                 <b-col cols="12" md="4">
                     <!--订单号-->
                     <b-form-group :label="$t('orderNumber')" label-for="input-default">
-                        <b-form-input v-model="orderId" :placeholder="$t('placeholder.orderNumber')" />
+                        <b-form-input v-model="orderSn" :placeholder="$t('placeholder.orderNumber')" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" md="4">
@@ -105,11 +105,13 @@ import AllistTable from './components/ListTable.vue'
 import TableSet from '@/components/TableSet/TableSet'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
+import { orderAllStatus } from '@/mixins/orderStatus'
 export default {
     components: {
         AllistTable,
         TableSet
     },
+    mixins: [orderAllStatus],
     data() {
         return {
             // statusTabs: [ 本期不需要
@@ -125,7 +127,7 @@ export default {
                 { key: 'userInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
                 { key: 'mealName', label: this.$t('mealName'), i18Label: 'mealName', active: true },
                 { key: 'totalAmount', label: this.$t('total'), i18Label: 'total', active: true },
-                { key: '', label: this.$t('eatWay'), i18Label: 'eatWay', active: true },
+                { key: 'orderType', label: this.$t('eatWay'), i18Label: 'eatWay', active: true },
                 { key: 'orderWay', label: this.$t('orderWay'), i18Label: 'orderWay', active: true },
                 { key: 'orderStatus', label: this.$t('orderStatus'), i18Label: 'orderStatus', active: true },
                 { key: 'payType', label: this.$t('paymentMethods'), i18Label: 'paymentMethods', active: true },
@@ -138,47 +140,19 @@ export default {
             activeIndex: 0,
             // 订单状态
             orderStatus: { label: this.$t('allStates') },
-            orderStatusOPtions: [
-                { label: this.$t('pendingOrder'), value: '1' },
-                { label: this.$t('receiveOrder'), value: '2' },
-                { label: this.$t('bebooked'), value: '3' },
-                { label: this.$t('inProduct'), value: '4' },
-                { label: this.$t('waitMeal'), value: '5' },
-                { label: this.$t('delivered'), value: '6' },
-                { label: this.$t('closed'), value: '7' },
-                { label: this.$t('completed'), value: '8' },
-                { label: this.$t('cancelled'), value: '9' },
-            ],
             // 支付方式
-            payType: '',
-            payTypeOption: [
-                { label: this.$t('payInStore'), value: '1' },
-                { label: this.$t('CardPoint'), value: '2' },
-            ],
+            payType: { label: this.$t('paymentMethods') },
             // 支付状态
-            payStatus: '',
-            payStatusOptions: [
-                { label: this.$t('unpaid'), value: '1' },
-                { label: this.$t('paid'), value: '2' },
-                { label: this.$t('refunding'), value: '3' },
-                { label: this.$t('rebates'), value: '4' },
-                { label: this.$t('fullRefund'), value: '5' },
-            ],
+            payStatus: { label: this.$t('allStates') },
             // 就餐方式
-            mealType: '',
-            mealTypeOPtions: [
-                { label: this.$t('dine'), value: '1' },
-                { label: this.$t('pickup'), value: '2' },
-                { label: this.$t('carPickUp'), value: '3' },
-                { label: this.$t('delivery'), value: '4' },
-            ],
+            mealType: { label: this.$t('eatWay') },
             datePicker: [],
             pagination: {
                 pageSize: 10,
                 pageNum: 1,
             },
             // 搜索
-            orderId: '',
+            orderSn: '',
             keyword: '',
             status: ''
         };
@@ -246,6 +220,7 @@ export default {
         getOrderList(routerMobile) {
             let params = {
                 endTime: this.endTime,
+                orderSn: this.orderSn,
                 keyword: this.keyword || routerMobile,
                 orderStatus: this.orderstatus,
                 orderType: this.mealtype,
@@ -258,6 +233,7 @@ export default {
                 }
 
             }
+            console.log(params, 'params');
             order_list(params).then(res => {
                 console.log(res, '订单列表');
                 if (res.list) {
@@ -271,10 +247,11 @@ export default {
         resetSearchBtn() {
             this.$refs['MobileDatePicker'].clearDate()
             this.orderStatus = { label: this.$t('allStates') }
-            this.mealType = ''
-            this.payStatus = ''
-            this.payType = ''
+            this.mealType = { label: this.$t('eatWay') }
+            this.payStatus = { label: this.$t('allStates') }
+            this.payType = { label: this.$t('paymentMethods') }
             this.keyword = ''
+            this.orderSn = ''
             this.datePicker = []
             this.getOrderList()
         },

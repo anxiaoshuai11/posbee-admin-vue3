@@ -1,18 +1,18 @@
 <template>
   <div>
-    <b-table class="table_1" :items="tableData" responsive  :fields="tableColumns" show-empty primary-key="id"
+    <!-- class="table_1" -->
+    <b-table :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id" class="ws-noWrp"
       :empty-text="$t('tableNoData')">
       <template v-slot:head(check)="{ item }">
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template #cell(check)="{ item }">
-        <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
-          <b-form-checkbox :value="item.id"></b-form-checkbox>
-        </b-form-checkbox-group>
+        <b-form-checkbox v-model="tableChecked" :value="item.orderId"></b-form-checkbox>
       </template>
       <template #cell(createTime)="{ item }">
         <div class="ws-noWrp">
-          <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+          <div class="color333">{{ setCreatTime(item).hhss }}</div>
+          <div class="color999">{{ setCreatTime(item).year }}</div>
         </div>
       </template>
       <template #cell(orderSort)="{ item }">
@@ -21,43 +21,47 @@
       <template #cell(totalAmount)="{ item }"> {{ item.totalAmount / 100 }} </template>
       <template #cell(userInfo)="data">
         <div>{{ data.item.username }}</div>
-        <small class="text-muted">+{{ data.item.mobile }}</small>
+        <div class="color999">+{{ data.item.mobile }}</div>
       </template>
       <template #cell(orderWay)="data">
         <div>{{ $t('onlineOrder') }}</div>
       </template>
       <template #cell(orderStatus)="data">
-        <div v-if="data.item.refundStatus">{{ status[3][data.item.refundStatus] }}
+        <div v-if="data.item.refundStatus">{{ selectDictLabel(refundOPtions, data.item.refundStatus) }}
           <small class="text-danger md-ellipsis">({{ data.item.refundResptext }})</small>
         </div>
         <div v-else>
-          <div>{{ status[0][data.item.orderType] }}</div>
-          <div>{{ status[1][data.item.payStatus] }}</div>
+          <div>{{ selectDictLabel(orderStatusOPtions, data.item.orderStatus) }}</div>
+          <div>{{ selectDictLabel(payStatusOptions, data.item.payStatus) }}</div>
         </div>
-
       </template>
-      <template #cell(orderDetail)="data">
-        <div>{{ data.item.address }}</div>
+      <template #cell(mealName)="{ item }">
+        <div class="mealClass">{{ item.mealName }}</div>
+      </template>
+      <template #cell(orderType)="data">
+        <div>{{ selectDictLabel(mealTypeOPtions, data.item.orderType) }}</div>
       </template>
       <template #cell(payType)="data">
-        <div>{{ status[2][data.item.payType] }}</div>
+        <div>{{ selectDictLabel(payTypeOption, data.item.payType) }}</div>
       </template>
       <template #cell(actions)="{ item }">
         <div class="ws-noWrp">
-          <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{$t('details')}}</b-button>
-        <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="item.payStatus !== 5">
-          <!-- <div v-if="item.orderType === 1"> -->
-            <b-dropdown-item  v-if="item.orderType === 1" @click="receiveOrderBtn(item.orderId)">{{$t('received')}}</b-dropdown-item>
-            <b-dropdown-item v-if="item.orderType === 1 || item.payStatus === 1" @click="cancelOrderBtn(item.orderId)">{{$t('cancelReceive')}}</b-dropdown-item>
-          <!-- </div> -->
-          <div v-if="item.payStatus === 2 && !item.refundStatus">
-            <b-dropdown-item @click="refundBtn(item)">{{ $t('refunded') }}</b-dropdown-item>
-          </div>
-          <div v-if="item.refundStatus">
-            <b-dropdown-item @click="refundRetry(item)">{{ $t('refundRetry') }}</b-dropdown-item>
-          </div>
+          <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }}</b-button>
+          <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="item.payStatus !== 5">
+            <!-- <div v-if="item.orderType === 1"> -->
+            <b-dropdown-item v-if="item.orderType === 1" @click="receiveOrderBtn(item.orderId)">{{ $t('received')
+            }}</b-dropdown-item>
+            <b-dropdown-item v-if="item.orderType === 1 || item.payStatus === 1" @click="cancelOrderBtn(item.orderId)">{{
+              $t('cancelReceive') }}</b-dropdown-item>
+            <!-- </div> -->
+            <div v-if="item.payStatus === 2 && !item.refundStatus">
+              <b-dropdown-item @click="refundBtn(item)">{{ $t('refunded') }}</b-dropdown-item>
+            </div>
+            <div v-if="item.refundStatus">
+              <b-dropdown-item @click="refundRetry(item)">{{ $t('refundRetry') }}</b-dropdown-item>
+            </div>
 
-        </b-dropdown>
+          </b-dropdown>
         </div>
       </template>
     </b-table>
@@ -83,7 +87,12 @@ import DetailModal from './DetailModal.vue'
 import RefundModal from "../../refundList/components/RefundAndDetailModal.vue"
 import showTipCallBack from '../../refundList/components/DetailFormList.vue'
 import { mapState } from 'vuex'
-import { formatAMPM } from '@/utils/time'
+import { tableCheck } from '@/mixins/tableCheck'
+import {
+  formatAMPM,
+  dateFormate
+} from '@/utils/time'
+import { orderAllStatus } from '@/mixins/orderStatus'
 export default {
   components: {
     DetailModal,
@@ -104,35 +113,20 @@ export default {
       default: 0
     }
   },
-  filters: {
-    formatAMPM
-  },
+  mixins: [orderAllStatus, tableCheck],
   data() {
-
     return {
-      isCheckAll: false,
-      selectedArr: [],
       isShowDialog: false,
+      tableChecked: [],
       pagination: {
         pageSize: 10,
         pageNum: 1
       },
-      status: [
-        // 订单状态
-        { 1: this.$t('pendingOrder'), 2: this.$t('receiveOrder'), 3: this.$t('bebooked'), 4: this.$t('inProduct'), 5: this.$t('waitMeal'), 6: this.$t('delivered'), 7: this.$t('closed'), 8: this.$t('completed'), 9: this.$t('cancelled') },
-        //支付状态
-        { 1: this.$t('unpaid'), 2: this.$t('paid'), 3: this.$t('refunding'), 4: this.$t('rebates'), 5: this.$t('fullRefund') },
-        //支付方式
-        { 1: this.$t('money'), 2: this.$t('CardPoint') },
-        //退款状态  为null就是没有退款
-        { '1': this.$t('rebates'), '2': this.$t('fullRefund'), '3': this.$t('refundFailed') },
-        // 就餐方式
-        { 1: this.$t('dine'), 2: this.$t('pickup'), 3: this.$t('carPickUp'), 4: this.$t('delivery') },
-      ],
       list: {},
       refundtype: null,
       orderId: '',
       refundCallBackInfo: {},
+
 
 
       orderID: ''
@@ -142,8 +136,12 @@ export default {
     ...mapState('user', ['userInfo']),
   },
   methods: {
-    checkAllChange() { },
-    checkboxChangeFun() { },
+    setCreatTime(item) {
+      return {
+        hhss: formatAMPM(new Date(item.createTime), 'hh:mm:ss am/pm'),
+        year: dateFormate(new Date(item.createTime), 'yyyy-MM-dd'),
+      }
+    },
     // 详情
     detailBtn(item) {
 
@@ -227,5 +225,11 @@ export default {
 
 
 <style lang="scss" scoped>
+.mealClass {
+  width: 6rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 </style>
 
