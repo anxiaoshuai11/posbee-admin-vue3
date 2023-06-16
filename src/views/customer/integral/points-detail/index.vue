@@ -79,9 +79,9 @@
                 {{ selectDictLabel(earnTypeOPtions, item.earnType) }}
             </template>
             <template #cell(points)="{ item }">
-                <div v-if="item.earnType === 1 || item.earnType === 3 || item.earnType === 5 || item.earnType === 6"> + {{
-                    item.points }}</div>
-                <div v-else> - {{ item.points }}</div>
+                <div v-if="item.earnType === 1 || item.earnType === 3 || item.earnType === 5 || item.earnType === 6"> {{
+                    item.points > 0 ? '+' + item.points : item.points }}</div>
+                <div v-else> {{ item.points }}</div>
             </template>
             <template #cell(operationDetails)="{ item }">
                 <div v-if="item.earnType === 1"> {{ langReplace($t('rootActionIntegralAdd'), [item.operatorName,
