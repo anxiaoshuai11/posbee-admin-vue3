@@ -16,7 +16,7 @@
             <LineTitle :title="$t('onlineOrderLanguage')"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
                 <span class="mr-1">{{ $t('multiLanguageSwitch') }}</span>
-                <b-form-checkbox v-model="langSwitchEnable" switch inline @change="langSwitchChange">
+                <b-form-checkbox v-model="langSwitchEnable" switch inline>
                 </b-form-checkbox>
             </div>
             <div class="color999 mt-2">{{ $t('template.onlineLangTip') }}</div>
@@ -33,20 +33,18 @@
                                 <template v-slot:button-content>
                                     {{ languageContent }}
                                 </template>
-                                <!-- <draggable v-model="langueOptions" class="list-group list-group-flush cursor-move"> -->
                                 <b-dropdown-item v-for="option in langueOptions" :key="option.id" tag="li"
                                     @click="onOptionClick(option)">
-                                    <!-- <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-1" /> -->
                                     {{ option.name }}
                                 </b-dropdown-item>
-                                <!-- </draggable> -->
+
                             </b-dropdown>
                         </template>
                     </b-form-tags>
                 </b-form-group>
             </div>
             <!-- 展示标签 -->
-            <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption.length !== 0">
+            <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption && langOption.length !== 0">
                 <div class="color333 mr-1">已选择</div>
                 <draggable animation="300" dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass"
                     @start="onStart" @end="(val) => onEnd(val)">
@@ -213,7 +211,6 @@ export default {
             ],
             langueOptions: [], // 语言下拉框
             langOption: [], // 选中的需要展示的标签语言
-            selectTags: [], // 提交的已选择语言标签对象
 
             // ---------
             languageContent: '',
@@ -235,7 +232,11 @@ export default {
     },
     watch: {
         langOption() {
-            this.langOption?.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
+            if (this.langOption) {
+                this.langOption.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
+            }else{
+                this.languageContent = this.$t('selectLangPlease')
+            }
         }
     },
     mounted() {
@@ -257,7 +258,7 @@ export default {
                 this.tableList[0].curbsideEnable = driveThruPickupEnable === 1
                 this.orderAheadEnable = orderAheadEnable === 1
                 this.langSwitchEnable = langSwitchEnable === 1
-                this.langOption = JSON.parse(langOption)
+                this.langOption = JSON.parse(langOption) || []
                 this.homeFileList = JSON.parse(homePageImg) instanceof Array ? JSON.parse(homePageImg) : []
                 this.orderFileList = JSON.parse(orderPageImg) instanceof Array ? JSON.parse(orderPageImg) : []
 
@@ -353,17 +354,13 @@ export default {
                 this.langueOptions = res
             })
         },
-        langSwitchChange() {
-            // this.langOption = []
-            // this.language = ''
-        },
         deleteTags(tag) {
             this.langOption.splice(this.langOption.indexOf(tag), 1);
-            this.selectTags.splice(this.langOption.indexOf(tag), 1);
         },
         onOptionClick(option) {
-            this.selectTags.push(option)
-            this.langOption.push(option)
+            if(this.langOption.findIndex(v => v.name === option.name) === -1){
+                this.langOption.push(option)
+            }
         },
         //预点餐
         preOrderSwitchChange(val) {
@@ -410,12 +407,12 @@ export default {
         },
         //保存选中的语言选项
         saveIntervalBtn() {
-            this.langOption.forEach((item,index) =>{
-                console.log(item.sort,item.name, index);
+            this.langOption.forEach((item, index) => {
+                console.log(item.sort, item.name, index);
             })
             console.log(this.langOption, 'this.langOption');
-            
-            this.selectTags[0].isDefault = 1
+
+            this.langOption[0].isDefault = 1
             let data = {
                 merchantId: this.userInfo.merchantId,
                 langSwitchEnable: this.langSwitchEnable ? 1 : 0,
@@ -431,10 +428,10 @@ export default {
         },
         onStart() { },
         onEnd(val) {
-             this.langOption.forEach((item, index) => {
+            this.langOption.forEach((item, index) => {
                 console.log(item.name);
             })
-            console.log( '??', this.langOption);
+            console.log('??', this.langOption);
             // const { tagList, categoryId, color, categoryName, merchantId } = item
             //编辑
             // let params = {
