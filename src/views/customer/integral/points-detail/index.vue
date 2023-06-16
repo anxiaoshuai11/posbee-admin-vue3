@@ -68,7 +68,7 @@
         </div>
       </template>
       <template #cell(earnType)="{ item }">
-        {{ status[item.earnType] }}
+        {{ selectDictLabel(earnTypeOPtions, item.earnType)}}
       </template>
       <template #cell(points)="{ item }">
         <div v-if="item.earnType === 1 || item.earnType === 3 || item.earnType === 5 || item.earnType === 6"> + {{
@@ -125,7 +125,6 @@ export default {
         { key: 'createTime', label: this.$t('dayTime') },
         { key: 'operationDetails', label: this.$t('operationDetails'), },
       ],
-      status: ['', this.$t('rootAdd'), this.$t('rootCut'), this.$t('orderACQ'), this.$t('orderUse'), this.$t('refundGet'), this.$t('orderUseBack'), this.$t('pastDue')],
       earnTypeOPtions: [
         { label: this.$t('rootAdd'), value: 1 },
         { label: this.$t('rootCut'), value: 2 },
