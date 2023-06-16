@@ -799,6 +799,7 @@
   "increase":"增加",
   "reduce":"减少",
   "customer404":"该客户不存在",
+  "userReducepointTip":"减少的积分数不能超过客户剩余的积分",
   "customerList":"客户列表",
   "integrateSystem":"积分系统",
   "integrateDetail":"积分明细",
