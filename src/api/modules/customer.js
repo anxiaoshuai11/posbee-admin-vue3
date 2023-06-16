@@ -62,6 +62,15 @@ export function updateCustomer(data) {
   })
 }
 
+// 更新用户头像
+export function updateUserAvatar(data) {
+  return request({
+    url: 'user/headimg/update',
+    method: 'post',
+    data,
+  })
+}
+
 // 导入商家用户数据
 export function user_import(data) {
   return request({

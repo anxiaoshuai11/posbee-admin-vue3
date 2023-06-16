@@ -70,6 +70,7 @@ export default {
         (res) => {
           this.userData = res
           this.userData.userId = params.userId
+          this.userData.headImg = res.headImg ? JSON.parse(res.headImg) : [] 
         }
       )
     },
