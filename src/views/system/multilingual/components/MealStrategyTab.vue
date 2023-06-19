@@ -107,8 +107,8 @@ export default {
             let data = {
                 condition: {
                     merchantId: this.userInfo.merchantId,
-                    name: val?.mealname || '',
-                    strategyName: val?.stratename || ''
+                    mealName: val?.mealname || '',
+                    name: val?.stratename || ''
                 },
                 ...this.pageVO
             }
