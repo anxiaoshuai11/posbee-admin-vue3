@@ -1,31 +1,41 @@
 <template>
     <div class="mt-2 px-2">
-        <el-table :data="tableData" row-key="id" v-if="showTable">
-            <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
-                <template #header>
-                    <div class="d-flex align-items-center">
-                        <div class="mr-2">{{ item.name }}</div>
-                        <div v-if="item.name !== 'key'">
-                            <el-dropdown trigger="click">
-                                <span class="el-dropdown-link">
-                                    <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
-                                </span>
-                                <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(item)">{{ $t('inputDefaultLang') }}</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty') }}</el-dropdown-item>
-                                </el-dropdown-menu>
-                            </el-dropdown>
+        <validation-observer ref="dineInput">
+            <el-table :data="tableData" row-key="id" v-if="showTable">
+                <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
+                    <template #header>
+                        <div class="d-flex align-items-center">
+                            <div class="mr-2">{{ item.name }}</div>
+                            <div v-if="item.name !== 'key'">
+                                <el-dropdown trigger="click">
+                                    <span class="el-dropdown-link">
+                                        <feather-icon icon="MoreVerticalIcon" size="16"
+                                            class="text-body align-middle mr-25" />
+                                    </span>
+                                    <el-dropdown-menu slot="dropdown">
+                                        <el-dropdown-item @click.native="handleReset(item)">{{ $t('inputDefaultLang')
+                                        }}</el-dropdown-item>
+                                        <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty')
+                                        }}</el-dropdown-item>
+                                    </el-dropdown-menu>
+                                </el-dropdown>
+                            </div>
                         </div>
-                    </div>
-                </template>
-                <template slot-scope="scope">
-                    <b-form-input v-if="item.name !== 'key'" v-model="scope.row[item.id]"
-                        @keyup.enter.native="onKeyup(scope.row.keyId, item.id,scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
-                    <div v-else>{{ scope.row.name }}</div>
+                    </template>
+                    <template slot-scope="scope">
+                        <validation-provider v-if="item.name !== 'key'" #default="{ errors }" name="field"
+                            :vid="scope.row[item.id]" rules="max:50">
+                            <b-form-input v-model="scope.row[item.id]"
+                                @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
+                            </b-form-input>
+                            <small class="text-danger">{{ errors[0] }}</small>
+                        </validation-provider>
+                        <div v-else>{{ scope.row.name }}</div>
 
-                </template>
-            </el-table-column>
-        </el-table>
+                    </template>
+                </el-table-column>
+            </el-table>
+        </validation-observer>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
     </div>
@@ -54,7 +64,7 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
-            showTable:true
+            showTable: true
 
         };
     },
@@ -68,7 +78,7 @@ export default {
             this.tableColumns = [{ name: 'key', key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
             setTimeout(() => {
                 this.showTable = true
-            }, 100); 
+            }, 100);
         },
     },
     mounted() {
@@ -129,30 +139,35 @@ export default {
             return b
         },
         onKeyup(rowId, colId, cellId, val) {
-            if (cellId) {
-                let data = {
-                    id: cellId,
-                    keyId: rowId,
-                    keyType: 8,
-                    languageId: colId,
-                    merchantId: this.userInfo.merchantId,
-                    value: val
+            this.$refs.chargingInput.validate().then(success => {
+                if (!success) {
+                    return
                 }
-                langue_cell_update(data).then(res => {
-                    this.$message.success()
-                })
-            } else {
-                let data = {
-                    keyId: rowId,
-                    keyType: 8,
-                    languageId: colId,
-                    merchantId: this.userInfo.merchantId,
-                    value: val
+                if (cellId) {
+                    let data = {
+                        id: cellId,
+                        keyId: rowId,
+                        keyType: 8,
+                        languageId: colId,
+                        merchantId: this.userInfo.merchantId,
+                        value: val
+                    }
+                    langue_cell_update(data).then(res => {
+                        this.$message.success()
+                    })
+                } else {
+                    let data = {
+                        keyId: rowId,
+                        keyType: 8,
+                        languageId: colId,
+                        merchantId: this.userInfo.merchantId,
+                        value: val
+                    }
+                    langue_cell_create(data).then(res => {
+                        this.$message.success()
+                    })
                 }
-                langue_cell_create(data).then(res => {
-                    this.$message.success()
-                })
-            }
+            })
 
         },
         paginationFun(val) {

@@ -18,7 +18,7 @@
                 <!--餐品名称-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2 || meunTabIndex === 3 || meunTabIndex === 4">
                     <b-form-group :label="$t('mealName')">
-                        <b-form-input v-model="form.mealname" :placeholder="$t('placeholder.inputmenugroupName')" />
+                        <b-form-input v-model="form.mealname" :placeholder="$t('placeholder.inputMealName')" />
                     </b-form-group>
                 </b-col>
                 <!--菜单名称 下拉框-->
