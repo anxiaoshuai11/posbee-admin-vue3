@@ -58,7 +58,7 @@
                 }).then(res => {
                     // 密码验证成功后返回的code
                     this.$emit('onSuccess', res)
-                    this.$message.success()
+                    // this.$message.success()
                     this.submitLoading = false
                     this.visible = false
                     this.password = ''
