@@ -1,8 +1,8 @@
 <template>
-    <div class="mt-2 px-2" v-cloak>
+    <div class="mt-2 px-2">
         <validation-observer ref="chargingInput">
-            <el-table :data="tableData" row-key="rowId" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-                default-expand-all v-if="showTable">
+            <el-table :data="tableData" row-key="rowId" default-expand-all
+                 v-if="showTable">
                 <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                     <template #header>
                         <div class="d-flex align-items-center">
@@ -27,21 +27,21 @@
                     <template slot-scope="scope">
                         <validation-provider v-if="item.name !== $t('defalutContent')" #default="{ errors }" name="field"
                             :vid="scope.row[item.id]" rules="max:100">
-                            <b-form-input v-model="scope.row[item.id]"
+                            <b-form-input v-model="scope.row[item.id]" :id="scope.row[item.id]"
                                 @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row.optionId, scope.row[`${item.id}_id`], scope.row[item.id])">
                             </b-form-input>
+                            
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
-                        <div v-else> {{ scope.row.name }}
+                        <div v-else :class="spanClassFun(scope.row.children)">
+                            <span>{{ scope.row.name }}</span>
 
-                            <el-popover width="250"
-                                v-if="spancellNum(tableData)[scope.row.name] && spancellNum(tableData)[scope.row.name] > 1"
-                                placement="top" trigger="hover">
-                                <!-- 关联了{{ spanCellPath(scope.row.paths).length }}个菜单分组:  -->
-                                <h6 class="pt-1">{{ langReplace($t('showRelated'),
-                                    String(spanCellPath(scope.row.paths).length)) }}</h6>
-                                <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index"
-                                    :data-id="curUpdateKey" class="text-primary mb-1">{{ el }}</div>
+                            <el-popover width="250" v-if="scope.row.paths.length !== 0 " placement="top" trigger="hover">
+                                <h6 class="pt-1">{{ langReplace($t('showRelatedMeal'),
+                                    String(scope.row.paths.length)) }}</h6>
+
+                                <div v-for="(el, index) in scope.row.paths" :key="index" :data-id="curUpdateKey"
+                                    class="text-primary mb-1">{{ el[0] }}</div>
                                 <div slot="reference" class="popover-icon ml-8"></div>
                             </el-popover>
                         </div>
@@ -74,8 +74,7 @@ export default {
                 pageSize: 10
             },
             curUpdateKey: '',
-            showTable: true
-
+            showTable: true,
         };
     },
     watch: {
@@ -143,7 +142,7 @@ export default {
                         obj.name = item.name; // 口味加料库名称
                         obj.keyId = item.id // 口味加料库id
                         obj.paths = item.paths // 关联
-                        obj.rowId = Date.now() + (Math.random() * 3 + 1) // 树形节点id
+                        obj.rowId = Math.random().toString().substring(3,Date.now().toString(36)) // 树形节点id
                         obj.children = []
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
@@ -158,7 +157,7 @@ export default {
                             ob.name = cc.optionName; // 选项集名称
                             ob.optionId = cc.optionId // 选项集id
                             ob.paths = cc.paths
-                            ob.rowId = Date.now() + (Math.random() * 2 + 1)
+                            ob.rowId =  Math.random().toString().substring(3,Date.now().toString(36))
                             cc.languageList.forEach(a => {
                                 ob[String(a.languageId)] = a.value;
                                 ob[String(`${a.languageId}_id`)] = a.id;
@@ -169,7 +168,7 @@ export default {
                     });
 
                     this.tableData = tableList
-
+                    console.log(this.tableData);
 
                 }
             }).catch(err => {
@@ -262,30 +261,8 @@ export default {
             })
 
         },
-        spancellNum(arr) {
-            const obj = {}
-            arr.forEach(item => {
-                if (obj[item.name]) {
-                    obj[item.name]++
-                } else {
-                    obj[item.name] = 1
-                }
-                return obj
-            })
-            return obj
-        },
-        spanCellPath(val) {
-            if (!val) {
-                val = []
-            }
-            let arr = val.map(item => {
-                let str = ''
-                item.map(el => {
-                    return str += el + '/'
-                })
-                return str.substring(0, str.length - 1)
-            })
-            return arr
+        spanClassFun(children) {
+            return children ? '' :  'pl-40'
         }
     }
 }
@@ -294,22 +271,12 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-::v-deep .el-table .cell {
-    display: flex !important;
-}
-
 ::v-deep .el-table__expand-icon {
     display: none !important;
 }
 
-::v-deep .el-table td.el-table_cell div {
+::v-deep .el-table td.el-table__cell div[data-v-7fe58283] {
     display: flex !important;
     align-items: center !important;
-}
-
-
-
-[v-cloak] {
-    display: none !important;
 }
 </style>

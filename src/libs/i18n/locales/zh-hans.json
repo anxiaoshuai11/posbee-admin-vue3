@@ -652,6 +652,7 @@
   "inputDefaultLang":"填入默认语言",
   "empty":"清空",
   "showRelated":"关联了{xx}个菜单分组：",
+  "showRelatedMeal":"关联了{xx}个餐品：",
   "confirmEmptyContent":"确认要清空【{xx}】输入框内容？",
   "confirmInputContent":"【{xx}】确认要填入默认语言？",
   "language":"语言",

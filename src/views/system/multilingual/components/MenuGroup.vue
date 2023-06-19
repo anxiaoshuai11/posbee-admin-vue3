@@ -31,7 +31,7 @@
                             </b-form-input>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
-                        <div v-else :class="spanClassFun(scope.row.childMenuLevel)" class="d-flex">
+                        <div v-else :class="spanClassFun(scope.row.childMenuLevel)">
                             {{ scope.row.childMenuName }}
 
                             <el-popover :title="$t('relateMenuAndGroup')" width="200"
@@ -260,11 +260,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-::v-deep .el-table .cell {
-    display: flex !important;
+::v-deep .el-table__expand-icon {
+    display: none !important;
 }
 
-::v-deep .el-table td.el-table_cell div {
+::v-deep .el-table td.el-table__cell div[data-v-15a50b3f] {
     display: flex !important;
     align-items: center !important;
 }
