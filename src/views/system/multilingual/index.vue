@@ -9,7 +9,9 @@
                     @click="exportFun" :loadingText="$t('exporting')">
                 </SubmitButton>
                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" class="ml-20"
-                    @click.stop="$refs.EffectiveDate.visible = true">发布更新
+                    @click.stop="$refs.EffectiveDate.visible = true">
+                     <div>{{$t('publishUpdate')}}</div> 
+                     <small class="pt-1">{{publiceTime}}</small>
                 </b-button>
             </div>
         </div>
@@ -42,6 +44,8 @@ import { language_export } from '@/api/modules/language'
 import { exportFileFun } from '@/utils/export'
 import { mapState } from 'vuex'
 import EffectiveDate from '../../product/components/EffectiveDate.vue'
+import { publish_updates_detail } from '@/api/modules/product'
+import { formatAMPM} from '@/utils/time'
 
 export default {
     components: {
@@ -62,10 +66,14 @@ export default {
             ],
             activeIndex: 0,
             exportLoading: false,
+            publiceTime:''
         };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
+    },
+    mounted(){
+        this.getPubilceTime()
     },
     methods: {
         languageManager() {
@@ -87,6 +95,11 @@ export default {
             } else if (val === 1) {
                 this.$refs.dingStyle.getList()
             }
+        },
+        getPubilceTime(){
+            publish_updates_detail(this.merchantDetail.merchantId).then(res =>{
+                this.publiceTime = formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM')
+            })
         }
     }
 }
