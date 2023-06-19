@@ -13,9 +13,9 @@
                                             class="text-body align-middle mr-25" />
                                     </span>
                                     <el-dropdown-menu slot="dropdown">
-                                        <el-dropdown-item @click.native="handleReset(item.id)">{{
+                                        <el-dropdown-item @click.native="handleReset(item)">{{
                                             $t('inputDefaultLang') }}</el-dropdown-item>
-                                        <el-dropdown-item @click.native="handleEmpty(item.id)">{{ $t('empty')
+                                        <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty')
                                         }}</el-dropdown-item>
                                     </el-dropdown-menu>
                                 </el-dropdown>

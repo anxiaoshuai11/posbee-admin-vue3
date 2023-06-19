@@ -142,7 +142,7 @@ export default {
                         obj.name = item.name; // 口味加料库名称
                         obj.keyId = item.id // 口味加料库id
                         obj.paths = item.paths // 关联
-                        obj.rowId = Math.random().toString().substring(3,Date.now().toString(36)) // 树形节点id
+                        obj.rowId = Math.random().toString().toString(36).slice(2) // 树形节点id
                         obj.children = []
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
@@ -157,7 +157,7 @@ export default {
                             ob.name = cc.optionName; // 选项集名称
                             ob.optionId = cc.optionId // 选项集id
                             ob.paths = cc.paths
-                            ob.rowId =  Math.random().toString().substring(3,Date.now().toString(36))
+                            ob.rowId =  Math.random().toString().toString(36).slice(3)
                             cc.languageList.forEach(a => {
                                 ob[String(a.languageId)] = a.value;
                                 ob[String(`${a.languageId}_id`)] = a.id;
