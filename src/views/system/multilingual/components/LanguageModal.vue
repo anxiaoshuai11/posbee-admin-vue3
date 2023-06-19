@@ -1,5 +1,6 @@
 <template>
-    <Modal v-model="visible" :title="$t('manageLang')" size="lg" :cancel-text="$t('cancel')" @confirm="submitFun" @cancel="visible = false">
+    <Modal v-model="visible" :title="$t('manageLang')" size="lg" :cancel-text="$t('cancel')" @confirm="submitFun"
+        @cancel="visible = false">
         <b-row class="d-flex justify-content-center my-20">
             <b-col lg="9" md="10" sm="12">
                 <div class="font-weight-bolder">{{ $t('language') }}</div>
@@ -10,7 +11,8 @@
                         <div class="drag-item" v-for="(item, rowIndex) in sortList" :key="rowIndex">
                             <feather-icon icon="ListIcon" size="32" class="cursor-pointer" />
                             <b-input-group class="mx-20">
-                                <b-form-input maxlength="50" v-model="item.name" :placeholder="$t('placeholder.inputDes')" />
+                                <b-form-input maxlength="50" v-model="item.name"
+                                    :placeholder="$t('placeholder.inputDes')" />
                                 <b-input-group-append>
                                     <b-dropdown :text="setLangText(item.code)" variant="outline-primary">
                                         <b-dropdown-item v-for="(option, opIndex) in codeOptions" :key="opIndex"
@@ -21,7 +23,8 @@
                             </b-input-group>
                             <div class="d-flex align-items-center ml-12">
                                 <PlusIcon @click="addBtn(rowIndex)"></PlusIcon>
-                                <XIcon class="ml-12" @click="deleteBtn(rowIndex, item.id)"></XIcon>
+                                <XIcon class="ml-12" v-if="sortList.length > 1" @click="deleteBtn(rowIndex)">
+                                </XIcon>
                             </div>
                         </div>
                     </draggable>
@@ -56,6 +59,7 @@ export default {
                 //     name: '',
                 // }
             ],
+            dels: []
         }
     },
     computed: {
@@ -87,13 +91,9 @@ export default {
             })
         }
         ,
-        deleteBtn(index,id) {
-            if(id){
-                language_remove([id]).then(res =>{
-                    this.$message.success()
-                })
-            }
-            this.sortList.splice(index, 1)
+        deleteBtn(index) {
+            let ids = this.sortList.splice(index, 1)
+            this.dels.push(ids[0])
         }
         ,
         selectLanguageFun(option, rowIndex) {
@@ -135,26 +135,36 @@ export default {
         ,
         submitFun({ showSubmitLoading }) {
             showSubmitLoading(true)
-            //过滤掉没选择语言的
-            let list = this.sortList.filter(item => {
-                return item.code
-            })
-            list = list.map((item, index) => {
-                if (!item.name) {
-                    item.name = this.codeOptions.find(option => option.code === item.code)?.name
-                }
-                return {
-                    ...item,
-                    sort: index
-                }
-            })
-            language_create(list).then(res => {
-                showSubmitLoading(false)
-                this.visible = false
-                this.$message.success()
-            }).catch(err => {
-                showSubmitLoading(false)
-            })
+            if (this.dels.length) {
+                console.log(ids, 'ids');
+                let ids = this.dels.map(item => item.id).filter(el => el)
+                language_remove(ids).then(res => {
+                    this.$message.success()
+                    this.dels = []
+                    showSubmitLoading(false)
+                })
+            } else {
+                //过滤掉没选择语言的
+                let list = this.sortList.filter(item => {
+                    return item.code
+                })
+                list = list.map((item, index) => {
+                    if (!item.name) {
+                        item.name = this.codeOptions.find(option => option.code === item.code)?.name
+                    }
+                    return {
+                        ...item,
+                        sort: index
+                    }
+                })
+                language_create(list).then(res => {
+                    showSubmitLoading(false)
+                    this.visible = false
+                    this.$message.success()
+                }).catch(err => {
+                    showSubmitLoading(false)
+                })
+            }
         }
     }
     ,
