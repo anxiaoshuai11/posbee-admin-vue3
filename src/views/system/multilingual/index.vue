@@ -3,16 +3,19 @@
         <div class="w-100 px-40 pt-40 d-flex justify-content-between">
             <SubTitle :title="$t('multilang')"></SubTitle>
             <div>
-                <b-button variant="primary" class="mr-20 px-40" @click="$refs.ImportPopup.visible = true">{{$t('import')}}
+                <b-button variant="primary" class="mr-20 px-40" @click="$refs.ImportPopup.visible = true">{{ $t('import') }}
                 </b-button>
-                <SubmitButton :text="$t('export')" class="px-40" variant="success" :loading="exportLoading" @click="exportFun"
-                    :loadingText="$t('exporting')">
+                <SubmitButton :text="$t('export')" class="px-40" variant="success" :loading="exportLoading"
+                    @click="exportFun" :loadingText="$t('exporting')">
                 </SubmitButton>
+                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" class="ml-20"
+                    @click.stop="$refs.EffectiveDate.visible = true">发布更新
+                </b-button>
             </div>
         </div>
         <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3" @update:activeIndex="tabChange">
             <template slot="right">
-                <b-button variant="outline-secondary" @click="languageManager">{{$t('manageLang')}}</b-button>
+                <b-button variant="outline-secondary" @click="languageManager">{{ $t('manageLang') }}</b-button>
             </template>
         </Tab>
         <!-- 菜单 -->
@@ -23,7 +26,10 @@
         <QuickTasb v-show="activeIndex === 2 || activeIndex === 3" :activeIndex="activeIndex"></QuickTasb>
         <!-- 管理语言 -->
         <LanguageModal ref="languageModal"></LanguageModal>
+        <!-- 导入 -->
         <ImportPopup ref="ImportPopup"></ImportPopup>
+        <!--发布更新-->
+        <EffectiveDate ref="EffectiveDate"></EffectiveDate>
     </div>
 </template>
 <script>
@@ -35,6 +41,7 @@ import ImportPopup from '../components/ImportPopup'
 import { language_export } from '@/api/modules/language'
 import { exportFileFun } from '@/utils/export'
 import { mapState } from 'vuex'
+import EffectiveDate from '../../product/components/EffectiveDate.vue'
 
 export default {
     components: {
@@ -42,7 +49,8 @@ export default {
         Dingstyle,
         LanguageModal,
         ImportPopup,
-        QuickTasb
+        QuickTasb,
+        EffectiveDate
     },
     data() {
         return {
@@ -73,10 +81,10 @@ export default {
                 this.exportLoading = false
             })
         },
-        tabChange(val){
-            if(val === 0){
+        tabChange(val) {
+            if (val === 0) {
                 this.$refs.menutab.$refs.menutab.getList()
-            }else if(val === 1){
+            } else if (val === 1) {
                 this.$refs.dingStyle.getList()
             }
         }
