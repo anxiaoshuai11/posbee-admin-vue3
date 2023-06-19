@@ -25,7 +25,7 @@
                     <template slot-scope="scope">
                         <validation-provider v-if="item.name !== $t('defalutContent')" #default="{ errors }" name="field" :vid="scope.row[item.id]" rules="max:100">
                             <b-form-input v-model="scope.row[item.id]"
-                                @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
+                                @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
                             </b-form-input>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>

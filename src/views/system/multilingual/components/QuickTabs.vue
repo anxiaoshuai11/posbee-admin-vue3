@@ -46,7 +46,7 @@
                         <validation-provider v-if="activeIndex === 2" #default="{ errors }" name="field" :vid="scope.row[item.id]" rules="max:50">
                             <b-form-group v-if="item.name !== $t('defalutContent')">
                                 <b-form-input v-model="scope.row[item.id]"
-                                    @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
+                                    @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
                                 </b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
@@ -55,7 +55,7 @@
                         <validation-provider v-else-if="activeIndex === 3" #default="{ errors }" name="field" :vid="scope.row[item.id]" rules="max:100">
                             <b-form-group v-if="item.name !== $t('defalutContent')">
                                 <b-form-input v-model="scope.row[item.id]"
-                                    @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
+                                    @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
                                 </b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
