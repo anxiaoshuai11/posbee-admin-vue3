@@ -114,7 +114,9 @@ export default {
             }, 100);
         },
         activeIndex(newVal) {
-            this.getTableColumn()
+            if(newVal === 2 || newVal === 3){
+                this.getTableColumn()
+            }
         }
     },
     mounted() {

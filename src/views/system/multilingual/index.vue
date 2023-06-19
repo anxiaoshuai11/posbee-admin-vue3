@@ -10,15 +10,15 @@
                 </SubmitButton>
             </div>
         </div>
-        <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3">
+        <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3" @update:activeIndex="tabChange">
             <template slot="right">
                 <b-button variant="outline-secondary" @click="languageManager">{{$t('manageLang')}}</b-button>
             </template>
         </Tab>
         <!-- 菜单 -->
-        <MenuTab v-show="activeIndex === 0"></MenuTab>
+        <MenuTab v-show="activeIndex === 0" ref="menutab"></MenuTab>
         <!-- 就餐方式  -->
-        <Dingstyle v-show="activeIndex === 1"></Dingstyle>
+        <Dingstyle v-show="activeIndex === 1" ref="dingStyle"></Dingstyle>
         <!-- 快速备注 退款原因 -->
         <QuickTasb v-show="activeIndex === 2 || activeIndex === 3" :activeIndex="activeIndex"></QuickTasb>
         <!-- 管理语言 -->
@@ -73,6 +73,13 @@ export default {
                 this.exportLoading = false
             })
         },
+        tabChange(val){
+            if(val === 0){
+                this.$refs.menutab.$refs.menutab.getList()
+            }else if(val === 1){
+                this.$refs.dingStyle.getList()
+            }
+        }
     }
 }
 </script>
