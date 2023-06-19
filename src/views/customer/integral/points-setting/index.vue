@@ -30,11 +30,11 @@
             <!-- 设定时间 -->
             <validation-observer #default="{ invalid }">
                 <div v-show="obtainType === '2'">
-                    <validation-provider #default="{ errors }" name="obtainTime" rules="required|postiveinteger">
+                    <validation-provider #default="{ errors }" name="obtainTime" rules="required|positive|integer">
                         <b-input-group :append="$t('hours')" class="input-group-merge w-112 mt-2">
                             <!--时长-->
                             <b-form-input type="number" v-model="obtainTime" :placeholder="$t('duration')"
-                                onkeyup="value = value.replace(/[^\d]/g,'')" />
+                            onkeyup="value = value.replace(/[^\d]/g,'')" />
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
@@ -98,7 +98,7 @@
                 <validation-provider #default="{ errors }" name="expireTime" rules="required">
                     <b-form-group>
                         <el-date-picker v-model="expireTime" type="date" format="MM/dd [11:59PM]"
-                            value-format="yyyy-MM-dd [23:59:59]">
+                            value-format="yyyy-MM-dd [23:59:59]" :picker-options="{ disabledDate: selectYear }">
                         </el-date-picker>
                     </b-form-group>
                     <small class="text-danger">{{ errors[0] }}</small>
@@ -148,7 +148,7 @@ export default {
             expireType: '1',
             //默认开启  退款自动扣除积分
             orderRefundDeductEnable: true,
-            redeemEnable: true,
+            redeemEnable: true
         }
     },
     computed: {
@@ -170,7 +170,8 @@ export default {
                 expireType: this.expireType ? Number(this.expireType) : 1,
                 expireTime: timeStamp(this.expireTime),
             }
-            console.log(data, 'data', this.expireTime);
+            console.log(data, '保存data', this.expireTime);
+
             point_setting_post(data).then(res => {
                 this.$message.success()
                 this.getSetting()
@@ -193,6 +194,8 @@ export default {
                 this.expireType = JSON.stringify(res.expireType)
                 this.expireTime = format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss')
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1
+
+                console.log(res.expireTime, '获取时间', format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss'));
             })
 
         },
@@ -232,6 +235,16 @@ export default {
             }
 
         },
+        selectYear(time) {
+            let month = time.getMonth() + 1
+            let day = time.getDate()
+            if (month == 2) {
+                if (day == 29) {
+                    return true
+                }
+            }
+            return false
+        }
 
     }
 }

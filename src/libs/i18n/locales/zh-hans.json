@@ -399,7 +399,8 @@
     "integralInput":"请输入姓名/手机号/邮箱",
     "howMoneyGet":"多少钱获取积分",
     "howMoneyCut":"多少积分抵扣一块钱",
-    "enterCustomerPhone":"必填，正确的客户手机号"
+    "enterCustomerPhone":"必填，正确的客户手机号",
+    "relatedOrderNumber":"请输入相关订单号信息"
   },
   "enterDeviceCodeMobile": "输入接收设备码的手机号码",
 
@@ -798,6 +799,7 @@
   "increase":"增加",
   "reduce":"减少",
   "customer404":"该客户不存在",
+  "userReducepointTip":"减少的积分数不能超过客户剩余的积分",
   "customerList":"客户列表",
   "integrateSystem":"积分系统",
   "integrateDetail":"积分明细",
@@ -817,5 +819,6 @@
   "saleClass":"销售分类",
   "userDetail":"客户详情",
   "lookOrder":"查看订单",
-  "allMethods":"全部方式"
+  "allMethods":"全部方式",
+  "relatedOrder":"关联订单"
 }

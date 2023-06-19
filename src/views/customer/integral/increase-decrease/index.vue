@@ -1,51 +1,60 @@
 <template>
     <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28 p-40">
         <validation-observer ref="integralForm" #default="{ invalid }">
-            <b-form  @submit.prevent="onSubmit">
+            <b-form @submit.prevent="onSubmit">
                 <b-row>
                     <b-col cols="12" md="4">
-                        <b-form-group :label="$t('customerMobile')">
-                            <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" rules="required">
-                                <b-form-input v-model="mobile" type="number" required :placeholder="$t('placeholder.enterCustomerPhone')"
-                                    @blur="onFocus"></b-form-input>
+                        <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile"
+                            :rules="`${ customerInfo ? 'required|mobileLimit:user' : 'required|mobileLimit'}`">
+                            <b-form-group :label="$t('customerMobile')">
+                                <b-form-input v-model="mobile" type="number" id="mobile"
+                                    :placeholder="$t('placeholder.enterCustomerPhone')" @blur="onFocus"></b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
-                            </validation-provider>
-                        </b-form-group>
+                            </b-form-group>
+                        </validation-provider>
                     </b-col>
                     <b-col>
+                        <validation-provider #default="{ errors }" :name="$t('user')" vid="user">
                         <span class="form-text color695AFF mt-3" v-if="customerInfo">
-                            {{ customerInfo.username }}({{ $t('excess')}}{{ customerInfo.totalPoints ? customerInfo.totalPoints : 0 }})
+                            {{ customerInfo.username }}({{ $t('excess') }}{{ customerInfo.totalPoints ?
+                                customerInfo.totalPoints : 0 }})
                         </span>
-                    </b-col>
-                </b-row>
-                <b-row>
-                    <b-col cols="12" md="4">
-                        <b-form-group class="mt-1" :label="$t('addAndReduceType')">
-                            <v-select v-model="orderStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                                label="label" :options="orderStatusOPtions" :clearable="false" />
-                        </b-form-group>
-                    </b-col>
-                </b-row>
-                <b-row>
-                    <b-col cols="12" md="4">
-                        <b-form-group :label="$t('inteValue')">
-                            <validation-provider #default="{ errors }" name="points" vid="points"
-                                rules="required|positive|integer">
-                                <b-form-input v-model="points" type="number" required :placeholder="$t('inteValue')"></b-form-input>
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </validation-provider>
-                        </b-form-group>
-                    </b-col>
-                </b-row>
-                <b-row>
-                    <b-col cols="12" md="4">
-                        <b-form-group :label="$t('remark')">
-                            <b-form-input v-model="note" required :placeholder="$t('remarkExplain')"></b-form-input>
-                        </b-form-group>
+                        </validation-provider>
                     </b-col>
                 </b-row>
 
-                <b-button class="mt-2 w-94" variant="primary" :disabled="invalid"  type="submit">{{ $t('save') }}</b-button>
+                <b-row>
+                    <b-col cols="12" md="4">
+                        <b-form-group class="mt-1" :label="$t('addAndReduceType')">
+                            <v-select v-model="addAndSubType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                label="label" :options="addAndSubTypeOPtions" :clearable="false" @input="handleChange" />
+                        </b-form-group>
+                    </b-col>
+                </b-row>
+                <b-row>
+                    <b-col cols="12" md="4">
+                        <validation-provider #default="{ errors }" name="points" vid="points"
+                            rules="required|positive|integer|reduceLimit">
+                            <b-form-group :label="$t('inteValue')">
+                                <b-form-input v-model="points" type="number" id="points"
+                                    :placeholder="$t('inteValue')"></b-form-input>
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </b-form-group>
+                        </validation-provider>
+                    </b-col>
+                </b-row>
+                <b-row>
+                    <b-col cols="12" md="4">
+                        <validation-provider #default="{ errors }" name="points" vid="points" rules="max:500">
+                            <b-form-group :label="$t('remark')">
+                                <b-form-input v-model="note" :placeholder="$t('remarkExplain')"></b-form-input>
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </b-form-group>
+                        </validation-provider>
+                    </b-col>
+                </b-row>
+
+                <b-button class="mt-2 w-94" variant="primary" :disabled="invalid" type="submit">{{ $t('save') }}</b-button>
             </b-form>
         </validation-observer>
     </div>
@@ -64,11 +73,11 @@ export default {
             note: '',
             points: '',
             mobile: '',
-            orderStatusOPtions: [
+            addAndSubTypeOPtions: [
                 { label: this.$t('increase'), value: 1 },
                 { label: this.$t('reduce'), value: 2 }
             ],
-            orderStatus: { label: this.$t('increase'), value: 1 },
+            addAndSubType: { label: this.$t('increase'), value: 1 },
             customerInfo: null
 
         }
@@ -76,9 +85,21 @@ export default {
     computed: {
         ...mapState('user', ['userInfo']),
         creaseType() {
-            let obj = this.orderStatusOPtions.find(item => item.label === this.orderStatus.label)
+            let obj = this.addAndSubTypeOPtions.find(item => item.label === this.addAndSubType.label)
             return obj?.value || null
         }
+    },
+    watch: {
+        creaseType(val) {
+            this.reduceLimit()
+        },
+        customerInfo(val) {
+            this.userMobliLimit()
+        }
+    },
+    mounted() {
+        this.reduceLimit()
+        this.userMobliLimit()
     },
     methods: {
         // 失焦 获取客户积分
@@ -92,18 +113,13 @@ export default {
             }
             point_user_mobile(params).then(res => {
                 if (res) {
-                    this.$message.success()
                     this.customerInfo = res
                 } else {
-                    this.$message.show({
-                        title: this.$t('customer404'),
-                        icon: 'none',
-                        variant: 'secondary'
-                    })
+                    this.customerInfo = ''
                 }
-
             })
         },
+
         onSubmit() {
             this.$refs.integralForm.validate().then(success => {
                 if (success) {
@@ -116,10 +132,10 @@ export default {
                         return
                     }
                     let points = '';
-                    if(this.creaseType === 2){ // 减少
+                    if (this.creaseType === 2) { // 减少
                         points = -Number(this.points)
                         console.log(-Number(this.points), '积分');
-                    }else if(this.creaseType === 1){ // 增加
+                    } else if (this.creaseType === 1) { // 增加
                         points = Number(this.points)
                     }
                     let data = {
@@ -128,6 +144,7 @@ export default {
                         points: points,
                         note: this.note
                     }
+                    return
                     point_option_post(data).then(res => {
                         this.$message.success()
                         this.onFocus()
@@ -137,6 +154,38 @@ export default {
 
 
         },
+        reduceLimit() {
+            this.$extend('reduceLimit', {
+                validate: (val) => {
+                    if (!this.customerInfo) {
+                        return false
+                    }
+                    let userP = this.customerInfo.totalPoints
+                    if (this.creaseType === 2) {
+                        return val > userP ? false : true
+                    } else {
+                        return true
+                    }
+                },
+                message: this.$t('userReducepointTip')
+            })
+        },
+        userMobliLimit() {
+            this.$extend('mobileLimit', {
+                params: ['target'],
+                validate: (val, { target }) => {
+                    if(target){
+                        return true
+                    }else{
+                        return false
+                    }
+                },
+                message: this.$t('customer404')
+            })
+        },
+        handleChange() {
+            this.points = ''
+        }
     }
 }
 </script>

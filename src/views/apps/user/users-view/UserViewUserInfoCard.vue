@@ -6,8 +6,7 @@
             <b-row class="mt-1">
                 <b-col cols="12" xl="12">
                     <div class="d-flex justify-content-start">
-                        <b-avatar :src="userData.avatar" :text="avatarText(userData.username)"
-                            :variant="`light-${resolveUserRoleVariant(userData.role)}`" size="104px" rounded />
+                        <PUpload :limit="1" :fileList.sync="userData.headImg" cropper autoUpload @autoUpload="handleAutoLoad" />
                         <div class="d-flex flex-column ml-3">
                             <div class="mb-1">
                                 <h4 class="mb-1 font-weight-bolder">
@@ -46,7 +45,7 @@
                                 <span class="font-weight-bold">{{ $t('birthday') }}</span>
                             </th>
                             <td class="pb-50 text-capitalize">
-                                {{ utc2currTime(userData.birthday) }}
+                                {{ userData.birthday }}
                             </td>
                         </tr>
                         <tr>
@@ -126,7 +125,7 @@ import UserEditModal from "../users-edit/UsersEdit.vue"
 import { avatarText } from '@core/utils/filter'
 import useUsersList from '../users-list/useUsersList'
 import { mapState, mapActions } from 'vuex'
-
+import { updateUserAvatar } from '@/api/modules/customer'
 export default {
     components: {
         UserEditModal
@@ -138,20 +137,20 @@ export default {
         },
     },
     computed: {
-        ...mapState('user', ['visitTimeObj']),
-        utc2currTime() {
-            return (timestr) => {
-                if (!timestr) return ''
-                const date =
-                    typeof timestr === 'number'
-                        ? timestr
-                        : new Date(timestr.replace(/-/g, '/')).getTime()
-                const { timeZone } = this.$store.state.user
-                return new Intl.DateTimeFormat('en-US', {
-                    dateStyle: 'medium',
-                }).format(new Date(date + timeZone * 60 * 60 * 1000))
-            }
-        },
+        ...mapState('user', ['visitTimeObj', 'merchantDetail']),
+        // utc2currTime() {
+        //     return (timestr) => {
+        //         if (!timestr) return ''
+        //         const date =
+        //             typeof timestr === 'number'
+        //                 ? timestr
+        //                 : new Date(timestr.replace(/-/g, '/')).getTime()
+        //         const { timeZone } = this.$store.state.user
+        //         return new Intl.DateTimeFormat('en-US', {
+        //             dateStyle: 'medium',
+        //         }).format(new Date(date + timeZone * 60 * 60 * 1000))
+        //     }
+        // },
         tableData() {
             return this.visitTimeObj.list || []
         },
@@ -177,6 +176,16 @@ export default {
             this.updateId = id
             this.$refs.editCustomerModal.getCustomerDetail(id)
             this.$refs.editCustomerModal.visible = true
+        },
+        handleAutoLoad(val) {
+            let data = {
+                headImg: JSON.stringify(this.userData.headImg),
+                merchantId: this.merchantDetail.merchantId,
+                userId: this.userData.id
+            }
+            updateUserAvatar(data).then(res => {
+                this.$message.success()
+            })
         }
         // startChat() {   //聊天跳转  本期不需要
         //     const contact = {
@@ -227,7 +236,7 @@ export default {
 }
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .visit-times-table {
     margin-top: 20px;
 }
@@ -238,5 +247,16 @@ export default {
 
 .usertable {
     line-height: 2.5rem;
+}
+
+::v-deep .el-upload--picture-card {
+    width: 104px !important;
+    height: 104px !important;
+    line-height: 104px !important;
+}
+
+::v-deep .el-upload-list--picture-card .el-upload-list__item {
+    width: 104px !important;
+    height: 104px !important;
 }
 </style>

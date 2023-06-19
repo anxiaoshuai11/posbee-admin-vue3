@@ -1,205 +1,223 @@
 <template>
-  <div class="default-card pb-24">
-    <!-- serch -->
-    <b-form class="px-40 pt-40">
-      <b-row>
-        <b-col cols="12" md="4">
-          <!--客户信息 / 关联订单-->
-          <b-form-group :label="$t('customerInfo')" label-for="input-default">
-            <b-form-input v-model="keyword" :placeholder="$t('placeholder.integralInput')" />
-          </b-form-group>
-        </b-col>
-        <b-col cols="12" md="4">
-          <!--操作类型-->
-          <b-form-group :label="$t('actionsType')" label-for="input-default">
-            <v-select v-model="earnType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-              :options="earnTypeOPtions" :clearable="false" />
-          </b-form-group>
-        </b-col>
-      </b-row>
-      <b-row>
-        <b-col class="d-flex align-items-center flex-wrap">
-          <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none" @change="mobileDateChange">
-          </MobileDatePicker>
-          <!--积分变动时间-->
-          <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
-            <!--开始日期 / 结束日期-->
-            <el-date-picker v-model="datePicker" type="datetimerange" style="width: 460px" align="right"
-              :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')" format="yyyy-MM-dd hh:mm:ss A"
-              :default-time="['12:00:00', '08:00:00']">
-            </el-date-picker>
-          </b-form-group>
-          <div class="ml-lg-4 ml-md-1 ml-sm-0">
-            <!--查询-->
-            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
-              {{ $t('query') }}
-            </b-button>
-            <!--重置-->
-            <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{
-              $t('reset') }}
-            </b-button>
-          </div>
-        </b-col>
-      </b-row>
-    </b-form>
+    <div class="default-card pb-24">
+        <!-- serch -->
+        <b-form class="px-40 pt-40">
+            <b-row>
+                <b-col cols="12" md="4">
+                    <!--客户信息-->
+                    <b-form-group :label="$t('customerInfo')" label-for="input-default">
+                        <b-form-input v-model="keyword" :placeholder="$t('placeholder.integralInput')" />
+                    </b-form-group>
+                </b-col>
+                <b-col cols="12" md="4">
+                    <!--关联订单-->
+                    <b-form-group :label="$t('relatedOrder')" label-for="input-default">
+                        <b-form-input v-model="orderSn" :placeholder="$t('placeholder.relatedOrderNumber')" />
+                    </b-form-group>
+                </b-col>
+                <b-col cols="12" md="4">
+                    <!--操作类型-->
+                    <b-form-group :label="$t('actionsType')" label-for="input-default">
+                        <v-select v-model="earnType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
+                            :options="earnTypeOPtions" :clearable="false" />
+                    </b-form-group>
+                </b-col>
+            </b-row>
+            <b-row>
+                <b-col class="d-flex align-items-center flex-wrap">
+                    <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
+                        @change="mobileDateChange">
+                    </MobileDatePicker>
+                    <!--积分变动时间-->
+                    <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
+                        <!--开始日期 / 结束日期-->
+                        <el-date-picker v-model="datePicker" type="datetimerange" style="width: 460px" align="right"
+                            :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
+                            format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
+                        </el-date-picker>
+                    </b-form-group>
+                    <div class="ml-lg-4 ml-md-1 ml-sm-0">
+                        <!--查询-->
+                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
+                            @click="queryList">
+                            {{ $t('query') }}
+                        </b-button>
+                        <!--重置-->
+                        <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{
+                            $t('reset') }}
+                        </b-button>
+                    </div>
+                </b-col>
+            </b-row>
+        </b-form>
 
-    <!-- table -->
-    <b-table ref="refUserListTable" class="position-relative" :items="list" responsive :fields="tableColumns"
-      primary-key="id" show-empty :empty-text="$t('tableNoData')">
-      <template v-slot:head(check)="{ item }">
-        <b-form-checkbox v-model="isCheckAll" @change=""></b-form-checkbox>
-      </template>
-      <template #cell(check)="{ item }">
-        <b-form-checkbox-group v-model="selectedArr" @change="checkboxChangeFun">
-          <b-form-checkbox :value="item.id"></b-form-checkbox>
-        </b-form-checkbox-group>
-      </template>
-      <!-- Column: User -->
-      <template #cell(customerInfo)="data">
-        <b-media vertical-align="center" style="align-items: center">
-          <template #aside>
-            <b-avatar size="32" :src="data.item.avatar" variant="light-primary" />
-          </template>
-          <div>{{ data.item.username }}</div>
-          <small class="text-muted">+{{ data.item.mobile }}</small>
-        </b-media>
-      </template>
-      <template #cell(createTime)="{ item }">
-        <div class="ws-noWrp">
-          <div class="color333">{{ item.createTime | formatAMPM() }}</div>
-        </div>
-      </template>
-      <template #cell(earnType)="{ item }">
-        {{ status[item.earnType] }}
-      </template>
-      <template #cell(points)="{ item }">
-        <div v-if="item.earnType === 1 || item.earnType === 3 || item.earnType === 5 || item.earnType === 6"> + {{
-          item.points }}</div>
-        <div v-else> - {{ item.points }}</div>
-      </template>
-      <template #cell(operationDetails)="{ item }">
-        <div v-if="item.earnType === 1"> {{ langReplace($t('rootActionIntegralAdd'), [item.operatorName, item.points,
-        item.note ? item.note : '']) }} </div>
-        <div v-else-if="item.earnType === 2"> {{ langReplace($t('rootActionIngeReduce'), [item.operatorName, item.points,
-        item.note ? item.note : '']) }} </div>
-        <div v-else-if="item.earnType === 3">{{ langReplace($t('orderGet'), [item.operatorId, item.points]) }} </div>
-        <div v-else-if="item.earnType === 4"> {{ langReplace($t('orderDCF'), [item.operatorId, item.points]) }}</div>
-        <div v-else-if="item.earnType === 5"> {{ langReplace($t('orderRefund'), [item.operatorId, item.points]) }}</div>
-        <div v-else-if="item.earnType === 6"> {{ langReplace($t('orderDCFRefund'), [ item.operatorId, item.points]) }}</div>
-          
-        <div v-else-if="item.earnType === 7"> {{ item.points }}{{ $t('pointPast') }}</div>
-      </template>
-    </b-table>
-    <Pagination :tableData="list" :totalRows="totalRows" @pagination="(val) => { }" />
+        <!-- table -->
+        <b-table ref="refUserListTable" class="position-relative" :items="tableData" responsive :fields="tableColumns"
+            primary-key="id" show-empty :empty-text="$t('tableNoData')">
+            <template v-slot:head(check)="{ item }">
+                <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+            </template>
+            <template #cell(check)="{ item }">
+                <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
+            </template>
+            <!-- Column: User -->
+            <template #cell(customerInfo)="data">
+                <b-media vertical-align="center" style="align-items: center">
+                    <template #aside>
+                        <b-avatar size="32" :src="data.item.avatar" variant="light-primary" />
+                    </template>
+                    <div>{{ data.item.username }}</div>
+                    <div class="color999">{{ data.item.mobile }}</div>
+                </b-media>
+            </template>
+            <template #cell(createTime)="{ item }">
+                <div class="ws-noWrp">
+                    <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+                </div>
+            </template>
+            <template #cell(earnType)="{ item }">
+                {{ selectDictLabel(earnTypeOPtions, item.earnType) }}
+            </template>
+            <template #cell(points)="{ item }">
+                <div v-if="item.earnType === 1 || item.earnType === 3 || item.earnType === 5 || item.earnType === 6"> {{
+                    item.points > 0 ? '+' + item.points : item.points }}</div>
+                <div v-else> {{ item.points }}</div>
+            </template>
+            <template #cell(operationDetails)="{ item }">
+                <div v-if="item.earnType === 1"> {{ langReplace($t('rootActionIntegralAdd'), [item.operatorName,
+                item.points,
+                item.note ? item.note : '']) }} </div>
+                <div v-else-if="item.earnType === 2"> {{ langReplace($t('rootActionIngeReduce'), [item.operatorName,
+                item.points,
+                item.note ? item.note : '']) }} </div>
+                <div v-else-if="item.earnType === 3">{{ langReplace($t('orderGet'), [item.operatorName, item.points]) }}
+                </div>
+                <div v-else-if="item.earnType === 4"> {{ langReplace($t('orderDCF'), [item.operatorName, item.points]) }}
+                </div>
+                <div v-else-if="item.earnType === 5"> {{ langReplace($t('orderRefund'), [item.operatorName, item.points]) }}
+                </div>
+                <div v-else-if="item.earnType === 6"> {{ langReplace($t('orderDCFRefund'), [item.operatorName, item.points])
+                }}
+                </div>
 
-  </div>
+                <div v-else-if="item.earnType === 7"> {{ item.points }}{{ $t('pointPast') }}</div>
+            </template>
+        </b-table>
+        <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+
+    </div>
 </template>
 <script>
 import vSelect from 'vue-select'
 import { mapState } from 'vuex'
+import { tableCheck } from '@/mixins/tableCheck'
 import { point_merchant_list } from '@/api/modules/customer'
 import { formatAMPM } from '@/utils/time'
 export default {
-  components: {
-    vSelect,
-  },
-  data() {
-    return {
-      keyword: '',
-      earnType: {},
-      pageVO: {
-        pageNum: 1,
-        pageSize: 10,
-      },
-      totalRows: 0,
-      datePicker: [],
-      list: [],
-      tableColumns: [
-        { key: 'check', label: '', width: '50px' },
-        { key: 'customerInfo', label: this.$t('customerInfo') },
-        { key: 'earnType', label: this.$t('actionsType') },
-        { key: 'points', label: this.$t('pointsChanges') },
-        { key: 'remainPoint', label: this.$t('excess') },
-        { key: 'createTime', label: this.$t('dayTime') },
-        { key: 'operationDetails', label: this.$t('operationDetails'), },
-      ],
-      isCheckAll: false,
-      selectedArr: [],
-      status: ['', this.$t('rootAdd'), this.$t('rootCut'), this.$t('orderACQ'), this.$t('orderUse'), this.$t('refundGet'), this.$t('orderUseBack'), this.$t('pastDue')],
-      earnTypeOPtions: [
-        { label: this.$t('rootAdd'), value: 1 },
-        { label: this.$t('rootCut'), value: 2 },
-        { label: this.$t('orderACQ'), value: 3 },
-        { label: this.$t('orderUse'), value: 4 },
-        { label: this.$t('refundGet'), value: 5 },
-        { label: this.$t('orderUseBack'), value: 6 },
-        { label: this.$t('pastDue'), value: 7 },
-      ]
-    };
-  },
-  filters: {
-    formatAMPM
-  },
-  computed: {
-    ...mapState('user', ['userInfo']),
-    earntype() {
-      let obj = this.earnTypeOPtions.find(item => item.label === this.earnType.label)
-      return obj?.value || ''
+    components: {
+        vSelect,
     },
-    startTime() {
-      if (this.datePicker?.length) {
-        return this.datePicker[0]?.getTime()
-      }
-      return null
+    mixins: [tableCheck],
+    data() {
+        return {
+            keyword: '',
+            orderSn: '',
+            earnType: {},
+            pageVO: {
+                pageNum: 1,
+                pageSize: 10,
+            },
+            totalRows: 0,
+            datePicker: [],
+            tableChecked: [],
+            tableData: [],
+            tableColumns: [
+                { key: 'check', label: '', width: '50px' },
+                { key: 'customerInfo', label: this.$t('customerInfo') },
+                { key: 'earnType', label: this.$t('actionsType') },
+                { key: 'points', label: this.$t('pointsChanges') },
+                { key: 'remainPoint', label: this.$t('excess') },
+                { key: 'createTime', label: this.$t('dayTime') },
+                { key: 'operationDetails', label: this.$t('operationDetails'), },
+            ],
+            earnTypeOPtions: [
+                { label: this.$t('rootAdd'), value: 1 },
+                { label: this.$t('rootCut'), value: 2 },
+                { label: this.$t('orderACQ'), value: 3 },
+                { label: this.$t('orderUse'), value: 4 },
+                { label: this.$t('refundGet'), value: 5 },
+                { label: this.$t('orderUseBack'), value: 6 },
+                { label: this.$t('pastDue'), value: 7 },
+            ]
+        };
     },
-    endTime() {
-      if (this.datePicker?.length) {
-        return this.datePicker[0]?.getTime()
-      }
-      return null
+    filters: {
+        formatAMPM
     },
-  },
-  mounted() {
-    this.getPointList()
-  },
-  methods: {
-    getPointList() {
-      let data = {
-        merchantId: this.userInfo.merchantId,
-        keyword: this.keyword,
-        startTime: this.startTime,
-        endTime: this.endTime,
-        earnType: this.earntype,
-        pageVO: this.pageVO
-      }
-      point_merchant_list(data).then((res) => {
-        this.totalRows = res.total
-        this.list = res.list
-      })
+    computed: {
+        ...mapState('user', ['userInfo']),
+        earntype() {
+            let obj = this.earnTypeOPtions.find(item => item.label === this.earnType.label)
+            return obj?.value || ''
+        },
+        startTime() {
+            if (this.datePicker?.length) {
+                return this.datePicker[0]?.getTime()
+            }
+            return null
+        },
+        endTime() {
+            if (this.datePicker?.length) {
+                return this.datePicker[1]?.getTime()
+            }
+            return null
+        },
     },
-    checkboxChangeFun() {
+    mounted() {
+        this.getPointList()
     },
-    queryList() {
-      this.getPointList()
-    },
-    resetSearchBtn() {
-      this.keyword = '',
-        this.datePicker = []
-      this.earnType = ''
-      this.pageVO = {
-        pageNum: 1,
-        pageSize: 10,
-      }
-      this.getPointList()
-    },
-    mobileDateChange() { }
-  }
+    methods: {
+        getPointList() {
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                keyword: this.keyword,
+                orderSn: this.orderSn,
+                startTime: this.startTime,
+                endTime: this.endTime,
+                earnType: this.earntype,
+                pageVO: this.pageVO
+            }
+            point_merchant_list(data).then((res) => {
+                this.totalRows = res.total
+                this.tableData = res.list
+            })
+        },
+        checkboxChangeFun() {
+        },
+        queryList() {
+            this.getPointList()
+        },
+        resetSearchBtn() {
+            this.keyword = '',
+            this.orderSn = ''
+            this.datePicker = []
+            this.earnType = ''
+            this.pageVO = {
+                pageNum: 1,
+                pageSize: 10,
+            }
+            this.getPointList()
+        },
+        mobileDateChange() { },
+        paginationFun(val) {
+            this.pageVO = val
+            this.getPointList()
+        },
+    }
 }
 
 
 </script>
-<style lang="scss" scoped>
-.resetBtn {
-  margin-left: 20px;
-}
-</style>
+<style lang="scss" scoped>.resetBtn {
+    margin-left: 20px;
+}</style>

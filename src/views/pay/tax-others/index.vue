@@ -39,11 +39,11 @@
                         <b-tbody>
                             <b-tr v-for="(item, index) in taxTable" :key="index">
                                 <b-td>{{ item.taxName }}</b-td>
-                                <b-td v-if="taxType === 1">{{ item.taxRate }} %</b-td>
+                                <b-td v-if="taxType === 1">{{ parseFloat((item.taxRate * 100).toFixed(10)) }} %</b-td>
                                 <b-td v-else>
-                                    {{ $t('dine') }} {{ item.dineInRate }} %,
-                                    {{ $t('pickupAndCar') }}{{ item.pickupRate }} %,
-                                    {{ $t('delivery') }}{{ item.deliveryRate }} %
+                                    {{ $t('dine') }} {{ parseFloat((item.dineInRate * 100).toFixed(10)) }} %,
+                                    {{ $t('pickupAndCar') }}{{ parseFloat((item.pickupRate * 100).toFixed(10)) }} %,
+                                    {{ $t('delivery') }}{{ parseFloat((item.deliveryRate * 100).toFixed(10)) }} %
                                 </b-td>
                                 <b-th rowspan="999" v-if="index === 0">
                                     <b-button variant="flat-primary" class="p-0 mr-20" @click="taxEditBtn(item.taxType)">{{
@@ -221,17 +221,9 @@ export default {
             let { packFeeVO, taxVO, tipVO, transactionFeeName } = newVal ? newVal : this.list
             this.name = transactionFeeName
             if (taxVO?.taxType === 1) {
-                this.taxTable = taxVO.taxListMap[1].map(el => {
-                    el.taxRate = el.taxRate * 100
-                    return el
-                })
+                this.taxTable = taxVO.taxListMap[1]
             } else {
-                this.taxTable = taxVO.taxListMap[2].map(el => {
-                    el.dineInRate = el.dineInRate * 100
-                    el.pickupRate = el.pickupRate * 100
-                    el.deliveryRate = el.deliveryRate * 100
-                    return el
-                })
+                this.taxTable = taxVO.taxListMap[2]
             }
             this.taxType = taxVO.taxType
             if (tipVO) {

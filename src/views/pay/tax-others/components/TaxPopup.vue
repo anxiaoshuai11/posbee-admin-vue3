@@ -21,7 +21,7 @@
                     <template #cell(taxName)="{ item }">
                       <validation-provider #default="{ errors }" name="taxName" :vid="item.taxName"
                         rules="required|max:50">
-                        <b-form-input id="taxName" v-model="item.taxName" :placeholder="$t('taxName')" />
+                        <b-form-input :id="item.taxName" v-model="item.taxName" :placeholder="$t('taxName')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
                     </template>
@@ -33,7 +33,7 @@
                       <validation-provider v-else #default="{ errors }" name="taxRate" :vid="String(item.taxRate)"
                         rules="required|threedigits">
                         <b-input-group append="%" class="input-group-merge">
-                          <b-form-input v-model="item.taxRate" />
+                          <b-form-input :id="String(item.taxRate)" v-model="item.taxRate" />
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
@@ -42,7 +42,7 @@
                     <!-- 备注 -->
                     <template #cell(remark)="{ item }">
                       <validation-provider #default="{ errors }" :vid="item.remark" name="remark" rules="max:50">
-                        <b-form-input id="remark" v-model="item.remark" :placeholder="$t('remark')" />
+                        <b-form-input :id="item.remark" v-model="item.remark" :placeholder="$t('remark')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
                     </template>
@@ -276,13 +276,13 @@ export default {
         this.type = res.taxType
 
         this.taxList1 = res.taxListMap[1].map(el => {
-          el.taxRate = el.taxRate * 100
+          el.taxRate = parseFloat((el.taxRate * 100).toFixed(10))
           return el
         })
         this.taxList2 = res.taxListMap[2].map(el => {
-          el.dineInRate = el.dineInRate * 100
-          el.pickupRate = el.pickupRate * 100
-          el.deliveryRate = el.deliveryRate * 100
+          el.dineInRate = parseFloat((el.dineInRate * 100).toFixed(10))
+          el.pickupRate = parseFloat((el.pickupRate * 100).toFixed(10))
+          el.deliveryRate = parseFloat((el.deliveryRate * 100).toFixed(10))
           return el
         })
 
@@ -424,7 +424,7 @@ export default {
           }
           let arr1 = JSON.parse(JSON.stringify(this.taxList1))
           arr1.map(el => {
-            el.taxRate = el.taxRate / 100
+            el.taxRate = parseFloat((el.taxRate / 100).toFixed(10))
             return el
           })
           let data = {
@@ -460,9 +460,9 @@ export default {
           }
           let arr2 = JSON.parse(JSON.stringify(this.taxList2))
           arr2.map(el => {
-            el.dineInRate = el.dineInRate / 100
-            el.pickupRate = el.pickupRate / 100
-            el.deliveryRate = el.deliveryRate / 100
+            el.dineInRate = parseFloat((el.dineInRate / 100).toFixed(10))
+            el.pickupRate = parseFloat((el.pickupRate / 100).toFixed(10))
+            el.deliveryRate = parseFloat((el.deliveryRate / 100).toFixed(10))
             return el
           })
           let data = {

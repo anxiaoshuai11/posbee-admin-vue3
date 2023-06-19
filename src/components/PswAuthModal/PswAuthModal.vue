@@ -16,6 +16,7 @@
                         id="text-password"
                         class="mb-1 mt-1"
                         v-model="password"
+                        autocomplete="off"
                         placeholder="请输入您的密码">
                     </b-form-input>
                     <b-button variant="flat-primary" class="p-0" @click="goForget">忘记密码</b-button>

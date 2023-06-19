@@ -97,12 +97,14 @@
                 if(this.autoUpload) {
                     console.log("=====httpRequest====", this.fileList)
                     // common_upload(file, this.folder).then(res => {
-                    //     console.log("=====httpRequest====", this.fileList)
-                    //
+                    //     console.log("=====httpRequest====", this.fileList, res)
+                    
                     //     this.$emit('update:fileList', [...this.fileList, {name: file.name, url: res.Location}])
+                    //     this.$emit('autoUpload', [...this.fileList, {name: file.name, url: res.Location}])
                     // }).catch(err => {
                     //     this.$message.error('图片上传失败')
                     // })
+                    
                 }
             },
             handleRemoveFun(file, arr) {
@@ -133,6 +135,7 @@
             },
             cropperSubmit(val) {
                 this.$emit('update:fileList', [...this.fileList, {name: val.name, url: val.url}])
+                this.$emit('autoUpload', val)
             }
         }
     }
