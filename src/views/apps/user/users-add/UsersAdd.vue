@@ -1,19 +1,17 @@
 <template>
   <Modal v-model.sync="visible" :title="$t('addCustomer')">
     <!-- <b-card> -->
-    <b-tabs pills v-model="tabIndex">
+    <b-tabs v-model="tabIndex">
       <!-- Tab: Information 单-->
       <b-tab>
         <template #title>
-          <feather-icon icon="UserIcon" size="16" class="mr-0 mr-sm-50" />
-          <span class="d-none d-sm-inline">{{ $t('add') }}</span>
+          <span class="d-none d-sm-inline">{{ $t('addCustomer') }}</span>
         </template>
         <user-edit-tab-information class="mt-2 pt-75" ref="useraddInfo" :visible.sync="visible" />
       </b-tab>
       <!-- Tab: Account 批量-->
       <b-tab>
         <template #title>
-          <feather-icon icon="UserIcon" size="16" class="mr-0 mr-sm-50" />
           <span class="d-none d-sm-inline">{{ $t('batchAdd') }}</span>
         </template>
         <user-edit-tab-account class="mt-2 pt-75" ref="useraddInfoBatch" :visible.sync="visible" />
