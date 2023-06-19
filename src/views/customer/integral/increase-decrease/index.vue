@@ -144,7 +144,6 @@ export default {
                         points: points,
                         note: this.note
                     }
-                    return
                     point_option_post(data).then(res => {
                         this.$message.success()
                         this.onFocus()
