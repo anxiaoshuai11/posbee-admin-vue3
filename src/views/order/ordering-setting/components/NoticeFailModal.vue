@@ -76,9 +76,10 @@ export default {
 
             }).then(res => {
                 if (this.title.includes(this.$t('phoneNumber'))) {
-                    this.tableList = res.noticeMobile ? JSON.parse(res.noticeMobile) : []
+                    this.tableList = JSON.parse(res.noticeMobile)
+                    console.log(this.tableList,'this.tableList');
                 } else {
-                    this.tableList = res.noticeEmail ? JSON.parse(res.noticeEmail) : []
+                    this.tableList = JSON.parse(res.noticeEmail)
                 }
             }).catch(err => { })
         },
