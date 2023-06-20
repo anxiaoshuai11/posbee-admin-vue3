@@ -7,9 +7,9 @@ import request from '../index'
 // 管理语言  --创建商家语言
 export function language_create(data) {
     return request({
-        url: `language/create`,
+        url: `language/create/${data.merchantId}`,
         method: 'post',
-        data,
+        data: data.list,
     })
 }
 

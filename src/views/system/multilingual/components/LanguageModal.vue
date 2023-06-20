@@ -55,7 +55,7 @@ export default {
         return {
             visible: false,
             sortList: [],
-            dels: []
+            // dels: []
         }
     },
     computed: {
@@ -88,8 +88,8 @@ export default {
         }
         ,
         deleteBtn(index) {
-            let ids = this.sortList.splice(index, 1)
-            this.dels.push(ids[0])
+            this.sortList.splice(index, 1)
+            // this.dels.push(ids[0])
         }
         ,
         selectLanguageFun(option, rowIndex) {
@@ -131,16 +131,16 @@ export default {
         ,
         submitFun({ showSubmitLoading }) {
             showSubmitLoading(true)
-            if (this.dels.length) {
-                console.log(ids, 'ids');
-                let ids = this.dels.map(item => item.id).filter(el => el)
-                language_remove(ids).then(res => {
-                    this.$message.success()
-                    this.dels = []
-                    showSubmitLoading(false)
-                    this.$store.dispatch('system/getLanguageList', this.merchantDetail.merchantId)
-                })
-            }
+            // if (this.dels.length) {
+            //     console.log(ids, 'ids');
+            //     let ids = this.dels.map(item => item.id).filter(el => el)
+            //     language_remove(ids).then(res => {
+            //         this.$message.success()
+            //         this.dels = []
+            //         showSubmitLoading(false)
+            //         this.$store.dispatch('system/getLanguageList', this.merchantDetail.merchantId)
+            //     })
+            // }
             //过滤掉没选择语言的
             let list = this.sortList.filter(item => {
                 return item.code
@@ -154,7 +154,11 @@ export default {
                     sort: index
                 }
             })
-            language_create(list).then(res => {
+            let data = {
+                merchantId: this.merchantDetail.merchantId,
+                list: list
+            }
+            language_create(data).then(res => {
                 showSubmitLoading(false)
                 this.visible = false
                 this.$store.dispatch('system/getLanguageList', this.merchantDetail.merchantId)
