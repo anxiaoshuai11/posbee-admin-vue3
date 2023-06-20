@@ -19,9 +19,9 @@
                         <small v-if="formData && formData.subTotal" class="color999">
                             {{ $t('actuallyPaid') }}: ${{ parseFloat((formData.subTotal / 100).toFixed(10)) }}，{{
                                 $t('upToReturn') }}
-                            <span v-if="!formData.refundStatus" class="colorFF3A3A">${{ parseFloat((formData.subTotal /
+                            <span v-if="refunInfo.balanceAmount" class="colorFF3A3A">${{ parseFloat((refunInfo.balanceAmount /
                                 100).toFixed(10)) }}</span>
-                            <span v-else class="colorFF3A3A">$ {{ parseFloat((refunInfo.balanceAmount /
+                            <span v-else class="colorFF3A3A">$ {{ parseFloat((formData.subTotal /
                                 100).toFixed(10)) }}</span>
                         </small>
                         <!-- 退款金额 End--- -->
@@ -81,28 +81,36 @@
                                         </div>
                                     </b-form-group>
                                 </b-col>
-                                <b-col cols="12">
+                                <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
                                     <b-form-group :label="$t('foodCode')" label-cols-md="3">
-                                        <div class="mt-half" v-if="formData.ticketNum">{{ formData.ticketNum }}</div>
-                                        <div v-else class="mt-half">----</div>
+                                        <div class="mt-half">{{ formData.ticketNum }}</div>
                                     </b-form-group>
                                 </b-col>
-                                <b-col cols="12">
+                                <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
                                     <b-form-group :label="$t('pickupTime')" label-cols-md="3" label-for="vi-first-name">
                                         <b-input-group class="input-group-merge">
                                             <b-input-group-prepend is-text>
                                                 <div id="popover-time" class="popover-icon ml-8"></div>
                                             </b-input-group-prepend>
-                                            <div class="mt-half">{{ formData.estimatesTime ? formData.estimatesTime : '' |
-                                                formatAMPM() }}</div>
+                                            <div class="mt-half">{{ formData.estimatesTime ? (formData.estimatesTime | formatAMPM()) : '' }}</div>
                                         </b-input-group>
                                     </b-form-group>
                                 </b-col>
-                                <b-col cols="12">
+                                <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
                                     <b-form-group :label="$t('cancatInfo')" label-cols-md="3">
-                                        <div class="mt-half" v-if="formData.username"> {{ formData.username }}(+ {{
+                                        <div class="mt-half" v-if="formData.username || formData.mobile"> {{ formData.username }}(+ {{
                                             formData.mobile }})</div>
                                         <div class="mt-half" v-else>----</div>
+                                    </b-form-group>
+                                </b-col>
+                                <b-col cols="12" v-if="formData.orderType === 4">
+                                    <b-form-group label="收获信息" label-cols-md="3">
+                                        <div class="mt-half"> {{ formData.address }}</div>
+                                    </b-form-group>
+                                </b-col>
+                                <b-col cols="12" v-if="formData.orderType === 4">
+                                    <b-form-group label="预计送达时间" label-cols-md="3">
+                                        <div class="mt-half"> ---- </div>
                                     </b-form-group>
                                 </b-col>
                                 <b-col cols="12">
@@ -172,22 +180,22 @@
                                     </b-col>
                                     <b-col cols="12">
                                         <b-form-group :label="$t('refundTime')" label-cols-md="2">
-                                            <div class="mt-half">{{ refundVo.refundTime }}</div>
+                                            <div class="mt-half">{{ refundVo.refundTime | formatAMPM()}}</div>
                                         </b-form-group>
                                     </b-col>
                                     <b-col cols="12">
                                         <b-form-group :label="$t('refundPrice')" label-cols-md="2">
-                                            <div class="mt-half">{{ refundVo.refundAmount }}</div>
+                                            <div class="mt-half">$ {{ parseFloat((refundVo.refundAmount / 100).toFixed(10)) }}</div>
                                         </b-form-group>
                                     </b-col>
                                     <b-col cols="12">
                                         <b-form-group :label="$t('refundStatus')" label-cols-md="2">
-                                            <div class="mt-half">{{ refundVo.refundStatus }}</div>
+                                            <div class="mt-half">{{  selectDictLabel(refundOPtions, refundVo.refundStatus) }}</div>
                                         </b-form-group>
                                     </b-col>
                                     <b-col cols="12">
                                         <b-form-group :label="$t('refundWay')" label-cols-md="2">
-                                            <div class="mt-half">{{ selectDictLabel(refundOPtions, formData.refundType) }}
+                                            <div class="mt-half">{{ selectDictLabel(payTypeOption, refundVo.refundType) }}
                                             </div>
                                         </b-form-group>
                                     </b-col>
@@ -394,7 +402,7 @@ export default {
         },
         //最多可退
         handleMaxReturn() {
-            if (!this.formData.refundStatus) {
+            if (!this.refunInfo.balanceAmount) {
                 this.refundAmount = parseFloat((this.formData.subTotal / 100).toFixed(10))
             } else {
                 this.refundAmount = parseFloat((this.refunInfo.balanceAmount / 100).toFixed(10))
