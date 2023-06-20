@@ -80,7 +80,7 @@
             <b-media class="my-1 p-16" v-for="(meal, index) in formData.orderMealInfoVOList" :key="index"
                 style="border:1px solid #ccc;">
                 <template v-slot:aside>
-                    <b-img blank blank-color="#cba" width="72" alt="placeholder"></b-img>
+                    <b-img width="72" :src="meal.image"></b-img>
                 </template>
                 <div class="d-flex justify-content-between">
                     <div>
