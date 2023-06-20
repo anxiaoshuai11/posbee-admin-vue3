@@ -252,7 +252,7 @@
         </div>
 
         <!-- 提示语 -->
-        <showTipCallBack ref="showTipCallBack" :showTipCallBack="showTipCallBack"></showTipCallBack>
+        <showTipCallBack></showTipCallBack>
 
     </Modal>
 </template>
@@ -266,7 +266,7 @@ import {
 } from '@/api/modules/order'
 import { mapState } from 'vuex'
 import vSelect from 'vue-select'
-import showTipCallBack from './DetailFormList.vue'
+import showTipCallBack from './RefundToolTip.vue'
 import { quick_online_post } from '@/api/modules/pay'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { formatAMPM } from '@/utils/time'
@@ -404,6 +404,7 @@ export default {
         },
         //退款
         onSubmit() {
+            const _this = this
             if (!this.refundReason) {
                 this.$message.show({
                     title: '请选择退款原因',
@@ -432,15 +433,15 @@ export default {
                         order_refund_post(data).then(res => {
                             console.log(res, '退款成功提示---');
                             this.showTipCallBack = res
-                            this.$refs.showTipCallBack.visible = true
-
                             showSubmitLoading(false)
                             this.$message.success()
                             hideModal()
                             this.$parent.$parent.getOrderList()
+                            this.$store.commit('order/SET_infoData_POPUP', {visible: true, info: res})
                         }).catch(err =>{
                             showSubmitLoading(false)
-                            hideModal()
+                            this.$store.commit('order/SET_infoData_POPUP', {visible: false})
+                        hideModal()
                         })
                         this.visible = false
                     },
@@ -453,6 +454,7 @@ export default {
             this.refundAmount = ''
             this.refundReason = ''
             this.otherRefundReason = ''
+            this.refundOtherReason = false
             this.refundChannel = ''
             this.visible = false
         },

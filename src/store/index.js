@@ -21,6 +21,7 @@ import mealList from './product/mealList'
 import pay from './pay'
 import system from './system'
 import print from './system/print'
+import order from './order/order'
 
 Vue.use(Vuex)
 
@@ -43,6 +44,7 @@ export default new Vuex.Store({
         pay,
         system,
         print,
+        order,
         'app-ecommerce': ecommerceStoreModule,
     },
     strict: process.env.DEV,

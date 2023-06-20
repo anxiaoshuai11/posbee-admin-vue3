@@ -18,7 +18,7 @@
       <template #cell(orderSort)="{ item }">
         #{{ item.orderSort }}
       </template>
-      <template #cell(totalAmount)="{ item }"> {{ item.totalAmount / 100 }} </template>
+      <template #cell(totalAmount)="{ item }"> ${{  parseFloat((item.totalAmount / 100).toFixed(10)) }} </template>
       <template #cell(userInfo)="data">
         <div>{{ data.item.username }}</div>
         <div class="color999">+{{ data.item.mobile }}</div>
@@ -83,7 +83,7 @@ import {
 } from '@/api/modules/order'
 import DetailModal from './DetailModal.vue'
 import RefundModal from "../../refundList/components/RefundAndDetailModal.vue"
-import showTipCallBack from '../../refundList/components/DetailFormList.vue'
+import showTipCallBack from '../../refundList/components/RefundToolTip.vue'
 import { mapState } from 'vuex'
 import { tableCheck } from '@/mixins/tableCheck'
 import {
