@@ -321,10 +321,6 @@ export default {
             let obj = this.modeOption.find(item => item.label === this.refundChannel.label)
             return obj?.value || ''
         },
-        // reason() {
-        //     let obj = this.refundWayOptions.find(item => item.id === this.refundReason.id)
-        //     return obj?.name || ''
-        // }
     },
     mounted() {
         this.getReason()
