@@ -89,7 +89,7 @@
                 <TableSet :headerType="4" :defaultColumns="defaultColumns" @change="(val) => tableColumns = val"></TableSet>
 
             </div>
-            <AllistTable :tableColumns="tableColumns" :tableData="tableData" :totalRows="totalRows"></AllistTable>
+            <AllistTable :tableColumns="tableColumns" :tableData.sync="tableData" :totalRows="totalRows"></AllistTable>
         </div>
 
 
@@ -233,9 +233,7 @@ export default {
                 }
 
             }
-            console.log(params, 'params');
             order_list(params).then(res => {
-                console.log(res, '订单列表');
                 if (res.list) {
 
                     this.tableData = res.list
