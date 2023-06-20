@@ -1,5 +1,5 @@
 <template>
-  <PSidebar :visible.sync="visible" :title="$t('tax')" @cancelFun="cancelFun">
+  <PSidebar :visible.sync="visible" :title="$t('tax')" >
     <div class="wrapper">
       <div class="contentWrp">
         <validation-observer class="formWrp" ref="formWrp" tag="form">
@@ -10,7 +10,7 @@
               <b-col lg="10" md="12" sm="12">
                 <!-- 方式一(统一税) -->
                 <validation-observer ref="modalTable01" #default="{ invalid }">
-                  <b-table v-show="type === 1" class="border-e6e6e6 w-100" :items="taxList1" responsive="lg"
+                  <b-table v-show="type == 1" class="border-e6e6e6 w-100" :items="taxList1" responsive="lg"
                     :fields="taxTableColumns1" show-empty primary-key="id" no-sort-reset hover
                     :empty-text="$t('tableNoData')">
                     <template #cell(index)="{ item, index }">
@@ -58,7 +58,7 @@
                 </validation-observer>
                 <!-- 方式二(按渠道设置) -->
                 <validation-observer ref="modalTable02" #default="{ invalid }">
-                  <b-table v-show="type === 2" class="border-e6e6e6 w-100" :items="taxList2" responsive="lg"
+                  <b-table v-show="type == 2" class="border-e6e6e6 w-100" :items="taxList2" responsive="lg"
                     :fields="taxTableColumns2" primary-key="id" hover>
                     <template #cell(index)="{ item, index }">
                       <div v-if="item.isTaxExempt">{{ $t('taxEmpty') }}</div>
@@ -243,18 +243,11 @@ export default {
       roundingCardActive: null,
       // 弹窗打开的时间
       visibleOpenTime: null,
+      type:''
     }
   },
   computed: {
-    ...mapState('user', ['userInfo']),
-    type: {
-      get() {
-        return this.taxType
-      },
-      set(val) {
-        this.$emit('update:taxType', val);
-      }
-    }
+    ...mapState('user', ['userInfo','merchantDetail'])
   },
   created() {
     this.getTax()
@@ -263,6 +256,8 @@ export default {
     visible(val) {
       if (val) {
         this.visibleOpenTime = new Date().getTime()
+        this.selectTypeChange(2)
+        this.type = this.taxType
       }
     }
   },
@@ -273,8 +268,6 @@ export default {
         isAll: true
       }
       payment_tax_get(params).then(res => {
-        this.type = res.taxType
-
         this.taxList1 = res.taxListMap[1].map(el => {
           el.taxRate = parseFloat((el.taxRate * 100).toFixed(10))
           return el
@@ -358,7 +351,7 @@ export default {
     },
     //按就餐方式
     selectTypeChange(value) {
-      if (value === "2") {
+      if (value == "2") {
         this.$bus.$emit('confirmModal', {
           visible: true,
           title: this.$t('importantTitle'),
@@ -393,7 +386,7 @@ export default {
           },
           cancelCallback: () => {
             this.noTaxEnable = 1
-            this.type === 2 ? this.taxList2.at(-1).taxEnable = 1 : this.taxList1.at(-1).taxEnable = 1
+            this.type == 2 ? this.taxList2.at(-1).taxEnable = 1 : this.taxList1.at(-1).taxEnable = 1
           }
         })
       } else {
@@ -417,7 +410,7 @@ export default {
       }
     },
     save() {
-      if (this.type === 1) {
+      if (this.type == 1) {
         this.$refs.modalTable01.validate().then(success => {
           if (!success) {
             return
@@ -493,10 +486,6 @@ export default {
       }
       console.log(this.validFlag, 'flag');
     },
-    cancelFun() {
-      this.$emit('cancelFun')
-    }
-
   }
 }
 

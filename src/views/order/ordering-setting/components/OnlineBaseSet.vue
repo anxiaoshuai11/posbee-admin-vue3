@@ -222,8 +222,8 @@ export default {
             //订单通知设备失败
             tableColumns: [],
             propertyPrarms: {
-                noticeMobile: '',
-                noticeEmail: ''
+                noticeMobile: [],
+                noticeEmail: []
             },
         }
     },
@@ -285,9 +285,9 @@ export default {
             order_base_get({
                 ...params
             }).then(res => {
-                res.noticeMobile = res.noticeMobile ? JSON.parse(res.noticeMobile) : []
-                res.noticeEmail = res.noticeEmail ? JSON.parse(res.noticeEmail) : []
-                this.propertyPrarms = res
+                console.log(res ,'pp');
+                this.propertyPrarms.noticeMobile = JSON.parse(res.noticeMobile)
+                this.propertyPrarms.noticeEmail = JSON.parse(res.noticeEmail)
             }).catch(err => { })
         },
         //添加电话

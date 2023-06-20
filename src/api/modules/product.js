@@ -444,6 +444,14 @@ export function publish_updates(data) {
     })
 }
 
+//获取商家发布详情
+export function publish_updates_detail(merchantId) {
+    return request({
+        url: `publish/detail/${merchantId}`,
+        method: 'post',
+    })
+}
+
 //导入口味加料库/material/import
 export function material_import(data) {
     return request({

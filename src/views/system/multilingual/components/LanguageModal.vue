@@ -37,6 +37,7 @@
 import {
     language_create,
     language_remove,
+    language_list
 } from '@/api/modules/language'
 import draggable from 'vuedraggable'
 import { mapState, mapActions } from 'vuex'
@@ -53,12 +54,7 @@ export default {
         ]
         return {
             visible: false,
-            sortList: [
-                // {
-                //     sort: 1,
-                //     name: '',
-                // }
-            ],
+            sortList: [],
             dels: []
         }
     },
@@ -72,7 +68,8 @@ export default {
                 return
             }
             this.sortList = this.list
-            if (this.list.length === 0) {
+            this.$store.dispatch('system/getLanguageList', this.merchantDetail.merchantId)
+            if (this.sortList.length === 0) {
                 this.sortList.push({
                     sort: this.sortList.length + 1,
                     name: '',
@@ -82,7 +79,6 @@ export default {
         }
     },
     methods: {
-        ...mapActions('system', ['getLanguageList']),
         addBtn() {
             this.sortList.push({
                 sort: this.sortList.length + 1,
@@ -142,30 +138,32 @@ export default {
                     this.$message.success()
                     this.dels = []
                     showSubmitLoading(false)
-                })
-            } else {
-                //过滤掉没选择语言的
-                let list = this.sortList.filter(item => {
-                    return item.code
-                })
-                list = list.map((item, index) => {
-                    if (!item.name) {
-                        item.name = this.codeOptions.find(option => option.code === item.code)?.name
-                    }
-                    return {
-                        ...item,
-                        sort: index
-                    }
-                })
-                language_create(list).then(res => {
-                    showSubmitLoading(false)
-                    this.visible = false
-                    this.$message.success()
-                }).catch(err => {
-                    showSubmitLoading(false)
+                    this.$store.dispatch('system/getLanguageList', this.merchantDetail.merchantId)
                 })
             }
-        }
+            //过滤掉没选择语言的
+            let list = this.sortList.filter(item => {
+                return item.code
+            })
+            list = list.map((item, index) => {
+                if (!item.name) {
+                    item.name = this.codeOptions.find(option => option.code === item.code)?.name
+                }
+                return {
+                    ...item,
+                    sort: index
+                }
+            })
+            language_create(list).then(res => {
+                showSubmitLoading(false)
+                this.visible = false
+                this.$store.dispatch('system/getLanguageList', this.merchantDetail.merchantId)
+            }).catch(err => {
+                showSubmitLoading(false)
+            })
+
+
+        },
     }
     ,
 }

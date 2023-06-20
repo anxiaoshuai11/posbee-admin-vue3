@@ -13,9 +13,9 @@
                                             class="text-body align-middle mr-25" />
                                     </span>
                                     <el-dropdown-menu slot="dropdown">
-                                        <el-dropdown-item @click.native="handleReset(item.id)">{{
+                                        <el-dropdown-item @click.native="handleReset(item)">{{
                                             $t('inputDefaultLang') }}</el-dropdown-item>
-                                        <el-dropdown-item @click.native="handleEmpty(item.id)">{{ $t('empty')
+                                        <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty')
                                         }}</el-dropdown-item>
                                     </el-dropdown-menu>
                                 </el-dropdown>
@@ -26,7 +26,7 @@
                         <validation-provider v-if="item.name !== $t('defalutContent')" #default="{ errors }" name="field"
                             :vid="scope.row[item.id]" rules="max:100">
                             <b-form-input v-model="scope.row[item.id]"
-                                @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
+                                @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
                             </b-form-input>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>

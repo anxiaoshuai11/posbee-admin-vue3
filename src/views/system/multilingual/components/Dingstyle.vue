@@ -26,7 +26,7 @@
                         <validation-provider v-if="item.name !== 'key'" #default="{ errors }" name="field"
                             :vid="scope.row[item.id]" rules="max:50">
                             <b-form-input v-model="scope.row[item.id]"
-                                @keyup.enter.native="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
+                                @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
                             </b-form-input>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
@@ -139,7 +139,7 @@ export default {
             return b
         },
         onKeyup(rowId, colId, cellId, val) {
-            this.$refs.chargingInput.validate().then(success => {
+            this.$refs.dineInput.validate().then(success => {
                 if (!success) {
                     return
                 }

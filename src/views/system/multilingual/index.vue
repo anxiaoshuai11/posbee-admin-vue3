@@ -3,27 +3,35 @@
         <div class="w-100 px-40 pt-40 d-flex justify-content-between">
             <SubTitle :title="$t('multilang')"></SubTitle>
             <div>
-                <b-button variant="primary" class="mr-20 px-40" @click="$refs.ImportPopup.visible = true">{{$t('import')}}
+                <b-button variant="primary" class="mr-20 px-40" @click="$refs.ImportPopup.visible = true">{{ $t('import') }}
                 </b-button>
-                <SubmitButton :text="$t('export')" class="px-40" variant="success" :loading="exportLoading" @click="exportFun"
-                    :loadingText="$t('exporting')">
+                <SubmitButton :text="$t('export')" class="px-40" variant="success" :loading="exportLoading"
+                    @click="exportFun" :loadingText="$t('exporting')">
                 </SubmitButton>
+                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" class="ml-20"
+                    @click.stop="$refs.EffectiveDate.visible = true">
+                     <div>{{$t('publishUpdate')}}</div> 
+                     <small class="pt-1">{{publiceTime}}</small>
+                </b-button>
             </div>
         </div>
-        <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3">
+        <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3" @update:activeIndex="tabChange">
             <template slot="right">
-                <b-button variant="outline-secondary" @click="languageManager">{{$t('manageLang')}}</b-button>
+                <b-button variant="outline-secondary" @click="languageManager">{{ $t('manageLang') }}</b-button>
             </template>
         </Tab>
         <!-- 菜单 -->
-        <MenuTab v-show="activeIndex === 0"></MenuTab>
+        <MenuTab v-show="activeIndex === 0" ref="menutab"></MenuTab>
         <!-- 就餐方式  -->
-        <Dingstyle v-show="activeIndex === 1"></Dingstyle>
+        <Dingstyle v-show="activeIndex === 1" ref="dingStyle"></Dingstyle>
         <!-- 快速备注 退款原因 -->
         <QuickTasb v-show="activeIndex === 2 || activeIndex === 3" :activeIndex="activeIndex"></QuickTasb>
         <!-- 管理语言 -->
         <LanguageModal ref="languageModal"></LanguageModal>
+        <!-- 导入 -->
         <ImportPopup ref="ImportPopup"></ImportPopup>
+        <!--发布更新-->
+        <EffectiveDate ref="EffectiveDate"></EffectiveDate>
     </div>
 </template>
 <script>
@@ -35,6 +43,9 @@ import ImportPopup from '../components/ImportPopup'
 import { language_export } from '@/api/modules/language'
 import { exportFileFun } from '@/utils/export'
 import { mapState } from 'vuex'
+import EffectiveDate from '../../product/components/EffectiveDate.vue'
+import { publish_updates_detail } from '@/api/modules/product'
+import { formatAMPM} from '@/utils/time'
 
 export default {
     components: {
@@ -42,7 +53,8 @@ export default {
         Dingstyle,
         LanguageModal,
         ImportPopup,
-        QuickTasb
+        QuickTasb,
+        EffectiveDate
     },
     data() {
         return {
@@ -54,10 +66,14 @@ export default {
             ],
             activeIndex: 0,
             exportLoading: false,
+            publiceTime:''
         };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
+    },
+    mounted(){
+        this.getPubilceTime()
     },
     methods: {
         languageManager() {
@@ -73,6 +89,18 @@ export default {
                 this.exportLoading = false
             })
         },
+        tabChange(val) {
+            if (val === 0) {
+                this.$refs.menutab.$refs.menutab.getList()
+            } else if (val === 1) {
+                this.$refs.dingStyle.getList()
+            }
+        },
+        getPubilceTime(){
+            publish_updates_detail(this.merchantDetail.merchantId).then(res =>{
+                this.publiceTime = formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM')
+            })
+        }
     }
 }
 </script>
