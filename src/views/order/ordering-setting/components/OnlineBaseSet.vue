@@ -285,9 +285,13 @@ export default {
             order_base_get({
                 ...params
             }).then(res => {
-                console.log(res ,'pp');
-                this.propertyPrarms.noticeMobile = JSON.parse(res.noticeMobile)
-                this.propertyPrarms.noticeEmail = JSON.parse(res.noticeEmail)
+                if(res.noticeMobile){
+                    this.propertyPrarms.noticeMobile = typeof JSON.parse(res.noticeMobile) == 'object' ? JSON.parse(res.noticeMobile) : []
+                }
+                if(res.noticeEmail){
+                    this.propertyPrarms.noticeEmail = typeof JSON.parse(res.noticeEmail) == 'object' ? JSON.parse(res.noticeEmail) : []
+                }
+                
             }).catch(err => { })
         },
         //添加电话

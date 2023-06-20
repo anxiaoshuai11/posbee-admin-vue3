@@ -9,20 +9,25 @@
                             <template #cell(mobile)="{ item }">
                                 <validation-provider #default="{ errors }" vid="mobile" :name="$t('mobile')"
                                     rules="required|length:10">
-                                    <b-form-input id="mobile" type="number" v-model="item.mobile" :placeholder="$t('placeholder.inputMobile')" onkeyup="value = value.replace(/[^\d]/g, '')" />
+                                    <b-form-input id="mobile" type="number" v-model="item.mobile"
+                                        :placeholder="$t('placeholder.inputMobile')"
+                                        onkeyup="value = value.replace(/[^\d]/g, '')" />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
 
                             </template>
                             <template #cell(email)="{ item }">
-                                <validation-provider #default="{ errors }" vid="email" :name="$t('email')" rules="required|email">
-                                    <b-form-input id="email" v-model="item.email" :placeholder="$t('placeholder.inputEmail')" />
+                                <validation-provider #default="{ errors }" vid="email" :name="$t('email')"
+                                    rules="required|email">
+                                    <b-form-input id="email" v-model="item.email"
+                                        :placeholder="$t('placeholder.inputEmail')" />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
                             </template>
                             <template #cell(actions)="{ item, index }">
                                 <div class="ws-noWrp">
-                                    <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">{{ $t('delete') }}
+                                    <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(index)">{{
+                                        $t('delete') }}
                                     </b-button>
                                 </div>
                             </template>
@@ -76,10 +81,17 @@ export default {
 
             }).then(res => {
                 if (this.title.includes(this.$t('phoneNumber'))) {
-                    this.tableList = JSON.parse(res.noticeMobile)
-                    console.log(this.tableList,'this.tableList');
+                    if (res.noticeMobile) {
+                        this.tableList = typeof JSON.parse(res.noticeMobile) == 'object' ? JSON.parse(res.noticeMobile) : []
+                    } else {
+                        this.tableList = []
+                    }
                 } else {
-                    this.tableList = JSON.parse(res.noticeEmail)
+                    if (res.noticeEmail) {
+                        this.tableList = typeof JSON.parse(res.noticeEmail) == 'object' ? JSON.parse(res.noticeEmail) : []
+                    } else {
+                        this.tableList = []
+                    }
                 }
             }).catch(err => { })
         },
@@ -92,7 +104,7 @@ export default {
                 if (!success) {
                     return
                 }
-                
+
                 if (this.title.includes(this.$t('phoneNumber'))) {
                     const newtabLength = new Set(this.tableList.map(item => item.mobile)).size
                     if (this.tableList.length > newtabLength) {

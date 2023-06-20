@@ -66,9 +66,7 @@ export default {
             propertyPrarms: {
                 estimatesTime: 20,
                 autoAccept: 1,
-                startNum: '',
-                noticeMobile: '',
-                noticeEmail: ''
+                startNum: ''
             },
             takeOrdersMethodsOptions: [
                 { text: this.$t('autoAccess'), value: 1 },
@@ -95,8 +93,6 @@ export default {
                 ...params
             }).then(res => {
                 this.propertyPrarms = res
-                res.noticeMobile = res.noticeMobile ? JSON.parse(res.noticeMobile) : []
-                res.noticeEmail = res.noticeEmail ? JSON.parse(res.noticeEmail) : []
             }).catch(err => { })
         },
         //保存单号
