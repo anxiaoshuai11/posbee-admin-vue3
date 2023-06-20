@@ -69,14 +69,10 @@
                         :options="limitTimeTypeOption" :clearable="false" />
                 </b-col>
             </b-row>
-            <b-row v-show="limitTmeType.type === 'day'">
+            <b-row>
                 <b-col sm="12" md="12" lg="">
-                    <DaySet ref="DaySet" v-model="daySetTimeArr"></DaySet>
-                </b-col>
-            </b-row>
-            <b-row v-show="limitTmeType.type === 'week'">
-                <b-col sm="12" md="12" lg="">
-                    <WeekSet ref="WeekSet" v-model="weekSetTimeArr"></WeekSet>
+                    <DaySet ref="DaySet" v-model="daySetTimeArr" v-if="limitTmeType.type === 'day'"></DaySet>
+                    <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-if="limitTmeType.type === 'week'"></WeekSet>
                 </b-col>
             </b-row>
             <div class="mt-2 font-small-2 color999">{{ $t('setSuccessTip') }}</div>
@@ -234,7 +230,7 @@ export default {
         langOption() {
             if (this.langOption) {
                 this.langOption.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
-            }else{
+            } else {
                 this.languageContent = this.$t('selectLangPlease')
             }
         }
@@ -258,20 +254,22 @@ export default {
                 this.tableList[0].curbsideEnable = driveThruPickupEnable === 1
                 this.orderAheadEnable = orderAheadEnable === 1
                 this.langSwitchEnable = langSwitchEnable === 1
-                this.langOption = JSON.parse(langOption) || []
-                this.homeFileList = JSON.parse(homePageImg) instanceof Array ? JSON.parse(homePageImg) : []
-                this.orderFileList = JSON.parse(orderPageImg) instanceof Array ? JSON.parse(orderPageImg) : []
-
+               
                 //按天或按周
                 this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === availableType)
                 //按天
-                if (dayAvailableTimeVO?.length) {
+                if (availableType === 1) {
                     this.setDayAvailableTimeVO(dayAvailableTimeVO)
                 }
                 //按周
-                if (weekAvailableTimeVO?.length) {
+                if (availableType === 2) {
                     this.setWeekAvailableTimeVO(weekAvailableTimeVO)
                 }
+                
+                this.langOption = JSON.parse(langOption) || []
+                this.homeFileList = typeof homePageImg === 'object' ? JSON.parse(homePageImg) : []
+                this.orderFileList = typeof orderPageImg === 'object' ? JSON.parse(orderPageImg) : []
+
 
             }).catch(err => {
 
@@ -285,9 +283,13 @@ export default {
             order_base_get({
                 ...params
             }).then(res => {
-                console.log(res ,'pp');
-                this.propertyPrarms.noticeMobile = JSON.parse(res.noticeMobile)
-                this.propertyPrarms.noticeEmail = JSON.parse(res.noticeEmail)
+                if (res.noticeMobile) {
+                    this.propertyPrarms.noticeMobile = typeof JSON.parse(res.noticeMobile) == 'object' ? JSON.parse(res.noticeMobile) : []
+                }
+                if (res.noticeEmail) {
+                    this.propertyPrarms.noticeEmail = typeof JSON.parse(res.noticeEmail) == 'object' ? JSON.parse(res.noticeEmail) : []
+                }
+
             }).catch(err => { })
         },
         //添加电话
@@ -358,7 +360,7 @@ export default {
             this.langOption.splice(this.langOption.indexOf(tag), 1);
         },
         onOptionClick(option) {
-            if(this.langOption.findIndex(v => v.name === option.name) === -1){
+            if (this.langOption.findIndex(v => v.name === option.name) === -1) {
                 this.langOption.push(option)
             }
         },
@@ -400,10 +402,6 @@ export default {
             order_online_base_post(data).then(res => {
                 this.$message.success()
             })
-        },
-        //快速备注按钮
-        fastSwitchChange(val) {
-            this.fastNoteEnable = val
         },
         //保存选中的语言选项
         saveIntervalBtn() {
@@ -452,7 +450,6 @@ export default {
             //     this.getTagCategoryList()
             // })
         },
-
 
 
     }

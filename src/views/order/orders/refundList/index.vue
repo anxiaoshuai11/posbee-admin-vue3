@@ -163,7 +163,7 @@ import { quick_online_post } from '@/api/modules/pay'
 import { mapState } from 'vuex'
 import { formatAMPM } from '@/utils/time'
 import vSelect from 'vue-select'
-import showTipCallBack from './components/DetailFormList.vue'
+import showTipCallBack from './components/RefundToolTip.vue'
 export default {
     components: {
         vSelect,
@@ -343,11 +343,13 @@ export default {
             refund_retry(data).then(res => {
                 this.refundCallBackInfo = res
                 console.log(res, 'cshi1');
-                this.$refs.showTipCallBack.showtip = true
+                // this.$refs.showTipCallBack.showtip = true
+                this.$store.commit('order/SET_infoData_POPUP', {visible: true, info: res})
             }).catch(err => {
                 this.refundCallBackInfo = err
                 console.log(err, 'cshi1');
-                this.$refs.showTipCallBack.showtip = true
+                // this.$refs.showTipCallBack.showtip = true
+                this.$store.commit('order/SET_infoData_POPUP', {visible: false})
             })
         },
         getDetail(val) {

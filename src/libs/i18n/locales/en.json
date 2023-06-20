@@ -722,6 +722,7 @@
   "actuallyPaid":"实付金额",
   "otherReason":"其他原因",
   "refundConfirmText":"确认使用[{xxx}]方式退款？",
+  "cardpointRefundText":"该笔订单为信用卡支付，确认要使用现金退款？",
   "onlineOrderSet":"线上点餐设置",
   "takeWaySetting":"自营外卖设置",
   "phoneNumber":"电话",

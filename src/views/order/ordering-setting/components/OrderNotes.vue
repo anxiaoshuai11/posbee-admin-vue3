@@ -4,7 +4,7 @@
         <!-- 快速备注 -->
         <div class="mt-2 d-flex color333 flex-start">
             <span class="mr-1">{{ $t('quickNotes') }}</span>
-            <b-form-checkbox v-model="fastNoteEnable" switch inline>
+            <b-form-checkbox v-model="fastNoteEnable" :value="1" :unchecked-value="0" switch inline>
             </b-form-checkbox>
         </div>
         <div class="color999 mt-1 mb-2">{{ $t('quickNoteTip') }}</div>
@@ -14,7 +14,7 @@
         <!-- 单品备注 -->
         <div class="mt-2 d-flex color333 flex-start">
             <span class="mr-1">{{ $t('itemNotes') }}</span>
-            <b-form-checkbox v-model="itemNoteEnable" switch inline>
+            <b-form-checkbox v-model="itemNoteEnable" :value="1" :unchecked-value="0" switch inline>
             </b-form-checkbox>
         </div>
         <div class="color999 mt-1">{{ $t('singleNotes') }}</div>
@@ -31,9 +31,9 @@ import { mapState } from 'vuex'
 export default {
     data() {
         return {
-            fastNoteEnable: false,
+            fastNoteEnable: 0,
             fastNoteOption: [],
-            itemNoteEnable: false,
+            itemNoteEnable: 0,
             fastNoteOptionVOList: [],
 
         };
@@ -52,8 +52,8 @@ export default {
             }
             online_setting_get(params).then(res => {
                 let { fastNoteEnable, itemNoteEnable, fastNoteOptionVOList } = res.onlineOrderBaseSettingVO
-                this.fastNoteEnable = fastNoteEnable === 1
-                this.itemNoteEnable = itemNoteEnable === 1
+                this.fastNoteEnable = fastNoteEnable
+                this.itemNoteEnable = itemNoteEnable
                 this.fastNoteOptionVOList = fastNoteOptionVOList
                 this.fastNoteOption = this.fastNoteOptionVOList.map(item => item.name)
             })
@@ -61,13 +61,14 @@ export default {
 
 
         saveNoteBtn() {
+           
             let arr1 = this.fastNoteOption
             let arr2 = this.fastNoteOptionVOList
             let tags = this.trans(arr1, arr2)
             let params = {
                 merchantId: this.userInfo.merchantId,
-                fastNoteEnable: this.fastNoteEnable ? 1 : 0,
-                itemNoteEnbale: this.itemNoteEnbale ? 1 : 0,
+                fastNoteEnable: this.fastNoteEnable,
+                itemNoteEnbale:this.itemNoteEnable,
                 updateQuickTabsDTOList: tags
             }
             console.log(params, this.fastNoteOption, 'fastNoteOption');

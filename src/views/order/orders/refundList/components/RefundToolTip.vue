@@ -1,31 +1,39 @@
 <template>
-    <Modal v-model="showtip" size="md" @cancel="showtip = false" @confirm="showtip = false" :confirmText="$t('confirmBtn')">
+    <Modal v-model.sync="show" size="md" @cancel="show = false" @confirm="show = false" :confirmText="$t('confirmBtn')">
         <div v-if="showTipCallBack.statusCode === 200">
             <h4>{{ $t('refundSuccess') }}</h4>
             <div>{{ $t('template.refundSuccessTip') }}</div>
         </div>
         <div v-else>
-            <h4>#{{ showTipCallBack.ticketNum }}({{ showTipCallBack.orderSn }}), {{$t('refundBeingFailed')}}</h4>
+            <h4>#{{ showTipCallBack.ticketNum }}({{ showTipCallBack.orderSn }}), {{ $t('refundBeingFailed') }}</h4>
             <div>{{ showTipCallBack.statusText }}({{ showTipCallBack.statusCode }})</div>
         </div>
     </Modal>
 </template>
 <script>
-
+import { mapState } from 'vuex'
 export default {
-    props: {
-        showTipCallBack: {
-            type: Object,
-            default: () => { }
-        }
-    },
     data() {
         return {
-            showtip: false
+            showTipCallBack:{}
         };
     },
+    computed: {
+        ...mapState('order', ['infoData']),
+        show: {
+            get() {
+                console.log(this.infoData.visible, '--------');
+                return this.infoData.visible
+            },
+            set(newVal) {
+                //
+                console.log(newVal, '>>>>>>>>>>>>');
+                this.$store.commit('order/SET_infoData_POPUP', { visible: newVal })
+            }
+        }
+    },
     mounted() {
-
+        this.showTipCallBack = this.infoData.info
     },
     methods: {
 

@@ -40,7 +40,7 @@ export const validatorPostiveDigits = val => {
 }
 
 export const validatorOneDigits = val => {
-  /*两位小数点 */
+  /*1位小数点 */
   const reg = /^(0|[1-9][0-9]*)+(.[0-9]{1})?$/
   /* eslint-enable no-useless-escape */
   const validOneDigits = reg.test(val)
