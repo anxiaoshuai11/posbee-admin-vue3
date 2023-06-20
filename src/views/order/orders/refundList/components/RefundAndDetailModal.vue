@@ -4,39 +4,52 @@
             <!-- 退款框 start-->
             <b-col cols="12" lg="5" md="6" sm="12">
                 <div class="left">
-                    <b-form>
-                        <!-- 退款金额 S--- -->
-                        <b-form-group :label="$t('refundPrice')">
-                            <b-input-group>
-                                <b-form-input v-model="refundAmount" />
-                                <b-input-group-append>
-                                    <b-button variant="outline-primary" @click="handleMaxReturn">
-                                        {{ $t('upToReturn') }}
-                                    </b-button>
-                                </b-input-group-append>
-                            </b-input-group>
-                        </b-form-group>
-                        <small v-if="formData && formData.subTotal" class="color999">
-                            {{ $t('actuallyPaid') }}: ${{ parseFloat((formData.subTotal / 100).toFixed(10)) }}，{{
-                                $t('upToReturn') }}
-                            <span v-if="refunInfo.balanceAmount" class="colorFF3A3A">${{ parseFloat((refunInfo.balanceAmount /
-                                100).toFixed(10)) }}</span>
-                            <span v-else class="colorFF3A3A">$ {{ parseFloat((formData.subTotal /
-                                100).toFixed(10)) }}</span>
-                        </small>
-                        <!-- 退款金额 End--- -->
-                        <b-form-group :label="$t('refundReason')" class="mt-2">
-                            <v-select v-model="refundReason" label="name" :options="refundWayOptions" :clearable="false"
-                                @input="refundOptionChange" />
-                        </b-form-group>
-                        <b-form-group :label="$t('otherReason')" class="mt-2" v-show="refundOtherReason">
-                            <b-form-input :placeholder="$t('placeholder.enterContent')" v-model="otherRefundReason" />
-                        </b-form-group>
-
-                        <b-form-group :label="$t('refundWay')" class="mt-2">
-                            <v-select v-model="refundChannel" label="label" :options="modeOption" :clearable="false" />
-                        </b-form-group>
-                    </b-form>
+                    <validation-observer ref="refundForm" #default="{ invalid }">
+                        <b-form>
+                            <!-- 退款金额 S--- -->
+                            <validation-provider #default="{ errors }" :name="$t('refundPrice')" vid="refundPrice"
+                                rules="required|pricelimit">
+                                <b-form-group :label="$t('refundPrice')">
+                                    <b-input-group>
+                                        <b-form-input id="refundPrice" type="number" v-model="refundAmount" />
+                                        <b-input-group-append>
+                                            <b-button variant="outline-primary" @click="handleMaxReturn">
+                                                {{ $t('upToReturn') }}
+                                            </b-button>
+                                        </b-input-group-append>
+                                    </b-input-group>
+                                    <small class="text-danger">{{ errors[0] }}</small>
+                                </b-form-group>
+                            </validation-provider>
+                            <div>
+                                <small v-if="formData && formData.subTotal" class="color999">
+                                    {{ $t('actuallyPaid') }}: ${{ parseFloat((formData.subTotal / 100).toFixed(10)) }}，{{
+                                        $t('upToReturn') }}
+                                    <span v-if="refunInfo.balanceAmount" class="colorFF3A3A">${{
+                                        parseFloat((refunInfo.balanceAmount /
+                                            100).toFixed(10)) }}</span>
+                                    <span v-else class="colorFF3A3A">$ {{ parseFloat((formData.subTotal /
+                                        100).toFixed(10)) }}</span>
+                                </small>
+                            </div>
+                            <!-- 退款金额 End--- -->
+                            <b-form-group :label="$t('refundReason')" class="mt-2">
+                                <v-select v-model="refundReason" label="name" :options="refundWayOptions" :clearable="false"
+                                    @input="refundOptionChange" />
+                            </b-form-group>
+                            <validation-provider #default="{ errors }" :name="$t('otherReason')" vid="otherReason"
+                                :rules="`${refundOtherReason ? 'required|max:500' : ''}`">
+                                <b-form-group :label="$t('otherReason')" class="mt-2" v-show="refundOtherReason">
+                                    <b-form-input id="otherReason" :placeholder="$t('placeholder.enterContent')"
+                                        v-model="otherRefundReason" />
+                                    <small class="text-danger">{{ errors[0] }}</small>
+                                </b-form-group>
+                            </validation-provider>
+                            <b-form-group :label="$t('refundWay')" class="mt-2">
+                                <v-select v-model="refundChannel" label="label" :options="modeOption" :clearable="false" />
+                            </b-form-group>
+                        </b-form>
+                    </validation-observer>
                 </div>
             </b-col>
             <!-- 退款框 end -->
@@ -77,7 +90,8 @@
                                 </b-col>
                                 <b-col cols="12">
                                     <b-form-group :label="$t('orderStatus')" label-cols-md="3">
-                                        <div class="mt-half">{{ selectDictLabel(orderStatusOPtions, formData.orderStatus) }}
+                                        <div class="mt-half">{{ selectDictLabel(orderStatusOPtions,
+                                            formData.orderStatus) }}
                                         </div>
                                     </b-form-group>
                                 </b-col>
@@ -92,14 +106,16 @@
                                             <b-input-group-prepend is-text>
                                                 <div id="popover-time" class="popover-icon ml-8"></div>
                                             </b-input-group-prepend>
-                                            <div class="mt-half">{{ formData.estimatesTime ? (formData.estimatesTime | formatAMPM()) : '' }}</div>
+                                            <div class="mt-half">{{ formData.estimatesTime ? (formData.estimatesTime |
+                                                formatAMPM()) : '' }}</div>
                                         </b-input-group>
                                     </b-form-group>
                                 </b-col>
                                 <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
                                     <b-form-group :label="$t('cancatInfo')" label-cols-md="3">
-                                        <div class="mt-half" v-if="formData.username || formData.mobile"> {{ formData.username }}(+ {{
-                                            formData.mobile }})</div>
+                                        <div class="mt-half" v-if="formData.username || formData.mobile"> {{
+                                            formData.username }}(+ {{
+        formData.mobile }})</div>
                                         <div class="mt-half" v-else>----</div>
                                     </b-form-group>
                                 </b-col>
@@ -121,7 +137,8 @@
                                 </b-col>
                                 <b-col cols="12">
                                     <b-form-group :label="$t('paymentMethods')" label-cols-md="3">
-                                        <div class="mt-half">{{ selectDictLabel(payTypeOption, formData.payType) }}</div>
+                                        <div class="mt-half">{{ selectDictLabel(payTypeOption, formData.payType) }}
+                                        </div>
                                     </b-form-group>
                                 </b-col>
                                 <b-col cols="12">
@@ -161,7 +178,8 @@
                                         {{ item.label }}
                                     </b-td>
                                     <b-td>
-                                        {{ formData[item.prop] ? '$' + parseFloat((formData[item.prop] / 100).toFixed(10)) :
+                                        {{ formData[item.prop] ? '$' + parseFloat((formData[item.prop] /
+                                            100).toFixed(10)) :
                                             '' }}
                                     </b-td>
                                 </b-tr>
@@ -180,22 +198,27 @@
                                     </b-col>
                                     <b-col cols="12">
                                         <b-form-group :label="$t('refundTime')" label-cols-md="2">
-                                            <div class="mt-half">{{ refundVo.refundTime | formatAMPM()}}</div>
+                                            <div class="mt-half">{{ refundVo.refundTime | formatAMPM() }}</div>
                                         </b-form-group>
                                     </b-col>
                                     <b-col cols="12">
                                         <b-form-group :label="$t('refundPrice')" label-cols-md="2">
-                                            <div class="mt-half">$ {{ parseFloat((refundVo.refundAmount / 100).toFixed(10)) }}</div>
+                                            <div class="mt-half">$ {{ parseFloat((refundVo.refundAmount /
+                                                100).toFixed(10))
+                                            }}</div>
                                         </b-form-group>
                                     </b-col>
                                     <b-col cols="12">
                                         <b-form-group :label="$t('refundStatus')" label-cols-md="2">
-                                            <div class="mt-half">{{  selectDictLabel(refundOPtions, refundVo.refundStatus) }}</div>
+                                            <div class="mt-half">{{ selectDictLabel(refundOPtions,
+                                                refundVo.refundStatus) }}
+                                            </div>
                                         </b-form-group>
                                     </b-col>
                                     <b-col cols="12">
                                         <b-form-group :label="$t('refundWay')" label-cols-md="2">
-                                            <div class="mt-half">{{ selectDictLabel(payTypeOption, refundVo.refundType) }}
+                                            <div class="mt-half">{{ selectDictLabel(payTypeOption, refundVo.refundType)
+                                            }}
                                             </div>
                                         </b-form-group>
                                     </b-col>
@@ -223,7 +246,7 @@
             <b-button variant="primary" class="ml-1" @click="onSubmit">
                 {{ $t('refundPrice') }}
                 <span v-if="refundAmount">
-                   ${{refundAmount}}
+                    ${{ refundAmount }}
                 </span>
             </b-button>
         </div>
@@ -298,13 +321,24 @@ export default {
             let obj = this.modeOption.find(item => item.label === this.refundChannel.label)
             return obj?.value || ''
         },
-        reason() {
-            let obj = this.refundWayOptions.find(item => item.id === this.refundReason.id)
-            return obj?.name || ''
-        }
+        // reason() {
+        //     let obj = this.refundWayOptions.find(item => item.id === this.refundReason.id)
+        //     return obj?.name || ''
+        // }
     },
     mounted() {
         this.getReason()
+        this.$extend('pricelimit', {
+            validate: (val) => {
+                if (this.refunInfo.balanceAmount) {
+                    return val <= parseFloat((this.refunInfo.balanceAmount / 100).toFixed(10)) && val > 0 ? true : false
+                } else if (this.formData.subTotal) {
+                    return val <= parseFloat((this.formData.subTotal / 100).toFixed(10)) && val > 0 ? true : false
+                }
+            },
+            //最大值不能为0
+            message: 'Field invalid'
+        })
     },
     methods: {
         //获取订单详情
@@ -318,6 +352,16 @@ export default {
                 if (res) {
                     // this.formData = JSON.parse(JSON.stringify(res))
                     this.formData = this.transObjValue(res)
+                    if (res.payType == 1) {
+                        this.refundChannel = { label: this.$t('money'), value: 1 }
+                        this.modeOption = [{ label: this.$t('money'), value: 1 }]
+                    } else {
+                        this.refundChannel = { label: this.$t('CardPoint'), value: 2 }
+                        this.modeOption = [
+                            { label: this.$t('money'), value: 1 },
+                            { label: this.$t('CardPoint'), value: 2 }
+                        ]
+                    }
                 }
 
             }).catch(err => { })
@@ -342,8 +386,8 @@ export default {
         getRefundInfo(params) {
             order_refund_info(params).then(res => {
                 if (res) {
-                    console.log(res, '退款信息');
                     this.refunInfo = res
+                    this.refundAmount = res.balanceAmount ? parseFloat((res.balanceAmount / 100).toFixed(10)) : parseFloat((this.formData.subTotal / 100).toFixed(10))
                 }
             })
         },
@@ -360,30 +404,49 @@ export default {
         },
         //退款
         onSubmit() {
-            let data = {
-                // merchantId: this.userInfo.merchantId,
-                merchantId: 126,
-                orderId: this.formData.orderId,
-                refundAmount: this.refundAmount,
-                refundChannel: this.channel,
-                reasonId: this.refundReason.id,
-                refundText: this.reason === this.$t('otherReason') ? this.otherRefundReason : this.reason,
+            if (!this.refundReason) {
+                this.$message.show({
+                    title: '请选择退款原因',
+                    icon: 'none',
+                    variant: 'secondary'
+                })
+                return
             }
-            this.$bus.$emit('confirmModal', {
-                visible: true,
-                content: this.langReplace(this.$t('refundConfirmText'), this.refundChannel.label),
-                confirmCallback: ({ hideModal, showSubmitLoading }) => {
-                    showSubmitLoading(true)
-                    order_refund_post(data).then(res => {
-                        showSubmitLoading(false)
-                        this.$message.success()
-                        hideModal()
-                        this.showTipCallBack = res
-                        this.$refs.showTipCallBack.showtip = true
-                    })
-                    this.visible = false
-                },
+            this.$refs.refundForm.validate().then(success => {
+                if (!success) {
+                    return
+                }
+                let data = {
+                    merchantId: this.userInfo.merchantId,
+                    orderId: this.formData.orderId,
+                    refundAmount: parseFloat((this.refundAmount * 100).toFixed(10)),
+                    refundChannel: this.channel,
+                    reasonId: this.refundReason.id,
+                    refundText: this.refundReason.name === this.$t('otherReason') ? this.otherRefundReason : this.reason,
+                }
+                this.$bus.$emit('confirmModal', {
+                    visible: true,
+                    content: this.formData.payType == 2 && this.channel == 1 ? this.langReplace(this.$t('cardpointRefundText'), this.refundChannel.label) : this.langReplace(this.$t('refundConfirmText'), this.refundChannel.label),
+                    confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                        showSubmitLoading(true)
+                        order_refund_post(data).then(res => {
+                            console.log(res, '退款成功提示---');
+                            this.showTipCallBack = res
+                            this.$refs.showTipCallBack.visible = true
+
+                            showSubmitLoading(false)
+                            this.$message.success()
+                            hideModal()
+                            this.$parent.$parent.getOrderList()
+                        }).catch(err =>{
+                            showSubmitLoading(false)
+                            hideModal()
+                        })
+                        this.visible = false
+                    },
+                })
             })
+
         },
         onClose() {
             this.refunInfo = {}
@@ -398,7 +461,9 @@ export default {
                 this.refundOtherReason = true
             } else {
                 this.refundOtherReason = false
+                this.otherRefundReason = ''
             }
+
         },
         //最多可退
         handleMaxReturn() {
