@@ -85,15 +85,18 @@
                 <template v-slot:aside>
                     <b-img width="72" :src="meal.image"></b-img>
                 </template>
-                <div class="d-flex justify-content-between">
+                <div class="d-flex justify-content-between ">
                     <div>
                         <h5 class="mt-0 mb-1">{{ meal.mealName }}</h5>
                         <p v-for="(itemVOList, index) in meal.orderModifierInfoVOList" :key="index" class="mb-0 color999">
                             {{ itemVOList.modifierName }}</p>
                     </div>
-                    <div class="d-flex font-weight-bolder">
-                        <div>{{ 'x' + meal.quantity }}</div>
-                        <div class="ml-2">{{ '$' + parseFloat((meal.unitPrice / 100).toFixed(10)) }}</div>
+                    <div class="aaa"> 
+                        <div class="mr-3 font-medium-2">{{ 'x ' + meal.quantity }}</div>
+                        <div class="bbb">
+                            <small v-if="meal.taxFee === 0" class="text-muted"> tax exempt</small>
+                            <div class="ml-2 font-medium-1">{{ '$' + parseFloat((meal.totalAmount / 100).toFixed(10)) }}</div>
+                        </div>
                     </div>
                 </div>
                 <div class="color999 mt-1">{{ meal.note }}</div>
@@ -213,6 +216,17 @@ export default {
 
 </script>
 <style lang="scss" scoped>
+.aaa{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.bbb{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
 .detailModal {
     height: 70vh;
     overflow-y: scroll;
