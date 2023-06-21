@@ -1,7 +1,7 @@
 <template>
     <Modal v-model="visible" :title="$t('orderDetail')" :confirmText="$t('confirmBtn')" @confirm="visible = false"
         @cancel="visible = false">
-        <div v-if="formData">
+        <div v-if="formData" class="detailModal">
             <LineTitle :title="$t('orderDetail')"></LineTitle>
             <b-form @submit.prevent>
                 <b-row>
@@ -17,8 +17,8 @@
                     </b-col>
                     <b-col cols="12">
                         <b-form-group :label="$t('customerInfo')" label-cols-md="2">
-                            <div class="mt-half" v-if="formData.orderType != 1"> {{ formData.username }}(+ {{
-                                formData.mobile }})</div>
+                            <div class="mt-half" v-if="formData.userId"> {{ formData.accountUsername }}(+ {{
+                                formData.accountMobile }})</div>
                             <div v-else class="mt-half">----</div>
                         </b-form-group>
                     </b-col>
@@ -37,25 +37,28 @@
                             <div class="mt-half">{{ selectDictLabel(orderStatusOPtions, formData.orderStatus) }}</div>
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12">
+                    <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
                         <b-form-group :label="$t('foodCode')" label-cols-md="2">
                             <div class="mt-half" v-if="formData.ticketNum">{{ formData.ticketNum }}</div>
                             <div v-else class="mt-half">----</div>
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12">
-                        <b-form-group :label="$t('pickupTime')" label-cols-md="2" label-for="vi-first-name">
+                    <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
+                        <b-form-group :label="$t('pickupTime')" label-cols-md="3" label-for="vi-first-name">
                             <b-input-group class="input-group-merge">
                                 <b-input-group-prepend is-text>
                                     <div id="popover-time" class="popover-icon ml-8"></div>
                                 </b-input-group-prepend>
-                                <div class="mt-half">{{ formData.estimatesTime }}</div>
+                                <div class="mt-half">{{ formData.estimatesTime ? (formData.estimatesTime |
+                                    formatAMPM()) : '' }}</div>
                             </b-input-group>
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12">
+                    <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
                         <b-form-group :label="$t('cancatInfo')" label-cols-md="2">
-                            <div class="mt-half"> {{ formData.accountUsername }}(+ {{ formData.accountMobile }})</div>
+                            <div class="mt-half" v-if="formData.username || formData.mobile">
+                                {{ formData.username }}(+ {{ formData.mobile }})</div>
+                            <div class="mt-half" v-else>----</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12">
@@ -70,7 +73,7 @@
                     </b-col>
                     <b-col cols="12">
                         <b-form-group :label="$t('timeofOrder')" label-cols-md="2">
-                            <div class="mt-half">{{ formData.createTime }}</div>
+                            <div class="mt-half">{{ formData.createTime | formatAMPM() }}</div>
                         </b-form-group>
                     </b-col>
                 </b-row>
@@ -90,7 +93,7 @@
                     </div>
                     <div class="d-flex font-weight-bolder">
                         <div>{{ 'x' + meal.quantity }}</div>
-                        <div class="ml-2">{{ '$' + meal.unitPrice }}</div>
+                        <div class="ml-2">{{ '$' + parseFloat((meal.unitPrice / 100).toFixed(10)) }}</div>
                     </div>
                 </div>
                 <div class="color999 mt-1">{{ meal.note }}</div>
@@ -103,7 +106,9 @@
                         <b-col cols="12" v-for="(item, index) in payInfoForm" :key="index">
                             <b-form-group v-if="formData[item.prop] !== null" :label="item.label" label-cols-md="10">
                                 <b-input-group v-if="formData[item.prop]" prepend="$" class="input-group-merge">
-                                    <div class="mt-half"> {{ formData[item.prop] }}</div>
+                                    <div class="mt-half"> {{ formData[item.prop] ? '$' + parseFloat((formData[item.prop] /
+                                        100).toFixed(10)) :
+                                        '' }}</div>
                                 </b-input-group>
                             </b-form-group>
                         </b-col>
@@ -162,6 +167,7 @@ import {
 } from '@/api/modules/order'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
+import { formatAMPM } from '@/utils/time'
 export default {
     mixins: [orderAllStatus],
     data() {
@@ -178,23 +184,14 @@ export default {
                 { label: this.$t('convFee'), prop: "convFee" },
                 { label: this.$t('displayNamePopover'), prop: "transactionFee" },
                 { label: this.$t('amount'), prop: "subTotal" },
-            ],
-            // status: [
-            //     // 订单状态
-            //     { 1: this.$t('pendingOrder'), 2: this.$t('receiveOrder'), 3: this.$t('bebooked'), 4: this.$t('inProduct'), 5: this.$t('waitMeal'), 6: this.$t('delivered'), 7: this.$t('closed'), 8: this.$t('completed'), 9: this.$t('cancelled') },
-            //     //支付状态
-            //     { 1: this.$t('unpaid'), 2: this.$t('paid'), 3: this.$t('refunding'), 4: this.$t('rebates'), 5: this.$t('fullRefund') },
-            //     //支付方式
-            //     { 1: this.$t('money'), 2: this.$t('CardPoint') },
-            //     //退款状态  为null就是没有退款
-            //     { '1': this.$t('rebates'), '2': this.$t('fullRefund'), '3': this.$t('refundFailed') },
-            //     // 就餐方式
-            //     { 1: this.$t('dine'), 2: this.$t('pickup'), 3: this.$t('carPickUp'), 4: this.$t('delivery') },
-            // ],
+            ]
         };
     },
     computed: {
         ...mapState('user', ['userInfo']),
+    },
+    filters: {
+        formatAMPM
     },
     methods: {
         getForm(val) {
@@ -216,6 +213,13 @@ export default {
 
 </script>
 <style lang="scss" scoped>
+.detailModal {
+    height: 70vh;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    padding: 0 1rem;
+}
+
 .form-control {
     border: none !important;
 }

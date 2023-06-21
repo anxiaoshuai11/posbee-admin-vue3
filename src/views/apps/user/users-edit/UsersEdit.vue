@@ -35,10 +35,10 @@
                     </b-col>
                     <!--Birth Date-->
                     <b-col cols="12" md="6" lg="6">
-                            <b-form-group :label="$t('birthDate')">
-                                <flat-pickr v-model="form.birthday" class="form-control"
-                                    :config="{ dateFormat: 'Y-m-d' }" placeholder="YYYY-MM-DD" />
-                            </b-form-group>
+                        <b-form-group :label="$t('birthDate')">
+                            <flat-pickr v-model="form.birthday" class="form-control" :config="{ dateFormat: 'Y-m-d' }"
+                                placeholder="YYYY-MM-DD" />
+                        </b-form-group>
                     </b-col>
 
                     <!-- Field: Contact Options -->
@@ -89,7 +89,21 @@
                 <b-row class="mt-1">
                     <!-- Field: Mobile -->
                     <b-col cols="12">
-                        <b-form-tags v-model="form.tags" input-id="tags-basic" class="mb-2" :placeholder="$t('addTag')" />
+                        <el-cascader ref="cascaderTag" class="w-100" v-model.sync="form.tags" :options="categoryArr"
+                            :props="props" :show-all-levels="false" collapse-tags v-if="showCascader"
+                            :placeholder="$t('addTag')" @change="handleChange"></el-cascader>
+
+                        <!-- 展示标签 -->
+                        <div class="d-flex align-items-center mt-2" v-if="selectedTags.length">
+                            <div class="color333 ml-50 mr-1">已选择</div>
+                            <draggable animation="300" dragClass="dragClass" ghostClass="ghostClass"
+                                chosenClass="chosenClass" @end="(val) => onEnd(val)">
+                                <el-tag v-for="(tag, index) in selectedTags" :key="index" closable class="mx-8"
+                                    @close="deleteTags(tag)">
+                                    <span>{{ tag.label }}</span>
+                                </el-tag>
+                            </draggable>
+                        </div>
                     </b-col>
                 </b-row>
             </b-form>
@@ -108,9 +122,15 @@
 
 <script>
 import { updateCustomer, getCustomerDetail, checkEmail } from '@/api/modules/customer'
+import { get_tag_category } from '@/api/modules/setting'
 import { mapState } from 'vuex'
 import flatPickr from 'vue-flatpickr-component'
+import draggable from 'vuedraggable'
 export default {
+    components: {
+        flatPickr,
+        draggable
+    },
     props: {
         updateId: {
             type: [Number, String],
@@ -129,11 +149,18 @@ export default {
                 tags: [],
             },
             visible: false,
-            emailCheck: true
+            emailCheck: true,
+            categoryArr: [],
+            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false, leaf: 'leaf' },
+            showCascader: true,
+            selectedTags: []
         }
     },
     computed: {
         ...mapState('user', ['userInfo']),
+    },
+    mounted() {
+        this.getTagCategoryList()
     },
     methods: {
         getCustomerDetail(id) {
@@ -149,7 +176,11 @@ export default {
                     this.form.sex = res.sex
                     this.form.isOpenSms = res.smsOpen
                     this.form.email = res.email
-                    this.form.tags = res.posbeeUserTagList?.map((x) => x.tag)
+                    this.form.tags = res.userTagVOList?.map((x) => x.tag)
+                    this.$nextTick(() => {
+                        this.handleChange()
+                    })
+
                 }
             )
         },
@@ -191,7 +222,7 @@ export default {
                 })
             }, 600)()
         },
-        cancel(){
+        cancel() {
             this.form = {
                 username: '',
                 isOpenSms: 1,
@@ -201,8 +232,41 @@ export default {
                 sex: 1,
                 tags: [],
             },
-            this.visible = false
-        }
+                this.visible = false
+        },
+        getTagCategoryList() {
+            get_tag_category({
+                merchantId: this.userInfo.merchantId
+            }).then(res => {
+                this.categoryArr = res.map(item => {
+                    item.tagName = item.categoryName
+                    item.tagId = item.categoryId
+                    item.tagList = item?.tagList || []
+                    return item
+                })
+            })
+        },
+        handleChange() {
+            this.selectedTags = []
+            let arr = this.$refs.cascaderTag.getCheckedNodes()
+            arr.map(el => {
+                let obj = {
+                    value: el.value,
+                    label: el.label
+                }
+                this.selectedTags.push(obj)
+            })
+       
+        },
+        deleteTags(tag) {
+            this.showCascader = false
+            this.form.tags.splice(this.form.tags.indexOf(tag), 1);
+            this.selectedTags.splice(this.form.tags.indexOf(tag), 1);
+            this.$nextTick(() => {
+                this.showCascader = true
+            })
+        },
+        onEnd() { },
     }
 }
 </script>
