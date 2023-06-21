@@ -44,7 +44,7 @@
                 </b-form-group>
             </div>
             <!-- 展示标签 -->
-            <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption && langOption.length !== 0">
+            <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption">
                 <div class="color333 mr-1">已选择</div>
                 <draggable animation="300" dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass"
                     @start="onStart" @end="(val) => onEnd(val)">
@@ -229,7 +229,7 @@ export default {
     watch: {
         langOption() {
             if (this.langOption) {
-                this.langOption.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
+                this.langOption?.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
             } else {
                 this.languageContent = this.$t('selectLangPlease')
             }
