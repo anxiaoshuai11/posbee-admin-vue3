@@ -1,10 +1,7 @@
 <template>
     <div class="defalut-card pb-24">
-        <div class="w-100 px-40 pt-40 d-flex justify-content-between">
+        <div class="w-100 px-40 pt-40">
             <SubTitle :title="$t('refundList')"></SubTitle>
-            <div>
-                <b-button size="md" variant="primary">{{$t('export')}}</b-button>
-            </div>
         </div>
         <!-- search -->
         <b-form class="px-40 pt-40">
