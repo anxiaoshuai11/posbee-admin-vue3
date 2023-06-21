@@ -87,20 +87,20 @@
                 <b-row class="mt-1">
                     <!-- Field: Mobile -->
                     <b-col cols="12">
-                        <el-cascader ref="cascader" class="w-100" v-model.sync="form.tagList" :options="categoryArr"
-                            :props="props" :show-all-levels="false" collapse-tags :placeholder="$t('addTag')"></el-cascader>
+                        <el-cascader ref="cascaderTag" class="w-100" v-model.sync="form.tagList" :options="categoryArr"
+                            :props="props" :show-all-levels="false" collapse-tags v-if="showCascader"
+                            :placeholder="$t('addTag')" @visible-change="handleChange"></el-cascader>
 
                         <!-- 展示标签 -->
                         <div class="d-flex align-items-center mt-2" v-if="form.tagList.length">
                             <div class="color333 ml-50 mr-1">已选择</div>
                             <draggable animation="300" dragClass="dragClass" ghostClass="ghostClass"
                                 chosenClass="chosenClass" @end="(val) => onEnd(val)">
-                                <el-tag v-for="(tag, index) in form.tagList" :key="index" closable class="mx-8"
+                                <el-tag v-for="(tag, index) in selectedTags" :key="index" closable class="mx-8"
                                     @close="deleteTags(tag)">
-                                    <span>{{ tag }}</span>
+                                    <span>{{ tag.label }}</span>
                                 </el-tag>
                             </draggable>
-
                         </div>
                     </b-col>
                 </b-row>
@@ -138,8 +138,10 @@ export default {
                 email: ""
             },
             categoryArr: [],
-            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false },
+            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false, leaf: 'leaf' },
             flag: false,
+            showCascader: true,
+            selectedTags: []
         }
     },
     computed: {
@@ -170,7 +172,7 @@ export default {
                 email: "",
                 birthday: '',
                 tagList: [],
-                sex:1
+                sex: 1
             }
         },
         addCustomer() {
@@ -196,8 +198,25 @@ export default {
         },
         onEnd() { },
         deleteTags(tag) {
+            this.showCascader = false
             this.form.tagList.splice(this.form.tagList.indexOf(tag), 1);
-            // console.log(tagRef, 'ref--', tag, this.options.indexOf(tag)); 
+            this.selectedTags.splice(this.form.tagList.indexOf(tag), 1);
+            this.$nextTick(() => {
+                this.showCascader = true
+            })
+        },
+        handleChange(val) {
+            if (!val) {
+                let arr = this.$refs.cascaderTag.getCheckedNodes()
+                arr.map(el => {
+                    let obj = {
+                        value: el.value,
+                        label: el.label
+                    }
+                    this.selectedTags.push(obj)
+                })
+            }
+
         }
     },
 }
@@ -210,7 +229,8 @@ export default {
     display: none !important;
 }
 
-.flatpickr-current-month .flatpickr-monthDropdown-months span, .flatpickr-current-month .numInputWrapper span{
+.flatpickr-current-month .flatpickr-monthDropdown-months span,
+.flatpickr-current-month .numInputWrapper span {
     display: block !important;
 }
 </style>
