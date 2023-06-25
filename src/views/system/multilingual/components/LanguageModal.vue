@@ -6,7 +6,7 @@
                 <div class="font-weight-bolder">{{ $t('language') }}</div>
                 <div class="color999 mb-2">{{ $t('template.langToolTip') }}</div>
                 <div class="tableWrp">
-                    <draggable v-model="sortList" group="categoryArr" animation="300" dragClass="dragClass"
+                    <draggable v-model="sortList" group="categoryArr" animation="300" dragClass="dragClass" handle=".cursor-pointer"
                         ghostClass="ghostClass" chosenClass="chosenClass" filter=".disableDrag">
                         <div class="drag-item" v-for="(item, rowIndex) in sortList" :key="rowIndex">
                             <feather-icon icon="ListIcon" size="32" class="cursor-pointer" />
@@ -55,7 +55,6 @@ export default {
         return {
             visible: false,
             sortList: [],
-            // dels: []
         }
     },
     computed: {
@@ -89,7 +88,6 @@ export default {
         ,
         deleteBtn(index) {
             this.sortList.splice(index, 1)
-            // this.dels.push(ids[0])
         }
         ,
         selectLanguageFun(option, rowIndex) {
@@ -131,16 +129,6 @@ export default {
         ,
         submitFun({ showSubmitLoading }) {
             showSubmitLoading(true)
-            // if (this.dels.length) {
-            //     console.log(ids, 'ids');
-            //     let ids = this.dels.map(item => item.id).filter(el => el)
-            //     language_remove(ids).then(res => {
-            //         this.$message.success()
-            //         this.dels = []
-            //         showSubmitLoading(false)
-            //         this.$store.dispatch('system/getLanguageList', this.merchantDetail.merchantId)
-            //     })
-            // }
             //过滤掉没选择语言的
             let list = this.sortList.filter(item => {
                 return item.code

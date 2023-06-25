@@ -47,7 +47,7 @@
       <template #cell(actions)="{ item }">
         <div class="ws-noWrp">
           <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }}</b-button>
-          <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="item.payStatus !== 5">
+          <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="item.payStatus !== 5 || item.refundStatus == 3">
             <b-dropdown-item v-if="item.orderStatus === 1" @click="receiveOrderBtn(item.orderId)">{{ $t('received')
             }}</b-dropdown-item>
             <b-dropdown-item v-if="item.orderStatus === 1 || item.payStatus === 1" @click="cancelOrderBtn(item.orderId)">{{
@@ -55,7 +55,7 @@
             <div v-if="item.payStatus === 2 || item.refundStatus === '1'">
               <b-dropdown-item @click="refundBtn(item)">{{ $t('refunded') }}</b-dropdown-item>
             </div>
-            <div v-if="item.refundStatus === '3'">
+            <div v-if="item.refundStatus == 3">
               <b-dropdown-item @click="refundRetry(item)">{{ $t('refundRetry') }}</b-dropdown-item>
             </div>
 
@@ -70,8 +70,8 @@
     <!-- 退款 和 详情 -->
     <RefundModal ref="refundModal" :formData="list" :refundtype.sync="refundtype" :orderId.sync="orderId"></RefundModal>
 
-    <!--  -->
-    <showTipCallBack ref="showTipCallBack" :showTipCallBack="refundCallBackInfo"></showTipCallBack>
+    <!-- 退款提示语 -->
+    <showTipCallBack></showTipCallBack>
   </div>
 </template>
 
@@ -205,13 +205,15 @@ export default {
         orderId: val.orderId
       }
       order_retry_batch(data).then(res => {
-        this.refundCallBackInfo = res
-        console.log(res, 'cshi1');
-        this.$refs.showTipCallBack.showtip = true
+        // this.refundCallBackInfo = res
+        // console.log(res, 'cshi1');
+        // this.$refs.showTipCallBack.showtip = true
+        this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
       }).catch(err => {
-        this.refundCallBackInfo = err
-        console.log(err, 'cshi1');
-        this.$refs.showTipCallBack.showtip = true
+        // this.refundCallBackInfo = err
+        // console.log(err, 'cshi1');
+        // this.$refs.showTipCallBack.showtip = true
+        this.$store.commit('order/SET_infoData_POPUP', { visible: false })
       })
     },
 
