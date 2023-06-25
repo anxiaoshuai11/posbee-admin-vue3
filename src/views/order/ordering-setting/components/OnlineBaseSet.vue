@@ -25,7 +25,7 @@
                 <div class="color333 mr-1">{{ langSwitchEnable ? $t('selectedLang') : $t('defaultLang') }}</div>
                 <b-form-group class="w-160 mt-1">
                     <v-select style="min-width: 12rem" v-model="language" label="name" :options="langueOptions"
-                        :clearable="true" v-show="!langSwitchEnable" :placeholder="$t('selectLangPlease')"></v-select>
+                    :clearable="true" v-show="!langSwitchEnable" :placeholder="$t('selectLangPlease')"></v-select>
 
                     <b-form-tags no-outer-focus v-show="langSwitchEnable">
                         <template v-slot="{ tags }">
@@ -44,10 +44,10 @@
                 </b-form-group>
             </div>
             <!-- 展示标签 -->
-            <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption">
+            <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption.length">
                 <div class="color333 mr-1">已选择</div>
-                <draggable animation="300" dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass"
-                    @start="onStart" @end="(val) => onEnd(val)">
+                <draggable dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass"
+                    @start="" @end="onEnd" v-model="langOption">
                     <el-tag v-for="(tag, index) in langOption" :key="index" closable class="mx-8" @close="deleteTags(tag)">
                         <span v-if="index === 0">{{ tag.name }}(默认)</span>
                         <span v-else>{{ tag.name }}</span>
@@ -209,7 +209,7 @@ export default {
             langOption: [], // 选中的需要展示的标签语言
 
             // ---------
-            languageContent: '',
+            languageContent: this.$t('selectLangPlease'),
             language: '',
             homeFileList: [],
             orderFileList: [],
@@ -235,9 +235,11 @@ export default {
             }
         }
     },
+    created() {
+        this.getDefaultLangue()
+    },
     mounted() {
         this.getOnlineBaseSet()
-        this.getDefaultLangue()
         this.getMobileEmail()
     },
     methods: {
@@ -247,6 +249,7 @@ export default {
                 merchantId: this.userInfo.merchantId
             }
             online_setting_get(params).then(res => {
+                console.log( this.langueOptions.length, 'this.langueOptions.length');
                 let { deliveryEnable, driveThruPickupEnable, pickupEnable, orderAheadEnable, langSwitchEnable, langOption, homePageImg, orderPageImg } = res.onlineOrderBaseSettingVO
                 let { dayAvailableTimeVO, weekAvailableTimeVO, availableType } = res.businessTimeSettingVO
                 this.tableList[0].deliveryEnable = deliveryEnable === 1
@@ -254,7 +257,7 @@ export default {
                 this.tableList[0].curbsideEnable = driveThruPickupEnable === 1
                 this.orderAheadEnable = orderAheadEnable === 1
                 this.langSwitchEnable = langSwitchEnable === 1
-               
+
                 //按天或按周
                 this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === availableType)
                 //按天
@@ -265,8 +268,34 @@ export default {
                 if (availableType === 2) {
                     this.setWeekAvailableTimeVO(weekAvailableTimeVO)
                 }
-                
-                this.langOption = JSON.parse(langOption) || []
+
+                let langArray = JSON.parse(langOption) instanceof Array ? JSON.parse(langOption) : []
+                if (langArray.length !== 0) {
+                    let abc = []
+                    for (let i = 0; i < this.langueOptions.length; i++) {
+                        for (let j = 0; j < langArray.length; j++) {
+                            if (this.langueOptions[i].id === langArray[j].id) {
+                                abc.push({
+                                    id: langArray[j].id,
+                                    name: this.langueOptions[i].name,
+                                    sort: langArray[j].sort
+                                })
+                            }
+                        }
+                    }
+                    abc.sort((a,b) =>{
+                        return a.sort - b.sort
+                    })
+                    this.langOption = abc
+                }
+
+                let langObjct = JSON.parse(langOption) instanceof Object ? JSON.parse(langOption) : ''
+                if (langObjct) {
+                    this.language = this.langueOptions.find(item => {
+                        return item.id === langObjct.id
+                    })
+                }
+
                 this.homeFileList = homePageImg === '' ? [] : JSON.parse(homePageImg) instanceof Array ? JSON.parse(homePageImg) : []
                 this.orderFileList = orderPageImg === '' ? [] : JSON.parse(orderPageImg) instanceof Array ? JSON.parse(orderPageImg) : []
 
@@ -348,7 +377,9 @@ export default {
         getDefaultLangue() {
             language_list(this.userInfo.merchantId).then(res => {
                 this.langueOptions = res
+                console.log(res.length, '--------res-----length');
             })
+            
         },
         deleteTags(tag) {
             this.langOption.splice(this.langOption.indexOf(tag), 1);
@@ -399,16 +430,30 @@ export default {
         },
         //保存选中的语言选项
         saveIntervalBtn() {
-            this.langOption.forEach((item, index) => {
-                console.log(item.sort, item.name, index);
-            })
-            console.log(this.langOption, 'this.langOption');
-
-            this.langOption[0].isDefault = 1
+            let langArr = []
+            let langObj = {}
+            if (this.langSwitchEnable && this.langOption.length !== 0) {
+                this.langOption.map(item => {
+                    let obj = {
+                        id: item.id,
+                        sort: item.sort
+                    }
+                    langArr.push(obj)
+                })
+                langArr[0].isDefault = 1
+            } else if (!this.langSwitchEnable && this.language) {
+                langObj = {
+                    id: this.language.id,
+                    sort: this.language.sort
+                }
+            } else {
+                langArr = ''
+                langObj = ''
+            }
             let data = {
                 merchantId: this.userInfo.merchantId,
                 langSwitchEnable: this.langSwitchEnable ? 1 : 0,
-                langOption: this.langSwitchEnable ? JSON.stringify(this.langOption) : JSON.stringify(this.language)
+                langOption: this.langSwitchEnable ? JSON.stringify(langArr) : JSON.stringify(langObj)
             }
             order_online_base_post(data).then(res => {
                 this.$message.success()
@@ -418,31 +463,19 @@ export default {
                 this.language = ''
             })
         },
-        onStart() { },
         onEnd(val) {
-            this.langOption.forEach((item, index) => {
-                console.log(item.name);
+            if (val.newIndex === val.oldIndex) {
+                return
+            }
+            this.langOption = this.langOption.map((item, sort) => {
+                return {
+                    id: item.id,
+                    code: item.code,
+                    name: item.name,
+                    merchantId: item.merchantId,
+                    sort
+                }
             })
-            console.log('??', this.langOption);
-            // const { tagList, categoryId, color, categoryName, merchantId } = item
-            //编辑
-            // let params = {
-            //     categoryName,
-            //     color,
-            //     categoryId,
-            //     merchantId,
-            //     tagInfoList: [
-            //         ...tagList.map((item, index) => {
-            //             item.sort = index + 1
-            //             return item
-            //         })
-            //     ]
-            // }
-            // edit_category_tag(params).then(() => {
-            //     this.$message.success()
-            // }).catch(() => {
-            //     this.getTagCategoryList()
-            // })
         },
 
 
