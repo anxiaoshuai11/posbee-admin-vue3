@@ -44,7 +44,7 @@
                 </b-form-group>
             </div>
             <!-- 展示标签 -->
-            <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption && langOption.length !== 0">
+            <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption">
                 <div class="color333 mr-1">已选择</div>
                 <draggable animation="300" dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass"
                     @start="onStart" @end="(val) => onEnd(val)">
@@ -229,7 +229,7 @@ export default {
     watch: {
         langOption() {
             if (this.langOption) {
-                this.langOption.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
+                this.langOption?.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
             } else {
                 this.languageContent = this.$t('selectLangPlease')
             }
@@ -267,9 +267,8 @@ export default {
                 }
                 
                 this.langOption = JSON.parse(langOption) || []
-                this.homeFileList = typeof homePageImg === 'object' ? JSON.parse(homePageImg) : []
-                this.orderFileList = typeof orderPageImg === 'object' ? JSON.parse(orderPageImg) : []
-
+                this.homeFileList = homePageImg === '' ? [] : JSON.parse(homePageImg) instanceof Array ? JSON.parse(homePageImg) : []
+                this.orderFileList = orderPageImg === '' ? [] : JSON.parse(orderPageImg) instanceof Array ? JSON.parse(orderPageImg) : []
 
             }).catch(err => {
 
@@ -283,13 +282,8 @@ export default {
             order_base_get({
                 ...params
             }).then(res => {
-                if (res.noticeMobile) {
-                    this.propertyPrarms.noticeMobile = typeof JSON.parse(res.noticeMobile) == 'object' ? JSON.parse(res.noticeMobile) : []
-                }
-                if (res.noticeEmail) {
-                    this.propertyPrarms.noticeEmail = typeof JSON.parse(res.noticeEmail) == 'object' ? JSON.parse(res.noticeEmail) : []
-                }
-
+                this.propertyPrarms.noticeMobile = res.noticeMobile == '' ? [] : JSON.parse(res.noticeMobile) instanceof Array ? JSON.parse(res.noticeMobile) : []
+                this.propertyPrarms.noticeEmail = res.noticeEmail == '' ? [] : JSON.parse(res.noticeEmail) instanceof Array ? JSON.parse(res.noticeEmail) : []
             }).catch(err => { })
         },
         //添加电话

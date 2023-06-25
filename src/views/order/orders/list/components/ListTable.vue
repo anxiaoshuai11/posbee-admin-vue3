@@ -21,7 +21,7 @@
       <template #cell(totalAmount)="{ item }"> ${{  parseFloat((item.totalAmount / 100).toFixed(10)) }} </template>
       <template #cell(userInfo)="data">
         <div>{{ data.item.username }}</div>
-        <div class="color999">+{{ data.item.mobile }}</div>
+        <div class="color999" v-if="data.item.mobile">+{{ data.item.mobile }}</div>
       </template>
       <template #cell(orderWay)="data">
         <div>{{ $t('onlineOrder') }}</div>

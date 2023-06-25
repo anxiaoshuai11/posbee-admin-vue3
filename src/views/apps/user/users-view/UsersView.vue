@@ -3,7 +3,7 @@
     <!-- Alert: No item found -->
     <b-alert variant="danger" :show="userData === undefined">
       <!--Error fetching user data-->
-      <h4 class="alert-heading">{{$t('errorFetchingUserData')}}</h4>
+      <h4 class="alert-heading">{{ $t('errorFetchingUserData') }}</h4>
       <div class="alert-body">
         No user found with this user id. Check
         <b-link class="alert-link" :to="{ name: 'apps-users-list' }">
@@ -17,7 +17,7 @@
       <!-- First Row -->
       <b-row>
         <b-col cols="12" xl="12" lg="12">
-          <user-view-user-info-card :user-data="userData" />
+          <user-view-user-info-card :user-data="userData" :categoryArr="categoryArr" />
         </b-col>
       </b-row>
     </template>
@@ -26,6 +26,7 @@
 
 <script>
 import { getCustomerDetail } from '@/api/modules/customer'
+import { get_tag_category } from '@/api/modules/setting'
 import store from '@/store'
 import router from '@/router'
 import { ref, onUnmounted } from '@vue/composition-api'
@@ -36,7 +37,7 @@ import UserViewUserInfoCard from './UserViewUserInfoCard.vue'
 import UserViewUserPlanCard from './UserViewUserPlanCard.vue'
 import UserViewUserTimelineCard from './UserViewUserTimelineCard.vue'
 import UserViewUserPermissionsCard from './UserViewUserPermissionsCard.vue'
-import {mapState} from 'vuex'
+import { mapState } from 'vuex'
 
 export default {
   components: {
@@ -52,13 +53,14 @@ export default {
     InvoiceList,
   },
   data() {
-    return { userData: null }
+    return { userData: null, categoryArr: [], }
   },
   computed: {
-    ...mapState('user',['userInfo'])
+    ...mapState('user', ['userInfo'])
   },
   mounted() {
     this.getCustomerDetail()
+    this.getTagCategoryList()
   },
   methods: {
     getCustomerDetail() {
@@ -70,10 +72,23 @@ export default {
         (res) => {
           this.userData = res
           this.userData.userId = params.userId
-          this.userData.headImg = res.headImg ? JSON.parse(res.headImg) : [] 
+          this.userData.headImg = res.headImg ? JSON.parse(res.headImg) : []
         }
       )
     },
+    getTagCategoryList() {
+            get_tag_category({
+                merchantId: this.userInfo.merchantId
+            }).then(res => {
+                this.categoryArr = res.map(item => {
+                    item.tagName = item.categoryName
+                    item.tagId = item.categoryId
+                    item.tagList = item?.tagList || []
+                    return item
+                })
+            })
+
+        },
   },
   // setup() {
   //   const userData = ref(null)

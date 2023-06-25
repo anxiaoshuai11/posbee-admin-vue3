@@ -21,7 +21,11 @@
             <LineTitle :title="$t('deliverArea')" class="mt-2"></LineTitle>
             <div class="d-flex justify-content-start align-content-center flex-wrap">
                 <div class="w-560 mt-2">
-                    <div id="map"></div>
+                    <!-- <div id="map"></div> -->
+                    <GmapMap id="map" :center="center" :zoom="zoom">
+                        <GmapMarker :position="center"></GmapMarker>
+                        <GmapCircle :center="center" :radius="radius" :options="circleOptions"></GmapCircle>
+                    </GmapMap>
                 </div>
                 <div class="mt-2 ml-8 rangewrap p-lg-20 p-md-24 p-sm-20 p-xs-20">
                     <div class="d-sm-flex align-items-center justify-content-between">
@@ -48,12 +52,16 @@
         <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="60%">
             <div class="d-flex justify-content-start align-content-center flex-wrap">
                 <div style="width:60rem;height:600px">
-                    <div id="editMap"></div>
+                    <!-- <div id="editMap"></div> -->
+                    <GmapMap id="editMap" :center="center" :zoom="zoom">
+                        <GmapMarker :position="center"></GmapMarker>
+                        <GmapCircle :center="center" :radius="editRadius" :options="circleOptions" @radius_changed="circleChange"></GmapCircle>
+                    </GmapMap>
                 </div>
                 <div class="ml-8 p-lg-20 p-md-24 p-sm-20 p-xs-20">
                     <validation-observer ref="deliveryForm" #default="{ invalid }">
                         <LineTitle :title="$t('deliverArea')" class="mt-2"></LineTitle>
-                        <validation-provider #default="{ errors }" name="deliveryRange" :vid="list.deliveryRange"
+                        <validation-provider #default="{ errors }" name="deliveryRange" vid="deliveryRange"
                             rules="required|postivedigits">
                             <b-input-group append="miles" class="input-group-merge w-220 mt-2">
                                 <b-form-input type="number" v-model="list.deliveryRange" id="deliveryRange"
@@ -97,12 +105,12 @@ import {
     delete_delivery_option
 } from '@/api/modules/order'
 import { mapState } from 'vuex'
-import { Loader } from '@googlemaps/js-api-loader'
-const loader = new Loader({
-    apiKey: "AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro",
-    version: 'weekly',
-    libraries: ["places"]
-})
+// import { Loader } from '@googlemaps/js-api-loader'
+// const loader = new Loader({
+//     apiKey: "AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro",
+//     version: 'weekly',
+//     libraries: ["places"]
+// })
 import ScopeItem from "./ScopeItem.vue"
 export default {
     components: {
@@ -128,12 +136,24 @@ export default {
                 deliveryTime: 30
             },
             dialogTitle: this.$t('deliverArea'),
+            center: {lat: 45.508, lng: -73.587},
+            zoom: 16,
+            radius: 0,
+            circleOptions: {
+                strokeColor: '#25b2ee',
+                strokeOpactiy: 0.9,
+                strokeWeight: 2,
+                fillColor: '#25b2ee',
+                fillOpactiy: 0.2,
+                editable: true
+            },
+            editRadius: 0
 
         }
     },
-    created(){
-        this.initMap()
+    created() {
         this.getDeliver()
+        this.initMap()
 
     },
     mounted() {
@@ -144,76 +164,74 @@ export default {
     methods: {
         //地图初始化
         initMap() {
-            loader.load().then((google) => {
-                console.log(google, 'google--');
-                navigator.geolocation.getCurrentPosition(pos => {
-                    let curPos = {
-                        lat: pos.coords.latitude,
-                        lng: pos.coords.longitude
-                    }
-                    this.map = new google.maps.Map(document.getElementById('map'), {
-                        center: curPos,
-                        zoom: 12,
-                    })
-                    console.log(this.map, curPos, '--------------');
-                    new google.maps.Marker({
-                        position: curPos,
-                        map: this.map
-                    })
-                    new google.maps.Circle({
-                        strokeColor: '#25b2ee',
-                        strokeOpactiy: 0.9,
-                        strokeWeight: 2,
-                        fillColor: '#25b2ee',
-                        fillOpactiy: 0.2,
-                        map: this.map,
-                        center: curPos,
-                        radius: this.maxDeliveryRange * 1000 || 1000,
-
-                    })
+            navigator.geolocation.getCurrentPosition(pos => {
+                this.center = {
+                    lat: pos.coords.latitude,
+                    lng: pos.coords.longitude
+                }
+                this.$nextTick(() => {
+                    this.radius = this.maxDeliveryRange ? parseFloat((this.maxDeliveryRange * 100).toFixed(10)) : 100
+                    console.log(this.maxDeliveryRange, 'll', parseFloat((this.maxDeliveryRange / 100).toFixed(10)));
                 })
-            }).catch(e => { })
+            })
 
 
+
+        },
+        circleChange(val){
+            console.log(val, '0-----------change');
+            this.editRadius = val.toFixed(10)
         },
         //编辑地图初始化
         singleMap(val) {
-            loader.load().then((google) => {
-                navigator.geolocation.getCurrentPosition(pos => {
-                    let curPos = {
-                        lat: pos.coords.latitude,
-                        lng: pos.coords.longitude
-                    }
-                    this.editMap = new google.maps.Map(document.getElementById('editMap'), {
-                        center: curPos,
-                        zoom: 12,
-                    })
-                    new google.maps.Marker({
-                        position: curPos,
-                        map: this.editMap
-                    })
-                    let circle = new google.maps.Circle({
-                        strokeColor: '#25b2ee',
-                        strokeOpactiy: 0.9,
-                        strokeWeight: 2,
-                        fillColor: '#25b2ee',
-                        fillOpactiy: 0.2,
-                        map: this.editMap,
-                        center: curPos,
-                        radius: this.list.deliveryRange * 1000 || val * 1000 || 1000,
-                        editable: true
-                    })
-                    google.maps.event.addListener(circle, 'radius_changed', () => {
-                        let range = (circle.getRadius() / 1000).toFixed(2)
-                        this.list.deliveryRange = range
+            // navigator.geolocation.getCurrentPosition(pos => {
+            //     // this.center = {
+            //     //     lat: pos.coords.latitude,
+            //     //     lng: pos.coords.longitude
+            //     // }
+            //     this.$nextTick(() => {
+            //         this.editRadius = this.maxDeliveryRange ? Math.sqrt(this.maxDeliveryRange) * 100 : 100
+            //         console.log(this.maxDeliveryRange, 'l------l', Math.sqrt(this.maxDeliveryRange)*100);
+            //     })
+            // })
 
-                    })
-                })
-            }).catch(e => { })
+            // loader.load().then((google) => {
+            //     navigator.geolocation.getCurrentPosition(pos => {
+            //         let curPos = {
+            //             lat: pos.coords.latitude,
+            //             lng: pos.coords.longitude
+            //         }
+            //         this.editMap = new google.maps.Map(document.getElementById('editMap'), {
+            //             center: curPos,
+            //             zoom: 12,
+            //         })
+            //         new google.maps.Marker({
+            //             position: curPos,
+            //             map: this.editMap
+            //         })
+            //         let circle = new google.maps.Circle({
+            //             strokeColor: '#25b2ee',
+            //             strokeOpactiy: 0.9,
+            //             strokeWeight: 2,
+            //             fillColor: '#25b2ee',
+            //             fillOpactiy: 0.2,
+            //             map: this.editMap,
+            //             center: curPos,
+            //             radius: this.list.deliveryRange * 1000 || val * 1000 || 1000,
+            //             editable: true
+            //         })
+            //         google.maps.event.addListener(circle, 'radius_changed', () => {
+            //             let range = (circle.getRadius() / 1000).toFixed(2)
+            //             this.list.deliveryRange = range
+
+            //         })
+            //     })
+            // }).catch(e => { })
         },
         handleRangeChange(val) {
             this.debounceFun(() => {
-                this.singleMap(val)
+                // this.singleMap(val)
+                this.editRadius = val.toFixed(10)
             }, 1000)()
 
         },
@@ -245,9 +263,7 @@ export default {
         editDialog() {
             this.dialogVisible = true
             this.dialogTitle = this.$t('deliverArea')
-            this.$nextTick(() => {
-                this.singleMap()
-            })
+            this.editRadius = parseFloat((Math.sqrt(this.maxDeliveryRange) * 100).toFixed(10))
             this.list = {
                 deliveryRange: null,
                 deliveryFee: null,
@@ -282,9 +298,7 @@ export default {
         //编辑单个外卖范围
         editScopeItem(val) {
             this.list = val
-            this.$nextTick(() => {
-                this.singleMap()
-            })
+            this.editRadius = Number((Math.sqrt(val.deliveryRange) * 100).toFixed(10))
             this.dialogTitle = this.$t('editDelivery')
             this.dialogVisible = true
         },

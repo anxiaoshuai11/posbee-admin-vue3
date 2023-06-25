@@ -314,6 +314,9 @@ export default {
             }).then((res) => {
                 this.totalUsers = res.total
                 this.tableData = res.list
+                this.tableData.map(el =>{
+                    el.headImg ? el.headImg = JSON.parse(el.headImg)[0].url : el.headImg = ''
+                })
             })
         },
         //群发消息

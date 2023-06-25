@@ -4,7 +4,12 @@
             <div class="w-100 px-40 pt-40">
                 <SubTitle :title="$t('preManagement')"></SubTitle>
             </div>
-            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab>
+            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3">
+                <template slot="right">
+                    <!--预约URL-->
+                    <b-button size="sm" variant="primary" @click="copyFun">{{$t('reservationURL')}}</b-button>
+                </template>
+            </Tab>
         </div>
 
         <ReservationList v-show="activeIndex === 0"></ReservationList>
@@ -16,6 +21,7 @@
 import ReservationList from './list/index.vue';
 import BaseSetting from "./base-setting/index.vue"
 import SMS from "./SMS/index.vue"
+import {mapState} from 'vuex'
 export default {
     components: {
         ReservationList,
@@ -32,8 +38,22 @@ export default {
             activeIndex: 0
         };
     },
+    computed: {
+        ...mapState('user', ['merchantDetail'])
+    },
     created() {
         this.activeIndex = this.$route.params?.tabIndex
+    },
+    methods: {
+        copyFun() {
+            let url = `https://wait.posbee.app/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
+            this.$copyText(url).then(()  => {
+                //复制预约网址成功！
+                this.$message.success(this.$t('copyReservationUrlSuccess'))
+            }).catch(err => {
+                this.$message.error('copyReservationUrlError')
+            })
+        }
     }
 }
 

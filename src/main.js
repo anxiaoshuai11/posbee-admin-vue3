@@ -55,6 +55,14 @@ Vue.use(ModalPlugin)
 // Composition API
 Vue.use(VueCompositionAPI)
 
+import * as VueGoogleMaps from 'vue2-google-maps'
+Vue.use(VueGoogleMaps,{
+  load:{
+    key:'AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro',
+    libraries: "places"
+  }
+})
+
 // Feather font icon - For form-wizard
 // * Shall remove it if not using font-icons of feather-icons - For form-wizard
 require('@core/assets/fonts/feather/iconfont.css') // For form-wizard

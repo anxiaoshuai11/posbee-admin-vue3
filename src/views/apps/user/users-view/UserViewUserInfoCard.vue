@@ -6,7 +6,8 @@
             <b-row class="mt-1">
                 <b-col cols="12" xl="12">
                     <div class="d-flex justify-content-start">
-                        <PUpload :limit="1" :fileList.sync="userData.headImg" cropper autoUpload @autoUpload="handleAutoLoad" />
+                        <PUpload :limit="1" :fileList.sync="userData.headImg" cropper autoUpload
+                            @autoUpload="handleAutoLoad" />
                         <div class="d-flex flex-column ml-3">
                             <div class="mb-1">
                                 <h4 class="mb-1 font-weight-bolder">
@@ -55,7 +56,7 @@
                             <td class="pb-50">
                                 <b-badge v-for="(item, index) in userData.userTagVOList" :key="index"
                                     style="margin-right:5px" variant="light-primary">
-                                    {{ item.tag }}
+                                    {{ selectLable(item.tag, categoryArr) }}
                                 </b-badge>
                             </td>
                         </tr>
@@ -135,6 +136,11 @@ export default {
             type: Object,
             required: true,
         },
+        categoryArr:{
+            type: Array,
+            required: true,
+            default:() => []
+        }
     },
     computed: {
         ...mapState('user', ['visitTimeObj', 'merchantDetail']),
@@ -186,6 +192,19 @@ export default {
             updateUserAvatar(data).then(res => {
                 this.$message.success()
             })
+        },
+        selectLable(tag, data) {
+                for (let i = 0; i < data.length; i++) {
+                    if (data[i].tagId == tag) {
+                        return data[i].tagName
+                    } else if (data[i].tagList && data[i].tagList.length > 0) {
+                        let dd = this.selectLable(tag, data[i].tagList)
+                        if (dd) {
+                            return dd
+                        }
+                    }
+                }
+
         }
         // startChat() {   //聊天跳转  本期不需要
         //     const contact = {

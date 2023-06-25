@@ -1,59 +1,76 @@
 <template>
     <div class="defalut-card pb-24">
-        <div class="w-100 px-40 pt-40 d-flex justify-content-between">
+        <div class="w-100 px-40 pt-40">
             <SubTitle :title="$t('refundList')"></SubTitle>
-            <div>
-                <b-button size="md" variant="primary">{{$t('export')}}</b-button>
-            </div>
         </div>
         <!-- search -->
         <b-form class="px-40 pt-40">
             <b-row>
-                <b-col cols="12" md="4">
+                <b-col cols="12" md="3">
+                    <!--退款单号、订单号-->
+                    <b-form-group :label="$t('orderNumber')" label-for="input-default">
+                        <b-form-input v-model="refundSn" :placeholder="$t('placeholder.refundAndOrderNumber')" />
+                    </b-form-group>
+                </b-col>
+                <b-col cols="12" md="3">
                     <!--客户信息、订单号-->
                     <b-form-group :label="$t('customerInfo')" label-for="input-default">
                         <b-form-input v-model="keyword" :placeholder="$t('placeholder.nameMobileAndOrder')" />
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" md="4">
+                <b-col cols="12" md="3">
                     <!--退款状态-->
                     <b-form-group :label="$t('refundStatus')" label-for="input-default">
                         <v-select v-model="refundStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
                             :options="refundStatusOPtions" :clearable="false" />
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" md="4">
+                <b-col cols="12" md="3">
                     <!--退款方式-->
                     <b-form-group :label="$t('refundWay')" label-for="input-default">
                         <v-select v-model="refundType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
                             :options="refundTypeOPtions" :clearable="false" />
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" md="4">
+                <b-col cols="12" md="3">
                     <!--退款原因-->
                     <b-form-group :label="$t('refundReason')" label-for="input-default">
-                        <v-select v-model="reufndReason" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="name"
-                            :options="reufndReasonOPtions" :clearable="false" />
+                        <b-form-input v-model="refundReason" :placeholder="$t('placeholder.refundReason')" />
                     </b-form-group>
                 </b-col>
-                <!-- <b-col cols="12" md="4">  暂不需要
-                    <b-form-group label="操作人" label-for="input-default">
-                        <b-form-input v-model="roots" :placeholder="$t('placeholder.nameAndMobile')" />
-                    </b-form-group>
-                </b-col> -->
-                <b-col class="d-flex align-items-center flex-wrap">
-                    <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
+            
+                <!--提交时间-->
+                <b-col cols="12" md="3" class="d-flex align-items-center flex-wrap">
+                    <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none dis-none"
                         @change="mobileDateChange">
                     </MobileDatePicker>
-                    <!--创建时间-->
-                    <b-form-group :label="$t('timeofOrder')" label-for="input-default" class="xs-dis-none">
-                        <!--开始日期 / 结束日期-->
-                        <el-date-picker v-model="datePicker" type="datetimerange" style="width: 460px" align="right"
+                    <b-form-group :label="$t('creatTime')" label-for="input-default" class="xs-dis-none">
+                        <el-date-picker v-model="datePicker" type="datetimerange" class="w-100"
                             :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
                             format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
                         </el-date-picker>
                     </b-form-group>
-                    <div class="ml-lg-4 ml-md-1 ml-sm-0">
+                </b-col>
+                <b-col class="d-flex align-items-center flex-wrap">
+                    <!--退款时间-->
+                    <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
+                        @change="mobileDateChange">
+                    </MobileDatePicker>
+                    <b-form-group label="退款时间" label-for="input-default" class="xs-dis-none">
+                        <el-date-picker v-model="refunDatePicker" type="datetimerange" class="w-100"
+                            :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
+                            format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
+                        </el-date-picker>
+                    </b-form-group>
+                </b-col>
+                <b-col cols="12" md="3">
+                    <!-- 操作人 -->
+                    <b-form-group label="操作人" label-for="input-default">
+                        <b-form-input v-model="roots" :placeholder="$t('placeholder.enterOperator')" />
+                    </b-form-group>
+                </b-col>
+                <b-col cols="12" md="4" sm="6">
+                    <div class="ml-sm-0 mt-2">
                         <!--查询-->
                         <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
                             @click="queryList">
@@ -65,18 +82,7 @@
                         </b-button>
                     </div>
                 </b-col>
-                <!--退款时间   暂不需要-->
-                <!-- <b-col class="d-flex align-items-center flex-wrap">
-                    <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
-                        @change="mobileDateChange">
-                    </MobileDatePicker>
-                    <b-form-group label="退款时间" label-for="input-default" class="xs-dis-none">
-                        <el-date-picker v-model="refunDatePicker" type="datetimerange" style="width: 460px" align="right"
-                            :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
-                            format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
-                        </el-date-picker>
-                    </b-form-group>
-                </b-col> -->
+
             </b-row>
 
 
@@ -110,7 +116,7 @@
                 </template>
                 <template #cell(customerInfo)="data">
                     <div>{{ data.item.username }}</div>
-                    <small class="color999">+{{ data.item.mobile }}</small>
+                    <small class="color999" v-if="data.item.mobile">+{{ data.item.mobile }}</small>
                 </template>
                 <template #cell(refundStatus)="{ item }">
                     {{ status[0][item.refundStatus] }}
@@ -120,17 +126,17 @@
                 </template>
                 <template #cell(refundAmount)="{ item }"> $ {{ item.refundAmount / 100 }}</template>
                 <template #cell(actions)="{ item }">
-                    <b-button variant="flat-primary" class="p-0" @click="handleDetail(item)">{{$t('details')}}</b-button>
-                    <b-button v-if="item.refundStatus === 3" variant="flat-primary"
-                        @click="refundRetry(item)">{{ $t('refundRetry') }}</b-button>
+                    <b-button variant="flat-primary" class="p-0" @click="handleDetail(item)">{{ $t('details') }}</b-button>
+                    <b-button v-if="item.refundStatus === 3" variant="flat-primary" @click="refundRetry(item)">{{
+                        $t('refundRetry') }}</b-button>
                 </template>
 
             </b-table>
             <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
-
         </div>
 
-        <Modal v-model="visible" :title="$t('refundDetails')" :confirmText="$t('confirmBtn')" @confirm="visible = false" @cancel="visible = false">
+        <Modal v-model="visible" :title="$t('refundDetails')" :confirmText="$t('confirmBtn')" @confirm="visible = false"
+            @cancel="visible = false">
             <LineTitle :title="$t('refundOrderDetail')"></LineTitle>
             <b-form @submit.prevent class="mt-1" inline>
                 <b-row>
@@ -159,7 +165,6 @@ import {
     refund_list,
     refund_retry
 } from '@/api/modules/order'
-import { quick_online_post } from '@/api/modules/pay'
 import { mapState } from 'vuex'
 import { formatAMPM } from '@/utils/time'
 import vSelect from 'vue-select'
@@ -181,12 +186,12 @@ export default {
             roots: '',
             totalRows: 0,
             keyword: '',
-            refundStatus: '',
-            refundType: '',
-            reufndReason: '',
+            refundSn: '',
+            refundStatus: { label: this.$t('allStates'), value: '' },
+            refundType: { label: this.$t('all'), value: '' },
+            refundReason: '',
             isCheckAll: false,
             selectedArr: [],
-            reufndReasonOPtions: [],
             refundId: '',
             list: {},
             tableData: [],
@@ -195,6 +200,7 @@ export default {
                 { key: 'check', label: '' },
                 { key: 'createTime', label: this.$t('creatTime'), i18Label: 'creatTime', active: true },
                 { key: 'refundSn', label: this.$t('refundNumber'), i18Label: 'refundNumber', active: true },
+                { key: '', label: this.$t('number'), i18Label: 'number', active: true },
                 { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: true },
                 { key: 'customerInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
                 { key: 'refundAmount', label: this.$t('refundPrice'), i18Label: 'refundPrice', active: true },
@@ -216,6 +222,7 @@ export default {
             ],
             refundInfo: {},
             refundStatusOPtions: [
+                { label: this.$t('allStates'), value: '' },
                 { label: this.$t('rebates'), value: '1' },
                 { label: this.$t('fullRefund'), value: '2' },
                 { label: this.$t('refundFailed'), value: '3' },
@@ -225,6 +232,7 @@ export default {
                 { 1: this.$t('money'), 2: this.$t('CardPoint') }
             ],
             refundTypeOPtions: [
+                { label: this.$t('all'), value: '' },
                 { label: this.$t('money'), value: '1' },
                 { label: this.$t('CardPoint'), value: '2' },
             ],
@@ -250,19 +258,19 @@ export default {
             }
             return null
         },
-        //--------- 退款时间，本期不需要
-        // refundstartTime() {
-        //     if (this.refunDatePicker?.length) {
-        //         return this.refunDatePicker[0]?.getTime()
-        //     }
-        //     return 0
-        // },
-        // refundendTime() {
-        //     if (this.refunDatePicker?.length) {
-        //         return this.refunDatePicker[1]?.getTime()
-        //     }
-        //     return 0
-        // },
+        //-- 退款时间
+        refundstartTime() {
+            if (this.refunDatePicker?.length) {
+                return this.refunDatePicker[0]?.getTime()
+            }
+            return null
+        },
+        refundendTime() {
+            if (this.refunDatePicker?.length) {
+                return this.refunDatePicker[1]?.getTime()
+            }
+            return null
+        },
         refundstatus() {
             let obj = this.refundStatusOPtions.find(item => item.label === this.refundStatus.label)
             return obj?.value || ''
@@ -276,7 +284,6 @@ export default {
     mounted() {
         this.defaultColumns = this.tableColumns
         this.getList()
-        this.getRefundReason()
     },
     methods: {
         mobileDateChange() { },
@@ -285,11 +292,14 @@ export default {
             let data = {
                 merchantId: this.userInfo.merchantId,
                 keyword: this.keyword,
+                refundSn: this.refundSn,
                 refundStatus: this.refundstatus,
                 refundType: this.refundtype,
-                refundReason: this.reufndReason.name,
+                refundReason: this.refundReason,
                 createEndTime: this.endTime,
                 createStartTime: this.startTime,
+                refundStartTime:this.refundstartTime,
+                refundEndTime:this.refundendTime,
                 pageVO: {
                     ...this.pagination
                 }
@@ -308,27 +318,17 @@ export default {
         },
         resetSearchBtn() {
             this.keyword = ''
-            this.refundStatus = ''
-            this.refundType = ''
-            this.reufndReason = ''
-            this.refundStatus = ''
+            this.refundStatus = { label: this.$t('allStates'), value: '' }
+            this.refundType = { label: this.$t('all'), value: '' }
+            this.refundReason = ''
+            this.refundSn = ''
             this.datePicker = []
+            this.refunDatePicker = []
             this.pagination = {
                 pageSize: 10,
                 pageNum: 1,
             }
-
-
-        },
-        //获取退款原因
-        getRefundReason() {
-            let data = {
-                merchantId: this.userInfo.merchantId,
-                type: 2
-            }
-            quick_online_post(data).then(res => {
-                this.reufndReasonOPtions = res
-            })
+            this.getList()
         },
         handleDetail(val) {
             this.visible = true
@@ -344,12 +344,12 @@ export default {
                 this.refundCallBackInfo = res
                 console.log(res, 'cshi1');
                 // this.$refs.showTipCallBack.showtip = true
-                this.$store.commit('order/SET_infoData_POPUP', {visible: true, info: res})
+                this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
             }).catch(err => {
                 this.refundCallBackInfo = err
                 console.log(err, 'cshi1');
                 // this.$refs.showTipCallBack.showtip = true
-                this.$store.commit('order/SET_infoData_POPUP', {visible: false})
+                this.$store.commit('order/SET_infoData_POPUP', { visible: false })
             })
         },
         getDetail(val) {
@@ -357,12 +357,12 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 orderId: val.orderId
             }
-      
+
             order_list_detail(data).then(res => {
-              if (res.data) {
-                res.data.userInfo = `${res.data.username}(${res.data.mobile})`
-                this.list = res.data
-              }
+                if (res.data) {
+                    res.data.userInfo = `${res.data.username}(${res.data.mobile})`
+                    this.list = res.data
+                }
 
             }).catch(err => { })
         },

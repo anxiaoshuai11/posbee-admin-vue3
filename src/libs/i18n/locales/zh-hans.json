@@ -263,7 +263,6 @@
   "displayNamePopover":"信用卡手续费",
   "tip":"小费",
   "tipPopover": "关闭后，结算时确认订单界面将不会出现小费",
-  "packingFee": "打包费",
   "packPopover":"关闭后，结算时确认订单界面将不会出现打包费",
   "roundingMode":"取整方式(税额)",
   "roundingModeRemark":"由于部分州需要使用特殊的取整方式，请在修改设置之前，检查您所在州的税法",
@@ -401,7 +400,10 @@
     "howMoneyGet":"多少钱获取积分",
     "howMoneyCut":"多少积分抵扣一块钱",
     "enterCustomerPhone":"必填，正确的客户手机号",
-    "relatedOrderNumber":"请输入相关订单号信息"
+    "relatedOrderNumber":"请输入相关订单号信息",
+    "refundAndOrderNumber":"请输入退款单号、订单号",
+    "refundReason":"请输入退款原因",
+    "enterOperator":"请输入操作人"
   },
   "enterDeviceCodeMobile": "输入接收设备码的手机号码",
 
@@ -608,8 +610,8 @@
   "taxRate":"税率",
   "dine":"堂食",
   "pickupAndCar":"自提/车道自提",
-  "fixedPrice":"固定金额",
-  "pricePercent":"订单金额百分比",
+  "fixedPrice":"固定金额(单笔订单)",
+  "pricePercent":"订单金额百分比(单笔订单)",
   "taxName":"名称",
   "tipOP":"小费选项",
   "packageType":"打包费类型",

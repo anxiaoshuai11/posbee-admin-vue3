@@ -44,13 +44,13 @@
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
-                        <b-form-group :label="$t('pickupTime')" label-cols-md="3" label-for="vi-first-name">
+                        <b-form-group :label="$t('pickupTime')" label-cols-md="2">
                             <b-input-group class="input-group-merge">
-                                <b-input-group-prepend is-text>
+                                <b-input-group-prepend is-text v-if="formData.oldEstimatesTime">
                                     <div id="popover-time" class="popover-icon ml-8"></div>
                                 </b-input-group-prepend>
-                                <div class="mt-half">{{ formData.estimatesTime ? (formData.estimatesTime |
-                                    formatAMPM()) : '' }}</div>
+                                <div class="mt-half" v-if="formData.estimatesTime">
+                                    {{ formData.estimatesTime | formatAMPM() }}</div>
                             </b-input-group>
                         </b-form-group>
                     </b-col>
@@ -85,15 +85,23 @@
                 <template v-slot:aside>
                     <b-img width="72" :src="meal.image"></b-img>
                 </template>
-                <div class="d-flex justify-content-between">
+                <div class="d-flex justify-content-between ">
                     <div>
-                        <h5 class="mt-0 mb-1">{{ meal.mealName }}</h5>
+                        <h5 class="mt-0">{{ meal.mealName }}</h5>
+                        <span>{{ meal.mealSpecification.name }}</span>
                         <p v-for="(itemVOList, index) in meal.orderModifierInfoVOList" :key="index" class="mb-0 color999">
-                            {{ itemVOList.modifierName }}</p>
+                            +{{ itemVOList.modifierName }} ({{ itemVOList.quantity }}份) {{ '$' +
+                                parseFloat((itemVOList.totalAmount / 100).toFixed(10)) }}
+                        </p>
+
                     </div>
-                    <div class="d-flex font-weight-bolder">
-                        <div>{{ 'x' + meal.quantity }}</div>
-                        <div class="ml-2">{{ '$' + parseFloat((meal.unitPrice / 100).toFixed(10)) }}</div>
+                    <div class="aaa">
+                        <div class="mr-3 font-medium-2">{{ 'x ' + meal.quantity }}</div>
+                        <div class="bbb">
+                            <small v-if="meal.taxFee === 0" class="text-muted"> tax exempt</small>
+                            <div class="ml-2 font-medium-1">{{ '$' + parseFloat((meal.totalAmount / 100).toFixed(10)) }}
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="color999 mt-1">{{ meal.note }}</div>
@@ -104,11 +112,15 @@
                 <b-form @submit.prevent id="payForm">
                     <b-row>
                         <b-col cols="12" v-for="(item, index) in payInfoForm" :key="index">
-                            <b-form-group v-if="formData[item.prop] !== null" :label="item.label" label-cols-md="10">
-                                <b-input-group v-if="formData[item.prop]" prepend="$" class="input-group-merge">
-                                    <div class="mt-half"> {{ formData[item.prop] ? '$' + parseFloat((formData[item.prop] /
-                                        100).toFixed(10)) :
-                                        '' }}</div>
+                            <b-form-group :label="item.label" label-cols-md="10">
+                                <b-input-group class="input-group-merge">
+                                    <b-input-group-prepend is-text v-if="formData[item.prop] !== null">
+                                        <span>$</span>
+                                    </b-input-group-prepend>
+                                    <div class="mt-half">
+                                        {{ formData[item.prop] === null ? '' : parseFloat((formData[item.prop] /
+                                            100).toFixed(10)) }}
+                                    </div>
                                 </b-input-group>
                             </b-form-group>
                         </b-col>
@@ -127,22 +139,23 @@
                         </b-col>
                         <b-col cols="12">
                             <b-form-group :label="$t('refundTime')" label-cols-md="2">
-                                <div class="mt-half">{{ refundVo.refundTime }}</div>
+                                <div class="mt-half">{{ refundVo.refundTime | formatAMPM() }}</div>
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
                             <b-form-group :label="$t('refundPrice')" label-cols-md="2">
-                                <div class="mt-half">{{ refundVo.refundAmount }}</div>
+                                <div class="mt-half">${{ parseFloat((refundVo.refundAmount /
+                                    100).toFixed(10)) }}</div>
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
                             <b-form-group :label="$t('refundStatus')" label-cols-md="2">
-                                <div class="mt-half">{{ refundVo.refundStatus }}</div>
+                                <div class="mt-half">{{ selectDictLabel(refundOPtions, refundVo.refundStatus) }}</div>
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
                             <b-form-group :label="$t('refundWay')" label-cols-md="2">
-                                <div class="mt-half">{{ selectDictLabel(refundOPtions, refundVo.refundType) }}</div>
+                                <div class="mt-half">{{ selectDictLabel(payTypeOption, refundVo.refundType) }}</div>
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
@@ -156,7 +169,7 @@
             </div>
 
             <b-popover target="popover-time" triggers="hover" placement="top">
-                <span>{{ $t('originalTime') }}{{ formData.estimatesTime }}</span>
+                <span>{{ $t('originalTime') }}{{ formData.oldEstimatesTime | formatAMPM() }}</span>
             </b-popover>
         </div>
     </Modal>
@@ -213,6 +226,19 @@ export default {
 
 </script>
 <style lang="scss" scoped>
+.aaa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bbb {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
 .detailModal {
     height: 70vh;
     overflow-y: scroll;
