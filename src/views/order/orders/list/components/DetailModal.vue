@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="visible" :title="$t('orderDetail')" :confirmText="$t('confirmBtn')" @confirm="visible = false"
+    <Modal v-model="visible" :title="$t('orderDetail')" :confirmText="$t('confirmBtn')" @confirm="onCancel"
         @cancel="visible = false">
         <div v-if="formData" class="detailModal">
             <LineTitle :title="$t('orderDetail')"></LineTitle>
@@ -88,7 +88,7 @@
                 <div class="d-flex justify-content-between ">
                     <div>
                         <h5 class="mt-0">{{ meal.mealName }}</h5>
-                        <span>{{ meal.mealSpecification.name }}</span>
+                        <span v-if="meal.mealSpecification">{{ meal.mealSpecification.name }}</span>
                         <p v-for="(itemVOList, index) in meal.orderModifierInfoVOList" :key="index" class="mb-0 color999">
                             +{{ itemVOList.modifierName }} ({{ itemVOList.quantity }}份) {{ '$' +
                                 parseFloat((itemVOList.totalAmount / 100).toFixed(10)) }}
@@ -208,7 +208,7 @@ export default {
     },
     methods: {
         getForm(val) {
-
+            console.log(this.formData, '99');
             let data = {
                 merchantId: this.userInfo.merchantId,
                 orderId: val.orderId
@@ -219,6 +219,10 @@ export default {
                 }
 
             }).catch(err => { })
+        },
+        onCancel(){
+            this.formData = {}
+            this.visible = false
         }
     }
 }

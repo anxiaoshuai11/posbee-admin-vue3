@@ -25,7 +25,7 @@
                                 <small v-if="formData && formData.subTotal" class="color999">
                                     {{ $t('actuallyPaid') }}: ${{ parseFloat((formData.subTotal / 100).toFixed(10)) }}，{{
                                         $t('upToReturn') }}
-                                    <span v-if="refunInfo.balanceAmount" class="colorFF3A3A">${{
+                                    <span v-if="refunInfo.balanceAmount != null" class="colorFF3A3A">${{
                                         parseFloat((refunInfo.balanceAmount /
                                             100).toFixed(10)) }}</span>
                                     <span v-else class="colorFF3A3A">$ {{ parseFloat((formData.subTotal /
@@ -158,7 +158,7 @@
                             <div class="d-flex justify-content-between">
                                 <div>
                                     <h5 class="mt-0">{{ meal.mealName }}</h5>
-                                    <span>{{ meal.mealSpecification.name }}</span>
+                                    <span v-if="meal.mealSpecification">{{ meal.mealSpecification.name }}</span>
                                     <p v-for="(itemVOList, index) in meal.orderModifierInfoVOList" :key="index"
                                         class="mb-0 color999">
                                         +{{ itemVOList.modifierName }} ({{ itemVOList.quantity }}份) {{ '$' +
@@ -252,7 +252,7 @@
             <b-button variant="outline-primary" @click="onClose">{{ $t('closeBtn') }}</b-button>
             <b-button variant="primary" class="ml-1" @click="onSubmit">
                 {{ $t('refundPrice') }}
-                <span v-if="refundAmount">
+                <span v-if="refundAmount != null">
                     ${{ refundAmount }}
                 </span>
             </b-button>
@@ -306,7 +306,6 @@ export default {
             refundOtherReason: false,
             //其他退款原因
             otherRefundReason: '',
-            showTipCallBack: {},
             payInfoForm: [
                 { label: this.$t('creditForPoint'), prop: "discountAmount" },
                 { label: this.$t('subtotal'), prop: "modifierAmount" },
@@ -334,9 +333,9 @@ export default {
         this.$extend('pricelimit', {
             validate: (val) => {
                 if (this.refunInfo.balanceAmount) {
-                    return val <= parseFloat((this.refunInfo.balanceAmount / 100).toFixed(10)) && val > 0 ? true : false
+                    return val <= parseFloat((this.refunInfo.balanceAmount / 100).toFixed(10)) && val >= 0 ? true : false
                 } else if (this.formData.subTotal) {
-                    return val <= parseFloat((this.formData.subTotal / 100).toFixed(10)) && val > 0 ? true : false
+                    return val <= parseFloat((this.formData.subTotal / 100).toFixed(10)) && val >= 0 ? true : false
                 }
             },
             //最大值不能为0
@@ -390,7 +389,7 @@ export default {
             order_refund_info(params).then(res => {
                 if (res) {
                     this.refunInfo = res
-                    this.refundAmount = res.balanceAmount ? parseFloat((res.balanceAmount / 100).toFixed(10)) : parseFloat((this.formData.subTotal / 100).toFixed(10))
+                    this.refundAmount = res.balanceAmount === null ? parseFloat((this.formData.subTotal / 100).toFixed(10)) : parseFloat((res.balanceAmount / 100).toFixed(10))
                 }
             })
         },
@@ -435,7 +434,6 @@ export default {
                         showSubmitLoading(true)
                         order_refund_post(data).then(res => {
                             console.log(res, '退款成功提示---');
-                            this.showTipCallBack = res
                             showSubmitLoading(false)
                             this.$message.success()
                             hideModal()

@@ -295,7 +295,7 @@ export default {
                         return item.id === langObjct.id
                     })
                 }
-
+                console.log(langOption, 'langOption', this.propertyPrarms.noticeMobile);
                 this.homeFileList = homePageImg === '' ? [] : JSON.parse(homePageImg) instanceof Array ? JSON.parse(homePageImg) : []
                 this.orderFileList = orderPageImg === '' ? [] : JSON.parse(orderPageImg) instanceof Array ? JSON.parse(orderPageImg) : []
 

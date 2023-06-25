@@ -1,6 +1,6 @@
 <template>
     <Modal v-model.sync="show" size="md" @cancel="show = false" @confirm="show = false" :confirmText="$t('confirmBtn')">
-        <div v-if="showTipCallBack.statusCode === 200">
+        <div v-if="showTipCallBack.statusCode == 200">
             <h4>{{ $t('refundSuccess') }}</h4>
             <div>{{ $t('template.refundSuccessTip') }}</div>
         </div>
@@ -22,7 +22,7 @@ export default {
         ...mapState('order', ['infoData']),
         show: {
             get() {
-                console.log(this.infoData.visible, '--------');
+                console.log(this.infoData, '--------infoData');
                 return this.infoData.visible
             },
             set(newVal) {
@@ -33,7 +33,8 @@ export default {
         }
     },
     mounted() {
-        this.showTipCallBack = this.infoData.info
+        this.showTipCallBack = this.infoData?.info
+        console.log(this.showTipCallBack, 'this.showTipCallBack');
     },
     methods: {
 
