@@ -284,10 +284,10 @@ export default {
                 ...params
             }).then(res => {
                 if (res.noticeMobile) {
-                    this.propertyPrarms.noticeMobile = typeof JSON.parse(res.noticeMobile) == 'object' ? JSON.parse(res.noticeMobile) : []
+                    this.propertyPrarms.noticeMobile = res.noticeMobile == '' ? [] : JSON.parse(res.noticeMobile) instanceof Array ? JSON.parse(res.noticeMobile) : []
                 }
                 if (res.noticeEmail) {
-                    this.propertyPrarms.noticeEmail = typeof JSON.parse(res.noticeEmail) == 'object' ? JSON.parse(res.noticeEmail) : []
+                    this.propertyPrarms.noticeEmail = res.noticeEmail == '' ? [] : JSON.parse(res.noticeEmail) instanceof Array ? JSON.parse(res.noticeEmail) : []
                 }
 
             }).catch(err => { })
