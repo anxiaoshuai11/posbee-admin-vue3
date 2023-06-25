@@ -267,9 +267,8 @@ export default {
                 }
                 
                 this.langOption = JSON.parse(langOption) || []
-                this.homeFileList = typeof homePageImg === 'object' ? JSON.parse(homePageImg) : []
-                this.orderFileList = typeof orderPageImg === 'object' ? JSON.parse(orderPageImg) : []
-
+                this.homeFileList = homePageImg === '' ? [] : JSON.parse(homePageImg) instanceof Array ? JSON.parse(homePageImg) : []
+                this.orderFileList = orderPageImg === '' ? [] : JSON.parse(orderPageImg) instanceof Array ? JSON.parse(orderPageImg) : []
 
             }).catch(err => {
 
@@ -283,13 +282,8 @@ export default {
             order_base_get({
                 ...params
             }).then(res => {
-                if (res.noticeMobile) {
-                    this.propertyPrarms.noticeMobile = res.noticeMobile == '' ? [] : JSON.parse(res.noticeMobile) instanceof Array ? JSON.parse(res.noticeMobile) : []
-                }
-                if (res.noticeEmail) {
-                    this.propertyPrarms.noticeEmail = res.noticeEmail == '' ? [] : JSON.parse(res.noticeEmail) instanceof Array ? JSON.parse(res.noticeEmail) : []
-                }
-
+                this.propertyPrarms.noticeMobile = res.noticeMobile == '' ? [] : JSON.parse(res.noticeMobile) instanceof Array ? JSON.parse(res.noticeMobile) : []
+                this.propertyPrarms.noticeEmail = res.noticeEmail == '' ? [] : JSON.parse(res.noticeEmail) instanceof Array ? JSON.parse(res.noticeEmail) : []
             }).catch(err => { })
         },
         //添加电话
