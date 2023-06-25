@@ -86,7 +86,7 @@
         </div>
         <!-- 打包费 -->
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28 mt-1">
-            <LineTitle :title="$t('packingFee')"></LineTitle>
+            <LineTitle :title="$t('package')"></LineTitle>
             <b-row>
                 <b-col lg="6" md="12" sm="12">
                     <b-table class="border-e6e6e6 w-100 mt-2" :items="packTable" responsive="lg" :fields="packTableColumns"
