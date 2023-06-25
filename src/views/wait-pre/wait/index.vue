@@ -4,7 +4,12 @@
             <div class="w-100 px-40 pt-40">
                 <SubTitle :title="$t('waitManagement')"></SubTitle>
             </div>
-            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab>
+            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3">
+                <template slot="right">
+                    <!--等位URL-->
+                    <b-button size="sm" variant="primary" @click="copyFun">{{$t('waitUrl')}}</b-button>
+                </template>
+            </Tab>
         </div>
 
         <WaitList v-show="activeIndex === 0"></WaitList>
@@ -20,6 +25,7 @@ import BaseSetting from "./base-setting/index.vue"
 import SMS from "./SMS/index.vue"
 import SendMsg from "./send-msg/index.vue"
 import PeopleScale from "./people/index.vue"
+import {mapState} from 'vuex'
 export default {
     components: {
         WaitList,
@@ -40,8 +46,23 @@ export default {
             activeIndex: 0
         };
     },
+    computed: {
+        ...mapState('user', ['merchantDetail'])
+    },
     created() {
         this.activeIndex = this.$route.params?.tabIndex
+    },
+    methods: {
+        copyFun() {
+            const url = `https://wait.posbee.app/wait/mid-${this.merchantDetail.mid}`
+            this.$copyText(url).then(res => {
+                //复制预约网址成功！
+                this.$message.success(this.$t('copyWaitUrlSuccess'))
+            }).catch(() => {
+                //复制预约网址失败，请重试！
+                this.$message.error(this.$t('copyWaitUrlError'))
+            })
+        }
     }
 }
 
