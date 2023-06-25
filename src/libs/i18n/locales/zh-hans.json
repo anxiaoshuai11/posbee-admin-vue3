@@ -400,7 +400,10 @@
     "howMoneyGet":"多少钱获取积分",
     "howMoneyCut":"多少积分抵扣一块钱",
     "enterCustomerPhone":"必填，正确的客户手机号",
-    "relatedOrderNumber":"请输入相关订单号信息"
+    "relatedOrderNumber":"请输入相关订单号信息",
+    "refundAndOrderNumber":"请输入退款单号、订单号",
+    "refundReason":"请输入退款原因",
+    "enterOperator":"请输入操作人"
   },
   "enterDeviceCodeMobile": "输入接收设备码的手机号码",
 
