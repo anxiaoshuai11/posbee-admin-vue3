@@ -103,11 +103,11 @@
                                 <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
                                     <b-form-group :label="$t('pickupTime')" label-cols-md="3" label-for="vi-first-name">
                                         <b-input-group class="input-group-merge">
-                                            <b-input-group-prepend is-text>
+                                            <b-input-group-prepend is-text v-if="formData.oldEstimatesTime">
                                                 <div id="popover-time" class="popover-icon ml-8"></div>
                                             </b-input-group-prepend>
-                                            <div class="mt-half">{{ formData.estimatesTime ? (formData.estimatesTime |
-                                                formatAMPM()) : '' }}</div>
+                                            <div class="mt-half" v-if="formData.estimatesTime">{{ formData.estimatesTime |
+                                                formatAMPM() }}</div>
                                         </b-input-group>
                                     </b-form-group>
                                 </b-col>
@@ -157,16 +157,20 @@
                             </template>
                             <div class="d-flex justify-content-between">
                                 <div>
-                                    <h5 class="mt-0 mb-1">{{ meal.mealName }}</h5>
+                                    <h5 class="mt-0">{{ meal.mealName }}</h5>
+                                    <span>{{ meal.mealSpecification.name }}</span>
                                     <p v-for="(itemVOList, index) in meal.orderModifierInfoVOList" :key="index"
                                         class="mb-0 color999">
-                                        {{ itemVOList.modifierName }}</p>
+                                        +{{ itemVOList.modifierName }} ({{ itemVOList.quantity }}份) {{ '$' +
+                                            parseFloat((itemVOList.totalAmount / 100).toFixed(10)) }}
+                                    </p>
                                 </div>
                                 <div class="aaa">
                                     <div class="mr-3 font-medium-2">{{ 'x ' + meal.quantity }}</div>
                                     <div class="bbb">
                                         <small v-if="meal.taxFee === 0" class="text-muted"> tax exempt </small>
-                                        <div class="ml-2 font-medium-1">{{ '$' + parseFloat((meal.totalAmount / 100).toFixed(10)) }}</div>
+                                        <div class="ml-2 font-medium-1">{{ '$' + parseFloat((meal.totalAmount /
+                                            100).toFixed(10)) }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -236,7 +240,7 @@
                         </div>
 
                         <b-popover target="popover-time" triggers="hover" placement="top">
-                            <span>{{ $t('originalTime') }}{{ formData.estimatesTime | formatAMPM() }}</span>
+                            <span>{{ $t('originalTime') }}{{ formData.oldEstimatesTime | formatAMPM() }}</span>
                         </b-popover>
                     </div>
                 </div>
@@ -436,11 +440,11 @@ export default {
                             this.$message.success()
                             hideModal()
                             this.$parent.$parent.getOrderList()
-                            this.$store.commit('order/SET_infoData_POPUP', {visible: true, info: res})
-                        }).catch(err =>{
+                            this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
+                        }).catch(err => {
                             showSubmitLoading(false)
-                            this.$store.commit('order/SET_infoData_POPUP', {visible: false})
-                        hideModal()
+                            this.$store.commit('order/SET_infoData_POPUP', { visible: false })
+                            hideModal()
                         })
                         this.visible = false
                     },
@@ -483,17 +487,19 @@ export default {
 </script>
 
 <style lang="scss">
-.aaa{
+.aaa {
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.bbb{
+
+.bbb {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 }
+
 .mt-half {
     margin-top: 0.5rem;
 }
@@ -540,5 +546,4 @@ export default {
     ::v-deep #payForm .col-form-label {
         text-align: right !important;
     }
-}
-</style>
+}</style>
