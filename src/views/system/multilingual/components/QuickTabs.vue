@@ -173,7 +173,7 @@ export default {
             return b
         },
         onKeyup(rowId, colId, cellId, val) {
-            this.$refs.chargingInput.validate().then(success => {
+            this.$refs.quickInput.validate().then(success => {
                 if (!success) {
                     return
                 }
