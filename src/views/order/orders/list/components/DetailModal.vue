@@ -88,7 +88,7 @@
                 <div class="d-flex justify-content-between ">
                     <div>
                         <h5 class="mt-0">{{ meal.mealName }}</h5>
-                        <span v-if="meal.mealSpecification">{{ meal.mealSpecification.name }}</span>
+                        <span class="mb-0 color999" v-if="meal.mealSpecification">{{ meal.mealSpecification.name }}</span>
                         <p v-for="(itemVOList, index) in meal.orderModifierInfoVOList" :key="index" class="mb-0 color999">
                             +{{ itemVOList.modifierName }} ({{ itemVOList.quantity }}份) {{ '$' +
                                 parseFloat((itemVOList.totalAmount / 100).toFixed(10)) }}

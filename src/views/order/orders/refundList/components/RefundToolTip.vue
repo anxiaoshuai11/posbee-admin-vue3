@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model.sync="show" size="md" @cancel="show = false" @confirm="show = false" :confirmText="$t('confirmBtn')">
+    <Modal v-model.sync="show" size="md" @cancel="closeModal" @confirm="closeModal" :confirmText="$t('confirmBtn')">
         <div v-if="showTipCallBack.statusCode == 200">
             <h4>{{ $t('refundSuccess') }}</h4>
             <div>{{ $t('template.refundSuccessTip') }}</div>
@@ -22,22 +22,19 @@ export default {
         ...mapState('order', ['infoData']),
         show: {
             get() {
-                console.log(this.infoData, '--------infoData');
                 return this.infoData.visible
             },
             set(newVal) {
-                //
-                console.log(newVal, '>>>>>>>>>>>>');
+                this.showTipCallBack = this.infoData.info
+                console.log(this.showTipCallBack, '>>>>>>>>>>>>showTipCallBack');
                 this.$store.commit('order/SET_infoData_POPUP', { visible: newVal })
             }
         }
     },
-    mounted() {
-        this.showTipCallBack = this.infoData?.info
-        console.log(this.showTipCallBack, 'this.showTipCallBack');
-    },
     methods: {
-
+        closeModal(){
+            this.$store.commit('order/SET_infoData_POPUP', { visible: false })
+        }
     }
 }
 

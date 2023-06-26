@@ -130,6 +130,9 @@ export default {
   computed: {
     ...mapState('user', ['userInfo']),
   },
+  mounted(){
+    this.$store.commit('order/SET_infoData_POPUP', { visible: false })
+  },
   methods: {
     setCreatTime(item) {
       return {
@@ -205,14 +208,8 @@ export default {
         orderId: val.orderId
       }
       order_retry_batch(data).then(res => {
-        // this.refundCallBackInfo = res
-        // console.log(res, 'cshi1');
-        // this.$refs.showTipCallBack.showtip = true
         this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
       }).catch(err => {
-        // this.refundCallBackInfo = err
-        // console.log(err, 'cshi1');
-        // this.$refs.showTipCallBack.showtip = true
         this.$store.commit('order/SET_infoData_POPUP', { visible: false })
       })
     },
