@@ -89,7 +89,7 @@
                     <b-col cols="12">
                         <el-cascader ref="cascaderTag" class="w-100" v-model.sync="form.tagList" :options="categoryArr"
                             :props="props" :show-all-levels="false" collapse-tags v-if="showCascader"
-                            :placeholder="$t('addTag')" @visible-change="handleChange"></el-cascader>
+                            :placeholder="$t('addTag')" @change="handleChange"></el-cascader>
 
                         <!-- 展示标签 -->
                         <div class="d-flex align-items-center mt-2" v-if="form.tagList.length">
@@ -138,7 +138,7 @@ export default {
                 email: ""
             },
             categoryArr: [],
-            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false, leaf: 'leaf' },
+            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false, checkStrictly: true },
             flag: false,
             showCascader: true,
             selectedTags: []
@@ -186,7 +186,6 @@ export default {
                     if (this.flag) {
                         return
                     }
-                    console.log(this.flag, 'this.flag');
                     const form = JSON.parse(JSON.stringify(this.form))
                     console.log(form, 'from');
                     addCustomer(form).then(res => {
@@ -205,17 +204,16 @@ export default {
                 this.showCascader = true
             })
         },
-        handleChange(val) {
-            if (!val) {
-                let arr = this.$refs.cascaderTag.getCheckedNodes()
-                arr.map(el => {
-                    let obj = {
-                        value: el.value,
-                        label: el.label
-                    }
-                    this.selectedTags.push(obj)
-                })
-            }
+        handleChange() {
+            this.selectedTags = []
+            let arr = this.$refs.cascaderTag.getCheckedNodes()
+            arr.map(el => {
+                let obj = {
+                    value: el.value,
+                    label: el.label
+                }
+                this.selectedTags.push(obj)
+            })
 
         }
     },
