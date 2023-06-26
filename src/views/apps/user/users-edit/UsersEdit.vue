@@ -151,7 +151,7 @@ export default {
             visible: false,
             emailCheck: true,
             categoryArr: [],
-            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false, leaf: 'leaf' },
+            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false, checkStrictly: true },
             showCascader: true,
             selectedTags: []
         }
