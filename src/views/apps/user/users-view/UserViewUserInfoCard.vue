@@ -35,7 +35,7 @@
                     <table class="mt-2 mt-xl-0 w-100 usertable">
                         <tr>
                             <th class="pb-50">
-                                <span class="font-weight-bold">{{ $t('email') }}</span>
+                                <span class="font-weight-bolder">{{ $t('email') }}</span>
                             </th>
                             <td class="pb-50">
                                 {{ userData.email }}
@@ -43,7 +43,7 @@
                         </tr>
                         <tr>
                             <th class="pb-50">
-                                <span class="font-weight-bold">{{ $t('birthday') }}</span>
+                                <span class="font-weight-bolder">{{ $t('birthday') }}</span>
                             </th>
                             <td class="pb-50 text-capitalize">
                                 {{ userData.birthday }}
@@ -51,18 +51,18 @@
                         </tr>
                         <tr>
                             <th class="pb-50">
-                                <span class="font-weight-bold">{{ $t('tags') }}</span>
+                                <span class="font-weight-bolder">{{ $t('tags') }}</span>
                             </th>
                             <td class="pb-50">
                                 <b-badge v-for="(item, index) in userData.userTagVOList" :key="index"
-                                    style="margin-right:5px" variant="light-primary">
-                                    {{ selectLable(item.tag, categoryArr) }}
+                                    :style="`background-color:${item.color}`" class="mr-1">
+                                    {{ item.tag }}
                                 </b-badge>
                             </td>
                         </tr>
                         <tr>
                             <th class="pb-50">
-                                <span class="font-weight-bold">{{ $t('SMSOpen') }}</span>
+                                <span class="font-weight-bolder">{{ $t('SMSOpen') }}</span>
                             </th>
                             <td class="pb-50">
                                 {{ userData.smsOpen === 1 ? '开启' : '关闭' }}
@@ -70,7 +70,7 @@
                         </tr>
                         <tr>
                             <th class="pb-50">
-                                <span class="font-weight-bold">{{ $t('activeNums') }}</span>
+                                <span class="font-weight-bolder">{{ $t('activeNums') }}</span>
                             </th>
                             <td class="pb-50">
                                 {{ userData.visitNum }}
@@ -79,7 +79,7 @@
 
                         <tr>
                             <th class="pb-50">
-                                <span class="font-weight-bold">{{ $t('firstActiveTime') }}</span>
+                                <span class="font-weight-bolder">{{ $t('firstActiveTime') }}</span>
                             </th>
                             <td class="pb-50 text-capitalize">
                                 {{ userData.firstAct }}
@@ -87,7 +87,7 @@
                         </tr>
                         <tr>
                             <th class="pb-50">
-                                <span class="font-weight-bold">{{ $t('lastActiveTime') }}</span>
+                                <span class="font-weight-bolder">{{ $t('lastActiveTime') }}</span>
                             </th>
                             <td class="pb-50 text-capitalize">
                                 {{ userData.lastAct }}
@@ -193,19 +193,20 @@ export default {
                 this.$message.success()
             })
         },
-        selectLable(tag, data) {
-                for (let i = 0; i < data.length; i++) {
-                    if (data[i].tagId == tag) {
-                        return data[i].tagName
-                    } else if (data[i].tagList && data[i].tagList.length > 0) {
-                        let dd = this.selectLable(tag, data[i].tagList)
-                        if (dd) {
-                            return dd
-                        }
-                    }
-                }
+        // selectLable(tag, data) { 根据id返回name
+        //         for (let i = 0; i < data.length; i++) {
+        //             if (data[i].tagId == tag) {
+        //                 return data[i].tagName
+        //             } else if (data[i].tagList && data[i].tagList.length > 0) {
+        //                 let dd = this.selectLable(tag, data[i].tagList)
+        //                 if (dd) {
+        //                     return dd
+        //                 }
+        //             }
+        //         }
+        // }
 
-        }
+
         // startChat() {   //聊天跳转  本期不需要
         //     const contact = {
         //         content: '',
