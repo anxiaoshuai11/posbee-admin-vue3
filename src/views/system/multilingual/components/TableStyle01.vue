@@ -1,6 +1,5 @@
 <template>
     <div class="mt-2 px-2">
-        <validation-observer ref="menuInput">
             <el-table :data="tableData" row-key="id" v-if="showTable">
                 <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
                     <template #header>
@@ -27,18 +26,19 @@
                         item.id： 语言id
                         scope.row[`${item.id}_id`]：已创建的单元格的语言id
                         scope.row[item.id])：输入框内容
+                        invalid:  是否合法
                      -->
-                        <validation-provider v-if="item.name !== $t('defalutContent')" #default="{ errors }" name="field"
+                        <validation-provider v-if="item.name !== $t('defalutContent')" #default="{ errors, invalid }" name="field"
                             :vid="scope.row[item.id]" rules="max:100">
                             <b-form-input v-model="scope.row[item.id]"
-                                @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])"></b-form-input>
+                                @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id], invalid)"></b-form-input>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
                         <div v-else>{{ scope.row.name }} </div>
                     </template>
                 </el-table-column>
             </el-table>
-        </validation-observer>
+        
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
     </div>
@@ -133,9 +133,8 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, cellId, val) {
-            this.$refs.menuInput.validate().then(success => {
-                if (!success) {
+        onKeyup(rowId, colId, cellId, val, invalid) {
+                if (invalid) {
                     return
                 }
                 if (cellId) { //修改
@@ -149,6 +148,7 @@ export default {
                     }
                     langue_cell_update(data).then(res => {
                         this.$message.success()
+                        this.getList();
                     })
                 } else { // 新增
                     let data = {
@@ -160,12 +160,9 @@ export default {
                     }
                     langue_cell_create(data).then(res => {
                         this.$message.success()
+                        this.getList();
                     })
                 }
-            })
-
-
-
         },
         paginationFun(val) {
             this.pageVO = val

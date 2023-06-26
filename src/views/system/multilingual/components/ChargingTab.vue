@@ -1,54 +1,50 @@
 <template>
     <div class="mt-2 px-2">
-        <validation-observer ref="chargingInput">
-            <el-table :data="tableData" row-key="rowId" default-expand-all
-                 v-if="showTable">
-                <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
-                    <template #header>
-                        <div class="d-flex align-items-center">
-                            <div class="mr-2">{{ item.name }}</div>
-                            <div v-if="item.name !== $t('defalutContent')">
-                                <el-dropdown trigger="click">
-                                    <span class="el-dropdown-link">
-                                        <feather-icon icon="MoreVerticalIcon" size="16"
-                                            class="text-body align-middle mr-25" />
-                                    </span>
-                                    <el-dropdown-menu slot="dropdown">
-                                        <el-dropdown-item @click.native="handleReset(item)">{{ $t('inputDefaultLang')
-                                        }}</el-dropdown-item>
-                                        <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty')
-                                        }}</el-dropdown-item>
-                                    </el-dropdown-menu>
-                                </el-dropdown>
+        <el-table :data="tableData" row-key="rowId" default-expand-all v-if="showTable">
+            <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
+                <template #header>
+                    <div class="d-flex align-items-center">
+                        <div class="mr-2">{{ item.name }}</div>
+                        <div v-if="item.name !== $t('defalutContent')">
+                            <el-dropdown trigger="click">
+                                <span class="el-dropdown-link">
+                                    <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
+                                </span>
+                                <el-dropdown-menu slot="dropdown">
+                                    <el-dropdown-item @click.native="handleReset(item)">{{ $t('inputDefaultLang')
+                                    }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty')
+                                    }}</el-dropdown-item>
+                                </el-dropdown-menu>
+                            </el-dropdown>
 
-                            </div>
                         </div>
-                    </template>
-                    <template slot-scope="scope">
-                        <validation-provider v-if="item.name !== $t('defalutContent')" #default="{ errors }" name="field"
-                            :vid="scope.row[item.id]" rules="max:100">
-                            <b-form-input v-model="scope.row[item.id]" :id="scope.row[item.id]"
-                                @blur="onKeyup(scope.row.keyId, item.id, scope.row.optionId, scope.row[`${item.id}_id`], scope.row[item.id])">
-                            </b-form-input>
-                            
-                            <small class="text-danger">{{ errors[0] }}</small>
-                        </validation-provider>
-                        <div v-else :class="spanClassFun(scope.row.children)">
-                            <span>{{ scope.row.name }}</span>
+                    </div>
+                </template>
+                <template slot-scope="scope">
+                    <validation-provider v-if="item.name !== $t('defalutContent')" #default="{ errors, invalid }"
+                        name="field" :vid="scope.row[item.id]" rules="max:100">
+                        <b-form-input v-model="scope.row[item.id]" :id="scope.row[item.id]"
+                            @blur="onKeyup(scope.row.keyId, item.id, scope.row.optionId, scope.row[`${item.id}_id`], scope.row[item.id], invalid)">
+                        </b-form-input>
 
-                            <el-popover width="250" v-if="scope.row.paths.length !== 0 " placement="top" trigger="hover">
-                                <h6 class="pt-1">{{ langReplace($t('showRelatedMeal'),
-                                    String(scope.row.paths.length)) }}</h6>
+                        <small class="text-danger">{{ errors[0] }}</small>
+                    </validation-provider>
+                    <div v-else :class="spanClassFun(scope.row.children)">
+                        <span>{{ scope.row.name }}</span>
 
-                                <div v-for="(el, index) in scope.row.paths" :key="index" :data-id="curUpdateKey"
-                                    class="text-primary mb-1">{{ el[0] }}</div>
-                                <div slot="reference" class="popover-icon ml-8"></div>
-                            </el-popover>
-                        </div>
-                    </template>
-                </el-table-column>
-            </el-table>
-        </validation-observer>
+                        <el-popover width="250" v-if="scope.row.paths.length !== 0" placement="top" trigger="hover">
+                            <h6 class="pt-1">{{ langReplace($t('showRelatedMeal'),
+                                String(scope.row.paths.length)) }}</h6>
+
+                            <div v-for="(el, index) in scope.row.paths" :key="index" :data-id="curUpdateKey"
+                                class="text-primary mb-1">{{ el[0] }}</div>
+                            <div slot="reference" class="popover-icon ml-8"></div>
+                        </el-popover>
+                    </div>
+                </template>
+            </el-table-column>
+        </el-table>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
     </div>
 </template>
@@ -157,7 +153,7 @@ export default {
                             ob.name = cc.optionName; // 选项集名称
                             ob.optionId = cc.optionId // 选项集id
                             ob.paths = cc.paths
-                            ob.rowId =  Math.random().toString().toString(36).slice(3)
+                            ob.rowId = Math.random().toString().toString(36).slice(3)
                             cc.languageList.forEach(a => {
                                 ob[String(a.languageId)] = a.value;
                                 ob[String(`${a.languageId}_id`)] = a.id;
@@ -186,36 +182,36 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, optionId, cellId, val) {
-            this.$refs.chargingInput.validate().then(success => {
-                if (!success) {
-                    return
+        onKeyup(rowId, colId, optionId, cellId, val, invalid) {
+            if (invalid) {
+                return
+            }
+            if (cellId) {
+                let data = {
+                    id: cellId,
+                    keyId: rowId ? rowId : optionId,
+                    keyType: optionId ? 7 : 6,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
                 }
-                if (cellId) {
-                    let data = {
-                        id: cellId,
-                        keyId: rowId ? rowId : optionId,
-                        keyType: optionId ? 7 : 6,
-                        languageId: colId,
-                        merchantId: this.userInfo.merchantId,
-                        value: val
-                    }
-                    langue_cell_update(data).then(res => {
-                        this.$message.success()
-                    })
-                } else {
-                    let data = {
-                        keyId: rowId ? rowId : optionId,
-                        keyType: optionId ? 7 : 6,
-                        languageId: colId,
-                        merchantId: this.userInfo.merchantId,
-                        value: val
-                    }
-                    langue_cell_create(data).then(res => {
-                        this.$message.success()
-                    })
+                langue_cell_update(data).then(res => {
+                    this.$message.success()
+                    this.getList();
+                })
+            } else {
+                let data = {
+                    keyId: rowId ? rowId : optionId,
+                    keyType: optionId ? 7 : 6,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
                 }
-            })
+                langue_cell_create(data).then(res => {
+                    this.$message.success()
+                    this.getList();
+                })
+            }
 
         },
         paginationFun(val) {
@@ -262,7 +258,7 @@ export default {
 
         },
         spanClassFun(children) {
-            return children ? '' :  'pl-40'
+            return children ? '' : 'pl-40'
         }
     }
 }

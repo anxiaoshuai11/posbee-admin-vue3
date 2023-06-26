@@ -1,49 +1,46 @@
 <template>
     <div class="mt-2 px-2">
-        <validation-observer ref="mealStrageInput">
-            <el-table :data="tableData" row-key="id" v-if="showTable">
-                <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
-                    <template #header>
-                        <div class="d-flex align-items-center">
-                            <div class="mr-2">{{ item.name }}</div>
-                            <div v-if="item.name !== $t('defalutContent')">
-                                <el-dropdown trigger="click">
-                                    <span class="el-dropdown-link">
-                                        <feather-icon icon="MoreVerticalIcon" size="16"
-                                            class="text-body align-middle mr-25" />
-                                    </span>
-                                    <el-dropdown-menu slot="dropdown">
-                                        <el-dropdown-item @click.native="handleReset(item)">{{
-                                            $t('inputDefaultLang') }}</el-dropdown-item>
-                                        <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty')
-                                        }}</el-dropdown-item>
-                                    </el-dropdown-menu>
-                                </el-dropdown>
-                            </div>
+        <el-table :data="tableData" row-key="id" v-if="showTable">
+            <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
+                <template #header>
+                    <div class="d-flex align-items-center">
+                        <div class="mr-2">{{ item.name }}</div>
+                        <div v-if="item.name !== $t('defalutContent')">
+                            <el-dropdown trigger="click">
+                                <span class="el-dropdown-link">
+                                    <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
+                                </span>
+                                <el-dropdown-menu slot="dropdown">
+                                    <el-dropdown-item @click.native="handleReset(item)">{{
+                                        $t('inputDefaultLang') }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty')
+                                    }}</el-dropdown-item>
+                                </el-dropdown-menu>
+                            </el-dropdown>
                         </div>
-                    </template>
-                    <template slot-scope="scope">
-                        <validation-provider v-if="item.name !== $t('defalutContent')" #default="{ errors }" name="field"
-                            :vid="scope.row[item.id]" rules="max:100">
-                            <b-form-input v-model="scope.row[item.id]"
-                                @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id])">
-                            </b-form-input>
-                            <small class="text-danger">{{ errors[0] }}</small>
-                        </validation-provider>
-                        <div v-else class="d-flex">{{ scope.row.name }}
-                            <el-popover width="200" :title="$t('relatedMeal')"
-                                v-if="spancellNum(tableData)[scope.row.name] && spancellNum(tableData)[scope.row.name] > 1"
-                                placement="top" trigger="hover">
-                                <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index"
-                                    :data-id="curUpdateKey" class="text-primary mb-1">{{ el }}</div>
-                                <div slot="reference" class="popover-icon ml-8"></div>
-                            </el-popover>
-                        </div>
+                    </div>
+                </template>
+                <template slot-scope="scope">
+                    <validation-provider v-if="item.name !== $t('defalutContent')" #default="{ errors, invalid }"
+                        name="field" :vid="scope.row[item.id]" rules="max:100">
+                        <b-form-input v-model="scope.row[item.id]"
+                            @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id], invalid)">
+                        </b-form-input>
+                        <small class="text-danger">{{ errors[0] }}</small>
+                    </validation-provider>
+                    <div v-else class="d-flex">{{ scope.row.name }}
+                        <el-popover width="200" :title="$t('relatedMeal')"
+                            v-if="spancellNum(tableData)[scope.row.name] && spancellNum(tableData)[scope.row.name] > 1"
+                            placement="top" trigger="hover">
+                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" :data-id="curUpdateKey"
+                                class="text-primary mb-1">{{ el }}</div>
+                            <div slot="reference" class="popover-icon ml-8"></div>
+                        </el-popover>
+                    </div>
 
-                    </template>
-                </el-table-column>
-            </el-table>
-        </validation-observer>
+                </template>
+            </el-table-column>
+        </el-table>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
     </div>
@@ -151,36 +148,36 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, cellId, val) {
-            this.$refs.mealStrageInput.validate().then(success => {
-                if (!success) {
-                    return
+        onKeyup(rowId, colId, cellId, val, invalid) {
+            if (invalid) {
+                return
+            }
+            if (cellId) {
+                let data = {
+                    id: cellId,
+                    keyId: rowId,
+                    keyType: 5,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val,
                 }
-                if (cellId) {
-                    let data = {
-                        id: cellId,
-                        keyId: rowId,
-                        keyType: 5,
-                        languageId: colId,
-                        merchantId: this.userInfo.merchantId,
-                        value: val,
-                    }
-                    langue_cell_update(data).then(res => {
-                        this.$message.success()
-                    })
-                } else {
-                    let data = {
-                        keyId: rowId,
-                        keyType: 5,
-                        languageId: colId,
-                        merchantId: this.userInfo.merchantId,
-                        value: val,
-                    }
-                    langue_cell_create(data).then(res => {
-                        this.$message.success()
-                    })
+                langue_cell_update(data).then(res => {
+                    this.$message.success()
+                    this.getList();
+                })
+            } else {
+                let data = {
+                    keyId: rowId,
+                    keyType: 5,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val,
                 }
-            })
+                langue_cell_create(data).then(res => {
+                    this.$message.success()
+                    this.getList();
+                })
+            }
 
         },
         paginationFun(val) {
