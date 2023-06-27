@@ -92,7 +92,6 @@
                         <el-cascader ref="cascaderTag" class="w-100" v-model.sync="form.tags" :options="categoryArr"
                             :props="props" :show-all-levels="false" collapse-tags v-if="showCascader"
                             :placeholder="$t('addTag')" @change="handleChange"></el-cascader>
-
                         <!-- 展示标签 -->
                         <div class="d-flex align-items-center mt-2" v-if="selectedTags.length">
                             <div class="color333 ml-50 mr-1">已选择</div>
@@ -176,7 +175,9 @@ export default {
                     this.form.sex = res.sex
                     this.form.isOpenSms = res.smsOpen
                     this.form.email = res.email
-                    this.form.tags = res.userTagVOList?.map((x) => x.tag)
+                    this.form.tags = res.userTagVOList?.map(x =>{
+                       return this.selectLable(x.tag,this.categoryArr)
+                    })
                     this.$nextTick(() => {
                         this.handleChange()
                     })
@@ -184,13 +185,25 @@ export default {
                 }
             )
         },
+        selectLable(tag, data) {
+            // 根据name返回id
+            for (let i = 0; i < data.length; i++) {
+                if (data[i].tagName == tag) {
+                    return data[i].tagId
+                } else if (data[i].tagList && data[i].tagList.length > 0) {
+                    let dd = this.selectLable(tag, data[i].tagList)
+                    if (dd) {
+                        return dd
+                    }
+                }
+            }
+        },
         updateCustomer({ hideModal, showSubmitLoading }) {
             this.$refs.addForm.validate().then((success) => {
                 if (success) {
                     if (!this.emailCheck) {
                         return
                     }
-
                     showSubmitLoading(true)
                     updateCustomer({
                         birthday: this.form.birthday,
@@ -256,12 +269,11 @@ export default {
                 }
                 this.selectedTags.push(obj)
             })
-       
         },
         deleteTags(tag) {
             this.showCascader = false
             this.form.tags.splice(this.form.tags.indexOf(tag), 1);
-            this.selectedTags.splice(this.form.tags.indexOf(tag), 1);
+            this.selectedTags.splice(this.selectedTags.indexOf(tag), 1);
             this.$nextTick(() => {
                 this.showCascader = true
             })

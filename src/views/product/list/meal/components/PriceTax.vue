@@ -324,11 +324,16 @@
                 if (newVal.priceStrategyJson) {
                     let obj = JSON.parse(newVal.priceStrategyJson)
                     this.availableType = obj.availableType
-                    //价格统一除以100
-                    this.timeTable = (obj.list || []).map(item => {
-                        item.price = Number(item.price) / 100
-                        return item
-                    })
+
+                    if(obj.list?.length) {
+                        //价格统一除以100
+                        this.timeTable = obj.list.map(item => {
+                            item.price = Number(item.price) / 100
+                            //国际化
+                            item.title = this.$t(item.i18Title)
+                            return item
+                        })
+                    }
                 }
             },
             'actionPopup.visible'(newVal) {

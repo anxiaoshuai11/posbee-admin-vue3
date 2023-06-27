@@ -162,6 +162,7 @@ import UserListAddNew from './UserListAddNew.vue'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
 import { tableCheck } from '@/mixins/tableCheck'
+import { formatAMPM } from '@/utils/time'
 export default {
     components: {
         UsersListFilters,
@@ -217,20 +218,6 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        utc2currTime() {
-            return (timestr) => {
-                if (!timestr) return ''
-                const date =
-                    typeof timestr === 'number'
-                        ? timestr
-                        : new Date(timestr.replace(/-/g, '/')).getTime()
-                const { timeZone } = this.$store.state.user
-                return new Intl.DateTimeFormat('en-US', {
-                    dateStyle: 'short',
-                    timeStyle: 'short',
-                }).format(new Date(date + timeZone * 60 * 60 * 1000))
-            }
-        },
         isOpenSms() {
             return this.queryParams.isOpenSms
         },
@@ -307,6 +294,23 @@ export default {
         this.getCustomerList()
     },
     methods: {
+        utc2currTime(timestr) {
+            if (!timestr) return ''
+            const date = typeof timestr === 'number' ? timestr : Date(timestr.replace(/-/g, '/')).getTime()
+            return formatAMPM(date, 'MM/dd/yyyy hh:mm:ss AM/PM')
+            // return (timestr) => {
+            //     if (!timestr) return ''
+            //     const date =
+            //         typeof timestr === 'number'
+            //             ? timestr
+            //             : new Date(timestr.replace(/-/g, '/')).getTime()
+            //     const { timeZone } = this.$store.state.user
+            //     return new Intl.DateTimeFormat('en-US', {
+            //         dateStyle: 'short',
+            //         timeStyle: 'short',
+            //     }).format(new Date(date + timeZone * 60 * 60 * 1000))
+            // }
+        },
         getCustomerList() {
             getCustomerList({
                 ...this.listParams,
@@ -314,7 +318,7 @@ export default {
             }).then((res) => {
                 this.totalUsers = res.total
                 this.tableData = res.list
-                this.tableData.map(el =>{
+                this.tableData.map(el => {
                     el.headImg ? el.headImg = JSON.parse(el.headImg)[0].url : el.headImg = ''
                 })
             })

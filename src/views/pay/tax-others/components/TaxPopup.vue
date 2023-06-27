@@ -1,5 +1,5 @@
 <template>
-  <PSidebar :visible.sync="visible" :title="$t('tax')" >
+  <PSidebar :visible.sync="visible" :title="$t('tax')">
     <div class="wrapper">
       <div class="contentWrp">
         <validation-observer class="formWrp" ref="formWrp" tag="form">
@@ -243,11 +243,11 @@ export default {
       roundingCardActive: null,
       // 弹窗打开的时间
       visibleOpenTime: null,
-      type:''
+      type: ''
     }
   },
   computed: {
-    ...mapState('user', ['userInfo','merchantDetail'])
+    ...mapState('user', ['userInfo', 'merchantDetail'])
   },
   created() {
     this.getTax()
@@ -256,7 +256,7 @@ export default {
     visible(val) {
       if (val) {
         this.visibleOpenTime = new Date().getTime()
-        this.selectTypeChange(2)
+        this.selectTypeChange(this.taxType)
         this.type = this.taxType
       }
     }
@@ -269,13 +269,13 @@ export default {
       }
       payment_tax_get(params).then(res => {
         this.taxList1 = res.taxListMap[1].map(el => {
-          el.taxRate = parseFloat((el.taxRate * 100).toFixed(10))
+          el.taxRate = el.taxRate === null ? '' : parseFloat((el.taxRate * 100).toFixed(10))
           return el
         })
         this.taxList2 = res.taxListMap[2].map(el => {
-          el.dineInRate = parseFloat((el.dineInRate * 100).toFixed(10))
-          el.pickupRate = parseFloat((el.pickupRate * 100).toFixed(10))
-          el.deliveryRate = parseFloat((el.deliveryRate * 100).toFixed(10))
+          el.dineInRate = el.dineInRate === null ? '' : parseFloat((el.dineInRate * 100).toFixed(10))
+          el.pickupRate = el.pickupRate === null ? '' : parseFloat((el.pickupRate * 100).toFixed(10))
+          el.deliveryRate = el.deliveryRate === null ? '' : parseFloat((el.deliveryRate * 100).toFixed(10))
           return el
         })
 

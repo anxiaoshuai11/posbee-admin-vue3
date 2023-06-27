@@ -187,7 +187,6 @@ export default {
                         return
                     }
                     const form = JSON.parse(JSON.stringify(this.form))
-                    console.log(form, 'from');
                     addCustomer(form).then(res => {
                         this.$message.success()
                         this.$emit('update:visible', false)

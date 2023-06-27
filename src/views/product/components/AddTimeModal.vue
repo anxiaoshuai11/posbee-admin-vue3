@@ -132,15 +132,19 @@
                 }
                 //按周
                 if (this.availableType === 2) {
-                    this.setWeekAvailableTimeVO(this.timeTable)
+                    let weekAvailableTimeVO = {}
+                    //将数组转为指定的二维数组
+                    for (let i = 1; i <= 7; i++) {
+                        weekAvailableTimeVO[i] = this.timeTable.filter(item => i === item.dayNum)
+                    }
+                    this.setWeekAvailableTimeVO(weekAvailableTimeVO)
                 }
-                this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === this.availableType)
-            },
+                this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType == this.availableType)
+            }
         },
         methods: {
             saveFun() {
                 if (this.limitTmeType.type === 'day') {
-
                     this.$refs['DaySet'].checkFrom().then(res => {
                         this.visible = false
                         this.$emit('update:timeTable', this.getDayBusiness())
