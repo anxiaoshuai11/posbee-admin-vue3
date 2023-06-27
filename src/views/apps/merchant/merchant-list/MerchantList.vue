@@ -47,7 +47,7 @@
                 </template>
 
                 <template #cell(address)="{ item }">
-                    {{ item.address }}{{ item.city }}{{ item.state }}{{ item.zipCode }}
+                    {{ item.address }},{{ item.state }} {{ item.zipCode }},{{ item.city }}
                 </template>
 
                 <!-- Column: Status -->
