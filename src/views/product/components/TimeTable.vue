@@ -16,7 +16,7 @@
         </b-thead>
         <b-tbody>
             <b-tr v-for="(item, index) in table" :key="index">
-                <b-th rowspan="999" v-if="item.dateOfWeek === 'day' && index === 0">每天</b-th>
+                <b-th rowspan="999" v-if="item.dateOfWeek === 'day' && index === 0">{{$t('everyDay')}}</b-th>
                 <b-th :rowspan="item.rowspan || 1" v-if="showWeekFun(item)">{{item.title}}</b-th>
                 <b-td>{{item.startTime | formatAMPM('hh:mm AM/PM')}} - {{item.endTime | formatAMPM('hh:mm AM/PM')}}</b-td>
                 <b-td v-if="showPrice">{{item.price ? `$ ${Number(item.price) || ''}` : ''}}</b-td>
