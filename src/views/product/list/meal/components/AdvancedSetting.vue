@@ -260,7 +260,9 @@
             extendList() {
                 const {initData} = this
                 return (initData.extendList || []).map(item => {
-                    item.printerNums = item.printerNums ? JSON.parse(item.printerNums) : []
+                    if(typeof item.printerNums === 'string') {
+                        item.printerNums = JSON.parse(item.printerNums)
+                    }
                     //打印机的id和名字进行匹配
                     if(item.printerNums?.length) {
                         let list = []
