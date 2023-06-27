@@ -21,7 +21,6 @@
             <LineTitle :title="$t('deliverArea')" class="mt-2"></LineTitle>
             <div class="d-flex justify-content-start align-content-center flex-wrap">
                 <div class="w-560 mt-2">
-                    <!-- <div id="map"></div> -->
                     <GmapMap id="map" :center="center" :zoom="zoom">
                         <GmapMarker :position="center"></GmapMarker>
                         <GmapCircle :center="center" :radius="radius" :options="circleOptions"></GmapCircle>
@@ -34,7 +33,7 @@
                             }})</div>
                         </div>
                         <div class="mt-xs-12 ml-16 ml-xs-0">
-                            <b-button class="w-120 mt-xs-12" @click="editDialog" variant="primary">{{ $t('add')
+                            <b-button class="w-120 mt-xs-12" @click="addModalOpen" variant="primary">{{ $t('add')
                             }}</b-button>
                         </div>
                     </div>
@@ -51,11 +50,12 @@
         <!-- dialog -->
         <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="60%">
             <div class="d-flex justify-content-start align-content-center flex-wrap">
-                <div style="width:60rem;height:600px">
-                    <!-- <div id="editMap"></div> -->
+                <div style="width:59rem;height:600px">
+
                     <GmapMap id="editMap" :center="center" :zoom="zoom">
                         <GmapMarker :position="center"></GmapMarker>
-                        <GmapCircle :center="center" :radius="editRadius" :options="circleOptions" @radius_changed="circleChange"></GmapCircle>
+                        <GmapCircle :center="center" :radius="editRadius" :options="editCircleOptions"
+                            @radius_changed="circleChange"></GmapCircle>
                     </GmapMap>
                 </div>
                 <div class="ml-8 p-lg-20 p-md-24 p-sm-20 p-xs-20">
@@ -65,7 +65,7 @@
                             rules="required|postivedigits">
                             <b-input-group append="miles" class="input-group-merge w-220 mt-2">
                                 <b-form-input type="number" v-model="list.deliveryRange" id="deliveryRange"
-                                    @input="(val) => handleRangeChange(val)" />
+                                    @blur="handleRangeChange" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
@@ -105,19 +105,12 @@ import {
     delete_delivery_option
 } from '@/api/modules/order'
 import { mapState } from 'vuex'
-// import { Loader } from '@googlemaps/js-api-loader'
-// const loader = new Loader({
-//     apiKey: "AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro",
-//     version: 'weekly',
-//     libraries: ["places"]
-// })
+import { gmapApi } from 'vue2-google-maps'
 import ScopeItem from "./ScopeItem.vue"
+
 export default {
     components: {
         ScopeItem
-    },
-    computed: {
-        ...mapState('user', ['userInfo'])
     },
     data() {
         return {
@@ -136,10 +129,18 @@ export default {
                 deliveryTime: 30
             },
             dialogTitle: this.$t('deliverArea'),
-            center: {lat: 45.508, lng: -73.587},
-            zoom: 16,
+            center: { lat: 45.508, lng: -73.587 },
+            zoom: 12,
             radius: 0,
             circleOptions: {
+                strokeColor: '#25b2ee',
+                strokeOpactiy: 0.9,
+                strokeWeight: 2,
+                fillColor: '#25b2ee',
+                fillOpactiy: 0.2,
+
+            },
+            editCircleOptions: {
                 strokeColor: '#25b2ee',
                 strokeOpactiy: 0.9,
                 strokeWeight: 2,
@@ -151,36 +152,46 @@ export default {
 
         }
     },
+    computed: {
+        ...mapState('user', ['userInfo', 'merchantDetail']),
+        google: gmapApi,
+    },
     created() {
         this.getDeliver()
-        this.initMap()
-
     },
     mounted() {
-        // this.initMap()
+        setTimeout(() => {
+            this.initMap()
+        }, 1500)
 
-        // this.getDeliver()
     },
     methods: {
         //地图初始化
         initMap() {
-            navigator.geolocation.getCurrentPosition(pos => {
-                this.center = {
-                    lat: pos.coords.latitude,
-                    lng: pos.coords.longitude
+            let { address, city, state, zipCode } = this.merchantDetail
+            let merchantAddress = `${address},${state} ${zipCode},${city}`
+            console.log(this.google, '//---------地图初始化-', this, merchantAddress);
+
+            let geocoder = new this.google.maps.Geocoder()
+            geocoder.geocode({ address: merchantAddress }).then((response, status) => {
+                if (response) {
+                    this.center = {
+                        lat: response.results[0].geometry.location.lat(),
+                        lng: response.results[0].geometry.location.lng()
+                    }
+                    this.$nextTick(() => {
+                        this.radius = this.maxDeliveryRange ? parseFloat((this.maxDeliveryRange * 1600).toFixed(2)) : 1000
+                    })
                 }
-                this.$nextTick(() => {
-                    this.radius = this.maxDeliveryRange ? parseFloat((this.maxDeliveryRange * 100).toFixed(10)) : 100
-                    console.log(this.maxDeliveryRange, 'll', parseFloat((this.maxDeliveryRange / 100).toFixed(10)));
-                })
             })
 
 
 
         },
-        circleChange(val){
-            console.log(val, '0-----------change');
-            this.editRadius = val.toFixed(10)
+        circleChange(val) {
+            // this.editRadius = parseFloat((val * 0.00062137).toFixed(2))  // 米转英里
+            console.log((val * 0.00062), '33', (val * 0.00062).toFixed(2));
+            this.list.deliveryRange =  parseFloat((val * 0.00063).toFixed(2))
         },
         //编辑地图初始化
         singleMap(val) {
@@ -229,10 +240,9 @@ export default {
             // }).catch(e => { })
         },
         handleRangeChange(val) {
-            this.debounceFun(() => {
-                // this.singleMap(val)
-                this.editRadius = val.toFixed(10)
-            }, 1000)()
+                this.editRadius = Number((val.target.value * 1600).toFixed(2))
+                console.log(val.target.value, 'blur---', this.editRadius);
+
 
         },
         //获取数据
@@ -260,10 +270,10 @@ export default {
             })
         },
         // 打开modal
-        editDialog() {
+        addModalOpen() {
             this.dialogVisible = true
             this.dialogTitle = this.$t('deliverArea')
-            this.editRadius = parseFloat((Math.sqrt(this.maxDeliveryRange) * 100).toFixed(10))
+            this.editRadius = parseFloat((this.maxDeliveryRange * 1600).toFixed(2))
             this.list = {
                 deliveryRange: null,
                 deliveryFee: null,
@@ -281,7 +291,8 @@ export default {
                 if (this.dialogTitle === this.$t('deliverArea')) {
                     data = {
                         ...this.list,
-                        optionId: ''
+                        optionId: '',
+                        merchantId: this.userInfo.merchantId
                     }
                     this.deliveryOptionDTOList.push(data)
                     this.dialogVisible = false
@@ -298,7 +309,9 @@ export default {
         //编辑单个外卖范围
         editScopeItem(val) {
             this.list = val
-            this.editRadius = Number((Math.sqrt(val.deliveryRange) * 100).toFixed(10))
+            this.editRadius = parseFloat((val.deliveryRange * 1600).toFixed(2))
+            // this.$set(this.editRadius, 'radius', parseFloat((val.deliveryRange * 1600).toFixed(2)))
+            console.log(this.editRadius, 'val', val.deliveryRange, parseFloat((val.deliveryRange * 1600).toFixed(2)));
             this.dialogTitle = this.$t('editDelivery')
             this.dialogVisible = true
         },
@@ -318,12 +331,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.refund-modal {
-    .modal-xl {
-        max-width: 60px !important;
-    }
-}
-
 .rangewrap {
     width: 28rem;
     height: 350px;
