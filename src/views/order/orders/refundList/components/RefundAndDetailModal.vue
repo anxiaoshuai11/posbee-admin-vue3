@@ -425,7 +425,7 @@ export default {
                     refundAmount: parseFloat((this.refundAmount * 100).toFixed(10)),
                     refundChannel: this.channel,
                     reasonId: this.refundReason.id,
-                    refundText: this.refundReason.name === this.$t('otherReason') ? this.otherRefundReason : this.reason,
+                    refundText: this.refundReason.name === this.$t('otherReason') ? this.otherRefundReason : this.refundReason.name,
                 }
                 this.$bus.$emit('confirmModal', {
                     visible: true,
@@ -437,11 +437,11 @@ export default {
                             showSubmitLoading(false)
                             this.$message.success()
                             hideModal()
-                            this.$parent.$parent.getOrderList()
                             this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
+                            this.$parent.$parent.getOrderList()
                         }).catch(err => {
                             showSubmitLoading(false)
-                            this.$store.commit('order/SET_infoData_POPUP', { visible: false })
+                            this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} })
                             hideModal()
                         })
                         this.visible = false

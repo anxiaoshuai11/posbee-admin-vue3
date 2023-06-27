@@ -27,8 +27,8 @@
         <div>{{ $t('onlineOrder') }}</div>
       </template>
       <template #cell(orderStatus)="data">
-        <div v-if="data.item.refundStatus">{{ selectDictLabel(refundOPtions, data.item.refundStatus) }}
-          <small class="text-danger md-ellipsis">({{ data.item.refundResptext }})</small>
+        <div v-if="data.item.refundStatus == '3'">{{ selectDictLabel(refundOPtions, data.item.refundStatus) }}
+          <small class="text-danger md-ellipsis" v-if="data.item.refundResptext">({{ data.item.refundResptext }})</small>
         </div>
         <div v-else>
           <div>{{ selectDictLabel(orderStatusOPtions, data.item.orderStatus) }}</div>
@@ -208,9 +208,10 @@ export default {
         orderId: val.orderId
       }
       order_retry_batch(data).then(res => {
-        this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
+        console.log(res,'退款重试');
+        this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res[0] })
       }).catch(err => {
-        this.$store.commit('order/SET_infoData_POPUP', { visible: false })
+        this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} })
       })
     },
 
