@@ -1,6 +1,6 @@
 <template>
     <Modal v-model.sync="show" size="md" @cancel="closeModal" @confirm="closeModal" :confirmText="$t('confirmBtn')">
-        <div v-if="showTipCallBack.statusCode == 200">
+        <div v-if="showTipCallBack.statusCode == '200'">
             <h4>{{ $t('refundSuccess') }}</h4>
             <div>{{ $t('template.refundSuccessTip') }}</div>
         </div>
@@ -15,7 +15,12 @@ import { mapState } from 'vuex'
 export default {
     data() {
         return {
-            showTipCallBack:{}
+            showTipCallBack: {
+                statusCode: '',
+                ticketNum: '',
+                orderSn: '',
+                statusText: ''
+            }
         };
     },
     computed: {
@@ -26,14 +31,14 @@ export default {
             },
             set(newVal) {
                 this.showTipCallBack = this.infoData.info
-                console.log(this.showTipCallBack, '>>>>>>>>>>>>showTipCallBack');
+                console.log(this.showTipCallBack, '>>>>>>>>>>>>showTipCallBack', this.infoData.info);
                 this.$store.commit('order/SET_infoData_POPUP', { visible: newVal })
             }
         }
     },
     methods: {
-        closeModal(){
-            this.$store.commit('order/SET_infoData_POPUP', { visible: false })
+        closeModal() {
+            this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} })
         }
     }
 }
