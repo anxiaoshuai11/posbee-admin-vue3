@@ -82,7 +82,7 @@
                                 <span class="font-weight-bolder">{{ $t('firstActiveTime') }}</span>
                             </th>
                             <td class="pb-50 text-capitalize">
-                                {{ userData.firstAct }}
+                                {{ utc2currTime(userData.firstAct) }}
                             </td>
                         </tr>
                         <tr>
@@ -90,7 +90,7 @@
                                 <span class="font-weight-bolder">{{ $t('lastActiveTime') }}</span>
                             </th>
                             <td class="pb-50 text-capitalize">
-                                {{ userData.lastAct }}
+                                {{ utc2currTime(userData.lastAct) }}
                             </td>
                         </tr>
 
@@ -127,6 +127,7 @@ import { avatarText } from '@core/utils/filter'
 import useUsersList from '../users-list/useUsersList'
 import { mapState, mapActions } from 'vuex'
 import { updateUserAvatar } from '@/api/modules/customer'
+import { formatAMPM } from '@/utils/time'
 export default {
     components: {
         UserEditModal
@@ -136,27 +137,14 @@ export default {
             type: Object,
             required: true,
         },
-        categoryArr:{
+        categoryArr: {
             type: Array,
             required: true,
-            default:() => []
+            default: () => []
         }
     },
     computed: {
         ...mapState('user', ['visitTimeObj', 'merchantDetail']),
-        // utc2currTime() {
-        //     return (timestr) => {
-        //         if (!timestr) return ''
-        //         const date =
-        //             typeof timestr === 'number'
-        //                 ? timestr
-        //                 : new Date(timestr.replace(/-/g, '/')).getTime()
-        //         const { timeZone } = this.$store.state.user
-        //         return new Intl.DateTimeFormat('en-US', {
-        //             dateStyle: 'medium',
-        //         }).format(new Date(date + timeZone * 60 * 60 * 1000))
-        //     }
-        // },
         tableData() {
             return this.visitTimeObj.list || []
         },
@@ -192,6 +180,23 @@ export default {
             updateUserAvatar(data).then(res => {
                 this.$message.success()
             })
+        },
+        utc2currTime(timestr) {
+            if (!timestr) return ''
+            console.log(timestr, 'timestr---------');
+            const date = typeof Number(timestr) === 'number' ? Number(timestr) : Date(timestr.replace(/-/g, '/')).getTime()
+            return formatAMPM(date, 'MM/dd/yyyy hh:mm AM/PM')
+            // return (timestr) => {
+            //     if (!timestr) return ''
+            //     const date =
+            //         typeof timestr === 'number'
+            //             ? timestr
+            //             : new Date(timestr.replace(/-/g, '/')).getTime()
+            //     const { timeZone } = this.$store.state.user
+            //     return new Intl.DateTimeFormat('en-US', {
+            //         dateStyle: 'medium',
+            //     }).format(new Date(date + timeZone * 60 * 60 * 1000))
+            // }
         },
         // selectLable(tag, data) { 根据id返回name
         //         for (let i = 0; i < data.length; i++) {
@@ -252,6 +257,7 @@ export default {
             // 活跃次数
             { key: 'visitNum', label: this.$t('activeNums') },
         ]
+        console.log(this.userData, '000');
     }
 }
 </script>
