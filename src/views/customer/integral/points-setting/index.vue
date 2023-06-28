@@ -98,7 +98,7 @@
                 <validation-provider #default="{ errors }" name="expireTime" rules="required">
                     <b-form-group>
                         <el-date-picker v-model="expireTime" type="date" format="MM/dd [11:59PM]"
-                            value-format="yyyy-MM-dd [23:59:59]" :picker-options="{ disabledDate: selectYear }">
+                        value-format="yyyy-MM-dd" :picker-options="{ disabledDate: selectYear }" :default-value="new Date()" >
                         </el-date-picker>
                     </b-form-group>
                     <small class="text-danger">{{ errors[0] }}</small>
@@ -160,6 +160,7 @@ export default {
     methods: {
         // 保存
         saveIntervalBtn() {
+            let expireTime = this.expireTime + ' 23:59:59'
             let data = {
                 merchantId: this.userInfo.merchantId,
                 orderObtainEnable: this.orderObtainEnable ? 1 : 0,
@@ -168,10 +169,10 @@ export default {
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
                 expireType: this.expireType ? Number(this.expireType) : 1,
-                expireTime: timeStamp(this.expireTime),
+                expireTime: timeStamp(expireTime),
             }
-            console.log(data, '保存data', this.expireTime);
-
+            console.log(data, '保存data', this.expireTime, expireTime);
+            
             point_setting_post(data).then(res => {
                 this.$message.success()
                 this.getSetting()
@@ -192,10 +193,10 @@ export default {
                 this.earnNum = res.earnNum / 100
                 this.redeemNum = res.redeemNum
                 this.expireType = JSON.stringify(res.expireType)
-                this.expireTime = format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss')
+                this.expireTime = res.expireTime == null ? '' : format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss')
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1
 
-                console.log(res.expireTime, '获取时间', format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss'));
+                console.log(res.expireTime, '获取时间', format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss'), res.expireTime);
             })
 
         },
