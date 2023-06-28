@@ -175,8 +175,8 @@ export default {
                     this.form.sex = res.sex
                     this.form.isOpenSms = res.smsOpen
                     this.form.email = res.email
-                    this.form.tags = res.userTagVOList?.map(x =>{
-                       return this.selectLable(x.tag,this.categoryArr)
+                    this.form.tags = res.userTagVOList?.map(x => {
+                        return this.selectLable(x.tag, this.categoryArr)
                     })
                     this.$nextTick(() => {
                         this.handleChange()
@@ -199,6 +199,7 @@ export default {
             }
         },
         updateCustomer({ hideModal, showSubmitLoading }) {
+            let curPage = this.$router.currentRoute.path
             this.$refs.addForm.validate().then((success) => {
                 if (success) {
                     if (!this.emailCheck) {
@@ -218,7 +219,11 @@ export default {
                     }).then((res) => {
                         this.$message.success()
                         showSubmitLoading(false)
-                        // this.$parent.getCustomerList() ? this.$parent.getCustomerList() : this.$parent.getCustomerDetail()
+                        if (curPage.includes('list')) {
+                            this.$parent.getCustomerList()
+                        }else{
+                            this.$parent.$parent.getCustomerDetail()
+                        }
                         hideModal()
                     })
 
