@@ -8,7 +8,9 @@
             </b-form-checkbox>
         </div>
         <div class="color999 mt-1 mb-2">{{ $t('quickNoteTip') }}</div>
-        <b-form-tags v-show="fastNoteEnable" v-model="fastNoteOption" class="mb-2 w-560" :placeholder="$t('enterBackspace')" />
+        <b-form-tags v-show="fastNoteEnable" v-model="fastNoteOption" class="mb-2 w-560" :tag-validator="validator" @tag-state="onTagState"
+            :placeholder="$t('enterBackspace')">
+        </b-form-tags>
 
 
         <!-- 单品备注 -->
@@ -18,7 +20,7 @@
             </b-form-checkbox>
         </div>
         <div class="color999 mt-1">{{ $t('singleNotes') }}</div>
-        <b-button class="w-94 mt-2" variant="primary" @click="saveNoteBtn">{{ $t('save') }}</b-button>
+        <b-button class="w-94 mt-2" variant="primary" @click="saveNoteBtn" :disabled="isDisabled">{{ $t('save') }}</b-button>
     </div>
 </template>
 
@@ -35,6 +37,7 @@ export default {
             fastNoteOption: [],
             itemNoteEnable: 0,
             fastNoteOptionVOList: [],
+            isDisabled:false
 
         };
     },
@@ -58,28 +61,36 @@ export default {
                 this.fastNoteOption = this.fastNoteOptionVOList.map(item => item.name)
             })
         },
-
-
+        onTagState(valid, invalid, duplicate) {
+            if(duplicate.length || invalid.length) {
+                this.isDisabled = true
+            }else{
+                this.isDisabled = false
+            }
+        },
+        validator(tag){
+            return tag.length < 50
+        },
         saveNoteBtn() {
-           
+
             let arr1 = this.fastNoteOption
             let arr2 = this.fastNoteOptionVOList
             let tags = this.trans(arr1, arr2)
             let params = {
                 merchantId: this.userInfo.merchantId,
                 fastNoteEnable: this.fastNoteEnable,
-                itemNoteEnbale:this.itemNoteEnable,
+                itemNoteEnbale: this.itemNoteEnable,
                 updateQuickTabsDTOList: tags
             }
-            console.log(params, this.fastNoteOption, 'fastNoteOption');
             order_online_base_post({
                 ...params
             }).then(res => {
                 this.$message.success()
-                this.$parent.getOnlineBaseSet()
+                this.getNotes()
             })
         },
         trans(arr1, arr2) {
+            // 转化 把字符串tag 转为tag对象，并区分新增和已有的
             let arr3 = [];
             for (let i in arr1) {
                 let find = false;
@@ -91,7 +102,8 @@ export default {
                             name: arr2[j].name,
                             merchantId: this.userInfo.merchantId,
                             type: 1,
-                            sort: i
+                            sort: i,
+                            isDelete: 0
                         });
                     }
                 }
@@ -101,11 +113,29 @@ export default {
                         name: arr1[i],
                         merchantId: this.userInfo.merchantId,
                         type: 1,
-                        sort: i
+                        sort: i,
+                        isDelete: 0
                     });
                 }
             }
-            return arr3;
+           let del = this.ddd(arr3, arr2)
+           let arr4 = del.concat(arr3)
+            return arr4;
+        },
+        ddd(arr1, arr2) {
+            // 把已有的并删除的tag 保存下来，并取isDelete 为 1
+           let cc = arr2.filter(item =>{
+                let arrlist = arr1.map(it => it.name)
+                return !arrlist.includes(item.name)
+            })
+            if(cc.length){
+                cc.map(item =>{
+                    item.isDelete = 1
+                    item.tabId = item.id
+                    return item
+                })
+            }
+            return cc
         }
     }
 
