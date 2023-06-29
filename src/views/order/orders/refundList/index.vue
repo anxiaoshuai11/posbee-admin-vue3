@@ -29,7 +29,7 @@
                     <!--退款方式-->
                     <b-form-group :label="$t('refundWay')" label-for="input-default">
                         <v-select v-model="refundType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-                            :options="refundTypeOPtions" :clearable="false" />
+                            :options="payTypeOption" :clearable="false" />
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" md="3">
@@ -38,7 +38,7 @@
                         <b-form-input v-model="refundReason" :placeholder="$t('placeholder.refundReason')" />
                     </b-form-group>
                 </b-col>
-            
+
                 <!--提交时间-->
                 <b-col cols="12" md="3" class="d-flex align-items-center flex-wrap">
                     <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none dis-none"
@@ -95,16 +95,14 @@
             <b-table class="mt-40" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
                 no-sort-reset hover :empty-text="$t('tableNoData')">
                 <template v-slot:head(check)="{ item }">
-                    <b-form-checkbox v-model="isCheckAll" @change="checkboxChangeFun"></b-form-checkbox>
+                    <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
                 </template>
                 <template #cell(check)="{ item }">
-                    <b-form-checkbox-group v-model="selectedArr">
-                        <b-form-checkbox :value="item.id"></b-form-checkbox>
-                    </b-form-checkbox-group>
+                    <b-form-checkbox v-model="tableChecked" :value="item.orderId"></b-form-checkbox>
                 </template>
                 <template v-slot:head(actions)="{ item }">
-                    <div class="d-flex justify-content-between">
-                        <span>{{ $t('actions') }}</span>
+                    <div class="d-flex justify-content-between algin-items-center">
+                        <span class="mr-1">{{ $t('actions') }}</span>
                         <TableSet :headerType="5" :defaultColumns="defaultColumns" @change="(val) => tableColumns = val">
                         </TableSet>
                     </div>
@@ -119,10 +117,10 @@
                     <small class="color999" v-if="data.item.mobile">+{{ data.item.mobile }}</small>
                 </template>
                 <template #cell(refundStatus)="{ item }">
-                    {{ status[0][item.refundStatus] }}
+                    {{ selectDictLabel(refundOPtions, item.refundStatus) }}
                 </template>
                 <template #cell(refundType)="{ item }">
-                    {{ status[1][item.refundType] }}
+                    {{ selectDictLabel(payTypeOption, item.refundType) }}
                 </template>
                 <template #cell(refundAmount)="{ item }"> $ {{ item.refundAmount / 100 }}</template>
                 <template #cell(actions)="{ item }">
@@ -141,11 +139,12 @@
             <b-form @submit.prevent class="mt-1" inline>
                 <b-row>
                     <b-col cols="12" v-for="(item, index) in refundInfoForm" :key="index">
-                        <b-form-group :label="item.label" label-for="h-first-name" label-cols-md="2">
+                        <b-form-group :label="item.label" label-for="h-first-name" label-cols-md="3">
                             <div v-if="item.prop === 'customerInfo'">{{ refundInfo.username }} (+ {{ refundInfo.mobile }})
                             </div>
-                            <div v-else-if="item.prop === 'refundStatus'">{{ status[0][refundInfo[item.prop]] }}</div>
-                            <div v-else-if="item.prop === 'refundType'">{{ status[1][refundInfo[item.prop]] }}</div>
+                            <div v-else-if="item.prop === 'refundStatus'">{{ selectDictLabel(refundOPtions, refundInfo[item.prop]) }}</div>
+                            <div v-else-if="item.prop === 'refundType'">{{ selectDictLabel(payTypeOption, refundInfo[item.prop]) }}</div>
+                            <div v-else-if="item.prop === 'refundAmount'">${{ refundInfo[item.prop] / 100 }}</div>
                             <div v-else-if="item.prop === 'createTime'">
                                 <span v-if="refundInfo[item.prop]">{{ refundInfo[item.prop] | formatAMPM() }}</span>
                             </div>
@@ -169,6 +168,8 @@ import { mapState } from 'vuex'
 import { formatAMPM } from '@/utils/time'
 import vSelect from 'vue-select'
 import showTipCallBack from './components/RefundToolTip.vue'
+import { orderAllStatus } from '@/mixins/orderStatus'
+import { tableCheck } from '@/mixins/tableCheck'
 export default {
     components: {
         vSelect,
@@ -177,6 +178,7 @@ export default {
     filters: {
         formatAMPM
     },
+    mixins: [orderAllStatus, tableCheck],
     data() {
         return {
             visible: false,
@@ -190,8 +192,7 @@ export default {
             refundStatus: { label: this.$t('allStates'), value: '' },
             refundType: { label: this.$t('all'), value: '' },
             refundReason: '',
-            isCheckAll: false,
-            selectedArr: [],
+            tableChecked: [],
             refundId: '',
             list: {},
             tableData: [],
@@ -200,7 +201,7 @@ export default {
                 { key: 'check', label: '' },
                 { key: 'createTime', label: this.$t('creatTime'), i18Label: 'creatTime', active: true },
                 { key: 'refundSn', label: this.$t('refundNumber'), i18Label: 'refundNumber', active: true },
-                { key: '', label: this.$t('number'), i18Label: 'number', active: true },
+                { key: 'orderSort', label: this.$t('number'), i18Label: 'number', active: true },
                 { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: true },
                 { key: 'customerInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
                 { key: 'refundAmount', label: this.$t('refundPrice'), i18Label: 'refundPrice', active: true },
@@ -210,15 +211,15 @@ export default {
                 { key: 'actions', label: this.$t('actions'), i18Label: 'actions' },
             ],
             refundInfoForm: [
-                { label: '退款单号', prop: "refundSn" },
-                { label: '单号', prop: "orderId" },
-                { label: '订单号', prop: "orderSn" },
-                { label: '客户信息', prop: "customerInfo" },
-                { label: '退款状态', prop: "refundStatus" },
-                { label: '退款方式', prop: "refundType" },
-                { label: '退款金额', prop: "refundAmount" },
-                { label: '积分说明', prop: "" },
-                { label: '提交时间', prop: "createTime" },
+                { label: this.$t('refundNumber'), prop: "refundSn" },
+                { label: this.$t('number'), prop: "orderSort" },
+                { label: this.$t('orderNumber'), prop: "orderSn" },
+                { label: this.$t('customerInfo'), prop: "customerInfo" },
+                { label: this.$t('refundStatus'), prop: "refundStatus" },
+                { label: this.$t('refundWay'), prop: "refundType" },
+                { label: this.$t('refundPrice'), prop: "refundAmount" },
+                { label: this.$t('pointDes'), prop: "" },
+                { label: this.$t('creatTime'), prop: "createTime" },
             ],
             refundInfo: {},
             refundStatusOPtions: [
@@ -226,15 +227,6 @@ export default {
                 { label: this.$t('rebates'), value: '1' },
                 { label: this.$t('fullRefund'), value: '2' },
                 { label: this.$t('refundFailed'), value: '3' },
-            ],
-            status: [
-                { 1: this.$t('rebates'), 2: this.$t('fullRefund'), 3: this.$t('refundFailed') },
-                { 1: this.$t('money'), 2: this.$t('CardPoint') }
-            ],
-            refundTypeOPtions: [
-                { label: this.$t('all'), value: '' },
-                { label: this.$t('money'), value: '1' },
-                { label: this.$t('CardPoint'), value: '2' },
             ],
             pagination: {
                 pageSize: 10,
@@ -276,7 +268,7 @@ export default {
             return obj?.value || ''
         },
         refundtype() {
-            let obj = this.refundTypeOPtions.find(item => item.label === this.refundType.label)
+            let obj = this.payTypeOption.find(item => item.label === this.refundType.label)
             return obj?.value || ''
         }
     },
@@ -298,8 +290,8 @@ export default {
                 refundReason: this.refundReason,
                 createEndTime: this.endTime,
                 createStartTime: this.startTime,
-                refundStartTime:this.refundstartTime,
-                refundEndTime:this.refundendTime,
+                refundStartTime: this.refundstartTime,
+                refundEndTime: this.refundendTime,
                 pageVO: {
                     ...this.pagination
                 }
@@ -388,6 +380,7 @@ export default {
 
 ::v-deep .col-form-label {
     color: #999999 !important;
+    justify-content: start;
 }
 
 .defalut-card {

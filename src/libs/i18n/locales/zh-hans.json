@@ -393,7 +393,7 @@
     "inputDes":"输入描述",
     "inputEmail":"请输入邮箱",
     "nameMobileAndOrder": "请输入客户名称/电话或者订单号",
-    "inputMobile":"请输入手机号",
+    "inputMobile":"请输入手机号码",
     "enterBlackMobile":"必填，请输入加入黑名单手机号",
     "enterBlackReason":"必填，请输入加入黑名单的原因",
     "integralInput":"请输入姓名/手机号/邮箱",
@@ -826,5 +826,6 @@
   "lookOrder":"查看订单",
   "allMethods":"全部方式",
   "relatedOrder":"关联订单",
-  "publishUpdate":"发布更新"
+  "publishUpdate":"发布更新",
+  "pointDes":"积分说明"
 }
