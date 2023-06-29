@@ -236,8 +236,16 @@ export default {
             this.taxType = taxVO.taxType
             if (tipVO) {
                 let objK = Object.keys(JSON.parse(tipVO.deliveryOption)).toString().split(',')
+                
                 objK = objK.map(el => {
                     el = el.split('_')[0]
+
+                    if (el == 'noTip') {
+                        el = this.$t('noTip')
+                    } else if (el == 'diyTip') {
+                        el = this.$t('diyTip')
+                    }
+                    console.log(el, 'objk~~~');
                     el === '' ? el = el : isNaN(el) ? el = el : el = el + '%'
                     return el
                 })
