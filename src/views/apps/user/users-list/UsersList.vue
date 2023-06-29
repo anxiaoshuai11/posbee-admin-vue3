@@ -124,6 +124,7 @@
                     <b-dropdown-item :to="{
                         name: 'apps-users-view',
                         params: { id: data.item.userId },
+                        query:{first: data.item.firstActive,last:data.item.lastActive}
                     }">
                         <feather-icon icon="FileTextIcon" />
                         <!--Details-->
@@ -283,7 +284,7 @@ export default {
                 info: this.queryParams.info,
                 isOpenSms
             }
-        }
+        },
     },
     watch: {
         isOpenSms() {
@@ -297,7 +298,7 @@ export default {
         utc2currTime(timestr) {
             if (!timestr) return ''
             const date = typeof timestr === 'number' ? timestr : Date(timestr.replace(/-/g, '/')).getTime()
-            return formatAMPM(date, 'MM/dd/yyyy hh:mm:ss AM/PM')
+            return formatAMPM(date, 'MM/dd/yyyy hh:mm AM/PM')
             // return (timestr) => {
             //     if (!timestr) return ''
             //     const date =

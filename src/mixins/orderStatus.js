@@ -35,6 +35,7 @@ export const orderAllStatus = {
                 { label: this.$t('refunding'), value: '3' },
                 { label: this.$t('rebates'), value: '4' },
                 { label: this.$t('fullRefund'), value: '5' },
+                { label: this.$t('refundFailed'), value: '6' },
             ],
             //就餐方式
             mealTypeOPtions: [

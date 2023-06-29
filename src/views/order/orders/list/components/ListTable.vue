@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- class="table_1" -->
-    <b-table :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id" class="ws-noWrp"
+    <b-table :items="tableData" :responsive="tableData.length > 1" :fields="tableColumns" show-empty primary-key="id" class="ws-noWrp"
       :empty-text="$t('tableNoData')">
       <template v-slot:head(check)="{ item }">
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
@@ -18,7 +18,7 @@
       <template #cell(orderSort)="{ item }">
         #{{ item.orderSort }}
       </template>
-      <template #cell(totalAmount)="{ item }"> ${{  parseFloat((item.totalAmount / 100).toFixed(10)) }} </template>
+      <template #cell(totalAmount)="{ item }"> ${{ parseFloat((item.totalAmount / 100).toFixed(10)) }} </template>
       <template #cell(userInfo)="data">
         <div>{{ data.item.username }}</div>
         <div class="color999" v-if="data.item.mobile">+{{ data.item.mobile }}</div>
@@ -47,17 +47,17 @@
       <template #cell(actions)="{ item }">
         <div class="ws-noWrp">
           <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }}</b-button>
-          <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="item.payStatus !== 5 || item.refundStatus == 3">
+          <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')"
+            v-if="item.payStatus !== 5 || item.refundStatus == 3">
             <b-dropdown-item v-if="item.orderStatus === 1" @click="receiveOrderBtn(item.orderId)">{{ $t('received')
             }}</b-dropdown-item>
-            <b-dropdown-item v-if="item.orderStatus === 1 || item.payStatus === 1" @click="cancelOrderBtn(item.orderId)">{{
-              $t('cancelReceive') }}</b-dropdown-item>
-            <div v-if="item.payStatus === 2 || item.refundStatus === '1'">
-              <b-dropdown-item @click="refundBtn(item)">{{ $t('refunded') }}</b-dropdown-item>
-            </div>
-            <div v-if="item.refundStatus == 3">
-              <b-dropdown-item @click="refundRetry(item)">{{ $t('refundRetry') }}</b-dropdown-item>
-            </div>
+            <b-dropdown-item v-if="item.orderStatus === 1 || item.payStatus === 1"
+              @click="cancelOrderBtn(item.orderId)">{{
+                $t('cancelReceive') }}</b-dropdown-item>
+            <b-dropdown-item v-if="item.payStatus === 2 || item.refundStatus === '1'" @click="refundBtn(item)">{{
+              $t('refunded') }}</b-dropdown-item>
+            <b-dropdown-item v-if="item.refundStatus == 3" @click="refundRetry(item)">{{ $t('refundRetry')
+            }}</b-dropdown-item>
 
           </b-dropdown>
         </div>
@@ -130,7 +130,7 @@ export default {
   computed: {
     ...mapState('user', ['userInfo']),
   },
-  mounted(){
+  mounted() {
     this.$store.commit('order/SET_infoData_POPUP', { visible: false })
   },
   methods: {
@@ -208,7 +208,7 @@ export default {
         orderId: val.orderId
       }
       order_retry_batch(data).then(res => {
-        console.log(res,'退款重试');
+        console.log(res, '退款重试');
         this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res[0] })
       }).catch(err => {
         this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} })
@@ -227,6 +227,5 @@ export default {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-</style>
+}</style>
 

@@ -249,7 +249,6 @@ export default {
                 merchantId: this.userInfo.merchantId
             }
             online_setting_get(params).then(res => {
-                console.log( this.langueOptions.length, 'this.langueOptions.length');
                 let { deliveryEnable, driveThruPickupEnable, pickupEnable, orderAheadEnable, langSwitchEnable, langOption, homePageImg, orderPageImg } = res.onlineOrderBaseSettingVO
                 let { dayAvailableTimeVO, weekAvailableTimeVO, availableType } = res.businessTimeSettingVO
                 this.tableList[0].deliveryEnable = deliveryEnable === 1
@@ -295,7 +294,6 @@ export default {
                         return item.id === langObjct.id
                     })
                 }
-                console.log(langOption, 'langOption', this.propertyPrarms.noticeMobile);
                 this.homeFileList = homePageImg === '' ? [] : JSON.parse(homePageImg) instanceof Array ? JSON.parse(homePageImg) : []
                 this.orderFileList = orderPageImg === '' ? [] : JSON.parse(orderPageImg) instanceof Array ? JSON.parse(orderPageImg) : []
 
