@@ -167,7 +167,7 @@ export default {
                 res.push({
                     id: '',
                     description: '',
-                    name: `${this.$t('addNewSalesCategory')}`
+                    name: `${'+' + this.$t('addNewSalesCategory')}`
                 })
                 this.salesclassOptions = res || []
             })

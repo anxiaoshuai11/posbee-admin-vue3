@@ -3,7 +3,7 @@
     v-model="cropperVisible"
     title=""
     size="lg"
-    confirm-text="确认"
+    :confirm-text="$t('confirmBtn')"
     @confirm="submitFun"
     @cancel="cropperVisible = false"
   >
@@ -31,19 +31,19 @@
             class="file-input cursor-pointer"
             accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp"
             @change="changeImageFun">
-          <span>重新选择</span>
+          <span>{{$t('reselected')}}</span>
         </b-button>
         <b-button
           class="cancel-btn ml-32"
           variant="outline-primary"
           @click="flipFun">
-          翻转
+          {{$t('filp')}}
         </b-button>
         <b-button
           class="cancel-btn ml-32"
           variant="outline-primary"
           @click="$refs.cropper.rotateRight()">
-          旋转
+          {{$t('rotate')}}
         </b-button>
       </div>
     </b-overlay>

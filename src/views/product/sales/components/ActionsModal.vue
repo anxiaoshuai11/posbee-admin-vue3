@@ -9,13 +9,13 @@
                 <b-col lg="9" md="12" sm="12">
                     <b-row>
                         <b-col>
-                            <b-form-group label="销售分类">
+                            <b-form-group :label="$t('saleClass')">
                                 <validation-provider
                                     #default="{ errors }"
-                                    name="销售分类"
+                                    :name="$t('saleClass')"
                                     rules="required"
                                 >
-                                    <b-form-input v-model="form.name" maxlength="100" placeholder="必填,销售分类名称"/>
+                                    <b-form-input v-model="form.name" maxlength="100" :placeholder="$t('requireSalesName')"/>
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
                             </b-form-group>
@@ -23,11 +23,11 @@
                     </b-row>
                     <b-row>
                         <b-col>
-                            <b-form-group label="销售分类描述">
+                            <b-form-group :label="$t('salesClassDes')">
                                 <b-form-textarea
                                     v-model="form.description"
                                     id="textarea-default"
-                                    placeholder="非必填，销售分类描述"
+                                    :placeholder="$t('optionalSalesDes')"
                                     rows="4"
                                     maxlength="500"
                                 />
@@ -43,10 +43,10 @@
                 v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                 variant="outline-primary"
                 @click="visible = false"
-            >关闭
+            >{{ $t('closeBtn') }}
             </b-button>
-            <b-button v-if="!salesId" variant="outline-primary" @click="saveCreatFun">保存,并新建</b-button>
-            <b-button variant="primary" @click="saveFun">保存</b-button>
+            <b-button v-if="!salesId" variant="outline-primary" @click="saveCreatFun">{{$t('saveAndCreated')}}</b-button>
+            <b-button variant="primary" @click="saveFun">{{$t('save')}}</b-button>
         </template>
     </Modal>
 </template>
@@ -78,7 +78,7 @@
         computed: {
             ...mapState('user', ['merchantDetail']),
             modalTitle() {
-                return this.salesId ? '编辑销售分类' : '新建销售分类'
+                return this.salesId ? this.$t('editSalesClass') : this.$t('addNewSalesCategory')
             },
             params() {
                 const {form} = this
