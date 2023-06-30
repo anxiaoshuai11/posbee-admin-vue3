@@ -1,5 +1,5 @@
 <template>
-    <PSidebar style="background-color: #ffffff" :visible.sync="visible" title="客户导入" :cancelFun="closePopup">
+    <PSidebar style="background-color: #ffffff" :visible.sync="visible" :title="$t('userImport')" :cancelFun="closePopup">
         <div class="pt-20 popWrp">
             <b-row class="p-0 m-0 d-flex justify-content-center">
                 <b-col lg="6" md="10" sm="12">
@@ -7,7 +7,7 @@
                         <div class="d-flex flex-column align-items-center mt-10vh">
                             <PDragUpload ref="fileUpload" :fileList.sync="fileList">
                                 <template slot="upload-text">
-                                    <div class="el-upload__text mt-20">{{ $t('template.importToolTip') }}<em> {{ $t('clickImport') }}</em></div>
+                                    <div class="el-upload__text mt-20" v-html="`${$t('template.importToolTip')}`"></div>
                                 </template>
                             </PDragUpload>
                             <b-button variant="flat-primary" class="p-0 mt-40" @click="downloadTemplateFun">{{ $t('downCustTemplete') }}</b-button>

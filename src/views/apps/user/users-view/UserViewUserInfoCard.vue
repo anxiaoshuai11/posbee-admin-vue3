@@ -65,7 +65,7 @@
                                 <span class="font-weight-bolder">{{ $t('SMSOpen') }}</span>
                             </th>
                             <td class="pb-50">
-                                {{ userData.smsOpen === 1 ? '开启' : '关闭' }}
+                                {{ userData.smsOpen === 1 ? $t('Yes') : $t('No') }}
                             </td>
                         </tr>
                         <tr>
