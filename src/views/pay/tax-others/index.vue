@@ -245,7 +245,6 @@ export default {
                     } else if (el == 'diyTip') {
                         el = this.$t('diyTip')
                     }
-                    console.log(el, 'objk~~~');
                     el === '' ? el = el : isNaN(el) ? el = el : el = el + '%'
                     return el
                 })

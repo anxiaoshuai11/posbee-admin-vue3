@@ -13,7 +13,7 @@
                         folder="uploadExcel/language"
                         :fileList.sync="fileList">
                         <template slot="upload-text">
-                            <div class="el-upload__text mt-20">{{ $t('template.importToolTip') }}<em> {{ $t('clickImport') }}</em></div>
+                            <div class="el-upload__text mt-20" v-html="`${$t('template.importToolTip')}`"></div>
                         </template>
                     </PDragUpload>
                     <div class="mt-40">

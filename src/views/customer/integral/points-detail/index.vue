@@ -100,7 +100,7 @@
                 }}
                 </div>
 
-                <div v-else-if="item.earnType === 7"> {{ item.points }}{{ $t('pointPast') }}</div>
+                <div v-else-if="item.earnType === 7">{{ langReplace($t('pointPast'), [item.points]) }}</div>
             </template>
         </b-table>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
@@ -199,7 +199,7 @@ export default {
         },
         resetSearchBtn() {
             this.keyword = '',
-            this.orderSn = ''
+                this.orderSn = ''
             this.datePicker = []
             this.earnType = ''
             this.pageVO = {
@@ -218,6 +218,8 @@ export default {
 
 
 </script>
-<style lang="scss" scoped>.resetBtn {
+<style lang="scss" scoped>
+.resetBtn {
     margin-left: 20px;
-}</style>
+}
+</style>
