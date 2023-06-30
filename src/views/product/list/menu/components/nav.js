@@ -2,39 +2,39 @@ export const navOptions = [
     {
         id: 1,
         type: 'menuBaseInfo',
-        label: '基础信息'
+        label: 'baseInfo'
     },
     {
         id: 2,
         type: 'menuGroup',
-        label: '菜单分组'
+        label: 'menugroup'
     },
     {
         id: 3,
         type: 'menuTax',
-        label: '税'
+        label: 'tax'
     },
     {
         id: 4,
         type: 'menuChannel',
-        label: '点餐渠道'
+        label: 'orderWay'
     },
     {
         id: 5,
         type: 'menuAdvance',
-        label: '高级配置',
+        label: 'advanceSetting',
         children: [
             {
                 type: 'menuSales',
-                label: '销售分类'
+                label: 'saleClass'
             },
             {
                 type: 'menuSalesTime',
-                label: '售卖时间'
+                label: 'sellTime'
             },
             {
                 type: 'menuPrint',
-                label: '打印相关'
+                label: 'printerRelated'
             }
         ]
     }

@@ -1,13 +1,13 @@
 <template>
     <div class="pt-20">
         <b-form-group
-            label="菜单分组"
+            :label="$t('menugroup')"
             label-for="input-default"
             class="px-40 m-0"
         >
             <b-row class="m-0 ">
                 <b-col lg="3" md="6" sm="12" class="p-0">
-                    <b-form-input v-model="kewords" placeholder="请输入菜单分组名称"/>
+                    <b-form-input v-model="kewords" :placeholder="$t('placeholder.inputmenugroupName')"/>
                 </b-col>
                 <b-col lg="9" md="6" sm="12" class="pl-40">
                     <b-button
@@ -15,13 +15,13 @@
                         v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                         variant="primary"
                         class="w-94"
-                    >查询
+                    >{{$t('query')}}
                     </b-button>
                     <b-button
                         @click="kewords = ''"
                         class="resetBtn w-94 cancel-btn ml-20"
                         variant="outline-primary"
-                    >重置
+                    >{{$t('reset')}}
                     </b-button>
                 </b-col>
             </b-row>
@@ -44,10 +44,10 @@
                     <b-th style="width: 50px">
                         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
                     </b-th>
-                    <b-th style="width: 200px">菜单名称</b-th>
-                    <b-th>菜单分组/子分组</b-th>
-                    <b-th>创建时间</b-th>
-                    <b-th>操作</b-th>
+                    <b-th style="width: 200px">{{$t('menuName')}}</b-th>
+                    <b-th>{{ $t('menuAndSubGroup') }}</b-th>
+                    <b-th>{{$t('createdTime')}}</b-th>
+                    <b-th>{{$t('actions')}}</b-th>
                 </b-tr>
             </b-thead>
             <b-tbody>
@@ -70,8 +70,8 @@
                     </b-td>
                     <b-td>{{item.createTime | formatAMPM}}</b-td>
                     <b-th>
-                        <b-button variant="flat-primary" class="p-0" @click="editFun(item)">编辑</b-button>
-                        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.childMenuId])">删除</b-button>
+                        <b-button variant="flat-primary" class="p-0" @click="editFun(item)">{{$t('edit')}}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.childMenuId])">{{$t('delete')}}</b-button>
                     </b-th>
                 </b-tr>
             </b-tbody>
@@ -169,7 +169,7 @@
             checkEmptyMsg(arr = [], callback) {
                 if (!arr.length) {
                     this.$message.show({
-                        title: '请先勾选相关内容',
+                        title: this.$t('selectedItems'),
                         icon: 'none',
                         variant: 'secondary'
                     })
@@ -182,7 +182,7 @@
                 this.checkEmptyMsg(ids, () => {
                     this.$bus.$emit('confirmModal', {
                         visible: true,
-                        content: '确认要删除已选择的分组？',
+                        content: this.$t('confirmDelExistGroup'),
                         confirmCallback: ({hideModal, showSubmitLoading}) => {
                             showSubmitLoading(true)
                             menu_remove({

@@ -8,10 +8,10 @@
     >
         <b-thead>
             <b-tr>
-                <b-th>天</b-th>
-                <b-th>时间</b-th>
-                <b-th v-if="showPrice">价格</b-th>
-                <b-th>操作</b-th>
+                <b-th>{{$t('day')}}</b-th>
+                <b-th>{{ $t('dayTime') }}</b-th>
+                <b-th v-if="showPrice">{{$t('cost')}}</b-th>
+                <b-th>{{$t('actions')}}</b-th>
             </b-tr>
         </b-thead>
         <b-tbody>
@@ -21,7 +21,7 @@
                 <b-td>{{item.startTime | formatAMPM('hh:mm AM/PM')}} - {{item.endTime | formatAMPM('hh:mm AM/PM')}}</b-td>
                 <b-td v-if="showPrice">{{item.price ? `$ ${Number(item.price) || ''}` : ''}}</b-td>
                 <b-th rowspan="999" v-if="index === 0">
-                    <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="$emit('edit')">编辑</b-button>
+                    <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="$emit('edit')">{{$t('edit')}}</b-button>
                     <b-button variant="flat-primary" class="p-0 ws-noWrp ml-40" @click="$emit('delete')">
                         {{$t('delete')}}
                     </b-button>
