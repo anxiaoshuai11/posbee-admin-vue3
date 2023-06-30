@@ -1,13 +1,13 @@
 <template>
     <div class="pt-20">
         <b-form-group
-            label="口味加料库"
+            :label="$t('charge')"
             label-for="input-default"
             class="px-40 m-0"
         >
             <b-row class="m-0 ">
                 <b-col lg="3" md="6" sm="12" class="p-0">
-                    <b-form-input v-model="kewords" placeholder="请输入口味加料库名称"/>
+                    <b-form-input v-model="kewords" :placeholder="$t('placeholder.inputchargeName')"/>
                 </b-col>
                 <b-col lg="9" md="6" sm="12" class="pl-40">
                     <b-button
@@ -15,13 +15,13 @@
                         v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                         variant="primary"
                         class="w-94"
-                    >查询
+                    >{{ $t('query') }}
                     </b-button>
                     <b-button
                         @click="kewords = ''"
                         class="resetBtn w-94 cancel-btn ml-20"
                         variant="outline-primary"
-                    >重置
+                    >{{ $t('reset') }}
                     </b-button>
                 </b-col>
             </b-row>
@@ -60,9 +60,9 @@
             </template>
             <template #cell(actions)="{item}">
                 <div class="ws-noWrp">
-                    <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
-                    <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item.id)">编辑</b-button>
-                    <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
+                    <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">{{$t('usage')}}</b-button>
+                    <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item.id)">{{ $t('edit') }}</b-button>
+                    <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">{{$t('delete')}}</b-button>
                 </div>
             </template>
         </b-table>
@@ -94,10 +94,10 @@
         data() {
             this.tableColumns = [
                 {key: 'check', label: ''},
-                {key: 'name', label: '口味加料库'},
-                {key: 'optionTextArr', label: '口味加料库选项'},
-                {key: 'createTime', label: '创建时间', sortable: true},
-                {key: 'actions', label: '操作'},
+                {key: 'name', label: this.$t('charge')},
+                {key: 'optionTextArr', label: this.$t('modifierName')},
+                {key: 'createTime', label: this.$t('createdTime'), sortable: true},
+                {key: 'actions', label: this.$t('actions')},
             ]
             return {
                 kewords: '',
@@ -179,7 +179,7 @@
                 ids = ids || this.tableChecked
                 if (!ids.length) {
                     this.$message.show({
-                        title: '请先勾选相关内容',
+                        title: this.$t('selectedItems'),
                         icon: 'none',
                         variant: 'secondary'
                     })
@@ -187,7 +187,7 @@
                 }
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认要删除已选择的口味加料库？',
+                    content: this.$t('delMoifider'),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
                         material_remove({

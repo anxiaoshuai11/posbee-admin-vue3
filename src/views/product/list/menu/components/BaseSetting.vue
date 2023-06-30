@@ -1,16 +1,16 @@
 <template>
     <!--基础信息-->
     <div class="default-card p-40" id="menuBaseInfo">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">基础信息</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('baseInfo')}}</div>
         <b-row>
             <b-col lg="4" md="6" sm="12">
-                <b-form-group label="菜单名称">
+                <b-form-group :label="$t('menuName')">
                     <validation-provider
                         #default="{ errors }"
-                        name="菜单名称"
+                        :name="$t('menuName')"
                         rules="required"
                     >
-                        <b-form-input v-model="baseForm.name" maxlength="100" placeholder="必填，菜单名称"/>
+                        <b-form-input v-model="baseForm.name" maxlength="100" :placeholder="$t('menuNameMust')"/>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
                 </b-form-group>
@@ -18,14 +18,14 @@
         </b-row>
         <b-row>
             <b-col lg="4" md="6" sm="12">
-                <b-form-group label="POS名称（按需填写）">
-                    <b-form-input v-model="baseForm.posName" maxlength="100" placeholder="POS上展示的名称"/>
+                <b-form-group :label="$t('posName')">
+                    <b-form-input v-model="baseForm.posName" maxlength="100" :placeholder="$t('displayPOSName')"/>
                 </b-form-group>
             </b-col>
         </b-row>
         <b-row>
             <b-col lg="12" md="12" sm="12">
-                <b-form-group label="POS按钮颜色">
+                <b-form-group :label="$t('posBtnColor')">
                     <el-color-picker
                         v-model="baseForm.posButtonColor"
                         popper-class="colorPicker">
@@ -35,7 +35,7 @@
         </b-row>
         <b-row>
             <b-col lg="12" md="12" sm="12">
-                <b-form-group label="菜单图片">
+                <b-form-group :label="$t('menuImg')">
                     <PUpload
                         :limit="1"
                         :fileList.sync="fileList"
@@ -43,16 +43,16 @@
                         @onSuccess=""
                     />
                 </b-form-group>
-                <div class="color999">支持图片格式：JPG、BMP、PNG、GIF，文件大小：5MB以下</div>
+                <div class="color999">{{ $t('imgFormat') }}</div>
             </b-col>
         </b-row>
         <b-row class="mt-20">
             <b-col lg="6" md="12" sm="12">
-                <b-form-group label="菜单描述">
+                <b-form-group :label="$t('menudes')">
                     <b-form-textarea
                         v-model="baseForm.description"
                         id="textarea-default"
-                        placeholder="菜单描述"
+                        :placeholder="$t('menudes')"
                         rows="4"
                         maxlength="800"
                     />

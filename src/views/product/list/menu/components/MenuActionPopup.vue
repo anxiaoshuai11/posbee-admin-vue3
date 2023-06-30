@@ -29,7 +29,7 @@
                 </div>
                 <div class="footerWrp">
                     <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
-                        <SubmitButton :loading="showLoading" text="保存" @click="submitFun"/>
+                        <SubmitButton :loading="showLoading" :text="$t('save')" @click="submitFun"/>
                     </div>
                 </div>
             </div>
@@ -76,7 +76,7 @@
             ...mapState('user', ['merchantDetail']),
             ...mapState('menuList', ['actionPopup']),
             popupTitle() {
-                return this.actionPopup.menuId ? '编辑菜单' : '新建菜单'
+                return this.actionPopup.menuId ? this.$t('editMenu') : this.$t('addNew')
             }
         },
         watch: {

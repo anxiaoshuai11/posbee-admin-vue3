@@ -85,7 +85,7 @@
                         })
                         this.tertiaryGroup = [{
                             menuId: '',
-                            name: '全部子分组',
+                            name: this.$t('allSubGroup'),
                             active: !list.some(item => item.active),
                             level: 3
                         }, ...list]
@@ -141,7 +141,7 @@
                 const {merchantDetail} = this
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认要将该分组从菜单中移除？',
+                    content: this.$t('sureRemoveGroup'),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
                         menu_remove({
