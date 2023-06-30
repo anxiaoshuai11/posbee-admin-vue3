@@ -3,7 +3,7 @@
         <div class="subgroup w-100 mb-20">
             <b-row class="w-100 pt-20 pb-24 m-0 px-40">
                 <b-col lg="6" md="6" sm="12" class="p-0">
-                    <div>菜单分组</div>
+                    <div>{{$t('menugroup')}}</div>
                     <div class="d-flex align-items-center mt-8">
                         <span class="font-weight-bolder font-medium-4 mr-12">{{curFirstGroup.menuName}}</span>
                         <Dropdown @edit="editFun(curFirstGroup.menuId)" @delete="deleteFun([curFirstGroup.menuId], 1)"></Dropdown>
@@ -15,7 +15,7 @@
                         v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                         variant="primary"
                         @click="manageGroupFun"
-                    >管理子分组
+                    >{{$t('subGroupManage')}}
                     </b-button>
                 </b-col>
             </b-row>
@@ -125,7 +125,7 @@
 
                         this.subgroupList = [{
                             menuId: '',
-                            name: '全部子分组',
+                            name: this.$t('allSubGroup'),
                             //如果list中没有active，则默认选中全部子分组
                             active: !list.some(item => item.active),
                             level: 2
@@ -147,7 +147,7 @@
                 const {merchantDetail} = this
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认要将该分组从菜单中移除？',
+                    content: this.$t('sureRemoveGroup'),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
                         menu_remove({

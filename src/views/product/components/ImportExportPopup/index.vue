@@ -2,7 +2,7 @@
     <PSidebar
         style="background-color: #ffffff"
         :visible.sync="visible"
-        title="导入导出"
+        :title="$t('importAndExport')"
         :cancelFun="closePopup"
     >
         <b-row class="d-flex justify-content-center">
@@ -12,8 +12,8 @@
                         <SubmitButton
                             :loading="exportLoading"
                             variant="success"
-                            loadingText="导出中"
-                            text="导出菜单"
+                            :loadingText="$t('exporting')"
+                            :text="$t('exportMenu')"
                             @click="menuExportFun"/>
                     </template>
                 </Tab>
@@ -40,8 +40,8 @@
             return {
                 visible: false,
                 tabArr: [
-                    {text: '导入菜单'},
-                    {text: '导入餐品图片'}
+                    {text: this.$t('importMenu')},
+                    {text: this.$t('importMenuImg')}
                 ],
                 activeIndex: 0,
                 exportLoading: false

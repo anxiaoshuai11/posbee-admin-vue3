@@ -18,9 +18,6 @@
       <template #cell(check)="{item}">
         <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
       </template>
-      <template #cell(check)="{item}">
-        <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
-      </template>
       <template #cell(createTime)="{item}">
         <div>
           <div>{{item.createTime | formatAMPM('hh:mm:ss AM/PM')}}</div>
@@ -28,8 +25,8 @@
         </div>
       </template>
       <template #cell(actions)="{item}">
-        <b-button variant="flat-primary" class="p-0" @click="$emit('edit', item)">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item)">删除</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="$emit('edit', item)">{{$t('edit')}}</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item)">{{$t('delete')}}</b-button>
       </template>
     </b-table>
     <Pagination
@@ -63,10 +60,10 @@
     data() {
       this.tableColumns = [
         {key: 'check', label: ''},
-        {key: 'name', label: '销售分类'},
-        {key: 'description', label: '描述'},
-        {key: 'createTime', label: '创建时间'},
-        {key: 'actions', label: '操作'},
+        {key: 'name', label: this.$t('saleClass')},
+        {key: 'description', label: this.$t('describle')},
+        {key: 'createTime', label: this.$t('createdTime')},
+        {key: 'actions', label: this.$t('actions')},
       ]
       return {
         tableData: [],
@@ -117,7 +114,7 @@
       deleteFun(item) {
         this.$bus.$emit('confirmModal', {
           visible: true,
-          content: '确认要删除该销售分类？',
+          content: this.$t('confirmDelSalesClass'),
           confirmCallback: ({hideModal, showSubmitLoading}) => {
             showSubmitLoading(true)
             salesclass_remove({

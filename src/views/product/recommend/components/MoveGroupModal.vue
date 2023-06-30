@@ -1,9 +1,9 @@
 <template>
     <Modal
         v-model="visible"
-        title="移动餐品"
+        :title="$t('moveItem')"
         size="lg"
-        confirm-text="确认"
+        :confirm-text="$t('confirmBtn')"
         @confirm="submitFun"
         @cancel="visible = false"
     >
@@ -20,12 +20,12 @@
                 </b-row>
                 <b-row class="mt-40">
                     <b-col lg="12" md="12" sm="12">
-                        <div class="mb-8">移动到</div>
+                        <div class="mb-8">{{$t('moveTo')}}</div>
                         <v-select
                             v-model="group"
                             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                             :options="groupOption"
-                            placeholder="一级分组"
+                            :placeholder="$t('firstGroup')"
                             :clearable="false"
                             label="name"
                             @option:selecting="selectedOptionFun"

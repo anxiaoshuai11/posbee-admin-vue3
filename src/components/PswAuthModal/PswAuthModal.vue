@@ -2,24 +2,24 @@
     <!--密码的弹窗验证-->
     <Modal
         v-model="visible"
-        title="密码验证"
+        :title="$t('pwsVerification')"
         size="md"
-        confirmText="验证"
+        :confirmText="$t('verify')"
         @cancel="handleClose"
         >
         <b-row class="mb-20 mt-20 px-40">
             <b-col cols="12" md="10" lg="10">
                 <b-form @submit.stop.prevent>
-                    <label for="text-password">请输入您的密码进行验证</label>
+                    <label for="text-password">{{$t('enterPwsVer')}}</label>
                     <b-form-input
                         type="password"
                         id="text-password"
                         class="mb-1 mt-1"
                         v-model="password"
                         autocomplete="off"
-                        placeholder="请输入您的密码">
+                        :placeholder="$t('enterPWS')">
                     </b-form-input>
-                    <b-button variant="flat-primary" class="p-0" @click="goForget">忘记密码</b-button>
+                    <b-button variant="flat-primary" class="p-0" @click="goForget">{{$t('forgotPassword')}}</b-button>
                 </b-form>
             </b-col>
         </b-row>
@@ -27,7 +27,7 @@
             <SubmitButton
                 class="px-32"
                 variant="primary"
-                text="验证"
+                :text="$t('verify')"
                 :loading="submitLoading"
                 @click="pwsconfirm">
             </SubmitButton>

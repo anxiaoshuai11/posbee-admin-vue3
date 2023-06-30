@@ -1,9 +1,9 @@
 <template>
     <div class="default-card mt-12 p-40" id="menuTax">
         <b-row>
-            <b-col class="color333 font-weight-bolder font-medium-4">税</b-col>
+            <b-col class="color333 font-weight-bolder font-medium-4">{{$t('tax')}}</b-col>
             <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
-                <b-button variant="outline-primary" @click="manageTaxFun">管理税</b-button>
+                <b-button variant="outline-primary" @click="manageTaxFun">{{$t('taxManager')}}</b-button>
             </b-col>
         </b-row>
         <b-row class="m-0 p-0">
@@ -21,7 +21,7 @@
                     <span v-if="!item.isTaxExempt && item.type === 1">({{item.taxRate}}%)</span>
                     <!--按就餐方式区分-->
                     <span v-if="!item.isTaxExempt && item.type === 2">
-                        (堂食：{{item.dineInRate}}%，自提/车道自提：{{item.pickupRate}}%，外卖：{{item.deliveryRate}}%)
+                        ({{$t('dine')}}: {{item.dineInRate}}%，{{$T('pickupAndCar')}}：{{item.pickupRate}}%， {{ $t('delivery') }} : {{item.deliveryRate}}%)
                     </span>
                 </b-form-checkbox>
             </b-col>
@@ -88,7 +88,7 @@
             manageTaxFun() {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: `<div class="font-weight-bolder">确认要离开该界面？</div><div class="mt-20">如果要离开该界面，将不会保存您的以上修改。</div>`,
+                    content: `<div class="font-weight-bolder">${this.$t('leavePage')}</div><div class="mt-20">${this.$t('leaveNOSave')}</div>`,
                     confirmCallback: ({hideModal}) => {
                         hideModal()
                         this.$refs.PswAuthModal.visible = true

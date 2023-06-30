@@ -2,7 +2,7 @@
   <div class="default-card pb-40">
     <b-row class="p-40">
       <b-col lg="8" md="8" sm="12">
-        <SubTitle title="销售分类"></SubTitle>
+        <SubTitle :title="$t('saleClass')"></SubTitle>
       </b-col>
       <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
         <b-button
@@ -11,7 +11,7 @@
           @click="addSalesFun"
         >
           <feather-icon icon="PlusIcon" style="color: #ffffff"/>
-          <span class="ml-8">新建销售分类</span>
+          <span class="ml-8">{{$t('addNewSalesCategory')}}</span>
         </b-button>
       </b-col>
     </b-row>
@@ -19,12 +19,12 @@
     <b-row class="py-20 px-40">
       <b-col>
         <b-form-group
-          label="销售分类"
+          :label="$t('saleClass')"
           label-for="input-default"
         >
           <b-row class="m-0 ">
             <b-col lg="3" md="6" sm="12" class="p-0">
-              <b-form-input v-model="kewords" placeholder="请输入销售分类名称"/>
+              <b-form-input v-model="kewords" :placeholder="$t('enterScaleName')"/>
             </b-col>
             <b-col lg="9" md="6" sm="12" class="pl-40">
               <b-button
@@ -32,13 +32,13 @@
                 variant="primary"
                 class="px-32"
                 @click="$bus.$emit('salesClassPage')"
-              >查询
+              >{{$t('query')}}
               </b-button>
               <b-button
                 class="resetBtn cancel-btn ml-20 px-32"
                 variant="outline-primary"
                 @click="kewords = ''"
-              >重置
+              >{{$t('reset')}}
               </b-button>
             </b-col>
           </b-row>

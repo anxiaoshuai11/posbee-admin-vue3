@@ -26,7 +26,7 @@
             v-model="previewVisible"
             title=""
             size="lg"
-            confirm-text="确认"
+            :confirm-text="$t('confirmBtn')"
             @cancel="previewVisible = false"
             @confirm="previewVisible = false"
         >
@@ -118,11 +118,11 @@
                 const format = this.imgFormat.some(item => item === file.type)
                 const limitMB = file.size / 1024 / 1024 < this.limitMB
                 if (!format) {
-                    this.$message.error('上传图片格式不正确')
+                    this.$message.error(`${this.$t('imgFormatError')}`)
                     return false
                 }
                 if (!limitMB) {
-                    this.$message.error(`上传图片大小不能超过 ${this.limitMB}MB!`)
+                    this.$message.error(`${this.langReplace(this.$t('uploadImgLimit'), [this.limitMB])}`) 
                     return false
                 }
                 if (this.cropper) {

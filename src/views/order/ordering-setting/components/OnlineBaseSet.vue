@@ -27,7 +27,7 @@
                     <v-select style="min-width: 12rem" v-model="language" label="name" :options="langueOptions"
                     :clearable="true" v-show="!langSwitchEnable" :placeholder="$t('selectLangPlease')"></v-select>
 
-                    <b-form-tags no-outer-focus v-show="langSwitchEnable">
+                    <b-form-tags style="min-width: 14rem" no-outer-focus v-show="langSwitchEnable">
                         <template v-slot="{ tags }">
                             <b-dropdown size="sm" variant="flat-secondary" block>
                                 <template v-slot:button-content>

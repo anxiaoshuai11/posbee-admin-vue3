@@ -30,7 +30,7 @@
         </b-row>
         <div class="mt-12 tipTable">
             <div class="d-flex mt-28">
-                <div class="mr-2 font-weight-bolder font-medium-2">{{$t('tipCalu')}}</div>
+                <div class="mr-2 font-weight-bolder font-medium-2">{{ $t('tipCalu') }}</div>
                 <b-form-radio v-for="item in modeOptions" v-model="calculateType" class="mr-20" :value="item.value"
                     :key="item.value">
                     {{ item.text }}
@@ -82,6 +82,7 @@ export default {
     methods: {
         ...mapActions('pay', ['getList']),
         confirm({ hideModal, showSubmitLoading }) {
+
             this.$refs.modalTable21212.validate().then(success => {
                 if (!success) {
                     return
@@ -89,9 +90,30 @@ export default {
                 let dineInTip = new Map()
                 let pickupTip = new Map()
                 let deliveryTip = new Map()
-                this.tipTable.map((v, i) => { dineInTip.set(`${v.options}_${i}`, v.dineInTip) })
-                this.tipTable.map((v, i) => { pickupTip.set(`${v.options}_${i}`, v.pickupTip) })
-                this.tipTable.map((v, i) => { deliveryTip.set(`${v.options}_${i}`, v.deliveryTip) })
+                this.tipTable.map((v, i) => {
+                    if (v.options == this.$t('noTip')) {
+                        v.options = "noTip"
+                    } else if (v.options == this.$t('diyTip')) {
+                        v.options = "diyTip"
+                    }
+                    dineInTip.set(`${v.options}_${i}`, v.dineInTip)
+                })
+                this.tipTable.map((v, i) => {
+                    if (v.options == this.$t('noTip')) {
+                        v.options = "noTip"
+                    } else if (v.options == this.$t('diyTip')) {
+                        v.options = "diyTip"
+                    }
+                    pickupTip.set(`${v.options}_${i}`, v.pickupTip)
+                })
+                this.tipTable.map((v, i) => { 
+                    if (v.options == this.$t('noTip')) {
+                        v.options = "noTip"
+                    } else if (v.options == this.$t('diyTip')) {
+                        v.options = "diyTip"
+                    }
+                    deliveryTip.set(`${v.options}_${i}`, v.deliveryTip)
+                 })
                 let data = {
                     calculateType: this.calculateType,
                     dineInTip: JSON.stringify(Object.fromEntries(dineInTip)),
@@ -143,6 +165,11 @@ export default {
                 }).filter(item => item !== undefined)
                 this.tipTable = temp.map(el => {
                     el.options = el.options.split('_')[0]
+                    if (el.options.includes('noTip')) {
+                        el.options = this.$t('noTip')
+                    } else if (el.options.includes('diyTip')) {
+                        el.options = this.$t('diyTip')
+                    }
                     return el
                 })
             }

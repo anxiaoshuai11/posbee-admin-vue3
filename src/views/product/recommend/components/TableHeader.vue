@@ -21,14 +21,14 @@
                 v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                 variant="outline-primary"
                 @click="$emit('newMealBtn')"
-            >添加新餐品
+            >{{$t('addNewItem')}}
             </b-button>
             <b-button
                 v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                 variant="outline-primary"
                 class="ml-24 mr-24"
                 @click="$emit('selectMealBtn')"
-            >添加已有餐品
+            >{{$t('addExistItem')}}
             </b-button>
             <div @click="$emit('sortBtn')">
                 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -80,7 +80,7 @@
             deleteFun() {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认要将该分组从菜单中移除？',
+                    content: this.$t('sureRemoveGroup'),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
                         menu_remove({

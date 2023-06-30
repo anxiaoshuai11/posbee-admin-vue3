@@ -1,21 +1,21 @@
 <template>
     <div class="default-card pb-24">
         <div class="w-100 px-40 pt-40 d-flex justify-content-between" style="margin-bottom: 60px;">
-            <SubTitle title="菜单管理（列表）"></SubTitle>
+            <SubTitle :title="$t('menuManageList')"></SubTitle>
             <div>
                 <b-button
                     v-show="activeIndex !== 0"
                     size="md"
                     variant="primary"
                     @click="$refs.ImportExportPopup.visible = true"
-                >导入导出
+                >{{$t('importAndExport')}}
                 </b-button>
                 <b-button
                     v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                     variant="danger"
                     class="ml-20"
                     @click.stop="$refs.EffectiveDate.visible = true"
-                >发布更新
+                >{{$t('publishUpdate')}}
                 </b-button>
             </div>
         </div>
@@ -25,20 +25,20 @@
                     @click="$refs.Menu.sortVisible = true"
                     class="resetBtn cancel-btn py-0 h-32"
                     variant="outline-primary">
-                    排序管理
+                    {{$t('sortManager')}}
                 </b-button>
                 <b-button
                     @click="$refs.Menu.deleteFun()"
                     class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
                     variant="outline-primary">
-                    删除
+                    {{$t('delete')}}
                 </b-button>
                 <b-button
                     @click="addNewMenuFun"
                     class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
                     variant="primary">
                     <feather-icon icon="PlusIcon" size="18"/>
-                    <span>新建菜单</span>
+                    <span>{{$t('addNew')}}</span>
                 </b-button>
             </template>
             <template slot="right" v-if="activeIndex === 1">
@@ -46,20 +46,20 @@
                     @click="$refs.Group.updateChannelFun()"
                     class="resetBtn cancel-btn py-0 h-32"
                     variant="outline-primary"
-                >修改点餐渠道
+                >{{$t('updateOrdering')}}
                 </b-button>
                 <b-button
                     @click="$refs.Group.deleteFun()"
                     class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
                     variant="outline-primary"
-                >删除
+                >{{$t('delete')}}
                 </b-button>
                 <b-button
                     @click="addMenuGroupFun"
                     class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
                     variant="primary">
                     <feather-icon icon="PlusIcon" size="18"/>
-                    <span>新建菜单分组</span>
+                    <span>{{$t('addNewMenuGroup')}}</span>
                 </b-button>
             </template>
             <template slot="right" v-if="activeIndex === 2">
@@ -67,25 +67,25 @@
                     @click="$refs.Meal.editTaxFun()"
                     class="resetBtn cancel-btn py-0 h-32"
                     variant="outline-primary">
-                    修改税
+                    {{$t('taxChannge')}}
                 </b-button>
                 <b-button
                     @click="$refs.Meal.editDescriptionFun()"
                     class="resetBtn cancel-btn py-0 h-32 ml-20"
                     variant="outline-primary">
-                    修改描述
+                    {{$t('updateDes')}}
                 </b-button>
                 <b-button
                     @click="$refs.Meal.deleteFun()"
                     class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
                     variant="outline-primary"
-                >删除
+                >{{$t('delete')}}
                 </b-button>
                 <b-button
                     @click="addMealFun"
                     class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
                     variant="primary">
-                    <span>新建餐品</span>
+                    <span>{{$t('addNewMeal')}}</span>
                 </b-button>
             </template>
             <template slot="right" v-if="activeIndex === 3">
@@ -93,14 +93,14 @@
                     @click="$refs.Charging.deleteFun()"
                     class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
                     variant="outline-primary"
-                >删除
+                >{{$t('delete')}}
                 </b-button>
                 <b-button
                     @click="addChargingFun"
                     class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
                     variant="primary">
                     <feather-icon icon="PlusIcon" size="18"/>
-                    <span>新建口味加料库</span>
+                    <span>{{$t('addModifier')}}</span>
                 </b-button>
             </template>
         </Tab>
@@ -151,10 +151,10 @@
         data() {
             return {
                 tabArr: [
-                    {text: '菜单'},
-                    {text: '菜单分组'},
-                    {text: '餐品'},
-                    {text: '口味加料库'}
+                    {text: this.$t('menu')},
+                    {text: this.$t('menugroup')},
+                    {text: this.$t('meal')},
+                    {text: this.$t('charge')}
                 ],
                 activeIndex: 0
             }

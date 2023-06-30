@@ -3,16 +3,16 @@
         <b-row class="m-0 pl-28">
             <b-col lg="2" md="6" sm="12">
                 <b-form-group
-                    label="餐品"
+                    :label="$t('meal')"
                     label-for="input-default"
                     class="m-0"
                 >
-                    <b-form-input v-model="keyword" placeholder="请输入餐品名称"/>
+                    <b-form-input v-model="keyword" :placeholder="$t('placeholder.inputMealName')"/>
                 </b-form-group>
             </b-col>
             <b-col lg="2" md="6" sm="12">
                 <b-form-group
-                    label="价格策略"
+                    :label="$t('priceOptions')"
                     label-for="input-default"
                     class="m-0"
                 >
@@ -27,7 +27,7 @@
             </b-col>
             <b-col lg="8" md="12" sm="12">
                 <b-form-group
-                    label="库存"
+                    :label="$t('inventory')"
                     label-for="input-default"
                     class="m-0"
                 >
@@ -47,13 +47,13 @@
                                 variant="primary"
                                 class="w-94"
                                 @click="searchFun"
-                            >查询
+                            >{{$t('query')}}
                             </b-button>
                             <b-button
                                 class="resetBtn w-94 cancel-btn ml-20"
                                 variant="outline-primary"
                                 @click="resetFun"
-                            >重置
+                            >{{$t('reset')}}
                             </b-button>
                         </b-col>
                     </b-row>
@@ -79,13 +79,13 @@
             </template>
             <template v-slot:head(usableSaleNum)="{item}">
                 <div class="d-flex">
-                    <span>今日可用库存</span>
+                    <span>{{$t('todayCanUse')}}</span>
                     <div id="sale-num-tip" class="popover-icon ml-8"></div>
                 </div>
             </template>
             <template v-slot:head(actions)="{item}">
                 <div class="d-flex justify-content-between">
-                    <span>操作</span>
+                    <span>{{$t('actions')}}</span>
                     <TableSet
                         size="18"
                         :defaultColumns="defaultColumns"
@@ -117,9 +117,9 @@
 
             <template #cell(actions)="{item}">
                <div class="ws-noWrp">
-                   <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">使用情况</b-button>
-                   <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
-                   <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">删除</b-button>
+                   <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">{{$t('usage')}}</b-button>
+                   <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{$t('edit')}}</b-button>
+                   <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">{{$t('delete')}}</b-button>
                </div>
             </template>
         </b-table>
@@ -133,7 +133,7 @@
             triggers="hover"
             placement="top"
         >
-            <span>今日可用库存为今天客户还可以下单的库存，如果出现0[负数]，[负数]为餐品数量超过今日库存的数量。</span>
+            <span>{{$t('inventoryTooltip')}}</span>
         </b-popover>
         <UsageModal ref="UsageModal" usageType="meal" :curItem="curItem"></UsageModal>
         <EditTaxModal ref="EditTaxModal" :tableChecked="tableChecked"></EditTaxModal>
@@ -165,28 +165,28 @@
         },
         data() {
             this.strategyOption = [
-                {label: '所有', value: 0},
-                {label: '单规格价格', value: 1},
-                {label: '多规格价格', value: 2},
-                {label: '特定时间价格', value: 3},
+                {label: this.$t('allOptions'), value: 0},
+                {label: this.$t('singlePrice'), value: 1},
+                {label: this.$t('variantsPrice'), value: 2},
+                {label: this.$t('timePrice'), value: 3},
             ]
             this.inventoryOption = [
-                {label: '所有', value: 0},
-                {label: '有货，不限库存', value: 1},
-                {label: '有货，限库存', value: 2},
-                {label: '特定时间价格', value: 3},
+                {label: this.$t('allOptions'), value: 0},
+                {label: this.$t('haveAndNolimit'), value: 1},
+                {label: this.$t('haveAndLimit'), value: 2},
+                {label: this.$t('timePrice'), value: 3},
             ]
             return {
                 tableColumns: [
                     {key: 'check', label: ''},
-                    {key: 'image', label: '餐品图片', i18Label: '餐品图片', active: true},
-                    {key: 'name', label: '餐品', i18Label: '餐品', sortable: true, active: true},
-                    {key: 'priceRange', label: '价格', i18Label: '价格', active: true},
-                    {key: 'repertoryNum', label: '今日库存', i18Label: '今日库存', active: true},
-                    {key: 'usableSaleNum', label: '今日可用库存', i18Label: '今日可用库存', active: true},
-                    {key: 'shortcutKey', label: '快捷键', i18Label: '快捷键', active: true},
-                    {key: 'createTime', label: '创建时间', i18Label: '创建时间', sortable: true, active: true},
-                    {key: 'actions', label: '操作', i18Label: '操作'},
+                    {key: 'image', label: this.$t('mealImg'), i18Label: 'mealImg', active: true},
+                    {key: 'name', label: this.$t('meal'), i18Label: 'meal', sortable: true, active: true},
+                    {key: 'priceRange', label: this.$t('cost'), i18Label: 'cost', active: true},
+                    {key: 'repertoryNum', label: this.$t('todayHave'), i18Label: 'todayHave', active: true},
+                    {key: 'usableSaleNum', label: this.$t('todayCanUse'), i18Label: 'todayCanUse', active: true},
+                    {key: 'shortcutKey', label: this.$t('shortcutKey'), i18Label: 'shortcutKey', active: true},
+                    {key: 'createTime', label: this.$t('createdTime'), i18Label: 'createdTime', sortable: true, active: true},
+                    {key: 'actions', label: this.$t('actions'), i18Label: 'actions'},
                 ],
                 keyword: '',
                 tableData: [],
@@ -199,9 +199,9 @@
                 sortDesc: true,
                 defaultColumns: [],
                 //价格策略
-                strategy: {label: '所有', value: 0},
+                strategy: {label: this.$t('allOptions'), value: 0},
                 //库存
-                inventory: {label: '所有', value: 0},
+                inventory: {label: this.$t('allOptions'), value: 0},
                 pagination: {
                     pageNum: 1,
                     pageSize: 10
@@ -252,9 +252,9 @@
                     this.totalRows = res.total
                     this.tableData = (res.list || []).map(item => {
                         if (item.repertoryType === 1) {
-                            item.usableSaleNum = item.repertoryNum = '不限'
+                            item.usableSaleNum = item.repertoryNum = this.$t('unLimit')
                         } else if (item.repertoryType === 3) {
-                            item.usableSaleNum = item.repertoryNum = '缺货'
+                            item.usableSaleNum = item.repertoryNum = this.$t('outOfStock')
                         }
                         //单规格，或者最大最小值相等时
                         if(item.priceStrategyType === 1 || item.minPrice === item.maxPrice) {
@@ -268,8 +268,8 @@
             },
             resetFun() {
                 this.keyword = ''
-                this.strategy = {label: '所有', value: 0}
-                this.inventory = {label: '所有', value: 0}
+                this.strategy = {label: this.$t('allOptions'), value: 0}
+                this.inventory = {label: this.$t('allOptions'), value: 0}
             },
             paginationFun(val) {
                 this.pagination = val
@@ -294,7 +294,7 @@
                 this.checkEmptyMsg(ids, () => {
                     this.$bus.$emit('confirmModal', {
                         visible: true,
-                        content: '确认要删除已选择的餐品？',
+                        content: this.$t('confirmDelSelectMeal'),
                         confirmCallback: ({hideModal, showSubmitLoading}) => {
                             showSubmitLoading(true)
                             meal_remove({
@@ -328,7 +328,7 @@
             checkEmptyMsg(arr = [], callback) {
                 if (!arr.length) {
                     this.$message.show({
-                        title: '请先勾选相关内容',
+                        title: this.$t('selectedItems'),
                         icon: 'none',
                         variant: 'secondary'
                     })

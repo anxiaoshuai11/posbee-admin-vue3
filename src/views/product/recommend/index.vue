@@ -16,7 +16,7 @@
                             v-model="keywords"
                             @blur="searchMealFun"
                             @keyup.enter.native="searchMealFun"
-                            placeholder="搜索餐品"
+                            :placeholder="$t('searchItem')"
                             style="height: 38px;"/>
                     </b-input-group>
                 </b-col>
@@ -25,13 +25,13 @@
                         v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                         variant="danger"
                         @click.stop="releaseFun"
-                    >发布更新
+                    >{{ $t('publishUpdate') }}
                     </b-button>
                 </b-col>
             </b-row>
             <div v-if="!curFirstGroup.menuId && !checkAllMenu" class="w-100 emptyWrp">
                 <div class="line"></div>
-                <div class="w-100 h-100 d-flex justify-content-center align-items-center font-medium-4">请选择菜单分组</div>
+                <div class="w-100 h-100 d-flex justify-content-center align-items-center font-medium-4">{{$t('selectMenuGroup')}}</div>
             </div>
             <!--全部菜单分组列表-->
             <template v-if="checkAllMenu && allMenuTable.length">
@@ -53,7 +53,7 @@
             <!--没有搜索到内容-->
             <template v-if="checkAllMenu && !allMenuTable.length">
                 <div class="emptyWrp d-flex justify-content-center align-items-center font-weight-bolder font-medium-1">
-                    没有搜索到内容
+                    {{$t('noContent')}}
                 </div>
             </template>
             <template v-if="!checkAllMenu && curFirstGroup.menuId">
@@ -79,7 +79,7 @@
                         style="min-width: 160px;"
                         variant="outline-primary"
                         @click="newMealBtnFun('new')">
-                        添加新餐品
+                        {{$t('addNewItem')}}
                     </b-button>
                     <b-button
                         size="md"
@@ -87,7 +87,7 @@
                         class="mt-40"
                         variant="outline-primary"
                         @click="newMealBtnFun('select')">
-                        添加已有餐品
+                        {{$t('addExistItem')}}
                     </b-button>
                 </div>
             </template>
@@ -101,13 +101,13 @@
         <EffectiveDate ref="EffectiveDate"></EffectiveDate>
         <SortTableModal
             v-model="sortVisible"
-            title="餐品排序"
+            :title="$t('itemSort')"
             :columns="sortColumns"
             :tableData="sortTable"
             @confirm="confirmMealSortFun">
             <div class="mb-20" slot="description">
                 <span class="font-weight-bolder">{{sortModalName}}</span>
-                <span class="ml-8">进行餐品排序</span>
+                <span class="ml-8">{{$t('sortItemsIng')}}</span>
             </div>
         </SortTableModal>
         <!--新增餐品-->
@@ -116,7 +116,7 @@
         <CopyMealModal
             ref="MealModal"
             :defaultSelected="defaultSelected"
-            modalTitle="添加已有餐品"
+            :modalTitle="$t('addExistItem')"
             @submit="mealSubmitFun"
         ></CopyMealModal>
     </div>
@@ -154,7 +154,7 @@
         data() {
             this.sortColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: '餐品名称'}
+                {key: 'name', label: this.$t('mealName')}
             ]
             return {
                 isSearch: false,

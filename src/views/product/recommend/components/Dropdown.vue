@@ -15,10 +15,10 @@
             </svg>
         </template>
         <b-dropdown-item @click.stop="$emit('edit')">
-            <span class="align-middle">编辑</span>
+            <span class="align-middle">{{$t('edit')}}</span>
         </b-dropdown-item>
         <b-dropdown-item @click.stop="$emit('delete')">
-            <span class="align-middle">移除</span>
+            <span class="align-middle">{{$t('remove')}}</span>
         </b-dropdown-item>
     </b-dropdown>
 </template>

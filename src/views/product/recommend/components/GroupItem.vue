@@ -36,7 +36,7 @@
             variant="outline-primary"
             @click="$emit('addGroupBtn', curItem)">
             <feather-icon icon="PlusIcon" size="18"/>
-            <span class="ml-12">添加分组</span>
+            <span class="ml-12">{{$t('addGroup')}}</span>
         </b-button>
     </div>
 </template>
@@ -82,7 +82,8 @@
 
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: `确认要移除 {${curItem.menuName}} 菜单？`,
+                    // `确认要移除 {${curItem.menuName}} 菜单？`
+                    content: this.langReplace($t('confirmRemoveMenu'), curItem.menuName),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
                         menu_remove({

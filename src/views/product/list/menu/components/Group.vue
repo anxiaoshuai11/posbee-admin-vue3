@@ -1,6 +1,6 @@
 <template>
     <div class="default-card p-40 mt-12" id="menuGroup">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">菜单分组</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('menugroup')}}</div>
         <b-row>
             <b-col lg="6" md="12" sm="12">
                 <b-table
@@ -20,7 +20,7 @@
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                     </template>
                     <template #cell(name)="{item}">
-                        <b-form-input v-model="item.name" placeholder="分组名称"/>
+                        <b-form-input v-model="item.name" :placeholder="$t('groupName')"/>
                     </template>
                     <template #cell(actions)="{item, index}">
                         <b-button
@@ -28,13 +28,13 @@
                             variant="flat-primary"
                             class="p-0 mr-20"
                             @click="toEditPage(item)"
-                        >查看
+                        >{{$t('view')}}
                         </b-button>
                         <b-button
                             variant="flat-primary"
                             class="p-0"
                             @click="deleteGroup(item, index)"
-                        >删除
+                        >{{$t('delete')}}
                         </b-button>
                     </template>
                 </b-table>
@@ -43,14 +43,14 @@
         <b-button
             variant="outline-primary"
             @click="addNewGroup">
-            {{sortList.length ? '添加新分组' : '添加分组'}}
+            {{sortList.length ? $t('addNewGroup') : $t('addGroup')}}
         </b-button>
         <b-button
             v-if="sortList.length"
             class="ml-20"
             variant="outline-primary"
             @click="$refs.SelectedGroupModal.visible = true">
-            复制已有分组
+            {{$t('copyExistGroup')}}
         </b-button>
         <!--复制已有分组弹窗-->
         <CopyGroupModal ref="SelectedGroupModal" @submit="copyGroupFun"></CopyGroupModal>
@@ -76,8 +76,8 @@
         data() {
             this.tableColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: '分组名称'},
-                {key: 'actions', label: '操作'},
+                {key: 'name', label: this.$t('groupName')},
+                {key: 'actions', label: this.$t('actions')},
             ]
             return {
                 sortList: [],
@@ -143,8 +143,8 @@
             toEditPage(val) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    title: '确认要离开该界面？',
-                    content: '如果要离开该界面，将不会保存您的以上修改。',
+                    title: this.$t('leavePage'),
+                    content: this.$t('leaveNOSave'),
                     confirmCallback: ({hideModal}) => {
                         hideModal()
                         this.$store.commit('menuList/SET_ACTION_POPUP', {

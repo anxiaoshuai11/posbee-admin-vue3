@@ -1,0 +1,159 @@
+<template>
+    <div>
+
+
+        <div class="d-flex flex-column align-items-center mt-10vh">
+            <el-upload class="upload-demo" action="" :on-change="handleChange" :on-remove="handleRemove"
+                :file-list="fileListUpload" ref="upload"
+                accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+                :auto-upload="false">
+                <el-button size="small" type="primary"> 导入 </el-button>
+            </el-upload>
+        </div>
+    </div>
+</template>
+
+<script>
+
+export default {
+    data() {
+        return {
+            // -----test
+            fileListUpload: [],
+            fileTemp: null
+        }
+    },
+    methods: {
+        handleRemove(file, fileList) {
+            this.fileTemp = null;
+        },
+
+        handleChange(file, fileList) {
+            this.fileTemp = file.raw;
+            if (this.fileTemp) {
+                if (
+                    this.fileTemp.type ==
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
+                    this.fileTemp.type == "application/vnd.ms-excel"
+                ) {
+                    this.importfxx(this.fileTemp);
+                } else {
+                    this.$message({
+                        type: "warning",
+                        message: "附件格式错误，请删除后重新上传！",
+                    });
+                }
+            } else {
+                this.$message({
+                    type: "warning",
+                    message: "请上传附件！",
+                });
+            }
+        },
+        importfxx(obj) {
+            let that = this;
+            this.file = event.currentTarget.files[0];
+            let f = this.file;
+
+            let rABS = false; // 是否将文件读取为二进制字符串
+            let reader = new FileReader();
+            FileReader.prototype.readAsBinaryString = function (f) {
+                let binary = "";
+                let wb; // 读取完成的数据
+                let outdata;
+
+                reader.onload = function (e) {
+                    let bytes = new Uint8Array(reader.result);
+                    let length = bytes.byteLength;
+                    for (var i = 0; i < length; i++) {
+                        binary += String.fromCharCode(bytes[i]);
+                    }
+                    var XLSX = require('xlsx')
+                    if (rABS) {
+                        wb = XLSX.read(btoa(fixdata(binary)), {
+                            //手动转化
+                            type: "base64",
+                        });
+                    } else {
+                        wb = XLSX.read(binary, {
+                            type: "binary",
+                        });
+                    }
+                    outdata = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {
+                        header: "A",
+                        range: 1
+                    });
+                    let zh_json = {}
+                    let en_json = {}
+                    outdata.forEach((item, index) => {
+
+                        // if (item.A.includes('.')) { // 嵌套
+                        //     let json_child = item.A.split('.')
+                        //     console.log(json_child, '----', item.A);
+                        //     zh_json[String(json_child[0])] = {}
+                        //     zh_json[String(json_child[0])][String(json_child[1])] = item.B
+
+                        // } else {
+                        zh_json[String(item.A)] = item.B
+                        en_json[String(item.A)] = item.C
+                        // }
+                    })
+
+
+                    // 表格数据
+                    console.log(outdata, "outdata", JSON.stringify(zh_json), '--');
+                    let json_child = {}
+                    for (const key in zh_json) {
+                        if (key.includes('.')) { // 是否是嵌套json
+                            json_child[key] = zh_json[key]
+                            delete zh_json[key]
+                        }
+                    }
+                    for (const key in json_child) {
+                        console.log(key, 'key-------');
+                        let name = key.split('.')[0]  // templete
+                        let name_key = key.split('.')[1] // reply
+                        let find = false
+                        if(zh_json[name]){
+                            find = true
+                           
+                            console.log(name, 'name--');
+                    
+                            if(!zh_json[name][name_key]){
+                                zh_json[name][name_key] = json_child[key]
+                            }
+                            delete json_child[key]
+                            console.log(zh_json[name], 'zh_json[name]', zh_json);
+
+                        }
+                        if(!find){
+                            find = false
+                            zh_json[name] = {}
+                            console.log(name, 'name---!');
+                        }
+                        
+                    }
+                    // console.log(json_child, 'json_child',zh_json);
+                };
+                reader.readAsArrayBuffer(f);
+            };
+            if (rABS) {
+                reader.readAsArrayBuffer(f);
+            } else {
+                reader.readAsBinaryString(f);
+            }
+        },
+    }
+}
+
+</script>
+
+<style lang="scss" scoped>
+.mt-90 {
+    margin-top: 90px;
+}
+
+.mt-10vh {
+    margin-top: 10vh;
+}
+</style>

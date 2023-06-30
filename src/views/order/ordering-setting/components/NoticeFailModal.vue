@@ -10,7 +10,6 @@
                                 <validation-provider #default="{ errors }" vid="mobile" :name="$t('mobile')"
                                     rules="required|length:10">
                                     <b-form-input id="mobile" type="number" v-model="item.mobile"
-                                        :placeholder="$t('placeholder.inputMobile')"
                                         onkeyup="value = value.replace(/[^\d]/g, '')" />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>

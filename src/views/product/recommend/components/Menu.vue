@@ -1,7 +1,7 @@
 <template>
     <div class="group">
         <div class="p-40">
-            <SubTitle title="菜单管理"></SubTitle>
+            <SubTitle :title="$t('menuManage')"></SubTitle>
             <b-form-input
                 v-model="menuName"
                 trim
@@ -9,14 +9,14 @@
                 ref="searchInput"
                 @blur="menuListFirst"
                 @keyup.enter.native="menuListFirst"
-                placeholder="搜索菜单/菜单分组"/>
+                :placeholder="$t('searchMenuOrGroup')"/>
             <b-button
                 size="md"
                 class="w-100 mt-24 d-flex align-items-center justify-content-center"
                 variant="primary"
                 @click="creatMenuFun">
                 <feather-icon icon="PlusIcon" size="18"/>
-                <span class="ml-12">新建菜单</span>
+                <span class="ml-12">{{$t('addNew')}}</span>
             </b-button>
         </div>
         <div class="line"></div>
@@ -26,7 +26,7 @@
                     :checked="checkAllMenu"
                     class="custom-control-primary user-select-none"
                     @change="(val) => $emit('update:checkAllMenu', val)"
-                >全部菜单
+                >{{$t('allMenu')}}
                 </b-form-checkbox>
                 <div @click="sortVisible = true">
                     <svg class="cursor-pointer" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -57,12 +57,12 @@
         <div
             v-if="!groupMenuArr.length && !menuName"
             class="listWrp font-medium-4 d-flex align-items-center justify-content-center"
-        >请新建菜单
+        >{{$t('creatNew')}}
         </div>
         <div v-if="menuName && !groupMenuArr.length" class="pt-20 px-40 listWrp">
-            <div>搜索结果</div>
+            <div>{{ $t('searchResults') }}</div>
             <div class="w-100 h-100 d-flex justify-content-center align-items-center font-weight-bolder font-medium-1">
-                没有搜索到内容
+                {{$t('noContent')}}
             </div>
         </div>
         <!--新建菜单-->
@@ -72,7 +72,7 @@
         <SortTableModal
             v-model="sortVisible"
             ref="SortTable"
-            title="菜单排序"
+            :title="$t('menuSort')"
             :columns="sortColumns"
             :tableData="sortTable"
             @confirm="sortConfirmFun">
@@ -106,7 +106,7 @@
         data() {
             this.sortColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: '菜单名称'}
+                {key: 'name', label: this.$t('menuName')}
             ]
             return {
                 //搜索内容

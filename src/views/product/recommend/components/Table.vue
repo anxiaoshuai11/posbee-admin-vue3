@@ -10,21 +10,21 @@
                     variant="flat-primary"
                     class="p-0"
                     @click="editFun(item)"
-                >编辑
+                >{{$t('edit')}}
                 </b-button>
                 <b-button
                     v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                     variant="flat-primary"
                     class="p-0 ml-40"
                     @click="moveGroupFun(item)"
-                >移动
+                >{{$t('move')}}
                 </b-button>
                 <b-button
                     v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                     variant="flat-primary"
                     class="p-0 ml-40"
                     @click="deleteFun([item.assId])"
-                >移除
+                >{{$t('remove')}}
                 </b-button>
             </div>
         </div>
@@ -69,7 +69,7 @@
             deleteFun(ids) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认要移除该餐品？',
+                    content: this.$t('sureMoveItem'),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
 
