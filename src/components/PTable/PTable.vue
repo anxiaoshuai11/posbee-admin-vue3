@@ -21,8 +21,8 @@
         </b-form-checkbox-group>
       </template>
       <template #cell(actions)="{item}">
-        <b-button variant="flat-primary" class="p-0" @click="">编辑</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24" @click="">删除</b-button>
+        <b-button variant="flat-primary" class="p-0" @click="">{{$t('edit')}}</b-button>
+        <b-button variant="flat-primary" class="p-0 ml-24" @click="">{{$t('delete')}}</b-button>
       </template>
     </b-table>
     <Pagination

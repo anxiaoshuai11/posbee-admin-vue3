@@ -969,5 +969,17 @@
   "imgFormatError":"上传图片格式不正确",
   "reselected":"Reselect",
   "filp":"Flip",
-  "rotate":"Rotate"
+  "rotate":"Rotate",
+  "modifierItemLimit":"<div>The limit on the Min-Max selections for each option made by the customer. Example:</div> <div>0-1 means <span class='text-danger'>customers can select </span>at most one;</div><div>1-1 means <span class='text-danger'>customers must select</span> one;</div><div>1-5 means <span class='text-danger'>customers must select </span>at least one,but <span class='text-danger'>no more than </span>five.</div>",
+  "selectLimits":"Selection Limits",
+  "optionSetting":"Option Settings",
+  "supportMulti":"Support multiple selections",
+  "multiSelectTooltip":"Multiple Selections Options,<br >If disabled, only single selection will be supported, i.e. only one option can be selected.<br >If enabled, multiple selections will be supported, and multiple quantities of a single option can be selected at the same time.",
+  "maxNoAt0":"最多可选份数不能为0",
+  "maxNoLessMin":"最多可选份数不能小于最少可选份数",
+  "importImg":"Drag and drop image here or <em>click to upload</em>",
+  "importFile":"将图片拖到此处，或<em>点击上传</em>",
+  "fileFormatError":"上传文件格式不正确",
+  "fileSizeLimit":"上传文件大小不能超过 {xx}MB!",
+  "submiting":"提交中"
 }

@@ -945,9 +945,21 @@
   "updateExistImg":"*如果餐品已经存在图片，则导入后图片将会替换为最新的图片。",
   "noUpdateExistImg":"*如果餐品已经存在图片，则导入后图片不会进行替换。",
   "importSuccessful":"导入处理成功",
-  "uploadImgLimit":"上传图片大小不能超过 5MB!",
+  "uploadImgLimit":"上传图片大小不能超过 {xx}MB!",
   "imgFormatError":"上传图片格式不正确",
   "reselected":"重新选择",
   "filp":"翻转",
-  "rotate":"旋转"
+  "rotate":"旋转",
+  "modifierItemLimit":"<div>客户选择选项时每个选项选择的总和限制。 实例：</div> <div>0-1，代表<span class='text-danger'>最多可以选择</span>1个；</div><div>1-1，代表<span class='text-danger'>必须选择</span>1个；</div><div>1-5，代表 <span class='text-danger'>至少需要选择</span>1个，但是<span class='text-danger'>不能超过</span>5个。</div>",
+  "selectLimits":"客户选择的总份数限制",
+  "optionSetting":"选项设置",
+  "supportMulti":"单个选项支持多选",
+  "multiSelectTooltip":"每个选项是否支持多选。<br >关闭，则为不支持多选，即仅支持单选。<br >开启，则为支持多选，单个选项可以同时选择多个数量",
+  "maxNoAt0":"最多可选份数不能为0",
+  "maxNoLessMin":"最多可选份数不能小于最少可选份数",
+  "importImg":"将图片拖到此处，或<em>点击上传</em>",
+  "importFile":"将文件拖到此处，或<em>点击上传</em>",
+  "fileFormatError":"上传文件格式不正确",
+  "fileSizeLimit":"上传文件大小不能超过 {xx}MB!",
+  "submiting":"提交中"
 }

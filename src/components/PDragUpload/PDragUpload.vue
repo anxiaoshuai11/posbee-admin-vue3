@@ -13,7 +13,7 @@
             <div class="iconWrp" v-show="!fileList.length">
                 <feather-icon size="40" icon="PlusIcon" style="color: #D9D9D9"/>
                 <div class="el-upload__text mt-20" v-if="!$slots['upload-text']">
-                    <span v-if="isImage" v-html="`将图片拖到此处，或<em>点击上传</em>`"></span>
+                    <span v-if="isImage" v-html="`${$t('importImg')}`"></span>
                     <span v-else v-html="`将文件拖到此处，或<em>点击上传</em>`"></span>
                 </div>
                 <!--自定义上传输入框的文案-->
@@ -117,15 +117,18 @@
 
                 const limitMB = file.size / 1024 / 1024 < this.options.limitMB
                 if (!format) {
-                    this.$message.error('上传文件格式不正确')
+                    // 上传文件格式不正确
+                    this.$message.error(`${this.$t('fileFormatError')}`)
                     return false
                 }
 
                 if (!limitMB) {
                     if(this.isImage) {
-                        this.$message.error(`上传图片大小不能超过 ${this.options.limitMB}MB!`)
+                        // 上传图片大小不能超过 ${this.options.limitMB}MB!
+                        this.$message.error(`${this.langReplace(this.$t('uploadImgLimit'), [this.options.limitMB])}`) 
                     }else{
-                        this.$message.error(`上传文件大小不能超过 ${this.options.limitMB}MB!`)
+                        // 上传文件大小不能超过 ${this.options.limitMB}MB!
+                        this.$message.error(`${this.langReplace(this.$t('fileSizeLimit'), [this.options.limitMB])}`)
                     }
                     return false
                 }
