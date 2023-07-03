@@ -13,7 +13,10 @@
             :http-request="httpRequest"
             :class="fileList.length >= limit ? 'hideupload' : ''"
         >
-            <i class="el-icon-plus"></i>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 00,10 h 20" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 10,00 v 20" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
         </el-upload>
         <PCropperModal
             ref="PCropperModal"
