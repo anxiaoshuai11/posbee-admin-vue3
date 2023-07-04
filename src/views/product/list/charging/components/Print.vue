@@ -66,7 +66,7 @@
                     res.push({
                         dingStyleIds: '',
                         id: 0,
-                        name: `${$t('noNeedPrinter')}`,
+                        name: `${this.$t('noNeedPrinter')}`,
                         //1:网口 2:USB 3:蓝牙
                         printerType: 1
                     })

@@ -64,6 +64,7 @@
     import {sortTable} from '@/mixins/sortTable'
     import {mapState} from 'vuex'
     import {positiveIntegerFractionalPart} from '@/utils/validators'
+    import i18n from '@/libs/i18n'
 
     export default {
         props: {
@@ -76,9 +77,9 @@
         data() {
             this.tableColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: this.$t('option')},
-                {key: 'price', label: this.$t('cost')},
-                {key: 'actions', label: this.$t('actions')},
+                {key: 'name', label: i18n.t('option')},
+                {key: 'price', label: i18n.t('cost')},
+                {key: 'actions', label: i18n.t('actions')},
             ]
             return {
                 sortList: [],

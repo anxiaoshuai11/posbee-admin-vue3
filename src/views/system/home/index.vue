@@ -1,6 +1,6 @@
 <template>
   <section>
-    <HomeMenu :title="$t('systemManagement')" :options="menuOptions" @clickItem="clickItemFun"></HomeMenu>
+    <HomeMenu :title="$t('system')" :options="menuOptions" @clickItem="clickItemFun"></HomeMenu>
     <!--多语言导入-->
     <ImportPopup ref="ImportPopup"></ImportPopup>
   </section>

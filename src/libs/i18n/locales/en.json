@@ -3,7 +3,7 @@
   "waitAndReservation": "Waitlist & Reservation",
   "waitManagement": "Waitlist",
   "preManagement": "Reservation",
-  "systemManagement": "System Management",
+  "system": "System",
   "accountCenter": "Account Settings",
   "settingManagement": "System Settings",
 
@@ -1042,7 +1042,7 @@
   "configuration":"No, separate configuration is needed",
   "groupImg":"分组图片",
   "groupDes":"Category Description",
-  "selectedCategoryItem":"已选菜单分组品",
+  "selectedCategoryItem":"Selected Menu Category(s)",
   "editCategory":"编辑分组",
   "selectMenuCategory":"选择菜单分组",
   "createdCategory":"新建分组",
@@ -1077,5 +1077,8 @@
   "addSize":"Add Size",
   "basePrice":"Base Price",
   "timeAvaliable":"Times available",
-  "sizeOptions":"Size"
+  "sizeOptions":"Size",
+  "delSpecificTimeSure":"确认要删除该指定时间？",
+  "Min":"Min",
+  "Max":"Max"
 }

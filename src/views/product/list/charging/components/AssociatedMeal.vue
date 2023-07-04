@@ -57,6 +57,7 @@
     import {sortTable} from '@/mixins/sortTable'
     import CopyMealModal from '../../../components/CopyMealModal'
     import {mapState} from 'vuex'
+    import i18n from '@/libs/i18n'
 
     export default {
         components: {
@@ -72,9 +73,9 @@
         data() {
             this.tableColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: this.$t('meal')},
-                {key: 'price', label: this.$t('cost')},
-                {key: 'actions', label: this.$t('actions')},
+                {key: 'name', label: i18n.t('meal')},
+                {key: 'price', label: i18n.t('cost')},
+                {key: 'actions', label: i18n.t('actions')},
             ]
             return {
                 sortList: [],

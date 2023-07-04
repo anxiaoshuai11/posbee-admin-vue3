@@ -47,6 +47,7 @@
 <script>
     import {paymant_setting_tax} from '@/api/modules/product'
     import {mapState} from 'vuex'
+    import i18n from '@/libs/i18n'
 
     export default {
         props: {
@@ -57,8 +58,8 @@
         },
         data() {
             this.inheritOptions = [
-                {text: this.$t('yes'), value: 1},
-                {text: this.$t('configuration'), value: 0},
+                {text: i18n.t('yes'), value: 1},
+                {text: i18n.t('configuration'), value: 0},
             ]
             return {
                 taxForm: {

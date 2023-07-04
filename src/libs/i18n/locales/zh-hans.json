@@ -3,7 +3,7 @@
   "waitAndReservation": "等位&预约",
   "waitManagement": "等位管理",
   "preManagement": "预约管理",
-  "systemManagement": "系统管理",
+  "system": "系统",
   "accountCenter": "账号中心",
   "settingManagement": "设置管理",
   "goToEdit": "前往编辑",
@@ -1022,7 +1022,7 @@
   "configuration":"否，需要独立做配置",
   "groupImg":"分组图片",
   "groupDes":"分组描述",
-  "selectedCategoryItem":"已选菜单分组品",
+  "selectedCategoryItem":"已选菜单分组",
   "editCategory":"编辑分组",
   "selectMenuCategory":"选择菜单分组",
   "createdCategory":"新建分组",
@@ -1058,5 +1058,8 @@
   "addSize":"添加规格",
   "basePrice":"基础价格",
   "timeAvaliable":"时间价格",
-  "sizeOptions":"规格选项"
+  "sizeOptions":"规格选项",
+  "delSpecificTimeSure":"确认要删除该指定时间？",
+  "Min":"Min",
+  "Max":"Max"
 }

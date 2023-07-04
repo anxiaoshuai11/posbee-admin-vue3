@@ -81,8 +81,8 @@
                 {key: 'rowIndex', label: this.$t('rowNum'), width: '50px'},
                 {key: 'name', label: this.$t('chargeName'), width: '200px'},
                 {key: 'optionListDes', label: this.$t('modifierName'), width: '200px'},
-                {key: 'minNum', label: 'Min', width: '60px'},
-                {key: 'maxNum', label: 'Max', width: '60px'},
+                {key: 'minNum', label: this.$t('Min'), width: '60px'},
+                {key: 'maxNum', label: this.$t('Max'), width: '60px'},
                 {key: 'multipleEnableDes', label: this.$t('supportMulti'), width: '150px'},
                 {key: 'channelOrderingNames', label: this.$t('orderWay'), width: '262px'},
                 {key: 'actions', label: this.$t('actions'), width: '80px'}

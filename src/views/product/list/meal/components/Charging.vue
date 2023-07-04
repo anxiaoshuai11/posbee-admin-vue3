@@ -38,6 +38,7 @@
 <script>
     import AddChargingModal from "../components/AddChargingModal"
     import {sortTable} from '@/mixins/sortTable'
+    import i18n from '@/libs/i18n'
 
     export default {
         components: {
@@ -53,9 +54,9 @@
         data() {
             this.tableColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: this.$t('chargeName')},
-                {key: 'optionListText', label: this.$t('modifierName')},
-                {key: 'actions', label: this.$t('actions')},
+                {key: 'name', label: i18n.t('chargeName')},
+                {key: 'optionListText', label: i18n.t('modifierName')},
+                {key: 'actions', label: i18n.t('actions')},
             ]
             return {
                 sortList: [],

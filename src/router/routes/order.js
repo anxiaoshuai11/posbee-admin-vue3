@@ -8,7 +8,7 @@ export default [
         contentClass: 'bg-f5f5f5',
         breadcrumb: [
           {
-            text: '订单',
+            text: 'order',
             active: true
           }
         ]
@@ -29,11 +29,11 @@ export default [
         contentClass: 'bg-f5f5f5',
         breadcrumb: [
           {
-            text: '订单',
+            text: 'order',
             to: '/order'
           },
           {
-            text: '在线点餐订单',
+            text: 'onlineOrderList',
             active: true
           }
         ]
@@ -48,11 +48,11 @@ export default [
         contentClass: 'bg-f5f5f5',
         breadcrumb: [
           {
-            text: '订单',
+            text: 'order',
             to: '/order'
           },
           {
-            text: '退款订单',
+            text: 'refundList',
             active: true
           }
         ]
@@ -73,11 +73,11 @@ export default [
         contentClass: 'bg-f5f5f5',
         breadcrumb: [
           {
-            text: '订单',
+            text: 'order',
             to: '/order'
           },
           {
-            text: '点餐设置',
+            text: 'orderSet',
             active: true
           }
         ]

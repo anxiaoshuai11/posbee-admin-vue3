@@ -9,7 +9,7 @@ export default [
       contentClass: 'bg-f5f5f5',
       breadcrumb: [
         {
-          text: '等位&预约',
+          text: 'waitAndReservation',
           active: true
         }
       ]
@@ -32,7 +32,7 @@ export default [
       contentClass: 'bg-f5f5f5',
       breadcrumb: [
         {
-          text: '等位&预约',
+          text: 'waitAndReservation',
           to: '/wait-pre'
         },
       ]
@@ -154,11 +154,11 @@ export default [
       contentClass: 'bg-f5f5f5',
       breadcrumb: [
         {
-          text: '等位&预约',
+          text: 'waitAndReservation',
           to: '/wait-pre'
         },
         {
-          text: '预约订单',
+          text: 'reservationOrder',
           active: true
         }
       ]
