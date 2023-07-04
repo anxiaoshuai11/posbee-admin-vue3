@@ -90,7 +90,9 @@ export default {
                 let dineInTip = new Map()
                 let pickupTip = new Map()
                 let deliveryTip = new Map()
-                this.tipTable.map((v, i) => {
+                let table = JSON.parse(JSON.stringify(this.tipTable))
+                console.log(table, '===========================table');
+                table.map((v, i) => {
                     if (v.options == this.$t('noTip')) {
                         v.options = "noTip"
                     } else if (v.options == this.$t('diyTip')) {
@@ -98,7 +100,7 @@ export default {
                     }
                     dineInTip.set(`${v.options}_${i}`, v.dineInTip)
                 })
-                this.tipTable.map((v, i) => {
+                table.map((v, i) => {
                     if (v.options == this.$t('noTip')) {
                         v.options = "noTip"
                     } else if (v.options == this.$t('diyTip')) {
@@ -106,7 +108,7 @@ export default {
                     }
                     pickupTip.set(`${v.options}_${i}`, v.pickupTip)
                 })
-                this.tipTable.map((v, i) => { 
+                table.map((v, i) => { 
                     if (v.options == this.$t('noTip')) {
                         v.options = "noTip"
                     } else if (v.options == this.$t('diyTip')) {
