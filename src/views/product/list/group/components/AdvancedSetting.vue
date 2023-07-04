@@ -174,7 +174,7 @@
                     res.push({
                         id: '',
                         description: '',
-                        name: `+ ${$t('addNewSalesCategory')}`
+                        name: `+ ${this.$t('addNewSalesCategory')}`
                     })
                     this.salesclassOptions = res
                 })

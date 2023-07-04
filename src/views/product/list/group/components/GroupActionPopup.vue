@@ -82,7 +82,7 @@
                             <!--点餐渠道-->
                             <Channel :class="posClass" id="groupChannel" ref="Channel" :initData="itemDetail"></Channel>
                             <!--高级配置-->
-                            <AdvancedSetting ref="AdvancedSetting" :initData="itemDetail"></AdvancedSetting>
+                            <!-- <AdvancedSetting ref="AdvancedSetting" :initData="itemDetail"></AdvancedSetting> -->
                         </validation-observer>
                     </div>
                     <div class="footerWrp">

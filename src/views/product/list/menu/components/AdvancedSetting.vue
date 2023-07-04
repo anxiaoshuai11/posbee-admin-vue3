@@ -67,13 +67,13 @@ export default {
     },
     data() {
         this.timeOptions = [
-            {text: '全部时间', value: 1},
-            {text: '指定时间', value: 2},
+            {text: 'pp', value: 1}, // this.$t('allTime')
+            {text: '3', value: 2}, //  this.$t('specificTime')
         ]
         //打印相关配置
         this.hidePrintOptions = [
-            { text: '是的，隐藏起来不展示相关价格', value: 1 },
-            { text: '不，不隐藏相关价格', value: 0 }
+            { text: '333', value: 1 }, // this.$t('hidePriceYes')
+            { text: 'eee', value: 0 } // this.$t('noHidePrice')
         ]
         return {
             salesTimeType: 1,
@@ -86,11 +86,11 @@ export default {
             materialPriceHideEnable: 1,
             printerNums: [],
             kitchenCheckBox: [
-                { text: '无需打印', value: 4 }
+                { text: '111', value: 4 } // this.$t('noNeedPrinter')
             ],
             //销售分类
             salesclassOptions: [],
-            modalTitle: '添加时间'
+            modalTitle: `${this.$t('addTime')}` //this.$t('addTime')
         }
     },
     computed: {
@@ -126,6 +126,7 @@ export default {
     },
     watch: {
         initData(newVal) {
+            console.log(newVal, 'newval--------------');
             if (newVal.salesTime) {
                 let obj = JSON.parse(newVal.salesTime)
                 this.availableType = obj.availableType
@@ -145,12 +146,13 @@ export default {
     },
     methods: {
         resetData() {
-            Object.assign(this.$data, this.$options.data())
-            this.productPrintingList()
-            //新建
-            if (!this.initData?.name) {
-                this.getSalesClass()
-            }
+            console.log(this.$data, this.$options.data(), '?????????????');
+            // Object.assign(this.$data, this.$options.data())
+            // this.productPrintingList()
+            // //新建
+            // if (!this.initData?.name) {
+            //     this.getSalesClass()
+            // }
         },
         //获取销售分类
         getSalesClass() {
@@ -167,8 +169,9 @@ export default {
                 res.push({
                     id: '',
                     description: '',
-                    name: `${'+' + this.$t('addNewSalesCategory')}`
+                    name: `222` // ${'+' + this.$t('addNewSalesCategory')}
                 })
+                console.log(res, 'res--');
                 this.salesclassOptions = res || []
             })
         },
@@ -184,7 +187,7 @@ export default {
                 res.push({
                     dingStyleIds: '',
                     id: 0,
-                    name: `${this.$t('noNeedPrinter')}`,
+                    name: `${this.$t('noNeedPrinter')}`, 
                     //1:网口 2:USB 3:蓝牙
                     printerType: 1
                 })

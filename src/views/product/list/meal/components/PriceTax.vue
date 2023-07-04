@@ -384,13 +384,13 @@ import { langReplace } from '@/utils/tools'
                 this.mealSpecificationList.splice(index, 1)
             },
             editTimeFun() {
-                this.modalTitle = '编辑时间'
+                this.modalTitle = this.$t('editTime')
                 this.$refs.AddTimeModal.visible = true
             },
             deleteTimeFun() {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认要删除该指定时间？',
+                    content: `${this.$t('delSpecificTimeSure')}`,
                     confirmCallback: ({hideModal}) => {
                         this.timeTable = []
                         hideModal()
@@ -400,7 +400,7 @@ import { langReplace } from '@/utils/tools'
             manageTaxFun() {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: `<div class="font-weight-bolder">确认要离开该界面？</div><div class="mt-20">如果要离开该界面，将不会保存您的以上修改。</div>`,
+                    content: `<div class="font-weight-bolder">${this.$t('leavePage')}</div><div class="mt-20">${this.$t('leaveNOSave')}</div>`,
                     confirmCallback: ({hideModal}) => {
                         hideModal()
                         this.$refs.PswAuthModal.visible = true
