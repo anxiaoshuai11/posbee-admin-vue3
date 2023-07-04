@@ -77,7 +77,7 @@ export default {
 
             //系统
             {
-                title: 'systemManagement',
+                title: 'system',
                 icon: require('../../assets/image/menus/setting.svg'),
                 activeIcon: require('../../assets/image/menus/setting-active.svg'),
                 route: 'system',

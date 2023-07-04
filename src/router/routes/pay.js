@@ -8,7 +8,7 @@ export default [
             contentClass: 'bg-f5f5f5',
             breadcrumb: [
                 {
-                    text: '支付',
+                    text: 'pay',
                     active: true
                 }
             ]
@@ -30,7 +30,7 @@ export default [
             contentClass: 'bg-f5f5f5',
             breadcrumb: [
                 {
-                    text: '支付',
+                    text: 'pay',
                     to: '/pay'
                 }
             ]

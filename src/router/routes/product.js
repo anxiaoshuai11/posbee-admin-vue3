@@ -9,7 +9,7 @@ export default [
       contentClass: 'bg-FAFAFA',
       breadcrumb: [
         {
-          text: '菜单',
+          text: 'menu',
           active: true
         }
       ]
@@ -24,11 +24,11 @@ export default [
       contentClass: 'bg-FAFAFA',
       breadcrumb: [
         {
-          text: '菜单',
+          text: 'menu',
           to: '/product'
         },
         {
-          text: '菜单管理（推荐）',
+          text: 'menuRecommend',
           active: true
         }
       ]
@@ -43,11 +43,11 @@ export default [
       contentClass: 'bg-FAFAFA',
       breadcrumb: [
         {
-          text: '菜单',
+          text: 'menu',
           to: '/product'
         },
         {
-          text: '菜单管理（列表）',
+          text: 'menuManageList',
           active: true
         }
       ]
@@ -62,11 +62,11 @@ export default [
       contentClass: 'bg-FAFAFA',
       breadcrumb: [
         {
-          text: '菜单',
+          text: 'menu',
           to: '/product'
         },
         {
-          text: '销售分类',
+          text: 'saleClass',
           active: true
         }
       ]

@@ -8,7 +8,7 @@ export default [
             contentClass: 'bg-f5f5f5',
             breadcrumb: [
                 {
-                    text: '系统',
+                    text: 'system',
                     active: true
                 }
             ]
@@ -24,11 +24,11 @@ export default [
             contentClass: 'bg-f5f5f5',
             breadcrumb: [
                 {
-                    text: '系统',
+                    text: 'system',
                     to: '/system'
                 },
                 {
-                    text: '账号中心',
+                    text: 'accountCenter',
                     active: true
                 }
             ]
@@ -44,11 +44,11 @@ export default [
             contentClass: 'bg-f5f5f5',
             breadcrumb: [
                 {
-                    text: '系统',
+                    text: 'system',
                     to: '/system'
                 },
                 {
-                    text: '设备管理',
+                    text: 'deviceSetting',
                     active: true
                 }
             ]
@@ -64,11 +64,11 @@ export default [
             contentClass: 'bg-f5f5f5',
             breadcrumb: [
                 {
-                    text: '系统',
+                    text: 'system',
                     to: '/system'
                 },
                 {
-                    text: '多语言管理',
+                    text: 'multiLangManager',
                     active: true
                 }
             ]
@@ -84,11 +84,11 @@ export default [
             contentClass: 'bg-f5f5f5',
             breadcrumb: [
                 {
-                    text: '系统',
+                    text: 'system',
                     to: '/system'
                 },
                 {
-                    text: '打印机',
+                    text: 'print',
                     active: true
                 }
             ]

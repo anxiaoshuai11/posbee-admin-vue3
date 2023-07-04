@@ -8,7 +8,7 @@ export default [
       contentClass: 'bg-f5f5f5',
       breadcrumb: [
         {
-          text: '客户',
+          text: 'customer',
           active: true
         }
       ]
@@ -22,11 +22,11 @@ export default [
       contentClass: 'bg-f5f5f5',
       breadcrumb: [
         {
-          text: '客户管理',
+          text: 'customerManagement',
           to: '/customer'
         },
         {
-          text: '客户列表',
+          text: 'customerList',
           active: true
         }
       ]
@@ -102,11 +102,11 @@ export default [
       contentClass: 'bg-f5f5f5',
       breadcrumb: [
         {
-          text: '客户管理',
+          text: 'customerManagement',
           to: '/customer'
         },
         {
-          text: '黑名单',
+          text: 'blackList',
           active: true
         }
       ]
@@ -126,11 +126,11 @@ export default [
       contentClass: 'bg-f5f5f5',
       breadcrumb: [
         {
-          text: '客户管理',
+          text: 'customerManagement',
           to: '/customer'
         },
         {
-          text: '积分明细',
+          text: 'integrateDetail',
           active: true
         }
       ]
