@@ -72,8 +72,6 @@ export default {
         (res) => {
           this.userData = res
           this.userData.userId = params.userId
-          this.userData.firstAct = this.$router.currentRoute.query.first
-          this.userData.lastAct = this.$router.currentRoute.query.last
           this.userData.headImg = res.headImg ? JSON.parse(res.headImg) : []
         }
       )

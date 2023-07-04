@@ -183,8 +183,7 @@ export default {
         },
         utc2currTime(timestr) {
             if (!timestr) return ''
-            console.log(timestr, 'timestr---------');
-            const date = typeof Number(timestr) === 'number' ? Number(timestr) : Date(timestr.replace(/-/g, '/')).getTime()
+            const date = typeof timestr === 'number' ? Number(timestr) : Date(timestr.replace(/-/g, '/')).getTime()
             return formatAMPM(date, 'MM/dd/yyyy hh:mm AM/PM')
             // return (timestr) => {
             //     if (!timestr) return ''
@@ -257,7 +256,6 @@ export default {
             // 活跃次数
             { key: 'visitNum', label: this.$t('activeNums') },
         ]
-        console.log(this.userData, '000');
     }
 }
 </script>
