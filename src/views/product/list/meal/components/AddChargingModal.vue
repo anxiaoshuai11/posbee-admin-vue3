@@ -1,22 +1,22 @@
 <template>
     <Modal
         v-model="visible"
-        title="添加口味加料库"
+        :title="$t('addModifierGroup')"
         size="lg"
-        confirm-text="添加"
+        :confirm-text="$t('add')"
         @confirm="submitFun"
         @cancel="visible = false"
     >
         <validation-observer ref="chargingRules" tag="form">
             <b-row class=" mt-40 p-0 mx-40">
                 <b-col lg="12" md="12" sm="12" class="p-0">
-                    <b-form-group label="口味加料库名称" class="w-100 p-0">
+                    <b-form-group :label="$t('chargeName')" class="w-100 p-0">
                         <b-row class="p-0 m-0">
                             <b-col lg="6" md="6" sm="12" class="p-0">
                                 <b-form-input
                                         v-model="keyword"
                                         @keydown.enter.native="searchFun"
-                                        placeholder="请输入口味加料库名称"/>
+                                        :placeholder="$t('placeholder.inputchargeName')"/>
                             </b-col>
                             <b-col lg="4" md="6" sm="6" class="ml-16">
                                 <b-button
@@ -24,13 +24,13 @@
                                     variant="primary"
                                     class="px-34"
                                     @click="searchFun"
-                                >查询
+                                >{{ $t('query') }}
                                 </b-button>
                                 <b-button
                                     @click="keyword = ''"
                                     class="cancel-btn ml-20 px-34"
                                     variant="outline-primary"
-                                >重置
+                                >{{$t('reset')}}
                                 </b-button>
                             </b-col>
                         </b-row>
@@ -38,7 +38,7 @@
                 </b-col>
             </b-row>
             <b-row class="mb-20 mt-32 mx-40">
-                <b-col class="p-0">选择口味加料库</b-col>
+                <b-col class="p-0">{{$t('selectModifierGroup')}}</b-col>
             </b-row>
             <b-row class="mx-40">
                 <b-col lg="12" md="12" sm="12" class="p-0">
@@ -75,11 +75,13 @@
                                 placement="top"
                             >
                                 <div v-if="item.assList && item.assList.paths && item.assList.paths.length">
-                                    <div class="mb-8">关联在 {{item.assList.paths.length}} 个餐菜单分组中</div>
+                                    <!-- 关联在 {{item.assList.paths.length}} 个餐菜单分组中 -->
+                                    <div class="mb-8">{{ langReplace(this.$t('linkedNumCategory'), String(item.assList.paths.length)) }}</div>
                                     <div>{{item.assList.paths.join('/')}}</div>
                                 </div>
                                 <div class="mt-20" v-if="item.assList && item.assList.length">
-                                    <div class="mb-8">关联了 {{item.assList.length}} 个餐品</div>
+                                    <!-- 关联了 {{item.assList.length}} 个餐品 -->
+                                    <div class="mb-8">{{ langReplace(this.$t('linkNumMeal'), String(item.assList.length)) }}</div>
                                     <div>
                                         <span
                                             class="mr-12 color999"
@@ -109,6 +111,7 @@
     import {material_all} from '@/api/modules/product'
     import {mapState} from 'vuex'
     import {tableCheck} from '@/mixins/tableCheck'
+import { langReplace } from '@/utils/tools'
 
     export default {
         props: {
@@ -125,8 +128,8 @@
         data() {
             this.tableColumns = [
                 {key: 'check', label: ''},
-                {key: 'name', label: '口味加料库名称'},
-                {key: 'optionListText', label: '口味加料库选项'},
+                {key: 'name', label: this.$t('chargeName')},
+                {key: 'optionListText', label: this.$t('modifierName')},
             ]
             return {
                 visible: false,

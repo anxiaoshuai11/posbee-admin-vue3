@@ -2,23 +2,23 @@
     <!--复制分组弹窗-->
     <Modal
         v-model="visible"
-        title="复制已有分组"
+        :title="$t('copyExistGroup')"
         size="lg"
-        confirm-text="确认"
+        :confirm-text="$t('confirmBtn')"
         @confirm="submitFun"
         @cancel="visible = false"
     >
         <b-row class="mt-28 mx-0">
             <b-col lg="12" md="12" sm="12">
-                <span class="font-weight-bolder">分组</span>
-                <span class="ml-20 color999">* 选择分组后，会复制该分组的基本信息及其他配置，但不包含该子分组及子分组下的信息</span>
+                <span class="font-weight-bolder">{{$t('group')}}</span>
+                <span class="ml-20 color999">{{ $t('selectedGroupTips') }}</span>
             </b-col>
         </b-row>
         <b-row class="mx-0 p-0 my-20">
             <!--可选-->
             <b-col lg="6" md="12" sm="12">
                 <div class="bg-f5f5f5 pt-8">
-                    <div class="color999 mb-8 px-20">可选</div>
+                    <div class="color999 mb-8 px-20">{{$t('canSelect')}}</div>
                     <b-input-group class="input-group-merge px-20">
                         <b-input-group-prepend is-text>
                             <feather-icon
@@ -32,7 +32,7 @@
                             v-model="keywords"
                             @blur="searchFun"
                             @keyup.enter.native="searchFun"
-                            placeholder="请输入分组名称"/>
+                            :placeholder="$t('enterCategoryName')"/>
                     </b-input-group>
                     <vue-perfect-scrollbar
                         :settings="{maxScrollbarLength: 150}"
@@ -59,7 +59,7 @@
             <!--已选-->
             <b-col lg="6" md="12" sm="12">
                 <div class="bg-f5f5f5">
-                    <div class="color999 mb-8 pt-8 px-20">已选</div>
+                    <div class="color999 mb-8 pt-8 px-20">{{$t('selected')}}</div>
                     <vue-perfect-scrollbar
                         :settings="{maxScrollbarLength: 150}"
                         class="selectedWrp"
@@ -85,7 +85,7 @@
                                     <div>{{item.childMenuName}}</div>
                                     <div class="color999">{{item.pathText}}</div>
                                 </div>
-                                <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(item.childMenuId)">删除</b-button>
+                                <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(item.childMenuId)">{{$t('delete')}}</b-button>
                             </div>
                         </draggable>
                     </vue-perfect-scrollbar>

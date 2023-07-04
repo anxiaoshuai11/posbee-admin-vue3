@@ -4,10 +4,10 @@
         <div class="table-header mt-40 d-flex align-items-center justify-content-between px-20">
             <div class="check-header d-flex align-items-center">
                 <b-form-checkbox v-model="isCheckAll" @change="checkAllChange">
-                    <span class="color999">全选</span>
+                    <span class="color999">{{ $t('allSelected') }}</span>
                 </b-form-checkbox>
             </div>
-            <div class="color999 price-header">价格</div>
+            <div class="color999 price-header">{{$t('cost')}}</div>
         </div>
         <vue-perfect-scrollbar
             :settings="{maxScrollbarLength: 150}"

@@ -1,9 +1,9 @@
 <template>
     <Modal
         v-model="visible"
-        title="选择分组"
+        :title="$t('selectCategory')"
         size="lg"
-        confirmText="下一步"
+        :confirmText="$t('nextStep')"
         @confirm="$emit('confirm', routerPathFun())"
         @cancel="visible = false"
     >
@@ -15,7 +15,7 @@
                     label="menuName"
                     :options="firstOptions"
                     :clearable="false"
-                    placeholder="一级分组"
+                    :placeholder="$t('firstGroup')"
                     disabled
                 />
             </b-col>
@@ -25,7 +25,7 @@
                     :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                     label="name"
                     :options="secondaryOptions"
-                    placeholder="二级分组"
+                    :placeholder="$t('levelTwo')"
                     @input="secondaryChangeFun"
                 />
             </b-col>
@@ -35,7 +35,7 @@
                     :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                     label="name"
                     :options="thirdOptions"
-                    placeholder="三级分组"
+                    :placeholder="$t('levelThree')"
                 />
             </b-col>
         </b-row>

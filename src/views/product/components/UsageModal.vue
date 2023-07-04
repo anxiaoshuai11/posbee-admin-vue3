@@ -1,9 +1,9 @@
 <template>
     <Modal
         v-model="visible"
-        title="关联情况"
+        :title="$t('linkCase')"
         size="md"
-        confirmText="确认"
+        :confirmText="$t('confirmBtn')"
         @cancel="visible = false"
     >
         <b-row class="d-flex justify-content-center py-40">
@@ -14,31 +14,34 @@
                 </div>
                 <div v-if="usageType === 'meal'">
                     <div v-if="paths.length">
-                        <div>关联在 <span class="num">{{paths.length}}</span> 个餐菜单分组中</div>
+                        <!-- 关联在 <span class="num">{{paths.length}}</span> 个餐菜单分组中 -->
+                        <div>{{ langReplace(this.$t('linkedNumCategory'), String(paths.length)) }}</div>
                         <div class="mt-20 font-weight-bolder" v-for="(item, index) in paths" :key="index">
                             {{item.join('/')}}
                         </div>
                     </div>
-                    <div v-else>没有关联任何餐品分组</div>
+                    <div v-else>{{$t('nolinkCategory')}}</div>
                 </div>
                 <div v-if="usageType === 'meal'" class="mt-40">
                     <div v-if="materialNameList.length">
-                        <div>关联了 <span class="num">{{materialNameList.length}}</span> 个口味加料库</div>
+                        <!-- 关联了 <span class="num">{{materialNameList.length}}</span> 个口味加料库 -->
+                        <div>{{ langReplace(this.$t('linkedNumModifier'), String(materialNameList.length)) }}</div>
                         <div class="mt-20 font-weight-bolder" v-for="(item, index) in materialNameList" :key="index">
                             {{item}}
                         </div>
                     </div>
-                    <div v-else>没有关联任何口味加料库</div>
+                    <div v-else>{{$t('nolinkModifier')}}</div>
                 </div>
 
                 <div v-if="usageType === 'charging'" class="mt-40">
                     <div v-if="usageArr.length">
-                        <div>关联了 <span class="num">{{usageArr.length}}</span> 个餐品</div>
+                        <!-- 关联了 <span class="num">{{usageArr.length}}</span> 个餐品 -->
+                        <div>{{ langReplace(this.$t('linkNumMeal'), String(materialNameList.length)) }}</div>
                         <div class="mt-20 font-weight-bolder" v-for="item in usageArr" :key="item.mealId">
                             {{item.name}}
                         </div>
                     </div>
-                    <div v-else>没有关联任何餐品</div>
+                    <div v-else>{{$t('nolinkAnyItems')}}</div>
                 </div>
             </b-col>
         </b-row>
@@ -47,7 +50,7 @@
                 class="resetBtn cancel-btn mr-20 px-40"
                 variant="outline-primary"
                 @click="visible = false"
-            >我知道了
+            >{{ $t('iKnow') }}
             </b-button>
         </template>
     </Modal>

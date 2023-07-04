@@ -7,7 +7,7 @@
     >
         <div class="groupWrp w-100 h-100" v-show="popupStep === 1">
             <div class="content mx-auto">
-                <div class="font-medium-4 mb-20">基础信息</div>
+                <div class="font-medium-4 mb-20">{{$t('baseInfo')}}</div>
                 <div class="d-flex">
                     <v-select
                         class="w-200"
@@ -16,7 +16,7 @@
                         label="name"
                         :options="menuOptions"
                         :clearable="false"
-                        placeholder="菜单"
+                        :placeholder="$t('menu')"
                         @input="menuChangeFun"
                     />
                     <v-select
@@ -25,7 +25,7 @@
                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                         label="name"
                         :options="firstOptions"
-                        placeholder="一级分组"
+                        :placeholder="$t('firstGroup')"
                         @input="firstGroupChangeFun"
                     />
                     <v-select
@@ -34,7 +34,7 @@
                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                         label="name"
                         :options="secondOptions"
-                        placeholder="二级分组"
+                        :placeholder="$t('levelTwo')"
                     />
                 </div>
                 <div class="w-100 d-flex justify-content-center">
@@ -43,7 +43,7 @@
                         variant="primary"
                         @click="nextBtn"
                         :disabled="!pathForm.menu"
-                    >下一步
+                    >{{ $t('nextStep') }}
                     </b-button>
                 </div>
             </div>
@@ -87,7 +87,7 @@
                     </div>
                     <div class="footerWrp">
                         <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
-                            <SubmitButton :loading="showLoading" text="保存" @click="submitFun"/>
+                            <SubmitButton :loading="showLoading" :text="$t('save')" @click="submitFun"/>
                         </div>
                     </div>
                 </div>
@@ -151,9 +151,9 @@
             ...mapState('groupList', ['actionPopup']),
             popupTitle() {
                 if (this.actionPopup?.menuId) {
-                    return '编辑分组'
+                    return `${this.$t('editCategory')}`
                 }
-                return this.popupStep === 1 ? '选择菜单分组' : '新建分组'
+                return this.popupStep === 1 ? this.$t('selectMenuCategory') : this.$t('createdCategory')
             }
         },
         watch: {
@@ -262,12 +262,12 @@
                     let priceList = mealOfMenuList.filter(item => item.priceStrategyType !== 2)
                     //判断可编辑餐品的价格是否全部填写了
                     if(priceList.some(item => !item.basePrice)){
-                        this.$message.error('餐品中有部分餐品没有填写价格，请输入餐品价格')
+                        this.$message.error(`${$t('enterMealPriceTips')}`)
                         return
                     }
                     //判断餐品的名称是否全部填写了
                     if(mealOfMenuList.some(item => !item.name)) {
-                        this.$message.error('餐品中有部分餐品没有名称，请输入餐品名称')
+                        this.$message.error(`${$t('enterMealNameTips')}`)
                         return
                     }
                     mealOfMenuList = mealOfMenuList.map((item, sort) => {

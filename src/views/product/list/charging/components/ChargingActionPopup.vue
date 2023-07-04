@@ -36,7 +36,7 @@
                 </div>
                 <div class="footerWrp">
                     <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
-                        <SubmitButton :loading="showLoading" text="保存" @click="submitFun"/>
+                        <SubmitButton :loading="showLoading" :text="$t('save')" @click="submitFun"/>
                     </div>
                 </div>
             </div>
@@ -87,7 +87,7 @@
             ...mapState('user', ['merchantDetail']),
             ...mapState('chargingList', ['actionPopup']),
             popupTitle() {
-                return this.actionPopup.id ? '编辑口味加料库' : '新建口味加料库'
+                return this.actionPopup.id ? this.$t('editModifier') : this.$t('addModifier')
             }
         },
         watch: {

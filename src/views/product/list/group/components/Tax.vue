@@ -2,13 +2,13 @@
     <div class="default-card mt-12 py-40" id="mealPriceTax">
         <b-row class="px-40 mx-0 mb-28">
             <b-col lg="8" md="8" sm="12" class="p-0">
-                <div class="color333 font-weight-bolder font-medium-4">税</div>
+                <div class="color333 font-weight-bolder font-medium-4">{{$t('tax')}}</div>
             </b-col>
             <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
-                <b-button variant="outline-primary" @click="manageTaxFun">管理税</b-button>
+                <b-button variant="outline-primary" @click="manageTaxFun">{{ $t('taxManager') }}</b-button>
             </b-col>
         </b-row>
-        <div class="px-40">继承父级税设置</div>
+        <div class="px-40">{{ $t('inheritPraentTAX') }}</div>
         <div class="px-40 mt-20">
             <b-form-radio
                 v-for="item in inheritOptions"
@@ -36,7 +36,7 @@
                 <span v-if="!item.isTaxExempt && item.type === 1">({{item.taxRate}}%)</span>
                 <!--按就餐方式区分-->
                 <span v-if="!item.isTaxExempt && item.type === 2">
-                    (堂食：{{item.dineInRate}}%，自提/车道自提：{{item.pickupRate}}%，外卖：{{item.deliveryRate}}%)
+                    ( {{ $t('dine') }}: {{item.dineInRate}}%， {{ $t('pickupAndCar') }}: {{item.pickupRate}}%， {{ $t('delivery') }} : {{item.deliveryRate}}%)
                 </span>
             </b-form-checkbox>
         </div>
@@ -57,8 +57,8 @@
         },
         data() {
             this.inheritOptions = [
-                {text: '是', value: 1},
-                {text: '否，需要独立做配置', value: 0},
+                {text: this.$t('yes'), value: 1},
+                {text: this.$t('configuration'), value: 0},
             ]
             return {
                 taxForm: {
@@ -113,7 +113,8 @@
             manageTaxFun() {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: `<div class="font-weight-bolder">确认要离开该界面？</div><div class="mt-20">如果要离开该界面，将不会保存您的以上修改。</div>`,
+                    // `<div class="font-weight-bolder">确认要离开该界面？</div><div class="mt-20">如果要离开该界面，将不会保存您的以上修改。</div>
+                    content: `<div class="font-weight-bolder">${this.$t('leavePage')}</div><div class="mt-20">${this.$t('leaveNOSave')}</div>`,
                     confirmCallback: ({hideModal}) => {
                         hideModal()
                         this.$refs.PswAuthModal.visible = true

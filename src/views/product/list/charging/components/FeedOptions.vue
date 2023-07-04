@@ -1,6 +1,6 @@
 <template>
     <div class="default-card p-40 mt-12">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">口味加料库选项</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('modifierName')}}</div>
         <b-row>
             <b-col lg="6" md="12" sm="12">
                 <b-table
@@ -23,7 +23,7 @@
                         <b-form-input
                             v-model="item.name"
                             maxlength="100"
-                            placeholder="输入选项"/>
+                            :placeholder="$t('enterOptions')"/>
                     </template>
                     <template #cell(price)="{item}">
                         <b-input-group
@@ -35,7 +35,7 @@
                                 type="number"
                                 v-model="item.price"
                                 @keydown="(event)  => priceKeyDownFun(event, item.price)"
-                                placeholder="价格"/>
+                                :placeholder="$t('cost')"/>
                         </b-input-group>
                     </template>
                     <template #cell(actions)="{item, index}">
@@ -44,7 +44,7 @@
                                 variant="flat-primary"
                                 class="p-0"
                                 @click="deleteFun(item, index)"
-                            >删除
+                            >{{ $t('delete') }}
                             </b-button>
                         </div>
                     </template>
@@ -55,7 +55,7 @@
             class="px-40"
             variant="outline-primary"
             @click="addNewFun">
-            添加选项
+            {{ $t('addOption') }}
         </b-button>
     </div>
 </template>
@@ -76,9 +76,9 @@
         data() {
             this.tableColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: '选项'},
-                {key: 'price', label: '价格'},
-                {key: 'actions', label: '操作'},
+                {key: 'name', label: this.$t('option')},
+                {key: 'price', label: this.$t('cost')},
+                {key: 'actions', label: this.$t('actions')},
             ]
             return {
                 sortList: [],

@@ -1,6 +1,6 @@
 <template>
     <div class="default-card p-40 mt-12">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">关联餐品</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('relatedItems')}}</div>
         <b-row>
             <b-col lg="6" md="12" sm="12">
                 <b-table
@@ -20,7 +20,7 @@
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                     </template>
                     <template #cell(name)="{item}">
-                        <b-form-input v-model="item.name" placeholder="必填，菜单分组名称"/>
+                        <b-form-input v-model="item.name" :placeholder="$t('menuGroupNameRequire')"/>
                     </template>
                     <template #cell(price)="{item}">
                         <!--多规格-->
@@ -29,8 +29,8 @@
                     </template>
                     <template #cell(actions)="{item, index}">
                         <div class="ws-noWrp">
-                            <b-button variant="flat-primary" class="p-0 ml-20" @click="toDetailFun(item)">查看</b-button>
-                            <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(item, index)">删除</b-button>
+                            <b-button variant="flat-primary" class="p-0 ml-20" @click="toDetailFun(item)">{{$t('view')}}</b-button>
+                            <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(item, index)">{{$t('delete')}}</b-button>
                         </div>
                     </template>
                 </b-table>
@@ -40,12 +40,12 @@
             class="px-40"
             variant="outline-primary"
             @click="$refs.CopyMealModal.visible = true">
-            关联餐品
+            {{ $t('relatedItems') }}
         </b-button>
         <CopyMealModal
             ref="CopyMealModal"
             :defaultMealArr="sortList"
-            modalTitle="关联餐品"
+            :modalTitle="$t('relatedItems')"
             :defaultSelected="defaultSelected"
             @deleteChange="deleteListChangeFun"
             @submit="addMealConfirmFun">
@@ -72,9 +72,9 @@
         data() {
             this.tableColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: '餐品'},
-                {key: 'price', label: '价格'},
-                {key: 'actions', label: '操作'},
+                {key: 'name', label: this.$t('meal')},
+                {key: 'price', label: this.$t('cost')},
+                {key: 'actions', label: this.$t('actions')},
             ]
             return {
                 sortList: [],
@@ -157,7 +157,7 @@
             toDetailFun(val) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认是否要离开该界面',
+                    content: this.$t('leavePageSure'),
                     confirmCallback: ({hideModal}) => {
                         hideModal()
                         this.$store.commit('chargingList/SET_ACTION_POPUP', {

@@ -1,6 +1,6 @@
 <template>
     <div class="default-card mt-12 py-40" id="mealPriceTax">
-        <div class="color333 font-weight-bolder font-medium-4 mb-24 px-40">价格&税</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-24 px-40">{{ $t('priceAndTax') }}</div>
         <b-form-group class="px-40">
             <b-form-radio-group
                 v-model="priceStrategyType"
@@ -14,7 +14,7 @@
             <b-col lg="2" md="6" sm="12">
                 <validation-provider
                     #default="{ errors }"
-                    name="价格"
+                    :name="$t('cost')"
                     rules="required"
                 >
                     <b-input-group
@@ -41,7 +41,7 @@
                     :empty-text="$t('tableNoData')"
                 >
                     <template #cell(name)="{item, index}">
-                        <b-form-input maxlength="50" v-model="item.name" placeholder="如：小份、中份，大份"/>
+                        <b-form-input maxlength="50" v-model="item.name" :placeholder="$t('sizePlaceholder')"/>
                     </template>
                     <template #cell(price)="{item, index}">
                         <b-input-group
@@ -53,7 +53,7 @@
                                 type="number"
                                 @keydown="(event) => keyDownFun(event,item.price)"
                                 v-model="item.price"
-                                placeholder="输入价格"/>
+                                :placeholder="$t('enterPrice')"/>
                         </b-input-group>
                     </template>
                     <template #cell(actions)="{item, index}">
@@ -70,7 +70,7 @@
                         style="min-width: 200px;"
                         variant="outline-primary"
                         @click="addSpecFun"
-                    >添加规格
+                    >{{ $t('addSize') }}
                     </b-button>
                 </div>
             </b-col>
@@ -78,10 +78,10 @@
         <!--指定时间价格-->
         <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
             <b-col lg="3" md="12" sm="12" class="d-flex align-items-center">
-                <div class="mr-20 ws-noWrp">基础价格</div>
+                <div class="mr-20 ws-noWrp">{{ $t('basePrice') }}</div>
                 <validation-provider
                     #default="{ errors }"
-                    name="价格"
+                    :name="$t('cost')"
                     rules="required"
                 >
                     <b-input-group
@@ -102,14 +102,14 @@
         <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
             <b-col lg="6" md="12" sm="12">
                 <div class="d-flex align-items-center">
-                    <div>时间价格</div>
+                    <div>{{ $t('timeAvaliable')}}</div>
                     <b-button
                         v-show="!timeTable.length"
                         style="min-width: 200px;"
                         class="ml-20"
                         variant="outline-primary"
                         @click="$refs.AddTimeModal.visible = true"
-                    >添加时间
+                    >{{ $t('addTime') }}
                     </b-button>
                 </div>
                 <TimeTable
@@ -123,10 +123,10 @@
         <div class="line mt-40"></div>
         <b-row class="mt-40 px-40 mx-0 mb-20">
             <b-col lg="8" md="8" sm="12" class="p-0">
-                <span class="font-weight-bolder font-medium-2">继承父级税设置</span>
+                <span class="font-weight-bolder font-medium-2">{{ $t('inheritPraentTAX') }}</span>
             </b-col>
             <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
-                <b-button variant="outline-primary" @click="manageTaxFun">管理税</b-button>
+                <b-button variant="outline-primary" @click="manageTaxFun">{{ $t('taxManager') }}</b-button>
             </b-col>
         </b-row>
         <div class="px-40">
@@ -163,7 +163,7 @@
                     <span v-if="!item.isTaxExempt && item.type === 1">({{item.taxRate}}%)</span>
                     <!--按就餐方式区分-->
                     <span v-if="!item.isTaxExempt && item.type === 2">
-                        (堂食：{{item.dineInRate}}%，自提/车道自提：{{item.pickupRate}}%，外卖：{{item.deliveryRate}}%)
+                        ( {{ $t('dine') }}：{{item.dineInRate}}%， {{ $t('pickupAndCar') }}：{{item.pickupRate}}%，{{ $t('delivery') }}：{{item.deliveryRate}}%)
                     </span>
                 </b-form-checkbox>
             </div>
@@ -175,7 +175,8 @@
             placement="top"
         >
             <div>
-                <div>该餐品关联了{{initData.extendList.length}}个分组及对应的配置：</div>
+                <!-- 该餐品关联了{{initData.extendList.length}}个分组及对应的配置： -->
+                <div>{{ langReplace($t('mealLinkWith'), [initData.extendList.length]) }}</div>
                 <div v-for="(item, index) in initData.extendList" :key="index" class="mt-12">
                    <span>{{item.path.join('/')}}</span> <span v-if="item.taxNames">（{{item.taxNames}}）</span>
                 </div>
@@ -197,6 +198,7 @@
     import TimeTable from '../../../components/TimeTable'
     import {paymant_setting_tax} from '@/api/modules/product'
     import {positiveIntegerFractionalPart} from '@/utils/validators'
+import { langReplace } from '@/utils/tools'
 
     export default {
         components: {
@@ -211,20 +213,20 @@
         },
         data() {
             this.options = [
-                {text: '单规格价格', value: 1},
-                {text: '多规格价格', value: 2},
-                {text: '指定时间价格', value: 3}
+                {text: this.$t('singlePrice'), value: 1},
+                {text: this.$t('variantsPrice'), value: 2},
+                {text: this.$t('timePrice'), value: 3}
             ]
             this.priceColumns = [
                 //选项标题
-                {key: 'name', label: '规格选项'},
-                {key: 'price', label: '价格'},
+                {key: 'name', label: this.$t('sizeOptions')},
+                {key: 'price', label: this.$t('cost')},
                 //操作
-                {key: 'actions', label: '操作'},
+                {key: 'actions', label: this.$t('actions')},
             ]
             this.inheritOptions = [
-                {text: '是', value: 1},
-                {text: '否，需要独立做配置', value: 0},
+                {text: this.$t('yes'), value: 1},
+                {text: this.$t('configuration'), value: 0},
             ]
             return {
                 //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格
@@ -243,7 +245,7 @@
                 taxIds: [],
                 //按周还是按天
                 availableType: 1,
-                modalTitle: '添加时间',
+                modalTitle: this.$t('addTime'),
                 //独立设置税收选项
                 taxListMap: [],
                 //删除的多规格数组

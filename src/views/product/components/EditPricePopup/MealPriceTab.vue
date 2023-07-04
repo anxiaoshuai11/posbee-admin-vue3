@@ -3,12 +3,12 @@
         <b-row class="px-0 pt-40 m-0 align-items-center">
             <b-col class="p-0 m-0" lg="8" md="8" sm="12">
                 <b-form-group
-                    label="餐品名称"
+                    :label="$t('mealName')"
                     label-for="input-default"
                 >
                     <b-row class="m-0 ">
                         <b-col lg="3" md="6" sm="12" class="p-0">
-                            <b-form-input v-model="kewords" placeholder="请输入餐品名称"/>
+                            <b-form-input v-model="kewords" :placeholder="$t('placeholder.inputMealName')"/>
                         </b-col>
                         <b-col lg="9" md="6" sm="12" class="pl-40">
                             <b-button
@@ -16,26 +16,27 @@
                                 variant="primary"
                                 class="px-32"
                                 @click="mealListPriceType"
-                            >查询
+                            >{{$t('query')}}
                             </b-button>
                             <b-button
                                 class="resetBtn cancel-btn ml-20 px-32"
                                 variant="outline-primary"
                                 @click="kewords = ''"
-                            >重置
+                            >{{$t('reset')}}
                             </b-button>
                         </b-col>
                     </b-row>
                 </b-form-group>
             </b-col>
             <b-col lg="4" md="4" sm="12" class="p-0 m-0 d-flex justify-content-end align-items-center">
-                <span class="mr-20">已选择 <span class="text-danger">{{mealIds.length}}</span> 个餐品</span>
+                <!-- 已选择 <span class="text-danger">{{mealIds.length}}</span> 个餐品 -->
+                <span class="mr-20" v-html="`${langReplace(this.$t('selectNumMeal'), String(mealIds.length))}`"></span>
                 <b-button
                     v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                     variant="danger"
                     class="px-32"
                     @click="changePriceFun"
-                >改价
+                >{{$t('changePrice')}}
                 </b-button>
             </b-col>
         </b-row>
@@ -120,7 +121,7 @@
             changePriceFun() {
                 if (!this.mealIds.length) {
                     this.$message.show({
-                        title: '请先勾选相关内容',
+                        title: this.$t('selectedItems'),
                         icon: 'none',
                         variant: 'secondary'
                     })

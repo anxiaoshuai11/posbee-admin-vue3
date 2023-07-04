@@ -38,7 +38,7 @@
                                         type="number"
                                         class="h-40"
                                         v-model="data.price"
-                                        placeholder="价格"/>
+                                        :placeholder="$t('cost')"/>
                                 </b-input-group>
                             </template>
                         </DaySet>
@@ -63,7 +63,7 @@
                                         class="h-40"
                                         v-model="data.price"
                                         @keydown="(event) => priceKeyDownFun(event, data.price)"
-                                        placeholder="价格"/>
+                                        :placeholder="$t('cost')"/>
                                 </b-input-group>
                             </template>
                         </WeekSet>

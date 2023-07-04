@@ -1,17 +1,17 @@
 <template>
     <Modal
         v-model="visible"
-        title="口味加料库"
+        :title="$t('charge')"
         size="lg"
-        cancelText="跳过"
-        confirmText="确认"
+        :cancelText="$t('jumped')"
+        confirmText="$t('confirmBtn')"
         modal-class="same-modal"
         @confirm="submitFun"
         @cancel="$emit('cancel')"
     >
         <b-row class="d-flex justify-content-center mb-40">
             <b-col lg="11" md="12" sm="12">
-                <div class="my-20">口味加料库：同名口味加料库则需要您手动选择所要更新的数据。</div>
+                <div class="my-20">{{ $t('modifierGroupTips') }}</div>
                 <div class="table-header d-flex align-items-center">
                     <div
                         class="px-20 ws-noWrp"
@@ -37,7 +37,7 @@
                         </div>
                         <div class="px-20 my-12">
                             <div class="promptWrp px-20 py-12">
-                                <span class="text-danger">后台已存在该同名口味加料库，您想要更新以下后台对应中的哪一条？请选择：</span>
+                                <span class="text-danger">{{ $t('updateModifierGroupTips') }}</span>
                             </div>
                         </div>
                         <div class="conflict-item" v-for="(item, index) in table.conflictList" :key="index">
@@ -78,14 +78,14 @@
         },
         data() {
             this.tableColumns = [
-                {key: 'rowIndex', label: '行号', width: '50px'},
-                {key: 'name', label: '口味加料库名称', width: '200px'},
-                {key: 'optionListDes', label: '口味加料库选项', width: '200px'},
+                {key: 'rowIndex', label: this.$t('rowNum'), width: '50px'},
+                {key: 'name', label: this.$t('chargeName'), width: '200px'},
+                {key: 'optionListDes', label: this.$t('modifierName'), width: '200px'},
                 {key: 'minNum', label: 'Min', width: '60px'},
                 {key: 'maxNum', label: 'Max', width: '60px'},
-                {key: 'multipleEnableDes', label: '单个选项支持多选', width: '150px'},
-                {key: 'channelOrderingNames', label: '点餐渠道', width: '262px'},
-                {key: 'actions', label: '操作', width: '80px'}
+                {key: 'multipleEnableDes', label: this.$t('supportMulti'), width: '150px'},
+                {key: 'channelOrderingNames', label: this.$t('orderWay'), width: '262px'},
+                {key: 'actions', label: this.$t('actions'), width: '80px'}
             ]
             return {
                 visible: false,

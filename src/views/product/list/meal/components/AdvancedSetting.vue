@@ -1,10 +1,10 @@
 <template>
     <!--高级配置-->
     <div class="default-card mt-12">
-        <div class="color333 font-weight-bolder font-medium-4 p-40">高级配置</div>
+        <div class="color333 font-weight-bolder font-medium-4 p-40">{{$t('advanceSetting')}}</div>
         <div class="line"></div>
         <div class="p-40">
-            <LineTitle title="库存" class="mb-20" id="mealInventory"></LineTitle>
+            <LineTitle :title="$t('inventory')" class="mb-20" id="mealInventory"></LineTitle>
             <b-form-radio
                     class="mb-20"
                     v-for="item in repertoryOptions"
@@ -16,7 +16,7 @@
                 <validation-provider
                     v-if="item.value === 2 && setForm.repertoryType === 2"
                     #default="{ errors }"
-                    name="库存数量"
+                    :name="$t('quantityInStock')"
                     rules="required"
                 >
                     <b-form-input
@@ -24,7 +24,7 @@
                         type="number"
                         v-model="setForm.repertoryNum"
                         @keydown="numKeyDownFun"
-                        placeholder="库存数量"
+                        :placeholder="$t('quantityInStock')"
                     />
                     <small class="text-danger">{{errors[0]}}</small>
                 </validation-provider>
@@ -33,10 +33,10 @@
             <!--<LineTitle title="条形码" class="mt-40 mb-20 mealAddPos" id="mealBarCode"></LineTitle>-->
             <!--<b-form-input class="w-160" type="number" v-model="setForm.barCode" placeholder="0123456789"/>-->
 
-            <LineTitle title="快捷键（方便服务员点餐）" class="mt-40 mb-20 mealAddPos" id="mealShortcutKey"></LineTitle>
-            <b-form-input class="w-160" type="number" v-model="setForm.shortcutKey" placeholder="非必填，输入纯数字"/>
+            <LineTitle :title="$t('shortKeyForWaiter')" class="mt-40 mb-20 mealAddPos" id="mealShortcutKey"></LineTitle>
+            <b-form-input class="w-160" type="number" v-model="setForm.shortcutKey" :placeholder="$t('enterPureDigit')"/>
 
-            <LineTitle title="打折" class="mt-40 mb-20" id="mealDiscount"></LineTitle>
+            <LineTitle :title="$t('discount')" class="mt-40 mb-20" id="mealDiscount"></LineTitle>
             <div class="d-flex">
                 <b-form-radio
                     class="mr-40"
@@ -50,8 +50,8 @@
                 </b-form-radio>
             </div>
 
-            <LineTitle title="销售分类" class="mt-40 mb-20 mealAddPos" id="mealSales"></LineTitle>
-            <div>继承父级销售设置</div>
+            <LineTitle :title="$t('saleClass')" class="mt-40 mb-20 mealAddPos" id="mealSales"></LineTitle>
+            <div>{{$t('inheritParent')}}</div>
             <b-form-radio
                 class="mt-20"
                 v-for="(item, index) in options"
@@ -72,13 +72,13 @@
                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                 label="name"
                 :options="salesclassOptions"
-                placeholder="请选择销售分类"
+                :placeholder="$t('selectScale')"
                 @input="salesChangeFun"
                 :clearable="false"
             />
 
-            <LineTitle title="打印相关" class="mt-40 mb-20 mealAddPos" id="mealPrintSetting"></LineTitle>
-            <div class="font-medium-1">继承父级隐藏口味加料库选项设置</div>
+            <LineTitle :title="$t('printerRelated')" class="mt-40 mb-20 mealAddPos" id="mealPrintSetting"></LineTitle>
+            <div class="font-medium-1">{{ $t('inheritParentModifierSet') }}</div>
             <b-form-radio
                 class="mt-20"
                 v-for="item in options"
@@ -94,7 +94,7 @@
             </b-form-radio>
             <b-row class="mt-20" v-show="setForm.materialPriceHideExtendEnable === 0">
                 <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
-                    <div>隐藏口味加料库选项的价格</div>
+                    <div>{{ $t('hideMoidiferPrice') }}</div>
                     <b-form-radio
                         class="mt-20"
                         v-for="item in hideoptions"
@@ -108,7 +108,7 @@
                 </b-col>
             </b-row>
 
-            <div class="mt-40 font-medium-1">后厨打印机，继承打印机设置</div>
+            <div class="mt-40 font-medium-1">{{ $t('inheritPrinter') }}</div>
             <b-form-radio
                 class="mt-20"
                 v-for="item in printerExtendEnableOptions"
@@ -124,7 +124,8 @@
             </b-form-radio>
             <b-row class="mt-20" v-show="setForm.printerExtendEnable === 0">
                 <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
-                    <div>选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。</div>
+                    <!-- 选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。 -->
+                    <div>{{ $t('printerReceipts') }}</div>
                     <b-form-checkbox
                         class="mt-20"
                         v-for="item in kitchenCheckBox"
@@ -142,7 +143,8 @@
             triggers="hover"
             placement="top"
         >
-            <div>该餐品关联了{{extendList.length}}个分组及对应的配置：</div>
+        <!-- 该餐品关联了{{extendList.length}}个分组及对应的配置： -->
+            <div>{{ langReplace($t('mealLinkWith'), String(extendList.length)) }}</div>
             <template v-if="extendList.length">
                 <div class="mt-12" v-for="(item, index) in extendList" :key="index">
                     <span>{{item.path.join('/')}} <span v-if="item.salesClassId">（{{item.salesClassName}}）</span>；</span>
@@ -154,10 +156,11 @@
             triggers="hover"
             placement="top"
         >
-            <div>该餐品关联了{{extendList.length}}个分组及对应的配置：</div>
+        <!-- 该餐品关联了{{extendList.length}}个分组及对应的配置： -->
+            <div>{{ langReplace($t('mealLinkWith'), String(extendList.length)) }}</div>
             <template v-if="extendList.length">
                 <div class="mt-12" v-for="(item, index) in extendList" :key="index">
-                    <span>{{item.path.join('/')}}（{{item.materialPriceHideEnable ? '是的，隐藏起来不展示相关价格' : '不，不隐藏相关价格'}}）；</span>
+                    <span>{{item.path.join('/')}}（{{item.materialPriceHideEnable ? $t('hidePriceYes') : $t('noHidePrice')}}）；</span>
                 </div>
             </template>
         </b-popover>
@@ -166,7 +169,7 @@
             triggers="hover"
             placement="top"
         >
-            <div>该餐品关联了{{extendList.length}}个分组及对应的配置：</div>
+            <div>{{ langReplace($t('mealLinkWith'), String(extendList.length)) }}</div>
             <template v-if="extendList.length">
                 <div class="mt-12" v-for="(item, index) in extendList" :key="index">
                     <span>{{item.path.join('/')}}（{{item.printerNumsText}}）；</span>
@@ -186,6 +189,7 @@
         salesclass_list,
         meal_barcode_create
     } from '@/api/modules/product'
+import { langReplace } from '@/utils/tools'
 
     export default {
         components: {
@@ -200,27 +204,27 @@
         data() {
             //库存配置
             this.repertoryOptions = [
-                {text: '有货，不限库存', value: 1},
-                {text: '有货，限库存', value: 2},
-                {text: '缺货', value: 3}
+                {text: this.$t('haveAndNolimit'), value: 1},
+                {text: this.$t('haveAndLimit'), value: 2},
+                {text: this.$t('outOfStock'), value: 3}
             ]
             this.discountOptions = [
-                {text: '支持打折', value: 1},
-                {text: '不支持打折', value: 0},
+                {text: this.$t('canDiscount'), value: 1},
+                {text: this.$t('noDiscount'), value: 0},
             ]
             this.options = [
-                {text: '是', value: 1},
-                {text: '否，需要独立做配置', value: 0},
+                {text: this.$t('yes'), value: 1},
+                {text: this.$t('configuration'), value: 0},
             ]
             //打印相关配置
             this.hideoptions = [
-                {text: '是的，隐藏起来不展示相关价格', value: 1},
-                {text: '不，不隐藏相关价格', value: 0}
+                {text: this.$t('hidePriceYes'), value: 1},
+                {text: this.$t('noHidePrice'), value: 0}
             ]
             //后厨打印机，继承打印机设置
             this.printerExtendEnableOptions = [
-                {text: '是', value: 1},
-                {text: '否，需要独立做配置', value: 0}
+                {text: this.$t('yes'), value: 1},
+                {text: this.$t('configuration'), value: 0}
             ]
             return {
                 kitchenCheckBox: [],
@@ -327,7 +331,7 @@
                     res.push({
                         id: '',
                         description: '',
-                        name: '+ 新建销售分类'
+                        name: `+ ${this.$t('addNewSalesCategory')}`
                     })
                     this.salesclassOptions = res
                 })
@@ -344,7 +348,7 @@
                     res.push({
                         dingStyleIds: '',
                         id: 0,
-                        name: "无需打印",
+                        name: `${this.$t('noNeedPrinter')}`,
                         //1:网口 2:USB 3:蓝牙
                         printerType: 1
                     })

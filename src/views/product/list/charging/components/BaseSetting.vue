@@ -1,16 +1,16 @@
 <template>
     <!--基础信息-->
     <div class="default-card p-40" id="menuBaseInfo">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">基础信息</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('baseInfo')}}</div>
         <b-row>
             <b-col lg="4" md="6" sm="12">
-                <b-form-group label="口味加料库名称">
+                <b-form-group :label="$t('chargeName')">
                     <validation-provider
                         #default="{ errors }"
-                        name="口味加料库名称"
+                        :name="$t('chargeName')"
                         rules="required"
                     >
-                        <b-form-input v-model="baseForm.name" maxlength="100" placeholder="必填，口味加料库名称"/>
+                        <b-form-input v-model="baseForm.name" maxlength="100" :placeholder="$t('modifierNameRequire')"/>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
                 </b-form-group>
@@ -18,14 +18,14 @@
         </b-row>
         <b-row>
             <b-col lg="4" md="6" sm="12">
-                <b-form-group label="POS名称（按需填写）">
-                    <b-form-input v-model="baseForm.posName" maxlength="100" placeholder="POS上展示的名称"/>
+                <b-form-group :label="$t('posName')">
+                    <b-form-input v-model="baseForm.posName" maxlength="100" :placeholder="$t('displayPOSName')"/>
                 </b-form-group>
             </b-col>
         </b-row>
         <b-row>
             <b-col lg="12" md="12" sm="12">
-                <b-form-group label="POS按钮颜色">
+                <b-form-group :label="$t('posBtnColor')">
                     <el-color-picker
                         v-model="baseForm.posButtonColor"
                         popper-class="colorPicker">

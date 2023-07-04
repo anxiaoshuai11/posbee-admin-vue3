@@ -1,15 +1,15 @@
 <template>
     <Modal
         v-model="visible"
-        title="批量修改税"
+        :title="$t('editTaxBatch')"
         size="lg"
-        confirm-text="确认"
+        :confirm-text="$t('confirmBtn')"
         @confirm="submitFun"
         @cancel="visible = false"
     >
         <b-row class="d-flex justify-content-center my-40">
             <b-col lg="9" md="10" sm="12">
-                <div class="mb-20">已选餐品</div>
+                <div class="mb-20">{{ $t('selectedMeal') }}</div>
                 <vue-perfect-scrollbar
                     :settings="{maxScrollbarLength: 150}"
                     class="h-24vh bg-FAFAFA"
@@ -22,17 +22,18 @@
                                 v-for="item in checkedList"
                                 :key="item.mealId">
                                 <span>{{item.name}}</span>
-                                <span v-if="item.taxExtendEnable">（税继承父级）</span>
+                                <span v-if="item.taxExtendEnable">({{ $t('inheritParentTax') }})</span>
                             </b-form-checkbox>
                         </b-form-checkbox-group>
                     </div>
                 </vue-perfect-scrollbar>
-                <div class="mt-20 color999">*餐品的税设置如果为继承父级，如果选择的选项与父级的不一致，则点击确认后会将对应的餐品的税设置调整为独立配置。</div>
+                <!-- *餐品的税设置如果为继承父级，如果选择的选项与父级的不一致，则点击确认后会将对应的餐品的税设置调整为独立配置。 -->
+                <div class="mt-20 color999">{{ $t('taxTips') }}</div>
             </b-col>
         </b-row>
         <b-row class="d-flex justify-content-center">
             <b-col lg="9" md="10" sm="12">
-                <div class="mb-20">税</div>
+                <div class="mb-20">{{ $t('tax') }}</div>
                 <vue-perfect-scrollbar
                     :settings="{maxScrollbarLength: 150}"
                     class="h-24vh"
@@ -50,7 +51,7 @@
                                 <span v-if="!item.isTaxExempt && item.type === 1">({{item.taxRate}}%)</span>
                                 <!--按就餐方式区分-->
                                 <span v-if="!item.isTaxExempt && item.type === 2">
-                                    (堂食：{{item.dineInRate}}%，自提/车道自提：{{item.pickupRate}}%，外卖：{{item.deliveryRate}}%)
+                                    ( {{ $t('dine') }}：{{item.dineInRate}}%， {{ $t('pickupAndCar') }}：{{item.pickupRate}}%， {{ $t('delivery') }}：{{item.deliveryRate}}%)
                                 </span>
                             </b-form-checkbox>
                         </b-form-checkbox-group>
@@ -67,6 +68,7 @@
         meal_barch_update_tax,
         paymant_setting_tax
     } from '@/api/modules/product'
+import { langReplace } from '@/utils/tools'
     import {mapState} from 'vuex'
 
     export default {
@@ -135,7 +137,8 @@
                         }).join('、')
                         this.$bus.$emit('confirmModal', {
                             visible: true,
-                            content: `餐品 ${mealNameText} 的税设置为继承父级，选择的选项与父级不一致，则点击确认后，会将以上餐品的税设置调整为独立配置，请确认。`,
+                            // 餐品 ${mealNameText} 的税设置为继承父级，选择的选项与父级不一致，则点击确认后，会将以上餐品的税设置调整为独立配置，请确认。
+                            content: `${this.langReplace(this.$t('taxTipsSure'), mealNameText)}`,
                             confirmCallback: ({hideModal}) => {
                                 hideModal()
                                 this.batchUpdateTaxFun(showSubmitLoading)
@@ -146,7 +149,7 @@
                     }
                 }else{
                     this.$message.show({
-                        title: '请先勾选相关内容',
+                        title: `${this.$t('selectedItems')}`,
                         icon: 'none',
                         variant: 'secondary'
                     })
