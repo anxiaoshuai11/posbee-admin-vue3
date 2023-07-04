@@ -149,19 +149,19 @@
         orderStatusOption: [],
         tableColumns: [
           //客户信息
-          { key: 'customerInfo', label: '客户信息', i18Label: 'customerInfo', active: true},
+          { key: 'customerInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true},
           //预约信息
-          { key: 'reservationInfo', label: '预约信息',i18Label: 'reservationInfo', active: true},
+          { key: 'reservationInfo', label: this.$t('reservationInfo'),i18Label: 'reservationInfo', active: true},
           //预约时间
-          { key: 'reservationTime', label: '预约时间',i18Label: 'reservationTime',sortable: true, active: true},
+          { key: 'reservationTime', label: this.$t('reservationTime'),i18Label: 'reservationTime',sortable: true, active: true},
           //提交时间
-          { key: 'createTime', label: '提交时间',i18Label: 'creatTime',sortable: true, active: true},
+          { key: 'createTime', label: this.$t('creatTime'),i18Label: 'creatTime',sortable: true, active: true},
           //订单状态
-          {key: 'orderStatus', label: '订单状态',i18Label: 'orderStatus', active: true},
+          {key: 'orderStatus', label: this.$t('orderStatus'),i18Label: 'orderStatus', active: true},
           //来源渠道
-          {key: 'source', label: '来源渠道',i18Label: 'source', active: true},
+          {key: 'source', label: this.$t('source'),i18Label: 'source', active: true},
           //备注
-          {key: 'remark', label: '备注',i18Label: 'remark', active: true},
+          {key: 'remark', label: this.$t('remark'),i18Label: 'remark', active: true},
           //操作
           { key: 'actions' , label: this.$t('actions'),i18Label: 'actions'},
         ],
