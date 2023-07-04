@@ -190,6 +190,7 @@
         meal_barcode_create
     } from '@/api/modules/product'
 import { langReplace } from '@/utils/tools'
+import i18n from '@/libs/i18n'
 
     export default {
         components: {
@@ -204,27 +205,27 @@ import { langReplace } from '@/utils/tools'
         data() {
             //库存配置
             this.repertoryOptions = [
-                {text: this.$t('haveAndNolimit'), value: 1},
-                {text: this.$t('haveAndLimit'), value: 2},
-                {text: this.$t('outOfStock'), value: 3}
+                {text: i18n.t('haveAndNolimit'), value: 1},
+                {text: i18n.t('haveAndLimit'), value: 2},
+                {text: i18n.t('outOfStock'), value: 3}
             ]
             this.discountOptions = [
-                {text: this.$t('canDiscount'), value: 1},
-                {text: this.$t('noDiscount'), value: 0},
+                {text: i18n.t('canDiscount'), value: 1},
+                {text: i18n.t('noDiscount'), value: 0},
             ]
             this.options = [
-                {text: this.$t('yes'), value: 1},
-                {text: this.$t('configuration'), value: 0},
+                {text: i18n.t('yes'), value: 1},
+                {text: i18n.t('configuration'), value: 0},
             ]
             //打印相关配置
             this.hideoptions = [
-                {text: this.$t('hidePriceYes'), value: 1},
-                {text: this.$t('noHidePrice'), value: 0}
+                {text: i18n.t('hidePriceYes'), value: 1},
+                {text: i18n.t('noHidePrice'), value: 0}
             ]
             //后厨打印机，继承打印机设置
             this.printerExtendEnableOptions = [
-                {text: this.$t('yes'), value: 1},
-                {text: this.$t('configuration'), value: 0}
+                {text: i18n.t('yes'), value: 1},
+                {text: i18n.t('configuration'), value: 0}
             ]
             return {
                 kitchenCheckBox: [],
@@ -331,7 +332,7 @@ import { langReplace } from '@/utils/tools'
                     res.push({
                         id: '',
                         description: '',
-                        name: `+ ${this.$t('addNewSalesCategory')}`
+                        name: `${ '+ ' + i18n.t('addNewSalesCategory')}`
                     })
                     this.salesclassOptions = res
                 })
@@ -348,7 +349,7 @@ import { langReplace } from '@/utils/tools'
                     res.push({
                         dingStyleIds: '',
                         id: 0,
-                        name: `${this.$t('noNeedPrinter')}`,
+                        name: `${i18n.t('noNeedPrinter')}`,
                         //1:网口 2:USB 3:蓝牙
                         printerType: 1
                     })

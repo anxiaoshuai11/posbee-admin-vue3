@@ -31,6 +31,7 @@
 </template>
 
 <script>
+import i18n from '@/libs/i18n'
     export default {
         props: {
             initData: {
@@ -40,8 +41,8 @@
         },
         data() {
             this.ruleErrorMsg = {
-                maxLimit: this.$t('maxNoAt0'),
-                minMaxLimit: this.$t('maxNoLessMin')
+                maxLimit: i18n.t('maxNoAt0'),
+                minMaxLimit: i18n.t('maxNoLessMin')
             }
             return {
                 multipleEnable: false,

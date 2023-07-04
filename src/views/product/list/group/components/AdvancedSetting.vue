@@ -17,7 +17,7 @@
                 <span>{{item.text}}</span>
             </b-form-radio>
             <v-select
-                class="mt-24 w-200"
+                class="mt-24 w-280"
                 v-model="salesClass"
                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                 label="name"
@@ -93,6 +93,7 @@
     import {printing_list} from '@/api/modules/print'
     import {salesclass_list} from '@/api/modules/product'
     import {mapState} from 'vuex'
+    import i18n from '@/libs/i18n'
 
     export default {
         components: {
@@ -106,18 +107,18 @@
         },
         data() {
             this.options = [
-                {text: this.$t('yes'), value: 1},
-                {text: this.$t('configuration'), value: 0},
+                {text: i18n.t('yes'), value: 1},
+                {text: i18n.t('configuration'), value: 0},
             ]
             //打印相关配置
             this.hideoptions = [
-                {text: this.$t('hidePriceYes'), value: 1},
-                {text: this.$t('noHidePrice'), value: 0}
+                {text: i18n.t('hidePriceYes'), value: 1},
+                {text: i18n.t('noHidePrice'), value: 0}
             ]
             //后厨打印机，继承打印机设置
             this.printerExtendEnableOptions = [
-                {text: this.$t('yes'), value: 1},
-                {text: this.$t('configuration'), value: 0}
+                {text: i18n.t('yes'), value: 1},
+                {text: i18n.t('configuration'), value: 0}
             ]
             return {
                 //后台打印机选项
@@ -174,7 +175,7 @@
                     res.push({
                         id: '',
                         description: '',
-                        name: `+ ${this.$t('addNewSalesCategory')}`
+                        name: `${'+ ' + i18n.t('addNewSalesCategory')}`
                     })
                     this.salesclassOptions = res
                 })
@@ -206,7 +207,7 @@
                     res.push({
                         dingStyleIds: '',
                         id: 0,
-                        name: `${$t('noNeedPrinter')}`,
+                        name: `${i18n.t('noNeedPrinter')}`,
                         //1:网口 2:USB 3:蓝牙
                         printerType: 1
                     })

@@ -28,7 +28,7 @@
                         <!--点餐渠道-->
                         <Channel :class="posClass" ref="Channel" id="mealChannel" :initData="detailData"></Channel>
                         <!--高级配置-->
-                        <!-- <AdvancedSetting ref="AdvancedSetting" :initData="detailData"></AdvancedSetting> -->
+                        <AdvancedSetting ref="AdvancedSetting" :initData="detailData"></AdvancedSetting>
                         <div class="default-card px-40 pb-40" :class="posClass">
                             <div class=" d-flex align-items-center ">
                                 <div class="mr-20">{{ $t('sort') }}</div>

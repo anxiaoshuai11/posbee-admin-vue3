@@ -4,7 +4,7 @@
         <div class="line"></div>
         <div class="px-40">
             <LineTitle :title="$t('saleClass')" class="mt-40 mb-20 menuPopupPos" id="menuSales"></LineTitle>
-            <v-select class="mt-24 w-200" v-model="salesClassId" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+            <v-select class="mt-24 w-280" v-model="salesClassId" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                 label="name" :clearable="false" :options="salesclassOptions" :placeholder="$t('selectScale')"
                 @input="salesChangeFun" />
 
@@ -47,6 +47,7 @@ import ActionsModal from '../../../sales/components/ActionsModal'
 import TimeTable from '../../../components/TimeTable'
 import { mapState } from 'vuex'
 import { formatAMPM } from '@/utils/time'
+import i18n from '@/libs/i18n'
 
 export default {
     components: {
@@ -67,13 +68,13 @@ export default {
     },
     data() {
         this.timeOptions = [
-            {text: 'pp', value: 1}, // this.$t('allTime')
-            {text: '3', value: 2}, //  this.$t('specificTime')
+            {text: i18n.t('allTime'), value: 1},
+            {text: i18n.t('specificTime'), value: 2}
         ]
         //打印相关配置
         this.hidePrintOptions = [
-            { text: '333', value: 1 }, // this.$t('hidePriceYes')
-            { text: 'eee', value: 0 } // this.$t('noHidePrice')
+            { text: i18n.t('hidePriceYes'), value: 1 },
+            { text: i18n.t('noHidePrice'), value: 0 }
         ]
         return {
             salesTimeType: 1,
@@ -86,11 +87,11 @@ export default {
             materialPriceHideEnable: 1,
             printerNums: [],
             kitchenCheckBox: [
-                { text: '111', value: 4 } // this.$t('noNeedPrinter')
+                { text: i18n.t('noNeedPrinter'), value: 4 }
             ],
             //销售分类
             salesclassOptions: [],
-            modalTitle: `${this.$t('addTime')}` //this.$t('addTime')
+            modalTitle: i18n.t('addTime')
         }
     },
     computed: {
@@ -126,7 +127,6 @@ export default {
     },
     watch: {
         initData(newVal) {
-            console.log(newVal, 'newval--------------');
             if (newVal.salesTime) {
                 let obj = JSON.parse(newVal.salesTime)
                 this.availableType = obj.availableType
@@ -146,13 +146,12 @@ export default {
     },
     methods: {
         resetData() {
-            console.log(this.$data, this.$options.data(), '?????????????');
-            // Object.assign(this.$data, this.$options.data())
-            // this.productPrintingList()
-            // //新建
-            // if (!this.initData?.name) {
-            //     this.getSalesClass()
-            // }
+            Object.assign(this.$data, this.$options.data())
+            this.productPrintingList()
+            //新建
+            if (!this.initData?.name) {
+                this.getSalesClass()
+            }
         },
         //获取销售分类
         getSalesClass() {
@@ -169,9 +168,8 @@ export default {
                 res.push({
                     id: '',
                     description: '',
-                    name: `222` // ${'+' + this.$t('addNewSalesCategory')}
+                    name: `${'+ ' + i18n.t('addNewSalesCategory')}`
                 })
-                console.log(res, 'res--');
                 this.salesclassOptions = res || []
             })
         },
@@ -187,7 +185,7 @@ export default {
                 res.push({
                     dingStyleIds: '',
                     id: 0,
-                    name: `${this.$t('noNeedPrinter')}`, 
+                    name: `${i18n.t('noNeedPrinter')}`, 
                     //1:网口 2:USB 3:蓝牙
                     printerType: 1
                 })
