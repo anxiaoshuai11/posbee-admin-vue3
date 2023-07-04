@@ -3,9 +3,10 @@
 
         <b-row class="px-40">
             <b-col cols="12" md="12">
-                <div class="font-medium-2 mt-2">{{$t('package')}}</div>
+                <div class="font-medium-2 mt-2">{{ $t('package') }}</div>
                 <validation-observer ref="packfeeForm">
-                    <b-form-radio class="my-2" v-model="selected" name="some-radios" value="1">{{$t('fixedPrice')}}（{{$t('singleOrder')}}）
+                    <b-form-radio class="my-2" v-model="selected" name="some-radios" value="1">{{ $t('fixedPrice') }}（{{
+                        $t('singleOrder') }}）
                         <validation-provider #default="{ errors }" name="packFeeCents" vid="packFeeCents"
                             rules="postivedigits">
                             <b-input-group prepend="$" class="input-group-merge mt-1">
@@ -14,7 +15,8 @@
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
                     </b-form-radio>
-                    <b-form-radio class="" v-model="selected" name="some-radios" value="2">{{$t('pricePercent')}}（{{$t('singleOrder')}}）
+                    <b-form-radio class="" v-model="selected" name="some-radios" value="2">{{ $t('pricePercent') }}（{{
+                        $t('singleOrder') }}）
                         <validation-provider #default="{ errors }" name="packFeePercent" vid="packFeePercent"
                             rules="postivedigits">
                             <b-input-group append="%" class="input-group-merge mt-1">
@@ -26,7 +28,7 @@
                 </validation-observer>
 
                 <div v-show="selected === '2'">
-                    <div class="font-medium-2 my-2">{{$t('caluWay')}}</div>
+                    <div class="font-medium-2 my-2">{{ $t('caluWay') }}</div>
                     <div class="">
                         <b-form-radio v-for="item in modeOptions" :key="item.value" :value="item.value" class="mb-20"
                             v-model="modeValue">
@@ -45,6 +47,12 @@ export default {
     components: {
         ValidationProvider,
         ValidationObserver,
+    },
+    props: {
+        formData: {
+            type: [Array, Object],
+            default: () => []
+        }
     },
     data() {
         return {
@@ -72,8 +80,26 @@ export default {
                 this.disabledB = false
                 this.packFeeCents = ''
             }
+        },
+        visible(newVal) {
+            if (newVal) {
+                let { formData } = this
+                if (formData.packFeeType !== 1) {
+                    this.disabledA = true
+                    this.disabledB = false
+                    this.packFeePercent = parseFloat((formData.packFeePercent * 100).toFixed(2))
+                    this.selected = '2'
+                    this.modeValue = formData.packFeeType
+                } else {
+                    this.disabledB = true
+                    this.disabledA = false
+                    this.packFeeCents = formData.packFeeCents / 100
+                    this.selected = '1'
+                }
+            }
         }
     },
+
     methods: {
         confirm({ hideModal, showSubmitLoading }) {
             this.$refs.packfeeForm.validate().then(success => {
