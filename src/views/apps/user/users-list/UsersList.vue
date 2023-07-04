@@ -123,8 +123,7 @@
                     </template>
                     <b-dropdown-item :to="{
                         name: 'apps-users-view',
-                        params: { id: data.item.userId },
-                        query:{first: data.item.firstActive,last:data.item.lastActive}
+                        params: { id: data.item.userId }
                     }">
                         <feather-icon icon="FileTextIcon" />
                         <!--Details-->
