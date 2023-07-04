@@ -243,7 +243,8 @@ export default {
       roundingCardActive: null,
       // 弹窗打开的时间
       visibleOpenTime: null,
-      type: ''
+      type: '',
+      authCode:''
     }
   },
   computed: {
@@ -259,6 +260,9 @@ export default {
         this.selectTypeChange(this.taxType)
         this.type = this.taxType
       }
+    },
+    verifyCode(newVal){
+      this.authCode = newVal
     }
   },
   methods: {
@@ -395,6 +399,7 @@ export default {
     },
     checkPswSuccessFun(val) {
       if (val) { // 验证成功
+        this.authCode = val
         this.save()
       }
     },
@@ -427,7 +432,7 @@ export default {
             taxCalculateType: this.taxCalculateType,
             type: this.type,
             taxDTOList: JSON.parse(JSON.stringify(arr1)),
-            verifyCode: this.verifyCode || ''
+            verifyCode: this.authCode || ''
           }
           this.$bus.$emit('confirmModal', {
             visible: true,
@@ -441,6 +446,10 @@ export default {
                 hideModal()
                 this.$parent.getList({ merchantId: this.userInfo.merchantId })
                 this.visible = false
+              }).catch(error => {
+                if (error.code == '10003') {
+                  this.$refs.PswAuthModal.visible = true
+                }
               })
             },
           })
@@ -465,7 +474,7 @@ export default {
             taxCalculateType: this.taxCalculateType,
             type: this.type,
             taxDTOList: JSON.parse(JSON.stringify(arr2)),
-            verifyCode: this.verifyCode || ''
+            verifyCode: this.authCode || ''
           }
           this.$bus.$emit('confirmModal', {
             visible: true,
