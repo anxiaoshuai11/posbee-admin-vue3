@@ -1,15 +1,15 @@
 <template>
     <Modal
         v-model="visible"
-        title="批量修改描述"
+        :title="$t('editDesBatch')"
         size="lg"
-        confirm-text="确认"
+        :confirm-text="$t('confirmBtn')"
         @confirm="submitFun"
         @cancel="visible = false"
     >
         <b-row class="d-flex justify-content-center my-40">
             <b-col lg="9" md="10" sm="12">
-                <div class="mb-20">已选餐品</div>
+                <div class="mb-20">{{ $t('selectedMeal') }}</div>
                 <vue-perfect-scrollbar
                     :settings="{maxScrollbarLength: 150}"
                     class="h-24vh bg-FAFAFA"
@@ -30,11 +30,11 @@
         </b-row>
         <b-row class="d-flex justify-content-center my-40">
             <b-col lg="9" md="10" sm="12">
-                <b-form-group label="餐品描述">
+                <b-form-group :label="$t('mealDes')">
                     <b-form-textarea
                         id="textarea-default"
                         v-model="description"
-                        placeholder="餐品描述"
+                        :placeholder="$t('mealDes')"
                         maxLength="800"
                         rows="4"
                     />
@@ -103,7 +103,7 @@
                     })
                 }else{
                     this.$message.show({
-                        title: '请先勾选相关内容',
+                        title: `${this.$t('selectedItems')}`,
                         icon: 'none',
                         variant: 'secondary'
                     })

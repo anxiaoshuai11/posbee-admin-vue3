@@ -1,17 +1,17 @@
 <template>
     <Modal
         v-model="visible"
-        title="餐品"
+        :title="$t('meal')"
         size="lg"
-        cancelText="跳过"
-        confirmText="确认"
+        :cancelText="$t('jumped')"
+        :confirmText="$t('confirmBtn')"
         modal-class="same-modal"
         @confirm="submitFun"
         @cancel="$emit('cancel')"
     >
         <b-row class="d-flex justify-content-center mb-40">
             <b-col lg="11" md="12" sm="12">
-                <div class="my-20">餐品：同名餐品需要您手动选择所要更新的数据。</div>
+                <div class="my-20">{{$t('updateSameMealByYou')}}</div>
                 <div class="table-header d-flex align-items-center">
                     <div
                         class="px-20 ws-noWrp"
@@ -37,7 +37,7 @@
                         </div>
                         <div class="px-20 my-12">
                             <div class="promptWrp px-20 py-12">
-                                <span class="text-danger">后台已存在该同名餐品，您想要更新以下后台对应中的哪一条？请选择：</span>
+                                <span class="text-danger">{{ $t('updateMealYouWant') }}</span>
                             </div>
                         </div>
                         <div class="conflict-item" v-for="(item, liIndex) in table.conflictList" :key="liIndex">
@@ -50,7 +50,7 @@
                                 <span v-if="showDefaultColumnFun(column)">{{item[column.key]}}</span>
                                 <!--税-->
                                 <div class="d-flex" v-if="item[column.key] === 'YES' && column.key === 'taxNames'">
-                                    <span>{{item[column.key] === 'YES' ? '继承上级' : item[column.key]}}</span>
+                                    <span>{{item[column.key] === 'YES' ? $t('extendParent') : item[column.key]}}</span>
                                     <div
                                         v-if="item.taxDetails"
                                         :id="`meal-conflict-tip-${item.id}-${liIndex}`"
@@ -95,13 +95,13 @@
         },
         data() {
             this.tableColumns = [
-                {key: 'rowIndex', label: '行号', width: '50px'},
-                {key: 'name', label: '餐品名称', width: '200px'},
-                {key: 'priceDes', label: '价格', width: '160px'},
-                {key: 'taxNames', label: '税', width: '150px'},
-                {key: 'materialDes', label: '口味加料库', width: '220px'},
-                {key: 'channelOrderingNames', label: '点餐渠道', width: '202px'},
-                {key: 'actions', label: '操作', width: '80px'}
+                {key: 'rowIndex', label: this.$t('rowNum'), width: '50px'},
+                {key: 'name', label: this.$t('mealName'), width: '200px'},
+                {key: 'priceDes', label: this.$t('cost'), width: '160px'},
+                {key: 'taxNames', label: this.$t('tax'), width: '150px'},
+                {key: 'materialDes', label: this.$t('charge'), width: '220px'},
+                {key: 'channelOrderingNames', label: this.$t('orderWay'), width: '202px'},
+                {key: 'actions', label: this.$t('actions'), width: '80px'}
             ]
             return {
                 visible: false

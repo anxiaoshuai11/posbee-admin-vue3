@@ -21,7 +21,9 @@
       },
       text: {
         type: String,
-        default: '保存'
+        default: function () {
+          return this.$t('save')
+        }
       },
       loading: {
         type: Boolean,
@@ -36,7 +38,7 @@
     computed: {
       btnText() {
         if(this.loading){
-          return this.loadingText ? this.loadingText : '提交中'
+          return this.loadingText ? this.loadingText : this.$t('submiting')
         }
         return this.text
       }

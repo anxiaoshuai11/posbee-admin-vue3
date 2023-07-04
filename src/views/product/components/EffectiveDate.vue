@@ -1,15 +1,15 @@
 <template>
   <Modal
     v-model="visible"
-    title="选择生效日期"
+    :title="$t('selectEffectiveDate')"
     size="md"
-    confirmText="确认"
+    :confirmText="$t('confirmBtn')"
     @confirm="updateFun"
     @cancel="visible = false"
   >
     <b-row class="my-40">
       <b-col lg="9" md="10" sm="12" class="mx-auto">
-        <div class="mb-20">生效日期</div>
+        <div class="mb-20">{{$t('effectiveDate')}}</div>
         <v-select
           v-model="effect"
           :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -22,10 +22,10 @@
           v-show="effect.value === 2"
           v-model="effectDate"
           class="form-control mt-20 w-200"
-          placeholder="请选择时间"
+          :placeholder="$t('selectTime')"
           :config="pickrOption"
         />
-        <div class="mt-20 color999">请尽量避免高峰期发布，以免影响客户操作使用</div>
+        <div class="mt-20 color999">{{$t('publishTips')}}</div>
       </b-col>
     </b-row>
   </Modal>
@@ -38,8 +38,8 @@
   export default {
     data() {
       this.options = [
-        {label: '立即', value: 1},
-        {label: '自定义日期', value: 2},
+        {label: this.$t('ASAP'), value: 1},
+        {label: this.$t('customDate'), value: 2},
       ]
       const today = new Date();
       const threeMonthsLater = new Date(today.getFullYear(), today.getMonth() + 3, today.getDate(), today.getHours(), today.getMinutes(), today.getSeconds());
@@ -54,7 +54,7 @@
       }
       return{
         visible: false,
-        effect: {label: '立即', value: 1},
+        effect: {label: this.$t('ASAP'), value: 1},
         effectDate: Date.now()
       }
     },

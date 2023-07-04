@@ -1,6 +1,6 @@
 <template>
     <div class="default-card mt-12 p-40">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">餐品</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('meal')}}</div>
         <b-row>
             <b-col lg="6" md="12" sm="12">
                 <b-table
@@ -20,7 +20,7 @@
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                     </template>
                     <template #cell(name)="{item}">
-                        <b-form-input v-model="item.name" placeholder="输入餐品名称"/>
+                        <b-form-input v-model="item.name" :placeholder="$t('placeholder.inputMealName')"/>
                     </template>
                     <template #cell(basePrice)="{item}">
                         <b-form-input
@@ -43,8 +43,8 @@
                     </template>
                     <template #cell(actions)="{item, index}">
                         <div class="ws-noWrp text-right">
-                            <b-button v-if="item.mealId" variant="flat-primary" class="p-0 mr-20" @click="toDetailPageFun(item)">查看</b-button>
-                            <b-button variant="flat-primary" class="p-0" @click="deleteFun(item, index)">删除</b-button>
+                            <b-button v-if="item.mealId" variant="flat-primary" class="p-0 mr-20" @click="toDetailPageFun(item)">{{$t('view')}}</b-button>
+                            <b-button variant="flat-primary" class="p-0" @click="deleteFun(item, index)">{{$t('delete')}}</b-button>
                         </div>
                     </template>
                 </b-table>
@@ -54,20 +54,20 @@
             class="px-40"
             variant="outline-primary"
             @click="addNewMealFun">
-            添加新餐品
+            {{ $t('addNewItem') }}
         </b-button>
         <b-button
             class="px-40 ml-32"
             variant="outline-primary"
             @click="addMealModalFun">
-            添加已有餐品
+            {{ $t('addExistItem') }}
         </b-button>
         <b-button
             v-show="sortList.length"
             class="px-40 ml-32"
             variant="outline-primary"
             @click="copyMealModalFun()">
-            复制已有餐品
+            {{ $t('copyExistItem') }}
         </b-button>
         <CopyMealModal
             ref="MealModal"
@@ -100,9 +100,9 @@
         data() {
             this.tableColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: '餐品'},
-                {key: 'basePrice', label: '价格'},
-                {key: 'actions', label: '操作'},
+                {key: 'name', label: this.$t('meal')},
+                {key: 'basePrice', label: this.$t('cost')},
+                {key: 'actions', label: this.$t('actions')},
             ]
             return {
                 sortList: [],
@@ -113,7 +113,7 @@
         },
         computed: {
             modalTitle() {
-                return this.mealModalType === 'copy' ? '复制已有餐品' : '添加已有餐品'
+                return this.mealModalType === 'copy' ? this.$t('copyExistItem') : this.$t('addExistItem')
             },
             defaultSelected() {
                 if(this.mealModalType === 'copy') {
@@ -231,7 +231,7 @@
             toDetailPageFun(val) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认是否要离开该界面',
+                    content: `${this.$t('leavePageSure')}`,
                     confirmCallback: ({hideModal}) => {
                         hideModal()
                         this.$store.commit('groupList/SET_ACTION_POPUP', {

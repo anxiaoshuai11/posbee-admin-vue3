@@ -1,6 +1,6 @@
 <template>
     <div class="default-card mt-12 p-40">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">子分组</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('subGroup')}}</div>
         <b-row>
             <b-col lg="6" md="12" sm="12">
                 <b-table
@@ -20,12 +20,12 @@
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                     </template>
                     <template #cell(name)="{item}">
-                        <b-form-input v-model="item.name" placeholder="分组名称"/>
+                        <b-form-input v-model="item.name" :placeholder="$t('groupName')"/>
                     </template>
                     <template #cell(actions)="{item, index}">
                         <div class="ws-noWrp">
-                            <b-button v-if="item.menuId" variant="flat-primary" class="p-0" @click="toDetailFun(item)">查看</b-button>
-                            <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(item, index)">删除</b-button>
+                            <b-button v-if="item.menuId" variant="flat-primary" class="p-0" @click="toDetailFun(item)">{{ $t('view') }}</b-button>
+                            <b-button variant="flat-primary" class="p-0 ml-20" @click="deleteFun(item, index)">{{ $t('delete') }}</b-button>
                         </div>
                     </template>
                 </b-table>
@@ -35,14 +35,14 @@
             class="px-40"
             variant="outline-primary"
             @click="addNewGroupFun">
-            添加分组
+            {{ $t('addGroup') }}
         </b-button>
         <b-button
             v-show="sortList.length"
             class="px-40 ml-32"
             variant="outline-primary"
             @click="$refs.CopyGroupModal.visible = true">
-            复制已有分组
+            {{ $t('copyExistGroup') }}
         </b-button>
         <CopyGroupModal ref="CopyGroupModal" @submit="copyGroupFun"></CopyGroupModal>
     </div>
@@ -66,8 +66,8 @@
         data() {
             this.tableColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: '分组'},
-                {key: 'actions', label: '操作'},
+                {key: 'name', label: this.$t('group')},
+                {key: 'actions', label: this.$t('actions')},
             ]
             return {
                 sortList: [],
@@ -158,7 +158,7 @@
             toDetailFun(val) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认是否要离开该界面',
+                    content: `${this.$t('leavePageSure')}`,
                     confirmCallback: ({hideModal}) => {
                         hideModal()
                         this.$store.commit('groupList/SET_ACTION_POPUP', {

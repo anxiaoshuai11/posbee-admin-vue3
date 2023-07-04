@@ -1,15 +1,15 @@
 <template>
     <Modal
         v-model="visible"
-        title="修改点餐渠道"
+        :title="$t('updateOrdering')"
         size="lg"
-        confirm-text="确认"
+        :confirm-text="$t('confirmBtn')"
         @confirm="submitFun"
         @cancel="visible = false"
     >
         <b-row class="d-flex justify-content-center my-40">
             <b-col lg="9" md="10" sm="12">
-                <div class="mb-20">已选菜单分组品</div>
+                <div class="mb-20">{{$t('selectedCategoryItem')}}</div>
                 <vue-perfect-scrollbar
                     :settings="{maxScrollbarLength: 150}"
                     class="h-24vh bg-FAFAFA"
@@ -30,7 +30,7 @@
         </b-row>
         <b-row class="d-flex justify-content-center my-40">
             <b-col lg="9" md="10" sm="12">
-                <div class="mb-20">点餐渠道</div>
+                <div class="mb-20">{{$t('orderWay')}}</div>
                 <b-row class="m-0 p-0">
                     <b-col lg="12" md="12" sm="12">
                         <b-form-checkbox

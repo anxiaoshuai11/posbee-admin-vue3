@@ -4,7 +4,7 @@
         v-model="visible"
         :title="modalTitle"
         size="lg"
-        confirm-text="确认"
+        :confirm-text="$t('confirmBtn')"
         @confirm="submitFun"
         @cancel="visible = false"
     >
@@ -12,14 +12,14 @@
             <b-col :lg="showSort ? 12 : 9" :md="showSort ? 12 : 9" sm="12">
                 <b-row class="mt-28 mx-0">
                     <b-col lg="12" md="12" sm="12">
-                        <span class="font-weight-bolder">餐品</span>
+                        <span class="font-weight-bolder">{{$t('meal')}}</span>
                     </b-col>
                 </b-row>
                 <b-row class="mx-0 p-0 my-20">
                     <!--可选-->
                     <b-col :lg="showSort ? 6 : 12" md="12" sm="12">
                         <div class="bg-f5f5f5 pt-8">
-                            <div class="color999 mb-8 px-20">可选</div>
+                            <div class="color999 mb-8 px-20">{{ $t('canSelect') }}</div>
                             <b-input-group class="input-group-merge px-20 pb-20">
                                 <b-input-group-prepend is-text @click="searchFun" class="cursor-pointer">
                                     <feather-icon icon="SearchIcon" style="color: #D9D9D9"/>
@@ -29,7 +29,7 @@
                                     v-model="keyword"
                                     @blur="searchFun"
                                     @keyup.enter.native="searchFun"
-                                    placeholder="请输入餐品名称"/>
+                                    :placeholder="$t('placeholder.inputMealName')"/>
                             </b-input-group>
                             <vue-perfect-scrollbar :settings="{maxScrollbarLength: 150}" class="optionalWrp">
                                 <div class="bg-f5f5f5">
@@ -69,13 +69,16 @@
                                                 placement="top"
                                             >
                                                 <div v-if="item.assDetail.paths.length">
-                                                    <div class="mb-8">关联在 {{item.assDetail.paths.length}} 个餐菜单分组中</div>
+                                                    <!-- 关联在 {{item.assDetail.paths.length}} 个餐菜单分组中 -->
+                                                    <div class="mb-8"> {{ langReplace(this.$t('linkedNumCategory'), [item.assDetail.paths.length]) }} </div>
                                                     <div v-for="(pathArr, i) in item.assDetail.paths" :key="i">
                                                         {{pathArr.join('/')}}
                                                     </div>
                                                 </div>
                                                 <div class="mt-20" v-if="item.assDetail.materialNameList.length">
-                                                    <div class="mb-8">关联了 {{item.assDetail.materialNameList.length}} 个口味加料库
+                                                    <!-- 关联了 {{item.assDetail.materialNameList.length}} 个口味加料库 -->
+                                                    <div class="mb-8">
+                                                        {{ langReplace(this.$t('linkedNumModifier'), [item.assDetail.materialNameList.length]) }}
                                                     </div>
                                                     <div>
                                                 <span
@@ -95,7 +98,7 @@
                     <!--已选-->
                     <b-col lg="6" md="12" sm="12" v-if="showSort">
                         <div class="bg-f5f5f5">
-                            <div class="color999 mb-8 pt-8 px-20">已选</div>
+                            <div class="color999 mb-8 pt-8 px-20">{{$t('selected')}}</div>
                             <vue-perfect-scrollbar
                                 :settings="{maxScrollbarLength: 150}"
                                 class="selectedWrp"
@@ -120,7 +123,7 @@
                                         <div class="ml-32" style="width: 70%">
                                             <div>{{item.name}}</div>
                                         </div>
-                                        <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(item)">删除</b-button>
+                                        <b-button variant="flat-primary" class="p-0" @click.stop="deleteSelectFun(item)">{{$t('delete')}}</b-button>
                                     </div>
                                 </draggable>
                             </vue-perfect-scrollbar>

@@ -141,7 +141,7 @@
         <!-- 编辑小费 -->
         <TipModal ref="tipModal" @confirm="tipModalConfirm"></TipModal>
         <!-- 编辑打包费 -->
-        <PackingModal ref="packFee" @confirm="savePackfeeBtn"></PackingModal>
+        <PackingModal ref="packFee" @confirm="savePackfeeBtn" :formData.sync="packageData"></PackingModal>
     </div>
 </template>
 <script>
@@ -182,7 +182,7 @@ export default {
             { key: 'actions', label: this.$t('actions') },
         ]
         return {
-
+            packageData:null,
             taxType: 1,
             // 密码验证成功后返回的code
             verifyCode: '',
@@ -252,6 +252,7 @@ export default {
                 this.tipEnable = tipVO.tipEnable === 1
             }
 
+            this.packageData = packFeeVO
             this.packFeeEnable = packFeeVO.packFeeEnable === 1
             this.packTable[0].type = packFeeVO.packFeeType
             this.packTable[0].packFeeType = packFeeVO.packFeeType

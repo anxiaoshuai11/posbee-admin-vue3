@@ -2,31 +2,31 @@ export const navOptions = [
     {
         id: 1,
         type: 'mealBaseInfo',
-        label: '基础信息'
+        label: 'baseInfo'
     },
     {
         id: 2,
         type: 'mealPriceTax',
-        label: '价格&税'
+        label: 'priceAndTax'
     },
     {
         id: 3,
         type: 'mealCharging',
-        label: '口味加料库'
+        label: 'charge'
     },
     {
         id: 4,
         type: 'mealChannel',
-        label: '点餐渠道'
+        label: 'orderWay'
     },
     {
         id: 5,
         type: 'mealAdvance',
-        label: '高级配置',
+        label: 'advanceSetting',
         children: [
             {
                 type: 'mealInventory',
-                label: '库存'
+                label: 'inventory'
             },
             // {
             //   type: 'mealBarCode',
@@ -34,19 +34,19 @@ export const navOptions = [
             // },
             {
                 type: 'mealShortcutKey',
-                label: '快捷键'
+                label: 'shortcutKey'
             },
             {
                 type: 'mealDiscount',
-                label: '打折'
+                label: 'discount'
             },
             {
                 type: 'mealSales',
-                label: '销售分类'
+                label: 'saleClass'
             },
             {
                 type: 'mealPrintSetting',
-                label: '打印设置'
+                label: 'printerSetting'
             }
         ]
     }

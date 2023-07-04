@@ -2,8 +2,8 @@
     <Modal
         v-model="visible"
         :title="modalTitle"
-        confirm-text="确认"
-        cancel-text="取消"
+        :confirm-text="$t('confirmBtn')"
+        :cancel-text="$t('cancel')"
         @confirm="submitFun"
         @cancel="visible = false">
         <b-row class="d-flex justify-content-center my-40">
@@ -14,7 +14,7 @@
                         name="some-radios"
                         :value="1"
                     >
-                        <span>统一改价</span>
+                        <span>{{$t('updatePriceTogether')}}</span>
                     </b-form-radio>
                     <b-input-group prepend="$" class="input-group-merge w-160 ml-20">
                         <b-form-input type="number" @keydown="priceKeyDowFun" v-model="unifyPrice"/>
@@ -26,26 +26,26 @@
                         name="some-radios"
                         :value="2"
                     >
-                        <span>按固定金额增减</span>
+                        <span>{{$t('byFixedAmount')}}</span>
                     </b-form-radio>
                     <b-input-group prepend="$" class="input-group-merge w-160 ml-20">
                         <b-form-input type="number" v-model="fixedPrice"/>
                     </b-input-group>
                 </div>
-                <div class="color999 mt-20 pl-20">如餐品价格为10，固定金额增加为2，则最终价格调整为10+2=12</div>
+                <div class="color999 mt-20 pl-20">{{ $t('mealPriceTooltip') }}</div>
                 <div class="d-flex align-items-center mt-40">
                     <b-form-radio
                         v-model="priceType"
                         name="some-radios"
                         :value="3"
                     >
-                        <span>按百分比增减</span>
+                        <span>{{$t('byPercent')}}</span>
                     </b-form-radio>
                     <b-input-group append="%" class="input-group-merge w-160 ml-20">
                         <b-form-input type="number" v-model="percentage"/>
                     </b-input-group>
                 </div>
-                <div class="color999 mt-20 pl-20">如餐品价格为10，百分比增加20%，则最终价格调整为10+10*20%=12</div>
+                <div class="color999 mt-20 pl-20">{{ $t('mealPriceByPercent') }}</div>
             </b-col>
         </b-row>
     </Modal>
@@ -102,11 +102,11 @@
             modalTitle() {
                 const {activeIndex} = this
                 if(activeIndex === 0)  {
-                    return '按单规格餐品改价'
+                    return this.$t('changeBySingle')
                 }else if(activeIndex === 1) {
-                    return '按餐品改价'
+                    return this.$t('changeByMeal')
                 }else {
-                    return '按菜单改价'
+                    return this.$t('changeByMenu')
                 }
             }
         },
@@ -154,7 +154,7 @@
                 }
                 if(error) {
                     this.$message.show({
-                        title: '请输入数值',
+                        title: this.$t('enterNumber'),
                         icon: 'none',
                         variant: 'secondary'
                     })
@@ -208,7 +208,7 @@
             priceZeroCConfirmFun(params) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '部分餐品的减少的金额高于原价，相关餐品金额将会变为0元。',
+                    content: this.$t('priceTips'),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
                         this.mealBatchUpdatePrice(params, {hideModal, showSubmitLoading})
@@ -218,7 +218,7 @@
             priceConfirmFun(params) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '是否要修改价格，请再次确认！',
+                    content: this.$t('updatePriceSureAgain'),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
                         this.mealBatchUpdatePrice(params, {hideModal, showSubmitLoading})

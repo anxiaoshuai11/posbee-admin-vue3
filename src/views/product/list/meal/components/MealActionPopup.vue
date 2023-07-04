@@ -31,7 +31,7 @@
                         <AdvancedSetting ref="AdvancedSetting" :initData="detailData"></AdvancedSetting>
                         <div class="default-card px-40 pb-40" :class="posClass">
                             <div class=" d-flex align-items-center ">
-                                <div class="mr-20">排序</div>
+                                <div class="mr-20">{{ $t('sort') }}</div>
                                 <b-form-input
                                     style="width: 160px"
                                     type="number"
@@ -39,13 +39,13 @@
                                     v-model="showSort">
                                 </b-form-input>
                             </div>
-                            <div class="color999 mt-16 pl-40">打印出来的票据上，餐品展示排序</div>
+                            <div class="color999 mt-16 pl-40">{{ $t('sortOrder') }}</div>
                         </div>
                     </validation-observer>
                 </div>
                 <div class="footerWrp">
                     <div class="btnWrp w-100 px-40 pt-20 d-flex justify-content-end align-items-start">
-                        <SubmitButton :loading="showLoading" text="保存" @click="submitFun"/>
+                        <SubmitButton :loading="showLoading" :text="$t('save')" @click="submitFun"/>
                     </div>
                 </div>
             </div>
@@ -95,7 +95,7 @@
             ...mapState('user', ['merchantDetail']),
             ...mapState('mealList', ['actionPopup']),
             popupTitle() {
-                return this.actionPopup.id ? '编辑餐品' : '新建餐品'
+                return this.actionPopup.id ? this.$t('editMeal') : this.$t('addNewMeal')
             }
         },
         watch: {
@@ -133,7 +133,7 @@
                     //判度价格税中是否有未填写的价格
                     let priceTaxForm = this.$refs.PriceTax.priceTaxForm
                     if(priceTaxForm.assMealDTO.mealSpecificationList.some(item => !item.price)) {
-                        this.$message.error('多规格价格中有部分规格没有填写价格，请输入价格')
+                        this.$message.error(`${this.$t('noEnterPrice')}`)
                         return
                     }
                     let baseForm = this.$refs.BaseSetting.baseForm

@@ -1,11 +1,11 @@
 <template>
     <!--高级配置-->
     <div class="default-card mt-12">
-        <div class="color333 font-weight-bolder font-medium-4 p-40">高级配置</div>
+        <div class="color333 font-weight-bolder font-medium-4 p-40">{{$t('advanceSetting')}}</div>
         <div class="line"></div>
         <div class="p-40">
-            <LineTitle title="销售分类" class="mb-20 groupAddPos" id="groupSales"></LineTitle>
-            <div>继承父级销售设置</div>
+            <LineTitle :title="$t('saleClass')" class="mb-20 groupAddPos" id="groupSales"></LineTitle>
+            <div>{{ $t('inheritParent') }}</div>
             <b-form-radio
                 class="mt-20"
                 v-for="(item, index) in options"
@@ -22,14 +22,14 @@
                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                 label="name"
                 :options="salesclassOptions"
-                placeholder="请选择销售分类"
+                :placeholder="$t('selectScale')"
                 @input="salesChangeFun"
                 :clearable="false"
                 :disabled="setForm.salesClassExtendEnable === 1"
             />
 
-            <LineTitle title="打印相关" class="mt-40 mb-20 groupAddPos" id="groupPrint"></LineTitle>
-            <div class="font-medium-1">继承父级隐藏口味加料库选项设置</div>
+            <LineTitle :title="$t('printerRelated')" class="mt-40 mb-20 groupAddPos" id="groupPrint"></LineTitle>
+            <div class="font-medium-1">{{$t('inheritParentModifierSet')}}</div>
             <b-form-radio
                 class="mt-20"
                 v-for="item in options"
@@ -42,7 +42,7 @@
             </b-form-radio>
             <b-row class="mt-20">
                 <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
-                    <div>隐藏口味加料库选项的价格</div>
+                    <div>{{$t('hideMoidiferPrice')}}</div>
                     <b-form-radio
                         class="mt-20"
                         v-for="item in hideoptions"
@@ -57,7 +57,7 @@
                 </b-col>
             </b-row>
 
-            <div class="mt-40 font-medium-1">后厨打印机，继承打印机设置</div>
+            <div class="mt-40 font-medium-1">{{ $t('inheritPrinter') }}</div>
             <b-form-radio
                 class="mt-20"
                 v-for="item in printerExtendEnableOptions"
@@ -70,7 +70,8 @@
             </b-form-radio>
             <b-row class="mt-20">
                 <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
-                    <div>选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。</div>
+                    <!-- 选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。 -->
+                    <div>{{ $t('printerReceipts') }}</div>
                     <b-form-checkbox
                         class="mt-20"
                         v-for="item in kitchenCheckBox"
@@ -105,18 +106,18 @@
         },
         data() {
             this.options = [
-                {text: '是', value: 1},
-                {text: '否，需要独立做配置', value: 0},
+                {text: this.$t('yes'), value: 1},
+                {text: this.$t('configuration'), value: 0},
             ]
             //打印相关配置
             this.hideoptions = [
-                {text: '是的，隐藏起来不展示相关价格', value: 1},
-                {text: '不，不隐藏相关价格', value: 0}
+                {text: this.$t('hidePriceYes'), value: 1},
+                {text: this.$t('noHidePrice'), value: 0}
             ]
             //后厨打印机，继承打印机设置
             this.printerExtendEnableOptions = [
-                {text: '是', value: 1},
-                {text: '否，需要独立做配置', value: 0}
+                {text: this.$t('yes'), value: 1},
+                {text: this.$t('configuration'), value: 0}
             ]
             return {
                 //后台打印机选项
@@ -173,7 +174,7 @@
                     res.push({
                         id: '',
                         description: '',
-                        name: '+ 新建销售分类'
+                        name: `+ ${$t('addNewSalesCategory')}`
                     })
                     this.salesclassOptions = res
                 })
@@ -205,7 +206,7 @@
                     res.push({
                         dingStyleIds: '',
                         id: 0,
-                        name: "无需打印",
+                        name: `${$t('noNeedPrinter')}`,
                         //1:网口 2:USB 3:蓝牙
                         printerType: 1
                     })

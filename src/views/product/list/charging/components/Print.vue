@@ -1,7 +1,7 @@
 <template>
     <div class="default-card p-40 mt-12">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">打印相关</div>
-        <div class="mt-40">后厨打印机：选择选项后，该口味加料库将会在以下的打印机票据中打印出对应口味加料库</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('printerRelated')}}</div>
+        <div class="mt-40">{{ $t('printerModifer') }}</div>
         <b-form-checkbox
             class="mt-20"
             v-model="printerNums"
@@ -66,7 +66,7 @@
                     res.push({
                         dingStyleIds: '',
                         id: 0,
-                        name: "无需打印",
+                        name: `${$t('noNeedPrinter')}`,
                         //1:网口 2:USB 3:蓝牙
                         printerType: 1
                     })

@@ -1,7 +1,7 @@
 <template>
     <!--口味加料库-->
     <div class="default-card p-40 mt-12" id="mealCharging">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">口味加料库</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('charge')}}</div>
         <b-row>
             <b-col lg="6" md="12" sm="12">
                 <b-table
@@ -20,7 +20,7 @@
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                     </template>
                     <template #cell(actions)="{item, index}">
-                        <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="deleteFun(item, index)">删 除</b-button>
+                        <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="deleteFun(item, index)">{{ $t('delete') }}</b-button>
                     </template>
                 </b-table>
             </b-col>
@@ -29,7 +29,7 @@
             class="px-40"
             variant="outline-primary"
             @click="$refs.AddChargingModal.visible = true">
-            添加口味加料库
+            {{ $t('addModifierGroup') }}
         </b-button>
         <AddChargingModal ref="AddChargingModal" :sortList.sync="sortList" :deleteList.sync="deleteList"></AddChargingModal>
     </div>
@@ -53,9 +53,9 @@
         data() {
             this.tableColumns = [
                 {key: 'sort', label: ''},
-                {key: 'name', label: '口味加料库名称'},
-                {key: 'optionListText', label: '口味加料库选项'},
-                {key: 'actions', label: '操作'},
+                {key: 'name', label: this.$t('chargeName')},
+                {key: 'optionListText', label: this.$t('modifierName')},
+                {key: 'actions', label: this.$t('actions')},
             ]
             return {
                 sortList: [],

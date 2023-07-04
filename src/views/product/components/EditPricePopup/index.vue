@@ -2,7 +2,7 @@
     <PSidebar
         class="p-sidebar"
         :visible.sync="visible"
-        title="价格修改"
+        :title="$t('priceChange')"
         :cancelFun="cancelFun"
     >
         <b-row class="d-flex justify-content-center">
@@ -31,9 +31,9 @@
                 visible: false,
                 activeIndex: 0,
                 tabArr: [
-                    {text: '按单规格餐品改价'},
-                    {text: '按餐品改价'},
-                    {text: '按菜单改价'},
+                    {text: this.$t('changeBySingle')},
+                    {text: this.$t('changeByMeal')},
+                    {text: this.$t('changeByMenu')},
                 ]
             }
         },
