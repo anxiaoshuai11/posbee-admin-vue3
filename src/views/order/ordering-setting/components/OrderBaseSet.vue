@@ -5,12 +5,12 @@
             <validation-observer #default="{ invalid }">
                 <LineTitle :title="$t('estimatedPickupTime')"></LineTitle>
                 <validation-provider #default="{ errors }" vid="estimatesTime" :name="$t('estimatesTime')"
-                    rules="positive|integer">
+                    rules="required|positive|integer">
                     <div>
                         <b-input-group :append="$t('minutes')" class="input-group-merge w-112 mt-2">
                             <!--时长-->
-                            <b-form-input type="number" id="estimatesTime" v-model="propertyPrarms.estimatesTime"
-                                :placeholder="$t('duration')" />
+                            <b-form-input type="text" id="estimatesTime" v-model="propertyPrarms.estimatesTime"
+                                :placeholder="$t('duration')" onkeyup="value = value.replace(/[^\d.]/g, '')" />
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </div>
@@ -38,8 +38,8 @@
                 <LineTitle :title="$t('numberManage')"></LineTitle>
                 <div class="d-flex align-items-center mt-2">
                     <div class="color333 mr-1"> {{ $t('template.numberManageTip') }} </div>
-                    <validation-provider #default="{ errors }" :name="$t('startNum')" rules="positive|integer|between:1,999">
-                        <b-form-input class="w-112" id="startNum" type="number" v-model="propertyPrarms.startNum"
+                    <validation-provider #default="{ errors }" :name="$t('number')" rules="required|positive|integer|between:1,999">
+                        <b-form-input class="w-112" id="startNum" type="text" v-model="propertyPrarms.startNum" onkeyup="value = value.replace(/[^\d.]/g, '')"
                             placeholder="1~999" />
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>

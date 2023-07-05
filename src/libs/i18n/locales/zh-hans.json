@@ -1061,5 +1061,6 @@
   "sizeOptions":"规格选项",
   "delSpecificTimeSure":"确认要删除该指定时间？",
   "Min":"Min",
-  "Max":"Max"
+  "Max":"Max",
+  "printerSetTips":"选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。"
 }

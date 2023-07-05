@@ -63,12 +63,12 @@
                         </el-date-picker>
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" md="3">
-                    <!-- 操作人 -->
+            <!--    <b-col cols="12" md="3">
+                    <!~~ 操作人 ~~>
                     <b-form-group label="操作人" label-for="input-default">
                         <b-form-input v-model="roots" :placeholder="$t('placeholder.enterOperator')" />
                     </b-form-group>
-                </b-col>
+                </b-col>-->
                 <b-col cols="12" md="4" sm="6">
                     <div class="ml-sm-0 mt-2">
                         <!--查询-->
@@ -185,7 +185,7 @@ export default {
             datePicker: [],
             refunDatePicker: [],
             totalData: [],
-            roots: '',
+            // roots: '', 搜索条件 操作人 本期不需要
             totalRows: 0,
             keyword: '',
             refundSn: '',

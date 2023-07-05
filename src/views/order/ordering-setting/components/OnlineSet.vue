@@ -18,7 +18,7 @@ export default{
     data() {
         return {
             tabArr: [
-                { text: this.$t('BaseSet')},
+                { text: this.$t('baseSetting')},
                 { text: this.$t('onlineSMSSetting')},
             ],
             activeIndex: 0

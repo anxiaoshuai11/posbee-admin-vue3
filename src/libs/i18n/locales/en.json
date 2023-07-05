@@ -1080,5 +1080,6 @@
   "sizeOptions":"Size",
   "delSpecificTimeSure":"确认要删除该指定时间？",
   "Min":"Min",
-  "Max":"Max"
+  "Max":"Max",
+  "printerSetTips":"By selecting an option, when ordering items from this category, the corresponding items will be printed in the following printer receipts."
 }

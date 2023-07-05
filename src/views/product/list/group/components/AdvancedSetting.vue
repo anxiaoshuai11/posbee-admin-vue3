@@ -71,7 +71,7 @@
             <b-row class="mt-20">
                 <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
                     <!-- 选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。 -->
-                    <div>{{ $t('printerReceipts') }}</div>
+                    <div>{{ $t('printerSetTips') }}</div>
                     <b-form-checkbox
                         class="mt-20"
                         v-for="item in kitchenCheckBox"

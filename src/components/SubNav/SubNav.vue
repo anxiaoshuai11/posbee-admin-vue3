@@ -80,6 +80,7 @@
               if(item.children?.length){
                 item.children?.map(child => {
                   child.active = false
+                  child.label = this.$t(`${child.label}`)
                   return child
                 })
               }
