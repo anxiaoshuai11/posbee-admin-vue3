@@ -42,9 +42,7 @@ export default {
     beforeRouteEnter(to, from, next) {
         if (from.name === 'product-recommend' || from.name === "product-list") {
             next(vm => {
-                setTimeout(() => {
-                    vm.$children[3].$refs.taxPopup.visible = true
-                }, 5000);
+                vm.$children[3].$refs.taxPopup.visible = true
             })
         }
         next()

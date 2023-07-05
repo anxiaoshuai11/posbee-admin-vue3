@@ -375,7 +375,6 @@ export default {
         getDefaultLangue() {
             language_list(this.userInfo.merchantId).then(res => {
                 this.langueOptions = res
-                console.log(res.length, '--------res-----length');
             })
             
         },
@@ -421,7 +420,6 @@ export default {
                 homePageImg: JSON.stringify(this.homeFileList),
                 orderPageImg: JSON.stringify(this.orderFileList)
             }
-            console.log(data, 'data');
             order_online_base_post(data).then(res => {
                 this.$message.success()
             })
