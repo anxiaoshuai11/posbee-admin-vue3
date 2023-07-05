@@ -10,16 +10,17 @@ export const orderAllStatus = {
         return {
             //订单状态
             orderStatusOPtions: [
-                { label: this.$t('allStates'), value: '' },
-                { label: this.$t('pendingOrder'), value: '1' },
-                { label: this.$t('receiveOrder'), value: '2' },
-                { label: this.$t('bebooked'), value: '3' },
-                { label: this.$t('inProduct'), value: '4' },
-                { label: this.$t('waitMeal'), value: '5' },
-                { label: this.$t('delivered'), value: '6' },
-                { label: this.$t('closed'), value: '7' },
-                { label: this.$t('completed'), value: '8' },
-                { label: this.$t('cancelled'), value: '9' },
+                { label: this.$t('allStates'), value: '' },     // 全部
+                { label: this.$t('pendingOrder'), value: '1' }, // 待接单
+                { label: this.$t('receiveOrder'), value: '2' }, // 已接单
+                { label: this.$t('bebooked'), value: '3' },     // 已预定
+                { label: this.$t('inProduct'), value: '4' },    // 制作中
+                { label: this.$t('waitMeal'), value: '5' },     // 待取餐
+                { label: this.$t('delivered'), value: '6' },    // 已取餐
+                { label: this.$t('closed'), value: '7' },       // 已关闭
+                { label: this.$t('completed'), value: '8' },    // 已完成
+                { label: this.$t('cancelled'), value: '9' },    // 已取消
+                { label: this.$t('inhand'), value: '10' },    // 处理中
             ],
             //支付方式
             payTypeOption: [

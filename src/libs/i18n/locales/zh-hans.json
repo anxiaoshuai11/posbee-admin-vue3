@@ -665,6 +665,7 @@
   "waitMeal": "待取餐",
   "delivered": "已取餐",
   "closed": "已关闭",
+  "inhand":"处理中",
   "completed": "已完成",
   "payInStore": "到店支付",
   "CardPoint": "CardPoint",
