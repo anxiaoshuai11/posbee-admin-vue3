@@ -90,7 +90,7 @@
                     <!-- Field: Mobile -->
                     <b-col cols="12">
                         <el-cascader ref="cascaderTag" class="w-100" v-model.sync="form.tags" :options="categoryArr"
-                            :props="props" :show-all-levels="false" v-if="showCascader" :placeholder="$t('addTag')"
+                            :props="props" :show-all-levels="false" collapse-tags v-if="showCascader" :placeholder="$t('addTag')"
                             @change="handleChange" @remove-tag="handleRemove"></el-cascader>
                         <!-- 展示标签 -->
                         <div class="d-flex align-items-center mt-2" v-if="selectedTags.length">
