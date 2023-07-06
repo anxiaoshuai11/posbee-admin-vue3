@@ -194,7 +194,7 @@ export default {
             packTable: [{ id: 1, type: '', packfee: "", packFeeType: "" }],
             packFeeEnable: true,
             tipEnable: true,
-            packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('beforeDiscount')],
+            packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('afterDiscount')],
         };
     },
     computed: {
@@ -257,7 +257,7 @@ export default {
             this.packTable[0].type = packFeeVO.packFeeType
             this.packTable[0].packFeeType = packFeeVO.packFeeType
 
-            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + packFeeVO.packFeeCents / 100 : (packFeeVO.packFeePercent * 100) + '%'
+            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + parseFloat((packFeeVO.packFeeCents / 100).toFixed(10)) : parseFloat((packFeeVO.packFeePercent * 100).toFixed(10)) + '%'
 
         },
         // 税名称 - 保存
