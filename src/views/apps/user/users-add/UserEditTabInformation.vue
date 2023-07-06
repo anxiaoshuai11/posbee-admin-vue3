@@ -89,7 +89,7 @@
                     <b-col cols="12">
                         <el-cascader ref="cascaderTag" class="w-100" v-model.sync="form.tagList" :options="categoryArr"
                             :props="props" :show-all-levels="false" collapse-tags v-if="showCascader"
-                            :placeholder="$t('addTag')" @change="handleChange"></el-cascader>
+                            :placeholder="$t('addTag')" @change="handleChange" @remove-tag="handleRemove"></el-cascader>
 
                         <!-- 展示标签 -->
                         <div class="d-flex align-items-center mt-2" v-if="form.tagList.length">
@@ -205,7 +205,7 @@ export default {
         },
         handleChange() {
             this.selectedTags = []
-            let arr = this.$refs.cascaderTag.getCheckedNodes({leafOnly:true})
+            let arr = this.$refs.cascaderTag.getCheckedNodes({ leafOnly: true })
             arr.map(el => {
                 let obj = {
                     value: el.value,
@@ -215,7 +215,12 @@ export default {
             })
             console.log(arr, 'select--');
 
-        }
+        },
+        handleRemove(tag) {
+            this.$nextTick(() => {
+                this.handleChange()
+            })
+        },
     },
 }
 </script>
