@@ -138,7 +138,7 @@ export default {
                 email: ""
             },
             categoryArr: [],
-            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false, checkStrictly: true },
+            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false },
             flag: false,
             showCascader: true,
             selectedTags: []
@@ -205,7 +205,7 @@ export default {
         },
         handleChange() {
             this.selectedTags = []
-            let arr = this.$refs.cascaderTag.getCheckedNodes()
+            let arr = this.$refs.cascaderTag.getCheckedNodes({leafOnly:true})
             arr.map(el => {
                 let obj = {
                     value: el.value,
@@ -213,6 +213,7 @@ export default {
                 }
                 this.selectedTags.push(obj)
             })
+            console.log(arr, 'select--');
 
         }
     },

@@ -70,7 +70,7 @@ export default {
                 tags: [],
             },
             categoryArr: [],
-            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false, checkStrictly: true  },
+            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false  },
             showCascader: true,
             selectedTags: []
         }
@@ -96,7 +96,7 @@ export default {
         },
         handleChange(val) {
             this.selectedTags = []
-            let arr = this.$refs.cascaderTag.getCheckedNodes()
+            let arr = this.$refs.cascaderTag.getCheckedNodes({leafOnly:true})
             arr.map(el => {
                 let obj = {
                     value: el.value,
