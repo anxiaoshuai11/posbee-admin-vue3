@@ -13,6 +13,15 @@ export function refund_list(data) {
     })
 }
 
+//根据退款id 获取积分记录
+export function refund_points(params) {
+    return request({
+        url: `order/refund/point/transaction`,
+        method: 'get',
+        params,
+    })
+}
+
 //退款
 export function order_refund_post(data) {
     return request({

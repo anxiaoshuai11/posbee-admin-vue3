@@ -51,8 +51,8 @@
                         </el-date-picker>
                     </b-form-group>
                 </b-col>
-                <b-col class="d-flex align-items-center flex-wrap">
-                    <!--退款时间-->
+                <!--    <b-col class="d-flex align-items-center flex-wrap">
+                    <!~~退款时间~~>
                     <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
                         @change="mobileDateChange">
                     </MobileDatePicker>
@@ -62,7 +62,7 @@
                             format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
                         </el-date-picker>
                     </b-form-group>
-                </b-col>
+                </b-col>-->
                 <!--    <b-col cols="12" md="3">
                     <!~~ 操作人 ~~>
                     <b-form-group label="操作人" label-for="input-default">
@@ -82,12 +82,6 @@
                         </b-button>
                     </div>
                 </b-col>
-
-            </b-row>
-
-
-            <b-row>
-
             </b-row>
         </b-form>
         <!-- table -->
@@ -138,38 +132,100 @@
             <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
         </div>
 
+        <!-- 退款详情 -->
         <Modal v-model="visible" :title="$t('refundDetails')" :confirmText="$t('confirmBtn')" @confirm="visible = false"
             @cancel="visible = false">
             <LineTitle :title="$t('refundOrderDetail')"></LineTitle>
-            <b-form @submit.prevent class="mt-1" inline>
+            <b-form @submit.prevent class="mt-1">
                 <b-row>
-                    <b-col cols="12" v-for="(item, index) in refundInfoForm" :key="index">
-                        <b-form-group :label="item.label" label-for="h-first-name" label-cols-md="3">
-                            <div v-if="item.prop === 'customerInfo'">{{ refundInfo.username }} (+ {{ refundInfo.mobile }})
+                    <b-col cols="12">
+                        <b-form-group :label="$t('refundNumber')" label-cols-md="2">
+                            <div class="mt-half"> {{ refundInfo.refundSn }}</div>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12">
+                        <b-form-group :label="$t('number')" label-cols-md="2">
+                            <div class="mt-half">{{ refundInfo.orderSort }}</div>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12">
+                        <b-form-group :label="$t('orderNumber')" label-cols-md="2">
+                            <div class="mt-half">{{ refundInfo.orderSn }}</div>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12">
+                        <b-form-group :label="$t('customerInfo')" label-cols-md="2">
+                            <div class="mt-half" v-if="refundInfo.username || refundInfo.mobile">
+                                {{ refundInfo.username }}(+ {{ refundInfo.mobile }})</div>
+                            <div class="mt-half" v-else>----</div>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12">
+                        <b-form-group :label="$t('refundStatus')" label-cols-md="2">
+                            <div class="mt-half">{{ selectDictLabel(refundOPtions, refundInfo.refundStatus) }}</div>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12">
+                        <b-form-group :label="$t('refundWay')" label-cols-md="2">
+                            <div class="mt-half">{{ selectDictLabel(payTypeOption, refundInfo.refundType) }}</div>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12">
+                        <b-form-group :label="$t('refundPrice')" label-cols-md="2">
+                            <div class="mt-half">${{ refundInfo.refundAmount / 100 }}</div>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12">
+                        <b-form-group :label="$t('pointDes')" label-cols-md="2">
+                            <div class="mt-half" v-for="(item, index) in refundInfo.points">
+                                <div v-if="item.earnType === 1"> {{ langReplace($t('rootActionIntegralAdd'),
+                                    [item.operatorName,
+                                    item.points,
+                                    item.note ? item.note : '']) }} </div>
+                                <div v-else-if="item.earnType === 2"> {{ langReplace($t('rootActionIngeReduce'),
+                                    [item.operatorName,
+                                    item.points,
+                                    item.note ? item.note : '']) }} </div>
+                                <div v-else-if="item.earnType === 3">{{ langReplace($t('orderGet'), [item.operatorName,
+                                item.points]) }}
+                                </div>
+                                <div v-else-if="item.earnType === 4"> {{ langReplace($t('orderDCF'), [item.operatorName,
+                                item.points]) }}
+                                </div>
+                                <div v-else-if="item.earnType === 5"> {{ langReplace($t('orderRefund'), [item.operatorName,
+                                item.points]) }}
+                                </div>
+                                <div v-else-if="item.earnType === 6"> {{ langReplace($t('orderDCFRefund'),
+                                    [item.operatorName, item.points])
+                                }}
+                                </div>
+                                <div v-else-if="item.earnType === 7">{{ langReplace($t('pointPast'), [item.points]) }}</div>
                             </div>
-                            <div v-else-if="item.prop === 'refundStatus'">{{ selectDictLabel(refundOPtions,
-                                refundInfo[item.prop]) }}</div>
-                            <div v-else-if="item.prop === 'refundType'">{{ selectDictLabel(payTypeOption,
-                                refundInfo[item.prop]) }}</div>
-                            <div v-else-if="item.prop === 'refundAmount'">${{ refundInfo[item.prop] / 100 }}</div>
-                            <div v-else-if="item.prop === 'createTime'">
-                                <span v-if="refundInfo[item.prop]">{{ refundInfo[item.prop] | formatAMPM() }}</span>
-                            </div>
-                            <div v-else>{{ refundInfo[item.prop] }}</div>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12">
+                        <b-form-group :label="$t('refundReason')" label-cols-md="2">
+                            <div class="mt-half">{{ refundInfo.refundReason }}</div>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12">
+                        <b-form-group :label="$t('creatTime')" label-cols-md="2">
+                            <div class="mt-half">{{ refundInfo.createTime | formatAMPM() }}</div>
                         </b-form-group>
                     </b-col>
                 </b-row>
             </b-form>
         </Modal>
 
-        <!-- 提示语 -->
+        <!-- 退款提示语 -->
         <showTipCallBack ref="showTipCallBack" :showTipCallBack="refundCallBackInfo"></showTipCallBack>
     </div>
 </template>
 <script>
 import {
     refund_list,
-    refund_retry
+    refund_retry,
+    refund_points
 } from '@/api/modules/order'
 import { mapState } from 'vuex'
 import { formatAMPM } from '@/utils/time'
@@ -217,17 +273,6 @@ export default {
                 { key: 'refundReason', label: this.$t('refundReason'), i18Label: 'refundReason', active: true },
                 { key: 'actions', label: this.$t('actions'), i18Label: 'actions' },
             ],
-            refundInfoForm: [
-                { label: this.$t('refundNumber'), prop: "refundSn" },
-                { label: this.$t('number'), prop: "orderSort" },
-                { label: this.$t('orderNumber'), prop: "orderSn" },
-                { label: this.$t('customerInfo'), prop: "customerInfo" },
-                { label: this.$t('refundStatus'), prop: "refundStatus" },
-                { label: this.$t('refundWay'), prop: "refundType" },
-                { label: this.$t('refundPrice'), prop: "refundAmount" },
-                { label: this.$t('pointDes'), prop: "" },
-                { label: this.$t('creatTime'), prop: "createTime" },
-            ],
             refundInfo: {},
             refundStatusOPtions: [
                 { label: this.$t('allStates'), value: '' },
@@ -257,19 +302,19 @@ export default {
             }
             return null
         },
-        //-- 退款时间
-        refundstartTime() {
-            if (this.refunDatePicker?.length) {
-                return this.refunDatePicker[0]?.getTime()
-            }
-            return null
-        },
-        refundendTime() {
-            if (this.refunDatePicker?.length) {
-                return this.refunDatePicker[1]?.getTime()
-            }
-            return null
-        },
+        //-- 退款时间 本期不要
+        // refundstartTime() {
+        //     if (this.refunDatePicker?.length) {
+        //         return this.refunDatePicker[0]?.getTime()
+        //     }
+        //     return null
+        // },
+        // refundendTime() {
+        //     if (this.refunDatePicker?.length) {
+        //         return this.refunDatePicker[1]?.getTime()
+        //     }
+        //     return null
+        // },
         refundstatus() {
             let obj = this.refundStatusOPtions.find(item => item.label === this.refundStatus.label)
             return obj?.value || ''
@@ -297,8 +342,8 @@ export default {
                 refundReason: this.refundReason,
                 createEndTime: this.endTime,
                 createStartTime: this.startTime,
-                refundStartTime: this.refundstartTime,
-                refundEndTime: this.refundendTime,
+                // refundStartTime: this.refundstartTime, 本期不需要
+                // refundEndTime: this.refundendTime, 本期不需要
                 pageVO: {
                     ...this.pagination
                 }
@@ -330,9 +375,13 @@ export default {
             this.getList()
         },
         handleDetail(val) {
-            this.visible = true
             this.refundInfo = val
+            refund_points({ refundId: val.refundId }).then(res => {
+                this.$set(this.refundInfo, 'points', res)
+            })
+            this.visible = true
         },
+
         refundRetry(val) {
 
             let data = {
@@ -342,12 +391,10 @@ export default {
             refund_retry(data).then(res => {
                 this.refundCallBackInfo = res
                 console.log(res, 'cshi1');
-                // this.$refs.showTipCallBack.showtip = true
                 this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
             }).catch(err => {
                 this.refundCallBackInfo = err
                 console.log(err, 'cshi1');
-                // this.$refs.showTipCallBack.showtip = true
                 this.$store.commit('order/SET_infoData_POPUP', { visible: false })
             })
         },
@@ -401,5 +448,9 @@ export default {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.mt-half {
+    margin-top: 0.5rem;
 }
 </style>
