@@ -221,7 +221,7 @@ export default {
                         showSubmitLoading(false)
                         if (curPage.includes('list')) {
                             this.$parent.getCustomerList()
-                        }else{
+                        } else {
                             this.$parent.$parent.getCustomerDetail()
                         }
                         hideModal()
@@ -277,7 +277,7 @@ export default {
         },
         deleteTags(tag) {
             this.showCascader = false
-            this.form.tags.splice(this.form.tags.indexOf(tag), 1);
+            this.form.tags.splice(this.form.tags.indexOf(tag.value), 1);
             this.selectedTags.splice(this.selectedTags.indexOf(tag), 1);
             this.$nextTick(() => {
                 this.showCascader = true

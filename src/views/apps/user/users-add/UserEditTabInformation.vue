@@ -197,8 +197,8 @@ export default {
         onEnd() { },
         deleteTags(tag) {
             this.showCascader = false
-            this.form.tagList.splice(this.form.tagList.indexOf(tag), 1);
-            this.selectedTags.splice(this.form.tagList.indexOf(tag), 1);
+            this.form.tagList.splice(this.form.tagList.indexOf(tag.value), 1);
+            this.selectedTags.splice(this.selectedTags.indexOf(tag), 1);
             this.$nextTick(() => {
                 this.showCascader = true
             })
