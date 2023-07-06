@@ -5,7 +5,7 @@
             <LineTitle :title="$t('liftPrice')"></LineTitle>
             <validation-provider #default="{ errors }" name="minOrderAmount" rules="postivedigits">
                 <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
-                    <b-form-input type="number" v-model="minOrderAmount" />
+                    <b-form-input type="text" v-model="minOrderAmount" onkeyup="value = value.replace(/[^\d.]/g, '')" />
                 </b-input-group>
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -13,7 +13,7 @@
             <LineTitle :title="$t('maxRange')" class="mt-2"></LineTitle>
             <validation-provider #default="{ errors }" name="maxDeliveryRange" rules="postivedigits">
                 <b-input-group append="miles" class="input-group-merge w-220 mt-2">
-                    <b-form-input type="number" v-model="maxDeliveryRange" />
+                    <b-form-input type="text" v-model="maxDeliveryRange" onkeyup="value = value.replace(/[^\d.]/g, '')" />
                 </b-input-group>
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -64,8 +64,8 @@
                         <validation-provider #default="{ errors }" name="deliveryRange" vid="deliveryRange"
                             rules="required|postivedigits">
                             <b-input-group append="miles" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="number" v-model="list.deliveryRange" id="deliveryRange"
-                                    @blur="handleRangeChange" />
+                                <b-form-input type="text" v-model="list.deliveryRange" id="deliveryRange"
+                                    @blur="handleRangeChange" onkeyup="value = value.replace(/[^\d.]/g, '')" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
@@ -73,7 +73,7 @@
                         <validation-provider #default="{ errors }" name="deliveryFee" vid="deliveryFee"
                             rules="required|positive|integer">
                             <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="number" v-model="list.deliveryFee" id="deliveryFee" />
+                                <b-form-input type="text" v-model="list.deliveryFee" id="deliveryFee" onkeyup="value = value.replace(/[^\d.]/g, '')" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
@@ -82,7 +82,7 @@
                         <validation-provider #default="{ errors }" name="deliveryTime" vid="deliveryTime"
                             rules="required|positive|integer">
                             <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="number" v-model="list.deliveryTime" id="deliveryTime" />
+                                <b-form-input type="text" v-model="list.deliveryTime" id="deliveryTime" onkeyup="value = value.replace(/[^\d.]/g, '')" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>

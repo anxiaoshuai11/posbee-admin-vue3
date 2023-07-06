@@ -1,5 +1,5 @@
 <template>
-    <div >
+    <div>
         <div class="default-card">
             <div class="w-100 px-40 pt-40">
                 <SubTitle :title="$t('pay')"></SubTitle>
@@ -38,6 +38,14 @@ export default {
     },
     created() {
         this.activeIndex = this.$route.params?.tabIndex
+    },
+    beforeRouteEnter(to, from, next) {
+        if (from.name === 'product-recommend' || from.name === "product-list") {
+            next(vm => {
+                vm.$children[3].$refs.taxPopup.visible = true
+            })
+        }
+        next()
     }
 }
 

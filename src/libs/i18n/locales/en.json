@@ -685,6 +685,7 @@
   "waitMeal":"Order Ready",
   "delivered":"Picked up",
   "closed":"Closed",
+  "inhand":"处理中",
   "completed":"Completed",
   "payInStore":"Pay at Store",
   "CardPoint":"CardPoint",

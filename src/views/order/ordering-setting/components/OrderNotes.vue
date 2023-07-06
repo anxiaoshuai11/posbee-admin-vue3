@@ -79,7 +79,7 @@ export default {
             let params = {
                 merchantId: this.userInfo.merchantId,
                 fastNoteEnable: this.fastNoteEnable,
-                itemNoteEnbale: this.itemNoteEnable,
+                itemNoteEnable: this.itemNoteEnable,
                 updateQuickTabsDTOList: tags
             }
             order_online_base_post({

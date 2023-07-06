@@ -63,7 +63,7 @@
                         </el-date-picker>
                     </b-form-group>
                 </b-col>
-            <!--    <b-col cols="12" md="3">
+                <!--    <b-col cols="12" md="3">
                     <!~~ 操作人 ~~>
                     <b-form-group label="操作人" label-for="input-default">
                         <b-form-input v-model="roots" :placeholder="$t('placeholder.enterOperator')" />
@@ -92,7 +92,7 @@
         </b-form>
         <!-- table -->
         <div>
-            <b-table class="mt-40" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
+            <b-table class="mt-40" :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
                 no-sort-reset hover :empty-text="$t('tableNoData')">
                 <template v-slot:head(check)="{ item }">
                     <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
@@ -122,7 +122,12 @@
                 <template #cell(refundType)="{ item }">
                     {{ selectDictLabel(payTypeOption, item.refundType) }}
                 </template>
-                <template #cell(refundAmount)="{ item }"> $ {{ item.refundAmount / 100 }}</template>
+                <template #cell(refundAmount)="{ item }">
+                    <div class="ws-noWrp">$ {{ item.refundAmount / 100 }}</div>
+                </template>
+                <template #cell(refundReason)="{ item }">
+                    <div class="refund_reason_class">{{ item.refundReason }}</div>
+                </template>
                 <template #cell(actions)="{ item }">
                     <b-button variant="flat-primary" class="p-0" @click="handleDetail(item)">{{ $t('details') }}</b-button>
                     <b-button v-if="item.refundStatus === 3" variant="flat-primary" @click="refundRetry(item)">{{
@@ -142,8 +147,10 @@
                         <b-form-group :label="item.label" label-for="h-first-name" label-cols-md="3">
                             <div v-if="item.prop === 'customerInfo'">{{ refundInfo.username }} (+ {{ refundInfo.mobile }})
                             </div>
-                            <div v-else-if="item.prop === 'refundStatus'">{{ selectDictLabel(refundOPtions, refundInfo[item.prop]) }}</div>
-                            <div v-else-if="item.prop === 'refundType'">{{ selectDictLabel(payTypeOption, refundInfo[item.prop]) }}</div>
+                            <div v-else-if="item.prop === 'refundStatus'">{{ selectDictLabel(refundOPtions,
+                                refundInfo[item.prop]) }}</div>
+                            <div v-else-if="item.prop === 'refundType'">{{ selectDictLabel(payTypeOption,
+                                refundInfo[item.prop]) }}</div>
                             <div v-else-if="item.prop === 'refundAmount'">${{ refundInfo[item.prop] / 100 }}</div>
                             <div v-else-if="item.prop === 'createTime'">
                                 <span v-if="refundInfo[item.prop]">{{ refundInfo[item.prop] | formatAMPM() }}</span>
@@ -385,5 +392,12 @@ export default {
 
 .defalut-card {
     background-color: #fff;
+}
+
+.refund_reason_class {
+    width: 6rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 </style>

@@ -1,8 +1,8 @@
 <template>
   <div>
     <!-- class="table_1" -->
-    <b-table :items="tableData" :responsive="tableData.length > 1" :fields="tableColumns" show-empty primary-key="id" class="ws-noWrp"
-      :empty-text="$t('tableNoData')">
+    <b-table :items="tableData" :responsive="tableData.length > 1" :fields="tableColumns" show-empty primary-key="id"
+      class="ws-noWrp" :empty-text="$t('tableNoData')">
       <template v-slot:head(check)="{ item }">
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
@@ -46,18 +46,27 @@
       </template>
       <template #cell(actions)="{ item }">
         <div class="ws-noWrp">
+          <!-- 详情 -->
           <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }}</b-button>
+          <!-- 更多 -->
           <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')"
             v-if="item.payStatus !== 5 || item.refundStatus == 3">
-            <b-dropdown-item v-if="item.orderStatus === 1" @click="receiveOrderBtn(item.orderId)">{{ $t('received')
-            }}</b-dropdown-item>
-            <b-dropdown-item v-if="item.orderStatus === 1 || item.payStatus === 1"
-              @click="cancelOrderBtn(item.orderId)">{{
-                $t('cancelReceive') }}</b-dropdown-item>
-            <b-dropdown-item v-if="item.payStatus === 2 || item.refundStatus === '1'" @click="refundBtn(item)">{{
-              $t('refunded') }}</b-dropdown-item>
-            <b-dropdown-item v-if="item.refundStatus == 3" @click="refundRetry(item)">{{ $t('refundRetry')
-            }}</b-dropdown-item>
+            <!-- 接单 -->
+            <b-dropdown-item v-if="item.orderStatus === 1" @click="receiveOrderBtn(item.orderId)">
+              {{ $t('received') }}
+            </b-dropdown-item>
+            <!-- 取消接单 -->
+            <b-dropdown-item v-if="item.orderStatus === 1 || item.payStatus === 1" @click="cancelOrderBtn(item.orderId)">
+              {{ $t('cancelReceive') }}
+            </b-dropdown-item>
+            <!-- 退款 -->
+            <b-dropdown-item v-if="item.payStatus === 2 || item.payStatus === 4" @click="refundBtn(item)">
+              {{ $t('refunded') }}
+            </b-dropdown-item>
+            <!-- 退款重试 -> 退款失败才会显示 -->
+            <b-dropdown-item v-if="item.refundStatus == 3 || item.payStatus === 6" @click="refundRetry(item)">
+              {{ $t('refundRetry') }}
+            </b-dropdown-item>
 
           </b-dropdown>
         </div>
@@ -128,7 +137,7 @@ export default {
     };
   },
   computed: {
-    ...mapState('user', ['userInfo']),
+    ...mapState('user', ['userInfo'])
   },
   mounted() {
     this.$store.commit('order/SET_infoData_POPUP', { visible: false })
@@ -227,5 +236,6 @@ export default {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}</style>
+}
+</style>
 
