@@ -359,6 +359,8 @@ export default {
         checkboxChangeFun() {
         },
         paginationFun(val) {
+            this.isCheckAll = false
+            this.tableChecked = []
             this.queryParams.pageVO = val
             this.getCustomerList()
         },

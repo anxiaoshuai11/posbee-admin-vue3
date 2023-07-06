@@ -184,6 +184,8 @@ export default {
       this.getList()
     },
     paginationFun(val) {
+      this.isCheckAll = false
+      this.tableChecked = []
       this.pagination = val
       this.getList()
     },

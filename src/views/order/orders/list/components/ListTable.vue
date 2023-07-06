@@ -72,7 +72,7 @@
         </div>
       </template>
     </b-table>
-    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => $bus.$emit('updateOrderList', val)" />
+    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
     <!-- 详情弹层 -->
     <DetailModal ref="detailModal" :formData="list"></DetailModal>
@@ -223,6 +223,11 @@ export default {
         this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} })
       })
     },
+    paginationFun(val){
+      this.isCheckAll = false
+      this.tableChecked = []
+      this.$bus.$emit('updateOrderList', val)
+    }
 
   }
 }
