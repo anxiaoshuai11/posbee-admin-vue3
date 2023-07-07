@@ -1,5 +1,5 @@
 <template>
-    <div :class="[isDetailModal ? 'detailModal': '']">
+    <div :class="[isDetailModal ? 'detailModal' : '']">
         <LineTitle :title="$t('orderDetail')"></LineTitle>
         <b-form @submit.prevent>
             <b-row>
@@ -35,21 +35,16 @@
                         <div class="mt-half">{{ selectDictLabel(orderStatusOPtions, formData.orderStatus) }}</div>
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
+                <b-col cols="12" v-if="formData.orderType !== 1">
                     <b-form-group :label="$t('foodCode')" :label-cols-md="colsMd">
                         <div class="mt-half" v-if="formData.ticketNum">{{ formData.ticketNum }}</div>
                         <div v-else class="mt-half">----</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
-                    <b-form-group :label="$t('pickupTime')" :label-cols-md="colsMd">
-                        <b-input-group class="input-group-merge">
-                            <b-input-group-prepend is-text v-if="formData.oldEstimatesTime">
-                                <div id="popover-time" class="popover-icon ml-8"></div>
-                            </b-input-group-prepend>
-                            <div class="mt-half" v-if="formData.estimatesTime">
-                                {{ formData.estimatesTime | formatAMPM() }}</div>
-                        </b-input-group>
+                    <b-form-group :label="$t('pickupTime')" label-cols-md="3">
+                        <div class="mt-half" v-if="formData.estimatesTime">
+                            {{ formData.estimatesTime | formatAMPM() }}</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
@@ -60,13 +55,19 @@
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 4">
-                    <b-form-group label="收获信息" label-cols-md="3">
+                    <b-form-group :label="$t('harvestInfo')" label-cols-md="3">
                         <div class="mt-half"> {{ formData.address }}</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 4">
-                    <b-form-group label="预计送达时间" label-cols-md="3">
-                        <div class="mt-half"> ---- </div>
+                    <b-form-group :label="$t('estimatedDeliveryTime')" :label-cols-md="colsMd">
+                        <b-input-group class="input-group-merge">
+                            <b-input-group-prepend is-text v-if="formData.oldEstimatesTime">
+                                <div id="popover-time" class="popover-icon ml-8"></div>
+                            </b-input-group-prepend>
+                            <div class="mt-half" v-if="formData.estimatesTime">
+                                {{ formData.estimatesTime | formatAMPM() }}</div>
+                        </b-input-group>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
@@ -195,8 +196,8 @@ export default {
             type: Boolean,
             default: false
         },
-        colsMd:{
-            type:[Number,String],
+        colsMd: {
+            type: [Number, String],
             default: 2
         }
     },
