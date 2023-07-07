@@ -22,7 +22,7 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('orderWay')" :label-cols-md="colsMd">
-                        <div class="mt-half">{{ $t('onlineOrder') }}</div>
+                        <div class="mt-half">{{ selectDictLabel(orderChanelOptions, formData.orderChannel) }}</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
@@ -35,31 +35,31 @@
                         <div class="mt-half">{{ selectDictLabel(orderStatusOPtions, formData.orderStatus) }}</div>
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" v-if="formData.orderType !== 1">
+                <b-col cols="12">
                     <b-form-group :label="$t('foodCode')" :label-cols-md="colsMd">
-                        <div class="mt-half" v-if="formData.ticketNum">{{ formData.ticketNum }}</div>
+                        <div class="mt-half" v-if="formData.orderType !== 1">{{ formData.ticketNum }}</div>
                         <div v-else class="mt-half">----</div>
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
+                <b-col cols="12" v-if="formData.orderType === 3 || formData.orderType === 4">
                     <b-form-group :label="$t('pickupTime')" label-cols-md="3">
                         <div class="mt-half" v-if="formData.estimatesTime">
                             {{ formData.estimatesTime | formatAMPM() }}</div>
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" v-if="formData.orderType === 2 || formData.orderType === 3">
+                <b-col cols="12" v-if="formData.orderType === 3 || formData.orderType === 4">
                     <b-form-group :label="$t('cancatInfo')" :label-cols-md="colsMd">
                         <div class="mt-half" v-if="formData.username || formData.mobile">
                             {{ formData.username }}(+ {{ formData.mobile }})</div>
                         <div class="mt-half" v-else>----</div>
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" v-if="formData.orderType === 4">
+                <b-col cols="12" v-if="formData.orderType === 2">
                     <b-form-group :label="$t('harvestInfo')" label-cols-md="3">
                         <div class="mt-half"> {{ formData.address }}</div>
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" v-if="formData.orderType === 4">
+                <b-col cols="12" v-if="formData.orderType === 2">
                     <b-form-group :label="$t('estimatedDeliveryTime')" :label-cols-md="colsMd">
                         <b-input-group class="input-group-merge">
                             <b-input-group-prepend is-text v-if="formData.oldEstimatesTime">
@@ -77,7 +77,8 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('paymentMethods')" :label-cols-md="colsMd">
-                        <div class="mt-half">{{ selectDictLabel(payTypeOption, formData.payType) }}</div>
+                        <div class="mt-half" v-if="formData.payType">{{ selectDictLabel(payTypeOption, formData.payType) }}</div>
+                        <div v-else class="mt-half">----</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">

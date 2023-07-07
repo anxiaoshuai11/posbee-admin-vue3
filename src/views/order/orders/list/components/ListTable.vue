@@ -24,7 +24,7 @@
         <div class="color999" v-if="data.item.accountMobile">+{{ data.item.accountMobile }}</div>
       </template>
       <template #cell(orderWay)="data">
-        <div>{{ $t('onlineOrder') }}</div>
+        <div>{{ selectDictLabel(orderChanelOptions, data.item.orderChannel) }}</div>
       </template>
       <template #cell(orderStatus)="data">
         <div v-if="data.item.refundStatus == '3'">{{ selectDictLabel(refundOPtions, data.item.refundStatus) }}

@@ -1084,5 +1084,7 @@
   "Max":"Max",
   "printerSetTips":"By selecting an option, when ordering items from this category, the corresponding items will be printed in the following printer receipts.",
   "estimatedDeliveryTime":"Estimated delivery time",
-  "harvestInfo":"收获信息"
+  "harvestInfo":"收获信息",
+  "orderByPos":"门店POS点餐",
+  "uberEats":"第三方外卖"
 }

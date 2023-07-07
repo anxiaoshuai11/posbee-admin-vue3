@@ -674,7 +674,7 @@
   "refunding": "退款中",
   "rebates": "部分退款",
   "fullRefund": "全部退款",
-  "onlineOrder": "在线点单",
+  "onlineOrder": "在线点餐",
   "received": "接单",
   "cancelReceive": "取消订单",
   "refunded": "退款",
@@ -1065,5 +1065,7 @@
   "Max":"Max",
   "printerSetTips":"选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。",
   "estimatedDeliveryTime":"预计送达时间",
-  "harvestInfo":"收获信息"
+  "harvestInfo":"收获信息",
+  "orderByPos":"门店POS点餐",
+  "uberEats":"第三方外卖"
 }
