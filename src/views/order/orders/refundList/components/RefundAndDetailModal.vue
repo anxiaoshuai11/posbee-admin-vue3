@@ -11,7 +11,8 @@
                                 rules="required|pricelimit">
                                 <b-form-group :label="$t('refundPrice')">
                                     <b-input-group>
-                                        <b-form-input id="refundPrice" type="number" v-model="refundAmount" />
+                                        <b-form-input id="refundPrice" type="number" v-model="refundAmount"
+                                            @keydown="(e) => priceKeydpwn(e)" />
                                         <b-input-group-append>
                                             <b-button variant="outline-primary" @click="handleMaxReturn">
                                                 {{ $t('upToReturn') }}
@@ -137,12 +138,12 @@ export default {
         this.$extend('pricelimit', {
             validate: (val) => {
                 if (this.refunInfo.balanceAmount) {
-                    return val <= parseFloat((this.refunInfo.balanceAmount / 100).toFixed(10)) && val >= 0 ? true : false
+                    return val <= parseFloat((this.refunInfo.balanceAmount / 100).toFixed(10)) && val > 0 ? true : false
                 } else if (this.formData.subTotal) {
-                    return val <= parseFloat((this.formData.subTotal / 100).toFixed(10)) && val >= 0 ? true : false
+                    return val <= parseFloat((this.formData.subTotal / 100).toFixed(10)) && val > 0 ? true : false
                 }
             },
-            //最大值不能为0
+            // 不能超过最多可退金额
             message: 'Field invalid'
         })
     },
@@ -154,7 +155,6 @@ export default {
                 orderId: val.orderId
             }
             order_list_detail(data).then(res => {
-                console.log(res, '退款详情页');
                 if (res) {
                     this.formData = this.transObjValue(res)
                     if (res.payType == 1) {
@@ -186,6 +186,20 @@ export default {
                 }
             })
             return obj
+        },
+        priceKeydpwn(e) {
+            const reg = /^[0-9]{1,6}(\.[0-9]{1,2})?$/
+            const key = e.key
+            let price = this.refundAmount
+            // 允许数字、小数点、退格、删除和箭头键
+            if (!/^[0-9.]$/.test(key) && key !== "Backspace" && key !== "Delete" && key !== "ArrowLeft" && key !== "ArrowRight") {
+                // 阻止默认事件和传播
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            if (!reg.test(price)) {
+                this.refundAmount = ''
+            }
         },
         //获取退款信息
         getRefundInfo(params) {
@@ -347,4 +361,5 @@ export default {
     ::v-deep #payForm .col-form-label {
         text-align: right !important;
     }
-}</style>
+}
+</style>
