@@ -3,9 +3,10 @@
         <validation-observer #default="{ invalid }">
             <!-- 起送价 -->
             <LineTitle :title="$t('liftPrice')"></LineTitle>
-            <validation-provider #default="{ errors }" name="minOrderAmount" rules="postivedigits">
+            <validation-provider #default="{ errors }" name="minOrderAmount" rules="">
                 <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
-                    <b-form-input type="text" v-model="minOrderAmount" onkeyup="value = value.replace(/[^\d.]/g, '')" />
+                    <b-form-input type="text" v-model="minOrderAmount" onkeyup="value = value.replace(/[^\d.]/g, '')"
+                        @keydown="(e) => handleInput(e)" @focus="unPriceFormat" @blur="priceFormat" />
                 </b-input-group>
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -71,9 +72,11 @@
                         </validation-provider>
                         <LineTitle :title="$t('deliveryFee')" class="mt-2"></LineTitle>
                         <validation-provider #default="{ errors }" name="deliveryFee" vid="deliveryFee"
-                            rules="required|positive|integer">
+                            rules="required|postiveinteger">
                             <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="text" v-model="list.deliveryFee" id="deliveryFee" onkeyup="value = value.replace(/[^\d.]/g, '')" />
+                                <b-form-input type="number" v-model="list.deliveryFee" id="deliveryFee"
+                                    onkeyup="value = (/^\d{1,5}$/).test(value) ? value : value.slice(0,5)" />
+                                <!-- @blur="deliveryFeeBlur" @focus="deliveryFoucs" -->
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
@@ -82,7 +85,8 @@
                         <validation-provider #default="{ errors }" name="deliveryTime" vid="deliveryTime"
                             rules="required|positive|integer">
                             <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="text" v-model="list.deliveryTime" id="deliveryTime" onkeyup="value = value.replace(/[^\d.]/g, '')" />
+                                <b-form-input type="text" v-model="list.deliveryTime" id="deliveryTime"
+                                    onkeyup="value = value.replace(/[^\d.]/g, '')" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
@@ -107,6 +111,7 @@ import {
 import { mapState } from 'vuex'
 import { gmapApi } from 'vue2-google-maps'
 import ScopeItem from "./ScopeItem.vue"
+import { positiveIntegerFractionalPart } from '@/utils/validators'
 
 export default {
     components: {
@@ -166,6 +171,63 @@ export default {
 
     },
     methods: {
+        handleInput(e) {
+            positiveIntegerFractionalPart(e, this.minOrderAmount)
+
+            setTimeout(() => {
+                const reg = /^\d{1,6}(\.\d{1,2})?$/   //  /^\d{1,5}(\.\d{0,3})?$/
+
+                // ^[1-9]\\d{0,11}(\\.\\d{1,2})?$|^0(\\.\\d{1,2})?$ // 允许12位整数，2位小数的金额 不能输入以0开头
+                // /^\d{1,9}$|^\d{1,9}[.]\d{1,2}$/ ， /^\d{1,9}(\.\d{1,2})?$/   小数点前9位 小数点后2位 不允许负数
+                let price = this.minOrderAmount + ''
+                if (!reg.test(price)) {
+                    this.minOrderAmount = this.minOrderAmount.slice(0, 6);
+                }
+            }, 0)
+
+        },
+        unPriceFormat() {
+            let str = String(this.minOrderAmount)
+            if (str.includes(',')) {
+                this.minOrderAmount = str.replace(/,/g, '')
+            }
+        },
+        priceFormat() {
+            let num1 = '', num2 = ''
+            let val = String(this.minOrderAmount)
+            console.log(val);
+
+            if (val && val.includes('.')) {
+                num1 = val.split('.')[0]
+                num2 = '.' + val.split('.')[1]
+            } else if (val) {
+                num1 = val
+                num2 = ''
+            }
+            num1 = num1.replace(/(?=\B(\d{3})+$)/g, ',')
+            this.minOrderAmount = num1 + num2
+        },
+        handleKeydown(e) {
+            // setTimeout(() => {
+            let num = this.list.deliveryFee
+            const reg = /^\d{1,6}(\.\d{1,2})?$/
+            const key = e.key
+            if (!reg.test(num) && key != 'Backspace') {
+                console.log(num, 'num---?????????');
+                e.preventDefault();
+                e.stopPropagation();
+            } else {
+                console.log(num, 'num---');
+
+            }
+            // }, 0);
+        },
+        // deliveryFeeBlur() { // 金额转化
+        //     this.list.deliveryFee = this.list.deliveryFee.replace(/(?=\B(\d{3})+$)/g, ',')
+        // },
+        // deliveryFoucs() {
+        //     this.list.deliveryFee = this.list.deliveryFee ? this.list.deliveryFee.replace(/,/g, '') : ''
+        // },
         //地图初始化
         initMap() {
             let { address, city, state, zipCode } = this.merchantDetail
@@ -191,7 +253,7 @@ export default {
         circleChange(val) {
             // this.editRadius = parseFloat((val * 0.00062137).toFixed(2))  // 米转英里
             console.log((val * 0.00062), '33', (val * 0.00062).toFixed(2));
-            this.list.deliveryRange =  parseFloat((val * 0.00063).toFixed(2))
+            this.list.deliveryRange = parseFloat((val * 0.00063).toFixed(2))
         },
         //编辑地图初始化
         singleMap(val) {
@@ -240,10 +302,8 @@ export default {
             // }).catch(e => { })
         },
         handleRangeChange(val) {
-                this.editRadius = Number((val.target.value * 1600).toFixed(2))
-                console.log(val.target.value, 'blur---', this.editRadius);
-
-
+            this.editRadius = Number((val.target.value * 1600).toFixed(2))
+            console.log(val.target.value, 'blur---', this.editRadius);
         },
         //获取数据
         getDeliver() {
@@ -258,11 +318,12 @@ export default {
         },
         //保存
         saveIntervalBtn() {
+            let price = String(this.minOrderAmount).includes(',') ? this.minOrderAmount.replace(/,/g, '') : this.minOrderAmount
             let data = {
                 merchantId: this.userInfo.merchantId,
                 maxDeliveryRange: this.maxDeliveryRange,
                 deliveryOptionDTOList: this.deliveryOptionDTOList,
-                minOrderAmount: this.minOrderAmount,
+                minOrderAmount: Number(price),
                 maxDeliveryRange: this.maxDeliveryRange
             }
             delivery_post(data).then(res => {
@@ -326,7 +387,9 @@ export default {
                 this.getDeliver()
             })
         },
-    }
+    },
+    //  /(?=\B(\d{3})+$)/g
+
 }
 </script>
 
