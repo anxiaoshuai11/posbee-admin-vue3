@@ -214,7 +214,7 @@ export default {
                 { label: this.$t('deliveryFee'), prop: "deliveryFee" },
                 { label: this.$t('convFee'), prop: "convFee" },
                 { label: this.$t('displayNamePopover'), prop: "transactionFee" },
-                { label: this.$t('amount'), prop: "subTotal" },
+                { label: this.$t('total'), prop: "subTotal" },
             ]
         };
     },
