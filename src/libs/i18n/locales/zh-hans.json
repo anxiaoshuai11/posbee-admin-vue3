@@ -396,7 +396,8 @@
     "relatedOrderNumber": "请输入相关订单号信息",
     "refundAndOrderNumber": "请输入退款单号、订单号",
     "refundReason": "请输入退款原因",
-    "enterOperator": "请输入操作人"
+    "enterOperator": "请输入操作人",
+    "floorNumber":"如: 楼号/楼层"
   },
   "enterDeviceCodeMobile": "输入接收设备码的手机号码",
   "confirm": {
@@ -1064,5 +1065,7 @@
   "estimatedDeliveryTime":"预计送达时间",
   "harvestInfo":"收获信息",
   "orderByPos":"门店POS点餐",
-  "uberEats":"第三方外卖"
+  "uberEats":"第三方外卖",
+  "detailAddress":"详细地址",
+  "houseNumber":"Apt/Suite/Floor"
 }

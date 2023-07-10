@@ -48,7 +48,7 @@
                         </validation-provider>
                     </b-col>
                     <!-- city -->
-                    <b-col cols="12" md="6" lg="4">
+                    <!-- <b-col cols="12" md="6" lg="4">
                         <validation-provider #default="{ errors }" :name="$t('city')" vid="city" rules="required">
                             <b-form-group :label="$t('city')" label-for="city">
                                 <b-form-input id="city" v-model="form.city" :class="errors.length > 0 ? 'is-invalid' : null"
@@ -56,15 +56,15 @@
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
-                    </b-col>
+                    </b-col> -->
                     <!-- state -->
-                    <b-col cols="12" md="6" lg="4">
+                    <!-- <b-col cols="12" md="6" lg="4">
                         <b-form-group :label="$t('state')" label-for="state">
                             <b-form-select id="state" v-model="form.state" :options="stateOptions" />
                         </b-form-group>
-                    </b-col>
+                    </b-col> -->
                     <!-- 邮编 -->
-                    <b-col cols="12" md="6" lg="4">
+                    <!-- <b-col cols="12" md="6" lg="4">
                         <validation-provider #default="{ errors }" :name="$t('zipCode')" vid="zipCode" rules="required">
                             <b-form-group :label="$t('zipCode')" label-for="zipCode">
                                 <b-form-input id="zipCode" v-model="form.zipCode"
@@ -72,13 +72,22 @@
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
-                    </b-col>
+                    </b-col> -->
 
                     <b-col cols="12" md="6" lg="4">
                         <validation-provider #default="{ errors }" :name="$t('address')" vid="address" rules="required">
-                            <b-form-group label="详细地址" label-for="address">
+                            <b-form-group :label="$t('detailAddress')" label-for="address">
                                 <b-form-input id="address" v-model="form.address"
-                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('address')" />
+                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('detailAddress')" />
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </b-form-group>
+                        </validation-provider>
+                    </b-col>
+                    <b-col cols="12" md="6" lg="4">
+                        <validation-provider #default="{ errors }" :name="$t('address')" vid="houseNum" rules="required">
+                            <b-form-group :label="$t('houseNumber')" label-for="houseNum">
+                                <b-form-input id="houseNum" v-model="form.address"
+                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('placeholder.floorNumber')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
@@ -91,14 +100,15 @@
                         </b-form-group>
                     </b-col>
 
-                    <b-col cols="12" md="6" lg="4">
+                    <!-- <b-col cols="12" md="6" lg="4">
                         <b-form-group :label="$t('tax')" label-for="tax">
                             <b-input-group append="%">
                                 <b-form-input id="tax" v-model="form.tax" :placeholder="$t('tax')" />
                             </b-input-group>
                         </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="6" lg="4">
+                    </b-col> -->
+                    <!-- 销售码 -->
+                    <!-- <b-col cols="12" md="6" lg="4">
                         <validation-provider #default="{ errors }" :name="$t('saleCode')" vid="saleCode">
                             <b-form-group :label="$t('saleCode')" label-for="saleCode">
                                 <b-form-input id="saleCode" v-model="form.saleCode"
@@ -106,9 +116,9 @@
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
-                    </b-col>
+                    </b-col> -->
                 </b-row>
-                <b-row>
+                <!-- <b-row>
                     <b-col cols="12" md="6" lg="4">
                         <validation-provider #default="{ errors }" :name="$t('placeId')" vid="placeId">
                             <b-form-group :label="$t('placeId')" label-for="placeId">
@@ -118,7 +128,7 @@
                             </b-form-group>
                         </validation-provider>
                     </b-col>
-                </b-row>
+                </b-row> -->
 
                 <!-- Header: Personal Info -->
                 <div class="d-flex mt-1">
