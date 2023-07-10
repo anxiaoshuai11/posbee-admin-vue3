@@ -11,8 +11,8 @@
                                 rules="required|pricelimit">
                                 <b-form-group :label="$t('refundPrice')">
                                     <b-input-group>
-                                        <b-form-input id="refundPrice" type="number" v-model="refundAmount"
-                                            @keydown="(e) => priceKeydpwn(e)" />
+                                        <b-form-input id="refundPrice" type="text" v-model="refundAmount"
+                                            @keydown="(e) => priceKeydpwn(e)" @blur="priceBlur" @focus="priceFocus" />
                                         <b-input-group-append>
                                             <b-button variant="outline-primary" @click="handleMaxReturn">
                                                 {{ $t('upToReturn') }}
@@ -90,6 +90,7 @@ import showTipCallBack from './RefundToolTip.vue'
 import { quick_online_post } from '@/api/modules/pay'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { formatAMPM } from '@/utils/time'
+import { positiveIntegerFractionalPart } from '@/utils/validators'
 
 import Details from '../../components/Details'
 
@@ -188,17 +189,36 @@ export default {
             return obj
         },
         priceKeydpwn(e) {
-            const reg = /^[0-9]{1,6}(\.[0-9]{1,2})?$/
-            const key = e.key
-            let price = this.refundAmount
-            // 允许数字、小数点、退格、删除和箭头键
-            if (!/^[0-9.]$/.test(key) && key !== "Backspace" && key !== "Delete" && key !== "ArrowLeft" && key !== "ArrowRight") {
-                // 阻止默认事件和传播
-                e.preventDefault();
-                e.stopPropagation();
+            positiveIntegerFractionalPart(e, this.refundAmount)
+
+            setTimeout(() => {
+                const reg = /^\d{1,6}(\.\d{1,2})?$/   //  /^\d{1,5}(\.\d{0,3})?$/
+
+                // ^[1-9]\\d{0,11}(\\.\\d{1,2})?$|^0(\\.\\d{1,2})?$ // 允许12位整数，2位小数的金额 不能输入以0开头
+                // /^\d{1,9}$|^\d{1,9}[.]\d{1,2}$/ ， /^\d{1,9}(\.\d{1,2})?$/   小数点前9位 小数点后2位 不允许负数
+                let price = this.refundAmount + ''
+                if (!reg.test(price)) {
+                    this.refundAmount = this.refundAmount.slice(0, 6)
+                }
+            }, 0)
+        },
+        priceBlur() {  //失焦时金额格式化
+            let num1 = '', num2 = ''
+            let val = this.refundAmount + ''
+            if (val && val.includes('.')) {
+                num1 = val.split('.')[0]
+                num2 = '.' + val.split('.')[1]
+            } else if (val) {
+                num1 = val
+                num2 = ''
             }
-            if (!reg.test(price)) {
-                this.refundAmount = ''
+            num1 = num1.replace(/(?=\B(\d{3})+$)/g, ',')
+            this.refundAmount = num1 + num2
+        },
+        priceFocus() {
+            let str = String(this.refundAmount)
+            if (str.includes(',')) {
+                this.refundAmount = str.replace(',', '')
             }
         },
         //获取退款信息
@@ -236,10 +256,12 @@ export default {
                 if (!success) {
                     return
                 }
+                let price = this.refundAmount.includes(',') ? this.refundAmount.replace(/,/g, '') : this.refundAmount
+                let price2num = parseFloat(price)
                 let data = {
                     merchantId: this.userInfo.merchantId,
                     orderId: this.formData.orderId,
-                    refundAmount: parseFloat((this.refundAmount * 100).toFixed(10)),
+                    refundAmount: parseFloat((price2num * 100).toFixed(10)),
                     refundChannel: this.channel,
                     reasonId: this.refundReason.id,
                     refundText: this.refundReason.name === this.$t('otherReason') ? this.otherRefundReason : this.refundReason.name,

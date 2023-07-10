@@ -191,9 +191,9 @@ export default {
       list: [],
       isToday: true,
       tableColumns: [
-        { key: 'userName', label: 'Name' },
-        { key: 'mobile', label: 'Mobile' },
-        { key: 'checkInTime', label: 'CheckIn Time' },
+        { key: 'userName', label: this.$t('userName') },
+        { key: 'mobile', label: this.$t('mobile') },
+        { key: 'checkInTime', label: this.$t('signInTime') },
         {
           key: 'finishTime',
           label: 'Finish Time',
