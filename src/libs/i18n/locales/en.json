@@ -760,7 +760,7 @@
   "maxRange":"Maximum Delivery Distance",
   "deliverArea":"Delivery Range",
   "editDelivery":"Edit Range",
-  "deliveryTime":"Estimated Delivery Time",
+  "deliveryTime":"Estimated Delivery Time(including meal preparation time)",
   "batchActions":"Bulk Operations",
   "customerType":"Type",
   "integral":"Points",

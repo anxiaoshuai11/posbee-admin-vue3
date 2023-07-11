@@ -739,7 +739,7 @@
   "maxRange": "配送范围最大距离",
   "deliverArea": "配送范围",
   "editDelivery": "编辑范围",
-  "deliveryTime": "配送时长",
+  "deliveryTime": "配送时长（含餐品准备时间）",
   "batchActions": "批量操作",
   "customerType": "客户类型",
   "integral": "积分",
