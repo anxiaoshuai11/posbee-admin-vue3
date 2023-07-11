@@ -36,7 +36,7 @@
                 <div v-if="usageType === 'charging'" class="mt-40">
                     <div v-if="usageArr.length">
                         <!-- 关联了 <span class="num">{{usageArr.length}}</span> 个餐品 -->
-                        <div>{{ langReplace(this.$t('linkNumMeal'), String(materialNameList.length)) }}</div>
+                        <div>{{ langReplace(this.$t('linkNumMeal'), String(usageArr.length)) }}</div>
                         <div class="mt-20 font-weight-bolder" v-for="item in usageArr" :key="item.mealId">
                             {{item.name}}
                         </div>
