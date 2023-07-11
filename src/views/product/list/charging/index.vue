@@ -126,7 +126,7 @@ export default {
                 this.totalRows = res.total
                 this.tableData = res.list?.map(item => {
                     item.optionTextArr = item.optionList.map(obj => {
-                        return `${obj.name}(¥${obj.price / 100})`
+                        return `${obj.name}($${obj.price / 100})`
                     })
                     return item
                 })
