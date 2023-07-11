@@ -18,4 +18,5 @@ export default new VueI18n({
   locale: localStorage.getItem('posbee_lang') || 'en',
   fallbackLocale: 'en',
   messages: loadLocaleMessages(),
+  silentTranslationWarn:true // 去掉i18n警告
 })

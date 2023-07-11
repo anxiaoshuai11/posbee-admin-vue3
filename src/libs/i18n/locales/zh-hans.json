@@ -118,7 +118,6 @@
   "inStoreMode": "到店方式",
   "independentArrival": "自主到店",
   "reservationOrder": "预约订单",
-  "checkInTime": "签到时间",
   "restoreTime": "恢复预约",
   "restoreReservationTime": "恢复预约时间",
   "newReservation": "新建预约",
@@ -386,7 +385,7 @@
     "inputchargeName": "请输入口味加料库名称",
     "inputDes": "输入描述",
     "inputEmail": "请输入邮箱",
-    "nameMobileAndOrder": "请输入客户名称/电话或者订单号",
+    "nameMobileAndOrder": "请输入客户名称/电话/订单号",
     "inputMobile": "请输入手机号码",
     "enterBlackMobile": "必填，请输入加入黑名单手机号",
     "enterBlackReason": "必填，请输入加入黑名单的原因",
@@ -397,7 +396,8 @@
     "relatedOrderNumber": "请输入相关订单号信息",
     "refundAndOrderNumber": "请输入退款单号、订单号",
     "refundReason": "请输入退款原因",
-    "enterOperator": "请输入操作人"
+    "enterOperator": "请输入操作人",
+    "floorNumber":"如: 楼号/楼层"
   },
   "enterDeviceCodeMobile": "输入接收设备码的手机号码",
   "confirm": {
@@ -478,7 +478,6 @@
   "send": "发送",
   "batchAdd": "批量新增",
   "customerContacts": "客户信息",
-  "customerInformation": "客户信息",
   "saveChanges": "保存",
   "errorFetchingUserData": "获取用户信息失败",
   "chat": "聊天",
@@ -674,7 +673,7 @@
   "refunding": "退款中",
   "rebates": "部分退款",
   "fullRefund": "全部退款",
-  "onlineOrder": "在线点单",
+  "onlineOrder": "在线点餐",
   "received": "接单",
   "cancelReceive": "取消订单",
   "refunded": "退款",
@@ -696,7 +695,6 @@
   "subtotal": "小计",
   "deliveryFee": "配送费",
   "convFee": "平台费用",
-  "amount": "总计",
   "refundNumber": "退款单号",
   "refundOrderDetail": "退款订单详情",
   "refundSuccess": "退款处理成功",
@@ -1063,5 +1061,11 @@
   "delSpecificTimeSure":"确认要删除该指定时间？",
   "Min":"Min",
   "Max":"Max",
-  "printerSetTips":"选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。"
+  "printerSetTips":"选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。",
+  "estimatedDeliveryTime":"预计送达时间",
+  "harvestInfo":"收获信息",
+  "orderByPos":"门店POS点餐",
+  "uberEats":"第三方外卖",
+  "detailAddress":"详细地址",
+  "houseNumber":"Apt/Suite/Floor"
 }

@@ -173,7 +173,7 @@ export default {
                     //价格为0的不显示价格
                     item.optionListText = item.optionList?.map(option => {
                         option.price = Number(option.price)
-                        return option.price ? `${option.name}(¥${option.price / 100})` : option.name
+                        return option.price ? `${option.name}($${option.price / 100})` : option.name
                     }).join('、')
                     return item
                 })

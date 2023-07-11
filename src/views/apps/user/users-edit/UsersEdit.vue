@@ -90,8 +90,8 @@
                     <!-- Field: Mobile -->
                     <b-col cols="12">
                         <el-cascader ref="cascaderTag" class="w-100" v-model.sync="form.tags" :options="categoryArr"
-                            :props="props" :show-all-levels="false" collapse-tags v-if="showCascader"
-                            :placeholder="$t('addTag')" @change="handleChange"></el-cascader>
+                            :props="props" :show-all-levels="false" collapse-tags v-if="showCascader" :placeholder="$t('addTag')"
+                            @change="handleChange" @remove-tag="handleRemove"></el-cascader>
                         <!-- 展示标签 -->
                         <div class="d-flex align-items-center mt-2" v-if="selectedTags.length">
                             <div class="color333 ml-50 mr-1">已选择</div>
@@ -150,7 +150,7 @@ export default {
             visible: false,
             emailCheck: true,
             categoryArr: [],
-            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false, checkStrictly: true },
+            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false },
             showCascader: true,
             selectedTags: []
         }
@@ -221,7 +221,7 @@ export default {
                         showSubmitLoading(false)
                         if (curPage.includes('list')) {
                             this.$parent.getCustomerList()
-                        }else{
+                        } else {
                             this.$parent.$parent.getCustomerDetail()
                         }
                         hideModal()
@@ -266,7 +266,7 @@ export default {
         },
         handleChange() {
             this.selectedTags = []
-            let arr = this.$refs.cascaderTag.getCheckedNodes()
+            let arr = this.$refs.cascaderTag.getCheckedNodes({ leafOnly: true })
             arr.map(el => {
                 let obj = {
                     value: el.value,
@@ -277,10 +277,15 @@ export default {
         },
         deleteTags(tag) {
             this.showCascader = false
-            this.form.tags.splice(this.form.tags.indexOf(tag), 1);
+            this.form.tags.splice(this.form.tags.indexOf(tag.value), 1);
             this.selectedTags.splice(this.selectedTags.indexOf(tag), 1);
             this.$nextTick(() => {
                 this.showCascader = true
+            })
+        },
+        handleRemove(tag) {
+            this.$nextTick(() => {
+                this.handleChange()
             })
         },
         onEnd() { },

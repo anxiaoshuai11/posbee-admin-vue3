@@ -105,35 +105,31 @@ export default {
                     let json_child = {}
                     for (const key in zh_json) {
                         if (key.includes('.')) { // 是否是嵌套json
-                            json_child[key] = zh_json[key]
+                            json_child[key] = JSON.parse(JSON.stringify(zh_json[key]))
                             delete zh_json[key]
                         }
                     }
                     for (const key in json_child) {
-                        console.log(key, 'key-------');
                         let name = key.split('.')[0]  // templete
                         let name_key = key.split('.')[1] // reply
                         let find = false
                         if(zh_json[name]){
                             find = true
-                           
-                            console.log(name, 'name--');
-                    
+                                               
                             if(!zh_json[name][name_key]){
-                                zh_json[name][name_key] = json_child[key]
+                                zh_json[name][name_key] = JSON.parse(JSON.stringify(json_child[key]))
                             }
                             delete json_child[key]
-                            console.log(zh_json[name], 'zh_json[name]', zh_json);
 
                         }
                         if(!find){
                             find = false
                             zh_json[name] = {}
-                            console.log(name, 'name---!');
+                            zh_json[name][name_key] = JSON.parse(JSON.stringify(json_child[key]))
                         }
                         
                     }
-                    // console.log(json_child, 'json_child',zh_json);
+                    console.log(json_child, 'json_child',zh_json);
                 };
                 reader.readAsArrayBuffer(f);
             };

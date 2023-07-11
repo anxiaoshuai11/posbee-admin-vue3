@@ -48,7 +48,7 @@
                         </validation-provider>
                     </b-col>
                     <!-- city -->
-                    <b-col cols="12" md="6" lg="4">
+                    <!-- <b-col cols="12" md="6" lg="4">
                         <validation-provider #default="{ errors }" :name="$t('city')" vid="city" rules="required">
                             <b-form-group :label="$t('city')" label-for="city">
                                 <b-form-input id="city" v-model="form.city" :class="errors.length > 0 ? 'is-invalid' : null"
@@ -56,15 +56,15 @@
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
-                    </b-col>
+                    </b-col> -->
                     <!-- state -->
-                    <b-col cols="12" md="6" lg="4">
+                    <!-- <b-col cols="12" md="6" lg="4">
                         <b-form-group :label="$t('state')" label-for="state">
                             <b-form-select id="state" v-model="form.state" :options="stateOptions" />
                         </b-form-group>
-                    </b-col>
+                    </b-col> -->
                     <!-- 邮编 -->
-                    <b-col cols="12" md="6" lg="4">
+                    <!-- <b-col cols="12" md="6" lg="4">
                         <validation-provider #default="{ errors }" :name="$t('zipCode')" vid="zipCode" rules="required">
                             <b-form-group :label="$t('zipCode')" label-for="zipCode">
                                 <b-form-input id="zipCode" v-model="form.zipCode"
@@ -72,13 +72,22 @@
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
-                    </b-col>
+                    </b-col> -->
 
                     <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('address')" vid="address" rules="required">
-                            <b-form-group label="详细地址" label-for="address">
-                                <b-form-input id="address" v-model="form.address"
-                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('address')" />
+                        <validation-provider #default="{ errors }" :name="$t('address')" vid="address" rules="">
+                            <b-form-group :label="$t('detailAddress')" label-for="address">
+                                <b-form-input id="address" v-model="form.address" readonly @click="handleFocus"
+                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('detailAddress')" />
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </b-form-group>
+                        </validation-provider>
+                    </b-col>
+                    <b-col cols="12" md="6" lg="4">
+                        <validation-provider #default="{ errors }" :name="$t('floor')" vid="houseNum" rules="required">
+                            <b-form-group :label="$t('houseNumber')" label-for="houseNum">
+                                <b-form-input id="houseNum" v-model="form.floor"
+                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('placeholder.floorNumber')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
@@ -91,14 +100,15 @@
                         </b-form-group>
                     </b-col>
 
-                    <b-col cols="12" md="6" lg="4">
+                    <!-- <b-col cols="12" md="6" lg="4">
                         <b-form-group :label="$t('tax')" label-for="tax">
                             <b-input-group append="%">
                                 <b-form-input id="tax" v-model="form.tax" :placeholder="$t('tax')" />
                             </b-input-group>
                         </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="6" lg="4">
+                    </b-col> -->
+                    <!-- 销售码 -->
+                    <!-- <b-col cols="12" md="6" lg="4">
                         <validation-provider #default="{ errors }" :name="$t('saleCode')" vid="saleCode">
                             <b-form-group :label="$t('saleCode')" label-for="saleCode">
                                 <b-form-input id="saleCode" v-model="form.saleCode"
@@ -106,9 +116,9 @@
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
-                    </b-col>
+                    </b-col> -->
                 </b-row>
-                <b-row>
+                <!-- <b-row>
                     <b-col cols="12" md="6" lg="4">
                         <validation-provider #default="{ errors }" :name="$t('placeId')" vid="placeId">
                             <b-form-group :label="$t('placeId')" label-for="placeId">
@@ -118,7 +128,7 @@
                             </b-form-group>
                         </validation-provider>
                     </b-col>
-                </b-row>
+                </b-row> -->
 
                 <!-- Header: Personal Info -->
                 <div class="d-flex mt-1">
@@ -155,6 +165,8 @@
                 </b-row>
             </b-form>
         </validation-observer>
+
+        <AddressSelectModal ref="addressModal" @handleConfirm="handleConfirm"></AddressSelectModal>
     </div>
 </template>
 
@@ -163,33 +175,16 @@ import AWS from 'aws-sdk'
 import { getAwsSts, getDict } from '@/api/modules/common'
 import { addMerchant, setLastMerchant, getMerchantList } from '@/api/modules/merchant'
 import state_json from '@/utils/states_titlecase.json'
-import {
-    BRow,
-    BCol,
-    BForm,
-    BFormGroup,
-    BFormTimepicker,
-    BInputGroupAppend,
-    BFormInput,
-    BListGroup,
-    BAvatar,
-    BInputGroup,
-    BFormTags,
-    BFormRadio,
-    BListGroupItem,
-    BFormRadioGroup,
-    BMedia,
-    BFormCheckboxGroup, BFormSelect,
-    BButton,
-} from 'bootstrap-vue'
+import AddressSelectModal from "./AddressMaps.vue"
+import { BFormSelect } from 'bootstrap-vue'
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
-import { required, email } from '@validations'
+
 import DaySet from '@/components/BusinessHours/DaySet'
 import WeekSet from '@/components/BusinessHours/WeekSet'
 
 import flatPickr from 'vue-flatpickr-component'
 import { ref } from '@vue/composition-api'
-import vSelect from 'vue-select'
+
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
 import { getMerchantDetail } from '@/api/modules/merchant'
 import { dateFormate } from '@/utils/time'
@@ -197,30 +192,12 @@ import { businessHours } from '@/mixins/businessHours'
 
 export default {
     components: {
-        BRow,
-        BInputGroupAppend,
-        BAvatar,
-        BInputGroup,
         BFormSelect,
-        BListGroup,
-        BListGroupItem,
-        BCol,
-        BForm,
-        BFormTags,
-        BFormGroup,
-        BFormTimepicker,
-        BMedia,
-        flatPickr,
-        BFormRadio,
-        BFormInput,
-        vSelect,
-        BFormRadioGroup,
-        BFormCheckboxGroup,
         ValidationProvider,
         ValidationObserver,
-        BButton,
         DaySet,
-        WeekSet
+        WeekSet,
+        AddressSelectModal
     },
     mixins: [businessHours],
     data() {
@@ -237,13 +214,14 @@ export default {
                 address: '',
                 contactMobile: '',
                 timeZone: '',
-                tax: '',
+                // tax: '',
                 businessTime: [],
-                saleCode: '',
-                placeId: '',
-                city: '',
-                zipCode: '',
-                state: '',
+                // saleCode: '',
+                // placeId: '',
+                // city: '',
+                // zipCode: '',
+                state: '', // 州
+                floor:'' // 楼层
             },
             timezoneOptions: [],
             weekDayOptions: [],
@@ -306,6 +284,10 @@ export default {
         },
         addMerchant() {
             this.$refs.addForm.validate().then(success => {
+                console.log(this.form, 'this.form-------data');
+                let state = document.getElementsByClassName('region')
+                console.log(state, 'state---');
+                return
                 if (!success) {
                     return
                 }
@@ -387,6 +369,16 @@ export default {
                 //跟新virtualMobile字段
                 this.$store.commit('user/UPDATE_VIRTUALMOBILE', res.businessMobile)
             }
+        },
+        handleFocus(){
+            this.$refs.addressModal.visible = true
+        },
+        handleConfirm(val){
+            console.log(val, '=====', val.adr_address);
+            this.form.address = val.formatted_address
+            this.form.state = val.adr_address
+            
+            this.$refs.addressModal.visible = false
         }
     },
     // setup() {

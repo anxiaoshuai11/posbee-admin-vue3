@@ -24,7 +24,7 @@
         <div class="color999" v-if="data.item.accountMobile">+{{ data.item.accountMobile }}</div>
       </template>
       <template #cell(orderWay)="data">
-        <div>{{ $t('onlineOrder') }}</div>
+        <div>{{ selectDictLabel(orderChanelOptions, data.item.orderChannel) }}</div>
       </template>
       <template #cell(orderStatus)="data">
         <div v-if="data.item.refundStatus == '3'">{{ selectDictLabel(refundOPtions, data.item.refundStatus) }}
@@ -42,7 +42,8 @@
         <div>{{ selectDictLabel(mealTypeOPtions, data.item.orderType) }}</div>
       </template>
       <template #cell(payType)="data">
-        <div>{{ selectDictLabel(payTypeOption, data.item.payType) }}</div>
+        <div v-if="data.item.payStatus != 1">{{ selectDictLabel(payTypeOption, data.item.payType) }}</div>
+        <div v-else>----</div>
       </template>
       <template #cell(actions)="{ item }">
         <div class="ws-noWrp">
@@ -72,7 +73,7 @@
         </div>
       </template>
     </b-table>
-    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="(val) => $bus.$emit('updateOrderList', val)" />
+    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
     <!-- 详情弹层 -->
     <DetailModal ref="detailModal" :formData="list"></DetailModal>
@@ -223,6 +224,11 @@ export default {
         this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} })
       })
     },
+    paginationFun(val){
+      this.isCheckAll = false
+      this.tableChecked = []
+      this.$bus.$emit('updateOrderList', val)
+    }
 
   }
 }

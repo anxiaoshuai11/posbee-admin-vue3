@@ -10,8 +10,8 @@
                         @click="searchBtnFun">
                         {{ $t('query') }}
                     </b-button>
-                    <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary"
-                        @click="kewords = ''">{{ $t('reset') }}
+                    <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary" @click="kewords = ''">{{
+                        $t('reset') }}
                     </b-button>
                 </b-col>
             </b-row>
@@ -26,12 +26,14 @@
                 <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
             </template>
             <template #cell(name)="{ item }">
-                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">{{ item.name }}</b-link>
+                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">{{ item.name
+                }}</b-link>
             </template>
             <template #cell(actions)="{ item }">
                 <div class="ws-noWrp">
-                    <b-button variant="flat-primary" class="p-0" @click="editFun(item)">{{$t('edit')}}</b-button>
-                    <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">{{$t('delete')}}</b-button>
+                    <b-button variant="flat-primary" class="p-0" @click="editFun(item)">{{ $t('edit') }}</b-button>
+                    <b-button variant="flat-primary" class="p-0 ml-24"
+                        @click="deleteFun([item.id])">{{ $t('delete') }}</b-button>
                 </div>
             </template>
         </b-table>
@@ -150,6 +152,8 @@ export default {
             })
         },
         paginationFun(val) {
+            this.isCheckAll = false
+            this.tableChecked = []
             this.pagination = val
             this.menuTableList()
         },

@@ -405,7 +405,8 @@
     "relatedOrderNumber":"Please enter the related order number information",
     "refundAndOrderNumber":"Please enter the refund order number/order number",
     "refundReason":"请输入退款原因",
-    "enterOperator":"请输入操作人"
+    "enterOperator":"请输入操作人",
+    "floorNumber":"如: 楼号/楼层"
   },
   "enterDeviceCodeMobile": "Please enter the phone number",
 
@@ -495,7 +496,6 @@
   "send": "Send",
   "batchAdd": "Batch Add",
   "customerContacts": "Customer Contacts",
-  "customerInformation": "Customer Information",
   "saveChanges": "Save Changes",
   "errorFetchingUserData": "Error fetching user data",
   "chat": "Chat Log",
@@ -716,7 +716,6 @@
   "subtotal":"Subtotal",
   "deliveryFee":"Delivery Fee",
   "convFee":"Convenience Fee",
-  "amount":"Total",
   "refundNumber":"Refund order number",
   "refundOrderDetail":"Refund Order Details",
   "refundSuccess":"Refund Processed Successfully",
@@ -979,7 +978,7 @@
   "maxNoAt0":"最多可选份数不能为0",
   "maxNoLessMin":"最多可选份数不能小于最少可选份数",
   "importImg":"Drag and drop image here or <em>click to upload</em>",
-  "importFile":"将图片拖到此处，或<em>点击上传</em>",
+  "importFile":"Drag an File here or <em>click to upload</em>.",
   "fileFormatError":"上传文件格式不正确",
   "fileSizeLimit":"上传文件大小不能超过 {xx}MB!",
   "submiting":"提交中",
@@ -1082,5 +1081,11 @@
   "delSpecificTimeSure":"确认要删除该指定时间？",
   "Min":"Min",
   "Max":"Max",
-  "printerSetTips":"By selecting an option, when ordering items from this category, the corresponding items will be printed in the following printer receipts."
+  "printerSetTips":"By selecting an option, when ordering items from this category, the corresponding items will be printed in the following printer receipts.",
+  "estimatedDeliveryTime":"Estimated delivery time",
+  "harvestInfo":"收获信息",
+  "orderByPos":"门店POS点餐",
+  "uberEats":"第三方外卖",
+  "detailAddress":"详细地址",
+  "houseNumber":"Apt/Suite/Floor"
 }

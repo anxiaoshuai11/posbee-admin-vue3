@@ -41,10 +41,10 @@ export const orderAllStatus = {
             //就餐方式 orderType
             mealTypeOPtions: [
                 { label: this.$t('all'), value: '' },
-                { label: this.$t('dine'), value: '1' },
-                { label: this.$t('pickup'), value: '2' },
-                { label: this.$t('carPickUp'), value: '3' },
-                { label: this.$t('delivery'), value: '4' },
+                { label: this.$t('dine'), value: '1' },  // 堂食
+                { label: this.$t('delivery'), value: '2' }, // 自营外卖
+                { label: this.$t('pickup'), value: '3' }, // 门店自提
+                { label: this.$t('carPickUp'), value: '4' }, // 车道自提
             ],
             //退款状态
             refundOPtions: [
@@ -52,6 +52,13 @@ export const orderAllStatus = {
                 { label: this.$t('fullRefund'), value: '2' },
                 { label: this.$t('refundFailed'), value: '3' },
             ],
+            // 点餐渠道
+            orderChanelOptions:[
+                { label: this.$t('onlineOrder'), value: '1' }, // 在线点餐
+                { label: this.$t('delivery'), value: '2' }, // 自营外卖
+                { label: this.$t('pickup'), value: '3' },  // 门店自提
+                { label: this.$t('carPickUp'), value: '3' },  // 车道自提
+            ]
         };
     },
 }

@@ -30,7 +30,7 @@
                     <b-col cols="12">
                         <el-cascader ref="cascaderTag" class="w-100" v-model.sync="form.tags" :options="categoryArr"
                             :props="props" :show-all-levels="false" collapse-tags v-if="showCascader"
-                            :placeholder="$t('addTag')" @visible-change="handleChange"></el-cascader>
+                            :placeholder="$t('addTag')" @change="handleChange" @remove-tag="handleRemove"></el-cascader>
 
                         <!-- 展示标签 -->
                         <div class="d-flex align-items-center mt-2" v-if="form.tags.length">
@@ -70,7 +70,7 @@ export default {
                 tags: [],
             },
             categoryArr: [],
-            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false, leaf: 'leaf' },
+            props: { multiple: true, value: 'tagId', label: 'tagName', children: 'tagList', emitPath: false  },
             showCascader: true,
             selectedTags: []
         }
@@ -95,24 +95,27 @@ export default {
             })
         },
         handleChange(val) {
-            if (!val) {
-                let arr = this.$refs.cascaderTag.getCheckedNodes()
-                arr.map(el => {
-                    let obj = {
-                        value: el.value,
-                        label: el.label
-                    }
-                    this.selectedTags.push(obj)
-                })
-            }
-
+            this.selectedTags = []
+            let arr = this.$refs.cascaderTag.getCheckedNodes({leafOnly:true})
+            arr.map(el => {
+                let obj = {
+                    value: el.value,
+                    label: el.label
+                }
+                this.selectedTags.push(obj)
+            })
         },
         deleteTags(tag) {
             this.showCascader = false
-            this.form.tags.splice(this.form.tags.indexOf(tag), 1);
-            this.selectedTags.splice(this.form.tags.indexOf(tag), 1);
+            this.form.tags.splice(this.form.tags.indexOf(tag.value), 1);
+            this.selectedTags.splice(this.selectedTags.indexOf(tag), 1);
             this.$nextTick(() => {
                 this.showCascader = true
+            })
+        },
+        handleRemove(tag) {
+            this.$nextTick(() => {
+                this.handleChange()
             })
         },
         onEnd() { },

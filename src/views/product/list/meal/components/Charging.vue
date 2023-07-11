@@ -76,7 +76,7 @@
             initData(newVal) {
                 this.sortList = (newVal.materialAssList || []).map((item, index) => {
                     let optionListText = item.optionList?.map(obj => {
-                        return `${obj.name}(¥${Number(obj.price) / 100})`
+                        return `${obj.name}($${Number(obj.price) / 100})`
                     }).join('、')
                     return {
                         ...item,
