@@ -54,7 +54,7 @@
                             </template>
                             <template #cell(assMeal)="{ item }">
                                 <div>{{ item.assMeal || '—' }}</div>
-                                <div class="color999" v-if="item.assMeal">{{ this.langReplace(this.$t('howNumSameItems'), [item.ids.length]) }}</div>
+                                <div class="color999" v-if="item.assMeal">{{ langReplace($t('howNumSameItems'), [item.ids.length]) }}</div>
                             </template>
                             <template #cell(importState)="{ item }">
                                 <span v-if="item.importState === 1">{{ $t('noFound') }}</span>
