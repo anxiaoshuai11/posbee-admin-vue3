@@ -26,7 +26,7 @@ export default {
     data() {
         return {
             visible: false,
-            center: {},
+            center: { lat: 40.71643, lng: -74.00666 },
             address: '',
             currentPlace: '',
             map: null
@@ -41,28 +41,33 @@ export default {
                 setTimeout(() => {
                     this.initMap()
                 }, 50);
-                console.log(newVal, '-----------newVal----------');
+            }
+            if (!newVal) {
+                let pacContainer = document.getElementsByClassName('pac-container')
+                Object.values(pacContainer).forEach(el => {
+                    el.style.zIndex = '-999'
+                })
             }
         }
     },
     mounted() {
-        this.geolocate()
+        // this.geolocate()
 
     },
     methods: {
-        geolocate() {
-            navigator.geolocation.getCurrentPosition(position => {
-                this.center = {
-                    lat: +position.coords.latitude,
-                    lng: +position.coords.longitude
-                }
-            })
-        },
+        // geolocate() {
+        //     navigator.geolocation.getCurrentPosition(position => {
+        //         this.center = {
+        //             lat: +position.coords.latitude,
+        //             lng: +position.coords.longitude
+        //         }
+        //     })
+        // },
         initMap() {
             const options = {
-                fields: ['all', 'formatted_address', 'geometry', 'name', 'address_components'],
+                fields: ['formatted_address', 'geometry', 'name', 'address_components'],
                 strictBounds: false,
-                types: ["establisthment", 'geocode']
+                types: ["establisthment", 'geocode', "(cities)"]
             }
 
             this.$refs.mapRef.$mapPromise.then(map => {
@@ -70,7 +75,7 @@ export default {
                 const input = document.getElementById('pac-input')
                 input.addEventListener('click', function () {
                     let pacContainer = document.getElementsByClassName('pac-container')
-                    Object.values(pacContainer).forEach(el =>{
+                    Object.values(pacContainer).forEach(el => {
                         el.style.zIndex = '10000'
                     })
                 })

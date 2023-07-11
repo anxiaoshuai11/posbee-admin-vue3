@@ -71,16 +71,16 @@
               {{ userData.businessMobile }}
             </td>
           </tr> -->
-                    <tr>
+               <!--     <tr>
                         <th class="pb-50">
                             <feather-icon icon="MapPinIcon" class="mr-75" />
-                            <!--Address-->
+                            <!~~Address~~>
                             <span class="font-weight-bold">{{ $t('city') }}</span>
                         </th>
                         <td class="pb-50 text-capitalize">
                             {{ userData.city }}
                         </td>
-                    </tr>
+                    </tr>-->
                     <tr>
                         <th class="pb-50">
                             <feather-icon icon="MapPinIcon" class="mr-75" />
@@ -91,16 +91,16 @@
                             {{ userData.state }}
                         </td>
                     </tr>
-                    <tr>
+                 <!--   <tr>
                         <th class="pb-50">
                             <feather-icon icon="MapPinIcon" class="mr-75" />
-                            <!--Address-->
+                            <!~~Address~~>
                             <span class="font-weight-bold">{{ $t('zipCode') }}</span>
                         </th>
                         <td class="pb-50 text-capitalize">
                             {{ userData.zipCode }}
                         </td>
-                    </tr>
+                    </tr>-->
                     <tr>
                         <th class="pb-50">
                             <feather-icon icon="MapPinIcon" class="mr-75" />

@@ -87,7 +87,8 @@
                         <validation-provider #default="{ errors }" :name="$t('floor')" vid="houseNum" rules="required">
                             <b-form-group :label="$t('houseNumber')" label-for="houseNum">
                                 <b-form-input id="houseNum" v-model="form.floor"
-                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('placeholder.floorNumber')" />
+                                    :class="errors.length > 0 ? 'is-invalid' : null"
+                                    :placeholder="$t('placeholder.floorNumber')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
@@ -221,7 +222,7 @@ export default {
                 // city: '',
                 // zipCode: '',
                 state: '', // 州
-                floor:'' // 楼层
+                floor: '' // 楼层
             },
             timezoneOptions: [],
             weekDayOptions: [],
@@ -284,10 +285,6 @@ export default {
         },
         addMerchant() {
             this.$refs.addForm.validate().then(success => {
-                console.log(this.form, 'this.form-------data');
-                let state = document.getElementsByClassName('region')
-                console.log(state, 'state---');
-                return
                 if (!success) {
                     return
                 }
@@ -370,14 +367,15 @@ export default {
                 this.$store.commit('user/UPDATE_VIRTUALMOBILE', res.businessMobile)
             }
         },
-        handleFocus(){
+        handleFocus() {
             this.$refs.addressModal.visible = true
         },
-        handleConfirm(val){
-            console.log(val, '=====', val.adr_address);
+        handleConfirm(val) {
             this.form.address = val.formatted_address
-            this.form.state = val.adr_address
-            
+            let obj = val.address_components.find(e => e.types[0] == "administrative_area_level_1")
+            if(obj != undefined){
+                this.form.state = obj.short_name
+            }
             this.$refs.addressModal.visible = false
         }
     },
