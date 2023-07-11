@@ -42,7 +42,8 @@
         <div>{{ selectDictLabel(mealTypeOPtions, data.item.orderType) }}</div>
       </template>
       <template #cell(payType)="data">
-        <div>{{ selectDictLabel(payTypeOption, data.item.payType) }}</div>
+        <div v-if="data.item.payStatus != 1">{{ selectDictLabel(payTypeOption, data.item.payType) }}</div>
+        <div v-else>----</div>
       </template>
       <template #cell(actions)="{ item }">
         <div class="ws-noWrp">

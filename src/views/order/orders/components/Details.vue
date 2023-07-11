@@ -77,7 +77,7 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('paymentMethods')" :label-cols-md="colsMd">
-                        <div class="mt-half" v-if="formData.payType">{{ selectDictLabel(payTypeOption, formData.payType) }}</div>
+                        <div class="mt-half" v-if="formData.payStatus != 1">{{ selectDictLabel(payTypeOption, formData.payType) }}</div>
                         <div v-else class="mt-half">----</div>
                     </b-form-group>
                 </b-col>
