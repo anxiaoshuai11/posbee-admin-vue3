@@ -30,6 +30,7 @@
     import {mapState} from 'vuex'
     import {menu_product_export} from '@/api/modules/product'
     import {exportFileFun} from '@/utils/export'
+    import i18n from '@/libs/i18n'
 
     export default {
         components: {
@@ -40,8 +41,8 @@
             return {
                 visible: false,
                 tabArr: [
-                    {text: this.$t('importMenu')},
-                    {text: this.$t('importMenuImg')}
+                    {text: i18n.t('importMenu')},
+                    {text: i18n.t('importMenuImg')}
                 ],
                 activeIndex: 0,
                 exportLoading: false
