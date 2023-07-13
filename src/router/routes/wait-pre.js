@@ -7,12 +7,12 @@ export default [
       // resource: 'wait-pre',
       action: 'read',
       contentClass: 'bg-f5f5f5',
-      breadcrumb: [
-        {
-          text: 'waitAndReservation',
-          active: true
-        }
-      ]
+      // breadcrumb: [
+      //   {
+      //     text: 'waitAndReservation',
+      //     active: true
+      //   }
+      // ]
     }
   },
   /**

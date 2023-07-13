@@ -6,12 +6,12 @@ export default [
     meta: {
       action: 'read',
       contentClass: 'bg-f5f5f5',
-      breadcrumb: [
-        {
-          text: 'customer',
-          active: true
-        }
-      ]
+      // breadcrumb: [
+      //   {
+      //     text: 'customer',
+      //     active: true
+      //   }
+      // ]
     }
   },
   {

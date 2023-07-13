@@ -7,12 +7,12 @@ export default [
     meta: {
       resource: 'product',
       contentClass: 'bg-FAFAFA',
-      breadcrumb: [
-        {
-          text: 'menu',
-          active: true
-        }
-      ]
+      // breadcrumb: [
+      //   {
+      //     text: 'menu',
+      //     active: true
+      //   }
+      // ]
     }
   },
   {
