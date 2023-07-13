@@ -82,12 +82,13 @@
             width: inherit;
             font-weight: bold;
             font-size: 24px;
-            line-height: 24px;
+            line-height: 72px;
             margin-top: 20px;
-            margin-bottom: 36px;
+            margin-bottom: 40px;
             border-bottom: 1px solid #E6E6E6;
-            padding-bottom: 26px;
+            // padding-bottom: 26px;
             box-sizing: border-box;
+            height: 72px;
         }
 
         .contentWrp {

@@ -86,22 +86,13 @@ export default {
                     let zh_json = {}
                     let en_json = {}
                     outdata.forEach((item, index) => {
-
-                        // if (item.A.includes('.')) { // 嵌套
-                        //     let json_child = item.A.split('.')
-                        //     console.log(json_child, '----', item.A);
-                        //     zh_json[String(json_child[0])] = {}
-                        //     zh_json[String(json_child[0])][String(json_child[1])] = item.B
-
-                        // } else {
                         zh_json[String(item.A)] = item.B
                         en_json[String(item.A)] = item.C
-                        // }
                     })
 
 
-                    // 表格数据
-                    console.log(outdata, "outdata", JSON.stringify(zh_json), '--');
+                    // 表格数据  -- 中文
+                    // console.log(outdata, "outdata", JSON.stringify(zh_json), '--');
                     let json_child = {}
                     for (const key in zh_json) {
                         if (key.includes('.')) { // 是否是嵌套json
@@ -129,7 +120,38 @@ export default {
                         }
                         
                     }
-                    console.log(json_child, 'json_child',zh_json);
+                    console.log('zh_json====',JSON.stringify(zh_json));
+
+                    // 英文 ------
+                    let json_child2 = {}
+                    for (const key in en_json) {
+                        if (key.includes('.')) { // 是否是嵌套json
+                            json_child2[key] = JSON.parse(JSON.stringify(en_json[key]))
+                            delete en_json[key]
+                        }
+                    }
+                    for (const key in json_child2) {
+                        let name = key.split('.')[0]  // templete
+                        let name_key = key.split('.')[1] // reply
+                        let find = false
+                        if(en_json[name]){
+                            find = true
+                                               
+                            if(!en_json[name][name_key]){
+                                en_json[name][name_key] = JSON.parse(JSON.stringify(json_child2[key]))
+                            }
+                            delete json_child2[key]
+
+                        }
+                        if(!find){
+                            find = false
+                            en_json[name] = {}
+                            en_json[name][name_key] = JSON.parse(JSON.stringify(json_child2[key]))
+                        }
+                        
+                    }
+
+                    console.log('en_json======',JSON.stringify(en_json));
                 };
                 reader.readAsArrayBuffer(f);
             };

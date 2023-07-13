@@ -73,9 +73,9 @@
                 if (!newVal) {
                     return
                 }
+                this.groupOption = []
                 menu_all_list(this.merchantDetail.merchantId).then(res => {
                     this.setGroupOption(res)
-                    // console.log("=this.groupOption==", this.groupOption)
                     this.group = this.oldGroup = this.groupOption.find(item => item.id === this.curItem.menuId)
                 })
             },
