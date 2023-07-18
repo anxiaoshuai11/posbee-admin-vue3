@@ -57,7 +57,7 @@ export const orderAllStatus = {
                 { label: this.$t('onlineOrder'), value: '1' }, // 在线点餐
                 { label: this.$t('delivery'), value: '2' }, // 自营外卖
                 { label: this.$t('pickup'), value: '3' },  // 门店自提
-                { label: this.$t('carPickUp'), value: '3' },  // 车道自提
+                { label: this.$t('carPickUp'), value: '4' },  // 车道自提
             ]
         };
     },
