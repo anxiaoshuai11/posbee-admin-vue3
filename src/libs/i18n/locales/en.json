@@ -913,7 +913,7 @@
   "priceOptions":"Price Options",
   "inventory":"Inventory",
   "todayCanUse":"Available Inventory",
-  "inventoryTooltip":"Available Inventory” refers to the inventory that customers can still place orders for today. If the number is 0[Negative], [Negative] means the quantity of dishes exceeds today’s inventory.",
+  "inventoryTooltip":"“Available Inventory” refers to the inventory that customers can still place orders for today. If the number is 0[Negative], [Negative] means the quantity of dishes exceeds today’s inventory.\n *If you have made changes to the “Today's Inventory”, you need to “Publish” for the “Available Inventory” to be updated with the latest data.",
   "allOptions":"All",
   "singlePrice":"Single Price",
   "variantsPrice":"Variants Price",

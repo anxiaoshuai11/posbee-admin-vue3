@@ -892,7 +892,7 @@
   "priceOptions":"价格策略",
   "inventory":"库存",
   "todayCanUse":"今日可用库存",
-  "inventoryTooltip":"今日可用库存为今天客户还可以下单的库存，如果出现0[负数]，[负数]为餐品数量超过今日库存的数量。",
+  "inventoryTooltip":"今日可用库存为今天客户还可以下单的库存，如果出现0[负数]，[负数]为餐品数量超过今日库存的数量。\n *如果您修改了今日库存，需要“发布更新”后，今日可用库存才会更新为最新的数据。",
   "allOptions":"所有",
   "singlePrice":"单规格价格",
   "variantsPrice":"多规格价格",
