@@ -105,7 +105,7 @@
 import {
     delivery_post,
     delivery_get,
-    delete_single_delivery_option,
+    update_single_delivery_option,
     delete_delivery_option
 } from '@/api/modules/order'
 import { mapState } from 'vuex'
@@ -358,8 +358,11 @@ export default {
                     this.deliveryOptionDTOList.push(data)
                     this.dialogVisible = false
                 } else if (this.dialogTitle === this.$t('editDelivery')) {
-                    data = this.list
-                    delete_single_delivery_option(data).then(res => {
+                    data = {
+                        ...this.list,
+                        merchantId: this.userInfo.merchantId
+                    }
+                    update_single_delivery_option(data).then(res => {
                         this.$message.success()
                         this.dialogVisible = false
                     })
