@@ -323,7 +323,7 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 maxDeliveryRange: this.maxDeliveryRange,
                 deliveryOptionDTOList: this.deliveryOptionDTOList,
-                minOrderAmount: Number(price),
+                minOrderAmount: Number(price) * 100,
                 maxDeliveryRange: this.maxDeliveryRange
             }
             delivery_post(data).then(res => {
