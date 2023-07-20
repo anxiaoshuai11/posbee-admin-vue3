@@ -68,7 +68,7 @@
                 default: () => {
                 }
             },
-            //表头的类型服务类型 1-》等位 2-》预约3->餐品列表 4->在线点餐订单列表 5->退款订单列表
+            //表头的类型服务类型 1-》等位 2-》预约3->餐品列表 4->在线点餐订单列表 5->退款订单列表 6-> 前台门店 报表订单
             headerType: {
                 type: [Number, String],
                 default: ''
@@ -118,7 +118,7 @@
                         //   htmlJson: '',
                         //   merchantId: this.userInfo.merchantId,
                         //   type: this.headerType
-                        // }).then(() => {})
+                        // }).then(() => {})columnsArr
                         // return
                         this.getTableHeaderFun()
                     })
