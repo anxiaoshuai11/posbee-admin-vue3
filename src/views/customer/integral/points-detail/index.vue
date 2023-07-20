@@ -141,13 +141,13 @@ export default {
                 { key: 'operationDetails', label: this.$t('operationDetails'), },
             ],
             earnTypeOPtions: [
-                { label: this.$t('rootAdd'), value: 1 },
-                { label: this.$t('rootCut'), value: 2 },
-                { label: this.$t('orderACQ'), value: 3 },
-                { label: this.$t('orderUse'), value: 4 },
-                { label: this.$t('refundGet'), value: 5 },
-                { label: this.$t('orderUseBack'), value: 6 },
-                { label: this.$t('pastDue'), value: 7 },
+                { label: this.$t('rootAdd'), value: 1 }, // 系统增加
+                { label: this.$t('rootCut'), value: 2 }, // 系统减少
+                { label: this.$t('orderACQ'), value: 3 }, // 下单赠送积分
+                { label: this.$t('orderUse'), value: 4 }, // 下单积分抵现
+                { label: this.$t('refundGet'), value: 5 }, // 获取积分扣除
+                { label: this.$t('orderUseBack'), value: 6 }, // 抵现积分退回
+                { label: this.$t('pastDue'), value: 7 }, // 过期
             ]
         };
     },

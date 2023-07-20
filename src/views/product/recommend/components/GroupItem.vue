@@ -83,7 +83,7 @@
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     // `确认要移除 {${curItem.menuName}} 菜单？`
-                    content: this.langReplace($t('confirmRemoveMenu'), curItem.menuName),
+                    content: this.langReplace(this.$t('confirmRemoveMenu'), curItem.menuName),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
                         menu_remove({
