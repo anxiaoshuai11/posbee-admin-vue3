@@ -57,6 +57,7 @@
                 <b-col cols="12" v-if="formData.orderType === 2">
                     <b-form-group :label="$t('harvestInfo')" label-cols-md="3">
                         <div class="mt-half"> {{ formData.address }}</div>
+                        <div class="mt-half" v-if="formData.username || formData.mobile"> {{ formData.username }}(+ {{ formData.mobile }})</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 2">
