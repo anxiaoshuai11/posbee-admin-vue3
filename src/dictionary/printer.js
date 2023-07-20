@@ -1,3 +1,4 @@
+import i18n from '@/libs/i18n'
 //
 export const receiptList = [
     {schemeType: 1, label: '商家联', value: 1, checked: false},

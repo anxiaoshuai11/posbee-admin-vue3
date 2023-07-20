@@ -88,7 +88,7 @@ export default [
                     to: '/system'
                 },
                 {
-                    text: 'printer',
+                    text: 'print',
                     active: true
                 }
             ]

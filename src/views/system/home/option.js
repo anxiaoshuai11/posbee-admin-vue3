@@ -66,7 +66,7 @@ export const systemOption = [
         list: [
             {
                 remark: 'template.supportPrint',
-                name: 'print'
+                name: 'printer'
             }
         ]
     },

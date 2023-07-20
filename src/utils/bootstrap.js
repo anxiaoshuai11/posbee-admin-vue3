@@ -53,7 +53,10 @@ import flatPickr from 'vue-flatpickr-component'
 
 import Ripple from 'vue-ripple-directive'
 import VuePerfectScrollbar from 'vue-perfect-scrollbar'
+import VueSlider from 'vue-slider-component'
+import 'vue-slider-component/theme/material.css'
 
+Vue.component('vue-slider', VueSlider)
 Vue.component('flat-pickr', flatPickr)
 
 Vue.directive('ripple', Ripple)

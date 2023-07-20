@@ -40,6 +40,7 @@ import './utils/element'
 
 // 全局引入自定义组件
 import './utils/components'
+import './assets/font/index.css'
 
 import { langReplace, debounceFun, throttleFun, selectDictLabel } from './utils/tools'
 

@@ -300,7 +300,7 @@
                 const {schemeType} = this
                 this.receiptIds = []
                 if(schemeType) {
-                    this.receiptOptions = this.receiptList.filter(item => item.schemeType === schemeType.value)
+                    this.receiptOptions = receiptList.filter(item => item.schemeType === schemeType.value)
                 }
             },
             detail(newVal) {
