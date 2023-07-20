@@ -75,11 +75,11 @@ export default [
         }
     },
     {
-        path: '/print',
-        name: 'print',
-        component: () => import('@/views/system/print/index.vue'),
+        path: '/printer',
+        name: 'printer',
+        component: () => import('@/views/system/printer/index.vue'),
         meta: {
-            resource: 'print',
+            resource: 'printer',
             action: 'read',
             contentClass: 'bg-f5f5f5',
             breadcrumb: [
@@ -88,7 +88,7 @@ export default [
                     to: '/system'
                 },
                 {
-                    text: 'print',
+                    text: 'printer',
                     active: true
                 }
             ]

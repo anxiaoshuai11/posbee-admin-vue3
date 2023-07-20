@@ -253,6 +253,7 @@
     import draggable from 'vuedraggable'
     import {mapState} from 'vuex'
     import {language_list} from '@/api/modules/language'
+    import {receiptList} from '@/dictionary/printer'
 
     export default {
         components: {
@@ -265,12 +266,6 @@
             }
         },
         data() {
-            this.receiptArr = [
-                {schemeType: 1, label: '商家联', value: 1, checked: false},
-                {schemeType: 1, label: '顾客联', value: 2, checked: false},
-                {schemeType: 2, label: '后厨菜单小票', value: 3},
-                {schemeType: 3, label: '餐品标签小票', value: 4},
-            ]
             return {
                 languageOption: [],
                 //方案名称
@@ -305,7 +300,7 @@
                 const {schemeType} = this
                 this.receiptIds = []
                 if(schemeType) {
-                    this.receiptOptions = this.receiptArr.filter(item => item.schemeType === schemeType.value)
+                    this.receiptOptions = this.receiptList.filter(item => item.schemeType === schemeType.value)
                 }
             },
             detail(newVal) {
