@@ -21,6 +21,7 @@ import customer from './routes/customer'
 import product from './routes/product'
 import order from './routes/order'
 import pay from './routes/pay'
+import statement from './routes/statement'
 import excel2json from './routes/excel2json'
 
 Vue.use(VueRouter)
@@ -52,6 +53,7 @@ const router = new VueRouter({
     ...customer,
     ...product,
     ...excel2json,
+    ...statement,
     {
       path: '*',
       redirect: 'error-404',
