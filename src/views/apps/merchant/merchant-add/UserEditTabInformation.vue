@@ -371,10 +371,12 @@ export default {
             this.$refs.addressModal.visible = true
         },
         handleConfirm(val) {
-            this.form.address = val.formatted_address
-            let obj = val.address_components.find(e => e.types[0] == "administrative_area_level_1")
-            if(obj != undefined){
-                this.form.state = obj.short_name
+            if (val) {
+                this.form.address = val.formatted_address
+                let obj = val?.address_components.find(e => e.types[0] == "administrative_area_level_1")
+                if (obj != undefined) {
+                    this.form.state = obj.short_name
+                }
             }
             this.$refs.addressModal.visible = false
         }
