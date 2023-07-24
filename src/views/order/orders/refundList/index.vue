@@ -86,7 +86,7 @@
         </b-form>
         <!-- table -->
         <div>
-            <b-table class="mt-40" :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
+            <b-table class="mt-40" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
                 no-sort-reset hover :empty-text="$t('tableNoData')">
                 <template v-slot:head(check)="{ item }">
                     <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
@@ -263,9 +263,9 @@ export default {
             tableColumns: [
                 { key: 'check', label: '' },
                 { key: 'createTime', label: this.$t('creatTime'), i18Label: 'creatTime', active: true },
-                { key: 'refundSn', label: this.$t('refundNumber'), i18Label: 'refundNumber', active: true },
+                { key: 'refundSn', label: this.$t('refundNumber'), i18Label: 'refundNumber', active: false },
                 { key: 'orderSort', label: this.$t('number'), i18Label: 'number', active: true },
-                { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: true },
+                { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: false },
                 { key: 'customerInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
                 { key: 'refundAmount', label: this.$t('refundPrice'), i18Label: 'refundPrice', active: true },
                 { key: 'refundStatus', label: this.$t('refundStatus'), i18Label: 'refundStatus', active: true },
