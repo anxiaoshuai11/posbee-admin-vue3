@@ -15,7 +15,8 @@ export const orderOption = [
       {
         label: 'onlineOrderList',
         remark: 'template.orderRecord',
-        name: 'order-list'
+        name: 'order-list',
+        urlBtn: 'onlineOrderURL'
       },
       {
         label: 'refundList',

@@ -86,8 +86,9 @@
         </b-form>
         <!-- table -->
         <div>
-            <b-table class="mt-40" :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
-                no-sort-reset hover :empty-text="$t('tableNoData')">
+            <b-table class="mt-40" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
+                hover :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc"
+                no-local-sorting>
                 <template v-slot:head(check)="{ item }">
                     <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
                 </template>
@@ -105,6 +106,9 @@
                     <div class="ws-noWrp">
                         <div class="color333">{{ item.createTime | formatAMPM() }}</div>
                     </div>
+                </template>
+                <template #cell(orderSort)="{ item }">
+                    #{{ item.orderSort }}
                 </template>
                 <template #cell(customerInfo)="data">
                     <div>{{ data.item.username }}</div>
@@ -262,12 +266,12 @@ export default {
             defaultColumns: [],
             tableColumns: [
                 { key: 'check', label: '' },
-                { key: 'createTime', label: this.$t('creatTime'), i18Label: 'creatTime', active: true },
-                { key: 'refundSn', label: this.$t('refundNumber'), i18Label: 'refundNumber', active: true },
-                { key: 'orderSort', label: this.$t('number'), i18Label: 'number', active: true },
-                { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: true },
+                { key: 'createTime', label: this.$t('creatTime'), i18Label: 'creatTime', sortable: true, active: true },
+                { key: 'refundSn', label: this.$t('refundNumber'), i18Label: 'refundNumber', active: false },
+                { key: 'orderSort', label: this.$t('number'), i18Label: 'number', sortable: true, active: true },
+                { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: false },
                 { key: 'customerInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
-                { key: 'refundAmount', label: this.$t('refundPrice'), i18Label: 'refundPrice', active: true },
+                { key: 'refundAmount', label: this.$t('refundPrice'), i18Label: 'refundPrice', sortable: true, active: true },
                 { key: 'refundStatus', label: this.$t('refundStatus'), i18Label: 'refundStatus', active: true },
                 { key: 'refundType', label: this.$t('refundWay'), i18Label: 'refundWay', active: true },
                 { key: 'refundReason', label: this.$t('refundReason'), i18Label: 'refundReason', active: true },
@@ -284,7 +288,12 @@ export default {
                 pageSize: 10,
                 pageNum: 1,
             },
-            refundCallBackInfo: {}
+            refundCallBackInfo: {},
+            //排序类型
+            sortBy: 'createTime',
+            //默认降序
+            sortDesc: true,
+            orderBy: 'createTime desc'
 
         };
     },
@@ -324,7 +333,12 @@ export default {
             return obj?.value || ''
         }
     },
-
+    watch: {
+        sortDesc(newVal) {
+            this.orderBy = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`
+            this.getList()
+        },
+    },
     mounted() {
         this.defaultColumns = this.tableColumns
         this.getList()
@@ -342,6 +356,7 @@ export default {
                 refundReason: this.refundReason,
                 createEndTime: this.endTime,
                 createStartTime: this.startTime,
+                orderBy: this.orderBy,
                 // refundStartTime: this.refundstartTime, 本期不需要
                 // refundEndTime: this.refundendTime, 本期不需要
                 pageVO: {

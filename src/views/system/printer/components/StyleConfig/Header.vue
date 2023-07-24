@@ -48,11 +48,12 @@
                         <v-select
                             style="background-color: #ffffff"
                             class="w-160"
-                            v-model="leaveBlank"
+                            v-model="topBlank"
                             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                             label="label"
                             :options="blankOptions"
                             :clearable="false"
+                            @input="topBlankFun"
                         />
                     </div>
                 </b-col>
@@ -72,17 +73,18 @@
         data() {
             this.storeInfoOptions = storeInfoOptions
             this.merchantOther_1 = merchantOther_1
-            this.merchantOther_2 = merchantOther_1
+            this.merchantOther_2 = merchantOther_2
             this.blankOptions = blankOptions
             //默认店铺信息全部选中
             this.merchantChecked = ['logo', 'name', 'address', 'mobile']
-            this.merchantOther_1 = []
+            this.merchantOtherChecked = ['orderSort', 'eatingWay', 'ticketNum', 'channel', 'createTime']
             return {
                 //门店信息
                 storeInfo: this.merchantChecked,
+                //订单其他信息
+                otherChecked: this.merchantOtherChecked,
                 //顶部留白
-                leaveBlank: this.blankOptions[0],
-                otherChecked: [5,6,7,8,9],
+                topBlank: this.blankOptions[0],
                 contraction: true
             }
         },
@@ -103,6 +105,18 @@
                 return (storeInfo.length && storeInfo.length < storeInfoOptions.length)
             }
         },
+        watch: {
+            otherChecked(newVal) {
+                this.$bus.$emit('updateTicketConfig', 'order', {
+                    showPart: newVal.length !== 0
+                })
+                this.merchantOtherChecked.map(key => {
+                    this.$bus.$emit('updateTicketConfig', 'order', {
+                        [key]: newVal.includes(key)
+                    })
+                })
+            }
+        },
         methods: {
             visibleChange(val) {
                 this.contraction = val
@@ -110,7 +124,6 @@
             checkAllChange(val) {
                 if(!val) {
                     this.storeInfo = []
-
                 }
                 this.$bus.$emit('updateTicketConfig', 'merchant', {
                     showPart: val
@@ -118,18 +131,17 @@
             },
             merchantInfoChangeFun(val) {
                 this.merchantChecked.map(key => {
-                    if(val.includes(key)) {
-                        this.$bus.$emit('updateTicketConfig', 'merchant', {
-                            [key]: true
-                        })
-                    }else {
-                        this.$bus.$emit('updateTicketConfig', 'merchant', {
-                            [key]: false
-                        })
-                    }
+                    this.$bus.$emit('updateTicketConfig', 'merchant', {
+                        [key]: val.includes(key)
+                    })
                 })
                 this.$bus.$emit('updateTicketConfig', 'merchant', {
                     showPart: val.length !== 0
+                })
+            },
+            topBlankFun(val) {
+                this.$bus.$emit('updateTicketConfig', 'merchant', {
+                    topBlank: val.value
                 })
             }
         }

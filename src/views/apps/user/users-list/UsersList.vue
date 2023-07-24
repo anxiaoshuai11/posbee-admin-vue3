@@ -36,14 +36,13 @@
                             :options="typeOPtions" :clearable="false" :placeholder="$t('customerType')" />
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" lg="4" md="4">
+                <b-col cols="12" md="4">
                     <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
                         @change="mobileDateChange">
                     </MobileDatePicker>
-                    <!--提交时间-->
+                    <!--首次活跃时间-->
                     <b-form-group :label="$t('firstActiveTime')" label-for="input-default" class="xs-dis-none">
-                        <!--开始日期 / 结束日期-->
-                        <el-date-picker v-model="firstdatePicker" type="datetimerange" align="right"
+                        <el-date-picker class="w-100" v-model="firstdatePicker" type="datetimerange" align="right"
                             :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
                             format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
                         </el-date-picker>
@@ -51,17 +50,29 @@
                 </b-col>
             </b-row>
             <b-row>
-                <b-col class="d-flex align-items-center flex-wrap">
+                <b-col cols="12" md="4">
                     <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
                         @change="mobileDateChange">
                     </MobileDatePicker>
-                    <!--提交时间-->
+                    <!--最近活跃时间-->
                     <b-form-group :label="$t('lastActiveTime')" label-for="input-default" class="xs-dis-none">
-                        <!--开始日期 / 结束日期-->
-                        <el-date-picker v-model="lastdatePicker" type="datetimerange" align="right"
+                        <el-date-picker class="w-100" v-model="lastdatePicker" type="datetimerange" align="right"
                             :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
                             format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
                         </el-date-picker>
+                    </b-form-group>
+                </b-col>
+
+                <b-col class="d-flex align-items-center flex-wrap">
+                    <!-- 积分 -->
+                    <b-form-group :label="$t('integral')" label-for="input-default" class="xs-dis-none">
+                        <div class="d-flex align-items-center mt-xs-12">
+                            <b-form-input v-model.number="queryParams.mixPoints" type="number"
+                                class="w-lg-112 w-md-112 w-sm-112 w-xs-94" :placeholder="$t('minNumber')" />
+                            <span class="color333 mr-1 ml-1">-</span>
+                            <b-form-input v-model.number="queryParams.maxPoints" type="number"
+                                class="w-lg-112 w-md-112 w-sm-112 w-xs-94" :placeholder="$t('maxNumber')" />
+                        </div>
                     </b-form-group>
                     <div class="ml-lg-4 ml-md-1 ml-sm-0">
                         <!--查询-->
@@ -79,8 +90,9 @@
             </b-row>
         </b-form>
 
-        <b-table ref="refUserListTable" class="position-relative" :items="tableData" responsive :fields="tableColumns"
-            primary-key="id" show-empty :empty-text="$t('tableNoData')">
+        <b-table ref="refUserListTable" class="position-relative" :items="tableData" responsive="lg" :fields="tableColumns"
+            primary-key="id" show-empty :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy"
+            :sort-desc.sync="sortDesc" no-local-sorting>
             <template v-slot:head(check)="{ item }">
                 <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
             </template>
@@ -175,6 +187,19 @@ export default {
     data() {
         //'All', 'Yes', 'No'
         this.smsOptions = [this.$t('all'), this.$t('Yes'), this.$t('No')]
+        // 1: 创建时间升序 2：创建时间降序 3：名称升 4：名称降 5-6：积分 7-8：访问次数 9-10：首次活跃次数 11-12：最近活跃时间   true 降序 false 升序
+        this.sortArr = [
+            { sort: 3, sortBy: 'username', sortDesc: false },
+            { sort: 4, sortBy: 'username', sortDesc: true },
+            { sort: 5, sortBy: 'totalPoints', sortDesc: false },
+            { sort: 6, sortBy: 'totalPoints', sortDesc: true },
+            { sort: 7, sortBy: 'visitNum', sortDesc: false },
+            { sort: 8, sortBy: 'visitNum', sortDesc: true },
+            { sort: 9, sortBy: 'firstActive', sortDesc: false },
+            { sort: 10, sortBy: 'firstActive', sortDesc: true },
+            { sort: 11, sortBy: 'lastActive', sortDesc: false },
+            { sort: 12, sortBy: 'lastActive', sortDesc: true }
+        ]
         return {
             queryParams: {
                 isOpenSms: this.$t('all'),
@@ -183,7 +208,9 @@ export default {
                     pageNum: 1,
                     pageSize: 10,
                 },
-                info: ''
+                info: '',
+                mixPoints: '',
+                maxPoints: ''
             },
             type: '',
             firstdatePicker: [],
@@ -199,13 +226,13 @@ export default {
                 { key: 'mobile', label: this.$t('mobile') },
                 { key: 'type', label: this.$t('customerType') },
                 { key: 'email', label: this.$t('email') },
-                { key: 'totalPoints', label: this.$t('integral') },
+                { key: 'totalPoints', label: this.$t('integral'), sortable: true },
                 //Visit Nums
-                { key: 'visitNum', label: this.$t('activeNums') },
+                { key: 'visitNum', label: this.$t('activeNums'), sortable: true },
                 //First Active Time
-                { key: 'firstActive', label: this.$t('firstActiveTime'), },
+                { key: 'firstActive', label: this.$t('firstActiveTime'), sortable: true },
                 //Last Active Time
-                { key: 'lastActive', label: this.$t('lastActiveTime'), },
+                { key: 'lastActive', label: this.$t('lastActiveTime'), sortable: true },
                 //actions
                 { key: 'actions', label: this.$t('actions'), },
             ],
@@ -214,6 +241,11 @@ export default {
                 { label: this.$t('registerMember'), value: 2 },
             ],
             updateId: null,
+            //排序类型
+            sortBy: 'username',
+            //默认降序
+            sortDesc: true,
+            orderType: 3
         }
     },
     computed: {
@@ -281,14 +313,29 @@ export default {
                 type: this.userType,
                 merchantId: this.merchantDetail.merchantId,
                 info: this.queryParams.info,
-                isOpenSms
+                isOpenSms,
+                maxPoints: this.queryParams.maxPoints,
+                mixPoints: this.queryParams.mixPoints,
+                orderType: this.orderType
             }
         },
+        orderby() {
+            return {
+                sortBy: this.sortBy,
+                sortDesc: this.sortDesc
+            }
+        }
     },
     watch: {
         isOpenSms() {
             this.getCustomerList()
         },
+        orderby(newVal) {
+            let obj = this.sortArr.find(item => (item.sortBy === newVal.sortBy && item.sortDesc === newVal.sortDesc))
+            this.orderType = obj.sort
+            console.log(obj, 'watch===', newVal);
+            this.getCustomerList()
+        }
     },
     mounted() {
         this.getCustomerList()
@@ -312,6 +359,7 @@ export default {
             // }
         },
         getCustomerList() {
+            console.log(this.listParams.orderType, 'this.listParams=====');
             getCustomerList({
                 ...this.listParams,
                 pageVO: this.queryParams.pageVO
@@ -352,7 +400,9 @@ export default {
                         pageNum: 1,
                         pageSize: 10,
                     },
-                    info: ''
+                    info: '',
+                    mixPoints: '',
+                    maxPoints: ''
                 }
             this.getCustomerList()
         },
