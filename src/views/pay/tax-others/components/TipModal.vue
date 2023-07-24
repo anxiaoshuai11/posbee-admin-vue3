@@ -128,6 +128,8 @@ export default {
         },
         getSetting(tipVO) {
             if (tipVO) {
+                this.calculateType = tipVO.calculateType
+                
                 let arr1 = [], arr2 = [], arr3 = []
                 let a = JSON.parse(tipVO.dineInOption)
                 let b = JSON.parse(tipVO.pickupOption)
