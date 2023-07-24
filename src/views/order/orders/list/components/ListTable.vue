@@ -51,21 +51,21 @@
           <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }}</b-button>
           <!-- 更多 -->
           <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')"
-            v-if="item.payStatus !== 5 || item.refundStatus == 3">
+            v-if="item.orderStatus === 1 || item.payStatus === 2 || item.payStatus === 3 || item.payStatus === 4 || item.refundStatus === 3">
             <!-- 接单 -->
             <b-dropdown-item v-if="item.orderStatus === 1" @click="receiveOrderBtn(item.orderId)">
               {{ $t('received') }}
             </b-dropdown-item>
             <!-- 取消接单 -->
-            <b-dropdown-item v-if="item.orderStatus === 1 || item.payStatus === 1" @click="cancelOrderBtn(item.orderId)">
+            <b-dropdown-item v-if="item.orderStatus === 1" @click="cancelOrderBtn(item.orderId)">
               {{ $t('cancelReceive') }}
             </b-dropdown-item>
             <!-- 退款 -->
-            <b-dropdown-item v-if="(item.payStatus === 2 || item.payStatus === 4) && item.orderStatus !== 1" @click="refundBtn(item)">
+            <b-dropdown-item v-if="item.payStatus === 2 || item.payStatus === 4 || item.payStatus === 3" @click="refundBtn(item)">
               {{ $t('refunded') }}
             </b-dropdown-item>
             <!-- 退款重试 -> 退款失败才会显示 -->
-            <b-dropdown-item v-if="item.refundStatus == 3 || item.payStatus === 6" @click="refundRetry(item)">
+            <b-dropdown-item v-if="item.refundStatus == 3" @click="refundRetry(item)">
               {{ $t('refundRetry') }}
             </b-dropdown-item>
 
