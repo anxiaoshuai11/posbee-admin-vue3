@@ -14,10 +14,10 @@
                        {{$t('template.payInStoreContent')}}
                     </p>
                 </div>
-                <div class="d-flex justify-content-between align-items-center" v-if="item.payChannelType === 2">
+                <div class="d-flex justify-content-between align-items-center" :class="{ 'mt-24' : item.extent ? 'mt-24' : ''}" v-if="item.payChannelType === 2">
                     <div>
                         <h5 class="mt-0 mb-1">{{ item.payChannelName }}</h5>
-                        <p class="mb-0 colorFF3A3A">
+                        <p class="mb-0 colorFF3A3A" v-if="item.extent === null">
                            {{ $t('template.payInCardConent') }}
                         </p>
                     </div>
@@ -109,6 +109,10 @@ export default {
     border: 1px solid #e6e6e6;
     padding: 20px;
     width: 56rem;
+    height: 7.62rem;
+    &:nth-child(2){
+        border-top: none;
+    }
 }
 
 ul {

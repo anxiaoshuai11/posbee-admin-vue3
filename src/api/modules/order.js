@@ -206,7 +206,7 @@ export function delete_delivery_option(data) {
 }
 
 // 更新外卖范围选项  单个id更新
-export function delete_single_delivery_option(data) {
+export function update_single_delivery_option(data) {
     return request({
         url: `online/setting/delivery/option`,
         method: 'post',

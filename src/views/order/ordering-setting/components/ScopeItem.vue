@@ -1,7 +1,7 @@
 <template>
   <div class="scopeWrap mt-1 d-flex justify-content-between"
     :style="{ 'border-left-color': colorList[Math.floor(Math.random() * colorList.length)] }">
-    <div>{{ item.deliveryRange }}{{$t('kilo')}}/ {{ item.deliveryTime }} {{$t('minutes')}}/ ${{ item.deliveryFee }}</div>
+    <div>{{ item.deliveryRange }}{{$t('kilo')}}/ {{ item.deliveryTime }} {{$t('minutes')}}/ ${{ Number(item.deliveryFee) / 100 }}</div>
     <div>
       <span>
         <b-dropdown variant="link" toggle-class="text-decoration-none" no-caret>

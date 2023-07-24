@@ -61,7 +61,7 @@
               {{ $t('cancelReceive') }}
             </b-dropdown-item>
             <!-- 退款 -->
-            <b-dropdown-item v-if="item.payStatus === 2 || item.payStatus === 4" @click="refundBtn(item)">
+            <b-dropdown-item v-if="(item.payStatus === 2 || item.payStatus === 4) && item.orderStatus !== 1" @click="refundBtn(item)">
               {{ $t('refunded') }}
             </b-dropdown-item>
             <!-- 退款重试 -> 退款失败才会显示 -->

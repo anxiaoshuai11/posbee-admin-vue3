@@ -57,6 +57,7 @@
                 <b-col cols="12" v-if="formData.orderType === 2">
                     <b-form-group :label="$t('harvestInfo')" label-cols-md="3">
                         <div class="mt-half"> {{ formData.address }}</div>
+                        <div class="mt-half" v-if="formData.username || formData.mobile"> {{ formData.username }}(+ {{ formData.mobile }})</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 2">
@@ -238,7 +239,7 @@ export default {
     computed: {
         singleTax() {
             let taxPrice = this.formData.taxFeeVOList.map(item => {
-                let str = `${item.taxName}(${parseFloat((item.taxFee / 100).toFixed(10))}%)`
+                let str = `${item.taxName}(${parseFloat((item.rate * 100).toFixed(10))}%)`
                 return str
             })
             return taxPrice.join('')

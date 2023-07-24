@@ -4,7 +4,7 @@
         :visible.sync="visible"
         :title="detailObj.name"
     >
-        <b-row class="d-flex justify-content-center mt-40">
+        <b-row class="d-flex justify-content-center mt-12">
             <b-col lg="10" md="10" sm="12">
                 <Tab
                     :tabArr.sync="tabArr"
@@ -22,7 +22,7 @@
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
                     <b-col lg="4" md="12" sm="12" v-if="activeIndex !== 2">
-
+                        <Ticket></Ticket>
                     </b-col>
                     <b-col lg="12" md="12" sm="12" v-if="activeIndex === 2">
                         <ChargingSelect ref="ChargingSelect"></ChargingSelect>
@@ -38,6 +38,7 @@
     import BaseSetting from '../BaseSetting'
     import StyleConfig from './StyleConfig'
     import ChargingSelect from '../ChargingSelect'
+    import Ticket from '../Ticket'
     import {
         printing_detail,
         printing_update
@@ -47,7 +48,8 @@
         components: {
             BaseSetting,
             StyleConfig,
-            ChargingSelect
+            ChargingSelect,
+            Ticket
         },
         props: {
             curId: {

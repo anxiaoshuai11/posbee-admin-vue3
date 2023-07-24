@@ -337,7 +337,15 @@
     "batchExportMeal": "支持批量导入导出菜单、显示分组、餐品、口味加料库",
     "batchChangeTax": "支持批量修改餐品的税",
     "batchChangeDes": "支持批量修改餐品的描述",
-    "saleClassManage": "销售分类作用于报表中，用来区分餐品销售情况"
+    "saleClassManage": "销售分类作用于报表中，用来区分餐品销售情况",
+    "salesReport":"快速查看就餐方式、支付方式、菜单相关等销售数据",
+    "salesChart":"支持查看对应销售情况",
+    "menuLeaderboard":"菜单支持快速查看餐品、口味加料、销售分类TOP10排行榜排行榜",
+    "foodAnalysis":"餐品支持根据条件筛选，列表查看餐品的销售情况分析",
+    "tasteAnalysis":"支持根据条件筛选，列表查看口味加料销售情况",
+    "salesClassificationAnalysis":"支持根据条件筛选，列表查看销售分类整体销售情况",
+    "paymentMethod":"支持查看不同的支付方式的支付情况",
+    "cardReport":"支持查看不同信用卡类型的支付、退款情况"
   },
   "position": {
     "takeNum": "排队取号消息",
@@ -1063,9 +1071,21 @@
   "Max":"Max",
   "printerSetTips":"选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。",
   "estimatedDeliveryTime":"预计送达时间",
-  "harvestInfo":"收获信息",
+  "harvestInfo":"收货信息",
   "orderByPos":"门店POS点餐",
   "uberEats":"第三方外卖",
   "detailAddress":"详细地址",
-  "houseNumber":"Apt/Suite/Floor"
+  "houseNumber":"Apt/Suite/Floor",
+  "reportForm":"报表",
+  "sale":"销售",
+  "salesReport":"销售报表",
+  "salesChart":"销售图表",
+  "menuAnalysis":"菜单分析",
+  "menuLeaderboard":"菜单排行榜",
+  "foodAnalysis":"餐品分析",
+  "tasteAnalysis":"口味加料分析",
+  "salesClassificationAnalysis":"销售分类分析",
+  "paymentAnalysis":"支付分析",
+  "paymentMethod":"支付方式",
+  "cardReport":"信用卡报告"
 }
