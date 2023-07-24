@@ -20,7 +20,7 @@ import chargingList from './product/chargingList'
 import mealList from './product/mealList'
 import pay from './pay'
 import system from './system'
-import print from './system/print'
+import printer from './system/printer'
 import order from './order/order'
 import statement from './statement'
 
@@ -44,7 +44,7 @@ export default new Vuex.Store({
         mealList,
         pay,
         system,
-        print,
+        printer,
         order,
         statement,
         'app-ecommerce': ecommerceStoreModule,
