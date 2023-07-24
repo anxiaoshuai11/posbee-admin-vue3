@@ -235,6 +235,9 @@
     /*width: 50%;*/
     height: 100%;
     background-color: #FAFAFA;
+
+    word-wrap: break-word;
+    word-break: break-all;
   }
   &--variableWrp{
       .tag{
