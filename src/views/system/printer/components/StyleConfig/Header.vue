@@ -19,6 +19,7 @@
                             v-model="storeInfo"
                             :value="item.value"
                             :key="index"
+                            @change="merchantInfoChangeFun"
                         >{{item.label}}
                         </b-form-checkbox>
                     </div>
@@ -26,7 +27,7 @@
                         <b-form-checkbox
                             class="mr-40 mb-20"
                             v-model="otherChecked"
-                            v-for="(item, index) in otherOneOptions"
+                            v-for="(item, index) in merchantOther_1"
                             :value="item.value"
                             :key="index"
                         >{{item.label}}
@@ -36,7 +37,7 @@
                         <b-form-checkbox
                             class="mr-40 mb-20"
                             v-model="otherChecked"
-                            v-for="(item, index) in otherTwoOptions"
+                            v-for="(item, index) in merchantOther_2"
                             :value="item.value"
                             :key="index"
                         >{{item.label}}
@@ -63,42 +64,22 @@
 <script>
     /*页眉*/
     import AppCollapseHeader from './AppCollapseHeader'
+    import {storeInfoOptions, merchantOther_1, merchantOther_2, blankOptions} from '@/dictionary/printer'
     export default {
         components: {
             AppCollapseHeader
         },
         data() {
-            this.storeInfoOptions = [
-                {label: '门店LOGO', value: 1},
-                {label: '门店名称', value: 2},
-                {label: '门店地址', value: 3},
-                {label: '门店电话', value: 4},
-            ]
-            this.otherOneOptions = [
-                {label: '单号', value: 5},
-                {label: '就餐方式', value: 6},
-                {label: '取餐码', value: 7},
-            ]
-            this.otherTwoOptions = [
-                {label: '点餐渠道', value: 8},
-                {label: '下单时间', value: 9},
-            ]
-            this.blankOptions = [
-                {label: '不留白', value: 0},
-                {label: '1行', value: 1},
-                {label: '2行', value: 2},
-                {label: '3行', value: 3},
-                {label: '4行', value: 4},
-                {label: '5行', value: 5},
-                {label: '6行', value: 6},
-                {label: '7行', value: 7},
-                {label: '8行', value: 8},
-                {label: '9行', value: 9},
-                {label: '10行', value: 10},
-            ]
+            this.storeInfoOptions = storeInfoOptions
+            this.merchantOther_1 = merchantOther_1
+            this.merchantOther_2 = merchantOther_1
+            this.blankOptions = blankOptions
+            //默认店铺信息全部选中
+            this.merchantChecked = ['logo', 'name', 'address', 'mobile']
+            this.merchantOther_1 = []
             return {
                 //门店信息
-                storeInfo: [1, 2, 3, 4],
+                storeInfo: this.merchantChecked,
                 //顶部留白
                 leaveBlank: this.blankOptions[0],
                 otherChecked: [5,6,7,8,9],
@@ -129,7 +110,27 @@
             checkAllChange(val) {
                 if(!val) {
                     this.storeInfo = []
+
                 }
+                this.$bus.$emit('updateTicketConfig', 'merchant', {
+                    showPart: val
+                })
+            },
+            merchantInfoChangeFun(val) {
+                this.merchantChecked.map(key => {
+                    if(val.includes(key)) {
+                        this.$bus.$emit('updateTicketConfig', 'merchant', {
+                            [key]: true
+                        })
+                    }else {
+                        this.$bus.$emit('updateTicketConfig', 'merchant', {
+                            [key]: false
+                        })
+                    }
+                })
+                this.$bus.$emit('updateTicketConfig', 'merchant', {
+                    showPart: val.length !== 0
+                })
             }
         }
     }

@@ -50,6 +50,7 @@
         printing_remove,
         printing_copy
     } from '@/api/modules/print'
+    import {typeOption, diningStyleOption} from '@/dictionary/printer'
 
     export default {
         components: {
@@ -68,41 +69,18 @@
                 {key: 'receiptText', label: '涉及小票'},
                 {key: 'actions', label: '操作'},
             ]
+            this.typeOption = typeOption
+            this.diningStyleOption = diningStyleOption
             return {
                 tableData: [],
                 searchForm: {},
-                curId: undefined
+                curId: undefined,
             }
         },
         computed: {
-            ...mapState('user', ['merchantDetail']),
-            ...mapState('print', [
-                'typeOption',
-                'diningStyleOption'
-            ])
+            ...mapState('user', ['merchantDetail'])
         },
         created() {
-            this.$store.commit('print/SET_TYPE_OPTION', [
-                {label: '前台打印方案', value: 1},
-                {label: '后厨打印方案', value: 2},
-                {label: '标签打印方案', value: 3}
-            ])
-            this.$store.commit('print/SET_DINING_STYLE_OPTION', [
-                {label: '自营外卖', value: 2},
-                {label: '门店自提', value: 3},
-                {label: '车道自提', value: 4}
-            ])
-            this.$store.commit('print/SET_CUE_TONE_OPTION', [
-                {label: '无提示音', value: 0},
-                {label: '1声', value: 1},
-                {label: '2声', value: 2},
-                {label: '3声', value: 3},
-            ])
-            this.$store.commit('print/SET_COPIES_OPTION', [
-                {label: '1份', value: 1},
-                {label: '2份', value: 2},
-                {label: '3份', value: 3}
-            ])
             this.productPrintingList()
             this.$bus.$on('productPrintingList', this.productPrintingList)
         },

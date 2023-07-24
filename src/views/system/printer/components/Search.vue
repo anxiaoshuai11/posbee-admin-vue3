@@ -64,9 +64,11 @@
 </template>
 
 <script>
-    import {mapState} from 'vuex'
+    import {typeOption, diningStyleOption} from '@/dictionary/printer'
     export default {
         data() {
+            this.typeOption = typeOption
+            this.diningStyleOption = diningStyleOption
             return {
                 form: {
                     name: '',
@@ -74,9 +76,6 @@
                     diningStyle: null
                 }
             }
-        },
-        computed: {
-          ...mapState('print', ['typeOption', 'diningStyleOption'])
         },
         watch: {
             form: {

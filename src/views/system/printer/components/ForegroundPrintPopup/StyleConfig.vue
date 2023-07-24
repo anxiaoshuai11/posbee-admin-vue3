@@ -47,6 +47,7 @@
     import Meal from '../StyleConfig/Meal'
     import Order from '../StyleConfig/Order'
     import Footer from '../StyleConfig/Footer'
+    import {fontOption} from '@/dictionary/printer'
 
     export default {
         components: {
@@ -57,18 +58,14 @@
             Footer
         },
         data() {
-            this.fontOption = [
-                {label: '字体1', value: 1},
-                {label: '字体2', value: 2},
-                {label: '字体3', value: 3},
-            ]
+            this.fontOption = fontOption
             this.priceOption = [
                 {label: '不隐藏餐品', value: 1},
                 {label: '藏餐品', value: 2}
             ]
             return {
                 font: this.fontOption[0],
-                price0: this.priceOption[0]
+                price0: this.priceOption[0],
             }
         }
     }

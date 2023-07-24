@@ -254,6 +254,7 @@
     import {mapState} from 'vuex'
     import {language_list} from '@/api/modules/language'
     import {receiptList} from '@/dictionary/printer'
+    import {typeOption, diningStyleOption, cueToneOption, copiesOption} from '@/dictionary/printer'
 
     export default {
         components: {
@@ -266,6 +267,10 @@
             }
         },
         data() {
+            this.typeOption = typeOption
+            this.diningStyleOption = diningStyleOption
+            this.cueToneOption = cueToneOption
+            this.copiesOption = copiesOption
             return {
                 languageOption: [],
                 //方案名称
@@ -280,17 +285,11 @@
                 language: [],
                 //小票
                 receiptIds: undefined,
-                receiptOptions: []
+                receiptOptions: [],
             }
         },
         computed:  {
             ...mapState('user', ['merchantDetail']),
-            ...mapState('print', [
-                'typeOption',
-                'diningStyleOption',
-                'cueToneOption',
-                'copiesOption'
-            ]),
             isEdit() {
                 return !(!this.detail?.id)
             }
