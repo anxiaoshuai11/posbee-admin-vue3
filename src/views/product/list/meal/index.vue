@@ -124,7 +124,7 @@ export default {
             { label: this.$t('allOptions'), value: 0 },
             { label: this.$t('haveAndNolimit'), value: 1 },
             { label: this.$t('haveAndLimit'), value: 2 },
-            { label: this.$t('timePrice'), value: 3 },
+            { label: this.$t('outOfStock'), value: 3 },
         ]
         return {
             tableColumns: [
