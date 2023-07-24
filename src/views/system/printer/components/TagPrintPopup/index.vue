@@ -4,7 +4,7 @@
         :visible.sync="visible"
         :title="detailObj.name"
     >
-        <b-row class="d-flex justify-content-center mt-40">
+        <b-row class="d-flex justify-content-center mt-12">
             <b-col lg="10" md="10" sm="12">
                 <Tab
                     :tabArr.sync="tabArr"
