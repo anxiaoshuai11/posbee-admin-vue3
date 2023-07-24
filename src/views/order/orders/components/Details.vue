@@ -239,7 +239,7 @@ export default {
     computed: {
         singleTax() {
             let taxPrice = this.formData.taxFeeVOList.map(item => {
-                let str = `${item.taxName}(${parseFloat((item.taxFee / 100).toFixed(10))}%)`
+                let str = `${item.taxName}(${parseFloat((item.rate * 100).toFixed(10))}%)`
                 return str
             })
             return taxPrice.join('')
