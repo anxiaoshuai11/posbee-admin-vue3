@@ -55,9 +55,10 @@
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 2">
-                    <b-form-group :label="$t('harvestInfo')" label-cols-md="3">
+                    <b-form-group :label="$t('harvestInfo')" :label-cols-md="colsMd">
                         <div class="mt-half"> {{ formData.address }}</div>
-                        <div class="mt-half" v-if="formData.username || formData.mobile"> {{ formData.username }}(+ {{ formData.mobile }})</div>
+                        <div class="mt-half" v-if="formData.username || formData.mobile"> {{ formData.username }}(+ {{
+                            formData.mobile }})</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 2">
@@ -116,7 +117,7 @@
                     </div>
                 </div>
             </div>
-            <div class="color999 mt-1">{{ meal.note }}</div>
+            <div class="color999 mt-1 word-break">{{ meal.note }}</div>
         </b-media>
         <div class="notes" v-if="formData.note">{{ $t('remark') }}: {{ formData.note }}</div>
         <div class="line mt-1"></div>
@@ -262,6 +263,12 @@ export default {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+.word-break {
+    width: 100%;
+    word-wrap: break-word;
+    word-break: break-all;
 }
 
 .detailModal {
