@@ -118,7 +118,7 @@
                         //   htmlJson: '',
                         //   merchantId: this.userInfo.merchantId,
                         //   type: this.headerType
-                        // }).then(() => {})columnsArr
+                        // }).then(() => {})
                         // return
                         this.getTableHeaderFun()
                     })

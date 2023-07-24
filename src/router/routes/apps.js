@@ -214,7 +214,7 @@ export default [
       breadcrumb: [
         {
           text: 'merchant',
-          to:"home"
+          to:"/apps/merchant/list"
         },
         {
           text: 'details',
