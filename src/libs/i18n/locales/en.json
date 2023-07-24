@@ -1087,5 +1087,7 @@
   "orderByPos":"门店POS点餐",
   "uberEats":"第三方外卖",
   "detailAddress":"详细地址",
-  "houseNumber":"Apt/Suite/Floor"
+  "houseNumber":"Apt/Suite/Floor",
+  "minNumber":"最小值",
+  "maxNumber":"最大值"
 }

@@ -1087,5 +1087,7 @@
   "salesClassificationAnalysis":"销售分类分析",
   "paymentAnalysis":"支付分析",
   "paymentMethod":"支付方式",
-  "cardReport":"信用卡报告"
+  "cardReport":"信用卡报告",
+  "minNumber":"最小值",
+  "maxNumber":"最大值"
 }

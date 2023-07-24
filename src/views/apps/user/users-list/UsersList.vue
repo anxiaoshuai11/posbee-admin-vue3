@@ -36,14 +36,13 @@
                             :options="typeOPtions" :clearable="false" :placeholder="$t('customerType')" />
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" lg="4" md="4">
+                <b-col cols="12" md="4">
                     <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
                         @change="mobileDateChange">
                     </MobileDatePicker>
-                    <!--提交时间-->
+                    <!--首次活跃时间-->
                     <b-form-group :label="$t('firstActiveTime')" label-for="input-default" class="xs-dis-none">
-                        <!--开始日期 / 结束日期-->
-                        <el-date-picker v-model="firstdatePicker" type="datetimerange" align="right"
+                        <el-date-picker class="w-100" v-model="firstdatePicker" type="datetimerange" align="right"
                             :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
                             format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
                         </el-date-picker>
@@ -51,17 +50,29 @@
                 </b-col>
             </b-row>
             <b-row>
-                <b-col class="d-flex align-items-center flex-wrap">
+                <b-col cols="12" md="4">
                     <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
                         @change="mobileDateChange">
                     </MobileDatePicker>
-                    <!--提交时间-->
+                    <!--最近活跃时间-->
                     <b-form-group :label="$t('lastActiveTime')" label-for="input-default" class="xs-dis-none">
-                        <!--开始日期 / 结束日期-->
-                        <el-date-picker v-model="lastdatePicker" type="datetimerange" align="right"
+                        <el-date-picker class="w-100" v-model="lastdatePicker" type="datetimerange" align="right"
                             :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
                             format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
                         </el-date-picker>
+                    </b-form-group>
+                </b-col>
+
+                <b-col class="d-flex align-items-center flex-wrap">
+                    <!-- 积分 -->
+                    <b-form-group :label="$t('integral')" label-for="input-default" class="xs-dis-none">
+                        <div class="d-flex align-items-center mt-xs-12">
+                            <b-form-input v-model.number="queryParams.mixPoints" type="number"
+                                class="w-lg-112 w-md-112 w-sm-112 w-xs-94" :placeholder="$t('minNumber')" />
+                            <span class="color333 mr-1 ml-1">-</span>
+                            <b-form-input v-model.number="queryParams.maxPoints" type="number"
+                                class="w-lg-112 w-md-112 w-sm-112 w-xs-94" :placeholder="$t('maxNumber')" />
+                        </div>
                     </b-form-group>
                     <div class="ml-lg-4 ml-md-1 ml-sm-0">
                         <!--查询-->
@@ -183,7 +194,9 @@ export default {
                     pageNum: 1,
                     pageSize: 10,
                 },
-                info: ''
+                info: '',
+                mixPoints:'',
+                maxPoints:''
             },
             type: '',
             firstdatePicker: [],
@@ -281,7 +294,9 @@ export default {
                 type: this.userType,
                 merchantId: this.merchantDetail.merchantId,
                 info: this.queryParams.info,
-                isOpenSms
+                isOpenSms,
+                maxPoints: this.queryParams.maxPoints,
+                mixPoints: this.queryParams.mixPoints
             }
         },
     },
@@ -352,7 +367,9 @@ export default {
                         pageNum: 1,
                         pageSize: 10,
                     },
-                    info: ''
+                    info: '',
+                    mixPoints:'',
+                    maxPoints:''
                 }
             this.getCustomerList()
         },
