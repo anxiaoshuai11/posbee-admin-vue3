@@ -52,7 +52,7 @@
                                     {{ $t('male') }}
                                 </b-form-radio>
                                 <!--Female-->
-                                <b-form-radio v-model="form.sex" style="margin-left: 20px" name="gender-radios" :value="0">
+                                <b-form-radio v-model="form.sex" style="margin-left: 20px" name="gender-radios" :value="2">
                                     {{ $t('female') }}
                                 </b-form-radio>
                                 <!--secrecy-->
