@@ -60,8 +60,8 @@ export const merchantOther_1 = [
 ]
 //门店信息其他配置
 export const merchantOther_2 = [
-    {label: '点餐渠道', value: 8},
-    {label: '下单时间', value: 9},
+    {label: '点餐渠道', value: 'channel'},
+    {label: '下单时间', value: 'createTime'},
 ]
 //底部留白
 export const blankOptions = [
