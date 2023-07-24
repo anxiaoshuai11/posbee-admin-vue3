@@ -1089,5 +1089,8 @@
   "paymentMethod":"支付方式",
   "cardReport":"信用卡报告",
   "minNumber":"最小值",
-  "maxNumber":"最大值"
+  "maxNumber":"最大值",
+  "onlineOrderURL":"线上点餐网址",
+  "copyOnlineOrderUrlSuccess":"复制线上点餐网址成功!",
+  "copyOnlineOrderUrlFailed":"复制线上点餐网址失败，请重试！"
 }
