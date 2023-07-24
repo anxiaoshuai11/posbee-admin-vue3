@@ -121,12 +121,12 @@ export default {
             // ],
             tableColumns: [
                 { key: 'check', label: '', i18Label: '' },
-                { key: 'createTime', label: this.$t('timeofOrder'), i18Label: 'timeofOrder', active: true },
-                { key: 'orderSort', label: this.$t('number'), i18Label: 'number', active: true },
+                { key: 'createTime', label: this.$t('timeofOrder'), i18Label: 'timeofOrder', sortable: true, active: true },
+                { key: 'orderSort', label: this.$t('number'), i18Label: 'number', sortable: true, active: true },
                 { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: true },
                 { key: 'userInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
                 { key: 'mealName', label: this.$t('mealName'), i18Label: 'mealName', active: true },
-                { key: 'totalAmount', label: this.$t('total'), i18Label: 'total', active: true },
+                { key: 'totalAmount', label: this.$t('total'), i18Label: 'total', sortable: true, active: true },
                 { key: 'orderType', label: this.$t('eatWay'), i18Label: 'eatWay', active: true },
                 { key: 'orderWay', label: this.$t('orderWay'), i18Label: 'orderWay', active: true },
                 { key: 'orderStatus', label: this.$t('orderStatus'), i18Label: 'orderStatus', active: true },
@@ -154,7 +154,8 @@ export default {
             // 搜索
             orderSn: '',
             keyword: '',
-            status: ''
+            status: '',
+            orderBy:'createTime desc'
         };
     },
     computed: {
@@ -190,6 +191,7 @@ export default {
     },
     mounted() {
         this.defaultColumns = this.tableColumns
+        this.getOrderList()
         let routerMobile = this.$route.params?.mobile
         this.keyword = routerMobile
         this.$bus.$on('updateOrderList', (pagination, orderby) => {
@@ -197,11 +199,13 @@ export default {
                 this.pagination = pagination
             }
             if (orderby) {
-                this.orderby = orderby
+                this.orderBy = orderby
             }
             this.getOrderList()
         });
-        this.getOrderList()
+    },
+    beforeDestroy(){
+        this.$bus.$off('updateOrderList')
     },
     methods: {
         mobileDateChange(val) {
@@ -228,6 +232,7 @@ export default {
                 payStatus: this.paystatus,
                 payType: this.paytype,
                 startTime: this.startTime,
+                orderBy: this.orderBy,
                 pageVO: {
                     ...this.pagination
                 }
@@ -235,7 +240,6 @@ export default {
             }
             order_list(params).then(res => {
                 if (res.list) {
-
                     this.tableData = res.list
                     this.totalRows = res.total || 0
                 }
@@ -251,21 +255,21 @@ export default {
             this.keyword = ''
             this.orderSn = ''
             this.datePicker = []
-            this.getOrderList()
+            // this.getOrderList()
         },
-        //切换tab
-        changeTableTab(index) {
-            this.statusTabs.map((item, i) => {
-                item.active = false
-                if (index === i) {
-                    item.active = true
-                    this.pagination.pageNum = 1
-                    this.status = item.status
-                    this.getOrderList(item.status)
-                }
-                return item
-            })
-        },
+        // //切换tab
+        // changeTableTab(index) {
+        //     this.statusTabs.map((item, i) => {
+        //         item.active = false
+        //         if (index === i) {
+        //             item.active = true
+        //             this.pagination.pageNum = 1
+        //             this.status = item.status
+        //             this.getOrderList(item.status)
+        //         }
+        //         return item
+        //     })
+        // },
         handleExport() {
             let params = {
                 endTime: this.endTime,

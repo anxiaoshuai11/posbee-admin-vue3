@@ -2,7 +2,7 @@
   <div>
     <!-- class="table_1" -->
     <b-table :items="tableData" :responsive="tableData.length >= 1" :fields="tableColumns" show-empty primary-key="id"
-      class="ws-noWrp" :empty-text="$t('tableNoData')">
+      class="ws-noWrp" :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting>
       <template v-slot:head(check)="{ item }">
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
@@ -61,7 +61,8 @@
               {{ $t('cancelReceive') }}
             </b-dropdown-item>
             <!-- 退款 -->
-            <b-dropdown-item v-if="item.payStatus === 2 || item.payStatus === 4 || item.payStatus === 3" @click="refundBtn(item)">
+            <b-dropdown-item v-if="item.payStatus === 2 || item.payStatus === 4 || item.payStatus === 3"
+              @click="refundBtn(item)">
               {{ $t('refunded') }}
             </b-dropdown-item>
             <!-- 退款重试 -> 退款失败才会显示 -->
@@ -134,11 +135,21 @@ export default {
       refundtype: null,
       orderId: '',
       refundCallBackInfo: {},
-      orderID: ''
+      orderID: '',
+      //排序类型
+      sortBy: 'createTime',
+      //默认降序
+      sortDesc: true,
     };
   },
   computed: {
     ...mapState('user', ['userInfo'])
+  },
+  watch: {
+    sortDesc(newVal) {
+      let orderby = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`
+      this.$bus.$emit('updateOrderList', undefined, orderby)
+    },
   },
   mounted() {
     this.$store.commit('order/SET_infoData_POPUP', { visible: false })
@@ -224,7 +235,7 @@ export default {
         this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} })
       })
     },
-    paginationFun(val){
+    paginationFun(val) {
       this.isCheckAll = false
       this.tableChecked = []
       this.$bus.$emit('updateOrderList', val)
