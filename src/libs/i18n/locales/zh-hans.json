@@ -1092,5 +1092,18 @@
   "maxNumber":"最大值",
   "onlineOrderURL":"线上点餐网址",
   "copyOnlineOrderUrlSuccess":"复制线上点餐网址成功!",
-  "copyOnlineOrderUrlFailed":"复制线上点餐网址失败，请重试！"
+  "copyOnlineOrderUrlFailed":"复制线上点餐网址失败，请重试！",
+  "overview": "概览",
+  "paymentRelated": "支付相关",
+  "cardType": "信用卡类型",
+  "menuAbout": "菜单相关",
+  "today": "今天",
+  "yesterday":"昨天",
+  "sevenDays":"近七天",
+  "week":"本周",
+  "lastWeek": "上周",
+  "mouth": "本月",
+  "lastMouth": "上月",
+  "threeMouths": "近三月",
+  "sixMouths": "近六月"
 }

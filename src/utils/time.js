@@ -30,8 +30,8 @@ export function formatAMPM(timestamp, format='MM/dd/yyyy hh:mm AM/PM') {
 }
 
 /**
- *@author: 
- *@date: 2023-6-15 
+ *@author:
+ *@date: 2023-6-15
  *@description: 时间格式化：24h制(积分规则设置)
  *@param:
  */
@@ -59,6 +59,22 @@ export function format24AMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
   return formattedDate
 }
 
+/**
+ *@author:
+ *@date: 2023-07-24
+ *@description: 计算时间范围,参照今天
+ *@param:
+ */
+export function timeCount(beforeDay,afterDay) {
+  const end = new Date();
+  const start = new Date();
+  start.setTime(start.getTime() - 3600 * 1000 * 24 * (afterDay-1));
+  end.setTime(end.getTime() - 3600 * 1000 * 24 * beforeDay);
+  start.setHours(0,0,0,0)
+  end.setHours(23,59,59,999)
+
+  return [start, end]
+}
 
 /**
 *@author: Jarvan
