@@ -77,3 +77,42 @@ export const blankOptions = [
     {label: '9行', value: 9},
     {label: '10行', value: 10},
 ]
+//联系人信息
+export const userOptions = [
+    {label: '联系人', value: 'userName'},
+    {label: '收货地址', value: 'address'},
+    {label: '联系电话', value: 'mobile'},
+]
+//餐品信息
+export const mealOptions = [
+    {label: '餐品数量', value: 'quantity'},
+    {label: '餐品名称', value: 'mealName'},
+    {label: '餐品价格', value: 'mealPrice'},
+    {label: '单品备注', value: 'note'},
+    {label: '分割线', value: 'partingLine'},
+]
+//订单信息
+export const orderOptions = [
+    {label: '订单号', value: 'orderSn'},
+    {label: '支付状态', value: 'payStatus'},
+    {label: '支付方式', value: 'payType'},
+    {label: '订单备注', value: 'orderNote'},
+]
+//价格信息
+export const priceOptions = [
+    {label: '积分抵现', value: 'discountAmount'},
+    // {label: '优惠券', value: 6},
+    // {label: '折扣', value: 7},
+    {label: '小计', value: 'smallTotal'},
+    {label: '税', value: 'tax'},
+    {label: '小费', value: 'tip'},
+    {label: '信用卡手续费', value: 'transactionFee'},
+    {label: '平台费用', value: 'convFee'},
+    {label: '打包费', value: 'boxFee'},
+    {label: '配送费', value: 'deliveryFee'},
+    {label: '总计', value: 'subTotal'},
+]
+//订单条形码
+export const barCodeOptions = [
+    {label: '订单条形码', value: 'barCode'},
+]

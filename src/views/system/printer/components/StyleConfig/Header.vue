@@ -76,8 +76,8 @@
             this.merchantOther_2 = merchantOther_2
             this.blankOptions = blankOptions
             //默认店铺信息全部选中
-            this.merchantChecked = ['logo', 'name', 'address', 'mobile']
-            this.merchantOtherChecked = ['orderSort', 'eatingWay', 'ticketNum', 'channel', 'createTime']
+            this.merchantChecked = storeInfoOptions.map(item => item.value)
+            this.merchantOtherChecked = [...merchantOther_1.map(item => item.value), ...merchantOther_2.map(item => item.value)]
             return {
                 //门店信息
                 storeInfo: this.merchantChecked,
@@ -96,13 +96,13 @@
                 },
                 set(val) {
                     if(val) {
-                        this.storeInfo = this.storeInfoOptions.map(item => item.value)
+                        this.storeInfo = this.merchantChecked
                     }
                 }
             },
             indeterminate() {
                 const {storeInfo, storeInfoOptions} = this
-                return (storeInfo.length && storeInfo.length < storeInfoOptions.length)
+                return Boolean(storeInfo.length && storeInfo.length < storeInfoOptions.length)
             }
         },
         watch: {

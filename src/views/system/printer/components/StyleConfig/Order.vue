@@ -10,7 +10,7 @@
                        <b-form-checkbox
                            v-model="isCheckAllOrder"
                            :indeterminate="indeterminateOrder"
-                           @change="(val) => checkAllChange(val, 'orderChecked')"
+                           @change="checkAllOrderInfo"
                        >订单信息
                        </b-form-checkbox>
                        <div class="d-flex flex-wrap mt-20 mb-40">
@@ -20,6 +20,7 @@
                                v-model="orderChecked"
                                :value="item.value"
                                :key="index"
+                               @change="orderInfoChangeFun"
                            >{{item.label}}
                            </b-form-checkbox>
                        </div>
@@ -28,16 +29,17 @@
                         <b-form-checkbox
                             v-model="isCheckAllPrice"
                             :indeterminate="indeterminatePrice"
-                            @change="(val) => checkAllChange(val, 'priceChecked')"
+                            @change="checkAllPriceFun"
                         >价格信息
                         </b-form-checkbox>
-                        <div class="d-flex flex-wrap mt-20 mb-40">
+                        <div class="d-flex flex-wrap mb-40">
                             <b-form-checkbox
                                 class="ml-40 mt-20"
                                 v-for="(item, index) in priceOptions"
                                 v-model="priceChecked"
                                 :value="item.value"
                                 :key="index"
+                                @change="priceChangeFun"
                             >{{item.label}}
                             </b-form-checkbox>
                         </div>
@@ -47,6 +49,7 @@
                         v-model="barCodeChecked"
                         :value="item.value"
                         :key="index"
+                        @change="codeChangeFun"
                     >{{item.label}}
                     </b-form-checkbox>
                 </b-col>
@@ -57,40 +60,28 @@
 
 <script>
     import AppCollapseHeader from './AppCollapseHeader'
+    import {orderOptions, priceOptions, barCodeOptions} from '@/dictionary/printer'
+
     export default {
         components: {
             AppCollapseHeader
         },
         data() {
-            this.orderOptions = [
-                {label: '订单号', value: 1},
-                {label: '支付状态', value: 2},
-                {label: '支付方式', value: 3},
-                {label: '订单备注', value: 4},
-            ]
-            this.priceOptions = [
-                {label: '积分抵现', value: 5},
-                {label: '优惠券', value: 6},
-                {label: '折扣', value: 7},
-                {label: '小计', value: 8},
-                {label: '税', value: 9},
-                {label: '小费', value: 10},
-                {label: '信用卡手续费', value: 11},
-                {label: '平台费用', value: 12},
-                {label: '打包费', value: 13},
-                {label: '配送费', value: 14},
-            ]
-            this.barCodeOptions = [
-                {label: '订单条形码', value: 15},
-            ]
+            this.orderOptions = orderOptions
+            this.priceOptions = priceOptions
+            this.barCodeOptions = barCodeOptions
+            //默认选中的值
+            this.defaultOrder = orderOptions.map(item => item.value)
+            this.defaultPrice = priceOptions.map(item => item.value)
+            this.defaultBarCode = barCodeOptions.map(item => item.value)
             return {
                 contraction: true,
                 //订单信息
-                orderChecked: [1,2,3,4],
+                orderChecked: this.defaultOrder,
                 //价格信息
-                priceChecked: [5,6,7,8,9,10,11,12,13,14],
+                priceChecked: this.defaultPrice,
                 //订单条形码
-                barCodeChecked: [15]
+                barCodeChecked: this.defaultBarCode
             }
         },
         computed: {
@@ -101,13 +92,13 @@
                 },
                 set(val) {
                     if(val) {
-                        this.orderChecked = this.orderOptions.map(item => item.value)
+                        this.orderChecked = this.defaultOrder
                     }
                 }
             },
             indeterminateOrder() {
                 const {orderChecked, orderOptions} = this
-                return (orderChecked.length && orderChecked.length < orderOptions.length)
+                return Boolean(orderChecked.length && orderChecked.length < orderOptions.length)
             },
             isCheckAllPrice: {
                 get() {
@@ -116,23 +107,66 @@
                 },
                 set(val) {
                     if(val) {
-                        this.priceChecked = this.priceOptions.map(item => item.value)
+                        this.priceChecked = this.defaultPrice
                     }
                 }
             },
             indeterminatePrice() {
                 const {priceChecked, priceOptions} = this
-                return (priceChecked.length && priceChecked.length < priceOptions.length)
+                return Boolean(priceChecked.length && priceChecked.length < priceOptions.length)
             }
         },
         methods: {
             visibleChange(val) {
                 this.contraction = val
             },
-            checkAllChange(val, attribute) {
+            checkAllOrderInfo(val) {
                 if(!val) {
-                    this[attribute] = []
+                    this.orderChecked = []
                 }
+                //是否显示订单备注
+                this.$bus.$emit('updateTicketConfig', 'note', {
+                    orderNote:val
+                })
+                //是否显示其他的订单信息
+                this.$bus.$emit('updateTicketConfig', 'pay', {
+                    showPart: val
+                })
+            },
+            orderInfoChangeFun(val) {
+                //是否显示其他订单信息
+                this.defaultOrder.map(key => {
+                    this.$bus.$emit('updateTicketConfig', 'pay', {
+                        [key]: val.includes(key)
+                    })
+                })
+            },
+            checkAllPriceFun(val) {
+                if(!val) {
+                    this.priceChecked = []
+                }
+                //是否显示订单备注
+                this.$bus.$emit('updateTicketConfig', 'note', {
+                    orderNote: val
+                })
+                this.$bus.$emit('updateTicketConfig', 'expense', {
+                    showPart: val
+                })
+            },
+            priceChangeFun(val) {
+                //是否显示其他订单信息
+                this.defaultPrice.map(key => {
+                    this.$bus.$emit('updateTicketConfig', 'expense', {
+                        [key]: val.includes(key)
+                    })
+                })
+            },
+            codeChangeFun(val) {
+                this.defaultBarCode.map(key => {
+                    this.$bus.$emit('updateTicketConfig', 'pay', {
+                        [key]: val.includes(key)
+                    })
+                })
             }
         }
     }
