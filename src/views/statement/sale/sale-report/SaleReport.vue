@@ -39,7 +39,7 @@
                             <div class="ml-lg-4 ml-md-1 ml-sm-0 mt-20">
                                 <!--查询-->
                                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
-                                          @click="queryList">
+                                          @click="updateTableData">
                                     {{ $t('query') }}
                                 </b-button>
                                 <!--重置-->
@@ -58,12 +58,12 @@
                 <div class="w-full ml-16 bg-ffffff min-h-420 p-20">
                     <div class="timeTitle">{{formatAMPM(datePicker[0])}}-{{formatAMPM(datePicker[1])}}</div>
                     <div class="flex-column">
-                        <div
-                            v-for="(item, index) in showTableArr"
-                            :key="index"
-                        >
-                            {{$t(item.label)}}
-                        </div>
+                        <OverView ref="overview" v-if="showTab('overview')" :end-time="endTime"
+                                  :start-time="startTime"  :order-type="mealtype" />
+                        <EatWay ref="eatWay" v-if="showTab('eatWay')" :end-time="endTime"
+                                   :start-time="startTime"  :order-type="mealtype" />
+                        <PayMethod ref="paymentMethod" v-if="showTab('paymentMethod')" :end-time="endTime"
+                                  :start-time="startTime"  :order-type="mealtype" />
                     </div>
                 </div>
             </div>
@@ -76,8 +76,11 @@ import { shortcuts, statementOption, tapOptions } from '../../option'
 import MenuTab from './components/MenuTab.vue'
 import { formatAMPM, timeCount } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
+import OverView from './components/OverView.vue'
+import PayMethod from './components/PayMethod.vue'
+import EatWay from './components/EatWay.vue'
 export default {
-    components: { MenuTab },
+    components: { MenuTab, OverView, PayMethod, EatWay },
     mixins: [orderAllStatus],
     data() {
         return {
@@ -101,6 +104,15 @@ export default {
         getSelectArr(arr){
             this.showTableArr=arr
         },
+        showTab(label) {
+            const result= this.showTableArr.filter((item)=>item.label===label)
+            return result.length===1
+        },
+        updateTableData(){
+            this.$refs.overview.getSaleOverview()
+            this.$refs.eatWay.getSaleOrderType()
+            this.$refs.paymentMethod.getSalePay()
+        }
     },
     computed: {
         startTime() {

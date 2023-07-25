@@ -87,12 +87,14 @@ export const tapOptions = [
     {
         id: 2,
         type: 'item',
-        label: 'overview'
+        label: 'overview',
+        tip: 'orderTimeStatistics'
     },
     {
         id: 3,
         type: 'item',
-        label: 'eatWay'
+        label: 'eatWay',
+        tip: 'orderTimeStatistics'
     },
     {
         id: 4,
@@ -102,22 +104,26 @@ export const tapOptions = [
     {
         id: 5,
         type: 'item',
-        label: 'paymentMethod'
+        label: 'paymentMethod',
+        tip: 'payTimeStatistics'
     },
     {
         id: 6,
         type: 'item',
-        label: 'cardType'
+        label: 'cardType',
+        tip: 'payTimeStatistics'
     },
     {
         id: 7,
         type: 'item',
-        label: 'integral'
+        label: 'integral',
+        tip: 'orderTimeStatistics'
     },
     {
         id: 8,
         type: 'item',
-        label: 'tax'
+        label: 'tax',
+        tip: 'orderTimeStatistics'
     },
     {
         id: 9,
@@ -127,22 +133,26 @@ export const tapOptions = [
     {
         id: 10,
         type: 'item',
-        label: 'menu'
+        label: 'menu',
+        tip: 'orderTimeStatistics'
     },
     {
         id: 11,
         type: 'item',
-        label: 'menugroup'
+        label: 'menugroup',
+        tip: 'orderTimeStatistics'
     },
     {
         id: 12,
         type: 'item',
-        label: 'meal'
+        label: 'meal',
+        tip: 'orderTimeStatistics'
     },
     {
         id: 13,
         type: 'item',
-        label: 'saleClass'
+        label: 'saleClass',
+        tip: 'orderTimeStatistics'
     }
 ]
 

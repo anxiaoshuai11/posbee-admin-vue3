@@ -1105,5 +1105,18 @@
   "mouth": "本月",
   "lastMouth": "上月",
   "threeMouths": "近三月",
-  "sixMouths": "近六月"
+  "sixMouths": "近六月",
+  "orderTimeStatistics": "按下单时间统计",
+  "payTimeStatistics": "按支付时间统计",
+  "project": "项目",
+  "orderQuantity": "订单量",
+  "sumSales": "总销售额",
+  "totalDiscount": "折扣总额",
+  "fee": "费用",
+  "orderAmount": "下单金额",
+  "paidAmount": "已付金额",
+  "unPaidAmount": "未付金额",
+  "refundAmount": "退款金额",
+  "maxSingleAmount": "最高单笔金额",
+  "averageOrder": "平均每笔订单"
 }
