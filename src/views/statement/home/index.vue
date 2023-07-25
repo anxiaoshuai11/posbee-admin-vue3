@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import { statementOption } from './option'
+import { statementOption } from '../option'
 
 export default {
   data() {

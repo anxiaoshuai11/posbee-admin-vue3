@@ -89,6 +89,9 @@
 .bgFAFAFF{
   background-color: #FAFAFF;
 }
+.bg-ffffff{
+  background-color: #ffffff;
+}
 //线
 .line{
   width: 100%;
@@ -103,3 +106,16 @@
 [aria-label="Check"]{
   width: 36px;
 }
+
+//flex-row布局
+.flex-row{
+  display: flex;
+  flex-direction: row;
+}
+
+//flex-column布局
+.flex-column{
+  display: flex;
+  flex-direction: column;
+}
+

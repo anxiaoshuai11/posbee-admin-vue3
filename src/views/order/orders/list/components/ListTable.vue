@@ -61,7 +61,7 @@
               {{ $t('cancelReceive') }}
             </b-dropdown-item>
             <!-- 退款 -->
-            <b-dropdown-item v-if="item.payStatus === 2 || item.payStatus === 4 || item.payStatus === 3"
+            <b-dropdown-item v-if="(item.payStatus === 2 || item.payStatus === 4 || item.payStatus === 3) && item.orderStatus !== 1"
               @click="refundBtn(item)">
               {{ $t('refunded') }}
             </b-dropdown-item>
@@ -236,8 +236,8 @@ export default {
       })
     },
     paginationFun(val) {
-      this.isCheckAll = false
-      this.tableChecked = []
+      // console.log(this.isCheckAll, '????isCheckAll', val.pageNum);
+      this.pagination = val
       this.$bus.$emit('updateOrderList', val)
     }
 
