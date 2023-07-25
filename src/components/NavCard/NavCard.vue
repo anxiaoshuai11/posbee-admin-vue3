@@ -3,8 +3,9 @@
         <div
             v-for="(item, index) in menus"
             :key="index"
+            @click="goRouter(item)"
         >
-            <div class="cardItem">
+            <div class="cardItem cursor-pointer">
                 <img :src="require(`/src/assets/image/menus-card/${item.icon}.png`)">
                 <span class="cardText">{{ $t(`${item.label}`) }}</span>
             </div>
@@ -25,8 +26,17 @@ export default {
             isClick: false
         }
     },
-    watch: {},
-    methods: {}
+    methods: {
+        goRouter(obj) {
+            if (obj.name) {
+                this.$router.push({
+                    ...obj,
+                })
+            } else if (obj.popupRef) {
+                this.$refs[obj.popupRef].visible = true
+            }
+        }
+    },
 }
 </script>
 

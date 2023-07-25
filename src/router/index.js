@@ -23,7 +23,7 @@ import order from './routes/order'
 import pay from './routes/pay'
 import statement from './routes/statement'
 import excel2json from './routes/excel2json'
-
+console.log(statement)
 Vue.use(VueRouter)
 
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password']
@@ -65,14 +65,14 @@ router.beforeEach((to, _, next) => {
   const { user } = store.state
 
   //
-  if (to.meta.hasOwnProperty('breadcrumb')) {
-    to.meta.breadcrumb.forEach(item => {
-      item.text = i18n.t(item.text)
-    })
-  }
-  if (to.meta.hasOwnProperty('pageTitle')) {
-    to.meta.pageTitle = i18n.t(to.meta.pageTitle)
-  }
+  // if (to.meta.hasOwnProperty('breadcrumb')) {
+  //   to.meta.breadcrumb.forEach(item => {
+  //     item.text = i18n.t(item.text)
+  //   })
+  // }
+  // if (to.meta.hasOwnProperty('pageTitle')) {
+  //   to.meta.pageTitle = i18n.t(to.meta.pageTitle)
+  // }
 
   if (noAuthRoute.includes(to.name)) {
     next()
