@@ -136,9 +136,8 @@
                     </b-col>
                 </b-row>
                 <!--高级设置-->
-                <div class="d-flex align-items-center mt-2" @click="moreSettingsFun">
+              <!--  <div class="d-flex align-items-center mt-2" @click="moreSettingsFun">
                     <feather-icon class="more-settings" icon="SettingsIcon" size="19" />
-                    <!--More Settings-->
                     <h4 class="mb-0 ml-50 more-settings">{{ $t('moreSettings') }}</h4>
                     <feather-icon class="more-settings" :icon="settingsIconChange" size="19" />
                 </div>
@@ -147,7 +146,7 @@
                         <b-form-group :label="$t('birthdayContent')" label-for="birthdayContent">
                             <b-input-group>
                                 <b-form-input v-model="birContent" :placeholder="$t('birthdayContent')" />
-                                <!--Save-->
+                                <!~~Save~~>
                                 <b-input-group-append>
                                     <b-button variant="primary" @click="saveBirContentBtn" :disabled="!birContent">
                                         {{ $t('save') }}
@@ -164,7 +163,7 @@
                             </b-form-checkbox>
                         </b-form-group>
                     </b-col>
-                </b-row>
+                </b-row>-->
 
                 <b-row class="mt-2">
                     <b-col>
