@@ -11,7 +11,7 @@
                 <validation-provider #default="{ errors }" :name="$t('cost')" rules="required">
                     <b-input-group prepend="$" append="" class="input-group-merge">
                         <b-form-input type="number" @keydown="(event) => keyDownFun(event, basePrice)"
-                            v-model="basePrice" />
+                            v-model="basePrice" @mousewheel.native.prevent @DOMMouseScroll.native.prevent />
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -28,7 +28,7 @@
                     <template #cell(price)="{ item, index }">
                         <b-input-group prepend="$" append="" class="input-group-merge">
                             <b-form-input type="number" @keydown="(event) => keyDownFun(event, item.price)"
-                                v-model="item.price" :placeholder="$t('enterPrice')" />
+                                v-model="item.price" :placeholder="$t('enterPrice')" @mousewheel.native.prevent @DOMMouseScroll.native.prevent />
                         </b-input-group>
                     </template>
                     <template #cell(actions)="{ item, index }">
@@ -50,7 +50,7 @@
                 <validation-provider #default="{ errors }" :name="$t('cost')" rules="required">
                     <b-input-group prepend="$" append="" class="input-group-merge">
                         <b-form-input type="number" @keydown="(event) => keyDownFun(event, basePrice)" v-model="basePrice"
-                            placeholder="" />
+                            placeholder="" @mousewheel.native.prevent @DOMMouseScroll.native.prevent />
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
