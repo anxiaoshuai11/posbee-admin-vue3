@@ -214,7 +214,7 @@ export default [
       breadcrumb: [
         {
           text: 'merchant',
-          to:"/apps/merchant/list"
+          to: "/apps/merchant/list"
         },
         {
           text: 'details',
@@ -232,6 +232,7 @@ export default [
       breadcrumb: [
         {
           text: 'merchant',
+          to:'/apps/merchant/list'
         },
         {
           text: 'edit',
@@ -249,6 +250,7 @@ export default [
       breadcrumb: [
         {
           text: 'merchant',
+          to: '/apps/merchant/list'
         },
         {
           text: 'add',

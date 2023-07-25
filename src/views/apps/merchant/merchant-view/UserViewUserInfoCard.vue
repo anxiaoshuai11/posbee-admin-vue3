@@ -22,9 +22,6 @@
                             }" variant="primary">
                                 {{ $t('edit') }}
                             </b-button>
-                            <!-- <b-button variant="outline-danger" class="ml-1">
-                Delete
-              </b-button> -->
                         </div>
                     </div>
                 </div>
@@ -62,25 +59,7 @@
                             {{ userData.concatMobile }}
                         </td>
                     </tr>
-                    <!-- <tr>
-            <th class="pb-50">
-              <feather-icon icon="PhoneIcon" class="mr-75" />
-              <span class="font-weight-bold">Business Mobile</span>
-            </th>
-            <td class="pb-50">
-              {{ userData.businessMobile }}
-            </td>
-          </tr> -->
-               <!--     <tr>
-                        <th class="pb-50">
-                            <feather-icon icon="MapPinIcon" class="mr-75" />
-                            <!~~Address~~>
-                            <span class="font-weight-bold">{{ $t('city') }}</span>
-                        </th>
-                        <td class="pb-50 text-capitalize">
-                            {{ userData.city }}
-                        </td>
-                    </tr>-->
+             
                     <tr>
                         <th class="pb-50">
                             <feather-icon icon="MapPinIcon" class="mr-75" />
@@ -91,16 +70,7 @@
                             {{ userData.state }}
                         </td>
                     </tr>
-                 <!--   <tr>
-                        <th class="pb-50">
-                            <feather-icon icon="MapPinIcon" class="mr-75" />
-                            <!~~Address~~>
-                            <span class="font-weight-bold">{{ $t('zipCode') }}</span>
-                        </th>
-                        <td class="pb-50 text-capitalize">
-                            {{ userData.zipCode }}
-                        </td>
-                    </tr>-->
+               
                     <tr>
                         <th class="pb-50">
                             <feather-icon icon="MapPinIcon" class="mr-75" />
@@ -111,36 +81,8 @@
                             {{ userData.address }}
                         </td>
                     </tr>
-                    <tr>
-                        <th class="pb-50">
-                            <feather-icon icon="DollarSignIcon" class="mr-75" />
-                            <!--Tax-->
-                            <span class="font-weight-bold">{{ $t('tax') }}</span>
-                        </th>
-                        <td class="pb-50 text-capitalize">
-                            {{ userData.tax }}
-                        </td>
-                    </tr>
-                    <tr>
-                        <th class="pb-50">
-                            <feather-icon icon="UserIcon" class="mr-75" />
-                            <!--PlaceId-->
-                            <span class="font-weight-bold">{{ $t('placeId') }}</span>
-                        </th>
-                        <td class="pb-50 text-capitalize">
-                            {{ userData.placeId }}
-                        </td>
-                    </tr>
-                    <tr>
-                        <th class="pb-50">
-                            <feather-icon icon="FileTextIcon" class="mr-75" />
-                            <!--Birthday Content-->
-                            <span class="font-weight-bold">{{ $t('birthdayContent') }}</span>
-                        </th>
-                        <td class="pb-50 text-capitalize">
-                            {{ birthdayContent }}
-                        </td>
-                    </tr>
+              
+
                     <!--营业时间-->
                     <tr>
                         <th class="pb-50">
