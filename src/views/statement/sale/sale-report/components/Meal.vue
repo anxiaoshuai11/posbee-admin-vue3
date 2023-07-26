@@ -7,7 +7,7 @@
             </div>
             <el-button>{{this.$t('seeMore')}}</el-button>
         </div>
-        <b-table bordered borderless striped hover :items="tableData" :fields="tableColumns"></b-table>
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns"></b-table>
     </div>
 </template>
 
@@ -37,7 +37,7 @@ export default {
                 },
                 {
                     key: 'totalAmount',
-                    label: this.$t('price'),
+                    label: this.$t('saleAmount'),
                 }
             ]
         }

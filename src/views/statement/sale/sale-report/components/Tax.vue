@@ -6,7 +6,7 @@
                 <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
             </div>
         </div>
-        <b-table bordered borderless striped hover :items="tableData" :fields="tableColumns"></b-table>
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns"></b-table>
     </div>
 </template>
 

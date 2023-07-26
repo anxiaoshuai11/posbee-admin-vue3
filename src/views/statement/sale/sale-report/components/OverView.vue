@@ -8,9 +8,9 @@
             <b-thead>
                 <b-tr>
                     <b-th class="w-48 p-none"></b-th>
-                    <b-th style="width: 600px">{{this.$t('project')}}</b-th>
-                    <b-th style="width: 300px">{{this.$t('orderQuantity')}}</b-th>
-                    <b-th>{{this.$t('price')}}</b-th>
+                    <b-th class="w-1_3">{{this.$t('project')}}</b-th>
+                    <b-th class="w-1_3">{{this.$t('orderQuantity')}}</b-th>
+                    <b-th class="w-1_3">{{this.$t('price')}}</b-th>
                 </b-tr>
             </b-thead>
             <b-tbody>
@@ -134,14 +134,14 @@
             <b-tbody>
                 <b-tr class="font-700">
                     <b-td class="w-48 p-none"></b-td>
-                    <b-td style="width: 600px">
+                    <b-td class="w-1_3">
                         <div class="flex-row align-content-center">
                             <div>{{this.$t('orderAmount')}}</div>
                             <div id="sale-num-tip" class="popover-icon ml-8"></div>
                         </div>
                     </b-td>
-                    <b-td style="width: 300px">{{this.tableData.orderNum}}</b-td>
-                    <b-td >{{this.tableData.orderAmount}}</b-td>
+                    <b-td class="w-1_3">{{this.tableData.orderNum}}</b-td>
+                    <b-td class="w-1_3">{{this.tableData.orderAmount}}</b-td>
                 </b-tr>
                 <b-tr>
                     <b-td class="w-48 p-none">

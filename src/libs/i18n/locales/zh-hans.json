@@ -1120,5 +1120,8 @@
   "maxSingleAmount": "最高单笔金额",
   "averageOrder": "平均每笔订单",
   "seeMore": "查看更多",
-  "tasteLibrary": "口味加料库"
+  "tasteLibrary": "口味加料库",
+  "payAmount": "支付金额",
+  "amount": "数量",
+  "saleAmount": "销售金额"
 }

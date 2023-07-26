@@ -19,7 +19,7 @@
                     </b-th>
                     <b-th class="w-1_3">
                         <div class="flex-row align-content-center">
-                            <div>{{this.$t('orderAmount')}}</div>
+                            <div>{{this.$t('saleAmount')}}</div>
                             <div id="sale-num-tip" class="popover-icon ml-8"></div>
                         </div>
                     </b-th>
