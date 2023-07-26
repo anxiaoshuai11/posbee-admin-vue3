@@ -4,12 +4,12 @@
             v-model="language"
             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
             label="name"
-            :options="languageOptions"
+            :options="ticketLanguage"
             placeholder="请选择语言"
             :clearable="false"
         />
         <div class="ticket--slider mt-32">
-            <vue-slider v-model="sliderValue" :disabled="language.id !== null" :min="0" @change="sliderChangeFun" :max="100" direction="ltr"/>
+            <vue-slider v-model="sliderValue" :min="0" @change="sliderChangeFun" :max="100" direction="ltr"/>
         </div>
         <div class="ticket-instructions">* 点击小票中的模块，可以对该模块进行整体文字大小调整</div>
         <vue-perfect-scrollbar
@@ -19,32 +19,30 @@
         >
             <div class="canvas cursor-pointer" :style="canvasStyle">
                 <div class="canvas--merchant" :class="activeFun(merchant)" v-if="merchant.showPart" @click="selectPartFun('merchant')">
-                    <svg v-if="merchant.logo" class="mt-8" xmlns="http://www.w3.org/2000/svg" width="110" height="101" viewBox="0 0 110 101" fill="none">
-                        <path d="M65.4982 99.3135L77.6548 78.4518H96.1577C97.4279 78.4518 98.6026 77.7736 99.2385 76.673L109.523 58.8542C110.159 57.7536 110.159 56.3973 109.523 55.2966L99.2385 37.4779C98.6026 36.3772 97.4295 35.6991 96.1577 35.6991H86.5268C86.3148 35.6602 86.0964 35.6375 85.8731 35.6375H77.6112L69.3799 21.378L77.6128 7.11683H85.7744C87.6902 7.11683 89.3374 5.64393 89.4281 3.73079C89.5235 1.68816 87.8957 0 85.8747 0H75.5594C74.2892 0 73.1145 0.678179 72.4786 1.7788L63.1859 17.8787H46.7834L37.4907 1.7788C36.8548 0.678179 35.6817 0 34.4098 0H24.2256C22.3098 0 20.6626 1.47289 20.572 3.38604C20.4765 5.42866 22.1043 7.11683 24.1253 7.11683H32.3565L40.5634 21.3343L32.3079 35.6375H24.1269C23.9036 35.6375 23.6852 35.6586 23.4732 35.6991H13.8423C12.5721 35.6991 11.3974 36.3772 10.7615 37.4779L0.476931 55.2966C-0.158977 56.3973 -0.158977 57.7536 0.476931 58.8542L10.7615 76.673C11.3974 77.7736 12.5705 78.4518 13.8423 78.4518H32.3452L44.2268 99.2763C44.9598 100.947 47.2073 101.251 48.1846 100.83C49.8496 100.111 50.2849 98.0818 54.8964 98.0818C59.4611 98.0818 59.8009 99.8185 61.372 100.548C62.3461 101.003 64.8784 100.401 65.4982 99.3135ZM63.126 24.9971L71.3572 39.2583L63.126 53.5194H46.7478L38.4987 39.2291L46.7122 24.9987H63.126V24.9971ZM42.9064 67.2902L46.7478 60.6347H63.2522L67.634 68.2273C63.6293 66.837 59.3462 66.0827 54.8948 66.0827C50.5406 66.0827 46.3465 66.8062 42.4178 68.1383L42.9064 67.2902ZM39.3515 76.3768C44.0148 73.8988 49.2995 72.5004 54.8948 72.5004C60.5549 72.5004 65.8962 73.9328 70.6 76.4626L67.6486 81.6355C63.8153 79.6156 59.4805 78.4761 54.8948 78.4761C50.3723 78.4761 46.0973 79.5832 42.3045 81.5514L39.3515 76.3768ZM54.8948 84.8921C58.3333 84.8921 61.5905 85.7095 64.4949 87.1629L61.2944 92.7745C59.3381 91.8681 57.1731 91.3615 54.8948 91.3615C52.6813 91.3615 50.5745 91.839 48.6619 92.6968L45.4581 87.0804C48.3222 85.6787 51.5195 84.8921 54.8948 84.8921ZM7.66448 57.0754L15.8957 42.8143H32.2723L40.5456 57.1483L36.4729 64.2052L32.3581 71.335H15.8941L7.66448 57.0754ZM94.1059 71.3366H77.6435L69.4123 57.077L77.6435 42.8159H94.1043L102.336 57.077L94.1059 71.3366Z"
-                              fill="#333333"/>
-                    </svg>
-                    <div class="canvas--merchant-name" :style="setFontSize(merchant.fontSize_1)" v-show="merchant.name">POSBEE</div>
-                    <div class="canvas--merchant-text" :style="setFontSize(merchant.fontSize_2)" v-show="merchant.address">9999 Buford Hwy NE, Chamblee, GA 30342</div>
-                    <div class="canvas--merchant-text" :style="setFontSize(merchant.fontSize_2)" v-show="merchant.mobile">206-451-2559</div>
+                    <img class="canvas--merchant-logo" v-if="merchant.logo" :src="merchantDetail.logo" alt="">
+                    <div class="canvas--merchant-name" :style="setFontSize(merchant.nameSize)" v-show="merchant.name">{{merchantDetail.merchantName}}</div>
+                    <div class="canvas--merchant-text" :style="setFontSize(merchant.addressSize)" v-show="merchant.address">{{merchantDetail.address}}</div>
+                    <div class="canvas--merchant-text" :style="setFontSize(merchant.mobileSize)" v-show="merchant.mobile">{{merchantDetail.concatMobile}}</div>
                 </div>
                 <svg v-if="merchant.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
                 <div class="canvas--order" :class="activeFun(order)" v-if="order.showPart" @click="selectPartFun('order')">
-                    <div class="canvas--order--way" :style="setFontSize(order.fontSize_1)">
-                        <div>
+                    <div class="canvas--order--way">
+                        <div :style="setFontSize(order.orderSortSize)">
                             <span v-show="order.orderSort">#1</span>
                         </div>
-                        <div>
+                        <div :style="setFontSize(order.ticketNumSize)">
                             <span v-show="order.ticketNum">DE001</span>
                         </div>
-                        <div class="text-right">
+                        <div class="text-right" :style="setFontSize(order.eatingWaySize)">
                             <span v-show="order.eatingWay">Delivery</span>
                         </div>
                     </div>
                     <div class="canvas--order--channel" :style="setFontSize(order.fontSize_2)">
                         <div>
-                            <span v-show="order.channel">Online</span>
+                            <!--点餐渠道文案(使用默认语言)-->
+                            <span v-show="order.channel">{{orderChannelText}}</span>
                         </div>
                         <div v-show="order.createTime">
                             <div>12/8/2022</div>
@@ -65,33 +63,69 @@
                 </svg>
                 <div class="canvas--mealInfo" :class="activeFun(meal)" v-if="meal.showPart" @click="selectPartFun('meal')">
                     <div class="canvas--mealInfo--meal" :style="setFontSize(meal.fontSize_1)">
-                        <div v-show="meal.quantity">2</div>
-                        <div v-show="meal.mealName">Hot Chocolate Mocha</div>
-                        <div v-show="meal.mealPrice" class="text-right">$14.50</div>
+                        <div class="canvas--mealInfo--meal--info">
+                            <div class="quantity" v-show="meal.quantity">2</div>
+                            <div class="part">
+                                <div class="mealName">
+                                    <div v-show="meal.mealName && english">Hot Chocolate Mocha</div>
+                                    <div v-show="meal.mealName && zhHans">热白巧克力摩卡</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="price" v-show="meal.mealPrice">$14.50</div>
                     </div>
                     <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                     </svg>
                     <div class="canvas--mealInfo--meal" :style="setFontSize(meal.fontSize_1)">
-                        <div v-show="meal.quantity">2</div>
-                        <div v-show="meal.mealName">Hot Chocolate Mocha</div>
-                        <div v-show="meal.mealPrice" class="text-right">$14.50</div>
+                        <div class="canvas--mealInfo--meal--info">
+                            <div class="quantity" v-show="meal.quantity">2</div>
+                            <div class="part">
+                                <div class="mealName">
+                                    <div v-show="meal.mealName && english">Hot Chocolate Mocha</div>
+                                    <div v-show="meal.mealName && zhHans">热白巧克力摩卡</div>
+                                </div>
+                                <div class="modifier" :style="setFontSize(meal.fontSize_2)">
+                                    <span>+ </span>
+                                    <span v-if="english">No Veg </span>
+                                    <span v-if="zhHans">不要蔬菜</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="price" v-show="meal.mealPrice">$14.50</div>
                     </div>
-                    <div class="canvas--mealInfo-modifier" :style="setFontSize(meal.fontSize_2)">+ No Veg</div>
                     <div class="canvas--mealInfo-note" :style="setFontSize(meal.fontSize_2)" v-show="meal.note">Note：no spice</div>
                     <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                     </svg>
                     <div class="canvas--mealInfo--meal" :style="setFontSize(meal.fontSize_1)">
-                        <div class="info">
-                            <div v-show="meal.quantity">2</div>
-                            <div v-show="meal.mealName">Hot Chocolate Mocha</div>
+                        <div class="canvas--mealInfo--meal--info">
+                            <div class="quantity" v-show="meal.quantity">2</div>
+                            <div class="part">
+                                <div class="mealName">
+                                    <div v-show="meal.mealName && english">Hot Chocolate Mocha</div>
+                                    <div v-show="meal.mealName && zhHans">热白巧克力摩卡</div>
+                                </div>
+                                <div class="modifier" :style="setFontSize(meal.fontSize_2)">
+                                    <span v-if="english">Large </span>
+                                    <span v-if="zhHans">大份</span>
+                                </div>
+                                <div class="modifier" :style="setFontSize(meal.fontSize_2)">
+                                    <span>+1* </span>
+                                    <span v-if="english">soy milk </span>
+                                    <span v-if="zhHans">豆浆</span>
+                                    <span>$0.50</span>
+                                </div>
+                                <div class="modifier" :style="setFontSize(meal.fontSize_2)">
+                                    <span>+2* </span>
+                                    <span v-if="english">coffee jelly </span>
+                                    <span v-if="zhHans">咖啡冻 </span>
+                                    <span>$1.00</span>
+                                </div>
+                            </div>
                         </div>
                         <div class="price" v-show="meal.mealPrice">$14.50</div>
                     </div>
-                    <div class="canvas--mealInfo-modifier" :style="setFontSize(meal.fontSize_2)">Large</div>
-                    <div class="canvas--mealInfo-modifier" :style="setFontSize(meal.fontSize_2)">+1* soy milk $0.50</div>
-                    <div class="canvas--mealInfo-modifier" :style="setFontSize(meal.fontSize_2)">+2* coffee jelly $1.00</div>
                 </div>
                 <svg v-if="meal.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
@@ -107,11 +141,17 @@
                     v-if="expense.showPart"
                     :style="setFontSize(expense.fontSize_1)">
                     <div class="canvas--expense--item" v-show="expense.discountAmount">
-                        <div>Redeem Points</div>
+                        <div>
+                            <span v-if="english">Redeem Points </span>
+                            <span v-if="zhHans">积分抵现</span>
+                        </div>
                         <div class="text-right">-$2.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.smallTotal">
-                        <div>Subtotal</div>
+                        <div>
+                            <span v-if="english">Subtotal </span>
+                            <span v-if="zhHans">小计</span>
+                        </div>
                         <div class="text-right">$12.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.tax">
@@ -119,31 +159,45 @@
                         <div class="text-right">$1.68</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.tip">
-                        <div>Tip</div>
+                        <div>
+                            <span v-if="english">Tip </span>
+                            <span v-if="zhHans">小费</span>
+                        </div>
                         <div class="text-right">$2.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.boxFee">
-                        <div>Packaging Fee</div>
-                        <div class="text-right">$1.00</div>
-                    </div>
-                    <div class="canvas--expense--item" v-show="expense.boxFee">
-                        <div>Packaging Fee</div>
+                        <div>
+                            <span v-if="english">Packaging Fee </span>
+                            <span v-if="zhHans">打包费</span>
+                        </div>
                         <div class="text-right">$1.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.deliveryFee">
-                        <div>Delivery Fee</div>
+                        <div>
+                            <span v-if="english">Delivery Fee </span>
+                            <span v-if="zhHans">配送费</span>
+                        </div>
                         <div class="text-right">$3.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.convFee">
-                        <div>Convenience Fee</div>
+                        <div>
+                            <span v-if="english">Convenience Fee </span>
+                            <span v-if="zhHans">平台费</span>
+                        </div>
                         <div class="text-right">$3.10</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.transactionFee">
-                        <div>Other Feee</div>
+                        <div>
+                            <span v-if="english">Other Feee </span>
+                            <span v-if="zhHans">信用卡手续费</span>
+                        </div>
                         <div class="text-right">$3.10</div>
                     </div>
                     <div class="canvas--expense--total" :style="setFontSize(expense.fontSize_2)">
-                        <div>Total </div>
+                        <div>
+                            <span v-if="english">Total </span>
+                            <span v-if="zhHans">总计</span>
+                        </div>
                         <div class="text-right">$2.00</div>
                     </div>
                 </div>
@@ -192,6 +246,7 @@
 <script>
     import {formatAMPM} from '@/utils/time'
     import {mapState} from 'vuex'
+    // import {ticketMultilingual} from '@/dictionary/printer'
 
     export default {
         filters: {
@@ -199,7 +254,7 @@
         },
         data() {
             return {
-                language: {id: null, name: '全部语言'},
+                language: null,
                 sliderValue: 50,
                 languageOptions: [],
                 //当前选中的模块
@@ -221,11 +276,15 @@
                         address: true,
                         mobile: true,
                         orderNum: true,
-                        fontSize_1: 28,
-                        fontSize_2: 16,
+                        //店名
+                        nameSize: 28,
+                        //地址
+                        addressSize: 16,
+                        mobileSize: 16,
+                        //默认字体大小
                         defaultSize_1: 28,
                         defaultSize_2: 16,
-                        sliderValue: 50,
+                        allSliderVal: 50,
                         //顶部留白
                         topBlank: 0
                     },
@@ -238,11 +297,14 @@
                         //点餐渠道
                         channel: true,
                         createTime: true,
-                        fontSize_1: 28,
-                        fontSize_2: 16,
+                        //订单序号
+                        orderSortSize: 28,
+                        ticketNumSize: 28,
+                        eatingWaySize: 28,
+
                         defaultSize_1: 28,
                         defaultSize_2: 16,
-                        sliderValue: 50
+                        allSliderVal: 50
                     },
                     user: {
                         type: 'user',
@@ -333,11 +395,14 @@
                         bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
                         bottomBlank: 0
                     }
-                }
+                },
+                //小票需要现实的语言
+                ticketLanguage: []
             }
         },
         computed: {
-            ...mapState('printer', ['languageList', 'submitParams', 'schemeDetail']),
+            ...mapState('user', ['merchantDetail']),
+            ...mapState('printer', ['submitParams', 'schemeDetail']),
             merchant() {
                 return this.ticketConfig.merchant
             },
@@ -368,23 +433,28 @@
             },
             canvasStyle() {
                 const {merchant, footer} = this.ticketConfig
-                return `padding-top: ${merchant.topBlank * 20}px;padding-bottom: ${footer.bottomBlank * 20}px`
+                return `padding-top: ${merchant?.topBlank * 20}px;padding-bottom: ${footer?.bottomBlank * 20}px`
             },
+            //英文
+            english() {
+                return this.ticketLanguage.some(item => item.code === 'en')
+            },
+            //简体中文
+            zhHans() {
+                return this.ticketLanguage.some(item => item.code === 'zh-hans')
+            },
+            orderChannelText() {
+                return this.ticketLanguage[0]?.code === 'zh-hans' ? '在线点餐' : 'Online'
+            }
         },
         watch: {
-            languageList(newVal) {
-                this.languageOptions = [{
-                    id: null,
-                    name: '全部语言'
-                }, ...newVal]
-            },
             schemeDetail: {
                 handler(newVal) {
                     this.$store.commit('printer/SUBMIT_PARAMS', {
                         ...this.submitParams,
                         ticketConfig: null
                     })
-                    // if(typeof newVal.ticketConfig === 'string') {
+                    // if(newVal.ticketConfig) {
                     //     this.ticketConfig = JSON.parse(newVal.ticketConfig)
                     // }else {
                     //     this.$store.commit('printer/SUBMIT_PARAMS', {
@@ -412,9 +482,12 @@
                     this.ticketConfig[type][key] = config[key]
                 }
             })
+            //挂载修改语言的方法
+            this.$bus.$on('updateTicketLanguage', this.updateTicketLanguage)
         },
         beforeDestroy() {
-            this.$bus.$off('ticket_merchant')
+            this.$bus.$off('updateTicketConfig')
+            this.$bus.$off('updateTicketLanguage')
         },
         methods: {
             activeFun(val) {
@@ -425,9 +498,19 @@
             },
             selectPartFun(type) {
                 for(let key in this.ticketConfig) {
-                    if(type === key) {
-                        this.sliderValue = this.ticketConfig[type].sliderValue
-                        this.curPart = JSON.parse(JSON.stringify(this.ticketConfig[type]))
+                    if(type !== key) {
+                        continue
+                    }
+                    this.curPart = JSON.parse(JSON.stringify(this.ticketConfig[type]))
+
+                    if(type === 'merchant'){
+                        this.sliderValue = this.ticketConfig[type].allSliderVal
+                        console.log("=this.sliderValue=", this.ticketConfig[type])
+                    }else if(type === 'order') {
+                        if(this.language?.code === 'all') {
+                            //全部语言
+                            this.sliderValue = this.ticketConfig[type].allSliderVal
+                        }
                     }
                 }
             },
@@ -440,6 +523,25 @@
                 if(!curPart) {
                     return
                 }
+                //如门店信息、客户信息、单号、时间、餐品数量、金额、备注内容等，没有指定语言且商家无法配置多语言的，这些字段统一只有语言选择全部的时候才能进行放大缩小
+                if(this.language?.code === 'all') {
+                    let changeVal = (Number(val - 50) / 100) + 1
+                    if(curPart.type === 'merchant') {
+                        this.ticketConfig[curPart.type].allSliderVal = val
+                        this.ticketConfig[curPart.type].nameSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].addressSize = curPart.defaultSize_2 * changeVal
+                        this.ticketConfig[curPart.type].mobileSize = curPart.defaultSize_2 * changeVal
+                    }else if(curPart.type === 'order') {
+                        this.ticketConfig[curPart.type].orderSortSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].ticketNumSize = curPart.defaultSize_1 * changeVal
+                        //字号受到多个语言的控制
+                        this.ticketConfig[curPart.type].eatingWaySize = curPart.eatingWaySize * changeVal
+                    }
+                }
+
+            },
+            setFontFun(val) {
+                const {curPart} = this
                 this.ticketConfig[curPart.type].sliderValue = val
                 if(curPart?.fontSize_1) {
                     this.ticketConfig[curPart.type].fontSize_1 = curPart.defaultSize_1 * ((Number(val - 50) / 100) + 1)
@@ -448,7 +550,22 @@
                     this.ticketConfig[curPart.type].fontSize_2 = curPart.fontSize_2 * ((Number(val - 50) / 100) + 1)
                 }
             },
+            updateTicketLanguage(val) {
+               let list = val.map(item => {
+                    //除了中文和英文，其他都默认显示英文
+                    if(['en','zh-hans'].includes(item.code)) {
+                        return item
+                    }
+                    item.code = 'en'
+                    return 'en'
+                })
+                this.ticketLanguage = [{
+                    code: 'all',
+                    name: '全部语言'
+                }, ...list]
+                this.language = this.ticketLanguage[0]
 
+            }
         }
     }
 
@@ -483,6 +600,10 @@
             flex-direction: column;
             align-items: center;
             border: 2px solid #fafafa;
+            &-logo{
+                width: 110px;
+                height: 101px;
+            }
             &-name {
                 font-size: 28px;
                 font-weight: bold;
@@ -535,25 +656,31 @@
             border: 2px solid #fafafa;
             &--meal {
                 font-size: 20px;
-                /*display: grid;*/
-                /*grid-template-columns: 10% 60% 30%;*/
-                .info{
+                display: flex;
+                &--info{
                     width: 70%;
+                    display: flex;
+                    .quantity{
+                        width: 36px;
+                    }
+                    .part{
+                        .mealName{
+                            min-height: 28px;
+                        }
+                        .modifier{
+                            width: 100%;
+                            box-sizing: border-box;
+                            font-size: 16px;
+                            color: #999999;
+                        }
+                    }
                 }
                 .price{
                     width: 30%;
                     text-align: right;
                 }
             }
-            &-modifier{
-                width: 100%;
-                padding-left: 10%;
-                box-sizing: border-box;
-                font-size: 16px;
-                color: #999999;
-            }
             &-note{
-
                 font-size: 16px;
             }
         }

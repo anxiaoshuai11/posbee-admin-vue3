@@ -312,6 +312,9 @@
                 this.cueTone = extendJson.cueTone
                 this.copies = extendJson.copies
                 this.receiptIds = extendJson.receiptIds
+            },
+            language(newVal) {
+                this.$bus.$emit('updateTicketLanguage', newVal)
             }
         },
         methods: {

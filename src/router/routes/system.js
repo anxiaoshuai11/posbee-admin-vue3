@@ -22,16 +22,6 @@ export default [
             resource: 'ACCOUNT',
             action: 'read',
             contentClass: 'bg-f5f5f5',
-            breadcrumb: [
-                {
-                    text: 'system',
-                    to: '/system'
-                },
-                {
-                    text: 'accountCenter',
-                    active: true
-                }
-            ]
         },
     },
     {
@@ -42,16 +32,6 @@ export default [
             resource: 'device',
             action: 'read',
             contentClass: 'bg-f5f5f5',
-            breadcrumb: [
-                {
-                    text: 'system',
-                    to: '/system'
-                },
-                {
-                    text: 'deviceSetting',
-                    active: true
-                }
-            ]
         },
     },
     {
@@ -62,16 +42,6 @@ export default [
             resource: 'multilingual',
             action: 'read',
             contentClass: 'bg-f5f5f5',
-            breadcrumb: [
-                {
-                    text: 'system',
-                    to: '/system'
-                },
-                {
-                    text: 'multiLangManager',
-                    active: true
-                }
-            ]
         }
     },
     {
