@@ -65,17 +65,16 @@ export default {
             this.$refs.mapRef.$mapPromise.then(map => {
                 this.map = map;
                 const input = document.getElementById('pac-input')
-                input.addEventListener('click', function () {
-                    setTimeout(() => {
-                        let pacContainer = document.getElementsByClassName('pac-container pac-logo')
-                        // Object.values(pacContainer).forEach(el => {
-                        //     el.style.zIndex = '10000'
-                        // })
-                        pacContainer[0].style.zIndex = '10000'
+                setTimeout(() => {
+                    input.addEventListener('input', function () {
 
-                        console.log(pacContainer, '======pacContainer');
-                    }, 0);
-                })
+                        let pacContainer = document.getElementsByClassName('pac-container pac-logo')
+                        Object.values(pacContainer).forEach(el => {
+                            el.textContent === "" ? '' : el.style.zIndex = '10000'
+                        })
+
+                    })
+                }, 10);
                 const autocomplete = new this.google.maps.places.Autocomplete(input, options)
                 autocomplete.bindTo('bounds', map)
 
