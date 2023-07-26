@@ -96,7 +96,7 @@
                         v-model="language"
                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                         label="name"
-                        :options="languageOption"
+                        :options="languageList"
                         placeholder="请选择语言"
                         multiple
                     />
@@ -260,19 +260,12 @@
         components: {
             draggable
         },
-        props: {
-            detail: {
-                type: Object,
-                default: () => {}
-            }
-        },
         data() {
             this.typeOption = typeOption
             this.diningStyleOption = diningStyleOption
             this.cueToneOption = cueToneOption
             this.copiesOption = copiesOption
             return {
-                languageOption: [],
                 //方案名称
                 schemeName: undefined,
                 //方案类型
@@ -290,8 +283,9 @@
         },
         computed:  {
             ...mapState('user', ['merchantDetail']),
+            ...mapState('printer', ['languageList', 'submitParams', 'schemeDetail']),
             isEdit() {
-                return !(!this.detail?.id)
+                return !(!this.schemeDetail?.id)
             }
         },
         watch: {
@@ -302,7 +296,7 @@
                     this.receiptOptions = receiptList.filter(item => item.schemeType === schemeType.value)
                 }
             },
-            detail(newVal) {
+            schemeDetail(newVal) {
                 if(!newVal.id) {
                     return
                 }
@@ -326,28 +320,22 @@
                 Object.assign(this.$data, this.$options.data())
                 this.schemeType = this.typeOption[0]
                 this.diningStyle = JSON.parse(JSON.stringify(this.diningStyleOption))
-                this.getLanguageList()
-            },
-            getLanguageList() {
-                const {merchantId} = this.merchantDetail
 
-                language_list(merchantId).then(res => {
-                    this.languageOption = res || []
+                this.$store.dispatch('printer/getLanguageList').then(() => {
                     //是编辑
-                    const {detail}= this
-                    if(detail?.languageIds) {
-                        detail.languageIds = JSON.parse(detail.languageIds)
-
-                        this.language = this.languageOption.filter(item => {
-                            return detail.languageIds.includes(item.id)
+                    const {schemeDetail} = this
+                    if(schemeDetail?.languageIds) {
+                        schemeDetail.languageIds = JSON.parse(schemeDetail.languageIds)
+                        this.language = this.languageList.filter(item => {
+                            return schemeDetail.languageIds.includes(item.id)
                         })
 
                     }else {
-                        this.language = [res[0]]
+                        this.language = [this.languageList[0]]
                     }
                 })
             },
-            validateFun(callback) {
+            validate(callback) {
                 this.$refs['newPrint'].validate().then(success => {
                     if(!success) {
                         return
@@ -361,21 +349,24 @@
                         receiptOptions
                     } = this
 
-                    let extendJson = JSON.stringify({
+                    let extendJson = {
                         cueTone,
                         copies,
                         printSize,
                         receiptOptions,
                         receiptIds,
                         type: schemeType?.value
-                    })
+                    }
                     let dingStyleIds = JSON.stringify(this.diningStyle?.map(item => {
                         return item.value
                     }))
                     let languageIds = JSON.stringify(this.language.map(item => {
                         return item.id
                     }))
-                    callback && callback({
+                    //保存数据
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        ...this.submitParams,
+                        id: this.schemeDetail.id,
                         //就餐方式ids
                         dingStyleIds,
                         //扩展json
@@ -387,6 +378,7 @@
                         // printerType: 1,
                         // printerIp: ''
                     })
+                    callback && callback()
                 })
             },
             dragStartFun() {
