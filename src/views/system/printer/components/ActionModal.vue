@@ -39,7 +39,7 @@
         },
         methods: {
             submitFun() {
-                this.$refs['BaseSetting'].validateFun((params) => {
+                this.$refs['BaseSetting'].validate((params) => {
                     printing_create(params).then(res => {
                         this.$bus.$emit('productPrintingList')
                         this.$message.success()

@@ -2,7 +2,7 @@
     <div class="w-100">
         <div class="pb-20 font-weight-bold">口味加料库</div>
         <div class="line"></div>
-        <div class="p-20 bg-FAFAFA mt-24">
+        <div class="p-20 bg-FAFAFA mt-24 user-select-none">
             <b-form-checkbox
                 v-model="isCheckAll"
                 :indeterminate="indeterminate"
@@ -43,6 +43,7 @@
         },
         computed: {
             ...mapState('user', ['merchantDetail']),
+            ...mapState('printer', ['schemeDetail', 'submitParams']),
             isCheckAll: {
                 get() {
                     return this.tableData.length === this.tableChecked.length
@@ -53,18 +54,30 @@
             },
             indeterminate() {
                 const {tableData, tableChecked} = this
-                return (tableChecked.length !== 0 && tableChecked.length < tableData.length)
+                return Boolean(tableChecked.length !== 0 && tableChecked.length < tableData.length)
+            }
+        },
+        watch: {
+            schemeDetail: {
+                handler(newVal) {
+                    this.tableChecked = newVal.materialIds || []
+                },
+                deep: true
+            },
+            tableChecked(newVal) {
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    ...this.submitParams,
+                    assPrintingDTO: {
+                        materialIds: newVal,
+                        mealIds: []
+                    }
+                })
             }
         },
         created() {
-            this.printingAllMaterialList()
-        },
-        methods: {
-            printingAllMaterialList() {
-                printing_all_material_list(this.merchantDetail.merchantId).then(res => {
-                    this.tableData = res || []
-                })
-            }
+            printing_all_material_list(this.merchantDetail.merchantId).then(res => {
+                this.tableData = res || []
+            })
         }
     }
 

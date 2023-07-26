@@ -1,7 +1,7 @@
 <template>
     <vue-perfect-scrollbar
         :settings="{maxScrollbarLength: 150}"
-        style="height: 70vh"
+        style="height: 77vh"
     >
         <b-row class="m-0">
             <b-col lg="12" md="10" sm="12">
@@ -15,6 +15,7 @@
                                 :options="fontOption"
                                 placeholder="字体"
                                 :clearable="false"
+                                @input="fontChangeFun"
                             />
                         </b-form-group>
                     </b-col>
@@ -27,6 +28,7 @@
                                 :options="priceOption"
                                 placeholder="餐品价格为0"
                                 :clearable="false"
+                                @input="mealPriceChangeFun"
                             />
                         </b-form-group>
                     </b-col>
@@ -47,7 +49,7 @@
     import Meal from '../StyleConfig/Meal'
     import Order from '../StyleConfig/Order'
     import Footer from '../StyleConfig/Footer'
-    import {fontOption} from '@/dictionary/printer'
+    import {fontOption, priceOption} from '@/dictionary/printer'
 
     export default {
         components: {
@@ -59,13 +61,22 @@
         },
         data() {
             this.fontOption = fontOption
-            this.priceOption = [
-                {label: '不隐藏餐品', value: 1},
-                {label: '藏餐品', value: 2}
-            ]
+            this.priceOption = priceOption
             return {
                 font: this.fontOption[0],
                 price0: this.priceOption[0],
+            }
+        },
+        methods: {
+            fontChangeFun(val) {
+                this.$bus.$emit('updateTicketConfig', 'other', {
+                    font: val.value
+                })
+            },
+            mealPriceChangeFun(val) {
+                this.$bus.$emit('updateTicketConfig', 'other', {
+                    showMealPrice0: val.value
+                })
             }
         }
     }

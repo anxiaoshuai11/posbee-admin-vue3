@@ -41,9 +41,7 @@ export const copiesOption = [
 ]
 //字体
 export const fontOption = [
-    {label: '字体1', value: 1},
-    {label: '字体2', value: 2},
-    {label: '字体3', value: 3}
+    {label: '默认字体', value: 'default'},
 ]
 //页眉（门店信息）
 export const storeInfoOptions = [
@@ -115,4 +113,9 @@ export const priceOptions = [
 //订单条形码
 export const barCodeOptions = [
     {label: '订单条形码', value: 'barCode'},
+]
+//餐品价格为0
+export const priceOption = [
+    {label: '不隐藏餐品', value: true},
+    {label: '隐藏餐品', value: false}
 ]
