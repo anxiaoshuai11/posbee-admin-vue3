@@ -19,6 +19,7 @@
                             v-model="mealChecked"
                             :value="item.value"
                             :key="index"
+                            @change="mealChangeFun"
                         >{{item.label}}
                         </b-form-checkbox>
                     </div>
@@ -30,21 +31,17 @@
 
 <script>
     import AppCollapseHeader from './AppCollapseHeader'
+    import {mealOptions} from '@/dictionary/printer'
     export default {
         components: {
             AppCollapseHeader
         },
         data() {
-            this.mealOptions = [
-                {label: '餐品数量', value: 1},
-                {label: '餐品名称', value: 2},
-                {label: '餐品价格', value: 3},
-                {label: '单品备注', value: 4},
-                {label: '分割线', value: 5},
-            ]
+            this.mealOptions = mealOptions
+            this.defaultMeal = ['quantity', 'mealName', 'mealPrice', 'note', 'partingLine']
             return {
                 contraction: true,
-                mealChecked: [1,2,3,4,5],
+                mealChecked: this.defaultMeal,
             }
         },
         computed: {
@@ -61,7 +58,7 @@
             },
             indeterminate() {
                 const {mealChecked, mealOptions} = this
-                return (mealChecked.length && mealChecked.length < mealOptions.length)
+                return Boolean(mealChecked.length && mealChecked.length < mealOptions.length)
             }
         },
         methods: {
@@ -72,6 +69,19 @@
                 if(!val) {
                     this.mealChecked = []
                 }
+                this.$bus.$emit('updateTicketConfig', 'meal', {
+                    showPart: val
+                })
+            },
+            mealChangeFun(val) {
+                this.defaultMeal.map(key => {
+                    this.$bus.$emit('updateTicketConfig', 'meal', {
+                        [key]: val.includes(key)
+                    })
+                })
+                this.$bus.$emit('updateTicketConfig', 'meal', {
+                    showPart: val.length !== 0
+                })
             }
         }
     }

@@ -4,7 +4,6 @@
             <SubTitle :title="$t('menuManageList')"></SubTitle>
             <div>
                 <b-button
-                    v-show="activeIndex !== 0"
                     size="md"
                     variant="primary"
                     @click="$refs.ImportExportPopup.visible = true"

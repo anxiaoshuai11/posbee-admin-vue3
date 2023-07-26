@@ -1,37 +1,39 @@
 <template>
     <div>
         <el-upload
-            :limit="limit"
-            action=""
-            :file-list="fileList"
-            list-type="picture-card"
-            :accept="accept"
-            :on-preview="handlePreviewFun"
-            :on-remove="handleRemoveFun"
-            :before-upload="beforeUploadFun"
-            :disabled="disabled"
-            :http-request="httpRequest"
-            :class="fileList.length >= limit ? 'hideupload' : ''"
+                :limit="limit"
+                action=""
+                :file-list="fileList"
+                list-type="picture-card"
+                :accept="accept"
+                :on-preview="handlePreviewFun"
+                :on-remove="handleRemoveFun"
+                :before-upload="beforeUploadFun"
+                :disabled="disabled"
+                :http-request="httpRequest"
+                :class="fileList.length >= limit ? 'hide-upload' : ''"
         >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M 00,10 h 20" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M 10,00 v 20" stroke="#999999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 00,10 h 20" stroke="#999999" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+                <path d="M 10,00 v 20" stroke="#999999" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round"/>
             </svg>
         </el-upload>
         <PCropperModal
-            ref="PCropperModal"
-            :imgURL.sync="imgURL"
-            autoUpload
-            @submit="cropperSubmit">
+                ref="PCropperModal"
+                :imgURL.sync="imgURL"
+                autoUpload
+                @submit="cropperSubmit">
         </PCropperModal>
         <!--预览-->
         <Modal
-            v-model="previewVisible"
-            title=""
-            size="lg"
-            :confirm-text="$t('confirmBtn')"
-            @cancel="previewVisible = false"
-            @confirm="previewVisible = false"
+                v-model="previewVisible"
+                title=""
+                size="lg"
+                :confirm-text="$t('confirmBtn')"
+                @cancel="previewVisible = false"
+                @confirm="previewVisible = false"
         >
             <div class="w-100 d-flex justify-content-center my-40">
                 <img :src="previewUrl" alt="">
@@ -97,18 +99,21 @@
         methods: {
             httpRequest(val) {
                 const {file} = val
-                if(this.autoUpload) {
-                    console.log("=====httpRequest====", this.fileList)
-                    // common_upload(file, this.folder).then(res => {
-                    //     console.log("=====httpRequest====", this.fileList, res)
-                    
-                    //     this.$emit('update:fileList', [...this.fileList, {name: file.name, url: res.Location}])
-                    //     this.$emit('autoUpload', [...this.fileList, {name: file.name, url: res.Location}])
-                    // }).catch(err => {
-                    //     this.$message.error('图片上传失败')
-                    // })
-                    
+                if (!this.autoUpload) {
+                    if (this.$listeners['autoUpload']) {
+                        this.$emit('autoUpload', val)
+                    }
+                    return
                 }
+                common_upload(file, this.folder).then(res => {
+                    if (this.limit === 1) {
+                        this.$emit('update:fileList', [{name: file.name, url: res.Location}])
+                    } else {
+                        this.$emit('update:fileList', [...this.fileList, {name: file.name, url: res.Location}])
+                    }
+                }).catch(err => {
+                    this.$message.error('图片上传失败')
+                })
             },
             handleRemoveFun(file, arr) {
                 this.$emit('update:fileList', arr)
@@ -125,7 +130,7 @@
                     return false
                 }
                 if (!limitMB) {
-                    this.$message.error(`${this.langReplace(this.$t('uploadImgLimit'), [this.limitMB])}`) 
+                    this.$message.error(`${this.langReplace(this.$t('uploadImgLimit'), [this.limitMB])}`)
                     return false
                 }
                 if (this.cropper) {
@@ -133,12 +138,13 @@
                     this.$refs.PCropperModal.cropperVisible = true
                     return false
                 }
-                console.log("=====beforeUploadFun===", this.fileList)
                 return true
             },
             cropperSubmit(val) {
                 this.$emit('update:fileList', [...this.fileList, {name: val.name, url: val.url}])
-                this.$emit('autoUpload', val)
+                if (this.$listeners['autoUpload']) {
+                    this.$emit('autoUpload', val)
+                }
             }
         }
     }
@@ -146,7 +152,7 @@
 </script>
 
 <style lang="scss" scoped>
-::v-deep .hideupload  .el-upload--picture-card{
-    display: none;
-}
+    ::v-deep .hide-upload .el-upload--picture-card {
+        display: none !important;
+    }
 </style>

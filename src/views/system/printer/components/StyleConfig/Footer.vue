@@ -6,41 +6,41 @@
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
-                    <b-form-checkbox v-model="receiptPicture.checked">
+                    <b-form-checkbox v-model="receiptImageObj.checked">
                         <div>小票图片</div>
                         <div class="color999">JPG、BMP、PNG、GIF，文件大小：5MB以下</div>
                     </b-form-checkbox>
-                    <b-form-input class="mt-20" maxlength="2" v-model="receiptPicture.description" placeholder="请输入小票描述" />
+                    <b-form-input class="mt-20" maxlength="100" v-model="receiptImageObj.instructions" placeholder="请输入小票描述" />
                     <PUpload
                         class="mt-20"
+                        :limit="1"
                         :fileList.sync="fileList"
                         autoUpload
-                        folder="product"
                         @onSuccess=""
                     />
-                    <b-form-checkbox class="mt-40" v-model="bottomCopy.checked">底部文案</b-form-checkbox>
+                    <b-form-checkbox class="mt-40" v-model="bottomTextObj.checked">底部文案</b-form-checkbox>
                     <b-form-textarea
                         class="mt-20"
-                        v-model="bottomCopy.description"
+                        v-model="bottomTextObj.instructions"
                         placeholder="请输入文案内容退"
                         rows="4"
                         maxlength="300"
                     />
                     <div class="d-flex mt-40">
-                        <b-form-checkbox v-model="diningStyleChecked">就餐方式</b-form-checkbox>
-                        <b-form-checkbox class="ml-20" v-model="printTimeChecked">打印时间</b-form-checkbox>
-                        <b-form-checkbox class="ml-20" v-model="printerNameChecked">打印机名称</b-form-checkbox>
+                        <b-form-checkbox v-model="printerTimeChecked" @change="timeChangeFun">打印时间</b-form-checkbox>
+                        <b-form-checkbox class="ml-20" v-model="printerNameChecked" @change="nameChangeFun">打印机名称</b-form-checkbox>
                     </div>
                     <div class="d-flex align-items-center pt-20">
                         <span class="mr-20">底部留白</span>
                         <v-select
                             style="background-color: #ffffff"
                             class="w-160"
-                            v-model="leaveBlank"
+                            v-model="bottomBlank"
                             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                             label="label"
                             :options="blankOptions"
                             :clearable="false"
+                            @input="bottomBlankFun"
                         />
                     </div>
                 </b-col>
@@ -51,50 +51,79 @@
 
 <script>
     import AppCollapseHeader from './AppCollapseHeader'
+    import {blankOptions} from '@/dictionary/printer'
     export default {
         components: {
             AppCollapseHeader
         },
         data() {
-            this.blankOptions = [
-                {label: '不留白', value: 0},
-                {label: '1行', value: 1},
-                {label: '2行', value: 2},
-                {label: '3行', value: 3},
-                {label: '4行', value: 4},
-                {label: '5行', value: 5},
-                {label: '6行', value: 6},
-                {label: '7行', value: 7},
-                {label: '8行', value: 8},
-                {label: '9行', value: 9},
-                {label: '10行', value: 10},
-            ]
+            this.blankOptions = blankOptions
             return {
                 contraction: true,
                 //小票图片
-                receiptPicture: {
+                receiptImageObj: {
                     checked: true,
-                    description: ''
+                    instructions: '扫描二维码下载App 官网地址：http://POSBEE.com',
+                    imageUrl: null
                 },
                 fileList: [],
                 //底部文案
-                bottomCopy: {
+                bottomTextObj: {
                     checked: true,
-                    description: ''
+                    instructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.'
                 },
-                //就餐方式
-                diningStyleChecked: true,
                 //打印时间
-                printTimeChecked: true,
+                printerTimeChecked: true,
                 //打印机名称
                 printerNameChecked: true,
                 //底部留白
-                leaveBlank: this.blankOptions[0]
+                bottomBlank: this.blankOptions[0]
+            }
+        },
+        watch: {
+            fileList(newVal) {
+                if(newVal.length) {
+                    this.receiptImageObj.imageUrl = newVal[0].url
+                }
+            },
+            bottomTextObj: {
+                handler(newVal) {
+                    this.$bus.$emit('updateTicketConfig', 'footer', {
+                        bottomText: newVal.checked,
+                        bottomTextInstructions:  newVal.instructions
+                    })
+                },
+                deep: true
+            },
+            receiptImageObj: {
+                handler(newVal) {
+                    this.$bus.$emit('updateTicketConfig', 'footer', {
+                        ticketImage: newVal.checked,
+                        imageUrl: newVal.imageUrl,
+                        imageInstructions: newVal.instructions
+                    })
+                },
+                deep: true
             }
         },
         methods: {
             visibleChange(val) {
                 this.contraction = val
+            },
+            timeChangeFun(val) {
+                this.$bus.$emit('updateTicketConfig', 'footer', {
+                    printerTime: val
+                })
+            },
+            nameChangeFun(val) {
+                this.$bus.$emit('updateTicketConfig', 'footer', {
+                    printerName: val
+                })
+            },
+            bottomBlankFun(val) {
+                this.$bus.$emit('updateTicketConfig', 'footer', {
+                    bottomBlank: val.value
+                })
             }
         }
     }

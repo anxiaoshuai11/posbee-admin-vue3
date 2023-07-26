@@ -8,10 +8,11 @@
                 <b-col cols="12" class="d-flex">
                     <b-form-checkbox
                         class="mr-40"
-                        v-for="(item, index) in contactOptions"
-                        v-model="checked"
+                        v-for="(item, index) in userOptions"
+                        v-model="userChecked"
                         :value="item.value"
                         :key="index"
+                        @change="userChangeFun"
                     >{{item.label}}
                     </b-form-checkbox>
                 </b-col>
@@ -22,24 +23,32 @@
 
 <script>
     import AppCollapseHeader from './AppCollapseHeader'
+    import {userOptions} from '@/dictionary/printer'
     export default {
         components: {
             AppCollapseHeader
         },
         data() {
-            this.contactOptions = [
-                {label: '联系人', value: 1},
-                {label: '收货地址', value: 2},
-                {label: '联系电话', value: 3},
-            ]
+            this.userOptions = userOptions
+            this.defaultUser = ['userName', 'address', 'mobile']
             return {
                 contraction: true,
-                checked: [1,2,3]
+                userChecked: this.defaultUser
             }
         },
         methods: {
             visibleChange(val) {
                 this.contraction = val
+            },
+            userChangeFun(val) {
+                this.defaultUser.map(key => {
+                    this.$bus.$emit('updateTicketConfig', 'user', {
+                        [key]: val.includes(key)
+                    })
+                })
+                this.$bus.$emit('updateTicketConfig', 'user', {
+                    showPart: val.length !== 0
+                })
             }
         }
     }
