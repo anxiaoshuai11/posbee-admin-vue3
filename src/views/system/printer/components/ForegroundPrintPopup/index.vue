@@ -88,7 +88,7 @@
                     //将配置项转为json进行存储
                     params.extendJson = JSON.stringify(params.extendJson)
                     params.ticketConfig = JSON.stringify(params.ticketConfig)
-                    printing_update(this.submitParams).then(res => {
+                    printing_update(params).then(res => {
                         this.visible = false
                         this.$message.success()
                     })
