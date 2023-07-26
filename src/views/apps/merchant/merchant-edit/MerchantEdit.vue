@@ -23,9 +23,8 @@
             </div>
             <b-form class="mt-1" @submit.prevent="submitFun">
                 <b-row>
-                    <!-- Field: Mobile -->
+                    <!-- Field: merchantName -->
                     <b-col cols="12" md="6" lg="4">
-                        <!--Merchant Name-->
                         <validation-provider #default="{ errors }" :name="$t('merName')" vid="merchantName"
                             rules="required">
                             <b-form-group :label="$t('merName')" label-for="merchantName">
@@ -46,33 +45,6 @@
                             </b-form-group></validation-provider>
                     </b-col>
 
-                    <!-- city -->
-                    <!-- <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('city')" vid="city" rules="required">
-                            <b-form-group :label="$t('city')" label-for="city">
-                                <b-form-input id="city" v-model="form.city" :class="errors.length > 0 ? 'is-invalid' : null"
-                                    :placeholder="$t('city')" />
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </b-form-group>
-                        </validation-provider>
-                    </b-col> -->
-                    <!-- state -->
-                    <!-- <b-col cols="12" md="6" lg="4">
-                        <b-form-group :label="$t('state')" label-for="state">
-                            <b-form-select id="state" v-model="form.state" :options="stateOptions" />
-                        </b-form-group>
-                    </b-col> -->
-                    <!-- 邮编 -->
-                    <!-- <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('zipCode')" vid="zipCode" rules="required">
-                            <b-form-group :label="$t('zipCode')" label-for="zipCode">
-                                <b-form-input id="zipCode" v-model="form.zipCode"
-                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('zipCode')" />
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </b-form-group>
-                        </validation-provider>
-                    </b-col> -->
-
                     <b-col cols="12" md="6" lg="4"><validation-provider #default="{ errors }" :name="$t('address')"
                             vid="address" rules="required">
                             <b-form-group :label="$t('detailAddress')" label-for="address">
@@ -83,37 +55,25 @@
                         </validation-provider>
                     </b-col>
                     <b-col cols="12" md="6" lg="4"><validation-provider #default="{ errors }" :name="$t('floor')"
-                            vid="floor" rules="required">
+                            vid="floor" rules="">
                             <b-form-group :label="$t('houseNumber')" label-for="floor">
                                 <b-form-input id="floor" v-model="form.floor"
-                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('placeholder.floorNumber')" />
+                                    :class="errors.length > 0 ? 'is-invalid' : null"
+                                    :placeholder="$t('placeholder.floorNumber')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
                     </b-col>
 
                     <b-col cols="12" md="6" lg="4">
-                        <b-form-group :label="$t('timezone')" label-for="timezone">
-                            <b-form-select id="timezone" v-model="form.timeZone" :options="timezoneOptions" />
-                        </b-form-group>
-                    </b-col>
-
-                    <!-- <b-col cols="12" md="6" lg="4">
-                        <b-form-group :label="$t('tax')" label-for="tax">
-                            <b-input-group append="%">
-                                <b-form-input id="tax" v-model="form.tax" :placeholder="$t('tax')" />
-                            </b-input-group>
-                        </b-form-group>
-                    </b-col> -->
-                    <!-- <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('placeId')" vid="placeId">
-                            <b-form-group :label="$t('placeId')" label-for="placeId">
-                                <b-form-input id="placeId" v-model="form.placeId"
-                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('placeId')" />
+                        <validation-provider #default="{ errors }" :name="$t('floor')" vid="floor" rules="required">
+                            <b-form-group :label="$t('timezone')" label-for="timezone">
+                                <b-form-select id="timezone" v-model="form.timeZone" :options="timezoneOptions" aria-required="true"/>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
-                    </b-col> -->
+                    </b-col>
+
                 </b-row>
 
                 <!-- Header: Personal Info -->
@@ -136,7 +96,7 @@
                     </b-col>
                 </b-row>
                 <!--高级设置-->
-              <!--  <div class="d-flex align-items-center mt-2" @click="moreSettingsFun">
+                <!--  <div class="d-flex align-items-center mt-2" @click="moreSettingsFun">
                     <feather-icon class="more-settings" icon="SettingsIcon" size="19" />
                     <h4 class="mb-0 ml-50 more-settings">{{ $t('moreSettings') }}</h4>
                     <feather-icon class="more-settings" :icon="settingsIconChange" size="19" />
@@ -168,7 +128,7 @@
                 <b-row class="mt-2">
                     <b-col>
                         <!--Save-->
-                        <b-button type="submit" variant="primary" :disabled="invalid" class="mb-1 mb-sm-0 mr-0 mr-sm-1"
+                        <b-button type="submit" variant="primary" class="mb-1 mb-sm-0 mr-0 mr-sm-1"
                             :block="$store.getters['app/currentBreakPoint'] === 'xs'">
                             {{ $t('save') }}
                         </b-button>
@@ -194,30 +154,9 @@ import DaySet from '@/components/BusinessHours/DaySet'
 import WeekSet from '@/components/BusinessHours/WeekSet'
 import state_json from '@/utils/states_titlecase.json'
 import AddressSelectModal from "../merchant-add/AddressMaps.vue"
-import {
-    // BRow,
-    // BCol,
-    // BForm,
-    // BFormGroup,
-    // BFormTimepicker,
-    // BInputGroupAppend,
-    // BFormInput,
-    // BListGroup,
-    // BAvatar,
-    // BInputGroup,
-    // BFormTags,
-    // BFormRadio,
-    // BListGroupItem,
-    // BFormRadioGroup,
-    // BCard,
-    // BMedia,
-    // BFormCheckboxGroup,
-     BFormSelect,
-    // BButton,
-    // BFormCheckbox
-} from 'bootstrap-vue'
+import { BFormSelect } from 'bootstrap-vue'
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
-// import { required, email } from '@validations'
+
 
 import flatPickr from 'vue-flatpickr-component'
 import { ref } from '@vue/composition-api'
@@ -228,30 +167,9 @@ import { businessHours } from '@/mixins/businessHours'
 
 export default {
     components: {
-        // BRow,
-        // BInputGroupAppend,
-        // BAvatar,
-        // BInputGroup,
-        // BCard,
         BFormSelect,
-        // BListGroup,
-        // BListGroupItem,
-        // BCol,
-        // BForm,
-        // BFormTags,
-        // BFormGroup,
-        // BFormTimepicker,
-        // BMedia,
-        // flatPickr,
-        // BFormRadio,
-        // BFormInput,
-        // vSelect,
-        // BFormRadioGroup,
-        // BFormCheckboxGroup,
         ValidationProvider,
         ValidationObserver,
-        // BButton,
-        // BFormCheckbox,
         DaySet,
         WeekSet,
         AddressSelectModal
@@ -272,13 +190,9 @@ export default {
                 logo: '',
                 merchantId: '',
                 merchantName: '',
-                // tax: '',
                 timeZone: '',
-                // placeId: '',
-                // city: '',
-                // zipCode: '',
                 state: '',
-                floor:''
+                floor: ''
             },
             //生日的短信文案
             birContent: '',
@@ -321,11 +235,8 @@ export default {
                     logo: res.logo || '',
                     merchantId: this.$router.currentRoute.params.id,
                     merchantName: res.merchantName || '',
-                    // tax: res.tax || '',
                     timeZone: res.timeZone || '',
-                    // placeId: res.placeId || '',
-                    // city: res.city || '',
-                    // zipCode: res.zipCode || '',
+                    floor: res.floor || '',
                     state: res.state || ''
                 }
                 this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
@@ -371,7 +282,7 @@ export default {
         handleConfirm(val) {
             this.form.address = val.formatted_address
             let obj = val.address_components.find(e => e.types[0] == "administrative_area_level_1")
-            if(obj != undefined){
+            if (obj != undefined) {
                 this.form.state = obj.short_name
             }
             this.$refs.addressModal.visible = false

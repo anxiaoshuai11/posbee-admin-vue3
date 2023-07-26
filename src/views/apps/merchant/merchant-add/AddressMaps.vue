@@ -46,6 +46,7 @@ export default {
                 let pacContainer = document.getElementsByClassName('pac-container')
                 Object.values(pacContainer).forEach(el => {
                     el.style.zIndex = '-999'
+                    el.style.display = 'none'
                 })
             }
         }
