@@ -51,18 +51,10 @@ export default {
         }
     },
     mounted() {
-        // this.geolocate()
+
 
     },
     methods: {
-        // geolocate() {
-        //     navigator.geolocation.getCurrentPosition(position => {
-        //         this.center = {
-        //             lat: +position.coords.latitude,
-        //             lng: +position.coords.longitude
-        //         }
-        //     })
-        // },
         initMap() {
             const options = {
                 fields: ['formatted_address', 'geometry', 'name', 'address_components'],
@@ -74,10 +66,15 @@ export default {
                 this.map = map;
                 const input = document.getElementById('pac-input')
                 input.addEventListener('click', function () {
-                    let pacContainer = document.getElementsByClassName('pac-container')
-                    Object.values(pacContainer).forEach(el => {
-                        el.style.zIndex = '10000'
-                    })
+                    setTimeout(() => {
+                        let pacContainer = document.getElementsByClassName('pac-container pac-logo')
+                        // Object.values(pacContainer).forEach(el => {
+                        //     el.style.zIndex = '10000'
+                        // })
+                        pacContainer[0].style.zIndex = '10000'
+
+                        console.log(pacContainer, '======pacContainer');
+                    }, 0);
                 })
                 const autocomplete = new this.google.maps.places.Autocomplete(input, options)
                 autocomplete.bindTo('bounds', map)
