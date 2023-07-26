@@ -16,12 +16,6 @@ export default [
         meta: {
             resource: 'product-recommend',
             contentClass: 'bg-FAFAFA',
-            breadcrumb: [
-                {
-                    text: 'reportForm',
-                    to: '/statement'
-                },
-            ]
         }
     },
     {
@@ -31,12 +25,6 @@ export default [
         meta: {
             resource: 'product-recommend',
             contentClass: 'bg-FAFAFA',
-            breadcrumb: [
-                {
-                    text: 'reportChart',
-                    to: '/statement'
-                },
-            ]
         }
     },
 
