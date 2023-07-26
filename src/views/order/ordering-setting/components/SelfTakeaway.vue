@@ -76,7 +76,6 @@
                             <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
                                 <b-form-input type="number" v-model="list.deliveryFee" id="deliveryFee"
                                     onkeyup="value = (/^\d{1,5}$/).test(value) ? value : value.slice(0,5)" />
-                                <!-- @blur="deliveryFeeBlur" @focus="deliveryFoucs" -->
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
@@ -195,7 +194,6 @@ export default {
         priceFormat() {
             let num1 = '', num2 = ''
             let val = String(this.minOrderAmount)
-            console.log(val);
 
             if (val && val.includes('.')) {
                 num1 = val.split('.')[0]
@@ -213,11 +211,9 @@ export default {
             const reg = /^\d{1,6}(\.\d{1,2})?$/
             const key = e.key
             if (!reg.test(num) && key != 'Backspace') {
-                console.log(num, 'num---?????????');
                 e.preventDefault();
                 e.stopPropagation();
             } else {
-                console.log(num, 'num---');
 
             }
             // }, 0);
@@ -232,7 +228,6 @@ export default {
         initMap() {
             let { address, city, state, zipCode } = this.merchantDetail
             let merchantAddress = `${address},${state} ${zipCode},${city}`
-            console.log(this.google, '//---------地图初始化-', this, merchantAddress);
 
             let geocoder = new this.google.maps.Geocoder()
             geocoder.geocode({ address: merchantAddress }).then((response, status) => {
@@ -252,7 +247,6 @@ export default {
         },
         circleChange(val) {
             // this.editRadius = parseFloat((val * 0.00062137).toFixed(2))  // 米转英里
-            console.log((val * 0.00062), '33', (val * 0.00062).toFixed(2));
             this.list.deliveryRange = parseFloat((val * 0.00063).toFixed(2))
         },
         //编辑地图初始化
@@ -303,7 +297,6 @@ export default {
         },
         handleRangeChange(val) {
             this.editRadius = Number((val.target.value * 1600).toFixed(2))
-            console.log(val.target.value, 'blur---', this.editRadius);
         },
         //获取数据
         getDeliver() {
@@ -312,7 +305,7 @@ export default {
             }
             delivery_get(params).then(res => {
                 this.maxDeliveryRange = res.maxDelivery
-                this.minOrderAmount = res.minOrderAmount
+                this.minOrderAmount = Number(res.minOrderAmount) / 100
                 this.deliveryOptionDTOList = res.deliveryOptionVOList
             })
         },
@@ -352,6 +345,7 @@ export default {
                 if (this.dialogTitle === this.$t('deliverArea')) {
                     data = {
                         ...this.list,
+                        deliveryFee: Number(this.list.deliveryFee) * 100,
                         optionId: '',
                         merchantId: this.userInfo.merchantId
                     }
@@ -360,11 +354,13 @@ export default {
                 } else if (this.dialogTitle === this.$t('editDelivery')) {
                     data = {
                         ...this.list,
+                        deliveryFee: Number(this.list.deliveryFee) * 100,
                         merchantId: this.userInfo.merchantId
                     }
                     update_single_delivery_option(data).then(res => {
                         this.$message.success()
                         this.dialogVisible = false
+                        this.getDeliver()
                     })
                 }
             })
@@ -372,10 +368,10 @@ export default {
         },
         //编辑单个外卖范围
         editScopeItem(val) {
+           
+            val.deliveryFee = Number(val.deliveryFee) / 100;
             this.list = val
             this.editRadius = parseFloat((val.deliveryRange * 1600).toFixed(2))
-            // this.$set(this.editRadius, 'radius', parseFloat((val.deliveryRange * 1600).toFixed(2)))
-            console.log(this.editRadius, 'val', val.deliveryRange, parseFloat((val.deliveryRange * 1600).toFixed(2)));
             this.dialogTitle = this.$t('editDelivery')
             this.dialogVisible = true
         },
@@ -391,7 +387,6 @@ export default {
             })
         },
     },
-    //  /(?=\B(\d{3})+$)/g
 
 }
 </script>
