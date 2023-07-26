@@ -30,11 +30,11 @@
         <!--新建打印方案-->
         <ActionModal ref="ActionModal"></ActionModal>
         <!--前台打印方案-->
-        <ForegroundPrintPopup ref="ForegroundPrintPopup" :curId="curId"></ForegroundPrintPopup>
+        <ForegroundPrintPopup ref="ForegroundPrintPopup"></ForegroundPrintPopup>
         <!--后厨打印方案-->
-        <KitchenPrintPopup ref="KitchenPrintPopup" :curId="curId"></KitchenPrintPopup>
+        <!--<KitchenPrintPopup ref="KitchenPrintPopup"></KitchenPrintPopup>-->
         <!--标签打印方案-->
-        <TagPrintPopup ref="TagPrintPopup" :curId="curId"></TagPrintPopup>
+        <!--<TagPrintPopup ref="TagPrintPopup"></TagPrintPopup>-->
     </div>
 </template>
 
@@ -42,8 +42,8 @@
     import Search from './components/Search'
     import ActionModal from './components/ActionModal'
     import ForegroundPrintPopup from './components/ForegroundPrintPopup/index'
-    import KitchenPrintPopup from './components/KitchenPrintPopup/index'
-    import TagPrintPopup from './components/TagPrintPopup/index'
+    // import KitchenPrintPopup from './components/KitchenPrintPopup/index'
+    // import TagPrintPopup from './components/TagPrintPopup/index'
     import {mapState} from 'vuex'
     import {
         printing_list,
@@ -57,8 +57,8 @@
             Search,
             ActionModal,
             ForegroundPrintPopup,
-            KitchenPrintPopup,
-            TagPrintPopup
+            // KitchenPrintPopup,
+            // TagPrintPopup
         },
         data() {
             this.tableColumns = [
@@ -73,8 +73,7 @@
             this.diningStyleOption = diningStyleOption
             return {
                 tableData: [],
-                searchForm: {},
-                curId: undefined,
+                searchForm: {}
             }
         },
         computed: {
@@ -170,7 +169,7 @@
                 })
             },
             editFun(val) {
-                this.curId = val.id
+                this.$store.commit('printer/SCHEME_ID', val.id)
                 if(val.type === 1) {
                     this.$refs['ForegroundPrintPopup'].visible = true
                 }else if(val.type === 2) {

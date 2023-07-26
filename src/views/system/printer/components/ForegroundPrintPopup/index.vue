@@ -2,7 +2,7 @@
     <PSidebar
         style="background-color: #ffffff"
         :visible.sync="visible"
-        :title="detailObj.name"
+        :title="sliderTitle"
     >
         <b-row class="d-flex justify-content-center mt-12">
             <b-col lg="10" md="10" sm="12">
@@ -17,14 +17,14 @@
                     </template>
                 </Tab>
                 <b-row class="mt-40">
-                    <b-col lg="8" md="12" sm="12" class="pr-10vw" v-if="activeIndex !== 2">
-                        <BaseSetting v-show="activeIndex === 0" ref="BaseSetting" :detail="detailObj"></BaseSetting>
+                    <b-col lg="8" md="12" sm="12" class="pr-10vw" v-show="activeIndex !== 2">
+                        <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
-                    <b-col lg="4" md="12" sm="12" v-if="activeIndex !== 2">
+                    <b-col lg="4" md="12" sm="12" v-show="activeIndex !== 2">
                         <Ticket></Ticket>
                     </b-col>
-                    <b-col lg="12" md="12" sm="12" v-if="activeIndex === 2">
+                    <b-col lg="12" md="12" sm="12" v-show="activeIndex === 2">
                         <ChargingSelect ref="ChargingSelect"></ChargingSelect>
                     </b-col>
                 </b-row>
@@ -43,6 +43,7 @@
         printing_detail,
         printing_update
     } from '@/api/modules/print'
+    import {mapState} from 'vuex'
 
     export default {
         components: {
@@ -50,12 +51,6 @@
             StyleConfig,
             ChargingSelect,
             Ticket
-        },
-        props: {
-            curId: {
-                type: [String, Number],
-                default: ''
-            }
         },
         data() {
             return {
@@ -66,7 +61,12 @@
                     { text: '样式配置'},
                     { text: '加料选择'}
                 ],
-                detailObj: {}
+            }
+        },
+        computed: {
+            ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail']),
+            sliderTitle() {
+                return this.schemeDetail?.name || ''
             }
         },
         watch: {
@@ -74,9 +74,8 @@
                 if(!newVal) {
                     return
                 }
-                if(this.curId) {
-                    printing_detail(this.curId).then(res => {
-                        this.detailObj = res
+                if(this.schemeId) {
+                    this.$store.dispatch('printer/printingDetail').then(() => {
                         this.$refs['BaseSetting'].resetData()
                     })
                 }
@@ -84,21 +83,18 @@
         },
         methods: {
             submitFun() {
-                const {activeIndex} = this
-                if(activeIndex === 0) {
-                    this.saveBaseSettingFun()
-                }else if(activeIndex === 1) {
-
-                }
-            },
-            saveBaseSettingFun() {
-                this.$refs['BaseSetting'].validateFun(params => {
-                    printing_update(params).then(res => {
+                this.$refs['BaseSetting'].validate(() => {
+                    let params = JSON.parse(JSON.stringify(this.submitParams))
+                    //将配置项转为json进行存储
+                    params.extendJson = JSON.stringify(params.extendJson)
+                    params.ticketConfig = JSON.stringify(params.ticketConfig)
+                    printing_update(this.submitParams).then(res => {
                         this.visible = false
                         this.$message.success()
                     })
                 })
             }
+
         }
     }
 

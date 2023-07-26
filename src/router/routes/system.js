@@ -82,16 +82,6 @@ export default [
             resource: 'printer',
             action: 'read',
             contentClass: 'bg-f5f5f5',
-            breadcrumb: [
-                {
-                    text: 'system',
-                    to: '/system'
-                },
-                {
-                    text: 'print',
-                    active: true
-                }
-            ]
         }
     }
 ]

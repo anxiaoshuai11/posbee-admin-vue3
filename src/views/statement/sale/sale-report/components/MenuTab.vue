@@ -1,11 +1,11 @@
 <template>
-    <div class="items flex-column align-content-center">
+    <div class="items flex-column align-content-center bg-ffffff">
         <div
             v-for="(item, index) in options"
             :key="index"
         >
             <div
-                class="tab-item p-12 flex-row align-content-center justify-content-between"
+                class="tab-item p-12 flex-row align-content-center justify-content-between cursor-pointer"
                 :class="{
                     'last-item' : index===options.length-1,
                     'bgF5F5FA font-700' : item.type==='all' || item.type==='label'

@@ -38,7 +38,7 @@
         },
         data() {
             this.mealOptions = mealOptions
-            this.defaultMeal = ['quantity', 'mealName', 'mealPrice', 'note', 'partingLine']
+            this.defaultMeal = mealOptions.map(item => item.value)
             return {
                 contraction: true,
                 mealChecked: this.defaultMeal,

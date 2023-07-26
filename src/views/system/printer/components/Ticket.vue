@@ -3,13 +3,13 @@
         <v-select
             v-model="language"
             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-            label="label"
-            :options="languageOption"
-            placeholder="字体"
+            label="name"
+            :options="languageOptions"
+            placeholder="请选择语言"
             :clearable="false"
         />
         <div class="ticket--slider mt-32">
-            <vue-slider v-model="sliderValue" :min="0" @change="sliderChangeFun" :max="100" direction="ltr"/>
+            <vue-slider v-model="sliderValue" :disabled="language.id !== null" :min="0" @change="sliderChangeFun" :max="100" direction="ltr"/>
         </div>
         <div class="ticket-instructions">* 点击小票中的模块，可以对该模块进行整体文字大小调整</div>
         <vue-perfect-scrollbar
@@ -32,12 +32,20 @@
                 </svg>
                 <div class="canvas--order" :class="activeFun(order)" v-if="order.showPart" @click="selectPartFun('order')">
                     <div class="canvas--order--way" :style="setFontSize(order.fontSize_1)">
-                        <div v-show="order.orderSort">#1</div>
-                        <div v-show="order.ticketNum">DE001</div>
-                        <div v-show="order.eatingWay" class="text-right">Delivery</div>
+                        <div>
+                            <span v-show="order.orderSort">#1</span>
+                        </div>
+                        <div>
+                            <span v-show="order.ticketNum">DE001</span>
+                        </div>
+                        <div class="text-right">
+                            <span v-show="order.eatingWay">Delivery</span>
+                        </div>
                     </div>
                     <div class="canvas--order--channel" :style="setFontSize(order.fontSize_2)">
-                        <div v-show="order.channel">Online</div>
+                        <div>
+                            <span v-show="order.channel">Online</span>
+                        </div>
                         <div v-show="order.createTime">
                             <div>12/8/2022</div>
                             <div>7:58:11 AM</div>
@@ -70,14 +78,16 @@
                         <div v-show="meal.mealPrice" class="text-right">$14.50</div>
                     </div>
                     <div class="canvas--mealInfo-modifier" :style="setFontSize(meal.fontSize_2)">+ No Veg</div>
-                    <div class="canvas--mealInfo-note" :style="setFontSize(meal.fontSize_2)">Note：no spice</div>
+                    <div class="canvas--mealInfo-note" :style="setFontSize(meal.fontSize_2)" v-show="meal.note">Note：no spice</div>
                     <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                     </svg>
                     <div class="canvas--mealInfo--meal" :style="setFontSize(meal.fontSize_1)">
-                        <div v-show="meal.quantity">2</div>
-                        <div v-show="meal.mealName">Hot Chocolate Mocha</div>
-                        <div class="text-right" v-show="meal.mealPrice">$14.50</div>
+                        <div class="info">
+                            <div v-show="meal.quantity">2</div>
+                            <div v-show="meal.mealName">Hot Chocolate Mocha</div>
+                        </div>
+                        <div class="price" v-show="meal.mealPrice">$14.50</div>
                     </div>
                     <div class="canvas--mealInfo-modifier" :style="setFontSize(meal.fontSize_2)">Large</div>
                     <div class="canvas--mealInfo-modifier" :style="setFontSize(meal.fontSize_2)">+1* soy milk $0.50</div>
@@ -165,7 +175,6 @@
                         <div class="canvas--footer-text" :style="setFontSize(footer.fontSize_2)">{{footer.imageInstructions}}</div>
                         <div class="canvas--footer-image" v-if="footer.imageUrl">
                             <img :src="footer.imageUrl" alt="">
-                            <!--https://s3.us-east-2.amazonaws.com/www.posbee.com/common-files/1690267557958_0.53.jpg-->
                         </div>
                     </div>
                     <div class="canvas--footer-instructions" :style="setFontSize(footer.fontSize_1)" v-show="footer.bottomText">{{footer.bottomTextInstructions}}</div>
@@ -182,20 +191,27 @@
 
 <script>
     import {formatAMPM} from '@/utils/time'
+    import {mapState} from 'vuex'
+
     export default {
         filters: {
             formatAMPM
         },
         data() {
             return {
-                language: '全部语言',
+                language: {id: null, name: '全部语言'},
                 sliderValue: 50,
-                languageOption: [],
+                languageOptions: [],
                 //当前选中的模块
                 curPart: null,
                 curKey: null,
                 //小票的配置
                 ticketConfig: {
+                    other: {
+                        font: 'default',
+                        //餐品价格为0
+                        showMealPrice0: true
+                    },
                     merchant: {
                         type: 'merchant',
                         //是否显示门店信息
@@ -218,7 +234,7 @@
                         showPart: true,
                         orderSort: true,
                         ticketNum: true,
-                        eatingWay: false,
+                        eatingWay: true,
                         //点餐渠道
                         channel: true,
                         createTime: true,
@@ -321,6 +337,7 @@
             }
         },
         computed: {
+            ...mapState('printer', ['languageList', 'submitParams', 'schemeDetail']),
             merchant() {
                 return this.ticketConfig.merchant
             },
@@ -351,12 +368,45 @@
             },
             canvasStyle() {
                 const {merchant, footer} = this.ticketConfig
-                console.log("footer.bottomBlank", footer.bottomBlank)
                 return `padding-top: ${merchant.topBlank * 20}px;padding-bottom: ${footer.bottomBlank * 20}px`
+            },
+        },
+        watch: {
+            languageList(newVal) {
+                this.languageOptions = [{
+                    id: null,
+                    name: '全部语言'
+                }, ...newVal]
+            },
+            schemeDetail: {
+                handler(newVal) {
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        ...this.submitParams,
+                        ticketConfig: null
+                    })
+                    // if(typeof newVal.ticketConfig === 'string') {
+                    //     this.ticketConfig = JSON.parse(newVal.ticketConfig)
+                    // }else {
+                    //     this.$store.commit('printer/SUBMIT_PARAMS', {
+                    //         ...this.submitParams,
+                    //         ticketConfig: this.ticketConfig
+                    //     })
+                    // }
+                },
+                deep: true
+            },
+            ticketConfig: {
+                handler(newVal) {
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        ...this.submitParams,
+                        ticketConfig: newVal
+                    })
+                },
+                deep: true
             }
         },
         created() {
-            //全部挂载修改小票配置的方法
+            //全局挂载修改小票配置的方法
             this.$bus.$on('updateTicketConfig', (type, config) => {
                 for(let key in config) {
                     this.ticketConfig[type][key] = config[key]
@@ -485,8 +535,15 @@
             border: 2px solid #fafafa;
             &--meal {
                 font-size: 20px;
-                display: grid;
-                grid-template-columns: 10% 60% 30%;
+                /*display: grid;*/
+                /*grid-template-columns: 10% 60% 30%;*/
+                .info{
+                    width: 70%;
+                }
+                .price{
+                    width: 30%;
+                    text-align: right;
+                }
             }
             &-modifier{
                 width: 100%;
