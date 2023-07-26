@@ -1,0 +1,79 @@
+<template>
+    <div>
+        <div class="py-16 flex-row align-items-center justify-content-between">
+            <div>
+                <span class="table-title">{{ this.$t('cardType') }}</span>
+                <span class="table-tip ml-8">{{ this.$t('payTimeStatistics') }}</span>
+            </div>
+            <el-button>{{this.$t('seeMore')}}</el-button>
+        </div>
+        <b-table bordered borderless striped hover :items="tableData" :fields="tableColumns"></b-table>
+    </div>
+</template>
+
+<script>
+import { report_sale_card } from '@/api/modules/statement'
+import { mapState } from 'vuex'
+
+export default {
+    props: {
+        startTime: String,
+        endTime: String,
+        orderType: String,
+    },
+    data() {
+        return {
+            tableData: [],
+            tableColumns : [
+                {
+                    key: 'cardType',
+                    label: this.$t('project')
+                },
+                {
+                    key: 'orderNum',
+                    label: this.$t('orderQuantity'),
+                },
+                {
+                    key: 'totalAmount',
+                    label: this.$t('price'),
+                }
+            ]
+        }
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+    },
+    methods: {
+        getSaleCard(){
+            const data={
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.orderType,
+                merchantId: this.merchantDetail.merchantId,
+            }
+            report_sale_card(data).then((res)=>{
+                this.tableData=res
+            })
+        }
+    },
+    created() {
+        this.getSaleCard()
+    }
+}
+</script>
+
+<style scoped lang="scss">
+.table-title {
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.table-tip {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: #666;
+}
+</style>

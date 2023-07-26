@@ -4,7 +4,7 @@
         <div class="w-full">
             <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
                 <SubTitle :title="$t('salesReport')"></SubTitle>
-                <el-button type="primary">{{$t('export')}}</el-button>
+                <el-button type="primary" @click="exportOverview">{{$t('export')}}</el-button>
             </div>
             <div class="line"></div>
             <div class="default-card">
@@ -52,7 +52,7 @@
                 </b-form>
             </div>
             <div class="w-full mt-16 flex-row">
-                <div class="w-220 bg-ffffff min-h-420">
+                <div class="w-220">
                     <MenuTab :options="tapOptions" @change="getSelectArr"/>
                 </div>
                 <div class="w-full ml-16 bg-ffffff min-h-420 p-20">
@@ -64,6 +64,24 @@
                                    :start-time="startTime"  :order-type="mealtype" />
                         <PayMethod ref="paymentMethod" v-if="showTab('paymentMethod')" :end-time="endTime"
                                   :start-time="startTime"  :order-type="mealtype" />
+                        <CardType ref="cardType" v-if="showTab('cardType')" :end-time="endTime"
+                                   :start-time="startTime"  :order-type="mealtype" />
+                        <Integral ref="integral" v-if="showTab('integral')" :end-time="endTime"
+                                  :start-time="startTime"  :order-type="mealtype" />
+                        <Tax ref="tax" v-if="showTab('tax')" :end-time="endTime"
+                                  :start-time="startTime"  :order-type="mealtype" />
+                        <div class="pt-16" v-if="showTab('meal') || showTab('tasteLibrary') || showTab('saleClass')">
+                            <div>
+                                <span class="table-title">{{ this.$t('menuAbout') }}</span>
+                                <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
+                            </div>
+                        </div>
+                        <Meal ref="meal" v-if="showTab('meal')" :end-time="endTime"
+                             :start-time="startTime"  :order-type="mealtype" />
+                        <TasteLibrary ref="tasteLibrary" v-if="showTab('tasteLibrary')" :end-time="endTime"
+                              :start-time="startTime"  :order-type="mealtype" />
+                        <SaleClass ref="saleClass" v-if="showTab('saleClass')" :end-time="endTime"
+                              :start-time="startTime"  :order-type="mealtype" />
                     </div>
                 </div>
             </div>
@@ -76,11 +94,20 @@ import { shortcuts, statementOption, tapOptions } from '../../option'
 import MenuTab from './components/MenuTab.vue'
 import { formatAMPM, timeCount } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
+import { mapState } from 'vuex'
+import { exportFileFun } from '@/utils/export'
+import { export_report_overview } from '@/api/modules/statement'
 import OverView from './components/OverView.vue'
 import PayMethod from './components/PayMethod.vue'
 import EatWay from './components/EatWay.vue'
+import CardType from './components/CardType.vue'
+import Integral from './components/Integral.vue'
+import Tax from './components/Tax.vue'
+import Meal from './components/Meal.vue'
+import TasteLibrary from './components/TasteLibrary.vue'
+import SaleClass from './components/SaleClass.vue'
 export default {
-    components: { MenuTab, OverView, PayMethod, EatWay },
+    components: { MenuTab, OverView, PayMethod, EatWay, CardType, Integral, Tax, Meal, TasteLibrary, SaleClass },
     mixins: [orderAllStatus],
     data() {
         return {
@@ -112,9 +139,27 @@ export default {
             this.$refs.overview.getSaleOverview()
             this.$refs.eatWay.getSaleOrderType()
             this.$refs.paymentMethod.getSalePay()
+            this.$refs.cardType.getSaleCard()
+            this.$refs.integral.getSalePoint()
+            this.$refs.tax.getSaleTax()
+            this.$refs.meal.getSaleMeal()
+            this.$refs.tasteLibrary.getSaleTasteLibrary()
+            this.$refs.saleClass.getSaleClass()
+        },
+        exportOverview(){
+            const params={
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.mealtype,
+                merchantId: this.merchantDetail.merchantId,
+            }
+            export_report_overview(params).then(response => {
+                exportFileFun(response, `${this.$t('overview')}.xlsx`)
+            })
         }
     },
     computed: {
+        ...mapState('user', ['merchantDetail']),
         startTime() {
             if (this.datePicker?.length) {
                 return this.datePicker[0]?.getTime()
@@ -141,5 +186,18 @@ export default {
     font-style: normal;
     font-weight: 700;
     line-height: normal;
+}
+.table-title {
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.table-tip {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: #666;
 }
 </style>

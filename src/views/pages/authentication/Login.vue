@@ -134,6 +134,7 @@
                       :type="passwordFieldType"
                       name="login-password"
                       :placeholder="$t('password')"
+                      autocomplete="off"
                     />
                     <b-input-group-append is-text>
                       <feather-icon

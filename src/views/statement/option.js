@@ -133,23 +133,17 @@ export const tapOptions = [
     {
         id: 10,
         type: 'item',
-        label: 'menu',
+        label: 'meal',
         tip: 'orderTimeStatistics'
     },
     {
         id: 11,
         type: 'item',
-        label: 'menugroup',
+        label: 'tasteLibrary',
         tip: 'orderTimeStatistics'
     },
     {
         id: 12,
-        type: 'item',
-        label: 'meal',
-        tip: 'orderTimeStatistics'
-    },
-    {
-        id: 13,
         type: 'item',
         label: 'saleClass',
         tip: 'orderTimeStatistics'

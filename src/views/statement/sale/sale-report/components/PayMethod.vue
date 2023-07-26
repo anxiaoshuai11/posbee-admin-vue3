@@ -1,10 +1,13 @@
 <template>
     <div>
-        <div class="py-16">
-            <span class="table-title">{{ this.$t('paymentMethod') }}</span>
-            <span class="table-tip ml-8">{{ this.$t('payTimeStatistics') }}</span>
+        <div class="py-16 flex-row align-items-center justify-content-between">
+            <div>
+                <span class="table-title">{{ this.$t('paymentMethod') }}</span>
+                <span class="table-tip ml-8">{{ this.$t('payTimeStatistics') }}</span>
+            </div>
+            <el-button>{{this.$t('seeMore')}}</el-button>
         </div>
-        <b-table striped hover :items="tableData" :fields="tableColumns"></b-table>
+        <b-table bordered borderless striped hover :items="tableData" :fields="tableColumns"></b-table>
     </div>
 </template>
 

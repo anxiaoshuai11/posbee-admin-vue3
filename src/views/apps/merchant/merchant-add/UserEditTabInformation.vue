@@ -47,35 +47,9 @@
                             </b-form-group>
                         </validation-provider>
                     </b-col>
-                    <!-- city -->
-                    <!-- <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('city')" vid="city" rules="required">
-                            <b-form-group :label="$t('city')" label-for="city">
-                                <b-form-input id="city" v-model="form.city" :class="errors.length > 0 ? 'is-invalid' : null"
-                                    :placeholder="$t('city')" />
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </b-form-group>
-                        </validation-provider>
-                    </b-col> -->
-                    <!-- state -->
-                    <!-- <b-col cols="12" md="6" lg="4">
-                        <b-form-group :label="$t('state')" label-for="state">
-                            <b-form-select id="state" v-model="form.state" :options="stateOptions" />
-                        </b-form-group>
-                    </b-col> -->
-                    <!-- 邮编 -->
-                    <!-- <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('zipCode')" vid="zipCode" rules="required">
-                            <b-form-group :label="$t('zipCode')" label-for="zipCode">
-                                <b-form-input id="zipCode" v-model="form.zipCode"
-                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('zipCode')" />
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </b-form-group>
-                        </validation-provider>
-                    </b-col> -->
 
                     <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('address')" vid="address" rules="">
+                        <validation-provider #default="{ errors }" :name="$t('address')" vid="address" rules="required">
                             <b-form-group :label="$t('detailAddress')" label-for="address">
                                 <b-form-input id="address" v-model="form.address" readonly @click="handleFocus"
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('detailAddress')" />
@@ -84,7 +58,7 @@
                         </validation-provider>
                     </b-col>
                     <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('floor')" vid="houseNum" rules="required">
+                        <validation-provider #default="{ errors }" :name="$t('floor')" vid="houseNum" rules="">
                             <b-form-group :label="$t('houseNumber')" label-for="houseNum">
                                 <b-form-input id="houseNum" v-model="form.floor"
                                     :class="errors.length > 0 ? 'is-invalid' : null"
@@ -96,40 +70,15 @@
 
                     <b-col cols="12" md="6" lg="4">
                         <!--Timezone-->
-                        <b-form-group :label="$t('timezone')" label-for="timezone">
-                            <b-form-select id="timezone" v-model="form.timeZone" :options="timezoneOptions" />
-                        </b-form-group>
+                        <validation-provider #default="{ errors }" :name="$t('timezone')" vid="timezone" rules="required">
+                            <b-form-group :label="$t('timezone')" label-for="timezone">
+                                <b-form-select id="timezone" v-model="form.timeZone" :options="timezoneOptions" aria-required="true" />
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </b-form-group>
+                        </validation-provider>
                     </b-col>
 
-                    <!-- <b-col cols="12" md="6" lg="4">
-                        <b-form-group :label="$t('tax')" label-for="tax">
-                            <b-input-group append="%">
-                                <b-form-input id="tax" v-model="form.tax" :placeholder="$t('tax')" />
-                            </b-input-group>
-                        </b-form-group>
-                    </b-col> -->
-                    <!-- 销售码 -->
-                    <!-- <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('saleCode')" vid="saleCode">
-                            <b-form-group :label="$t('saleCode')" label-for="saleCode">
-                                <b-form-input id="saleCode" v-model="form.saleCode"
-                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('saleCode')" />
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </b-form-group>
-                        </validation-provider>
-                    </b-col> -->
                 </b-row>
-                <!-- <b-row>
-                    <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('placeId')" vid="placeId">
-                            <b-form-group :label="$t('placeId')" label-for="placeId">
-                                <b-form-input id="placeId" v-model="form.placeId"
-                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('placeId')" />
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </b-form-group>
-                        </validation-provider>
-                    </b-col>
-                </b-row> -->
 
                 <!-- Header: Personal Info -->
                 <div class="d-flex mt-1">
@@ -153,7 +102,7 @@
                 <b-row class="mt-2">
                     <b-col>
                         <!--Save-->
-                        <b-button type="submit" variant="primary" :disabled="invalid" class="mb-1 mb-sm-0 mr-0 mr-sm-1"
+                        <b-button type="submit" variant="primary" class="mb-1 mb-sm-0 mr-0 mr-sm-1"
                             :v-loading="isSubmit" :block="$store.getters['app/currentBreakPoint'] === 'xs'">
                             {{ $t('save') }}
                         </b-button>

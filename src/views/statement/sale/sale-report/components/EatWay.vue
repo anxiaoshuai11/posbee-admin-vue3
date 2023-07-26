@@ -7,9 +7,19 @@
         <b-table-simple bordered borderless striped hover>
             <b-thead>
                 <b-tr>
-                    <b-th style="width: 600px">{{this.$t('project')}}</b-th>
-                    <b-th style="width: 300px">{{this.$t('orderQuantity')}}</b-th>
-                    <b-th>{{this.$t('price')}}</b-th>
+                    <b-th class="w-1_3">{{this.$t('project')}}</b-th>
+                    <b-th class="w-1_3">
+                        <div class="flex-row align-content-center">
+                            <div>{{this.$t('orderQuantity')}}</div>
+                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
+                        </div>
+                    </b-th>
+                    <b-th class="w-1_3">
+                        <div class="flex-row align-content-center">
+                            <div>{{this.$t('orderAmount')}}</div>
+                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
+                        </div>
+                    </b-th>
                 </b-tr>
             </b-thead>
             <b-tbody
@@ -39,7 +49,7 @@
 </template>
 
 <script>
-import { report_sale_order_type, report_sale_pay } from '@/api/modules/statement'
+import { report_sale_order_type } from '@/api/modules/statement'
 import { mapState } from 'vuex'
 import { orderAllStatus } from '@/mixins/orderStatus'
 
