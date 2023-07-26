@@ -91,7 +91,7 @@ export default {
             marker.setVisible(false);
 
             if (!place.geometry || !place.geometry.location) {
-                window.alert("No details available for input: '" + place.name + "'");
+                // window.alert("No details available for input: '" + place.name + "'");
                 return;
             }
             if (place.geometry.viewport) {
