@@ -367,7 +367,7 @@ export default {
                 this.totalUsers = res.total
                 this.tableData = res.list
                 this.tableData.map(el => {
-                    el.headImg ? el.headImg = JSON.parse(el.headImg)[0].url : el.headImg = ''
+                    el.headImg = el.headImg instanceof Array ? JSON.parse(el.headImg)[0].url : ''
                 })
             })
         },
