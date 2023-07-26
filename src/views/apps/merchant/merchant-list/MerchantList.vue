@@ -12,7 +12,7 @@
                             <div class="d-flex align-items-center justify-content-end">
                                 <b-link :to="{ name: 'apps-merchant-add' }">
                                     <b-button variant="primary">
-                                       
+
                                         <span class="text-nowrap">{{ $t('addMerchant') }}</span>
                                     </b-button>
                                 </b-link>
@@ -100,6 +100,7 @@ import UsersListFilters from './UsersListFilters.vue'
 import useUsersList from './useUsersList'
 import userStoreModule from '../userStoreModule'
 import UserListAddNew from './UserListAddNew.vue'
+import { getMerchantList } from '@/api/modules/merchant'
 
 export default {
     components: {
@@ -135,8 +136,15 @@ export default {
             return this.$store.state.user.merchantList
         },
     },
+    mounted(){
+        this.getMerchant()
+    },
     methods: {
-
+        getMerchant() {
+            getMerchantList().then(list => {
+                this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
+            })
+        }
     },
     // setup() {
     //   const USER_APP_STORE_MODULE_NAME = 'app-user'
