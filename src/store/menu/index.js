@@ -34,7 +34,7 @@ export default {
             },
             //支付
             {
-                title: 'pay',
+                title: 'payAndTax',
                 icon: require('../../assets/image/menus/customer.svg'),
                 activeIcon: require('../../assets/image/menus/customer-active.svg'),
                 route: 'pay',
