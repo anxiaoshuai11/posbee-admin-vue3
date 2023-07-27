@@ -5,6 +5,7 @@
         <div class="p-20 bg-FAFAFA mt-24 user-select-none">
             <b-form-checkbox
                 v-model="isCheckAll"
+                @change="checkAllChangeFun"
                 :indeterminate="indeterminate"
             >全部口味加料库
             </b-form-checkbox>
@@ -49,7 +50,9 @@
                     return this.tableData.length === this.tableChecked.length
                 },
                 set(val) {
-                    this.tableChecked = val ? this.tableData.map(item => item.id) : []
+                    if(val) {
+                        this.tableChecked = val ? this.tableData.map(item => item.id) : []
+                    }
                 }
             },
             indeterminate() {
@@ -68,7 +71,6 @@
                 let assPrintingDTO = this.submitParams?.assPrintingDTO || {}
                 assPrintingDTO.materialIds = newVal
                 this.$store.commit('printer/SUBMIT_PARAMS', {
-                    ...this.submitParams,
                     assPrintingDTO
                 })
             }
@@ -77,6 +79,13 @@
             printing_all_material_list(this.merchantDetail.merchantId).then(res => {
                 this.tableData = res || []
             })
+        },
+        methods: {
+            checkAllChangeFun(val) {
+                if(!val) {
+                    this.tableChecked = []
+                }
+            }
         }
     }
 

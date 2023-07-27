@@ -547,7 +547,6 @@
                         }
                     }
                     this.$store.commit('printer/SUBMIT_PARAMS', {
-                        ...this.submitParams,
                         ticketConfig: this.ticketConfig
                     })
                 },
@@ -556,7 +555,6 @@
             ticketConfig: {
                 handler(newVal) {
                     this.$store.commit('printer/SUBMIT_PARAMS', {
-                        ...this.submitParams,
                         ticketConfig: newVal
                     })
                 },
