@@ -119,44 +119,4 @@ export const priceOption = [
     {label: '不隐藏餐品', value: true},
     {label: '隐藏餐品', value: false}
 ]
-//小票的多语言预览
-export const ticketMultilingual = [
-    // {
-    //     lang: 'zh-hans',
-    //     channel: '在线点餐',
-    //     orderType: '外卖',
-    //     mealName: '热白巧克力摩卡',
-    //     specification: '大份',
-    //     soyMilk: '豆浆',
-    //     coffeeJelly: '咖啡冻',
-    //     noVeg: '不要蔬菜',
-    //     discountAmount: '积分抵现',
-    //     smallTotal: '小计',
-    //     tax: 'Tax1(8%)',
-    //     tip: '小费',
-    //     boxFee: '打包费',
-    //     deliveryFee: '配送费',
-    //     convFee: '平台费',
-    //     transactionFee: '信用卡手续费',
-    //     subTotal: '总计'
-    // },
-    // {
-    //     lang: 'en',
-    //     channel: 'Online',
-    //     orderType: 'Delivery',
-    //     mealName: 'Hot Chocolate Mocha',
-    //     specification: 'Large',
-    //     soyMilk: 'soy milk',
-    //     coffeeJelly: 'coffee jelly',
-    //     noVeg: 'No Veg',
-    //     discountAmount: 'Redeem Points',
-    //     smallTotal: 'Subtotal',
-    //     tax: 'Tax1(8%)',
-    //     tip: 'Tip',
-    //     boxFee: 'Packaging Fee',
-    //     deliveryFee: 'Delivery Fee',
-    //     convFee: 'Convenience Fee',
-    //     transactionFee: 'Other Fee',
-    //     subTotal: 'Total'
-    // }
-]
+

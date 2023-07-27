@@ -65,12 +65,11 @@
                 deep: true
             },
             tableChecked(newVal) {
+                let assPrintingDTO = this.submitParams?.assPrintingDTO || {}
+                assPrintingDTO.materialIds = newVal
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     ...this.submitParams,
-                    assPrintingDTO: {
-                        materialIds: newVal,
-                        mealIds: []
-                    }
+                    assPrintingDTO
                 })
             }
         },

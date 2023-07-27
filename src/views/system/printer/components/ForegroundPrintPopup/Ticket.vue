@@ -39,12 +39,8 @@
                 <div class="canvas--order" :class="activeFun(order)" v-if="order.showPart"
                      @click="selectPartFun('order')">
                     <div class="canvas--order--way">
-                        <div :style="setFontSize(order.orderSortSize)">
-                            <span v-show="order.orderSort">#1</span>
-                        </div>
-                        <div :style="setFontSize(order.ticketNumSize)">
-                            <span v-show="order.ticketNum">DE001</span>
-                        </div>
+                        <div v-show="order.orderSort" :style="setFontSize(order.orderSortSize)">#1</div>
+                        <div v-show="order.ticketNum" :style="setFontSize(order.ticketNumSize)">DE001</div>
                         <div class="text-right" :style="setFontSize(order.eatingWaySize)">
                             <span v-show="order.eatingWay">Delivery</span>
                         </div>
@@ -55,8 +51,7 @@
                             <span v-show="order.channel && defaultLang === 'en'" :style="setFontSize(order.en_channelSize)">Online</span>
                         </div>
                         <div v-show="order.createTime" :style="setFontSize(order.createTimeSize)">
-                            <div>12/8/2022</div>
-                            <div>7:58:11 AM</div>
+                            <div>12/8/2022 7:58:11 AM</div>
                         </div>
                     </div>
                 </div>
@@ -72,12 +67,9 @@
                     <div class="canvas--userInfo-text" v-show="user.mobile" :style="setFontSize(user.mobileSize)">
                         987-654-3210
                     </div>
-                    <div class="canvas--userInfo-text" v-show="user.address" :style="setFontSize(user.addressSize)">987
-                        Blessing Dr, Atlanta, GA 98760
-                    </div>
+                    <div class="canvas--userInfo-text" v-show="user.address" :style="setFontSize(user.addressSize)">987 Blessing Dr, Atlanta, GA 98760</div>
                 </div>
-                <svg v-if="user.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2"
-                     fill="none">
+                <svg v-if="user.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
                 <div class="canvas--mealInfo" :class="activeFun(meal)" v-if="meal.showPart"
@@ -121,7 +113,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="price" v-show="meal.mealPrice">$14.50</div>
+                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.mealPriceSize)">$14.50</div>
                     </div>
                     <div class="canvas--mealInfo-note" :style="setFontSize(meal.noteSize)" v-show="meal.note">Note：no
                         spice
@@ -160,7 +152,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="price" v-show="meal.mealPrice">$14.50</div>
+                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.mealPriceSize)">$14.50</div>
                     </div>
                 </div>
                 <svg v-if="meal.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2"
@@ -233,7 +225,7 @@
                         </div>
                         <div class="text-right" :style="setFontSize(expense.priceSize)">$3.10</div>
                     </div>
-                    <div class="canvas--expense--total" :style="setFontSize(expense.fontSize_2)">
+                    <div class="canvas--expense--total">
                         <div>
                             <span v-if="english" :style="setFontSize(expense.en_subtotalSize)">Total </span>
                             <span v-if="zhHans" :style="setFontSize(expense.zh_hans_subtotalSize)">总计</span>
@@ -299,7 +291,6 @@
 <script>
     import {formatAMPM} from '@/utils/time'
     import {mapState} from 'vuex'
-    // import {ticketMultilingual} from '@/dictionary/printer'
 
     export default {
         filters: {
@@ -523,8 +514,10 @@
                 return !(!pay.orderSn && !pay.payStatus && !pay.payType && !pay.barCode)
             },
             canvasStyle() {
-                const {merchant, footer} = this.ticketConfig
-                return `padding-top: ${merchant?.topBlank * 20}px;padding-bottom: ${footer?.bottomBlank * 20}px`
+                const {ticketConfig} = this.ticketConfig
+                let topBlank = ticketConfig?.merchant.topBlank || 0
+                let bottomBlank = ticketConfig?.footer.bottomBlank || 0
+                return `padding-top: ${topBlank * 20}px;padding-bottom: ${bottomBlank * 20}px`
             },
             //英文
             english() {
@@ -538,18 +531,17 @@
         watch: {
             schemeDetail: {
                 handler(newVal) {
+                    if(newVal.ticketConfig) {
+                        let obj = JSON.parse(newVal.ticketConfig)
+                        if(obj) {
+                            this.ticketConfig = obj
+                            return
+                        }
+                    }
                     this.$store.commit('printer/SUBMIT_PARAMS', {
                         ...this.submitParams,
-                        ticketConfig: null
+                        ticketConfig: this.ticketConfig
                     })
-                    // if(newVal.ticketConfig) {
-                    //     this.ticketConfig = JSON.parse(newVal.ticketConfig)
-                    // }else {
-                    //     this.$store.commit('printer/SUBMIT_PARAMS', {
-                    //         ...this.submitParams,
-                    //         ticketConfig: this.ticketConfig
-                    //     })
-                    // }
                 },
                 deep: true
             },
@@ -827,7 +819,7 @@
                 font-size: 28px;
                 font-weight: bold;
                 display: grid;
-                grid-template-columns: 1fr 1fr 1fr;
+                grid-template-columns: 33.33% 33.33% 33.33%;
                 font-family: DIN-Bold;
             }
 
@@ -836,7 +828,7 @@
                 font-size: 16px;
                 display: grid;
                 color: #999999;
-                grid-template-columns: 1fr 1fr 1fr;
+                grid-template-columns: 33.33% 1fr;
             }
         }
 

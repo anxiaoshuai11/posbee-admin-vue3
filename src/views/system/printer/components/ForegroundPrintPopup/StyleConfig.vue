@@ -50,6 +50,7 @@
     import Order from '../StyleConfig/Order'
     import Footer from '../StyleConfig/Footer'
     import {fontOption, priceOption} from '@/dictionary/printer'
+    import {mapState} from 'vuex'
 
     export default {
         components: {
@@ -65,6 +66,31 @@
             return {
                 font: this.fontOption[0],
                 price0: this.priceOption[0],
+            }
+        },
+        computed: {
+            ...mapState('printer', ['schemeDetail']),
+            ticketConfig() {
+                const {extendJson} = this.schemeDetail
+                if(extendJson) {
+                    return JSON.parse(extendJson)
+                }
+            }
+        },
+        watch: {
+            schemeDetail: {
+                handler(newVal) {
+                    if(!newVal.ticketConfig) {
+                        return
+                    }
+                    let ticketConfig = JSON.parse(newVal.ticketConfig)
+                    if(!ticketConfig) {
+                        return
+                    }
+                    this.font = this.fontOption.find(item => item.value === ticketConfig.other.font)
+                    this.price0 = this.priceOption.find(item => item.value === ticketConfig.other.showMealPrice0)
+                },
+                deep: true
             }
         },
         methods: {
