@@ -32,7 +32,7 @@
         <!--前台打印方案-->
         <ForegroundPrintPopup ref="ForegroundPrintPopup"></ForegroundPrintPopup>
         <!--后厨打印方案-->
-        <!--<KitchenPrintPopup ref="KitchenPrintPopup"></KitchenPrintPopup>-->
+        <KitchenPrintPopup ref="KitchenPrintPopup"></KitchenPrintPopup>
         <!--标签打印方案-->
         <!--<TagPrintPopup ref="TagPrintPopup"></TagPrintPopup>-->
     </div>
@@ -42,7 +42,7 @@
     import Search from './components/Search'
     import ActionModal from './components/ActionModal'
     import ForegroundPrintPopup from './components/ForegroundPrintPopup/index'
-    // import KitchenPrintPopup from './components/KitchenPrintPopup/index'
+    import KitchenPrintPopup from './components/KitchenPrintPopup/index'
     // import TagPrintPopup from './components/TagPrintPopup/index'
     import {mapState} from 'vuex'
     import {
@@ -57,7 +57,7 @@
             Search,
             ActionModal,
             ForegroundPrintPopup,
-            // KitchenPrintPopup,
+            KitchenPrintPopup,
             // TagPrintPopup
         },
         data() {
