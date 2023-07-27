@@ -46,7 +46,7 @@
 import { report_sale_order_type } from '@/api/modules/statement'
 import { mapState } from 'vuex'
 import { orderAllStatus } from '@/mixins/orderStatus'
-import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 
 export default {
     props: {

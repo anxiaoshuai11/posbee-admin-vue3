@@ -16,10 +16,7 @@
 
 <script>
 
-import PopoverTips from '@/views/statement/components/PopoverTips.vue'
-
 export default {
-    components: { PopoverTips },
     props: {
         label: String,
         value: String,

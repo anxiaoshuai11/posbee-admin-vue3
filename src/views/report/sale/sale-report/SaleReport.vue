@@ -90,7 +90,7 @@
 </template>
 
 <script>
-import { shortcuts, statementOption, tapOptions } from '../../option'
+import { shortcuts, reportOption, tapOptions } from '../../option'
 import MenuTab from '../../components/MenuTab.vue'
 import { formatAMPM, timeCount } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
@@ -112,7 +112,7 @@ export default {
     data() {
         return {
             showMask:false,
-            menuOptions: [...statementOption],
+            menuOptions: [...reportOption],
             tapOptions: [...tapOptions],
             // 就餐方式
             mealType: { label: this.$t('all') },

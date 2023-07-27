@@ -100,14 +100,14 @@
 </template>
 
 <script>
-import { shortcuts, statementOption } from '../../option'
+import { shortcuts, reportOption } from '../../option'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
 import { export_report_sale_chart, report_sale_chart } from '@/api/modules/statement'
 import { exportFileFun } from '@/utils/export'
 import { formatAMPM } from '@/utils/time'
 import ColumnAndLine from './components/ColumnAndLine.vue'
-import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 
 export default {
     components: {
@@ -118,7 +118,7 @@ export default {
     data() {
         return {
             showMask: false,
-            menuOptions: [...statementOption],
+            menuOptions: [...reportOption],
             resultData: {},
             tableColumns: [
                 {

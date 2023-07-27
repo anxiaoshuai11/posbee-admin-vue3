@@ -1,0 +1,39 @@
+export default [
+    {
+        path: '/report',
+        name: 'report',
+        component: () => import('@/views/report/home/index.vue'),
+        meta: {
+            resource: 'HOME',
+            action: 'read',
+            contentClass: 'bg-f5f5f5',
+        },
+    },
+    {
+        path: '/report/sales-report',
+        name: 'sales-report',
+        component: () => import('@/views/report/sale/sale-report/SaleReport.vue'),
+        meta: {
+            resource: 'product-recommend',
+            contentClass: 'bg-FAFAFA',
+        }
+    },
+    {
+        path: '/report/sales-chart',
+        name: 'sales-chart',
+        component: () => import('@/views/report/sale/sale-chart/SaleChart.vue'),
+        meta: {
+            resource: 'product-recommend',
+            contentClass: 'bg-FAFAFA',
+        }
+    },
+    {
+        path: '/report/menu-leader',
+        name: 'menu-leader',
+        component: () => import('@/views/report/sale/menu-leader/MenuLeader.vue'),
+        meta: {
+            resource: 'product-recommend',
+            contentClass: 'bg-FAFAFA',
+        }
+    },
+]

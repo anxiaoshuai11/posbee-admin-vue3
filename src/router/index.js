@@ -21,9 +21,8 @@ import customer from './routes/customer'
 import product from './routes/product'
 import order from './routes/order'
 import pay from './routes/pay'
-import statement from './routes/statement'
 import excel2json from './routes/excel2json'
-console.log(statement)
+import report from './routes/report'
 Vue.use(VueRouter)
 
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password']
@@ -53,7 +52,7 @@ const router = new VueRouter({
     ...customer,
     ...product,
     ...excel2json,
-    ...statement,
+    ...report,
     {
       path: '*',
       redirect: 'error-404',

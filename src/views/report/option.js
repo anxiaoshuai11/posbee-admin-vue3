@@ -1,6 +1,6 @@
 import { timeCount } from '@/utils/time'
 
-export const statementOption = [
+export const reportOption = [
     {
         menus: {
             id: 1,
@@ -32,7 +32,7 @@ export const statementOption = [
             {
                 label: 'menuLeaderboard',
                 remark: 'template.menuLeaderboard',
-                name: 'account',
+                name: 'menu-leader',
                 icon: 'top'
             },
             {
