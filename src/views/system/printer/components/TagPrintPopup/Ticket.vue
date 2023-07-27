@@ -45,7 +45,8 @@
                 <div class="canvas--mealWrp"  @click="selectPartFun('meal')" :class="activeFun(meal.type)">
                     <div class="canvas--mealWrp--meal">
                         <div class="mealName">
-                            <span v-if="meal.mealName">Hot Chocolate Mocha</span>
+                            <div v-if="meal.mealName && english">Hot Chocolate Mocha</div>
+                            <div v-if="meal.mealName && zhHans">热白巧克力摩卡</div>
                         </div>
                         <div class="mealPrice" v-if="meal.mealPrice">$30.99</div>
                     </div>
@@ -131,16 +132,12 @@
         watch: {
             schemeDetail: {
                 handler(newVal) {
-                    // if(newVal.ticketConfig) {
-                    //     let obj = JSON.parse(newVal.ticketConfig)
-                    //     if(obj) {
-                    //         this.ticketConfig = obj
-                    //         return
-                    //     }
-                    // }
-                    // this.$store.commit('printer/SUBMIT_PARAMS', {
-                    //     ticketConfig: this.ticketConfig
-                    // })
+                    if(newVal.ticketConfig) {
+                        this.ticketConfig = newVal.ticketConfig
+                    }
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        ticketConfig: this.ticketConfig
+                    })
                 },
                 deep: true
             },
@@ -180,9 +177,8 @@
                         continue
                     }
                     this.curPart = this.ticketConfig[type]
-
                     if (type === 'merchant') {
-                        this.sliderValue = this.ticketConfig[type].all_slider
+
                     } else if (type === 'order') {
                         const {language} = this
                         if (language?.code === 'all') {

@@ -540,16 +540,12 @@
         watch: {
             schemeDetail: {
                 handler(newVal) {
-                    // if(newVal.ticketConfig) {
-                    //     let obj = JSON.parse(newVal.ticketConfig)
-                    //     if(obj) {
-                    //         this.ticketConfig = obj
-                    //         return
-                    //     }
-                    // }
-                    // this.$store.commit('printer/SUBMIT_PARAMS', {
-                    //     ticketConfig: this.ticketConfig
-                    // })
+                    if(newVal.ticketConfig) {
+                        this.ticketConfig = newVal.ticketConfig
+                    }
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        ticketConfig: this.ticketConfig
+                    })
                 },
                 deep: true
             },

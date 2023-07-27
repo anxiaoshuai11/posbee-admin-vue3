@@ -80,6 +80,7 @@
                 if(!newVal) {
                     return
                 }
+                this.activeIndex = 0
                 if(this.schemeId) {
                     this.$store.dispatch('printer/printingDetail').then(() => {
                         this.$refs['BaseSetting'].resetData()
@@ -95,6 +96,7 @@
                     params.extendJson = JSON.stringify(params.extendJson)
                     params.ticketConfig = JSON.stringify(params.ticketConfig)
                     printing_update(params).then(res => {
+                        this.$bus.$emit('productPrintingList')
                         this.visible = false
                         this.$message.success()
                     })

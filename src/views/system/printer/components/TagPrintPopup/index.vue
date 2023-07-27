@@ -1,8 +1,8 @@
 <template>
     <PSidebar
-            style="background-color: #ffffff"
-            :visible.sync="visible"
-            :title="sliderTitle"
+        style="background-color: #ffffff"
+        :visible.sync="visible"
+        :title="sliderTitle"
     >
         <b-row class="d-flex justify-content-center mt-12">
             <b-col lg="10" md="10" sm="12">
@@ -80,6 +80,7 @@
                 if(!newVal) {
                     return
                 }
+                this.activeIndex = 0
                 if(this.schemeId) {
                     this.$store.dispatch('printer/printingDetail').then(() => {
                         this.$refs['BaseSetting'].resetData()
@@ -95,6 +96,7 @@
                     params.extendJson = JSON.stringify(params.extendJson)
                     params.ticketConfig = JSON.stringify(params.ticketConfig)
                     printing_update(params).then(res => {
+                        this.$bus.$emit('productPrintingList')
                         this.visible = false
                         this.$message.success()
                     })
