@@ -2,7 +2,7 @@
     <PSidebar
         :visible.sync="actionPopup.visible"
         :title="popupTitle"
-        :cancelFun="cancelFun"
+        @cancel="cancelFun"
         :router="routerText()"
     >
         <div class="groupWrp w-100 h-100" v-show="popupStep === 1">

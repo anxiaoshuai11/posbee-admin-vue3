@@ -1,6 +1,6 @@
 <template>
     <div class="sidebarWrp" :class="toggleClass">
-        <b-row class="d-flex justify-content-center" style="background-color: #ffffff">
+        <b-row class="d-flex justify-content-center" style="background-color: #ffffff" v-if="showSlider">
             <b-col lg="10" md="10" sm="12" class="">
                 <div class="headerWrp d-flex align-items-center">
                     <div class="font-large-1 font-weight-bolder">{{title}}</div>
@@ -16,7 +16,7 @@
                 </div>
             </b-col>
         </b-row>
-        <slot></slot>
+        <slot v-if="showSlider"></slot>
     </div>
 </template>
 
@@ -37,23 +37,32 @@
             router: {
                 type: String,
                 default: ''
-            },
-            //关闭弹窗事件
-            cancelFun: {
-                type: [String, Function],
-                default: ''
-            },
+            }
         },
-        computed: {
-            toggleClass() {
-                return this.visible ? 'showPopup' : ''
+        data() {
+            return {
+                toggleClass: '',
+                showSlider: false
+            }
+        },
+        watch: {
+            visible(newVal) {
+                if(newVal) {
+                    clearTimeout(this.timeOut)
+                    this.showSlider = true
+                }else {
+                    this.timeOut = setTimeout(() => {
+                        this.showSlider = false
+                    }, 300)
+                }
+                this.toggleClass = newVal ? 'showPopup' : ''
             }
         },
         methods: {
             cancelBtn() {
-                if (this.cancelFun) {
-                    this.cancelFun()
-                } else {
+                if(this.$listeners['cancel']) {
+                    this.$emit('cancel')
+                }else {
                     this.$emit('update:visible', false)
                 }
             }

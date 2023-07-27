@@ -3,7 +3,7 @@
         class="p-sidebar"
         :visible.sync="visible"
         :title="$t('priceChange')"
-        :cancelFun="cancelFun"
+        @cancel="cancelFun"
     >
         <b-row class="d-flex justify-content-center">
             <b-col lg="10" md="10" sm="12" class="pt-40">
