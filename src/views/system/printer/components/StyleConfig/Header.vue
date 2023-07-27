@@ -67,6 +67,12 @@
     import AppCollapseHeader from './AppCollapseHeader'
     import {storeInfoOptions, merchantOther_1, merchantOther_2, blankOptions} from '@/dictionary/printer'
     export default {
+        props: {
+            mode: {
+                type: String,
+                default: 'foreground'
+            }
+        },
         components: {
             AppCollapseHeader
         },
@@ -75,14 +81,11 @@
             this.merchantOther_1 = merchantOther_1
             this.merchantOther_2 = merchantOther_2
             this.blankOptions = blankOptions
-            //默认店铺信息全部选中
-            this.merchantChecked = storeInfoOptions.map(item => item.value)
-            this.merchantOtherChecked = [...merchantOther_1.map(item => item.value), ...merchantOther_2.map(item => item.value)]
             return {
                 //门店信息
-                storeInfo: this.merchantChecked,
+                storeInfo: [],
                 //订单其他信息
-                otherChecked: this.merchantOtherChecked,
+                otherChecked: [],
                 //顶部留白
                 topBlank: this.blankOptions[0],
                 contraction: true
@@ -115,6 +118,19 @@
                         [key]: newVal.includes(key)
                     })
                 })
+            }
+        },
+        created() {
+            const {mode} = this
+            if(mode === 'foreground') {
+                //默认店铺信息全部选中
+                this.storeInfo = this.merchantChecked = storeInfoOptions.map(item => item.value)
+                this.otherChecked = this.merchantOtherChecked = [...merchantOther_1.map(item => item.value), ...merchantOther_2.map(item => item.value)]
+            }else if(mode === 'kitchen') {
+                this.storeInfo = this.merchantChecked = []
+                this.otherChecked = this.merchantOtherChecked = [...merchantOther_1.map(item => item.value), ...merchantOther_2.map(item => item.value)]
+            }else if(mode === 'tag') {
+
             }
         },
         methods: {

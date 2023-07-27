@@ -63,6 +63,12 @@
     import {orderOptions, priceOptions, barCodeOptions} from '@/dictionary/printer'
 
     export default {
+        props: {
+            mode: {
+                type: String,
+                default: 'foreground'
+            }
+        },
         components: {
             AppCollapseHeader
         },
@@ -71,17 +77,15 @@
             this.priceOptions = priceOptions
             this.barCodeOptions = barCodeOptions
             //默认选中的值
-            this.defaultOrder = orderOptions.map(item => item.value)
-            this.defaultPrice = priceOptions.map(item => item.value)
-            this.defaultBarCode = barCodeOptions.map(item => item.value)
+
             return {
                 contraction: true,
                 //订单信息
-                orderChecked: this.defaultOrder,
+                orderChecked: [],
                 //价格信息
-                priceChecked: this.defaultPrice,
+                priceChecked: [],
                 //订单条形码
-                barCodeChecked: this.defaultBarCode
+                barCodeChecked: []
             }
         },
         computed: {
@@ -114,6 +118,21 @@
             indeterminatePrice() {
                 const {priceChecked, priceOptions} = this
                 return Boolean(priceChecked.length && priceChecked.length < priceOptions.length)
+            }
+        },
+        created() {
+            const {mode} = this
+            if(mode === 'foreground') {
+                //默认店铺信息全部选中
+                this.orderChecked = this.defaultOrder = orderOptions.map(item => item.value)
+                this.priceChecked = this.defaultPrice = priceOptions.map(item => item.value)
+                this.barCodeChecked = this.defaultBarCode = barCodeOptions.map(item => item.value)
+            }else if(mode === 'kitchen') {
+                this.orderChecked = this.defaultOrder = ['orderNote']
+                this.priceChecked = this.defaultPrice = []
+                this.barCodeChecked = this.defaultBarCode = []
+            }else if(mode === 'tag') {
+
             }
         },
         methods: {

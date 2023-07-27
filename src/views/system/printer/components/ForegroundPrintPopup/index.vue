@@ -38,7 +38,7 @@
     import BaseSetting from '../BaseSetting'
     import StyleConfig from './StyleConfig'
     import ChargingSelect from '../ChargingSelect'
-    import Ticket from './Ticket'
+    import Ticket from '../Ticket'
     import {
         printing_detail,
         printing_update
