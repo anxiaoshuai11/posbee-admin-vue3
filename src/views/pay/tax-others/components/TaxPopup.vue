@@ -318,7 +318,7 @@ export default {
             merchantId: this.userInfo.merchantId,
             taxId
           }
-          this.deleteTax(data)
+          this.deleteTax(data,index, 2)
         } else {
           this.taxList2.splice(index, 1)
         }
@@ -328,24 +328,24 @@ export default {
             merchantId: this.userInfo.merchantId,
             taxId
           }
-          this.deleteTax(data)
+          this.deleteTax(data, index, 1)
         } else {
           this.taxList1.splice(index, 1)
         }
       }
     },
-    deleteTax(data) {
+    deleteTax(data,index, num) {
       this.$bus.$emit('confirmModal', {
         visible: true,
         title: this.$t('confirmTitle'),
-        content: this.$t('deleteTaxToolTip'),
+        content: this.$t('template.deleteTaxToolTip'),
         confirmCallback: ({ hideModal, showSubmitLoading }) => {
           showSubmitLoading(true)
           payment_tax_delete(data).then(res => {
             this.$message.success()
             showSubmitLoading(false)
             hideModal()
-            this.getTax()
+            num === 1 ? this.taxList1.splice(index, 1) : this.taxList2.splice(index, 1)
           }).catch(err => {
             showSubmitLoading(false)
             hideModal()
