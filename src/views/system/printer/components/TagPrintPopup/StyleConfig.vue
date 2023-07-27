@@ -23,10 +23,11 @@
                 <b-row class="mt-40">
                     <b-form-checkbox
                         class="mr-40 mb-20"
-                        v-model="tagChecked"
-                        v-for="(item, index) in tagTiccketOptions"
+                        v-model="tagTicketCheck"
+                        v-for="(item, index) in tagTicketOptions"
                         :value="item.value"
                         :key="index"
+                        @change="checkChangeFun"
                     >{{item.label}}
                     </b-form-checkbox>
                 </b-row>
@@ -41,7 +42,7 @@
     import Meal from '../StyleConfig/Meal'
     import Order from '../StyleConfig/Order'
     import Footer from '../StyleConfig/Footer'
-    import {fontOption, tagTiccketOptions} from '@/dictionary/printer'
+    import {fontOption, tagTicketOptions} from '@/dictionary/printer'
     import {mapState} from 'vuex'
 
     export default {
@@ -54,31 +55,50 @@
         },
         data() {
             this.fontOption = fontOption
-            this.tagTiccketOptions = tagTiccketOptions
-            let defaultTag = tagTiccketOptions.map(item => item.value)
+            this.tagTicketOptions = tagTicketOptions
+            let defaultTag = tagTicketOptions.map(item => item.value)
             return {
                 font: fontOption[0],
-                tagChecked: defaultTag
+                tagTicketCheck: defaultTag
             }
         },
         computed: {
-            ...mapState('printer', ['schemeDetail']),
+            ...mapState('printer', ['schemeDetail', 'submitParams']),
         },
         watch: {
             schemeDetail: {
                 handler(newVal) {
-                    if(!newVal.ticketConfig?.other) {
-                        return
+                    const {ticketConfig, extendJson} = newVal
+                    if(ticketConfig?.other) {
+                        this.font = fontOption.find(item => item.value === ticketConfig.other.font)
                     }
-                    this.font = fontOption.find(item => item.value === newVal.ticketConfig.other.font)
+                    if(extendJson?.tagTicketCheck) {
+                        this.tagTicketCheck = extendJson.tagTicketCheck
+                    }
                 },
                 deep: true
+            },
+            //将选中项存储在提交的submitParams
+            tagTicketCheck(newVal) {
+                let extendJson = this.submitParams?.extendJson || {}
+                extendJson.tagTicketCheck = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
             }
         },
         methods: {
             fontChangeFun(val) {
                 this.$bus.$emit('updateTicketConfig', 'other', {
                     font: val.value
+                })
+            },
+            checkChangeFun(val) {
+                //通过遍历直接判断当前的字段是否在勾选的列表中
+                tagTicketOptions.map(item => {
+                    this.$bus.$emit('updateTicketConfig', item.type, {
+                        [item.value]: val.includes(item.value)
+                    })
                 })
             }
         }

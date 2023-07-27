@@ -155,11 +155,11 @@
         },
         created() {
             //全局挂载修改小票配置的方法
-            // this.$bus.$on('updateTicketConfig', (type, config) => {
-            //     for (let key in config) {
-            //         this.ticketConfig[type][key] = config[key]
-            //     }
-            // })
+            this.$bus.$on('updateTicketConfig', (type, config) => {
+                for (let key in config) {
+                    this.ticketConfig[type][key] = config[key]
+                }
+            })
             //挂载修改语言的方法
             this.$bus.$on('updateTicketLanguage', this.updateTicketLanguage)
         },
@@ -281,8 +281,7 @@
 
     .canvas {
         width: 100%;
-        padding-left: 30px;
-        padding-right: 30px;
+        padding: 30px;
         box-sizing: border-box;
         background-color: #fafafa;
         font-family: DIN-Regular;
