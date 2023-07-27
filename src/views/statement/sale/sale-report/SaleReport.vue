@@ -1,5 +1,5 @@
 <template>
-    <div class="flex-row">
+    <div>
         <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
@@ -56,7 +56,7 @@
                     <MenuTab :options="tapOptions" @change="getSelectArr"/>
                 </div>
                 <div class="w-full ml-16 bg-ffffff min-h-420 p-20">
-                    <div class="timeTitle">{{formatAMPM(datePicker[0])}}-{{formatAMPM(datePicker[1])}}</div>
+                    <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
                     <div class="flex-column">
                         <OverView ref="overview" v-if="showTab('overview')" :end-time="endTime"
                                   :start-time="startTime"  :order-type="mealtype" />
@@ -91,7 +91,7 @@
 
 <script>
 import { shortcuts, statementOption, tapOptions } from '../../option'
-import MenuTab from './components/MenuTab.vue'
+import MenuTab from '../../components/MenuTab.vue'
 import { formatAMPM, timeCount } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
@@ -145,6 +145,11 @@ export default {
             this.$refs.meal.getSaleMeal()
             this.$refs.tasteLibrary.getSaleTasteLibrary()
             this.$refs.saleClass.getSaleClass()
+        },
+        resetSearchBtn(){
+            this.datePicker=timeCount(0,1)
+            this.mealType={ label: this.$t('all') }
+            this.updateTableData()
         },
         exportOverview(){
             const params={

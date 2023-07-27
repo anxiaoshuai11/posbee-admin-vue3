@@ -6,15 +6,24 @@
                 <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
             </div>
         </div>
-        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns"></b-table>
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
+            <template v-slot:head(orderNum)="data">
+                <TextPopoverTips :label="data.label" value="integralOrderQuantity" text-tips="integralOrderQuantityTips" />
+            </template>
+            <template v-slot:head(totalAmount)="data">
+                <TextPopoverTips :label="data.label" value="totalAmount" text-tips="totalAmountTips" />
+            </template>
+        </b-table>
     </div>
 </template>
 
 <script>
 import { report_sale_point } from '@/api/modules/statement'
 import { mapState } from 'vuex'
+import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
 
 export default {
+    components: { TextPopoverTips },
     props: {
         startTime: String,
         endTime: String,
