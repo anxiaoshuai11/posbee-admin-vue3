@@ -11,6 +11,8 @@ export default {
       visible: false,
       id: null
     },
+    // 一个是否打开口味加料库弹窗的标识
+    popupClose: false
   },
   getters: {},
   mutations: {
@@ -22,6 +24,9 @@ export default {
     //     state.actionForm[key] = actionForm[key]
     //   }
     // }
+    ACTION_POPUP_IS_CLOSE(state, popupClose) {
+      state.popupClose = popupClose
+    },
   },
   actions: {
 

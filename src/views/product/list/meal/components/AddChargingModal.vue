@@ -1,6 +1,6 @@
 <template>
-    <Modal v-model="visible" :title="$t('addModifierGroup')" size="lg" :confirm-text="$t('add')" @confirm="submitFun"
-        @cancel="visible = false">
+    <!-- :confirm-text="$t('add')" @confirm="submitFun" @cancel="visible = false"-->
+    <Modal v-model="visible" :title="$t('addModifierGroup')" size="lg">
         <validation-observer ref="chargingRules" tag="form">
             <b-row class=" mt-40 p-0 mx-40">
                 <b-col lg="12" md="12" sm="12" class="p-0">
@@ -72,6 +72,18 @@
                 </b-col>
             </b-row>
         </validation-observer>
+
+        <div class="footer" slot="footer">
+            <div>
+                <b-button class="ws-noWrp" variant="primary" @click="addChargingFun">+ {{ $t('addModifier') }}</b-button>
+            </div>
+            <div>
+                <b-button class="ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="visible = false">{{
+                    $t('closeBtn') }}</b-button>
+                <b-button class="ws-noWrp" variant="primary" @click="submitFun">{{ $t('add') }}</b-button>
+            </div>
+        </div>
+
     </Modal>
 </template>
 
@@ -108,7 +120,8 @@ export default {
         }
     },
     computed: {
-        ...mapState('user', ['merchantDetail'])
+        ...mapState('user', ['merchantDetail']),
+        ...mapState('chargingList', ['popupClose'])
     },
     watch: {
         visible(newVal) {
@@ -146,9 +159,25 @@ export default {
                     }
                 })
             }
+        },
+        popupClose: {
+            handler(newVal) {
+                if(newVal){
+                    this.visible = true
+                    this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', false)
+                }
+            },
+            deep:true
         }
     },
     methods: {
+        // 新建口味加料库
+        addChargingFun() {
+            this.$store.commit('chargingList/SET_ACTION_POPUP', {
+                visible: true
+            })
+            this.visible = false
+        },
         submitFun() {
             this.visible = false
             let list = this.tableChecked.map((id, index) => {
@@ -192,5 +221,12 @@ export default {
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
+}
+
+.footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 </style>

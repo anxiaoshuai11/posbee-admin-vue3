@@ -204,7 +204,6 @@ export default {
             this.minOrderAmount = num1 + num2
         },
         handleKeydown(e) {
-           
             let num = this.list.deliveryFee
             const reg = /^\d{1,6}(\.\d{1,2})?$/
             const key = e.key
@@ -214,7 +213,6 @@ export default {
             } else {
 
             }
-        
         },
         //地图初始化
         initMap() {
@@ -298,15 +296,22 @@ export default {
                 this.maxDeliveryRange = res.maxDelivery
                 this.minOrderAmount = Number(res.minOrderAmount) / 100
                 this.deliveryOptionDTOList = res.deliveryOptionVOList
+                this.deliveryOptionDTOList.map(item => {
+                    item.deliveryFee = item.deliveryFee / 100
+                })
             })
         },
         //保存
         saveIntervalBtn() {
             let price = String(this.minOrderAmount).includes(',') ? this.minOrderAmount.replace(/,/g, '') : this.minOrderAmount
+            let rangeOptions = JSON.parse(JSON.stringify(this.deliveryOptionDTOList))
+            rangeOptions.map(item => {
+                item.deliveryFee = item.deliveryFee * 100
+            })
             let data = {
                 merchantId: this.userInfo.merchantId,
                 maxDeliveryRange: this.maxDeliveryRange,
-                deliveryOptionDTOList: this.deliveryOptionDTOList,
+                deliveryOptionDTOList: rangeOptions,
                 minOrderAmount: Number(price) * 100,
                 maxDeliveryRange: this.maxDeliveryRange
             }
@@ -336,7 +341,6 @@ export default {
                 if (this.dialogTitle === this.$t('deliverArea')) {
                     data = {
                         ...this.list,
-                        deliveryFee: Number(this.list.deliveryFee) * 100, // 配送费 * 100 转分
                         optionId: '',
                         merchantId: this.userInfo.merchantId
                     }
@@ -359,10 +363,7 @@ export default {
         },
         //编辑单个外卖范围
         editScopeItem(val) {
-           
-            val.deliveryFee = Number(val.deliveryFee) / 100;
             this.list = val
-            this.editRadius = parseFloat((val.deliveryRange * 1600).toFixed(2))
             this.editRadius = val.deliveryRange * 1609.344
             this.dialogTitle = this.$t('editDelivery')
             this.dialogVisible = true
@@ -375,8 +376,14 @@ export default {
             }
             delete_delivery_option(data).then(res => {
                 this.$message.success()
-                this.getDeliver()
+                // this.getDeliver()
+                this.deliveryOptionDTOList.map((item, index) => {
+                    if (item.id === val.id) {
+                        this.deliveryOptionDTOList.splice(index, 1)
+                    }
+                })
             })
+
         },
     },
 
