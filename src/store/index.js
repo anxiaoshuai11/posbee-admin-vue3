@@ -22,7 +22,7 @@ import pay from './pay'
 import system from './system'
 import printer from './system/printer'
 import order from './order/order'
-import statement from './statement'
+import report from './report'
 
 Vue.use(Vuex)
 
@@ -46,7 +46,7 @@ export default new Vuex.Store({
         system,
         printer,
         order,
-        statement,
+        report,
         'app-ecommerce': ecommerceStoreModule,
     },
     strict: process.env.DEV,
