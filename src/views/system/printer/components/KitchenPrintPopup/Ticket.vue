@@ -162,7 +162,7 @@
                 <div class="canvas-note" :class="activeFun(note)" v-if="note.orderNote" @click="selectPartFun('note')"
                      :style="setFontSize(note.orderNoteSize)">Note：no utensil needed, thank you.
                 </div>
-                <svg v-if="note.orderNote" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
+                <svg v-if="note.orderNote && !footer.orderType" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
                      viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
@@ -276,6 +276,13 @@
                     <div class="canvas--footer-instructions" :style="setFontSize(footer.bottomTextInstructionsSize)"
                          v-show="footer.bottomText">{{footer.bottomTextInstructions}}
                     </div>
+                    <div class="canvas--footer--orderType" v-if="footer.orderType">
+                        <svg class="orderType-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2"
+                             fill="none">
+                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
+                        </svg>
+                        <div class="titleWrp">Delivery</div>
+                    </div>
                     <div class="canvas--footer-printed" :style="setFontSize(footer.printerSize)"
                          v-if="footer.printerTime || footer.printerName">
                         <span>PRINTED：</span>
@@ -314,12 +321,12 @@
                     merchant: {
                         type: 'merchant',
                         //是否显示门店信息
-                        showPart: true,
-                        logo: true,
-                        name: true,
-                        address: true,
-                        mobile: true,
-                        orderNum: true,
+                        showPart: false,
+                        logo: false,
+                        name: false,
+                        address: false,
+                        mobile: false,
+                        orderNum: false,
                         //店名
                         nameSize: 28,
                         //地址
@@ -355,10 +362,10 @@
                     },
                     user: {
                         type: 'user',
-                        showPart: true,
-                        userName: true,
-                        address: true,
-                        mobile: true,
+                        showPart: false,
+                        userName: false,
+                        address: false,
+                        mobile: false,
                         userNameSize: 20,
                         mobileSize: 20,
                         addressSize: 20,
@@ -370,7 +377,7 @@
                         showPart: true,
                         quantity: true,
                         mealName: true,
-                        mealPrice: true,
+                        mealPrice: false,
                         note: true,
                         partingLine: true,
                         quantitySize: 20,
@@ -394,23 +401,23 @@
                     },
                     expense: {
                         type: 'expense',
-                        showPart: true,
+                        showPart: false,
                         //积分低现
-                        discountAmount: true,
+                        discountAmount: false,
                         //小计
-                        smallTotal: true,
+                        smallTotal: false,
                         //总计
-                        subtotal: true,
-                        tax: true,
-                        tip: true,
+                        subtotal: false,
+                        tax: false,
+                        tip: false,
                         //信用卡手续费
-                        transactionFee: true,
+                        transactionFee: false,
                         //平台费
-                        convFee: true,
+                        convFee: false,
                         //打包费
-                        boxFee: true,
+                        boxFee: false,
                         //配送费
-                        deliveryFee: true,
+                        deliveryFee: false,
                         priceSize: 16,
                         totalPriceSize: 20,
                         en_discountAmountSize: 16,
@@ -438,14 +445,14 @@
                     },
                     pay: {
                         type: 'pay',
-                        showPart: true,
+                        showPart: false,
                         //订单号
-                        orderSn: true,
+                        orderSn: false,
                         //支付状态
-                        payStatus: true,
+                        payStatus: false,
                         //支付方式
-                        payType: true,
-                        barCode: true,
+                        payType: false,
+                        barCode: false,
                         orderSnSize: 16,
                         payStatusSize: 16,
                         payTypeSize: 16,
@@ -455,16 +462,19 @@
                     },
                     footer: {
                         type: 'footer',
-                        ticketImage: true,
+                        ticketImage: false,
                         imageInstructions: '扫描二维码下载App 官网地址：http://POSBEE.com',
                         imageUrl: null,
-                        bottomText: true,
+                        bottomText: false,
                         bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
 
                         //打印时间
                         printerTime: true,
                         //打印机名称
                         printerName: true,
+                        //就餐方式
+                        orderType: true,
+
                         imageInstructionsSize: 16,
                         printerSize: 16,
                         bottomTextInstructionsSize: 24,
@@ -531,16 +541,16 @@
         watch: {
             schemeDetail: {
                 handler(newVal) {
-                    if(newVal.ticketConfig) {
-                        let obj = JSON.parse(newVal.ticketConfig)
-                        if(obj) {
-                            this.ticketConfig = obj
-                            return
-                        }
-                    }
-                    this.$store.commit('printer/SUBMIT_PARAMS', {
-                        ticketConfig: this.ticketConfig
-                    })
+                    // if(newVal.ticketConfig) {
+                    //     let obj = JSON.parse(newVal.ticketConfig)
+                    //     if(obj) {
+                    //         this.ticketConfig = obj
+                    //         return
+                    //     }
+                    // }
+                    // this.$store.commit('printer/SUBMIT_PARAMS', {
+                    //     ticketConfig: this.ticketConfig
+                    // })
                 },
                 deep: true
             },
@@ -937,6 +947,26 @@
         &--footer {
             width: 100%;
             border: 2px solid #fafafa;
+            &--orderType{
+                width: 100%;
+                height: fit-content;
+                display: flex;
+                justify-content: center;
+                position: relative;
+                .orderType-line{
+                    position: absolute;
+                    top: 50%;
+                    left: 0;
+                    transform: translateY(-50%);
+                    z-index: 0;
+                }
+                .titleWrp{
+                    padding: 0 20px;
+                    background-color: #fafafa;
+                    font-size: 24px;
+                    z-index: 1;
+                }
+            }
 
             &-text {
                 font-size: 16px;

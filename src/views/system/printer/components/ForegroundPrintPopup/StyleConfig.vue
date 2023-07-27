@@ -83,12 +83,8 @@
                     if(!newVal.ticketConfig) {
                         return
                     }
-                    let ticketConfig = JSON.parse(newVal.ticketConfig)
-                    if(!ticketConfig) {
-                        return
-                    }
-                    this.font = this.fontOption.find(item => item.value === ticketConfig.other.font)
-                    this.price0 = this.priceOption.find(item => item.value === ticketConfig.other.showMealPrice0)
+                    this.font = this.fontOption.find(item => item.value === newVal.ticketConfig.other.font)
+                    this.price0 = this.priceOption.find(item => item.value === newVal.ticketConfig.other.showMealPrice0)
                 },
                 deep: true
             }

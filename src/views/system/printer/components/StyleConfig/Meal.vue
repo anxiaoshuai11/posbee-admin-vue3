@@ -74,8 +74,6 @@
             }else if(mode === 'kitchen') {
                 let list = mealOptions.filter(item => item.value !== 'mealPrice')
                 this.mealChecked = this.defaultMeal = list.map(item => item.value)
-            }else if(mode === 'tag') {
-
             }
         },
         methods: {

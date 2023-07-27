@@ -131,7 +131,6 @@
                 this.orderChecked = this.defaultOrder = ['orderNote']
                 this.priceChecked = this.defaultPrice = []
                 this.barCodeChecked = this.defaultBarCode = []
-            }else if(mode === 'tag') {
 
             }
         },

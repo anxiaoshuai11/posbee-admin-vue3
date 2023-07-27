@@ -42,7 +42,7 @@
     import StyleConfig from './StyleConfig'
     import MealSelect from '../MealSelect'
     import ChargingSelect from '../ChargingSelect'
-    import Ticket from '../Ticket'
+    import Ticket from './Ticket'
     import {
         printing_detail,
         printing_update

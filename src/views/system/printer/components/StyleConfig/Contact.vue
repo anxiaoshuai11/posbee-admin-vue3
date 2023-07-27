@@ -48,8 +48,6 @@
                 this.userChecked = this.defaultUser = userOptions.map(item => item.value)
             }else if(mode === 'kitchen') {
                 this.userChecked = this.defaultUser = []
-            }else if(mode === 'tag') {
-
             }
         },
         methods: {

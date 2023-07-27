@@ -304,14 +304,13 @@
                 this.schemeType = this.typeOption.find(item => item.value == newVal.type)
 
                 let dingStyleIds =  JSON.parse(newVal.dingStyleIds)
-                let extendJson = JSON.parse(newVal.extendJson)
 
                 this.diningStyle = this.diningStyleOption.filter(item => {
                     return dingStyleIds.includes(item.value)
                 })
-                this.cueTone = extendJson.cueTone
-                this.copies = extendJson.copies
-                this.receiptIds = extendJson.receiptIds
+                this.cueTone = newVal.extendJson.cueTone
+                this.copies = newVal.extendJson.copies
+                this.receiptIds = newVal.extendJson.receiptIds
             },
             language(newVal) {
                 this.$bus.$emit('updateTicketLanguage', newVal)
@@ -352,14 +351,14 @@
                         receiptOptions
                     } = this
 
-                    let extendJson = {
-                        cueTone,
-                        copies,
-                        printSize,
-                        receiptOptions,
-                        receiptIds,
-                        type: schemeType?.value
-                    }
+                    let extendJson = this.submitParams?.extendJson || {}
+                    extendJson.cueTone = cueTone
+                    extendJson.copies = copies
+                    extendJson.printSize = printSize
+                    extendJson.receiptOptions = receiptOptions
+                    extendJson.receiptIds = receiptIds
+                    extendJson.type = schemeType?.value
+
                     let dingStyleIds = JSON.stringify(this.diningStyle?.map(item => {
                         return item.value
                     }))

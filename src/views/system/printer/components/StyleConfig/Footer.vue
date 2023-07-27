@@ -130,8 +130,6 @@
                     checked: false,
                     instructions: null
                 }
-            }else if(mode === 'tag') {
-
             }
         },
         methods: {

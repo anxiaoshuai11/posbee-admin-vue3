@@ -64,6 +64,7 @@
 
 <script>
     /*页眉*/
+    import {mapState} from 'vuex'
     import AppCollapseHeader from './AppCollapseHeader'
     import {storeInfoOptions, merchantOther_1, merchantOther_2, blankOptions} from '@/dictionary/printer'
     export default {
@@ -81,6 +82,9 @@
             this.merchantOther_1 = merchantOther_1
             this.merchantOther_2 = merchantOther_2
             this.blankOptions = blankOptions
+            //全部
+            this.merchantChecked = storeInfoOptions.map(item => item.value)
+            this.merchantOtherChecked = [...merchantOther_1.map(item => item.value), ...merchantOther_2.map(item => item.value)]
             return {
                 //门店信息
                 storeInfo: [],
@@ -92,6 +96,7 @@
             }
         },
         computed: {
+            ...mapState('printer', ['submitParams', 'schemeDetail']),
             isCheckAll: {
                 get() {
                     const {storeInfo, storeInfoOptions} = this
@@ -110,6 +115,11 @@
         },
         watch: {
             otherChecked(newVal) {
+                let extendJson = this.submitParams?.extendJson
+                extendJson.otherChecked = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
                 this.$bus.$emit('updateTicketConfig', 'order', {
                     showPart: newVal.length !== 0
                 })
@@ -118,19 +128,43 @@
                         [key]: newVal.includes(key)
                     })
                 })
+            },
+            storeInfo(newVal) {
+                let extendJson = this.submitParams?.extendJson
+                extendJson.storeInfo = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
+            },
+            topBlank(newVal) {
+                let extendJson = this.submitParams?.extendJson
+                extendJson.topBlank = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
+            },
+            schemeDetail: {
+                handler(newVal) {
+                    if(newVal.extendJson?.storeInfo) {
+                        //编辑回填
+                        this.storeInfo = newVal.extendJson?.storeInfo
+                    }
+                    if(newVal.extendJson?.otherChecked) {
+                        this.otherChecked = newVal.extendJson?.otherChecked
+                    }
+                },
+                deep: true
             }
         },
         created() {
             const {mode} = this
             if(mode === 'foreground') {
                 //默认店铺信息全部选中
-                this.storeInfo = this.merchantChecked = storeInfoOptions.map(item => item.value)
-                this.otherChecked = this.merchantOtherChecked = [...merchantOther_1.map(item => item.value), ...merchantOther_2.map(item => item.value)]
+                this.storeInfo = this.merchantChecked
+                this.otherChecked = this.merchantOtherChecked
             }else if(mode === 'kitchen') {
-                this.storeInfo = this.merchantChecked = []
-                this.otherChecked = this.merchantOtherChecked = [...merchantOther_1.map(item => item.value), ...merchantOther_2.map(item => item.value)]
-            }else if(mode === 'tag') {
-
+                this.storeInfo = []
+                this.otherChecked = ['orderSort', 'eatingWay', 'createTime']
             }
         },
         methods: {
