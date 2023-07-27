@@ -51,12 +51,6 @@
     </el-dialog>
 </template>
 <script>
-import {
-    delivery_post,
-    delivery_get,
-    update_single_delivery_option,
-    delete_delivery_option
-} from '@/api/modules/order'
 import { mapState } from 'vuex'
 import { gmapApi } from 'vue2-google-maps'
 export default {
@@ -70,7 +64,7 @@ export default {
             default: () => { }
         },
         itemIndex: {
-            type: [Number,String],
+            type: [Number, String],
             default: ''
         },
     },
@@ -107,7 +101,12 @@ export default {
     watch: {
         list(newVal) {
             if (newVal) {
-                this.formdata = newVal
+                this.formdata = JSON.parse(JSON.stringify(newVal))
+            }
+        },
+        isEdit(newVal) {
+            if (!newVal) {
+                this.resetForm()
             }
         }
     },
@@ -135,7 +134,12 @@ export default {
 
         },
         resetForm() {
-            this.formdata = this.$options.data().formdata
+            this.formdata.deliveryRange = ''
+            this.formdata.deliveryFee = ''
+            this.formdata.deliveryTime = 30
+            this.$nextTick(() => {
+                this.$refs['deliveryForm'].reset()
+            });
         },
         // 单个配送范围编辑 确定
         singleSaveBtn() {
@@ -158,13 +162,12 @@ export default {
                         merchantId: this.userInfo.merchantId
                     }
 
-                    this.$emit('editRange', data,this.itemIndex)
+                    this.$emit('editRange', data, this.itemIndex)
                     this.visible = false
-                    
                 }
             })
 
-        },
+        }
 
 
     }

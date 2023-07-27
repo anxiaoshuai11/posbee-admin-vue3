@@ -209,7 +209,7 @@ export default {
         addModalOpen() {
             this.isEdit = false
             this.$refs.AddRangeModal.visible = true;
-            this.$refs.AddRangeModal.resetForm()
+            // this.$refs.AddRangeModal.resetForm()
         },
         addNewRange(data) {
             this.deliveryOptionDTOList.push(data)
@@ -255,7 +255,6 @@ export default {
             this.itemIndex = index
             this.isEdit = true
             this.$refs.AddRangeModal.visible = true;
-            console.log(this.list, '=========this.list', index);
         },
 
 
