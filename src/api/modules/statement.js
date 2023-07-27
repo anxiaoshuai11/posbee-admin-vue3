@@ -90,3 +90,22 @@ export function report_sale_class(data) {
         data,
     })
 }
+
+//导出销售图表 /report/export/sale/chart
+export function export_report_sale_chart(params) {
+    return request({
+        url: `report/export/sale/chart`,
+        method: 'get',
+        params,
+        responseType: 'blob'
+    })
+}
+
+//获取销售图表 /report/sale/chart
+export function report_sale_chart(data) {
+    return request({
+        url: 'report/sale/chart',
+        method: 'post',
+        data,
+    })
+}

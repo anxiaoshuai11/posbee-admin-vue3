@@ -9,16 +9,10 @@
                 <b-tr>
                     <b-th class="w-1_3">{{this.$t('project')}}</b-th>
                     <b-th class="w-1_3">
-                        <div class="flex-row align-content-center">
-                            <div>{{this.$t('orderQuantity')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('orderQuantity')" value="orderQuantity" text-tips="orderQuantityTips" />
                     </b-th>
                     <b-th class="w-1_3">
-                        <div class="flex-row align-content-center">
-                            <div>{{this.$t('orderAmount')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('orderAmount')" value="eatOrderAmount" text-tips="orderAmountEatTips" />
                     </b-th>
                 </b-tr>
             </b-thead>
@@ -52,6 +46,7 @@
 import { report_sale_order_type } from '@/api/modules/statement'
 import { mapState } from 'vuex'
 import { orderAllStatus } from '@/mixins/orderStatus'
+import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
 
 export default {
     props: {
@@ -59,6 +54,7 @@ export default {
         endTime: String,
         orderType: String,
     },
+    components: {TextPopoverTips},
     mixins: [orderAllStatus],
     data() {
         return {
