@@ -56,6 +56,10 @@ export default {
                 if(ticketConfig) {
                     res.ticketConfig = ticketConfig
                 }
+                let languageIds = res.languageIds ? JSON.parse(res.languageIds) : {}
+                if(languageIds) {
+                    res.languageIds = languageIds
+                }
                 commit('SCHEME_DETAIL', res)
             })
         }

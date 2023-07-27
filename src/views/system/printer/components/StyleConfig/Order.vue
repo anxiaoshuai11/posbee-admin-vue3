@@ -61,6 +61,7 @@
 <script>
     import AppCollapseHeader from './AppCollapseHeader'
     import {orderOptions, priceOptions, barCodeOptions} from '@/dictionary/printer'
+    import {mapState} from 'vuex'
 
     export default {
         props: {
@@ -77,7 +78,9 @@
             this.priceOptions = priceOptions
             this.barCodeOptions = barCodeOptions
             //默认选中的值
-
+            this.defaultOrder = orderOptions.map(item => item.value)
+            this.defaultPrice = priceOptions.map(item => item.value)
+            this.defaultBarCode = barCodeOptions.map(item => item.value)
             return {
                 contraction: true,
                 //订单信息
@@ -89,6 +92,7 @@
             }
         },
         computed: {
+            ...mapState('printer', ['schemeDetail','submitParams']),
             isCheckAllOrder: {
                 get() {
                     const {orderChecked, orderOptions} = this
@@ -120,18 +124,56 @@
                 return Boolean(priceChecked.length && priceChecked.length < priceOptions.length)
             }
         },
+        watch: {
+            schemeDetail: {
+                handler(newVal) {
+                    const {extendJson} = newVal
+                    if(extendJson?.orderChecked) {
+                        //编辑回填
+                        this.orderChecked = extendJson.orderChecked
+                    }
+                    if(extendJson?.priceChecked) {
+                        this.priceChecked = extendJson.priceChecked
+                    }
+                    if(extendJson?.barCodeChecked) {
+                        this.barCodeChecked = extendJson.barCodeChecked
+                    }
+                },
+                deep: true
+            },
+            orderChecked(newVal) {
+                let extendJson = this.submitParams?.extendJson || {}
+                extendJson.orderChecked = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
+            },
+            priceChecked(newVal) {
+                let extendJson = this.submitParams?.extendJson || {}
+                extendJson.priceChecked = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
+            },
+            barCodeChecked(newVal) {
+                let extendJson = this.submitParams?.extendJson || {}
+                extendJson.barCodeChecked = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
+            }
+        },
         created() {
             const {mode} = this
             if(mode === 'foreground') {
                 //默认店铺信息全部选中
-                this.orderChecked = this.defaultOrder = orderOptions.map(item => item.value)
-                this.priceChecked = this.defaultPrice = priceOptions.map(item => item.value)
-                this.barCodeChecked = this.defaultBarCode = barCodeOptions.map(item => item.value)
+                this.orderChecked = this.defaultOrder
+                this.priceChecked = this.defaultPrice
+                this.barCodeChecked = this.defaultBarCode
             }else if(mode === 'kitchen') {
-                this.orderChecked = this.defaultOrder = ['orderNote']
-                this.priceChecked = this.defaultPrice = []
-                this.barCodeChecked = this.defaultBarCode = []
-
+                this.orderChecked =  ['orderNote']
+                this.priceChecked = []
+                this.barCodeChecked = []
             }
         },
         methods: {

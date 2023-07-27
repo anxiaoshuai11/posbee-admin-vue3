@@ -327,7 +327,6 @@
                     //是编辑
                     const {schemeDetail} = this
                     if(schemeDetail?.languageIds) {
-                        schemeDetail.languageIds = JSON.parse(schemeDetail.languageIds)
                         this.language = this.languageList.filter(item => {
                             return schemeDetail.languageIds.includes(item.id)
                         })

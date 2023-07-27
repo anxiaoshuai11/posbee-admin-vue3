@@ -515,7 +515,7 @@
                 return !(!pay.orderSn && !pay.payStatus && !pay.payType && !pay.barCode)
             },
             canvasStyle() {
-                const {ticketConfig} = this.ticketConfig
+                const {ticketConfig} = this
                 let topBlank = ticketConfig?.merchant.topBlank || 0
                 let bottomBlank = ticketConfig?.footer.bottomBlank || 0
                 return `padding-top: ${topBlank * 20}px;padding-bottom: ${bottomBlank * 20}px`

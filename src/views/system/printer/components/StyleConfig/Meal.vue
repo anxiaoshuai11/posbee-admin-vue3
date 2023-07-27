@@ -32,6 +32,7 @@
 <script>
     import AppCollapseHeader from './AppCollapseHeader'
     import {mealOptions} from '@/dictionary/printer'
+    import {mapState} from 'vuex'
     export default {
         props: {
             mode: {
@@ -44,12 +45,14 @@
         },
         data() {
             this.mealOptions = mealOptions
+            this.defaultMeal =  mealOptions.map(item => item.value)
             return {
                 contraction: true,
                 mealChecked: [],
             }
         },
         computed: {
+            ...mapState('printer', ['schemeDetail', 'submitParams']),
             isCheckAll: {
                 get() {
                     const {mealChecked, mealOptions} = this
@@ -57,7 +60,7 @@
                 },
                 set(val) {
                     if(val) {
-                        this.mealChecked = this.mealOptions.map(item => item.value)
+                        this.mealChecked = mealOptions.map(item => item.value)
                     }
                 }
             },
@@ -66,14 +69,32 @@
                 return Boolean(mealChecked.length && mealChecked.length < mealOptions.length)
             }
         },
+        watch: {
+            schemeDetail: {
+                handler(newVal) {
+                    const {extendJson} = newVal
+                    if(extendJson?.mealChecked) {
+                        //编辑回填
+                        this.mealChecked = extendJson.mealChecked
+                    }
+                },
+                deep: true
+            },
+            mealChecked(newVal) {
+                let extendJson = this.submitParams?.extendJson || {}
+                extendJson.mealChecked = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
+            }
+        },
         created() {
             const {mode} = this
             if(mode === 'foreground') {
                 //默认店铺信息全部选中
-                this.mealChecked = this.defaultMeal =  mealOptions.map(item => item.value)
+                this.mealChecked = this.defaultMeal
             }else if(mode === 'kitchen') {
-                let list = mealOptions.filter(item => item.value !== 'mealPrice')
-                this.mealChecked = this.defaultMeal = list.map(item => item.value)
+                this.mealChecked = this.defaultMeal.filter(item => item !== 'mealPrice')
             }
         },
         methods: {

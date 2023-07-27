@@ -53,6 +53,7 @@
 <script>
     import AppCollapseHeader from './AppCollapseHeader'
     import {blankOptions} from '@/dictionary/printer'
+    import {mapState} from 'vuex'
     export default {
         props: {
             mode: {
@@ -89,20 +90,23 @@
                 orderTypeChecked: true
             }
         },
+        computed: {
+            ...mapState('printer', ['submitParams', 'schemeDetail']),
+        },
         watch: {
+            schemeDetail: {
+                handler(newVal) {
+                    const {extendJson} = newVal
+                    if(extendJson?.receiptImageObj) {
+                        //编辑回填
+                        this.receiptImageObj = extendJson.receiptImageObj
+                    }
+                }
+            },
             fileList(newVal) {
                 if(newVal.length) {
                     this.receiptImageObj.imageUrl = newVal[0].url
                 }
-            },
-            bottomTextObj: {
-                handler(newVal) {
-                    this.$bus.$emit('updateTicketConfig', 'footer', {
-                        bottomText: newVal.checked,
-                        bottomTextInstructions:  newVal.instructions
-                    })
-                },
-                deep: true
             },
             receiptImageObj: {
                 handler(newVal) {
@@ -110,6 +114,25 @@
                         ticketImage: newVal.checked,
                         imageUrl: newVal.imageUrl,
                         imageInstructions: newVal.instructions
+                    })
+                    let extendJson = this.submitParams?.extendJson || {}
+                    extendJson.receiptImageObj = newVal
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        extendJson
+                    })
+                },
+                deep: true
+            },
+            bottomTextObj: {
+                handler(newVal) {
+                    this.$bus.$emit('updateTicketConfig', 'footer', {
+                        bottomText: newVal.checked,
+                        bottomTextInstructions:  newVal.instructions
+                    })
+                    let extendJson = this.submitParams?.extendJson || {}
+                    extendJson.bottomTextObj = newVal
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        extendJson
                     })
                 },
                 deep: true

@@ -145,12 +145,16 @@
             },
             schemeDetail: {
                 handler(newVal) {
-                    if(newVal.extendJson?.storeInfo) {
+                    const {extendJson} = newVal
+                    if(extendJson?.storeInfo) {
                         //编辑回填
-                        this.storeInfo = newVal.extendJson?.storeInfo
+                        this.storeInfo = extendJson.storeInfo
                     }
-                    if(newVal.extendJson?.otherChecked) {
-                        this.otherChecked = newVal.extendJson?.otherChecked
+                    if(extendJson?.otherChecked) {
+                        this.otherChecked = extendJson.otherChecked
+                    }
+                    if(extendJson?.topBlank) {
+                        this.topBlank = extendJson.topBlank
                     }
                 },
                 deep: true
