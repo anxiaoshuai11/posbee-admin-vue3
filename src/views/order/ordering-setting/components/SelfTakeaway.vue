@@ -1,24 +1,23 @@
 <template>
     <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
         <validation-observer #default="{ invalid }">
-            <!-- 起送价 -->
             <LineTitle :title="$t('liftPrice')"></LineTitle>
             <validation-provider #default="{ errors }" name="minOrderAmount" rules="">
+                <!-- 起送价 -->
                 <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
                     <b-form-input type="text" v-model="minOrderAmount" onkeyup="value = value.replace(/[^\d.]/g, '')"
                         @keydown="(e) => handleInput(e)" @focus="unPriceFormat" @blur="priceFormat" />
                 </b-input-group>
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
-            <!-- 配送范围最大距离 -->
             <LineTitle :title="$t('maxRange')" class="mt-2"></LineTitle>
             <validation-provider #default="{ errors }" name="maxDeliveryRange" rules="postivedigits">
+                <!-- 配送范围最大距离 -->
                 <b-input-group append="miles" class="input-group-merge w-220 mt-2">
                     <b-form-input type="text" v-model="maxDeliveryRange" onkeyup="value = value.replace(/[^\d.]/g, '')" />
                 </b-input-group>
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
-            <!-- 配送范围 -->
             <LineTitle :title="$t('deliverArea')" class="mt-2"></LineTitle>
             <div class="d-flex justify-content-start align-content-center flex-wrap">
                 <div class="w-560 mt-2">
@@ -39,8 +38,10 @@
                         </div>
                     </div>
                     <div class="mt-1">
+                        <!-- 配送范围 -->
                         <div v-for="(item, index) in deliveryOptionDTOList" :key="index">
-                            <ScopeItem :item="item" @editBtn="editScopeItem" @deleteBtn="deleteSopeItem"></ScopeItem>
+                            <ScopeItem :item="item" :index="index" @editBtn="editScopeItem" @deleteBtn="deleteSopeItem">
+                            </ScopeItem>
                         </div>
                     </div>
                 </div>
@@ -49,54 +50,9 @@
             }}</b-button>
         </validation-observer>
         <!-- dialog -->
-        <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="60%">
-            <div class="d-flex justify-content-start align-content-center flex-wrap">
-                <div style="width:59rem;height:600px">
-
-                    <GmapMap id="editMap" :center="center" :zoom="zoom">
-                        <GmapMarker :position="center"></GmapMarker>
-                        <GmapCircle :center="center" :radius="editRadius" :options="editCircleOptions"
-                            @radius_changed="circleChange"></GmapCircle>
-                    </GmapMap>
-                </div>
-                <div class="ml-8 p-lg-20 p-md-24 p-sm-20 p-xs-20">
-                    <validation-observer ref="deliveryForm" #default="{ invalid }">
-                        <LineTitle :title="$t('deliverArea')" class="mt-2"></LineTitle>
-                        <validation-provider #default="{ errors }" name="deliveryRange" vid="deliveryRange"
-                            rules="required|postivedigits">
-                            <b-input-group append="miles" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="text" v-model="list.deliveryRange" id="deliveryRange"
-                                    @blur="handleRangeChange" onkeyup="value = value.replace(/[^\d.]/g, '')" />
-                            </b-input-group>
-                            <small class="text-danger">{{ errors[0] }}</small>
-                        </validation-provider>
-                        <LineTitle :title="$t('deliveryFee')" class="mt-2"></LineTitle>
-                        <validation-provider #default="{ errors }" name="deliveryFee" vid="deliveryFee"
-                            rules="required|postiveinteger">
-                            <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="number" v-model="list.deliveryFee" id="deliveryFee"
-                                    onkeyup="value = (/^\d{1,5}$/).test(value) ? value : value.slice(0,5)" />
-                            </b-input-group>
-                            <small class="text-danger">{{ errors[0] }}</small>
-                        </validation-provider>
-
-                        <LineTitle :title="$t('deliveryTime')" class="mt-2"></LineTitle>
-                        <validation-provider #default="{ errors }" name="deliveryTime" vid="deliveryTime"
-                            rules="required|positive|integer">
-                            <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
-                                <b-form-input type="text" v-model="list.deliveryTime" id="deliveryTime"
-                                    onkeyup="value = value.replace(/[^\d.]/g, '')" />
-                            </b-input-group>
-                            <small class="text-danger">{{ errors[0] }}</small>
-                        </validation-provider>
-                    </validation-observer>
-                </div>
-            </div>
-            <span slot="footer" class="dialog-footer">
-                <el-button @click="dialogVisible = false">{{ $t('cancel') }}</el-button>
-                <el-button type="primary" @click="singleSaveBtn">{{ $t('confirmBtn') }}</el-button>
-            </span>
-        </el-dialog>
+        <AddRangeModal ref="AddRangeModal" :isEdit="isEdit" @addNewRange="addNewRange" @editRange="editRange" :list="list"
+            :itemIndex="itemIndex">
+        </AddRangeModal>
 
     </div>
 </template>
@@ -112,27 +68,24 @@ import { gmapApi } from 'vue2-google-maps'
 import ScopeItem from "./ScopeItem.vue"
 import { positiveIntegerFractionalPart } from '@/utils/validators'
 
+import AddRangeModal from './AddDeliveryRangeModal.vue'
+
 export default {
     components: {
-        ScopeItem
+        ScopeItem,
+        AddRangeModal
     },
     data() {
         return {
             map: '',
-            editMap: '',
-            dialogVisible: false,
+
             //起送价
             minOrderAmount: null,
             //最大配送范围
             maxDeliveryRange: null,
             //配送范围list
             deliveryOptionDTOList: [],
-            list: {
-                deliveryRange: null,
-                deliveryFee: null,
-                deliveryTime: 30
-            },
-            dialogTitle: this.$t('deliverArea'),
+
             center: { lat: 45.508, lng: -73.587 },
             zoom: 12,
             radius: 0,
@@ -144,15 +97,9 @@ export default {
                 fillOpactiy: 0.2,
 
             },
-            editCircleOptions: {
-                strokeColor: '#25b2ee',
-                strokeOpactiy: 0.9,
-                strokeWeight: 2,
-                fillColor: '#25b2ee',
-                fillOpactiy: 0.2,
-                editable: true
-            },
-            editRadius: 0
+            isEdit: false,
+            list: {},
+            itemIndex: ''
 
         }
     },
@@ -165,7 +112,7 @@ export default {
     },
     mounted() {
         setTimeout(() => {
-            this.initMap()
+            // this.initMap()
         }, 1500)
 
     },
@@ -203,17 +150,7 @@ export default {
             num1 = num1.replace(/(?=\B(\d{3})+$)/g, ',')
             this.minOrderAmount = num1 + num2
         },
-        handleKeydown(e) {
-            let num = this.list.deliveryFee
-            const reg = /^\d{1,6}(\.\d{1,2})?$/
-            const key = e.key
-            if (!reg.test(num) && key != 'Backspace') {
-                e.preventDefault();
-                e.stopPropagation();
-            } else {
 
-            }
-        },
         //地图初始化
         initMap() {
             let { address, city, state, zipCode } = this.merchantDetail
@@ -235,58 +172,7 @@ export default {
 
 
         },
-        circleChange(val) {
-            this.list.deliveryRange = val / 1609.344  // 米转英里
-        },
-        handleRangeChange(val) {
-            this.editRadius = Number(val.target.value * 1609.344)  // mile 转 米
-        },
-        //编辑地图初始化
-        singleMap(val) {
-            // navigator.geolocation.getCurrentPosition(pos => {
-            //     // this.center = {
-            //     //     lat: pos.coords.latitude,
-            //     //     lng: pos.coords.longitude
-            //     // }
-            //     this.$nextTick(() => {
-            //         this.editRadius = this.maxDeliveryRange ? Math.sqrt(this.maxDeliveryRange) * 100 : 100
-            //         console.log(this.maxDeliveryRange, 'l------l', Math.sqrt(this.maxDeliveryRange)*100);
-            //     })
-            // })
 
-            // loader.load().then((google) => {
-            //     navigator.geolocation.getCurrentPosition(pos => {
-            //         let curPos = {
-            //             lat: pos.coords.latitude,
-            //             lng: pos.coords.longitude
-            //         }
-            //         this.editMap = new google.maps.Map(document.getElementById('editMap'), {
-            //             center: curPos,
-            //             zoom: 12,
-            //         })
-            //         new google.maps.Marker({
-            //             position: curPos,
-            //             map: this.editMap
-            //         })
-            //         let circle = new google.maps.Circle({
-            //             strokeColor: '#25b2ee',
-            //             strokeOpactiy: 0.9,
-            //             strokeWeight: 2,
-            //             fillColor: '#25b2ee',
-            //             fillOpactiy: 0.2,
-            //             map: this.editMap,
-            //             center: curPos,
-            //             radius: this.list.deliveryRange * 1000 || val * 1000 || 1000,
-            //             editable: true
-            //         })
-            //         google.maps.event.addListener(circle, 'radius_changed', () => {
-            //             let range = (circle.getRadius() / 1000).toFixed(2)
-            //             this.list.deliveryRange = range
-
-            //         })
-            //     })
-            // }).catch(e => { })
-        },
         //获取数据
         getDeliver() {
             let params = {
@@ -321,70 +207,58 @@ export default {
         },
         // 打开modal
         addModalOpen() {
-            this.dialogVisible = true
-            this.dialogTitle = this.$t('deliverArea')
-            this.editRadius = this.maxDeliveryRange * 1609.344 // mile转米 回填
-            this.list = {
-                deliveryRange: null,
-                deliveryFee: null,
-                deliveryTime: 30
-            }
-
+            this.isEdit = false
+            this.$refs.AddRangeModal.visible = true;
+            // this.$refs.AddRangeModal.resetForm()
         },
-        // 单个配送范围编辑 确定
-        singleSaveBtn() {
-            let data;
-            this.$refs.deliveryForm.validate().then((success) => {
-                if (!success) {
-                    return
+        addNewRange(data) {
+            this.deliveryOptionDTOList.push(data)
+        },
+        editRange(data, index) {
+         
+            if (data.optionId) { // update
+                data.deliveryFee = data.deliveryFee * 100
+                update_single_delivery_option(data).then(res => {
+                    this.$message.success()
+                })
+            }
+            this.deliveryOptionDTOList.map((item, i) => {
+                if (i === index) {
+                    item = {
+                        ...data
+                    }
                 }
-                if (this.dialogTitle === this.$t('deliverArea')) {
-                    data = {
-                        ...this.list,
-                        optionId: '',
-                        merchantId: this.userInfo.merchantId
-                    }
-                    this.deliveryOptionDTOList.push(data)
-                    this.dialogVisible = false
-                } else if (this.dialogTitle === this.$t('editDelivery')) {
-                    data = {
-                        ...this.list,
-                        deliveryFee: Number(this.list.deliveryFee) * 100,
-                        merchantId: this.userInfo.merchantId
-                    }
-                    update_single_delivery_option(data).then(res => {
-                        this.$message.success()
-                        this.dialogVisible = false
-                        this.getDeliver()
-                    })
+            })
+        },
+
+        //删除单个外卖范围
+        deleteSopeItem(val, index) {
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                optionId: val.optionId
+            }
+            if (val.optionId) {
+                delete_delivery_option(data).then(res => {
+                    this.$message.success()
+                })
+            }
+            this.deliveryOptionDTOList.map((item, i) => {
+                if (i === index) {
+                    this.deliveryOptionDTOList.splice(index, 1)
                 }
             })
 
         },
         //编辑单个外卖范围
-        editScopeItem(val) {
+        editScopeItem(val, index) {
             this.list = val
-            this.editRadius = val.deliveryRange * 1609.344
-            this.dialogTitle = this.$t('editDelivery')
-            this.dialogVisible = true
+            this.itemIndex = index
+            this.isEdit = true
+            this.$refs.AddRangeModal.visible = true;
         },
-        //删除单个外卖范围
-        deleteSopeItem(val) {
-            let data = {
-                merchantId: this.userInfo.merchantId,
-                optionId: val.optionId
-            }
-            delete_delivery_option(data).then(res => {
-                this.$message.success()
-                // this.getDeliver()
-                this.deliveryOptionDTOList.map((item, index) => {
-                    if (item.id === val.id) {
-                        this.deliveryOptionDTOList.splice(index, 1)
-                    }
-                })
-            })
 
-        },
+
+
     },
 
 }
@@ -403,10 +277,7 @@ export default {
     height: 350px;
 }
 
-#editMap {
-    width: 100%;
-    height: 100%;
-}
+
 
 .custom-map-control-button {
     background-color: #fff;

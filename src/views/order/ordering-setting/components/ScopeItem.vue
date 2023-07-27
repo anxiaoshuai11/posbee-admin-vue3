@@ -32,14 +32,18 @@ export default {
     item: {
       type: Object,
       default: ''
+    },
+    index: {
+      type: [Number,String],
+      default: ''
     }
   },
   methods: {
     editlBtn(val) {
-      this.$emit('editBtn', val)
+      this.$emit('editBtn', val,this.index)
     },
     deleteBtn(val) {
-      this.$emit('deleteBtn', val)
+      this.$emit('deleteBtn', val,this.index)
     }
   }
 }

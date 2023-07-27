@@ -12,16 +12,10 @@
                 <b-tr>
                     <b-th class="w-1_3">{{this.$t('project')}}</b-th>
                     <b-th class="w-1_3">
-                        <div class="flex-row align-content-center">
-                            <div>{{this.$t('orderQuantity')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('orderQuantity')" value="tasteOrderQuantity" text-tips="tasteOrderQuantityTips" />
                     </b-th>
                     <b-th class="w-1_3">
-                        <div class="flex-row align-content-center">
-                            <div>{{this.$t('saleAmount')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('saleAmount')" value="tasteSaleAmount" text-tips="tasteSaleAmountTips" />
                     </b-th>
                 </b-tr>
             </b-thead>
@@ -54,8 +48,10 @@ import {
     report_sale_modifier,
 } from '@/api/modules/statement'
 import { mapState } from 'vuex'
+import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
 
 export default {
+    components: { TextPopoverTips },
     props: {
         startTime: String,
         endTime: String,

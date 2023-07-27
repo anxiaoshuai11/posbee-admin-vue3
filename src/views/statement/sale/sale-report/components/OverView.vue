@@ -14,17 +14,16 @@
                 </b-tr>
             </b-thead>
             <b-tbody>
+                <!--总销售额-->
                 <b-tr class="font-700">
                     <b-td class="w-48 p-none"></b-td>
                     <b-td>
-                        <div class="flex-row">
-                            <div>{{this.$t('sumSales')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('sumSales')" value="sumSales" text-tips="sumSalesTips" />
                     </b-td>
                     <b-td >{{this.tableData.totalSaleNum}}</b-td>
                     <b-td >{{this.tableData.totalAmount}}</b-td>
                 </b-tr>
+                <!--折扣总额-->
                 <b-tr>
                     <b-td class="w-48 p-none">
                         <svg class="ml-16" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -32,14 +31,12 @@
                         </svg>
                     </b-td>
                     <b-td>
-                        <div class="flex-row align-content-center">
-                            <div>{{this.$t('totalDiscount')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('totalDiscount')" value="totalDiscount" text-tips="totalDiscountTips" />
                     </b-td>
                     <b-td >{{this.tableData.discountNum}}</b-td>
                     <b-td >{{this.tableData.discountAmount}}</b-td>
                 </b-tr>
+                <!--税-->
                 <b-tr>
                     <b-td class="w-48 p-none">
                         <svg class="ml-16" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -47,14 +44,32 @@
                         </svg>
                     </b-td>
                     <b-td>
-                        <div class="flex-row align-content-center">
-                            <div>{{this.$t('tax')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('tax')" value="tax" text-tips="salesTaxTips" />
                     </b-td>
                     <b-td >-</b-td>
-                    <b-td >{{this.tableData.taxAmount}}</b-td>
+                    <b-td class="flex-row justify-content-between">
+                        {{this.tableData.taxAmount}}
+                        <svg v-if="showTax===false" @click="showTax=true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.2997 17.7423C9.69931 18.0859 10.3472 18.0859 10.7468 17.7423L16.7003 12.6223C17.0999 12.2786 17.0999 11.7214 16.7003 11.3777L10.7468 6.25775C10.3472 5.91408 9.69931 5.91408 9.2997 6.25775C8.9001 6.60141 8.9001 7.15859 9.2997 7.50225L14.5296 12L9.2997 16.4977C8.9001 16.8414 8.9001 17.3986 9.2997 17.7423Z" fill="#999999"/>
+                        </svg>
+                        <svg v-else @click="showTax=false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M6.25775 9.2997C5.91408 9.69931 5.91408 10.3472 6.25775 10.7468L11.3777 16.7003C11.7214 17.0999 12.2786 17.0999 12.6223 16.7003L17.7423 10.7468C18.0859 10.3472 18.0859 9.69931 17.7423 9.29971C17.3986 8.9001 16.8414 8.9001 16.4977 9.29971L12 14.5296L7.50225 9.2997C7.15859 8.9001 6.60141 8.9001 6.25775 9.2997Z" fill="#999999"/>
+                        </svg>
+                    </b-td>
                 </b-tr>
+                <b-tr
+                    v-if="showTax===true"
+                    v-for="(item, index) in this.tableData.taxFeeList"
+                    :key="index"
+                >
+                    <b-td class="w-48 p-none"></b-td>
+                    <b-td >
+                        <span class="pl-20">{{item.taxName}}</span>
+                    </b-td>
+                    <b-td >{{item.orderNum}}</b-td>
+                    <b-td >{{item.taxFeeAmount}}</b-td>
+                </b-tr>
+                <!--费用-->
                 <b-tr>
                     <b-td class="w-48 p-none">
                         <svg class="ml-16" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -62,21 +77,64 @@
                         </svg>
                     </b-td>
                     <b-td>
-                        <div class="flex-row align-content-center">
-                            <div>{{this.$t('fee')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('fee')" value="fee" text-tips="feeTips" />
                     </b-td>
                     <b-td >-</b-td>
-                    <b-td >{{this.tableData.feeAmount}}</b-td>
+                    <b-td class="flex-row justify-content-between">
+                        {{this.tableData.feeAmount}}
+                        <svg v-if="showFee===false" @click="showFee=true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.2997 17.7423C9.69931 18.0859 10.3472 18.0859 10.7468 17.7423L16.7003 12.6223C17.0999 12.2786 17.0999 11.7214 16.7003 11.3777L10.7468 6.25775C10.3472 5.91408 9.69931 5.91408 9.2997 6.25775C8.9001 6.60141 8.9001 7.15859 9.2997 7.50225L14.5296 12L9.2997 16.4977C8.9001 16.8414 8.9001 17.3986 9.2997 17.7423Z" fill="#999999"/>
+                        </svg>
+                        <svg v-else @click="showFee=false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M6.25775 9.2997C5.91408 9.69931 5.91408 10.3472 6.25775 10.7468L11.3777 16.7003C11.7214 17.0999 12.2786 17.0999 12.6223 16.7003L17.7423 10.7468C18.0859 10.3472 18.0859 9.69931 17.7423 9.29971C17.3986 8.9001 16.8414 8.9001 16.4977 9.29971L12 14.5296L7.50225 9.2997C7.15859 8.9001 6.60141 8.9001 6.25775 9.2997Z" fill="#999999"/>
+                        </svg>
+                    </b-td>
                 </b-tr>
+                <b-tr v-if="showFee===true">
+                    <b-td class="w-48 p-none"></b-td>
+                    <b-td >
+                        <TextPopoverTips class="pl-20" :label="this.$t('tipFee')" value="tipFee" text-tips="tipFeeTips" />
+                    </b-td>
+                    <b-td >{{this.tableData.tipNum}}</b-td>
+                    <b-td >{{this.tableData.tipFee}}</b-td>
+                </b-tr>
+                <b-tr v-if="showFee===true">
+                    <b-td class="w-48 p-none"></b-td>
+                    <b-td >
+                        <TextPopoverTips class="pl-20" :label="this.$t('packFee')" value="packFee" text-tips="packFeeTips" />
+                    </b-td>
+                    <b-td >{{this.tableData.boxFeeNum}}</b-td>
+                    <b-td >{{this.tableData.boxFee}}</b-td>
+                </b-tr>
+                <b-tr v-if="showFee===true">
+                    <b-td class="w-48 p-none"></b-td>
+                    <b-td >
+                        <TextPopoverTips class="pl-20" :label="this.$t('deliveryFee')" value="deliveryFee" text-tips="deliveryFeeTips" />
+                    </b-td>
+                    <b-td >{{this.tableData.deliveryNum}}</b-td>
+                    <b-td >{{this.tableData.deliveryFee}}</b-td>
+                </b-tr>
+                <b-tr v-if="showFee===true">
+                    <b-td class="w-48 p-none"></b-td>
+                    <b-td >
+                        <TextPopoverTips class="pl-20" :label="this.$t('platformFee')" value="platformFee" text-tips="platformFeeTips" />
+                    </b-td>
+                    <b-td >{{this.tableData.convFeeNum}}</b-td>
+                    <b-td >{{this.tableData.convFee}}</b-td>
+                </b-tr>
+                <b-tr v-if="showFee===true">
+                    <b-td class="w-48 p-none"></b-td>
+                    <b-td >
+                        <TextPopoverTips class="pl-20" :label="this.$t('cardProceduresFee')" value="cardProceduresFee" text-tips="cardProceduresFeeTips" />
+                    </b-td>
+                    <b-td >{{this.tableData.transactionFeeNum}}</b-td>
+                    <b-td >{{this.tableData.transactionFee}}</b-td>
+                </b-tr>
+                <!--下单金额-->
                 <b-tr class="bg-695AFF" style="color: white">
                     <b-td class="w-48 p-none"></b-td>
                     <b-td>
-                        <div class="flex-row align-content-center">
-                            <div>{{this.$t('orderAmount')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('orderAmount')" value="orderAmount" text-tips="orderAmountTips" />
                     </b-td>
                     <b-td >{{this.tableData.orderNum}}</b-td>
                     <b-td >{{this.tableData.orderAmount}}</b-td>
@@ -91,12 +149,10 @@
                             </svg>
                             <div style="margin-top: 0.5rem" class="flex-column justify-content-end ml-16">
                                 <div style="height: 50px" class="flex-row align-items-end">
-                                    <div>{{this.$t('paidAmount')}}</div>
-                                    <div id="sale-num-tip" class="popover-icon ml-8"></div>
+                                    <TextPopoverTips :label="this.$t('paidAmount')" value="paidAmount" text-tips="paidAmountTips" />
                                 </div>
                                 <div style="height: 50px" class="flex-row align-items-end">
-                                    <div>{{this.$t('unPaidAmount')}}</div>
-                                    <div id="sale-num-tip" class="popover-icon ml-8"></div>
+                                    <TextPopoverTips :label="this.$t('unPaidAmount')" value="unPaidAmount" text-tips="unPaidAmountTips" />
                                 </div>
                             </div>
                         </div>
@@ -135,10 +191,7 @@
                 <b-tr class="font-700">
                     <b-td class="w-48 p-none"></b-td>
                     <b-td class="w-1_3">
-                        <div class="flex-row align-content-center">
-                            <div>{{this.$t('orderAmount')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('orderAmount')" value="orderAmount2" text-tips="orderAmountTips" />
                     </b-td>
                     <b-td class="w-1_3">{{this.tableData.orderNum}}</b-td>
                     <b-td class="w-1_3">{{this.tableData.orderAmount}}</b-td>
@@ -150,10 +203,7 @@
                         </svg>
                     </b-td>
                     <b-td>
-                        <div class="flex-row align-content-center">
-                            <div>{{this.$t('refundAmount')}}</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips :label="this.$t('refundAmount')" value="refundAmount" text-tips="refundAmountTips" />
                     </b-td>
                     <b-td >{{this.tableData.refundNum}}</b-td>
                     <b-td >{{this.tableData.refundAmount}}</b-td>
@@ -161,10 +211,7 @@
                 <b-tr class="bg-695AFF" style="color: white">
                     <b-td class="w-48 p-none"></b-td>
                     <b-td>
-                        <div class="flex-row align-content-center">
-                            <div>Amount Collected</div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
-                        </div>
+                        <TextPopoverTips label="Amount Collected" value="AmountCollected" text-tips="AmountCollectedTips" />
                     </b-td>
                     <b-td >-</b-td>
                     <b-td >{{this.tableData.feeAmount}}</b-td>
@@ -177,8 +224,10 @@
 <script>
 import { report_sale_overview } from '@/api/modules/statement'
 import { mapState } from 'vuex'
+import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
 
 export default {
+    components:{TextPopoverTips},
     props: {
         title: String,
         tip: String,
@@ -189,6 +238,8 @@ export default {
     data() {
         return {
             tableData: {},
+            showTax: false,
+            showFee: false
         }
     },
     computed: {

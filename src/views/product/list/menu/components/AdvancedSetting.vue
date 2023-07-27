@@ -128,7 +128,8 @@ export default {
     watch: {
         initData(newVal) {
             if (newVal.salesTime) {
-                let obj = JSON.parse(newVal.salesTime)
+                
+                let obj = newVal.salesTime instanceof Object ? JSON.parse(newVal.salesTime) : {}
                 this.availableType = obj.availableType
 
                 this.timeTable = obj.list

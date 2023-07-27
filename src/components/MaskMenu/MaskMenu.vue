@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div style="height: 0">
         <div class="maskIcon cursor-pointer" @click="openMask">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M9.2997 17.7423C9.69931 18.0859 10.3472 18.0859 10.7468 17.7423L16.7003 12.6223C17.0999 12.2786 17.0999 11.7214 16.7003 11.3777L10.7468 6.25775C10.3472 5.91408 9.69931 5.91408 9.2997 6.25775C8.9001 6.60141 8.9001 7.15859 9.2997 7.50225L14.5296 12L9.2997 16.4977C8.9001 16.8414 8.9001 17.3986 9.2997 17.7423Z" fill="white"/>
@@ -149,7 +149,7 @@ export default {
     background-color: #695AFF;
     position: relative;
     left: -27px;
-    top:50px;
+    top: 50px;
     border-radius: 0 15px 15px 0;
 }
 </style>

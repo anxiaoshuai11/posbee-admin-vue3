@@ -25,15 +25,31 @@
     import AppCollapseHeader from './AppCollapseHeader'
     import {userOptions} from '@/dictionary/printer'
     export default {
+        props: {
+            mode: {
+                type: String,
+                default: 'foreground'
+            }
+        },
         components: {
             AppCollapseHeader
         },
         data() {
             this.userOptions = userOptions
-            this.defaultUser = ['userName', 'address', 'mobile']
             return {
                 contraction: true,
-                userChecked: this.defaultUser
+                userChecked: []
+            }
+        },
+        created() {
+            const {mode} = this
+            if(mode === 'foreground') {
+                //默认店铺信息全部选中
+                this.userChecked = this.defaultUser = userOptions.map(item => item.value)
+            }else if(mode === 'kitchen') {
+                this.userChecked = this.defaultUser = []
+            }else if(mode === 'tag') {
+
             }
         },
         methods: {

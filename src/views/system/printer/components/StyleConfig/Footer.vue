@@ -27,6 +27,7 @@
                         maxlength="300"
                     />
                     <div class="d-flex mt-40">
+                        <b-form-checkbox class="mr-20" v-if="mode === 'kitchen'" v-model="orderTypeChecked" @change="timeChangeFun">就餐方式</b-form-checkbox>
                         <b-form-checkbox v-model="printerTimeChecked" @change="timeChangeFun">打印时间</b-form-checkbox>
                         <b-form-checkbox class="ml-20" v-model="printerNameChecked" @change="nameChangeFun">打印机名称</b-form-checkbox>
                     </div>
@@ -53,6 +54,12 @@
     import AppCollapseHeader from './AppCollapseHeader'
     import {blankOptions} from '@/dictionary/printer'
     export default {
+        props: {
+            mode: {
+                type: String,
+                default: 'foreground'
+            }
+        },
         components: {
             AppCollapseHeader
         },
@@ -77,7 +84,9 @@
                 //打印机名称
                 printerNameChecked: true,
                 //底部留白
-                bottomBlank: this.blankOptions[0]
+                bottomBlank: this.blankOptions[0],
+                //就餐方式
+                orderTypeChecked: true
             }
         },
         watch: {
@@ -104,6 +113,25 @@
                     })
                 },
                 deep: true
+            }
+        },
+        created() {
+            const {mode} = this
+            if(mode === 'foreground') {
+                //默认店铺信息全部选中
+            }else if(mode === 'kitchen') {
+                //后厨
+                this.receiptImageObj = {
+                    checked: false,
+                    instructions: null,
+                    imageUrl: null
+                }
+                this.bottomTextObj = {
+                    checked: false,
+                    instructions: null
+                }
+            }else if(mode === 'tag') {
+
             }
         },
         methods: {

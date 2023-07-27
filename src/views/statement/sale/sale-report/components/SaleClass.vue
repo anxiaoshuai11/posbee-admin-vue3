@@ -7,7 +7,14 @@
             </div>
             <el-button>{{this.$t('seeMore')}}</el-button>
         </div>
-        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns"></b-table>
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
+            <template v-slot:head(saleNum)="data">
+                <TextPopoverTips :label="data.label" value="classOrderQuantity" text-tips="classOrderQuantityTips" />
+            </template>
+            <template v-slot:head(saleAmount)="data">
+                <TextPopoverTips :label="data.label" value="classSaleAmount" text-tips="classSaleAmountTips" />
+            </template>
+        </b-table>
     </div>
 </template>
 
@@ -16,8 +23,10 @@ import {
     report_sale_class,
 } from '@/api/modules/statement'
 import { mapState } from 'vuex'
+import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
 
 export default {
+    components: { TextPopoverTips },
     props: {
         startTime: String,
         endTime: String,

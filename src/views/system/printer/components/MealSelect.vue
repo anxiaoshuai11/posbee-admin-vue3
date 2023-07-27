@@ -6,7 +6,7 @@
             <b-form-checkbox
                 v-model="isCheckAll"
                 :indeterminate="allIndeterminate"
-                @change="checkAllChange"
+                @change="checkAllChangeFun"
             >全部餐品
             </b-form-checkbox>
         </div>
@@ -51,13 +51,15 @@
         },
         computed: {
             ...mapState('user', ['merchantDetail']),
-            ...mapState('printer', ['schemeDetail']),
+            ...mapState('printer', ['schemeDetail', 'submitParams']),
             isCheckAll: {
                 get() {
                     return this.allMealIds.length === this.tableChecked.length
                 },
                 set(val) {
-                    this.tableChecked = val ? this.allMealIds : []
+                    if(val) {
+                        this.tableChecked = val ? this.allMealIds : []
+                    }
                 }
             },
             allIndeterminate() {
@@ -77,36 +79,51 @@
                 let assPrintingDTO = this.submitParams?.assPrintingDTO || {}
                 assPrintingDTO.mealIds = this.tableChecked
                 this.$store.commit('printer/SUBMIT_PARAMS', {
-                    ...this.submitParams,
                     assPrintingDTO
                 })
             },
             schemeDetail: {
                 handler(newVal) {
-                    this.tableChecked = newVal.assIds || []
+                    this.printingAllMealList(newVal.assIds)
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        assPrintingDTO: {
+                            mealIds: newVal.assIds,
+                            materialIds: newVal.materialIds
+                        }
+                    })
                 },
                 deep: true
             },
         },
-        created() {
-            this.printingAllMealList()
-        },
         methods: {
-            printingAllMealList() {
+            printingAllMealList(assIds) {
                 printing_all_meal_list(this.merchantDetail.merchantId).then(res => {
+                    let mealList = []
                     this.tableData = (res || []).map(item => {
                         item.checked = false
                         if(item.mealList?.length) {
                             //搜集所有的餐品id， 允许重复
                             item.mealList.map(meal => {
-                                this.allMealIds.push(meal.id)
+                                mealList.push(meal)
                             })
                         }
                         return item
                     })
+                    //根据关联id获取对应的餐品id（数据回填）
+                    if(assIds?.length) {
+                        let mealIds = []
+                        mealList.map(meal => {
+                            if(assIds.includes(meal.assId)) {
+                                mealIds.push(meal.id)
+                            }
+                        })
+                        this.tableChecked = Array.from(new Set(mealIds))
+                    }
+
+                    this.allMealIds = mealList.map(item => item.id)
                 })
             },
-            checkAllChange(val) {
+            checkAllChangeFun(val) {
                 if(val) {
                     this.tableData = this.tableData.map(item => {
                         //菜单地下有餐品的才勾选

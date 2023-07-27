@@ -24,7 +24,9 @@ export default {
             state.languageList = languageList
         },
         SUBMIT_PARAMS(state, submitParams) {
-            state.submitParams = submitParams
+            for (let key in submitParams) {
+                state.submitParams[key] = submitParams[key]
+            }
         },
         SCHEME_DETAIL(state, schemeDetail) {
             state.schemeDetail = schemeDetail
