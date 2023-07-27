@@ -51,6 +51,7 @@
         },
         computed: {
             ...mapState('user', ['merchantDetail']),
+            ...mapState('printer', ['schemeDetail']),
             isCheckAll: {
                 get() {
                     return this.allMealIds.length === this.tableChecked.length
@@ -61,20 +62,31 @@
             },
             allIndeterminate() {
                 const {allMealIds, tableChecked} = this
-                return (tableChecked.length !== 0 && tableChecked.length < allMealIds.length)
+                return Boolean(tableChecked.length !== 0 && tableChecked.length < allMealIds.length)
             },
         },
         watch: {
             tableChecked(newVal, oldVal) {
                 //当选中为空时，清除所有的菜单勾选
                 if(!newVal.length && newVal.length !== oldVal.length) {
-                    console.log("===执行了444")
                     this.tableData = this.tableData.map(item => {
                         item.checked = false
                         return item
                     })
                 }
-            }
+                let assPrintingDTO = this.submitParams?.assPrintingDTO || {}
+                assPrintingDTO.mealIds = this.tableChecked
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    ...this.submitParams,
+                    assPrintingDTO
+                })
+            },
+            schemeDetail: {
+                handler(newVal) {
+                    this.tableChecked = newVal.assIds || []
+                },
+                deep: true
+            },
         },
         created() {
             this.printingAllMealList()
@@ -95,7 +107,6 @@
                 })
             },
             checkAllChange(val) {
-                console.log("===执行了222")
                 if(val) {
                     this.tableData = this.tableData.map(item => {
                         //菜单地下有餐品的才勾选
@@ -109,7 +120,6 @@
                 }
             },
             menuCheckedFun(val, obj) {
-                console.log("===执行了111")
                 if(val) {
                     obj.mealList.map(item => {
                         //tableChecked中是否已经有该id,没有的话就push
@@ -134,7 +144,6 @@
             },
             //餐品选中改变的事件
             mealCheckChangeFun(val, menu) {
-                console.log("=item===", menu)
                 //如果所有餐品都选中了，则将菜单勾选
                 if(menu.mealList.every(item => this.tableChecked.includes(item.id))) {
                     this.tableData = this.tableData.map(item => {
@@ -144,7 +153,6 @@
                         return item
                     })
                 }
-                console.log('=====val', val)
             }
         }
     }
