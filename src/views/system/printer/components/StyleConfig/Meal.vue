@@ -33,15 +33,20 @@
     import AppCollapseHeader from './AppCollapseHeader'
     import {mealOptions} from '@/dictionary/printer'
     export default {
+        props: {
+            mode: {
+                type: String,
+                default: 'foreground'
+            }
+        },
         components: {
             AppCollapseHeader
         },
         data() {
             this.mealOptions = mealOptions
-            this.defaultMeal = mealOptions.map(item => item.value)
             return {
                 contraction: true,
-                mealChecked: this.defaultMeal,
+                mealChecked: [],
             }
         },
         computed: {
@@ -59,6 +64,18 @@
             indeterminate() {
                 const {mealChecked, mealOptions} = this
                 return Boolean(mealChecked.length && mealChecked.length < mealOptions.length)
+            }
+        },
+        created() {
+            const {mode} = this
+            if(mode === 'foreground') {
+                //默认店铺信息全部选中
+                this.mealChecked = this.defaultMeal =  mealOptions.map(item => item.value)
+            }else if(mode === 'kitchen') {
+                let list = mealOptions.filter(item => item.value !== 'mealPrice')
+                this.mealChecked = this.defaultMeal = list.map(item => item.value)
+            }else if(mode === 'tag') {
+
             }
         },
         methods: {

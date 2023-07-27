@@ -33,11 +33,11 @@
                         </b-form-group>
                     </b-col>
                 </b-row>
-                <Header></Header>
-                <Contact class="mt-20"></Contact>
-                <Meal class="mt-20"></Meal>
-                <Order class="mt-20"></Order>
-                <Footer class="mt-20"></Footer>
+                <Header mode="foreground"></Header>
+                <Contact class="mt-20" mode="foreground"></Contact>
+                <Meal class="mt-20" mode="foreground"></Meal>
+                <Order class="mt-20" mode="foreground"></Order>
+                <Footer class="mt-20" mode="foreground"></Footer>
             </b-col>
         </b-row>
     </vue-perfect-scrollbar>

@@ -46,11 +46,11 @@
                         </div>
                     </div>
                     <div class="canvas--order--channel" >
-                        <div>
-                            <span v-show="order.channel && defaultLang === 'zh-hans'" :style="setFontSize(order.zh_hans_channelSize)">在线点餐</span>
-                            <span v-show="order.channel && defaultLang === 'en'" :style="setFontSize(order.en_channelSize)">Online</span>
+                        <div v-if="order.channel">
+                            <span v-show="defaultLang === 'zh-hans'" :style="setFontSize(order.zh_hans_channelSize)">在线点餐</span>
+                            <span v-show="defaultLang === 'en'" :style="setFontSize(order.en_channelSize)">Online</span>
                         </div>
-                        <div v-show="order.createTime" :style="setFontSize(order.createTimeSize)">
+                        <div v-show="order.createTime" :style="setFontSize(order.createTimeSize)" >
                             <div>12/8/2022 7:58:11 AM</div>
                         </div>
                     </div>
@@ -539,7 +539,6 @@
                         }
                     }
                     this.$store.commit('printer/SUBMIT_PARAMS', {
-                        ...this.submitParams,
                         ticketConfig: this.ticketConfig
                     })
                 },
@@ -548,7 +547,6 @@
             ticketConfig: {
                 handler(newVal) {
                     this.$store.commit('printer/SUBMIT_PARAMS', {
-                        ...this.submitParams,
                         ticketConfig: newVal
                     })
                 },
@@ -826,9 +824,15 @@
             &--channel {
                 width: 100%;
                 font-size: 16px;
-                display: grid;
+                display: flex;
+                align-items: center;
                 color: #999999;
-                grid-template-columns: 33.33% 1fr;
+                div:first-child{
+                    width: 33.33%;
+                }
+                div:last-child{
+                    width: 66.66%;
+                }
             }
         }
 

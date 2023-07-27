@@ -368,7 +368,6 @@
                     }))
                     //保存数据
                     this.$store.commit('printer/SUBMIT_PARAMS', {
-                        ...this.submitParams,
                         id: this.schemeDetail.id,
                         //就餐方式ids
                         dingStyleIds,
