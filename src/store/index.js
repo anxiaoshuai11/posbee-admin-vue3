@@ -22,7 +22,7 @@ import pay from './pay'
 import system from './system'
 import printer from './system/printer'
 import order from './order/order'
-import statement from './statement'
+// import statement from './statement'
 import taxList from './pay/taxList'
 import report from './report'
 
@@ -48,7 +48,7 @@ export default new Vuex.Store({
         system,
         printer,
         order,
-        statement,
+        // statement,
         taxList,
         report,
         'app-ecommerce': ecommerceStoreModule,
