@@ -217,18 +217,16 @@ export default {
         editRange(data, index) {
          
             if (data.optionId) { // update
-                data.deliveryFee = data.deliveryFee * 100
-                update_single_delivery_option(data).then(res => {
+                let params = {
+                    ...data,
+                    deliveryFee: data.deliveryFee * 100
+                }
+                update_single_delivery_option(params).then(res => {
                     this.$message.success()
                 })
             }
-            this.deliveryOptionDTOList.map((item, i) => {
-                if (i === index) {
-                    item = {
-                        ...data
-                    }
-                }
-            })
+            this.$set(this.deliveryOptionDTOList, index, data)
+            console.log(data, index, '=========单个确定');
         },
 
         //删除单个外卖范围
@@ -256,7 +254,7 @@ export default {
             this.itemIndex = index
             this.isEdit = true
             this.$refs.AddRangeModal.visible = true;
-            console.log(val, index, '=========编辑单个');
+            
         },
 
 
