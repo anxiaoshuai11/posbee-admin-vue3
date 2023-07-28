@@ -477,7 +477,7 @@
 <style lang="scss" scoped>
     .recommend {
         width: 100%;
-        height: calc(100vh - 14rem);
+        height: calc(100vh - 11rem);
         background-color: #ffffff;
         display: flex;
     }
