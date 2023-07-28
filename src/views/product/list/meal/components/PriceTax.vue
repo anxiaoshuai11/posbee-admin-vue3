@@ -94,11 +94,11 @@
                     :value="item.taxId" :key="index" @change="taxChangeFun">
                     <span>{{ item.taxName }} </span>
                     <!--统一税-->
-                    <span v-if="!item.isTaxExempt && item.type === 1">({{ item.taxRate }}%)</span>
+                    <span v-if="!item.isTaxExempt && item.type === 1">({{ parseFloat((item.taxRate * 100).toFixed(10)) }}%)</span>
                     <!--按就餐方式区分-->
                     <span v-if="!item.isTaxExempt && item.type === 2">
-                        ( {{ $t('dine') }}：{{ item.dineInRate }}%， {{ $t('pickupAndCar') }}：{{ item.pickupRate }}%，{{
-                            $t('delivery') }}：{{ item.deliveryRate }}%)
+                        ( {{ $t('dine') }}：{{ parseFloat((item.dineInRate * 100).toFixed(10)) }}%， {{ $t('pickupAndCar') }}：{{ parseFloat((item.pickupRate * 100).toFixed(10)) }}%，{{
+                            $t('delivery') }}：{{ parseFloat((item.deliveryRate * 100).toFixed(10))  }}%)
                     </span>
                 </b-form-checkbox>
             </div>
@@ -116,6 +116,8 @@
         <AddTimeModal ref="AddTimeModal" :availableType.sync="availableType" :modalTitle="modalTitle"
             :timeTable.sync="timeTable"></AddTimeModal>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
+        <!-- 编辑税 -->
+        <TaxPopup ref="taxPopup" :verifyCode="verifyCode" :taxType="taxType"></TaxPopup>
     </div>
 </template>
 
@@ -127,11 +129,13 @@ import { paymant_setting_tax } from '@/api/modules/product'
 import { positiveIntegerFractionalPart } from '@/utils/validators'
 import { langReplace } from '@/utils/tools'
 import i18n from '@/libs/i18n'
+import TaxPopup from '../../../../pay/tax-others/components/TaxPopup.vue'
 
 export default {
     components: {
         AddTimeModal,
-        TimeTable
+        TimeTable,
+        TaxPopup
     },
     props: {
         initData: {
@@ -177,12 +181,14 @@ export default {
             //独立设置税收选项
             taxListMap: [],
             //删除的多规格数组
-            deleteSpecification: []
+            deleteSpecification: [],
+            verifyCode:'',
+            taxType:''
         }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('mealList', ['actionPopup']),
+        ...mapState('taxList', ['actionPopup']),
         //提交的表单信息
         priceTaxForm() {
             const {
@@ -268,18 +274,22 @@ export default {
         },
         'actionPopup.visible'(newVal) {
             if (!newVal) {
-                return
+                this.taxListMapFun()
             }
-            paymant_setting_tax({
-                merchantId: this.merchantDetail.merchantId
-            }).then(res => {
-                this.taxListMap = res.taxListMap[res.taxType] || []
-            })
         }
     },
     methods: {
         resetData() {
             Object.assign(this.$data, this.$options.data())
+            this.taxListMapFun()
+        },
+        taxListMapFun() {
+            paymant_setting_tax({
+                merchantId: this.merchantDetail.merchantId
+            }).then(res => {
+                this.taxType = res.taxType
+                this.taxListMap = res.taxListMap[res.taxType] || []
+            })
         },
         taxChangeFun(val) {
             if (val[val.length - 1] === this.isTaxExemptId) {
@@ -326,22 +336,14 @@ export default {
             })
         },
         manageTaxFun() {
-            this.$bus.$emit('confirmModal', {
-                visible: true,
-                content: `<div class="font-weight-bolder">${this.$t('leavePage')}</div><div class="mt-20">${this.$t('leaveNOSave')}</div>`,
-                confirmCallback: ({ hideModal }) => {
-                    hideModal()
-                    this.$refs.PswAuthModal.visible = true
-                }
-            })
+            this.$refs.PswAuthModal.visible = true
         },
         checkSuccessFun(val) {
             if (val) {
-                this.$router.push({
-                    name: 'pay-set',
-                    params: {
-                        tabIndex: 1
-                    }
+                this.verifyCode = val
+
+                this.$store.commit('taxList/SET_ACTION_POPUP', {
+                    visible: true
                 })
             }
         },
