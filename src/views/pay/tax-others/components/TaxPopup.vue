@@ -1,5 +1,5 @@
 <template>
-  <PSidebar :visible.sync="visible" :title="$t('tax')">
+  <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" :cancelFun="cancelFun">
     <div class="wrapper">
       <div class="contentWrp">
         <validation-observer class="formWrp" ref="formWrp" tag="form">
@@ -217,7 +217,6 @@ export default {
         { key: 'actions', label: this.$t('actions') },
       ]
     return {
-      visible: false,
       roundingType: null,
       taxCalculateType: null,
       noTaxEnable: true,
@@ -244,24 +243,28 @@ export default {
       // 弹窗打开的时间
       visibleOpenTime: null,
       type: '',
-      authCode:''
+      authCode: ''
     }
   },
   computed: {
-    ...mapState('user', ['userInfo', 'merchantDetail'])
+    ...mapState('user', ['userInfo', 'merchantDetail']),
+    ...mapState('taxList', ['actionPopup'])
   },
   created() {
+    this.$store.commit('taxList/SET_ACTION_POPUP', {
+      visible: false
+    })
     this.getTax()
   },
   watch: {
-    visible(val) {
-      if (val) {
+    'actionPopup.visible'(newVal) {
+      if (newVal) {
         this.visibleOpenTime = new Date().getTime()
         this.selectTypeChange(this.taxType)
         this.type = this.taxType
       }
     },
-    verifyCode(newVal){
+    verifyCode(newVal) {
       this.authCode = newVal
     }
   },
@@ -318,7 +321,7 @@ export default {
             merchantId: this.userInfo.merchantId,
             taxId
           }
-          this.deleteTax(data,index, 2)
+          this.deleteTax(data, index, 2)
         } else {
           this.taxList2.splice(index, 1)
         }
@@ -334,7 +337,7 @@ export default {
         }
       }
     },
-    deleteTax(data,index, num) {
+    deleteTax(data, index, num) {
       this.$bus.$emit('confirmModal', {
         visible: true,
         title: this.$t('confirmTitle'),
@@ -444,8 +447,13 @@ export default {
                 this.$message.success()
                 showSubmitLoading(false)
                 hideModal()
+                this.$store.commit('taxList/SET_ACTION_POPUP', {
+                  visible: false
+                })
+              
                 this.$parent.getList({ merchantId: this.userInfo.merchantId })
-                this.visible = false
+
+
               }).catch(error => {
                 if (error.code == '10003') {
                   this.$refs.PswAuthModal.visible = true
@@ -486,15 +494,23 @@ export default {
                 this.$message.success()
                 showSubmitLoading(false)
                 hideModal()
-                this.visible = false
+                this.$store.commit('taxList/SET_ACTION_POPUP', {
+                  visible: false
+                })
+                
                 this.$parent.getList({ merchantId: this.userInfo.merchantId })
               })
             },
           })
         })
       }
-      console.log(this.validFlag, 'flag');
+
     },
+    cancelFun() {
+      this.$store.commit('taxList/SET_ACTION_POPUP', {
+        visible: false
+      })
+    }
   }
 }
 
