@@ -119,4 +119,18 @@ export const priceOption = [
     {label: '不隐藏餐品', value: true},
     {label: '隐藏餐品', value: false}
 ]
+//标签打印的配置
+export const tagTicketOptions = [
+    {type: 'merchant', label: '联系人', value: 'userName'},
+    {type: 'merchant', label: '联系电话尾号', value: 'userMobileEnd'},
+    {type: 'merchant', label: '门店名称', value: 'merchantName'},
+    {type: 'merchant', label: '门店电话', value: 'merchantMobile'},
+    {type: 'merchant', label: '门店地址', value: 'merchantAddress'},
+    {type: 'order', label: '单号', value: 'orderSort'},
+    {type: 'order', label: '就餐方式', value: 'orderType'},
+    {type: 'order', label: '下单时间', value: 'createTime'},
+    {type: 'meal', label: '餐品名称', value: 'mealName'},
+    {type: 'meal', label: '餐品价格', value: 'mealPrice'},
+    {type: 'meal', label: '餐品备注', value: 'mealNote'},
+]
 

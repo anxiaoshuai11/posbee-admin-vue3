@@ -2,25 +2,25 @@
     <div>
         <div class="py-16">
             <div>
-                <span class="table-title">{{ this.$t('tax') }}</span>
+                <span class="table-title">{{ this.$t('integral') }}</span>
                 <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
             </div>
         </div>
         <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
             <template v-slot:head(orderNum)="data">
-                <TextPopoverTips :label="data.label" value="taxOrderQuantity" text-tips="taxOrderQuantityTips" />
+                <TextPopoverTips :label="data.label" value="integralOrderQuantity" text-tips="integralOrderQuantityTips" />
             </template>
-            <template v-slot:head(taxFeeAmount)="data">
-                <TextPopoverTips :label="data.label" value="priceTax" text-tips="priceTaxTips" />
+            <template v-slot:head(totalAmount)="data">
+                <TextPopoverTips :label="data.label" value="totalAmount" text-tips="totalAmountTips" />
             </template>
         </b-table>
     </div>
 </template>
 
 <script>
-import { report_sale_tax } from '@/api/modules/statement'
+import { report_sale_point } from '@/api/modules/statement'
 import { mapState } from 'vuex'
-import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 
 export default {
     components: { TextPopoverTips },
@@ -34,7 +34,7 @@ export default {
             tableData: [],
             tableColumns : [
                 {
-                    key: 'taxName',
+                    key: 'cardType',
                     label: this.$t('project')
                 },
                 {
@@ -42,8 +42,8 @@ export default {
                     label: this.$t('orderQuantity'),
                 },
                 {
-                    key: 'taxFeeAmount',
-                    label: this.$t('price'),
+                    key: 'totalAmount',
+                    label: this.$t('amount'),
                 }
             ]
         }
@@ -52,20 +52,20 @@ export default {
         ...mapState('user', ['merchantDetail']),
     },
     methods: {
-        getSaleTax(){
+        getSalePoint(){
             const data={
                 startTime: this.startTime,
                 endTime: this.endTime,
                 orderType: this.orderType,
                 merchantId: this.merchantDetail.merchantId,
             }
-            report_sale_tax(data).then((res)=>{
+            report_sale_point(data).then((res)=>{
                 this.tableData=res
             })
         }
     },
     created() {
-        this.getSaleTax()
+        this.getSalePoint()
     }
 }
 </script>

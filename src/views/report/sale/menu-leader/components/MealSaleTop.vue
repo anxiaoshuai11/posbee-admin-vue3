@@ -1,18 +1,27 @@
 <template>
     <div>
-        <div class="py-16 flex-row align-items-center justify-content-between">
-            <div>
-                <span class="table-title">{{ this.$t('meal') }}</span>
-                <span class="table-tip ml-8">[TOP10]</span>
+        <div class="pb-16 flex-row align-items-center justify-content-between">
+            <div class="table-title">
+                <span>{{ this.$t('mealSaleTop') }}</span>
+                <span class="ml-8">(TOP10)</span>
             </div>
             <el-button>{{this.$t('seeMore')}}</el-button>
         </div>
         <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
+            <template v-slot:cell(index)="data">
+                {{ data.index + 1 }}
+            </template>
+            <template v-slot:head(unitPrice)="data">
+                <TextPopoverTips :label="data.label" value="cost" text-tips="costTips" />
+            </template>
             <template v-slot:head(saleNum)="data">
                 <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="mealOrderQuantityTips" />
             </template>
             <template v-slot:head(totalAmount)="data">
                 <TextPopoverTips :label="data.label" value="mealSaleAmount" text-tips="mealSaleAmountTips" />
+            </template>
+            <template #cell(actions)="{ item }">
+                <b-button variant="flat-primary" class="p-0">{{ $t('detail') }}</b-button>
             </template>
         </b-table>
     </div>
@@ -23,7 +32,7 @@ import {
     report_sale_meal,
 } from '@/api/modules/statement'
 import { mapState } from 'vuex'
-import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 
 export default {
     components: { TextPopoverTips },
@@ -37,16 +46,33 @@ export default {
             tableData: [],
             tableColumns : [
                 {
+                    key: 'index',
+                    label: '#',
+                    thStyle: {
+                        width: '40px'
+                    }
+                },
+                {
                     key: 'name',
-                    label: this.$t('project')
+                    label: this.$t('mealName')
+                },
+                {
+                    key: 'unitPrice',
+                    label: this.$t('cost')
                 },
                 {
                     key: 'saleNum',
-                    label: this.$t('orderQuantity'),
+                    label: this.$t('saleQuantity'),
+                    sortable: true
                 },
                 {
                     key: 'totalAmount',
                     label: this.$t('saleAmount'),
+                    sortable: true
+                },
+                {
+                    key: 'actions',
+                    label: this.$t('actions'),
                 }
             ]
         }
@@ -75,16 +101,9 @@ export default {
 
 <style scoped lang="scss">
 .table-title {
-    font-size: 16px;
+    font-size: 20px;
     font-style: normal;
-    font-weight: 400;
+    font-weight: 700;
     line-height: normal;
-}
-.table-tip {
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    color: #666;
 }
 </style>

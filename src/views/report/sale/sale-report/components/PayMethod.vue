@@ -2,28 +2,26 @@
     <div>
         <div class="py-16 flex-row align-items-center justify-content-between">
             <div>
-                <span class="table-title">{{ this.$t('saleClass') }}</span>
-                <span class="table-tip ml-8">[TOP10]</span>
+                <span class="table-title">{{ this.$t('paymentMethod') }}</span>
+                <span class="table-tip ml-8">{{ this.$t('payTimeStatistics') }}</span>
             </div>
             <el-button>{{this.$t('seeMore')}}</el-button>
         </div>
         <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
-            <template v-slot:head(saleNum)="data">
-                <TextPopoverTips :label="data.label" value="classOrderQuantity" text-tips="classOrderQuantityTips" />
+            <template v-slot:head(orderNum)="data">
+                <TextPopoverTips :label="data.label" value="payOrderQuantity" text-tips="payOrderQuantityTips" />
             </template>
-            <template v-slot:head(saleAmount)="data">
-                <TextPopoverTips :label="data.label" value="classSaleAmount" text-tips="classSaleAmountTips" />
+            <template v-slot:head(orderAmount)="data">
+                <TextPopoverTips :label="data.label" value="payAmount" text-tips="payAmountTips" />
             </template>
         </b-table>
     </div>
 </template>
 
 <script>
-import {
-    report_sale_class,
-} from '@/api/modules/statement'
+import {report_sale_pay } from '@/api/modules/statement'
 import { mapState } from 'vuex'
-import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 
 export default {
     components: { TextPopoverTips },
@@ -37,16 +35,16 @@ export default {
             tableData: [],
             tableColumns : [
                 {
-                    key: 'saleClassName',
+                    key: 'payChannelName',
                     label: this.$t('project')
                 },
                 {
-                    key: 'saleNum',
+                    key: 'orderNum',
                     label: this.$t('orderQuantity'),
                 },
                 {
-                    key: 'saleAmount',
-                    label: this.$t('saleAmount'),
+                    key: 'orderAmount',
+                    label: this.$t('payAmount'),
                 }
             ]
         }
@@ -55,33 +53,33 @@ export default {
         ...mapState('user', ['merchantDetail']),
     },
     methods: {
-        getSaleClass(){
+        getSalePay(){
             const data={
                 startTime: this.startTime,
                 endTime: this.endTime,
                 orderType: this.orderType,
                 merchantId: this.merchantDetail.merchantId,
             }
-            report_sale_class(data).then((res)=>{
+            report_sale_pay(data).then((res)=>{
                 this.tableData=res
             })
         }
     },
     created() {
-        this.getSaleClass()
+        this.getSalePay()
     }
 }
 </script>
 
 <style scoped lang="scss">
 .table-title {
-    font-size: 16px;
+    font-size: 18px;
     font-style: normal;
-    font-weight: 400;
+    font-weight: 700;
     line-height: normal;
 }
 .table-tip {
-    font-size: 16px;
+    font-size: 14px;
     font-style: normal;
     font-weight: 400;
     line-height: normal;

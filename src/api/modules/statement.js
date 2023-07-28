@@ -109,3 +109,13 @@ export function report_sale_chart(data) {
         data,
     })
 }
+
+//导出菜单排行榜 /report/export/menu/rank
+export function export_report_menu_rank(params) {
+    return request({
+        url: `report/export/menu/rank`,
+        method: 'get',
+        params,
+        responseType: 'blob'
+    })
+}

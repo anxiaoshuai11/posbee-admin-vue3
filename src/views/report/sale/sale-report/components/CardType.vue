@@ -21,7 +21,7 @@
 <script>
 import { report_sale_card } from '@/api/modules/statement'
 import { mapState } from 'vuex'
-import TextPopoverTips from '@/views/statement/components/TextPopoverTips.vue'
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 
 export default {
     components: { TextPopoverTips },

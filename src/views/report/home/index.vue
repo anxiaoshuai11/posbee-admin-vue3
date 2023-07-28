@@ -5,12 +5,12 @@
 </template>
 
 <script>
-import { statementOption } from '../option'
+import { reportOption } from '../option'
 
 export default {
   data() {
     return {
-      menuOptions: [...statementOption],
+      menuOptions: [...reportOption],
     }
   },
   methods: {
