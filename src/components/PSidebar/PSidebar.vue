@@ -42,7 +42,7 @@
         data() {
             return {
                 toggleClass: '',
-                showSlider: false
+                showSlider: true  // false的话 !newval.visible => this.$refs为undefined
             }
         },
         watch: {
