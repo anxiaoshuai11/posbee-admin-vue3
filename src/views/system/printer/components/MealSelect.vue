@@ -37,7 +37,7 @@
 </template>
 
 <script>
-    import {printing_all_meal_list} from '@/api/modules/print'
+    import {printing_all_meal_list} from '@/api/modules/printer'
     import {mapState} from 'vuex'
 
     export default {

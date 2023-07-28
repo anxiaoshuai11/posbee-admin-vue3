@@ -42,7 +42,7 @@
     import {
         printing_detail,
         printing_update
-    } from '@/api/modules/print'
+    } from '@/api/modules/printer'
     import {mapState} from 'vuex'
 
     export default {

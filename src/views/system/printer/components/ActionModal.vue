@@ -17,7 +17,7 @@
 
 <script>
     import BaseSetting from './BaseSetting'
-    import {printing_create} from '@/api/modules/print'
+    import {printing_create} from '@/api/modules/printer'
 
     export default {
         components: {

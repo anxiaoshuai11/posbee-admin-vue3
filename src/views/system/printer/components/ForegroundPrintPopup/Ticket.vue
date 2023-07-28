@@ -14,9 +14,9 @@
         </div>
         <div class="ticket-instructions">* 点击小票中的模块，可以对该模块进行整体文字大小调整</div>
         <vue-perfect-scrollbar
-                :settings="{maxScrollbarLength: 150}"
-                class="mt-28"
-                style="height: 61vh"
+            :settings="{maxScrollbarLength: 150}"
+            class="mt-28"
+            style="height: 61vh"
         >
             <div class="canvas cursor-pointer" :style="canvasStyle">
                 <div class="canvas--merchant" :class="activeFun(merchant)" v-if="merchant.showPart"

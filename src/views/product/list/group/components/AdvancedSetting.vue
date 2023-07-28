@@ -90,7 +90,7 @@
 
 <script>
     import ActionsModal from '../../../sales/components/ActionsModal'
-    import {printing_list} from '@/api/modules/print'
+    import {printing_list} from '@/api/modules/printer'
     import {salesclass_list} from '@/api/modules/product'
     import {mapState} from 'vuex'
     import i18n from '@/libs/i18n'

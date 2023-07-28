@@ -41,7 +41,7 @@
 
 <script>
 import { salesclass_list } from '@/api/modules/product'
-import { printing_list } from '@/api/modules/print'
+import { printing_list } from '@/api/modules/printer'
 import AddTimeModal from '../../../components/AddTimeModal'
 import ActionsModal from '../../../sales/components/ActionsModal'
 import TimeTable from '../../../components/TimeTable'
@@ -128,7 +128,7 @@ export default {
     watch: {
         initData(newVal) {
             if (newVal.salesTime) {
-                
+
                 let obj = newVal.salesTime instanceof Object ? JSON.parse(newVal.salesTime) : {}
                 this.availableType = obj.availableType
 
@@ -186,7 +186,7 @@ export default {
                 res.push({
                     dingStyleIds: '',
                     id: 0,
-                    name: `${i18n.t('noNeedPrinter')}`, 
+                    name: `${i18n.t('noNeedPrinter')}`,
                     //1:网口 2:USB 3:蓝牙
                     printerType: 1
                 })
