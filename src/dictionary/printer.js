@@ -20,7 +20,7 @@ export const typeOption = [
     {label: '标签打印方案', value: 3}
 ]
 
-//方案类型
+//就餐方式
 export const diningStyleOption = [
     {label: '自营外卖', value: 2},
     {label: '门店自提', value: 3},
@@ -53,7 +53,7 @@ export const storeInfoOptions = [
 //门店信息其他配置
 export const merchantOther_1 = [
     {label: '单号', value: 'orderSort'},
-    {label: '就餐方式', value: 'eatingWay'},
+    {label: '就餐方式', value: 'orderType'},
     {label: '取餐码', value: 'ticketNum'},
 ]
 //门店信息其他配置

@@ -301,12 +301,10 @@
                     return
                 }
                 this.schemeName = newVal.name
-                this.schemeType = this.typeOption.find(item => item.value == newVal.type)
+                this.schemeType = typeOption.find(item => item.value == newVal.type)
 
-                let dingStyleIds =  JSON.parse(newVal.dingStyleIds)
-
-                this.diningStyle = this.diningStyleOption.filter(item => {
-                    return dingStyleIds.includes(item.value)
+                this.diningStyle = diningStyleOption.filter(item => {
+                    return newVal.dingStyleIds.includes(item.value)
                 })
                 this.cueTone = newVal.extendJson.cueTone
                 this.copies = newVal.extendJson.copies

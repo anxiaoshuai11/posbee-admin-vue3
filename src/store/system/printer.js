@@ -48,17 +48,17 @@ export default {
         },
         printingDetail({state, commit}) {
             printing_detail(state.schemeId).then(res => {
-                let extendJson = res.extendJson ? JSON.parse(res.extendJson) : {}
-                if(extendJson){
-                    res.extendJson = extendJson
+                if(data.extendJson) {
+                    data.extendJson = JSON.parse(data.extendJson)
                 }
-                let ticketConfig = res.ticketConfig ? JSON.parse(res.ticketConfig) : {}
-                if(ticketConfig) {
-                    res.ticketConfig = ticketConfig
+                if(data.dingStyleIds) {
+                    data.dingStyleIds = JSON.parse(data.dingStyleIds)
                 }
-                let languageIds = res.languageIds ? JSON.parse(res.languageIds) : {}
-                if(languageIds) {
-                    res.languageIds = languageIds
+                if(data.ticketConfig) {
+                    data.ticketConfig = JSON.parse(data.ticketConfig)
+                }
+                if(data.languageIds) {
+                    data.languageIds = JSON.parse(data.languageIds)
                 }
                 commit('SCHEME_DETAIL', res)
             })
