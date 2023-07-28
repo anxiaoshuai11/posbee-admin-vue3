@@ -101,6 +101,7 @@ export default {
     watch: {
         list(newVal) {
             if (newVal) {
+                this.formdata = []
                 this.formdata = JSON.parse(JSON.stringify(newVal))
             }
         },
