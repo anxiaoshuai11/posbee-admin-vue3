@@ -247,6 +247,7 @@ export default {
                     this.deliveryOptionDTOList.splice(index, 1)
                 }
             })
+            console.log(val, index, '=========删除单个');
 
         },
         //编辑单个外卖范围
@@ -255,6 +256,7 @@ export default {
             this.itemIndex = index
             this.isEdit = true
             this.$refs.AddRangeModal.visible = true;
+            console.log(val, index, '=========编辑单个');
         },
 
 
