@@ -24,6 +24,7 @@
 <script>
     import AppCollapseHeader from './AppCollapseHeader'
     import {userOptions} from '@/dictionary/printer'
+    import {mapState} from 'vuex'
     export default {
         props: {
             mode: {
@@ -36,20 +37,41 @@
         },
         data() {
             this.userOptions = userOptions
+            this.defaultUser = userOptions.map(item => item.value)
             return {
                 contraction: true,
                 userChecked: []
+            }
+        },
+        computed: {
+            ...mapState('printer', ['schemeDetail', 'submitParams'])
+        },
+        watch: {
+            schemeDetail: {
+                handler(newVal) {
+                    const {extendJson} = newVal
+                    if(extendJson?.userChecked) {
+                        //编辑回填
+                        this.userChecked = extendJson.userChecked
+                    }
+                },
+                deep: true
+            },
+            userChecked(newVal) {
+                let extendJson = this.submitParams?.extendJson || {}
+                extendJson.userChecked = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
             }
         },
         created() {
             const {mode} = this
             if(mode === 'foreground') {
                 //默认店铺信息全部选中
-                this.userChecked = this.defaultUser = userOptions.map(item => item.value)
+                this.userChecked = this.defaultUser
             }else if(mode === 'kitchen') {
-                this.userChecked = this.defaultUser = []
-            }else if(mode === 'tag') {
-
+                this.userChecked = []
             }
         },
         methods: {

@@ -579,7 +579,8 @@
     "quickNotes": "快速备注",
     "itemNotes": "单品备注",
     "order": "订单",
-    "pay": "支付",
+    "payAndTax": "支付&税",
+    "pay":"支付",
     "menu": "菜单",
     "realTimeSMS": "实时短信",
     "myPackage": "我的套餐",
@@ -1161,10 +1162,17 @@
     "mealSaleAmountTips": "在统计时间范围内，订单的餐品的金额，包括口味加料金额。包含优惠金额、退款金额。不包含小费、打包费、配送费、税、服务费等非收入项目费用",
     "tasteOrderQuantityTips": "在统计时间范围内，订单的口味加料的销售数量",
     "tasteSaleAmountTips": "在统计时间范围内，订单的口味加料金额。包含优惠金额、退款金额。不包含小费、打包费、配送费、税、服务费等非收入项目费用",
-    "classOrderQuantityTips": "在统计时间范围内，订单的餐品的销售数量",
-    "classSaleAmountTips": "在统计时间范围内，订单的餐品的金额，包括口味加料金额。包含优惠金额、退款金额。不包含小费、打包费、配送费、税、服务费等非收入项目费用",
     "chartOrderQuantityTips": "统计时间范围内，门店点餐订单的客户应付金额",
     "chartSaleQuantityTips": "统计时间范围内，餐品的销售的总数量",
-    "chartOrderAmountTips": "统计时间范围内，订单量"
+    "chartOrderAmountTips": "统计时间范围内，订单量",
+    "mealSaleTop": "餐品销售排行榜",
+    "costTips": "现在的价格",
+    "detail": "明细",
+    "tasteSaleTop": "口味加料销售排行榜",
+    "tasteOptionsName": "口味加料库选项名称",
+    "tasteName": "口味加料库名称",
+    "deleted": "已删除",
+    "saleClassTop": "销售分类销售排行榜",
+    "saleClassName": "销售分类名称"
 }
 

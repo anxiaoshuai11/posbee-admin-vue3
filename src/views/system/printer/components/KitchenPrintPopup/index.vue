@@ -42,7 +42,7 @@
     import StyleConfig from './StyleConfig'
     import MealSelect from '../MealSelect'
     import ChargingSelect from '../ChargingSelect'
-    import Ticket from '../Ticket'
+    import Ticket from './Ticket'
     import {
         printing_detail,
         printing_update
@@ -80,6 +80,7 @@
                 if(!newVal) {
                     return
                 }
+                this.activeIndex = 0
                 if(this.schemeId) {
                     this.$store.dispatch('printer/printingDetail').then(() => {
                         this.$refs['BaseSetting'].resetData()
@@ -95,6 +96,7 @@
                     params.extendJson = JSON.stringify(params.extendJson)
                     params.ticketConfig = JSON.stringify(params.ticketConfig)
                     printing_update(params).then(res => {
+                        this.$bus.$emit('productPrintingList')
                         this.visible = false
                         this.$message.success()
                     })

@@ -1,0 +1,136 @@
+<template>
+    <div>
+        <div class="py-16 flex-row align-items-center justify-content-between">
+            <div class="table-title">
+                <span>{{ this.$t('tasteSaleTop') }}</span>
+                <span class="ml-8">(TOP10)</span>
+            </div>
+            <el-button>{{this.$t('seeMore')}}</el-button>
+        </div>
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
+            <template v-slot:cell(index)="data">
+                {{ data.index + 1 }}
+            </template>
+            <template v-slot:cell(modifierGroupName)="{ item }">
+                <div>
+                    {{item.modifierGroupName}}
+                    <span v-if="item.isDel!==0" class="color999">({{deleteText}})</span>
+                </div>
+            </template>
+            <template v-slot:cell(optionName)="{ item }">
+                <div>
+                    {{item.optionName}}
+                    <span v-if="item.isDel!==0" class="color999">({{deleteText}})</span>
+                </div>
+            </template>
+            <template v-slot:head(unitPrice)="data">
+                <TextPopoverTips :label="data.label" value="cost" text-tips="costTips" />
+            </template>
+            <template v-slot:head(saleNum)="data">
+                <TextPopoverTips :label="data.label" value="tasteOrderQuantity" text-tips="tasteOrderQuantityTips" />
+            </template>
+            <template v-slot:head(totalAmount)="data">
+                <TextPopoverTips :label="data.label" value="tasteSaleAmount" text-tips="tasteSaleAmountTips" />
+            </template>
+            <template #cell(actions)="{ item }">
+                <b-button variant="flat-primary" class="p-0">{{ $t('detail') }}</b-button>
+            </template>
+        </b-table>
+    </div>
+</template>
+
+<script>
+import {
+    report_sale_modifier,
+} from '@/api/modules/statement'
+import { mapState } from 'vuex'
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
+
+export default {
+    components: { TextPopoverTips },
+    props: {
+        startTime: String,
+        endTime: String,
+        orderType: String,
+    },
+    data() {
+        return {
+            tableData: [],
+            deleteText: this.$t('deleted'),
+            tableColumns : [
+                {
+                    key: 'index',
+                    label: '#',
+                    thStyle: {
+                        width: '40px'
+                    }
+                },
+                {
+                    key: 'modifierGroupName',
+                    label: this.$t('tasteOptionsName')
+                },
+                {
+                    key: 'optionName',
+                    label: this.$t('tasteName')
+                },
+                {
+                    key: 'unitPrice',
+                    label: this.$t('cost')
+                },
+                {
+                    key: 'saleNum',
+                    label: this.$t('saleQuantity'),
+                    sortable: true
+                },
+                {
+                    key: 'totalAmount',
+                    label: this.$t('saleAmount'),
+                    sortable: true
+                },
+                {
+                    key: 'actions',
+                    label: this.$t('actions'),
+                }
+            ]
+        }
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+    },
+    methods: {
+        getSaleTasteLibrary(){
+            const data={
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.orderType,
+                merchantId: this.merchantDetail.merchantId,
+            }
+            report_sale_modifier(data).then((res)=>{
+                const arr=[]
+                res.map((item)=>{
+                    item.modifierOptionReportVOList.map((item2)=>{
+                        arr.push({
+                            ...item2,
+                            isDel: item.isDel,
+                            modifierGroupName: item.modifierGroupName
+                        })
+                    })
+                })
+                this.tableData=arr
+            })
+        }
+    },
+    created() {
+        this.getSaleTasteLibrary()
+    }
+}
+</script>
+
+<style scoped lang="scss">
+.table-title {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+</style>

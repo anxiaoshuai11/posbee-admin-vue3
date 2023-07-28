@@ -64,8 +64,8 @@
             this.fontOption = fontOption
             this.priceOption = priceOption
             return {
-                font: this.fontOption[0],
-                price0: this.priceOption[0],
+                font: fontOption[0],
+                price0: priceOption[0],
             }
         },
         computed: {
@@ -83,12 +83,8 @@
                     if(!newVal.ticketConfig) {
                         return
                     }
-                    let ticketConfig = JSON.parse(newVal.ticketConfig)
-                    if(!ticketConfig) {
-                        return
-                    }
-                    this.font = this.fontOption.find(item => item.value === ticketConfig.other.font)
-                    this.price0 = this.priceOption.find(item => item.value === ticketConfig.other.showMealPrice0)
+                    this.font = fontOption.find(item => item.value === newVal.ticketConfig.other.font)
+                    this.price0 = priceOption.find(item => item.value === newVal.ticketConfig.other.showMealPrice0)
                 },
                 deep: true
             }

@@ -1,5 +1,5 @@
 <template>
-    <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" :cancelFun="cancelFun">
+    <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun">
         <div class="wrapper mt-40 d-flex">
             <SubNav
                 ref="subNav"

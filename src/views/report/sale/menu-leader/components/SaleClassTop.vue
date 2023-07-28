@@ -1,0 +1,96 @@
+<template>
+    <div>
+        <div class="pb-16 flex-row align-items-center justify-content-between">
+            <div class="table-title">
+                <span>{{ this.$t('saleClassTop') }}</span>
+                <span class="ml-8">(TOP10)</span>
+            </div>
+            <el-button>{{this.$t('seeMore')}}</el-button>
+        </div>
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
+            <template v-slot:cell(index)="data">
+                {{ data.index + 1 }}
+            </template>
+            <template v-slot:head(saleNum)="data">
+                <TextPopoverTips :label="data.label" value="saleClassQuantity" text-tips="mealOrderQuantityTips" />
+            </template>
+            <template v-slot:head(saleAmount)="data">
+                <TextPopoverTips :label="data.label" value="saleClassAmount" text-tips="mealSaleAmountTips" />
+            </template>
+        </b-table>
+    </div>
+</template>
+
+<script>
+import {
+    report_sale_class,
+    report_sale_meal,
+} from '@/api/modules/statement'
+import { mapState } from 'vuex'
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
+
+export default {
+    components: { TextPopoverTips },
+    props: {
+        startTime: String,
+        endTime: String,
+        orderType: String,
+    },
+    data() {
+        return {
+            tableData: [],
+            tableColumns : [
+                {
+                    key: 'index',
+                    label: '#',
+                    thStyle: {
+                        width: '40px'
+                    }
+                },
+                {
+                    key: 'saleClassName',
+                    label: this.$t('saleClassName')
+                },
+                {
+                    key: 'saleNum',
+                    label: this.$t('saleQuantity'),
+                    sortable: true
+                },
+                {
+                    key: 'saleAmount',
+                    label: this.$t('saleAmount'),
+                    sortable: true
+                }
+            ]
+        }
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+    },
+    methods: {
+        getSaleClass(){
+            const data={
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.orderType,
+                merchantId: this.merchantDetail.merchantId,
+            }
+            report_sale_class(data).then((res)=>{
+                this.tableData=res
+            })
+        }
+    },
+    created() {
+        this.getSaleClass()
+    }
+}
+</script>
+
+<style scoped lang="scss">
+.table-title {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+</style>

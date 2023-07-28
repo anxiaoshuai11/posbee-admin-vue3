@@ -3,7 +3,7 @@
         style="background-color: #ffffff"
         :visible.sync="visible"
         :title="$t('multLangImport')"
-        :cancelFun="closePopup"
+        @cancel="closePopup"
     >
         <b-row class="d-flex justify-content-center">
             <b-col lg="10" md="10" sm="12" class="pt-20">

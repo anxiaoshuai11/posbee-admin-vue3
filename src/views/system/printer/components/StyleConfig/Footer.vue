@@ -27,9 +27,9 @@
                         maxlength="300"
                     />
                     <div class="d-flex mt-40">
-                        <b-form-checkbox class="mr-20" v-if="mode === 'kitchen'" v-model="orderTypeChecked" @change="timeChangeFun">就餐方式</b-form-checkbox>
-                        <b-form-checkbox v-model="printerTimeChecked" @change="timeChangeFun">打印时间</b-form-checkbox>
-                        <b-form-checkbox class="ml-20" v-model="printerNameChecked" @change="nameChangeFun">打印机名称</b-form-checkbox>
+                        <b-form-checkbox class="mr-20" v-if="mode === 'kitchen'" v-model="printed.orderType">就餐方式</b-form-checkbox>
+                        <b-form-checkbox v-model="printed.printerTime">打印时间</b-form-checkbox>
+                        <b-form-checkbox class="ml-20" v-model="printed.printerName">打印机名称</b-form-checkbox>
                     </div>
                     <div class="d-flex align-items-center pt-20">
                         <span class="mr-20">底部留白</span>
@@ -53,6 +53,7 @@
 <script>
     import AppCollapseHeader from './AppCollapseHeader'
     import {blankOptions} from '@/dictionary/printer'
+    import {mapState} from 'vuex'
     export default {
         props: {
             mode: {
@@ -79,30 +80,35 @@
                     checked: true,
                     instructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.'
                 },
-                //打印时间
-                printerTimeChecked: true,
-                //打印机名称
-                printerNameChecked: true,
+                printed: {
+                    //打印时间
+                    printerTime: true,
+                    //打印机名称
+                    printerName: true,
+                    //就餐方式
+                    orderType: true
+                },
                 //底部留白
                 bottomBlank: this.blankOptions[0],
-                //就餐方式
-                orderTypeChecked: true
             }
         },
+        computed: {
+            ...mapState('printer', ['submitParams', 'schemeDetail']),
+        },
         watch: {
+            schemeDetail: {
+                handler(newVal) {
+                    const {extendJson} = newVal
+                    if(extendJson?.receiptImageObj) {
+                        //编辑回填
+                        this.receiptImageObj = extendJson.receiptImageObj
+                    }
+                }
+            },
             fileList(newVal) {
                 if(newVal.length) {
                     this.receiptImageObj.imageUrl = newVal[0].url
                 }
-            },
-            bottomTextObj: {
-                handler(newVal) {
-                    this.$bus.$emit('updateTicketConfig', 'footer', {
-                        bottomText: newVal.checked,
-                        bottomTextInstructions:  newVal.instructions
-                    })
-                },
-                deep: true
             },
             receiptImageObj: {
                 handler(newVal) {
@@ -110,6 +116,48 @@
                         ticketImage: newVal.checked,
                         imageUrl: newVal.imageUrl,
                         imageInstructions: newVal.instructions
+                    })
+                    let extendJson = this.submitParams?.extendJson || {}
+                    extendJson.receiptImageObj = newVal
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        extendJson
+                    })
+                },
+                deep: true
+            },
+            bottomTextObj: {
+                handler(newVal) {
+                    this.$bus.$emit('updateTicketConfig', 'footer', {
+                        bottomText: newVal.checked,
+                        bottomTextInstructions:  newVal.instructions
+                    })
+                    let extendJson = this.submitParams?.extendJson || {}
+                    extendJson.bottomTextObj = newVal
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        extendJson
+                    })
+                },
+                deep: true
+            },
+            printed: {
+                handler(newVal) {
+                    if(this.mode === 'foreground') {
+                        this.$bus.$emit('updateTicketConfig', 'footer', {
+                            printerTime: newVal.printerTime,
+                            printerName: newVal.printerName,
+                            orderType: newVal.orderType
+                        })
+                    }else if(this.mode === 'kitchen') {
+                        this.$bus.$emit('updateTicketConfig', 'footer', {
+                            printerTime: newVal.printerTime,
+                            printerName: newVal.printerName,
+                            orderType: false
+                        })
+                    }
+                    let extendJson = this.submitParams?.extendJson || {}
+                    extendJson.printed = newVal
+                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                        extendJson
                     })
                 },
                 deep: true
@@ -130,23 +178,11 @@
                     checked: false,
                     instructions: null
                 }
-            }else if(mode === 'tag') {
-
             }
         },
         methods: {
             visibleChange(val) {
                 this.contraction = val
-            },
-            timeChangeFun(val) {
-                this.$bus.$emit('updateTicketConfig', 'footer', {
-                    printerTime: val
-                })
-            },
-            nameChangeFun(val) {
-                this.$bus.$emit('updateTicketConfig', 'footer', {
-                    printerName: val
-                })
             },
             bottomBlankFun(val) {
                 this.$bus.$emit('updateTicketConfig', 'footer', {

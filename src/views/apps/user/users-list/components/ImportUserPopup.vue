@@ -1,5 +1,5 @@
 <template>
-    <PSidebar style="background-color: #ffffff" :visible.sync="visible" :title="$t('userImport')" :cancelFun="closePopup">
+    <PSidebar style="background-color: #ffffff" :visible.sync="visible" :title="$t('userImport')" @cancel="closePopup">
         <div class="pt-20 popWrp">
             <b-row class="p-0 m-0 d-flex justify-content-center">
                 <b-col lg="6" md="10" sm="12">

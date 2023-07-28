@@ -41,8 +41,8 @@
                     <div class="canvas--order--way">
                         <div v-show="order.orderSort" :style="setFontSize(order.orderSortSize)">#1</div>
                         <div v-show="order.ticketNum" :style="setFontSize(order.ticketNumSize)">DE001</div>
-                        <div class="text-right" :style="setFontSize(order.eatingWaySize)">
-                            <span v-show="order.eatingWay">Delivery</span>
+                        <div class="text-right" :style="setFontSize(order.orderTypeSize)">
+                            <span v-show="order.orderType">Delivery</span>
                         </div>
                     </div>
                     <div class="canvas--order--channel" >
@@ -303,7 +303,6 @@
                 languageOptions: [],
                 //当前选中的模块
                 curPart: null,
-                curKey: null,
                 //小票的配置
                 ticketConfig: {
                     other: {
@@ -337,14 +336,14 @@
                         showPart: true,
                         orderSort: true,
                         ticketNum: true,
-                        eatingWay: true,
+                        orderType: true,
                         //点餐渠道
                         channel: true,
                         createTime: true,
                         //订单序号
                         orderSortSize: 28,
                         ticketNumSize: 28,
-                        eatingWaySize: 28,
+                        orderTypeSize: 28,
                         zh_hans_channelSize: 16,
                         en_channelSize: 16,
                         createTimeSize: 16,
@@ -465,6 +464,7 @@
                         printerTime: true,
                         //打印机名称
                         printerName: true,
+
                         imageInstructionsSize: 16,
                         printerSize: 16,
                         bottomTextInstructionsSize: 24,
@@ -514,7 +514,7 @@
                 return !(!pay.orderSn && !pay.payStatus && !pay.payType && !pay.barCode)
             },
             canvasStyle() {
-                const {ticketConfig} = this.ticketConfig
+                const {ticketConfig} = this
                 let topBlank = ticketConfig?.merchant.topBlank || 0
                 let bottomBlank = ticketConfig?.footer.bottomBlank || 0
                 return `padding-top: ${topBlank * 20}px;padding-bottom: ${bottomBlank * 20}px`
@@ -532,11 +532,7 @@
             schemeDetail: {
                 handler(newVal) {
                     if(newVal.ticketConfig) {
-                        let obj = JSON.parse(newVal.ticketConfig)
-                        if(obj) {
-                            this.ticketConfig = obj
-                            return
-                        }
+                        this.ticketConfig = newVal.ticketConfig
                     }
                     this.$store.commit('printer/SUBMIT_PARAMS', {
                         ticketConfig: this.ticketConfig
@@ -618,7 +614,7 @@
                         this.ticketConfig[curPart.type].ticketNumSize = curPart.defaultSize_1 * changeVal
                         this.ticketConfig[curPart.type].createTimeSize = curPart.defaultSize_2 * changeVal
                         //字号受到多个语言的控制
-                        this.ticketConfig[curPart.type].eatingWaySize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].orderTypeSize = curPart.defaultSize_1 * changeVal
                         this.ticketConfig[curPart.type].zh_hans_channelSize = curPart.defaultSize_2 * changeVal
                         this.ticketConfig[curPart.type].en_channelSize = curPart.defaultSize_2 * changeVal
                     } else if (curPart.type === 'user') {

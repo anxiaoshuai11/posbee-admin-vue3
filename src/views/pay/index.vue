@@ -38,15 +38,16 @@ export default {
     },
     created() {
         this.activeIndex = this.$route.params?.tabIndex
-    },
-    beforeRouteEnter(to, from, next) {
-        if (from.name === 'product-recommend' || from.name === "product-list") {
-            next(vm => {
-                vm.$children[3].$refs.taxPopup.visible = true
-            })
-        }
-        next()
     }
+    // beforeRouteEnter(to, from, next) {
+    //     if (from.name === 'product-recommend' || from.name === "product-list") {
+    //         next(vm => {
+    //             // vm.$children[3].$refs.taxPopup.visible = true
+
+    //         })
+    //     }
+    //     next()
+    // }
 }
 
 </script>

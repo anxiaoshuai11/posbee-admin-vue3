@@ -279,7 +279,9 @@ export default {
             if (this.merchantDetail.state === 'OH') {
                 this.taxType = '2'
             }
-            this.$refs.taxPopup.visible = true
+            this.$store.commit('taxList/SET_ACTION_POPUP', {
+                visible: true
+            })
         },
         waitSwitchChange(type, val) {
             if (type === 'tip') {

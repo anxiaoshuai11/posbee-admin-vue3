@@ -2,7 +2,7 @@
     <PSidebar
         :visible.sync="actionPopup.visible"
         :title="popupTitle"
-        :cancelFun="cancelFun"
+        @cancel="cancelFun"
         router=""
     >
         <div class="wrapper mt-40 d-flex">
