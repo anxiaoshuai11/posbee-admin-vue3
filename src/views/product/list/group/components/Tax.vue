@@ -33,14 +33,16 @@
             >
                 <span>{{item.taxName}} </span>
                 <!--统一税-->
-                <span v-if="!item.isTaxExempt && item.type === 1">({{item.taxRate}}%)</span>
+                <span v-if="!item.isTaxExempt && item.type === 1">({{ parseFloat((item.taxRate * 100).toFixed(10)) }}%)</span>
                 <!--按就餐方式区分-->
                 <span v-if="!item.isTaxExempt && item.type === 2">
-                    ( {{ $t('dine') }}: {{item.dineInRate}}%， {{ $t('pickupAndCar') }}: {{item.pickupRate}}%， {{ $t('delivery') }} : {{item.deliveryRate}}%)
+                    ( {{ $t('dine') }}: {{parseFloat((item.dineInRate * 100).toFixed(10))}}%， {{ $t('pickupAndCar') }}: {{parseFloat((item.pickupRate * 100).toFixed(10))}}%， {{ $t('delivery') }} : {{parseFloat((item.deliveryRate * 100).toFixed(10)) }}%)
                 </span>
             </b-form-checkbox>
         </div>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
+          <!-- 编辑税 -->
+        <TaxPopup ref="taxPopup" :verifyCode="verifyCode" :taxType="taxType"></TaxPopup>
     </div>
 </template>
 
@@ -48,8 +50,12 @@
     import {paymant_setting_tax} from '@/api/modules/product'
     import {mapState} from 'vuex'
     import i18n from '@/libs/i18n'
+    import TaxPopup from '../../../../pay/tax-others/components/TaxPopup.vue'
 
     export default {
+        components: {
+            TaxPopup
+        },
         props: {
             initData: {
                 type: Object,
@@ -68,12 +74,14 @@
                     //税收独立配置
                     taxIds: []
                 },
-                taxListMap: []
+                taxListMap: [],
+                verifyCode:'',
+                taxType:''
             }
         },
         computed: {
             ...mapState('user', ['merchantDetail']),
-            ...mapState('groupList', ['actionPopup']),
+            ...mapState('taxList', ['actionPopup']),
             //免税的id
             isTaxExemptId() {
                 let obj = this.taxListMap.find(item => item.isTaxExempt === 1)
@@ -90,7 +98,12 @@
                 this.taxForm.taxIds = list.map(item => {
                     return item.taxId
                 })
-            }
+            },
+            'actionPopup.visible'(newVal) {
+                if (!newVal) {
+                    this.taxListMapFun()
+                }
+            },
         },
         methods: {
             resetData() {
@@ -101,6 +114,7 @@
                 paymant_setting_tax({
                     merchantId: this.merchantDetail.merchantId
                 }).then(res => {
+                    this.taxType = res.taxType
                     this.taxListMap = res.taxListMap[res.taxType] || []
                 })
             },
@@ -112,23 +126,14 @@
                 }
             },
             manageTaxFun() {
-                this.$bus.$emit('confirmModal', {
-                    visible: true,
-                    // `<div class="font-weight-bolder">确认要离开该界面？</div><div class="mt-20">如果要离开该界面，将不会保存您的以上修改。</div>
-                    content: `<div class="font-weight-bolder">${this.$t('leavePage')}</div><div class="mt-20">${this.$t('leaveNOSave')}</div>`,
-                    confirmCallback: ({hideModal}) => {
-                        hideModal()
-                        this.$refs.PswAuthModal.visible = true
-                    }
-                })
+                this.$refs.PswAuthModal.visible = true
             },
             checkSuccessFun(val) {
                 if(val) {
-                    this.$router.push({
-                        name: 'pay-set',
-                        params: {
-                            tabIndex: 1
-                        }
+                    this.verifyCode = val
+
+                    this.$store.commit('taxList/SET_ACTION_POPUP', {
+                        visible: true
                     })
                 }
             }
