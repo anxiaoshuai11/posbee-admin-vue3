@@ -106,6 +106,9 @@ export default {
 
         },
         handleConfirm() {
+            let input = document.getElementById('pac-input')
+            this.currentPlace = this.currentPlace ? this.currentPlace : input.value
+
             this.$emit('handleConfirm', this.currentPlace)
         }
     }

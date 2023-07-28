@@ -321,8 +321,9 @@ export default {
         },
         handleConfirm(val) {
             if (val) {
-                this.form.address = val.formatted_address
-                let obj = val?.address_components.find(e => e.types[0] == "administrative_area_level_1")
+                this.form.address = val.formatted_address ? val.formatted_address : val
+
+                let obj = val.address_components? val.address_components.find(e => e.types[0] == "administrative_area_level_1") : undefined
                 if (obj != undefined) {
                     this.form.state = obj.short_name
                 }

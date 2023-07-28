@@ -16,7 +16,7 @@
 
 <script>
     import {mapState} from 'vuex'
-    import {printing_list} from '@/api/modules/print'
+    import {printing_list} from '@/api/modules/printer'
 
     export default {
         props: {
