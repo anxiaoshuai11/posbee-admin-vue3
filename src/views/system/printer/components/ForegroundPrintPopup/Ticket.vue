@@ -318,7 +318,6 @@
                         name: true,
                         address: true,
                         mobile: true,
-                        orderNum: true,
                         //店名
                         nameSize: 28,
                         //地址

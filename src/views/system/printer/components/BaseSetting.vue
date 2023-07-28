@@ -151,6 +151,8 @@
                     name="online-order"
                     switch
                     inline
+                    v-model="orderOnlinePrinter"
+                    @change="orderOnlinePrinterChange"
                 >
                 </b-form-checkbox>
                 <b-popover
@@ -170,6 +172,8 @@
                     name="print-image"
                     switch
                     inline
+                    v-model="pictureMode"
+                    @change="pictureModeChange"
                 >
                 </b-form-checkbox>
                 <b-popover
@@ -218,7 +222,7 @@
                             <span class="ml-40">签字栏下划线展示</span>
                             <b-form-checkbox
                                 class="ml-20"
-                                v-model="item.checked"
+                                v-model="item.switched"
                                 name="print-image"
                                 switch
                                 inline
@@ -279,6 +283,10 @@
                 //小票
                 receiptIds: undefined,
                 receiptOptions: [],
+                //线上打印订单
+                orderOnlinePrinter: false,
+                //图片模式
+                pictureMode: false
             }
         },
         computed:  {
@@ -390,6 +398,20 @@
             },
             deleteLanguageFun(index) {
                 this.language.splice(index, 1)
+            },
+            orderOnlinePrinterChange(val) {
+                let extendJson = this.submitParams?.extendJson || {}
+                extendJson.orderOnlinePrinter = val
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
+            },
+            pictureModeChange(val) {
+                let extendJson = this.submitParams?.extendJson || {}
+                extendJson.pictureMode = val
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
             }
         }
     }
