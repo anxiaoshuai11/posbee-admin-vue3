@@ -1173,6 +1173,15 @@
     "tasteName": "口味加料库名称",
     "deleted": "已删除",
     "saleClassTop": "销售分类销售排行榜",
-    "saleClassName": "销售分类名称"
+    "saleClassName": "销售分类名称",
+    "mealOrderDetail": "餐品订单明细",
+    "initMealName": "餐品名称(原)",
+    "initMenuGroup": "菜单/分组(原)",
+    "unitPrice": "单价",
+    "mealAmount": "餐品金额",
+    "modifierAmount": "口味加料金额",
+    "unitPriceTips": "购买餐品时餐品的单价",
+    "tasteOrderDetail": "口味加料订单明细",
+    "mealAnalysis": "菜单分析-餐品"
 }
 

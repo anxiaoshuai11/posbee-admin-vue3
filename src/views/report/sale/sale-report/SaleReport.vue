@@ -4,7 +4,7 @@
         <div class="w-full">
             <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
                 <SubTitle :title="$t('salesReport')"></SubTitle>
-                <el-button type="primary" @click="exportOverview">{{$t('export')}}</el-button>
+                <el-button type="success" @click="exportOverview">{{$t('export')}}</el-button>
             </div>
             <div class="line"></div>
             <div class="default-card">
@@ -96,7 +96,7 @@ import { formatAMPM, timeCount } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
-import { export_report_overview } from '@/api/modules/statement'
+import { export_report_overview } from '@/api/modules/report'
 import OverView from './components/OverView.vue'
 import PayMethod from './components/PayMethod.vue'
 import EatWay from './components/EatWay.vue'

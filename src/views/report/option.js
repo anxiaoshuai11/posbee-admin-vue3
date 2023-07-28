@@ -38,7 +38,7 @@ export const reportOption = [
             {
                 label: 'foodAnalysis',
                 remark: 'template.foodAnalysis',
-                name: 'account',
+                name: 'meal-analysis',
                 icon: 'meal'
             },
             {

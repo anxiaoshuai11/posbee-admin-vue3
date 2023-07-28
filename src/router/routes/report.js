@@ -30,7 +30,16 @@ export default [
     {
         path: '/report/menu-leader',
         name: 'menu-leader',
-        component: () => import('@/views/report/sale/menu-leader/MenuLeader.vue'),
+        component: () => import('@/views/report/menu/menu-leader/MenuLeader.vue'),
+        meta: {
+            resource: 'product-recommend',
+            contentClass: 'bg-FAFAFA',
+        }
+    },
+    {
+        path: '/report/meal-analysis',
+        name: 'meal-analysis',
+        component: () => import('@/views/report/menu/meal/MealAnalysis.vue'),
         meta: {
             resource: 'product-recommend',
             contentClass: 'bg-FAFAFA',

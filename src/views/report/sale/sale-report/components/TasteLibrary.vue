@@ -46,7 +46,7 @@
 <script>
 import {
     report_sale_modifier,
-} from '@/api/modules/statement'
+} from '@/api/modules/report'
 import { mapState } from 'vuex'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 

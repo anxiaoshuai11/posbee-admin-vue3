@@ -4,7 +4,7 @@
         <div class="w-full">
             <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
                 <SubTitle :title="$t('salesChart')"></SubTitle>
-                <el-button type="primary" @click="exportSaleChart">{{ $t('export') }}</el-button>
+                <el-button type="success" @click="exportSaleChart">{{ $t('export') }}</el-button>
             </div>
         </div>
         <div class="line"></div>
@@ -103,7 +103,7 @@
 import { shortcuts, reportOption } from '../../option'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
-import { export_report_sale_chart, report_sale_chart } from '@/api/modules/statement'
+import { export_report_sale_chart, report_sale_chart } from '@/api/modules/report'
 import { exportFileFun } from '@/utils/export'
 import { formatAMPM } from '@/utils/time'
 import ColumnAndLine from './components/ColumnAndLine.vue'

@@ -19,7 +19,7 @@
 </template>
 
 <script>
-import { report_sale_card } from '@/api/modules/statement'
+import { report_sale_card } from '@/api/modules/report'
 import { mapState } from 'vuex'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 

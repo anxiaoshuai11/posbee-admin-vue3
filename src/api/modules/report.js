@@ -119,3 +119,60 @@ export function export_report_menu_rank(params) {
         responseType: 'blob'
     })
 }
+
+//餐品订单明细 /report/meal/info
+export function report_meal_info(params) {
+    return request({
+        url: `report/meal/info`,
+        method: 'get',
+        params,
+    })
+}
+
+//导出餐品订单明细 /report/export/single/meal/analysis
+export function export_report_meal_info(params) {
+    return request({
+        url: `report/export/menu/rank`,
+        method: 'get',
+        params,
+        responseType: 'blob'
+    })
+}
+
+//口味加料订单明细 /report/modifier/single
+export function report_taste_info(params) {
+    return request({
+        url: `report/modifier/single`,
+        method: 'get',
+        params,
+    })
+}
+
+//导出口味加料订单明细 /report/export/single/modifier/analysis
+export function export_report_taste_info(params) {
+    return request({
+        url: `report/export/single/modifier/analysis`,
+        method: 'get',
+        params,
+        responseType: 'blob'
+    })
+}
+
+//获取菜单分析-餐品 /report/sale/meal/list
+export function report_sale_meal_list(data) {
+    return request({
+        url: 'report/sale/meal/list',
+        method: 'post',
+        data,
+    })
+}
+
+//导出菜单分析-餐品 /report/export/meal/analysis
+export function export_report_meal_analysis(params) {
+    return request({
+        url: `report/export/meal/analysis`,
+        method: 'get',
+        params,
+        responseType: 'blob'
+    })
+}

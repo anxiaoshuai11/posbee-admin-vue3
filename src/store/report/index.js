@@ -1,12 +1,32 @@
 export default {
     namespaced: true,
     state: {
-      modal:'list'
+        modal: 'list',
+        mealDetail: {
+            visible: false,
+            mealId: undefined,
+            orderType: undefined,
+            startTime: 0,
+            endTime: 0
+        },
+        tasteDetail: {
+            visible: false,
+            optionId: undefined,
+            orderType: undefined,
+            startTime: 0,
+            endTime: 0
+        }
     },
     getters: {},
     mutations: {
-      UPDATE_Modal(state, modal) {
-        state.modal=modal
-      }
+        UPDATE_Modal(state, modal) {
+            state.modal = modal
+        },
+        SET_MEAL_DETAIL(state, mealDetail){
+            state.mealDetail=mealDetail
+        },
+        SET_TASTE_DETAIL(state, tasteDetail){
+            state.tasteDetail=tasteDetail
+        }
     },
-  }
+}

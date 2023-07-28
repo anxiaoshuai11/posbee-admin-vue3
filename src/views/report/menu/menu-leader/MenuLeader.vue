@@ -4,7 +4,7 @@
         <div class="w-full">
             <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
                 <SubTitle :title="$t('menuLeaderboard')"></SubTitle>
-                <el-button type="primary" @click="exportMenuRank">{{$t('export')}}</el-button>
+                <el-button type="success" @click="exportMenuRank">{{$t('export')}}</el-button>
             </div>
             <div class="line"></div>
             <div class="default-card">
@@ -52,10 +52,15 @@
                 </b-form>
             </div>
             <div class="default-card p-md-40 p-lg-20 w-full mt-16">
-                <MealSaleTop ref="meal" />
-                <TasteSaleTop ref="taste" />
-                <SaleClassTop ref="saleClass" />
+                <MealSaleTop ref="meal" :end-time="endTime"
+                             :start-time="startTime"  :order-type="mealtype"/>
+                <TasteSaleTop ref="taste" :end-time="endTime"
+                              :start-time="startTime"  :order-type="mealtype"/>
+                <SaleClassTop ref="saleClass" :end-time="endTime"
+                              :start-time="startTime"  :order-type="mealtype"/>
             </div>
+            <MealDetailPopup />
+            <TasteDetailPopup />
         </div>
     </div>
 </template>
@@ -66,13 +71,16 @@ import { formatAMPM, timeCount } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
-import { export_report_menu_rank } from '@/api/modules/statement'
-import SaleClassTop from '@/views/report/sale/menu-leader/components/SaleClassTop.vue'
-import TasteSaleTop from '@/views/report/sale/menu-leader/components/TasteSaleTop.vue'
-import MealSaleTop from '@/views/report/sale/menu-leader/components/MealSaleTop.vue'
+import { export_report_menu_rank } from '@/api/modules/report'
+import CardType from '@/views/report/sale/sale-report/components/CardType.vue'
+import MealDetailPopup from '@/views/report/components/MealDetailPopup.vue'
+import TasteDetailPopup from '@/views/report/components/TasteDetailPopup.vue'
+import SaleClassTop from '@/views/report/menu/menu-leader/components/SaleClassTop.vue'
+import TasteSaleTop from '@/views/report/menu/menu-leader/components/TasteSaleTop.vue'
+import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue'
 
 export default {
-    components: { SaleClassTop, TasteSaleTop, MealSaleTop },
+    components: { TasteDetailPopup, MealDetailPopup, CardType, SaleClassTop, TasteSaleTop, MealSaleTop },
     mixins: [orderAllStatus],
     data() {
         return {

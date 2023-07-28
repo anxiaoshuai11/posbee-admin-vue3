@@ -33,7 +33,7 @@
                 <TextPopoverTips :label="data.label" value="tasteSaleAmount" text-tips="tasteSaleAmountTips" />
             </template>
             <template #cell(actions)="{ item }">
-                <b-button variant="flat-primary" class="p-0">{{ $t('detail') }}</b-button>
+                <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{ $t('detail') }}</b-button>
             </template>
         </b-table>
     </div>
@@ -42,7 +42,7 @@
 <script>
 import {
     report_sale_modifier,
-} from '@/api/modules/statement'
+} from '@/api/modules/report'
 import { mapState } from 'vuex'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 
@@ -117,6 +117,15 @@ export default {
                     })
                 })
                 this.tableData=arr
+            })
+        },
+        openDetail(item){
+            this.$store.commit('report/SET_TASTE_DETAIL', {
+                visible: true,
+                optionId: item.optionId,
+                orderType: this.orderType,
+                startTime: this.startTime,
+                endTime: this.endTime
             })
         }
     },

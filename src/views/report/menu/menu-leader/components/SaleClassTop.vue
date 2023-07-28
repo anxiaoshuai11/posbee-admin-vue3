@@ -2,7 +2,7 @@
     <div>
         <div class="pb-16 flex-row align-items-center justify-content-between">
             <div class="table-title">
-                <span>{{ this.$t('mealSaleTop') }}</span>
+                <span>{{ this.$t('saleClassTop') }}</span>
                 <span class="ml-8">(TOP10)</span>
             </div>
             <el-button>{{this.$t('seeMore')}}</el-button>
@@ -11,17 +11,11 @@
             <template v-slot:cell(index)="data">
                 {{ data.index + 1 }}
             </template>
-            <template v-slot:head(unitPrice)="data">
-                <TextPopoverTips :label="data.label" value="cost" text-tips="costTips" />
-            </template>
             <template v-slot:head(saleNum)="data">
-                <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="mealOrderQuantityTips" />
+                <TextPopoverTips :label="data.label" value="saleClassQuantity" text-tips="mealOrderQuantityTips" />
             </template>
-            <template v-slot:head(totalAmount)="data">
-                <TextPopoverTips :label="data.label" value="mealSaleAmount" text-tips="mealSaleAmountTips" />
-            </template>
-            <template #cell(actions)="{ item }">
-                <b-button variant="flat-primary" class="p-0">{{ $t('detail') }}</b-button>
+            <template v-slot:head(saleAmount)="data">
+                <TextPopoverTips :label="data.label" value="saleClassAmount" text-tips="mealSaleAmountTips" />
             </template>
         </b-table>
     </div>
@@ -29,8 +23,9 @@
 
 <script>
 import {
+    report_sale_class,
     report_sale_meal,
-} from '@/api/modules/statement'
+} from '@/api/modules/report'
 import { mapState } from 'vuex'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 
@@ -53,12 +48,8 @@ export default {
                     }
                 },
                 {
-                    key: 'name',
-                    label: this.$t('mealName')
-                },
-                {
-                    key: 'unitPrice',
-                    label: this.$t('cost')
+                    key: 'saleClassName',
+                    label: this.$t('saleClassName')
                 },
                 {
                     key: 'saleNum',
@@ -66,13 +57,9 @@ export default {
                     sortable: true
                 },
                 {
-                    key: 'totalAmount',
+                    key: 'saleAmount',
                     label: this.$t('saleAmount'),
                     sortable: true
-                },
-                {
-                    key: 'actions',
-                    label: this.$t('actions'),
                 }
             ]
         }
@@ -81,20 +68,20 @@ export default {
         ...mapState('user', ['merchantDetail']),
     },
     methods: {
-        getSaleMeal(){
+        getSaleClass(){
             const data={
                 startTime: this.startTime,
                 endTime: this.endTime,
                 orderType: this.orderType,
                 merchantId: this.merchantDetail.merchantId,
             }
-            report_sale_meal(data).then((res)=>{
+            report_sale_class(data).then((res)=>{
                 this.tableData=res
             })
         }
     },
     created() {
-        this.getSaleMeal()
+        this.getSaleClass()
     }
 }
 </script>
