@@ -182,7 +182,7 @@
 
 <script>
     import ActionsModal from '../../../sales/components/ActionsModal'
-    import {printing_list} from '@/api/modules/print'
+    import {printing_list} from '@/api/modules/printer'
     import {positiveInteger} from '@/utils/validators'
     import {mapState} from 'vuex'
     import {

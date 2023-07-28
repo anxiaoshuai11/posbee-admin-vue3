@@ -1,7 +1,7 @@
 import {language_list} from '@/api/modules/language'
 import {
     printing_detail
-} from '@/api/modules/print'
+} from '@/api/modules/printer'
 import $store from '@/store/index'
 
 export default {

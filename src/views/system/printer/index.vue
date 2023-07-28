@@ -49,7 +49,7 @@
         printing_list,
         printing_remove,
         printing_copy
-    } from '@/api/modules/print'
+    } from '@/api/modules/printer'
     import {typeOption, diningStyleOption} from '@/dictionary/printer'
 
     export default {
