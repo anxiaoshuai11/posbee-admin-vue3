@@ -14,7 +14,9 @@ export default {
         //方案的详情
         schemeDetail: {},
         //当前方案的id
-        schemeId: null
+        schemeId: null,
+        //当前编辑弹窗默认的activeIndex
+        defaultActiveIndex: 0
     },
     getters: {
 
@@ -24,8 +26,13 @@ export default {
             state.languageList = languageList
         },
         SUBMIT_PARAMS(state, submitParams) {
-            for (let key in submitParams) {
-                state.submitParams[key] = submitParams[key]
+            let list = Object.keys(submitParams)
+            if(list.length === 0) {
+                state.submitParams = {}
+            }else {
+                for (let key in submitParams) {
+                    state.submitParams[key] = submitParams[key]
+                }
             }
         },
         SCHEME_DETAIL(state, schemeDetail) {
@@ -33,6 +40,9 @@ export default {
         },
         SCHEME_ID(state, schemeId) {
             state.schemeId = schemeId
+        },
+        DEFAULT_ACTIVE_INDEX(state, defaultActiveIndex) {
+            state.defaultActiveIndex = defaultActiveIndex
         }
     },
     actions: {

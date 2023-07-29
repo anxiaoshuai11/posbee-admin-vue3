@@ -82,9 +82,12 @@
         created() {
             this.productPrintingList()
             this.$bus.$on('productPrintingList', this.productPrintingList)
+            //根据方案类型打开对于的样式配置弹窗
+            this.$bus.$on('styleConfigPopup', this.openPopup)
         },
         beforeDestroy() {
             this.$bus.$off('productPrintingList')
+            this.$bus.$off('styleConfigPopup')
         },
         methods: {
             productPrintingList() {
@@ -168,7 +171,7 @@
                     }
                 })
             },
-            editFun(val) {
+            openPopup(val) {
                 this.$store.commit('printer/SCHEME_ID', val.id)
                 if(val.type === 1) {
                     this.$refs['ForegroundPrintPopup'].visible = true
@@ -177,6 +180,10 @@
                 }else if(val.type === 3) {
                     this.$refs['TagPrintPopup'].visible = true
                 }
+            },
+            editFun(val) {
+                this.$store.commit('printer/DEFAULT_ACTIVE_INDEX', 0)
+                this.openPopup(val)
             }
         }
     }

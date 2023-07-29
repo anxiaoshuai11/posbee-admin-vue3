@@ -64,7 +64,7 @@
             }
         },
         computed: {
-            ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail']),
+            ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail', 'defaultActiveIndex']),
             sliderTitle() {
                 return this.schemeDetail?.name || ''
             }
@@ -74,7 +74,7 @@
                 if(!newVal) {
                     return
                 }
-                this.activeIndex = 0
+                this.activeIndex = this.defaultActiveIndex
                 if(this.schemeId) {
                     this.$store.dispatch('printer/printingDetail').then(() => {
                         this.$refs['BaseSetting'].resetData()
