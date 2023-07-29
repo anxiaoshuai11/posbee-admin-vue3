@@ -89,14 +89,14 @@
         },
         methods: {
             fontChangeFun(val) {
-                this.$bus.$emit('updateTicketConfig', 'other', {
+                this.$bus.$emit('updateTagTicketConfig', 'other', {
                     font: val.value
                 })
             },
             checkChangeFun(val) {
                 //通过遍历直接判断当前的字段是否在勾选的列表中
                 tagTicketOptions.map(item => {
-                    this.$bus.$emit('updateTicketConfig', item.type, {
+                    this.$bus.$emit('updateTagTicketConfig', item.type, {
                         [item.value]: val.includes(item.value)
                     })
                 })
