@@ -5,7 +5,7 @@
                 <span>{{ this.$t('mealSaleTop') }}</span>
                 <span class="ml-8">(TOP10)</span>
             </div>
-            <el-button>{{this.$t('seeMore')}}</el-button>
+            <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>
         <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
             <template v-slot:cell(index)="data">
@@ -99,6 +99,11 @@ export default {
                 orderType: this.orderType,
                 startTime: this.startTime,
                 endTime: this.endTime
+            })
+        },
+        goRouter(){
+            this.$router.push({
+                name:'meal-analysis'
             })
         }
     },

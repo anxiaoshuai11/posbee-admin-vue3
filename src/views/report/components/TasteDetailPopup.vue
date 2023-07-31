@@ -5,13 +5,13 @@
             <div class="pt-20 px-16">
                 <div class="flex-row align-items-center justify-content-between">
                     <div class="flex-column">
-                        <div class="mealName">{{ resultData.mealName }}</div>
+                        <div class="mealName">{{ resultData.optionName }}</div>
                         <div class="timeDay color999 py-12">
                             {{ mealType }}
                             {{ formatAMPM(tasteDetail.startTime,'yyyy/MM/dd hh:mm AM/PM') }}-{{ formatAMPM(tasteDetail.endTime,'yyyy/MM/dd hh:mm AM/PM') }}
                         </div>
                         <div class="price">
-                            <TextPopoverTips :label="resultData.currentPrice" value="currentPrice" text-tips="costTips"/>
+                            <TextPopoverTips :label="resultData.currentPrice" value="currentPriceTaste" text-tips="newCostTips"/>
                         </div>
                     </div>
                     <el-button type="success" @click="exportMealInfo">{{$t('export')}}</el-button>
@@ -35,13 +35,13 @@
                             {{formatAMPM(item.createTime,'yyyy/MM/dd hh:mm AM/PM')}}
                         </template>
                         <template v-slot:head(unitPrice)="data">
-                            <TextPopoverTips :label="data.label" value="unitPrice" text-tips="unitPriceTips"/>
+                            <TextPopoverTips :label="data.label" value="tasteUnitPriceTips" text-tips="tasteUnitPriceTips"/>
                         </template>
-                        <template v-slot:head(quantity)="data">
-                            <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="mealOrderQuantityTips"/>
+                        <template v-slot:head(saleNum)="data">
+                            <TextPopoverTips :label="data.label" value="tasteSaleQuantityTips" text-tips="tasteSaleQuantityTips"/>
                         </template>
                         <template v-slot:head(totalAmount)="data">
-                            <TextPopoverTips :label="data.label" value="totalAmount" text-tips="mealSaleAmountTips"/>
+                            <TextPopoverTips :label="data.label" value="tasteAmountTips" text-tips="tasteAmountTips"/>
                         </template>
                     </b-table>
                 </div>
@@ -87,31 +87,20 @@ export default {
                     label: this.$t('orderNumber'),
                 },
                 {
-                    key: 'mealName',
-                    label: this.$t('initMealName'),
+                    key: 'groupName',
+                    label: this.$t('tasteOptionsName')
                 },
                 {
-                    key: 'menuGroupName',
-                    label: this.$t('initMenuGroup'),
-                    thStyle: {
-                        width: '300px'
-                    }
+                    key: 'optionName',
+                    label: this.$t('tasteName')
                 },
                 {
                     key: 'unitPrice',
                     label: this.$t('unitPrice'),
                 },
                 {
-                    key: 'quantity',
+                    key: 'saleNum',
                     label: this.$t('saleQuantity'),
-                },
-                {
-                    key: 'mealAmount',
-                    label: this.$t('mealAmount')
-                },
-                {
-                    key: 'modifierAmount',
-                    label: this.$t('modifierAmount'),
                 },
                 {
                     key: 'totalAmount',
@@ -129,22 +118,27 @@ export default {
             })
         },
         getTasteInfo(optionId) {
-            report_taste_info({ optionId, ...this.pagination })
-                .then((res) => {
+            report_taste_info({
+                optionId,
+                startTime: this.tasteDetail.startTime,
+                endTime: this.tasteDetail.endTime,
+                orderType: this.tasteDetail.orderType ? this.tasteDetail.orderType : '',
+                ...this.pagination,
+            }).then((res) => {
                     this.resultData = res
-                    this.tableData = res.reportSingleMealVOList.list
-                    this.total = res.reportSingleMealVOList.total
+                    this.tableData = res.singleModifierList.list
+                    this.total = res.singleModifierList.total
                 })
         },
         paginationFun(val) {
             this.pagination = val
-            this.getMealInfo(this.tasteDetail.optionId)
+            this.getTasteInfo(this.tasteDetail.optionId)
         },
         exportMealInfo(){
             const params={
                 startTime: this.tasteDetail.startTime,
                 endTime: this.tasteDetail.endTime,
-                orderType: this.tasteDetail.orderType,
+                orderType: this.tasteDetail.orderType ? this.tasteDetail.orderType : '',
                 optionId: this.tasteDetail.optionId,
             }
             export_report_taste_info(params).then(response => {

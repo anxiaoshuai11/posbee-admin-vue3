@@ -44,7 +44,7 @@ export const reportOption = [
             {
                 label: 'tasteAnalysis',
                 remark: 'template.tasteAnalysis',
-                name: 'account',
+                name: 'taste-analysis',
                 icon: 'bottle'
             },
             {
