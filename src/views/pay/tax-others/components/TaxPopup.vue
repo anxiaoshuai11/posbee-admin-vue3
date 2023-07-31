@@ -189,16 +189,6 @@ import {
   payment_tax_delete
 } from '@/api/modules/pay'
 export default {
-  props: {
-    taxType: {
-      type: [Number, String],
-      default: 1
-    },
-    verifyCode: {
-      type: String,
-      default: ''
-    }
-  },
   data() {
     this.taxTableColumns1 = [
       { key: 'index', label: '#' },
@@ -257,17 +247,15 @@ export default {
     this.getTax()
   },
   watch: {
-    'actionPopup.visible'(newVal) {
+    actionPopup(newVal) {
       if (newVal) {
         this.visibleOpenTime = new Date().getTime()
         this.selectTypeChange(this.taxType)
-        this.type = this.taxType
-        console.log(newVal,'!!!!popup页接收==', this.type, this.taxType, '===verifyCode', this.verifyCode);
+        this.type = newVal.taxType
+        this.authCode = newVal.verifyCode
+        // console.log(newVal, '!!!!popup页接收==');
       }
     },
-    verifyCode(newVal) {
-      this.authCode = newVal
-    }
   },
   methods: {
     getTax() {
@@ -451,7 +439,7 @@ export default {
                 this.$store.commit('taxList/SET_ACTION_POPUP', {
                   visible: false
                 })
-              
+
                 this.$parent.getList({ merchantId: this.userInfo.merchantId })
 
 
@@ -498,7 +486,7 @@ export default {
                 this.$store.commit('taxList/SET_ACTION_POPUP', {
                   visible: false
                 })
-                
+
                 this.$parent.getList({ merchantId: this.userInfo.merchantId })
               })
             },

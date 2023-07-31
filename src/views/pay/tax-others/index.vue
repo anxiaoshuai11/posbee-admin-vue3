@@ -39,7 +39,7 @@
                         <b-tbody>
                             <b-tr v-for="(item, index) in taxTable" :key="index">
                                 <b-td>{{ item.taxName }}</b-td>
-                                <b-td v-if="taxType === 1">{{ item.taxRate  }}%</b-td>
+                                <b-td v-if="actionPopup.taxType === 1">{{ item.taxRate }}%</b-td>
                                 <b-td v-else>
                                     {{ $t('dine') }} {{ item.dineInRate }} %,
                                     {{ $t('pickupAndCar') }}{{ item.pickupRate }} %,
@@ -137,7 +137,8 @@
         <!-- 密码验证 -->
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkPswSuccessFun" @onError=""></PswAuthModal>
         <!-- 编辑税 -->
-        <TaxPopup ref="taxPopup" :taxType.sync="taxType" :verifyCode="verifyCode" ></TaxPopup>
+        <!-- <TaxPopup ref="taxPopup" :taxType.sync="taxType" :verifyCode="verifyCode" ></TaxPopup> -->
+        <TaxPopup></TaxPopup>
         <!-- 编辑小费 -->
         <TipModal ref="tipModal" @confirm="tipModalConfirm"></TipModal>
         <!-- 编辑打包费 -->
@@ -182,10 +183,10 @@ export default {
             { key: 'actions', label: this.$t('actions') },
         ]
         return {
-            packageData:null,
+            packageData: null,
             taxType: 1,
-            // 密码验证成功后返回的code
-            verifyCode: '',
+            // // 密码验证成功后返回的code
+            // verifyCode: '',
             password: '',
             //税名称
             name: 'Other Fee',
@@ -200,6 +201,7 @@ export default {
     computed: {
         ...mapState('user', ['userInfo', 'merchantDetail']),
         ...mapState('pay', ['list']),
+        ...mapState('taxList', ['actionPopup']),
     },
     watch: {
         list(newVal) {
@@ -220,23 +222,27 @@ export default {
         getSetting(newVal) {
             let { packFeeVO, taxVO, tipVO, transactionFeeName } = newVal ? newVal : this.list
             this.name = transactionFeeName
+
             if (taxVO?.taxType === 1) {
                 this.taxTable = taxVO.taxListMap[1].map(item => {
-                    item.taxRate =  parseFloat((item.taxRate * 100).toFixed(10))
+                    item.taxRate = parseFloat((item.taxRate * 100).toFixed(10))
                     return item
                 })
             } else {
                 this.taxTable = taxVO.taxListMap[2].map(item => {
-                    item.dineInRate =  parseFloat((item.dineInRate * 100).toFixed(10))
-                    item.pickupRate =  parseFloat((item.pickupRate * 100).toFixed(10))
-                    item.deliveryRate =  parseFloat((item.deliveryRate * 100).toFixed(10))
+                    item.dineInRate = parseFloat((item.dineInRate * 100).toFixed(10))
+                    item.pickupRate = parseFloat((item.pickupRate * 100).toFixed(10))
+                    item.deliveryRate = parseFloat((item.deliveryRate * 100).toFixed(10))
                     return item
                 })
             }
             this.taxType = taxVO.taxType
+            this.$store.commit('taxList/SET_ACTION_POPUP', {
+                taxType: taxVO.taxType
+            })
             if (tipVO) {
                 let objK = Object.keys(JSON.parse(tipVO.deliveryOption)).toString().split(',')
-                
+
                 objK = objK.map(el => {
                     el = el.split('_')[0]
 
@@ -275,12 +281,16 @@ export default {
         },
         //编辑税 - 密码验证
         checkPswSuccessFun(res) {
-            this.verifyCode = res
             if (this.merchantDetail.state === 'OH') {
+                this.$store.commit('taxList/SET_ACTION_POPUP', {
+                    taxType: '2'
+                })
                 this.taxType = '2'
             }
             this.$store.commit('taxList/SET_ACTION_POPUP', {
-                visible: true
+                visible: true,
+                verifyCode: res,
+                taxType: this.taxType
             })
         },
         waitSwitchChange(type, val) {

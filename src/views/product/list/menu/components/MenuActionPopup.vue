@@ -34,6 +34,9 @@
                 </div>
             </div>
         </div>
+
+        <!-- 编辑税 -->
+         <TaxPopup></TaxPopup>
     </PSidebar>
 </template>
 <script>
@@ -51,6 +54,8 @@
         menu_update
     } from '@/api/modules/product'
 
+    import TaxPopup from '../../../../pay/tax-others/components/TaxPopup.vue'
+
     export default {
         components: {
             BaseSetting,
@@ -58,6 +63,7 @@
             Group,
             Channel,
             AdvancedSetting,
+            TaxPopup
         },
         mixins: [pagePosition],
         data() {
@@ -83,10 +89,13 @@
             'actionPopup.visible'(newVal) {
                 if (newVal) {
                     let arr = ['BaseSetting', 'Group', 'Tax', 'Channel', 'AdvancedSetting']
-                    this.$refs.menuForm.reset()
-                    arr.map(item => {
-                        this.$refs[item].resetData()
+                    this.$nextTick(() =>{
+                        this.$refs.menuForm.reset()
+                        arr.map(item => {
+                            this.$refs[item].resetData()
+                        })
                     })
+
                 } else {
                     this.$refs.subNav.toPageTopFun()
                 }

@@ -50,6 +50,8 @@
                 </div>
             </div>
         </div>
+        <!-- 编辑税 -->
+        <TaxPopup></TaxPopup>
     </PSidebar>
 </template>
 
@@ -68,6 +70,8 @@
         meal_update,
     } from '@/api/modules/product'
     import {mapState} from 'vuex'
+    import TaxPopup from '../../../../pay/tax-others/components/TaxPopup.vue'
+
 
     export default {
         components: {
@@ -75,7 +79,8 @@
             PriceTax,
             Charging,
             Channel,
-            AdvancedSetting
+            AdvancedSetting,
+            TaxPopup
         },
         mixins: [pagePosition],
         data() {
@@ -102,9 +107,12 @@
             actionPopup(newVal) {
                 if (newVal.visible) {
                     let arr = ['BaseSetting', 'PriceTax', 'Charging', 'Channel', 'AdvancedSetting']
-                    this.$refs.mealForm.reset()
-                    arr.map(item => {
-                        this.$refs[item].resetData()
+                  
+                    this.$nextTick(() =>{
+                        this.$refs.mealForm.reset()
+                        arr.map(item => {
+                            this.$refs[item].resetData()
+                        })
                     })
                     if (newVal.id) {
                         meal_detail(newVal.id).then(res => {

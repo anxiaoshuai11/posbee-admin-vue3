@@ -116,8 +116,7 @@
         <AddTimeModal ref="AddTimeModal" :availableType.sync="availableType" :modalTitle="modalTitle"
             :timeTable.sync="timeTable"></AddTimeModal>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
-        <!-- 编辑税 -->
-        <TaxPopup v-if="taxType" :verifyCode="verifyCode" :taxType="taxType"></TaxPopup>
+
     </div>
 </template>
 
@@ -129,13 +128,11 @@ import { paymant_setting_tax } from '@/api/modules/product'
 import { positiveIntegerFractionalPart } from '@/utils/validators'
 import { langReplace } from '@/utils/tools'
 import i18n from '@/libs/i18n'
-import TaxPopup from '../../../../pay/tax-others/components/TaxPopup.vue'
 
 export default {
     components: {
         AddTimeModal,
-        TimeTable,
-        TaxPopup
+        TimeTable
     },
     props: {
         initData: {
@@ -182,7 +179,6 @@ export default {
             taxListMap: [],
             //删除的多规格数组
             deleteSpecification: [],
-            verifyCode:'',
             taxType:''
         }
     },
@@ -340,10 +336,10 @@ export default {
         },
         checkSuccessFun(val) {
             if (val) {
-                this.verifyCode = val
-
                 this.$store.commit('taxList/SET_ACTION_POPUP', {
-                    visible: true
+                    visible: true,
+                    verifyCode: val,
+                    taxType: this.taxType
                 })
             }
         },

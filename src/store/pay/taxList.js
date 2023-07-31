@@ -10,6 +10,9 @@ export default {
     state: {
         actionPopup: {
             visible: false,
+            taxType:'',
+            // 密码验证成功后返回的code
+            verifyCode: '',
         },
     },
     getters: {},

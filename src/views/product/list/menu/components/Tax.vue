@@ -23,21 +23,14 @@
             </b-col>
         </b-row>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
-        <!-- 编辑税 -->
-        <TaxPopup v-if="taxType" :verifyCode="verifyCode" :taxType="taxType"></TaxPopup>
-    
     </div>
 </template>
 
 <script>
 import { paymant_setting_tax } from '@/api/modules/product'
 import { mapState } from 'vuex'
-import TaxPopup from '../../../../pay/tax-others/components/TaxPopup.vue'
 
 export default {
-    components: {
-        TaxPopup
-    },
     props: {
         initData: {
             type: Object,
@@ -50,7 +43,6 @@ export default {
             //选中
             taxIds: [],
             taxListMap: [],
-            verifyCode: '',
             taxType: ''
         }
     },
@@ -70,7 +62,6 @@ export default {
         },
         'actionPopup.visible'(newVal) {
             if (!newVal) {
-                console.log('关闭==============');
                 this.getTaxListFun()
             }
         },
@@ -103,10 +94,10 @@ export default {
         },
         checkSuccessFun(val) {
             if (val) {
-                this.verifyCode = val
-
                 this.$store.commit('taxList/SET_ACTION_POPUP', {
-                    visible: true
+                    visible: true,
+                    verifyCode: val,
+                    taxType: this.taxType
                 })
             }
         }
