@@ -83,11 +83,11 @@
             this.productPrintingList()
             this.$bus.$on('productPrintingList', this.productPrintingList)
             //根据方案类型打开对于的样式配置弹窗
-            this.$bus.$on('styleConfigPopup', this.openPopup)
+            this.$bus.$on('openTicketPopup', this.openPopup)
         },
         beforeDestroy() {
             this.$bus.$off('productPrintingList')
-            this.$bus.$off('styleConfigPopup')
+            this.$bus.$off('openTicketPopup')
         },
         methods: {
             productPrintingList() {
