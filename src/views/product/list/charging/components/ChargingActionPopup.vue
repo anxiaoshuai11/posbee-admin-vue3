@@ -95,10 +95,15 @@
                 handler(newVal) {
                     if (newVal.visible) {
                         let arr = ['BaseSetting', 'FeedOptions', 'OptionSetting', 'AssociatedMeal', 'Channel', 'Print']
-                        this.$refs.chargingForm.reset()
-                        arr.map(item => {
-                            this.$refs[item].resetData()
+                       
+                        this.$nextTick(() =>{
+                                this.$refs.chargingForm.reset()
+                                arr.map(item => {
+                                this.$refs[item].resetData()
+                            })
                         })
+                        
+               
                         //编辑
                         if (newVal.id) {
                             this.materialDetailFun(newVal.id)
@@ -166,11 +171,11 @@
                     this.showLoading = false
                     //更新列表
                     this.$bus.$emit('materialPageList')
-                    this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true)
                     this.$store.commit('chargingList/SET_ACTION_POPUP', {
                         visible: false
                     })
                     this.$message.success()
+                    this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true)
                 }).catch(err => {
                     this.showLoading = false
                 })
@@ -184,6 +189,7 @@
                     this.$bus.$emit('materialPageList')
                     this.cancelFun()
                     this.$message.success()
+                    this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true)
                 }).catch(err => {
                     this.showLoading = false
                 })
