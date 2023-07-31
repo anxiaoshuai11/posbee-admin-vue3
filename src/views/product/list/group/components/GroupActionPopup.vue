@@ -204,6 +204,7 @@
             },
             popupStep(newVal) {
                 if(newVal === 2) {
+                    this.$nextTick(() =>{
                     this.$refs.groupForm.reset()
                     this.$refs.BaseSetting.resetData()
                     this.$refs.Meal.resetData()
@@ -211,6 +212,8 @@
                     this.$refs.Tax.resetData()
                     this.$refs.Channel.resetData()
                     this.$refs.AdvancedSetting.resetData()
+                    });
+
                 }
             }
         },
