@@ -120,6 +120,7 @@
                             this.showSort = res.showSort
                         })
                     }
+                    this.initPosition()
                 } else {
                     this.$refs.subNav.toPageTopFun()
                 }
