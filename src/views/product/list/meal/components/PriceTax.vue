@@ -117,7 +117,7 @@
             :timeTable.sync="timeTable"></AddTimeModal>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
         <!-- 编辑税 -->
-        <TaxPopup ref="taxPopup" :verifyCode="verifyCode" :taxType="taxType"></TaxPopup>
+        <TaxPopup v-if="taxType" :verifyCode="verifyCode" :taxType="taxType"></TaxPopup>
     </div>
 </template>
 

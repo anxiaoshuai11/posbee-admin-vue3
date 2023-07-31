@@ -262,6 +262,7 @@ export default {
         this.visibleOpenTime = new Date().getTime()
         this.selectTypeChange(this.taxType)
         this.type = this.taxType
+        console.log(newVal,'!!!!popup页接收==', this.type, this.taxType, '===verifyCode', this.verifyCode);
       }
     },
     verifyCode(newVal) {

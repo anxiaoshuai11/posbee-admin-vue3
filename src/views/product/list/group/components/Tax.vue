@@ -42,7 +42,7 @@
         </div>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
           <!-- 编辑税 -->
-        <TaxPopup :verifyCode="verifyCode" :taxType="taxType"></TaxPopup>
+        <TaxPopup v-if="taxType" :verifyCode="verifyCode" :taxType="taxType"></TaxPopup>
     </div>
 </template>
 
