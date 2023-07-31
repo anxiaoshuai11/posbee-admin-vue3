@@ -96,6 +96,9 @@
 .colorFF3A3A{
   color: #FF3A3A;
 }
+.colorFFFFFF{
+  color: #FFFFFF;
+}
 
 /*background-color*/
 .bgF5F5FA{
@@ -106,6 +109,13 @@
 }
 .bg-ffffff{
   background-color: #ffffff;
+}
+.bg-695AFF{
+  background-color: #695AFF !important;
+}
+.bg-695AFF:hover {
+  background-color: #695AFF !important;
+  color: #FFFFFF !important;
 }
 //线
 .line{

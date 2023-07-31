@@ -266,13 +266,6 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.timeTitle {
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-
 .table-title {
     font-size: 18px;
     font-style: normal;

@@ -54,4 +54,22 @@ export default [
             contentClass: 'bg-FAFAFA',
         }
     },
+    {
+        path: '/report/saleClass-analysis',
+        name: 'saleClass-analysis',
+        component: () => import('@/views/report/menu/sale-class/SaleClass.vue'),
+        meta: {
+            resource: 'product-recommend',
+            contentClass: 'bg-FAFAFA',
+        }
+    },
+    {
+        path: '/report/pay-method',
+        name: 'pay-method',
+        component: () => import('@/views/report/payment/pay-method/PayMethod.vue'),
+        meta: {
+            resource: 'product-recommend',
+            contentClass: 'bg-FAFAFA',
+        }
+    },
 ]
