@@ -106,7 +106,7 @@ export default {
             } = this
 
             //处理价格，价格为分
-            let list = this.timeTable.map(item => {
+            let list = this.timeTable?.map(item => {
                 item.price = parseInt(Number(item.price) * 100)
                 return item
             })
