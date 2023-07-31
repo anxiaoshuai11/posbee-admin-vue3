@@ -48,10 +48,10 @@
                             >
                                 <span>{{item.taxName}} </span>
                                 <!--统一税-->
-                                <span v-if="!item.isTaxExempt && item.type === 1">({{item.taxRate}}%)</span>
+                                <span v-if="!item.isTaxExempt && item.type === 1">({{ parseFloat((item.taxRate * 100).toFixed(10)) }}%)</span>
                                 <!--按就餐方式区分-->
                                 <span v-if="!item.isTaxExempt && item.type === 2">
-                                    ( {{ $t('dine') }}：{{item.dineInRate}}%， {{ $t('pickupAndCar') }}：{{item.pickupRate}}%， {{ $t('delivery') }}：{{item.deliveryRate}}%)
+                                    ( {{ $t('dine') }}：{{parseFloat((item.dineInRate * 100).toFixed(10))}}%， {{ $t('pickupAndCar') }}：{{parseFloat((item.pickupRate * 100).toFixed(10))}}%， {{ $t('delivery') }}：{{parseFloat((item.deliveryRate * 100).toFixed(10))}}%)
                                 </span>
                             </b-form-checkbox>
                         </b-form-checkbox-group>
