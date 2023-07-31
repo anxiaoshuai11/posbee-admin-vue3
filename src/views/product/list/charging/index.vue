@@ -26,6 +26,11 @@
                     <b-form-checkbox :value="item.id"></b-form-checkbox>
                 </b-form-checkbox-group>
             </template>
+            <template #cell(name)="{ item }">
+                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
+                    {{ item.name }}
+                </b-link>
+            </template>
             <template #cell(optionTextArr)="{ item }">
                 <div class="color333">
                     {{ item.optionTextArr.join('、') }}
@@ -39,7 +44,7 @@
             <template #cell(actions)="{ item }">
                 <div class="ws-noWrp">
                     <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">{{ $t('usage') }}</b-button>
-                    <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item.id)">{{ $t('edit') }}</b-button>
+                    <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{ $t('edit') }}</b-button>
                     <b-button variant="flat-primary" class="p-0 ml-24"
                         @click="deleteFun([item.id])">{{ $t('delete') }}</b-button>
                 </div>
@@ -142,10 +147,10 @@ export default {
             this.pagination = val
             this.materialPageList()
         },
-        editFun(id) {
+        editFun(item) {
             this.$store.commit('chargingList/SET_ACTION_POPUP', {
                 visible: true,
-                id
+                id:item.id
             })
         },
         usageFun(item) {
