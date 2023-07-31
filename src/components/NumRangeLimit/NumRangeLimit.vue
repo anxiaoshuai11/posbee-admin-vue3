@@ -82,9 +82,9 @@ export default {
 
         this.$extend('maxLimit', {
             validate: (val) => {
-                return String(val) !== '0'
+                return String(val) >= '0'
             },
-            //最大值不能为0
+            //最大值不能为0  ===>  修改 最大值可以为0
             message: ruleErrorMsg?.maxLimit || this.$t('maxConnot0')
         })
         this.$extend('minMaxLimit', {
