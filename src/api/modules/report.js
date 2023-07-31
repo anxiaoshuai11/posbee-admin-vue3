@@ -176,3 +176,22 @@ export function export_report_meal_analysis(params) {
         responseType: 'blob'
     })
 }
+
+//导出菜单分析-口味加料 /report/export/modifier/analysis
+export function export_report_taste_analysis(params) {
+    return request({
+        url: `report/export/modifier/analysis`,
+        method: 'get',
+        params,
+        responseType: 'blob'
+    })
+}
+
+//获取菜单分析-口味加料 /report/modifier/analysis
+export function report_sale_taste_list(data) {
+    return request({
+        url: 'report/modifier/analysis',
+        method: 'post',
+        data,
+    })
+}

@@ -190,7 +190,7 @@ export default {
             this.keyword = ''
             this.datePicker = timeCount(0, 1)
             this.mealType = { label: this.$t('all') }
-            this.updateTableData()
+            this.getSaleMeal()
         },
         searchBtnFun() {
             this.pagination.pageNum = 1
@@ -204,7 +204,6 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 keyword: this.keyword
             }
-            console.log(params)
             export_report_meal_analysis(params)
                 .then(response => {
                     exportFileFun(response, `${this.$t('mealAnalysis')}.xlsx`)

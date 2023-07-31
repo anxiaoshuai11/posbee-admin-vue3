@@ -19,6 +19,9 @@
     import BaseSetting from './BaseSetting'
     import {printing_create} from '@/api/modules/printer'
     import {mapState} from 'vuex'
+    import {foregroundTicket} from '@/dictionary/template/foregroundTicket'
+    import {kitchenTicket} from '@/dictionary/template/kitchenTicket'
+    import {tagTicket} from '@/dictionary/template/tagTicket'
 
     export default {
         components: {
@@ -47,9 +50,15 @@
             submitFun() {
                 this.$refs['BaseSetting'].validate(() => {
                     let params = JSON.parse(JSON.stringify(this.submitParams))
+                    if(params.type === 1) {
+                        params.ticketConfig = JSON.stringify(foregroundTicket)
+                    }else if(params.type === 2) {
+                        params.ticketConfig = JSON.stringify(kitchenTicket)
+                    }else if(params.type === 3) {
+                        params.ticketConfig = JSON.stringify(tagTicket)
+                    }
                     //将配置项转为json进行存储
                     params.extendJson = JSON.stringify(params.extendJson || {})
-                    params.ticketConfig = JSON.stringify(params.ticketConfig || {})
                     printing_create(params).then(res => {
                         this.$bus.$emit('productPrintingList')
                         this.$message.success()

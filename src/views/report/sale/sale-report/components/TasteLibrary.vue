@@ -5,7 +5,7 @@
                 <span class="table-title">{{ this.$t('tasteLibrary') }}</span>
                 <span class="table-tip ml-8">[TOP10]</span>
             </div>
-            <el-button>{{this.$t('seeMore')}}</el-button>
+            <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>
         <b-table-simple bordered borderless striped hover>
             <b-thead>
@@ -75,6 +75,11 @@ export default {
             }
             report_sale_modifier(data).then((res)=>{
                 this.tableData=res
+            })
+        },
+        goRouter(){
+            this.$router.push({
+                name:'taste-analysis'
             })
         }
     },

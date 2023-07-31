@@ -45,4 +45,13 @@ export default [
             contentClass: 'bg-FAFAFA',
         }
     },
+    {
+        path: '/report/taste-analysis',
+        name: 'taste-analysis',
+        component: () => import('@/views/report/menu/taste/TasteAnalysis.vue'),
+        meta: {
+            resource: 'product-recommend',
+            contentClass: 'bg-FAFAFA',
+        }
+    },
 ]

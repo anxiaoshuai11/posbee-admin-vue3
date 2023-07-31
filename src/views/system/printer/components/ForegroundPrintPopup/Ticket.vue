@@ -291,6 +291,7 @@
 <script>
     import {formatAMPM} from '@/utils/time'
     import {mapState} from 'vuex'
+    import {foregroundTicket} from '@/dictionary/template/foregroundTicket'
 
     export default {
         filters: {
