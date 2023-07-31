@@ -195,3 +195,42 @@ export function report_sale_taste_list(data) {
         data,
     })
 }
+
+
+//导出菜单分析-销售分类 /report/export/sale/class
+export function export_report_sale_class_analysis(params) {
+    return request({
+        url: `report/export/sale/class`,
+        method: 'get',
+        params,
+        responseType: 'blob'
+    })
+}
+
+//获取菜单分析-销售分类 /report/sale/class/analysis
+export function report_sale_class_list(data) {
+    return request({
+        url: 'report/sale/class/analysis',
+        method: 'post',
+        data,
+    })
+}
+
+//导出支付分析-支付方式 /report/export/pay/type
+export function export_report_pay_type(params) {
+    return request({
+        url: `report/export/pay/type`,
+        method: 'get',
+        params,
+        responseType: 'blob'
+    })
+}
+
+//获取支付分析-支付方式 /report/pay
+export function report_pay(data) {
+    return request({
+        url: 'report/pay',
+        method: 'post',
+        data,
+    })
+}

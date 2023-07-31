@@ -50,7 +50,7 @@ export const reportOption = [
             {
                 label: 'salesClassificationAnalysis',
                 remark: 'template.salesClassificationAnalysis',
-                name: 'account',
+                name: 'saleClass-analysis',
                 icon: 'category'
             },
         ]
@@ -65,7 +65,7 @@ export const reportOption = [
             {
                 label: 'paymentMethod',
                 remark: 'template.paymentMethod',
-                name: 'account',
+                name: 'pay-method',
                 icon: 'pay'
             },
             {

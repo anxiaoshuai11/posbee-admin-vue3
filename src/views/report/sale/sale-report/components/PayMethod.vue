@@ -5,7 +5,7 @@
                 <span class="table-title">{{ this.$t('paymentMethod') }}</span>
                 <span class="table-tip ml-8">{{ this.$t('payTimeStatistics') }}</span>
             </div>
-            <el-button>{{this.$t('seeMore')}}</el-button>
+            <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>
         <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
             <template v-slot:head(orderNum)="data">
@@ -62,6 +62,11 @@ export default {
             }
             report_sale_pay(data).then((res)=>{
                 this.tableData=res
+            })
+        },
+        goRouter(){
+            this.$router.push({
+                name:'pay-method'
             })
         }
     },

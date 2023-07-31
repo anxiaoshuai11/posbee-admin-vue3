@@ -1188,6 +1188,15 @@
     "newCostTips": "最新价格",
     "tasteUnitPriceTips": "购买口味加料选项时的单价",
     "tasteSaleQuantityTips": "口味加料库的售卖数量",
-    "tasteAmountTips": "口味加料库的售卖金额"
+    "tasteAmountTips": "口味加料库的售卖金额",
+    "analysisSaleClass": "菜单分析-销售分类",
+    "paySituation": "支付情况",
+    "payType": "支付类型",
+    "payNumber": "支付次数",
+    "storePay": "店内支付",
+    "percent": "占比",
+    "dailyDisplay": "按日展示",
+    "sumStorePay": "总店内支付",
+    "sumCardPoint": "总CardPoint"
 }
 
