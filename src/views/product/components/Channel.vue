@@ -76,7 +76,6 @@ export default {
             this.modeSelected = modeArr.map(item => {
                 return item.changeChannelOrderingId
             })
-            console.log(this.modeSelected, 'this.modeSelected==');
         }
     },
     mounted() {
@@ -94,7 +93,6 @@ export default {
                 this.modeSelected = res[0]?.list.map(item => {
                     return item.id
                 })
-                console.log('methods==', this.modeSelected);
             })
         },
         channelChangeFun(val) {

@@ -113,6 +113,7 @@
                         arr.map(item => {
                             this.$refs[item].resetData()
                         })
+                        this.initPosition()
                     })
                     if (newVal.id) {
                         meal_detail(newVal.id).then(res => {
@@ -120,7 +121,6 @@
                             this.showSort = res.showSort
                         })
                     }
-                    this.initPosition()
                 } else {
                     this.$refs.subNav.toPageTopFun()
                 }
