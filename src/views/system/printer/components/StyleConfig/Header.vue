@@ -184,10 +184,11 @@
                 })
             },
             merchantInfoChangeFun(val) {
-                this.merchantChecked.map(key => {
-                    this.$bus.$emit('updateTicketConfig', 'merchant', {
-                        [key]: val.includes(key)
-                    })
+                this.$bus.$emit('updateTicketConfig', 'merchant', {
+                    logo: val.includes('logo'),
+                    name: val.includes('name'),
+                    address: val.includes('address'),
+                    mobile: val.includes('mobile'),
                 })
                 this.$bus.$emit('updateTicketConfig', 'merchant', {
                     showPart: val.length !== 0

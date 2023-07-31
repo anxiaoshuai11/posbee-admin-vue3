@@ -9,7 +9,7 @@ export const foregroundTicket = {
     merchant: {
         type: 'merchant',
         //是否显示门店信息
-        showPart: false,
+        showPart: true,
         logo: true,
         name: true,
         address: true,
@@ -28,7 +28,7 @@ export const foregroundTicket = {
     },
     order: {
         type: 'order',
-        showPart: false,
+        showPart: true,
         orderSort: true,
         ticketNum: true,
         orderType: true,
@@ -49,7 +49,7 @@ export const foregroundTicket = {
     },
     user: {
         type: 'user',
-        showPart: false,
+        showPart: true,
         userName: true,
         address: true,
         mobile: true,
