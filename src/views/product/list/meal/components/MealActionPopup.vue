@@ -107,8 +107,9 @@
             actionPopup(newVal) {
                 if (newVal.visible) {
                     let arr = ['BaseSetting', 'PriceTax', 'Charging', 'Channel', 'AdvancedSetting']
-                  
+
                     this.$nextTick(() =>{
+                        this.$refs.subNav.toPageTopFun()
                         this.$refs.mealForm.reset()
                         arr.map(item => {
                             this.$refs[item].resetData()
@@ -121,8 +122,6 @@
                             this.showSort = res.showSort
                         })
                     }
-                } else {
-                    this.$refs.subNav.toPageTopFun()
                 }
             },
         },

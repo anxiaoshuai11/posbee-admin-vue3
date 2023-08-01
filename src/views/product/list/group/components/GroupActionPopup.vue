@@ -163,7 +163,7 @@
         watch: {
             actionPopup(newVal) {
                 if (!newVal.visible) {
-                    this.$refs.subNav.toPageTopFun()
+                    this.$refs.subNav?.toPageTopFun()
                     Object.assign(this.$data, this.$options.data())
                     this.menusNav = JSON.parse(JSON.stringify(navOptions))
                     return

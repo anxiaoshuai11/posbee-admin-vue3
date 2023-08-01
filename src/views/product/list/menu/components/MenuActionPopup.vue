@@ -90,14 +90,12 @@
                 if (newVal) {
                     let arr = ['BaseSetting', 'Group', 'Tax', 'Channel', 'AdvancedSetting']
                     this.$nextTick(() =>{
+                        this.$refs.subNav?.toPageTopFun()
                         this.$refs.menuForm.reset()
                         arr.map(item => {
                             this.$refs[item].resetData()
                         })
                     })
-
-                } else {
-                    this.$refs.subNav.toPageTopFun()
                 }
             },
             'actionPopup.menuId'(newVal) {

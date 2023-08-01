@@ -1,6 +1,6 @@
 <template>
-    <div class="sidebarWrp" :class="toggleClass">
-        <b-row class="d-flex justify-content-center" style="background-color: #ffffff" v-if="showSlider">
+    <div id="sidebarWrp" class="sidebarWrp" :class="toggleClass">
+        <b-row class="d-flex justify-content-center" style="background-color: #ffffff">
             <b-col lg="10" md="10" sm="12" class="">
                 <div class="headerWrp d-flex align-items-center">
                     <div class="font-large-1 font-weight-bolder">{{title}}</div>
@@ -16,7 +16,7 @@
                 </div>
             </b-col>
         </b-row>
-        <slot v-if="showSlider"></slot>
+        <slot v-if="visible"></slot>
     </div>
 </template>
 
@@ -42,19 +42,10 @@
         data() {
             return {
                 toggleClass: '',
-                showSlider: true  // false的话 !newval.visible => this.$refs为undefined
             }
         },
         watch: {
             visible(newVal) {
-                if(newVal) {
-                    clearTimeout(this.timeOut)
-                    this.showSlider = true
-                }else {
-                    this.timeOut = setTimeout(() => {
-                        this.showSlider = false
-                    }, 300)
-                }
                 this.toggleClass = newVal ? 'showPopup' : ''
             }
         },

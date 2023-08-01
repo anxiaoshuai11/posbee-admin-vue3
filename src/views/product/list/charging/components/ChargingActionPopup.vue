@@ -1,35 +1,40 @@
 <template>
     <PSidebar
-        :visible.sync="actionPopup.visible"
-        :title="popupTitle"
-        @cancel="cancelFun"
-        router=""
+            :visible.sync="actionPopup.visible"
+            :title="popupTitle"
+            @cancel="cancelFun"
+            router=""
     >
         <div class="wrapper mt-40 d-flex">
             <SubNav
-                ref="subNav"
-                :menus="menusNav"
-                :thresholdValue="150"
-                :scrollContainerId="scrollContainerId"
-                :positionId="positionId">
+                    ref="subNav"
+                    :menus="menusNav"
+                    :thresholdValue="150"
+                    :scrollContainerId="scrollContainerId"
+                    :positionId="positionId">
             </SubNav>
             <div class="w-100 position-relative">
                 <div class="contentWrp" :id="scrollContainerId">
                     <validation-observer
-                        class="formWrp"
-                        ref="chargingForm"
-                        tag="form"
+                            class="formWrp"
+                            ref="chargingForm"
+                            tag="form"
                     >
                         <!--基础信息-->
-                        <BaseSetting :class="posClass" id="chargingBase" ref="BaseSetting" :initData="chargingDetail"></BaseSetting>
+                        <BaseSetting :class="posClass" id="chargingBase" ref="BaseSetting"
+                                     :initData="chargingDetail"></BaseSetting>
                         <!--口味加料库选项-->
-                        <FeedOptions :class="posClass" id="chargingOp" ref="FeedOptions" :initData="chargingDetail"></FeedOptions>
+                        <FeedOptions :class="posClass" id="chargingOp" ref="FeedOptions"
+                                     :initData="chargingDetail"></FeedOptions>
                         <!--选项设置-->
-                        <OptionSetting :class="posClass" id="chargingSet" ref="OptionSetting" :initData="chargingDetail"></OptionSetting>
+                        <OptionSetting :class="posClass" id="chargingSet" ref="OptionSetting"
+                                       :initData="chargingDetail"></OptionSetting>
                         <!--关联餐品-->
-                        <AssociatedMeal :class="posClass" id="chargingAssociated" ref="AssociatedMeal" :initData="chargingDetail"></AssociatedMeal>
+                        <AssociatedMeal :class="posClass" id="chargingAssociated" ref="AssociatedMeal"
+                                        :initData="chargingDetail"></AssociatedMeal>
                         <!--点餐渠道-->
-                        <Channel :class="posClass" id="chargingChannel" ref="Channel" :initData="chargingDetail"></Channel>
+                        <Channel :class="posClass" id="chargingChannel" ref="Channel"
+                                 :initData="chargingDetail"></Channel>
                         <!--打印相关-->
                         <Print :class="posClass" id="chargingPrint" ref="Print" :initData="chargingDetail"></Print>
                     </validation-observer>
@@ -95,22 +100,21 @@
                 handler(newVal) {
                     if (newVal.visible) {
                         let arr = ['BaseSetting', 'FeedOptions', 'OptionSetting', 'AssociatedMeal', 'Channel', 'Print']
-                       
-                        this.$nextTick(() =>{
-                                this.$refs.chargingForm.reset()
-                                arr.map(item => {
+
+                        this.$nextTick(() => {
+                            this.$refs.subNav?.toPageTopFun()
+                            this.$refs.chargingForm.reset()
+                            arr.map(item => {
                                 this.$refs[item].resetData()
                             })
                         })
-                        
-               
+
                         //编辑
                         if (newVal.id) {
                             this.materialDetailFun(newVal.id)
                         }
                     } else {
                         this.showLoading = false
-                        this.$refs.subNav.toPageTopFun()
                     }
                 },
                 deep: true
