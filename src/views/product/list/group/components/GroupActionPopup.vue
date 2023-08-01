@@ -172,6 +172,9 @@
                 this.popupStep = newVal?.menuId ? 2 : 1
                 if (newVal.menuId) {
                     menu_detail(newVal.menuId).then(res => {
+                        if (res.printerNums) {
+                            res.printerNums = JSON.parse(res.printerNums)
+                        }
                         if(res.level === 3) {
                             //过虐掉子分组的节点
                             this.menusNav = navOptions.filter(item => {

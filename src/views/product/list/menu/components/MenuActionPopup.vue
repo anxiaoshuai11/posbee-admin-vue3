@@ -114,6 +114,9 @@
             //获取菜单详情
             getMenuDetailFun(menuId) {
                 menu_detail(menuId).then(res => {
+                    if(res.printerNums) {
+                        res.printerNums = JSON.parse(res.printerNums)
+                    }
                     this.groupDetail = res
                 })
             },

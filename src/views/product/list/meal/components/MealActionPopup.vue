@@ -118,6 +118,9 @@
                     })
                     if (newVal.id) {
                         meal_detail(newVal.id).then(res => {
+                            if(res.printerNums) {
+                                res.printerNums = JSON.parse(res.printerNums)
+                            }
                             this.detailData = res
                             this.showSort = res.showSort
                         })

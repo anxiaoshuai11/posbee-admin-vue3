@@ -153,9 +153,6 @@
                 }
             },
             initData(newVal) {
-                if (newVal.printerNums) {
-                    newVal.printerNums = JSON.parse(newVal.printerNums)
-                }
                 for (let key in this.setForm) {
                     this.setForm[key] = newVal[key]
                 }

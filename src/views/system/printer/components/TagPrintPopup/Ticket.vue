@@ -175,18 +175,31 @@
                     return
                 }
                 const {language} = this
-                let changeVal = (Number(val - 50) / 100) + 1
+                let changeVal = ((Number(val - 50) / 100) + 1).toFixed(2)
+                console.log("=changeVal",changeVal)
                 //如门店信息、客户信息、单号、时间、餐品数量、金额、备注内容等，没有指定语言且商家无法配置多语言的，这些字段统一只有语言选择全部的时候才能进行放大缩小
                 if (language?.code === 'all') {
                     this.ticketConfig[curPart.type].all_slider = val
-
+                    if(curPart.type === 'merchant') {
+                        this.ticketConfig[curPart.type].merchantNameSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].userMobileEndSize = curPart.defaultSize_2 * changeVal
+                        this.ticketConfig[curPart.type].merchantAddressSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].merchantAddressSize = curPart.defaultSize_1 * changeVal
+                    }else if(curPart.type === 'order') {
+                        this.ticketConfig[curPart.type].orderSortSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].orderTypeSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].createTimeSize = curPart.defaultSize_1 * changeVal
+                    }else if(curPart.type === 'meal') {
+                        this.ticketConfig[curPart.type].mealNameSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].mealPriceSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].mealNoteSize = curPart.defaultSize_1 * changeVal
+                    }
                     return
                 } else if (language?.code === 'zh-hans') {
                     this.ticketConfig[curPart.type].zh_hans_slider = val
 
                 } else if (language.code === 'en') {
                     this.ticketConfig[curPart.type].en_slider = val
-
                 }
             },
             updateTicketLanguage(val) {
@@ -280,7 +293,7 @@
             }
 
             &--text {
-                margin-top: 8px;
+                margin-top: 6px;
             }
         }
 

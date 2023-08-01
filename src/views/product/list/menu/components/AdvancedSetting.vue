@@ -134,9 +134,6 @@ export default {
 
                 this.timeTable = obj.list
             }
-            if (newVal.printerNums) {
-                newVal.printerNums = JSON.parse(newVal.printerNums)
-            }
             for (let key in newVal) {
                 if (this.hasOwnProperty(key)) {
                     this[key] = newVal[key]

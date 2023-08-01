@@ -131,9 +131,10 @@
                 // this.$ability.update(initialAbility)
 
                 // Redirect to login page
-                this.$nextTick(() => {
+                setTimeout(() => {
+                    console.log("===清空缓存数据====")
                     sessionStorage.removeItem('vuex')
-                })
+                }, 2000)
                 this.$store.commit('user/UPDATE_USERINFO', null)
                 this.$router.push({name: 'auth-login'})
             },
