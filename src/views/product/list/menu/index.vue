@@ -26,8 +26,7 @@
                 <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
             </template>
             <template #cell(name)="{ item }">
-                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">{{ item.name
-                }}</b-link>
+                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">{{ item.name }}</b-link>
             </template>
             <template #cell(actions)="{ item }">
                 <div class="ws-noWrp">
