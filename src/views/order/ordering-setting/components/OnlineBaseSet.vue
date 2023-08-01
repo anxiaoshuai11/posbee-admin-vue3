@@ -25,7 +25,7 @@
                 <div class="color333 mr-1">{{ langSwitchEnable ? $t('selectedLang') : $t('defaultLang') }}</div>
                 <b-form-group class="w-160 mt-1">
                     <v-select style="min-width: 12rem" v-model="language" label="name" :options="langueOptions"
-                    :clearable="true" v-show="!langSwitchEnable" :placeholder="$t('selectLangPlease')"></v-select>
+                        :clearable="true" v-show="!langSwitchEnable" :placeholder="$t('selectLangPlease')"></v-select>
 
                     <b-form-tags style="min-width: 14rem" no-outer-focus v-show="langSwitchEnable">
                         <template v-slot="{ tags }">
@@ -46,8 +46,8 @@
             <!-- 展示标签 -->
             <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption.length">
                 <div class="color333 mr-1">已选择</div>
-                <draggable dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass"
-                    @start="" @end="onEnd" v-model="langOption">
+                <draggable dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass" @start="" @end="onEnd"
+                    v-model="langOption">
                     <el-tag v-for="(tag, index) in langOption" :key="index" closable class="mx-8" @close="deleteTags(tag)">
                         <span v-if="index === 0">{{ tag.name }}(默认)</span>
                         <span v-else>{{ tag.name }}</span>
@@ -282,7 +282,7 @@ export default {
                             }
                         }
                     }
-                    abc.sort((a,b) =>{
+                    abc.sort((a, b) => {
                         return a.sort - b.sort
                     })
                     this.langOption = abc
@@ -294,8 +294,8 @@ export default {
                         return item.id === langObjct.id
                     })
                 }
-                this.homeFileList = homePageImg === '' ? [] : JSON.parse(homePageImg) instanceof Array ? JSON.parse(homePageImg) : []
-                this.orderFileList = orderPageImg === '' ? [] : JSON.parse(orderPageImg) instanceof Array ? JSON.parse(orderPageImg) : []
+                this.homeFileList = homePageImg === '' ? [] : [{ url: homePageImg }]
+                this.orderFileList = orderPageImg === '' ? [] : [{ url: orderPageImg }]
 
             }).catch(err => {
 
@@ -376,7 +376,7 @@ export default {
             language_list(this.userInfo.merchantId).then(res => {
                 this.langueOptions = res
             })
-            
+
         },
         deleteTags(tag) {
             this.langOption.splice(this.langOption.indexOf(tag), 1);
@@ -417,8 +417,8 @@ export default {
         saveImgBtn() {
             let data = {
                 merchantId: this.userInfo.merchantId,
-                homePageImg: JSON.stringify(this.homeFileList),
-                orderPageImg: JSON.stringify(this.orderFileList)
+                homePageImg: this.homeFileList[0].url,
+                orderPageImg: this.orderFileList[0].url
             }
             order_online_base_post(data).then(res => {
                 this.$message.success()

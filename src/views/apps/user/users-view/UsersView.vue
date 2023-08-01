@@ -72,23 +72,23 @@ export default {
         (res) => {
           this.userData = res
           this.userData.userId = params.userId
-          this.userData.headImg = res.headImg ? JSON.parse(res.headImg) : []
+          this.userData.headImg = res.headImg ? [{ url: res.headImg }] : []
         }
       )
     },
     getTagCategoryList() {
-            get_tag_category({
-                merchantId: this.userInfo.merchantId
-            }).then(res => {
-                this.categoryArr = res.map(item => {
-                    item.tagName = item.categoryName
-                    item.tagId = item.categoryId
-                    item.tagList = item?.tagList || []
-                    return item
-                })
-            })
+      get_tag_category({
+        merchantId: this.userInfo.merchantId
+      }).then(res => {
+        this.categoryArr = res.map(item => {
+          item.tagName = item.categoryName
+          item.tagId = item.categoryId
+          item.tagList = item?.tagList || []
+          return item
+        })
+      })
 
-        },
+    },
   },
   // setup() {
   //   const userData = ref(null)

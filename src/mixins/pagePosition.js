@@ -29,6 +29,7 @@ export const pagePosition = {
         item.forEach((entry) => {
           if(entry.isIntersecting) {
             this.positionId = entry.target.id
+            console.log(entry.target.id, '================entry.target.id');
           }
         })
       },{

@@ -366,9 +366,6 @@ export default {
             }).then((res) => {
                 this.totalUsers = res.total
                 this.tableData = res.list
-                this.tableData.map(el => {
-                    el.headImg = el.headImg instanceof Array ? JSON.parse(el.headImg)[0].url : ''
-                })
             })
         },
         //群发消息

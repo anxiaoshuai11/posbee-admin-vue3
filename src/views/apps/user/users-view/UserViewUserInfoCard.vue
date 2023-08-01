@@ -173,7 +173,7 @@ export default {
         },
         handleAutoLoad(val) {
             let data = {
-                headImg: JSON.stringify(this.userData.headImg),
+                headImg: this.userData.headImg[0].url,
                 merchantId: this.merchantDetail.merchantId,
                 userId: this.userData.id
             }
