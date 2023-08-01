@@ -34,7 +34,13 @@ export default {
         },
         SET_CUR_TERTIARY_GROUP(state, curTertiaryGroup) {
             state.curTertiaryGroup = curTertiaryGroup
-        }
+        },
     },
-    actions: {}
+    actions: {
+        __resetStoreState({state, commit}) {
+            commit('SET_CUR_FIRST_GROUP', {})
+            commit('SET_CUR_SECOND_GROUP', {})
+            commit('SET_CUR_TERTIARY_GROUP', {})
+        }
+    }
 }

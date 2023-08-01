@@ -130,13 +130,12 @@
                 // Reset ability
                 // this.$ability.update(initialAbility)
 
-                // Redirect to login page
-                setTimeout(() => {
-                    console.log("===清空缓存数据====")
-                    sessionStorage.removeItem('vuex')
-                }, 2000)
-                this.$store.commit('user/UPDATE_USERINFO', null)
-                this.$router.push({name: 'auth-login'})
+                //重置vuex中的数据
+                this.$resetStoreState().then(() => {
+                    // 跳转到登录页面
+                    // Redirect to login page
+                    this.$router.push({name: 'auth-login'})
+                })
             },
         },
     }

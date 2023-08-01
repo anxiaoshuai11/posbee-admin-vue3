@@ -311,7 +311,7 @@ export default {
                 lastActBegin: this.lastActStart,
                 lastActEnd: this.lastActEnd,
                 type: this.userType,
-                merchantId: this.merchantDetail.merchantId,
+                merchantId: this.merchantDetail?.merchantId,
                 info: this.queryParams.info,
                 isOpenSms,
                 maxPoints: this.queryParams.maxPoints,

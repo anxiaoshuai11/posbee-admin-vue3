@@ -25,10 +25,13 @@ import order from './order/order'
 // import statement from './statement'
 import taxList from './pay/taxList'
 import report from './report'
+import StoreHelper from '../utils/storeHelper'
+import {$wrapStore} from '../utils/storeHelper'
 
 Vue.use(Vuex)
+Vue.use(StoreHelper)
 
-export default new Vuex.Store({
+export default $wrapStore({
     modules: {
         app,
         appConfig,
@@ -59,14 +62,57 @@ export default new Vuex.Store({
         persistedState({
             // 默认使用localStorage来固化数据，也可使用sessionStorage，配置一样
             storage: window.sessionStorage,
-            // reducer(val)  {
-            //     console.log("数据持久化", val)
-            //     // 此时，当count发生改变的时候，就会调用此函数，并且val的值为当前state对象，return的值为当前本地存储的value值（本地存储的key值为vuex）
-            //     return {
-            //         count: val.count,
-            //         changeCount: 'aaa'
-            //     }
-            // }
+            reducer(val)  {
+                // 此时，当count发生改变的时候，就会调用此函数，并且val的值为当前state对象，return的值为当前本地存储的value值（本地存储的key值为vuex）
+                return {
+                    app: val.app,
+                    appConfig: val.appConfig,
+                    user: val.user
+                }
+            }
         }),
     ],
-})
+}, []) // Common模块不要reset
+
+// export default new Vuex.Store({
+//     modules: {
+//         app,
+//         appConfig,
+//         verticalMenu,
+//         user,
+//         menu,
+//         im,
+//         merchant,
+//         wait,
+//         pre,
+//         recommend,
+//         menuList,
+//         groupList,
+//         chargingList,
+//         mealList,
+//         pay,
+//         system,
+//         printer,
+//         order,
+//         // statement,
+//         taxList,
+//         report,
+//         'app-ecommerce': ecommerceStoreModule,
+//     },
+//     strict: process.env.DEV,
+//     // 配置
+//     plugins: [
+//         persistedState({
+//             // 默认使用localStorage来固化数据，也可使用sessionStorage，配置一样
+//             storage: window.sessionStorage,
+//             reducer(val)  {
+//                 // 此时，当count发生改变的时候，就会调用此函数，并且val的值为当前state对象，return的值为当前本地存储的value值（本地存储的key值为vuex）
+//                 return {
+//                     app: val.app,
+//                     appConfig: val.appConfig,
+//                     user: val.user
+//                 }
+//             }
+//         }),
+//     ],
+// })
