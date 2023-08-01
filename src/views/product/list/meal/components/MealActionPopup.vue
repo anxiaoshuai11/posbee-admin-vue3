@@ -141,7 +141,7 @@
                     //判度价格税中是否有未填写的价格
                     let priceTaxForm = this.$refs.PriceTax.priceTaxForm
                     if(priceTaxForm.assMealDTO.mealSpecificationList.some(item => !item.price)) {
-                        this.$message.error(`${this.$t('noEnterPrice')}`)
+                        this.$message.error(`${this.$t('enterMealPriceTips')}`)
                         return
                     }
                     let baseForm = this.$refs.BaseSetting.baseForm
