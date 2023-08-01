@@ -15,7 +15,7 @@
                 <div v-if="usageType === 'meal'">
                     <div v-if="paths.length">
                         <!-- 关联在 <span class="num">{{paths.length}}</span> 个餐菜单分组中 -->
-                        <div>{{ langReplace(this.$t('linkedNumCategory'), String(paths.length)) }}</div>
+                        <div>{{ langReplace($t('linkedNumCategory'), String(paths.length)) }}</div>
                         <div class="mt-20 font-weight-bolder" v-for="(item, index) in paths" :key="index">
                             {{item.join('/')}}
                         </div>
@@ -25,7 +25,7 @@
                 <div v-if="usageType === 'meal'" class="mt-40">
                     <div v-if="materialNameList.length">
                         <!-- 关联了 <span class="num">{{materialNameList.length}}</span> 个口味加料库 -->
-                        <div>{{ langReplace(this.$t('linkedNumModifier'), String(materialNameList.length)) }}</div>
+                        <div>{{ langReplace($t('linkedNumModifier'), String(materialNameList.length)) }}</div>
                         <div class="mt-20 font-weight-bolder" v-for="(item, index) in materialNameList" :key="index">
                             {{item}}
                         </div>
@@ -36,7 +36,7 @@
                 <div v-if="usageType === 'charging'" class="mt-40">
                     <div v-if="usageArr.length">
                         <!-- 关联了 <span class="num">{{usageArr.length}}</span> 个餐品 -->
-                        <div>{{ langReplace(this.$t('linkNumMeal'), String(usageArr.length)) }}</div>
+                        <div>{{ langReplace($t('linkNumMeal'), String(usageArr.length)) }}</div>
                         <div class="mt-20 font-weight-bolder" v-for="item in usageArr" :key="item.mealId">
                             {{item.name}}
                         </div>

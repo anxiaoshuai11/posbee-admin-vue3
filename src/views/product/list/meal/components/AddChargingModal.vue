@@ -45,13 +45,13 @@
                                 triggers="hover" placement="top">
                                 <div v-if="item.assList && item.assList.paths && item.assList.paths.length">
                                     <!-- 关联在 {{item.assList.paths.length}} 个餐菜单分组中 -->
-                                    <div class="mb-8">{{ langReplace(this.$t('linkedNumCategory'),
+                                    <div class="mb-8">{{ langReplace($t('linkedNumCategory'),
                                         String(item.assList.paths.length)) }}</div>
                                     <div>{{ item.assList.paths.join('/') }}</div>
                                 </div>
                                 <div class="mt-20" v-if="item.assList && item.assList.length">
                                     <!-- 关联了 {{item.assList.length}} 个餐品 -->
-                                    <div class="mb-8">{{ langReplace(this.$t('linkNumMeal'), String(item.assList.length)) }}
+                                    <div class="mb-8">{{ langReplace($t('linkNumMeal'), String(item.assList.length)) }}
                                     </div>
                                     <div>
                                         <span class="mr-12 color999" v-for="(ass, i) in item.assList" :key="i">{{ ass.name }}
