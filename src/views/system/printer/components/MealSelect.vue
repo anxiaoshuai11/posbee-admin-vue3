@@ -26,7 +26,7 @@
                         v-for="(meal, mealIndex) in item.mealList"
                         :value="meal.id"
                         :key="mealIndex"
-                        @change="(val) => mealCheckChangeFun(val, item)"
+                        @change=" mealCheckChangeFun(item)"
                     >
                         <span class="mr-32">{{meal.name}}</span>
                     </b-form-checkbox>
@@ -118,7 +118,12 @@
                                 mealIds.push(meal.id)
                             }
                         })
-                        this.tableChecked = Array.from(new Set(mealIds))
+                        this.tableChecked = mealIds
+                        this.tableData =  this.tableData.map(menu => {
+                            //所有的餐品都被选中的时候，父级默认勾选
+                            menu.checked = menu.mealList.every(meal => mealIds.includes(meal.id))
+                            return menu
+                        })
                     }
 
                     this.allMealIds = mealList.map(item => item.id)
@@ -161,17 +166,14 @@
                 return mealList.some(item => this.tableChecked.includes(item.id))
             },
             //餐品选中改变的事件
-            mealCheckChangeFun(val, menu) {
+            mealCheckChangeFun(menu) {
                 //如果所有餐品都选中了，则将菜单勾选
-                if(menu.mealList.every(item => this.tableChecked.includes(item.id))) {
-                    console.log("===进来了====")
-                    this.tableData = this.tableData.map(item => {
-                        if(item.id === menu.id) {
-                            item.checked = true
-                        }
-                        return item
-                    })
-                }
+                this.tableData = this.tableData.map(item => {
+                    if(item.id === menu.id) {
+                        item.checked = item.mealList.every(meal => this.tableChecked.includes(meal.id))
+                    }
+                    return item
+                })
             }
         }
     }
