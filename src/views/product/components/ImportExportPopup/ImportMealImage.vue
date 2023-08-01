@@ -147,7 +147,7 @@ export default {
         },
         uploadFileFun(val) {
             this.step = 2
-            let imgName = val.name.split('.')[0]
+            let imgName = val.name.substring(0, val.name.lastIndexOf('.'))
             meal_image_import_list({
                 mealName: imgName,
                 merchantId: this.merchantDetail.merchantId
