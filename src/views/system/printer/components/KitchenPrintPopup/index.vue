@@ -4,7 +4,7 @@
         :visible.sync="visible"
         :title="sliderTitle"
     >
-        <b-row class="d-flex justify-content-center mt-12">
+        <b-row class="d-flex justify-content-center mt-12" v-if="visible">
             <b-col lg="10" md="10" sm="12">
                 <Tab
                     :tabArr.sync="tabArr"

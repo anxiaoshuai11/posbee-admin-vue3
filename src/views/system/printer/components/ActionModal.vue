@@ -65,8 +65,8 @@
                         this.visible = false
                         this.$store.commit('printer/DEFAULT_ACTIVE_INDEX', 1)
                         //打开对应的样式配置弹窗
-                        this.$bus.$emit('styleConfigPopup', {
-                            id: res.id,
+                        this.$bus.$emit('openTicketPopup', {
+                            id: res,
                             type: params.type
                         })
                     })

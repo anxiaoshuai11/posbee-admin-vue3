@@ -61,6 +61,7 @@
 <script>
     import {formatAMPM} from '@/utils/time'
     import {mapState} from 'vuex'
+    import {tagTicket} from '@/dictionary/template/tagTicket'
 
     export default {
         filters: {
@@ -74,34 +75,7 @@
                 //当前选中的模块
                 curPart: null,
                 //小票的配置
-                ticketConfig: {
-                    other: {
-                        font: 'default',
-                    },
-                    merchant: {
-                        type: 'merchant',
-                        merchantName: true,
-                        userMobileEnd: true,
-                        userName: true,
-                        merchantMobile: true,
-                        merchantAddress: true,
-                        all_slider: 50
-                    },
-                    order: {
-                        type: 'order',
-                        orderSort: true,
-                        orderType: true,
-                        createTime: true,
-                        all_slider: 50
-                    },
-                    meal: {
-                        type: 'meal',
-                        mealName: true,
-                        mealPrice: true,
-                        mealNote: true,
-                        all_slider: 50
-                    }
-                },
+                ticketConfig: tagTicket,
                 //小票需要现实的语言
                 ticketLanguage: [],
                 //默认语言
@@ -133,7 +107,7 @@
             schemeDetail: {
                 handler(newVal) {
                     if(newVal.ticketConfig) {
-                        this.ticketConfig = newVal.ticketConfig
+                        this.ticketConfig = JSON.parse(JSON.stringify(newVal.ticketConfig))
                     }
                     this.$store.commit('printer/SUBMIT_PARAMS', {
                         ticketConfig: this.ticketConfig
