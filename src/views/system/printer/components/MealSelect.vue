@@ -76,6 +76,7 @@
                         return item
                     })
                 }
+                //往提交的params中跟新数据
                 let assPrintingDTO = this.submitParams?.assPrintingDTO || {}
                 assPrintingDTO.mealIds = this.tableChecked
                 this.$store.commit('printer/SUBMIT_PARAMS', {
@@ -163,6 +164,7 @@
             mealCheckChangeFun(val, menu) {
                 //如果所有餐品都选中了，则将菜单勾选
                 if(menu.mealList.every(item => this.tableChecked.includes(item.id))) {
+                    console.log("===进来了====")
                     this.tableData = this.tableData.map(item => {
                         if(item.id === menu.id) {
                             item.checked = true

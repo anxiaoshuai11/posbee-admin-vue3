@@ -128,7 +128,7 @@
             //全局挂载修改小票配置的方法
             this.$bus.$on('updateTagTicketConfig', (type, config) => {
                 for (let key in config) {
-                    // this.ticketConfig[type][key] = config[key]
+                    this.ticketConfig[type][key] = config[key]
                 }
             })
             //挂载修改语言的方法
