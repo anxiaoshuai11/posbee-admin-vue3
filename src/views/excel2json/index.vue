@@ -86,17 +86,16 @@ export default {
                     let zh_json = {}
                     let en_json = {}
                     outdata.forEach((item, index) => {
-                        zh_json[String(item.A)] = item.B
-                        en_json[String(item.A)] = item.C
+                        zh_json[String(item.A)] = item.B  // A列为key  B列为中文
+                        en_json[String(item.A)] = item.C  // A列为key  C列为英文
                     })
 
 
                     // 表格数据  -- 中文
-                    // console.log(outdata, "outdata", JSON.stringify(zh_json), '--');
-                    let json_child = {}
+                    let json_child = {}  // 假如json里面有嵌套json
                     for (const key in zh_json) {
                         if (key.includes('.')) { // 是否是嵌套json
-                            json_child[key] = JSON.parse(JSON.stringify(zh_json[key]))
+                            json_child[key] = JSON.parse(JSON.stringify(zh_json[key].trim()))
                             delete zh_json[key]
                         }
                     }
@@ -108,7 +107,7 @@ export default {
                             find = true
                                                
                             if(!zh_json[name][name_key]){
-                                zh_json[name][name_key] = JSON.parse(JSON.stringify(json_child[key]))
+                                zh_json[name][name_key] = JSON.parse(JSON.stringify(json_child[key].trim()))
                             }
                             delete json_child[key]
 
@@ -116,17 +115,17 @@ export default {
                         if(!find){
                             find = false
                             zh_json[name] = {}
-                            zh_json[name][name_key] = JSON.parse(JSON.stringify(json_child[key]))
+                            zh_json[name][name_key] = JSON.parse(JSON.stringify(json_child[key].trim()))
                         }
                         
                     }
-                    console.log('zh_json====',JSON.stringify(zh_json));
+                    // console.log('zh_json====',JSON.stringify(zh_json));
 
                     // 英文 ------
                     let json_child2 = {}
                     for (const key in en_json) {
                         if (key.includes('.')) { // 是否是嵌套json
-                            json_child2[key] = JSON.parse(JSON.stringify(en_json[key]))
+                            json_child2[key] = JSON.parse(JSON.stringify(en_json[key].trim()))
                             delete en_json[key]
                         }
                     }
@@ -138,7 +137,7 @@ export default {
                             find = true
                                                
                             if(!en_json[name][name_key]){
-                                en_json[name][name_key] = JSON.parse(JSON.stringify(json_child2[key]))
+                                en_json[name][name_key] = JSON.parse(JSON.stringify(json_child2[key].trim()))
                             }
                             delete json_child2[key]
 
@@ -146,7 +145,7 @@ export default {
                         if(!find){
                             find = false
                             en_json[name] = {}
-                            en_json[name][name_key] = JSON.parse(JSON.stringify(json_child2[key]))
+                            en_json[name][name_key] = JSON.parse(JSON.stringify(json_child2[key].trim()))
                         }
                         
                     }
