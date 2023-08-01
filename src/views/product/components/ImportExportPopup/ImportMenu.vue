@@ -76,6 +76,7 @@ import TypeModal from '../TypeModal'
 import ChargingConflictModal from './ChargingConflictModal'
 import MealConflictModal from './MealConflictModal'
 import { mapState } from 'vuex'
+import i18n from '@/libs/i18n'
 import {
     material_import_update,
     material_import,
@@ -92,8 +93,8 @@ export default {
     },
     data() {
         this.modeOptions = [
-            { text: this.$t('filterSameName'), value: 1 },
-            { text: this.$t('updateSameName'), value: 2 },
+            { text: i18n.t('filterSameName'), value: 1 },
+            { text: i18n.t('updateSameName'), value: 2 },
         ]
         return {
             fileList: [],
