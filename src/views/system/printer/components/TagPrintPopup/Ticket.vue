@@ -21,23 +21,23 @@
             <div class="canvas cursor-pointer">
                 <div class="canvas--merchant" @click="selectPartFun('merchant')" :class="activeFun(merchant.type)">
                     <div class="canvas--merchant--titleWrp">
-                        <div class="canvas--merchant--titleWrp-name" v-if="merchant.merchantName">仓山大丰收鱼庄</div>
+                        <div class="canvas--merchant--titleWrp-name" v-if="merchant.merchantName" :style="setFontSize(merchant.merchantNameSize)">仓山大丰收鱼庄</div>
                         <div class="canvas--merchant--titleWrp-user">
-                            <span v-if="merchant.userName">Hi, Anna</span>
-                            <span v-if="merchant.userMobileEnd">(8888)</span>
+                            <span v-if="merchant.userName" :style="setFontSize(merchant.userNameSize)">Hi, Anna</span>
+                            <span v-if="merchant.userMobileEnd" :style="setFontSize(merchant.userMobileEndSize)">(8888)</span>
                         </div>
                     </div>
-                    <div class="canvas--merchant--text" v-if="merchant.merchantMobile">206-451-2559</div>
-                    <div class="canvas--merchant--text" v-if="merchant.merchantAddress">9999 Buford Hwy NE, Chamblee, GA 30342</div>
+                    <div class="canvas--merchant--text" v-if="merchant.merchantMobile" :style="setFontSize(merchant.merchantMobileSize)">206-451-2559</div>
+                    <div class="canvas--merchant--text" v-if="merchant.merchantAddress" :style="setFontSize(merchant.merchantAddressSize)">9999 Buford Hwy NE, Chamblee, GA 30342</div>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1.00003L380 0.999997" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
                 <div class="canvas--order" @click="selectPartFun('order')" :class="activeFun(order.type)">
-                    <div class="canvas--order-orderSort" v-if="order.orderSort">#1</div>
-                    <div class="canvas--order-orderType" v-if="order.orderType">Delivery</div>
-                    <div class="canvas--order-canvasNum">1/3</div>
-                    <div class="canvas--order-time" v-if="order.createTime">12/8/2022 7:58 AM</div>
+                    <div class="canvas--order-orderSort" v-if="order.orderSort" :style="setFontSize(order.orderSortSize)">#1</div>
+                    <div class="canvas--order-orderType" v-if="order.orderType" :style="setFontSize(order.orderTypeSize)">Delivery</div>
+                    <div class="canvas--order-canvasNum" :style="setFontSize(order.createTimeSize)">1/3</div>
+                    <div class="canvas--order-time" v-if="order.createTime" :style="setFontSize(order.createTimeSize)">12/8/2022 7:58 AM</div>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1.00003L380 0.999997" stroke="#999999" stroke-dasharray="4 4"/>
@@ -175,23 +175,24 @@
                     return
                 }
                 const {language} = this
-                let changeVal = ((Number(val - 50) / 100) + 1).toFixed(2)
-                console.log("=changeVal",changeVal)
+                let changeVal = Number(((Number(val - 50) / 100) + 1).toFixed(2))
                 //如门店信息、客户信息、单号、时间、餐品数量、金额、备注内容等，没有指定语言且商家无法配置多语言的，这些字段统一只有语言选择全部的时候才能进行放大缩小
                 if (language?.code === 'all') {
                     this.ticketConfig[curPart.type].all_slider = val
+                    console.log("=changeVal==", this.ticketConfig)
                     if(curPart.type === 'merchant') {
                         this.ticketConfig[curPart.type].merchantNameSize = curPart.defaultSize_1 * changeVal
                         this.ticketConfig[curPart.type].userMobileEndSize = curPart.defaultSize_2 * changeVal
-                        this.ticketConfig[curPart.type].merchantAddressSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].userNameSize = curPart.defaultSize_2 * changeVal
+                        this.ticketConfig[curPart.type].merchantMobileSize = curPart.defaultSize_1 * changeVal
                         this.ticketConfig[curPart.type].merchantAddressSize = curPart.defaultSize_1 * changeVal
                     }else if(curPart.type === 'order') {
                         this.ticketConfig[curPart.type].orderSortSize = curPart.defaultSize_1 * changeVal
                         this.ticketConfig[curPart.type].orderTypeSize = curPart.defaultSize_1 * changeVal
                         this.ticketConfig[curPart.type].createTimeSize = curPart.defaultSize_1 * changeVal
                     }else if(curPart.type === 'meal') {
-                        this.ticketConfig[curPart.type].mealNameSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].mealPriceSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].en_mealNameSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig[curPart.type].zh_hans_mealNameSize = curPart.defaultSize_1 * changeVal
                         this.ticketConfig[curPart.type].mealNoteSize = curPart.defaultSize_1 * changeVal
                     }
                     return
@@ -223,9 +224,9 @@
                 for (let key in this.ticketConfig) {
                     //往配置中插入对应语言的slider初始值
                     this.ticketLanguage.map(item => {
-                        // this.ticketConfig[key][`${item.id}_slider`] = 50
-                        this.ticketConfig[key].zh_hans_slider = 50
-                        this.ticketConfig[key].en_slider = 50
+                        this.ticketConfig[key][`${item.id}_slider`] = 50
+                        // this.ticketConfig[key].zh_hans_slider = 50
+                        // this.ticketConfig[key].en_slider = 50
                     })
                 }
             },

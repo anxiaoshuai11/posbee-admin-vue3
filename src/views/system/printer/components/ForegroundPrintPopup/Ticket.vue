@@ -431,7 +431,7 @@
                     return
                 }
                 const {language} = this
-                let changeVal = (Number(val - 50) / 100) + 1
+                let changeVal = Number(((Number(val - 50) / 100) + 1).toFixed(2))
                 //如门店信息、客户信息、单号、时间、餐品数量、金额、备注内容等，没有指定语言且商家无法配置多语言的，这些字段统一只有语言选择全部的时候才能进行放大缩小
                 if (language?.code === 'all') {
                     this.ticketConfig[curPart.type].all_slider = val

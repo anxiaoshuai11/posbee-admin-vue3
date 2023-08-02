@@ -13,6 +13,7 @@ export const tagTicket = {
         //字号
         merchantNameSize: 14,
         userMobileEndSize: 16,
+        userNameSize: 16,
         merchantMobileSize: 14,
         merchantAddressSize: 14,
         defaultSize_1: 14,
@@ -37,10 +38,11 @@ export const tagTicket = {
         mealPrice: true,
         mealNote: true,
         //字号
-        mealNameSize: 14,
+        en_mealNameSize: 14,
+        zh_hans_mealNameSize: 14,
         mealPriceSize: 14,
         mealNoteSize: 14,
         defaultSize_1: 14,
-        all_slider: 50
+        all_slider: 50,
     }
 }
