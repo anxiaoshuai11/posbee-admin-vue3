@@ -454,6 +454,7 @@
   "editTaxBatch": "Bulk Tax Modification",
   "selectedMeal": "Selected items",
   "taxTips": "*If the tax setting of the item is inherited from the parent, if the selected option is inconsistent with the parent, after clicking Confirm, the tax setting of the corresponding item will be adjusted to an independent configuration.",
+  "taxTipsSure":"The tax for menu item {item name} is set to inherit from the parent level. If the selected option is inconsistent with the parent level, clicking confirm will adjust the tax settings for the above menu items to independent configuration. Please confirm.",
   "editDesBatch": "Bulk Description Modification",
   "mealDes": "Menu Item Description",
   "addModifier": "Add Modifier Group",
