@@ -21,22 +21,22 @@ export default {
             {
                 //菜单管理
                 title: 'menu',
-                icon: require('../../assets/image/menus/home.svg'),
-                activeIcon: require('../../assets/image/menus/home-active.svg'),
+                icon: require('../../assets/image/menus/menu.svg'),
+                activeIcon: require('../../assets/image/menus/menu-active.svg'),
                 route: 'product',
             },
             {
                 //订单
                 title: 'order',
-                icon: require('../../assets/image/menus/feedback.svg'),
-                activeIcon: require('../../assets/image/menus/feedback-active.svg'),
+                icon: require('../../assets/image/menus/order.svg'),
+                activeIcon: require('../../assets/image/menus/order-active.svg'),
                 route: 'order',
             },
             //支付
             {
                 title: 'payAndTax',
-                icon: require('../../assets/image/menus/customer.svg'),
-                activeIcon: require('../../assets/image/menus/customer-active.svg'),
+                icon: require('../../assets/image/menus/pay-tax.svg'),
+                activeIcon: require('../../assets/image/menus/pay-tax-active.svg'),
                 route: 'pay',
             },
             {
