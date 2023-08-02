@@ -84,6 +84,8 @@
             this.$bus.$on('productPrintingList', this.productPrintingList)
             //根据方案类型打开对于的样式配置弹窗
             this.$bus.$on('openTicketPopup', this.openPopup)
+            //获取配置的多语言列表，在编辑方案的时候会用到
+            this.$store.dispatch('printer/getLanguageList')
         },
         beforeDestroy() {
             this.$bus.$off('productPrintingList')
