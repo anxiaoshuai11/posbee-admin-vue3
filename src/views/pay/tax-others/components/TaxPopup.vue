@@ -1,5 +1,5 @@
 <template>
-  <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" :cancelFun="cancelFun">
+  <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" @cancel="cancelFun">
     <div class="wrapper">
       <div class="contentWrp">
         <validation-observer class="formWrp" ref="formWrp" tag="form">
@@ -250,10 +250,9 @@ export default {
     actionPopup(newVal) {
       if (newVal) {
         this.visibleOpenTime = new Date().getTime()
-        this.selectTypeChange(this.taxType)
+        this.selectTypeChange(newVal.taxType)
         this.type = newVal.taxType
         this.authCode = newVal.verifyCode
-        // console.log(newVal, '!!!!popup页接收==');
       }
     },
   },
@@ -496,9 +495,11 @@ export default {
 
     },
     cancelFun() {
+      this.$parent.getList({ merchantId: this.userInfo.merchantId })
       this.$store.commit('taxList/SET_ACTION_POPUP', {
         visible: false
       })
+      
     }
   }
 }

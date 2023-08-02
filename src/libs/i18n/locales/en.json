@@ -596,6 +596,7 @@
   "tipPopover": "Disabling this option will remove the tip option during checkout.",
   "packPopover": "Disabling this option will remove the packaging fee during checkout.",
   "enterPwsVer": "Please enter your password for verification.",
+  "enterPWS":"Please enter your password",
   "verify": "Verify",
   "taxRate": "Tax Rate",
   "addNewTax": "Create Tax",
@@ -1009,7 +1010,8 @@
     "cardReport": "View payment and refund information for different credit card types.",
     "supportPrint": "Supports printer management",
     "refundOrderRecord": "Support for viewing the records of refund requests for the orders placed",
-    "importToolTip": "Drag an Excel file here or <em>click to upload</em>."
+    "importToolTip": "Drag an Excel file here or <em>click to upload</em>.",
+    "taxSetToolTip":"Please carefully configure every input box and button in the tax configuration option, as it will affect your tax revenue."
   },
   "position": {
     "takeNum": "Quene number message",

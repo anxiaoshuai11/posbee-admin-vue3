@@ -210,7 +210,7 @@ export default {
     },
     mounted() {
         this.getList({ merchantId: this.userInfo.merchantId })
-        this.getSetting()
+        // this.getSetting()
     },
     methods: {
         ...mapActions('pay', ['getList']),
@@ -229,7 +229,7 @@ export default {
                     return item
                 })
             } else {
-                this.taxTable = taxVO.taxListMap[2].map(item => {
+                this.taxTable = taxVO?.taxListMap[2].map(item => {
                     item.dineInRate = parseFloat((item.dineInRate * 100).toFixed(10))
                     item.pickupRate = parseFloat((item.pickupRate * 100).toFixed(10))
                     item.deliveryRate = parseFloat((item.deliveryRate * 100).toFixed(10))
@@ -240,6 +240,7 @@ export default {
             this.$store.commit('taxList/SET_ACTION_POPUP', {
                 taxType: taxVO.taxType
             })
+            console.log(taxVO.taxType, '===11');
             if (tipVO) {
                 let objK = Object.keys(JSON.parse(tipVO.deliveryOption)).toString().split(',')
 
