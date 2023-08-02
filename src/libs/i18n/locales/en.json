@@ -888,6 +888,7 @@
   "editMenu": "Edit Menu",
   "editMeal": "Edit Item",
   "payAndTax": "Payment & Tax",
+  "addNewMenuGroup": "Create Menu Category",
   "placeholder": {
     "startAndEndTime": "Please select start time ~ end time",
     "orderNumber": "Please enter your order number",
