@@ -100,7 +100,7 @@
                 </b-row>
 
                 <b-row class="mt-2">
-                    <b-col>
+                    <b-col class="d-flex align-items-center">
                         <SubmitButton :loading="submitLoading" @click="addMerchant"/>
                         <!--Reset-->
                         <b-button variant="outline-secondary ml-20" :block="$store.getters['app/currentBreakPoint'] === 'xs'"
@@ -310,6 +310,7 @@ export default {
             if (res) {
                 //跟新virtualMobile字段
                 this.$store.commit('user/UPDATE_VIRTUALMOBILE', res.businessMobile)
+                this.$store.commit('user/SET_MERCHANT_DETAIL', res)
             }
         },
         handleFocus() {
@@ -327,46 +328,6 @@ export default {
             this.$refs.addressModal.visible = false
         }
     },
-    // setup() {
-    //   const userDataInfo = ref({
-    //     dob: null,
-    //     mobile: '+6595895857',
-    //     website: 'https://rowboat.com/insititious/Angelo',
-    //     language: 'French',
-    //     gender: 'female',
-    //     contactOptions: ['Email', 'Message'],
-    //     addressLine1: 'A-65, Belvedere Streets',
-    //     addressLine2: '',
-    //     postcode: '',
-    //     city: 'New York',
-    //     state: '',
-    //     country: '',
-    //   })
-
-    //   const languageOptions = [
-    //     'English',
-    //     'Spanish',
-    //     'French',
-    //     'Russian',
-    //     'German',
-    //     'Arabic',
-    //     'Sanskrit',
-    //   ]
-
-    //   const genderOptions = [
-    //     { text: 'Male', value: 'male' },
-    //     { text: 'Female', value: 'female' },
-    //   ]
-
-    //   const contactOptionsOptions = ['Email', 'Message', 'Phone']
-
-    //   return {
-    //     userDataInfo,
-    //     languageOptions,
-    //     genderOptions,
-    //     contactOptionsOptions,
-    //   }
-    // },
 }
 </script>
 
