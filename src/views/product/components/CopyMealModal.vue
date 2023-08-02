@@ -49,7 +49,7 @@
                                                     <div class="mb-8"> {{ langReplace($t('linkedNumCategory'),
                                                         [item.assDetail.paths.length]) }} </div>
                                                     <div v-for="(pathArr, i) in item.assDetail.paths" :key="i">
-                                                        {{ pathArr.join('/') }}997
+                                                        {{ pathArr.join('/') }}
                                                     </div>
                                                 </div>
                                                 <div class="mt-20" v-if="item.assDetail.materialNameList.length">
