@@ -2,7 +2,11 @@
     <section class="px-40">
         <div class="item w-100 p-20 mb-12 d-flex align-items-center" v-for="(item, index) in tableData" :key="index">
             <b-img class="image" :src="item.image || imageEmpty" alt=""/>
-            <div style="width: 50%;" class="mx-20">{{item.name}}</div>
+            <div style="width: 50%;" class="mx-20">
+                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
+                    {{item.name}}
+                </b-link>
+            </div>
             <div style="width: 20%;">{{priceTextFun(item)}}</div>
             <div style="width: 30%" class="d-flex justify-content-end">
                 <b-button
