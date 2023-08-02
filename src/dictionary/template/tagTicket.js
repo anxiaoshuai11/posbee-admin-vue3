@@ -38,6 +38,8 @@ export const tagTicket = {
         mealPrice: true,
         mealNote: true,
         //字号
+        en_default_mealNameSize: 14,
+        zh_hans_default_mealNameSize: 14,
         en_mealNameSize: 14,
         zh_hans_mealNameSize: 14,
         mealPriceSize: 14,

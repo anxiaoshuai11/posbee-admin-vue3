@@ -1196,6 +1196,15 @@
     "percent": "占比",
     "dailyDisplay": "按日展示",
     "sumStorePay": "总店内支付",
-    "sumCardPoint": "总CardPoint"
+    "sumCardPoint": "总CardPoint",
+    "printBtn": "打印",
+    "refundTotal": "退款总计",
+    "refundOrderQuantity": "退款订单数",
+    "customerCardReport": "客户信用卡报告",
+    "singleAvgPrice": "单均价",
+    "customOrderQuantityTips": "客户使用信用卡支付的订单的数量",
+    "singleAvgPriceTips": "平均每笔订单的金额\n单均价=总计/订单量",
+    "customTotalTips": "客户使用信用卡支付的总金额",
+    "payTime": "支付时间"
 }
 

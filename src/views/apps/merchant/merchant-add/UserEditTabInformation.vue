@@ -22,7 +22,7 @@
                 <!--Merchant Information-->
                 <h4 class="mb-0 ml-50">{{ $t('merchantInformation') }}</h4>
             </div>
-            <b-form class="mt-1" @submit.prevent="addMerchant">
+            <b-form class="mt-1">
                 <b-row>
                     <!-- Field: Mobile -->
                     <b-col cols="12" md="6" lg="4">
@@ -100,14 +100,10 @@
                 </b-row>
 
                 <b-row class="mt-2">
-                    <b-col>
-                        <!--Save-->
-                        <b-button type="submit" variant="primary" class="mb-1 mb-sm-0 mr-0 mr-sm-1"
-                            :v-loading="isSubmit" :block="$store.getters['app/currentBreakPoint'] === 'xs'">
-                            {{ $t('save') }}
-                        </b-button>
+                    <b-col class="d-flex align-items-center">
+                        <SubmitButton :loading="submitLoading" @click="addMerchant"/>
                         <!--Reset-->
-                        <b-button variant="outline-secondary" :block="$store.getters['app/currentBreakPoint'] === 'xs'"
+                        <b-button variant="outline-secondary ml-20" :block="$store.getters['app/currentBreakPoint'] === 'xs'"
                             @click="resetForm">
                             {{ $t('reset') }}
                         </b-button>
@@ -176,8 +172,8 @@ export default {
             timezoneOptions: [],
             weekDayOptions: [],
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
-            isSubmit: false,
-            stateOptions: []
+            stateOptions: [],
+            submitLoading: false
         }
     },
     computed: {
@@ -238,10 +234,10 @@ export default {
                     return
                 }
                 //防止生成多个一样的店铺
-                if (this.isSubmit) {
+                if (this.submitLoading) {
                     return
                 }
-                this.isSubmit = true
+                this.submitLoading = true
                 this.debounceFun(() => {
                     const { limitTmeType } = this
                     if (limitTmeType.type === 'day') {
@@ -249,7 +245,7 @@ export default {
                     } else if (limitTmeType.type === 'week') {
                         this.weekBusiness()
                     }
-                }, 500)()
+                }, 300)()
             })
         },
         //按天设置
@@ -293,7 +289,7 @@ export default {
         //添加新的店铺
         addNewMerchant(params) {
             addMerchant(params).then(res => {
-                this.isSubmit = false
+                this.submitLoading = false
                 const merchantId = res.id
                 this.$message.success()
                 this.getMerchantDetailAjax(merchantId)
@@ -305,7 +301,7 @@ export default {
                     })
                 })
             }).catch(err => {
-                this.isSubmit = false
+                this.submitLoading = false
             })
         },
         //获取新的门店详情
@@ -314,6 +310,7 @@ export default {
             if (res) {
                 //跟新virtualMobile字段
                 this.$store.commit('user/UPDATE_VIRTUALMOBILE', res.businessMobile)
+                this.$store.commit('user/SET_MERCHANT_DETAIL', res)
             }
         },
         handleFocus() {
@@ -331,46 +328,6 @@ export default {
             this.$refs.addressModal.visible = false
         }
     },
-    // setup() {
-    //   const userDataInfo = ref({
-    //     dob: null,
-    //     mobile: '+6595895857',
-    //     website: 'https://rowboat.com/insititious/Angelo',
-    //     language: 'French',
-    //     gender: 'female',
-    //     contactOptions: ['Email', 'Message'],
-    //     addressLine1: 'A-65, Belvedere Streets',
-    //     addressLine2: '',
-    //     postcode: '',
-    //     city: 'New York',
-    //     state: '',
-    //     country: '',
-    //   })
-
-    //   const languageOptions = [
-    //     'English',
-    //     'Spanish',
-    //     'French',
-    //     'Russian',
-    //     'German',
-    //     'Arabic',
-    //     'Sanskrit',
-    //   ]
-
-    //   const genderOptions = [
-    //     { text: 'Male', value: 'male' },
-    //     { text: 'Female', value: 'female' },
-    //   ]
-
-    //   const contactOptionsOptions = ['Email', 'Message', 'Phone']
-
-    //   return {
-    //     userDataInfo,
-    //     languageOptions,
-    //     genderOptions,
-    //     contactOptionsOptions,
-    //   }
-    // },
 }
 </script>
 

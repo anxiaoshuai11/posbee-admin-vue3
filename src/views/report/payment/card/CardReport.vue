@@ -1,0 +1,227 @@
+<template>
+    <div>
+        <MaskMenu :options="menuOptions"/>
+        <div class="default-card w-full">
+            <div class="p-md-40 p-lg-20 w-full">
+                <SubTitle :title="$t('cardReport')"></SubTitle>
+            </div>
+            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex">
+                <template slot="right" v-if="activeIndex === 0">
+                    <el-button style="margin-top: -8px" @click="sendEmail">
+                        {{ $t('email') }}
+                    </el-button>
+                    <el-button style="margin-top: -8px" type="success" @click="exportCard">
+                        {{ $t('export') }}
+                    </el-button>
+                    <el-button style="margin-top: -8px" type="primary" @click="printReport">
+                        {{ $t('printBtn') }}
+                    </el-button>
+                </template>
+                <template slot="right" v-if="activeIndex === 1">
+                    <el-button style="margin-top: -8px" type="success" @click="exportCustomerCard">
+                        {{ $t('export') }}
+                    </el-button>
+                </template>
+            </Tab>
+            <b-form class="px-40 pt-20">
+                <b-row>
+                    <b-col>
+                        <!--时间-->
+                        <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
+                            <!--开始日期 / 结束日期-->
+                            <el-date-picker
+                                v-model="datePicker"
+                                type="datetimerange"
+                                style="width: 460px"
+                                align="right"
+                                :start-placeholder="$t('startDate')"
+                                :end-placeholder="$t('endDate')"
+                                format="yyyy-MM-dd hh:mm:ss A"
+                                :default-time="['12:00:00', '08:00:00']"
+                                :picker-options="timeOptions"
+                            >
+                            </el-date-picker>
+                        </b-form-group>
+                    </b-col>
+                    <b-col>
+                        <!--就餐方式-->
+                        <b-form-group :label="$t('eatWay')" label-for="input-default">
+                            <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                      label="label"
+                                      :options="mealTypeOPtions" :clearable="false"
+                            />
+                        </b-form-group>
+                    </b-col>
+                    <b-col>
+                        <div class="ml-lg-4 ml-md-1 ml-sm-0 mt-20">
+                            <!--查询-->
+                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
+                                      @click="searchBtnFun"
+                            >
+                                {{ $t('query') }}
+                            </b-button>
+                            <!--重置-->
+                            <b-button class="resetBtn w-94 cancel-btn ml-16" @click="resetSearchBtn"
+                                      variant="outline-primary"
+                            >
+                                {{ $t('reset') }}
+                            </b-button>
+                        </div>
+                    </b-col>
+                </b-row>
+            </b-form>
+            <div class="default-card p-md-40 p-lg-20 w-full">
+                <template v-if="activeIndex===0">
+                    <Overview :data="resultData" :start-time="datePicker[0]" :end-time="datePicker[1]" :chart-data="chartData" :random="random" />
+                </template>
+                <template v-if="activeIndex===1">
+                    <Customer :data="customData"/>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+import { shortcuts, reportOption } from '../../option'
+import { formatAMPM, timeCount } from '@/utils/time'
+import { orderAllStatus } from '@/mixins/orderStatus'
+import { mapState } from 'vuex'
+import { exportFileFun } from '@/utils/export'
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
+import {
+    export_report_card_type, export_report_customer_card,
+    report_card, report_customer_card
+} from '@/api/modules/report'
+import CardPie from '@/views/report/payment/card/components/CardPie.vue'
+import Overview from '@/views/report/payment/card/components/Overview.vue'
+import Customer from '@/views/report/payment/card/components/Customer.vue'
+
+export default {
+    components: {
+        Customer,
+        Overview,
+        TextPopoverTips,
+        CardPie
+    },
+    mixins: [orderAllStatus],
+    data() {
+        return {
+            showMask: false,
+            menuOptions: [...reportOption],
+            // 就餐方式
+            mealType: { label: this.$t('all') },
+            datePicker: timeCount(0, 1),
+            timeOptions: {
+                shortcuts: shortcuts.map((item => ({
+                    text: `${this.$t(item.text)}`,
+                    onClick: item.onClick
+                })))
+            },
+            totalText: this.$t('total'),
+            storePayText: this.$t('storePay'),
+            cardPointText: this.$t('CardPoint'),
+            chartData: [],
+            resultData: {},
+            random: 0,
+            xAxisData: [],
+            tabArr: [
+                { text: this.$t('overview') },
+                { text: this.$t('customer') },
+            ],
+            activeIndex: 0,
+            customData: []
+        }
+    },
+    methods: {
+        formatAMPM,
+        resetSearchBtn() {
+            this.keyword = ''
+            this.datePicker = timeCount(0, 1)
+            this.mealType = { label: this.$t('all') }
+            this.getCardData()
+        },
+        searchBtnFun() {
+            this.getCardData()
+        },
+        exportCard() {
+            const params = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.mealtype,
+                merchantId: this.merchantDetail.merchantId
+            }
+            export_report_card_type(params)
+                .then(response => {
+                    exportFileFun(response, `${this.$t('cardReport')}.xlsx`)
+                })
+        },
+        exportCustomerCard() {
+            const params = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.mealtype,
+                merchantId: this.merchantDetail.merchantId
+            }
+            export_report_customer_card(params)
+                .then(response => {
+                    exportFileFun(response, `${this.$t('customerCardReport')}.xlsx`)
+                })
+        },
+        getCardData() {
+            const data = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.orderType ? this.orderType : '',
+                merchantId: this.merchantDetail.merchantId
+            }
+            if(this.activeIndex===0){
+                report_card(data)
+                    .then((res) => {
+                        this.resultData = res
+                        this.chartData = res.cardTypeDetailVOList
+                        this.random = Math.random()
+                    })
+            }
+            if(this.activeIndex===1){
+                report_customer_card(data)
+                    .then((res) => {
+                        this.customData=res
+                    })
+            }
+        },
+        sendEmail() {
+
+        },
+        printReport() {
+
+        }
+    },
+    created() {
+        this.getCardData()
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        startTime() {
+            if (this.datePicker?.length) {
+                return this.datePicker[0]?.getTime()
+            }
+            return null
+        },
+        endTime() {
+            if (this.datePicker?.length) {
+                return this.datePicker[1]?.getTime()
+            }
+            return null
+        },
+        mealtype() {
+            let obj = this.mealTypeOPtions.find(item => item.label === this.mealType.label)
+            return obj?.value || ''
+        },
+    },
+}
+</script>
+
+<style scoped lang="scss">
+
+</style>

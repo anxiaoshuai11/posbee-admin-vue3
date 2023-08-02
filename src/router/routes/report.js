@@ -72,4 +72,13 @@ export default [
             contentClass: 'bg-FAFAFA',
         }
     },
+    {
+        path: '/report/pay-card',
+        name: 'pay-card',
+        component: () => import('@/views/report/payment/card/CardReport.vue'),
+        meta: {
+            resource: 'product-recommend',
+            contentClass: 'bg-FAFAFA',
+        }
+    }
 ]

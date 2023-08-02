@@ -94,6 +94,7 @@ export default {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        border-left: 1px solid #E6E6E6;
 
         .menu-one{
             width: 100%;

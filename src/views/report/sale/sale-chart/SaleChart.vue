@@ -72,7 +72,7 @@
             <div class="flex-row py-12">
                 <div>
                     <span>{{ this.$t('sumOrderAmount') }}</span>
-                    <span class="color695AFF pl-8">{{ this.resultData.totalAmount }}</span>
+                    <span class="color695AFF pl-8">${{ this.resultData.totalAmount }}</span>
                 </div>
                 <div class="px-20">
                     <span>{{ this.$t('sumOrderQuantity') }}</span>
@@ -92,6 +92,9 @@
                 </template>
                 <template v-slot:head(totalAmount)="data">
                     <TextPopoverTips :label="data.label" value="orderAmount" text-tips="chartOrderAmountTips"/>
+                </template>
+                <template #cell(totalAmount)="{ item }">
+                    ${{item.totalAmount}}
                 </template>
             </b-table>
             <Pagination :tableData="tableData" :totalRows="total" @pagination="paginationFun"/>

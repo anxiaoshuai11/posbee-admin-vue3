@@ -75,7 +75,7 @@ export default {
     },
     methods: {
         onclickIcon(modal) {
-            this.$store.commit('report/UPDATE_Modal', modal)
+            this.$store.commit('report/UPDATE_MODAL', modal)
         }
     },
     computed: {

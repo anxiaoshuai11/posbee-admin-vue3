@@ -20,6 +20,9 @@
             <template v-slot:head(totalAmount)="data">
                 <TextPopoverTips :label="data.label" value="mealSaleAmount" text-tips="mealSaleAmountTips" />
             </template>
+            <template #cell(totalAmount)="{ item }">
+                ${{item.totalAmount}}
+            </template>
             <template #cell(actions)="{ item }">
                 <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{ $t('detail') }}</b-button>
             </template>

@@ -14,6 +14,9 @@
             <template v-slot:head(orderAmount)="data">
                 <TextPopoverTips :label="data.label" value="payAmount" text-tips="payAmountTips" />
             </template>
+            <template #cell(orderAmount)="{ item }">
+                ${{item.orderAmount}}
+            </template>
         </b-table>
     </div>
 </template>
