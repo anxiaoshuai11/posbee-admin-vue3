@@ -333,7 +333,6 @@ export default {
         orderby(newVal) {
             let obj = this.sortArr.find(item => (item.sortBy === newVal.sortBy && item.sortDesc === newVal.sortDesc))
             this.orderType = obj.sort
-            console.log(obj, 'watch===', newVal);
             this.getCustomerList()
         }
     },

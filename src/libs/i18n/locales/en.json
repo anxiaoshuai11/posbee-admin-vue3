@@ -499,7 +499,6 @@
   "exportMenu": "Export Menu",
   "importMenuImg": "Import Menu Item Images",
   "importAndGo": "Upload and Continue",
-  "importToolTip": "Drag an Excel file here or <em>click to upload</em>.",
   "accordTempleteImport": "Please import the menu based on the template format.",
   "downExcelTemplete": "Download the Excel template",
   "fileName": "File name:",
@@ -1009,7 +1008,8 @@
     "paymentMethod": "View payment information for different payment methods.",
     "cardReport": "View payment and refund information for different credit card types.",
     "supportPrint": "Supports printer management",
-    "refundOrderRecord": "Support for viewing the records of refund requests for the orders placed"
+    "refundOrderRecord": "Support for viewing the records of refund requests for the orders placed",
+    "importToolTip": "Drag an Excel file here or <em>click to upload</em>."
   },
   "position": {
     "takeNum": "Quene number message",
