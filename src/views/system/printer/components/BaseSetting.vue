@@ -299,7 +299,6 @@
         watch: {
             schemeType() {
                 const {schemeType} = this
-                this.receiptIds = []
                 if(schemeType) {
                     this.receiptOptions = receiptList.filter(item => item.schemeType === schemeType.value)
                 }

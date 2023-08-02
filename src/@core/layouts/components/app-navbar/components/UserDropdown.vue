@@ -130,7 +130,7 @@
                 // Reset ability
                 // this.$ability.update(initialAbility)
 
-                //重置vuex中的数据
+                //重置vuex中所有数据
                 this.$resetStoreState().then(() => {
                     // 跳转到登录页面
                     // Redirect to login page
