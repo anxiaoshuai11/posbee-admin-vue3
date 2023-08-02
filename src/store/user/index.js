@@ -17,6 +17,11 @@ export default {
         allCustomerObj: {},
         // 门店详情
         merchantDetail: {},
+        //客户导入失败的数据
+        infoData:{
+            visible:false,
+            failedData:[]
+        }
     },
     getters: {
         merchantName(state) {
@@ -33,6 +38,9 @@ export default {
                     state.userInfo[key] = userInfo[key]
                 }
             }
+        },
+        SET_IMPORTFAILED_MODAL(state, infoData) {
+            state.infoData = infoData
         },
         UPDATE_MERCHANT_LIST(state, merchantList) {
             state.merchantList = merchantList
