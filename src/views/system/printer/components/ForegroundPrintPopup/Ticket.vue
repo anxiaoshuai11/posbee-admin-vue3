@@ -47,7 +47,7 @@
                     </div>
                     <div class="canvas--order--channel" >
                         <div v-if="order.channel">
-                            <span v-show="defaultLang === 'zh-hans'" :style="setFontSize(order.zh_hans_channelSize)">在线点餐</span>
+                            <span v-show="defaultLang === 'zh_hans'" :style="setFontSize(order.zh_hans_channelSize)">在线点餐</span>
                             <span v-show="defaultLang === 'en'" :style="setFontSize(order.en_channelSize)">Online</span>
                         </div>
                         <div v-show="order.createTime" :style="setFontSize(order.createTimeSize)" >
@@ -240,17 +240,17 @@
                 <div class="canvas--payWrp" :class="activeFun(pay)" @click="selectPartFun('pay')">
                     <div class="canvas--payWrp--item" v-show="pay.orderSn" :style="setFontSize(pay.orderSnSize)">
                         <div v-if="defaultLang === 'en'">Order Number</div>
-                        <div v-if="defaultLang === 'zh-hans'">订单号</div>
+                        <div v-if="defaultLang === 'zh_hans'">订单号</div>
                         <div class="text-right">202212310835001</div>
                     </div>
                     <div class="canvas--payWrp--item" v-show="pay.payStatus" :style="setFontSize(pay.payStatusSize)">
                         <div v-if="defaultLang === 'en'">Payment Status</div>
-                        <div v-if="defaultLang === 'zh-hans'">支付状态</div>
+                        <div v-if="defaultLang === 'zh_hans'">支付状态</div>
                         <div class="text-right">Paid</div>
                     </div>
                     <div class="canvas--payWrp--item" v-show="pay.payType" :style="setFontSize(pay.payTypeSize)">
                         <div v-if="defaultLang === 'en'">Payment Method</div>
-                        <div v-if="defaultLang === 'zh-hans'">支付方式</div>
+                        <div v-if="defaultLang === 'zh_hans'">支付方式</div>
                         <div class="text-right">CardPointe</div>
                     </div>
                     <svg v-if="pay.barCode" class="bar-code" xmlns="http://www.w3.org/2000/svg" width="380" height="74"
@@ -355,7 +355,7 @@
             },
             //简体中文
             zhHans() {
-                return this.ticketLanguage.some(item => item.tCode === 'zh-hans')
+                return this.ticketLanguage.some(item => item.tCode === 'zh_hans')
             }
         },
         watch: {
@@ -401,23 +401,17 @@
                 return ''
             },
             selectPartFun(type) {
-                for (let key in this.ticketConfig) {
-                    if (type !== key) {
-                        continue
-                    }
-                    this.curPart = this.ticketConfig[type]
-
-                    if (type === 'merchant') {
-                        this.sliderValue = this.ticketConfig[type].all_slider
-                    } else if (type === 'order') {
-                        const {language} = this
-                        if (language?.code === 'all') {
-                            //全部语言
-                            this.sliderValue = this.ticketConfig[type].all_slider
-                        } else {
-                            //其他语言
-                            this.sliderValue = this.ticketConfig[type][`${language.code}_${language.id}_slider`]
-                        }
+                this.curPart = this.ticketConfig[type]
+                if (type === 'merchant') {
+                    this.sliderValue = this.curPart.all_slider
+                } else if (type === 'order') {
+                    const {language} = this
+                    if (language?.code === 'all') {
+                        //全部语言
+                        this.sliderValue = this.curPart.all_slider
+                    } else {
+                        //其他语言
+                        this.sliderValue = this.curPart[`${language.code}_slider`]
                     }
                 }
             },
@@ -496,7 +490,7 @@
                         this.ticketConfig[curPart.type].printerSize = curPart.defaultSize_2 * changeVal
                     }
                     return
-                }else if(language?.code === 'zh-hans') {
+                }else if(language?.code === 'zh_hans') {
                     this.ticketConfig[curPart.type].zh_hans_slider = val
                     if(curPart.type === 'order') {
                         this.ticketConfig[curPart.type].zh_hans_channelSize = curPart.defaultSize_1 * changeVal
@@ -541,9 +535,10 @@
             updateTicketLanguage(val) {
                 this.defaultLang = val[0]?.code
                 let list = val.map(item => {
+                    item.code = item.code.replaceAll('-', '_')
                     item.tCode = item.code
                     //除了中文和英文，其他都默认显示英文
-                    if (['en', 'zh-hans'].includes(item.code)) {
+                    if (['en', 'zh_hans'].includes(item.code)) {
                         return item
                     }
                     item.tCode = 'en'
@@ -559,9 +554,9 @@
                 for (let key in this.ticketConfig) {
                     //往配置中插入对应语言的slider初始值
                     this.ticketLanguage.map(item => {
-                        // this.ticketConfig[key][`${item.id}_slider`] = 50
-                        this.ticketConfig[key].zh_hans_slider = 50
-                        this.ticketConfig[key].en_slider = 50
+                        this.ticketConfig[key][`${item.code}_slider`] = 50
+                        // this.ticketConfig[key].zh_hans_slider = 50
+                        // this.ticketConfig[key].en_slider = 50
                     })
                 }
             },
@@ -571,7 +566,7 @@
                 }
                 if(val.code === 'all') {
                     this.sliderValue = this.curPart.all_slider
-                }else if(val.code === 'zh-hans') {
+                }else if(val.code === 'zh_hans') {
                     this.sliderValue = this.curPart.zh_hans_slider
                 }else if(val.code === 'en') {
                     this.sliderValue = this.curPart.en_slider
