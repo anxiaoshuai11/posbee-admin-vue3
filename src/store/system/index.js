@@ -4,12 +4,16 @@ import {
 export default {
     namespaced: true,
     state: {
-        list: []
+        list: [],
+        queryParams:{}
     },
     getters: {},
     mutations: {
         UPDATE_LIST(state, list) {
             state.list = list
+        },
+        SET_QUERYPARAMS(state, params){
+            state.queryParams = params
         }
     },
     actions: {

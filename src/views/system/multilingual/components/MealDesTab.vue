@@ -76,7 +76,7 @@ export default {
     },
     computed: {
         ...mapState('user', ['userInfo']),
-        ...mapState('system', ['list']),
+        ...mapState('system', ['list', 'queryParams']),
     },
     watch: {
         list(res) {
@@ -89,6 +89,10 @@ export default {
     },
     mounted() {
         this.getTableColumn()
+        this.$bus.$on('queryList', this.getList)
+    },
+    beforeDestroy(){
+        this.$bus.$off('queryList')
     },
     methods: {
         ...mapActions('system', ['getLanguageList']),
@@ -99,13 +103,12 @@ export default {
             })
         },
         //列表
-        getList(val) {
-            this.queryParams = val;
+        getList() {
             let data = {
                 condition: {
                     merchantId: this.userInfo.merchantId,
-                    name: val?.mealname || '',
-                    description: val?.mealdes || ''
+                    name: this.queryParams?.mealname || '',
+                    description: this.queryParams?.mealdes || ''
                 },
                 ...this.pageVO
             }

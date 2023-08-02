@@ -114,6 +114,7 @@ export default {
     },
     computed: {
         ...mapState('user', ['userInfo']),
+        ...mapState('system', ['queryParams']),
     },
     mounted() {
         this.getAllMenuOptions()
@@ -121,19 +122,8 @@ export default {
     methods: {
         queryList() {
             let curIndex = this.meunTabIndex
-            if (curIndex === 0) {
-                this.$refs.menutab.getList(this.form)
-            } else if (curIndex === 1) {
-                this.$refs.munugroup.getList(this.form)
-            } else if (curIndex === 2) {
-                this.$refs.mealtab.getList(this.form)
-            } else if (curIndex === 3) {
-                this.$refs.mealdes.getList(this.form)
-            } else if (curIndex === 4) {
-                this.$refs.mealstrate.getList(this.form)
-            } else if (curIndex === 5) {
-                this.$refs.changing.getList(this.form)
-            }
+            this.$store.commit('system/SET_QUERYPARAMS', this.form)
+            this.$bus.$emit('queryList')
 
         },
         getAllMenuOptions() {
