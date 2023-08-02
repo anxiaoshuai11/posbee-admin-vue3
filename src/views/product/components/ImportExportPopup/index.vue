@@ -65,6 +65,7 @@
         methods: {
             closePopup() {
                 this.visible = false
+                this.$bus.$emit('menuTableList')
             },
             menuExportFun() {
                 const {merchantId} = this.merchantDetail

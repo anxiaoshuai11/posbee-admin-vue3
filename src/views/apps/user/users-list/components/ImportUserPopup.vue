@@ -72,7 +72,7 @@ export default {
     methods: {
         closePopup() {
             Object.assign(this.$data, this.$options.data())
-            this.$parent.getCustomerList()
+            this.$bus.$emit('customerList')
         },
         downloadTemplateFun() {
             user_export_template().then(response => {

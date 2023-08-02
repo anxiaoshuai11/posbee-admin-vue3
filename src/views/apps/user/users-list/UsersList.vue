@@ -338,6 +338,10 @@ export default {
     },
     mounted() {
         this.getCustomerList()
+        this.$bus.$on('customerList', this.getCustomerList)
+    },
+    beforeDestroy(){
+        this.$bus.$off('customerList')
     },
     methods: {
         utc2currTime(timestr) {
