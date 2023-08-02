@@ -51,25 +51,25 @@
                         </el-date-picker>
                     </b-form-group>
                 </b-col>
-                <!--    <b-col class="d-flex align-items-center flex-wrap">
-                    <!~~退款时间~~>
+                <b-col cols="12" md="3" class="d-flex align-items-center flex-wrap">
+                    <!--退款时间-->
                     <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
                         @change="mobileDateChange">
                     </MobileDatePicker>
-                    <b-form-group label="退款时间" label-for="input-default" class="xs-dis-none">
+                    <b-form-group :label="$t('refundTime')" label-for="input-default" class="xs-dis-none">
                         <el-date-picker v-model="refunDatePicker" type="datetimerange" class="w-100"
                             :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
                             format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
                         </el-date-picker>
                     </b-form-group>
-                </b-col>-->
+                </b-col>
                 <!--    <b-col cols="12" md="3">
                     <!~~ 操作人 ~~>
                     <b-form-group label="操作人" label-for="input-default">
                         <b-form-input v-model="roots" :placeholder="$t('placeholder.enterOperator')" />
                     </b-form-group>
                 </b-col>-->
-                <b-col cols="12" md="4" sm="6">
+                <b-col cols="12" md="3" sm="6">
                     <div class="ml-sm-0 mt-2">
                         <!--查询-->
                         <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
@@ -311,19 +311,19 @@ export default {
             }
             return null
         },
-        //-- 退款时间 本期不要
-        // refundstartTime() {
-        //     if (this.refunDatePicker?.length) {
-        //         return this.refunDatePicker[0]?.getTime()
-        //     }
-        //     return null
-        // },
-        // refundendTime() {
-        //     if (this.refunDatePicker?.length) {
-        //         return this.refunDatePicker[1]?.getTime()
-        //     }
-        //     return null
-        // },
+        //-- 退款时间 
+        refundstartTime() {
+            if (this.refunDatePicker?.length) {
+                return this.refunDatePicker[0]?.getTime()
+            }
+            return null
+        },
+        refundendTime() {
+            if (this.refunDatePicker?.length) {
+                return this.refunDatePicker[1]?.getTime()
+            }
+            return null
+        },
         refundstatus() {
             let obj = this.refundStatusOPtions.find(item => item.label === this.refundStatus.label)
             return obj?.value || ''
@@ -357,8 +357,8 @@ export default {
                 createEndTime: this.endTime,
                 createStartTime: this.startTime,
                 orderBy: this.orderBy,
-                // refundStartTime: this.refundstartTime, 本期不需要
-                // refundEndTime: this.refundendTime, 本期不需要
+                refundStartTime: this.refundstartTime,
+                refundEndTime: this.refundendTime,
                 pageVO: {
                     ...this.pagination
                 }
