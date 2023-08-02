@@ -146,10 +146,10 @@
                 return ''
             },
             selectPartFun(type) {
+                const {language} = this
                 this.curPart = this.ticketConfig[type]
+                this.sliderValue = language?.code === 'all' ? this.curPart.all_slider : this.curPart[`${language.code}_slider`]
                 if (type === 'meal') {
-                    const {language} = this
-                    this.sliderValue = language?.code === 'all' ? this.curPart.all_slider : this.curPart[`${language.code}_slider`]
                     //将当前字体的大小根据语言赋值给不同字段默认值
                     if(language?.code === 'all') {
                         this.ticketConfig[type].zh_hans_default_mealNameSize = this.curPart.zh_hans_mealNameSize

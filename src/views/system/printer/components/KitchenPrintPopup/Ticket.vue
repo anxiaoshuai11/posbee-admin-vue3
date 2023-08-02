@@ -496,7 +496,6 @@
                         this.ticketConfig[curPart.type].imageInstructionsSize = curPart.defaultSize_2 * changeVal
                         this.ticketConfig[curPart.type].printerSize = curPart.defaultSize_2 * changeVal
                     }
-                    return
                 }else if(language?.code === 'zh-hans') {
                     this.ticketConfig[curPart.type].zh_hans_slider = val
                     if(curPart.type === 'order') {

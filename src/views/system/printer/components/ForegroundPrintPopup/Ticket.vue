@@ -401,17 +401,21 @@
                 return ''
             },
             selectPartFun(type) {
+                const {language} = this
                 this.curPart = this.ticketConfig[type]
-                if (type === 'merchant') {
-                    this.sliderValue = this.curPart.all_slider
-                } else if (type === 'order') {
-                    const {language} = this
-                    if (language?.code === 'all') {
-                        //全部语言
-                        this.sliderValue = this.curPart.all_slider
-                    } else {
-                        //其他语言
-                        this.sliderValue = this.curPart[`${language.code}_slider`]
+                this.sliderValue = language?.code === 'all' ? this.curPart.all_slider : this.curPart[`${language.code}_slider`]
+                if (type === 'order') {
+                    if (type === 'meal') {
+                        //将当前字体的大小根据语言赋值给不同字段默认值
+                        if(language?.code === 'all') {
+                            this.ticketConfig[type].zh_hans_default_mealNameSize = this.curPart.zh_hans_mealNameSize
+                            this.ticketConfig[type].en_default_mealNameSize = this.curPart.en_mealNameSize
+                        }else if(language?.code === 'zh_hans') {
+                            this.ticketConfig[type].zh_hans_default_mealNameSize = this.curPart.zh_hans_mealNameSize
+                        }else {
+                            //除了中文以外其他默认使用英文
+                            this.ticketConfig[type].en_default_mealNameSize = this.curPart.en_mealNameSize
+                        }
                     }
                 }
             },
@@ -489,7 +493,6 @@
                         this.ticketConfig[curPart.type].imageInstructionsSize = curPart.defaultSize_2 * changeVal
                         this.ticketConfig[curPart.type].printerSize = curPart.defaultSize_2 * changeVal
                     }
-                    return
                 }else if(language?.code === 'zh_hans') {
                     this.ticketConfig[curPart.type].zh_hans_slider = val
                     if(curPart.type === 'order') {
@@ -535,6 +538,7 @@
             updateTicketLanguage(val) {
                 this.defaultLang = val[0]?.code
                 let list = val.map(item => {
+                    //将zh-hans转为zh_hans
                     item.code = item.code.replaceAll('-', '_')
                     item.tCode = item.code
                     //除了中文和英文，其他都默认显示英文

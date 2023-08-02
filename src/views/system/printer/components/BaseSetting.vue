@@ -381,7 +381,7 @@
                         name: this.schemeName,
                         type: schemeType?.value,
                         // printerType: 1,
-                        // printerIp: ''
+                        printerIp: this.schemeDetail.printerIp
                     })
                     callback && callback()
                 })

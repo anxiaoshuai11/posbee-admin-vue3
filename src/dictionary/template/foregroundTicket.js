@@ -68,7 +68,9 @@ export const foregroundTicket = {
         note: true,
         partingLine: true,
         quantitySize: 20,
+        en_default_mealNameSize: 20,
         en_mealNameSize: 20,
+        zh_hans_default_mealNameSize: 20,
         zh_hans_mealNameSize: 20,
         mealPriceSize: 20,
         //规格
