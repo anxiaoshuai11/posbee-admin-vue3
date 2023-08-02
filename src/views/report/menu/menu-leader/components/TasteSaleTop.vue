@@ -26,11 +26,17 @@
             <template v-slot:head(unitPrice)="data">
                 <TextPopoverTips :label="data.label" value="cost" text-tips="costTips" />
             </template>
+            <template #cell(unitPrice)="{ item }">
+                ${{item.unitPrice}}
+            </template>
             <template v-slot:head(saleNum)="data">
                 <TextPopoverTips :label="data.label" value="tasteOrderQuantity" text-tips="tasteOrderQuantityTips" />
             </template>
             <template v-slot:head(totalAmount)="data">
                 <TextPopoverTips :label="data.label" value="tasteSaleAmount" text-tips="tasteSaleAmountTips" />
+            </template>
+            <template #cell(totalAmount)="{ item }">
+                ${{item.totalAmount}}
             </template>
             <template #cell(actions)="{ item }">
                 <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{ $t('detail') }}</b-button>

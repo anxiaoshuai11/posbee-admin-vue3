@@ -1,0 +1,105 @@
+<template>
+    <Modal v-model="customReportDetail.visible" :title="$t('detail')" size="lg">
+        <div style="padding: 1rem 2rem">
+            <div class="w-full flex-row align-items-center justify-content-between mb-16">
+                <div class="title">{{customReportDetail.name}} ({{customReportDetail.mobile}})</div>
+                <div>{{$t('total')}} <span style="color: red">${{customReportDetail.total}}</span></div>
+            </div>
+            <b-table bordered borderless striped hover :items="tableData"
+                     :fields="tableColumns"
+            >
+                <template #cell(payTime)="{ item }">
+                    {{ formatAMPM(item.payTime, 'yyyy-MM-dd hh:mm:ss') }}
+                </template>
+                <template #cell(payAmount)="{ item }">
+                    ${{item.payAmount}}
+                </template>
+            </b-table>
+        </div>
+        <div class="footer" slot="footer">
+            <div>
+                <b-button class="ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="cancelFun">
+                    {{$t('closeBtn') }}
+                </b-button>
+            </div>
+        </div>
+    </Modal>
+</template>
+
+<script>
+import { mapState } from 'vuex'
+import { report_customer_card_detail } from '@/api/modules/report'
+import { formatAMPM } from '@/utils/time'
+
+export default {
+    data() {
+        return {
+            tableData: [],
+            tableColumns: [
+                {
+                    key: 'payTime',
+                    label: this.$t('payTime')
+                },
+                {
+                    key: 'orderSn',
+                    label: this.$t('orderQuantity')
+                },
+                {
+                    key: 'cardType',
+                    label: this.$t('cardType'),
+                },
+                {
+                    key: 'payAmount',
+                    label: this.$t('payAmount')
+                }
+            ],
+        }
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        ...mapState('report', ['customReportDetail'])
+    },
+    methods: {
+        formatAMPM,
+        cancelFun() {
+            this.$store.commit('report/SET_CUSTOM_DETAIL', {
+                visible: false
+            })
+        },
+        getDetailData() {
+            const params = {
+                merchantId:this.merchantDetail.merchantId,
+                mobile:this.customReportDetail.mobile
+            }
+            report_customer_card_detail(params)
+                .then((res) => {
+                    this.tableData=res
+                })
+        }
+    },
+    watch: {
+        'customReportDetail.mobile'(newVal,oldVal) {
+            if (newVal!==oldVal) {
+                this.getDetailData(newVal)
+            }
+
+        }
+    },
+}
+
+</script>
+
+<style lang="scss" scoped>
+.title{
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.footer {
+    width: 100%;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+</style>

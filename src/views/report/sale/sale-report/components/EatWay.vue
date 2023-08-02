@@ -23,19 +23,19 @@
                 <b-tr>
                     <b-td>{{item.mealType}}</b-td>
                     <b-td >{{item.orderNum}}</b-td>
-                    <b-td >{{item.totalAmount}}</b-td>
+                    <b-td >${{item.totalAmount}}</b-td>
                 </b-tr>
                 <b-tr>
                     <b-td colspan="2">
                         <div class="pl-20">{{max}}</div>
                     </b-td>
-                    <b-td>{{item.maxAmount}}</b-td>
+                    <b-td>${{item.maxAmount}}</b-td>
                 </b-tr>
                 <b-tr>
                     <b-td colspan="2">
                         <div class="pl-20">{{avg}}</div>
                     </b-td>
-                    <b-td>{{item.avgAmount}}</b-td>
+                    <b-td>${{item.avgAmount}}</b-td>
                 </b-tr>
             </b-tbody>
         </b-table-simple>

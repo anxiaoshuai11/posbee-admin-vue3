@@ -234,3 +234,50 @@ export function report_pay(data) {
         data,
     })
 }
+
+//导出支付分析-信用卡报告 /report/export/card/type
+export function export_report_card_type(params) {
+    return request({
+        url: `report/export/card/type`,
+        method: 'get',
+        params,
+        responseType: 'blob'
+    })
+}
+
+//获取支付分析-信用卡报告 /report/card
+export function report_card(data) {
+    return request({
+        url: 'report/card',
+        method: 'post',
+        data,
+    })
+}
+
+//导出支付分析-客户信用卡报告 /report/export/customer/rank
+export function export_report_customer_card(params) {
+    return request({
+        url: `report/export/customer/rank`,
+        method: 'get',
+        params,
+        responseType: 'blob'
+    })
+}
+
+//获取支付分析-客户信用卡报告 /report/card/fifty
+export function report_customer_card(params) {
+    return request({
+        url: `report/card/fifty`,
+        method: 'get',
+        params
+    })
+}
+
+//获取支付分析-客户信用卡报告明细 /report/card/sale/detail
+export function report_customer_card_detail(params) {
+    return request({
+        url: `report/card/sale/detail`,
+        method: 'get',
+        params
+    })
+}

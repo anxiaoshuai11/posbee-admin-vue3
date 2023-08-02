@@ -13,6 +13,9 @@
             <template v-slot:head(taxFeeAmount)="data">
                 <TextPopoverTips :label="data.label" value="priceTax" text-tips="priceTaxTips" />
             </template>
+            <template #cell(taxFeeAmount)="{ item }">
+                ${{item.taxFeeAmount}}
+            </template>
         </b-table>
     </div>
 </template>

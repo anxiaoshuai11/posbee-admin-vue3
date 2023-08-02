@@ -19,7 +19,7 @@
                 <div class="flex-row pt-40 pb-16">
                     <div>
                         <span>{{ this.$t('sumSales') }}</span>
-                        <span class="color695AFF pl-8">{{ this.resultData.totalAmount }}</span>
+                        <span class="color695AFF pl-8">${{ this.resultData.totalAmount }}</span>
                     </div>
                     <div class="pl-20">
                         <span>{{ this.$t('sumSaleQuantity') }}</span>
@@ -37,11 +37,17 @@
                         <template v-slot:head(unitPrice)="data">
                             <TextPopoverTips :label="data.label" value="tasteUnitPriceTips" text-tips="tasteUnitPriceTips"/>
                         </template>
+                        <template #cell(unitPrice)="{ item }">
+                            ${{item.unitPrice}}
+                        </template>
                         <template v-slot:head(saleNum)="data">
                             <TextPopoverTips :label="data.label" value="tasteSaleQuantityTips" text-tips="tasteSaleQuantityTips"/>
                         </template>
                         <template v-slot:head(totalAmount)="data">
                             <TextPopoverTips :label="data.label" value="tasteAmountTips" text-tips="tasteAmountTips"/>
+                        </template>
+                        <template #cell(totalAmount)="{ item }">
+                            ${{item.totalAmount}}
                         </template>
                     </b-table>
                 </div>

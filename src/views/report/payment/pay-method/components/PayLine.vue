@@ -67,7 +67,6 @@ export default {
                     {
                         name: this.$t('storePay'),
                         type: 'line',
-
                         data: this.arrangeData()
                             .map((item) => ({
                                 ...item,

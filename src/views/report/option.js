@@ -71,7 +71,7 @@ export const reportOption = [
             {
                 label: 'cardReport',
                 remark: 'template.cardReport',
-                name: 'account',
+                name: 'pay-card',
                 icon: 'report'
             },
         ]

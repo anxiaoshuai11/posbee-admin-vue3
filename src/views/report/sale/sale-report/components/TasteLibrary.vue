@@ -26,7 +26,7 @@
                 <b-tr>
                     <b-td>{{item.modifierGroupName}}</b-td>
                     <b-td >{{item.saleNum}}</b-td>
-                    <b-td >{{item.totalAmount}}</b-td>
+                    <b-td >${{item.totalAmount}}</b-td>
                 </b-tr>
                 <b-tr
                     v-for="(item2, index) in item.modifierOptionReportVOList"
@@ -36,7 +36,7 @@
                         <div class="pl-20">{{item2.optionName}}</div>
                     </b-td>
                     <b-td >{{item2.saleNum}}</b-td>
-                    <b-td>{{item2.totalAmount}}</b-td>
+                    <b-td>${{item2.totalAmount}}</b-td>
                 </b-tr>
             </b-tbody>
         </b-table-simple>

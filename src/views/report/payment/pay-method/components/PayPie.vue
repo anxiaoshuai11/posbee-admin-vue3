@@ -27,7 +27,7 @@ export default {
                 tooltip: {
                     trigger: 'item',
                     formatter: (params) => {
-                        return `${params.name}<br />${this.$t('payAmount')}: ${params.value}<br />${this.$t('percent')}: ${params.percent}%`
+                        return `${params.name}<br />${this.$t('payAmount')}: $${params.value}<br />${this.$t('percent')}: ${params.percent}%`
                     }
                 },
                 legend: {

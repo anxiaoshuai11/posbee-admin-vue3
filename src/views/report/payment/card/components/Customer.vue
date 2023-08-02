@@ -1,0 +1,109 @@
+<template>
+    <div>
+        <div class="flex-row align-items-end pb-16">
+            <div class="timeTitle">
+                Top 50
+            </div>
+            <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
+        </div>
+        <b-table bordered borderless fixed striped hover :items="data"
+                 :fields="tableColumns"
+        >
+            <template #cell(username)="{ item }">
+                {{item.username}} ({{item.mobile}})
+            </template>
+            <template v-slot:head(saleNum)="data">
+                <TextPopoverTips :label="data.label" value="customOrderQuantityTips" text-tips="customOrderQuantityTips" />
+            </template>
+            <template v-slot:head(avgAmount)="data">
+                <TextPopoverTips :label="data.label" value="singleAvgPriceTips" text-tips="singleAvgPriceTips" />
+            </template>
+            <template #cell(avgAmount)="{ item }">
+                ${{item.avgAmount}}
+            </template>
+            <template v-slot:head(totalAmount)="data">
+                <TextPopoverTips :label="data.label" value="customTotalTips" text-tips="customTotalTips" />
+            </template>
+            <template #cell(totalAmount)="{ item }">
+                ${{item.totalAmount}}
+            </template>
+            <template #cell(actions)="{ item }">
+                <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{ $t('detail') }}</b-button>
+            </template>
+        </b-table>
+        <CustomDetailModal />
+    </div>
+</template>
+
+<script>
+
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
+import CustomDetailModal from '@/views/report/payment/card/components/CustomDetailModal.vue'
+
+export default {
+    components: { TextPopoverTips, CustomDetailModal },
+    props: {
+        data: Array,
+    },
+    data() {
+        return {
+            tableColumns: [
+                {
+                    key: 'username',
+                    label: this.$t('customerInfo')
+                },
+                {
+                    key: 'saleNum',
+                    label: this.$t('orderQuantity')
+                },
+                {
+                    key: 'avgAmount',
+                    label: this.$t('singleAvgPrice'),
+                },
+                {
+                    key: 'totalAmount',
+                    label: this.$t('total')
+                },
+                {
+                    key: 'actions',
+                    label: this.$t('actions'),
+                }
+            ],
+        }
+    },
+    methods: {
+        openDetail(item){
+            this.$store.commit('report/SET_CUSTOM_DETAIL', {
+                visible: true,
+                name: item.username,
+                mobile: item.mobile,
+                total: item.totalAmount
+            })
+        }
+    },
+}
+</script>
+
+<style scoped lang="scss">
+.timeTitle {
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.table-title {
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.table-tip {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: #666;
+}
+</style>

@@ -49,7 +49,7 @@
                                 <b-button class="resetBtn w-94 cancel-btn ml-16" @click="resetSearchBtn"
                                           variant="outline-primary"
                                 >
-                                    {{$t('reset')}}
+                                    {{ $t('reset') }}
                                 </b-button>
                             </div>
                         </b-col>
@@ -58,7 +58,9 @@
             </div>
             <div class="default-card p-md-40 p-lg-20 w-full mt-16">
                 <div class="flex-row align-items-end">
-                    <div class="timeTitle">{{this.$t('paySituation')}} ({{formatAMPM(datePicker[0],'yyyy-MM-dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy-MM-dd hh:mm AM/PM')}})</div>
+                    <div class="timeTitle">{{ this.$t('paySituation') }}
+                        ({{ formatAMPM(datePicker[0], 'yyyy-MM-dd hh:mm AM/PM') }}-{{ formatAMPM(datePicker[1], 'yyyy-MM-dd hh:mm AM/PM') }})
+                    </div>
                     <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
                 </div>
                 <b-row>
@@ -66,35 +68,48 @@
                         <PayPie :key="random" :data="chartData"/>
                     </b-col>
                     <b-col class="flex-row align-items-center">
-                        <b-table bordered borderless fixed striped hover :items="this.chartData" :fields="tableColumns" :tbody-tr-class="rowClass">
+                        <b-table bordered borderless fixed striped hover :items="this.chartData" :fields="tableColumns"
+                                 :tbody-tr-class="rowClass"
+                        >
                             <template #cell(payChannelName)="{ item }">
-                                {{ item.payType===1 ? storePayText : item.payType===2 ? cardPointText : totalText }}
+                                {{ item.payType === 1 ? storePayText : item.payType === 2 ? cardPointText : totalText }}
+                            </template>
+                            <template #cell(totalAmount)="{ item }">
+                                ${{item.totalAmount}}
                             </template>
                         </b-table>
                     </b-col>
                 </b-row>
-                <div class="timeTitle">{{this.$t('dailyDisplay')}}</div>
+                <div class="timeTitle">{{ this.$t('dailyDisplay') }}</div>
                 <PayLine :key="random" :data="resultData.payTypeInfoReportVOList" :x-axis-data="xAxisData"/>
                 <div class="flex-row pb-16">
                     <div>
                         <span>{{ this.$t('total') }}</span>
-                        <span class="color695AFF pl-8">{{ this.resultData.totalAmount }}</span>
+                        <span class="color695AFF pl-8">${{ this.resultData.totalAmount }}</span>
                     </div>
                     <div class="px-20">
                         <span>{{ this.$t('sumCardPoint') }}</span>
-                        <span class="color695AFF pl-8">{{ this.resultData.totalCardPointAmount }}</span>
+                        <span class="color695AFF pl-8">${{ this.resultData.totalCardPointAmount }}</span>
                     </div>
                     <div>
                         <span>{{ this.$t('sumStorePay') }}</span>
-                        <span class="color695AFF pl-8">{{ this.resultData.totalPayInStoreAmount }}</span>
+                        <span class="color695AFF pl-8">${{ this.resultData.totalPayInStoreAmount }}</span>
                     </div>
                 </div>
-                <b-table bordered borderless fixed striped hover :items="resultData.payTypeInfoReportVOList" :fields="dayTableColumns">
+                <b-table bordered borderless fixed striped hover :items="resultData.payTypeInfoReportVOList"
+                         :fields="dayTableColumns"
+                >
                     <template v-slot:cell(index)="data">
                         {{ data.index + 1 }}
                     </template>
                     <template #cell(createTime)="{ item }">
                         {{ formatAMPM(item.createTime, 'yyyy-MM-dd') }}
+                    </template>
+                    <template #cell(cardPointeAmount)="{ item }">
+                        ${{item.cardPointeAmount}}
+                    </template>
+                    <template #cell(payStoreAmount)="{ item }">
+                        ${{item.payStoreAmount}}
                     </template>
                 </b-table>
             </div>
@@ -112,8 +127,8 @@ import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 import {
     export_report_pay_type, report_pay
 } from '@/api/modules/report'
-import PayPie from '@/views/report/payment/components/PayPie.vue'
-import PayLine from '@/views/report/payment/components/PayLine.vue'
+import PayPie from '@/views/report/payment/pay-method/components/PayPie.vue'
+import PayLine from '@/views/report/payment/pay-method/components/PayLine.vue'
 
 export default {
     components: {
@@ -179,7 +194,7 @@ export default {
                 }
             ],
             random: 0,
-            xAxisData: []
+            xAxisData: [],
         }
     },
     methods: {

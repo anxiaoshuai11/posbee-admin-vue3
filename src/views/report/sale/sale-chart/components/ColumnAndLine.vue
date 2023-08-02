@@ -76,15 +76,6 @@ export default {
                     {
                         name: this.$t('orderAmount'),
                         type: 'bar',
-                        tooltip: {
-                            valueFormatter: function (value) {
-                                if (value < 1000) {
-                                    return `${value} 元`
-                                } else {
-                                    return `${(value / 1000).toFixed(1)} k`
-                                }
-                            }
-                        },
                         data: this.arrangeData()
                             .map((item) => ({
                                 ...item,
@@ -95,11 +86,6 @@ export default {
                         name: this.$t('saleQuantity'),
                         type: 'line',
                         yAxisIndex: 1,
-                        tooltip: {
-                            valueFormatter: function (value) {
-                                return value
-                            }
-                        },
                         data: this.arrangeData()
                             .map((item) => ({
                                 ...item,
@@ -110,11 +96,6 @@ export default {
                         name: this.$t('orderQuantity'),
                         type: 'custom',
                         yAxisIndex: 1,
-                        tooltip: {
-                            valueFormatter: function (value) {
-                                return value
-                            }
-                        },
                         data: this.arrangeData()
                             .map((item) => ({
                                 ...item,
