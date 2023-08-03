@@ -115,7 +115,7 @@
         },
         watch: {
             otherChecked(newVal) {
-                let extendJson = this.submitParams?.extendJson
+                let extendJson = this.submitParams?.extendJson || {}
                 extendJson.otherChecked = newVal
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
@@ -130,14 +130,14 @@
                 })
             },
             storeInfo(newVal) {
-                let extendJson = this.submitParams?.extendJson
+                let extendJson = this.submitParams?.extendJson || {}
                 extendJson.storeInfo = newVal
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
                 })
             },
             topBlank(newVal) {
-                let extendJson = this.submitParams?.extendJson
+                let extendJson = this.submitParams?.extendJson || {}
                 extendJson.topBlank = newVal
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson

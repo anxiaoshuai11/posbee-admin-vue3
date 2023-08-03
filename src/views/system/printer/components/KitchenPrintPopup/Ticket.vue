@@ -22,13 +22,13 @@
                 <div class="canvas--merchant" :class="activeFun(merchant)" v-if="merchant.showPart"
                      @click="selectPartFun('merchant')">
                     <img class="canvas--merchant-logo" v-if="merchant.logo" :src="merchantDetail.logo" alt="">
-                    <div class="canvas--merchant-name" :style="setFontSize(merchant.nameSize)" v-show="merchant.name">
+                    <div class="canvas--merchant-name" :style="setFontSize(merchant.size_2)" v-show="merchant.name">
                         {{merchantDetail.merchantName}}
                     </div>
-                    <div class="canvas--merchant-text" :style="setFontSize(merchant.addressSize)"
+                    <div class="canvas--merchant-text" :style="setFontSize(merchant.size_1)"
                          v-show="merchant.address">{{merchantDetail.address}}
                     </div>
-                    <div class="canvas--merchant-text" :style="setFontSize(merchant.mobileSize)"
+                    <div class="canvas--merchant-text" :style="setFontSize(merchant.size_1)"
                          v-show="merchant.mobile">{{merchantDetail.concatMobile}}
                     </div>
                 </div>
@@ -39,18 +39,18 @@
                 <div class="canvas--order" :class="activeFun(order)" v-if="order.showPart"
                      @click="selectPartFun('order')">
                     <div class="canvas--order--way">
-                        <div v-show="order.orderSort" :style="setFontSize(order.orderSortSize)">#1</div>
-                        <div v-show="order.ticketNum" :style="setFontSize(order.ticketNumSize)">DE001</div>
-                        <div class="text-right" :style="setFontSize(order.orderTypeSize)">
+                        <div v-show="order.orderSort" :style="setFontSize(order.size_2)">#1</div>
+                        <div v-show="order.ticketNum" :style="setFontSize(order.size_2)">DE001</div>
+                        <div class="text-right" :style="setFontSize(order.size_2)">
                             <span v-show="order.orderType">Delivery</span>
                         </div>
                     </div>
                     <div class="canvas--order--channel" >
                         <div v-if="order.channel">
-                            <span v-show="defaultLang === 'zh-hans'" :style="setFontSize(order.zh_hans_channelSize)">在线点餐</span>
-                            <span v-show="defaultLang === 'en'" :style="setFontSize(order.en_channelSize)">Online</span>
+                            <span v-show="defaultLang === 'zh_hans'" :style="setFontSize(order.zh_hans_size_1)">在线点餐</span>
+                            <span v-show="defaultLang === 'en'" :style="setFontSize(order.en_size_1)">Online</span>
                         </div>
-                        <div v-show="order.createTime" :style="setFontSize(order.createTimeSize)" >
+                        <div v-show="order.createTime" :style="setFontSize(order.size_1)" >
                             <div>12/8/2022 7:58:11 AM</div>
                         </div>
                     </div>
@@ -61,13 +61,13 @@
                 </svg>
                 <div class="canvas--userInfo" :class="activeFun(user)" v-if="user.showPart"
                      @click="selectPartFun('user')">
-                    <div class="canvas--userInfo-text" v-show="user.userName" :style="setFontSize(user.userNameSize)">
+                    <div class="canvas--userInfo-text" v-show="user.userName" :style="setFontSize(user.size_1)">
                         Chance Smith
                     </div>
-                    <div class="canvas--userInfo-text" v-show="user.mobile" :style="setFontSize(user.mobileSize)">
+                    <div class="canvas--userInfo-text" v-show="user.mobile" :style="setFontSize(user.size_1)">
                         987-654-3210
                     </div>
-                    <div class="canvas--userInfo-text" v-show="user.address" :style="setFontSize(user.addressSize)">987 Blessing Dr, Atlanta, GA 98760</div>
+                    <div class="canvas--userInfo-text" v-show="user.address" :style="setFontSize(user.size_1)">987 Blessing Dr, Atlanta, GA 98760</div>
                 </div>
                 <svg v-if="user.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
@@ -76,19 +76,18 @@
                      @click="selectPartFun('meal')">
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
-                            <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.quantitySize)">2</div>
+                            <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2)">2</div>
                             <div class="part">
                                 <div class="mealName">
-                                    <div v-show="meal.mealName && english" :style="setFontSize(meal.en_mealNameSize)">
+                                    <div v-show="meal.mealName && english" :style="setFontSize(meal.en_size_2)">
                                         Hot Chocolate Mocha
                                     </div>
-                                    <div v-show="meal.mealName && zhHans"
-                                         :style="setFontSize(meal.zh_hans_mealNameSize)">热白巧克力摩卡
+                                    <div v-show="meal.mealName && zhHans" :style="setFontSize(meal.zh_hans_size_2)">热白巧克力摩卡
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.mealPriceSize)">$14.50</div>
+                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2)">$14.50</div>
                     </div>
                     <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
                          viewBox="0 0 380 2" fill="none">
@@ -96,55 +95,51 @@
                     </svg>
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
-                            <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.quantitySize)">2</div>
+                            <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2)">2</div>
                             <div class="part">
                                 <div class="mealName">
-                                    <div v-show="meal.mealName && english" :style="setFontSize(meal.en_mealNameSize)">
+                                    <div v-show="meal.mealName && english" :style="setFontSize(meal.en_size_2)">
                                         Hot Chocolate Mocha
                                     </div>
-                                    <div v-show="meal.mealName && zhHans"
-                                         :style="setFontSize(meal.zh_hans_mealNameSize)">热白巧克力摩卡
+                                    <div v-show="meal.mealName && zhHans" :style="setFontSize(meal.zh_hans_size_2)">热白巧克力摩卡
                                     </div>
                                 </div>
-                                <div class="modifier" :style="setFontSize(meal.specSize)">
+                                <div class="modifier" :style="setFontSize(meal.size_1)">
                                     <span>+ </span>
                                     <span v-if="english">No Veg </span>
                                     <span v-if="zhHans">不要蔬菜</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.mealPriceSize)">$14.50</div>
+                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2)">$14.50</div>
                     </div>
-                    <div class="canvas--mealInfo-note" :style="setFontSize(meal.noteSize)" v-show="meal.note">Note：no
-                        spice
-                    </div>
+                    <div class="canvas--mealInfo-note" :style="setFontSize(meal.size_1)" v-show="meal.note">Note：no spice</div>
                     <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
                          viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                     </svg>
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
-                            <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.quantitySize)">2</div>
+                            <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2)">2</div>
                             <div class="part">
                                 <div class="mealName">
-                                    <div v-show="meal.mealName && english" :style="setFontSize(meal.en_mealNameSize)">
+                                    <div v-show="meal.mealName && english" :style="setFontSize(meal.en_size_2)">
                                         Hot Chocolate Mocha
                                     </div>
-                                    <div v-show="meal.mealName && zhHans"
-                                         :style="setFontSize(meal.zh_hans_mealNameSize)">热白巧克力摩卡
+                                    <div v-show="meal.mealName && zhHans" :style="setFontSize(meal.zh_hans_size_2)">热白巧克力摩卡
                                     </div>
                                 </div>
-                                <div class="modifier" :style="setFontSize(meal.specSize)">
+                                <div class="modifier" :style="setFontSize(meal.size_1)">
                                     <span v-if="english">Large </span>
                                     <span v-if="zhHans">大份</span>
                                 </div>
-                                <div class="modifier" :style="setFontSize(meal.specSize)">
+                                <div class="modifier" :style="setFontSize(meal.size_1)">
                                     <span>+1* </span>
                                     <span v-if="english">soy milk </span>
                                     <span v-if="zhHans">豆浆</span>
                                     <span>$0.50</span>
                                 </div>
-                                <div class="modifier" :style="setFontSize(meal.specSize)">
+                                <div class="modifier" :style="setFontSize(meal.size_1)">
                                     <span>+2* </span>
                                     <span v-if="english">coffee jelly </span>
                                     <span v-if="zhHans">咖啡冻 </span>
@@ -152,7 +147,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.mealPriceSize)">$14.50</div>
+                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2)">$14.50</div>
                     </div>
                 </div>
                 <svg v-if="meal.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2"
@@ -160,77 +155,77 @@
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
                 <div class="canvas-note" :class="activeFun(note)" v-if="note.orderNote" @click="selectPartFun('note')"
-                     :style="setFontSize(note.orderNoteSize)">Note：no utensil needed, thank you.
+                     :style="setFontSize(note.size_1)">Note：no utensil needed, thank you.
                 </div>
-                <svg v-if="note.orderNote && !footer.orderType" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
+                <svg v-if="note.orderNote" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
                      viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
                 <div
-                    class="canvas--expense"
-                    :class="activeFun(expense)"
-                    @click="selectPartFun('expense')"
-                    v-if="expense.showPart"
-                    >
+                        class="canvas--expense"
+                        :class="activeFun(expense)"
+                        @click="selectPartFun('expense')"
+                        v-if="expense.showPart"
+                >
                     <div class="canvas--expense--item" v-show="expense.discountAmount">
                         <div>
-                            <span v-if="english" :style="setFontSize(expense.en_discountAmountSize)">Redeem Points </span>
-                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_discountAmountSize)">积分抵现</span>
+                            <span v-if="english" :style="setFontSize(expense.en_size_1)">Redeem Points </span>
+                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_size_1)">积分抵现</span>
                         </div>
-                        <div class="text-right" :style="setFontSize(expense.priceSize)">-$2.00</div>
+                        <div class="text-right" :style="setFontSize(expense.size_1)">-$2.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.smallTotal">
                         <div>
-                            <span v-if="english" :style="setFontSize(expense.en_smallTotalSize)">Subtotal </span>
-                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_smallTotalSize)">小计</span>
+                            <span v-if="english" :style="setFontSize(expense.en_size_1)">Subtotal </span>
+                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_size_1)">小计</span>
                         </div>
-                        <div class="text-right" :style="setFontSize(expense.priceSize)">$12.00</div>
+                        <div class="text-right" :style="setFontSize(expense.size_1)">$12.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.tax">
-                        <div :style="setFontSize(expense.en_smallTotalSize)">Tax1(8%)</div>
-                        <div class="text-right" :style="setFontSize(expense.priceSize)">$1.68</div>
+                        <div :style="setFontSize(expense.en_size_1)">Tax1(8%)</div>
+                        <div class="text-right" :style="setFontSize(expense.size_1)">$1.68</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.tip">
                         <div>
-                            <span v-if="english" :style="setFontSize(expense.en_tipSize)">Tip </span>
-                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_tipSize)">小费</span>
+                            <span v-if="english" :style="setFontSize(expense.en_size_1)">Tip </span>
+                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_size_1)">小费</span>
                         </div>
-                        <div class="text-right" :style="setFontSize(expense.priceSize)">$2.00</div>
+                        <div class="text-right" :style="setFontSize(expense.size_1)">$2.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.boxFee">
                         <div>
-                            <span v-if="english" :style="setFontSize(expense.en_boxFeeSize)">Packaging Fee </span>
-                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_boxFeeSize)">打包费</span>
+                            <span v-if="english" :style="setFontSize(expense.en_size_1)">Packaging Fee </span>
+                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_size_1)">打包费</span>
                         </div>
-                        <div class="text-right" :style="setFontSize(expense.priceSize)">$1.00</div>
+                        <div class="text-right" :style="setFontSize(expense.size_1)">$1.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.deliveryFee">
                         <div>
-                            <span v-if="english" :style="setFontSize(expense.en_deliveryFeeSize)">Delivery Fee </span>
-                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_deliveryFeeSize)">配送费</span>
+                            <span v-if="english" :style="setFontSize(expense.en_size_1)">Delivery Fee </span>
+                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_size_1)">配送费</span>
                         </div>
-                        <div class="text-right" :style="setFontSize(expense.priceSize)">$3.00</div>
+                        <div class="text-right" :style="setFontSize(expense.size_1)">$3.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.convFee">
                         <div>
-                            <span v-if="english" :style="setFontSize(expense.en_convFeeSize)">Convenience Fee </span>
-                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_convFeeSize)">平台费</span>
+                            <span v-if="english" :style="setFontSize(expense.en_size_1)">Convenience Fee </span>
+                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_size_1)">平台费</span>
                         </div>
-                        <div class="text-right" :style="setFontSize(expense.priceSize)">$3.10</div>
+                        <div class="text-right" :style="setFontSize(expense.size_1)">$3.10</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.transactionFee">
                         <div>
-                            <span v-if="english" :style="setFontSize(expense.en_transactionFeeSize)">Other Feee </span>
-                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_transactionFeeSize)">信用卡手续费</span>
+                            <span v-if="english" :style="setFontSize(expense.en_size_1)">Other Feee </span>
+                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_size_1)">信用卡手续费</span>
                         </div>
-                        <div class="text-right" :style="setFontSize(expense.priceSize)">$3.10</div>
+                        <div class="text-right" :style="setFontSize(expense.size_1)">$3.10</div>
                     </div>
                     <div class="canvas--expense--total">
                         <div>
-                            <span v-if="english" :style="setFontSize(expense.en_subtotalSize)">Total </span>
-                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_subtotalSize)">总计</span>
+                            <span v-if="english" :style="setFontSize(expense.en_size_2)">Total </span>
+                            <span v-if="zhHans" :style="setFontSize(expense.zh_hans_size_2)">总计</span>
                         </div>
-                        <div class="text-right" :style="setFontSize(expense.totalPriceSize)">$2.00</div>
+                        <div class="text-right" :style="setFontSize(expense.size_2)">$2.00</div>
                     </div>
                 </div>
                 <svg v-if="expense.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
@@ -238,19 +233,19 @@
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
                 <div class="canvas--payWrp" :class="activeFun(pay)" @click="selectPartFun('pay')">
-                    <div class="canvas--payWrp--item" v-show="pay.orderSn" :style="setFontSize(pay.orderSnSize)">
+                    <div class="canvas--payWrp--item" v-show="pay.orderSn" :style="setFontSize(pay.size_1)">
                         <div v-if="defaultLang === 'en'">Order Number</div>
-                        <div v-if="defaultLang === 'zh-hans'">订单号</div>
+                        <div v-if="defaultLang === 'zh_hans'">订单号</div>
                         <div class="text-right">202212310835001</div>
                     </div>
-                    <div class="canvas--payWrp--item" v-show="pay.payStatus" :style="setFontSize(pay.payStatusSize)">
+                    <div class="canvas--payWrp--item" v-show="pay.payStatus" :style="setFontSize(pay.size_1)">
                         <div v-if="defaultLang === 'en'">Payment Status</div>
-                        <div v-if="defaultLang === 'zh-hans'">支付状态</div>
+                        <div v-if="defaultLang === 'zh_hans'">支付状态</div>
                         <div class="text-right">Paid</div>
                     </div>
-                    <div class="canvas--payWrp--item" v-show="pay.payType" :style="setFontSize(pay.payTypeSize)">
+                    <div class="canvas--payWrp--item" v-show="pay.payType" :style="setFontSize(pay.size_1)">
                         <div v-if="defaultLang === 'en'">Payment Method</div>
-                        <div v-if="defaultLang === 'zh-hans'">支付方式</div>
+                        <div v-if="defaultLang === 'zh_hans'">支付方式</div>
                         <div class="text-right">CardPointe</div>
                     </div>
                     <svg v-if="pay.barCode" class="bar-code" xmlns="http://www.w3.org/2000/svg" width="380" height="74"
@@ -266,7 +261,7 @@
                 </svg>
                 <div class="canvas--footer" :class="activeFun(footer)" @click="selectPartFun('footer')">
                     <div v-show="footer.ticketImage">
-                        <div class="canvas--footer-text" :style="setFontSize(footer.imageInstructionsSize)">
+                        <div class="canvas--footer-text" :style="setFontSize(footer.size_1)">
                             {{footer.imageInstructions}}
                         </div>
                         <div class="canvas--footer-image" v-if="footer.imageUrl">
@@ -283,7 +278,7 @@
                         </svg>
                         <div class="titleWrp">Delivery</div>
                     </div>
-                    <div class="canvas--footer-printed" :style="setFontSize(footer.printerSize)"
+                    <div class="canvas--footer-printed" :style="setFontSize(footer.size_1)"
                          v-if="footer.printerTime || footer.printerName">
                         <span>PRINTED：</span>
                         <span v-show="footer.printerTime">{{Date.now() | formatAMPM()}} </span>
@@ -299,11 +294,13 @@
     import {formatAMPM} from '@/utils/time'
     import {mapState} from 'vuex'
     import {kitchenTicket} from '@/dictionary/template/kitchenTicket'
+    import {ticketLogic} from '@/mixins/ticketLogic'
 
     export default {
         filters: {
             formatAMPM
         },
+        mixins: [ticketLogic],
         data() {
             return {
                 language: null,
@@ -322,30 +319,6 @@
         computed: {
             ...mapState('user', ['merchantDetail']),
             ...mapState('printer', ['submitParams', 'schemeDetail']),
-            merchant() {
-                return this.ticketConfig.merchant
-            },
-            order() {
-                return this.ticketConfig.order
-            },
-            user() {
-                return this.ticketConfig.user
-            },
-            meal() {
-                return this.ticketConfig.meal
-            },
-            note() {
-                return this.ticketConfig.note
-            },
-            expense() {
-                return this.ticketConfig.expense
-            },
-            pay() {
-                return this.ticketConfig.pay
-            },
-            footer() {
-                return this.ticketConfig.footer
-            },
             payShowPart() {
                 const {pay} = this
                 return !(!pay.orderSn && !pay.payStatus && !pay.payType && !pay.barCode)
@@ -399,185 +372,6 @@
         beforeDestroy() {
             this.$bus.$off('updateTicketConfig')
             this.$bus.$off('updateTicketLanguage')
-        },
-        methods: {
-            activeFun(val) {
-                if (val.type === this.curPart?.type) {
-                    return 'part-active'
-                }
-                return ''
-            },
-            selectPartFun(type) {
-                this.curPart = this.ticketConfig[type]
-                if (type === 'merchant') {
-                    this.sliderValue = this.curPart.all_slider
-                } else if (type === 'order') {
-                    const {language} = this
-                    if (language?.code === 'all') {
-                        //全部语言
-                        this.sliderValue = this.curPart.all_slider
-                    } else {
-                        //其他语言
-                        this.sliderValue = this.curPart[`${language.code}_slider`]
-                    }
-                }
-            },
-            setFontSize(val) {
-                let size = Number(val).toFixed(2)
-                return `font-size: ${size}px;`
-            },
-            sliderChangeFun(val) {
-                const {curPart} = this
-                if (!curPart) {
-                    return
-                }
-                const {language} = this
-                let changeVal = Number(((Number(val - 50) / 100) + 1).toFixed(2))
-                //如门店信息、客户信息、单号、时间、餐品数量、金额、备注内容等，没有指定语言且商家无法配置多语言的，这些字段统一只有语言选择全部的时候才能进行放大缩小
-                if (language?.code === 'all') {
-                    this.ticketConfig[curPart.type].all_slider = val
-                    if (curPart.type === 'merchant') {
-                        this.ticketConfig[curPart.type].nameSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].addressSize = curPart.defaultSize_2 * changeVal
-                        this.ticketConfig[curPart.type].mobileSize = curPart.defaultSize_2 * changeVal
-                    } else if (curPart.type === 'order') {
-                        this.ticketConfig[curPart.type].orderSortSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].ticketNumSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].createTimeSize = curPart.defaultSize_2 * changeVal
-                        //字号受到多个语言的控制
-                        this.ticketConfig[curPart.type].orderTypeSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].zh_hans_channelSize = curPart.defaultSize_2 * changeVal
-                        this.ticketConfig[curPart.type].en_channelSize = curPart.defaultSize_2 * changeVal
-                    } else if (curPart.type === 'user') {
-                        this.ticketConfig[curPart.type].userNameSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].mobileSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].addressSize = curPart.defaultSize_1 * changeVal
-                    } else if (curPart.type === 'meal') {
-                        this.ticketConfig[curPart.type].quantitySize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].en_mealNameSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].zh_hans_mealNameSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].mealPriceSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].specSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].noteSize = curPart.defaultSize_1 * changeVal
-                    }else if(curPart.type === 'note') {
-                        this.ticketConfig[curPart.type].orderNoteSize = curPart.defaultSize_1 * changeVal
-                    }else if(curPart.type === 'expense') {
-                        [
-                            'en_discountAmountSize',
-                            'en_smallTotalSize',
-                            'en_subtotalSize',
-                            'en_taxSize',
-                            'en_tipSize',
-                            'en_transactionFeeSize',
-                            'en_convFeeSize',
-                            'en_boxFeeSize',
-                            'en_deliveryFeeSize'
-                        ].map(item => {
-                            this.ticketConfig[curPart.type][item] = curPart.defaultSize_1 * changeVal
-                        })
-                        [
-                            'zh_hans_discountAmountSize',
-                            'zh_hans_smallTotalSize',
-                            'zh_hans_subtotalSize',
-                            'zh_hans_tipSize',
-                            'zh_hans_transactionFeeSize',
-                            'zh_hans_convFeeSize',
-                            'zh_hans_boxFeeSize',
-                            'zh_hans_deliveryFeeSize'
-                        ].map(item => {
-                            this.ticketConfig[curPart.type][item] = curPart.defaultSize_1 * changeVal
-                        })
-                    }else if(curPart.type === 'pay') {
-                        ['orderSnSize', 'payStatusSize', 'payTypeSize'].map(item => {
-                            this.ticketConfig[curPart.type][item] = curPart.defaultSize_1 * changeVal
-                        })
-                    }else if(curPart.type === 'footer') {
-                        this.ticketConfig[curPart.type].bottomTextInstructionsSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].imageInstructionsSize = curPart.defaultSize_2 * changeVal
-                        this.ticketConfig[curPart.type].printerSize = curPart.defaultSize_2 * changeVal
-                    }
-                }else if(language?.code === 'zh-hans') {
-                    this.ticketConfig[curPart.type].zh_hans_slider = val
-                    if(curPart.type === 'order') {
-                        this.ticketConfig[curPart.type].zh_hans_channelSize = curPart.defaultSize_1 * changeVal
-                    }else if(curPart.type === 'meal') {
-                        this.ticketConfig[curPart.type].zh_hans_mealNameSize = curPart.defaultSize_1 * changeVal
-                    }else if(curPart.type === 'expense') {
-                        [
-                            'zh_hans_discountAmountSize',
-                            'zh_hans_smallTotalSize',
-                            'zh_hans_subtotalSize',
-                            'zh_hans_tipSize',
-                            'zh_hans_transactionFeeSize',
-                            'zh_hans_convFeeSize',
-                            'zh_hans_boxFeeSize',
-                            'zh_hans_deliveryFeeSize',
-                        ].map(item => {
-                            this.ticketConfig[curPart.type][item] = curPart.defaultSize_1 * changeVal
-                        })
-                    }
-                }else if(language.code === 'en') {
-                    this.ticketConfig[curPart.type].en_slider = val
-                    if(curPart.type === 'order') {
-                        this.ticketConfig[curPart.type].en_channelSize = curPart.defaultSize_1 * changeVal
-                    }else if(curPart.type === 'meal') {
-                        this.ticketConfig[curPart.type].en_mealNameSize = curPart.defaultSize_1 * changeVal
-                    }else if(curPart.type === 'expense') {
-                        [
-                            'en_discountAmountSize',
-                            'en_smallTotalSize',
-                            'en_subtotalSize',
-                            'en_tipSize',
-                            'en_transactionFeeSize',
-                            'en_convFeeSize',
-                            'en_boxFeeSize',
-                            'en_deliveryFeeSize',
-                        ].map(item => {
-                            this.ticketConfig[curPart.type][item] = curPart.defaultSize_1 * changeVal
-                        })
-                    }
-                }
-            },
-            updateTicketLanguage(val) {
-                this.defaultLang = val[0]?.code
-                let list = val.map(item => {
-                    item.code = item.code.replaceAll('-', '_')
-                    item.tCode = item.code
-                    //除了中文和英文，其他都默认显示英文
-                    if (['en', 'zh-hans'].includes(item.code)) {
-                        return item
-                    }
-                    item.tCode = 'en'
-                    return item
-                })
-                this.ticketLanguage = [{
-                    id: null,
-                    code: 'all',
-                    tCode: 'all',
-                    name: '全部语言'
-                }, ...list]
-                this.language = this.ticketLanguage[0]
-                for (let key in this.ticketConfig) {
-                    //往配置中插入对应语言的slider初始值
-                    this.ticketLanguage.map(item => {
-                        this.ticketConfig[key][`${item.code}_slider`] = 50
-                        // this.ticketConfig[key].zh_hans_slider = 50
-                        // this.ticketConfig[key].en_slider = 50
-                    })
-                }
-            },
-            langSelectFun(val) {
-                if(!this.curPart) {
-                    return
-                }
-                if(val.code === 'all') {
-                    this.sliderValue = this.curPart.all_slider
-                }else if(val.code === 'zh-hans') {
-                    this.sliderValue = this.curPart.zh_hans_slider
-                }else if(val.code === 'en') {
-                    this.sliderValue = this.curPart.en_slider
-                }
-            }
         }
     }
 

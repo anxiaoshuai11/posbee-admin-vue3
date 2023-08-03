@@ -70,6 +70,10 @@
             tableChecked(newVal) {
                 let assPrintingDTO = this.submitParams?.assPrintingDTO || {}
                 assPrintingDTO.materialIds = newVal
+                //判断方案类型，如果是前台打印，则mealIds为空
+                if(this.schemeDetail.type === 1) {
+                    assPrintingDTO.mealIds = []
+                }
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     assPrintingDTO
                 })

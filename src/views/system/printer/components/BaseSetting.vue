@@ -256,7 +256,6 @@
 <script>
     import draggable from 'vuedraggable'
     import {mapState} from 'vuex'
-    import {language_list} from '@/api/modules/language'
     import {receiptList} from '@/dictionary/printer'
     import {typeOption, diningStyleOption, cueToneOption, copiesOption} from '@/dictionary/printer'
 
@@ -316,8 +315,17 @@
                 this.cueTone = newVal.extendJson.cueTone
                 this.copies = newVal.extendJson.copies
                 this.receiptIds = newVal.extendJson.receiptIds
+                if(newVal?.languageIds) {
+                    this.language = this.languageList.filter(item => {
+                        return newVal.languageIds.includes(item.id)
+                    })
+
+                }else {
+                    this.language = [this.languageList[0]]
+                }
             },
             language(newVal) {
+                //语言变化，小票的样式语言也对应变化
                 this.$bus.$emit('updateTicketLanguage', newVal)
             }
         },
@@ -327,19 +335,6 @@
                 Object.assign(this.$data, this.$options.data())
                 this.schemeType = this.typeOption[0]
                 this.diningStyle = JSON.parse(JSON.stringify(this.diningStyleOption))
-
-                this.$store.dispatch('printer/getLanguageList').then(() => {
-                    //是编辑
-                    const {schemeDetail} = this
-                    if(schemeDetail?.languageIds) {
-                        this.language = this.languageList.filter(item => {
-                            return schemeDetail.languageIds.includes(item.id)
-                        })
-
-                    }else {
-                        this.language = [this.languageList[0]]
-                    }
-                })
             },
             validate(callback) {
                 this.$refs['newPrint'].validate().then(success => {

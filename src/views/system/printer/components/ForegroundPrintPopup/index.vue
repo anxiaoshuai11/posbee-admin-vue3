@@ -86,7 +86,6 @@
             submitFun() {
                 this.$refs['BaseSetting'].validate(() => {
                     let params = JSON.parse(JSON.stringify(this.submitParams))
-                    console.log("===编辑打印方案", this.submitParams)
                     //将配置项转为json进行存储
                     params.extendJson = JSON.stringify(params.extendJson)
                     params.ticketConfig = JSON.stringify(params.ticketConfig)
