@@ -62,8 +62,8 @@ export default {
             cardPointSwitchDisabled: true,
             visible: false,
             channelList: [
-                { enable: 0, extent: null, merchantId: null, payChannelName: 'Pay In Store', payChannelType: 1, type: 1 },
-                { enable: 0, extent: null, merchantId: null, payChannelName: 'cardPoint', payChannelType: 2, type: 1 }
+                { enable: 0, extent: null, merchantId: null, payChannelName: this.$t('storePay'), payChannelType: 1, type: 1 },
+                { enable: 0, extent: null, merchantId: null, payChannelName: this.$t('cardPoint'), payChannelType: 2, type: 1 }
             ],
             serviceMobile: ''
 
