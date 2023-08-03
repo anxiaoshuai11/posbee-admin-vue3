@@ -66,6 +66,7 @@
             closePopup() {
                 this.visible = false
                 this.$bus.$emit('menuTableList')
+                this.$bus.$emit('getMealPage')
             },
             menuExportFun() {
                 const {merchantId} = this.merchantDetail
