@@ -5,6 +5,7 @@ import VueCompositionAPI from '@vue/composition-api'
 import i18n from '@/libs/i18n'
 import router from './router'
 import store from './store'
+import Print from 'vue-print-nb'
 import App from './App.vue'
 
 // element的全局主题
@@ -55,6 +56,8 @@ Vue.use(ModalPlugin)
 
 // Composition API
 Vue.use(VueCompositionAPI)
+
+Vue.use(Print)
 
 import * as VueGoogleMaps from 'vue2-google-maps'
 Vue.use(VueGoogleMaps,{

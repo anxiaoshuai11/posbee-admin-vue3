@@ -7,7 +7,7 @@
             </div>
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex">
                 <template slot="right" v-if="activeIndex === 0">
-                    <el-button style="margin-top: -8px" @click="sendEmail">
+                    <el-button style="margin-top: -8px" @click="visible=true">
                         {{ $t('email') }}
                     </el-button>
                     <el-button style="margin-top: -8px" type="success" @click="exportCard">
@@ -79,6 +79,22 @@
                 </template>
             </div>
         </div>
+        <Modal v-model="visible" :title="$t('sendCardReport')" size="md">
+            <b-form-group :label="$t('email')" label-for="input-default" class="mx-20 my-32">
+                <b-form-input v-model="email" :placeholder="$t('placeholder.inputReportEmail')"/>
+            </b-form-group>
+            <div class="footer" slot="footer">
+                <div>
+                    <b-button class="ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="visible=false">
+                        {{$t('cancel') }}
+                    </b-button>
+                    <b-button type="primary" class="bg-695AFF" @click="sendEmail">
+                        {{$t('send') }}
+                    </b-button>
+                </div>
+            </div>
+        </Modal>
+        <PreviewPrintModal :data="resultData" :start-time="datePicker[0]" :end-time="datePicker[1]" :chart-data="chartData" />
     </div>
 </template>
 
@@ -91,18 +107,20 @@ import { exportFileFun } from '@/utils/export'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 import {
     export_report_card_type, export_report_customer_card,
-    report_card, report_customer_card
+    report_card, report_customer_card, send_report_card_email
 } from '@/api/modules/report'
 import CardPie from '@/views/report/payment/card/components/CardPie.vue'
 import Overview from '@/views/report/payment/card/components/Overview.vue'
 import Customer from '@/views/report/payment/card/components/Customer.vue'
+import PreviewPrintModal from '@/views/report/payment/card/components/PreviewPrintModal.vue'
 
 export default {
     components: {
         Customer,
         Overview,
         TextPopoverTips,
-        CardPie
+        CardPie,
+        PreviewPrintModal
     },
     mixins: [orderAllStatus],
     data() {
@@ -130,7 +148,9 @@ export default {
                 { text: this.$t('customer') },
             ],
             activeIndex: 0,
-            customData: []
+            customData: [],
+            visible: false,
+            email: ''
         }
     },
     methods: {
@@ -191,14 +211,34 @@ export default {
             }
         },
         sendEmail() {
-
+            const data = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.mealtype,
+                merchantId: this.merchantDetail.merchantId,
+                email: this.email
+            }
+            send_report_card_email(data)
+                .then(res => {
+                    this.$message.success()
+                    this.visible=false
+                })
         },
         printReport() {
-
+            this.$store.commit('report/SET_PRINT_INFO', {
+                visible: true
+            })
         }
     },
     created() {
         this.getCardData()
+    },
+    watch: {
+      visible(newVal){
+          if(!newVal){
+              this.email=''
+          }
+      }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),

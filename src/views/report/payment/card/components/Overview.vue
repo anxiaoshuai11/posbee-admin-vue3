@@ -52,8 +52,14 @@
                     <b-td>
                         <div class="pl-20">{{refundedText}}</div>
                     </b-td>
-                    <b-td >{{item.refundNum}}</b-td>
-                    <b-td>${{item.refundAmount}}</b-td>
+                    <b-td >
+                        {{item.refundNum}}
+                        <div v-if="item.processNum>0" style="color: red">{{processing}}{{item.processNum}}</div>
+                    </b-td>
+                    <b-td>
+                        ${{item.refundAmount}}
+                        <div v-if="item.processAmount>0" style="color: red">({{processing}}${{item.processAmount}})</div>
+                    </b-td>
                 </b-tr>
             </b-tbody>
         </b-table-simple>
@@ -83,6 +89,7 @@ export default {
     data() {
         return {
             refundedText: this.$t('refunded'),
+            processing: this.$t('refundProcessing'),
         }
     },
     methods: {
