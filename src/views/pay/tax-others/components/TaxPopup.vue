@@ -248,7 +248,7 @@ export default {
   },
   watch: {
     actionPopup(newVal) {
-      if (newVal) {
+      if (newVal.visible) {
         this.visibleOpenTime = new Date().getTime()
         this.selectTypeChange(newVal.taxType)
         this.type = newVal.taxType
