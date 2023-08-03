@@ -29,7 +29,6 @@ export const pagePosition = {
         item.forEach((entry) => {
           if(entry.isIntersecting) {
             this.positionId = entry.target.id
-            console.log(entry.target.id, '================entry.target.id');
           }
         })
       },{
@@ -37,7 +36,7 @@ export const pagePosition = {
         rootMargin,
         threshold: this.threshold || 0
       })
-      Array.from(domArr, item => this.observer.observe(item))
+      Array.from(domArr, item => this.observer.observe(item))  // 开始观察多个元素
     },
     //初始化
     initPosition() {
