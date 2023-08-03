@@ -2,8 +2,8 @@
     <Modal v-model="customReportDetail.visible" :title="$t('detail')" size="lg">
         <div style="padding: 1rem 2rem">
             <div class="w-full flex-row align-items-center justify-content-between mb-16">
-                <div class="title">{{customReportDetail.name}} ({{customReportDetail.mobile}})</div>
-                <div>{{$t('total')}} <span style="color: red">${{customReportDetail.total}}</span></div>
+                <div class="title">{{ customReportDetail.name }} ({{ customReportDetail.mobile }})</div>
+                <div>{{ $t('total') }} <span style="color: red">${{ customReportDetail.total }}</span></div>
             </div>
             <b-table bordered borderless striped hover :items="tableData"
                      :fields="tableColumns"
@@ -12,14 +12,14 @@
                     {{ formatAMPM(item.payTime, 'yyyy-MM-dd hh:mm:ss') }}
                 </template>
                 <template #cell(payAmount)="{ item }">
-                    ${{item.payAmount}}
+                    ${{ item.payAmount }}
                 </template>
             </b-table>
         </div>
         <div class="footer" slot="footer">
             <div>
                 <b-button class="ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="cancelFun">
-                    {{$t('closeBtn') }}
+                    {{ $t('closeBtn') }}
                 </b-button>
             </div>
         </div>
@@ -68,18 +68,18 @@ export default {
         },
         getDetailData() {
             const params = {
-                merchantId:this.merchantDetail.merchantId,
-                mobile:this.customReportDetail.mobile
+                merchantId: this.merchantDetail.merchantId,
+                mobile: this.customReportDetail.mobile
             }
             report_customer_card_detail(params)
                 .then((res) => {
-                    this.tableData=res
+                    this.tableData = res
                 })
         }
     },
     watch: {
-        'customReportDetail.mobile'(newVal,oldVal) {
-            if (newVal!==oldVal) {
+        'customReportDetail.mobile'(newVal, oldVal) {
+            if (newVal !== oldVal) {
                 this.getDetailData(newVal)
             }
 
@@ -90,12 +90,13 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.title{
+.title {
     font-size: 18px;
     font-style: normal;
     font-weight: 700;
     line-height: normal;
 }
+
 .footer {
     width: 100%;
     display: flex;

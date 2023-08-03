@@ -281,3 +281,12 @@ export function report_customer_card_detail(params) {
         params
     })
 }
+
+//发送支付分析-信用卡报告至邮箱 /report/card/email
+export function send_report_card_email(data) {
+    return request({
+        url: 'report/card/email',
+        method: 'post',
+        data,
+    })
+}

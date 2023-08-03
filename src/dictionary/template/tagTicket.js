@@ -11,13 +11,10 @@ export const tagTicket = {
         merchantMobile: true,
         merchantAddress: true,
         //字号
-        merchantNameSize: 14,
-        userMobileEndSize: 16,
-        userNameSize: 16,
-        merchantMobileSize: 14,
-        merchantAddressSize: 14,
-        defaultSize_1: 14,
-        defaultSize_2: 16,
+        size_1: 14,
+        size_2: 16,
+        default_size_1: 14,
+        default_size_2: 16,
         all_slider: 50,
     },
     order: {
@@ -26,10 +23,8 @@ export const tagTicket = {
         orderType: true,
         createTime: true,
         //字号
-        orderSortSize: 14,
-        orderTypeSize: 14,
-        createTimeSize: 14,
-        defaultSize_1: 14,
+        size_1: 14,
+        default_size_1: 14,
         all_slider: 50
     },
     meal: {
@@ -38,13 +33,12 @@ export const tagTicket = {
         mealPrice: true,
         mealNote: true,
         //字号
-        en_default_mealNameSize: 14,
-        zh_hans_default_mealNameSize: 14,
-        en_mealNameSize: 14,
-        zh_hans_mealNameSize: 14,
-        mealPriceSize: 14,
-        mealNoteSize: 14,
-        defaultSize_1: 14,
+        size_1: 14,
+        zh_hans_size_1: 14,
+        en_size_1: 14,
+        default_size_1: 14,
+        zh_hans_default_size_1: 14,
+        en_default_size_1: 14,
         all_slider: 50,
     }
 }

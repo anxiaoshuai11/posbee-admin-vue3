@@ -406,7 +406,8 @@
         "refundReason": "请输入退款原因",
         "enterOperator": "请输入操作人",
         "floorNumber": "如: 楼号/楼层",
-        "tasteOptionsName": "请输入口味加料库选项名称"
+        "tasteOptionsName": "请输入口味加料库选项名称",
+        "inputReportEmail": "输入接收信用卡报告的邮箱地址"
     },
     "enterDeviceCodeMobile": "输入接收设备码的手机号码",
     "confirm": {
@@ -1205,6 +1206,9 @@
     "customOrderQuantityTips": "客户使用信用卡支付的订单的数量",
     "singleAvgPriceTips": "平均每笔订单的金额\n单均价=总计/订单量",
     "customTotalTips": "客户使用信用卡支付的总金额",
-    "payTime": "支付时间"
+    "payTime": "支付时间",
+    "sendCardReport": "发送信用卡报告",
+    "previewPrint": "打印预览",
+    "refundProcessing": "含退款处理中"
 }
 

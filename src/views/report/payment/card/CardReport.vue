@@ -7,13 +7,13 @@
             </div>
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex">
                 <template slot="right" v-if="activeIndex === 0">
-                    <el-button style="margin-top: -8px" @click="sendEmail">
+                    <el-button style="margin-top: -8px" @click="visible=true">
                         {{ $t('email') }}
                     </el-button>
                     <el-button style="margin-top: -8px" type="success" @click="exportCard">
                         {{ $t('export') }}
                     </el-button>
-                    <el-button style="margin-top: -8px" type="primary" @click="printReport">
+                    <el-button style="margin-top: -8px" type="primary" v-print="print">
                         {{ $t('printBtn') }}
                     </el-button>
                 </template>
@@ -72,13 +72,28 @@
             </b-form>
             <div class="default-card p-md-40 p-lg-20 w-full">
                 <template v-if="activeIndex===0">
-                    <Overview :data="resultData" :start-time="datePicker[0]" :end-time="datePicker[1]" :chart-data="chartData" :random="random" />
+                    <Overview :data="resultData" :start-time="datePicker[0]" :end-time="datePicker[1]" :chart-data="chartData"/>
                 </template>
                 <template v-if="activeIndex===1">
                     <Customer :data="customData"/>
                 </template>
             </div>
         </div>
+        <Modal v-model="visible" :title="$t('sendCardReport')" size="md">
+            <b-form-group :label="$t('email')" label-for="input-default" class="mx-20 my-32">
+                <b-form-input v-model="email" :placeholder="$t('placeholder.inputReportEmail')"/>
+            </b-form-group>
+            <div class="footer" slot="footer">
+                <div>
+                    <b-button class="ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="visible=false">
+                        {{ $t('cancel') }}
+                    </b-button>
+                    <b-button type="primary" class="bg-695AFF" @click="sendEmail">
+                        {{ $t('send') }}
+                    </b-button>
+                </div>
+            </div>
+        </Modal>
     </div>
 </template>
 
@@ -91,7 +106,7 @@ import { exportFileFun } from '@/utils/export'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 import {
     export_report_card_type, export_report_customer_card,
-    report_card, report_customer_card
+    report_card, report_customer_card, send_report_card_email
 } from '@/api/modules/report'
 import CardPie from '@/views/report/payment/card/components/CardPie.vue'
 import Overview from '@/views/report/payment/card/components/Overview.vue'
@@ -123,14 +138,40 @@ export default {
             cardPointText: this.$t('CardPoint'),
             chartData: [],
             resultData: {},
-            random: 0,
             xAxisData: [],
             tabArr: [
                 { text: this.$t('overview') },
                 { text: this.$t('customer') },
             ],
             activeIndex: 0,
-            customData: []
+            customData: [],
+            visible: false,
+            email: '',
+            print: {
+                id: 'printMe',
+                preview: false,
+                previewTitle: 'print Title', // The title of the preview window. The default is 打印预览
+                popTitle: 'good print',
+                extraCss: '',
+                extraHead: '<meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no" >',
+                previewBeforeOpenCallback(vue) {
+                    console.log('正在加载预览窗口')
+                },
+                previewOpenCallback(vue) {
+                    console.log('已经加载完预览窗口')
+                },
+                beforeOpenCallback(vue) {
+                    vue.printLoading = true
+                    console.log('打开之前')
+                },
+                openCallback(vue) {
+                    vue.printLoading = false
+                    console.log('执行了打印')
+                },
+                closeCallback(vue) {
+                    console.log('关闭了打印工具')
+                }
+            },
         }
     },
     methods: {
@@ -175,30 +216,47 @@ export default {
                 orderType: this.orderType ? this.orderType : '',
                 merchantId: this.merchantDetail.merchantId
             }
-            if(this.activeIndex===0){
+            if (this.activeIndex === 0) {
                 report_card(data)
                     .then((res) => {
                         this.resultData = res
                         this.chartData = res.cardTypeDetailVOList
-                        this.random = Math.random()
                     })
             }
-            if(this.activeIndex===1){
+            if (this.activeIndex === 1) {
                 report_customer_card(data)
                     .then((res) => {
-                        this.customData=res
+                        this.customData = res
                     })
             }
         },
         sendEmail() {
-
-        },
-        printReport() {
-
+            const data = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.mealtype,
+                merchantId: this.merchantDetail.merchantId,
+                email: this.email
+            }
+            send_report_card_email(data)
+                .then(res => {
+                    this.$message.success()
+                    this.visible = false
+                })
         }
     },
     created() {
         this.getCardData()
+    },
+    watch: {
+        visible(newVal) {
+            if (!newVal) {
+                this.email = ''
+            }
+        },
+        activeIndex() {
+            this.getCardData()
+        }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),

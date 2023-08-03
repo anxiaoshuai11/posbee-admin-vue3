@@ -21,23 +21,23 @@
             <div class="canvas cursor-pointer">
                 <div class="canvas--merchant" @click="selectPartFun('merchant')" :class="activeFun(merchant.type)">
                     <div class="canvas--merchant--titleWrp">
-                        <div class="canvas--merchant--titleWrp-name" v-if="merchant.merchantName" :style="setFontSize(merchant.merchantNameSize)">仓山大丰收鱼庄</div>
+                        <div class="canvas--merchant--titleWrp-name" v-if="merchant.merchantName" :style="setFontSize(merchant.size_1)">仓山大丰收鱼庄</div>
                         <div class="canvas--merchant--titleWrp-user">
-                            <span v-if="merchant.userName" :style="setFontSize(merchant.userNameSize)">Hi, Anna</span>
-                            <span v-if="merchant.userMobileEnd" :style="setFontSize(merchant.userMobileEndSize)">(8888)</span>
+                            <span v-if="merchant.userName" :style="setFontSize(merchant.size_2)">Hi, Anna</span>
+                            <span v-if="merchant.userMobileEnd" :style="setFontSize(merchant.size_2)">(8888)</span>
                         </div>
                     </div>
-                    <div class="canvas--merchant--text" v-if="merchant.merchantMobile" :style="setFontSize(merchant.merchantMobileSize)">206-451-2559</div>
-                    <div class="canvas--merchant--text" v-if="merchant.merchantAddress" :style="setFontSize(merchant.merchantAddressSize)">9999 Buford Hwy NE, Chamblee, GA 30342</div>
+                    <div class="canvas--merchant--text" v-if="merchant.merchantMobile" :style="setFontSize(merchant.size_1)">206-451-2559</div>
+                    <div class="canvas--merchant--text" v-if="merchant.merchantAddress" :style="setFontSize(merchant.size_1)">9999 Buford Hwy NE, Chamblee, GA 30342</div>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1.00003L380 0.999997" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
                 <div class="canvas--order" @click="selectPartFun('order')" :class="activeFun(order.type)">
-                    <div class="canvas--order-orderSort" v-if="order.orderSort" :style="setFontSize(order.orderSortSize)">#1</div>
-                    <div class="canvas--order-orderType" v-if="order.orderType" :style="setFontSize(order.orderTypeSize)">Delivery</div>
-                    <div class="canvas--order-canvasNum" :style="setFontSize(order.createTimeSize)">1/3</div>
-                    <div class="canvas--order-time" v-if="order.createTime" :style="setFontSize(order.createTimeSize)">12/8/2022 7:58 AM</div>
+                    <div class="canvas--order-orderSort" v-if="order.orderSort" :style="setFontSize(order.size_1)">#1</div>
+                    <div class="canvas--order-orderType" v-if="order.orderType" :style="setFontSize(order.size_1)">Delivery</div>
+                    <div class="canvas--order-canvasNum" :style="setFontSize(order.size_1)">1/3</div>
+                    <div class="canvas--order-time" v-if="order.createTime" :style="setFontSize(order.size_1)">12/8/2022 7:58 AM</div>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1.00003L380 0.999997" stroke="#999999" stroke-dasharray="4 4"/>
@@ -45,13 +45,13 @@
                 <div class="canvas--mealWrp"  @click="selectPartFun('meal')" :class="activeFun(meal.type)">
                     <div class="canvas--mealWrp--meal">
                         <div class="mealName">
-                            <div v-if="meal.mealName && english" :style="setFontSize(meal.en_mealNameSize)">Hot Chocolate Mocha</div>
-                            <div v-if="meal.mealName && zhHans" :style="setFontSize(meal.zh_hans_mealNameSize)">热白巧克力摩卡</div>
+                            <div v-if="meal.mealName && english" :style="setFontSize(meal.en_size_1)">Hot Chocolate Mocha</div>
+                            <div v-if="meal.mealName && zhHans" :style="setFontSize(meal.zh_hans_size_1)">热白巧克力摩卡</div>
                         </div>
-                        <div class="mealPrice" v-if="meal.mealPrice" :style="setFontSize(meal.mealPriceSize)">$30.99</div>
+                        <div class="mealPrice" v-if="meal.mealPrice" :style="setFontSize(meal.size_1)">$30.99</div>
                     </div>
-                    <div class="canvas--mealWrp-other" v-if="meal.mealName" :style="setFontSize(meal.mealNoteSize)">Large + No Veg + 1*coffee jelly</div>
-                    <div v-if="meal.mealNote" :style="setFontSize(meal.mealNoteSize)">Note：no spice</div>
+                    <div class="canvas--mealWrp-other" v-if="meal.mealName" :style="setFontSize(meal.size_1)">Large + No Veg + 1*coffee jelly</div>
+                    <div v-if="meal.mealNote" :style="setFontSize(meal.size_1)">Note：no spice</div>
                 </div>
             </div>
         </vue-perfect-scrollbar>
@@ -152,13 +152,15 @@
                 if (type === 'meal') {
                     //将当前字体的大小根据语言赋值给不同字段默认值
                     if(language?.code === 'all') {
-                        this.ticketConfig[type].zh_hans_default_mealNameSize = this.curPart.zh_hans_mealNameSize
-                        this.ticketConfig[type].en_default_mealNameSize = this.curPart.en_mealNameSize
+                        this.ticketConfig.meal.default_size_1 = this.curPart.size_1
+                        this.ticketConfig.meal.zh_hans_default_size_1 = this.curPart.zh_hans_size_1
+                        this.ticketConfig.meal.en_default_size_1 = this.curPart.en_size_1
+
                     }else if(language?.code === 'zh_hans') {
-                        this.ticketConfig[type].zh_hans_default_mealNameSize = this.curPart.zh_hans_mealNameSize
+                        this.ticketConfig.meal.zh_hans_default_size_1 = this.curPart.zh_hans_size_1
                     }else {
                         //除了中文以外其他默认使用英文
-                        this.ticketConfig[type].en_default_mealNameSize = this.curPart.en_mealNameSize
+                        this.ticketConfig.meal.en_default_size_1 = this.curPart.en_size_1
                     }
                 }
             },
@@ -177,30 +179,24 @@
                 if (language?.code === 'all') {
                     this.ticketConfig[curPart.type].all_slider = val
                     if(curPart.type === 'merchant') {
-                        this.ticketConfig[curPart.type].merchantNameSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].userMobileEndSize = curPart.defaultSize_2 * changeVal
-                        this.ticketConfig[curPart.type].userNameSize = curPart.defaultSize_2 * changeVal
-                        this.ticketConfig[curPart.type].merchantMobileSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].merchantAddressSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig.merchant.size_1 = curPart.default_size_1 * changeVal
+                        this.ticketConfig.merchant.size_2 = curPart.default_size_2 * changeVal
                     }else if(curPart.type === 'order') {
-                        this.ticketConfig[curPart.type].orderSortSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].orderTypeSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].createTimeSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig.order.size_1 = curPart.default_size_1 * changeVal
                     }else if(curPart.type === 'meal') {
-                        this.ticketConfig[curPart.type].en_mealNameSize = curPart.en_default_mealNameSize * changeVal
-                        this.ticketConfig[curPart.type].zh_hans_mealNameSize = curPart.zh_hans_default_mealNameSize * changeVal
-                        this.ticketConfig[curPart.type].mealPriceSize = curPart.defaultSize_1 * changeVal
-                        this.ticketConfig[curPart.type].mealNoteSize = curPart.defaultSize_1 * changeVal
+                        this.ticketConfig.meal.size_1 = curPart.default_size_1 * changeVal
+                        this.ticketConfig.meal.zh_hans_size_1 = curPart.zh_hans_default_size_1 * changeVal
+                        this.ticketConfig.meal.en_size_1 = curPart.en_default_size_1 * changeVal
                     }
                 } else if (language?.code === 'zh_hans') {
+                    this.ticketConfig[curPart.type].zh_hans_slider = val
                     if(curPart.type === 'meal') {
-                        this.ticketConfig[curPart.type].zh_hans_slider = val
-                        this.ticketConfig[curPart.type].zh_hans_mealNameSize = curPart.zh_hans_default_mealNameSize * changeVal
+                        this.ticketConfig.meal.zh_hans_size_1 = curPart.zh_hans_default_size_1 * changeVal
                     }
                 } else if (language.code === 'en') {
+                    this.ticketConfig[curPart.type].en_slider = val
                     if(curPart.type === 'meal') {
-                        this.ticketConfig[curPart.type].en_slider = val
-                        this.ticketConfig[curPart.type].en_mealNameSize = curPart.en_default_mealNameSize * changeVal
+                        this.ticketConfig.meal.en_size_1 = curPart.en_default_size_1 * changeVal
                     }
                 }
             },
