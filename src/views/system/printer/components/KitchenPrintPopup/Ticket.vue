@@ -155,7 +155,7 @@
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
                 <div class="canvas-note" :class="activeFun(note)" v-if="note.orderNote" @click="selectPartFun('note')"
-                     :style="setFontSize(note.orderNoteSize)">Note：no utensil needed, thank you.
+                     :style="setFontSize(note.size_1)">Note：no utensil needed, thank you.
                 </div>
                 <svg v-if="note.orderNote" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
                      viewBox="0 0 380 2" fill="none">
