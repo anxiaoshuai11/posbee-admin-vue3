@@ -10,28 +10,30 @@
                  :fields="tableColumns"
         >
             <template #cell(username)="{ item }">
-                {{item.username}} ({{item.mobile}})
+                {{ item.username }} ({{ item.mobile }})
             </template>
             <template v-slot:head(saleNum)="data">
-                <TextPopoverTips :label="data.label" value="customOrderQuantityTips" text-tips="customOrderQuantityTips" />
+                <TextPopoverTips :label="data.label" value="customOrderQuantityTips"
+                                 text-tips="customOrderQuantityTips"
+                />
             </template>
             <template v-slot:head(avgAmount)="data">
-                <TextPopoverTips :label="data.label" value="singleAvgPriceTips" text-tips="singleAvgPriceTips" />
+                <TextPopoverTips :label="data.label" value="singleAvgPriceTips" text-tips="singleAvgPriceTips"/>
             </template>
             <template #cell(avgAmount)="{ item }">
-                ${{item.avgAmount}}
+                ${{ item.avgAmount }}
             </template>
             <template v-slot:head(totalAmount)="data">
-                <TextPopoverTips :label="data.label" value="customTotalTips" text-tips="customTotalTips" />
+                <TextPopoverTips :label="data.label" value="customTotalTips" text-tips="customTotalTips"/>
             </template>
             <template #cell(totalAmount)="{ item }">
-                ${{item.totalAmount}}
+                ${{ item.totalAmount }}
             </template>
             <template #cell(actions)="{ item }">
                 <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{ $t('detail') }}</b-button>
             </template>
         </b-table>
-        <CustomDetailModal />
+        <CustomDetailModal/>
     </div>
 </template>
 
@@ -41,7 +43,10 @@ import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 import CustomDetailModal from '@/views/report/payment/card/components/CustomDetailModal.vue'
 
 export default {
-    components: { TextPopoverTips, CustomDetailModal },
+    components: {
+        TextPopoverTips,
+        CustomDetailModal
+    },
     props: {
         data: Array,
     },
@@ -72,7 +77,7 @@ export default {
         }
     },
     methods: {
-        openDetail(item){
+        openDetail(item) {
             this.$store.commit('report/SET_CUSTOM_DETAIL', {
                 visible: true,
                 name: item.username,

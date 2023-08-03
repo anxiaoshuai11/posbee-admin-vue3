@@ -54,10 +54,10 @@ export default {
     methods: {
         arrangeData() {
             return this.data.map((item) => ({
-                    ...item,
-                    value: item.totalAmount,
-                    name: item.cardType
-                }))
+                ...item,
+                value: item.totalAmount,
+                name: item.cardType
+            }))
         }
     },
 }

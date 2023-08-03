@@ -59,7 +59,9 @@
             <div class="default-card p-md-40 p-lg-20 w-full mt-16">
                 <div class="flex-row align-items-end">
                     <div class="timeTitle">{{ this.$t('paySituation') }}
-                        ({{ formatAMPM(datePicker[0], 'yyyy-MM-dd hh:mm AM/PM') }}-{{ formatAMPM(datePicker[1], 'yyyy-MM-dd hh:mm AM/PM') }})
+                        ({{
+                            formatAMPM(datePicker[0], 'yyyy-MM-dd hh:mm AM/PM')
+                        }}-{{ formatAMPM(datePicker[1], 'yyyy-MM-dd hh:mm AM/PM') }})
                     </div>
                     <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
                 </div>
@@ -75,7 +77,7 @@
                                 {{ item.payType === 1 ? storePayText : item.payType === 2 ? cardPointText : totalText }}
                             </template>
                             <template #cell(totalAmount)="{ item }">
-                                ${{item.totalAmount}}
+                                ${{ item.totalAmount }}
                             </template>
                         </b-table>
                     </b-col>
@@ -106,10 +108,10 @@
                         {{ formatAMPM(item.createTime, 'yyyy-MM-dd') }}
                     </template>
                     <template #cell(cardPointeAmount)="{ item }">
-                        ${{item.cardPointeAmount}}
+                        ${{ item.cardPointeAmount }}
                     </template>
                     <template #cell(payStoreAmount)="{ item }">
-                        ${{item.payStoreAmount}}
+                        ${{ item.payStoreAmount }}
                     </template>
                 </b-table>
             </div>

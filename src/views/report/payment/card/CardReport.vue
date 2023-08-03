@@ -13,7 +13,7 @@
                     <el-button style="margin-top: -8px" type="success" @click="exportCard">
                         {{ $t('export') }}
                     </el-button>
-                    <el-button style="margin-top: -8px" type="primary" @click="printReport">
+                    <el-button style="margin-top: -8px" type="primary" v-print="print">
                         {{ $t('printBtn') }}
                     </el-button>
                 </template>
@@ -72,7 +72,7 @@
             </b-form>
             <div class="default-card p-md-40 p-lg-20 w-full">
                 <template v-if="activeIndex===0">
-                    <Overview :data="resultData" :start-time="datePicker[0]" :end-time="datePicker[1]" :chart-data="chartData" :random="random" />
+                    <Overview :data="resultData" :start-time="datePicker[0]" :end-time="datePicker[1]" :chart-data="chartData"/>
                 </template>
                 <template v-if="activeIndex===1">
                     <Customer :data="customData"/>
@@ -86,15 +86,14 @@
             <div class="footer" slot="footer">
                 <div>
                     <b-button class="ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="visible=false">
-                        {{$t('cancel') }}
+                        {{ $t('cancel') }}
                     </b-button>
                     <b-button type="primary" class="bg-695AFF" @click="sendEmail">
-                        {{$t('send') }}
+                        {{ $t('send') }}
                     </b-button>
                 </div>
             </div>
         </Modal>
-        <PreviewPrintModal :data="resultData" :start-time="datePicker[0]" :end-time="datePicker[1]" :chart-data="chartData" />
     </div>
 </template>
 
@@ -112,15 +111,13 @@ import {
 import CardPie from '@/views/report/payment/card/components/CardPie.vue'
 import Overview from '@/views/report/payment/card/components/Overview.vue'
 import Customer from '@/views/report/payment/card/components/Customer.vue'
-import PreviewPrintModal from '@/views/report/payment/card/components/PreviewPrintModal.vue'
 
 export default {
     components: {
         Customer,
         Overview,
         TextPopoverTips,
-        CardPie,
-        PreviewPrintModal
+        CardPie
     },
     mixins: [orderAllStatus],
     data() {
@@ -141,7 +138,6 @@ export default {
             cardPointText: this.$t('CardPoint'),
             chartData: [],
             resultData: {},
-            random: 0,
             xAxisData: [],
             tabArr: [
                 { text: this.$t('overview') },
@@ -150,7 +146,32 @@ export default {
             activeIndex: 0,
             customData: [],
             visible: false,
-            email: ''
+            email: '',
+            print: {
+                id: 'printMe',
+                preview: false,
+                previewTitle: 'print Title', // The title of the preview window. The default is 打印预览
+                popTitle: 'good print',
+                extraCss: '',
+                extraHead: '<meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no" >',
+                previewBeforeOpenCallback(vue) {
+                    console.log('正在加载预览窗口')
+                },
+                previewOpenCallback(vue) {
+                    console.log('已经加载完预览窗口')
+                },
+                beforeOpenCallback(vue) {
+                    vue.printLoading = true
+                    console.log('打开之前')
+                },
+                openCallback(vue) {
+                    vue.printLoading = false
+                    console.log('执行了打印')
+                },
+                closeCallback(vue) {
+                    console.log('关闭了打印工具')
+                }
+            },
         }
     },
     methods: {
@@ -195,18 +216,17 @@ export default {
                 orderType: this.orderType ? this.orderType : '',
                 merchantId: this.merchantDetail.merchantId
             }
-            if(this.activeIndex===0){
+            if (this.activeIndex === 0) {
                 report_card(data)
                     .then((res) => {
                         this.resultData = res
                         this.chartData = res.cardTypeDetailVOList
-                        this.random = Math.random()
                     })
             }
-            if(this.activeIndex===1){
+            if (this.activeIndex === 1) {
                 report_customer_card(data)
                     .then((res) => {
-                        this.customData=res
+                        this.customData = res
                     })
             }
         },
@@ -221,24 +241,22 @@ export default {
             send_report_card_email(data)
                 .then(res => {
                     this.$message.success()
-                    this.visible=false
+                    this.visible = false
                 })
-        },
-        printReport() {
-            this.$store.commit('report/SET_PRINT_INFO', {
-                visible: true
-            })
         }
     },
     created() {
         this.getCardData()
     },
     watch: {
-      visible(newVal){
-          if(!newVal){
-              this.email=''
-          }
-      }
+        visible(newVal) {
+            if (!newVal) {
+                this.email = ''
+            }
+        },
+        activeIndex() {
+            this.getCardData()
+        }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),

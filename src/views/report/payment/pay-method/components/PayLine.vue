@@ -36,7 +36,7 @@ export default {
                     }
                 },
                 legend: {
-                    data: [this.$t('storePay'), this.$t('CardPoint'),this.$t('payAmount')]
+                    data: [this.$t('storePay'), this.$t('CardPoint'), this.$t('payAmount')]
                 },
                 xAxis: [
                     {
