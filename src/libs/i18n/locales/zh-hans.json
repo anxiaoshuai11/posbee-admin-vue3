@@ -1077,7 +1077,7 @@
     "orderByPos": "门店POS点餐",
     "uberEats": "第三方外卖",
     "detailAddress": "详细地址",
-    "houseNumber": "Apt/Suite/Floor",
+    "houseNumber": "街道/小区/楼层",
     "reportForm": "报表",
     "sale": "销售",
     "salesReport": "销售报表",

@@ -284,8 +284,9 @@
                         return {
                             ...item,
                             mealSort: sort,
-                            //如果是快捷创建的，则需要basePrice
-                            basePrice: item.mealId ? '' : Number(item.basePrice) * 100,
+                            // //如果是快捷创建的，则需要basePrice
+                            // basePrice: item.mealId ? '' : Number(item.basePrice) * 100,
+                            basePrice: Number(item.basePrice) * 100,
                             menuMealSort: item.menuMealSort,
                             priceStrategyType: item.priceStrategyType || 1
                         }
