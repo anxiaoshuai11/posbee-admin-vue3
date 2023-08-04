@@ -392,7 +392,11 @@ export default {
         handleDetail(val) {
             this.refundInfo = val
             refund_points({ refundId: val.refundId }).then(res => {
-                this.$set(this.refundInfo, 'points', res)
+                let data = res.map(item =>{
+                    item.points = String(item.points).includes('-') ? Number(String(item.points).split('-')[1]) : item.points
+                    return item
+                })
+                this.$set(this.refundInfo, 'points', data)
             })
             this.visible = true
         },

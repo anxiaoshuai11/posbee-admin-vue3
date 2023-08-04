@@ -79,9 +79,9 @@
                 {{ selectDictLabel(earnTypeOPtions, item.earnType) }}
             </template>
             <template #cell(points)="{ item }">
-                <div v-if="item.earnType === 1 || item.earnType === 3 || item.earnType === 5 || item.earnType === 6"> {{
+                <div v-if="item.earnType === 1 || item.earnType === 3 || item.earnType === 6"> {{
                     item.points > 0 ? '+' + item.points : item.points }}</div>
-                <div v-else> {{ item.points }}</div>
+                <div v-else> {{ item.points > 0 ?  '-' + item.points : item.points}}</div>
             </template>
             <template #cell(operationDetails)="{ item }">
                 <div v-if="item.earnType === 1"> {{ langReplace($t('rootActionIntegralAdd'), [item.operatorName,
@@ -189,7 +189,10 @@ export default {
             }
             point_merchant_list(data).then((res) => {
                 this.totalRows = res.total
-                this.tableData = res.list
+                this.tableData = res.list.map(item =>{
+                    item.points = String(item.points).includes('-') ? Number(String(item.points).split('-')[1]) : item.points
+                    return item
+                })
             })
         },
         checkboxChangeFun() {
