@@ -88,6 +88,8 @@ export default {
                         }else {
                             reject(res)
                         }
+                    }).catch((err) => {
+                        reject(err)
                     })
                 }else {
                     reject()

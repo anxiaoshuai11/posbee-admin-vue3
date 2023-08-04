@@ -12,7 +12,7 @@
                     :activeIndex.sync="activeIndex"
                 >
                     <template slot="right">
-                        <b-button class="cancel-btn" variant="outline-primary" @click="orderTestPrintFun">打印测试单</b-button>
+                        <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" text="打印测试单" />
                         <b-button class="px-40 ml-20" variant="primary" @click="submitFun">保存</b-button>
                     </template>
                 </Tab>
@@ -67,6 +67,7 @@
                     { text: '餐品选择'},
                     { text: '加料选择'}
                 ],
+                testLoading: false
             }
         },
         computed: {
@@ -103,7 +104,14 @@
                 })
             },
             orderTestPrintFun() {
-                this.$store.dispatch('printer/orderTestPrintReceipt').catch(() => {
+                if(this.testLoading) {
+                    return
+                }
+                this.testLoading = true
+                this.$store.dispatch('printer/orderTestPrintReceipt').then(() => {
+                    this.testLoading = false
+                }).catch(() => {
+                    this.testLoading = false
                     this.$bus.$emit('confirmModal', {
                         visible: true,
                         title: '请检查',
