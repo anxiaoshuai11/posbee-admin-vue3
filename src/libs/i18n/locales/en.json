@@ -903,7 +903,8 @@
   "detailAddress": "Detailed Address",
   "save": "Save",
   "confirmBtn": "OK",
-  "enterPureDigit": "非必填，输入纯数字",
+  "inhand": "Processing",
+  "enterPureDigit": "Optional, enter numbers only.",
   "groupImg": "IMenu Category Image",
   "delete": "Delete",
   "groupName": "Category Name",
@@ -959,7 +960,7 @@
     "howMoneyCut": "How many points equal one dollar?",
     "refundReason": "Enter the reason for the refund",
     "enterOperator": "Please enter operator",
-    "floorNumber": "如: 楼号/楼层"
+    "floorNumber": "Apt/Suite/Floor"
   },
   "confirm": {
     "signIn": "Confirm Check-In",
