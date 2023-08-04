@@ -14,7 +14,9 @@
                     variant="danger"
                     class="ml-20"
                     @click.stop="$refs.EffectiveDate.visible = true"
-                >{{$t('publishUpdate')}}
+                >
+                    <div>{{$t('publishUpdate')}}</div> 
+                    <small class="pt-1">{{publiceTime}}</small>
                 </b-button>
             </div>
         </div>
@@ -133,6 +135,9 @@
     import ChargingActionPopup from './charging/components/ChargingActionPopup'
     import EffectiveDate from '../components/EffectiveDate'
     import ImportExportPopup from '../components/ImportExportPopup/index'
+    import {publish_updates_detail} from '@/api/modules/product'
+    import { formatAMPM} from '@/utils/time'
+    import { mapState } from 'vuex'
 
     export default {
         components: {
@@ -155,11 +160,22 @@
                     {text: this.$t('meal')},
                     {text: this.$t('charge')}
                 ],
-                activeIndex: 0
+                activeIndex: 0,
+                publiceTime:''
             }
+        },
+        computed: {
+        ...mapState('user', ['merchantDetail']),
         },
         created() {
             this.activeIndex = this.$route.params?.tabIndex
+        },
+        mounted(){
+            this.getPubilceTime()
+            this.$bus.$on('updatePublishTime', this.getPubilceTime)
+        },
+        beforeDestroy(){
+            this.$bus.$off('updatePublishTime')
         },
         methods: {
             //新建菜单
@@ -182,6 +198,14 @@
             addMealFun() {
                 this.$store.commit('mealList/SET_ACTION_POPUP', {
                     visible: true
+                })
+            },
+            //获取发布更新时间
+            getPubilceTime(){
+                publish_updates_detail(this.merchantDetail.merchantId).then(res =>{
+                    if(res.publishTime){
+                        this.publiceTime = formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM')
+                    }
                 })
             }
         }

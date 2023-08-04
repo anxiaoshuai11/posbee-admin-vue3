@@ -65,13 +65,14 @@
       updateFun({hideModal,showSubmitLoading}) {
         publish_updates({
           merchantId: this.merchantDetail.merchantId,
-          publishTime: this.effect.value === 1 ? '' : new Date(this.effectDate).getTime(),
+          publishTime: new Date(this.effectDate).getTime(),
           //发布类型 1:立即发布 2:定时发布
           type: this.effect.value
         }).then(res => {
           hideModal()
           showSubmitLoading(false)
           this.$message.success()
+          this.$bus.$emit('updatePublishTime')
         })
       }
     }

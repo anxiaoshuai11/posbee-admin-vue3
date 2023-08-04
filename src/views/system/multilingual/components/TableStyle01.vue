@@ -107,7 +107,7 @@ export default {
             language_menu_list(data).then(res => {
                 this.totalRows = res.total
 
-                let h_group = this.grouded(this.tableColumns, 'id')
+                let h_group = this.grouded(this.tableColumns || [], 'id')
                 let tableList = [];
                 res.list.forEach(item => {
                     let obj = {};

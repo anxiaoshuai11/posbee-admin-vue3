@@ -98,7 +98,9 @@ export default {
         },
         getPubilceTime(){
             publish_updates_detail(this.merchantDetail.merchantId).then(res =>{
-                this.publiceTime = formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM')
+                if(res.publishTime){
+                    this.publiceTime = formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM')
+                }
             })
         }
     }
