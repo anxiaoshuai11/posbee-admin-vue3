@@ -21,7 +21,9 @@
             <div class="canvas cursor-pointer">
                 <div class="canvas--merchant" @click="selectPartFun('merchant')" :class="activeFun(merchant.type)">
                     <div class="canvas--merchant--titleWrp">
-                        <div class="canvas--merchant--titleWrp-name" v-if="merchant.merchantName" :style="setFontSize(merchant.size_1)">仓山大丰收鱼庄</div>
+                        <div class="canvas--merchant--titleWrp-name" :style="setFontSize(merchant.size_1)">
+                            <span v-show="merchant.merchantName">仓山大丰收鱼庄</span>
+                        </div>
                         <div class="canvas--merchant--titleWrp-user">
                             <span v-if="merchant.userName" :style="setFontSize(merchant.size_2)">Hi, Anna</span>
                             <span v-if="merchant.userMobileEnd" :style="setFontSize(merchant.size_2)">(8888)</span>
@@ -35,7 +37,9 @@
                 </svg>
                 <div class="canvas--order" @click="selectPartFun('order')" :class="activeFun(order.type)">
                     <div class="canvas--order-orderSort" v-if="order.orderSort" :style="setFontSize(order.size_1)">#1</div>
-                    <div class="canvas--order-orderType" v-if="order.orderType" :style="setFontSize(order.size_1)">Delivery</div>
+                    <div class="canvas--order-orderType" :style="setFontSize(order.size_1)">
+                        <span v-show="order.orderType">Delivery</span>
+                    </div>
                     <div class="canvas--order-canvasNum" :style="setFontSize(order.size_1)">1/3</div>
                     <div class="canvas--order-time" v-if="order.createTime" :style="setFontSize(order.size_1)">12/8/2022 7:58 AM</div>
                 </div>
