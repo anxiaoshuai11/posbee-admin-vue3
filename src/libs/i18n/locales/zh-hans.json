@@ -375,7 +375,7 @@
         "onTime": "预约到点提醒"
     },
     "placeholder": {
-        "nameAndMobile": "请输入客户名称/电话",
+        "nameAndMobile": "客户名称/电话",
         "deviceInputRequired": "必填，设备名称用于设备。例:收银台专用",
         "enterEmail": "输入接收设备码的邮箱地址",
         "enterDeviceCode": "请输入设备名称/设备码",
@@ -393,7 +393,7 @@
         "inputchargeName": "请输入口味加料库名称",
         "inputDes": "输入描述",
         "inputEmail": "请输入邮箱",
-        "nameMobileAndOrder": "请输入客户名称/电话/订单号",
+        "nameMobileAndOrder": "请输入客户名称/电话",
         "inputMobile": "请输入手机号码",
         "enterBlackMobile": "必填，请输入加入黑名单手机号",
         "enterBlackReason": "必填，请输入加入黑名单的原因",
