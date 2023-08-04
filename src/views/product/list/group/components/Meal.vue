@@ -141,6 +141,7 @@
                         }
                         return item
                     })
+                    console.log('initData============');
                 }
             }
         },
@@ -193,18 +194,23 @@
                         })
                     })
                 }else {
+                    console.log('勾选的数据==', val, sortList);
                     //添加已有餐品
-                    val.map(meal => {
+                    val.map((meal, index) => {
                         //判断table列表中是否已经存在，不存在则添加
                         if(!sortList.some(item => meal.mealId === item.mealId)) {
-                            meal.basePrice = Number(meal.basePrice) / 100
-                            //非但规格的显示价格区间
-                            if (meal.priceStrategyType !== 1 && !meal.assId) {
-                                meal.priceRange = `$${Number(meal.minPrice) / 100} - $${(meal.maxPrice) / 100}`
-                            }
-                            meal.isCopy = false
+                            val[index].basePrice = Number(val[index].basePrice) / 100
+                        //     //非单规格的显示价格区间
+                        //     if (meal.priceStrategyType !== 1 && !meal.assId) {
+                        //         meal.priceRange = `$${Number(meal.minPrice) / 100} - $${(meal.maxPrice) / 100}`
+                        //     }
+                        //     meal.isCopy = false
                             this.sortList.push(meal)
+                            console.log('111111111111', !sortList.some(item => meal.mealId === item.mealId));
+                           
                         }
+                        console.log(!sortList.some(item => meal.mealId === item.mealId), '==这条不存在');
+
                     })
                 }
                 hideModal()

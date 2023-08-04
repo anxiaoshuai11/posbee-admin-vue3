@@ -67,6 +67,8 @@
                 this.visible = false
                 this.$bus.$emit('menuTableList')
                 this.$bus.$emit('getMealPage')
+                this.$bus.$emit('getMenuChildList')
+                this.$bus.$emit('materialPageList')
             },
             menuExportFun() {
                 const {merchantId} = this.merchantDetail
