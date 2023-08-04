@@ -356,7 +356,6 @@
         "seat": "已入座消息",
         "seatTime": "入座后消息",
         "reply": "有回复时消息",
-        "BaseSet": "基础设置",
         "MsgBtnSet": "发送短信选项设置",
         "sendMode": "发送方式选择",
         "prepareTime": "选择时间",

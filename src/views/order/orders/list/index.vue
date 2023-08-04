@@ -132,7 +132,7 @@ export default {
                 { key: 'orderStatus', label: this.$t('orderStatus'), i18Label: 'orderStatus', active: true },
                 { key: 'payType', label: this.$t('paymentMethods'), i18Label: 'paymentMethods', active: true },
                 { key: 'note', label: this.$t('remark'), i18Label: 'remark', active: false },
-                { key: 'actions', label: this.$t('actions'), i18Label: 'actions', stickyColumn: true },
+                { key: 'actions', label: this.$t('actions'), i18Label: 'actions' },
             ],
             tableData: [],
             defaultColumns: [],

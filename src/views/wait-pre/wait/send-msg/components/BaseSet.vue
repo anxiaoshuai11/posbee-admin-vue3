@@ -1,7 +1,7 @@
 <template>
   <div class="default-card p-40 p-xs-28">
     <!--基础设置-->
-    <LineTitle class="mr-20" :title="$t('position.BaseSet')"></LineTitle>
+    <LineTitle class="mr-20" :title="$t('baseSetting')"></LineTitle>
     <div class="d-flex align-items-center mb-20 mt-20 flex-wrap">
       <!--当前面等待的剩余桌数为-->
       <div class="color333">{{$t('prepareTheTable')}}</div>
@@ -11,7 +11,7 @@
         :append="$t('table')"
         class="input-group-merge ml-16 mr-16"
       >
-        <b-form-input type="number" v-model="waitTableFrom.num"  :placeholder="$t('duration')"/>
+        <b-form-input type="number" v-model="waitTableFrom.num"/>
       </b-input-group>
       <div class="d-flex align-items-center mt-xs-12">
         <!--开始发送餐桌准备就绪提醒短信-->
@@ -41,7 +41,7 @@
           class="input-group-merge mr-16 "
         >
           <!--时长-->
-          <b-form-input type="number" v-model="noReplyFrom.num"  :placeholder="$t('duration')"/>
+          <b-form-input type="number" v-model="noReplyFrom.num"/>
         </b-input-group>
         <b-form-checkbox
           v-model="noReplyFrom.enable"
@@ -68,7 +68,7 @@
           class="input-group-merge mr-16 "
         >
           <!--时长-->
-          <b-form-input type="number" v-model="replyFrom.num"  :placeholder="$t('duration')"/>
+          <b-form-input type="number" v-model="replyFrom.num"/>
         </b-input-group>
         <b-form-checkbox
           v-model="replyFrom.enable"

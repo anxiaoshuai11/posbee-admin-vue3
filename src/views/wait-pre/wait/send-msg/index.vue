@@ -131,7 +131,7 @@
         positionId: '',
         positionArr: [
           //基础设置
-          {id: 'BaseSet', label: this.$t('position.BaseSet'), active: false},
+          {id: 'BaseSet', label: this.$t('baseSetting'), active: false},
           //发送短信选项设置
           {id: 'MsgBtnSet', label: this.$t('position.MsgBtnSet'), active: false},
           //发送方式选择
