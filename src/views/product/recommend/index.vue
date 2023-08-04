@@ -384,7 +384,12 @@
                     })
                 }
                 this.btnType = type
-                this.$refs.SelectedGroupModal.visible = true
+                // 如果只有一级分组，则不需要弹窗
+                if(this.curSecondGroup.active){
+                    this.$refs.SelectedGroupModal.visible = true
+                }else{
+                    this.selectConfirmFun([this.curFirstGroup])
+                }
             },
             //移动餐品
             productMoveFun() {
