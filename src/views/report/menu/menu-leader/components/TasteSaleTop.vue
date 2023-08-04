@@ -3,7 +3,6 @@
         <div class="py-16 flex-row align-items-center justify-content-between">
             <div class="table-title">
                 <span>{{ this.$t('tasteSaleTop') }}</span>
-                <span class="ml-8">(TOP10)</span>
             </div>
             <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>
@@ -77,7 +76,7 @@ export default {
                 },
                 {
                     key: 'optionName',
-                    label: this.$t('tasteName')
+                    label: this.$t('chargeName')
                 },
                 {
                     key: 'unitPrice',

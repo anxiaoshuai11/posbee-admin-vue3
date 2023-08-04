@@ -34,7 +34,7 @@
                         <TextPopoverTips :label="this.$t('totalDiscount')" value="totalDiscount" text-tips="totalDiscountTips" />
                     </b-td>
                     <b-td >{{this.tableData.discountNum}}</b-td>
-                    <b-td >${{this.tableData.discountAmount}}</b-td>
+                    <b-td ><span style="color: red">-${{this.tableData.discountAmount}}</span></b-td>
                 </b-tr>
                 <!--税-->
                 <b-tr>
@@ -93,7 +93,7 @@
                 <b-tr v-if="showFee===true">
                     <b-td class="w-48 p-none"></b-td>
                     <b-td >
-                        <TextPopoverTips class="pl-20" :label="this.$t('tipFee')" value="tipFee" text-tips="tipFeeTips" />
+                        <TextPopoverTips class="pl-20" :label="this.$t('tip')" value="tipFee" text-tips="feeTips" />
                     </b-td>
                     <b-td >{{this.tableData.tipNum}}</b-td>
                     <b-td >${{this.tableData.tipFee}}</b-td>
@@ -101,7 +101,7 @@
                 <b-tr v-if="showFee===true">
                     <b-td class="w-48 p-none"></b-td>
                     <b-td >
-                        <TextPopoverTips class="pl-20" :label="this.$t('packFee')" value="packFee" text-tips="packFeeTips" />
+                        <TextPopoverTips class="pl-20" :label="this.$t('package')" value="packFee" text-tips="packFeeTips" />
                     </b-td>
                     <b-td >{{this.tableData.boxFeeNum}}</b-td>
                     <b-td >${{this.tableData.boxFee}}</b-td>
@@ -125,7 +125,7 @@
                 <b-tr v-if="showFee===true">
                     <b-td class="w-48 p-none"></b-td>
                     <b-td >
-                        <TextPopoverTips class="pl-20" :label="this.$t('cardProceduresFee')" value="cardProceduresFee" text-tips="cardProceduresFeeTips" />
+                        <TextPopoverTips class="pl-20" :label="this.$t('displayNamePopover')" value="cardProceduresFee" text-tips="cardProceduresFeeTips" />
                     </b-td>
                     <b-td >{{this.tableData.transactionFeeNum}}</b-td>
                     <b-td >${{this.tableData.transactionFee}}</b-td>
@@ -206,7 +206,40 @@
                         <TextPopoverTips :label="this.$t('refundAmount')" value="refundAmount" text-tips="refundAmountTips" />
                     </b-td>
                     <b-td >{{this.tableData.refundNum}}</b-td>
-                    <b-td >${{this.tableData.refundAmount}}</b-td>
+                    <b-td class="flex-row align-items-center justify-content-between">
+                        <div class="flex-column">
+                            <span style="color: red">-${{this.tableData.refundAmount}}</span>
+                            <span v-show="this.tableData.manualProcessAmount+this.tableData.cancelProcessAmount>0" class="ml-8 color666" style="font-size: 12px">
+                                ({{this.$t('refundProcessing')}}${{this.tableData.manualProcessAmount+this.tableData.cancelProcessAmount}})
+                            </span>
+                        </div>
+                        <el-button type="text" id="popover-target-1">{{this.$t('details')}}</el-button>
+                        <b-popover target="popover-target-1" triggers="hover" placement="top">
+                            <div style="width: 350px">
+                                <div>
+                                    {{ this.$t('refundAmount') }}
+                                    <span class="ml-8" style="color: red">-${{this.tableData.refundAmount}}</span>
+                                    <span v-show="this.tableData.manualProcessAmount+this.tableData.cancelProcessAmount>0" class="ml-8 color666" style="font-size: 12px">
+                                        ({{this.$t('refundProcessing')}}${{this.tableData.manualProcessAmount+this.tableData.cancelProcessAmount}})
+                                    </span>
+                                </div>
+                                <div>
+                                    {{ this.$t('manualRefund') }}
+                                    <span class="ml-8" style="color: red">-${{this.tableData.manualRefundAmount}}</span>
+                                    <span v-show="this.tableData.manualProcessAmount>0" class="ml-8 color666" style="font-size: 12px">
+                                        ({{this.$t('refundProcessing')}}${{this.tableData.manualProcessAmount}})
+                                    </span>
+                                </div>
+                                <div>
+                                    {{ this.$t('cancelReceive') }}
+                                    <span class="ml-8" style="color: red">-${{this.tableData.cancelAmount}}</span>
+                                    <span v-show="this.tableData.cancelProcessAmount>0" class="ml-8 color666" style="font-size: 12px">
+                                        ({{this.$t('refundProcessing')}}${{this.tableData.cancelProcessAmount}})
+                                    </span>
+                                </div>
+                            </div>
+                        </b-popover>
+                    </b-td>
                 </b-tr>
                 <b-tr class="bg-695AFF" style="color: white">
                     <b-td class="w-48 p-none"></b-td>

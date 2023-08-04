@@ -3,7 +3,6 @@
         <div class="pb-16 flex-row align-items-center justify-content-between">
             <div class="table-title">
                 <span>{{ this.$t('mealSaleTop') }}</span>
-                <span class="ml-8">(TOP10)</span>
             </div>
             <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>

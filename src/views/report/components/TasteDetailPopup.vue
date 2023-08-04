@@ -98,7 +98,7 @@ export default {
                 },
                 {
                     key: 'optionName',
-                    label: this.$t('tasteName')
+                    label: this.$t('chargeName')
                 },
                 {
                     key: 'unitPrice',

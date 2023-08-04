@@ -36,7 +36,7 @@
                         </b-col>
                         <b-col>
                             <!--口味加料库名称-->
-                            <b-form-group :label="$t('tasteName')" label-for="input-default" class="m-0">
+                            <b-form-group :label="$t('chargeName')" label-for="input-default" class="m-0">
                                 <b-form-input v-model="optionName" :placeholder="$t('placeholder.inputchargeName')"/>
                             </b-form-group>
                         </b-col>
@@ -173,7 +173,7 @@ export default {
                 },
                 {
                     key: 'optionName',
-                    label: this.$t('tasteName')
+                    label: this.$t('chargeName')
                 },
                 {
                     key: 'unitPrice',
