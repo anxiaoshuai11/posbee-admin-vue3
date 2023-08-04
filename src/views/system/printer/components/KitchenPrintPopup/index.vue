@@ -12,7 +12,7 @@
                     :activeIndex.sync="activeIndex"
                 >
                     <template slot="right">
-                        <b-button class="cancel-btn" variant="outline-primary">打印测试单</b-button>
+                        <b-button class="cancel-btn" variant="outline-primary" @click="orderTestPrintFun">打印测试单</b-button>
                         <b-button class="px-40 ml-20" variant="primary" @click="submitFun">保存</b-button>
                     </template>
                 </Tab>
@@ -101,8 +101,19 @@
                         this.$message.success()
                     })
                 })
+            },
+            orderTestPrintFun() {
+                this.$store.dispatch('printer/orderTestPrintReceipt').catch(() => {
+                    this.$bus.$emit('confirmModal', {
+                        visible: true,
+                        title: '请检查',
+                        content: `<div>1、该打印方案是否已经在POSBEE Business端已关联打印机。</div><div>2、POSBEE Business端是否已启动且设备屏幕不能息屏。</div>`,
+                        confirmCallback: ({hideModal}) => {
+                            hideModal()
+                        }
+                    })
+                })
             }
-
         }
     }
 

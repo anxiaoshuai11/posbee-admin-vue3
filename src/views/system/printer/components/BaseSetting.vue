@@ -285,7 +285,7 @@
                 //线上打印订单
                 orderOnlinePrinter: false,
                 //图片模式
-                pictureMode: false
+                pictureMode: true
             }
         },
         computed:  {
@@ -319,10 +319,11 @@
                     this.language = this.languageList.filter(item => {
                         return newVal.languageIds.includes(item.id)
                     })
-
                 }else {
                     this.language = [this.languageList[0]]
                 }
+                this.orderOnlinePrinter = newVal.extendJson.orderOnlinePrinter
+                this.pictureMode = newVal.extendJson.pictureMode
             },
             language(newVal) {
                 //语言变化，小票的样式语言也对应变化
@@ -342,21 +343,18 @@
                         return
                     }
                     const {
-                        cueTone,
-                        copies,
-                        printSize,
-                        schemeType,
-                        receiptIds,
-                        receiptOptions
+                        schemeType
                     } = this
 
                     let extendJson = this.submitParams?.extendJson || {}
-                    extendJson.cueTone = cueTone
-                    extendJson.copies = copies
-                    extendJson.printSize = printSize
-                    extendJson.receiptOptions = receiptOptions
-                    extendJson.receiptIds = receiptIds
-                    extendJson.type = schemeType?.value
+                    extendJson.cueTone = this.cueTone
+                    extendJson.copies = this.copies
+                    extendJson.printSize = this.printSize
+                    extendJson.receiptOptions = this.receiptOptions
+                    extendJson.receiptIds = this.receiptIds
+                    extendJson.type = this.schemeType?.value
+                    extendJson.orderOnlinePrinter = this.orderOnlinePrinter
+                    extendJson.pictureMode = this.pictureMode
 
                     let dingStyleIds = JSON.stringify(this.diningStyle?.map(item => {
                         return item.value

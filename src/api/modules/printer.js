@@ -63,3 +63,11 @@ export function printing_all_meal_list(merchantId) {
         method: 'post'
     })
 }
+//打印测试小票/order/test/print/receipt
+export function order_test_print_receipt(data) {
+    return request({
+        url: `order/test/print/receipt`,
+        method: 'post',
+        data
+    })
+}
