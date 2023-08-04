@@ -14,7 +14,7 @@
                 <feather-icon size="40" icon="PlusIcon" style="color: #D9D9D9"/>
                 <div class="el-upload__text mt-20" v-if="!$slots['upload-text']">
                     <span v-if="isImage" v-html="`${$t('importImg')}`"></span>
-                    <span v-else v-html="`将文件拖到此处，或<em>点击上传</em>`"></span>
+                    <span v-else v-html="$t('importFile')"></span>
                 </div>
                 <!--自定义上传输入框的文案-->
                 <slot name="upload-text"></slot>

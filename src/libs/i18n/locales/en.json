@@ -520,7 +520,7 @@
   "updateMealYouWant": "The same product with the same name already exists in the system, which one do you want to update? Please select:",
   "updateSameMealByYou": "Items: Items with the same name requires you to manually select the data to be updated.",
   "updateModifierGroupTips": "The same modifier group with the same name already exists in the system, which one do you want to update? Please select:",
-  "importImg": "Drag and drop image here or click to upload",
+  "importImg": "Drag and drop image here or <em>click to upload</em>",
   "importMealImg": "Import item image:",
   "matched": "Matched:",
   "unMatched": "Unmatched:",
