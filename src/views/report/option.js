@@ -139,7 +139,7 @@ export const tapOptions = [
     {
         id: 11,
         type: 'item',
-        label: 'tasteLibrary',
+        label: 'charge',
         tip: 'orderTimeStatistics'
     },
     {

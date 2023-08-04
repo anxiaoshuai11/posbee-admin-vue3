@@ -5,16 +5,18 @@
                 <div class="title">{{ customReportDetail.name }} ({{ customReportDetail.mobile }})</div>
                 <div>{{ $t('total') }} <span style="color: red">${{ customReportDetail.total }}</span></div>
             </div>
-            <b-table bordered borderless striped hover :items="tableData"
-                     :fields="tableColumns"
-            >
-                <template #cell(payTime)="{ item }">
-                    {{ formatAMPM(item.payTime, 'yyyy-MM-dd hh:mm:ss') }}
-                </template>
-                <template #cell(payAmount)="{ item }">
-                    ${{ item.payAmount }}
-                </template>
-            </b-table>
+            <div class="tableBody">
+                <b-table bordered borderless striped hover :items="tableData"
+                         :fields="tableColumns"
+                >
+                    <template #cell(payTime)="{ item }">
+                        {{ formatAMPM(item.payTime, 'yyyy-MM-dd hh:mm:ss') }}
+                    </template>
+                    <template #cell(payAmount)="{ item }">
+                        ${{ item.payAmount }}
+                    </template>
+                </b-table>
+            </div>
         </div>
         <div class="footer" slot="footer">
             <div>
@@ -63,7 +65,8 @@ export default {
         formatAMPM,
         cancelFun() {
             this.$store.commit('report/SET_CUSTOM_DETAIL', {
-                visible: false
+                visible: false,
+                mobile: 0
             })
         },
         getDetailData() {
@@ -78,11 +81,10 @@ export default {
         }
     },
     watch: {
-        'customReportDetail.mobile'(newVal, oldVal) {
-            if (newVal !== oldVal) {
+        'customReportDetail.mobile'(newVal) {
+            if (newVal !== 0) {
                 this.getDetailData(newVal)
             }
-
         }
     },
 }
@@ -102,5 +104,16 @@ export default {
     display: flex;
     justify-content: end;
     align-items: center;
+}
+.tableBody {
+    height: 400px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }
 </style>
