@@ -82,7 +82,7 @@
                 :value="item.value" :key="item.value">
                 <div class="d-flex">
                     <span>{{ item.text }}</span>
-                    <div v-show="item.value === 1 && initData.id && initData.extendList.length" id="tax-father-tip"
+                    <div v-show="item.value === 1 && popoverDataObj.id && popoverDataObj.extendList.length" id="tax-father-tip"
                         class="popover-icon ml-8">
                     </div>
                 </div>
@@ -103,12 +103,12 @@
                 </b-form-checkbox>
             </div>
         </template>
-        <b-popover v-if="initData.extendList && initData.extendList.length" target="tax-father-tip" triggers="hover"
+        <b-popover v-if="popoverDataObj.extendList && popoverDataObj.extendList.length" target="tax-father-tip" triggers="hover"
             placement="top">
             <div>
                 <!-- 该餐品关联了{{initData.extendList.length}}个分组及对应的配置： -->
-                <div>{{ langReplace($t('mealLinkWith'), [initData.extendList.length]) }}</div>
-                <div v-for="(item, index) in initData.extendList" :key="index" class="mt-12">
+                <div>{{ langReplace($t('mealLinkWith'), [popoverDataObj.extendList.length]) }}</div>
+                <div v-for="(item, index) in popoverDataObj.extendList" :key="index" class="mt-12">
                     <span>{{ item.path.join('/') }}</span> <span v-if="item.taxNames">（{{ item.taxNames }}）</span>
                 </div>
             </div>
@@ -179,7 +179,9 @@ export default {
             taxListMap: [],
             //删除的多规格数组
             deleteSpecification: [],
-            taxType:''
+            taxType:'',
+            //popover 数据对象
+            popoverDataObj:{}
         }
     },
     computed: {
@@ -246,7 +248,7 @@ export default {
                 return item
             })
             this.taxExtendEnable = newVal.taxExtendEnable
-
+            this.popoverDataObj = newVal
             if (newVal.taxList?.length) {
                 let list = newVal.taxList?.filter(item => item.isChange)
                 this.taxIds = list?.map(item => {
