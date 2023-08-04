@@ -21,10 +21,11 @@
         />
         <b-input-group-append>
           <b-button
-            style="width: 8.5rem"
+            style="min-width: 8.5rem"
             variant="primary"
             :disabled="btnDisabled"
             @click="sendFun"
+            class="ws-noWrp"
           >
             {{ codeBtnText }}
           </b-button>

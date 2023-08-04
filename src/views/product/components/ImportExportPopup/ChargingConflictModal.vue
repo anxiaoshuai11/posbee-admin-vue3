@@ -4,7 +4,7 @@
         :title="$t('charge')"
         size="lg"
         :cancelText="$t('jumped')"
-        confirmText="$t('confirmBtn')"
+        :confirmText="$t('confirmBtn')"
         modal-class="same-modal"
         @confirm="submitFun"
         @cancel="$emit('cancel')"

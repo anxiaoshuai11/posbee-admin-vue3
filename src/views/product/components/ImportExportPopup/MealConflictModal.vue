@@ -49,7 +49,7 @@
                             >
                                 <span v-if="showDefaultColumnFun(column)">{{item[column.key]}}</span>
                                 <!--税-->
-                                <div class="d-flex" v-if="item[column.key] === 'YES' && column.key === 'taxNames'">
+                                <div class="d-flex" v-if="column.key === 'taxNames'">
                                     <span>{{item[column.key] === 'YES' ? $t('extendParent') : item[column.key]}}</span>
                                     <div
                                         v-if="item.taxDetails"
