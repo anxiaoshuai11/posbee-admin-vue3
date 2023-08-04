@@ -213,7 +213,7 @@
                                 ({{this.$t('refundProcessing')}}${{this.tableData.manualProcessAmount+this.tableData.cancelProcessAmount}})
                             </span>
                         </div>
-                        <el-button type="text" id="popover-target-1">{{this.$t('details')}}</el-button>
+                        <b-button id="popover-target-1" variant="flat-primary" class="p-0">{{ $t('details') }}</b-button>
                         <b-popover target="popover-target-1" triggers="hover" placement="top">
                             <div style="width: 350px">
                                 <div>
@@ -262,10 +262,8 @@ import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 export default {
     components:{TextPopoverTips},
     props: {
-        title: String,
-        tip: String,
-        startTime: String,
-        endTime: String,
+        startTime: Number,
+        endTime: Number,
         orderType: String,
     },
     data() {
@@ -289,7 +287,6 @@ export default {
             report_sale_overview(data)
                 .then((res) => {
                     this.tableData={...res}
-                    console.log(this.tableData)
                 })
         }
     },

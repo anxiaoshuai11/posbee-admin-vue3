@@ -19,6 +19,12 @@
             <template v-slot:head(totalAmount)="data">
                 <TextPopoverTips :label="data.label" value="mealSaleAmount" text-tips="mealSaleAmountTips" />
             </template>
+            <template v-slot:cell(name)="{ item }">
+                <div>
+                    {{item.name}}
+                    <span v-if="item.isDel===1" class="color999">({{deleteText}})</span>
+                </div>
+            </template>
             <template #cell(totalAmount)="{ item }">
                 ${{item.totalAmount}}
             </template>
@@ -46,6 +52,7 @@ export default {
     data() {
         return {
             tableData: [],
+            deleteText: this.$t('deleted'),
             tableColumns : [
                 {
                     key: 'index',

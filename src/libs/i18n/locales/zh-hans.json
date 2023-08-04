@@ -1202,6 +1202,8 @@
     "payTime": "支付时间",
     "sendCardReport": "发送信用卡报告",
     "refundProcessing": "含退款处理中",
-    "manualRefund": "手动退款"
+    "manualRefund": "手动退款",
+    "customPointConsume": "客户积分消耗",
+    "customPointGain": "客户积分获取"
 }
 
