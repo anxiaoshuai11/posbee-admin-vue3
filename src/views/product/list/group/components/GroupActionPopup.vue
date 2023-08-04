@@ -71,7 +71,7 @@
                             <Meal :class="posClass" id="groupMeal" ref="Meal" :initData="itemDetail"></Meal>
                             <!--子分组-->
                             <SubGroup
-                                v-if="itemDetail.level !== 3"
+                                v-if="itemDetail.level ? itemDetail.level !== 3 : isShowSub"
                                 :class="posClass"
                                 id="groupSubGroup"
                                 ref="SubGroup"
@@ -147,7 +147,8 @@
                 showLoading: false,
                 //详情
                 itemDetail: {},
-                menusNav: []
+                menusNav: [],
+                isShowSub: true
             }
         },
         computed: {
@@ -211,7 +212,7 @@
                     this.$refs.groupForm.reset()
                     this.$refs.BaseSetting.resetData()
                     this.$refs.Meal.resetData()
-                    this.$refs.SubGroup.resetData()
+                    this.$refs.SubGroup?.resetData()
                     this.$refs.Tax.resetData()
                     this.$refs.Channel.resetData()
                     this.$refs.AdvancedSetting.resetData()
@@ -240,8 +241,8 @@
                 return pathForm.menu?.name || ''
             },
             nextBtn() {
-
                 this.popupStep = 2
+                this.isShowSub = this.pathForm.secondGroup === null ? true : false
             },
             menuChangeFun(val) {
                 this.pathForm.firstGroup = null
