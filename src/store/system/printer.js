@@ -1,6 +1,7 @@
 import {language_list} from '@/api/modules/language'
 import {
-    printing_detail
+    printing_detail,
+    order_test_print_receipt
 } from '@/api/modules/printer'
 import $store from '@/store/index'
 
@@ -71,6 +72,28 @@ export default {
                     res.languageIds = JSON.parse(res.languageIds)
                 }
                 commit('SCHEME_DETAIL', res)
+            })
+        },
+        //打印测试单
+        orderTestPrintReceipt({state}) {
+            return new Promise((resolve, reject) => {
+                //判断是否关联了打印机
+                if(state.schemeDetail.printerIp) {
+                    order_test_print_receipt({
+                        merchantId: $store.state.user.merchantDetail.merchantId,
+                        orderId: 0
+                    }).then((res) => {
+                        if(res) {
+                            resolve(res)
+                        }else {
+                            reject(res)
+                        }
+                    }).catch((err) => {
+                        reject(err)
+                    })
+                }else {
+                    reject()
+                }
             })
         }
     }

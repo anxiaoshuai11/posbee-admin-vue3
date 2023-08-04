@@ -34,8 +34,8 @@ import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 export default {
     components: { TextPopoverTips },
     props: {
-        startTime: String,
-        endTime: String,
+        startTime: Number,
+        endTime: Number,
         orderType: String,
     },
     data() {

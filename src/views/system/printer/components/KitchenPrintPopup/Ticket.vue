@@ -268,7 +268,7 @@
                             <img :src="footer.imageUrl" alt="">
                         </div>
                     </div>
-                    <div class="canvas--footer-instructions" :style="setFontSize(footer.bottomTextInstructionsSize)"
+                    <div class="canvas--footer-instructions" :style="setFontSize(footer.size_2)"
                          v-show="footer.bottomText">{{footer.bottomTextInstructions}}
                     </div>
                     <div class="canvas--footer--orderType" v-if="footer.orderType">
@@ -335,7 +335,7 @@
             },
             //简体中文
             zhHans() {
-                return this.ticketLanguage.some(item => item.tCode === 'zh-hans')
+                return this.ticketLanguage.some(item => item.tCode === 'zh_hans')
             }
         },
         watch: {

@@ -72,7 +72,7 @@
             </b-form>
             <div class="default-card p-md-40 p-lg-20 w-full">
                 <template v-if="activeIndex===0">
-                    <Overview :data="resultData" :start-time="datePicker[0]" :end-time="datePicker[1]" :chart-data="chartData"/>
+                    <Overview :data="resultData" :start-time="startTime" :end-time="endTime" :chart-data="chartData"/>
                 </template>
                 <template v-if="activeIndex===1">
                     <Customer :data="customData"/>

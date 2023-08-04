@@ -173,8 +173,8 @@ export default {
     props: {
         data: Object,
         chartData: Array,
-        startTime: String,
-        endTime: String
+        startTime: Number,
+        endTime: Number
     },
     data() {
         return {

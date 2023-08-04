@@ -23,8 +23,7 @@
 <script>
 export default {
     props: {
-        options: Array,
-        default: () => []
+        options: Array
     },
     data(){
         return{

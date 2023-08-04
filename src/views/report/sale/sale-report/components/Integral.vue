@@ -6,14 +6,31 @@
                 <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
             </div>
         </div>
-        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
-            <template v-slot:head(orderNum)="data">
-                <TextPopoverTips :label="data.label" value="integralOrderQuantity" text-tips="integralOrderQuantityTips" />
-            </template>
-            <template v-slot:head(totalAmount)="data">
-                <TextPopoverTips :label="data.label" value="totalAmount" text-tips="totalAmountTips" />
-            </template>
-        </b-table>
+        <b-table-simple bordered borderless striped hover fixed>
+            <b-thead>
+                <b-tr>
+                    <b-th>{{this.$t('project')}}</b-th>
+                    <b-th>
+                        <TextPopoverTips :label="this.$t('orderQuantity')" value="integralOrderQuantity" text-tips="integralOrderQuantityTips" />
+                    </b-th>
+                    <b-th>
+                        <TextPopoverTips :label="this.$t('amount')" value="totalAmount" text-tips="totalAmountTips" />
+                    </b-th>
+                </b-tr>
+            </b-thead>
+            <b-tbody>
+                <b-tr>
+                    <b-td>{{this.$t('customPointConsume')}}</b-td>
+                    <b-td >{{tableData.userRedeemOrderNum}}</b-td>
+                    <b-td >{{tableData.userRedeemNum}}</b-td>
+                </b-tr>
+                <b-tr>
+                    <b-td>{{this.$t('customPointGain')}}</b-td>
+                    <b-td >{{tableData.userEarnOrderNum}}</b-td>
+                    <b-td >{{tableData.userEarnNum}}</b-td>
+                </b-tr>
+            </b-tbody>
+        </b-table-simple>
     </div>
 </template>
 
@@ -25,13 +42,13 @@ import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 export default {
     components: { TextPopoverTips },
     props: {
-        startTime: String,
-        endTime: String,
+        startTime: Number,
+        endTime: Number,
         orderType: String,
     },
     data() {
         return {
-            tableData: [],
+            tableData: {},
             tableColumns : [
                 {
                     key: 'cardType',
