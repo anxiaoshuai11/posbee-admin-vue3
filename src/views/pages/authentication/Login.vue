@@ -408,8 +408,10 @@ export default {
               mobile: this.mobile,
               ver: this.validateCode,
             })
-              .then(userData => {
+              .then(async userData => {
                 this.$store.commit('user/UPDATE_USERINFO', userData)
+                const merchantList = await getMerchantList()
+                this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList)
                 this.$router.replace('/')
               })
               .catch(err => {
