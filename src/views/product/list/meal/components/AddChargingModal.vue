@@ -121,12 +121,13 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('chargingList', ['popupClose'])
+        ...mapState('chargingList', ['mealClickPopup'])
     },
     watch: {
         visible(newVal) {
             if (!newVal) {
                 Object.assign(this.$data, this.$options.data())
+                this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', false)
                 return
             }
             this.tableChecked = this.sortList.map(item => {
@@ -160,23 +161,18 @@ export default {
                 })
             }
         },
-        popupClose: {
-            handler(newVal) {
-                if(newVal){
-                    this.visible = true
-                    this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', false)
-                }
-            },
-            deep:true
+        mealClickPopup(newVal){
+            if(newVal){
+                this.visible = true
+            } 
         }
     },
     methods: {
         // 新建口味加料库
         addChargingFun() {
-            this.$store.commit('chargingList/SET_ACTION_POPUP', {
-                visible: true
-            })
             this.visible = false
+            this.$store.commit('chargingList/SET_ACTION_POPUP', { visible: true })
+            this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true)
         },
         submitFun() {
             this.visible = false

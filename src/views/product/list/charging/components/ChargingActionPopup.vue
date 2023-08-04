@@ -124,7 +124,6 @@
             this.$store.commit('chargingList/SET_ACTION_POPUP', {
                 visible: false
             })
-            this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', false)
         },
         methods: {
             //查询详情
