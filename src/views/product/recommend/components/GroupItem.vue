@@ -91,6 +91,7 @@
                             merchantId: merchantDetail.merchantId
                         }).then(res => {
                             this.$bus.$emit('menuListFirst')
+                            this.$store.commit( 'recommend/SET_CUR_FIRST_GROUP',{})
                             this.$message.success()
                             showSubmitLoading(false)
                             hideModal()
