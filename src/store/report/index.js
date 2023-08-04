@@ -21,9 +21,6 @@ export default {
             name: '',
             mobile: 0,
             total: 0
-        },
-        printInfo: {
-            visible: false
         }
     },
     getters: {},
@@ -39,9 +36,6 @@ export default {
         },
         SET_CUSTOM_DETAIL(state, customReportDetail){
             state.customReportDetail=customReportDetail
-        },
-        SET_PRINT_INFO(state, printInfo){
-            state.printInfo=printInfo
         }
     },
 }

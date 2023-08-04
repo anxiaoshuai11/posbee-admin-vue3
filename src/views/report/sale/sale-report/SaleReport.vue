@@ -70,7 +70,7 @@
                                   :start-time="startTime"  :order-type="mealtype" />
                         <Tax ref="tax" v-if="showTab('tax')" :end-time="endTime"
                                   :start-time="startTime"  :order-type="mealtype" />
-                        <div class="pt-16" v-if="showTab('meal') || showTab('tasteLibrary') || showTab('saleClass')">
+                        <div class="pt-16" v-if="showTab('meal') || showTab('charge') || showTab('saleClass')">
                             <div>
                                 <span class="table-title">{{ this.$t('menuAbout') }}</span>
                                 <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
@@ -78,7 +78,7 @@
                         </div>
                         <Meal ref="meal" v-if="showTab('meal')" :end-time="endTime"
                              :start-time="startTime"  :order-type="mealtype" />
-                        <TasteLibrary ref="tasteLibrary" v-if="showTab('tasteLibrary')" :end-time="endTime"
+                        <TasteLibrary ref="charge" v-if="showTab('charge')" :end-time="endTime"
                               :start-time="startTime"  :order-type="mealtype" />
                         <SaleClass ref="saleClass" v-if="showTab('saleClass')" :end-time="endTime"
                               :start-time="startTime"  :order-type="mealtype" />
