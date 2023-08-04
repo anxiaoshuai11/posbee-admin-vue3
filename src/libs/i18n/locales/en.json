@@ -793,7 +793,7 @@
   "addEmail": "Add Email",
   "payInStore": "Pay at Store",
   "onlineOrder": "Order Online",
-  "received": "Accept Order",
+  "received": "Approve",
   "cancelReceive": "Cancel Order",
   "refunded": "Refund",
   "refundRetry": "Retry Refund",

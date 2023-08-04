@@ -2,11 +2,11 @@
   <div>
     <div class="header d-flex mb-20 pl-20">
       <!--人数规模名称-->
-      <div class="w-lg-112">{{$t('namePopulationSize')}}</div>
+      <div class="w-lg-120">{{ $t('namePopulationSize') }}</div>
       <!--规模前缀-->
-      <div class="w-lg-112 ml-lg-48 ml-md-32">{{$t('scalePrefix')}}</div>
+      <div class="w-lg-120 ml-lg-48 ml-md-32">{{ $t('scalePrefix') }}</div>
       <!--人数范围-->
-      <div class=" ml-lg-48 ml-md-32">{{$t('numberRange')}}</div>
+      <div class=" ml-lg-48 ml-md-32">{{ $t('numberRange') }}</div>
     </div>
     <div class="setWrp" v-for="(item, index) in peopleArr" :key="index">
       <div class="scale pt-16 pr-28 pb-16 pl-20 bgF5F5FA">
@@ -14,120 +14,135 @@
           <!--人数规模名称-->
           <div>
             <!--人数规模名称-->
-            <b-form-input type="text" class="w-lg-112 w-md-98" v-model="item.tableName" :placeholder="$t('namePopulationSize')"/>
+            <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.tableName"
+              :placeholder="$t('namePopulationSize')" />
           </div>
           <!--规模前缀-->
           <div class="ml-lg-48 ml-md-32">
             <!--规模前缀-->
-            <b-form-input type="text" class="w-lg-112 w-md-98" v-model="item.serialName" :placeholder="$t('scalePrefix')"/>
+            <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.serialName"
+              :placeholder="$t('scalePrefix')" />
           </div>
           <!--人数范围-->
           <div class="d-flex align-items-center ml-lg-48 ml-md-32">
             <!--人数范围-->
-            <b-form-input type="number" class="w-lg-112 w-md-98" v-model="item.minNum" :placeholder="$t('numberRange')"/>
+            <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.minNum"
+              :placeholder="$t('numberRange')" />
             <span class="pl-16 pr-16">—</span>
             <!--人数范围-->
-            <b-form-input type="number" class="w-lg-112 w-md-98" v-model="item.maxNum" :placeholder="$t('numberRange')"/>
+            <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.maxNum"
+              :placeholder="$t('numberRange')" />
           </div>
           <!--删除-->
-          <b-button class="p-0 ml-40" variant="flat-danger"  @click="deleteScaleFun(index)">{{$t('delete')}}</b-button>
+          <b-button class="p-0 ml-40" variant="flat-danger" @click="deleteScaleFun(index)">{{ $t('delete') }}</b-button>
         </div>
       </div>
     </div>
     <div class="mt-20">
       <!--新增规模-->
-      <b-button class="p-0" variant="flat-primary"  @click="addScaleFun">+ {{$t('newScale')}}</b-button>
+      <b-button class="p-0" variant="flat-primary" @click="addScaleFun">+ {{ $t('newScale') }}</b-button>
     </div>
     <div class="mt-40">
       <!--保存-->
-      <b-button class="w-94" variant="primary" @click="saveBtn">{{$t('save')}}</b-button>
+      <b-button class="w-94" variant="primary" @click="saveBtn">{{ $t('save') }}</b-button>
     </div>
   </div>
 </template>
 
 <script>
-  import {
-    wait_setting_party
-  } from '@/api/modules/wait'
-  import {mapState} from 'vuex'
-  export default {
-    props: {
-      peopleSet: {
-        type: Array,
-        default: () => []
-      }
-    },
-    data() {
-      return {
-        peopleArr: []
-      }
-    },
-    computed: {
-      ...mapState('user', ['userInfo'])
-    },
-    watch: {
-      peopleSet: {
-        handler(newVal) {
-          this.peopleArr = JSON.parse(JSON.stringify(newVal))
-        },
-        immediate: true
-      }
-    },
-    methods: {
-      addScaleFun() {
-        const {peopleArr} = this
-        let obj = {
-          tableName: '',
-          serialName: '',
-          minNum: '',
-          maxNum: ''
-        }
-        if(this.peopleArr.length > 0) {
-          let lastObj = this.peopleArr[peopleArr.length  - 1]
-          obj.minNum = Number(lastObj.maxNum) ? Number(lastObj.maxNum) + 1 : ''
-        }
-        this.peopleArr.push(obj)
+import {
+  wait_setting_party
+} from '@/api/modules/wait'
+import { mapState } from 'vuex'
+export default {
+  props: {
+    peopleSet: {
+      type: Array,
+      default: () => []
+    }
+  },
+  data() {
+    return {
+      peopleArr: []
+    }
+  },
+  computed: {
+    ...mapState('user', ['userInfo'])
+  },
+  watch: {
+    peopleSet: {
+      handler(newVal) {
+        this.peopleArr = JSON.parse(JSON.stringify(newVal))
       },
-      deleteScaleFun(index) {
-        this.$bus.$emit('confirmModal', {
-          visible: true,
-          content: this.$t('confirm.deleteNumberRange'),
-          confirmCallback: ({hideModal}) => {
-            this.peopleArr = this.peopleArr.filter((item, i) =>  index !==  i)
-            hideModal()
-          }
-        })
-      },
-      saveBtn() {
-        let params = {
-          merchantId: this.userInfo.merchantId,
-          partyTypeList: [
-            ...this.peopleArr
-          ]
-        }
-        wait_setting_party(params).then(() => {
-          this.$message.success()
-        })
+      immediate: true
+    }
+  },
+  methods: {
+    addScaleFun() {
+      const { peopleArr } = this
+      let obj = {
+        tableName: '',
+        serialName: '',
+        minNum: '',
+        maxNum: ''
       }
+      if (this.peopleArr.length > 0) {
+        let lastObj = this.peopleArr[peopleArr.length - 1]
+        obj.minNum = Number(lastObj.maxNum) ? Number(lastObj.maxNum) + 1 : ''
+      }
+      this.peopleArr.push(obj)
+    },
+    deleteScaleFun(index) {
+      this.$bus.$emit('confirmModal', {
+        visible: true,
+        content: this.$t('confirm.deleteNumberRange'),
+        confirmCallback: ({ hideModal }) => {
+          this.peopleArr = this.peopleArr.filter((item, i) => index !== i)
+          hideModal()
+        }
+      })
+    },
+    saveBtn() {
+      let params = {
+        merchantId: this.userInfo.merchantId,
+        partyTypeList: [
+          ...this.peopleArr
+        ]
+      }
+      wait_setting_party(params).then(() => {
+        this.$message.success()
+      })
     }
   }
+}
 
 </script>
 
 <style lang="scss" scoped>
-  .header {
-    width: 100%;
-    div {
-      color: #333333;
-      font-weight: bolder;
-    }
+.header {
+  width: 100%;
+
+  div {
+    color: #333333;
+    font-weight: bolder;
   }
-  .scale{
-    /*max-width: 44.14rem;*/
-    display: inline-block;
-    border-radius: 0.28rem;
-  }
-  .setWrp ~ .setWrp{
-    margin-top: 1.42rem;
-  }
+}
+
+.scale {
+  /*max-width: 44.14rem;*/
+  display: inline-block;
+  border-radius: 0.28rem;
+}
+
+.setWrp~.setWrp {
+  margin-top: 1.42rem;
+}
+//chrome
+.font13::placeholder {
+  font-size: 13px;
+}
+//Firefox
+.font13:-moz-placeholder {
+  font-size: 13px;
+}
 </style>
