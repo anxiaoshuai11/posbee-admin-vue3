@@ -162,7 +162,6 @@ export default {
                     value: val
                 }
                 langue_cell_update(data).then(res => {
-                    this.$message.success()
                     this.getList();
                 })
             } else {
@@ -174,7 +173,6 @@ export default {
                     value: val
                 }
                 langue_cell_create(data).then(res => {
-                    this.$message.success()
                     this.getList();
                 })
             }
