@@ -5,8 +5,7 @@
             <b-col cols="12" md="12">
                 <div class="font-medium-2 mt-2">{{ $t('package') }}</div>
                 <validation-observer ref="packfeeForm">
-                    <b-form-radio class="my-2" v-model="selected" name="some-radios" value="1">{{ $t('fixedPrice') }}（{{
-                        $t('singleOrder') }}）
+                    <b-form-radio class="my-2" v-model="selected" name="some-radios" value="1">{{ $t('fixedPrice') }}
                         <validation-provider #default="{ errors }" name="packFeeCents" vid="packFeeCents"
                             rules="postivedigits">
                             <b-input-group prepend="$" class="input-group-merge mt-1">
@@ -15,8 +14,7 @@
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
                     </b-form-radio>
-                    <b-form-radio class="" v-model="selected" name="some-radios" value="2">{{ $t('pricePercent') }}（{{
-                        $t('singleOrder') }}）
+                    <b-form-radio class="" v-model="selected" name="some-radios" value="2">{{ $t('pricePercent') }}
                         <validation-provider #default="{ errors }" name="packFeePercent" vid="packFeePercent"
                             rules="postivedigits">
                             <b-input-group append="%" class="input-group-merge mt-1">
