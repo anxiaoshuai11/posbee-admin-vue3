@@ -1,5 +1,4 @@
 <template>
-    <!-- :confirm-text="$t('add')" @confirm="submitFun" @cancel="visible = false"-->
     <Modal v-model="visible" :title="$t('addModifierGroup')" size="lg">
         <validation-observer ref="chargingRules" tag="form">
             <b-row class=" mt-40 p-0 mx-40">
@@ -14,8 +13,8 @@
                                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-34"
                                     @click="searchFun">{{ $t('query') }}
                                 </b-button>
-                                <b-button @click="keyword = ''" class="cancel-btn ml-20 px-34"
-                                    variant="outline-primary">{{ $t('reset') }}
+                                <b-button @click="keyword = ''" class="cancel-btn ml-20 px-34" variant="outline-primary">{{
+                                    $t('reset') }}
                                 </b-button>
                             </b-col>
                         </b-row>
@@ -55,7 +54,8 @@
                                     <div class="mb-8">{{ langReplace($t('linkNumMeal'), String(item.assList.length)) }}
                                     </div>
                                     <div>
-                                        <span class="mr-12 color999" v-for="(ass, i) in item.assList" :key="i">{{ ass.name }}
+                                        <span class="mr-12 color999" v-for="(ass, i) in item.assList" :key="i">{{ ass.name
+                                        }}
                                         </span>
                                     </div>
                                 </div>
@@ -128,6 +128,7 @@ export default {
             },
             set(val) {
                 if (val) {
+                    this.$refs.selectableTable.selectAllRows()
                     this.tableChecked = this.tableData.map(item => {
                         return item.id
                     })
@@ -140,12 +141,20 @@ export default {
             if (!newVal) {
                 Object.assign(this.$data, this.$options.data())
                 this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', false)
+                this.visible = false
                 return
             }
+            // this.searchFun()
             this.tableChecked = this.sortList.map(item => {
                 return item.id
             })
-            this.searchFun()
+            this.$nextTick(() => {
+                this.tableData.map((item, index) => {
+                    if (this.tableChecked.some(id => id === item.id)) {
+                        this.$refs.selectableTable.selectRow(index)
+                    }
+                })
+            })
         },
         tableChecked(newVal, oldVal) {
             //删除
@@ -173,11 +182,19 @@ export default {
                 })
             }
         },
-        mealClickPopup(newVal){
-            if(newVal){
+        mealClickPopup(newVal) {
+            if (newVal) {
                 this.visible = true
-            } 
+            } else {
+                this.visible = false
+            }
         }
+    },
+    mounted() {
+        this.searchFun()
+    },
+    updated() {
+        this.searchFun()
     },
     methods: {
         // 新建口味加料库
