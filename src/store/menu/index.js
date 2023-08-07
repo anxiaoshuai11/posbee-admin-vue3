@@ -53,6 +53,13 @@ export default {
                 activeIcon: require('../../assets/image/menus/customer-active.svg'),
                 route: 'customer',
             },
+            {
+                //报表
+                title: 'reportForm',
+                icon: require('../../assets/image/menus/report.svg'),
+                activeIcon: require('../../assets/image/menus/report-active.svg'),
+                route: 'report',
+            },
             // {
             //     //反馈
             //     title: 'feedback',
