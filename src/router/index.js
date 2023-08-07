@@ -21,7 +21,6 @@ import customer from './routes/customer'
 import product from './routes/product'
 import order from './routes/order'
 import pay from './routes/pay'
-import excel2json from './routes/excel2json'
 import report from './routes/report'
 Vue.use(VueRouter)
 
@@ -51,7 +50,6 @@ const router = new VueRouter({
     ...system,
     ...customer,
     ...product,
-    ...excel2json,
     ...report,
     {
       path: '*',

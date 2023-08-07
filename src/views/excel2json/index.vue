@@ -1,7 +1,6 @@
 <template>
-    <div>
-
-
+    <Modal v-model="visible" title="Excel2json" :confirmText="$t('confirmBtn')" @confirm="visible = false"
+        @cancel="visible = false">
         <div class="d-flex flex-column align-items-center mt-10vh">
             <el-upload class="upload-demo" action="" :on-change="handleChange" :on-remove="handleRemove"
                 :file-list="fileListUpload" ref="upload"
@@ -10,7 +9,7 @@
                 <el-button size="small" type="primary"> 导入 </el-button>
             </el-upload>
         </div>
-    </div>
+    </Modal>
 </template>
 
 <script>
@@ -20,7 +19,8 @@ export default {
         return {
             // -----test
             fileListUpload: [],
-            fileTemp: null
+            fileTemp: null,
+            visible:false
         }
     },
     methods: {
