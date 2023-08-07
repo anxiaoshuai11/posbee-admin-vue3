@@ -111,7 +111,7 @@
             </div>
         </SortTableModal>
         <!--新增餐品-->
-        <MealActionPopup></MealActionPopup>
+        <MealActionPopup ref="MealActionPopup"></MealActionPopup>
         <!--添加已有餐品 -->
         <CopyMealModal
             ref="MealModal"
@@ -119,6 +119,9 @@
             :modalTitle="$t('addExistItem')"
             @submit="mealSubmitFun"
         ></CopyMealModal>
+
+        <!--新建口味加料库-->
+        <ChargingActionPopup ref="ChargingActionPopup"></ChargingActionPopup>
     </div>
 </template>
 
@@ -130,6 +133,7 @@
     import Table from './components/Table'
     import TableHeader from './components/TableHeader'
     import MealActionPopup from '../list/meal/components/MealActionPopup'
+    import ChargingActionPopup from '../list/charging/components/ChargingActionPopup.vue'
     import CopyMealModal from '../components/CopyMealModal'
     import {mapState, mapGetters} from 'vuex'
     import {
@@ -149,7 +153,8 @@
             EffectiveDate,
             TableHeader,
             MealActionPopup,
-            CopyMealModal
+            CopyMealModal,
+            ChargingActionPopup
         },
         data() {
             this.sortColumns = [
