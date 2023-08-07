@@ -11,10 +11,13 @@
                     'bgF5F5FA font-700' : item.type==='all' || item.type==='label'
                 }"
                 :key="selectArr.length"
+                @click="changeMenuFun(item)"
             >
                 {{$t(item.label)}}
                 <el-checkbox v-if="item.type==='all'" :indeterminate="isIndeterminate" :checked="checkAll" @change="changeAllCheck"/>
-                <el-checkbox v-if="item.type==='item'" :checked="selectArr.indexOf(item.id)!==-1" @change="changeCheckBox(item)" />
+                <div @click.stop v-if="item.type==='item'">
+                    <el-checkbox :checked="selectArr.indexOf(item.id)!==-1" @change="changeCheckBox(item)" />
+                </div>
             </div>
         </div>
     </div>
@@ -23,16 +26,54 @@
 <script>
 export default {
     props: {
-        options: Array
+        options: Array,
+        //右侧容器的id，用于控制滚动
+        scrollContainerId: {
+            type: String,
+            default: ''
+        },
+        positionId: {
+            type: String,
+            default: ''
+        },
+        //阈值
+        thresholdValue: {
+            type: [String, Number],
+            default: 100
+        }
     },
     data(){
         return{
             checkAll: false,
             selectArr: [],
-            isIndeterminate: false
+            isIndeterminate: false,
+            isClick: false
         }
     },
-    methods:{
+    watch: {
+        selectArr: function (val) {
+            const arr=val.filter(item=>item)
+            this.changeIndeterminate(arr)
+            const sendArr=[]
+            this.options.forEach((item)=>{
+                if(this.selectArr.indexOf(item.id)!==-1){
+                    sendArr.push(item)
+                }
+            })
+            //发送勾选的数组
+            this.$emit('change', sendArr)
+        },
+        scrollContainerId: {
+            handler(newVal) {
+                this.$nextTick(() => {
+                    //滚动list的容器
+                    this.containerEle = document.getElementById(this.scrollContainerId)
+                })
+            },
+            immediate: true
+        }
+    },
+    methods: {
         changeCheckBox (obj) {
             const index=this.selectArr.indexOf(obj.id)
             if(index===-1){
@@ -52,20 +93,27 @@ export default {
             const optionsLength=this.options?.filter(item=>item.type==='item').length
             this.checkAll=arr.length===optionsLength
             this.isIndeterminate=arr.length<optionsLength && arr.length>0
-        }
-    },
-    watch:{
-        selectArr: function (val) {
-            const arr=val.filter(item=>item)
-            this.changeIndeterminate(arr)
-            const sendArr=[]
-            this.options.forEach((item)=>{
-                if(this.selectArr.indexOf(item.id)!==-1){
-                    sendArr.push(item)
+        },
+        changeMenuFun(obj) {
+            if(this.selectArr.indexOf(obj.id)===-1){
+                return
+            }
+            this.isClick = true
+            //需要滚动的高度
+            let rollingHeight = 0
+            //滚动list的容器
+            this.options = this.options.map(item => {
+                if(item.label === obj.label){
+                    let ele = document.getElementById(obj.label)
+                    ele && this.containerEle.scrollTo({ top: rollingHeight, behavior: "smooth" });
+                    setTimeout(() => {
+                        this.isClick = false
+                    }, 500)
                 }
+                let tableItem=document.getElementById(item.label) //获取未匹配上的组件div
+                rollingHeight+= tableItem ? tableItem.offsetHeight : 0
+                return item
             })
-            //发送勾选的数组
-            this.$emit('change', sendArr)
         },
     },
     created() {

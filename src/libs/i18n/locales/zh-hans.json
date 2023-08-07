@@ -1133,7 +1133,7 @@
     "totalDiscountTips": "在统计时间范围内，订单优惠金额。\n\n折扣总额=优惠券金额+积分抵现+打折的折扣金额",
     "salesTaxTips": "在统计时间范围内，订单中含有的税费的统计",
     "feeTips": "在统计时间范围内，订单中含有的小费的统计",
-    "orderAmountTips": "收取客户的最终的金额，包括小费、打包费、配送费、税、服务费等非收入项目费用。\n\n下单金额=(餐品总价+税+小费+打包费+配送费+服务费+平台手续费)-(优惠券金额+积分抵现)+信用卡手续费\n\n*点餐订单的应付金额。即下单时订单的总计金额。不需要扣除退款金额。",
+    "orderAmountTips": "收取客户的最终的金额，包括小费、打包费、配送费、税、服务费等非收入项目费用。\n\n*点餐订单的应付金额。即下单时订单的总计金额。不需要扣除退款金额",
     "paidAmountTips": "在统计时间范围内，下单金额已经付款成功的金额",
     "unPaidAmountTips": "在统计时间范围内，下单金额还未付款的金额",
     "refundAmountTips": "在统计时间范围内，申请退款的金额，包含退款成功、退款处理中（含状态为退款中、退款失败）",
@@ -1157,9 +1157,8 @@
     "mealSaleAmountTips": "在统计时间范围内，订单的餐品的金额，包括口味加料金额。包含优惠金额、退款金额。不包含小费、打包费、配送费、税、服务费等非收入项目费用",
     "tasteOrderQuantityTips": "在统计时间范围内，订单的口味加料的销售数量",
     "tasteSaleAmountTips": "在统计时间范围内，订单的口味加料金额。包含优惠金额、退款金额。不包含小费、打包费、配送费、税、服务费等非收入项目费用",
-    "chartOrderQuantityTips": "统计时间范围内，门店点餐订单的客户应付金额",
-    "chartSaleQuantityTips": "统计时间范围内，餐品的销售的总数量",
-    "chartOrderAmountTips": "统计时间范围内，订单量",
+    "chartOrderQuantityTips": "在统计时间范围内，客户下单的订单数量",
+    "chartSaleQuantityTips": "在统计时间范围内，餐品的销售的总数量",
     "mealSaleTop": "餐品销售排行榜（TOP10）",
     "costTips": "现在的价格",
     "detail": "明细",
@@ -1207,6 +1206,9 @@
     "customPointGain": "客户积分获取",
     "salestax":"销售税",
     "localBeer":"当地酒类",
-    "localhelth":"当地健康，环境等"
+    "localhelth":"当地健康，环境等",
+    "AmountCollectedTips": "下单金额-退款金额-未付金额（取消订单）",
+    "cancelOrderUnpaidAmount": "未付金额（取消订单）",
+    "cancelOrderUnpaidAmountTips": "在统计时间范围内，未付款的订单被取消订单的金额"
 }
 

@@ -87,15 +87,15 @@
                 <div class="flex-row pb-16">
                     <div>
                         <span>{{ this.$t('total') }}</span>
-                        <span class="color695AFF pl-8">${{ this.resultData.totalAmount }}</span>
+                        <span class="color695AFF pl-8">${{ Number(this.resultData.totalAmount/100).toFixed(2) }}</span>
                     </div>
                     <div class="px-20">
                         <span>{{ this.$t('sumCardPoint') }}</span>
-                        <span class="color695AFF pl-8">${{ this.resultData.totalCardPointAmount }}</span>
+                        <span class="color695AFF pl-8">${{ Number(this.resultData.totalCardPointAmount/100).toFixed(2) }}</span>
                     </div>
                     <div>
                         <span>{{ this.$t('sumStorePay') }}</span>
-                        <span class="color695AFF pl-8">${{ this.resultData.totalPayInStoreAmount }}</span>
+                        <span class="color695AFF pl-8">${{ Number(this.resultData.totalPayInStoreAmount/100).toFixed(2) }}</span>
                     </div>
                 </div>
                 <b-table bordered borderless fixed striped hover :items="resultData.payTypeInfoReportVOList"
@@ -241,7 +241,15 @@ export default {
                 .then((res) => {
                     this.getBeforeTime([formatAMPM(this.datePicker[0], 'yyyy-MM-dd'), formatAMPM(this.datePicker[1], 'yyyy-MM-dd')])
                     this.resultData = res.payTypeByDayReport
-                    this.chartData = res.reportPayTypeChartVOList
+                    this.resultData.payTypeInfoReportVOList=this.resultData.payTypeInfoReportVOList.map((item)=>({
+                        ...item,
+                        cardPointeAmount:(item.cardPointeAmount/100).toFixed(2),
+                        payStoreAmount:(item.payStoreAmount/100).toFixed(2)
+                    }))
+                    this.chartData = res.reportPayTypeChartVOList.map((item)=>({
+                        ...item,
+                        totalAmount:(item.totalAmount/100).toFixed(2)
+                    }))
                     this.random = Math.random()
                 })
         },

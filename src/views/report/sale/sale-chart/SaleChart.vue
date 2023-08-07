@@ -72,7 +72,7 @@
             <div class="flex-row py-12">
                 <div>
                     <span>{{ this.$t('sumOrderAmount') }}</span>
-                    <span class="color695AFF pl-8">${{ this.resultData.totalAmount }}</span>
+                    <span class="color695AFF pl-8">${{ Number(this.resultData.totalAmount/100).toFixed(2) }}</span>
                 </div>
                 <div class="px-20">
                     <span>{{ this.$t('sumOrderQuantity') }}</span>
@@ -91,7 +91,7 @@
                     <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="chartSaleQuantityTips"/>
                 </template>
                 <template v-slot:head(totalAmount)="data">
-                    <TextPopoverTips :label="data.label" value="orderAmount" text-tips="chartOrderAmountTips"/>
+                    <TextPopoverTips :label="data.label" value="orderAmount" text-tips="orderAmountTips"/>
                 </template>
                 <template #cell(totalAmount)="{ item }">
                     ${{item.totalAmount}}
@@ -192,7 +192,7 @@ export default {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.orderType,
+                orderType: this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
                 orderBy: this.orderBy,
                 pageVO: this.pagination
@@ -222,7 +222,8 @@ export default {
         getTableData() {
             this.tableData = this.resultData.saleChartInfoVOList?.list.map((item) => ({
                 ...item,
-                time: formatAMPM(item.orderDay, 'yyyy-MM-dd')
+                time: formatAMPM(item.orderDay, 'yyyy-MM-dd'),
+                totalAmount: (item.totalAmount/100).toFixed(2)
             }))
         },
         // value为日期数组，例 ["2022-12-13","2022-12-20"]
