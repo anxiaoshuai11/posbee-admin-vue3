@@ -15,7 +15,7 @@
                 <TextPopoverTips :label="data.label" value="classSaleAmount" text-tips="mealSaleAmountTips" />
             </template>
             <template #cell(saleAmount)="{ item }">
-                ${{item.saleAmount}}
+                ${{Number(item.saleAmount/100).toFixed(2)}}
             </template>
         </b-table>
     </div>

@@ -77,7 +77,10 @@ export default {
             report_sale_order_type(data).then((res)=>{
                 this.tableData=res.map((item)=>({
                     ...item,
-                    mealType: this.mealtype(item.orderType)
+                    mealType: this.mealtype(item.orderType),
+                    totalAmount: (item.totalAmount/100).toFixed(2),
+                    avgAmount: (item.avgAmount/100).toFixed(2),
+                    maxAmount: (item.maxAmount/100).toFixed(2)
                 }))
             })
         },

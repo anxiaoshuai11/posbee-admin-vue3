@@ -219,8 +219,17 @@ export default {
             if (this.activeIndex === 0) {
                 report_card(data)
                     .then((res) => {
-                        this.resultData = res
-                        this.chartData = res.cardTypeDetailVOList
+                        this.resultData = {
+                            ...res,
+                            refundAmount:(res.refundAmount/100).toFixed(2),
+                            totalAmount:(res.totalAmount/100).toFixed(2)
+                        }
+                        this.chartData = res.cardTypeDetailVOList.map((item)=>({
+                            ...item,
+                            processAmount:(item.processAmount/100).toFixed(2),
+                            refundAmount:(item.refundAmount/100).toFixed(2),
+                            totalAmount:(item.totalAmount/100).toFixed(2)
+                        }))
                     })
             }
             if (this.activeIndex === 1) {

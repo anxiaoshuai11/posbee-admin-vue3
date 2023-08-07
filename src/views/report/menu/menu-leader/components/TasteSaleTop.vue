@@ -118,7 +118,9 @@ export default {
                             ...item2,
                             isDel: item.isDel,
                             modifierGroupName: item.modifierGroupName,
-                            optionId: item.optionId
+                            optionId: item.optionId,
+                            unitPrice: (item2.unitPrice/100).toFixed(2),
+                            totalAmount: (item2.totalAmount/100).toFixed(2)
                         })
                     })
                 })

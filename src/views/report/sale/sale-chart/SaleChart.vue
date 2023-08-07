@@ -72,7 +72,7 @@
             <div class="flex-row py-12">
                 <div>
                     <span>{{ this.$t('sumOrderAmount') }}</span>
-                    <span class="color695AFF pl-8">${{ this.resultData.totalAmount }}</span>
+                    <span class="color695AFF pl-8">${{ Number(this.resultData.totalAmount/100).toFixed(2) }}</span>
                 </div>
                 <div class="px-20">
                     <span>{{ this.$t('sumOrderQuantity') }}</span>
@@ -222,7 +222,8 @@ export default {
         getTableData() {
             this.tableData = this.resultData.saleChartInfoVOList?.list.map((item) => ({
                 ...item,
-                time: formatAMPM(item.orderDay, 'yyyy-MM-dd')
+                time: formatAMPM(item.orderDay, 'yyyy-MM-dd'),
+                totalAmount: (item.totalAmount/100).toFixed(2)
             }))
         },
         // value为日期数组，例 ["2022-12-13","2022-12-20"]
