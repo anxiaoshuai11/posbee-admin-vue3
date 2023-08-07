@@ -825,7 +825,7 @@
     "pwsVerification": "密码验证",
     "verify": "验证",
     "enterPwsVer": "请输入您的密码进行验证",
-    "enterPWS": "请输入您的密码",
+    "enterPWS": "请输入您的账号密码",
     "userImport": "客户导入",
     "searchItem": "搜索餐品",
     "selectMenuGroup": "请选择菜单分组",
@@ -1204,6 +1204,9 @@
     "refundProcessing": "含退款处理中",
     "manualRefund": "手动退款",
     "customPointConsume": "客户积分消耗",
-    "customPointGain": "客户积分获取"
+    "customPointGain": "客户积分获取",
+    "salestax":"销售税",
+    "localBeer":"当地酒类",
+    "localhelth":"当地健康，环境等"
 }
 
