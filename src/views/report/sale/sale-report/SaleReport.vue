@@ -146,7 +146,7 @@ export default {
             this.$refs.integral.getSalePoint()
             this.$refs.tax.getSaleTax()
             this.$refs.meal.getSaleMeal()
-            this.$refs.tasteLibrary.getSaleTasteLibrary()
+            this.$refs.charge.getSaleTasteLibrary()
             this.$refs.saleClass.getSaleClass()
         },
         resetSearchBtn(){
@@ -162,7 +162,7 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
             }
             export_report_overview(params).then(response => {
-                exportFileFun(response, `${this.$t('overview')}.xlsx`)
+                exportFileFun(response, `${this.$t('salesReport')}.xlsx`)
             })
         }
     },

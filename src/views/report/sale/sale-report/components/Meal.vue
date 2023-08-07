@@ -45,7 +45,7 @@ export default {
                 },
                 {
                     key: 'saleNum',
-                    label: this.$t('orderQuantity'),
+                    label: this.$t('saleQuantity'),
                 },
                 {
                     key: 'totalAmount',

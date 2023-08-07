@@ -12,7 +12,7 @@
                 <b-tr>
                     <b-th class="w-1_3">{{this.$t('project')}}</b-th>
                     <b-th class="w-1_3">
-                        <TextPopoverTips :label="this.$t('orderQuantity')" value="tasteOrderQuantity" text-tips="tasteOrderQuantityTips" />
+                        <TextPopoverTips :label="this.$t('saleQuantity')" value="tasteOrderQuantity" text-tips="tasteOrderQuantityTips" />
                     </b-th>
                     <b-th class="w-1_3">
                         <TextPopoverTips :label="this.$t('saleAmount')" value="tasteSaleAmount" text-tips="tasteSaleAmountTips" />

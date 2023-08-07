@@ -91,7 +91,7 @@
                     <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="chartSaleQuantityTips"/>
                 </template>
                 <template v-slot:head(totalAmount)="data">
-                    <TextPopoverTips :label="data.label" value="orderAmount" text-tips="chartOrderAmountTips"/>
+                    <TextPopoverTips :label="data.label" value="orderAmount" text-tips="orderAmountTips"/>
                 </template>
                 <template #cell(totalAmount)="{ item }">
                     ${{item.totalAmount}}
@@ -192,7 +192,7 @@ export default {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.orderType,
+                orderType: this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
                 orderBy: this.orderBy,
                 pageVO: this.pagination

@@ -241,13 +241,27 @@
                         </b-popover>
                     </b-td>
                 </b-tr>
+                <b-tr>
+                    <b-td class="w-48 p-none">
+                        <svg class="ml-16" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect x="21" y="10" width="4" height="18" rx="2" transform="rotate(90 21 10)" fill="#FF3A3A"/>
+                        </svg>
+                    </b-td>
+                    <b-td>
+                        <TextPopoverTips :label="this.$t('cancelOrderUnpaidAmount')" value="cancelOrderUnpaidAmount" text-tips="cancelOrderUnpaidAmountTips" />
+                    </b-td>
+                    <b-td >{{this.tableData.cancelOrderUnpaidAmountNum}}</b-td>
+                    <b-td >
+                        <span style="color: red">-${{Number(this.tableData.cancelOrderUnpaidAmount/100).toFixed(2)}}</span>
+                    </b-td>
+                </b-tr>
                 <b-tr class="bg-695AFF" style="color: white">
                     <b-td class="w-48 p-none"></b-td>
                     <b-td>
                         <TextPopoverTips label="Amount Collected" value="AmountCollected" text-tips="AmountCollectedTips" />
                     </b-td>
-                    <b-td >-</b-td>
-                    <b-td >${{Number(this.tableData.feeAmount/100).toFixed(2)}}</b-td>
+                    <b-td >{{this.tableData.netSalesNum}}</b-td>
+                    <b-td >${{Number(this.tableData.netSalesFee/100).toFixed(2)}}</b-td>
                 </b-tr>
             </b-tbody>
         </b-table-simple>
