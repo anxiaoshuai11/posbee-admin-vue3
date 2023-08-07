@@ -86,9 +86,8 @@ export default {
                     let zh_json = {}
                     let en_json = {}
                     outdata.forEach((item, index) => {
-                        zh_json[String(item.A.trim())] = item.B?.trim()  // A列为key  B列为中文
-                        en_json[String(item.A.trim())] = item.C?.trim()
-                        console.log(item.B);  // A列为key  C列为英文
+                        zh_json[String(item.A).trim()] = item.B?.trim()  // A列为key  B列为中文
+                        en_json[String(item.A).trim()] = item.C?.trim()  // A列为key  C列为英文
                     })
 
 
@@ -151,7 +150,7 @@ export default {
                         
                     }
 
-                    // console.log('英文======',JSON.stringify(en_json));
+                    console.log('英文======',JSON.stringify(en_json));
                 };
                 reader.readAsArrayBuffer(f);
             };
