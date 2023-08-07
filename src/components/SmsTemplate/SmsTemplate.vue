@@ -84,7 +84,7 @@
         //客户名称
         {key: 'customer_name', text: this.$t('customerName'), value: 'Lily'},
         //门店名称
-        {key: 'merchant_name', text: this.$t('merchantName'), value: 'POSBEE'},
+        {key: 'merchant_name', text: this.$t('merName'), value: 'POSBEE'},
         //等位号码
         {key: 'wait_num', text: this.$t('waitNumber'), value: 'Axx'},
         //等位URL

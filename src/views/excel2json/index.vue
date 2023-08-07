@@ -119,7 +119,7 @@ export default {
                         }
                         
                     }
-                    // console.log('zh_json====',JSON.stringify(zh_json));
+                    console.log('中文====',JSON.stringify(zh_json));
 
                     // 英文 ------
                     let json_child2 = {}
@@ -150,7 +150,7 @@ export default {
                         
                     }
 
-                    console.log('en_json======',JSON.stringify(en_json));
+                    console.log('英文======',JSON.stringify(en_json));
                 };
                 reader.readAsArrayBuffer(f);
             };
