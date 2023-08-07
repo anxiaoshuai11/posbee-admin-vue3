@@ -95,9 +95,9 @@
             productPrintingList() {
                 const {searchForm, merchantDetail} = this
                 printing_list({
-                    dingStyleId: searchForm.diningStyle?.value || '',
+                    dingStyleId: searchForm.diningStyle?.value || null,
                     merchantId: merchantDetail.merchantId,
-                    name: searchForm.name || '',
+                    name: searchForm.name || null,
                     //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
                     type: searchForm.type?.value || ''
                 }).then(res => {
