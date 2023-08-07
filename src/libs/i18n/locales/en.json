@@ -886,7 +886,7 @@
   "payAndTax": "Payment & Tax",
   "addNewMenuGroup": "Create Menu Category",
   "taxTipsSure": "The tax for menu item {item name} is set to inherit from the parent level. If the selected option is inconsistent with the parent level, clicking confirm will adjust the tax settings for the above menu items to independent configuration. Please confirm.",
-  "enterPWS": "Please enter your password",
+  "enterPWS": "Please enter your account password.",
   "storePay": "Pay In Store",
   "cardPoint": "CardPoint",
   "iKnow": "Got It",
@@ -926,6 +926,9 @@
   "confirmPassword": "Confirm Password",
   "downMultLang": "Download Multiple Languages template.",
   "defalutContent": "Default Content",
+  "salestax":"Sales tax",
+  "localBeer":"Local liquor",
+  "localhelth":"Local health, environmental, etc.",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
