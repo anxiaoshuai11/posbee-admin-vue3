@@ -10,32 +10,33 @@
             <div class="default-card">
                 <b-form class="px-40 pt-20">
                     <b-row>
-                        <b-col cols="12" md="4">
+                        <b-col cols="16">
                             <!--时间-->
                             <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
-                                <!--开始日期 / 结束日期-->
-                                <el-date-picker
-                                    v-model="datePicker"
-                                    type="datetimerange"
-                                    style="width: 460px"
-                                    align="right"
-                                    :start-placeholder="$t('startDate')"
-                                    :end-placeholder="$t('endDate')"
-                                    format="yyyy-MM-dd hh:mm:ss A"
-                                    :default-time="['12:00:00', '08:00:00']"
-                                    :picker-options="timeOptions"
-                                >
-                                </el-date-picker>
+                                <div class="flex-row align-items-center">
+                                    <!--开始日期 / 结束日期-->
+                                    <el-date-picker
+                                        v-model="datePicker"
+                                        type="datetimerange"
+                                        style="width: 460px"
+                                        align="right"
+                                        :start-placeholder="$t('startDate')"
+                                        :end-placeholder="$t('endDate')"
+                                        format="yyyy-MM-dd hh:mm:ss A"
+                                        :default-time="['12:00:00', '08:00:00']"
+                                    />
+                                    <v-select style="width: 110px" v-model="shortcutValue" label="label" :options="shortcuts" :clearable="false" />
+                                </div>
                             </b-form-group>
                         </b-col>
-                        <b-col cols="12" md="4">
+                        <b-col>
                             <!--就餐方式-->
                             <b-form-group :label="$t('eatWay')" label-for="input-default">
                                 <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
                                           :options="mealTypeOPtions" :clearable="false" />
                             </b-form-group>
                         </b-col>
-                        <b-col cols="12" md="4">
+                        <b-col>
                             <div class="ml-lg-4 ml-md-1 ml-sm-0 mt-20">
                                 <!--查询-->
                                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
@@ -89,12 +90,12 @@ export default {
             // 就餐方式
             mealType: { label: this.$t('all') },
             datePicker: timeCount(0,1),
-            timeOptions: {
-                shortcuts: shortcuts.map((item=>({
-                    text: `${this.$t(item.text)}`,
-                    onClick: item.onClick
-                })))
-            }
+            shortcuts: shortcuts.map((item=>({
+                label: `${this.$t(item.text)}`,
+                value: item.value,
+                time: item.getTime(),
+            }))),
+            shortcutValue: this.$t('today'),
         }
     },
     methods: {
@@ -119,6 +120,11 @@ export default {
             export_report_menu_rank(params).then(response => {
                 exportFileFun(response, `${this.$t('menuLeaderboard')}.xlsx`)
             })
+        }
+    },
+    watch: {
+        shortcutValue(newVal){
+            this.datePicker=newVal.time
         }
     },
     computed: {
