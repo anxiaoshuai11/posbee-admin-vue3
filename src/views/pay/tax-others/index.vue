@@ -135,7 +135,7 @@
             <span>{{ $t('packPopover') }}</span>
         </b-popover>
         <!-- 密码验证 -->
-        <PswAuthModal ref="PswAuthModal" @onSuccess="checkPswSuccessFun" @onError=""></PswAuthModal>
+        <PswAuthModal ref="PswAuthModal" @onSuccess="checkPswSuccessFun" @onError="checkPswErrorFun"></PswAuthModal>
         <!-- 编辑税 -->
         <!-- <TaxPopup ref="taxPopup" :taxType.sync="taxType" :verifyCode="verifyCode" ></TaxPopup> -->
         <TaxPopup></TaxPopup>
@@ -143,6 +143,7 @@
         <TipModal ref="tipModal" @confirm="tipModalConfirm"></TipModal>
         <!-- 编辑打包费 -->
         <PackingModal ref="packFee" @confirm="savePackfeeBtn" :formData.sync="packageData"></PackingModal>
+        <PswExpiredModal ref="PswExpiredModal"></PswExpiredModal>
     </div>
 </template>
 <script>
@@ -293,6 +294,12 @@ export default {
                 verifyCode: res,
                 taxType: this.taxType
             })
+        },
+        checkPswErrorFun(error){
+            if(error.code == 401){
+                this.$refs.PswExpiredModal.visible = true
+                this.$refs.PswAuthModal.visible = false
+            }
         },
         waitSwitchChange(type, val) {
             if (type === 'tip') {
