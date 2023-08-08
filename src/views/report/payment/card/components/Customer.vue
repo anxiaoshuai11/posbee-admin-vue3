@@ -21,13 +21,13 @@
                 <TextPopoverTips :label="data.label" value="singleAvgPriceTips" text-tips="singleAvgPriceTips"/>
             </template>
             <template #cell(avgAmount)="{ item }">
-                ${{ item.avgAmount }}
+                ${{ Number(item.avgAmount/100).toFixed(2) }}
             </template>
             <template v-slot:head(totalAmount)="data">
                 <TextPopoverTips :label="data.label" value="customTotalTips" text-tips="customTotalTips"/>
             </template>
             <template #cell(totalAmount)="{ item }">
-                ${{ item.totalAmount }}
+                ${{ Number(item.totalAmount/100).toFixed(2) }}
             </template>
             <template #cell(actions)="{ item }">
                 <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{ $t('detail') }}</b-button>
@@ -55,19 +55,23 @@ export default {
             tableColumns: [
                 {
                     key: 'username',
-                    label: this.$t('customerInfo')
+                    label: this.$t('customerInfo'),
+                    sortable: true
                 },
                 {
                     key: 'saleNum',
-                    label: this.$t('orderQuantity')
+                    label: this.$t('orderQuantity'),
+                    sortable: true
                 },
                 {
                     key: 'avgAmount',
                     label: this.$t('singleAvgPrice'),
+                    sortable: true
                 },
                 {
                     key: 'totalAmount',
-                    label: this.$t('total')
+                    label: this.$t('total'),
+                    sortable: true
                 },
                 {
                     key: 'actions',

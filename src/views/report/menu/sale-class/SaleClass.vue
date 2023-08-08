@@ -10,22 +10,23 @@
             <div class="default-card">
                 <b-form class="px-40 pt-20">
                     <b-row>
-                        <b-col>
+                        <b-col cols="16">
                             <!--时间-->
                             <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
-                                <!--开始日期 / 结束日期-->
-                                <el-date-picker
-                                    v-model="datePicker"
-                                    type="datetimerange"
-                                    style="width: 460px"
-                                    align="right"
-                                    :start-placeholder="$t('startDate')"
-                                    :end-placeholder="$t('endDate')"
-                                    format="yyyy-MM-dd hh:mm:ss A"
-                                    :default-time="['12:00:00', '08:00:00']"
-                                    :picker-options="timeOptions"
-                                >
-                                </el-date-picker>
+                                <div class="flex-row align-items-center">
+                                    <!--开始日期 / 结束日期-->
+                                    <el-date-picker
+                                        v-model="datePicker"
+                                        type="datetimerange"
+                                        style="width: 460px"
+                                        align="right"
+                                        :start-placeholder="$t('startDate')"
+                                        :end-placeholder="$t('endDate')"
+                                        format="yyyy-MM-dd hh:mm:ss A"
+                                        :default-time="['12:00:00', '08:00:00']"
+                                    />
+                                    <v-select style="width: 110px" v-model="shortcutValue" label="label" :options="shortcuts" :clearable="false" />
+                                </div>
                             </b-form-group>
                         </b-col>
                         <b-col>
@@ -81,11 +82,11 @@
                     <template v-slot:head(saleNum)="data">
                         <TextPopoverTips :label="data.label" value="saleClassQuantity" text-tips="mealOrderQuantityTips" />
                     </template>
-                    <template v-slot:head(saleAmount)="data">
+                    <template v-slot:head(totalAmount)="data">
                         <TextPopoverTips :label="data.label" value="saleClassAmount" text-tips="mealSaleAmountTips" />
                     </template>
-                    <template #cell(saleAmount)="{ item }">
-                        ${{Number(item.saleAmount/100).toFixed(2)}}
+                    <template #cell(totalAmount)="{ item }">
+                        ${{Number(item.totalAmount/100).toFixed(2)}}
                     </template>
                 </b-table>
                 <Pagination :tableData="tableData" :totalRows="total" @pagination="paginationFun"/>
@@ -118,12 +119,12 @@ export default {
             // 就餐方式
             mealType: { label: this.$t('all') },
             datePicker: timeCount(0, 1),
-            timeOptions: {
-                shortcuts: shortcuts.map((item => ({
-                    text: `${this.$t(item.text)}`,
-                    onClick: item.onClick
-                })))
-            },
+            shortcuts: shortcuts.map((item=>({
+                label: `${this.$t(item.text)}`,
+                value: item.value,
+                time: item.getTime(),
+            }))),
+            shortcutValue: this.$t('today'),
             keyword: '',
             tableData: [],
             tableColumns : [
@@ -136,7 +137,8 @@ export default {
                 },
                 {
                     key: 'name',
-                    label: this.$t('saleClassName')
+                    label: this.$t('saleClassName'),
+                    sortable: true
                 },
                 {
                     key: 'saleNum',
@@ -186,7 +188,7 @@ export default {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.orderType,
+                orderType: this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
                 keyword: this.keyword,
                 orderBy: this.orderBy,
@@ -206,6 +208,11 @@ export default {
     },
     created() {
         this.getSaleClass()
+    },
+    watch: {
+        shortcutValue(newVal){
+            this.datePicker=newVal.time
+        }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
