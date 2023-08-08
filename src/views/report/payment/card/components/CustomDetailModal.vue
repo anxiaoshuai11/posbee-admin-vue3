@@ -3,7 +3,7 @@
         <div style="padding: 1rem 2rem">
             <div class="w-full flex-row align-items-center justify-content-between mb-16">
                 <div class="title">{{ customReportDetail.name }} ({{ customReportDetail.mobile }})</div>
-                <div>{{ $t('total') }} <span style="color: red">${{ customReportDetail.total }}</span></div>
+                <div>{{ $t('total') }} <span style="color: red">${{ Number(customReportDetail.total/100).toFixed(2) }}</span></div>
             </div>
             <div class="tableBody">
                 <b-table bordered borderless striped hover :items="tableData"
@@ -13,7 +13,7 @@
                         {{ formatAMPM(item.payTime, 'yyyy-MM-dd hh:mm:ss') }}
                     </template>
                     <template #cell(payAmount)="{ item }">
-                        ${{ item.payAmount }}
+                        ${{ Number(item.payAmount/100).toFixed(2) }}
                     </template>
                 </b-table>
             </div>
