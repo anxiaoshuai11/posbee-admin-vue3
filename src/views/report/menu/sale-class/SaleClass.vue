@@ -137,7 +137,8 @@ export default {
                 },
                 {
                     key: 'name',
-                    label: this.$t('saleClassName')
+                    label: this.$t('saleClassName'),
+                    sortable: true
                 },
                 {
                     key: 'saleNum',
@@ -187,7 +188,7 @@ export default {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.orderType,
+                orderType: this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
                 keyword: this.keyword,
                 orderBy: this.orderBy,
