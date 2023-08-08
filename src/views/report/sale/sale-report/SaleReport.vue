@@ -24,8 +24,7 @@
                                     format="yyyy-MM-dd hh:mm:ss A"
                                     :default-time="['12:00:00', '08:00:00']"
                                     :picker-options="timeOptions"
-                                >
-                                </el-date-picker>
+                                />
                             </b-form-group>
                         </b-col>
                         <b-col cols="12" md="4">
