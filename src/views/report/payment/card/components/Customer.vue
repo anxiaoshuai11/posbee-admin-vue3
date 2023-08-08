@@ -55,19 +55,23 @@ export default {
             tableColumns: [
                 {
                     key: 'username',
-                    label: this.$t('customerInfo')
+                    label: this.$t('customerInfo'),
+                    sortable: true
                 },
                 {
                     key: 'saleNum',
-                    label: this.$t('orderQuantity')
+                    label: this.$t('orderQuantity'),
+                    sortable: true
                 },
                 {
                     key: 'avgAmount',
                     label: this.$t('singleAvgPrice'),
+                    sortable: true
                 },
                 {
                     key: 'totalAmount',
-                    label: this.$t('total')
+                    label: this.$t('total'),
+                    sortable: true
                 },
                 {
                     key: 'actions',
