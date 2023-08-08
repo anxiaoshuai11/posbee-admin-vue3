@@ -82,7 +82,7 @@
                     <template v-slot:head(saleNum)="data">
                         <TextPopoverTips :label="data.label" value="saleClassQuantity" text-tips="mealOrderQuantityTips" />
                     </template>
-                    <template v-slot:head(saleAmount)="data">
+                    <template v-slot:head(totalAmount)="data">
                         <TextPopoverTips :label="data.label" value="saleClassAmount" text-tips="mealSaleAmountTips" />
                     </template>
                     <template #cell(saleAmount)="{ item }">
