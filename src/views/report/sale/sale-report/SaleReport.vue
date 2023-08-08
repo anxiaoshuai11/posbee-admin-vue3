@@ -58,7 +58,7 @@
                 </div>
                 <div class="w-full ml-16 bg-ffffff p-20">
                     <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
-                    <div :id="scrollContainerId" class="table-content flex-column">
+                    <div :id="scrollContainerId" class="table-content-scroll flex-column">
                         <OverView id="overview" ref="overview" v-if="showTab('overview')" :end-time="endTime"
                                   :start-time="startTime"  :order-type="mealtype" />
                         <EatWay id="eatWay" ref="eatWay" v-if="showTab('eatWay')" :end-time="endTime"
@@ -214,7 +214,7 @@ export default {
     line-height: normal;
     color: #666;
 }
-.table-content{
+.table-content-scroll{
     height: 535px;
     overflow-x: hidden;
     overflow-y: scroll;
