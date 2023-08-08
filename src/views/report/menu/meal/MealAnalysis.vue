@@ -67,7 +67,7 @@
                 <div class="flex-row pb-16">
                     <div>
                         <span>{{ this.$t('sumSales') }}</span>
-                        <span class="color695AFF pl-8">${{ this.resultData.totalAmount }}</span>
+                        <span class="color695AFF pl-8">${{ Number(this.resultData.totalAmount/100).toFixed(2) }}</span>
                     </div>
                     <div class="pl-20">
                         <span>{{ this.$t('sumSaleQuantity') }}</span>
@@ -90,7 +90,7 @@
                         <TextPopoverTips :label="data.label" value="mealSaleAmount" text-tips="mealSaleAmountTips"/>
                     </template>
                     <template #cell(totalAmount)="{ item }">
-                        ${{item.totalAmount}}
+                        ${{Number(item.totalAmount/100).toFixed(2)}}
                     </template>
                     <template #cell(actions)="{ item }">
                         <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{

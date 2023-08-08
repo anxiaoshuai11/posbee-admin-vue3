@@ -51,24 +51,24 @@
                     </b-row>
                 </b-form>
             </div>
-            <div class="w-full mt-16 flex-row">
+            <div style="height: 594px" class="w-full mt-16 flex-row">
                 <div class="w-220">
-                    <MenuTab :options="tapOptions" @change="getSelectArr"/>
+                    <MenuTab :scrollContainerId="scrollContainerId" :positionId="positionId" :options="tapOptions" @change="getSelectArr"/>
                 </div>
-                <div class="w-full ml-16 bg-ffffff min-h-420 p-20">
+                <div class="w-full ml-16 bg-ffffff p-20">
                     <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
-                    <div class="flex-column">
-                        <OverView ref="overview" v-if="showTab('overview')" :end-time="endTime"
+                    <div :id="scrollContainerId" class="table-content flex-column">
+                        <OverView id="overview" ref="overview" v-if="showTab('overview')" :end-time="endTime"
                                   :start-time="startTime"  :order-type="mealtype" />
-                        <EatWay ref="eatWay" v-if="showTab('eatWay')" :end-time="endTime"
+                        <EatWay id="eatWay" ref="eatWay" v-if="showTab('eatWay')" :end-time="endTime"
                                    :start-time="startTime"  :order-type="mealtype" />
-                        <PayMethod ref="paymentMethod" v-if="showTab('paymentMethod')" :end-time="endTime"
+                        <PayMethod id="paymentMethod" ref="paymentMethod" v-if="showTab('paymentMethod')" :end-time="endTime"
                                   :start-time="startTime"  :order-type="mealtype" />
-                        <CardType ref="cardType" v-if="showTab('cardType')" :end-time="endTime"
+                        <CardType id="cardType" ref="cardType" v-if="showTab('cardType')" :end-time="endTime"
                                    :start-time="startTime"  :order-type="mealtype" />
-                        <Integral ref="integral" v-if="showTab('integral')" :end-time="endTime"
+                        <Integral id="integral" ref="integral" v-if="showTab('integral')" :end-time="endTime"
                                   :start-time="startTime"  :order-type="mealtype" />
-                        <Tax ref="tax" v-if="showTab('tax')" :end-time="endTime"
+                        <Tax id="tax" ref="tax" v-if="showTab('tax')" :end-time="endTime"
                                   :start-time="startTime"  :order-type="mealtype" />
                         <div class="pt-16" v-if="showTab('meal') || showTab('charge') || showTab('saleClass')">
                             <div>
@@ -76,11 +76,11 @@
                                 <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
                             </div>
                         </div>
-                        <Meal ref="meal" v-if="showTab('meal')" :end-time="endTime"
+                        <Meal id="meal" ref="meal" v-if="showTab('meal')" :end-time="endTime"
                              :start-time="startTime"  :order-type="mealtype" />
-                        <TasteLibrary ref="charge" v-if="showTab('charge')" :end-time="endTime"
+                        <TasteLibrary id="charge" ref="charge" v-if="showTab('charge')" :end-time="endTime"
                               :start-time="startTime"  :order-type="mealtype" />
-                        <SaleClass ref="saleClass" v-if="showTab('saleClass')" :end-time="endTime"
+                        <SaleClass id="saleClass" ref="saleClass" v-if="showTab('saleClass')" :end-time="endTime"
                               :start-time="startTime"  :order-type="mealtype" />
                     </div>
                 </div>
@@ -123,7 +123,10 @@ export default {
                     text: `${this.$t(item.text)}`,
                     onClick: item.onClick
                 })))
-            }
+            },
+            posClass: 'homeMenuPos',
+            scrollContainerId: 'homeMenuPosContainer',
+            positionId: '',
         }
     },
     methods: {
@@ -143,7 +146,7 @@ export default {
             this.$refs.integral.getSalePoint()
             this.$refs.tax.getSaleTax()
             this.$refs.meal.getSaleMeal()
-            this.$refs.tasteLibrary.getSaleTasteLibrary()
+            this.$refs.charge.getSaleTasteLibrary()
             this.$refs.saleClass.getSaleClass()
         },
         resetSearchBtn(){
@@ -159,7 +162,7 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
             }
             export_report_overview(params).then(response => {
-                exportFileFun(response, `${this.$t('overview')}.xlsx`)
+                exportFileFun(response, `${this.$t('salesReport')}.xlsx`)
             })
         }
     },
@@ -204,5 +207,16 @@ export default {
     font-weight: 400;
     line-height: normal;
     color: #666;
+}
+.table-content{
+    height: 535px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }
 </style>

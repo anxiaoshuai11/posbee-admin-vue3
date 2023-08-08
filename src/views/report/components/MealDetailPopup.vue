@@ -19,7 +19,7 @@
                 <div class="flex-row pt-40 pb-16">
                     <div>
                         <span>{{ this.$t('sumSales') }}</span>
-                        <span class="color695AFF pl-8">${{ this.resultData.totalAmount }}</span>
+                        <span class="color695AFF pl-8">${{ Number(this.resultData.totalAmount/100).toFixed(2) }}</span>
                     </div>
                     <div class="pl-20">
                         <span>{{ this.$t('sumSaleQuantity') }}</span>
@@ -38,22 +38,22 @@
                             <TextPopoverTips :label="data.label" value="unitPrice" text-tips="unitPriceTips"/>
                         </template>
                         <template #cell(unitPrice)="{ item }">
-                            ${{item.unitPrice}}
+                            ${{Number(item.unitPrice/100).toFixed(2)}}
                         </template>
                         <template v-slot:head(quantity)="data">
                             <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="mealOrderQuantityTips"/>
                         </template>
                         <template #cell(mealAmount)="{ item }">
-                            ${{item.mealAmount}}
+                            ${{Number(item.mealAmount/100).toFixed(2)}}
                         </template>
                         <template #cell(modifierAmount)="{ item }">
-                            ${{item.modifierAmount}}
+                            ${{Number(item.modifierAmount/100).toFixed(2)}}
                         </template>
                         <template v-slot:head(totalAmount)="data">
                             <TextPopoverTips :label="data.label" value="totalAmount" text-tips="mealSaleAmountTips"/>
                         </template>
                         <template #cell(totalAmount)="{ item }">
-                            ${{item.totalAmount}}
+                            ${{Number(item.totalAmount/100).toFixed(2)}}
                         </template>
                     </b-table>
                 </div>
