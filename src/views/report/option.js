@@ -153,44 +153,57 @@ export const tapOptions = [
 export const shortcuts = [
     {
         text: 'today',
-        onClick: function (picker) {
-            picker.$emit('pick', timeCount(0, 1))
+        value: 'today',
+        getTime: function () {
+            // picker.$emit('pick', timeCount(0, 1))
+            return timeCount(0, 1)
         }
     }, {
         text: 'yesterday',
-        onClick: function (picker) {
-            picker.$emit('pick', timeCount(1, 2))
+        value: 'yesterday',
+        getTime: function () {
+            // picker.$emit('pick', timeCount(1, 2))
+            return timeCount(1, 2)
         }
     }, {
         text: 'sevenDays',
-        onClick: function (picker) {
-            picker.$emit('pick', timeCount(0, 7))
+        value: 'sevenDays',
+        getTime: function () {
+            // picker.$emit('pick', timeCount(0, 7))
+            return timeCount(0, 7)
         }
     }, {
         text: 'week',
-        onClick: function (picker) {
+        value: 'week',
+        getTime: function () {
             const day = new Date().getDay()// 返回0-6,0表示周日
-            picker.$emit('pick', timeCount(day - 7, day))
+            // picker.$emit('pick', timeCount(day - 7, day))
+            return timeCount(day - 7, day)
         }
     }, {
         text: 'lastWeek',
-        onClick: function (picker) {
+        value: 'lastWeek',
+        getTime: function () {
             const day = new Date().getDay()// 返回0-6,0表示周日
-            picker.$emit('pick', timeCount(day, day + 7))
+            // picker.$emit('pick', timeCount(day, day + 7))
+            return timeCount(day, day + 7)
         }
     }, {
         text: 'mouth',
-        onClick: function (picker) {
+        value: 'mouth',
+        getTime: function () {
             const nowMonth = new Date().getMonth() // 当前月
             const nowYear = new Date().getFullYear() // 当前年
             const start = new Date(nowYear, nowMonth, 1)
             const end = new Date(nowYear, nowMonth + 1, 0)
             end.setHours(23, 59, 59, 999)
-            picker.$emit('pick', [start, end])
+            // picker.$emit('pick', [start, end])
+            return [start, end]
         }
     }, {
         text: 'lastMouth',
-        onClick: function (picker) {
+        value: 'lastMouth',
+        getTime: function () {
             let nowMonth = new Date().getMonth() // 当前月
             let nowYear = new Date().getFullYear() // 当前年
             if (nowMonth === 0) {
@@ -203,11 +216,13 @@ export const shortcuts = [
             const start = new Date(nowYear, nowMonth - 1, 1)
             const end = new Date(nowYear, nowMonth, 0)
             end.setHours(23, 59, 59, 999)
-            picker.$emit('pick', [start, end])
+            // picker.$emit('pick', [start, end])
+            return [start, end]
         }
     }, {
         text: 'threeMouths',
-        onClick: function (picker) {
+        value: 'threeMouths',
+        getTime: function () {
             const nowDay = new Date().getDate() // 当前日
             let nowMonth = new Date().getMonth() // 当前月
             let nowYear = new Date().getFullYear() // 当前年
@@ -221,11 +236,13 @@ export const shortcuts = [
             const start = new Date(nowYear, nowMonth - 3, nowDay)
             const end = new Date(nowYear, nowMonth, nowDay)
             end.setHours(23, 59, 59, 999)
-            picker.$emit('pick', [start, end])
+            // picker.$emit('pick', [start, end])
+            return [start, end]
         }
     }, {
         text: 'sixMouths',
-        onClick: function (picker) {
+        value: 'sixMouths',
+        getTime: function () {
             const nowDay = new Date().getDate() // 当前日
             let nowMonth = new Date().getMonth() // 当前月
             let nowYear = new Date().getFullYear() // 当前年
@@ -239,7 +256,8 @@ export const shortcuts = [
             const start = new Date(nowYear, nowMonth - 6, nowDay)
             const end = new Date(nowYear, nowMonth, nowDay)
             end.setHours(23, 59, 59, 999)
-            picker.$emit('pick', [start, end])
+            // picker.$emit('pick', [start, end])
+            return [start, end]
         }
     }
 ]
