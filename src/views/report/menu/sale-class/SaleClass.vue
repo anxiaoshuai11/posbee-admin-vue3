@@ -85,8 +85,8 @@
                     <template v-slot:head(totalAmount)="data">
                         <TextPopoverTips :label="data.label" value="saleClassAmount" text-tips="mealSaleAmountTips" />
                     </template>
-                    <template #cell(saleAmount)="{ item }">
-                        ${{Number(item.saleAmount/100).toFixed(2)}}
+                    <template #cell(totalAmount)="{ item }">
+                        ${{Number(item.totalAmount/100).toFixed(2)}}
                     </template>
                 </b-table>
                 <Pagination :tableData="tableData" :totalRows="total" @pagination="paginationFun"/>
