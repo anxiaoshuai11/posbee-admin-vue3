@@ -141,7 +141,13 @@ export default {
             })
         },
         getMealInfo(mealId) {
-            report_meal_info({ mealId, ...this.pagination })
+            const params = {
+                mealId,
+                startTime: this.mealDetail.startTime,
+                endTime: this.mealDetail.endTime,
+                ...this.pagination
+            }
+            report_meal_info(params)
                 .then((res) => {
                     this.resultData = res
                     this.tableData = res.reportSingleMealVOList.list

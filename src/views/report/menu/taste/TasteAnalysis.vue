@@ -87,13 +87,13 @@
                     <template v-slot:cell(modifierGroupName)="{ item }">
                         <div>
                             {{item.groupName}}
-                            <span v-if="item.isDel!==0" class="color999">({{deleteText}})</span>
+                            <span v-if="item.groupIsDel===1" class="color999">({{deleteText}})</span>
                         </div>
                     </template>
                     <template v-slot:cell(optionName)="{ item }">
                         <div>
                             {{item.optionName}}
-                            <span v-if="item.isDel!==0" class="color999">({{deleteText}})</span>
+                            <span v-if="item.optionIsDel===1" class="color999">({{deleteText}})</span>
                         </div>
                     </template>
                     <template v-slot:head(unitPrice)="data">
