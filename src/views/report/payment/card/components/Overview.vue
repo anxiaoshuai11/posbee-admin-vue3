@@ -1,20 +1,20 @@
 <template>
     <div>
         <div style="-webkit-print-color-adjust: exact;position: absolute;z-index: -9999;width: 100%" id="printMe">
-            <div style="width: 700px; margin: 0 auto">
+            <div style="width: 700px; margin: 50px auto 0 auto">
                 <div
-                    style="display: flex;align-items: center;justify-content: center;font-size: 18px;font-style: normal;font-weight: 700;line-height: normal"
+                    style="display: flex;align-items: center;justify-content: center;font-size: 24px;font-style: normal;font-weight: 700;line-height: normal"
                 >
                     {{ merchantDetail.merchantName }}
                 </div>
                 <div
-                    style="display: flex;align-items: center;justify-content: center;font-size: 14px;font-style: normal;font-weight: 400;line-height: normal;padding-top: 12px"
+                    style="display: flex;align-items: center;justify-content: center;font-size: 18px;font-style: normal;font-weight: 400;line-height: normal;padding-top: 12px"
                 >
                     {{ formatAMPM(startTime, 'yyyy-MM-dd hh:mm AM/PM') }} -
                     {{ formatAMPM(endTime, 'yyyy-MM-dd hh:mm AM/PM') }} {{ this.$t('cardReport') }}
                 </div>
                 <div
-                    style="display: flex;flex-direction: row;padding: 40px 0 16px 0"
+                    style="display: flex;flex-direction: row;padding: 40px 0 16px 0;font-size: 18px"
                 >
                     <div>
                         <span>{{ this.$t('total') }}</span>
@@ -38,17 +38,17 @@
                     <tr>
                         <th
                             style="text-align: left;width:220px;background-color: #f3f2f7;border: 0;outline: none;padding: 0.72rem 2rem;vertical-align: top;
-                                    text-transform: uppercase;font-size: 0.857rem;letter-spacing: 0.5px;color: #999999"
+                                    text-transform: uppercase;font-size: 18px;letter-spacing: 0.5px;color: #999999"
                         >
                             {{ this.$t('cardType') }}
                         </th>
                         <th style="text-align: center;background-color: #f3f2f7;border: 0;outline: none;padding: 0.72rem 2rem;vertical-align: top;
-                                    text-transform: uppercase;font-size: 0.857rem;letter-spacing: 0.5px;color: #999999"
+                                    text-transform: uppercase;font-size: 18px;letter-spacing: 0.5px;color: #999999"
                         >
                             {{ this.$t('amount') }}
                         </th>
                         <th style="text-align: right;background-color: #f3f2f7;border: 0;outline: none;padding: 0.72rem 2rem;vertical-align: top;
-                                    text-transform: uppercase;font-size: 0.857rem;letter-spacing: 0.5px;color: #999999"
+                                    text-transform: uppercase;font-size: 18px;letter-spacing: 0.5px;color: #999999"
                         >
                             {{ this.$t('price') }}
                         </th>
@@ -57,6 +57,7 @@
                     <tbody
                         v-for="(item, index) in chartData"
                         :key="index"
+                        style="font-size: 18px"
                     >
                     <tr style="background-color: #fafafc;font-weight: 700;">
                         <td style="text-align: left;padding: 0.72rem 2rem;vertical-align: middle;">
