@@ -193,7 +193,6 @@
                         })
                     })
                 }else {
-                    console.log('勾选的数据==', sortList.length);
                     //添加已有餐品
                     val.map((meal, index) => {
                         //判断table列表中是否已经存在，不存在则添加
@@ -205,6 +204,7 @@
                             }
                             meal.isCopy = false
                             this.sortList.push(meal)
+                            console.log('111111111111', !sortList.some(item => meal.mealId === item.mealId));
 
                         }
 
