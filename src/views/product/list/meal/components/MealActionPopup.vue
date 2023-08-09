@@ -55,7 +55,7 @@ import {
     meal_update,
 } from '@/api/modules/product'
 import { mapState } from 'vuex'
-import TaxPopup from '../../../../pay/tax-others/components/TaxPopup.vue'
+import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue'
 
 
 export default {

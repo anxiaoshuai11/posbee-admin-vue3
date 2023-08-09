@@ -183,11 +183,12 @@ export default {
                 res.push({
                     dingStyleIds: '',
                     id: 0,
-                    name: `${i18n.t('noNeedPrinter')}`,
+                    name: i18n.t('noNeedPrinter'),
                     //1:网口 2:USB 3:蓝牙
                     printerType: 1
                 })
                 this.kitchenCheckBox = res
+                this.printerNums = [res[0].id]
             })
         },
         deleteTimeFun() {

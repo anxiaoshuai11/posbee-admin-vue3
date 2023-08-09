@@ -32,6 +32,7 @@ import PswAuthModal from '@/components/PswAuthModal/PswAuthModal.vue'
 import vSelect from 'vue-select'
 import NavCard from '@/components/NavCard/NavCard.vue'
 import MaskMenu from '@/components/MaskMenu/MaskMenu.vue'
+import PswExpiredModal from '@/components/PswExpired/PswExpiredModal'
 
 Vue.component('AppendInput', AppendInput)
 Vue.component('Modal', Modal)
@@ -65,3 +66,4 @@ Vue.component('XIcon', XIcon)
 Vue.component('v-select', vSelect)
 Vue.component('NavCard', NavCard)
 Vue.component('MaskMenu',MaskMenu)
+Vue.component('PswExpiredModal',PswExpiredModal)

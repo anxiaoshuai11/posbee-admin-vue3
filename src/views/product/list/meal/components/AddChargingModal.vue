@@ -1,5 +1,4 @@
 <template>
-    <!-- :confirm-text="$t('add')" @confirm="submitFun" @cancel="visible = false"-->
     <Modal v-model="visible" :title="$t('addModifierGroup')" size="lg">
         <validation-observer ref="chargingRules" tag="form">
             <b-row class=" mt-40 p-0 mx-40">
@@ -14,8 +13,8 @@
                                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-34"
                                     @click="searchFun">{{ $t('query') }}
                                 </b-button>
-                                <b-button @click="keyword = ''" class="cancel-btn ml-20 px-34"
-                                    variant="outline-primary">{{ $t('reset') }}
+                                <b-button @click="keyword = ''" class="cancel-btn ml-20 px-34" variant="outline-primary">{{
+                                    $t('reset') }}
                                 </b-button>
                             </b-col>
                         </b-row>
@@ -28,7 +27,8 @@
             <b-row class="mx-40">
                 <b-col lg="12" md="12" sm="12" class="p-0">
                     <b-table :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
-                        no-sort-reset hover sticky-header="48vh" :empty-text="$t('tableNoData')">
+                        no-sort-reset hover sticky-header="48vh" :empty-text="$t('tableNoData')" selectable
+                        @row-selected="handleSelectRow" ref="selectableTable">
                         <template v-slot:head(check)="{ item }">
                             <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
                         </template>
@@ -54,14 +54,15 @@
                                     <div class="mb-8">{{ langReplace($t('linkNumMeal'), String(item.assList.length)) }}
                                     </div>
                                     <div>
-                                        <span class="mr-12 color999" v-for="(ass, i) in item.assList" :key="i">{{ ass.name }}
+                                        <span class="mr-12 color999" v-for="(ass, i) in item.assList" :key="i">{{ ass.name
+                                        }}
                                         </span>
                                     </div>
                                 </div>
                             </b-popover>
                         </template>
-                        <template #cell(check)="{ item }">
-                            <b-form-checkbox-group v-model="tableChecked">
+                        <template #cell(check)="{ item, rowSelected, index }">
+                            <b-form-checkbox-group v-model="tableChecked" @change="handleCheckChange(index, item)">
                                 <b-form-checkbox :value="item.id"></b-form-checkbox>
                             </b-form-checkbox-group>
                         </template>
@@ -90,7 +91,6 @@
 <script>
 import { material_all } from '@/api/modules/product'
 import { mapState } from 'vuex'
-import { tableCheck } from '@/mixins/tableCheck'
 import { langReplace } from '@/utils/tools'
 import i18n from '@/libs/i18n'
 
@@ -105,7 +105,6 @@ export default {
             default: () => []
         }
     },
-    mixins: [tableCheck],
     data() {
         this.tableColumns = [
             { key: 'check', label: '' },
@@ -121,19 +120,41 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('chargingList', ['mealClickPopup'])
+        ...mapState('chargingList', ['mealClickPopup']),
+        isCheckAll: {
+            get() {
+                const { tableData, tableChecked } = this
+                return tableData.length && tableChecked.length === tableData?.length
+            },
+            set(val) {
+                if (val) {
+                    this.$refs.selectableTable.selectAllRows()
+                    this.tableChecked = this.tableData.map(item => {
+                        return item.id
+                    })
+                }
+            }
+        }
     },
     watch: {
         visible(newVal) {
             if (!newVal) {
                 Object.assign(this.$data, this.$options.data())
                 this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', false)
+                this.visible = false
                 return
             }
+            // this.searchFun()
             this.tableChecked = this.sortList.map(item => {
                 return item.id
             })
-            this.searchFun()
+            this.$nextTick(() => {
+                this.tableData.map((item, index) => {
+                    if (this.tableChecked.some(id => id === item.id)) {
+                        this.$refs.selectableTable.selectRow(index)
+                    }
+                })
+            })
         },
         tableChecked(newVal, oldVal) {
             //删除
@@ -161,11 +182,19 @@ export default {
                 })
             }
         },
-        mealClickPopup(newVal){
-            if(newVal){
+        mealClickPopup(newVal) {
+            if (newVal) {
                 this.visible = true
-            } 
+            } else {
+                this.visible = false
+            }
         }
+    },
+    mounted() {
+        this.searchFun()
+    },
+    updated() {
+        this.searchFun()
     },
     methods: {
         // 新建口味加料库
@@ -203,6 +232,28 @@ export default {
                     return item
                 })
             })
+        },
+        //点击行时选择
+        handleSelectRow(items) {
+            this.tableChecked = items.map(item => item.id)
+        },
+        //全选
+        checkAllChange(val) {
+            if (val) {
+                this.$refs.selectableTable.selectAllRows()
+            } else {
+                //取消全选的时候清除tableChecked
+                this.$refs.selectableTable.clearSelected()
+                this.tableChecked = []
+            }
+        },
+        // 点击checked 时 改变rowSelected状态
+        handleCheckChange(index, val) {
+            if (this.tableChecked.includes(val.id)) {
+                this.$refs.selectableTable.selectRow(index)
+            } else {
+                this.$refs.selectableTable.unselectRow(index)
+            }
         }
     }
 }

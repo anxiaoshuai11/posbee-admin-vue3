@@ -112,7 +112,7 @@
 </template>
 
 <script>
-import ActionsModal from '../../../sales/components/ActionsModal'
+import ActionsModal from '@/views/product/sales/components/ActionsModal'
 import { printing_list } from '@/api/modules/printer'
 import { positiveInteger } from '@/utils/validators'
 import { mapState } from 'vuex'

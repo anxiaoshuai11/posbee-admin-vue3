@@ -115,7 +115,7 @@
         menu_detail,
         menu_update
     } from '@/api/modules/product'
-    import TaxPopup from '../../../../pay/tax-others/components/TaxPopup.vue'
+    import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue'
 
     export default {
         components: {
