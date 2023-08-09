@@ -1,9 +1,10 @@
 <template>
-    <Modal v-model="visible" size="lg" :title="$t('detailAddress')" @cancel="visible = false" :confirm-text="$t('confirmBtn')" @confirm="handleConfirm">
+    <Modal v-model="visible" size="lg" :title="$t('detailAddress')" @cancel="visible = false"
+        :confirm-text="$t('confirmBtn')" @confirm="handleConfirm">
         <b-row>
             <b-col cols="12">
                 <b-form-group :label="$t('detailAddress')" label-for="address">
-                    <GmapAutocomplete id="pac-input" @place_changed='setPlace' pac-container="pac-container" />
+                    <GmapAutocomplete id="pac-input" @place_changed='setPlace' pac-container="pac-container" @keyup.enter="onKeyup" />
                 </b-form-group>
             </b-col>
         </b-row>
@@ -48,6 +49,7 @@ export default {
                     el.style.zIndex = '-999'
                     el.style.display = 'none'
                 })
+                Object.assign(this.$data, this.$options.data())
             }
         }
     },
@@ -76,40 +78,78 @@ export default {
 
                     })
                 }, 10);
-                const autocomplete = new this.google.maps.places.Autocomplete(input, options)
-                autocomplete.bindTo('bounds', map)
+                // const autocomplete = new this.google.maps.places.Autocomplete(input, options)
+                // autocomplete.bindTo('bounds', map)
+
+
+
+                const searchBox = new this.google.maps.places.SearchBox(input)
+
+                searchBox.addListener('places_changed', () => {
+                    const places = searchBox.getPlaces();
+                    console.log(places, '0000000000000');
+                    if (places.length == 0) {
+                        return;
+                    }
+                    this.currentPlace = places[0]
+                    const marker = new this.google.maps.Marker({
+                        map: this.map,
+                        anchorPoint: new this.google.maps.Point(0, -29)
+                    })
+                    marker.setVisible(false);
+
+                    places.forEach((place) => {
+                        if (!place.geometry || !place.geometry.location) {
+                            console.log("Returned place contains no geometry");
+                            return;
+                        }
+
+                        if (place.geometry.viewport) {
+                            this.map.fitBounds(JSON.parse(JSON.stringify(place.geometry.viewport)));
+                        } else {
+                            this.map.setCenter(JSON.parse(JSON.stringify(place.geometry.location)));
+                            this.map.setZoom(17);
+                        }
+                        marker.setPosition(JSON.parse(JSON.stringify(place.geometry.location)));
+                        marker.setVisible(true);
+                    });
+
+                })
 
             })
 
         },
         setPlace(place) {
             this.currentPlace = place
-            const marker = new this.google.maps.Marker({
-                map: this.map,
-                anchorPoint: new this.google.maps.Point(0, -29)
-            })
-            marker.setVisible(false);
+            // const marker = new this.google.maps.Marker({
+            //     map: this.map,
+            //     anchorPoint: new this.google.maps.Point(0, -29)
+            // })
+            // marker.setVisible(false);
 
-            if (!place.geometry || !place.geometry.location) {
-                // window.alert("No details available for input: '" + place.name + "'");
-                return;
-            }
-            if (place.geometry.viewport) {
-                this.map.fitBounds(JSON.parse(JSON.stringify(place.geometry.viewport)));
-            } else {
-                this.map.setCenter(JSON.parse(JSON.stringify(place.geometry.location)));
-                this.map.setZoom(17);
-            }
+            // if (!place.geometry || !place.geometry.location) {
+            //     // window.alert("No details available for input: '" + place.name + "'");
+            //     return;
+            // }
+            // if (place.geometry.viewport) {
+            //     this.map.fitBounds(JSON.parse(JSON.stringify(place.geometry.viewport)));
+            // } else {
+            //     this.map.setCenter(JSON.parse(JSON.stringify(place.geometry.location)));
+            //     this.map.setZoom(17);
+            // }
 
-            marker.setPosition(JSON.parse(JSON.stringify(place.geometry.location)));
-            marker.setVisible(true);
+            // marker.setPosition(JSON.parse(JSON.stringify(place.geometry.location)));
+            // marker.setVisible(true);
 
         },
         handleConfirm() {
             let input = document.getElementById('pac-input')
+            console.log(this.currentPlace, '666', input.value);
             this.currentPlace = this.currentPlace ? this.currentPlace : input.value
-
             this.$emit('handleConfirm', this.currentPlace)
+        },
+        onKeyup(val){
+            this.initMap()
         }
     }
 }
