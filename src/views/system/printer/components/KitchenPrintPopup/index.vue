@@ -110,6 +110,7 @@
                 this.testLoading = true
                 this.$store.dispatch('printer/orderTestPrintReceipt').then(() => {
                     this.testLoading = false
+                    this.$message.success()
                 }).catch(() => {
                     this.testLoading = false
                     this.$bus.$emit('confirmModal', {

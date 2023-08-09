@@ -79,10 +79,12 @@ export default {
             return new Promise((resolve, reject) => {
                 //判断是否关联了打印机
                 if(state.schemeDetail.printerIp) {
-                    order_test_print_receipt({
+                    let params = {
                         merchantId: $store.state.user.merchantDetail.merchantId,
-                        orderId: 0
-                    }).then((res) => {
+                        orderId: 0,
+                        schemeId: state.schemeDetail.id
+                    }
+                    order_test_print_receipt(params).then((res) => {
                         if(res) {
                             resolve(res)
                         }else {
