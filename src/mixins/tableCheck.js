@@ -18,15 +18,22 @@ export const tableCheck = {
             get() {
                 const { tableData, tableChecked } = this
                 let ids = ['id', 'userId', 'orderId', 'childMenuId']
-                return tableData.filter(item => {
+                let status = tableData.map(item => {
                     let idname = ids.map(el => item.hasOwnProperty(el) ? el : '').filter(item => item !== '').join('')
-                    return tableChecked.some(id => item[idname] === id)
-                }).length && tableChecked.length === tableData?.length
+                    return tableChecked.includes(item[idname]).toString()
+                }).includes('false')
+
+                // tableData.filter(item => tableChecked.some(id => item.orderId === id))
+                return !status
             },
             set(val) {
                 if (val) {
-                    this.tableChecked = this.tableData.map(item => {
-                        return item.id ? item.id : item.userId ? item.userId : item.orderId ? item.orderId : item.childMenuId
+                    let ids = ['id', 'userId', 'orderId', 'childMenuId']
+                    this.tableData.map(item => {
+                        let idname = ids.map(el => item.hasOwnProperty(el) ? el : '').filter(item => item !== '').join('')
+                        if(!this.tableChecked.some(e => item[idname] === e)){
+                            this.tableChecked.push(item[idname])
+                        }
                     })
                 }
             }
