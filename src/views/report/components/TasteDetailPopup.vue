@@ -93,11 +93,11 @@ export default {
                     label: this.$t('orderNumber'),
                 },
                 {
-                    key: 'groupName',
+                    key: 'optionName',
                     label: this.$t('tasteOptionsName')
                 },
                 {
-                    key: 'optionName',
+                    key: 'groupName',
                     label: this.$t('chargeName')
                 },
                 {
