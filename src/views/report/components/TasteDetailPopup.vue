@@ -5,7 +5,7 @@
             <div class="pt-20 px-16">
                 <div class="flex-row align-items-center justify-content-between">
                     <div class="flex-column">
-                        <div class="mealName">{{ resultData.optionName }}</div>
+                        <div class="mealName">{{ resultData.optionName }} ({{ resultData.groupName }})</div>
                         <div class="timeDay color999 py-12">
                             {{ mealType }}
                             {{ formatAMPM(tasteDetail.startTime,'yyyy/MM/dd hh:mm AM/PM') }}-{{ formatAMPM(tasteDetail.endTime,'yyyy/MM/dd hh:mm AM/PM') }}
@@ -93,11 +93,11 @@ export default {
                     label: this.$t('orderNumber'),
                 },
                 {
-                    key: 'groupName',
+                    key: 'optionName',
                     label: this.$t('tasteOptionsName')
                 },
                 {
-                    key: 'optionName',
+                    key: 'groupName',
                     label: this.$t('chargeName')
                 },
                 {

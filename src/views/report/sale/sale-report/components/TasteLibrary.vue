@@ -36,7 +36,7 @@
                         <div class="pl-20">{{item2.optionName}}</div>
                     </b-td>
                     <b-td >{{item2.saleNum}}</b-td>
-                    <b-td>${{Number(item.totalAmount/100).toFixed(2)}}</b-td>
+                    <b-td>${{Number(item2.totalAmount/100).toFixed(2)}}</b-td>
                 </b-tr>
             </b-tbody>
         </b-table-simple>

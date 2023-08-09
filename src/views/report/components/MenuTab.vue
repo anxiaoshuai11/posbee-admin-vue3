@@ -31,15 +31,6 @@ export default {
         scrollContainerId: {
             type: String,
             default: ''
-        },
-        positionId: {
-            type: String,
-            default: ''
-        },
-        //阈值
-        thresholdValue: {
-            type: [String, Number],
-            default: 100
         }
     },
     data(){

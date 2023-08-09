@@ -236,7 +236,6 @@ export default {
       })
     },
     paginationFun(val) {
-      // console.log(this.isCheckAll, '????isCheckAll', val.pageNum);
       this.pagination = val
       this.$bus.$emit('updateOrderList', val)
     }

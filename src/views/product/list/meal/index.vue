@@ -222,8 +222,6 @@ export default {
             this.inventory = { label: this.$t('allOptions'), value: 0 }
         },
         paginationFun(val) {
-            this.isCheckAll = false
-            this.tableChecked = []
             this.pagination = val
             this.getMealPage()
         },

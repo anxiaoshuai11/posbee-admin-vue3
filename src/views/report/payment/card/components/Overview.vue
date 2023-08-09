@@ -14,23 +14,23 @@
                     {{ formatAMPM(endTime, 'yyyy-MM-dd hh:mm AM/PM') }} {{ this.$t('cardReport') }}
                 </div>
                 <div
-                    style="display: flex;flex-direction: row;padding: 40px 0 16px 0;font-size: 24px"
+                    style="display: flex;flex-direction: row;padding: 40px 0 16px 0;font-size: 22px"
                 >
                     <div>
                         <span>{{ this.$t('total') }}</span>
-                        <span style="color: #695AFF;padding-left: 8px">${{ this.data.totalAmount }}</span>
+                        <span style="color: #333;padding-left: 8px; font-weight: 700">${{ this.data.totalAmount }}</span>
                     </div>
                     <div style="padding-left: 20px">
                         <span>{{ this.$t('sumOrderQuantity') }}</span>
-                        <span style="color: #695AFF;padding-left: 8px">{{ this.data.totalNum }}</span>
+                        <span style="color: #333;padding-left: 8px; font-weight: 700">{{ this.data.totalNum }}</span>
                     </div>
                     <div style="padding-left: 20px">
                         <span>{{ this.$t('refundTotal') }}</span>
-                        <span style="color: #695AFF;padding-left: 8px">${{ this.data.refundAmount }}</span>
+                        <span style="color: #333;padding-left: 8px; font-weight: 700">${{ this.data.refundAmount }}</span>
                     </div>
                     <div style="padding-left: 20px">
                         <span>{{ this.$t('refundOrderQuantity') }}</span>
-                        <span style="color: #695AFF;padding-left: 8px">{{ this.data.refundNum }}</span>
+                        <span style="color: #333;padding-left: 8px; font-weight: 700">{{ this.data.refundNum }}</span>
                     </div>
                 </div>
                 <table style="border: 1px solid #ebe9f1;width: 800px;border-collapse: collapse;">
@@ -38,17 +38,17 @@
                     <tr>
                         <th
                             style="text-align: left;width:250px;background-color: #f3f2f7;border: 0;outline: none;padding: 0.72rem 2rem;vertical-align: top;
-                                    text-transform: uppercase;font-size: 24px;letter-spacing: 0.5px;color: #999999"
+                                    text-transform: uppercase;font-size: 24px;letter-spacing: 0.5px;color: #333"
                         >
                             {{ this.$t('cardType') }}
                         </th>
                         <th style="text-align: center;background-color: #f3f2f7;border: 0;outline: none;padding: 0.72rem 2rem;vertical-align: top;
-                                    text-transform: uppercase;font-size: 24px;letter-spacing: 0.5px;color: #999999"
+                                    text-transform: uppercase;font-size: 24px;letter-spacing: 0.5px;color: #333"
                         >
                             {{ this.$t('amount') }}
                         </th>
                         <th style="text-align: right;background-color: #f3f2f7;border: 0;outline: none;padding: 0.72rem 2rem;vertical-align: top;
-                                    text-transform: uppercase;font-size: 24px;letter-spacing: 0.5px;color: #999999"
+                                    text-transform: uppercase;font-size: 24px;letter-spacing: 0.5px;color: #333"
                         >
                             {{ this.$t('price') }}
                         </th>
@@ -59,7 +59,7 @@
                         :key="index"
                         style="font-size: 24px"
                     >
-                    <tr style="background-color: #fafafc;font-weight: 700;">
+                    <tr style="font-weight: 700; font-size: 26px; height: 88px">
                         <td style="text-align: left;padding: 0.72rem 2rem;vertical-align: middle;">
                             {{ item.cardType }}
                         </td>
@@ -70,7 +70,7 @@
                             ${{ item.totalAmount }}
                         </td>
                     </tr>
-                    <tr>
+                    <tr style="background-color: #fafafc; font-size: 22px">
                         <td style="text-align: left;padding: 0.72rem 2rem;vertical-align: middle;">
                             <div style="padding-left: 20px">{{ refundedText }}</div>
                         </td>

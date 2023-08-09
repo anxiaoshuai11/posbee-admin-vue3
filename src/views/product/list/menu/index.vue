@@ -151,8 +151,6 @@ export default {
             })
         },
         paginationFun(val) {
-            this.isCheckAll = false
-            this.tableChecked = []
             this.pagination = val
             this.menuTableList()
         },
