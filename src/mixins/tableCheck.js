@@ -17,12 +17,16 @@ export const tableCheck = {
         isCheckAll: {
             get() {
                 const { tableData, tableChecked } = this
-                return tableData.filter(item => tableChecked.some(id => item.orderId === id)).length && tableChecked.length === tableData?.length
+                let ids = ['id', 'userId', 'orderId', 'childMenuId']
+                return tableData.filter(item => {
+                    let idname = ids.map(el => item.hasOwnProperty(el) ? el : '').filter(item => item !== '').join('')
+                    return tableChecked.some(id => item[idname] === id)
+                }).length && tableChecked.length === tableData?.length
             },
             set(val) {
                 if (val) {
                     this.tableChecked = this.tableData.map(item => {
-                        return item.id ? item.id : item.userId ? item.userId : item.orderId
+                        return item.id ? item.id : item.userId ? item.userId : item.orderId ? item.orderId : item.childMenuId
                     })
                 }
             }
