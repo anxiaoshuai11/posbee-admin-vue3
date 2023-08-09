@@ -213,8 +213,6 @@ export default {
         },
         mobileDateChange() { },
         paginationFun(val) {
-            this.isCheckAll = false
-            this.tableChecked = []
             this.pageVO = val
             this.getPointList()
         },

@@ -54,7 +54,7 @@
             </div>
             <div style="height: 594px" class="w-full mt-16 flex-row">
                 <div class="w-220">
-                    <MenuTab :scrollContainerId="scrollContainerId" :positionId="positionId" :options="tapOptions" @change="getSelectArr"/>
+                    <MenuTab :scrollContainerId="scrollContainerId" :options="tapOptions" @change="getSelectArr"/>
                 </div>
                 <div class="w-full ml-16 bg-ffffff p-20">
                     <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
@@ -125,9 +125,7 @@ export default {
                 time: item.getTime(),
             }))),
             shortcutValue: this.$t('today'),
-            posClass: 'homeMenuPos',
-            scrollContainerId: 'homeMenuPosContainer',
-            positionId: '',
+            scrollContainerId: 'overviewContainer',
         }
     },
     methods: {

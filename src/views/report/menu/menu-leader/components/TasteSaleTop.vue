@@ -71,11 +71,11 @@ export default {
                     }
                 },
                 {
-                    key: 'modifierGroupName',
+                    key: 'optionName',
                     label: this.$t('tasteOptionsName')
                 },
                 {
-                    key: 'optionName',
+                    key: 'groupName',
                     label: this.$t('chargeName')
                 },
                 {

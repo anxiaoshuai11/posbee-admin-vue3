@@ -131,8 +131,6 @@ export default {
             this.getMenuChildList()
         },
         paginationFun(val) {
-            this.isCheckAll = false
-            this.tableChecked = []
             this.pagination = val
             this.getMenuChildList()
         },
