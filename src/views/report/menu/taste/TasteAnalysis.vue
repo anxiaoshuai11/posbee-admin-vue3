@@ -233,7 +233,7 @@ export default {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.orderType,
+                orderType: this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
                 groupName: this.groupName,
                 orderBy: this.orderBy,
