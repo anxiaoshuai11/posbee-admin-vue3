@@ -148,7 +148,7 @@ export default {
                 optionId: this.tasteDetail.optionId,
             }
             export_report_taste_info(params).then(response => {
-                exportFileFun(response, `${this.$t('tasteOrderDetail')}.xlsx`)
+                exportFileFun(response, `${ this.resultData.optionName }(${ this.resultData.groupName })-${this.$t('tasteOrderDetail')}.xlsx`)
             })
         }
     },
