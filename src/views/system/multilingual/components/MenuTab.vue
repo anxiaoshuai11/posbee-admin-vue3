@@ -139,6 +139,7 @@ export default {
         },
         tabchange() {
             this.form = {}
+            this.$store.commit('system/SET_QUERYPARAMS', {})
         }
 
 
