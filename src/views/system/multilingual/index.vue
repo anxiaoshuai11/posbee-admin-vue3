@@ -95,6 +95,7 @@ export default {
             } else if (val === 1) {
                 this.$refs.dingStyle.getList()
             }
+            this.$store.commit('system/SET_QUERYPARAMS', {})
         },
         getPubilceTime(){
             publish_updates_detail(this.merchantDetail.merchantId).then(res =>{
