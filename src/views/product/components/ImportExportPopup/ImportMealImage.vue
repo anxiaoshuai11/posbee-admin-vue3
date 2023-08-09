@@ -2,7 +2,7 @@
     <section>
         <div class="d-flex flex-column justify-content-center mt-20vh" v-if="step === 1">
             <PDragUpload :limit="10000" multiple class="m-auto" ref="fileUpload" type="image" folder="product"
-                @upload="uploadFileFun" needLocalUrl :fileList.sync="fileList">`
+                @upload="uploadFileFun" needLocalUrl :fileList.sync="fileList">
             </PDragUpload>
             <div class="d-flex justify-content-center color999 mt-20">{{ $t('imgFormat') }}</div>
         </div>
@@ -54,7 +54,8 @@
                             </template>
                             <template #cell(assMeal)="{ item }">
                                 <div>{{ item.assMeal || '—' }}</div>
-                                <div class="color999" v-if="item.assMeal">{{ langReplace($t('howNumSameItems'), [item.ids.length]) }}</div>
+                                <div class="color999" v-if="item.assMeal">{{ langReplace($t('howNumSameItems'),
+                                    [item.ids.length]) }}</div>
                             </template>
                             <template #cell(importState)="{ item }">
                                 <span v-if="item.importState === 1">{{ $t('noFound') }}</span>
@@ -64,7 +65,8 @@
                     </b-col>
                 </b-row>
                 <div class="d-flex justify-content-center mt-40">
-                    <SubmitButton style="min-width: 160px;" :loading="submitLoading" :text="$t('import')" @click="importBatchFun" />
+                    <SubmitButton style="min-width: 160px;" :loading="submitLoading" :text="$t('import')"
+                        @click="importBatchFun" />
                 </div>
             </b-col>
         </b-row>
@@ -146,7 +148,9 @@ export default {
             }
         },
         uploadFileFun(val) {
-            this.step = 2
+            setTimeout(() => {
+                this.step = 2
+            }, 0);
             let imgName = val.name.substring(0, val.name.lastIndexOf('.'))
             meal_image_import_list({
                 mealName: imgName,

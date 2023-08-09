@@ -22,7 +22,8 @@
                 </b-form-checkbox>
             </b-col>
         </b-row>
-        <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
+        <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun" @onError="checkPswErrorFun"></PswAuthModal>
+        <PswExpiredModal ref="PswExpiredModal"></PswExpiredModal>
     </div>
 </template>
 
@@ -100,7 +101,13 @@ export default {
                     taxType: this.taxType
                 })
             }
-        }
+        },
+        checkPswErrorFun(error){
+            if(error.code == 401){
+                this.$refs.PswExpiredModal.visible = true
+                this.$refs.PswAuthModal.visible = false
+            }
+        },
     }
 }
 
