@@ -782,7 +782,7 @@
   "strateName": "Size Name",
   "inputDefaultLang": "Fill in default language",
   "empty": "Clear",
-  "confirmLangContent": "Are you sure to clear the content of [{xx}] input box?",
+  "confirmEmptyContent": "Are you sure to clear the content of [{xx}] input box?",
   "confirmInputContent": "Are you sure to fill [{xx}] with default language?",
   "language": "Language",
   "zh-hans": "Simplified Chinese",
