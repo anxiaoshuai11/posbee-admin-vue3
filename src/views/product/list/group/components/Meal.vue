@@ -175,7 +175,6 @@
                 this.$refs.MealModal.visible = true
             },
             mealModalConfirmFun(val, {hideModal}) {
-                const {sortList} = this
                 //复制
                 if (this.mealModalType === 'copy') {
                     val.map(meal => {
@@ -193,31 +192,32 @@
                         })
                     })
                 }else {
+                    let mealIds = this.sortList.map(item => item.mealId)
                     //添加已有餐品
-                    val.map((meal, index) => {
+                    val.map(meal => {
                         //判断table列表中是否已经存在，不存在则添加
-                        if(!sortList.some(item => meal.mealId === item.mealId)) {
-                            val[index].basePrice = Number(val[index].basePrice) / 100
-                            //非单规格的显示价格区间
-                            if (meal.priceStrategyType !== 1 && !meal.assId) {
-                                meal.priceRange = `$${Number(meal.minPrice) / 100} - $${(meal.maxPrice) / 100}`
-                            }
-                            meal.isCopy = false
-                            this.sortList.push(meal)
-                            console.log('111111111111', !sortList.some(item => meal.mealId === item.mealId));
-
+                        if(mealIds.includes(meal.mealId)) {
+                           return
                         }
-
+                        //非单规格的显示价格区间
+                        if (meal.priceStrategyType !== 1 && !meal.assId) {
+                            meal.priceRange = `$${Number(meal.minPrice) / 100} - $${(meal.maxPrice) / 100}`
+                        }
+                        this.sortList.push({
+                            ...meal,
+                            basePrice: Number(meal.basePrice) / 100,
+                            isCopy: false
+                        })
                     })
                 }
                 hideModal()
             },
-            deleteChangeFun(val, delData) {
+            deleteChangeFun(deleteList, delData) {
                 //如果是复制，以下代码不执行
                 if(this.mealModalType === 'copy'){
                     return
                 }
-                val.map(item => {
+                deleteList.map(item => {
                     this.removeMealAssIds.push(item.assId)
                 })
                 //拿到所有的删除列表
@@ -227,7 +227,9 @@
                         return !del.mealId === item.mealId
                     })
                 })
-                this.sortList = list
+                if(list.length) {
+                    this.sortList = list
+                }
             },
             keyDownFun(event, val) {
                 positiveIntegerFractionalPart(event, val)

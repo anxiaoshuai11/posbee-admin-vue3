@@ -29,8 +29,7 @@
                                             <div>
                                                 <span>{{ item.name }}</span>
                                                 <!--单规格价格-->
-                                                <span v-if="item.priceStrategyType === 1">（${{ Number(item.basePrice) /
-                                                    100 }}）</span>
+                                                <span v-if="item.priceStrategyType === 1">（${{ Number(item.basePrice) / 100 }}）</span>
                                                 <!--多规格价格-->
                                                 <span
                                                     v-if="item.mealSpecificationText && item.priceStrategyType === 2">（{{ item.mealSpecificationText.join('；') }}）</span>
@@ -149,7 +148,6 @@ export default {
     watch: {
         visible(newVal) {
             if (newVal) {
-
                 this.searchFun(() => {
                     this.selectedArr = this.defaultSelected
                 })
