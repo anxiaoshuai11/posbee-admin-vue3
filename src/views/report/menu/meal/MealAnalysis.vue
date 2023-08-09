@@ -75,7 +75,8 @@
                         <span class="color695AFF pl-8">{{ this.resultData.totalSaleNum }}</span>
                     </div>
                 </div>
-                <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
+                <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns"
+                         :sort-by.sync="sortBy" :sort-desc.sync="sortDesc">
                     <template v-slot:cell(index)="data">
                         {{ data.index + 1 }}
                     </template>
@@ -181,7 +182,9 @@ export default {
                     label: this.$t('actions'),
                 }
             ],
-            orderBy: '',
+            sortBy: 'totalAmount',
+            //默认降序
+            sortDesc: true,
             pagination: {
                 pageNum: 1,
                 pageSize: 10
@@ -221,7 +224,7 @@ export default {
                 orderType: this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
                 keyword: this.keyword,
-                orderBy: this.orderBy,
+                orderBy: this.orders,
                 pageVO: this.pagination
             }
             report_sale_meal_list(data)
@@ -239,7 +242,7 @@ export default {
             this.$store.commit('report/SET_MEAL_DETAIL', {
                 visible: true,
                 mealId: item.mealId,
-                orderType: this.orderType,
+                orderType: this.mealtype,
                 startTime: this.startTime,
                 endTime: this.endTime
             })
@@ -251,10 +254,20 @@ export default {
     watch: {
         shortcutValue(newVal){
             this.datePicker=newVal.time
+        },
+        sortBy(newVal){
+            this.getSaleMeal()
+        },
+        sortDesc(newVal){
+            this.getSaleMeal()
         }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
+        orders() {
+            if(this.sortDesc) return this.sortBy+' desc'
+            if(!this.sortDesc) return this.sortBy+' asc'
+        },
         startTime() {
             if (this.datePicker?.length) {
                 return this.datePicker[0]?.getTime()
