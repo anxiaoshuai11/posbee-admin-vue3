@@ -16,8 +16,8 @@ export const tableCheck = {
     computed: {
         isCheckAll: {
             get() {
-                const {tableData, tableChecked} = this
-                return tableData.length && tableChecked.length === tableData?.length
+                const { tableData, tableChecked } = this
+                return tableData.filter(item => tableChecked.some(id => item.orderId === id)).length && tableChecked.length === tableData?.length
             },
             set(val) {
                 if (val) {
@@ -26,7 +26,7 @@ export const tableCheck = {
                     })
                 }
             }
-        }
+        },
     },
     methods: {
         checkAllChange(val) {

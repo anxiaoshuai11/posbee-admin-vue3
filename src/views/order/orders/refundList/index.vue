@@ -432,8 +432,6 @@ export default {
             }).catch(err => { })
         },
         paginationFun(val) {
-            this.isCheckAll = false
-            this.tableChecked = []
             this.pagination = val
             this.getList()
         },
