@@ -213,6 +213,9 @@
                 hideModal()
             },
             deleteChangeFun(deleteList, delData) {
+                if(!delData.length) {
+                    return
+                }
                 //如果是复制，以下代码不执行
                 if(this.mealModalType === 'copy'){
                     return
@@ -222,10 +225,8 @@
                 })
                 //拿到所有的删除列表
                 let list = JSON.parse(JSON.stringify(this.sortList))
-                delData.map(del => {
-                    list = list.filter(item => {
-                        return !del.mealId === item.mealId
-                    })
+                list = list.filter(item => {
+                    return !delData.includes(item.mealId)
                 })
                 if(list.length) {
                     this.sortList = list
