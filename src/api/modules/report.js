@@ -132,7 +132,7 @@ export function report_meal_info(params) {
 //导出餐品订单明细 /report/export/single/meal/analysis
 export function export_report_meal_info(params) {
     return request({
-        url: `report/export/menu/rank`,
+        url: `report/export/single/meal/analysis`,
         method: 'get',
         params,
         responseType: 'blob'
