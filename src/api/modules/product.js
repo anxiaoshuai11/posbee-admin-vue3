@@ -526,3 +526,14 @@ export function salesclass_remove(data) {
         data
     })
 }
+
+
+/*====================批量修改===========================*/
+//修改单规格价格
+export function mealSingle_update(data) {
+    return request({
+        url: `meal/single/price/update`,
+        method: 'post',
+        data
+    })
+}
