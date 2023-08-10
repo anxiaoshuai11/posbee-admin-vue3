@@ -7,7 +7,7 @@
             <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
         </div>
         <b-table bordered borderless fixed striped hover :items="data"
-                 :fields="tableColumns"
+                 :fields="tableColumns" show-empty
         >
             <template #cell(username)="{ item }">
                 {{ item.username }} ({{ item.mobile }})
@@ -31,6 +31,9 @@
             </template>
             <template #cell(actions)="{ item }">
                 <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{ $t('detail') }}</b-button>
+            </template>
+            <template v-slot:empty>
+                <div class="empty-table">{{$t('noMoreData')}}</div>
             </template>
         </b-table>
         <CustomDetailModal/>

@@ -100,7 +100,7 @@
                     </div>
                 </div>
                 <b-table bordered borderless fixed striped hover :items="resultData.payTypeInfoReportVOList"
-                         :fields="dayTableColumns"
+                         :fields="dayTableColumns" show-empty
                 >
                     <template v-slot:cell(index)="data">
                         {{ data.index + 1 }}
@@ -113,6 +113,9 @@
                     </template>
                     <template #cell(payStoreAmount)="{ item }">
                         ${{ item.payStoreAmount }}
+                    </template>
+                    <template v-slot:empty>
+                        <div class="empty-table">{{$t('noMoreData')}}</div>
                     </template>
                 </b-table>
             </div>

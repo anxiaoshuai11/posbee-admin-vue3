@@ -1211,6 +1211,7 @@
     "cancelOrderUnpaidAmount": "未付金额（取消订单）",
     "cancelOrderUnpaidAmountTips": "在统计时间范围内，未付款的订单被取消订单的金额",
     "loginExpiredTips":"登录信息超时，请重新登录",
-    "mealGroupTips": "关联在{number}个餐菜单分组中："
+    "mealGroupTips": "关联在{number}个餐菜单分组中：",
+    "noMoreData": "暂无更多数据"
 }
 

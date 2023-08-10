@@ -7,7 +7,7 @@
             </div>
             <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>
-        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty>
             <template v-slot:head(saleNum)="data">
                 <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="mealOrderQuantityTips" />
             </template>
@@ -16,6 +16,9 @@
             </template>
             <template #cell(totalAmount)="{ item }">
                 ${{Number(item.totalAmount/100).toFixed(2)}}
+            </template>
+            <template v-slot:empty>
+                <div class="empty-table">{{$t('noMoreData')}}</div>
             </template>
         </b-table>
     </div>
