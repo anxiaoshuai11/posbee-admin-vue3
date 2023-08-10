@@ -6,7 +6,7 @@
             @click="goRouter(item)"
         >
             <div class="cardItem cursor-pointer">
-                <img :src="require(`/src/assets/image/menus-card/${item.icon}.png`)">
+                <img :src="require(`/src/assets/image/menus-card/${item.icon}.svg`)">
                 <span class="cardText">{{ $t(`${item.label}`) }}</span>
             </div>
         </div>
@@ -51,12 +51,12 @@ export default {
     justify-content: start;
 
     .cardItem {
-        margin-right: 20px;
-        width: 300px;
-        height: 184px;
+        margin-right: 12px;
+        width: 176px;
+        height: 126px;
         background-color: white;
         display: flex;
-        padding: 40px;
+        padding: 28px 32px;
         flex-direction: column;
         justify-content: center;
         align-items: center;
@@ -65,10 +65,10 @@ export default {
     }
 
     .cardText {
-        font-size: 24px;
+        font-size: 18px;
         font-style: normal;
-        font-weight: 700;
-        line-height: normal;
+        line-height: 21.06px;
+        text-align: center;
     }
 
     .cardItem:nth-child(3n) {

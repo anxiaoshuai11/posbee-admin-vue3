@@ -5,7 +5,22 @@
             <div class="pt-20 px-16">
                 <div class="flex-row align-items-center justify-content-between">
                     <div class="flex-column">
-                        <div class="mealName">{{ resultData.mealName }}</div>
+                        <div class="mealName">
+                            {{ resultData.mealName }}
+                            <b-img :id="`meal-${resultData.mealId}-detail`" src="@/assets/image/report/menu-meal.svg" />
+                            <b-popover :target="`meal-${resultData.mealId}-detail`" triggers="click" placement="right">
+                                <div>
+                                    {{langReplace($t('mealGroupTips'), [resultData.menuGroupName && resultData.menuGroupName.length])}}
+                                    <div
+                                        v-for="(item2,index) in resultData.menuGroupName"
+                                        :key="index"
+                                    >
+                                        {{item2}}
+                                        <br />
+                                    </div>
+                                </div>
+                            </b-popover>
+                        </div>
                         <div class="timeDay color999 py-12">
                             {{ mealType }}
                             {{ formatAMPM(this.mealDetail.startTime,'yyyy/MM/dd hh:mm AM/PM') }}-{{ formatAMPM(this.mealDetail.endTime,'yyyy/MM/dd hh:mm AM/PM') }}
@@ -36,6 +51,9 @@
                         </template>
                         <template v-slot:head(unitPrice)="data">
                             <TextPopoverTips :label="data.label" value="unitPrice" text-tips="unitPriceTips"/>
+                        </template>
+                        <template #cell(menuGroupName)="{ item }">
+                            {{item.menuGroupName.replaceAll(',','/')}}
                         </template>
                         <template #cell(unitPrice)="{ item }">
                             ${{Number(item.unitPrice/100).toFixed(2)}}
@@ -70,6 +88,7 @@ import { exportFileFun } from '@/utils/export'
 import { formatAMPM } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
+import { langReplace } from '../../../utils/tools'
 
 export default {
     components: { TextPopoverTips },
@@ -134,6 +153,7 @@ export default {
     },
     mixins: [orderAllStatus],
     methods: {
+        langReplace,
         formatAMPM,
         cancelFun() {
             this.$store.commit('report/SET_MEAL_DETAIL', {
@@ -167,7 +187,7 @@ export default {
                 mealId: this.mealDetail.mealId,
             }
             export_report_meal_info(params).then(response => {
-                exportFileFun(response, `${this.$t('mealOrderDetail')}.xlsx`)
+                exportFileFun(response, `${this.resultData.mealName}-${this.$t('mealOrderDetail')}.xlsx`)
             })
         }
     },
