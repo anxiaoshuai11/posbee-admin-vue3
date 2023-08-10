@@ -122,7 +122,7 @@ export default {
         submitFun() {
             this.$refs.mealForm.validate().then(success => {
                 let errObj = this.$refs.mealForm.errors
-                let valiArrSId = [{ key: 'Item name', value: "mealBaseInfo" }, { key: "Price", value: "mealPriceTax" }]
+                let valiArrSId = [{ key: this.$t('mealName'), value: "mealBaseInfo" }, { key: this.$t('cost'), value: "mealPriceTax" }]
                 let errScrollId = []
                 Object.keys(errObj).forEach(key => {
                     if (errObj[key].length) {
