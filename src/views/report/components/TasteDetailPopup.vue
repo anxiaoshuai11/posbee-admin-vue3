@@ -19,11 +19,11 @@
                 <div class="flex-row pt-40 pb-16">
                     <div>
                         <span>{{ this.$t('sumSales') }}</span>
-                        <span class="color695AFF pl-8">${{ Number(this.resultData.totalSaleNum/100).toFixed(2) }}</span>
+                        <span class="color695AFF pl-8">${{ Number(this.resultData.totalAmount/100).toFixed(2) }}</span>
                     </div>
                     <div class="pl-20">
                         <span>{{ this.$t('sumSaleQuantity') }}</span>
-                        <span class="color695AFF pl-8">{{ this.resultData.totalAmount }}</span>
+                        <span class="color695AFF pl-8">{{ this.resultData.totalSaleNum }}</span>
                     </div>
                 </div>
                 <div class="tableBody">

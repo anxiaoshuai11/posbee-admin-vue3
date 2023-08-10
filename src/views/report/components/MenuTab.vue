@@ -5,10 +5,12 @@
             :key="index"
         >
             <div
-                class="tab-item p-12 flex-row align-content-center justify-content-between cursor-pointer"
+                class="tab-item p-12 flex-row align-content-center justify-content-between"
                 :class="{
                     'last-item' : index===options.length-1,
-                    'bgF5F5FA font-700' : item.type==='all' || item.type==='label'
+                    'bgF5F5FA font-700' : item.type==='all',
+                    'label-item' : item.type==='label',
+                    'cursor-pointer' : item.type!=='label'
                 }"
                 :key="selectArr.length"
                 @click="changeMenuFun(item)"
@@ -131,6 +133,11 @@ export default {
 
     .font-700{
         font-weight: 700;
+    }
+
+    .label-item{
+        color: #999;
+        background-color: #F5F5F5;
     }
 }
 </style>
