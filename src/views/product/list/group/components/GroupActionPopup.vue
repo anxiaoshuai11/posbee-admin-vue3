@@ -242,7 +242,16 @@
             },
             nextBtn() {
                 this.popupStep = 2
-                this.isShowSub = this.pathForm.secondGroup === null ? true : false
+                if(this.pathForm.secondGroup === null) {
+                    this.menusNav = JSON.parse(JSON.stringify(navOptions))
+                    this.isShowSub = true
+                }else{
+                    //过虐掉子分组的节点
+                    this.menusNav = navOptions.filter(item => {
+                        return item.type !== 'groupSubGroup'
+                    })
+                    this.isShowSub = false
+                }
             },
             menuChangeFun(val) {
                 this.pathForm.firstGroup = null
