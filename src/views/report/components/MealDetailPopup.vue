@@ -42,7 +42,7 @@
                     </div>
                 </div>
                 <div class="tableBody">
-                    <b-table bordered borderless striped hover :items="tableData" :fields="tableColumns">
+                    <b-table bordered borderless striped hover :items="tableData" :fields="tableColumns" show-empty>
                         <template v-slot:cell(index)="data">
                             {{ data.index + 1 }}
                         </template>
@@ -72,6 +72,9 @@
                         </template>
                         <template #cell(totalAmount)="{ item }">
                             ${{Number(item.totalAmount/100).toFixed(2)}}
+                        </template>
+                        <template v-slot:empty>
+                            <div class="empty-table">{{$t('noMoreData')}}</div>
                         </template>
                     </b-table>
                 </div>

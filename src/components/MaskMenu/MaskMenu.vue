@@ -30,9 +30,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="mask-left-bottom cursor-pointer" @click="showMask=false">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7003 6.25775C14.3007 5.91408 13.6528 5.91408 13.2532 6.25775L7.2997 11.3777C6.9001 11.7214 6.9001 12.2786 7.2997 12.6223L13.2532 17.7423C13.6528 18.0859 14.3007 18.0859 14.7003 17.7423C15.0999 17.3986 15.0999 16.8414 14.7003 16.4977L9.47036 12L14.7003 7.50225C15.0999 7.15859 15.0999 6.60141 14.7003 6.25775Z" fill="#333333"/>
+                <div class="mask-back cursor-pointer" @click="showMask=false">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#333333">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7003 6.25775C14.3007 5.91408 13.6528 5.91408 13.2532 6.25775L7.2997 11.3777C6.9001 11.7214 6.9001 12.2786 7.2997 12.6223L13.2532 17.7423C13.6528 18.0859 14.3007 18.0859 14.7003 17.7423C15.0999 17.3986 15.0999 16.8414 14.7003 16.4977L9.47036 12L14.7003 7.50225C15.0999 7.15859 15.0999 6.60141 14.7003 6.25775Z"/>
                     </svg>
                     <span>{{this.$t('back')}}</span>
                 </div>
@@ -54,6 +54,7 @@ export default {
     data() {
         return {
             showMask:false,
+            activePath: ''
         }
     },
     methods: {
@@ -117,6 +118,34 @@ export default {
             font-style: normal;
             font-weight: 400;
             line-height: normal;
+        }
+
+        .menu-two:hover{
+            color: #696AFF;
+        }
+
+        .mask-back{
+            width: 160px;
+            height: 36px;
+            border-radius: 18px;
+            background: var(--b-96, #F5F5F5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 64px;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            padding: 0 12px;
+            color: #333333;
+        }
+
+        .mask-back:hover{
+            color: #696AFF;
+            svg{
+                fill: #696AFF;
+            }
         }
 
         .mask-left-bottom{

@@ -81,7 +81,7 @@
                         <span class="color695AFF pl-8">{{ this.resultData.totalSaleNum }}</span>
                     </div>
                 </div>
-                <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns"
+                <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty
                          :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting @sort-changed="sortingChanged">
                     <template v-slot:cell(index)="data">
                         {{ data.index + 1 }}
@@ -115,6 +115,9 @@
                     </template>
                     <template #cell(actions)="{ item }">
                         <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{ $t('detail') }}</b-button>
+                    </template>
+                    <template v-slot:empty>
+                        <div class="empty-table">{{$t('noMoreData')}}</div>
                     </template>
                 </b-table>
                 <Pagination :tableData="tableData" :totalRows="total" @pagination="paginationFun"/>

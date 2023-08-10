@@ -6,7 +6,7 @@
                 <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
             </div>
         </div>
-        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty>
             <template v-slot:head(orderNum)="data">
                 <TextPopoverTips :label="data.label" value="taxOrderQuantity" text-tips="taxOrderQuantityTips" />
             </template>
@@ -15,6 +15,9 @@
             </template>
             <template #cell(taxFeeAmount)="{ item }">
                 ${{Number(item.taxFeeAmount/100).toFixed(2)}}
+            </template>
+            <template v-slot:empty>
+                <div class="empty-table">{{$t('noMoreData')}}</div>
             </template>
         </b-table>
     </div>
