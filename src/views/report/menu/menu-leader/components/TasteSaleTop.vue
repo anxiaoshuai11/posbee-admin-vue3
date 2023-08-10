@@ -75,7 +75,7 @@ export default {
                     label: this.$t('tasteOptionsName')
                 },
                 {
-                    key: 'groupName',
+                    key: 'modifierGroupName',
                     label: this.$t('chargeName')
                 },
                 {

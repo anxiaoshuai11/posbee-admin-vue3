@@ -109,7 +109,7 @@ import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
 import { export_report_sale_chart, report_sale_chart } from '@/api/modules/report'
 import { exportFileFun } from '@/utils/export'
-import { formatAMPM } from '@/utils/time'
+import { formatAMPM, timeCount } from '@/utils/time'
 import ColumnAndLine from './components/ColumnAndLine.vue'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 
@@ -212,6 +212,11 @@ export default {
             this.getSaleChart()
         },
         resetSearchBtn() {
+            this.shortcutValue = {
+                label: this.$t('mouth'),
+                value: 'mouth',
+                time: this.getNowMouth(),
+            }
             this.datePicker = this.getNowMouth()
             this.mealType = { label: this.$t('all') }
             this.pagination = {
