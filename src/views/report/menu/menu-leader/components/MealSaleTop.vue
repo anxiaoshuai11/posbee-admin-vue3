@@ -6,7 +6,7 @@
             </div>
             <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>
-        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty>
             <template v-slot:cell(index)="data">
                 {{ data.index + 1 }}
             </template>
@@ -43,6 +43,9 @@
             </template>
             <template #cell(actions)="{ item }">
                 <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{ $t('detail') }}</b-button>
+            </template>
+            <template v-slot:empty>
+                <div class="empty-table">{{$t('noMoreData')}}</div>
             </template>
         </b-table>
     </div>

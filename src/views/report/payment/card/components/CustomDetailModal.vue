@@ -7,13 +7,16 @@
             </div>
             <div class="tableBody">
                 <b-table bordered borderless striped hover :items="tableData"
-                         :fields="tableColumns"
+                         :fields="tableColumns" show-empty
                 >
                     <template #cell(payTime)="{ item }">
                         {{ formatAMPM(item.payTime, 'yyyy-MM-dd hh:mm:ss') }}
                     </template>
                     <template #cell(payAmount)="{ item }">
                         ${{ Number(item.payAmount/100).toFixed(2) }}
+                    </template>
+                    <template v-slot:empty>
+                        <div class="empty-table">{{$t('noMoreData')}}</div>
                     </template>
                 </b-table>
             </div>

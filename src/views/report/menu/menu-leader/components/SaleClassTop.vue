@@ -6,7 +6,7 @@
             </div>
             <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>
-        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns">
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty>
             <template v-slot:cell(index)="data">
                 {{ data.index + 1 }}
             </template>
@@ -18,6 +18,9 @@
             </template>
             <template #cell(saleAmount)="{ item }">
                 ${{Number(item.saleAmount/100).toFixed(2)}}
+            </template>
+            <template v-slot:empty>
+                <div class="empty-table">{{$t('noMoreData')}}</div>
             </template>
         </b-table>
     </div>

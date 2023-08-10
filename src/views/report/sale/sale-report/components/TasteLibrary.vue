@@ -39,6 +39,13 @@
                     <b-td>${{Number(item2.totalAmount/100).toFixed(2)}}</b-td>
                 </b-tr>
             </b-tbody>
+            <b-tbody v-show="tableData.length===0">
+                <b-tr>
+                    <b-td colspan="3">
+                        <div class="empty-table">{{$t('noMoreData')}}</div>
+                    </b-td>
+                </b-tr>
+            </b-tbody>
         </b-table-simple>
     </div>
 </template>
