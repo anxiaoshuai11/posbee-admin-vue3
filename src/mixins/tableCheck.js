@@ -18,12 +18,11 @@ export const tableCheck = {
             get() {
                 const { tableData, tableChecked } = this
                 let ids = ['id', 'userId', 'orderId', 'childMenuId']
-                let status = tableData.map(item => {
+                
+                let status = !tableData.length ? true :  tableData.map(item => {
                     let idname = ids.map(el => item.hasOwnProperty(el) ? el : '').filter(item => item !== '').join('')
                     return tableChecked.includes(item[idname]).toString()
                 }).includes('false')
-
-                // tableData.filter(item => tableChecked.some(id => item.orderId === id))
                 return !status
             },
             set(val) {
