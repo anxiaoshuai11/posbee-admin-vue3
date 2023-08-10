@@ -11,7 +11,7 @@
                             {{ formatAMPM(tasteDetail.startTime,'yyyy/MM/dd hh:mm AM/PM') }}-{{ formatAMPM(tasteDetail.endTime,'yyyy/MM/dd hh:mm AM/PM') }}
                         </div>
                         <div class="price">
-                            <TextPopoverTips :label="resultData.currentPrice" value="currentPriceTaste" text-tips="newCostTips"/>
+                            <TextPopoverTips :label="`$${Number(this.resultData.currentPrice/100).toFixed(2)}`" value="currentPriceTaste" text-tips="newCostTips"/>
                         </div>
                     </div>
                     <el-button type="success" @click="exportMealInfo">{{$t('export')}}</el-button>
