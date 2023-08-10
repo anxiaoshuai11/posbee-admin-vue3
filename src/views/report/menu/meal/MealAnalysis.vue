@@ -91,6 +91,25 @@
                     <template v-slot:head(totalAmount)="data">
                         <TextPopoverTips :label="data.label" value="mealSaleAmount" text-tips="mealSaleAmountTips"/>
                     </template>
+                    <template v-slot:cell(name)="{ item }">
+                        <div class="flex-row align-items-center">
+                            {{item.name}}
+                            <b-img v-if="item.isDel!==1" :id="`meal-${item.mealId}`" src="@/assets/image/report/menu-meal.svg" />
+                            <b-popover :target="`meal-${item.mealId}`" triggers="click" placement="top">
+                                <div>
+                                    {{langReplace($t('mealGroupTips'), [item.menuPathName.length])}}
+                                    <div
+                                        v-for="(item2,index) in item.menuPathName"
+                                        :key="index"
+                                    >
+                                        {{item2}}
+                                        <br />
+                                    </div>
+                                </div>
+                            </b-popover>
+                            <span v-if="item.isDel===1" class="color999">({{deleteText}})</span>
+                        </div>
+                    </template>
                     <template #cell(totalAmount)="{ item }">
                         ${{Number(item.totalAmount/100).toFixed(2)}}
                     </template>
@@ -121,6 +140,7 @@ import TasteSaleTop from '@/views/report/menu/menu-leader/components/TasteSaleTo
 import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 import { export_report_meal_analysis, report_sale_meal_list } from '@/api/modules/report'
+import { langReplace } from '../../../../utils/tools'
 
 export default {
     components: {
@@ -193,6 +213,7 @@ export default {
         }
     },
     methods: {
+        langReplace,
         formatAMPM,
         resetSearchBtn() {
             this.keyword = ''
