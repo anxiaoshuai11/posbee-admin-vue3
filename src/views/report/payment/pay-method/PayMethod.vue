@@ -152,7 +152,7 @@ export default {
                 value: item.value,
                 time: item.getTime(),
             }))),
-            shortcutValue: this.$t('today'),
+            shortcutValue: this.$t('mouth'),
             totalText: this.$t('total'),
             storePayText: this.$t('storePay'),
             cardPointText: this.$t('CardPoint'),
@@ -212,6 +212,11 @@ export default {
         },
         resetSearchBtn() {
             this.keyword = ''
+            this.shortcutValue = {
+                label: this.$t('mouth'),
+                value: 'mouth',
+                time: this.getNowMouth(),
+            }
             this.datePicker = this.getNowMouth()
             this.mealType = { label: this.$t('all') }
             this.getPaymentData()

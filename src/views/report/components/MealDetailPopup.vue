@@ -145,6 +145,7 @@ export default {
                 mealId,
                 startTime: this.mealDetail.startTime,
                 endTime: this.mealDetail.endTime,
+                orderType: this.mealDetail.orderType ? this.mealDetail.orderType : '',
                 ...this.pagination
             }
             report_meal_info(params)
@@ -162,7 +163,7 @@ export default {
             const params={
                 startTime: this.mealDetail.startTime,
                 endTime: this.mealDetail.endTime,
-                orderType: this.mealDetail.orderType,
+                orderType: this.mealDetail.orderType ? this.mealDetail.orderType : '',
                 mealId: this.mealDetail.mealId,
             }
             export_report_meal_info(params).then(response => {

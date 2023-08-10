@@ -59,30 +59,30 @@
                 <div class="w-full ml-16 bg-ffffff p-20">
                     <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
                     <div :id="scrollContainerId" class="table-content-scroll flex-column">
-                        <OverView id="overview" ref="overview" v-if="showTab('overview')" :end-time="endTime"
-                                  :start-time="startTime"  :order-type="mealtype" />
-                        <EatWay id="eatWay" ref="eatWay" v-if="showTab('eatWay')" :end-time="endTime"
-                                   :start-time="startTime"  :order-type="mealtype" />
-                        <PayMethod id="paymentMethod" ref="paymentMethod" v-if="showTab('paymentMethod')" :end-time="endTime"
-                                  :start-time="startTime"  :order-type="mealtype" />
-                        <CardType id="cardType" ref="cardType" v-if="showTab('cardType')" :end-time="endTime"
-                                   :start-time="startTime"  :order-type="mealtype" />
-                        <Integral id="integral" ref="integral" v-if="showTab('integral')" :end-time="endTime"
-                                  :start-time="startTime"  :order-type="mealtype" />
-                        <Tax id="tax" ref="tax" v-if="showTab('tax')" :end-time="endTime"
-                                  :start-time="startTime"  :order-type="mealtype" />
+                        <OverView id="overview" ref="overview" :key="random" v-if="showTab('overview')" :end-time="endTime"
+                                  :start-time="startTime" :order-type="mealtype" />
+                        <EatWay id="eatWay" ref="eatWay" :key="random" v-if="showTab('eatWay')" :end-time="endTime"
+                                   :start-time="startTime" :order-type="mealtype" />
+                        <PayMethod id="paymentMethod" ref="paymentMethod" :key="random" v-if="showTab('paymentMethod')" :end-time="endTime"
+                                  :start-time="startTime" :order-type="mealtype" />
+                        <CardType id="cardType" ref="cardType" :key="random" v-if="showTab('cardType')" :end-time="endTime"
+                                   :start-time="startTime" :order-type="mealtype" />
+                        <Integral id="integral" ref="integral" :key="random" v-if="showTab('integral')" :end-time="endTime"
+                                  :start-time="startTime" :order-type="mealtype" />
+                        <Tax id="tax" ref="tax" :key="random" v-if="showTab('tax')" :end-time="endTime"
+                                  :start-time="startTime" :order-type="mealtype" />
                         <div class="pt-16" v-if="showTab('meal') || showTab('charge') || showTab('saleClass')">
                             <div>
                                 <span class="table-title">{{ this.$t('menuAbout') }}</span>
                                 <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
                             </div>
                         </div>
-                        <Meal id="meal" ref="meal" v-if="showTab('meal')" :end-time="endTime"
-                             :start-time="startTime"  :order-type="mealtype" />
-                        <TasteLibrary id="charge" ref="charge" v-if="showTab('charge')" :end-time="endTime"
+                        <Meal id="meal" ref="meal" :key="random" v-if="showTab('meal')" :end-time="endTime"
+                             :start-time="startTime" :order-type="mealtype" />
+                        <TasteLibrary id="charge" ref="charge" :key="random" v-if="showTab('charge')" :end-time="endTime"
                               :start-time="startTime"  :order-type="mealtype" />
-                        <SaleClass id="saleClass" ref="saleClass" v-if="showTab('saleClass')" :end-time="endTime"
-                              :start-time="startTime"  :order-type="mealtype" />
+                        <SaleClass id="saleClass" ref="saleClass" :key="random" v-if="showTab('saleClass')" :end-time="endTime"
+                              :start-time="startTime" :order-type="mealtype" />
                     </div>
                 </div>
             </div>
@@ -107,8 +107,9 @@ import Tax from './components/Tax.vue'
 import Meal from './components/Meal.vue'
 import TasteLibrary from './components/TasteLibrary.vue'
 import SaleClass from './components/SaleClass.vue'
+import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue'
 export default {
-    components: { MenuTab, OverView, PayMethod, EatWay, CardType, Integral, Tax, Meal, TasteLibrary, SaleClass },
+    components: { MealSaleTop, MenuTab, OverView, PayMethod, EatWay, CardType, Integral, Tax, Meal, TasteLibrary, SaleClass },
     mixins: [orderAllStatus],
     data() {
         return {
@@ -126,6 +127,7 @@ export default {
             }))),
             shortcutValue: this.$t('today'),
             scrollContainerId: 'overviewContainer',
+            random: 0
         }
     },
     methods: {
@@ -149,9 +151,10 @@ export default {
             this.$refs.saleClass.getSaleClass()
         },
         resetSearchBtn(){
+            this.shortcutValue = this.shortcuts[0]
             this.datePicker=timeCount(0,1)
             this.mealType={ label: this.$t('all') }
-            this.updateTableData()
+            this.random=Math.random()
         },
         exportOverview(){
             const params={

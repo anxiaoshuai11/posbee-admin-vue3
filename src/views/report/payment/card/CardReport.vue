@@ -179,6 +179,7 @@ export default {
         formatAMPM,
         resetSearchBtn() {
             this.keyword = ''
+            this.shortcutValue = this.shortcuts[0]
             this.datePicker = timeCount(0, 1)
             this.mealType = { label: this.$t('all') }
             this.getCardData()
