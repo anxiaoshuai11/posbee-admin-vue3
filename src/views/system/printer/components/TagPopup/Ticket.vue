@@ -22,15 +22,15 @@
                 <div class="canvas--merchant" @click="selectPartFun('merchant')" :class="activeFun(merchant.type)">
                     <div class="canvas--merchant--titleWrp">
                         <div class="canvas--merchant--titleWrp-name" :style="setFontSize(merchant.size_1)">
-                            <span v-show="merchant.merchantName">仓山大丰收鱼庄</span>
+                            <span v-show="merchant.merchantName">{{merchantDetail.merchantName}}</span>
                         </div>
                         <div class="canvas--merchant--titleWrp-user">
                             <span v-if="merchant.userName" :style="setFontSize(merchant.size_2)">Hi, Anna</span>
                             <span v-if="merchant.userMobileEnd" :style="setFontSize(merchant.size_2)">(8888)</span>
                         </div>
                     </div>
-                    <div class="canvas--merchant--text" v-if="merchant.merchantMobile" :style="setFontSize(merchant.size_1)">206-451-2559</div>
-                    <div class="canvas--merchant--text" v-if="merchant.merchantAddress" :style="setFontSize(merchant.size_1)">9999 Buford Hwy NE, Chamblee, GA 30342</div>
+                    <div class="canvas--merchant--text" v-if="merchant.merchantMobile" :style="setFontSize(merchant.size_1)">{{merchantDetail.concatMobile}}</div>
+                    <div class="canvas--merchant--text" v-if="merchant.merchantAddress" :style="setFontSize(merchant.size_1)">{{merchantDetail.address}}</div>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1.00003L380 0.999997" stroke="#999999" stroke-dasharray="4 4"/>
