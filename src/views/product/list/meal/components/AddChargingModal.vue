@@ -137,14 +137,14 @@ export default {
         }
     },
     watch: {
-        visible(newVal) {
+        async visible(newVal) {
             if (!newVal) {
                 Object.assign(this.$data, this.$options.data())
                 this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', false)
                 this.visible = false
                 return
             }
-            // this.searchFun()
+            await this.searchFun()
             this.tableChecked = this.sortList.map(item => {
                 return item.id
             })
@@ -190,12 +190,6 @@ export default {
             }
         }
     },
-    mounted() {
-        this.searchFun()
-    },
-    updated() {
-        this.searchFun()
-    },
     methods: {
         // 新建口味加料库
         addChargingFun() {
@@ -219,17 +213,22 @@ export default {
             this.$emit('update:sortList', list)
         },
         searchFun() {
-            material_all({
-                merchantId: this.merchantDetail.merchantId,
-                name: this.keyword
-            }).then(res => {
-                this.tableData = res?.map(item => {
-                    //价格为0的不显示价格
-                    item.optionListText = item.optionList?.map(option => {
-                        option.price = Number(option.price)
-                        return option.price ? `${option.name}($${option.price / 100})` : option.name
-                    }).join('、')
-                    return item
+            return new Promise((resolve, reject) => {
+                material_all({
+                    merchantId: this.merchantDetail.merchantId,
+                    name: this.keyword
+                }).then(res => {
+                    this.tableData = res?.map(item => {
+                        //价格为0的不显示价格
+                        item.optionListText = item.optionList?.map(option => {
+                            option.price = Number(option.price)
+                            return option.price ? `${option.name}($${option.price / 100})` : option.name
+                        }).join('、')
+                        return item
+                    })
+                    resolve()
+                }).catch(err =>{
+                    reject(err)
                 })
             })
         },

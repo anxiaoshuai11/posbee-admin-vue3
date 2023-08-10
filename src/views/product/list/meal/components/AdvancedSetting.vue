@@ -49,7 +49,7 @@
                 name="print-radios" :value="item.value" :key="item.value + 'mealP'">
                 <div class="d-flex">
                     <span>{{ item.text }}</span>
-                    <div v-show="item.value === 1" id="meal-print-tip" class="popover-icon ml-8"></div>
+                    <div v-show="item.value === 1" id="meal-print-tips" class="popover-icon ml-8"></div>
                 </div>
             </b-form-radio>
             <b-row class="mt-20" v-show="setForm.materialPriceHideExtendEnable === 0">
@@ -90,7 +90,7 @@
                 </div>
             </template>
         </b-popover>
-        <b-popover target="meal-print-tip" triggers="hover" placement="top">
+        <b-popover target="meal-print-tips" triggers="hover" placement="top">
             <div>{{ langReplace($t('mealLinkWith'), String(extendList.length)) }}</div>
             <template v-if="extendList.length">
                 <div class="mt-12" v-for="(item, index) in extendList" :key="index">
