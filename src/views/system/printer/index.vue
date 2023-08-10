@@ -30,20 +30,20 @@
         <!--新建打印方案-->
         <ActionModal ref="ActionModal"></ActionModal>
         <!--前台打印方案-->
-        <ForegroundPrintPopup ref="ForegroundPrintPopup"></ForegroundPrintPopup>
+        <ForegroundPopup ref="ForegroundPopup"></ForegroundPopup>
         <!--后厨打印方案-->
-        <KitchenPrintPopup ref="KitchenPrintPopup"></KitchenPrintPopup>
+        <KitchenPopup ref="KitchenPopup"></KitchenPopup>
         <!--标签打印方案-->
-        <TagPrintPopup ref="TagPrintPopup"></TagPrintPopup>
+        <TagPopup ref="TagPopup"></TagPopup>
     </div>
 </template>
 
 <script>
     import Search from './components/Search'
     import ActionModal from './components/ActionModal'
-    import ForegroundPrintPopup from './components/ForegroundPrintPopup/index'
-    import KitchenPrintPopup from './components/KitchenPrintPopup/index'
-    import TagPrintPopup from './components/TagPrintPopup/index'
+    import ForegroundPopup from './components/ForegroundPopup/index'
+    import KitchenPopup from './components/KitchenPopup/index'
+    import TagPopup from './components/TagPopup/index'
     import {mapState} from 'vuex'
     import {
         printing_list,
@@ -56,9 +56,9 @@
         components: {
             Search,
             ActionModal,
-            ForegroundPrintPopup,
-            KitchenPrintPopup,
-            TagPrintPopup
+            ForegroundPopup,
+            KitchenPopup,
+            TagPopup
         },
         data() {
             this.tableColumns = [
@@ -176,11 +176,11 @@
             openPopup(val) {
                 this.$store.commit('printer/SCHEME_ID', val.id)
                 if(val.type === 1) {
-                    this.$refs['ForegroundPrintPopup'].visible = true
+                    this.$refs['ForegroundPopup'].visible = true
                 }else if(val.type === 2) {
-                    this.$refs['KitchenPrintPopup'].visible = true
+                    this.$refs['KitchenPopup'].visible = true
                 }else if(val.type === 3) {
-                    this.$refs['TagPrintPopup'].visible = true
+                    this.$refs['TagPopup'].visible = true
                 }
             },
             editFun(val) {
