@@ -68,8 +68,8 @@ export default {
     },
     data() {
         this.timeOptions = [
-            {text: i18n.t('allTime'), value: 1},
-            {text: i18n.t('specificTime'), value: 2}
+            { text: i18n.t('allTime'), value: 1 },
+            { text: i18n.t('specificTime'), value: 2 }
         ]
         //打印相关配置
         this.hidePrintOptions = [
@@ -143,12 +143,15 @@ export default {
         }
     },
     methods: {
-        resetData() {
+        async resetData() {
             Object.assign(this.$data, this.$options.data())
-            this.productPrintingList()
+            let data = await this.productPrintingList()
             //新建
             if (!this.initData?.name) {
                 this.getSalesClass()
+            }
+            if (this.printerNums.length === 0) {
+                this.printerNums = this.kitchenCheckBox.filter(item => item.id !== 0).map(item => item.id)
             }
         },
         //获取销售分类
@@ -173,22 +176,27 @@ export default {
         },
         //获取商家打印方案列表
         productPrintingList() {
-            printing_list({
-                dingStyleId: 0,
-                merchantId: this.merchantDetail.merchantId,
-                name: '',
-                //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
-                type: 2
-            }).then(res => {
-                res.push({
-                    dingStyleIds: '',
-                    id: 0,
-                    name: i18n.t('noNeedPrinter'),
-                    //1:网口 2:USB 3:蓝牙
-                    printerType: 1
+
+            return new Promise((resolve, reject) => {
+                printing_list({
+                    dingStyleId: 0,
+                    merchantId: this.merchantDetail.merchantId,
+                    name: '',
+                    //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
+                    type: 2
+                }).then(res => {
+                    res.push({
+                        dingStyleIds: '',
+                        id: 0,
+                        name: i18n.t('noNeedPrinter'),
+                        //1:网口 2:USB 3:蓝牙
+                        printerType: 1
+                    })
+                    this.kitchenCheckBox = res
+                    resolve(res)
+                }).catch(err =>{
+                    reject(err)
                 })
-                this.kitchenCheckBox = res
-                this.printerNums = [res[0].id]
             })
         },
         deleteTimeFun() {
