@@ -187,7 +187,7 @@ export default {
                 mealId: this.mealDetail.mealId,
             }
             export_report_meal_info(params).then(response => {
-                exportFileFun(response, `${this.$t('mealOrderDetail')}.xlsx`)
+                exportFileFun(response, `${this.resultData.mealName}-${this.$t('mealOrderDetail')}.xlsx`)
             })
         }
     },
