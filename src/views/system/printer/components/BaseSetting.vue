@@ -189,7 +189,7 @@
                 <div id="single-print-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox
                     class="ml-20"
-                    checked="true"
+                    v-model="singlePrint"
                     switch
                     inline
                 >
@@ -285,7 +285,9 @@
                 //线上打印订单
                 orderOnlinePrinter: false,
                 //图片模式
-                pictureMode: true
+                pictureMode: true,
+                //单品打印
+                singlePrint: false
             }
         },
         computed:  {
@@ -324,6 +326,7 @@
                 }
                 this.orderOnlinePrinter = newVal.extendJson.orderOnlinePrinter
                 this.pictureMode = newVal.extendJson.pictureMode
+                this.singlePrint = newVal.extendJson.singlePrint
             },
             language(newVal) {
                 //语言变化，小票的样式语言也对应变化
@@ -355,6 +358,7 @@
                     extendJson.type = this.schemeType?.value
                     extendJson.orderOnlinePrinter = this.orderOnlinePrinter
                     extendJson.pictureMode = this.pictureMode
+                    extendJson.singlePrint = this.singlePrint
 
                     let dingStyleIds = JSON.stringify(this.diningStyle?.map(item => {
                         return item.value

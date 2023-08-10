@@ -53,11 +53,11 @@
                 </b-form>
             </div>
             <div class="default-card p-md-40 p-lg-20 w-full mt-16">
-                <MealSaleTop ref="meal" :end-time="endTime"
+                <MealSaleTop :key="random" ref="meal" :end-time="endTime"
                              :start-time="startTime"  :order-type="mealtype"/>
-                <TasteSaleTop ref="taste" :end-time="endTime"
+                <TasteSaleTop :key="random" ref="taste" :end-time="endTime"
                               :start-time="startTime"  :order-type="mealtype"/>
-                <SaleClassTop ref="saleClass" :end-time="endTime"
+                <SaleClassTop :key="random" ref="saleClass" :end-time="endTime"
                               :start-time="startTime"  :order-type="mealtype"/>
             </div>
             <MealDetailPopup />
@@ -96,14 +96,16 @@ export default {
                 time: item.getTime(),
             }))),
             shortcutValue: this.$t('today'),
+            random: 0
         }
     },
     methods: {
         formatAMPM,
         resetSearchBtn(){
+            this.shortcutValue = this.shortcuts[0]
             this.datePicker=timeCount(0,1)
             this.mealType={ label: this.$t('all') }
-            this.updateTableData()
+            this.random=Math.random()
         },
         updateTableData(){
             this.$refs.meal.getSaleMeal()

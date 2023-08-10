@@ -32,13 +32,13 @@
                         <b-col>
                             <!--口味加料库选项名称-->
                             <b-form-group :label="$t('tasteOptionsName')" label-for="input-default" class="m-0">
-                                <b-form-input v-model="groupName" :placeholder="$t('placeholder.tasteOptionsName')"/>
+                                <b-form-input v-model="optionName" :placeholder="$t('placeholder.tasteOptionsName')"/>
                             </b-form-group>
                         </b-col>
                         <b-col>
                             <!--口味加料库名称-->
                             <b-form-group :label="$t('chargeName')" label-for="input-default" class="m-0">
-                                <b-form-input v-model="optionName" :placeholder="$t('placeholder.inputchargeName')"/>
+                                <b-form-input v-model="groupName" :placeholder="$t('placeholder.inputchargeName')"/>
                             </b-form-group>
                         </b-col>
                         <b-col>
@@ -82,7 +82,7 @@
                     </div>
                 </div>
                 <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns"
-                         :sort-by.sync="sortBy" :sort-desc.sync="sortDesc">
+                         :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting @sort-changed="sortingChanged">
                     <template v-slot:cell(index)="data">
                         {{ data.index + 1 }}
                     </template>
@@ -171,11 +171,13 @@ export default {
                 },
                 {
                     key: 'optionName',
-                    label: this.$t('tasteOptionsName')
+                    label: this.$t('tasteOptionsName'),
+                    sortable: true
                 },
                 {
                     key: 'groupName',
-                    label: this.$t('chargeName')
+                    label: this.$t('chargeName'),
+                    sortable: true
                 },
                 {
                     key: 'unitPrice',
@@ -199,6 +201,7 @@ export default {
             sortBy: 'totalAmount',
             //默认降序
             sortDesc: true,
+            orderBy: 'totalAmount desc',
             pagination: {
                 pageNum: 1,
                 pageSize: 10
@@ -211,8 +214,12 @@ export default {
         resetSearchBtn() {
             this.groupName = ''
             this.optionName = ''
+            this.shortcutValue = this.shortcuts[0]
             this.datePicker = timeCount(0, 1)
             this.mealType = { label: this.$t('all') }
+            this.sortBy = 'totalAmount'
+            this.sortDesc = true
+            this.orderBy = 'totalAmount desc'
             this.getTasteList()
         },
         searchBtnFun() {
@@ -239,7 +246,7 @@ export default {
                 orderType: this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
                 groupName: this.groupName,
-                orderBy: this.orders,
+                orderBy: this.orderBy,
                 pageVO: this.pagination,
                 optionName:this.optionName
             }
@@ -258,10 +265,16 @@ export default {
             this.$store.commit('report/SET_TASTE_DETAIL', {
                 visible: true,
                 optionId: item.optionId,
-                orderType: this.orderType,
+                orderType: this.mealtype,
                 startTime: this.startTime,
                 endTime: this.endTime
             })
+        },
+        //当表格排序发生更改时触发
+        sortingChanged(ctx) {
+            if(ctx.sortDesc) this.orderBy = ctx.sortBy+' desc'
+            if(!ctx.sortDesc) this.orderBy = ctx.sortBy+' asc'
+            this.getTasteList()
         }
     },
     created() {
@@ -270,20 +283,10 @@ export default {
     watch: {
         shortcutValue(newVal){
             this.datePicker=newVal.time
-        },
-        sortBy(newVal){
-            this.getTasteList()
-        },
-        sortDesc(newVal){
-            this.getTasteList()
         }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        orders() {
-            if(this.sortDesc) return this.sortBy+' desc'
-            if(!this.sortDesc) return this.sortBy+' asc'
-        },
         startTime() {
             if (this.datePicker?.length) {
                 return this.datePicker[0]?.getTime()

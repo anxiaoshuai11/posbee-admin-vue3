@@ -76,7 +76,7 @@
                     </div>
                 </div>
                 <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns"
-                         :sort-by.sync="sortBy" :sort-desc.sync="sortDesc">
+                         :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting @sort-changed="sortingChanged">
                     <template v-slot:cell(index)="data">
                         {{ data.index + 1 }}
                     </template>
@@ -95,9 +95,8 @@
                         ${{Number(item.totalAmount/100).toFixed(2)}}
                     </template>
                     <template #cell(actions)="{ item }">
-                        <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">{{
-                                $t('detail')
-                            }}
+                        <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">
+                            {{$t('detail')}}
                         </b-button>
                     </template>
                 </b-table>
@@ -185,6 +184,7 @@ export default {
             sortBy: 'totalAmount',
             //默认降序
             sortDesc: true,
+            orderBy: 'totalAmount desc',
             pagination: {
                 pageNum: 1,
                 pageSize: 10
@@ -196,8 +196,12 @@ export default {
         formatAMPM,
         resetSearchBtn() {
             this.keyword = ''
-            this.datePicker = timeCount(0, 1)
             this.mealType = { label: this.$t('all') }
+            this.shortcutValue = this.shortcuts[0]
+            this.datePicker = timeCount(0, 1)
+            this.sortBy = 'totalAmount'
+            this.sortDesc = true
+            this.orderBy = 'totalAmount desc'
             this.getSaleMeal()
         },
         searchBtnFun() {
@@ -224,7 +228,7 @@ export default {
                 orderType: this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
                 keyword: this.keyword,
-                orderBy: this.orders,
+                orderBy: this.orderBy,
                 pageVO: this.pagination
             }
             report_sale_meal_list(data)
@@ -246,6 +250,12 @@ export default {
                 startTime: this.startTime,
                 endTime: this.endTime
             })
+        },
+        //当表格排序发生更改时触发
+        sortingChanged(ctx) {
+            if(ctx.sortDesc) this.orderBy = ctx.sortBy+' desc'
+            if(!ctx.sortDesc) this.orderBy = ctx.sortBy+' asc'
+            this.getSaleMeal()
         }
     },
     created() {
@@ -254,20 +264,10 @@ export default {
     watch: {
         shortcutValue(newVal){
             this.datePicker=newVal.time
-        },
-        sortBy(newVal){
-            this.getSaleMeal()
-        },
-        sortDesc(newVal){
-            this.getSaleMeal()
         }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        orders() {
-            if(this.sortDesc) return this.sortBy+' desc'
-            if(!this.sortDesc) return this.sortBy+' asc'
-        },
         startTime() {
             if (this.datePicker?.length) {
                 return this.datePicker[0]?.getTime()
