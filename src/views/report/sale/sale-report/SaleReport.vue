@@ -52,11 +52,11 @@
                     </b-row>
                 </b-form>
             </div>
-            <div style="height: 594px" class="w-full mt-16 flex-row">
-                <div class="w-220">
+            <div style="height: 770px" class="w-full mt-16 flex-row">
+                <div style="width: 306px">
                     <MenuTab :scrollContainerId="scrollContainerId" :options="tapOptions" @change="getSelectArr"/>
                 </div>
-                <div class="w-full ml-16 bg-ffffff p-20">
+                <div class="w-full ml-16 bg-ffffff py-20 px-40">
                     <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
                     <div :id="scrollContainerId" class="table-content-scroll flex-column">
                         <OverView id="overview" ref="overview" :key="random" v-if="showTab('overview')" :end-time="endTime"
@@ -216,7 +216,7 @@ export default {
     color: #666;
 }
 .table-content-scroll{
-    height: 535px;
+    height: 708px;
     overflow-x: hidden;
     overflow-y: scroll;
     -ms-overflow-style: none;
