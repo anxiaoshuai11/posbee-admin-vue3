@@ -77,16 +77,18 @@ export const ticketLogic = {
             }
         },
         langSelectFun(val) {
+
             if(!this.curPart) {
                 return
             }
             //切换语言时初始化配置（重置多语言的_defalut相关字段的值）
             this.selectPartFun(this.curPart.type)
-            if(val.code === 'all') {
+            if(val.tCode === 'all') {
                 this.sliderValue = this.curPart.all_slider
-            }else if(val.code === 'zh_hans') {
+            }else if(val.tCode === 'zh_hans') {
                 this.sliderValue = this.curPart.zh_hans_slider
-            }else if(val.code === 'en') {
+            }else if(val.tCode === 'en') {
+                console.log("==val==", val)
                 this.sliderValue = this.curPart.en_slider
             }
         },
@@ -164,7 +166,7 @@ export const ticketLogic = {
             const {language} = this
             let changeVal = Number(((Number(val - 50) / 100) + 1).toFixed(2))
             //如门店信息、客户信息、单号、时间、餐品数量、金额、备注内容等，没有指定语言且商家无法配置多语言的，这些字段统一只有语言选择全部的时候才能进行放大缩小
-            if (language?.code === 'all') {
+            if (language?.tCode === 'all') {
                 this.ticketConfig[curPart.type].all_slider = val
 
                 if (curPart.type === 'merchant') {
@@ -217,7 +219,7 @@ export const ticketLogic = {
                     this.ticketConfig.footer.size_2 = curPart.default_size_2 * changeVal
 
                 }
-            }else if(language?.code === 'zh_hans') {
+            }else if(language?.tCode === 'zh_hans') {
                 this.ticketConfig[curPart.type].zh_hans_slider = val
                 if(curPart.type === 'order') {
                     this.ticketConfig.order.zh_hans_size_1 = curPart.zh_hans_default_size_1 * changeVal
@@ -231,7 +233,7 @@ export const ticketLogic = {
                     this.ticketConfig.expense.zh_hans_size_1 = curPart.zh_hans_default_size_1 * changeVal
                     this.ticketConfig.expense.zh_hans_size_2 = curPart.zh_hans_default_size_2 * changeVal
                 }
-            }else if(language.code === 'en') {
+            }else if(language.tCode === 'en') {
                 this.ticketConfig[curPart.type].en_slider = val
                 if(curPart.type === 'order') {
 

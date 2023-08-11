@@ -64,7 +64,7 @@ export const kitchenTicket = {
         showPart: true,
         quantity: true,
         mealName: true,
-        mealPrice: false,
+        mealPrice: true,
         note: true,
         partingLine: true,
 

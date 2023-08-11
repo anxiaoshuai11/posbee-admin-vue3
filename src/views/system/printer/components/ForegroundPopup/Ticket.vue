@@ -126,8 +126,7 @@
                                     <div v-show="meal.mealName && english" :style="setFontSize(meal.en_size_2)">
                                         Hot Chocolate Mocha
                                     </div>
-                                    <div v-show="meal.mealName && zhHans" :style="setFontSize(meal.zh_hans_size_2)">热白巧克力摩卡
-                                    </div>
+                                    <div v-show="meal.mealName && zhHans" :style="setFontSize(meal.zh_hans_size_2)">热白巧克力摩卡</div>
                                 </div>
                                 <div class="modifier" :style="setFontSize(meal.size_1)">
                                     <span v-if="english">Large </span>

@@ -10,7 +10,7 @@
                  :fields="tableColumns" show-empty
         >
             <template #cell(username)="{ item }">
-                {{ item.username }} ({{ item.mobile }})
+                {{ item.userId ? item.username : $t('guest') }} ({{!item.userId && $t('contactMobile')+':'}}{{ item.mobile }})
             </template>
             <template v-slot:head(saleNum)="data">
                 <TextPopoverTips :label="data.label" value="customOrderQuantityTips"
@@ -89,7 +89,8 @@ export default {
                 visible: true,
                 name: item.username,
                 mobile: item.mobile,
-                total: item.totalAmount
+                total: item.totalAmount,
+                userId: item.userId
             })
         }
     },
