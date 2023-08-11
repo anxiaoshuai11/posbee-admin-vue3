@@ -11,7 +11,7 @@
         <div class="px-40">{{ $t('inheritPraentTAX') }}</div>
         <div class="px-40 mt-20">
             <b-form-radio v-for="item in inheritOptions" class="mb-20" v-model="taxForm.taxExtengEnable"
-                name="inherit-radios" :value="item.value" :key="item.value">
+                name="inherit-radios" :value="item.value" :key="item.value" @change="taxRadioChange">
                 <span>{{ item.text }}</span>
             </b-form-radio>
         </div>
@@ -61,7 +61,8 @@ export default {
                 taxIds: []
             },
             taxListMap: [],
-            taxType: ''
+            taxType: '',
+            curIdS: []
         }
     },
     computed: {
@@ -83,6 +84,7 @@ export default {
             this.taxForm.taxIds = list.map(item => {
                 return item.taxId
             })
+            this.curIdS = JSON.parse(JSON.stringify(this.taxForm.taxIds))
         },
         'actionPopup.visible'(newVal) {
             if (!newVal) {
@@ -108,6 +110,13 @@ export default {
                 this.taxForm.taxIds = [this.isTaxExemptId]
             } else {
                 this.taxForm.taxIds = val.filter(item => item !== this.isTaxExemptId)
+            }
+        },
+        taxRadioChange(val){
+            if(val === 1){
+                this.taxForm.taxIds = [] 
+            }else{
+                this.$set(this.taxForm, 'taxIds', this.curIdS)
             }
         },
         manageTaxFun() {

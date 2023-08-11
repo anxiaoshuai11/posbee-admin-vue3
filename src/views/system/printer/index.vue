@@ -21,6 +21,14 @@
             no-local-sorting
             :empty-text="$t('tableNoData')"
         >
+            <template #cell(name)="{item}">
+                <div class="w-280 word-break">{{item.name}}</div>
+                <div v-if="item.printerIp" class="color999">
+                    <div>{{item.deviceName}}</div>
+                    <div>{{item.printerIp}}</div>
+                </div>
+                <div v-else class="text-danger">未关联</div>
+            </template>
             <template #cell(actions)="{item}">
                 <b-button variant="flat-primary" class="p-0" @click="copyFun(item.id)">复制</b-button>
                 <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
@@ -62,8 +70,7 @@
         },
         data() {
             this.tableColumns = [
-                {key: 'check', label: ''},
-                {key: 'name', label: '打印方案名称'},
+                {key: 'name', label: '打印方案名称', width: '100px'},
                 {key: 'typeText', label: '方案类型'},
                 {key: 'dingStyleIdsText', label: '就餐方式'},
                 {key: 'receiptText', label: '涉及小票'},
@@ -120,11 +127,11 @@
                         }
                         //涉及小票
                         let extendJson = item.extendJson = JSON.parse(item.extendJson)
-
-                        if(extendJson.receiptIds?.length) {
+                        let receiptIds = typeof extendJson.receiptIds === 'number' ? [extendJson.receiptIds] : extendJson.receiptIds
+                        if(receiptIds?.length) {
                             //筛选选中的涉及小票选项
                             let arr = extendJson.receiptOptions.filter(option => {
-                               return extendJson.receiptIds.some(val => option.value === val)
+                               return receiptIds.some(val => option.value === val)
                             })
                             if(arr?.length) {
                                 item.receiptText =  arr.map(item => {
@@ -192,6 +199,6 @@
 
 </script>
 
-<style>
+<style lang="scss" scoped>
 
 </style>

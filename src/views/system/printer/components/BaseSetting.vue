@@ -25,6 +25,7 @@
                         placeholder="方案类型"
                         :clearable="false"
                         :disabled="isEdit"
+                        @input="schemeTypeChangeFun"
                     />
                 </b-form-group>
             </b-col>
@@ -121,9 +122,6 @@
                         ghostClass="ghostClass"
                         chosenClass="chosenClass"
                         filter=".disableDrag"
-                        @start="dragStartFun"
-                        :move="dragMoveFun"
-                        @end="dragEndFun"
                     >
                         <div
                             class="language-item mr-20 cursor-pointer"
@@ -280,14 +278,14 @@
                 copies:  {label: '1份', value: 1},
                 language: [],
                 //小票
-                receiptIds: undefined,
+                receiptIds: [1,2],
                 receiptOptions: [],
                 //线上打印订单
                 orderOnlinePrinter: false,
                 //图片模式
                 pictureMode: true,
                 //单品打印
-                singlePrint: false
+                singlePrint: true
             }
         },
         computed:  {
@@ -383,15 +381,6 @@
                     callback && callback()
                 })
             },
-            dragStartFun() {
-
-            },
-            dragMoveFun() {
-
-            },
-            dragEndFun() {
-
-            },
             deleteLanguageFun(index) {
                 this.language.splice(index, 1)
             },
@@ -408,6 +397,15 @@
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
                 })
+            },
+            schemeTypeChangeFun(val) {
+                if(val.value === 1) {
+                    this.receiptIds = [1, 2]
+                }else if(val.value === 2) {
+                    this.receiptIds = 3
+                }else if(val.value === 3) {
+                    this.receiptIds = 4
+                }
             }
         }
     }

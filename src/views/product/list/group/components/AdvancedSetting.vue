@@ -13,6 +13,7 @@
                 name="sales-radios"
                 :value="item.value"
                 :key="index + 'mealS'"
+                @change="handleSalesChange"
             >
                 <span>{{item.text}}</span>
             </b-form-radio>
@@ -37,6 +38,7 @@
                 name="print-radios"
                 :value="item.value"
                 :key="item.value + 'mealP'"
+                @change="handleRelatedChange"
             >
                 <span>{{item.text}}</span>
             </b-form-radio>
@@ -215,6 +217,16 @@
                 if (!val.id) {
                     this.salesClass = this.oldSalesClass
                     this.$refs.ActionsModal.visible = true
+                }
+            },
+            handleSalesChange(val){
+                if(val === 1){
+                    this.salesClass = this.salesclassOptions[0]
+                }
+            },
+            handleRelatedChange(val){
+                if(val === 1){
+                    this.setForm.materialPriceHideEnable = 1
                 }
             }
         }
