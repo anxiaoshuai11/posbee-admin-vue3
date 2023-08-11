@@ -30,11 +30,14 @@
                         </div>
                     </div>
                 </div>
-                <div class="mask-back cursor-pointer" @click="showMask=false">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#333333">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7003 6.25775C14.3007 5.91408 13.6528 5.91408 13.2532 6.25775L7.2997 11.3777C6.9001 11.7214 6.9001 12.2786 7.2997 12.6223L13.2532 17.7423C13.6528 18.0859 14.3007 18.0859 14.7003 17.7423C15.0999 17.3986 15.0999 16.8414 14.7003 16.4977L9.47036 12L14.7003 7.50225C15.0999 7.15859 15.0999 6.60141 14.7003 6.25775Z"/>
-                    </svg>
-                    <span>{{this.$t('back')}}</span>
+                <div>
+                    <div class="line mb-8"></div>
+                    <div class="mask-back cursor-pointer" @click="showMask=false">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#333333">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7003 6.25775C14.3007 5.91408 13.6528 5.91408 13.2532 6.25775L7.2997 11.3777C6.9001 11.7214 6.9001 12.2786 7.2997 12.6223L13.2532 17.7423C13.6528 18.0859 14.3007 18.0859 14.7003 17.7423C15.0999 17.3986 15.0999 16.8414 14.7003 16.4977L9.47036 12L14.7003 7.50225C15.0999 7.15859 15.0999 6.60141 14.7003 6.25775Z"/>
+                        </svg>
+                        <span>{{this.$t('back')}}</span>
+                    </div>
                 </div>
             </div>
             <div class="mask-right" @click="showMask=false"></div>
