@@ -2,7 +2,9 @@
     <Modal v-model="customReportDetail.visible" :title="$t('detail')" size="lg">
         <div style="padding: 1rem 2rem">
             <div class="w-full flex-row align-items-center justify-content-between mb-16">
-                <div class="title">{{ customReportDetail.name }} ({{ customReportDetail.mobile }})</div>
+                <div class="title">
+                    {{ customReportDetail.userId ? customReportDetail.name : $t('guest') }} ({{!customReportDetail.userId && $t('contactMobile')+':'}}{{ customReportDetail.mobile }})
+                </div>
                 <div>{{ $t('total') }} <span style="color: red">${{ Number(customReportDetail.total/100).toFixed(2) }}</span></div>
             </div>
             <div class="tableBody">
@@ -75,7 +77,8 @@ export default {
         getDetailData() {
             const params = {
                 merchantId: this.merchantDetail.merchantId,
-                mobile: this.customReportDetail.mobile
+                mobile: this.customReportDetail.mobile,
+                userId: this.customReportDetail.userId
             }
             report_customer_card_detail(params)
                 .then((res) => {

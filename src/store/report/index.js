@@ -20,7 +20,8 @@ export default {
             visible: false,
             name: '',
             mobile: 0,
-            total: 0
+            total: 0,
+            userId: null
         }
     },
     getters: {},
