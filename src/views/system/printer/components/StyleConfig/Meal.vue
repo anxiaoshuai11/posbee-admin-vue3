@@ -94,7 +94,7 @@
                 //默认店铺信息全部选中
                 this.mealChecked = this.defaultMeal
             }else if(mode === 'kitchen') {
-                this.mealChecked = this.defaultMeal.filter(item => item !== 'mealPrice')
+                this.mealChecked = ['quantity', 'mealName']
             }
         },
         methods: {

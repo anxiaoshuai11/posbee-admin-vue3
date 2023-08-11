@@ -12,7 +12,6 @@ export const kitchenTicket = {
         name: false,
         address: false,
         mobile: false,
-
         size_1: 16,
         size_2: 28,
         default_size_1: 16,
@@ -30,14 +29,12 @@ export const kitchenTicket = {
         //点餐渠道
         channel: true,
         createTime: true,
-
         size_1: 16,
         size_2: 28,
         zh_hans_size_1: 16,
         zh_hans_size_2: 28,
         en_size_1: 16,
         en_size_2: 28,
-
         //根据语言动态赋值
         default_size_1: 16,
         default_size_2: 28,
@@ -45,7 +42,6 @@ export const kitchenTicket = {
         zh_hans_default_size_2: 28,
         en_default_size_1: 16,
         en_default_size_2: 28,
-
         all_slider: 50
     },
     user: {
@@ -54,7 +50,6 @@ export const kitchenTicket = {
         userName: false,
         address: false,
         mobile: false,
-
         size_1: 20,
         default_size_1: 20,
         all_slider: 50
@@ -64,17 +59,15 @@ export const kitchenTicket = {
         showPart: true,
         quantity: true,
         mealName: true,
-        mealPrice: true,
-        note: true,
-        partingLine: true,
-
+        mealPrice: false,
+        note: false,
+        partingLine: false,
         size_1: 16,
         size_2: 20,
         zh_hans_size_1: 16,
         zh_hans_size_2: 20,
         en_size_1: 16,
         en_size_2: 20,
-
         //根据语言动态赋值
         default_size_1: 16,
         default_size_2: 20,
@@ -82,7 +75,6 @@ export const kitchenTicket = {
         zh_hans_default_size_2: 20,
         en_default_size_1: 16,
         en_default_size_2: 20,
-
         all_slider: 50
     },
     note: {
@@ -117,7 +109,6 @@ export const kitchenTicket = {
         zh_hans_size_2: 20,
         en_size_1: 16,
         en_size_2: 20,
-
         default_size_1: 16,
         default_size_2: 20,
         zh_hans_default_size_1: 16,
@@ -152,7 +143,7 @@ export const kitchenTicket = {
         //打印时间
         printerTime: true,
         //打印机名称
-        printerName: true,
+        printerName: false,
         //就餐方式
         orderType: true,
 

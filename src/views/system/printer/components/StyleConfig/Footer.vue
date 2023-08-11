@@ -22,7 +22,7 @@
                     <b-form-textarea
                         class="mt-20"
                         v-model="bottomTextObj.instructions"
-                        placeholder="请输入文案内容退"
+                        placeholder="请输入文案内容"
                         rows="4"
                         maxlength="300"
                     />
@@ -98,10 +98,13 @@
         watch: {
             schemeDetail: {
                 handler(newVal) {
+                    //编辑回填
                     const {extendJson} = newVal
                     if(extendJson?.receiptImageObj) {
-                        //编辑回填
                         this.receiptImageObj = extendJson.receiptImageObj
+                    }
+                    if(extendJson?.printed) {
+                        this.printed = extendJson.printed
                     }
                 }
             },
@@ -177,6 +180,11 @@
                 this.bottomTextObj = {
                     checked: false,
                     instructions: null
+                }
+                this.printed = {
+                    printerTime: true,
+                    printerName: false,
+                    orderType: true
                 }
             }
         },
