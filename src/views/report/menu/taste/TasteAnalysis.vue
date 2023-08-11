@@ -235,7 +235,8 @@ export default {
                 endTime: this.endTime,
                 orderType: this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
-                keyword: this.keyword
+                groupName: this.groupName,
+                optionName:this.optionName
             }
             export_report_taste_analysis(params)
                 .then(response => {

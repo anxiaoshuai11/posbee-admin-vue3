@@ -168,7 +168,7 @@
                 this.otherChecked = this.merchantOtherChecked
             }else if(mode === 'kitchen') {
                 this.storeInfo = []
-                this.otherChecked = ['orderSort', 'orderType', 'createTime']
+                this.otherChecked = ['orderSort', 'orderType','ticketNum', 'createTime']
             }
         },
         methods: {
