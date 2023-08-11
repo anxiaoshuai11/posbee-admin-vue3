@@ -5,7 +5,7 @@
             :key="index"
         >
             <div
-                class="tab-item p-12 flex-row align-content-center justify-content-between"
+                class="tab-item p-20 flex-row align-content-center justify-content-between"
                 :class="{
                     'last-item' : index===options.length-1,
                     'bgF5F5FA font-700' : item.type==='all',
@@ -16,9 +16,9 @@
                 @click="changeMenuFun(item)"
             >
                 {{$t(item.label)}}
-                <el-checkbox v-if="item.type==='all'" :indeterminate="isIndeterminate" :checked="checkAll" @change="changeAllCheck"/>
+                <b-form-checkbox v-if="item.type==='all'" :indeterminate="isIndeterminate" :checked="checkAll" @change="changeAllCheck"/>
                 <div @click.stop v-if="item.type==='item'">
-                    <el-checkbox :checked="selectArr.indexOf(item.id)!==-1" @change="changeCheckBox(item)" />
+                    <b-form-checkbox :checked="selectArr.indexOf(item.id)!==-1" @change="changeCheckBox(item)" />
                 </div>
             </div>
         </div>
@@ -121,10 +121,15 @@ export default {
     border: 1px solid #E6E6E6;
 
     .tab-item{
-        width: 200px;
-        height: 50px;
+        width: 304px;
+        height: 64px;
         line-height: 24px;
         border-bottom: 1px solid #E6E6E6;
+        font-size: 20px;
+
+        .custom-control{
+            margin-top: 2px;
+        }
     }
 
     .last-item{
@@ -139,5 +144,6 @@ export default {
         color: #999;
         background-color: #F5F5F5;
     }
+
 }
 </style>
