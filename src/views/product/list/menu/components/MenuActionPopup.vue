@@ -34,9 +34,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- 编辑税 -->
-         <TaxPopup></TaxPopup>
     </PSidebar>
 </template>
 <script>
@@ -54,8 +51,6 @@
         menu_update
     } from '@/api/modules/product'
 
-    import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue'
-
     export default {
         components: {
             BaseSetting,
@@ -63,7 +58,6 @@
             Group,
             Channel,
             AdvancedSetting,
-            TaxPopup
         },
         mixins: [pagePosition],
         data() {

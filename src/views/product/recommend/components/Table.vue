@@ -32,7 +32,6 @@
                 </b-button>
             </div>
         </div>
-        <MealActionPopup></MealActionPopup>
         <!--移动分组-->
         <MoveGroupModal ref="MoveGroupModal" :curItem="curItem"></MoveGroupModal>
     </section>
@@ -40,7 +39,6 @@
 
 <script>
     import Dropdown from './Dropdown'
-    import MealActionPopup from '../../list/meal/components/MealActionPopup'
     import MoveGroupModal from '../components/MoveGroupModal'
     import {mapState} from 'vuex'
     import {
@@ -51,7 +49,6 @@
     export default {
         components: {
             Dropdown,
-            MealActionPopup,
             MoveGroupModal
         },
         props: {

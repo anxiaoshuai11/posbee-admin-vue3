@@ -35,8 +35,6 @@
                 </div>
             </div>
         </div>
-        <!-- 编辑税 -->
-        <TaxPopup></TaxPopup>
     </PSidebar>
 </template>
 
@@ -55,8 +53,6 @@ import {
     meal_update,
 } from '@/api/modules/product'
 import { mapState } from 'vuex'
-import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue'
-
 
 export default {
     components: {
@@ -65,7 +61,6 @@ export default {
         Charging,
         Channel,
         AdvancedSetting,
-        TaxPopup
     },
     mixins: [pagePosition],
     data() {
