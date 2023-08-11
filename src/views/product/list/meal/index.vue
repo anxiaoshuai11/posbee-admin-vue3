@@ -75,6 +75,7 @@
             <template #cell(actions)="{ item }">
                 <div class="ws-noWrp">
                     <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">{{ $t('usage') }}</b-button>
+                    <b-button variant="flat-primary" class="p-0 ml-24" @click="copyFun(item)">{{ $t('copy') }}</b-button>
                     <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{ $t('edit') }}</b-button>
                     <b-button variant="flat-primary" class="p-0 ml-24"
                         @click="deleteFun([item.id])">{{ $t('delete') }}</b-button>
@@ -232,7 +233,15 @@ export default {
         editFun(item) {
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
-                id: item.id
+                id: item.id,
+                copy:false
+            })
+        },
+        copyFun(item){
+            this.$store.commit('mealList/SET_ACTION_POPUP', {
+                visible: true,
+                id: item.id,
+                copy:true
             })
         },
         usageFun(item) {

@@ -85,7 +85,7 @@ export default {
         ...mapState('user', ['merchantDetail']),
         ...mapState('mealList', ['actionPopup']),
         popupTitle() {
-            return this.actionPopup.id ? this.$t('editMeal') : this.$t('addNewMeal')
+            return this.actionPopup.id && !this.actionPopup.copy ? this.$t('editMeal') : this.$t('addNewMeal')
         }
     },
     watch: {
@@ -191,7 +191,7 @@ export default {
                     params.assMealDTO.menuId = lastPathObj.menuId
                 }
                 //编辑
-                if (actionPopup.id) {
+                if (actionPopup.id && !actionPopup.copy) {
                     //如果条形码未发生变化则不提交
                     if (this.detailData.barCode === setForm.barCode) {
                         delete params.barCode

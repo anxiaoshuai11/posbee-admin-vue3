@@ -12,7 +12,8 @@ export default {
             id: null,
             route: '',
             //关联的分组路径信息
-            addMealPath: null
+            addMealPath: null,
+            copy: false // 是否是复制按钮
         },
     },
     getters: {},
