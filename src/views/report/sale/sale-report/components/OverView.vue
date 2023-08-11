@@ -134,13 +134,13 @@
                     <b-td style="text-align: right">${{Number(this.tableData.orderAmount/100).toFixed(2)}}</b-td>
                 </b-tr>
                 <b-tr>
-                    <b-td style="height: 120px" class="w-48 col-one">
+                    <b-td style="height: 120px" class="w-48 col-one flex-row align-items-start">
                         <b-img src="@/assets/image/report/line.svg" />
                     </b-td>
                     <b-td class="col-two">
                         <div class="flex-row">
-                            <div style="margin-top: 0.5rem" class="flex-column justify-content-end">
-                                <div style="height: 35px" class="flex-row align-items-end">
+                            <div class="flex-column justify-content-end">
+                                <div style="height: 25px" class="flex-row align-items-end">
                                     <TextPopoverTips :label="this.$t('paidAmount')" value="paidAmount" text-tips="paidAmountTips" />
                                 </div>
                                 <div style="height: 45px" class="flex-row align-items-end">
@@ -151,8 +151,8 @@
                     </b-td>
                     <b-td >
                         <div class="flex-row">
-                            <div style="margin-top: 0.5rem" class="flex-column justify-content-end">
-                                <div style="height: 35px" class="flex-row align-items-end">
+                            <div class="flex-column justify-content-end">
+                                <div style="height: 25px" class="flex-row align-items-end">
                                     <div>{{this.tableData.paidNum}}</div>
                                 </div>
                                 <div style="height: 45px" class="flex-row align-items-end">
@@ -163,8 +163,8 @@
                     </b-td>
                     <b-td >
                         <div class="flex-row justify-content-end">
-                            <div style="margin-top: 0.5rem" class="flex-column justify-content-end">
-                                <div style="height: 35px" class="flex-row align-items-end justify-content-end">
+                            <div class="flex-column justify-content-end">
+                                <div style="height: 25px" class="flex-row align-items-end justify-content-end">
                                     ${{Number(this.tableData.paidAmount/100).toFixed(2)}}
                                 </div>
                                 <div style="height: 45px" class="flex-row align-items-end">
