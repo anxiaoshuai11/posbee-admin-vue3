@@ -92,7 +92,7 @@
             ...mapState('user', ['merchantDetail']),
             ...mapState('chargingList', ['actionPopup']),
             popupTitle() {
-                return this.actionPopup.id ? this.$t('editModifier') : this.$t('addModifier')
+                return this.actionPopup.id && !this.actionPopup.copy ? this.$t('editModifier') : this.$t('addModifier')
             }
         },
         watch: {
@@ -161,7 +161,7 @@
                         //打印机编号集,数组[1,2,3]
                         printerNums: printerNums ? JSON.stringify(printerNums) : JSON.stringify([])
                     }
-                    if (this.actionPopup.id) {
+                    if (this.actionPopup.id && !this.actionPopup.copy) {
                         this.materialUpdateFun(params)
                     } else {
                         this.createChargingFun(params)

@@ -9,7 +9,8 @@ export default {
   state: {
     actionPopup: {
       visible: false,
-      id: null
+      id: null,
+      copy:false
     },
     // 一个是否打开口味加料库弹窗的标识
     mealClickPopup: false

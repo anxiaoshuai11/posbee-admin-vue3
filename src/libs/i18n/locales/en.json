@@ -291,6 +291,7 @@
   "customerManagement": "Customer management",
   "waitConfigLimitMsg": "Max number can not be less than Min number.",
   "addNewUser": "Add New User",
+  "copy":"复制",
   "role": "Role",
   "plan": "Plan",
   "saveChanges": "Save Changes",
