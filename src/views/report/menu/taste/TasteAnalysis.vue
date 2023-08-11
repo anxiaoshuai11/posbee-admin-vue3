@@ -86,7 +86,7 @@
                     <template v-slot:cell(index)="data">
                         {{ data.index + 1 }}
                     </template>
-                    <template v-slot:cell(modifierGroupName)="{ item }">
+                    <template v-slot:cell(groupName)="{ item }">
                         <div>
                             {{item.groupName}}
                             <span v-if="item.groupIsDel===1" class="color999">({{deleteText}})</span>
