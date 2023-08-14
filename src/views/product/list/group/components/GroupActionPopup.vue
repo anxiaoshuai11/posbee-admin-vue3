@@ -278,12 +278,12 @@
                     let priceList = mealOfMenuList.filter(item => item.priceStrategyType !== 2)
                     //判断可编辑餐品的价格是否全部填写了
                     if(priceList.some(item => !item.basePrice)){
-                        this.$message.error(`${$t('enterMealPriceTips')}`)
+                        this.$message.error(`${this.$t('enterMealPriceTips')}`)
                         return
                     }
                     //判断餐品的名称是否全部填写了
                     if(mealOfMenuList.some(item => !item.name)) {
-                        this.$message.error(`${$t('enterMealNameTips')}`)
+                        this.$message.error(`${this.$t('enterMealNameTips')}`)
                         return
                     }
                     mealOfMenuList = mealOfMenuList.map((item, sort) => {
