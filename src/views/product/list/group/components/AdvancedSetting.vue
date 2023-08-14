@@ -67,6 +67,7 @@
                 name="kitchen-print-radios"
                 :value="item.value"
                 :key="item.value"
+                @change="printerChange"
             >
                 <span>{{item.text}}</span>
             </b-form-radio>
@@ -141,7 +142,8 @@
                     printerExtendEnable: 1,
                     //打印机编号集,数组
                     printerNums: []
-                }
+                },
+                curKitchenCheck:[]
             }
         },
         computed: {
@@ -158,6 +160,7 @@
                 for (let key in this.setForm) {
                     this.setForm[key] = newVal[key]
                 }
+                this.curKitchenCheck = newVal.printerNums // 保留一份原来的
                 this.getSalesClass()
             }
         },
@@ -227,6 +230,12 @@
             handleRelatedChange(val){
                 if(val === 1){
                     this.setForm.materialPriceHideEnable = 1
+                }
+            },
+            printerChange(val){
+                if(val){
+                    // 切换的时候还原原来的选择
+                    this.$set(this.setForm, 'printerNums', this.curKitchenCheck)
                 }
             }
         }
