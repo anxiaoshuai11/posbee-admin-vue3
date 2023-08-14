@@ -327,6 +327,9 @@
                 this.singlePrint = newVal.extendJson.singlePrint
             },
             language(newVal) {
+                if(!newVal.length) {
+                    return
+                }
                 //语言变化，小票的样式语言也对应变化
                 this.$bus.$emit('updateTicketLanguage', newVal)
             }

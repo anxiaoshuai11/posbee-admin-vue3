@@ -106,6 +106,9 @@
                     if(extendJson?.printed) {
                         this.printed = extendJson.printed
                     }
+                    if(extendJson?.bottomTextObj) {
+                        this.bottomTextObj = extendJson.bottomTextObj
+                    }
                 }
             },
             fileList(newVal) {
