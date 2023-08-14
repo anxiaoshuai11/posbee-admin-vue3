@@ -1,5 +1,5 @@
 <template>
-    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" @cancel="cancelFun">
+    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" @cancel="cancelFun" :isShowCloseImg="true">
         <div class="wrapper">
             <div class="contentWrp">
                 <validation-observer class="formWrp" ref="formWrp" tag="form">

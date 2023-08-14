@@ -3,15 +3,25 @@
         <b-row class="d-flex justify-content-center" style="background-color: #ffffff">
             <b-col lg="10" md="10" sm="12" class="">
                 <div class="headerWrp d-flex align-items-center">
-                    <div class="font-large-1 font-weight-bolder">{{title}}</div>
-                    <div class="ml-20">{{router}}</div>
-                    <div class="icon cursor-pointer user-select-none" @click="cancelBtn">
-                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M30 10L10 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                            <path d="M10 10L30 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                        </svg>
+                    <div class="font-large-1 font-weight-bolder">{{ title }}</div>
+                    <div class="ml-20">{{ router }}</div>
+                    <div class="icon">
+                        <b-button class="ws-noWrp mr-20 w-90" variant="primary" @click="$emit('save')">{{ $t('save') }}
+                        </b-button>
+                        <templete>
+                            <templete v-if="isShowCloseImg" class="cursor-pointer user-select-none" @click="cancelBtn">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M30 10L10 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M10 10L30 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </templete>
+                            <b-button v-else class="ws-noWrp w-90 font-weight-bolder" variant="outline-danger"
+                                @click="cancelBtn">{{ $t('closeBtn') }}
+                            </b-button>
+                        </templete>
                     </div>
                 </div>
             </b-col>
@@ -22,72 +32,78 @@
 
 <script>
 
-    export default {
-        props: {
-            visible: {
-                type: Boolean,
-                default: false
-            },
-            //标题
-            title: {
-                type: String,
-                default: ''
-            },
-            //副标题
-            router: {
-                type: String,
-                default: ''
-            }
+export default {
+    props: {
+        visible: {
+            type: Boolean,
+            default: false
         },
-        data() {
-            return {
-                toggleClass: '',
-            }
+        //标题
+        title: {
+            type: String,
+            default: ''
         },
-        watch: {
-            visible(newVal) {
-                this.toggleClass = newVal ? 'showPopup' : ''
-            }
+        //副标题
+        router: {
+            type: String,
+            default: ''
         },
-        methods: {
-            cancelBtn() {
-                if(this.$listeners['cancel']) {
-                    this.$emit('cancel')
-                }else {
-                    this.$emit('update:visible', false)
-                }
+        isShowCloseImg: {
+            type: Boolean,
+            default: false
+        }
+    },
+    data() {
+        return {
+            toggleClass: '',
+        }
+    },
+    watch: {
+        visible(newVal) {
+            this.toggleClass = newVal ? 'showPopup' : ''
+        }
+    },
+    methods: {
+        cancelBtn() {
+            if (this.$listeners['cancel']) {
+                this.$emit('cancel')
+            } else {
+                this.$emit('update:visible', false)
             }
         }
     }
+}
 
 </script>
 
 <style lang="scss" scoped>
-    .sidebarWrp {
-        width: 100vw;
-        height: 100vh;
-        background-color: #FAFAFA;
-        position: fixed;
-        top: 100vh;
-        left: 0;
-        z-index: 1040;
-        transition: all 500ms;
+.sidebarWrp {
+    width: 100vw;
+    height: 100vh;
+    background-color: #FAFAFA;
+    position: fixed;
+    top: 100vh;
+    left: 0;
+    z-index: 1040;
+    transition: all 500ms;
 
-        .headerWrp {
-            width: 100%;
-            /*background-color: #ffffff;*/
-            padding: 40px 0 20px 0;
-            position: relative;
+    .headerWrp {
+        width: 100%;
+        // padding: 36px 0 20px 0;
+        position: relative;
+        height: 72px;
+        line-height: 2.5;
 
-            .icon {
-                position: absolute;
-                top: 40px;
-                right: 0;
-            }
+        .icon {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translate(0, -50%);
         }
     }
+}
 
-    .showPopup {
-        top: 0;
-    }
+.showPopup {
+    top: 0;
+}
 </style>
