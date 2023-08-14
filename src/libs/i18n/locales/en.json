@@ -549,6 +549,7 @@
   "onlineOrderList": "Online Order",
   "onlineOrderSet": "Online ordering settings",
   "takeWaySetting": "Delivery(Self-Operated) Settings",
+  "undefined": "Order details",
   "pointDes": "Loyalty Points description",
   "estimatedPickupTime": "Estimated Pickup Time (pickup/curbside)",
   "merchantsTakeOrdersMethods": "Merchant Order Acceptance Method",
@@ -982,7 +983,6 @@
   },
   "template": {
     "takeNum": "Invite message",
-    "refundSuccessTip": "The refund amount is expected to be credited back to the customer's account within 3-5 business days.",
     "waitPass": "No see remind message",
     "customerCancel": "Automatically send message when the merchant cancels waiting list",
     "merchantDelete": "Automatically send message when the merchant removes waiting list",
@@ -994,8 +994,6 @@
     "prepareTime": "Selecting Time & Message options to remind customers how long til the table is ready",
     "oneWay": "Table is ready - One-way SM",
     "twoWay": "Two-way table ready message text setting",
-    "taxAndTipAndPackage": "Support for configuring tax, tip, packaging fees, and other fees",
-    "refundSetting": "Enable/disable refunds and set reasons for refunds.",
     "confirm": "Reply confirm(1)",
     "cancel": "Reply cancel(0)",
     "moreTime": "Need more time text setting",
@@ -1023,6 +1021,7 @@
     "orderSuccess": "Automatic notification message sent to customers after successful order placement.",
     "orderReady": "For pickup/curbside orders: Notification sent when your order is ready for pickup.",
     "payWaySet": "Configure available payment methods for customer orders.",
+    "refundSetting": "Enable/disable refunds and set reasons for refunds.",
     "payInStoreContent": "For in-store payments, customers will need to pay in-store.",
     "payInCardConent": "This feature is not yet enabled. Please contact customer support to enable this feature.",
     "taxSetToolTip": "Please carefully configure every input box and button in the tax configuration option, as it will affect your tax revenue.",
@@ -1062,7 +1061,9 @@
     "salesClassificationAnalysis": "View sales category overall sales by filtering by conditions.",
     "paymentMethod": "View payment information for different payment methods.",
     "cardReport": "View payment and refund information for different credit card types.",
+    "taxAndTipAndPackage": "Support for configuring tax, tip, packaging fees, and other fees",
     "supportPrint": "Supports printer management",
+    "refundSuccessTip": "The refund amount is expected to be credited back to the customer's account within 3-5 business days.",
     "refundOrderRecord": "Support for viewing the records of refund requests for the orders placed"
   },
   "position": {
