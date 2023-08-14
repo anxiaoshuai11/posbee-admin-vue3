@@ -80,6 +80,12 @@
                     <template v-slot:cell(index)="data">
                         {{ data.index + 1 }}
                     </template>
+                    <template v-slot:cell(name)="{ item }">
+                        <div>
+                            {{item.name}}
+                            <span v-if="item.isDelete===1" class="color999">({{$t('deleted')}})</span>
+                        </div>
+                    </template>
                     <template v-slot:head(saleNum)="data">
                         <TextPopoverTips :label="data.label" value="saleClassQuantity" text-tips="mealOrderQuantityTips" />
                     </template>
