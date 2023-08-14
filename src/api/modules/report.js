@@ -82,6 +82,15 @@ export function report_sale_modifier(data) {
     })
 }
 
+//获取口味加料库TOP10-菜单排行榜 /report/sale/modifier/analysis
+export function report_sale_modifier_analysis(data) {
+    return request({
+        url: 'report/sale/modifier/analysis',
+        method: 'post',
+        data,
+    })
+}
+
 //获取销售分类TOP10-报表 /report/sale/class/ten
 export function report_sale_class(data) {
     return request({
