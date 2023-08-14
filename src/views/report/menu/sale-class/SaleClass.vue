@@ -24,6 +24,7 @@
                                         :end-placeholder="$t('endDate')"
                                         format="yyyy-MM-dd hh:mm:ss A"
                                         :default-time="['12:00:00', '08:00:00']"
+                                        ref="datePicker"
                                     />
                                     <v-select style="width: 110px" v-model="shortcutValue" label="label" :options="shortcuts" :clearable="false" />
                                 </div>
@@ -235,6 +236,12 @@ export default {
     watch: {
         shortcutValue(newVal){
             this.datePicker=newVal.time
+            if(newVal.value==='diy'){
+                //确保值更新后在聚焦
+                setTimeout(()=>{
+                    this.$refs.datePicker.focus()
+                },500)
+            }
         }
     },
     computed: {

@@ -259,5 +259,11 @@ export const shortcuts = [
             // picker.$emit('pick', [start, end])
             return [start, end]
         }
+    }, {
+        text: 'diy',
+        value: 'diy',
+        getTime: function () {
+            return []
+        }
     }
 ]
