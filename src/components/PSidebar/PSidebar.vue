@@ -9,8 +9,8 @@
                     <div class="icon">
                         <SubmitButton style="min-width: 6.42rem;" class="mr-20" :loading="submitLoading" :text="$t('save')" @click="$emit('confirm', {showSubmitLoading})"/>
                         <template>
-                            <template v-if="isShowCloseImg" class="cursor-pointer user-select-none" @click="cancelBtn">
-                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
+                            <template v-if="isShowCloseImg" >
+                                <svg class="cursor-pointer user-select-none" @click="cancelBtn" width="40" height="40" viewBox="0 0 40 40" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path d="M30 10L10 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round" />
