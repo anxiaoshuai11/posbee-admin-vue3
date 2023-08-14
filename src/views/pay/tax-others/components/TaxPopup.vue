@@ -661,7 +661,7 @@ export default {
 
     .formWrp {
         width: 100%;
-        padding-bottom: 98px;
+        // padding-bottom: 98px;
     }
 
     .footerWrp {
