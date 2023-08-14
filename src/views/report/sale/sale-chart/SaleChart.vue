@@ -21,6 +21,7 @@
                                     type="datetimerange"
                                     style="width: 460px"
                                     align="right"
+                                    ref="datePicker"
                                     :start-placeholder="$t('startDate')"
                                     :end-placeholder="$t('endDate')"
                                     format="yyyy-MM-dd hh:mm:ss A"
@@ -148,7 +149,7 @@ export default {
             // 就餐方式
             mealType: { label: this.$t('all') },
             datePicker: this.getNowMouth(),
-            shortcuts: shortcuts.filter((item) => item.text === 'mouth' || item.text === 'lastMouth')
+            shortcuts: shortcuts.filter((item) => item.text === 'mouth' || item.text === 'lastMouth' || item.text === 'diy')
                 .map((item=>({
                     label: `${this.$t(item.text)}`,
                     value: item.value,
@@ -256,6 +257,12 @@ export default {
     watch: {
         shortcutValue(newVal){
             this.datePicker=newVal.time
+            if(newVal.value==='diy'){
+                //确保值更新后在聚焦
+                setTimeout(()=>{
+                    this.$refs.datePicker.focus()
+                },500)
+            }
         }
     },
     computed: {

@@ -20,6 +20,7 @@
                                         type="datetimerange"
                                         style="width: 460px"
                                         align="right"
+                                        ref="datePicker"
                                         :start-placeholder="$t('startDate')"
                                         :end-placeholder="$t('endDate')"
                                         format="yyyy-MM-dd hh:mm:ss A"
@@ -287,6 +288,12 @@ export default {
     watch: {
         shortcutValue(newVal){
             this.datePicker=newVal.time
+            if(newVal.value==='diy'){
+                //确保值更新后在聚焦
+                setTimeout(()=>{
+                    this.$refs.datePicker.focus()
+                },500)
+            }
         }
     },
     computed: {
