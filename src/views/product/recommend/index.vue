@@ -119,7 +119,7 @@
             :modalTitle="$t('addExistItem')"
             @submit="mealSubmitFun"
         ></CopyMealModal>
-
+        <TaxPopup></TaxPopup>
         <!--新建口味加料库-->
         <ChargingActionPopup ref="ChargingActionPopup"></ChargingActionPopup>
     </div>
@@ -135,6 +135,7 @@
     import MealActionPopup from '../list/meal/components/MealActionPopup'
     import ChargingActionPopup from '../list/charging/components/ChargingActionPopup.vue'
     import CopyMealModal from '../components/CopyMealModal'
+    import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue'
     import {mapState, mapGetters} from 'vuex'
     import {
         meal_list_recommend_menu,
@@ -154,7 +155,8 @@
             TableHeader,
             MealActionPopup,
             CopyMealModal,
-            ChargingActionPopup
+            ChargingActionPopup,
+            TaxPopup
         },
         data() {
             this.sortColumns = [

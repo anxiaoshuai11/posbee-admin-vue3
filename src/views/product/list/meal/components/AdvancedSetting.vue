@@ -85,8 +85,7 @@
             <div>{{ langReplace($t('mealLinkWith'), String(extendList.length)) }}</div>
             <template v-if="extendList.length">
                 <div class="mt-12" v-for="(item, index) in extendList" :key="index">
-                    <span>{{ item.path.join('/') }} <span v-if="item.salesClassId">（{{ item.salesClassName
-                    }}）</span>；</span>
+                    <span>{{ item.path.join('/') }} <span v-if="item.salesClassId">（{{ item.salesClassName}}）</span>；</span>
                 </div>
             </template>
         </b-popover>

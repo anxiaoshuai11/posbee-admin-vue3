@@ -22,7 +22,7 @@
             <template v-slot:cell(name)="{ item }">
                 <div class="flex-row align-items-center">
                     {{item.name}}
-                    <b-img v-if="item.isDel!==1" :id="`meal-${item.mealId}`" src="@/assets/image/report/menu-meal.svg" />
+                    <b-img v-if="item.isDel!==1" :id="`meal-${item.mealId}`" src="@/assets/image/report/tips.svg" />
                     <b-popover :target="`meal-${item.mealId}`" triggers="click" placement="top">
                         <div>
                             {{langReplace($t('mealGroupTips'), [item.menuPathName.length])}}
