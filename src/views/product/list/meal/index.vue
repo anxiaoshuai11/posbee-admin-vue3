@@ -89,7 +89,6 @@
         <UsageModal ref="UsageModal" usageType="meal" :curItem="curItem"></UsageModal>
         <EditTaxModal ref="EditTaxModal" :tableChecked="tableChecked"></EditTaxModal>
         <EditDescriptionModal ref="EditDescriptionModal" :tableChecked="tableChecked"></EditDescriptionModal>
-        <TaxPopup></TaxPopup>
     </div>
 </template>
 
@@ -99,7 +98,6 @@ import EditDescriptionModal from './components/EditDescriptionModal'
 import { formatAMPM } from '@/utils/time'
 import { tableCheck } from '@/mixins/tableCheck'
 import UsageModal from '../../components/UsageModal'
-import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue'
 import { mapState } from 'vuex'
 import {
     meal_page,
@@ -110,8 +108,7 @@ export default {
     components: {
         UsageModal,
         EditTaxModal,
-        EditDescriptionModal,
-        TaxPopup
+        EditDescriptionModal
     },
     mixins: [tableCheck],
     filters: {
