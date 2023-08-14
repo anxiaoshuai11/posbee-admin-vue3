@@ -1,15 +1,14 @@
 <template>
     <div id="sidebarWrp" class="sidebarWrp" :class="toggleClass">
-        <b-row class="d-flex justify-content-center" style="background-color: #ffffff">
+        <b-row class="d-flex justify-content-center" style="background-color: #ffffff;box-shadow: 0px -1px 0px 0px rgba(0, 0, 0, 0.10) inset;">
             <b-col lg="10" md="10" sm="12" class="">
                 <div class="headerWrp d-flex align-items-center">
                     <div class="font-large-1 font-weight-bolder">{{ title }}</div>
                     <div class="ml-20">{{ router }}</div>
                     <div class="icon">
-                        <b-button class="ws-noWrp mr-20 w-90" variant="primary" @click="$emit('save')">{{ $t('save') }}
-                        </b-button>
-                        <templete>
-                            <templete v-if="isShowCloseImg" class="cursor-pointer user-select-none" @click="cancelBtn">
+                        <SubmitButton style="min-width: 6.42rem;" class="mr-20" :loading="submitLoading" :text="$t('save')" @click="$emit('confirm', {showSubmitLoading})"/>
+                        <template>
+                            <template v-if="isShowCloseImg" class="cursor-pointer user-select-none" @click="cancelBtn">
                                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path d="M30 10L10 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
@@ -17,11 +16,11 @@
                                     <path d="M10 10L30 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round" />
                                 </svg>
-                            </templete>
+                            </template>
                             <b-button v-else class="ws-noWrp w-90 font-weight-bolder" variant="outline-danger"
                                 @click="cancelBtn">{{ $t('closeBtn') }}
                             </b-button>
-                        </templete>
+                        </template>
                     </div>
                 </div>
             </b-col>
@@ -56,10 +55,12 @@ export default {
     data() {
         return {
             toggleClass: '',
+            submitLoading: false
         }
     },
     watch: {
         visible(newVal) {
+            this.submitLoading = false
             this.toggleClass = newVal ? 'showPopup' : ''
         }
     },
@@ -70,6 +71,9 @@ export default {
             } else {
                 this.$emit('update:visible', false)
             }
+        },
+        showSubmitLoading(val) {
+            this.submitLoading = val
         }
     }
 }
@@ -86,6 +90,10 @@ export default {
     left: 0;
     z-index: 1040;
     transition: all 500ms;
+
+    .headerWrpSpace{
+        padding: 0 88px 0 120px;
+    }
 
     .headerWrp {
         width: 100%;
