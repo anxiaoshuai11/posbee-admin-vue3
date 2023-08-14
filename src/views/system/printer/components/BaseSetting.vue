@@ -306,6 +306,7 @@
                 if(!newVal.id) {
                     return
                 }
+                this.language = []
                 this.schemeName = newVal.name
                 this.schemeType = typeOption.find(item => item.value == newVal.type)
 
@@ -316,8 +317,11 @@
                 this.copies = newVal.extendJson.copies
                 this.receiptIds = newVal.extendJson.receiptIds
                 if(newVal?.languageIds) {
-                    this.language = this.languageList.filter(item => {
-                        return newVal.languageIds.includes(item.id)
+                    newVal.languageIds.map(id => {
+                        let obj = this.languageList.find(item => item.id === id)
+                        if(obj) {
+                            this.language.push(obj)
+                        }
                     })
                 }else {
                     this.language = [this.languageList[0]]
