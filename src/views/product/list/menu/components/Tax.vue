@@ -1,13 +1,13 @@
 <template>
     <div class="default-card mt-12 p-40" id="menuTax">
-        <b-row class="mb-20">
-            <b-col lg="4" md="4" sm="12" class="color333 font-weight-bolder font-medium-4">{{ $t('tax') }}</b-col>
-            <b-col class="d-flex justify-content-end">
+        <b-row>
+            <b-col class="color333 font-weight-bolder font-medium-4">{{ $t('tax') }}</b-col>
+            <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
                 <b-button variant="outline-primary" @click="manageTaxFun">{{ $t('taxManager') }}</b-button>
             </b-col>
         </b-row>
         <b-row class="m-0 p-0">
-            <b-col lg="7" md="6" sm="12" class="p-0 m-0">
+            <b-col lg="5" md="6" sm="12" class="p-0 m-0">
                     <b-form-checkbox class="mt-20" v-for="(item, index) in taxListMap" v-model="taxIds"
                         :value="item.taxId" :key="index" @change="taxChangeFun">
                         <span>{{ item.taxName }} </span>

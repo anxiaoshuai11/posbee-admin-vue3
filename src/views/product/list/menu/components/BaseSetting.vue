@@ -111,9 +111,4 @@
     .colorPicker {
         left: 324px !important;
     }
-    .line{
-        width: calc(100% + 5.7rem);
-        margin-left: -2.85rem;
-        // margin-bottom: 30px;
-    }
 </style>
