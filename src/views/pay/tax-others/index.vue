@@ -211,7 +211,12 @@ export default {
     },
     mounted() {
         this.getList({ merchantId: this.userInfo.merchantId })
-        // this.getSetting()
+        this.$bus.$on('getList', params =>{
+            this.getList({ merchantId: this.userInfo.merchantId })
+        })
+    },
+    beforeDestroy(){
+        this.$bus.$off('getList')
     },
     methods: {
         ...mapActions('pay', ['getList']),
