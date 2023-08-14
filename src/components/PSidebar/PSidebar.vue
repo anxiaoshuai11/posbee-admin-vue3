@@ -1,7 +1,8 @@
 <template>
     <div id="sidebarWrp" class="sidebarWrp" :class="toggleClass">
         <b-row class="d-flex justify-content-center" style="background-color: #ffffff;box-shadow: 0px -1px 0px 0px rgba(0, 0, 0, 0.10) inset;">
-            <b-col lg="10" md="10" sm="12" class="">
+            <!-- lg="10" md="10" sm="12" -->
+            <b-col  class="headerWrpSpace">
                 <div class="headerWrp d-flex align-items-center">
                     <div class="font-large-1 font-weight-bolder">{{ title }}</div>
                     <div class="ml-20">{{ router }}</div>
