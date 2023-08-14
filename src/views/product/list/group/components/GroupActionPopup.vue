@@ -3,6 +3,7 @@
         :visible.sync="actionPopup.visible"
         :title="popupTitle"
         @cancel="cancelFun"
+        @confirm="submitFun"
         :router="routerText()"
     >
         <div class="groupWrp w-100 h-100" v-show="popupStep === 1">
@@ -85,11 +86,6 @@
                             <AdvancedSetting ref="AdvancedSetting" :initData="itemDetail"></AdvancedSetting>
                         </validation-observer>
                     </div>
-                    <div class="footerWrp">
-                        <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
-                            <SubmitButton :loading="showLoading" :text="$t('save')" @click="submitFun"/>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -140,7 +136,6 @@
                     firstGroup: null,
                     secondGroup: null
                 },
-                showLoading: false,
                 //详情
                 itemDetail: {},
                 menusNav: [],
@@ -266,7 +261,7 @@
                     })
                 }
             },
-            submitFun() {
+            submitFun({showSubmitLoading}) {
                 this.$refs.groupForm.validate().then(success => {
                     if (!success) {
                         return
@@ -308,7 +303,8 @@
                         childMenuList = this.$refs.SubGroup.childMenuList
                     }
 
-                    this.showLoading = true
+                    
+                    showSubmitLoading(true)
                     let params = {
                         assMealMenu: {
                             //勾选的渠道ids
@@ -330,14 +326,14 @@
                     }
 
                     if (this.actionPopup.menuId) {
-                        this.updateMenuFun(params)
+                        this.updateMenuFun(params, {showSubmitLoading})
                     } else {
-                        this.creatMenuFun(params)
+                        this.creatMenuFun(params, {showSubmitLoading})
                     }
                 })
             },
             //新建菜单分组
-            creatMenuFun(params) {
+            creatMenuFun(params, {showSubmitLoading}) {
                 menu_creat({
                     ...params,
                     //父级id，新建的时候是0
@@ -345,24 +341,25 @@
                     //级别，默认0
                     level: this.getPidFun().level,
                 }).then(res => {
-                    this.ajaxSuccess()
+                    this.ajaxSuccess({showSubmitLoading})
                 }).catch(err => {
-                    this.showLoading = false
+                    
+                    showSubmitLoading(false)
                 })
             },
-            updateMenuFun(params) {
+            updateMenuFun(params, {showSubmitLoading}) {
                 menu_update({
                     ...params,
                     id: this.actionPopup.menuId,
                     level: this.itemDetail.level,
                     pid: this.itemDetail.pid
                 }).then(res => {
-                    this.ajaxSuccess()
+                    this.ajaxSuccess({showSubmitLoading})
                 }).catch(err => {
-                    this.showLoading = false
+                    showSubmitLoading(false)
                 })
             },
-            ajaxSuccess() {
+            ajaxSuccess({showSubmitLoading}) {
                 const {itemDetail} = this
                 //编辑
                 if(itemDetail.name) {
@@ -383,7 +380,7 @@
 
                 this.$message.success()
                 this.cancelFun()
-                this.showLoading = false
+                showSubmitLoading(false)
             },
             getPidFun() {
                 const {pathForm} = this
@@ -430,7 +427,7 @@
     .wrapper {
         width: 100%;
         height: 100vh;
-        padding: 0 8vw;
+        padding: 0 12vw;
         box-sizing: border-box;
 
         .contentWrp {

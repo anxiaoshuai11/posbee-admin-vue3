@@ -62,7 +62,6 @@
                 posClass: 'menuPopupPos',
                 positionId: '',
                 sortNum: '',
-                showLoading: false,
                 //编辑
                 groupDetail: {}
             }
@@ -158,7 +157,7 @@
                     //级别，默认0
                     level: 0,
                 }).then(res => {
-                    this.ajaxSuccess()
+                    this.ajaxSuccess({showSubmitLoading})
                 }).catch(err => {
                     showSubmitLoading(false)
                 })
@@ -169,19 +168,20 @@
                     id: this.actionPopup.menuId,
                     level: 0
                 }).then(res => {
-                    this.ajaxSuccess()
+                    this.ajaxSuccess({showSubmitLoading})
                 }).catch(err => {
                     showSubmitLoading(false)
                 })
             },
-            ajaxSuccess() {
+            ajaxSuccess({showSubmitLoading}) {
                 //刷新推荐页面的菜单列表
                 this.$bus.$emit('menuListFirst')
                 //刷新菜单列表
                 this.$bus.$emit('menuTableList')
                 this.$message.success()
                 this.cancelFun()
-                this.showLoading = false
+
+                showSubmitLoading(false)
             },
             cancelFun() {
                 this.$store.commit('menuList/SET_ACTION_POPUP', {

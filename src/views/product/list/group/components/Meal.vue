@@ -1,8 +1,9 @@
 <template>
     <div class="default-card mt-12 p-40">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{ $t('meal') }}</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-20">{{ $t('meal') }}</div>
+        <div class="line mb-32"></div>
         <b-row>
-            <b-col lg="6" md="12" sm="12">
+            <b-col lg="7" md="12" sm="12">
                 <b-table v-show="sortList.length" ref="dragTable" class="border-e6e6e6 w-100" :items="sortList"
                     responsive="lg" :fields="tableColumns" show-empty primary-key="id" no-sort-reset hover
                     :empty-text="$t('tableNoData')">
