@@ -1,5 +1,5 @@
 <template>
-    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" @cancel="cancelFun">
+    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" @cancel="cancelFun" :isShowCloseImg="true" @confirm="submitBtn">
         <div class="wrapper">
             <div class="contentWrp">
                 <validation-observer class="formWrp" ref="formWrp" tag="form">
@@ -279,11 +279,6 @@
                     </div>
                 </validation-observer>
             </div>
-            <div class="footerWrp">
-                <div class="btnWrp pt-20 d-flex justify-content-end align-items-center">
-                    <b-button variant="primary" @click="submitBtn">{{ $t('save') }}</b-button>
-                </div>
-            </div>
         </div>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkPswSuccessFun" @onError=""></PswAuthModal>
     </PSidebar>
@@ -357,9 +352,11 @@ export default {
         actionPopup(newVal) {
             if (newVal.visible) {
                 this.visibleOpenTime = new Date().getTime()
-                this.selectTypeChange(newVal.taxType)
                 this.type = newVal.taxType
                 this.authCode = newVal.verifyCode
+                if(this.merchantDetail.state === 'OH'){
+                    this.selectTypeChange(newVal.taxType)
+                }
             }
         },
     },
@@ -661,7 +658,7 @@ export default {
 
     .formWrp {
         width: 100%;
-        padding-bottom: 98px;
+        // padding-bottom: 98px;
     }
 
     .footerWrp {

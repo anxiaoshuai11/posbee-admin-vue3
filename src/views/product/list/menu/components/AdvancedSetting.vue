@@ -7,7 +7,6 @@
             <v-select class="mt-24 w-280" v-model="salesClassId" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                 label="name" :clearable="false" :options="salesclassOptions" :placeholder="$t('selectScale')"
                 @input="salesChangeFun" />
-
             <LineTitle :title="$t('sellTime')" class="mt-40 mb-20 menuPopupPos" id="menuSalesTime"></LineTitle>
             <div class="d-flex mt-28">
                 <b-form-radio v-for="item in timeOptions" v-model="salesTimeType" class="mr-20" name="menu-time"

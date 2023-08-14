@@ -20,10 +20,11 @@
                                         type="datetimerange"
                                         style="width: 460px"
                                         align="right"
+                                        ref="datePicker"
                                         :start-placeholder="$t('startDate')"
                                         :end-placeholder="$t('endDate')"
                                         format="yyyy-MM-dd hh:mm:ss A"
-                                        :default-time="['12:00:00', '08:00:00']"
+                                        :default-time="['00:00:00', '23:59:59']"
                                     />
                                     <v-select style="width: 110px" v-model="shortcutValue" label="label" :options="shortcuts" :clearable="false" />
                                 </div>
@@ -59,17 +60,17 @@
                 <div class="w-full ml-16 bg-ffffff py-20 px-40">
                     <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
                     <div :id="scrollContainerId" class="table-content-scroll flex-column">
-                        <OverView id="overview" ref="overview" :key="random" v-if="showTab('overview')" :end-time="endTime"
+                        <OverView id="overview" ref="overview" :key="'overview'+random" v-if="showTab('overview')" :end-time="endTime"
                                   :start-time="startTime" :order-type="mealtype" />
-                        <EatWay id="eatWay" ref="eatWay" :key="random" v-if="showTab('eatWay')" :end-time="endTime"
+                        <EatWay id="eatWay" ref="eatWay" :key="'eatWay'+random" v-if="showTab('eatWay')" :end-time="endTime"
                                    :start-time="startTime" :order-type="mealtype" />
-                        <PayMethod id="paymentMethod" ref="paymentMethod" :key="random" v-if="showTab('paymentMethod')" :end-time="endTime"
+                        <PayMethod id="paymentMethod" ref="paymentMethod" :key="'paymentMethod'+random" v-if="showTab('paymentMethod')" :end-time="endTime"
                                   :start-time="startTime" :order-type="mealtype" />
-                        <CardType id="cardType" ref="cardType" :key="random" v-if="showTab('cardType')" :end-time="endTime"
+                        <CardType id="cardType" ref="cardType" :key="'cardType'+random" v-if="showTab('cardType')" :end-time="endTime"
                                    :start-time="startTime" :order-type="mealtype" />
-                        <Integral id="integral" ref="integral" :key="random" v-if="showTab('integral')" :end-time="endTime"
+                        <Integral id="integral" ref="integral" :key="'integral'+random" v-if="showTab('integral')" :end-time="endTime"
                                   :start-time="startTime" :order-type="mealtype" />
-                        <Tax id="tax" ref="tax" :key="random" v-if="showTab('tax')" :end-time="endTime"
+                        <Tax id="tax" ref="tax" :key="'tax'+random" v-if="showTab('tax')" :end-time="endTime"
                                   :start-time="startTime" :order-type="mealtype" />
                         <div class="pt-16" v-if="showTab('meal') || showTab('charge') || showTab('saleClass')">
                             <div>
@@ -77,11 +78,11 @@
                                 <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
                             </div>
                         </div>
-                        <Meal id="meal" ref="meal" :key="random" v-if="showTab('meal')" :end-time="endTime"
+                        <Meal id="meal" ref="meal" :key="'meal'+random" v-if="showTab('meal')" :end-time="endTime"
                              :start-time="startTime" :order-type="mealtype" />
-                        <TasteLibrary id="charge" ref="charge" :key="random" v-if="showTab('charge')" :end-time="endTime"
+                        <TasteLibrary id="charge" ref="charge" :key="'charge'+random" v-if="showTab('charge')" :end-time="endTime"
                               :start-time="startTime"  :order-type="mealtype" />
-                        <SaleClass id="saleClass" ref="saleClass" :key="random" v-if="showTab('saleClass')" :end-time="endTime"
+                        <SaleClass id="saleClass" ref="saleClass" :key="'saleClass'+random" v-if="showTab('saleClass')" :end-time="endTime"
                               :start-time="startTime" :order-type="mealtype" />
                     </div>
                 </div>
@@ -127,7 +128,9 @@ export default {
             }))),
             shortcutValue: this.$t('today'),
             scrollContainerId: 'overviewContainer',
-            random: 0
+            random: 0,
+            dateWatch: true,
+            shortcutWatch: true
         }
     },
     methods: {
@@ -170,7 +173,38 @@ export default {
     },
     watch: {
         shortcutValue(newVal){
-            this.datePicker=newVal.time
+            if(this.dateWatch){
+                this.shortcutWatch=false
+                this.datePicker=newVal.time
+                if(newVal.value==='diy'){
+                    //确保值更新后在聚焦
+                    setTimeout(()=>{
+                        this.$refs.datePicker.focus()
+                    },500)
+                }
+                // 联动时防止进行二次更新
+                setTimeout(()=>{
+                    this.shortcutWatch=true
+                },500)
+            }
+        },
+        datePicker(newVal){
+            if (this.shortcutWatch){
+                this.dateWatch=false
+                let isDiy=true
+                this.shortcuts.forEach((item)=>{
+                    if(item.time.length>0 && item.time[0].getTime()-newVal[0].getTime()===0 && item.time[1].getTime()-newVal[1].getTime()===999){
+                        this.shortcutValue={ label: item.label }
+                        isDiy=false
+                    }
+                })
+                if(isDiy) this.shortcutValue={ label: this.$t('diy') }
+                this.datePicker=newVal
+                // 联动时防止进行二次更新
+                setTimeout(()=>{
+                    this.dateWatch=true
+                },500)
+            }
         }
     },
     computed: {

@@ -7,7 +7,8 @@
 export const ticketLogic = {
     data() {
         return {
-
+            //默认语言
+            defaultLang: 'en'
         }
     },
     computed: {
@@ -34,7 +35,21 @@ export const ticketLogic = {
         },
         footer() {
             return this.ticketConfig.footer
-        },
+        }
+    },
+    mounted() {
+        //全局挂载修改小票配置的方法
+        this.$bus.$on('updateTicketConfig', (type, config) => {
+            for (let key in config) {
+                this.ticketConfig[type][key] = config[key]
+            }
+        })
+        //挂载修改语言的方法
+        this.$bus.$on('updateTicketLanguage', this.updateTicketLanguage)
+    },
+    beforeDestroy() {
+        this.$bus.$off('updateTicketConfig')
+        this.$bus.$off('updateTicketLanguage')
     },
     methods: {
         setFontSize(val) {
@@ -48,18 +63,21 @@ export const ticketLogic = {
             return ''
         },
         updateTicketLanguage(val) {
-            this.defaultLang = val[0]?.code
+            if(!val.length) {
+                return
+            }
             let list = val.map(item => {
                 //将zh-hans转为zh_hans
                 item.code = item.code.replaceAll('-', '_')
                 item.tCode = item.code
                 //除了中文和英文，其他都默认显示英文
-                if (['en', 'zh_hans'].includes(item.code)) {
+                if (['en', 'zh_hans'].includes(item.tCode)) {
                     return item
                 }
                 item.tCode = 'en'
                 return item
             })
+            this.defaultLang = val[0]?.tCode
             this.ticketLanguage = [{
                 id: null,
                 code: 'all',
@@ -77,7 +95,6 @@ export const ticketLogic = {
             }
         },
         langSelectFun(val) {
-
             if(!this.curPart) {
                 return
             }

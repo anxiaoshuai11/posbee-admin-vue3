@@ -1,5 +1,5 @@
 <template>
-    <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun">
+    <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun" @confirm="submitFun">
         <div class="wrapper mt-40 d-flex">
             <SubNav
                 ref="subNav"
@@ -26,11 +26,6 @@
                         <!--高级配置-->
                         <AdvancedSetting ref="AdvancedSetting" :initData="groupDetail"></AdvancedSetting>
                     </validation-observer>
-                </div>
-                <div class="footerWrp">
-                    <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
-                        <SubmitButton :loading="showLoading" :text="$t('save')" @click="submitFun"/>
-                    </div>
                 </div>
             </div>
         </div>
@@ -67,7 +62,6 @@
                 posClass: 'menuPopupPos',
                 positionId: '',
                 sortNum: '',
-                showLoading: false,
                 //编辑
                 groupDetail: {}
             }
@@ -114,12 +108,12 @@
                     this.groupDetail = res
                 })
             },
-            submitFun() {
+            submitFun({showSubmitLoading}) {
                 this.$refs.menuForm.validate().then((success) => {
                     if (!success) {
                         return
                     }
-                    this.showLoading = true
+                    showSubmitLoading(true)
 
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let childMenuList = this.$refs.Group.childMenuList
@@ -148,14 +142,14 @@
                         ...setForm,
                     }
                     if (this.actionPopup.menuId) {
-                        this.updateMenuFun(params)
+                        this.updateMenuFun(params, {showSubmitLoading})
                     } else {
-                        this.creatMenuFun(params)
+                        this.creatMenuFun(params, {showSubmitLoading})
                     }
                 })
             },
             //新建菜单
-            creatMenuFun(params) {
+            creatMenuFun(params,{showSubmitLoading}) {
                 menu_creat({
                     ...params,
                     //父级id，新建的时候是0
@@ -163,30 +157,31 @@
                     //级别，默认0
                     level: 0,
                 }).then(res => {
-                    this.ajaxSuccess()
+                    this.ajaxSuccess({showSubmitLoading})
                 }).catch(err => {
-                    this.showLoading = false
+                    showSubmitLoading(false)
                 })
             },
-            updateMenuFun(params) {
+            updateMenuFun(params, {showSubmitLoading}) {
                 menu_update({
                     ...params,
                     id: this.actionPopup.menuId,
                     level: 0
                 }).then(res => {
-                    this.ajaxSuccess()
+                    this.ajaxSuccess({showSubmitLoading})
                 }).catch(err => {
-                    this.showLoading = false
+                    showSubmitLoading(false)
                 })
             },
-            ajaxSuccess() {
+            ajaxSuccess({showSubmitLoading}) {
                 //刷新推荐页面的菜单列表
                 this.$bus.$emit('menuListFirst')
                 //刷新菜单列表
                 this.$bus.$emit('menuTableList')
                 this.$message.success()
                 this.cancelFun()
-                this.showLoading = false
+
+                showSubmitLoading(false)
             },
             cancelFun() {
                 this.$store.commit('menuList/SET_ACTION_POPUP', {
@@ -220,7 +215,7 @@
 
         .formWrp {
             width: 100%;
-            padding-bottom: 98px;
+            // padding-bottom: 98px;
         }
 
         .footerWrp {

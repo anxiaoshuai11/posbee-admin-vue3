@@ -1,13 +1,14 @@
 <template>
     <div class="default-card mt-12 py-40" id="mealPriceTax">
-        <b-row class="px-40 mx-0 mb-28">
+        <b-row class="px-40 mx-0  mb-28">
             <b-col lg="8" md="8" sm="12" class="p-0">
                 <div class="color333 font-weight-bolder font-medium-4">{{ $t('tax') }}</div>
             </b-col>
-            <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
+            <b-col  lg="4" md="4" sm="12" class="d-flex justify-content-end">
                 <b-button variant="outline-primary" @click="manageTaxFun">{{ $t('taxManager') }}</b-button>
             </b-col>
         </b-row>
+      
         <div class="px-40">{{ $t('inheritPraentTAX') }}</div>
         <div class="px-40 mt-20">
             <b-form-radio v-for="item in inheritOptions" class="mb-20" v-model="taxForm.taxExtengEnable"

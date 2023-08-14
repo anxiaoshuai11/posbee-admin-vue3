@@ -1,5 +1,5 @@
 <template>
-    <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun" :router="actionPopup.router">
+    <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun" :router="actionPopup.router" @confirm="submitFun">
         <div class="wrapper mt-40 d-flex">
             <SubNav ref="subNav" :menus="menusNav" :thresholdValue="150" :scrollContainerId="scrollContainerId"
                 :positionId="positionId">
@@ -27,11 +27,6 @@
                             <div class="color999 mt-16 pl-40">{{ $t('sortOrder') }}</div>
                         </div>
                     </validation-observer>
-                </div>
-                <div class="footerWrp">
-                    <div class="btnWrp w-100 px-40 pt-20 d-flex justify-content-end align-items-start">
-                        <SubmitButton :loading="showLoading" :text="$t('save')" @click="submitFun" />
-                    </div>
                 </div>
             </div>
         </div>
@@ -71,7 +66,6 @@ export default {
             posClass: 'mealAddPos',
             positionId: '',
             showSort: '',
-            showLoading: false,
             //编辑
             detailData: {}
         }
@@ -114,7 +108,7 @@ export default {
         })
     },
     methods: {
-        submitFun() {
+        submitFun({showSubmitLoading}) {
             this.$refs.mealForm.validate().then(success => {
                 let errObj = this.$refs.mealForm.errors
                 let valiArrSId = [{ key: this.$t('mealName'), value: "mealBaseInfo" }, { key: this.$t('cost'), value: "mealPriceTax" }]
@@ -162,7 +156,7 @@ export default {
                 let channelIds = this.$refs.Channel.channelIds
                 let setForm = this.$refs.AdvancedSetting.setForm
 
-                this.showLoading = true
+                showSubmitLoading(true)
                 let params = {
                     assMealDTO: {
                         channelIds,
@@ -191,25 +185,25 @@ export default {
                     if (this.detailData.barCode === setForm.barCode) {
                         delete params.barCode
                     }
-                    this.mealUpdateFun(params)
+                    this.mealUpdateFun(params, {showSubmitLoading})
                 } else {
-                    this.mealCreatFun(params)
+                    this.mealCreatFun(params, {showSubmitLoading})
                 }
             })
         },
-        mealCreatFun(params) {
+        mealCreatFun(params, {showSubmitLoading}) {
             meal_create(params).then(res => {
                 //刷新推荐菜单的餐品列表
                 this.$bus.$emit('updateRecommendMenuList')
                 this.$bus.$emit('getMealPage')
-                this.showLoading = false
+                showSubmitLoading(false)
                 this.$message.success()
                 this.cancelFun()
             }).catch(err => {
-                this.showLoading = false
+                showSubmitLoading(false)
             })
         },
-        mealUpdateFun(params) {
+        mealUpdateFun(params, {showSubmitLoading}) {
             meal_update({
                 id: this.actionPopup.id,
                 ...params,
@@ -217,13 +211,13 @@ export default {
                 this.$bus.$emit('getMealPage')
                 //刷新推荐的列表
                 this.$bus.$emit('updateRecommendMenuList')
-                this.showLoading = false
+                showSubmitLoading(false)
                 this.$message.success()
                 this.$store.commit('mealList/SET_ACTION_POPUP', {
                     visible: false
                 })
             }).catch(err => {
-                this.showLoading = false
+                showSubmitLoading(false)
             })
         },
         cancelFun() {
@@ -243,7 +237,7 @@ export default {
 .wrapper {
     width: 100%;
     height: 100vh;
-    padding: 0 8vw;
+    padding: 0 12vw;
     box-sizing: border-box;
 
     .contentWrp {
@@ -261,7 +255,7 @@ export default {
 
     .formWrp {
         width: 100%;
-        padding-bottom: 98px;
+        // padding-bottom: 98px;
     }
 
     .footerWrp {

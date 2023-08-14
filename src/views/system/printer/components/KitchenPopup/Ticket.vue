@@ -312,8 +312,6 @@
                 ticketConfig: kitchenTicket,
                 //小票需要现实的语言
                 ticketLanguage: [],
-                //默认语言
-                defaultLang: null
             }
         },
         computed: {
@@ -339,16 +337,13 @@
             }
         },
         watch: {
-            schemeDetail: {
-                handler(newVal) {
-                    if(newVal.ticketConfig) {
-                        this.ticketConfig = JSON.parse(JSON.stringify(newVal.ticketConfig))
-                    }
-                    this.$store.commit('printer/SUBMIT_PARAMS', {
-                        ticketConfig: this.ticketConfig
-                    })
-                },
-                deep: true
+            schemeDetail(newVal) {
+                if(newVal.ticketConfig) {
+                    this.ticketConfig = JSON.parse(JSON.stringify(newVal.ticketConfig))
+                }
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    ticketConfig: this.ticketConfig
+                })
             },
             ticketConfig: {
                 handler(newVal) {
@@ -358,20 +353,6 @@
                 },
                 deep: true
             }
-        },
-        created() {
-            //全局挂载修改小票配置的方法
-            this.$bus.$on('updateTicketConfig', (type, config) => {
-                for (let key in config) {
-                    this.ticketConfig[type][key] = config[key]
-                }
-            })
-            //挂载修改语言的方法
-            this.$bus.$on('updateTicketLanguage', this.updateTicketLanguage)
-        },
-        beforeDestroy() {
-            this.$bus.$off('updateTicketConfig')
-            this.$bus.$off('updateTicketLanguage')
         }
     }
 
@@ -581,6 +562,7 @@
 
             &-text {
                 font-size: 16px;
+                word-wrap: break-word;
             }
 
             &-image {
@@ -600,6 +582,7 @@
                 font-weight: bold;
                 text-align: center;
                 line-height: normal;
+                word-wrap: break-word;
             }
 
             &-printed {

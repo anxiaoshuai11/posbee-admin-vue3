@@ -3,6 +3,7 @@
             :visible.sync="actionPopup.visible"
             :title="popupTitle"
             @cancel="cancelFun"
+            @confirm="submitFun"
             router=""
     >
         <div class="wrapper mt-40 d-flex">
@@ -39,11 +40,11 @@
                         <Print :class="posClass" id="chargingPrint" ref="Print" :initData="chargingDetail"></Print>
                     </validation-observer>
                 </div>
-                <div class="footerWrp">
+                <!-- <div class="footerWrp">
                     <div class="btnWrp w-100  px-40 pt-20 d-flex justify-content-end align-items-start">
                         <SubmitButton :loading="showLoading" :text="$t('save')" @click="submitFun"/>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
     </PSidebar>
@@ -83,7 +84,6 @@
                 positionId: '',
                 rootMargin: '1px 0% -45% 0%',
 
-                showLoading: false,
                 //编辑
                 chargingDetail: {},
             }
@@ -114,7 +114,7 @@
                             this.materialDetailFun(newVal.id)
                         }
                     } else {
-                        this.showLoading = false
+                        // this.showLoading = false
                     }
                 },
                 deep: true
@@ -132,12 +132,12 @@
                     this.chargingDetail = res
                 })
             },
-            submitFun() {
+            submitFun({showSubmitLoading}) {
                 this.$refs.chargingForm.validate().then(success => {
                     if (!success) {
                         return
                     }
-                    this.showLoading = true
+                    showSubmitLoading(true)
                     let baseForm = this.$refs.BaseSetting.baseForm
                     let optionList = this.$refs.FeedOptions.optionList
                     let optionForm = this.$refs.OptionSetting.optionForm
@@ -162,16 +162,16 @@
                         printerNums: printerNums ? JSON.stringify(printerNums) : JSON.stringify([])
                     }
                     if (this.actionPopup.id && !this.actionPopup.copy) {
-                        this.materialUpdateFun(params)
+                        this.materialUpdateFun(params, {showSubmitLoading})
                     } else {
-                        this.createChargingFun(params)
+                        this.createChargingFun(params, {showSubmitLoading})
                     }
                 })
             },
             //新建
-            createChargingFun(params) {
+            createChargingFun(params, {showSubmitLoading}) {
                 material_create(params).then(res => {
-                    this.showLoading = false
+                    showSubmitLoading(false)
                     //更新列表
                     this.$bus.$emit('materialPageList')
                     this.$store.commit('chargingList/SET_ACTION_POPUP', {
@@ -180,11 +180,11 @@
                     this.$message.success()
                     this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true)
                 }).catch(err => {
-                    this.showLoading = false
+                    showSubmitLoading(false)
                 })
             },
             //编辑
-            materialUpdateFun(params) {
+            materialUpdateFun(params, {showSubmitLoading}) {
                 material_update({
                     ...params,
                     id: this.actionPopup.id
@@ -194,7 +194,7 @@
                     this.$message.success()
                     this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true)
                 }).catch(err => {
-                    this.showLoading = false
+                    showSubmitLoading(false)
                 })
             },
             cancelFun() {
@@ -230,7 +230,6 @@
 
         .formWrp {
             width: 100%;
-            padding-bottom: 98px;
         }
 
         .footerWrp {

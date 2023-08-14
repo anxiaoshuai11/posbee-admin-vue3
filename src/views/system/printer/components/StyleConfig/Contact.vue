@@ -1,6 +1,6 @@
 <template>
     <AppCollapse>
-        <AppCollapseItem isVisible @visible="visibleChange">
+        <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
                 <AppCollapseHeader title="联系信息" :contraction="contraction"></AppCollapseHeader>
             </template>
@@ -40,6 +40,7 @@
             this.defaultUser = userOptions.map(item => item.value)
             return {
                 contraction: true,
+                defaultVisible: true,
                 userChecked: []
             }
         },
@@ -47,15 +48,20 @@
             ...mapState('printer', ['schemeDetail', 'submitParams'])
         },
         watch: {
-            schemeDetail: {
-                handler(newVal) {
-                    const {extendJson} = newVal
-                    if(extendJson?.userChecked) {
-                        //编辑回填
-                        this.userChecked = extendJson.userChecked
+            schemeDetail(newVal) {
+                const {extendJson} = newVal
+                if(extendJson?.userChecked) {
+                    //编辑回填
+                    this.userChecked = extendJson.userChecked
+                    //如果选中的联系信息为空，则默认收起
+                    if(newVal.type === 2 && extendJson.userChecked?.length === 0) {
+                        this.defaultVisible = false
+                        this.contraction = false
+                    }else {
+                        this.defaultVisible = true
+                        this.contraction = true
                     }
-                },
-                deep: true
+                }
             },
             userChecked(newVal) {
                 let extendJson = this.submitParams?.extendJson || {}

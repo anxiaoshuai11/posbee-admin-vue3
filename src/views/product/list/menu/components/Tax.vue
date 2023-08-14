@@ -8,18 +8,20 @@
         </b-row>
         <b-row class="m-0 p-0">
             <b-col lg="5" md="6" sm="12" class="p-0 m-0">
-                <b-form-checkbox class="mt-20" v-for="(item, index) in taxListMap" v-model="taxIds" :value="item.taxId"
-                    :key="index" @change="taxChangeFun">
-                    <span>{{ item.taxName }} </span>
-                    <!--统一税-->
-                    <span v-if="!item.isTaxExempt && item.type === 1">({{ parseFloat((item.taxRate * 100).toFixed(10)) }}%)</span>
-                    <!--按就餐方式区分-->
-                    <span v-if="!item.isTaxExempt && item.type === 2">
-                        ({{ $t('dine') }}: {{ parseFloat((item.dineInRate * 100).toFixed(10)) }}%，{{ $t('pickupAndCar') }}：{{ parseFloat((item.pickupRate * 100).toFixed(10))
-                        }}%， {{
+                    <b-form-checkbox class="mt-20" v-for="(item, index) in taxListMap" v-model="taxIds"
+                        :value="item.taxId" :key="index" @change="taxChangeFun">
+                        <span>{{ item.taxName }} </span>
+                        <!--统一税-->
+                        <span v-if="!item.isTaxExempt && item.type === 1">({{ parseFloat((item.taxRate * 100).toFixed(10))
+                        }}%)</span>
+                        <!--按就餐方式区分-->
+                        <span v-if="!item.isTaxExempt && item.type === 2">
+                            ({{ $t('dine') }}: {{ parseFloat((item.dineInRate * 100).toFixed(10)) }}%，{{ $t('pickupAndCar')
+                            }}：{{ parseFloat((item.pickupRate * 100).toFixed(10))
+}}%， {{
     $t('delivery') }} : {{ parseFloat((item.deliveryRate * 100).toFixed(10)) }}%)
-                    </span>
-                </b-form-checkbox>
+                        </span>
+                    </b-form-checkbox>
             </b-col>
         </b-row>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun" @onError="checkPswErrorFun"></PswAuthModal>
@@ -102,8 +104,8 @@ export default {
                 })
             }
         },
-        checkPswErrorFun(error){
-            if(error.code == 401){
+        checkPswErrorFun(error) {
+            if (error.code == 401) {
                 this.$refs.PswExpiredModal.visible = true
                 this.$refs.PswAuthModal.visible = false
             }
