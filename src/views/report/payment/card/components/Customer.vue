@@ -6,8 +6,8 @@
             </div>
             <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
         </div>
-        <b-table bordered borderless fixed striped hover :items="data"
-                 :fields="tableColumns" show-empty
+        <b-table bordered borderless fixed striped hover :items="data" :fields="tableColumns" show-empty
+                 :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting @sort-changed="sortingChanged"
         >
             <template #cell(username)="{ item }">
                 {{ item.userId ? item.username : $t('guest') }} ({{!item.userId && $t('contactMobile')+':'}}{{ item.mobile }})
@@ -52,9 +52,13 @@ export default {
     },
     props: {
         data: Array,
+        updateTable: Function,
     },
     data() {
         return {
+            sortBy: 'totalAmount',
+            //默认降序
+            sortDesc: true,
             tableColumns: [
                 {
                     key: 'username',
@@ -92,6 +96,14 @@ export default {
                 total: item.totalAmount,
                 userId: item.userId
             })
+        },
+        //当表格排序发生更改时触发
+        sortingChanged(ctx) {
+            this.updateTable(ctx.sortDesc, ctx.sortBy)
+        },
+        reset() {
+            this.sortBy = 'totalAmount'
+            this.sortDesc = true
         }
     },
 }

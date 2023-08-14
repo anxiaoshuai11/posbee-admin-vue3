@@ -121,6 +121,8 @@
         <EffectiveDate ref="EffectiveDate"></EffectiveDate>
         <!--导入导出-->
         <ImportExportPopup ref="ImportExportPopup"></ImportExportPopup>
+        <!-- 管理税 -->
+        <TaxPopup></TaxPopup>
     </div>
 </template>
 
@@ -136,6 +138,7 @@
     import EffectiveDate from '../components/EffectiveDate'
     import ImportExportPopup from '../components/ImportExportPopup/index'
     import {publish_updates_detail} from '@/api/modules/product'
+    import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue'
     import { formatAMPM} from '@/utils/time'
     import { mapState } from 'vuex'
 
@@ -150,7 +153,8 @@
             GroupActionPopup,
             ChargingActionPopup,
             EffectiveDate,
-            ImportExportPopup
+            ImportExportPopup,
+            TaxPopup
         },
         data() {
             return {

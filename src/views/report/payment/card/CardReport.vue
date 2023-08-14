@@ -76,7 +76,7 @@
                     <Overview :data="resultData" :start-time="startTime" :end-time="endTime" :chart-data="chartData"/>
                 </template>
                 <template v-if="activeIndex===1">
-                    <Customer :data="customData"/>
+                    <Customer ref="customer" :data="customData" :update-table="sortingChanged"/>
                 </template>
             </div>
         </div>
@@ -173,6 +173,7 @@ export default {
                     console.log('关闭了打印工具')
                 }
             },
+            orderBy: 'totalAmount desc',
         }
     },
     methods: {
@@ -182,6 +183,8 @@ export default {
             this.shortcutValue = this.shortcuts[0]
             this.datePicker = timeCount(0, 1)
             this.mealType = { label: this.$t('all') }
+            this.$refs.customer.reset()
+            this.orderBy = 'totalAmount desc'
             this.getCardData()
         },
         searchBtnFun() {
@@ -212,7 +215,7 @@ export default {
                 })
         },
         getCardData() {
-            const data = {
+            let data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
                 orderType: this.orderType ? this.orderType : '',
@@ -235,6 +238,10 @@ export default {
                     })
             }
             if (this.activeIndex === 1) {
+                data={
+                    ...data,
+                    orderBy:this.orderBy
+                }
                 report_customer_card(data)
                     .then((res) => {
                         this.customData = res
@@ -254,6 +261,11 @@ export default {
                     this.$message.success()
                     this.visible = false
                 })
+        },
+        sortingChanged(desc,by) {
+            if(desc) this.orderBy = by+' desc'
+            if(!desc) this.orderBy = by+' asc'
+            this.getCardData()
         }
     },
     created() {

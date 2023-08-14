@@ -13,13 +13,13 @@
             <template v-slot:cell(modifierGroupName)="{ item }">
                 <div>
                     {{item.modifierGroupName}}
-                    <span v-if="item.isDel!==0" class="color999">({{deleteText}})</span>
+                    <span v-if="item.groupIsDelete!==0" class="color999">({{deleteText}})</span>
                 </div>
             </template>
-            <template v-slot:cell(optionName)="{ item }">
+            <template v-slot:cell(modifierOptionName)="{ item }">
                 <div>
-                    {{item.optionName}}
-                    <span v-if="item.isDel!==0" class="color999">({{deleteText}})</span>
+                    {{item.modifierOptionName}}
+                    <span v-if="item.optionIsDelete!==0" class="color999">({{deleteText}})</span>
                 </div>
             </template>
             <template v-slot:head(unitPrice)="data">
@@ -49,7 +49,7 @@
 
 <script>
 import {
-    report_sale_modifier,
+    report_sale_modifier, report_sale_modifier_analysis,
 } from '@/api/modules/report'
 import { mapState } from 'vuex'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
@@ -74,8 +74,11 @@ export default {
                     }
                 },
                 {
-                    key: 'optionName',
-                    label: this.$t('tasteOptionsName')
+                    key: 'modifierOptionName',
+                    label: this.$t('tasteOptionsName'),
+                    thStyle: {
+                        width: '300px'
+                    }
                 },
                 {
                     key: 'modifierGroupName',
@@ -113,27 +116,27 @@ export default {
                 orderType: this.orderType,
                 merchantId: this.merchantDetail.merchantId,
             }
-            report_sale_modifier(data).then((res)=>{
-                const arr=[]
-                res.map((item)=>{
-                    item.modifierOptionReportVOList.map((item2)=>{
-                        arr.push({
-                            ...item2,
-                            isDel: item.isDel,
-                            modifierGroupName: item.modifierGroupName,
-                            optionId: item.optionId,
-                            unitPrice: (item2.unitPrice/100).toFixed(2),
-                            totalAmount: (item2.totalAmount/100).toFixed(2)
-                        })
-                    })
-                })
-                this.tableData=arr
+            report_sale_modifier_analysis(data).then((res)=>{
+                // const arr=[]
+                // res.map((item)=>{
+                //     item.modifierOptionReportVOList.map((item2)=>{
+                //         arr.push({
+                //             ...item2,
+                //             isDel: item.isDel,
+                //             modifierGroupName: item.modifierGroupName,
+                //             optionId: item.optionId,
+                //             unitPrice: (item2.unitPrice/100).toFixed(2),
+                //             totalAmount: (item2.totalAmount/100).toFixed(2)
+                //         })
+                //     })
+                // })
+                this.tableData=res
             })
         },
         openDetail(item){
             this.$store.commit('report/SET_TASTE_DETAIL', {
                 visible: true,
-                optionId: item.optionId,
+                optionId: item.modifierOptionId,
                 orderType: this.orderType,
                 startTime: this.startTime,
                 endTime: this.endTime
