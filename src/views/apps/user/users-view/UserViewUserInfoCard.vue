@@ -146,10 +146,10 @@ export default {
     computed: {
         ...mapState('user', ['visitTimeObj', 'merchantDetail']),
         tableData() {
-            return this.visitTimeObj.list || []
+            return this.visitTimeObj?.list || []
         },
         total() {
-            return this.visitTimeObj.total || 0
+            return this.visitTimeObj?.total || 0
         }
     },
     methods: {
