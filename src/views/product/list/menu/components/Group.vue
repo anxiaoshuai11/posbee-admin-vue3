@@ -1,8 +1,9 @@
 <template>
     <div class="default-card p-40 mt-12" id="menuGroup">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('menugroup')}}</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-20">{{$t('menugroup')}}</div>
+        <div class="line mb-32"></div>
         <b-row>
-            <b-col lg="6" md="12" sm="12">
+            <b-col lg="7" md="12" sm="12">
                 <b-table
                     v-show="sortList.length"
                     ref="dragTable"

@@ -1,16 +1,15 @@
 <template>
-    <div class="default-card mt-12 pb-40">
-        <div class="color333 font-weight-bolder font-medium-4 p-40">{{ $t('advanceSetting') }}</div>
+    <div class="default-card mt-12 p-40">
+        <div class="color333 font-weight-bolder font-medium-4 pb-20">{{ $t('advanceSetting') }}</div>
         <div class="line"></div>
-        <div class="px-40">
-            <LineTitle :title="$t('saleClass')" class="mt-40 mb-20 menuPopupPos" id="menuSales"></LineTitle>
+        <div class="">
+            <LineTitle :title="$t('saleClass')" class="px-40 mt-40 mb-20 menuPopupPos" id="menuSales"></LineTitle>
             <v-select class="mt-24 w-280" v-model="salesClassId" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                 label="name" :clearable="false" :options="salesclassOptions" :placeholder="$t('selectScale')"
                 @input="salesChangeFun" />
-
-            <LineTitle :title="$t('sellTime')" class="mt-40 mb-20 menuPopupPos" id="menuSalesTime"></LineTitle>
-            <div class="d-flex mt-28">
-                <b-form-radio v-for="item in timeOptions" v-model="salesTimeType" class="mr-20" name="menu-time"
+            <LineTitle :title="$t('sellTime')" class="px-40 mt-40 mb-20 menuPopupPos" id="menuSalesTime"></LineTitle>
+            <div class="mt-28">
+                <b-form-radio v-for="item in timeOptions" v-model="salesTimeType" class="mb-20" name="menu-time"
                     :value="item.value" :key="item.value" @change="saleTimeChange">
                     {{ item.text }}
                 </b-form-radio>
@@ -21,7 +20,7 @@
                         @delete="deleteTimeFun"></TimeTable>
                 </b-col>
             </b-row>
-            <LineTitle :title="$t('printerRelated')" class="mt-40 mb-20 menuPopupPos" id="menuPrint"></LineTitle>
+            <LineTitle :title="$t('printerRelated')" class="px-40 mt-40 mb-20 menuPopupPos" id="menuPrint"></LineTitle>
             <div class="font-medium-1 my-32">{{ $t('hideMoidiferPrice') }}</div>
             <b-form-radio class="mt-20" v-for="item in hidePrintOptions" v-model="materialPriceHideEnable"
                 name="menu-print-indep" :value="item.value" :key="item.value">

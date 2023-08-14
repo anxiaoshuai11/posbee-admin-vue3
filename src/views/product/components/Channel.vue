@@ -1,7 +1,8 @@
 <template>
     <!--点餐渠道-->
     <div class="default-card p-40 mt-12">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40 ">{{ $t('orderWay') }}</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-20 ">{{ $t('orderWay') }}</div>
+        <div class="line mb-32"></div>
         <b-row class="m-0 p-0">
             <b-col lg="12" md="12" sm="12">
                 <b-form-checkbox v-model="channelSelected" v-for="(item) in channelOptions" :key="item.id" :value="item.id"
