@@ -114,8 +114,6 @@ export default {
         },
         taxRadioChange(val){
             if(val === 1){
-                this.taxForm.taxIds = [] 
-            }else{
                 this.$set(this.taxForm, 'taxIds', this.curIdS)
             }
         },
