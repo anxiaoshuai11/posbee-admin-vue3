@@ -24,7 +24,7 @@
                                         :start-placeholder="$t('startDate')"
                                         :end-placeholder="$t('endDate')"
                                         format="yyyy-MM-dd hh:mm:ss A"
-                                        :default-time="['12:00:00', '08:00:00']"
+                                        :default-time="['00:00:00', '23:59:59']"
                                     />
                                     <v-select style="width: 110px" v-model="shortcutValue" label="label" :options="shortcuts" :clearable="false" />
                                 </div>
@@ -108,7 +108,7 @@
                                     </div>
                                 </div>
                             </b-popover>
-                            <span v-if="item.isDel===1" class="color999">({{deleteText}})</span>
+                            <span v-if="item.isDel===1" class="color999">({{$t('deleted')}})</span>
                         </div>
                     </template>
                     <template #cell(totalAmount)="{ item }">
@@ -144,7 +144,7 @@ import TasteSaleTop from '@/views/report/menu/menu-leader/components/TasteSaleTo
 import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 import { export_report_meal_analysis, report_sale_meal_list } from '@/api/modules/report'
-import { langReplace } from '../../../../utils/tools'
+import { langReplace } from '@/utils/tools'
 
 export default {
     components: {
@@ -214,6 +214,8 @@ export default {
                 pageSize: 10
             },
             total: 0,
+            dateWatch: true,
+            shortcutWatch: true
         }
     },
     methods: {
@@ -288,11 +290,36 @@ export default {
     },
     watch: {
         shortcutValue(newVal){
-            this.datePicker=newVal.time
-            if(newVal.value==='diy'){
-                //确保值更新后在聚焦
+            if(this.dateWatch){
+                this.shortcutWatch=false
+                this.datePicker=newVal.time
+                if(newVal.value==='diy'){
+                    //确保值更新后在聚焦
+                    setTimeout(()=>{
+                        this.$refs.datePicker.focus()
+                    },500)
+                }
+                // 联动时防止进行二次更新
                 setTimeout(()=>{
-                    this.$refs.datePicker.focus()
+                    this.shortcutWatch=true
+                },500)
+            }
+        },
+        datePicker(newVal){
+            if (this.shortcutWatch){
+                this.dateWatch=false
+                let isDiy=true
+                this.shortcuts.forEach((item)=>{
+                    if(item.time.length>0 && item.time[0].getTime()-newVal[0].getTime()===0 && item.time[1].getTime()-newVal[1].getTime()===999){
+                        this.shortcutValue={ label: item.label }
+                        isDiy=false
+                    }
+                })
+                if(isDiy) this.shortcutValue={ label: this.$t('diy') }
+                this.datePicker=newVal
+                // 联动时防止进行二次更新
+                setTimeout(()=>{
+                    this.dateWatch=true
                 },500)
             }
         }
