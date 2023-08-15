@@ -1,7 +1,7 @@
 <template>
     <div>
         <div style="-webkit-print-color-adjust: exact;position: absolute;z-index: -9999;width: 100%" id="printMe">
-            <div style="width: 800px; margin: 50px auto 0 auto">
+            <div style="width: 800px; margin: 0 auto">
                 <div
                     style="display: flex;align-items: center;justify-content: center;font-size: 32px;font-style: normal;font-weight: 700;line-height: normal"
                 >

@@ -206,7 +206,7 @@
                         <b-button id="popover-target-1" variant="flat-primary" class="p-0">{{ $t('details') }}</b-button>
                         <b-popover target="popover-target-1" triggers="click" placement="right">
                             <div style="width: 350px">
-                                <div>
+                                <div class="mb-12">
                                     {{ this.$t('refundAmount') }}
                                     <span style="color: red">-${{Number(this.tableData.refundAmount/100).toFixed(2)}}</span>
                                     <span v-show="this.tableData.manualProcessAmount+this.tableData.cancelProcessAmount>0" class="color666" style="font-size: 12px">
@@ -214,14 +214,14 @@
                                     </span>
                                 </div>
                                 <div>
-                                    {{ this.$t('manualRefund') }}
+                                    • {{ this.$t('manualRefund') }}
                                     <span style="color: red">-${{Number(this.tableData.manualRefundAmount/100).toFixed(2)}}</span>
                                     <span v-show="this.tableData.manualProcessAmount>0" class="color666" style="font-size: 12px">
                                         ({{this.$t('refundProcessing')}}${{Number(this.tableData.manualProcessAmount/100).toFixed(2)}})
                                     </span>
                                 </div>
                                 <div>
-                                    {{ this.$t('cancelReceive') }}
+                                    • {{ this.$t('cancelReceive') }}
                                     <span style="color: red">-${{Number(this.tableData.cancelAmount/100).toFixed(2)}}</span>
                                     <span v-show="this.tableData.cancelProcessAmount>0" class="color666" style="font-size: 12px">
                                         ({{this.$t('refundProcessing')}}${{Number(this.tableData.cancelProcessAmount/100).toFixed(2)}})

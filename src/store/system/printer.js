@@ -1,7 +1,8 @@
 import {language_list} from '@/api/modules/language'
 import {
     printing_detail,
-    order_test_print_receipt
+    order_test_print_receipt,
+    language_detail_map_key
 } from '@/api/modules/printer'
 import $store from '@/store/index'
 
@@ -17,7 +18,9 @@ export default {
         //当前方案的id
         schemeId: null,
         //当前编辑弹窗默认的activeIndex
-        defaultActiveIndex: 0
+        defaultActiveIndex: 0,
+        //小票的就餐方式多语言
+        orderTypeLanguage: {}
     },
     getters: {
 
@@ -44,6 +47,9 @@ export default {
         },
         DEFAULT_ACTIVE_INDEX(state, defaultActiveIndex) {
             state.defaultActiveIndex = defaultActiveIndex
+        },
+        ORDER_TYPE_LANGUAGE(state, orderTypeLanguage) {
+            state.orderTypeLanguage = orderTypeLanguage
         }
     },
     actions: {
@@ -95,6 +101,22 @@ export default {
                     }
                 }).catch((err) => {
                     reject(err)
+                })
+            })
+        },
+        //获取商家的配置的多语言信息
+        languageDetailMapKey({commit}) {
+            return new Promise((resolve, reject) => {
+                let params = {
+                    //需要配置多语言的字段id
+                    keyId: 2,
+                    //字段类型 1:菜单 2:菜单分组 3:餐品名称 4:餐品描述 5:餐品规格 6:口味加料库 7:口味加料库-选项 8:就餐方式 9:快速备注
+                    keyType: 8,
+                    merchantId: $store.state.user.merchantDetail.merchantId
+                }
+                language_detail_map_key(params).then(res => {
+                    commit('ORDER_TYPE_LANGUAGE', res)
+                    resolve(res)
                 })
             })
         }

@@ -93,6 +93,8 @@
             this.$bus.$on('openTicketPopup', this.openPopup)
             //获取配置的多语言列表，在编辑方案的时候会用到
             this.$store.dispatch('printer/getLanguageList')
+            //获取ticket样式的就餐方式多语言配置
+            this.$store.dispatch('printer/languageDetailMapKey')
         },
         beforeDestroy() {
             this.$bus.$off('productPrintingList')
