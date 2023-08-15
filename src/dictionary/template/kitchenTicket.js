@@ -157,3 +157,22 @@ export const kitchenTicket = {
         all_slider: 50
     }
 }
+//小票图片
+export const kitReceiptImageOptions = {
+    checked: false,
+    instructions: null,
+    imageUrl: null
+}
+//底部文案
+export const kitBottomTextOptions = {
+    checked: false,
+    instructions: null
+}
+export const kitPrintedOptions = {
+    //打印时间
+    printerTime: true,
+    //打印机名称
+    printerName: false,
+    //就餐方式
+    orderType: true
+}

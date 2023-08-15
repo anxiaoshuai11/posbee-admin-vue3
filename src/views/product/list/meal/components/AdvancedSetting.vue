@@ -246,7 +246,8 @@ export default {
                             list.push(obj)
                         }
                     })
-                    item.printerNumsText = list.join('、')
+                    // item.printerNumsText = list.join('、')
+                    this.$set(item, 'printerNumsText', list.join('、'))
                 }
                 return item
             })
