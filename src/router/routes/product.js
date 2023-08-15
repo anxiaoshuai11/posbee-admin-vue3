@@ -15,17 +15,7 @@ export default [
         component: () => import('@/views/product/recommend/index.vue'),
         meta: {
             resource: 'product-recommend',
-            contentClass: 'bg-FAFAFA',
-            // breadcrumb: [
-            //   {
-            //     text: 'menu',
-            //     to: '/product'
-            //   },
-            //   {
-            //     text: 'menuRecommend',
-            //     active: true
-            //   }
-            // ]
+            contentClass: 'bg-FAFAFA'
         }
     },
     {
@@ -34,17 +24,7 @@ export default [
         component: () => import('@/views/product/list/index.vue'),
         meta: {
             resource: 'product-list',
-            contentClass: 'bg-FAFAFA',
-            // breadcrumb: [
-            //   {
-            //     text: 'menu',
-            //     to: '/product'
-            //   },
-            //   {
-            //     text: 'menuManageList',
-            //     active: true
-            //   }
-            // ]
+            contentClass: 'bg-FAFAFA'
         }
     },
     {
@@ -53,17 +33,7 @@ export default [
         component: () => import('@/views/product/sales/index.vue'),
         meta: {
             resource: 'product-sales',
-            contentClass: 'bg-FAFAFA',
-            // breadcrumb: [
-            //   {
-            //     text: 'menu',
-            //     to: '/product'
-            //   },
-            //   {
-            //     text: 'saleClass',
-            //     active: true
-            //   }
-            // ]
+            contentClass: 'bg-FAFAFA'
         }
     }
 ]

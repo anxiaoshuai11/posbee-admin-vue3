@@ -5,13 +5,7 @@ export default [
         component: () => import('@/views/pay/home/index.vue'),
         meta: {
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-            // breadcrumb: [
-            //     {
-            //         text: 'pay',
-            //         active: true
-            //     }
-            // ]
+            contentClass: 'bg-f5f5f5'
         }
     },
     /**
@@ -27,13 +21,7 @@ export default [
         component: () => import('@/views/pay/index.vue'),
         meta: {
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-            // breadcrumb: [
-            //     {
-            //         text: 'pay',
-            //         to: '/pay'
-            //     }
-            // ]
+            contentClass: 'bg-f5f5f5'
         },
     },
 

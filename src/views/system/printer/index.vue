@@ -1,13 +1,21 @@
 <template>
-    <div class="default-card pb-20">
-        <div class="py-24 px-40 d-flex align-items-center justify-content-between">
+    <div>
+        <div class="d-flex align-items-center justify-content-between">
             <SubTitle title="打印设置" remark="打印方案新建成功后，请到门店Pad端绑定打印机"/>
             <b-button class="" variant="primary" @click="$refs.ActionModal.visible = true">
                 <feather-icon icon="PlusIcon" size="14"/>
                 <span class="ml-8">新建打印方案</span>
             </b-button>
         </div>
-        <div class="line"></div>
+    <div class="default-card pb-20 mt-1">
+        <!-- <div class="py-24 px-40 d-flex align-items-center justify-content-between">
+            <SubTitle title="打印设置" remark="打印方案新建成功后，请到门店Pad端绑定打印机"/>
+            <b-button class="" variant="primary" @click="$refs.ActionModal.visible = true">
+                <feather-icon icon="PlusIcon" size="14"/>
+                <span class="ml-8">新建打印方案</span>
+            </b-button>
+        </div>
+        <div class="line"></div> -->
         <Search v-model="searchForm" @search="productPrintingList"></Search>
         <b-table
             class="mt-20"
@@ -44,6 +52,7 @@
         <!--标签打印方案-->
         <TagPopup ref="TagPopup"></TagPopup>
     </div>
+</div>
 </template>
 
 <script>

@@ -21,7 +21,7 @@ export default [
         name: 'apps-users-view',
         component: () => import('@/views/apps/user/users-view/UsersView.vue'),
         meta: {
-            pageTitle: 'customer',
+            // pageTitle: 'customer',
         },
     },
     {

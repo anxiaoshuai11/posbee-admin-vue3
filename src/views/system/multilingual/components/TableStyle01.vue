@@ -133,7 +133,7 @@ export default {
                 }
                 result[key].push(item)
                 return result
-            })
+            }, [])
             return b
         },
         onKeyup(rowId, colId, cellId, val, invalid) {
