@@ -135,16 +135,18 @@
                                 <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
                                 <b-td>{{ '$' + parseFloat((formData.modifierAmount / 100).toFixed(10)) }}</b-td>
                             </b-tr>
-                            <b-tr>
+                            <template>
                                 <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0">
-                                    <b-td class="text-right"> {{ singleTax }} </b-td>
-                                    <b-td>{{ '$' + parseFloat((formData.taxFee / 100).toFixed(10)) }}</b-td>
+                                    <b-tr v-for="(tax, index) in formData.taxFeeVOList" :key="index">
+                                        <b-td class="text-right">{{ tax.taxName }} ({{ parseFloat((tax.rate * 100).toFixed(10)) }}%)</b-td>
+                                        <b-td>{{ '$' + parseFloat((tax.taxFee / 100).toFixed(10)) }}</b-td>
+                                    </b-tr>
                                 </template>
                                 <template v-else>
                                     <b-td class="text-right">{{ this.$t('tax') }}</b-td>
                                     <b-td>{{ '$' + parseFloat((formData.taxFee / 100).toFixed(10)) }}</b-td>
                                 </template>
-                            </b-tr>
+                            </template>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('tip') }}</b-td>
                                 <b-td>{{ '$' + parseFloat((formData.tip / 100).toFixed(10)) }}</b-td>
@@ -258,15 +260,15 @@ export default {
     filters: {
         formatAMPM
     },
-    computed: {
-        singleTax() {
-            let taxPrice = this.formData.taxFeeVOList.map(item => {
-                let str = `${item.taxName}(${parseFloat((item.rate * 100).toFixed(10))}%)`
-                return str
-            })
-            return taxPrice.join('')
-        }
-    }
+    // computed: {
+    //     singleTax() {
+    //         let taxPrice = this.formData.taxFeeVOList.map(item => {
+    //             let str = `${item.taxName}(${parseFloat((item.rate * 100).toFixed(10))}%)`
+    //             return str
+    //         })
+    //         return taxPrice.join('')
+    //     }
+    // }
 }
 
 
