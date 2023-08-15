@@ -21,7 +21,10 @@ export default {
             name: '',
             mobile: 0,
             total: 0,
-            userId: null
+            userId: null,
+            orderType: undefined,
+            startTime: 0,
+            endTime: 0
         }
     },
     getters: {},
