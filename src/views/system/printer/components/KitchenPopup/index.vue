@@ -3,6 +3,7 @@
         style="background-color: #ffffff"
         :visible.sync="visible"
         :title="sliderTitle"
+        :canShowConfirm="false"
     >
         <b-row class="d-flex justify-content-center mt-12">
             <b-col lg="10" md="10" sm="12">
