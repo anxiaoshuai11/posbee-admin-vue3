@@ -3,7 +3,7 @@
         <MaskMenu :options="menuOptions"/>
         <div class="w-full">
             <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
-                <SubTitle :title="$t('mealAnalysis')"></SubTitle>
+                <SubTitle :title="$t('mealAnalysis')" back-router="report"></SubTitle>
                 <el-button type="success" @click="exportMealAnalysis">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>

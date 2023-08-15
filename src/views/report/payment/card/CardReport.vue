@@ -3,7 +3,7 @@
         <MaskMenu :options="menuOptions"/>
         <div class="default-card w-full">
             <div class="p-md-40 p-lg-20 w-full">
-                <SubTitle :title="$t('cardReport')"></SubTitle>
+                <SubTitle :title="$t('cardReport')" back-router="report"></SubTitle>
             </div>
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex">
                 <template slot="right" v-if="activeIndex === 0">
