@@ -1,6 +1,6 @@
 <template>
   <section>
-    <b-table class="mt-40" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
+    <b-table :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
       no-sort-reset no-local-sorting hover :empty-text="$t('tableNoData')">
       <template v-slot:head(check)="{ item }">
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
