@@ -42,7 +42,7 @@
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 3 || formData.orderType === 4">
-                    <b-form-group :label="$t('pickupTime')" label-cols-md="3">
+                    <b-form-group :label="$t('pickupTime')" :label-cols-md="colsMd">
                         <div class="mt-half" v-if="formData.estimatesTime">
                             {{ formData.estimatesTime | formatAMPM() }}</div>
                     </b-form-group>
