@@ -167,3 +167,20 @@ export const foregroundTicket = {
         all_slider: 50
     }
 }
+//小票图片
+export const forReceiptImageOptions = {
+    checked: true,
+    instructions: '扫描二维码下载App 官网地址：http://POSBEE.com',
+    imageUrl: null
+}
+//底部文案
+export const forBottomTextOptions = {
+    checked: true,
+    instructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.'
+}
+export const forPrintedOptions = {
+    //打印时间
+    printerTime: true,
+    //打印机名称
+    printerName: true,
+}

@@ -256,6 +256,8 @@
     import {mapState} from 'vuex'
     import {receiptList} from '@/dictionary/printer'
     import {typeOption, diningStyleOption, cueToneOption, copiesOption} from '@/dictionary/printer'
+    import {forReceiptImageOptions, forBottomTextOptions, forPrintedOptions} from '@/dictionary/template/foregroundTicket'
+    import {kitReceiptImageOptions, kitBottomTextOptions, kitPrintedOptions} from '@/dictionary/template/kitchenTicket'
 
     export default {
         components: {
@@ -353,7 +355,6 @@
                     const {
                         schemeType
                     } = this
-
                     let extendJson = this.submitParams?.extendJson || {}
                     extendJson.cueTone = this.cueTone
                     extendJson.copies = this.copies
@@ -364,6 +365,20 @@
                     extendJson.orderOnlinePrinter = this.orderOnlinePrinter
                     extendJson.pictureMode = this.pictureMode
                     extendJson.singlePrint = this.singlePrint
+                    if(!this.isEdit) {
+                        //新建的时候提交默认值
+                        if(schemeType?.value === 1) {
+                            //前台页脚默认配置
+                            extendJson.receiptImageObj = forReceiptImageOptions
+                            extendJson.bottomTextObj = forBottomTextOptions
+                            extendJson.printed = forPrintedOptions
+                        }else {
+                            //后厨页脚默认配置
+                            extendJson.receiptImageObj = kitReceiptImageOptions
+                            extendJson.bottomTextObj = kitBottomTextOptions
+                            extendJson.printed = kitPrintedOptions
+                        }
+                    }
 
                     let dingStyleIds = JSON.stringify(this.diningStyle?.map(item => {
                         return item.value

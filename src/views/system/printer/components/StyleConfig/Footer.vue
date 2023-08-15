@@ -72,14 +72,14 @@
                 //小票图片
                 receiptImageObj: {
                     checked: true,
-                    instructions: '扫描二维码下载App 官网地址：http://POSBEE.com',
+                    instructions: null,
                     imageUrl: null
                 },
                 fileList: [],
                 //底部文案
                 bottomTextObj: {
                     checked: true,
-                    instructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.'
+                    instructions: null
                 },
                 printed: {
                     //打印时间
@@ -151,6 +151,7 @@
             },
             bottomTextObj: {
                 handler(newVal) {
+                    console.log("=newVal==", newVal)
                     this.$bus.$emit('updateTicketConfig', 'footer', {
                         bottomText: newVal.checked,
                         bottomTextInstructions:  newVal.instructions
