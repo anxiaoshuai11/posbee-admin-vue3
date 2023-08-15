@@ -10,7 +10,7 @@
                  :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting @sort-changed="sortingChanged"
         >
             <template #cell(username)="{ item }">
-                {{ item.userId ? item.username : $t('guest') }} ({{!item.userId && $t('contactMobile')+':'}}{{ item.mobile }})
+                {{ item.userId ? item.username : $t('guest') }} ({{!item.userId ? $t('contactMobile')+':':''}}{{ item.mobile }})
             </template>
             <template v-slot:head(saleNum)="data">
                 <TextPopoverTips :label="data.label" value="customOrderQuantityTips"

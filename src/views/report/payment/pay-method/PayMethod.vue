@@ -3,7 +3,7 @@
         <MaskMenu :options="menuOptions"/>
         <div class="w-full">
             <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
-                <SubTitle :title="$t('paymentMethod')"></SubTitle>
+                <SubTitle :title="$t('paymentMethod')" back-router="report"></SubTitle>
                 <el-button type="success" @click="exportPayMethod">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
@@ -13,21 +13,7 @@
                         <b-col cols="16">
                             <!--时间-->
                             <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
-                                <div class="flex-row align-items-center">
-                                    <!--开始日期 / 结束日期-->
-                                    <el-date-picker
-                                        v-model="datePicker"
-                                        type="datetimerange"
-                                        style="width: 460px"
-                                        align="right"
-                                        ref="datePicker"
-                                        :start-placeholder="$t('startDate')"
-                                        :end-placeholder="$t('endDate')"
-                                        format="yyyy-MM-dd hh:mm:ss A"
-                                        :default-time="['00:00:00', '23:59:59']"
-                                    />
-                                    <v-select style="width: 110px" v-model="shortcutValue" label="label" :options="shortcuts" :clearable="false" />
-                                </div>
+                                <ShortcutDatePicker ref="shortcutDatePicker" :date-picker.sync="datePicker" :shortcuts="shortcuts"/>
                             </b-form-group>
                         </b-col>
                         <b-col>
@@ -126,7 +112,7 @@
 
 <script>
 import { shortcuts, reportOption } from '../../option'
-import { formatAMPM } from '@/utils/time'
+import { formatAMPM, timeCount } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
@@ -136,9 +122,11 @@ import {
 } from '@/api/modules/report'
 import PayPie from '@/views/report/payment/pay-method/components/PayPie.vue'
 import PayLine from '@/views/report/payment/pay-method/components/PayLine.vue'
+import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue'
 
 export default {
     components: {
+        ShortcutDatePicker,
         TextPopoverTips,
         PayPie,
         PayLine
@@ -156,7 +144,6 @@ export default {
                 value: item.value,
                 time: item.getTime(),
             }))),
-            shortcutValue: this.$t('mouth'),
             totalText: this.$t('total'),
             storePayText: this.$t('storePay'),
             cardPointText: this.$t('CardPoint'),
@@ -202,8 +189,6 @@ export default {
             ],
             random: 0,
             xAxisData: [],
-            dateWatch: true,
-            shortcutWatch: true
         }
     },
     methods: {
@@ -218,12 +203,8 @@ export default {
         },
         resetSearchBtn() {
             this.keyword = ''
-            this.shortcutValue = {
-                label: this.$t('mouth'),
-                value: 'mouth',
-                time: this.getNowMouth(),
-            }
-            this.datePicker = this.getNowMouth()
+            this.$refs.shortcutDatePicker.setShortcutValue(this.shortcuts[5])
+            this.$refs.shortcutDatePicker.setDataValue(this.getNowMouth())
             this.mealType = { label: this.$t('all') }
             this.getPaymentData()
         },
@@ -288,55 +269,22 @@ export default {
         }
     },
     created() {
-        this.getPaymentData()
-    },
-    watch: {
-        shortcutValue(newVal){
-            if(this.dateWatch){
-                this.shortcutWatch=false
-                this.datePicker=newVal.time
-                if(newVal.value==='diy'){
-                    //确保值更新后在聚焦
-                    setTimeout(()=>{
-                        this.$refs.datePicker.focus()
-                    },500)
-                }
-                // 联动时防止进行二次更新
-                setTimeout(()=>{
-                    this.shortcutWatch=true
-                },500)
-            }
-        },
-        datePicker(newVal){
-            if (this.shortcutWatch){
-                this.dateWatch=false
-                let isDiy=true
-                this.shortcuts.forEach((item)=>{
-                    if(item.time.length>0 && item.time[0].getTime()-newVal[0].getTime()===0 && item.time[1].getTime()-newVal[1].getTime()===999){
-                        this.shortcutValue={ label: item.label }
-                        isDiy=false
-                    }
-                })
-                if(isDiy) this.shortcutValue={ label: this.$t('diy') }
-                this.datePicker=newVal
-                // 联动时防止进行二次更新
-                setTimeout(()=>{
-                    this.dateWatch=true
-                },500)
-            }
-        }
+        this.$nextTick(()=>{
+            this.$refs.shortcutDatePicker.setShortcutValue(this.shortcuts[5])
+            this.getPaymentData()
+        })
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         startTime() {
-            if (this.datePicker?.length) {
-                return this.datePicker[0]?.getTime()
+            if (this.$refs.shortcutDatePicker.dateValue?.length) {
+                return this.$refs.shortcutDatePicker.dateValue[0]?.getTime()
             }
             return null
         },
         endTime() {
-            if (this.datePicker?.length) {
-                return this.datePicker[1]?.getTime()
+            if (this.$refs.shortcutDatePicker.dateValue?.length) {
+                return this.$refs.shortcutDatePicker.dateValue[1]?.getTime()
             }
             return null
         },

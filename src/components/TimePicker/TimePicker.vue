@@ -169,9 +169,9 @@
   .picker{
     /*width: 200px;*/
     height: 42px;
-    border: 1px solid #d8d6de;
-    border-radius: 0.35rem;
+    border-radius: 0.5rem;
     background-color: #fff;
+    border:1px solid #333;
     .numInputWrp{
       width: 40%;
       height: 100%;

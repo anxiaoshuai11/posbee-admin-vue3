@@ -24,11 +24,21 @@
             remark: {
                 type: String,
                 default: ''
+            },
+            backRouter: {
+                type: String,
+                default: ''
             }
         },
         methods: {
             goBackFun() {
-                this.$router.go(-1)
+                if(this.backRouter!==''){
+                    this.$router.push({
+                        name:this.backRouter
+                    })
+                }else {
+                    this.$router.go(-1)
+                }
             }
         }
     }

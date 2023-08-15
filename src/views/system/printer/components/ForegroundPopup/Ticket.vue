@@ -40,11 +40,11 @@
                     <div class="canvas--order--way">
                         <div v-show="order.orderSort" :style="setFontSize(order.size_2)">#1</div>
                         <div v-show="order.ticketNum" :style="setFontSize(order.size_2)">DE001</div>
-                        <div class="text-right" :style="setFontSize(order.size_2)">
-                            <span v-show="order.orderType">Delivery</span>
+                        <div class="text-right" v-show="order.orderType" :style="setFontSize(order.size_2)">
+                            <span v-for="(way, index) in orderTypeList" :key="index">{{way}}</span>
                         </div>
                     </div>
-                    <div class="canvas--order--channel" >
+                    <div class="canvas--order--channel">
                         <div v-if="order.channel">
                             <span v-show="defaultLang === 'zh_hans'" :style="setFontSize(order.zh_hans_size_1)">在线点餐</span>
                             <span v-show="defaultLang === 'en'" :style="setFontSize(order.en_size_1)">Online</span>
@@ -307,7 +307,7 @@
         },
         computed: {
             ...mapState('user', ['merchantDetail']),
-            ...mapState('printer', ['submitParams', 'schemeDetail']),
+            ...mapState('printer', ['submitParams', 'schemeDetail', 'orderTypeLanguage']),
             payShowPart() {
                 const {pay} = this
                 return !(!pay.orderSn && !pay.payStatus && !pay.payType && !pay.barCode)
@@ -325,6 +325,16 @@
             //简体中文
             zhHans() {
                 return this.ticketLanguage.some(item => item.tCode === 'zh_hans')
+            },
+            //就餐方式
+            orderTypeList() {
+                let list = []
+                this.ticketLanguage.map(item => {
+                    if(item.code !== 'all') {
+                        list.push(this.orderTypeLanguage[item.id])
+                    }
+                })
+                return list.filter(label => label)
             }
         },
         watch: {

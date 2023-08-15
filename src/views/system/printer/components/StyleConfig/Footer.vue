@@ -1,8 +1,8 @@
 <template>
     <AppCollapse>
-        <AppCollapseItem isVisible @visible="visibleChange">
+        <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <AppCollapseHeader title="页脚" :contraction="contraction"></AppCollapseHeader>
+                <CollapseHeader title="页脚" :contraction="contraction"></CollapseHeader>
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
@@ -51,7 +51,7 @@
 </template>
 
 <script>
-    import AppCollapseHeader from './AppCollapseHeader'
+    import CollapseHeader from './CollapseHeader'
     import {blankOptions} from '@/dictionary/printer'
     import {mapState} from 'vuex'
     export default {
@@ -62,12 +62,13 @@
             }
         },
         components: {
-            AppCollapseHeader
+            CollapseHeader
         },
         data() {
             this.blankOptions = blankOptions
             return {
                 contraction: true,
+                defaultVisible: true,
                 //小票图片
                 receiptImageObj: {
                     checked: true,
@@ -96,19 +97,29 @@
             ...mapState('printer', ['submitParams', 'schemeDetail']),
         },
         watch: {
-            schemeDetail: {
-                handler(newVal) {
-                    //编辑回填
-                    const {extendJson} = newVal
-                    if(extendJson?.receiptImageObj) {
-                        this.receiptImageObj = extendJson.receiptImageObj
+            schemeDetail(newVal) {
+                //编辑回填
+                const {extendJson} = newVal
+                if(extendJson?.receiptImageObj) {
+                    this.receiptImageObj = extendJson.receiptImageObj
+                }
+                if(extendJson?.printed) {
+                    this.printed = extendJson.printed
+                }
+                if(extendJson?.bottomTextObj) {
+                    this.bottomTextObj = extendJson.bottomTextObj
+                }
+                //判断是否需要折叠
+                const {receiptImageObj, bottomTextObj, printed} = this
+                let visible = true
+                for(let key in printed) {
+                    if(!printed[key]) {
+                        visible = false
                     }
-                    if(extendJson?.printed) {
-                        this.printed = extendJson.printed
-                    }
-                    if(extendJson?.bottomTextObj) {
-                        this.bottomTextObj = extendJson.bottomTextObj
-                    }
+                }
+                if(!receiptImageObj.checked && !bottomTextObj.checked && visible) {
+                    this.contraction = false
+                    this.defaultVisible = false
                 }
             },
             fileList(newVal) {

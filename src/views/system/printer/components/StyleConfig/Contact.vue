@@ -2,7 +2,7 @@
     <AppCollapse>
         <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <AppCollapseHeader title="联系信息" :contraction="contraction"></AppCollapseHeader>
+                <CollapseHeader title="联系信息" :contraction="contraction"></CollapseHeader>
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12" class="d-flex">
@@ -22,7 +22,7 @@
 </template>
 
 <script>
-    import AppCollapseHeader from './AppCollapseHeader'
+    import CollapseHeader from './CollapseHeader'
     import {userOptions} from '@/dictionary/printer'
     import {mapState} from 'vuex'
     export default {
@@ -33,7 +33,7 @@
             }
         },
         components: {
-            AppCollapseHeader
+            CollapseHeader
         },
         data() {
             this.userOptions = userOptions
@@ -54,7 +54,7 @@
                     //编辑回填
                     this.userChecked = extendJson.userChecked
                     //如果选中的联系信息为空，则默认收起
-                    if(newVal.type === 2 && extendJson.userChecked?.length === 0) {
+                    if(extendJson.userChecked?.length === 0) {
                         this.defaultVisible = false
                         this.contraction = false
                     }else {

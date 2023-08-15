@@ -1,8 +1,8 @@
 <template>
     <AppCollapse>
-        <AppCollapseItem isVisible @visible="visibleChange">
+        <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <AppCollapseHeader title="餐品信息" :contraction="contraction"></AppCollapseHeader>
+                <CollapseHeader title="餐品信息" :contraction="contraction"></CollapseHeader>
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
@@ -30,7 +30,7 @@
 </template>
 
 <script>
-    import AppCollapseHeader from './AppCollapseHeader'
+    import CollapseHeader from './CollapseHeader'
     import {mealOptions} from '@/dictionary/printer'
     import {mapState} from 'vuex'
     export default {
@@ -41,13 +41,14 @@
             }
         },
         components: {
-            AppCollapseHeader
+            CollapseHeader
         },
         data() {
             this.mealOptions = mealOptions
             this.defaultMeal =  mealOptions.map(item => item.value)
             return {
                 contraction: true,
+                defaultVisible: true,
                 mealChecked: [],
             }
         },
@@ -70,15 +71,16 @@
             }
         },
         watch: {
-            schemeDetail: {
-                handler(newVal) {
-                    const {extendJson} = newVal
-                    if(extendJson?.mealChecked) {
-                        //编辑回填
-                        this.mealChecked = extendJson.mealChecked
-                    }
-                },
-                deep: true
+            schemeDetail(newVal) {
+                const {extendJson} = newVal
+                if(extendJson?.mealChecked) {
+                    //编辑回填
+                    this.mealChecked = extendJson.mealChecked
+                }
+                if(!this.mealChecked.length) {
+                    this.defaultVisible = false
+                    this.contraction = false
+                }
             },
             mealChecked(newVal) {
                 let extendJson = this.submitParams?.extendJson || {}

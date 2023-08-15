@@ -1,8 +1,8 @@
 <template>
     <AppCollapse>
-        <AppCollapseItem isVisible @visible="visibleChange">
+        <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <AppCollapseHeader title="订单信息" :contraction="contraction"></AppCollapseHeader>
+                <CollapseHeader title="订单信息" :contraction="contraction"></CollapseHeader>
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
@@ -59,7 +59,7 @@
 </template>
 
 <script>
-    import AppCollapseHeader from './AppCollapseHeader'
+    import CollapseHeader from './CollapseHeader'
     import {orderOptions, priceOptions, barCodeOptions} from '@/dictionary/printer'
     import {mapState} from 'vuex'
 
@@ -71,7 +71,7 @@
             }
         },
         components: {
-            AppCollapseHeader
+            CollapseHeader
         },
         data() {
             this.orderOptions = orderOptions
@@ -83,12 +83,13 @@
             this.defaultBarCode = barCodeOptions.map(item => item.value)
             return {
                 contraction: true,
+                defaultVisible: true,
                 //订单信息
                 orderChecked: [],
                 //价格信息
                 priceChecked: [],
                 //订单条形码
-                barCodeChecked: []
+                barCodeChecked: [],
             }
         },
         computed: {
@@ -125,21 +126,22 @@
             }
         },
         watch: {
-            schemeDetail: {
-                handler(newVal) {
-                    const {extendJson} = newVal
-                    if(extendJson?.orderChecked) {
-                        //编辑回填
-                        this.orderChecked = extendJson.orderChecked
-                    }
-                    if(extendJson?.priceChecked) {
-                        this.priceChecked = extendJson.priceChecked
-                    }
-                    if(extendJson?.barCodeChecked) {
-                        this.barCodeChecked = extendJson.barCodeChecked
-                    }
-                },
-                deep: true
+            schemeDetail(newVal) {
+                const {extendJson} = newVal
+                if(extendJson?.orderChecked) {
+                    //编辑回填
+                    this.orderChecked = extendJson.orderChecked
+                }
+                if(extendJson?.priceChecked) {
+                    this.priceChecked = extendJson.priceChecked
+                }
+                if(extendJson?.barCodeChecked) {
+                    this.barCodeChecked = extendJson.barCodeChecked
+                }
+                if(!this.orderChecked.length && !this.priceChecked.length && !this.barCodeChecked.length) {
+                    this.contraction = false
+                    this.defaultVisible = false
+                }
             },
             orderChecked(newVal) {
                 let extendJson = this.submitParams?.extendJson || {}

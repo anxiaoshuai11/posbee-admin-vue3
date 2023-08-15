@@ -3,7 +3,7 @@
         <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
-                <SubTitle :title="$t('menuLeaderboard')"></SubTitle>
+                <SubTitle :title="$t('menuLeaderboard')" back-router="report"></SubTitle>
                 <el-button type="success" @click="exportMenuRank">{{$t('export')}}</el-button>
             </div>
             <div class="line"></div>
@@ -13,21 +13,7 @@
                         <b-col cols="16">
                             <!--时间-->
                             <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
-                                <div class="flex-row align-items-center">
-                                    <!--开始日期 / 结束日期-->
-                                    <el-date-picker
-                                        v-model="datePicker"
-                                        type="datetimerange"
-                                        style="width: 460px"
-                                        align="right"
-                                        ref="datePicker"
-                                        :start-placeholder="$t('startDate')"
-                                        :end-placeholder="$t('endDate')"
-                                        format="yyyy-MM-dd hh:mm:ss A"
-                                        :default-time="['00:00:00', '23:59:59']"
-                                    />
-                                    <v-select style="width: 110px" v-model="shortcutValue" label="label" :options="shortcuts" :clearable="false" />
-                                </div>
+                                <ShortcutDatePicker ref="shortcutDatePicker" :date-picker.sync="datePicker" :shortcuts="shortcuts"/>
                             </b-form-group>
                         </b-col>
                         <b-col>
@@ -53,12 +39,12 @@
                     </b-row>
                 </b-form>
             </div>
-            <div class="default-card p-md-40 p-lg-20 w-full mt-16">
-                <MealSaleTop :key="random" ref="meal" :end-time="endTime"
+            <div class="default-card p-md-40 p-lg-20 w-full mt-16" v-if="isMounted">
+                <MealSaleTop :key="'meal'+random" ref="meal" :end-time="endTime"
                              :start-time="startTime"  :order-type="mealtype"/>
-                <TasteSaleTop :key="random" ref="taste" :end-time="endTime"
+                <TasteSaleTop :key="'taste'+random" ref="taste" :end-time="endTime"
                               :start-time="startTime"  :order-type="mealtype"/>
-                <SaleClassTop :key="random" ref="saleClass" :end-time="endTime"
+                <SaleClassTop :key="'saleClass'+random" ref="saleClass" :end-time="endTime"
                               :start-time="startTime"  :order-type="mealtype"/>
             </div>
             <MealDetailPopup />
@@ -80,9 +66,10 @@ import TasteDetailPopup from '@/views/report/components/TasteDetailPopup.vue'
 import SaleClassTop from '@/views/report/menu/menu-leader/components/SaleClassTop.vue'
 import TasteSaleTop from '@/views/report/menu/menu-leader/components/TasteSaleTop.vue'
 import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue'
+import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue'
 
 export default {
-    components: { TasteDetailPopup, MealDetailPopup, CardType, SaleClassTop, TasteSaleTop, MealSaleTop },
+    components: { ShortcutDatePicker, TasteDetailPopup, MealDetailPopup, CardType, SaleClassTop, TasteSaleTop, MealSaleTop },
     mixins: [orderAllStatus],
     data() {
         return {
@@ -96,17 +83,15 @@ export default {
                 value: item.value,
                 time: item.getTime(),
             }))),
-            shortcutValue: this.$t('today'),
             random: 0,
-            dateWatch: true,
-            shortcutWatch: true
+            isMounted: false
         }
     },
     methods: {
         formatAMPM,
         resetSearchBtn(){
-            this.shortcutValue = this.shortcuts[0]
-            this.datePicker=timeCount(0,1)
+            this.$refs.shortcutDatePicker.setShortcutValue(this.shortcuts[0])
+            this.$refs.shortcutDatePicker.setDataValue(timeCount(0, 1))
             this.mealType={ label: this.$t('all') }
             this.random=Math.random()
         },
@@ -127,53 +112,22 @@ export default {
             })
         }
     },
-    watch: {
-        shortcutValue(newVal){
-            if(this.dateWatch){
-                this.shortcutWatch=false
-                this.datePicker=newVal.time
-                if(newVal.value==='diy'){
-                    //确保值更新后在聚焦
-                    setTimeout(()=>{
-                        this.$refs.datePicker.focus()
-                    },500)
-                }
-                // 联动时防止进行二次更新
-                setTimeout(()=>{
-                    this.shortcutWatch=true
-                },500)
-            }
-        },
-        datePicker(newVal){
-            if (this.shortcutWatch){
-                this.dateWatch=false
-                let isDiy=true
-                this.shortcuts.forEach((item)=>{
-                    if(item.time.length>0 && item.time[0].getTime()-newVal[0].getTime()===0 && item.time[1].getTime()-newVal[1].getTime()===999){
-                        this.shortcutValue={ label: item.label }
-                        isDiy=false
-                    }
-                })
-                if(isDiy) this.shortcutValue={ label: this.$t('diy') }
-                this.datePicker=newVal
-                // 联动时防止进行二次更新
-                setTimeout(()=>{
-                    this.dateWatch=true
-                },500)
-            }
-        }
+    created() {
+        this.$nextTick(()=>{
+            this.isMounted=true
+        })
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         startTime() {
-            if (this.datePicker?.length) {
-                return this.datePicker[0]?.getTime()
+            if (this.$refs.shortcutDatePicker.dateValue?.length) {
+                return this.$refs.shortcutDatePicker.dateValue[0]?.getTime()
             }
             return null
         },
         endTime() {
-            if (this.datePicker?.length) {
-                return this.datePicker[1]?.getTime()
+            if (this.$refs.shortcutDatePicker.dateValue?.length) {
+                return this.$refs.shortcutDatePicker.dateValue[1]?.getTime()
             }
             return null
         },
