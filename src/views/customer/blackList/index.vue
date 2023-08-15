@@ -1,58 +1,61 @@
 <template>
-  <div class="default-card pb-24">
-    <div class="w-100 px-40 pt-40 d-flex justify-content-between">
+  <div>
+    <div class="w-100 d-flex justify-content-between">
       <SubTitle :title="$t('blackList')"></SubTitle>
       <div>
-        <b-button class="mr-2" size="md" variant="primary"
-          @click="$refs.addModal.isAddModal = true">{{ $t('addBlackList') }}</b-button>
+        <b-button class="mr-2" size="md" variant="primary" @click="$refs.addModal.isAddModal = true">{{ $t('addBlackList')
+        }}</b-button>
         <b-button size="md" variant="primary" @click="removeBtn(0)">{{ $t('removeBlackList') }}</b-button>
       </div>
     </div>
-    <!-- search form-->
-    <b-form class="px-40 pt-40">
-      <b-row>
-        <b-col class="d-flex align-items-center flex-wrap">
-          <!--手机号-->
-          <b-form-group :label="$t('mobile')" label-for="input-default">
-            <b-form-input v-model="mobile" :placeholder="$t('placeholder.inputMobile')" />
-          </b-form-group>
-          <div class="ml-lg-4 ml-md-1 ml-sm-0">
-            <!--查询-->
-            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
-              {{ $t('query') }}
-            </b-button>
-            <!--重置-->
-            <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{
-              $t('reset') }}
-            </b-button>
-          </div>
-        </b-col>
-      </b-row>
-    </b-form>
-    <!-- table -->
-    <b-table ref="blackListTable" class="position-relative" :items="tableData" responsive :fields="tableColumns"
-      primary-key="id" show-empty :empty-text="$t('tableNoData')">
-      <template v-slot:head(check)="{ item }">
-        <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
-      </template>
-      <template #cell(check)="{ item }">
-          <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
-      </template>
-      <template #cell(createTime)="{ item }">
-        <div class="ws-noWrp">
-          <div class="color333">{{ item.createTime | formatAMPM() }}</div>
-        </div>
-      </template>
-      <!-- Column: Actions -->
-      <template #cell(actions)="{ item }">
-        <b-button variant="flat-primary" class="p-0" @click="editbtn(item)">{{ $t('edit') }}</b-button>
-        <b-button variant="flat-primary" class="p-0 ml-24"
-          @click="removeBtn([item.id])">{{ $t('removeBlackList') }}</b-button>
-      </template>
-    </b-table>
-    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+    <div class="default-card pb-24 mt-1">
 
-    <AddModal ref="addModal" @confirm="confirmBtn"></AddModal>
+      <!-- search form-->
+      <b-form class="px-40 pt-20">
+        <b-row>
+          <b-col class="d-flex align-items-center flex-wrap">
+            <!--手机号-->
+            <b-form-group :label="$t('mobile')" label-for="input-default">
+              <b-form-input v-model="mobile" :placeholder="$t('placeholder.inputMobile')" />
+            </b-form-group>
+            <div class="ml-lg-4 ml-md-1 ml-sm-0">
+              <!--查询-->
+              <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
+                {{ $t('query') }}
+              </b-button>
+              <!--重置-->
+              <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{
+                $t('reset') }}
+              </b-button>
+            </div>
+          </b-col>
+        </b-row>
+      </b-form>
+      <!-- table -->
+      <b-table ref="blackListTable" class="position-relative mt-2" :items="tableData" responsive :fields="tableColumns"
+        primary-key="id" show-empty :empty-text="$t('tableNoData')">
+        <template v-slot:head(check)="{ item }">
+          <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+        </template>
+        <template #cell(check)="{ item }">
+          <b-form-checkbox v-model="tableChecked" :value="item.id"></b-form-checkbox>
+        </template>
+        <template #cell(createTime)="{ item }">
+          <div class="ws-noWrp">
+            <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+          </div>
+        </template>
+        <!-- Column: Actions -->
+        <template #cell(actions)="{ item }">
+          <b-button variant="flat-primary" class="p-0" @click="editbtn(item)">{{ $t('edit') }}</b-button>
+          <b-button variant="flat-primary" class="p-0 ml-24" @click="removeBtn([item.id])">{{ $t('removeBlackList')
+          }}</b-button>
+        </template>
+      </b-table>
+      <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+
+      <AddModal ref="addModal" @confirm="confirmBtn"></AddModal>
+    </div>
   </div>
 </template>
 <script>
@@ -64,7 +67,7 @@ import {
   customer_black_delete
 } from '@/api/modules/customer'
 import { formatAMPM } from '@/utils/time'
-import {tableCheck} from '@/mixins/tableCheck'
+import { tableCheck } from '@/mixins/tableCheck'
 import { mapState } from 'vuex'
 export default {
   components: {
