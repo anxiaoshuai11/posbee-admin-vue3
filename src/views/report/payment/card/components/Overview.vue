@@ -89,7 +89,7 @@
                 </table>
             </div>
         </div>
-        <div class="flex-row align-items-end">
+        <div class="flex-row align-items-end py-12">
             <div class="timeTitle">
                 {{ this.$t('cardType') }}{{ this.$t('paySituation') }}
                 ({{ formatAMPM(startTime, 'yyyy-MM-dd hh:mm AM/PM') }}
@@ -98,7 +98,7 @@
             <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
         </div>
         <CardPie :key="JSON.stringify(chartData)" :data="chartData"/>
-        <div class="flex-row pb-16">
+        <div class="flex-row py-20">
             <div>
                 <span>{{ this.$t('total') }}</span>
                 <span class="color695AFF pl-8">${{ this.data.totalAmount }}</span>
