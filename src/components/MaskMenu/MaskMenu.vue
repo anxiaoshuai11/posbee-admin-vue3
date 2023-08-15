@@ -11,6 +11,7 @@
                     <div
                         v-for="(item, index) in options"
                         :key="index"
+                        class="mb-20"
                     >
                         <div class="menu-one">
                             {{$t(`${item.menus.label}`)}}
