@@ -24,8 +24,8 @@
                 <!--菜单名称 下拉框-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2">
                     <b-form-group :label="$t('menu')">
-                        <v-select :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" v-model="form.menuId"
-                        label="name"  :options="menuOptions" class="w-100" :placeholder="$t('placeholder.selectmenu')" />
+                        <v-select :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" v-model="form.menuId" label="name"
+                            :options="menuOptions" class="w-100" :placeholder="$t('placeholder.selectmenu')" />
                     </b-form-group>
                 </b-col>
                 <!--餐品描述-->
@@ -60,7 +60,29 @@
             </b-row>
         </b-form>
 
-        <Tab :tabArr.sync="tabArr" :activeIndex.sync="meunTabIndex" class="mt-3" @update:activeIndex="tabchange"></Tab>
+        <!-- <TabButton :tabArr.sync="tabArr" :activeIndex.sync="meunTabIndex" class="mt-3" @update:activeIndex="tabchange"></TabButton> -->
+        <TabButtonDark :tab-data="tabArr" :active-index="meunTabIndex" class="mt-2" @change="changeTab"
+            @update:activeIndex="tabchange" />
+        <!-- <el-tabs v-model="meunTabIndex" type="card" @tab-click="changeTab" class="mt-2 pl-2">
+            <el-tab-pane :label="this.$t('menu')" name="0">
+                <MenuTableList ref="menutab"></MenuTableList>
+            </el-tab-pane>
+            <el-tab-pane :label="this.$t('menugroup')" name="1">
+                <MenuGroup ref="munugroup"></MenuGroup>
+            </el-tab-pane>
+            <el-tab-pane :label="this.$t('mealName')" name="2">
+                <MealTableList ref="mealtab"></MealTableList>
+            </el-tab-pane>
+            <el-tab-pane :label="this.$t('mealDes')" name="3">
+                <MealDesTabList ref="mealdes"></MealDesTabList>
+            </el-tab-pane>
+            <el-tab-pane :label="this.$t('mealStrate')" name="4">
+                <MealStrateTabList ref="mealstrate"></MealStrateTabList>
+            </el-tab-pane>
+            <el-tab-pane :label="this.$t('charge')" name="5">
+                <ChargingTabList ref="changing"></ChargingTabList>
+            </el-tab-pane>
+        </el-tabs> -->
 
         <!-- 菜单-->
         <MenuTableList ref="menutab" v-if="meunTabIndex === 0"></MenuTableList>
@@ -87,6 +109,7 @@ import MealDesTabList from './MealDesTab.vue'
 import MealStrateTabList from './MealStrategyTab.vue'
 import ChargingTabList from './ChargingTab.vue'
 import { mapState } from 'vuex'
+import TabButtonDark from '@/components/TabButtonDark/TabButtonDark.vue'
 export default {
     components: {
         MenuTableList,
@@ -94,18 +117,19 @@ export default {
         MealDesTabList,
         MealStrateTabList,
         MenuGroup,
-        ChargingTabList
+        ChargingTabList,
+        TabButtonDark
     },
     data() {
         return {
             form: {},
             tabArr: [
-                { text: this.$t('menu') },
-                { text: this.$t('menugroup') },
-                { text: this.$t('mealName') },
-                { text: this.$t('mealDes') },
-                { text: this.$t('mealStrate') },
-                { text: this.$t('charge') },
+                { title: this.$t('menu'), value: '0' },
+                { title: this.$t('menugroup'), value: '1' },
+                { title: this.$t('mealName'), value: '2' },
+                { title: this.$t('mealDes'), value: '3' },
+                { title: this.$t('mealStrate'), value: '4' },
+                { title: this.$t('charge'), value: '5' },
             ],
             meunTabIndex: 0,
             menuOptions: [],
@@ -140,7 +164,11 @@ export default {
         tabchange() {
             this.form = {}
             this.$store.commit('system/SET_QUERYPARAMS', {})
-        }
+        },
+        changeTab(val) {
+            this.meunTabIndex = val
+            console.log(this.meunTabIndex, 'this.meunTabIndex');
+        },
 
 
 

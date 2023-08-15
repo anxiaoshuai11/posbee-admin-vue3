@@ -50,7 +50,9 @@
                 //所有的餐品
                 allMealList: [],
                 //继承父级的餐品
-                printerExtendEnableMealList: []
+                printerExtendEnableMealList: [],
+                mealAddIds: [],
+                mealRemoveIds: [],
             }
         },
         computed: {
@@ -101,7 +103,6 @@
             schemeDetail: {
                 handler(newVal) {
                     this.printingAllMealList(newVal.assIds)
-
                 },
                 deep: true
             }
@@ -140,7 +141,9 @@
                     this.allMealList = mealList
                     this.$store.commit('printer/SUBMIT_PARAMS', {
                         assPrintingDTO: {
-                            mealIds: this.mealIdsChecked,
+                            // mealIds: this.mealIdsChecked,
+                            mealAddIds: [],
+                            mealRemoveIds: [],
                             materialIds: this.schemeDetail.materialIds
                         }
                     })
@@ -184,6 +187,54 @@
             },
             //餐品选中改变的事件
             mealCheckChangeFun(meal, menu) {
+                //独立配置不继承父级(需要联动勾选)
+                if(meal?.printerExtendEnable === 0) {
+                    //筛选出所有相同的餐品id的assId
+                    let list = this.allMealList.filter(item => {
+                        return item.id === meal.id
+                    })
+                    list = list.map(item => {
+                        return  item.assId
+                    })
+                    if(this.tableChecked.includes(meal.assId)) {
+                        //勾选
+                        this.tableChecked = [...this.tableChecked, ...list]
+                    }else {
+                        //取消勾选
+                        this.tableChecked = this.tableChecked.filter(assId => {
+                            return !list.includes(assId)
+                        })
+                    }
+                    return
+                }else {
+                    //继承父级
+                    //判断当前操作的meal是否是回填的数据
+                    if(this.defaultMealCheckedList.some(item => item.assId === meal.assId)) {
+                        if(this.tableChecked.includes(meal.assId)) {
+                            //勾选
+                            this.printerExtendEnableMealList = this.printerExtendEnableMealList.filter(item => {
+                                return item.assId !== meal.assId
+                            })
+                        }else {
+                            //取消勾选
+                            this.printerExtendEnableMealList.push(meal)
+                        }
+                    }else {
+
+
+                        //当前操作的对象是新的餐品
+                        if(this.tableChecked.includes(meal.assId)) {
+                            //取消勾选
+                            this.printerExtendEnableMealList.push(meal)
+                        }else {
+                            //勾选
+                            this.printerExtendEnableMealList = this.printerExtendEnableMealList.filter(item => {
+                                return item.assId !== meal.assId
+                            })
+                        }
+                    }
+                }
+
                 //如果所有餐品都选中了，则将菜单勾选
                 this.tableData = this.tableData.map(item => {
                     if(item.assId === menu.assId) {
@@ -191,45 +242,6 @@
                     }
                     return item
                 })
-
-                // if(this.tableChecked.includes(meal.assId)) {
-                //     //勾选,筛选出所有相同的餐品id的assId
-                //     let list = this.allMealList.filter(item => {
-                //         return item.id === meal.id
-                //     })
-                // }else {
-                //     //取消勾选
-                //
-                // }
-
-                //不继承父级
-                if(meal?.printerExtendEnable === 0) {
-                    return
-                }
-                //继承父级
-                //判断当前操作的meal是否是回填的数据
-                if(this.defaultMealCheckedList.some(item => item.assId === meal.assId)) {
-                    if(this.tableChecked.includes(meal.assId)) {
-                        //勾选
-                        this.printerExtendEnableMealList = this.printerExtendEnableMealList.filter(item => {
-                            return item.assId !== meal.assId
-                        })
-                    }else {
-                        //取消勾选
-                        this.printerExtendEnableMealList.push(meal)
-                    }
-                }else {
-                    //当前操作的对象是新的餐品
-                    if(this.tableChecked.includes(meal.assId)) {
-                        //取消勾选
-                        this.printerExtendEnableMealList.push(meal)
-                    }else {
-                        //勾选
-                        this.printerExtendEnableMealList = this.printerExtendEnableMealList.filter(item => {
-                            return item.assId !== meal.assId
-                        })
-                    }
-                }
             },
             //校验是否是继承父级的
             checkPrinterExtendEnable(callback) {

@@ -1,10 +1,10 @@
 <template>
     <div>
+        <div class="w-100">
+            <SubTitle :title="$t('preManagement')"></SubTitle>
+        </div>
         <div class="default-card">
-            <div class="w-100 px-40 pt-40">
-                <SubTitle :title="$t('preManagement')"></SubTitle>
-            </div>
-            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3">
+            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-1">
                 <template slot="right">
                     <!--预约URL-->
                     <b-button size="sm" variant="primary" @click="copyFun">{{$t('reservationURL')}}</b-button>

@@ -1,10 +1,10 @@
 <template>
     <div>
-        <div class="default-card">
-            <div class="w-100 px-40 pt-40">
-                <SubTitle :title="$t('pay')"></SubTitle>
-            </div>
-            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-3"></Tab>
+        <div class="w-100">
+            <SubTitle :title="$t('pay')"></SubTitle>
+        </div>
+        <div class="default-card mt-1">
+            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex"></Tab>
         </div>
 
         <!-- 支付方式 -->

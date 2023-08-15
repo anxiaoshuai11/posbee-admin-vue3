@@ -9,7 +9,7 @@
             </div>
             <div class="title">{{title}}</div>
         </div>
-        <div class="color999 pl-40">{{remark}}</div>
+        <div class="color999 pl-40" style="margin-top: 0.5rem;">{{remark}}</div>
     </section>
 </template>
 

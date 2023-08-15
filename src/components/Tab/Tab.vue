@@ -1,5 +1,5 @@
 <template>
-    <b-row class="m-0 tabWrp pb-12" :class="removePaddingXClass">
+    <b-row class="m-0 tabWrp pb-12 pt-20" :class="removePaddingXClass">
         <b-col lg="7" md="7" sm="12" class="d-flex" :class="removePaddingXClass">
             <div
                 ref="tab"

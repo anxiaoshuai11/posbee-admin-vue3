@@ -1,28 +1,18 @@
 <template>
     <div>
-        <!-- Table Container Card -->
-        <b-card no-body class="mb-0">
+        <div class="w-100 d-flex justify-content-between">
             <div>
-                <div class="w-100 px-40 pt-40">
-                    <SubTitle :title="$t('merchant')"></SubTitle>
-                </div>
-                <div class="m-2">
-                    <b-row>
-                        <b-col cols="12" md="12">
-                            <div class="d-flex align-items-center justify-content-end">
-                                <b-link :to="{ name: 'apps-merchant-add' }">
-                                    <b-button variant="primary">
-
-                                        <span class="text-nowrap">{{ $t('addMerchant') }}</span>
-                                    </b-button>
-                                </b-link>
-                            </div>
-                        </b-col>
-                    </b-row>
-                </div>
+                <SubTitle :title="$t('merchant')"></SubTitle>
             </div>
-
-
+            <div>
+                <b-link :to="{ name: 'apps-merchant-add' }">
+                    <b-button variant="primary">
+                        <span class="text-nowrap">{{ $t('addMerchant') }}</span>
+                    </b-button>
+                </b-link>
+            </div>
+        </div>
+        <b-card no-body class="mb-0 mt-1">
             <b-table ref="refUserListTable" class="position-relative" :items="merchantList" responsive
                 :fields="tableColumns" primary-key="id" show-empty :empty-text="$t('tableNoData')">
                 <!-- Column: User -->
@@ -136,7 +126,7 @@ export default {
             return this.$store.state.user.merchantList
         },
     },
-    mounted(){
+    mounted() {
         this.getMerchant()
     },
     methods: {

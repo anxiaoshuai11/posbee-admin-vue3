@@ -5,13 +5,7 @@ export default [
         component: () => import('@/views/system/home/index.vue'),
         meta: {
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-            // breadcrumb: [
-            //     {
-            //         text: 'system',
-            //         active: true
-            //     }
-            // ]
+            contentClass: 'bg-f5f5f5'
         }
     },
     {

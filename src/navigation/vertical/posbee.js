@@ -1,9 +1,9 @@
 export default [
-  {
-    title: 'Customer',
-    icon: 'UserIcon',
-    route: 'apps-users-list',
-  },
+  // {
+  //   title: 'Customer',
+  //   icon: 'UserIcon',
+  //   route: 'apps-users-list',
+  // },
   {
     title: 'Chat',
     route: 'apps-chat',

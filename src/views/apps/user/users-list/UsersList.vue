@@ -1,6 +1,6 @@
 <template>
-    <div class="default-card pb-24">
-        <div class="w-100 px-40 pt-40 d-flex justify-content-between">
+    <div>
+        <div class="w-100 d-flex justify-content-between">
             <SubTitle :title="$t('customerManagement')"></SubTitle>
             <div class="d-flex align-items-center justify-content-end">
                 <!--群发消息-->
@@ -12,16 +12,15 @@
                     <span class="text-nowrap">{{ $t('addCustomer') }}</span>
                 </b-button>
 
-                <b-dropdown id="dropdown-1" :text="$t('batchActions')" variant="primary" class="m-md-2">
+                <b-dropdown id="dropdown-1" :text="$t('batchActions')" variant="primary" class="ml-2">
                     <b-dropdown-item @click="$refs.ImportUserPopup.visible = true">{{ $t('import') }}</b-dropdown-item>
                     <b-dropdown-item @click="exportFun">{{ $t('export') }}</b-dropdown-item>
                 </b-dropdown>
             </div>
         </div>
-
-
+    <div class="default-card pb-24 mt-1">
         <!-- search form -->
-        <b-form class="px-40 pt-40">
+        <b-form class="px-40 pt-20">
             <b-row>
                 <b-col cols="12" md="4">
                     <!--客户信息-->
@@ -90,7 +89,7 @@
             </b-row>
         </b-form>
 
-        <b-table ref="refUserListTable" class="position-relative" :items="tableData" responsive="lg" :fields="tableColumns"
+        <b-table ref="refUserListTable" class="position-relative mt-2" :items="tableData" responsive="lg" :fields="tableColumns"
             primary-key="id" show-empty :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy"
             :sort-desc.sync="sortDesc" no-local-sorting>
             <template v-slot:head(check)="{ item }">
@@ -159,6 +158,7 @@
         <UserAddModal ref="useraddModal"></UserAddModal>
         <UserEditModal ref="editCustomerModal" :updateId="updateId"></UserEditModal>
     </div>
+</div>
 </template>
 
 <script>

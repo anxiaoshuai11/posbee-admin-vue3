@@ -1,8 +1,7 @@
 <template>
-    <div class="default-card pb-24 w-100">
-        <div class=" px-40 pt-40">
-            <SubTitle :title="$t('userDetail')"></SubTitle>
-            <hr class="invoice-spacing mt-lg-40 mt-md-24 mb-lg-40 mb-md-24" />
+    <div class="w-100">
+        <SubTitle :title="$t('userDetail')"></SubTitle>
+        <div class="default-card px-40 pb-40 pt-20 mt-1">
             <b-row class="mt-1">
                 <b-col cols="12" xl="12">
                     <div class="d-flex justify-content-start">
