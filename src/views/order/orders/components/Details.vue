@@ -124,29 +124,50 @@
         <div class="mt-1">
             <b-form @submit.prevent id="payForm">
                 <b-row>
-                    <b-col cols="12">
+                    <b-col cols="12" lg="6" md="6" sm="12"></b-col>
+                    <b-col cols="12" lg="6" md="6" sm="12">
                         <b-table-simple class="group-table" responsive="lg" borderless>
-                            <b-tr v-for="(item, index) in payInfoForm" :key="index">
-                                <template v-if="item.label == $t('tax')">
-                                    <!-- 单独配置税项展示 -->
-                                    <b-td style="width: 44rem;text-align: right;" v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0">
-                                        <template>
-                                            {{ singleTax }}
-                                        </template>
-                                    </b-td>
-                                    <b-td style="width: 44rem;text-align: right;" v-else>
-                                        {{ item.label }}
-                                    </b-td>
+                            <b-tr v-if="formData.discountAmount">
+                                <b-td class="text-right">{{ this.$t('creditForPoint') }}</b-td>
+                                <b-td>{{ '$' + parseFloat((formData.discountAmount / 100).toFixed(10)) }}</b-td>
+                            </b-tr>
+                            <b-tr>
+                                <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
+                                <b-td>{{ '$' + parseFloat((formData.modifierAmount / 100).toFixed(10)) }}</b-td>
+                            </b-tr>
+                            <b-tr>
+                                <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0">
+                                    <b-td class="text-right"> {{ singleTax }} </b-td>
+                                    <b-td>{{ '$' + parseFloat((formData.taxFee / 100).toFixed(10)) }}</b-td>
                                 </template>
                                 <template v-else>
-                                    <b-td style="width: 44rem;text-align: right;">
-                                        {{ item.label }}
-                                    </b-td>
+                                    <b-td class="text-right">{{ this.$t('tax') }}</b-td>
+                                    <b-td>{{ '$' + parseFloat((formData.taxFee / 100).toFixed(10)) }}</b-td>
                                 </template>
-                                <b-td>
-                                    {{ formData[item.prop] === null ? '' : '$' + parseFloat((formData[item.prop] /
-                                        100).toFixed(10)) }}
-                                </b-td>
+                            </b-tr>
+                            <b-tr>
+                                <b-td class="text-right">{{ this.$t('tip') }}</b-td>
+                                <b-td>{{ '$' + parseFloat((formData.tip / 100).toFixed(10)) }}</b-td>
+                            </b-tr>
+                            <b-tr>
+                                <b-td class="text-right">{{ this.$t('package') }}</b-td>
+                                <b-td>{{ '$' + parseFloat((formData.boxFee / 100).toFixed(10)) }}</b-td>
+                            </b-tr>
+                            <b-tr v-if="formData.orderType == 3">
+                                <b-td class="text-right">{{ this.$t('deliveryFee') }}</b-td>
+                                <b-td>{{ '$' + parseFloat((formData.deliveryFee / 100).toFixed(10)) }}</b-td>
+                            </b-tr>
+                            <b-tr>
+                                <b-td class="text-right">{{ this.$t('convFee') }}</b-td>
+                                <b-td>{{ '$' + parseFloat((formData.convFee / 100).toFixed(10)) }}</b-td>
+                            </b-tr>
+                            <b-tr>
+                                <b-td class="text-right">{{ this.$t('displayNamePopover') }}</b-td>
+                                <b-td>{{ '$' + parseFloat((formData.transactionFee / 100).toFixed(10)) }}</b-td>
+                            </b-tr>
+                            <b-tr>
+                                <b-td class="text-right">{{ this.$t('total') }}</b-td>
+                                <b-td>{{ '$' + parseFloat((formData.subTotal / 100).toFixed(10)) }}</b-td>
                             </b-tr>
                         </b-table-simple>
                     </b-col>
@@ -221,17 +242,17 @@ export default {
     mixins: [orderAllStatus],
     data() {
         return {
-            payInfoForm: [
-                { label: this.$t('creditForPoint'), prop: "discountAmount" },
-                { label: this.$t('subtotal'), prop: "modifierAmount" },
-                { label: this.$t('tax'), prop: "taxFee" },
-                { label: this.$t('tip'), prop: "tip" },
-                { label: this.$t('package'), prop: "boxFee" },
-                { label: this.$t('deliveryFee'), prop: "deliveryFee" },
-                { label: this.$t('convFee'), prop: "convFee" },
-                { label: this.$t('displayNamePopover'), prop: "transactionFee" },
-                { label: this.$t('total'), prop: "subTotal" },
-            ]
+            // payInfoForm: [
+            //     { label: this.$t('creditForPoint'), prop: "discountAmount" },
+            //     { label: this.$t('subtotal'), prop: "modifierAmount" },
+            //     { label: this.$t('tax'), prop: "taxFee" },
+            //     { label: this.$t('tip'), prop: "tip" },
+            //     { label: this.$t('package'), prop: "boxFee" },
+            //     { label: this.$t('deliveryFee'), prop: "deliveryFee" },
+            //     { label: this.$t('convFee'), prop: "convFee" },
+            //     { label: this.$t('displayNamePopover'), prop: "transactionFee" },
+            //     { label: this.$t('total'), prop: "subTotal" },
+            // ]
         };
     },
     filters: {
@@ -264,6 +285,12 @@ export default {
     justify-content: center;
     align-items: center;
 }
+
+.text-right {
+    width: 44rem;
+    text-align: right;
+}
+
 
 .word-break {
     width: 100%;
