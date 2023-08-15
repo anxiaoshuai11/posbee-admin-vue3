@@ -1,8 +1,8 @@
 <template>
     <AppCollapse>
-        <AppCollapseItem isVisible @visible="visibleChange">
+        <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <AppCollapseHeader title="页眉" :contraction="contraction"></AppCollapseHeader>
+                <CollapseHeader title="页眉" :contraction="contraction"></CollapseHeader>
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
@@ -65,7 +65,7 @@
 <script>
     /*页眉*/
     import {mapState} from 'vuex'
-    import AppCollapseHeader from './AppCollapseHeader'
+    import CollapseHeader from './CollapseHeader'
     import {storeInfoOptions, merchantOther_1, merchantOther_2, blankOptions} from '@/dictionary/printer'
     export default {
         props: {
@@ -75,7 +75,7 @@
             }
         },
         components: {
-            AppCollapseHeader
+            CollapseHeader
         },
         data() {
             this.storeInfoOptions = storeInfoOptions
@@ -92,7 +92,8 @@
                 otherChecked: [],
                 //顶部留白
                 topBlank: this.blankOptions[0],
-                contraction: true
+                contraction: true,
+                defaultVisible: true
             }
         },
         computed: {
@@ -143,22 +144,24 @@
                     extendJson
                 })
             },
-            schemeDetail: {
-                handler(newVal) {
-                    const {extendJson} = newVal
-                    if(extendJson?.storeInfo) {
-                        //编辑回填
-                        this.storeInfo = extendJson.storeInfo
-                    }
-                    if(extendJson?.otherChecked) {
-                        this.otherChecked = extendJson.otherChecked
-                    }
-                    if(extendJson?.topBlank) {
-                        this.topBlank = extendJson.topBlank
-                    }
-                },
-                deep: true
-            }
+            schemeDetail(newVal) {
+                const {extendJson} = newVal
+                if(extendJson?.storeInfo) {
+                    //编辑回填
+                    this.storeInfo = extendJson.storeInfo
+                }
+                if(extendJson?.otherChecked) {
+                    this.otherChecked = extendJson.otherChecked
+                }
+                if(extendJson?.topBlank) {
+                    this.topBlank = extendJson.topBlank
+                }
+                //全部不勾选默认折叠
+                if(!this.storeInfo.length && !this.otherChecked?.length) {
+                    this.defaultVisible = false
+                    this.contraction = false
+                }
+            },
         },
         created() {
             const {mode} = this
