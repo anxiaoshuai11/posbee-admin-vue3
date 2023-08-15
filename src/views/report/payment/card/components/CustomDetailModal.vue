@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="customReportDetail.visible" :title="$t('detail')" size="lg">
+    <Modal v-model="customReportDetail.visible" :title="$t('detail')" size="lg" @cancel="cancelFun">
         <div style="padding: 1rem 2rem">
             <div class="w-full flex-row align-items-center justify-content-between mb-16">
                 <div class="title">
@@ -78,8 +78,12 @@ export default {
             const params = {
                 merchantId: this.merchantDetail.merchantId,
                 mobile: this.customReportDetail.mobile,
-                userId: this.customReportDetail.userId
+                userId: this.customReportDetail.userId,
+                orderType: this.customReportDetail.orderType,
+                startTime: this.customReportDetail.startTime,
+                endTime: this.customReportDetail.endTime
             }
+            console.log(params)
             report_customer_card_detail(params)
                 .then((res) => {
                     this.tableData = res
