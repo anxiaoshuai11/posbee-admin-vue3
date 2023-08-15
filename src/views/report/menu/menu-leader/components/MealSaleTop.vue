@@ -57,7 +57,7 @@ import {
 } from '@/api/modules/report'
 import { mapState } from 'vuex'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
-import { langReplace } from '../../../../../utils/tools'
+import { langReplace } from '@/utils/tools'
 
 export default {
     components: { TextPopoverTips },
