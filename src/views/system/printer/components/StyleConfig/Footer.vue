@@ -112,11 +112,18 @@
                 //判断是否需要折叠
                 const {receiptImageObj, bottomTextObj, printed} = this
                 let visible = true
-                for(let key in printed) {
-                    if(!printed[key]) {
+                if(newVal.type === 1) {
+                    if(printed.printerName || printed.printerTime) {
                         visible = false
                     }
+                }else {
+                    for(let key in printed) {
+                        if(printed[key]) {
+                            visible = false
+                        }
+                    }
                 }
+
                 if(!receiptImageObj.checked && !bottomTextObj.checked && visible) {
                     this.contraction = false
                     this.defaultVisible = false
