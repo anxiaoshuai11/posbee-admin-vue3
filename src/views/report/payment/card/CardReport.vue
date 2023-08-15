@@ -63,7 +63,7 @@
                     <Overview v-if="isMounted" :data="resultData" :start-time="startTime" :end-time="endTime" :chart-data="chartData"/>
                 </template>
                 <template v-if="activeIndex===1">
-                    <Customer ref="customer" :data="customData" :update-table="sortingChanged"/>
+                    <Customer ref="customer" :data="customData" :update-table="sortingChanged" :start-time="startTime" :end-time="endTime" :order-type="mealtype"/>
                 </template>
             </div>
         </div>
@@ -207,7 +207,7 @@ export default {
             let data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.orderType ? this.orderType : '',
+                orderType: this.mealtype ? this.mealtype : '',
                 merchantId: this.merchantDetail.merchantId
             }
             if (this.activeIndex === 0) {

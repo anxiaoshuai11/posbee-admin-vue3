@@ -51,8 +51,6 @@
                 allMealList: [],
                 //继承父级的餐品
                 printerExtendEnableMealList: [],
-                mealAddIds: [],
-                mealRemoveIds: [],
             }
         },
         computed: {
@@ -76,16 +74,48 @@
             allAssIds() {
                 return this.allMealList.map(item => item.assId)
             },
-            //选中的assId所对应的mealId
-            mealIdsChecked() {
-                return this.tableChecked.map(assId => {
-                    let meal = this.allMealList.find(item => item.assId === assId)
-                    return meal?.id
+            defaultMealAssIds() {
+                return this.defaultMealCheckedList.map(item => {
+                    return item.assId
                 })
-            }
+            },
         },
         watch: {
             tableChecked(newVal, oldVal) {
+                let mealAddList = []
+                let mealRemoveList = []
+                newVal.map(assId => {
+                    if(!this.defaultMealAssIds.includes(assId)) {
+                        let obj = this.allMealList.find(item => item.assId === assId)
+                        if(obj) {
+                            mealAddList.push(obj)
+                        }
+                    }
+                })
+                //对回填的数据进行操作
+                this.defaultMealAssIds.map(assId => {
+                    if(!newVal.includes(assId)) {
+                        let obj = this.allMealList.find(item => item.assId === assId)
+                        if(obj) {
+                            mealRemoveList.push(obj)
+                        }
+                    }
+                })
+                let printerExtendEnableMealList = [
+                    ...mealAddList,
+                    ...mealRemoveList
+                ]
+                //继承父级的餐品
+                this.printerExtendEnableMealList = printerExtendEnableMealList.filter(item => {
+                    return item.printerExtendEnable === 1
+                })
+                let mealAddIds = mealAddList.map(item => {
+                    return item.id
+                })
+                let mealRemoveIds = mealRemoveList.map(item => {
+                    return item.id
+                })
+
                 //当选中为空时，清除所有的菜单勾选
                 if(!newVal.length && newVal.length !== oldVal.length) {
                     this.tableData = this.tableData.map(item => {
@@ -95,7 +125,8 @@
                 }
                 //往提交的params中跟新数据
                 let assPrintingDTO = this.submitParams?.assPrintingDTO || {}
-                assPrintingDTO.mealIds = this.tableChecked
+                assPrintingDTO.mealAddIds = [...new Set(mealAddIds)]
+                assPrintingDTO.mealRemoveIds = [...new Set(mealRemoveIds)]
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     assPrintingDTO
                 })
@@ -141,7 +172,6 @@
                     this.allMealList = mealList
                     this.$store.commit('printer/SUBMIT_PARAMS', {
                         assPrintingDTO: {
-                            // mealIds: this.mealIdsChecked,
                             mealAddIds: [],
                             mealRemoveIds: [],
                             materialIds: this.schemeDetail.materialIds
@@ -164,16 +194,18 @@
             },
             menuCheckedFun(val, obj) {
                 if(val) {
-                    obj.mealList.map(item => {
+                    obj.mealList.map(meal => {
                         //tableChecked中是否已经有该assId,没有的话就push
-                        if(!this.tableChecked.includes(item.assId)) {
-                            this.tableChecked.push(item.assId)
+                        if(!this.tableChecked.includes(meal.assId)) {
+                            this.tableChecked.push(meal.assId)
+                            this.mealCheckChangeFun(meal, obj)
                         }
                     })
                 }else {
-                    obj.mealList.map(item => {
+                    obj.mealList.map(meal => {
                         //删除该菜单下的餐品assId
-                        this.tableChecked = this.tableChecked.filter(assId => assId !== item.assId)
+                        this.tableChecked = this.tableChecked.filter(assId => assId !== meal.assId)
+                        this.mealCheckChangeFun(meal, obj)
                     })
                 }
             },
@@ -188,53 +220,28 @@
             //餐品选中改变的事件
             mealCheckChangeFun(meal, menu) {
                 //独立配置不继承父级(需要联动勾选)
-                if(meal?.printerExtendEnable === 0) {
+                if(meal.printerExtendEnable === 0) {
                     //筛选出所有相同的餐品id的assId
-                    let list = this.allMealList.filter(item => {
-                        return item.id === meal.id
-                    })
-                    list = list.map(item => {
-                        return  item.assId
+                    let list = []
+                    this.allMealList.map(item => {
+                        if(item.id === meal.id) {
+                            list.push(item.assId)
+                        }
                     })
                     if(this.tableChecked.includes(meal.assId)) {
                         //勾选
-                        this.tableChecked = [...this.tableChecked, ...list]
+                        list.map(assId => {
+                            if(!this.tableChecked.includes(assId)) {
+                                this.tableChecked.push(assId)
+                            }
+                        })
                     }else {
                         //取消勾选
                         this.tableChecked = this.tableChecked.filter(assId => {
                             return !list.includes(assId)
                         })
                     }
-                    return
-                }else {
-                    //继承父级
-                    //判断当前操作的meal是否是回填的数据
-                    if(this.defaultMealCheckedList.some(item => item.assId === meal.assId)) {
-                        if(this.tableChecked.includes(meal.assId)) {
-                            //勾选
-                            this.printerExtendEnableMealList = this.printerExtendEnableMealList.filter(item => {
-                                return item.assId !== meal.assId
-                            })
-                        }else {
-                            //取消勾选
-                            this.printerExtendEnableMealList.push(meal)
-                        }
-                    }else {
-
-
-                        //当前操作的对象是新的餐品
-                        if(this.tableChecked.includes(meal.assId)) {
-                            //取消勾选
-                            this.printerExtendEnableMealList.push(meal)
-                        }else {
-                            //勾选
-                            this.printerExtendEnableMealList = this.printerExtendEnableMealList.filter(item => {
-                                return item.assId !== meal.assId
-                            })
-                        }
-                    }
                 }
-
                 //如果所有餐品都选中了，则将菜单勾选
                 this.tableData = this.tableData.map(item => {
                     if(item.assId === menu.assId) {

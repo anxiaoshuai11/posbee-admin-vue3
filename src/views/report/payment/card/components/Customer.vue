@@ -53,6 +53,9 @@ export default {
     props: {
         data: Array,
         updateTable: Function,
+        startTime: Number,
+        endTime: Number,
+        orderType: String
     },
     data() {
         return {
@@ -94,7 +97,10 @@ export default {
                 name: item.username,
                 mobile: item.mobile,
                 total: item.totalAmount,
-                userId: item.userId
+                userId: item.userId,
+                orderType: this.orderType,
+                startTime: this.startTime,
+                endTime: this.endTime
             })
         },
         //当表格排序发生更改时触发
