@@ -21,19 +21,19 @@
             </svg>
         </el-upload>
         <PCropperModal
-                ref="PCropperModal"
-                :imgURL.sync="imgURL"
-                autoUpload
-                @submit="cropperSubmit">
+            ref="PCropperModal"
+            :imgURL.sync="imgURL"
+            :options="optionsModal"
+            @submit="cropperSubmit">
         </PCropperModal>
         <!--预览-->
         <Modal
-                v-model="previewVisible"
-                title=""
-                size="lg"
-                :confirm-text="$t('confirmBtn')"
-                @cancel="previewVisible = false"
-                @confirm="previewVisible = false"
+            v-model="previewVisible"
+            title=""
+            size="lg"
+            :confirm-text="$t('confirmBtn')"
+            @cancel="previewVisible = false"
+            @confirm="previewVisible = false"
         >
             <div class="w-100 d-flex justify-content-center my-40">
                 <img :src="previewUrl" alt="">
@@ -84,6 +84,11 @@
             autoUpload: {
                 type: Boolean,
                 default: false
+            },
+            //裁剪组件的配置
+            cropperOptions: {
+                type: Object,
+                default: () => {}
             }
         },
         data() {
@@ -94,6 +99,16 @@
                 //预览
                 previewVisible: false,
                 previewUrl: ''
+            }
+        },
+        computed: {
+            optionsModal() {
+                return {
+                    autoUpload: true,
+                    fixed: true,
+                    centerBox: false,
+                    ...this.cropperOptions,
+                }
             }
         },
         methods: {

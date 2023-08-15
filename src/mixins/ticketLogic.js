@@ -40,6 +40,9 @@ export const ticketLogic = {
     mounted() {
         //全局挂载修改小票配置的方法
         this.$bus.$on('updateTicketConfig', (type, config) => {
+            if(type === 'expense') {
+                console.log("===res",config)
+            }
             for (let key in config) {
                 this.ticketConfig[type][key] = config[key]
             }
