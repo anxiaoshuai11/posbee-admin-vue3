@@ -54,12 +54,14 @@ export default {
             if (this.shortcutWatch){
                 this.dateWatch=false
                 let isDiy=true
-                this.shortcuts.forEach((item)=>{
-                    if(item.time.length>0 && item.time[0].getTime()-newVal[0].getTime()===0 && item.time[1].getTime()-newVal[1].getTime()===999){
-                        this.shortcutValue={ label: item.label }
-                        isDiy=false
-                    }
-                })
+                if(newVal){
+                    this.shortcuts.forEach((item)=>{
+                        if(item.time.length>0 && item.time[0].getTime()-newVal[0].getTime()===0 && item.time[1].getTime()-newVal[1].getTime()===999){
+                            this.shortcutValue={ label: item.label }
+                            isDiy=false
+                        }
+                    })
+                }
                 if(isDiy) this.shortcutValue={ label: this.$t('diy') }
                 this.dateValue=newVal
                 this.$emit("update:date-picker",newVal)

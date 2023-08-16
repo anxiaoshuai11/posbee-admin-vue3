@@ -102,7 +102,7 @@ export const foregroundTicket = {
         //小计
         smallTotal: true,
         //总计
-        subtotal: true,
+        subTotal: true,
         tax: true,
         tip: true,
         //信用卡手续费
