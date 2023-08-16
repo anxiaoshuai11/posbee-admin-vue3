@@ -121,7 +121,7 @@
                 <b-tr>
                     <b-th class="w-1_3">{{ this.$t('cardType') }}</b-th>
                     <b-th class="w-1_3">
-                        {{ this.$t('amount') }}
+                        <TextPopoverTips :label="$t('amount')" value="cardAmount" text-tips="cardAmount"/>
                     </b-th>
                     <b-th class="w-1_3">
                         {{ this.$t('price') }}
@@ -172,9 +172,11 @@ import 'echarts/lib/chart/pie'
 import CardPie from '@/views/report/payment/card/components/CardPie.vue'
 import { formatAMPM } from '@/utils/time'
 import { mapState } from 'vuex'
+import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 
 export default {
     components: {
+        TextPopoverTips,
         CardPie,
         ECharts,
     },
