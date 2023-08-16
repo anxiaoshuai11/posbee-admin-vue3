@@ -45,6 +45,8 @@
                             :options="diningStyleOption"
                             placeholder="就餐方式"
                             multiple
+                            :selectable="selectableFun"
+                            @input="diningStyleSelectFun"
                         />
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
@@ -315,7 +317,8 @@
                 pictureMode: true,
                 //单品打印
                 singlePrint: false,
-                printSizeOptions: []
+                printSizeOptions: [],
+                diningStyleDisabled: false
             }
         },
         computed:  {
@@ -446,11 +449,26 @@
                 this.language.splice(index, 1)
             },
             orderOnlinePrinterChange(val) {
+                //线上订单打印：开启后就餐方式选项为全选且样式变为禁用的状态。线上订单，前台小票将会通知该打印机打印出来
                 let extendJson = this.submitParams?.extendJson || {}
                 extendJson.orderOnlinePrinter = val
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
                 })
+                if(val) {
+                    this.diningStyle = [...diningStyleOption]
+                    this.diningStyleDisabled = true
+                }else {
+                    this.diningStyleDisabled = false
+                }
+            },
+            selectableFun() {
+                return !this.diningStyleDisabled
+            },
+            diningStyleSelectFun(val) {
+                if(this.diningStyleDisabled) {
+                    this.diningStyle = [...diningStyleOption]
+                }
             },
             pictureModeChange(val) {
                 let extendJson = this.submitParams?.extendJson || {}
