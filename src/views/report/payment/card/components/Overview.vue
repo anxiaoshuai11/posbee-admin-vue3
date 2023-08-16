@@ -165,10 +165,6 @@
 </template>
 
 <script>
-import ECharts from 'vue-echarts'
-import 'echarts/lib/component/tooltip'
-import 'echarts/lib/component/legend'
-import 'echarts/lib/chart/pie'
 import CardPie from '@/views/report/payment/card/components/CardPie.vue'
 import { formatAMPM } from '@/utils/time'
 import { mapState } from 'vuex'
@@ -177,8 +173,7 @@ import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 export default {
     components: {
         TextPopoverTips,
-        CardPie,
-        ECharts,
+        CardPie
     },
     props: {
         data: Object,
