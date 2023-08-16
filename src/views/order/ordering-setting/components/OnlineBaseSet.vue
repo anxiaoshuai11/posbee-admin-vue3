@@ -172,7 +172,7 @@ import {
     order_base_post
 } from '@/api/modules/order'
 import { merchant_business } from '@/api/modules/wait'
-import { language_list } from '@/api/modules/language'
+import { language_online_list } from '@/api/modules/language'
 import NoticeFailModal from './NoticeFailModal.vue'
 // import { Draggable } from '@fullcalendar/interaction'
 
@@ -373,7 +373,7 @@ export default {
         },
         //获取默认语言
         getDefaultLangue() {
-            language_list(this.userInfo.merchantId).then(res => {
+            language_online_list(this.userInfo.merchantId).then(res => {
                 this.langueOptions = res
             })
 

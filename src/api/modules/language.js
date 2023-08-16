@@ -13,10 +13,18 @@ export function language_create(data) {
     })
 }
 
-// 管理语言  --获取商家语言列表  (表头 也是管理语言弹框)
-export function language_list(merchantId) {
+// 获取商家语言列表  发布过后的
+export function language_online_list(merchantId) {
     return request({
         url: `language/online/list/${merchantId}`,
+        method: 'post',
+    })
+}
+
+// 管理语言  --获取商家语言列表  (表头 也是管理语言弹框) 未发布的
+export function language_list(merchantId) {
+    return request({
+        url: `language/list/${merchantId}`,
         method: 'post',
     })
 }

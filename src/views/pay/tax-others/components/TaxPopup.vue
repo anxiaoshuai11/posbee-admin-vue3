@@ -1,10 +1,11 @@
 <template>
-    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" @cancel="cancelFun" :isShowCloseImg="true" @confirm="submitBtn">
-        <div class="wrapper">
+    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" @cancel="cancelFun" :isShowCloseImg="true"
+        @confirm="submitBtn">
+        <div class="wrapper default-card">
             <div class="contentWrp">
                 <validation-observer class="formWrp" ref="formWrp" tag="form">
                     <!-- 基础设置 -->
-                    <div class="default-card mt-12 menuGroup">
+                    <div class="mt-12 menuGroup">
                         <LineTitle :title="$t('baseSetting')" class="mb-2"></LineTitle>
                         <b-row>
                             <b-col lg="10" md="12" sm="12">
@@ -49,15 +50,16 @@
                                                     </validation-provider>
                                                 </b-td>
                                                 <b-td>
-                                                    <b-button variant="flat-danger" class="p-0"
-                                                        @click="deleteGroup(index, item.taxId)">{{
-                                                            $t('delete') }}</b-button>
+                                                    <img src="../../../../assets/image/common/delete_d.svg"
+                                                        @click="deleteGroup(index, item.taxId)" />
                                                 </b-td>
                                             </b-tr>
                                             <b-tr>
                                                 <b-td></b-td>
                                                 <b-td>
-                                                    <b-button variant="outline-primary" class="" @click="addNewGroup">
+                                                    <img src="../../../../assets/image/common/add-primary.svg" />
+                                                    <b-button variant="flat-primary" class="p-0"
+                                                        style="margin-left: 0.5rem;" @click="addNewGroup">
                                                         {{ $t('addNewTax') }}</b-button>
                                                 </b-td>
                                                 <b-td></b-td>
@@ -173,7 +175,9 @@
                                             <b-tr>
                                                 <b-td></b-td>
                                                 <b-td>
-                                                    <b-button variant="outline-primary" class="" @click="addNewGroup">
+                                                    <img src="../../../../assets/image/common/add-primary.svg" />
+                                                    <b-button variant="flat-primary" class="p-0"
+                                                        style="margin-left: 0.5rem;" @click="addNewGroup">
                                                         {{ $t('addNewTax') }}</b-button>
                                                 </b-td>
                                                 <b-td></b-td>
@@ -249,8 +253,9 @@
                                 $t('eatwaySet') }}</b-form-checkbox>
                         </div>
                     </div>
+                    <div class="line"></div>
                     <!-- 计算方式 -->
-                    <div class="default-card mt-12 menuGroup">
+                    <div class="mt-12 menuGroup">
                         <LineTitle :title="$t('caluWay')"></LineTitle>
                         <div class="d-flex mt-28">
                             <b-form-radio v-for="item in modeOptions" v-model="taxCalculateType" class="mr-20"
@@ -259,23 +264,35 @@
                             </b-form-radio>
                         </div>
                     </div>
+                    <div class="line"></div>
                     <!-- 取整方式 -->
-                    <div class="default-card mt-12 menuGroup">
+                    <div class="mt-12 menuGroup">
                         <LineTitle :title="$t('roundingMode')"></LineTitle>
                         <div class="font-medium-1 my-16">{{ $t('roundingMode') }}</div>
                         <div class="font-small-4 color999">{{ $t('roundingModeRemark') }}</div>
-                        <b-form-radio class="mt-20" v-for="item in roundingModeOptions" v-model="roundingType"
-                            name="menu-print-indep" :value="item.value" :key="item.value" @change="roundingModeChange">
-                            {{ item.text }}
-                        </b-form-radio>
-                        <div class="mt-2 d-flex">
+
+                        <div class="roundingWrp">
+                            <b-form-radio class="mt-20" v-for="(item, index) in roundingModeOptions" v-model="roundingType"
+                                :value="item.value" @change="roundingModeChange">
+                                {{ item.text }}
+                                <div class="roundingCard mt-1" header-text-variant="white"
+                                    :class="roundingCardActive == item.value ? 'roundingCardActive' : ''">
+                                    <div class="card--title">{{ item.text }}</div>
+                                    <div class="card-text">{{ item.a }}</div>
+                                    <div class="card-text">{{ item.b }}</div>
+                                    <div class="card-text">{{ item.c }}</div>
+                                </div>
+                            </b-form-radio>
+                        </div>
+
+                        <!-- <div class="mt-2 d-flex">
                             <b-card v-for="(item, index) in roundingCardOptions" :key="index" class="roundingCard"
                                 :class="roundingCardActive == index + 1 ? 'roundingCardActive' : ''" :title="item.title">
                                 <div class="card-text">{{ item.a }}</div>
                                 <div class="card-text">{{ item.b }}</div>
                                 <div class="card-text">{{ item.c }}</div>
                             </b-card>
-                        </div>
+                        </div> -->
                     </div>
                 </validation-observer>
             </div>
@@ -320,16 +337,10 @@ export default {
             ],
             // 取整方式
             roundingModeOptions: [
-                { text: this.$t('haleCalu'), value: 1 },
-                { text: this.$t('halfUP'), value: 2 },
-                { text: this.$t('alwaysDown'), value: 3 },
-                { text: this.$t('alwaysUp'), value: 4 },
-            ],
-            roundingCardOptions: [
-                { title: this.$t('haleCalu'), a: "$0.112 -> $0.11", b: '$0.115 -> $0.12', c: '$0.125 -> $0.12' },
-                { title: this.$t('halfUP'), a: "$0.112 -> $0.11", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
-                { title: this.$t('alwaysDown'), a: "$0.112 -> $0.11", b: '$0.115 -> $0.11', c: '$0.125 -> $0.12' },
-                { title: this.$t('alwaysUp'), a: "$0.112 -> $0.12", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
+                { text: this.$t('haleCalu'), value: 1, a: "$0.112 -> $0.11", b: '$0.115 -> $0.12', c: '$0.125 -> $0.12' },
+                { text: this.$t('halfUP'), value: 2, a: "$0.112 -> $0.11", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
+                { text: this.$t('alwaysDown'), value: 3, a: "$0.112 -> $0.11", b: '$0.115 -> $0.11', c: '$0.125 -> $0.12' },
+                { text: this.$t('alwaysUp'), value: 4, a: "$0.112 -> $0.12", b: '$0.115 -> $0.12', c: '$0.125 -> $0.13' },
             ],
             roundingCardActive: null,
             // 弹窗打开的时间
@@ -354,7 +365,7 @@ export default {
                 this.visibleOpenTime = new Date().getTime()
                 this.type = newVal.taxType
                 this.authCode = newVal.verifyCode
-                if(this.merchantDetail.state === 'OH'){
+                if (this.merchantDetail.state === 'OH') {
                     this.selectTypeChange(newVal.taxType)
                 }
             }
@@ -615,31 +626,42 @@ export default {
     padding: 2.85rem 8.5rem;
 }
 
-::v-deep .modal-body {
-    color: #FF3A3A !important;
+.roundingWrp{
+    display: grid;
+    grid-template-columns: 20rem 20rem;
+    gap: 20;
 }
 
 .roundingCard {
-    width: 17rem;
+    width: 15rem;
     height: 150px;
-    margin-right: 1.5rem;
-    background-color: #fafafa !important;
+    background-color: #fff !important;
+    border: 1px solid #CCC;
+    border-radius: 0.5rem;
+    color: #666;
+    font-size: 16px;
+
+    .card--title {
+        font-weight: 700;
+        padding: 1.25rem 2.5rem 0 2.5rem;
+        margin-bottom: 1rem;
+    }
 
     .card-text {
         text-align: center;
-        margin: 4px 0;
     }
 }
 
 .roundingCardActive {
-    border: 1px solid #ccc;
-    background-color: #fff !important;
+    border: 1px solid #695AFF;
+    border-radius: .25rem;
+    color: #695AFF !important;
 }
 
 .wrapper {
     width: 100%;
     height: 100vh;
-    // padding: 0 120px;
+    padding: 0 8vw;
     box-sizing: border-box;
     margin: 0 auto;
 
@@ -659,24 +681,6 @@ export default {
     .formWrp {
         width: 100%;
         // padding-bottom: 98px;
-    }
-
-    .footerWrp {
-        width: 100%;
-        height: 98px;
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        box-sizing: border-box;
-        z-index: 20;
-        // padding-left: 60px;
-        filter: drop-shadow(0px -1px 20px rgba(0, 0, 0, 0.05));
-
-        .btnWrp {
-            height: inherit;
-            background-color: #ffffff;
-            padding-right: 60px;
-        }
     }
 }
 </style>

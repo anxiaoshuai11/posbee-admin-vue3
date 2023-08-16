@@ -156,7 +156,8 @@ export default {
                     this.sortList.push({
                         ...meal,
                         name: `${meal.name}copy${count}`,
-                        isCopy: true
+                        isCopy: true,
+                        assId:null
                     })
                 })
             } else {
