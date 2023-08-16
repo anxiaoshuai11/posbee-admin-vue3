@@ -107,18 +107,23 @@
                 if(!val) {
                     this.mealChecked = []
                 }
+                let obj = {}
+                this.defaultMeal.map(key => {
+                    obj[key] = val
+                })
                 this.$bus.$emit('updateTicketConfig', 'meal', {
-                    showPart: val
+                    showPart: val,
+                    ...obj
                 })
             },
             mealChangeFun(val) {
+                let obj = {}
                 this.defaultMeal.map(key => {
-                    this.$bus.$emit('updateTicketConfig', 'meal', {
-                        [key]: val.includes(key)
-                    })
+                    obj[key] = val.includes(key)
                 })
                 this.$bus.$emit('updateTicketConfig', 'meal', {
-                    showPart: val.length !== 0
+                    showPart: val.length !== 0,
+                    ...obj
                 })
             }
         }
