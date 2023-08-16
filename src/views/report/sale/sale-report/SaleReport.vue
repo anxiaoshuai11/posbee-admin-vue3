@@ -127,15 +127,22 @@ export default {
             return result.length===1
         },
         updateTableData(){
-            this.$refs.overview.getSaleOverview()
-            this.$refs.eatWay.getSaleOrderType()
-            this.$refs.paymentMethod.getSalePay()
-            this.$refs.cardType.getSaleCard()
-            this.$refs.integral.getSalePoint()
-            this.$refs.tax.getSaleTax()
-            this.$refs.meal.getSaleMeal()
-            this.$refs.charge.getSaleTasteLibrary()
-            this.$refs.saleClass.getSaleClass()
+            //当清空时间选择框后，点击搜索赋予选择框初始时间
+            if(this.$refs.shortcutDatePicker.dateValue===null){
+                this.$refs.shortcutDatePicker.setShortcutValue(this.shortcuts[0])
+                this.$refs.shortcutDatePicker.setDataValue(timeCount(0, 1))
+                this.random=Math.random()
+            }else {
+                this.$refs.overview.getSaleOverview()
+                this.$refs.eatWay.getSaleOrderType()
+                this.$refs.paymentMethod.getSalePay()
+                this.$refs.cardType.getSaleCard()
+                this.$refs.integral.getSalePoint()
+                this.$refs.tax.getSaleTax()
+                this.$refs.meal.getSaleMeal()
+                this.$refs.charge.getSaleTasteLibrary()
+                this.$refs.saleClass.getSaleClass()
+            }
         },
         resetSearchBtn(){
             this.$refs.shortcutDatePicker.setShortcutValue(this.shortcuts[0])
@@ -158,7 +165,6 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         startTime() {
-            console.log(this.$refs.shortcutDatePicker.dateValue)
             if (this.$refs.shortcutDatePicker.dateValue?.length) {
                 return this.$refs.shortcutDatePicker.dateValue[0]?.getTime()
             }

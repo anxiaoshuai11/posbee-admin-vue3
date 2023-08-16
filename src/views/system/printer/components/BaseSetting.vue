@@ -8,7 +8,7 @@
                     <validation-provider
                         #default="{ errors }"
                         name="方案名称"
-                        rules="required"
+                        rules="inputRequired"
                     >
                         <b-form-input maxlength="100" v-model="schemeName" placeholder="必填，设备名称"/>
                         <small class="text-danger">{{ errors[0] }}</small>
@@ -36,7 +36,7 @@
                     <validation-provider
                         #default="{ errors }"
                         name="就餐方式"
-                        rules="required"
+                        rules="selectRequired"
                     >
                         <v-select
                             v-model="diningStyle"
@@ -45,6 +45,8 @@
                             :options="diningStyleOption"
                             placeholder="就餐方式"
                             multiple
+                            :selectable="selectableFun"
+                            @input="diningStyleSelectFun"
                         />
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
@@ -52,7 +54,15 @@
             </b-col>
             <b-col lg="6" md="6" sm="12">
                 <b-form-group label="打印尺寸">
-                    <b-form-input disabled v-model="printSize" placeholder="必填，设备名称"/>
+                    <v-select
+                        v-model="printSize"
+                        label="label"
+                        :options="printSizeOptions"
+                        placeholder="打印尺寸"
+                        :clearable="false"
+                        disabled
+                        @input=""
+                    />
                 </b-form-group>
             </b-col>
         </b-row>
@@ -85,7 +95,7 @@
         <validation-provider
             #default="{ errors }"
             name="语言"
-            rules="required"
+            rules="selectRequired"
         >
             <b-row>
                 <b-col lg="6" md="6" sm="12">
@@ -205,47 +215,50 @@
             <b-col>
                 <div class="font-weight-bolder">涉及小票</div>
                 <validation-provider
-                    v-if="schemeType && schemeType.value === 1"
                     #default="{ errors }"
                     name="小票"
-                    rules="required"
+                    rules="selectRequired"
                 >
-                    <div class="d-flex align-items-center mt-20" v-for="item in receiptOptions" :key="item.value">
-                        <b-form-checkbox-group  v-model="receiptIds">
-                            <b-form-checkbox :value="item.value">
-                                <span>{{item.label}}</span>
-                            </b-form-checkbox>
-                        </b-form-checkbox-group>
-                        <div class="d-flex align-items-center">
-                            <span class="ml-40">签字栏下划线展示</span>
-                            <b-form-checkbox
-                                class="ml-20"
-                                v-model="item.switched"
-                                name="print-image"
-                                switch
-                                inline
-                            ></b-form-checkbox>
+                    <template  v-if="schemeType && schemeType.value === 1">
+                        <div class="d-flex align-items-center mt-20" v-for="item in receiptOptions" :key="item.value">
+                            <b-form-checkbox-group  v-model="receiptIds">
+                                <b-form-checkbox :value="item.value">
+                                    <span>{{item.label}}</span>
+                                </b-form-checkbox>
+                            </b-form-checkbox-group>
+                            <div class="d-flex align-items-center">
+                                <span class="ml-40">签字栏下划线展示</span>
+                                <b-form-checkbox
+                                        class="ml-20"
+                                        v-model="item.switched"
+                                        name="print-image"
+                                        switch
+                                        inline
+                                ></b-form-checkbox>
+                            </div>
                         </div>
-                    </div>
+                    </template>
+                    <template v-if="schemeType && schemeType.value === 2">
+                        <b-form-checkbox
+                                class="mt-20"
+                                v-for="item in receiptOptions"
+                                :key="item.value"
+                                v-model="receiptIds"
+                                :value="item.value"
+                        >{{item.label}}
+                        </b-form-checkbox>
+                    </template>
+                    <template  v-if="schemeType && schemeType.value === 3">
+                        <b-form-checkbox
+                                class="mt-20"
+                                v-for="item in receiptOptions"
+                                v-model="receiptIds"
+                                :value="item.value"
+                        >{{item.label}}
+                        </b-form-checkbox>
+                    </template>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
-                <b-form-checkbox
-                    class="mt-20"
-                    v-if="schemeType && schemeType.value === 2"
-                    v-for="item in receiptOptions"
-                    :key="item.value"
-                    v-model="receiptIds"
-                    :value="item.value"
-                >{{item.label}}
-                </b-form-checkbox>
-                <b-form-checkbox
-                    class="mt-20"
-                    v-if="schemeType && schemeType.value === 3"
-                    v-for="item in receiptOptions"
-                    v-model="receiptIds"
-                    :value="item.value"
-                >{{item.label}}
-                </b-form-checkbox>
             </b-col>
         </b-row>
     </validation-observer>
@@ -255,9 +268,25 @@
     import draggable from 'vuedraggable'
     import {mapState} from 'vuex'
     import {receiptList} from '@/dictionary/printer'
-    import {typeOption, diningStyleOption, cueToneOption, copiesOption} from '@/dictionary/printer'
-    import {forReceiptImageOptions, forBottomTextOptions, forPrintedOptions} from '@/dictionary/template/foregroundTicket'
-    import {kitReceiptImageOptions, kitBottomTextOptions, kitPrintedOptions} from '@/dictionary/template/kitchenTicket'
+    import {
+        typeOption,
+        diningStyleOption,
+        cueToneOption,
+        copiesOption,
+        foregroundSizeOptions,
+        kitchenSizeOptions,
+        tagSizeOptions
+    } from '@/dictionary/printer'
+    import {
+        forReceiptImageOptions,
+        forBottomTextOptions,
+        forPrintedOptions
+    } from '@/dictionary/template/foregroundTicket'
+    import {
+        kitReceiptImageOptions,
+        kitBottomTextOptions,
+        kitPrintedOptions
+    } from '@/dictionary/template/kitchenTicket'
 
     export default {
         components: {
@@ -270,12 +299,12 @@
             this.copiesOption = copiesOption
             return {
                 //方案名称
-                schemeName: undefined,
+                schemeName: null,
                 //方案类型
-                schemeType: undefined,
+                schemeType: null,
                 //就餐方式
-                diningStyle: undefined,
-                printSize: "3 1/8'' X 230'",
+                diningStyle: null,
+                printSize: null,
                 cueTone:  {label: '无提示音', value: 0},
                 copies:  {label: '1份', value: 1},
                 language: [],
@@ -287,7 +316,9 @@
                 //图片模式
                 pictureMode: true,
                 //单品打印
-                singlePrint: true
+                singlePrint: false,
+                printSizeOptions: [],
+                diningStyleDisabled: false
             }
         },
         computed:  {
@@ -298,11 +329,22 @@
             }
         },
         watch: {
-            schemeType() {
-                const {schemeType} = this
-                if(schemeType) {
-                    this.receiptOptions = receiptList.filter(item => item.schemeType === schemeType.value)
+            schemeType(newVal) {
+                if(!newVal) {
+                    return
                 }
+                if(newVal.value === 1) {
+                    this.printSizeOptions = foregroundSizeOptions
+                    this.printSize = foregroundSizeOptions[0]
+                }else if(newVal.value === 2) {
+                    this.printSizeOptions = kitchenSizeOptions
+                    this.printSize = kitchenSizeOptions[0]
+                }else if(newVal.value === 3) {
+                    this.printSizeOptions = tagSizeOptions
+                    this.printSize = tagSizeOptions[0]
+                }
+                this.receiptOptions = receiptList.filter(item => item.schemeType === newVal.value)
+                this.receiptIds = this.receiptOptions.map(item => item.value)
             },
             schemeDetail(newVal) {
                 if(!newVal.id) {
@@ -407,11 +449,26 @@
                 this.language.splice(index, 1)
             },
             orderOnlinePrinterChange(val) {
+                //线上订单打印：开启后就餐方式选项为全选且样式变为禁用的状态。线上订单，前台小票将会通知该打印机打印出来
                 let extendJson = this.submitParams?.extendJson || {}
                 extendJson.orderOnlinePrinter = val
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
                 })
+                if(val) {
+                    this.diningStyle = [...diningStyleOption]
+                    this.diningStyleDisabled = true
+                }else {
+                    this.diningStyleDisabled = false
+                }
+            },
+            selectableFun() {
+                return !this.diningStyleDisabled
+            },
+            diningStyleSelectFun(val) {
+                if(this.diningStyleDisabled) {
+                    this.diningStyle = [...diningStyleOption]
+                }
             },
             pictureModeChange(val) {
                 let extendJson = this.submitParams?.extendJson || {}

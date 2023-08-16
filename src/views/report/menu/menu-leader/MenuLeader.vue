@@ -96,9 +96,16 @@ export default {
             this.random=Math.random()
         },
         updateTableData(){
-            this.$refs.meal.getSaleMeal()
-            this.$refs.taste.getSaleTasteLibrary()
-            this.$refs.saleClass.getSaleClass()
+            //当清空时间选择框后，点击搜索赋予选择框初始时间
+            if(this.$refs.shortcutDatePicker.dateValue===null){
+                this.$refs.shortcutDatePicker.setShortcutValue(this.shortcuts[0])
+                this.$refs.shortcutDatePicker.setDataValue(timeCount(0, 1))
+                this.random=Math.random()
+            }else {
+                this.$refs.meal.getSaleMeal()
+                this.$refs.taste.getSaleTasteLibrary()
+                this.$refs.saleClass.getSaleClass()
+            }
         },
         exportMenuRank(){
             const params={

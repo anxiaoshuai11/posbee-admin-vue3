@@ -214,6 +214,11 @@ export default {
             this.getTasteList()
         },
         searchBtnFun() {
+            //当清空时间选择框后，点击搜索赋予选择框初始时间
+            if(this.$refs.shortcutDatePicker.dateValue===null){
+                this.$refs.shortcutDatePicker.setShortcutValue(this.shortcuts[0])
+                this.$refs.shortcutDatePicker.setDataValue(timeCount(0, 1))
+            }
             this.pagination.pageNum = 1
             this.getTasteList()
         },

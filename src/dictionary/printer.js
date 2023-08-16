@@ -8,7 +8,7 @@
 import i18n from '@/libs/i18n'
 //小票的标签
 export const receiptList = [
-    {schemeType: 1, label: '商家联', value: 1, switched: false},
+    {schemeType: 1, label: '商家联', value: 1, switched: true},
     {schemeType: 1, label: '顾客联', value: 2, switched: false},
     {schemeType: 2, label: '后厨菜单小票', value: 3},
     {schemeType: 3, label: '餐品标签小票', value: 4},
@@ -132,5 +132,17 @@ export const tagTicketOptions = [
     {type: 'meal', label: '餐品名称', value: 'mealName'},
     {type: 'meal', label: '餐品价格', value: 'mealPrice'},
     {type: 'meal', label: '餐品备注', value: 'mealNote'},
+]
+//前台打印尺寸
+export const foregroundSizeOptions = [
+    {label: "3 1/8'' X 230'"}
+]
+//后厨打印尺寸
+export const kitchenSizeOptions = [
+    {label: "3 1/8'' X 230'"}
+]
+//小票打印
+export const tagSizeOptions = [
+    {label: "2 1/4'' X 1 1/4''"}
 ]
 
