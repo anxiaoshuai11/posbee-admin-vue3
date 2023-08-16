@@ -155,7 +155,7 @@
                                 <b-td class="text-right">{{ this.$t('package') }}</b-td>
                                 <b-td>{{ '$' + parseFloat((formData.boxFee / 100).toFixed(10)) }}</b-td>
                             </b-tr>
-                            <b-tr v-if="formData.orderType == 3">
+                            <b-tr v-if="formData.orderType == 2">
                                 <b-td class="text-right">{{ this.$t('deliveryFee') }}</b-td>
                                 <b-td>{{ '$' + parseFloat((formData.deliveryFee / 100).toFixed(10)) }}</b-td>
                             </b-tr>
