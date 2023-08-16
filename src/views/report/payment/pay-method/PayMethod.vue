@@ -227,7 +227,7 @@ export default {
             const data = {
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.orderType ? this.orderType : '',
+                orderType: this.mealtype ? this.mealtype : '',
                 merchantId: this.merchantDetail.merchantId
             }
             report_pay(data)
