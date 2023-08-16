@@ -303,7 +303,6 @@ export default {
                 // this.tipTable[0].options = objK.filter(el => el !== '').join(',')
                 this.tipEnable = tipVO.tipEnable === 1
 
-                console.log('===11', tipVO);
 
                 let arr1 = [], arr2 = [], arr3 = []
                 let a = JSON.parse(tipVO.dineInOption)
@@ -479,4 +478,5 @@ export default {
 
 .text-center {
     text-align: center;
-}</style>
+}
+</style>
