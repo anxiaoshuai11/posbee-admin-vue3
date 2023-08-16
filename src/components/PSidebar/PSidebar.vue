@@ -7,7 +7,7 @@
                     <div class="font-large-1 font-weight-bolder">{{ title }}</div>
                     <div class="ml-20">{{ router }}</div>
                     <div class="icon">
-                        <SubmitButton style="min-width: 6.42rem;" class="mr-20" :loading="submitLoading" :text="$t('save')" @click="$emit('confirm', {showSubmitLoading})"/>
+                        <SubmitButton v-if="canShowConfirm" style="min-width: 6.42rem;" class="mr-20" :loading="submitLoading" :text="$t('save')" @click="$emit('confirm', {showSubmitLoading})"/>
                         <template>
                             <template v-if="isShowCloseImg" >
                                 <svg class="cursor-pointer user-select-none" @click="cancelBtn" width="40" height="40" viewBox="0 0 40 40" fill="none"
@@ -51,6 +51,10 @@ export default {
         isShowCloseImg: {
             type: Boolean,
             default: false
+        },
+        canShowConfirm:{
+            type:Boolean,
+            default: true
         }
     },
     data() {

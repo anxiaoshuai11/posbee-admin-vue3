@@ -9,7 +9,7 @@
                     <b-form-checkbox
                         v-model="isCheckAll"
                         :indeterminate="indeterminate"
-                        @change="checkAllChange"
+                        @change="MerchantAllChange"
                     >门店信息
                     </b-form-checkbox>
                     <div class="d-flex flex-wrap mt-20 mb-40">
@@ -178,23 +178,26 @@
             visibleChange(val) {
                 this.contraction = val
             },
-            checkAllChange(val) {
+            MerchantAllChange(val) {
                 if(!val) {
                     this.storeInfo = []
                 }
+                let obj = {}
+                this.merchantChecked.map(key => {
+                    obj[key] = val
+                })
                 this.$bus.$emit('updateTicketConfig', 'merchant', {
-                    showPart: val
+                    showPart: val,
+                    ...obj
                 })
             },
             merchantInfoChangeFun(val) {
                 this.$bus.$emit('updateTicketConfig', 'merchant', {
+                    showPart: val.length !== 0,
                     logo: val.includes('logo'),
                     name: val.includes('name'),
                     address: val.includes('address'),
                     mobile: val.includes('mobile'),
-                })
-                this.$bus.$emit('updateTicketConfig', 'merchant', {
-                    showPart: val.length !== 0
                 })
             },
             topBlankFun(val) {

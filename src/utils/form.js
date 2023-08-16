@@ -7,9 +7,7 @@ import {
 } from 'vee-validate'
 // import { required, email } from '@validations'
 import zh from 'vee-validate/dist/locale/zh_CN.json'
-import {
-  required, email, integer, min_value,
-} from 'vee-validate/dist/rules' // 按需引入已有的规则// 设置语言为中文，默认为英文
+import {required, email, integer, min_value,} from 'vee-validate/dist/rules' // 按需引入已有的规则// 设置语言为中文，默认为英文
 
 Vue.component('validation-provider', ValidationProvider)
 Vue.component('validation-observer', ValidationObserver)
@@ -29,11 +27,16 @@ if (curLocale === 'zh-hans') {
 // extend 是我们可以自定义或者扩展校验规则
 // 添加内置规则
 
-// 添加规则
-// extend("required", {
-//   ...required,
-//   message: "{_field_}不可为空",
-// });
+// input必填校验
+extend("inputRequired", {
+  ...required,
+  message: "请填写{_field_}",
+})
+//select必选校验
+extend("selectRequired", {
+    ...required,
+    message: "请选择{_field_}",
+})
 
 // 手机号校验
 // extend('phone', {

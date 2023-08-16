@@ -188,46 +188,62 @@
                 }
                 //是否显示订单备注
                 this.$bus.$emit('updateTicketConfig', 'note', {
-                    orderNote:val
+                    orderNote: val
                 })
-                //是否显示其他的订单信息
+                let obj = {}
+                this.defaultOrder.map(key => {
+                    obj[key] = val
+                })
                 this.$bus.$emit('updateTicketConfig', 'pay', {
-                    showPart: val
+                    showPart: val,
+                    ...obj
                 })
             },
             orderInfoChangeFun(val) {
                 //是否显示其他订单信息
+                let obj = {}
                 this.defaultOrder.map(key => {
-                    this.$bus.$emit('updateTicketConfig', 'pay', {
-                        [key]: val.includes(key)
-                    })
+                    obj[key] = val.includes(key)
+                })
+                this.$bus.$emit('updateTicketConfig', 'pay', {
+                    showPart: val.length !== 0,
+                    ...obj
+                })
+                this.$bus.$emit('updateTicketConfig', 'note', {
+                    orderNote: val.includes('orderNote')
                 })
             },
             checkAllPriceFun(val) {
                 if(!val) {
                     this.priceChecked = []
                 }
-                //是否显示订单备注
-                this.$bus.$emit('updateTicketConfig', 'note', {
-                    orderNote: val
+                let obj = {}
+                this.defaultPrice.map(key => {
+                    obj[key] = val
                 })
                 this.$bus.$emit('updateTicketConfig', 'expense', {
-                    showPart: val
+                    showPart: val,
+                    ...obj
                 })
             },
             priceChangeFun(val) {
                 //是否显示其他订单信息
+                let obj = {}
                 this.defaultPrice.map(key => {
-                    this.$bus.$emit('updateTicketConfig', 'expense', {
-                        [key]: val.includes(key)
-                    })
+                    obj[key] = val.includes(key)
+                })
+                this.$bus.$emit('updateTicketConfig', 'expense', {
+                    showPart: val.length !== 0,
+                    ...obj
                 })
             },
             codeChangeFun(val) {
+                let obj = {}
                 this.defaultBarCode.map(key => {
-                    this.$bus.$emit('updateTicketConfig', 'pay', {
-                        [key]: val.includes(key)
-                    })
+                    obj[key] = val.includes(key)
+                })
+                this.$bus.$emit('updateTicketConfig', 'pay', {
+                   ...obj
                 })
             }
         }

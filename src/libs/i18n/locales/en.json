@@ -205,6 +205,7 @@
   "copyReservationUrlSuccess": "Successful",
   "copyReservationUrlError": "Failed, please try again!",
   "nextStepCreatDeviceCode": "Next step, generate the device code.",
+  "editTax":"编辑税",
   "moveUp": "up",
   "moveDown": "down",
   "feedbackURL": "Feedback Link",
