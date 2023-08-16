@@ -218,7 +218,7 @@
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_1)">$3.10</div>
                     </div>
-                    <div class="canvas--expense--total">
+                    <div class="canvas--expense--total" v-show="expense.subTotal">
                         <div>
                             <span v-if="english" :style="setFontSize(expense.en_size_2)">Total </span>
                             <span v-if="zhHans" :style="setFontSize(expense.zh_hans_size_2)">总计</span>

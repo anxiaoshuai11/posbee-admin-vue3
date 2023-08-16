@@ -92,7 +92,7 @@ export const kitchenTicket = {
         //小计
         smallTotal: false,
         //总计
-        subtotal: false,
+        subTotal: false,
         tax: false,
         tip: false,
         //信用卡手续费

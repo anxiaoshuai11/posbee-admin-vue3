@@ -15,7 +15,9 @@
                         class="mt-20"
                         :limit="1"
                         :fileList.sync="fileList"
-                        autoUpload
+                        cropper
+                        folder="product"
+                        :cropperOptions="cropperOptions"
                         @onSuccess=""
                     />
                     <b-form-checkbox class="mt-40" v-model="bottomTextObj.checked">底部文案</b-form-checkbox>
@@ -91,6 +93,10 @@
                 },
                 //底部留白
                 bottomBlank: this.blankOptions[0],
+                cropperOptions: {
+                    fixed: false,
+                    fixedNumber: [1, 1]
+                }
             }
         },
         computed: {
@@ -102,6 +108,9 @@
                 const {extendJson} = newVal
                 if(extendJson?.receiptImageObj) {
                     this.receiptImageObj = extendJson.receiptImageObj
+                    if(this.receiptImageObj.imageUrl) {
+                        this.fileList = [{name: '', url: this.receiptImageObj.imageUrl}]
+                    }
                 }
                 if(extendJson?.printed) {
                     this.printed = extendJson.printed
@@ -151,7 +160,6 @@
             },
             bottomTextObj: {
                 handler(newVal) {
-                    console.log("=newVal==", newVal)
                     this.$bus.$emit('updateTicketConfig', 'footer', {
                         bottomText: newVal.checked,
                         bottomTextInstructions:  newVal.instructions
