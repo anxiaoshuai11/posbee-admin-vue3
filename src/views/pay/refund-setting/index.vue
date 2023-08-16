@@ -4,7 +4,7 @@
         <div class="default-card p-lg-40 p-md-40">
             <LineTitle :title="$t('refundSwitchSet')"></LineTitle>
             <b-row>
-                <b-col cols="12" lg="6" md="6" sm="6">
+                <b-col cols="12" lg="6" md="12" sm="12">
                     <b-card no-body class="border mt-1">
                         <b-table :items="refundSwitchList" :fields="refundSwitchData" responsive class="mb-0">
                             <template v-slot:cell(name)="data">{{$t('refundFun')}}</template>
@@ -20,7 +20,7 @@
         <!-- 退款原因设置 -->
         <div class="default-card p-lg-40 p-md-40 mt-1">
             <b-row>
-                <b-col cols="12" lg="6" md="6" sm="6">
+                <b-col cols="12" lg="6" md="12" sm="12">
                     <div class="d-flex justify-content-between">
                         <LineTitle :title="$t('refundReasonSet')"></LineTitle>
                         <b-button class="w-94 mt-2" variant="outline-primary" @click="openDailog">{{ $t('edit')
