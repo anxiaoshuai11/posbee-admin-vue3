@@ -209,6 +209,11 @@ export default {
             this.getPaymentData()
         },
         searchBtnFun() {
+            //当清空时间选择框后，点击搜索赋予选择框初始时间
+            if(this.$refs.shortcutDatePicker.dateValue===null){
+                this.$refs.shortcutDatePicker.setShortcutValue(this.shortcuts[5])
+                this.$refs.shortcutDatePicker.setDataValue(this.getNowMouth())
+            }
             this.getPaymentData()
         },
         exportPayMethod() {
