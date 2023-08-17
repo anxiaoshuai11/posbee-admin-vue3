@@ -1,11 +1,11 @@
 <template>
-    <div class="items flex-column align-content-center bg-ffffff">
+    <div class="items flex-column align-items-center bg-ffffff">
         <div
             v-for="(item, index) in options"
             :key="index"
         >
             <div
-                class="tab-item p-20 flex-row align-content-center justify-content-between"
+                class="tab-item px-12 flex-row align-items-center justify-content-between"
                 :class="{
                     'last-item' : index===options.length-1,
                     'bgF5F5FA font-700' : item.type==='all',
@@ -15,10 +15,12 @@
                 :key="selectArr.length"
                 @click="changeMenuFun(item)"
             >
-                {{$t(item.label)}}
-                <b-form-checkbox v-if="item.type==='all'" :indeterminate="isIndeterminate" :checked="checkAll" @change="changeAllCheck"/>
-                <div @click.stop v-if="item.type==='item'">
-                    <b-form-checkbox :checked="selectArr.indexOf(item.id)!==-1" @change="changeCheckBox(item)" />
+                <div class="flex-row align-items-center" :class="{'tab-item-label':item.type==='item'}">{{$t(item.label)}}</div>
+                <div v-if="item.type==='all'" class="tab-item-check flex-row justify-content-end align-items-center" @click="clickAllCheck">
+                    <b-form-checkbox id="allCheck" :indeterminate="isIndeterminate" :checked="checkAll" @change="changeAllCheck"/>
+                </div>
+                <div class="tab-item-check flex-row justify-content-end align-items-center" @click.stop v-if="item.type==='item'" @click="clickCheckBox(item.id)">
+                    <b-form-checkbox :id="`check-${item.id}`" :checked="selectArr.indexOf(item.id)!==-1" @change="changeCheckBox(item)" />
                 </div>
             </div>
         </div>
@@ -26,14 +28,10 @@
 </template>
 
 <script>
+
 export default {
     props: {
         options: Array,
-        //右侧容器的id，用于控制滚动
-        scrollContainerId: {
-            type: String,
-            default: ''
-        }
     },
     data(){
         return{
@@ -56,17 +54,11 @@ export default {
             //发送勾选的数组
             this.$emit('change', sendArr)
         },
-        scrollContainerId: {
-            handler(newVal) {
-                this.$nextTick(() => {
-                    //滚动list的容器
-                    this.containerEle = document.getElementById(this.scrollContainerId)
-                })
-            },
-            immediate: true
-        }
     },
     methods: {
+        clickCheckBox (id) {
+            document.getElementById(`check-${id}`).click()
+        },
         changeCheckBox (obj) {
             const index=this.selectArr.indexOf(obj.id)
             if(index===-1){
@@ -74,6 +66,9 @@ export default {
             }else {
                 this.selectArr.splice(index,1)
             }
+        },
+        clickAllCheck () {
+            document.getElementById('allCheck').click()
         },
         changeAllCheck (val) {
             if(val){
@@ -93,12 +88,12 @@ export default {
             }
             this.isClick = true
             //需要滚动的高度
-            let rollingHeight = 0
+            let rollingHeight = obj.id===2 ? 240 : 285
             //滚动list的容器
             this.options = this.options.map(item => {
                 if(item.label === obj.label){
                     let ele = document.getElementById(obj.label)
-                    ele && this.containerEle.scrollTo({ top: rollingHeight, behavior: "smooth" });
+                    ele && window.scrollTo({ top: rollingHeight, behavior: "smooth" });
                     setTimeout(() => {
                         this.isClick = false
                     }, 500)
@@ -121,15 +116,25 @@ export default {
     border: 1px solid #E6E6E6;
 
     .tab-item{
-        width: 304px;
-        height: 64px;
-        line-height: 24px;
+        width: 236px;
+        height: 44px;
+        line-height: 20px;
         border-bottom: 1px solid #E6E6E6;
-        font-size: 20px;
+        font-size: 14px;
+    }
 
-        .custom-control{
-            margin-top: 2px;
-        }
+    .tab-item-label{
+        width: 180px;
+        height: 100%;
+    }
+
+    .tab-item-label:hover{
+        color: #696AFF;
+    }
+
+    .tab-item-check{
+        width: 40px;
+        height: 100%;
     }
 
     .last-item{

@@ -132,7 +132,6 @@ export default {
             width: 160px;
             height: 36px;
             border-radius: 18px;
-            background: var(--b-96, #F5F5F5);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -147,6 +146,7 @@ export default {
 
         .mask-back:hover{
             color: #696AFF;
+            background: var(--b-96, #F5F5F5);
             svg{
                 fill: #696AFF;
             }
