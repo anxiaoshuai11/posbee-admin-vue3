@@ -1,5 +1,5 @@
 <template>
-    <div class="flex-row align-content-center">
+    <div class="flex-row align-content-center" :class="`justify-content-${this.textAlign}`">
         <div class="flex-row align-items-center justify-content-center">{{this.label}}</div>
         <div>
             <div :id="id" class="popover-icon ml-8"></div>
@@ -20,7 +20,11 @@ export default {
     props: {
         label: String,
         value: String,
-        textTips: String
+        textTips: String,
+        textAlign: {
+            type: 'start' | 'center' | 'end',
+            default: 'start'
+        }
     },
     data() {
         return {
