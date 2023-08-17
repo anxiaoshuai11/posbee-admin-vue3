@@ -1217,6 +1217,14 @@
     "mealGroupTips": "关联在{number}个餐菜单分组中：",
     "noMoreData": "暂无更多数据",
     "guest": "游客",
-    "cardAmount": "信用卡类型对应的数量为支付次数。\n退款对应的数量为退款单数量。"
+    "cardAmount": "信用卡类型对应的数量为支付次数。\n退款对应的数量为退款单数量。",
+    "printerTitleTip":"打印方案新建成功后，请到门店Pad端绑定打印机",
+    "addNewPrintePlan":"新建打印方案",
+    "printPlanName":"打印方案名称",
+    "planType":"方案类型",
+    "involvedReceipts":"涉及小票",
+    "delPrintPlanConfirm":"确认要删除该打印方案？",
+    "copyPrintPlanConfirm":"确认要复制该打印机方案？",
+    "notRelated":"未关联"
 }
 

@@ -1,10 +1,10 @@
 <template>
     <div>
         <div class="d-flex align-items-center justify-content-between">
-            <SubTitle title="打印设置" remark="打印方案新建成功后，请到门店Pad端绑定打印机"/>
+            <SubTitle :title="$t('printerSetting')" :remark="$t('printerTitleTip')"/>
             <b-button class="" variant="primary" @click="$refs.ActionModal.visible = true">
                 <feather-icon icon="PlusIcon" size="14"/>
-                <span class="ml-8">新建打印方案</span>
+                <span class="ml-8">{{$t('addNewPrintePlan')}}</span>
             </b-button>
         </div>
     <div class="default-card pb-20 mt-1">
@@ -27,12 +27,12 @@
                     <div>{{item.deviceName}}</div>
                     <div>{{item.printerIp}}</div>
                 </div>
-                <div v-else class="text-danger">未关联</div>
+                <div v-else class="text-danger">{{ $t('notRelated') }}</div>
             </template>
             <template #cell(actions)="{item}">
-                <b-button variant="flat-primary" class="p-0" @click="copyFun(item.id)">复制</b-button>
-                <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">编辑</b-button>
-                <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item.id)">删除</b-button>
+                <b-button variant="flat-primary" class="p-0" @click="copyFun(item.id)">{{$t('copy')}}</b-button>
+                <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{$t('edit')}}</b-button>
+                <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item.id)">{{$t('delete')}}</b-button>
             </template>
         </b-table>
         <!--新建打印方案-->
@@ -71,11 +71,11 @@
         },
         data() {
             this.tableColumns = [
-                {key: 'name', label: '打印方案名称', width: '100px'},
-                {key: 'typeText', label: '方案类型'},
-                {key: 'dingStyleIdsText', label: '就餐方式'},
-                {key: 'receiptText', label: '涉及小票'},
-                {key: 'actions', label: '操作'},
+                {key: 'name', label: this.$t('printPlanName'), width: '100px'},
+                {key: 'typeText', label: this.$t('planType')},
+                {key: 'dingStyleIdsText', label: this.$t('eatWay')},
+                {key: 'receiptText', label: this.$t('involvedReceipts')},
+                {key: 'actions', label: this.$t('actions')},
             ]
             this.typeOption = typeOption
             this.diningStyleOption = diningStyleOption
@@ -149,7 +149,7 @@
             deleteFun(val) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认要删除该打印方案？',
+                    content: this.$t('delPrintPlanConfirm'),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
                         printing_remove({
@@ -169,7 +169,7 @@
             copyFun(id) {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
-                    content: '确认要复制该打印机方案？',
+                    content: this.$t('copyPrintPlanConfirm'),
                     confirmCallback: ({hideModal, showSubmitLoading}) => {
                         showSubmitLoading(true)
                         printing_copy(id).then(res => {
