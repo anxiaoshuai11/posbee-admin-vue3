@@ -32,7 +32,7 @@ export const customerOption = [
     },
     list: [
       {
-        label: '',
+        label: 'customerTags',
         remark: 'template.customerTagManager',
         name:"customer-tags"
       }
@@ -79,7 +79,7 @@ export const customerOption = [
     },
     list: [
       {
-        label: '',
+        label: 'smsRecord',
         remark: 'template.SMSManager',
         name: 'apps-chat'
       }

@@ -32,7 +32,7 @@ export const systemOption = [
         },
         list: [
             {
-                label: '',
+                label: 'deviceSetting',
                 remark: 'template.deceivedManager',
                 name: 'device'
             },
@@ -65,6 +65,7 @@ export const systemOption = [
         },
         list: [
             {
+                label: 'print',
                 remark: 'template.supportPrint',
                 name: 'printer'
             }

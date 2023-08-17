@@ -45,7 +45,7 @@ export default {
       if (this.num == 1) {
         this.timer = new Date().getTime() / 1000
 
-        const url = `http://18.191.101.133/product/pos/index/index?mid=${this.merchantDetail.mid}`
+        const url = `http://18.191.101.133/product/pos/home/home?mid=${this.merchantDetail.mid}`
         this.$copyText(url).then(res => {
           //复制线上点餐网址成功！
           this.$message.success(this.$t('copyOnlineOrderUrlSuccess'))

@@ -21,7 +21,7 @@
             <SubNav :menus="menus" :scrollContainerId="scrollContainerId" :positionId="positionId"></SubNav>
             <div class="modeWrp" :id="scrollContainerId">
                 <div class="cardWrp" :id="item.menus.type" :class="posClass" v-for="item in options" :key="item.menus.type">
-                    <div class="title">{{ $t(`${item.menus.label}`) }}</div>
+                    <!-- <div class="title">{{ $t(`${item.menus.label}`) }}</div> 不要 -->
                     <div class="itemWrp py-20 cursor-pointer user-select-none" v-for="(obj, index) in item.list"
                         :key="index" @click="$emit('clickItem', obj)">
                         <div class="menuWrp">
@@ -32,9 +32,10 @@
                         <div class="iconWrp">
                             <b-button v-if="obj.urlBtn" size="sm" variant="primary" class="ws-noWrp iconWrp--btn"
                                 @click.stop="$emit('copyFun')">{{ $t(obj.urlBtn) }}</b-button>
-                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M15 30L25 20L15 10" stroke="#333333" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" />
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25"
+                                class="iconfill">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M9.2997 18.2423C9.69931 18.5859 10.3472 18.5859 10.7468 18.2423L16.7003 13.1223C17.0999 12.7786 17.0999 12.2214 16.7003 11.8777L10.7468 6.75775C10.3472 6.41408 9.69931 6.41408 9.2997 6.75775C8.9001 7.10141 8.9001 7.65859 9.2997 8.00225L14.5296 12.5L9.2997 16.9977C8.9001 17.3414 8.9001 17.8986 9.2997 18.2423Z" />
                             </svg>
                         </div>
                     </div>
@@ -106,48 +107,46 @@ export default {
         font-weight: bold;
         font-size: 24px;
         line-height: 72px;
-        margin-top: 20px;
-        margin-bottom: 40px;
-        border-bottom: 1px solid #E6E6E6;
-        // padding-bottom: 26px;
+        margin-bottom: 20px;
         box-sizing: border-box;
         height: 72px;
-        display: flex;
         flex-wrap: nowrap;
-        align-items: center;
+        display: flex;
         justify-content: space-between;
-
-        .active-iconItem {
-            fill: #695AFF;
-        }
-
-        .iconItem {
-            fill: #CCCCCC;
-        }
 
         .icon {
             width: 100px;
             height: 100%;
+            margin-top: 20px;
             display: flex;
+            flex-direction: column;
             flex-wrap: nowrap;
-            align-items: center;
-            justify-content: space-between;
+            margin-right: 8rem;
+
+            .active-iconItem {
+                fill: #695AFF;
+            }
+
+            .iconItem {
+                fill: #CCCCCC;
+            }
         }
     }
 
     .contentWrp {
-        width: 100%;
+        width: 85%;
         display: flex;
         align-items: flex-start;
         justify-content: flex-start;
 
         .modeWrp {
             width: 100%;
-            height: calc(100vh - 22rem);
+            height: calc(100vh - 14rem);
             overflow-x: inherit;
             overflow-y: scroll;
             -ms-overflow-style: none;
             scrollbar-width: none;
+            margin-top: -5rem;
 
             &::-webkit-scrollbar {
                 display: none;
@@ -156,12 +155,13 @@ export default {
     }
 
     .cardModal {
-        width: 100%;
-        height: calc(100vh - 22rem);
+        width: 86%;
+        height: calc(100vh - 14rem);
         overflow-x: inherit;
         overflow-y: scroll;
         -ms-overflow-style: none;
         scrollbar-width: none;
+        margin-top: 20px;
 
         &::-webkit-scrollbar {
             display: none;
@@ -180,7 +180,7 @@ export default {
 
 .cardWrp {
     width: 100%;
-    padding: 40px 40px 12px 40px;
+    padding: 12px 40px 12px 40px;
     background-color: #ffffff;
     color: #333333;
     box-sizing: border-box;
@@ -189,18 +189,27 @@ export default {
         margin-top: 22px;
     }
 
-    .title {
-        font-weight: bold;
-        font-size: 20px;
-        line-height: 24px;
-    }
 
     .itemWrp {
         width: 100%;
         /*height: 114px;*/
         display: flex;
         align-items: center;
-        border-bottom: 1px solid #E6E6E6;
+
+        &:hover {
+            .menuWrp {
+                color: #695AFF;
+
+                .remark {
+                    color: #695AFF !important;
+                }
+            }
+
+            .iconfill {
+                fill: #695AFF !important;
+            }
+
+        }
 
         &:last-child {
             border: none;
@@ -210,7 +219,7 @@ export default {
             width: 90%;
 
             .text {
-                font-weight: 400;
+                font-weight: 700;
                 font-size: 18px;
                 line-height: 24px;
                 margin-bottom: 12px;
@@ -230,6 +239,10 @@ export default {
             display: flex;
             justify-content: flex-end;
             align-items: center;
+
+            .iconfill {
+                fill: #333;
+            }
 
             &--btn {
                 margin-right: 20px;
