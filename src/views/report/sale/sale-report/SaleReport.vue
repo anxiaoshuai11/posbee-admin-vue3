@@ -39,13 +39,15 @@
                     </b-row>
                 </b-form>
             </div>
-            <div style="height: 770px" class="w-full mt-16 flex-row">
-                <div style="width: 306px">
-                    <MenuTab :scrollContainerId="scrollContainerId" :options="tapOptions" @change="getSelectArr"/>
+            <div class="w-full mt-16 flex-row">
+                <!--给需要定位的div占空间-->
+                <div style="width: 288px"></div>
+                <div id="menuTab" style="width: 238px;position: fixed">
+                    <MenuTab :options="tapOptions" @change="getSelectArr"/>
                 </div>
-                <div class="w-full ml-16 bg-ffffff py-20 px-40">
+                <div class="w-full ml-16 bg-ffffff pt-40 pb-20" style="padding-left: 100px;padding-right: 100px">
                     <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
-                    <div :id="scrollContainerId" class="table-content-scroll flex-column">
+                    <div class="flex-column">
                         <OverView id="overview" ref="overview" :key="'overview'+random" v-if="showTab('overview')" :end-time="endTime"
                                   :start-time="startTime" :order-type="mealtype" />
                         <EatWay id="eatWay" ref="eatWay" :key="'eatWay'+random" v-if="showTab('eatWay')" :end-time="endTime"
@@ -117,8 +119,19 @@ export default {
             random: 0,
         }
     },
+    // 组件挂载后添加监听事件
+    mounted () {
+        window.addEventListener('scroll', this.handleScroll)
+    },
     methods: {
         formatAMPM,
+        // 我这里监听的是侧边的滚动条
+        handleScroll: () => {
+            // 滚动时，距离顶部的距离
+            let scrollTop = document.documentElement.scrollTop || document.body.scrollTop
+            // 当滚动距离大于屏幕十分之一
+            document.getElementById('menuTab').style.top = scrollTop===0 ? '288px' : scrollTop<210 ? `${288-scrollTop}px` : '90px'
+        },
         getSelectArr(arr){
             this.showTableArr=arr
         },
