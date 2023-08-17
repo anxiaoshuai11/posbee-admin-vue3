@@ -187,7 +187,7 @@
     justify-content: flex-start;
 
     .contentWrp {
-      min-width: 144px;
+      min-width: 164px;
       height: fit-content;
       padding-left: 20px;
       box-sizing: border-box;
