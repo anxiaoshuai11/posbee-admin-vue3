@@ -31,13 +31,12 @@
 </template>
 
 <script>
-    import {BNavItemDropdown, BDropdownItem, BImg} from 'bootstrap-vue'
+    import {BNavItemDropdown, BDropdownItem} from 'bootstrap-vue'
 
     export default {
         components: {
             BNavItemDropdown,
-            BDropdownItem,
-            BImg,
+            BDropdownItem
         },
         // ! Need to move this computed property to comp function once we get to Vue 3
         computed: {

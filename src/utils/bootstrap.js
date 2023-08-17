@@ -5,7 +5,6 @@ import {
   BTab,
   BTabs,
   BCard,
-  BCardText,
   BAlert,
   BLink,
   BFormTextarea,
