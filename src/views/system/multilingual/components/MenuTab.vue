@@ -63,26 +63,6 @@
         <!-- <TabButton :tabArr.sync="tabArr" :activeIndex.sync="meunTabIndex" class="mt-3" @update:activeIndex="tabchange"></TabButton> -->
         <TabButtonDark :tab-data="tabArr" :active-index="meunTabIndex" class="mt-2" @change="changeTab"
             @update:activeIndex="tabchange" />
-        <!-- <el-tabs v-model="meunTabIndex" type="card" @tab-click="changeTab" class="mt-2 pl-2">
-            <el-tab-pane :label="this.$t('menu')" name="0">
-                <MenuTableList ref="menutab"></MenuTableList>
-            </el-tab-pane>
-            <el-tab-pane :label="this.$t('menugroup')" name="1">
-                <MenuGroup ref="munugroup"></MenuGroup>
-            </el-tab-pane>
-            <el-tab-pane :label="this.$t('mealName')" name="2">
-                <MealTableList ref="mealtab"></MealTableList>
-            </el-tab-pane>
-            <el-tab-pane :label="this.$t('mealDes')" name="3">
-                <MealDesTabList ref="mealdes"></MealDesTabList>
-            </el-tab-pane>
-            <el-tab-pane :label="this.$t('mealStrate')" name="4">
-                <MealStrateTabList ref="mealstrate"></MealStrateTabList>
-            </el-tab-pane>
-            <el-tab-pane :label="this.$t('charge')" name="5">
-                <ChargingTabList ref="changing"></ChargingTabList>
-            </el-tab-pane>
-        </el-tabs> -->
 
         <!-- 菜单-->
         <MenuTableList ref="menutab" v-if="meunTabIndex === 0"></MenuTableList>
@@ -161,12 +141,14 @@ export default {
         resetForm() {
             this.form = {}
         },
-        tabchange() {
-            this.form = {}
-            this.$store.commit('system/SET_QUERYPARAMS', {})
-        },
+        // tabchange() {
+        //     this.form = {}
+        //     this.$store.commit('system/SET_QUERYPARAMS', {})
+        // },
         changeTab(val) {
             this.meunTabIndex = val
+            this.form = {}
+            this.$store.commit('system/SET_QUERYPARAMS', {})
             console.log(this.meunTabIndex, 'this.meunTabIndex');
         },
 
