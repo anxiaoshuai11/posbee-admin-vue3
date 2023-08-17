@@ -1,27 +1,40 @@
 <template>
     <div id="sidebarWrp" class="sidebarWrp" :class="toggleClass">
-        <b-row class="d-flex justify-content-center" style="background-color: #ffffff;box-shadow: 0px -1px 0px 0px rgba(0, 0, 0, 0.10) inset;">
+        <b-row class="d-flex justify-content-center"
+            style="background-color: #ffffff;box-shadow: 0px -1px 0px 0px rgba(0, 0, 0, 0.10) inset;">
             <!-- lg="10" md="10" sm="12" -->
-            <b-col  class="headerWrpSpace">
+            <b-col class="headerWrpSpace">
                 <div class="headerWrp d-flex align-items-center">
                     <div class="font-large-1 font-weight-bolder">{{ title }}</div>
                     <div class="ml-20">{{ router }}</div>
-                    <div class="icon">
-                        <SubmitButton v-if="canShowConfirm" style="min-width: 6.42rem;" class="mr-20" :loading="submitLoading" :text="$t('save')" @click="$emit('confirm', {showSubmitLoading})"/>
-                        <template>
-                            <template v-if="isShowCloseImg" >
-                                <svg class="cursor-pointer user-select-none" @click="cancelBtn" width="40" height="40" viewBox="0 0 40 40" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M30 10L10 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path d="M10 10L30 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                </svg>
-                            </template>
-                            <b-button v-else class="ws-noWrp w-90 font-weight-bolder" variant="outline-danger"
+                    <div class="buttonWrp">
+                        <slot name="footer"></slot>
+                        <div v-if="pSideBarType === 'default' && !$slots.footer">
+                            <div class="d-flex">
+                                <slot name="customBtn"></slot>
+                                <SubmitButton style="min-width: 6.42rem;" class="mr-20" :loading="submitLoading"
+                                    :text="$t('save')" @click="$emit('confirm', { showSubmitLoading })" />
+                                <b-button class="ws-noWrp w-90 font-weight-bolder" variant="outline-danger"
+                                    @click="cancelBtn">{{ $t('closeBtn') }}
+                                </b-button>
+                            </div>
+                        </div>
+                        <div v-if="pSideBarType === 'closeSave' && !$slots.footer">
+                            <SubmitButton style="min-width: 6.42rem;" class="mr-20" :loading="submitLoading"
+                                :text="$t('save')" @click="$emit('confirm', { showSubmitLoading })" />
+                            <svg class="cursor-pointer user-select-none" @click="cancelBtn" width="40" height="40"
+                                viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M30 10L10 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M10 10L30 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div v-if="pSideBarType === 'close' && !$slots.footer">
+                            <b-button class="ws-noWrp w-90 font-weight-bolder" variant="outline-danger"
                                 @click="cancelBtn">{{ $t('closeBtn') }}
                             </b-button>
-                        </template>
+                        </div>
                     </div>
                 </div>
             </b-col>
@@ -48,13 +61,9 @@ export default {
             type: String,
             default: ''
         },
-        isShowCloseImg: {
-            type: Boolean,
-            default: false
-        },
-        canShowConfirm:{
-            type:Boolean,
-            default: true
+        pSideBarType: {
+            type: String,
+            default: 'default'
         }
     },
     data() {
@@ -96,7 +105,7 @@ export default {
     z-index: 1040;
     transition: all 500ms;
 
-    .headerWrpSpace{
+    .headerWrpSpace {
         padding: 0 88px 0 120px;
     }
 
@@ -107,7 +116,7 @@ export default {
         height: 72px;
         line-height: 2.5;
 
-        .icon {
+        .buttonWrp {
             position: absolute;
             top: 50%;
             right: 0;

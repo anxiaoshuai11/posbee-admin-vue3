@@ -1,6 +1,6 @@
 <template>
     <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" @cancel="cancelFun" :isShowCloseImg="true"
-        @confirm="submitBtn">
+        @confirm="submitBtn" pSideBarType="closeSave">
         <div class="wrapper default-card">
             <div class="contentWrp">
                 <validation-observer class="formWrp" ref="formWrp" tag="form">
