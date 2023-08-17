@@ -166,9 +166,8 @@
                                                     </validation-provider>
                                                 </b-td>
                                                 <b-td>
-                                                    <b-button variant="flat-danger" class="p-0"
-                                                        @click="deleteGroup(index, item.taxId)">{{
-                                                            $t('delete') }}</b-button>
+                                                    <img src="../../../../assets/image/common/delete_d.svg"
+                                                        @click="deleteGroup(index, item.taxId)" />
                                                 </b-td>
                                             </b-tr>
                                             <!-- 新建税   S -->
@@ -284,15 +283,6 @@
                                 </div>
                             </b-form-radio>
                         </div>
-
-                        <!-- <div class="mt-2 d-flex">
-                            <b-card v-for="(item, index) in roundingCardOptions" :key="index" class="roundingCard"
-                                :class="roundingCardActive == index + 1 ? 'roundingCardActive' : ''" :title="item.title">
-                                <div class="card-text">{{ item.a }}</div>
-                                <div class="card-text">{{ item.b }}</div>
-                                <div class="card-text">{{ item.c }}</div>
-                            </b-card>
-                        </div> -->
                     </div>
                 </validation-observer>
             </div>
@@ -626,20 +616,22 @@ export default {
     padding: 2.85rem 8.5rem;
 }
 
-.roundingWrp{
+.roundingWrp {
     display: grid;
-    grid-template-columns: 20rem 20rem;
+    grid-template-columns: 22rem 22rem;
     gap: 20;
 }
 
 .roundingCard {
-    width: 15rem;
+    width: 16rem;
+
     height: 150px;
     background-color: #fff !important;
     border: 1px solid #CCC;
     border-radius: 0.5rem;
     color: #666;
     font-size: 16px;
+    white-space: nowrap;
 
     .card--title {
         font-weight: 700;
