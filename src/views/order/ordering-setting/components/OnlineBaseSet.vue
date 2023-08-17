@@ -45,11 +45,11 @@
             </div>
             <!-- 展示标签 -->
             <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption.length">
-                <div class="color333 mr-1">已选择</div>
+                <div class="color333 mr-1">{{ $t('hasSelected') }}</div>
                 <draggable dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass" @start="" @end="onEnd"
                     v-model="langOption">
                     <el-tag v-for="(tag, index) in langOption" :key="index" closable class="mx-8" @close="deleteTags(tag)">
-                        <span v-if="index === 0">{{ tag.name }}(默认)</span>
+                        <span v-if="index === 0">{{ tag.name }}({{ $t('default') }})</span>
                         <span v-else>{{ tag.name }}</span>
                     </el-tag>
                 </draggable>
