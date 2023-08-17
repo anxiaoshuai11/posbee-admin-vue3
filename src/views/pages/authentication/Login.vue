@@ -258,6 +258,11 @@
             </b-button>
           </div> -->
         </b-col>
+        <div class="lang-footer-btn d-flex justify-content-center">
+            <b-nav>
+                <Locale />
+            </b-nav>
+        </div>
       </b-col>
       <!-- /Login-->
     </b-row>
@@ -275,20 +280,9 @@ import { getLastMerchant, getMerchantList } from '@/api/modules/merchant'
 import { ValidationProvider, ValidationObserver } from 'vee-validate'
 import VuexyLogo from '@core/layouts/components/Logo.vue'
 import {
-  BRow,
-  BCol,
-  BLink,
-  BFormGroup,
-  BFormInput,
-  BInputGroupAppend,
-  BInputGroup,
-  BFormCheckbox,
   BCardText,
   BCardTitle,
-  BImg,
-  BForm,
-  BButton,
-  BAlert,
+  BNav,
   VBTooltip,
 } from 'bootstrap-vue'
 import useJwt from '@/auth/jwt/useJwt'
@@ -297,7 +291,7 @@ import { togglePasswordVisibility } from '@core/mixins/ui/forms'
 import store from '@/store/index'
 import { getHomeRouteForLoggedInUser } from '@/auth/utils'
 import md5 from 'js-md5'
-
+import Locale from '@core/layouts/components/app-navbar/components/Locale.vue'
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
 
 export default {
@@ -305,23 +299,13 @@ export default {
     'b-tooltip': VBTooltip,
   },
   components: {
-    BRow,
-    BCol,
-    BLink,
-    BFormGroup,
-    BFormInput,
-    BInputGroupAppend,
-    BInputGroup,
-    BFormCheckbox,
     BCardText,
     BCardTitle,
-    BImg,
-    BForm,
-    BButton,
-    BAlert,
     VuexyLogo,
     ValidationProvider,
     ValidationObserver,
+    BNav,
+    Locale
   },
   mixins: [togglePasswordVisibility],
   data() {
@@ -471,4 +455,15 @@ export default {
 
 <style lang="scss">
 @import '@core/scss/vue/pages/page-auth.scss';
+
+[dir] .b-nav-dropdown .dropdown-toggle::after{
+    content: none !important;
+}
+.lang-footer-btn{
+    position: absolute;
+    width: 100%;
+    bottom: 2rem;
+    left: 50%;
+    transform: translate(-50%, 0);
+}
 </style>
