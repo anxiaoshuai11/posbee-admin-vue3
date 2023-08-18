@@ -1,48 +1,62 @@
 <template>
     <div class="mt-2 px-2">
-        <el-table :data="tableData" row-key="id" v-if="showTable">
-            <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
-                <template #header>
-                    <div class="d-flex align-items-center">
-                        <div class="mr-2">{{ item.name }}</div>
-                        <div v-if="item.name !== $t('defalutContent')">
+        <b-table-simple v-if="showTable">
+            <b-thead>
+                <th v-for="(header, index) in  tableColumns" :key="index" class="color999">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="table-middle align-middle">{{ header.name }}</div>
+                        <div v-if="header.name !== $t('defalutContent')">
                             <el-dropdown trigger="click">
                                 <span class="el-dropdown-link">
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(item)">{{ $t('inputDefaultLang')
+                                    <el-dropdown-item @click.native="handleReset(header)">{{ $t('inputDefaultLang')
                                     }}</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty')
+                                    <el-dropdown-item @click.native="handleEmpty(header)">{{ $t('empty')
                                     }}</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>
                     </div>
-                </template>
-                <template slot-scope="scope">
-                    <validation-provider v-if="item.name !== $t('defalutContent')" #default="{ errors, invalid }"
-                        name="field" :vid="scope.row[item.id]" rules="max:100">
-                        <b-form-input v-model="scope.row[item.id]"
-                            @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id], invalid)">
-                        </b-form-input>
-                        <small class="text-danger">{{ errors[0] }}</small>
-                    </validation-provider>
-                    <div v-else class="d-flex">
-                        {{ scope.row.name }}
-                        <el-popover width="250"
-                            v-if="spancellNum(tableData)[scope.row.name] && spancellNum(tableData)[scope.row.name] > 1"
-                            placement="top" trigger="hover">
-                            <h6> {{ langReplace($t('showRelated'), String(spanCellPath(scope.row.paths).length)) }}</h6>
-                            <div v-for="(el, index) in spanCellPath(scope.row.paths)" :key="index" :data-id="curUpdateKey"
-                                class="text-primary mb-1">{{ el }}</div>
-                            <div slot="reference" class="popover-icon ml-8"></div>
-                        </el-popover>
-                    </div>
-
-                </template>
-            </el-table-column>
-        </el-table>
+                </th>
+            </b-thead>
+            <b-tbody>
+                <!-- item.keyId: 第一列默认内容的id
+                    header.id: 表头的语言 语言id
+                    item[`${header.id}_id`]: 已创建的单元格的语言id
+                    item[header.id]: 输入框内容
+                    invalid: 是否合法
+                 -->
+                <b-tr v-for="(item, index) in  tableData" :key="item.keyId">
+                    <template v-for="(header, index) in  tableColumns">
+                        <td v-if="header.name !== $t('defalutContent')">
+                            <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
+                                rules="max:100">
+                                <b-form-input v-model="item[header.id]"
+                                    @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
+                                </b-form-input>
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </validation-provider>
+                        </td>
+                        <td v-else>
+                            <div class="d-flex">
+                                <div>{{ item.name }}</div>
+                                <el-popover width="250"
+                                    v-if="spancellNum(tableData)[item.name] && spancellNum(tableData)[item.name] > 1"
+                                    placement="top" trigger="hover">
+                                    <h6> {{ langReplace($t('showRelated'), String(spanCellPath(item.paths).length)) }}
+                                    </h6>
+                                    <div v-for="(el, index) in spanCellPath(item.paths)" :key="index"
+                                        :data-id="curUpdateKey" class="text-primary mb-1">{{ el }}</div>
+                                    <div slot="reference" class="popover-icon ml-8"></div>
+                                </el-popover>
+                            </div>
+                        </td>
+                    </template>
+                </b-tr>
+            </b-tbody>
+        </b-table-simple>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
     </div>
@@ -93,7 +107,7 @@ export default {
         this.getTableColumn()
         this.$bus.$on('queryList', this.getList)
     },
-    beforeDestroy(){
+    beforeDestroy() {
         this.$bus.$off('queryList')
     },
     methods: {
@@ -153,7 +167,7 @@ export default {
             return b
         },
         onKeyup(rowId, colId, cellId, val, invalid) {
-            if (invalid) {
+            if (invalid || !val) {
                 return
             }
             if (cellId) {
@@ -166,7 +180,7 @@ export default {
                     value: val
                 }
                 langue_cell_update(data).then(res => {
-                    this.getList();
+                    // this.getList();
                 })
             } else {
                 let data = {

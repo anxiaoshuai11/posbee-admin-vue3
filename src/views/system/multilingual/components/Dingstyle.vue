@@ -1,39 +1,48 @@
 <template>
     <div class="mt-2 px-2">
-            <el-table :data="tableData" row-key="id" v-if="showTable">
-                <el-table-column v-for="(item, index) in  tableColumns" :prop="item.key">
-                    <template #header>
-                        <div class="d-flex align-items-center">
-                            <div class="mr-2">{{ item.name }}</div>
-                            <div v-if="item.name !== 'key'">
-                                <el-dropdown trigger="click">
-                                    <span class="el-dropdown-link">
-                                        <feather-icon icon="MoreVerticalIcon" size="16"
-                                            class="text-body align-middle mr-25" />
-                                    </span>
-                                    <el-dropdown-menu slot="dropdown">
-                                        <el-dropdown-item @click.native="handleReset(item)">{{ $t('inputDefaultLang')
-                                        }}</el-dropdown-item>
-                                        <el-dropdown-item @click.native="handleEmpty(item)">{{ $t('empty')
-                                        }}</el-dropdown-item>
-                                    </el-dropdown-menu>
-                                </el-dropdown>
-                            </div>
+        <b-table-simple v-if="showTable">
+            <b-thead>
+                <th v-for="(header, index) in  tableColumns" :key="index" class="color999">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="mr-2">{{ header.name }}</div>
+                        <div v-if="header.name !== 'key'">
+                            <el-dropdown trigger="click">
+                                <span class="el-dropdown-link">
+                                    <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
+                                </span>
+                                <el-dropdown-menu slot="dropdown">
+                                    <el-dropdown-item @click.native="handleReset(header)">{{ $t('inputDefaultLang')
+                                    }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(header)">{{ $t('empty')
+                                    }}</el-dropdown-item>
+                                </el-dropdown-menu>
+                            </el-dropdown>
                         </div>
+                    </div>
+                </th>
+            </b-thead>
+            <b-tbody>
+                <!-- item.keyId: 第一列默认内容的id
+                    header.id: 表头的语言 语言id
+                    item[`${header.id}_id`]: 已创建的单元格的语言id
+                    item[header.id]: 输入框内容
+                    invalid: 是否合法
+                 -->
+                <b-tr v-for="(item, index) in  tableData" :key="item.keyId">
+                    <template v-for="(header, index) in  tableColumns">
+                        <td v-if="header.name !== 'key'">
+                            <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]" rules="max:50">
+                                <b-form-input v-model="item[header.id]"
+                                    @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
+                                </b-form-input>
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </validation-provider>
+                        </td>
+                        <td v-else>{{ item.name }}</td>
                     </template>
-                    <template slot-scope="scope">
-                        <validation-provider v-if="item.name !== 'key'" #default="{ errors,invalid }" name="field"
-                            :vid="scope.row[item.id]" rules="max:50">
-                            <b-form-input v-model="scope.row[item.id]"
-                                @blur="onKeyup(scope.row.keyId, item.id, scope.row[`${item.id}_id`], scope.row[item.id],invalid)">
-                            </b-form-input>
-                            <small class="text-danger">{{ errors[0] }}</small>
-                        </validation-provider>
-                        <div v-else>{{ scope.row.name }}</div>
-
-                    </template>
-                </el-table-column>
-            </el-table>
+                </b-tr>
+            </b-tbody>
+        </b-table-simple>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
     </div>
@@ -136,34 +145,34 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, cellId, val,invalid) {
-                if (invalid) {
-                    return
+        onKeyup(rowId, colId, cellId, val, invalid) {
+            if (invalid || !val) {
+                return
+            }
+            if (cellId) {
+                let data = {
+                    id: cellId,
+                    keyId: rowId,
+                    keyType: 8,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
                 }
-                if (cellId) {
-                    let data = {
-                        id: cellId,
-                        keyId: rowId,
-                        keyType: 8,
-                        languageId: colId,
-                        merchantId: this.userInfo.merchantId,
-                        value: val
-                    }
-                    langue_cell_update(data).then(res => {
-                        this.getList();
-                    })
-                } else {
-                    let data = {
-                        keyId: rowId,
-                        keyType: 8,
-                        languageId: colId,
-                        merchantId: this.userInfo.merchantId,
-                        value: val
-                    }
-                    langue_cell_create(data).then(res => {
-                        this.getList();
-                    })
+                langue_cell_update(data).then(res => {
+                    // this.getList();
+                })
+            } else {
+                let data = {
+                    keyId: rowId,
+                    keyType: 8,
+                    languageId: colId,
+                    merchantId: this.userInfo.merchantId,
+                    value: val
                 }
+                langue_cell_create(data).then(res => {
+                    // this.getList();
+                })
+            }
 
         },
         paginationFun(val) {
