@@ -465,7 +465,7 @@
             selectableFun() {
                 return !this.diningStyleDisabled
             },
-            diningStyleSelectFun(val) {
+            diningStyleSelectFun() {
                 if(this.diningStyleDisabled) {
                     this.diningStyle = [...diningStyleOption]
                 }

@@ -45,18 +45,12 @@
                                                 placement="top">
                                                 <div v-if="item.assDetail.paths.length">
                                                     <!-- 关联在 {{item.assDetail.paths.length}} 个餐菜单分组中 -->
-                                                    <div class="mb-8"> {{ langReplace($t('linkedNumCategory'),
-                                                        [item.assDetail.paths.length]) }} </div>
-                                                    <div v-for="(pathArr, i) in item.assDetail.paths" :key="i">
-                                                        {{ pathArr.join('/') }}
-                                                    </div>
+                                                    <div class="mb-8"> {{ langReplace($t('linkedNumCategory'), [item.assDetail.paths.length]) }} </div>
+                                                    <div v-for="(pathArr, i) in item.assDetail.paths" :key="i">{{ pathArr.join('/') }}</div>
                                                 </div>
                                                 <div class="mt-20" v-if="item.assDetail.materialNameList.length">
                                                     <!-- 关联了 {{item.assDetail.materialNameList.length}} 个口味加料库 -->
-                                                    <div class="mb-8">
-                                                        {{ langReplace($t('linkedNumModifier'),
-                                                            [item.assDetail.materialNameList.length]) }}
-                                                    </div>
+                                                    <div class="mb-8">{{ langReplace($t('linkedNumModifier'), [item.assDetail.materialNameList.length]) }}</div>
                                                     <div>
                                                         <span class="mr-12"
                                                             v-for="(text, i) in item.assDetail.materialNameList"
