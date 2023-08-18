@@ -60,9 +60,7 @@
             </b-row>
         </b-form>
 
-        <!-- <TabButton :tabArr.sync="tabArr" :activeIndex.sync="meunTabIndex" class="mt-3" @update:activeIndex="tabchange"></TabButton> -->
-        <TabButtonDark :tab-data="tabArr" :active-index="meunTabIndex" class="mt-2" @change="changeTab"
-            @update:activeIndex="tabchange" />
+        <TabButtonDark :tab-data="tabArr" :active-index="meunTabIndex" class="mt-2" @change="changeTab" />
 
         <!-- 菜单-->
         <MenuTableList ref="menutab" v-if="meunTabIndex === 0"></MenuTableList>
@@ -141,15 +139,10 @@ export default {
         resetForm() {
             this.form = {}
         },
-        // tabchange() {
-        //     this.form = {}
-        //     this.$store.commit('system/SET_QUERYPARAMS', {})
-        // },
         changeTab(val) {
             this.meunTabIndex = val
             this.form = {}
             this.$store.commit('system/SET_QUERYPARAMS', {})
-            console.log(this.meunTabIndex, 'this.meunTabIndex');
         },
 
 
