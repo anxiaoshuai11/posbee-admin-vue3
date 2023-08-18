@@ -21,27 +21,27 @@
             <div class="canvas cursor-pointer">
                 <div class="canvas--merchant" @click="selectPartFun('merchant')" :class="activeFun(merchant.type)">
                     <div class="canvas--merchant--titleWrp">
-                        <div class="canvas--merchant--titleWrp-name" :style="setFontSize(merchant.size_1)">
+                        <div class="canvas--merchant--titleWrp-name" :style="setFontSize(merchant.size_1_0)">
                             <span v-show="merchant.merchantName">{{merchantDetail.merchantName}}</span>
                         </div>
                         <div class="canvas--merchant--titleWrp-user">
-                            <span v-if="merchant.userName" :style="setFontSize(merchant.size_2)">Hi, Anna</span>
-                            <span v-if="merchant.userMobileEnd" :style="setFontSize(merchant.size_2)">(8888)</span>
+                            <span v-if="merchant.userName" :style="setFontSize(merchant.size_2_0)">Hi, Anna</span>
+                            <span v-if="merchant.userMobileEnd" :style="setFontSize(merchant.size_2_0)">(8888)</span>
                         </div>
                     </div>
-                    <div class="canvas--merchant--text" v-if="merchant.merchantMobile" :style="setFontSize(merchant.size_1)">{{merchantDetail.concatMobile}}</div>
-                    <div class="canvas--merchant--text" v-if="merchant.merchantAddress" :style="setFontSize(merchant.size_1)">{{merchantDetail.address}}</div>
+                    <div class="canvas--merchant--text" v-if="merchant.merchantMobile" :style="setFontSize(merchant.size_1_0)">{{merchantDetail.concatMobile}}</div>
+                    <div class="canvas--merchant--text" v-if="merchant.merchantAddress" :style="setFontSize(merchant.size_1_0)">{{merchantDetail.address}}</div>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1.00003L380 0.999997" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
                 <div class="canvas--order" @click="selectPartFun('order')" :class="activeFun(order.type)">
-                    <div class="canvas--order-orderSort" v-if="order.orderSort" :style="setFontSize(order.size_1)">#1</div>
-                    <div class="canvas--order-orderType" :style="setFontSize(order.size_1)">
-                        <span v-show="order.orderType">Delivery</span>
+                    <div class="canvas--order-orderSort" v-if="order.orderSort" :style="setFontSize(order.size_1_0)">#1</div>
+                    <div class="canvas--order-orderType" v-show="order.orderType" :style="setFontSize(order.size_1_0)">
+                        <span v-for="(way, index) in orderTypeList" :key="index">{{way}}</span>
                     </div>
-                    <div class="canvas--order-canvasNum" :style="setFontSize(order.size_1)">1/3</div>
-                    <div class="canvas--order-time" v-if="order.createTime" :style="setFontSize(order.size_1)">12/8/2022 7:58 AM</div>
+                    <div class="canvas--order-canvasNum" :style="setFontSize(order.size_1_0)">1/3</div>
+                    <div class="canvas--order-time" v-if="order.createTime" :style="setFontSize(order.size_1_0)">12/8/2022 7:58 AM</div>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1.00003L380 0.999997" stroke="#999999" stroke-dasharray="4 4"/>
@@ -49,13 +49,12 @@
                 <div class="canvas--mealWrp"  @click="selectPartFun('meal')" :class="activeFun(meal.type)">
                     <div class="canvas--mealWrp--meal">
                         <div class="mealName">
-                            <div v-if="meal.mealName && english" :style="setFontSize(meal.en_size_1)">Hot Chocolate Mocha</div>
-                            <div v-if="meal.mealName && zhHans" :style="setFontSize(meal.zh_hans_size_1)">热白巧克力摩卡</div>
+                            <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])" >{{item.mealName}}</div>
                         </div>
-                        <div class="mealPrice" v-if="meal.mealPrice" :style="setFontSize(meal.size_1)">$30.99</div>
+                        <div class="mealPrice" v-if="meal.mealPrice" :style="setFontSize(meal.size_1_0)">$30.99</div>
                     </div>
-                    <div class="canvas--mealWrp-other" v-if="meal.mealName" :style="setFontSize(meal.size_1)">Large + No Veg + 1*coffee jelly</div>
-                    <div v-if="meal.mealNote" :style="setFontSize(meal.size_1)">Note：no spice</div>
+                    <div class="canvas--mealWrp-other" v-if="meal.mealName" :style="setFontSize(meal.size_1_0)">Large + No Veg + 1*coffee jelly</div>
+                    <div v-if="meal.mealNote" :style="setFontSize(meal.size_1_0)">Note：no spice</div>
                 </div>
             </div>
         </vue-perfect-scrollbar>
@@ -83,12 +82,12 @@
                 //小票需要现实的语言
                 ticketLanguage: [],
                 //默认语言
-                defaultLang: null
+                defaultLangId: null
             }
         },
         computed: {
             ...mapState('user', ['merchantDetail']),
-            ...mapState('printer', ['submitParams', 'schemeDetail']),
+            ...mapState('printer', ['submitParams', 'schemeDetail', 'orderTypeLanguage']),
             merchant() {
                 return this.ticketConfig.merchant
             },
@@ -98,20 +97,34 @@
             meal() {
                 return this.ticketConfig.meal
             },
-            //英文
-            english() {
-                return this.ticketLanguage.some(item => item.tCode === 'en')
+            selectLanguageList() {
+                //过滤掉全部语言
+                return this.ticketLanguage.filter(item => item.id !== 0)
             },
-            //简体中文
-            zhHans() {
-                return this.ticketLanguage.some(item => item.tCode === 'zh_hans')
-            }
+            mealNameList() {
+                return this.selectLanguageList.map(item => {
+                    if(item.code === 'zh_hans') {
+                        item.mealName = '热白巧克力摩卡'
+                    }else {
+                        item.mealName = 'Hot Chocolate Mocha'
+                    }
+                    return item
+                })
+            },
+            //就餐方式
+            orderTypeList() {
+                let list = this.selectLanguageList.map(item => {
+                    return this.orderTypeLanguage[item.id]
+                })
+                return list.filter(label => label)
+            },
         },
         watch: {
             schemeDetail: {
                 handler(newVal) {
                     if(newVal.ticketConfig) {
                         this.ticketConfig = JSON.parse(JSON.stringify(newVal.ticketConfig))
+                        this.setLangSizeFun()
                     }
                     this.$store.commit('printer/SUBMIT_PARAMS', {
                         ticketConfig: this.ticketConfig
@@ -139,7 +152,7 @@
             this.$bus.$on('updateTicketLanguage', this.updateTicketLanguage)
         },
         beforeDestroy() {
-            this.$bus.$off('updateTicketConfig')
+            this.$bus.$off('updateTagTicketConfig')
             this.$bus.$off('updateTicketLanguage')
         },
         methods: {
@@ -152,19 +165,26 @@
             selectPartFun(type) {
                 const {language} = this
                 this.curPart = this.ticketConfig[type]
-                this.sliderValue = language?.code === 'all' ? this.curPart.all_slider : this.curPart[`${language.code}_slider`]
-                if (type === 'meal') {
-                    //将当前字体的大小根据语言赋值给不同字段默认值
-                    if(language?.code === 'all') {
-                        this.ticketConfig.meal.default_size_1 = this.curPart.size_1
-                        this.ticketConfig.meal.zh_hans_default_size_1 = this.curPart.zh_hans_size_1
-                        this.ticketConfig.meal.en_default_size_1 = this.curPart.en_size_1
+                this.sliderValue =  this.curPart[`slider_${language.id}`]
 
-                    }else if(language?.code === 'zh_hans') {
-                        this.ticketConfig.meal.zh_hans_default_size_1 = this.curPart.zh_hans_size_1
-                    }else {
-                        //除了中文以外其他默认使用英文
-                        this.ticketConfig.meal.en_default_size_1 = this.curPart.en_size_1
+                if(type !== 'meal') {
+                    return
+                }
+                if(language?.code === 'all') {
+                    this.ticketLanguage.map(item => {
+                        if(this.curPart.size_1_0) {
+                            this.ticketConfig[type][`default_size_1_${item.id}`] = this.curPart[`size_1_${item.id}`]
+                        }
+                        if(this.curPart.size_2_0) {
+                            this.ticketConfig[type][`default_size_2_${item.id}`] = this.curPart[`size_2_${item.id}`]
+                        }
+                    })
+                }else {
+                    if(this.curPart.size_1_0) {
+                        this.ticketConfig[type][`default_size_1_${language.id}`] = this.curPart[`size_1_${language.id}`]
+                    }
+                    if(this.curPart.size_2_0) {
+                        this.ticketConfig[type][`default_size_2_${language.id}`] = this.curPart[`size_2_${language.id}`]
                     }
                 }
             },
@@ -178,74 +198,78 @@
                     return
                 }
                 const {language} = this
+                //需要处理多语言的模块
+                let langKeyList = ['meal']
                 let changeVal = Number(((Number(val - 50) / 100) + 1).toFixed(2))
-                //如门店信息、客户信息、单号、时间、餐品数量、金额、备注内容等，没有指定语言且商家无法配置多语言的，这些字段统一只有语言选择全部的时候才能进行放大缩小
-                if (language?.tCode === 'all') {
-                    this.ticketConfig[curPart.type].all_slider = val
-                    if(curPart.type === 'merchant') {
-                        this.ticketConfig.merchant.size_1 = curPart.default_size_1 * changeVal
-                        this.ticketConfig.merchant.size_2 = curPart.default_size_2 * changeVal
-                    }else if(curPart.type === 'order') {
-                        this.ticketConfig.order.size_1 = curPart.default_size_1 * changeVal
-                    }else if(curPart.type === 'meal') {
-                        this.ticketConfig.meal.size_1 = curPart.default_size_1 * changeVal
-                        this.ticketConfig.meal.zh_hans_size_1 = curPart.zh_hans_default_size_1 * changeVal
-                        this.ticketConfig.meal.en_size_1 = curPart.en_default_size_1 * changeVal
+                this.ticketConfig[curPart.type][`slider_${language.id}`] = val
+
+                if (language?.code === 'all') {
+                    if(curPart.size_1_0) {
+                        this.ticketConfig[curPart.type].size_1_0 = curPart.default_size_1_0 * changeVal
                     }
-                } else if (language?.tCode === 'zh_hans') {
-                    this.ticketConfig[curPart.type].zh_hans_slider = val
-                    if(curPart.type === 'meal') {
-                        this.ticketConfig.meal.zh_hans_size_1 = curPart.zh_hans_default_size_1 * changeVal
+                    if(curPart.size_2_0) {
+                        this.ticketConfig[curPart.type].size_2_0 = curPart.default_size_2_0 * changeVal
                     }
-                } else if (language.tCode === 'en') {
-                    this.ticketConfig[curPart.type].en_slider = val
-                    if(curPart.type === 'meal') {
-                        this.ticketConfig.meal.en_size_1 = curPart.en_default_size_1 * changeVal
+
+                    if(!langKeyList.includes(curPart.type)) {
+                        return
+                    }
+                    this.selectLanguageList.map(item => {
+                        this.ticketConfig[curPart.type][`size_1_${item.id}`] = curPart[`default_size_1_${item.id}`] * changeVal
+                    })
+                } else {
+                    if(!langKeyList.includes(curPart.type)) {
+                        return
+                    }
+                    if(curPart.size_1_0) {
+                        this.ticketConfig[curPart.type][`size_1_${language.id}`] = curPart[`default_size_1_${language.id}`] * changeVal
+                    }
+                    if(curPart.size_2_0) {
+                        this.ticketConfig[curPart.type][`size_2_${language.id}`] = curPart[`default_size_2_${language.id}`] * changeVal
                     }
                 }
             },
             updateTicketLanguage(val) {
-                this.defaultLang = val[0]?.code
+                if(!val.length) {
+                    return
+                }
                 let list = val.map(item => {
+                    //将zh-hans转为zh_hans
                     item.code = item.code.replaceAll('-', '_')
-                    item.tCode = item.code
-                    //除了中文和英文，其他都默认显示英文
-                    if (['en', 'zh_hans'].includes(item.code)) {
-                        return item
-                    }
-                    item.tCode = 'en'
                     return item
                 })
+                this.defaultLangId = val[0]?.id
                 this.ticketLanguage = [{
-                    id: null,
+                    id: 0,
                     code: 'all',
-                    tCode: 'all',
                     name: '全部语言'
                 }, ...list]
                 this.language = this.ticketLanguage[0]
+                this.setLangSizeFun()
+            },
+            setLangSizeFun() {
                 for (let key in this.ticketConfig) {
                     //往配置中插入对应语言的slider初始值
-                    this.ticketLanguage.map(item => {
-                        this.ticketConfig[key][`${item.code}_slider`] = 50
-                        // this.ticketConfig[key].zh_hans_slider = 50
-                        // this.ticketConfig[key].en_slider = 50
+                    this.selectLanguageList.map(item => {
+                        if(key !== 'other') {
+                            this.ticketConfig[key][`slider_${item.id}`] = 50
+                        }
+                        //初始化语言对应的字号
+                        if(key === 'meal') {
+                            this.ticketConfig[key][`size_1_${item.id}`] = 14
+                            this.ticketConfig[key][`default_size_1_${item.id}`] = 14
+                        }
                     })
                 }
             },
             langSelectFun(val) {
-                if (!this.curPart) {
+                if(!this.curPart) {
                     return
                 }
                 //切换语言时初始化配置（重置多语言的_defalut相关字段的值）
                 this.selectPartFun(this.curPart.type)
-                if (val.code === 'all') {
-                    this.sliderValue = this.curPart.all_slider
-                } else if (val.code === 'zh_hans') {
-                    this.sliderValue = this.curPart.zh_hans_slider
-                } else if (val.code === 'en') {
-                    this.sliderValue = this.curPart.en_slider
-                }
-            }
+                this.sliderValue = this.curPart[`slider_${val.id}`]
+            },
         }
     }
 
