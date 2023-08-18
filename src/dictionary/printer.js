@@ -134,15 +134,15 @@ export const tagTicketOptions = [
     {type: 'meal', label: i18n.t('mealNotes'), value: 'mealNote'},
 ]
 //前台打印尺寸
-export const foregroundSizeOptions = [
+export const foregroundPageSizeOptions = [
     {label: "3 1/8'' X 230'"}
 ]
 //后厨打印尺寸
-export const kitchenSizeOptions = [
+export const kitchenPageSizeOptions = [
     {label: "3 1/8'' X 230'"}
 ]
 //小票打印
-export const tagSizeOptions = [
+export const tagPageSizeOptions = [
     {label: "2 1/4'' X 1 1/4''"}
 ]
 

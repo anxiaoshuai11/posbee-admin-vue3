@@ -37,8 +37,8 @@
                 </svg>
                 <div class="canvas--order" @click="selectPartFun('order')" :class="activeFun(order.type)">
                     <div class="canvas--order-orderSort" v-if="order.orderSort" :style="setFontSize(order.size_1_0)">#1</div>
-                    <div class="canvas--order-orderType" v-show="order.orderType" :style="setFontSize(order.size_1_0)">
-                        <span v-for="(way, index) in orderTypeList" :key="index">{{way}}</span>
+                    <div class="canvas--order-orderType" v-show="order.orderType">
+                        <span v-for="(way, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_1_${way.id}`])">{{way.label}}</span>
                     </div>
                     <div class="canvas--order-canvasNum" :style="setFontSize(order.size_1_0)">1/3</div>
                     <div class="canvas--order-time" v-if="order.createTime" :style="setFontSize(order.size_1_0)">12/8/2022 7:58 AM</div>
@@ -113,10 +113,12 @@
             },
             //就餐方式
             orderTypeList() {
-                let list = this.selectLanguageList.map(item => {
-                    return this.orderTypeLanguage[item.id]
+                return this.selectLanguageList.map(item => {
+                    return {
+                        ...item,
+                        label: this.orderTypeLanguage[item.id]
+                    }
                 })
-                return list.filter(label => label)
             },
         },
         watch: {
@@ -199,7 +201,7 @@
                 }
                 const {language} = this
                 //需要处理多语言的模块
-                let langKeyList = ['meal']
+                let langKeyList = ['meal', 'order']
                 let changeVal = Number(((Number(val - 50) / 100) + 1).toFixed(2))
                 this.ticketConfig[curPart.type][`slider_${language.id}`] = val
 
@@ -255,7 +257,7 @@
                             this.ticketConfig[key][`slider_${item.id}`] = 50
                         }
                         //初始化语言对应的字号
-                        if(key === 'meal') {
+                        if(['meal', 'order'].includes(key)) {
                             this.ticketConfig[key][`size_1_${item.id}`] = 14
                             this.ticketConfig[key][`default_size_1_${item.id}`] = 14
                         }

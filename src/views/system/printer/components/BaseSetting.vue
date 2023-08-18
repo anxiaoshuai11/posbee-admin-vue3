@@ -274,9 +274,9 @@
         diningStyleOption,
         cueToneOption,
         copiesOption,
-        foregroundSizeOptions,
-        kitchenSizeOptions,
-        tagSizeOptions
+        foregroundPageSizeOptions,
+        kitchenPageSizeOptions,
+        tagPageSizeOptions
     } from '@/dictionary/printer'
     import {
         forReceiptImageOptions,
@@ -335,14 +335,14 @@
                     return
                 }
                 if(newVal.value === 1) {
-                    this.printSizeOptions = foregroundSizeOptions
-                    this.printSize = foregroundSizeOptions[0]
+                    this.printSizeOptions = foregroundPageSizeOptions
+                    this.printSize = foregroundPageSizeOptions[0]
                 }else if(newVal.value === 2) {
-                    this.printSizeOptions = kitchenSizeOptions
-                    this.printSize = kitchenSizeOptions[0]
+                    this.printSizeOptions = kitchenPageSizeOptions
+                    this.printSize = kitchenPageSizeOptions[0]
                 }else if(newVal.value === 3) {
-                    this.printSizeOptions = tagSizeOptions
-                    this.printSize = tagSizeOptions[0]
+                    this.printSizeOptions = tagPageSizeOptions
+                    this.printSize = tagPageSizeOptions[0]
                 }
                 this.receiptOptions = receiptList.filter(item => item.schemeType === newVal.value)
                 this.receiptIds = this.receiptOptions.map(item => item.value)
@@ -395,9 +395,7 @@
                     if(!success) {
                         return
                     }
-                    const {
-                        schemeType
-                    } = this
+                    const {schemeType} = this
                     let extendJson = this.submitParams?.extendJson || {}
                     extendJson.cueTone = this.cueTone
                     extendJson.copies = this.copies
