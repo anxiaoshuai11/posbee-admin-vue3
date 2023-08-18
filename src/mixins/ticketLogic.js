@@ -46,10 +46,16 @@ export const ticketLogic = {
             return obj ? obj.id : 0
         },
         english() {
-            return this.defaultLangId === this.en_id
+            let obj = this.selectLanguageList.find(item => item.code === 'en')
+            return Boolean(obj)
         },
         zhHans() {
-            return this.defaultLangId === this.zh_hans_id
+            let obj = this.selectLanguageList.find(item => item.code === 'zh_hans')
+            return Boolean(obj)
+        },
+        diy() {
+            let obj = this.selectLanguageList.find(item => item.code === 'diy')
+            return Boolean(obj)
         },
         selectLanguageList() {
             //过滤掉全部语言
