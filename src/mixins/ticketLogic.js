@@ -54,6 +54,30 @@ export const ticketLogic = {
         selectLanguageList() {
             //过滤掉全部语言
             return this.ticketLanguage.filter(item => item.id !== 0)
+        },
+        mealNameList() {
+            return this.selectLanguageList.map(item => {
+                return {
+                    ...item,
+                    mealName: item.code === 'zh_hans' ? '热白巧克力摩卡' : 'Hot Chocolate Mocha'
+                }
+            })
+        },
+        soyMilkList() {
+            return this.selectLanguageList.map(item => {
+                return {
+                    ...item,
+                    specName: item.code === 'zh_hans' ? '豆浆' :  'soy milk'
+                }
+            })
+        },
+        coffeeJelly() {
+            return this.selectLanguageList.map(item => {
+                return {
+                    ...item,
+                    specName: item.code === 'zh_hans' ? '咖啡冻' :  'coffee jelly'
+                }
+            })
         }
     },
     mounted() {

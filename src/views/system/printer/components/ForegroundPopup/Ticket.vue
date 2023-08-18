@@ -95,10 +95,10 @@
                                 <div class="mealName">
                                     <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])" >{{item.mealName}}</div>
                                 </div>
-                                <div class="modifier" :style="setFontSize(meal.size_1_0)">
-                                    <span>+ </span>
-                                    <span v-if="english">No Veg </span>
-                                    <span v-if="zhHans">不要蔬菜</span>
+                                <div class="modifier">
+                                    <span :style="setFontSize(meal.size_1_0)">+1* </span>
+                                    <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName}}</span>
+                                    <span> $0.50</span>
                                 </div>
                             </div>
                         </div>
@@ -120,17 +120,15 @@
                                     <span v-if="english">Large </span>
                                     <span v-if="zhHans">大份</span>
                                 </div>
-                                <div class="modifier" :style="setFontSize(meal.size_1_0)">
-                                    <span>+1* </span>
-                                    <span v-if="english">soy milk </span>
-                                    <span v-if="zhHans">豆浆</span>
-                                    <span>$0.50</span>
+                                <div class="modifier">
+                                    <span :style="setFontSize(meal.size_1_0)">+1* </span>
+                                    <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName}}</span>
+                                    <span> $0.50</span>
                                 </div>
-                                <div class="modifier" :style="setFontSize(meal.size_1_0)">
-                                    <span>+2* </span>
-                                    <span v-if="english">coffee jelly </span>
-                                    <span v-if="zhHans">咖啡冻 </span>
-                                    <span>$1.00</span>
+                                <div class="modifier">
+                                    <span :style="setFontSize(meal.size_1_0)">+2* </span>
+                                    <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName}}</span>
+                                    <span> $1.00</span>
                                 </div>
                             </div>
                         </div>
@@ -314,16 +312,6 @@
                         ...item,
                         label: this.orderTypeLanguage[item.id]
                     }
-                })
-            },
-            mealNameList() {
-                return this.selectLanguageList.map(item => {
-                    if(item.code === 'zh_hans') {
-                        item.mealName = '热白巧克力摩卡'
-                    }else {
-                        item.mealName = 'Hot Chocolate Mocha'
-                    }
-                    return item
                 })
             }
         },
