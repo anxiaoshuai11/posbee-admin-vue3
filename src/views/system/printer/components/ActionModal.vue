@@ -1,9 +1,9 @@
 <template>
     <Modal
         v-model="visible"
-        title="新建打印方案"
+        :title="$t('addNewPrintePlan')"
         size="lg"
-        confirm-text="保存，前往配置样式"
+        :confirm-text="$t('saveAndNextStep')"
         @confirm="submitFun"
         @cancel="visible = false"
     >

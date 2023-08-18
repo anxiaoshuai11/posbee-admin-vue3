@@ -14,12 +14,11 @@ export const foregroundTicket = {
         name: true,
         address: true,
         mobile: true,
-
-        size_1: 16,
-        size_2: 28,
-        default_size_1: 16,
-        default_size_2: 28,
-        all_slider: 50,
+        size_1_0: 16,
+        size_2_0: 28,
+        default_size_1_0: 16,
+        default_size_2_0: 28,
+        slider_0: 50,
         //顶部留白
         topBlank: 0
     },
@@ -33,22 +32,14 @@ export const foregroundTicket = {
         channel: true,
         createTime: true,
 
-        size_1: 16,
-        size_2: 28,
-        zh_hans_size_1: 16,
-        zh_hans_size_2: 28,
-        en_size_1: 16,
-        en_size_2: 28,
+        size_1_0: 16,
+        size_2_0: 28,
 
         //根据语言动态赋值
-        default_size_1: 16,
-        default_size_2: 28,
-        zh_hans_default_size_1: 16,
-        zh_hans_default_size_2: 28,
-        en_default_size_1: 16,
-        en_default_size_2: 28,
+        default_size_1_0: 16,
+        default_size_2_0: 28,
 
-        all_slider: 50
+        slider_0: 50
     },
     user: {
         type: 'user',
@@ -57,9 +48,9 @@ export const foregroundTicket = {
         address: true,
         mobile: true,
 
-        size_1: 20,
-        default_size_1: 20,
-        all_slider: 50
+        size_1_0: 20,
+        default_size_1_0: 20,
+        slider_0: 50
     },
     meal: {
         type: 'meal',
@@ -70,29 +61,21 @@ export const foregroundTicket = {
         note: true,
         partingLine: true,
 
-        size_1: 16,
-        size_2: 20,
-        zh_hans_size_1: 16,
-        zh_hans_size_2: 20,
-        en_size_1: 16,
-        en_size_2: 20,
+        size_1_0: 16,
+        size_2_0: 20,
 
         //根据语言动态赋值
-        default_size_1: 16,
-        default_size_2: 20,
-        zh_hans_default_size_1: 16,
-        zh_hans_default_size_2: 20,
-        en_default_size_1: 16,
-        en_default_size_2: 20,
+        default_size_1_0: 16,
+        default_size_2_0: 20,
 
-        all_slider: 50
+        slider_0: 50
     },
     note: {
         type: 'note',
         orderNote: true,
-        size_1: 20,
-        default_size_1: 20,
-        all_slider: 50
+        size_1_0: 20,
+        default_size_1_0: 20,
+        slider_0: 50
     },
     expense: {
         type: 'expense',
@@ -113,21 +96,13 @@ export const foregroundTicket = {
         boxFee: true,
         //配送费
         deliveryFee: true,
-        size_1: 16,
-        size_2: 20,
-        zh_hans_size_1: 16,
-        zh_hans_size_2: 20,
-        en_size_1: 16,
-        en_size_2: 20,
+        size_1_0: 16,
+        size_2_0: 20,
 
-        default_size_1: 16,
-        default_size_2: 20,
-        zh_hans_default_size_1: 16,
-        zh_hans_default_size_2: 20,
-        en_default_size_1: 16,
-        en_default_size_2: 20,
+        default_size_1_0: 16,
+        default_size_2_0: 20,
 
-        all_slider: 50
+        slider_0: 50
     },
     pay: {
         type: 'pay',
@@ -140,9 +115,9 @@ export const foregroundTicket = {
         payType: true,
         barCode: true,
 
-        size_1: 16,
-        default_size_1: 16,
-        all_slider: 50
+        size_1_0: 16,
+        default_size_1_0: 16,
+        slider_0: 50
     },
     footer: {
         type: 'footer',
@@ -157,14 +132,14 @@ export const foregroundTicket = {
         //打印机名称
         printerName: true,
 
-        size_1: 16,
-        size_2: 20,
-        default_size_1: 16,
-        default_size_2: 20,
+        size_1_0: 16,
+        size_2_0: 20,
+        default_size_1_0: 16,
+        default_size_2_0: 20,
 
         //底部文案
         bottomBlank: 0,
-        all_slider: 50
+        slider_0: 50
     }
 }
 //小票图片

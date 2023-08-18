@@ -103,7 +103,7 @@ export default {
     position: relative;
 
     .headerWrp {
-        width: inherit;
+        width: 85%;
         font-weight: bold;
         font-size: 24px;
         line-height: 72px;
@@ -121,7 +121,7 @@ export default {
             display: flex;
             flex-direction: column;
             flex-wrap: nowrap;
-            margin-right: 8rem;
+            margin-right: -8rem;
 
             .active-iconItem {
                 fill: #695AFF;
