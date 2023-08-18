@@ -46,14 +46,44 @@ export const ticketLogic = {
             return obj ? obj.id : 0
         },
         english() {
-            return this.defaultLangId === this.en_id
+            let obj = this.selectLanguageList.find(item => item.code === 'en')
+            return Boolean(obj)
         },
         zhHans() {
-            return this.defaultLangId === this.zh_hans_id
+            let obj = this.selectLanguageList.find(item => item.code === 'zh_hans')
+            return Boolean(obj)
+        },
+        diy() {
+            let obj = this.selectLanguageList.find(item => item.code === 'diy')
+            return Boolean(obj)
         },
         selectLanguageList() {
             //过滤掉全部语言
             return this.ticketLanguage.filter(item => item.id !== 0)
+        },
+        mealNameList() {
+            return this.selectLanguageList.map(item => {
+                return {
+                    ...item,
+                    mealName: item.code === 'zh_hans' ? '热白巧克力摩卡' : 'Hot Chocolate Mocha'
+                }
+            })
+        },
+        soyMilkList() {
+            return this.selectLanguageList.map(item => {
+                return {
+                    ...item,
+                    specName: item.code === 'zh_hans' ? '豆浆' :  'soy milk'
+                }
+            })
+        },
+        coffeeJelly() {
+            return this.selectLanguageList.map(item => {
+                return {
+                    ...item,
+                    specName: item.code === 'zh_hans' ? '咖啡冻' :  'coffee jelly'
+                }
+            })
         }
     },
     mounted() {
