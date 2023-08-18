@@ -251,7 +251,9 @@
                 for (let key in this.ticketConfig) {
                     //往配置中插入对应语言的slider初始值
                     this.selectLanguageList.map(item => {
-                        this.ticketConfig[key][`slider_${item.id}`] = 50
+                        if(key !== 'other') {
+                            this.ticketConfig[key][`slider_${item.id}`] = 50
+                        }
                         //初始化语言对应的字号
                         if(key === 'meal') {
                             this.ticketConfig[key][`size_1_${item.id}`] = 14
