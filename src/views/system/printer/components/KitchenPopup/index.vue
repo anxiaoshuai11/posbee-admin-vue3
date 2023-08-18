@@ -11,10 +11,10 @@
                     removePaddingX
                     :activeIndex.sync="activeIndex"
                 >
-                    <template slot="right">
+                    <!-- <template slot="right">
                         <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" text="打印测试单" />
                         <b-button class="px-40 ml-20" variant="primary" @click="submitFun">保存</b-button>
-                    </template>
+                    </template> -->
                 </Tab>
                 <b-row class="mt-40">
                     <b-col lg="8" md="12" sm="12" class="pr-10vw" v-show="activeIndex !== 2">
@@ -33,6 +33,9 @@
                 </b-row>
             </b-col>
         </b-row>
+        <div slot="customBtn" class="mr-20">
+            <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" text="打印测试单" />
+        </div>
     </PSidebar>
 </template>
 
