@@ -112,12 +112,7 @@ export const ticketLogic = {
                         this.ticketConfig[key][`size_2_${item.id}`] = 28
                         this.ticketConfig[key][`default_size_1_${item.id}`] = 16
                         this.ticketConfig[key][`default_size_2_${item.id}`] = 28
-                    }else if(key === 'meal') {
-                        this.ticketConfig[key][`size_1_${item.id}`] = 16
-                        this.ticketConfig[key][`size_2_${item.id}`] = 20
-                        this.ticketConfig[key][`default_size_1_${item.id}`] = 16
-                        this.ticketConfig[key][`default_size_2_${item.id}`] = 20
-                    }else if(key === 'expense') {
+                    }else if(['meal', 'expense'].includes(key)) {
                         this.ticketConfig[key][`size_1_${item.id}`] = 16
                         this.ticketConfig[key][`size_2_${item.id}`] = 20
                         this.ticketConfig[key][`default_size_1_${item.id}`] = 16

@@ -50,13 +50,49 @@
             submitFun() {
                 this.$refs['BaseSetting'].validate(() => {
                     let params = JSON.parse(JSON.stringify(this.submitParams))
-                    if(params.type === 1) {
-                        params.ticketConfig = JSON.stringify(foregroundTicket)
-                    }else if(params.type === 2) {
-                        params.ticketConfig = JSON.stringify(kitchenTicket)
-                    }else if(params.type === 3) {
-                        params.ticketConfig = JSON.stringify(tagTicket)
+                    let languageIds = typeof params.languageIds === 'string' ? JSON.parse(params.languageIds) : params.languageIds
+                    let ticket = {}
+
+                    //在ticketConfig中添加选中语言的默认字号
+                    if(params.type === 3) {
+                        ticket = JSON.parse(JSON.stringify(tagTicket))
+                        for (let key in ticket) {
+                            //往配置中插入对应语言的slider初始值
+                            languageIds.map(langId => {
+                                if(key !== 'other') {
+                                    ticket[key][`slider_${langId}`] = 50
+                                }
+                                //初始化语言对应的字号
+                                if(['meal', 'order'].includes(key)) {
+                                    ticket[key][`size_1_${langId}`] = 14
+                                    ticket[key][`default_size_1_${langId}`] = 14
+                                }
+                            })
+                        }
+                    }else {
+                        ticket = params.type === 1 ? JSON.parse(JSON.stringify(foregroundTicket)) : JSON.parse(JSON.stringify(kitchenTicket))
+                        for (let key in ticket) {
+                            languageIds.map(langId => {
+                                //往配置中插入对应语言的slider初始值
+                                if(key !== 'other') {
+                                    ticket[key][`slider_${langId}`] = 50
+                                }
+                                //初始化语言对应的字号
+                                if(key === 'order') {
+                                    ticket[key][`size_1_${langId}`] = 16
+                                    ticket[key][`size_2_${langId}`] = 28
+                                    ticket[key][`default_size_1_${langId}`] = 16
+                                    ticket[key][`default_size_2_${langId}`] = 28
+                                }else if(['meal', 'expense'].includes(key)) {
+                                    ticket[key][`size_1_${langId}`] = 16
+                                    ticket[key][`size_2_${langId}`] = 20
+                                    ticket[key][`default_size_1_${langId}`] = 16
+                                    ticket[key][`default_size_2_${langId}`] = 20
+                                }
+                            })
+                        }
                     }
+                    params.ticketConfig = JSON.stringify(ticket)
                     //将配置项转为json进行存储
                     params.extendJson = JSON.stringify(params.extendJson || {})
                     printing_create(params).then(res => {
