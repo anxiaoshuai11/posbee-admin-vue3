@@ -4,25 +4,25 @@
         tag="form">
         <b-row>
             <b-col lg="6" md="6" sm="12">
-                <b-form-group label="方案名称">
+                <b-form-group :label="$t('scenarioName')">
                     <validation-provider
                         #default="{ errors }"
-                        name="方案名称"
+                        :name="$t('scenarioName')"
                         rules="inputRequired"
                     >
-                        <b-form-input maxlength="100" v-model="schemeName" placeholder="必填，设备名称"/>
+                        <b-form-input maxlength="100" v-model="schemeName" :placeholder="$t('placeholder.deviceNameRequired')"/>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
                 </b-form-group>
             </b-col>
             <b-col lg="6" md="6" sm="12">
-                <b-form-group label="方案类型">
+                <b-form-group :label="$t('planType')">
                     <v-select
                         v-model="schemeType"
                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                         label="label"
                         :options="typeOption"
-                        placeholder="方案类型"
+                        :placeholder="$t('planType')"
                         :clearable="false"
                         :disabled="isEdit"
                         @input="schemeTypeChangeFun"
@@ -32,10 +32,10 @@
         </b-row>
         <b-row>
             <b-col lg="6" md="6" sm="12">
-                <b-form-group label="就餐方式">
+                <b-form-group :label="$t('eatWay')">
                     <validation-provider
                         #default="{ errors }"
-                        name="就餐方式"
+                        :name="$t('eatWay')"
                         rules="selectRequired"
                     >
                         <v-select
@@ -43,7 +43,7 @@
                             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                             label="label"
                             :options="diningStyleOption"
-                            placeholder="就餐方式"
+                            :placeholder="$t('eatWay')"
                             multiple
                             :selectable="selectableFun"
                             @input="diningStyleSelectFun"
@@ -53,12 +53,12 @@
                 </b-form-group>
             </b-col>
             <b-col lg="6" md="6" sm="12">
-                <b-form-group label="打印尺寸">
+                <b-form-group :label="$t('printSize')">
                     <v-select
                         v-model="printSize"
                         label="label"
                         :options="printSizeOptions"
-                        placeholder="打印尺寸"
+                        :placeholder="$t('printSize')"
                         :clearable="false"
                         disabled
                         @input=""
@@ -68,25 +68,25 @@
         </b-row>
         <b-row>
             <b-col lg="6" md="6" sm="12">
-                <b-form-group label="打印机提示音">
+                <b-form-group :label="$t('printerTone')">
                     <v-select
                         v-model="cueTone"
                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                         label="label"
                         :options="cueToneOption"
-                        placeholder="打印机提示音"
+                        :placeholder="$t('printerTone')"
                         :clearable="false"
                     />
                 </b-form-group>
             </b-col>
             <b-col lg="6" md="6" sm="12">
-                <b-form-group label="打印份数">
+                <b-form-group :label="$t('printNumberCopies')">
                     <v-select
                         v-model="copies"
                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                         label="label"
                         :options="copiesOption"
-                        placeholder="打印份数"
+                        :placeholder="$t('printNumberCopies')"
                         :clearable="false"
                     />
                 </b-form-group>
@@ -94,13 +94,13 @@
         </b-row>
         <validation-provider
             #default="{ errors }"
-            name="语言"
+            :name="$t('language')"
             rules="selectRequired"
         >
             <b-row>
                 <b-col lg="6" md="6" sm="12">
                     <div class="d-flex">
-                        <label class="font-small-4">语言（餐品、就餐方式）</label>
+                        <label class="font-small-4">{{ $t('langIncludes') }}</label>
                         <div id="language-select-tip" class="popover-icon ml-8"></div>
                     </div>
                     <v-select
@@ -108,7 +108,7 @@
                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                         label="name"
                         :options="languageList"
-                        placeholder="请选择语言"
+                        :placeholder="$t('selectLangPlease')"
                         multiple
                     />
                     <b-popover
@@ -116,13 +116,13 @@
                         triggers="hover"
                         placement="top"
                     >
-                        <div>已选择的语言，长按后支持切换语言的位置</div>
+                        <div>{{$t('supportsToggleLang')}}</div>
                     </b-popover>
                 </b-col>
             </b-row>
             <b-row class="mt-20" v-show="language.length">
                 <b-col cols="12" class="d-flex align-items-center">
-                    <div class="mr-20">已选择</div>
+                    <div class="mr-20">{{$t('hasSelected')}}</div>
                     <draggable
                         v-model="language"
                         class="d-flex flex-wrap"
@@ -139,7 +139,7 @@
                             :key="index">
                             <div class="text-primary font-small-2">
                                 <span>{{item.name}}</span>
-                                <span v-if="index === 0">（默认）</span>
+                                <span v-if="index === 0">（{{$t('default')}}）</span>
                             </div>
                             <feather-icon icon="XIcon" class="text-primary ml-12" size="16" @click="deleteLanguageFun(index)"/>
                         </div>
@@ -151,7 +151,7 @@
 
         <b-row class="mt-40">
             <b-col lg="4" md="6" sm="12" class="d-flex align-items-center" v-if="schemeType && schemeType.value === 1">
-                <div>线上打印订单</div>
+                <div>{{$t('printOrderOnline')}}</div>
                 <div id="online-print-order-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox
                     class="ml-20"
@@ -168,11 +168,11 @@
                     triggers="hover"
                     placement="top"
                 >
-                    <div>启动线上订单打印后，该打印方案关联的打印机将可以打印线上订单。</div>
+                    <div>{{ $t('openOnlinePrinteTips') }}</div>
                 </b-popover>
             </b-col>
             <b-col lg="4" md="6" sm="12" class="d-flex align-items-center">
-                <div>图片模式</div>
+                <div>{{$t('pictureMode')}}</div>
                 <div id="print-image-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox
                     class="ml-20"
@@ -189,11 +189,11 @@
                     triggers="hover"
                     placement="top"
                 >
-                    <div>如果您打印出来会出现乱码或者字体大小出现变形等，可以选择图片模式。</div>
+                    <div>{{ $t('selectImgTips') }}</div>
                 </b-popover>
             </b-col>
             <b-col lg="4" md="4" sm="12" class="d-flex align-items-center" v-if="schemeType && schemeType.value === 2">
-                <div>单品打印</div>
+                <div>{{$t('singlePrinter')}}</div>
                 <div id="single-print-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox
                     class="ml-20"
@@ -207,16 +207,16 @@
                     triggers="hover"
                     placement="top"
                 >
-                    <div>单品打印：为一个订单中每个菜品分单打印。如果不开启单品打印，则一个订单即整单打印。</div>
+                    <div>{{ $t('singlePrintTips') }}</div>
                 </b-popover>
             </b-col>
         </b-row>
         <b-row class="mt-40">
             <b-col>
-                <div class="font-weight-bolder">涉及小票</div>
+                <div class="font-weight-bolder">{{$t('involvedReceipts')}}</div>
                 <validation-provider
                     #default="{ errors }"
-                    name="小票"
+                    :name="$t('smallTicket')"
                     rules="selectRequired"
                 >
                     <template  v-if="schemeType && schemeType.value === 1">
@@ -227,7 +227,7 @@
                                 </b-form-checkbox>
                             </b-form-checkbox-group>
                             <div class="d-flex align-items-center">
-                                <span class="ml-40">签字栏下划线展示</span>
+                                <span class="ml-40">{{$t('signatureUnderlined')}}</span>
                                 <b-form-checkbox
                                         class="ml-20"
                                         v-model="item.switched"
@@ -268,6 +268,7 @@
     import draggable from 'vuedraggable'
     import {mapState} from 'vuex'
     import {receiptList} from '@/dictionary/printer'
+    import i18n from '@/libs/i18n'
     import {
         typeOption,
         diningStyleOption,
@@ -305,8 +306,8 @@
                 //就餐方式
                 diningStyle: null,
                 printSize: null,
-                cueTone:  {label: '无提示音', value: 0},
-                copies:  {label: '1份', value: 1},
+                cueTone:  {label: i18n.t('noTone'), value: 0},
+                copies:  {label: i18n.t('1serving'), value: 1},
                 language: [],
                 //小票
                 receiptIds: [1,2],
