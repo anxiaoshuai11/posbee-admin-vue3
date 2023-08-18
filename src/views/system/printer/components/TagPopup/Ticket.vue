@@ -53,7 +53,10 @@
                         </div>
                         <div class="mealPrice" v-if="meal.mealPrice" :style="setFontSize(meal.size_1_0)">$30.99</div>
                     </div>
-                    <div class="canvas--mealWrp-other" v-if="meal.mealName" :style="setFontSize(meal.size_1_0)">Large + No Veg + 1*coffee jelly</div>
+                    <div class="canvas--mealWrp-other" v-if="meal.mealName" :style="setFontSize(meal.size_1_0)">
+                        <span>Large + No Veg + 1* </span>
+                        <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName}}</span>
+                    </div>
                     <div v-if="meal.mealNote" :style="setFontSize(meal.size_1_0)">Note：no spice</div>
                 </div>
             </div>
@@ -103,12 +106,10 @@
             },
             mealNameList() {
                 return this.selectLanguageList.map(item => {
-                    if(item.code === 'zh_hans') {
-                        item.mealName = '热白巧克力摩卡'
-                    }else {
-                        item.mealName = 'Hot Chocolate Mocha'
+                    return {
+                        ...item,
+                        mealName: item.code === 'zh_hans' ? '热白巧克力摩卡' : 'Hot Chocolate Mocha'
                     }
-                    return item
                 })
             },
             //就餐方式
@@ -120,6 +121,14 @@
                     }
                 })
             },
+            coffeeJelly() {
+                return this.selectLanguageList.map(item => {
+                    return {
+                        ...item,
+                        specName: item.code === 'zh_hans' ? '咖啡冻' :  'coffee jelly'
+                    }
+                })
+            }
         },
         watch: {
             schemeDetail: {
