@@ -43,8 +43,13 @@
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 3 || formData.orderType === 4">
                     <b-form-group :label="$t('pickupTime')" :label-cols-md="colsMd">
-                        <div class="mt-half" v-if="formData.estimatesTime">
-                            {{ formData.estimatesTime | formatAMPM() }}</div>
+                            <b-input-group class="input-group-merge" id="exampleInputEmail1">
+                            <b-input-group-prepend is-text v-if="formData.oldEstimatesTime">
+                                <div id="popover-time" class="popover-icon ml-8"></div>
+                            </b-input-group-prepend>
+                            <div class="mt-half" v-if="formData.estimatesTime">
+                                {{ formData.estimatesTime | formatAMPM() }}</div>
+                        </b-input-group>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 3 || formData.orderType === 4">

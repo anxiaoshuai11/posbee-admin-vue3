@@ -272,7 +272,7 @@
                     //过滤掉不可编辑的多规格
                     let priceList = mealOfMenuList.filter(item => item.priceStrategyType !== 2)
                     //判断可编辑餐品的价格是否全部填写了
-                    if(priceList.some(item => !item.basePrice)){
+                    if(priceList.some(item => item.basePrice === "")){
                         this.$message.error(`${this.$t('enterMealPriceTips')}`)
                         return
                     }
