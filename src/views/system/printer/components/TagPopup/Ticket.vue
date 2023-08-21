@@ -38,7 +38,7 @@
                 <div class="canvas--order" @click="selectPartFun('order')" :class="activeFun(order.type)">
                     <div class="canvas--order-orderSort" v-if="order.orderSort" :style="setFontSize(order.size_1_0)">#1</div>
                     <div class="canvas--order-orderType" v-show="order.orderType">
-                        <span v-for="(way, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_1_${way.id}`])">{{way.label}}</span>
+                        <span v-for="(way, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_1_${way.id}`])"> {{way.label}}</span>
                     </div>
                     <div class="canvas--order-canvasNum" :style="setFontSize(order.size_1_0)">1/3</div>
                     <div class="canvas--order-time" v-if="order.createTime" :style="setFontSize(order.size_1_0)">12/8/2022 7:58 AM</div>
