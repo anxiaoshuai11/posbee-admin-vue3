@@ -3,6 +3,7 @@
         style="background-color: #ffffff"
         :visible.sync="visible"
         :title="sliderTitle"
+        @confirm="submitFun"
     >
         <b-row class="d-flex justify-content-center mt-12">
             <b-col lg="10" md="10" sm="12">
@@ -11,10 +12,6 @@
                     removePaddingX
                     :activeIndex.sync="activeIndex"
                 >
-                    <!-- <template slot="right">
-                        <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" text="打印测试单" />
-                        <b-button class="px-40 ml-20" variant="primary" @click="submitFun">保存</b-button>
-                    </template> -->
                 </Tab>
                 <b-row class="mt-40">
                     <b-col lg="8" md="12" sm="12" class="pr-10vw" v-show="activeIndex !== 2">
