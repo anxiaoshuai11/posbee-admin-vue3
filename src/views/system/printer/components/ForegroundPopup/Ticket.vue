@@ -46,8 +46,8 @@
                     </div>
                     <div class="canvas--order--channel">
                         <div v-if="order.channel">
-                            <span v-show="zhHans" :style="setFontSize(order[`size_1_${zh_hans_id}`])">在线点餐</span>
-                            <span v-show="english" :style="setFontSize(order[`size_1_${en_id}`])">Online</span>
+                            <span v-if="defaultLangId === zh_hans_id" :style="setFontSize(order[`size_1_${zh_hans_id}`])">在线点餐</span>
+                            <span v-else :style="setFontSize(order[`size_1_${en_id}`])">Online</span>
                         </div>
                         <div v-show="order.createTime" :style="setFontSize(order.size_1_0)" >
                             <div>12/8/2022 7:58:11 AM</div>

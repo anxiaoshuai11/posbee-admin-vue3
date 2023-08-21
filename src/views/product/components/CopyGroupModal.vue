@@ -130,9 +130,13 @@
                     return
                 }
                 const {optionalTable} = this
-                this.selectedTable = newVal.map(childMenuId => {
-                    return optionalTable.find(item => item.childMenuId === childMenuId)
+                let ids = this.selectedTable.map(item => item.childMenuId)
+                newVal.map(childMenuId => {
+                    if(!ids.includes(childMenuId)){
+                        this.selectedTable = this.selectedTable.concat(optionalTable.find(item => item.childMenuId === childMenuId))
+                    }
                 })
+                this.selectedTable = this.selectedTable.filter(item => newVal.some(y => y === item.childMenuId))
             }
         },
         methods: {

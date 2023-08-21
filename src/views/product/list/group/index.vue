@@ -93,13 +93,29 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
+            selectUpdateChannel:[]
         }
     },
     filters: {
         formatAMPM
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail'])
+    },
+    watch:{
+        tableChecked(newVal){
+            if(!newVal.length){
+                this.selectUpdateChannel = []
+                return
+            }
+            let ids = this.selectUpdateChannel.map(item => item.childMenuId)
+            newVal.map(id => {
+                if(!ids.includes(id)){
+                    this.selectUpdateChannel = this.selectUpdateChannel.concat(this.tableData.find(item => item.childMenuId === id))
+                }
+            })
+            this.selectUpdateChannel = this.selectUpdateChannel.filter(item => newVal.some(y => y === item.childMenuId))
+        }
     },
     created() {
         this.$bus.$on('getMenuChildList', this.getMenuChildList)
@@ -175,9 +191,7 @@ export default {
         //修改点餐渠道
         updateChannelFun() {
             this.checkEmptyMsg(this.tableChecked, () => {
-                this.checkedTable = this.tableChecked.map(id => {
-                    return this.tableData.find(item => id === item.childMenuId)
-                })
+                this.checkedTable = this.selectUpdateChannel
                 this.$refs.EditChannelModal.visible = true
             })
         },
