@@ -354,6 +354,8 @@
                     level: this.itemDetail.level,
                     pid: this.itemDetail.pid
                 }).then(res => {
+                    //刷新菜单分组列表
+                    this.$bus.$emit('getMenuChildList')
                     this.ajaxSuccess({showSubmitLoading})
                 }).catch(err => {
                     showSubmitLoading(false)
