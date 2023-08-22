@@ -119,9 +119,9 @@ export default {
             height: 100%;
             margin-top: 20px;
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             flex-wrap: nowrap;
-            margin-right: -8rem;
+            margin-right: -9rem;
 
             .active-iconItem {
                 fill: #695AFF;

@@ -40,8 +40,8 @@
                     <div class="canvas--order--way">
                         <div v-show="order.orderSort" :style="setFontSize(order.size_2_0)">#1</div>
                         <div v-show="order.ticketNum" :style="setFontSize(order.size_2_0)">DE001</div>
-                        <div class="text-right word-break" v-show="order.orderType" :style="setFontSize(order.size_2_0)">
-                            <span v-for="(way, index) in orderTypeList" :key="index">{{way}}</span>
+                        <div class="text-right word-break" v-show="order.orderType">
+                            <span v-for="(way, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_2_${way.id}`])"> {{way.label}}</span>
                         </div>
                     </div>
                     <div class="canvas--order--channel">
@@ -317,13 +317,12 @@
             },
             //就餐方式
             orderTypeList() {
-                let list = []
-                this.ticketLanguage.map(item => {
-                    if(item.code !== 'all') {
-                        list.push(this.orderTypeLanguage[item.id])
+                return this.selectLanguageList.map(item => {
+                    return {
+                        ...item,
+                        label: this.orderTypeLanguage[item.id]
                     }
                 })
-                return list.filter(label => label)
             },
             mealNameList() {
                 return this.selectLanguageList.map(item => {
