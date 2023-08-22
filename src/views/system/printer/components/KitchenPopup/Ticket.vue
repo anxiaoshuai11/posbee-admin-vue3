@@ -76,7 +76,7 @@
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
                             <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0)">2</div>
-                            <div class="part">
+                            <div class="part" v-show="meal.mealName">
                                 <div class="mealName">
                                     <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])" >{{item.mealName}}</div>
                                 </div>
@@ -91,7 +91,7 @@
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
                             <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0)">2</div>
-                            <div class="part">
+                            <div class="part" v-show="meal.mealName">
                                 <div class="mealName">
                                     <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])" >{{item.mealName}}</div>
                                 </div>
@@ -112,7 +112,7 @@
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
                             <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0)">2</div>
-                            <div class="part">
+                            <div class="part" v-show="meal.mealName">
                                 <div class="mealName">
                                     <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])" >{{item.mealName}}</div>
                                 </div>
@@ -264,7 +264,7 @@
                              fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                         </svg>
-                        <div class="titleWrp">Delivery</div>
+                        <div class="orderType-text" :class="setOrderTypeActive(footer)">{{orderTypeText}}</div>
                     </div>
                     <div class="canvas--footer-printed" :style="setFontSize(footer.size_1_0)"
                          v-if="footer.printerTime || footer.printerName">
@@ -324,13 +324,14 @@
                     }
                 })
             },
+            orderTypeText() {
+                return this.orderTypeList.map(item => {
+                    return item.label
+                }).join(' ')
+            },
             mealNameList() {
                 return this.selectLanguageList.map(item => {
-                    if(item.code === 'zh_hans') {
-                        item.mealName = '热白巧克力摩卡'
-                    }else {
-                        item.mealName = 'Hot Chocolate Mocha'
-                    }
+                    item.mealName = item.code === 'zh_hans' ? '热白巧克力摩卡' : 'Hot Chocolate Mocha'
                     return item
                 })
             }
@@ -352,6 +353,11 @@
                     })
                 },
                 deep: true
+            }
+        },
+        methods: {
+            setOrderTypeActive(val) {
+                return val.type === this.curPart?.type ? 'orderType-active' : ''
             }
         }
     }
@@ -552,11 +558,16 @@
                     transform: translateY(-50%);
                     z-index: 0;
                 }
-                .titleWrp{
+                .orderType-text{
+                    max-width: 220px;
                     padding: 0 20px;
+                    box-sizing: border-box;
                     background-color: #fafafa;
-                    font-size: 24px;
+                    font-size: 22px;
                     z-index: 1;
+                }
+                .orderType-active{
+                    background-color: #ffffff;
                 }
             }
 
