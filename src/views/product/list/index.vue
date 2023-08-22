@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="w-100">
         <div class="w-100 d-flex justify-content-between">
             <SubTitle :title="$t('menuManageList')"></SubTitle>
             <div>
@@ -19,11 +19,11 @@
                         variant="outline-primary">
                         {{ $t('sortManager') }}
                     </b-button>
-                    <b-button @click="$refs.Menu.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
+                    <b-button @click="$refs.Menu.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 mt-md-8"
                         variant="outline-primary">
                         {{ $t('delete') }}
                     </b-button>
-                    <b-button @click="addNewMenuFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
+                    <b-button @click="addNewMenuFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center mt-md-8"
                         variant="primary">
                         <feather-icon icon="PlusIcon" size="18" />
                         <span>{{ $t('addNew') }}</span>
@@ -33,10 +33,10 @@
                     <b-button @click="$refs.Group.updateChannelFun()" class="resetBtn cancel-btn py-0 h-32"
                         variant="outline-primary">{{ $t('updateOrdering') }}
                     </b-button>
-                    <b-button @click="$refs.Group.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
+                    <b-button @click="$refs.Group.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 mt-md-8"
                         variant="outline-primary">{{ $t('delete') }}
                     </b-button>
-                    <b-button @click="addMenuGroupFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
+                    <b-button @click="addMenuGroupFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center mt-md-8"
                         variant="primary">
                         <feather-icon icon="PlusIcon" size="18" />
                         <span>{{ $t('addNewMenuGroup') }}</span>
@@ -47,14 +47,14 @@
                         variant="outline-primary">
                         {{ $t('taxChannge') }}
                     </b-button>
-                    <b-button @click="$refs.Meal.editDescriptionFun()" class="resetBtn cancel-btn py-0 h-32 ml-20"
+                    <b-button @click="$refs.Meal.editDescriptionFun()" class="resetBtn cancel-btn py-0 h-32 ml-20 mt-md-8"
                         variant="outline-primary">
                         {{ $t('updateDes') }}
                     </b-button>
-                    <b-button @click="$refs.Meal.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
+                    <b-button @click="$refs.Meal.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 mt-md-8"
                         variant="outline-primary">{{ $t('delete') }}
                     </b-button>
-                    <b-button @click="addMealFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
+                    <b-button @click="addMealFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center mt-md-8"
                         variant="primary">
                         <span>{{ $t('addNewMeal') }}</span>
                     </b-button>
@@ -63,7 +63,7 @@
                     <b-button @click="$refs.Charging.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
                         variant="outline-primary">{{ $t('delete') }}
                     </b-button>
-                    <b-button @click="addChargingFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
+                    <b-button @click="addChargingFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center mt-md-8"
                         variant="primary">
                         <feather-icon icon="PlusIcon" size="18" />
                         <span>{{ $t('addModifier') }}</span>

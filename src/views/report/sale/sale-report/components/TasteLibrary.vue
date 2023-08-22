@@ -1,13 +1,13 @@
 <template>
     <div>
-        <div class="py-16 flex-row align-items-center justify-content-between" style="width: 560px">
+        <div class="py-16 flex-row align-items-center justify-content-between">
             <div>
                 <span class="table-title">{{ this.$t('charge') }}</span>
                 <span class="table-tip ml-8">[TOP10]</span>
             </div>
             <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>
-        <b-table-simple bordered borderless striped hover style="width: 560px">
+        <b-table-simple bordered borderless striped hover>
             <b-thead>
                 <b-tr>
                     <b-th class="w-1_3">{{this.$t('project')}}</b-th>

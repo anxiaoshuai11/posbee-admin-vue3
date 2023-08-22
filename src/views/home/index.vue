@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="flex-fill">
     <b-row>
       <b-col cols="12" lg="12" sm="12">
         <Time></Time>
