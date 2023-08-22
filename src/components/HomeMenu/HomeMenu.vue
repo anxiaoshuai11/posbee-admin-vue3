@@ -1,7 +1,7 @@
 <template>
     <div class="subMenu">
         <div class="headerWrp">
-            <div>
+            <div class="title">
                 {{ title }}
             </div>
             <div class="icon" v-show="isSwitch">
@@ -106,22 +106,27 @@ export default {
         width: 85%;
         font-weight: bold;
         font-size: 24px;
-        line-height: 72px;
         margin-bottom: 20px;
         box-sizing: border-box;
-        height: 72px;
+        // height: 72px;
         flex-wrap: nowrap;
         display: flex;
         justify-content: space-between;
+        margin-top: 20px;
+        position: relative;
+
+        .title{
+            width: 164px;
+        }
 
         .icon {
-            width: 100px;
-            height: 100%;
-            margin-top: 20px;
+            position: absolute;
+            right: -6rem;
+            top: 0;
+            width: 50px;
             display: flex;
-            flex-direction: row;
+            flex-direction: column;
             flex-wrap: nowrap;
-            margin-right: -9rem;
 
             .active-iconItem {
                 fill: #695AFF;
@@ -146,7 +151,7 @@ export default {
             overflow-y: scroll;
             -ms-overflow-style: none;
             scrollbar-width: none;
-            margin-top: -5rem;
+            margin-top: -4rem;
 
             &::-webkit-scrollbar {
                 display: none;
