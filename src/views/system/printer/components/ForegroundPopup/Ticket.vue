@@ -41,7 +41,7 @@
                         <div v-show="order.orderSort" :style="setFontSize(order.size_2_0)">#1</div>
                         <div v-show="order.ticketNum" :style="setFontSize(order.size_2_0)">DE001</div>
                         <div class="text-right word-break" v-show="order.orderType">
-                            <span v-for="(way, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_2_${way.id}`])">{{way.label}}</span>
+                            <span v-for="(way, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_2_${way.id}`])"> {{way.label}}</span>
                         </div>
                     </div>
                     <div class="canvas--order--channel">

@@ -212,8 +212,11 @@ export default {
             if (newVal.salesClassExtendEnable === 0) {
                 this.salesClass = this.salesclassOptions.find(item => item.id === newVal.salesClassId)
             }
-            this.getExtendList(newVal.extendList || [])
             this.getSalesClass()
+            this.productPrintingList().then(val =>{
+                this.getExtendList(newVal.extendList || [])
+            })
+
         },
         actionPopup(newVal) {
             if (newVal.visible && !newVal.id) {
@@ -226,7 +229,6 @@ export default {
     methods: {
         resetData() {
             Object.assign(this.$data, this.$options.data())
-            this.productPrintingList()
             //创建
             if (!this.initData.name) {
                 this.getSalesClass()
@@ -246,8 +248,7 @@ export default {
                             list.push(obj)
                         }
                     })
-                    // item.printerNumsText = list.join('、')
-                    this.$set(item, 'printerNumsText', list.join('、'))
+                    item.printerNumsText = list.join('、')
                 }
                 return item
             })
@@ -271,6 +272,7 @@ export default {
         },
         //获取商家打印方案列表
         productPrintingList() {
+        return new Promise((resolve, reject) => {
             printing_list({
                 dingStyleId: 0,
                 merchantId: this.merchantDetail.merchantId,
@@ -286,6 +288,10 @@ export default {
                     printerType: 1
                 })
                 this.kitchenCheckBox = res
+                resolve()
+            }).catch(err =>{
+                reject(err)
+            })
             })
         },
         salesChangeFun(val) {

@@ -105,10 +105,9 @@ export default {
     .headerWrp {
         font-weight: bold;
         font-size: 24px;
-        line-height: 72px;
         margin-bottom: 20px;
         box-sizing: border-box;
-        height: 72px;
+        // height: 72px;
         flex-wrap: nowrap;
         display: flex;
         justify-content: space-between;

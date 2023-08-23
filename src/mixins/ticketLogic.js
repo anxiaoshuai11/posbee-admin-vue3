@@ -165,7 +165,6 @@ export const ticketLogic = {
             let langKeyList = ['order', 'meal', 'expense']
             this.curPart = this.ticketConfig[type]
             this.sliderValue =  this.curPart[`slider_${language.id}`]
-
             if(!langKeyList.includes(type)) {
                return
             }
