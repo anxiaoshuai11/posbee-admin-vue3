@@ -335,15 +335,15 @@ $sizes-per: (
 }
 
 .overflow-scroll {
-  overflow: scroll;
+  overflow: auto;
 }
 
 .overflow-x-scroll {
-  overflow: scroll;
+  overflow-x: auto;
 }
 
 .overflow-y-scroll {
-  overflow: scroll;
+  overflow-y: auto;
 }
 
 //-------------- Cursor --------------

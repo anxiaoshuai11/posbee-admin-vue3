@@ -2,7 +2,7 @@
     <div class="default-card p-md-40 p-lg-40">
         <LineTitle :title="$t('onlinePayWay')"></LineTitle>
         <ul class="mt-1">
-            <b-media v-for="(item, index) in channelList" tag="li" class="email-media-list-item" vertical-align="center">
+            <b-media v-for="(item, index) in channelList" :key="index" tag="li" class="email-media-list-item" vertical-align="center">
                 <template v-slot:aside>
                     <b-form-checkbox v-model="item.enable" :value="1" :unchecked-value="0"
                         :disabled="item.payChannelType === 2 && item.extent === null" />
@@ -108,7 +108,8 @@ export default {
 .email-media-list-item {
     border: 1px solid #e6e6e6;
     padding: 20px;
-    width: 56rem;
+    width: 100%;
+    max-width: 56rem;
     height: 7.62rem;
     &:nth-child(2){
         border-top: none;

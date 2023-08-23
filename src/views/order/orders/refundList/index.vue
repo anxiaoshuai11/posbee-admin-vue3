@@ -42,7 +42,7 @@
                     </b-col>
 
                     <!--提交时间-->
-                    <b-col cols="12" md="3" class="d-flex align-items-center flex-wrap">
+                    <b-col cols="12" md="3" class="d-flex flex-wrap">
                         <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none dis-none"
                             @change="mobileDateChange">
                         </MobileDatePicker>
@@ -53,7 +53,7 @@
                             </el-date-picker>
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="3" class="d-flex align-items-center flex-wrap">
+                    <b-col cols="12" md="3" class="d-flex flex-wrap">
                         <!--退款时间-->
                         <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
                             @change="mobileDateChange">
@@ -72,14 +72,14 @@
                     </b-form-group>
                 </b-col>-->
                     <b-col cols="12" md="3" sm="6">
-                        <div class="ml-sm-0 mt-2">
+                        <div class="ml-sm-0 mt-2 d-md-flex">
                             <!--查询-->
-                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
+                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="flex-md-fill w-94"
                                 @click="queryList">
                                 {{ $t('query') }}
                             </b-button>
                             <!--重置-->
-                            <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{
+                            <b-button class="resetBtn w-94 cancel-btn flex-md-fill" @click="resetSearchBtn" variant="outline-primary">{{
                                 $t('reset') }}
                             </b-button>
                         </div>
