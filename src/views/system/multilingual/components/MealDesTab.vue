@@ -1,7 +1,7 @@
 <template>
     <div class="mt-2 px-2">
-        <b-table-simple v-if="showTable">
-            <b-thead>
+        <b-table-simple v-if="showTable" :responsive="tableData.length >= 1">
+            <b-thead class="ws-noWrp">
                 <th v-for="(header, index) in  tableColumns" :key="index" class="color999">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="table-middle align-middle">{{ header.name }}</div>
@@ -24,10 +24,10 @@
             <b-tbody>
                 <b-tr v-for="(item, index) in  tableData" :key="item.keyId">
                     <template v-for="(header, index) in  tableColumns">
-                        <td v-if="header.name !== $t('defalutContent')">
+                        <td v-if="header.name !== $t('defalutContent')" >
                             <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
                                 rules="max:800">
-                                <b-form-textarea size="sm" v-model="item[header.id]"
+                                <b-form-textarea class="widthandBreak" size="sm" v-model="item[header.id]"
                                 @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
                                 </b-form-textarea>
                                 <small class="text-danger">{{ errors[0] }}</small>
@@ -268,11 +268,5 @@ export default {
 ::v-deep .el-table td.el-table_cell div {
     display: flex !important;
     align-items: center !important;
-}
-
-.widthandBreak {
-    width: 20rem;
-    word-wrap: break-word;
-    word-break: break-all;
 }
 </style>

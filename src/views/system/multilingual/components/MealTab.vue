@@ -1,6 +1,6 @@
 <template>
     <div class="mt-2 px-2">
-        <b-table-simple v-if="showTable">
+        <b-table-simple v-if="showTable" :responsive="tableData.length >= 1">
             <b-thead>
                 <th v-for="(header, index) in  tableColumns" :key="index" class="color999">
                     <div class="d-flex align-items-center justify-content-between">
@@ -33,14 +33,14 @@
                         <td v-if="header.name !== $t('defalutContent')">
                             <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
                                 rules="max:100">
-                                <b-form-input v-model="item[header.id]"
+                                <b-form-input v-model="item[header.id]" class="widthandBreak"
                                     @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
                                 </b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </td>
                         <td v-else>
-                            <div class="d-flex">
+                            <div class="d-flex widthandBreak">
                                 <div>{{ item.name }}</div>
                                 <el-popover width="250"
                                     v-if="spancellNum(tableData)[item.name] && spancellNum(tableData)[item.name] > 1"

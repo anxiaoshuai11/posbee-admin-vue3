@@ -165,3 +165,10 @@
   width: 100%;
   background-color: #FFFFFF;
 }
+
+// 多语言列表
+.widthandBreak {
+  width: 20rem;
+  word-wrap: break-word;
+  word-break: break-all;
+}
