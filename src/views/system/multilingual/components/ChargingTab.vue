@@ -58,14 +58,14 @@
                                 <td v-if="header.name !== $t('defalutContent')">
                                     <validation-provider #default="{ errors, invalid }" name="field" :vid="child[header.id]"
                                         rules="max:100">
-                                        <b-form-input v-model="child[header.id]"
+                                        <b-form-input v-model="child[header.id]" class="widthandBreak"
                                             @blur="onKeyup(child.optionId, header.id, child[`${header.id}_id`], child[header.id],invalid,2)">
                                         </b-form-input>
                                         <small class="text-danger">{{ errors[0] }}</small>
                                     </validation-provider>
                                 </td>
                                 <td v-else>
-                                    <div class="d-flex">
+                                    <div class="d-flex widthandBreak">
                                         <span class="pl-40">{{ child.name }}</span>
                                         <el-popover width="250" v-if="child.paths.length !== 0" placement="top"
                                             trigger="hover">
