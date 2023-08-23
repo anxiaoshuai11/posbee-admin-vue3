@@ -392,7 +392,7 @@
                 }
                 this.btnType = type
                 // 如果只有一级分组，则不需要弹窗
-                if(this.curSecondGroup.active){
+                if(this.tableData.length){ // 有length 说明有二三级分组
                     this.$refs.SelectedGroupModal.visible = true
                 }else{
                     this.selectConfirmFun([this.curFirstGroup])
