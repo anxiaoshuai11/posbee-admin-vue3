@@ -76,7 +76,7 @@
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
                             <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0)">2</div>
-                            <div class="part">
+                            <div class="part" v-show="meal.mealName">
                                 <div class="mealName">
                                     <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])" >{{item.mealName}}</div>
                                 </div>
@@ -91,7 +91,7 @@
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
                             <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0)">2</div>
-                            <div class="part">
+                            <div class="part" v-show="meal.mealName">
                                 <div class="mealName">
                                     <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])" >{{item.mealName}}</div>
                                 </div>
@@ -112,7 +112,7 @@
                     <div class="canvas--mealInfo--meal">
                         <div class="canvas--mealInfo--meal--info">
                             <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0)">2</div>
-                            <div class="part">
+                            <div class="part" v-show="meal.mealName">
                                 <div class="mealName">
                                     <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])" >{{item.mealName}}</div>
                                 </div>
