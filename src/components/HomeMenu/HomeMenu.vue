@@ -142,12 +142,13 @@ export default {
 
         .modeWrp {
             width: 100%;
-            height: calc(100vh - 10rem);
+            height: calc(100vh - 8rem);
             overflow-x: inherit;
             overflow-y: scroll;
             -ms-overflow-style: none;
             scrollbar-width: none;
-            margin-top: -6.5rem;
+            padding: 2rem 0;
+            margin-top: -6rem;
 
             &::-webkit-scrollbar {
                 display: none;
