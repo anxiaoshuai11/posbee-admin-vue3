@@ -250,6 +250,9 @@ export default {
                     })
                     item.printerNumsText = list.join('、')
                 }
+                if(!item.printerNums.length){
+                    item.printerNumsText = i18n.t('noNeedPrinter')
+                }
                 return item
             })
         },
