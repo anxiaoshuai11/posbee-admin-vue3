@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="w-100">
     <div class="w-100 d-flex justify-content-between">
       <SubTitle :title="$t('saleClass')"></SubTitle>
       <div>

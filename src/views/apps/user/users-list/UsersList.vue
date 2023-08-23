@@ -62,28 +62,27 @@
                     </b-form-group>
                 </b-col>
 
-                <b-col class="d-flex align-items-center flex-wrap">
+                <b-col cols="12" md="4" class="d-flex flex-wrap">
                     <!-- 积分 -->
                     <b-form-group :label="$t('integral')" label-for="input-default" class="xs-dis-none">
                         <div class="d-flex align-items-center mt-xs-12">
                             <b-form-input v-model.number="queryParams.mixPoints" type="number"
-                                class="w-lg-112 w-md-112 w-sm-112 w-xs-94" :placeholder="$t('minNumber')" />
+                                class="w-lg-112 w-md-98 w-sm-112 w-xs-94 flex-fill" :placeholder="$t('minNumber')" />
                             <span class="color333 mr-1 ml-1">-</span>
                             <b-form-input v-model.number="queryParams.maxPoints" type="number"
-                                class="w-lg-112 w-md-112 w-sm-112 w-xs-94" :placeholder="$t('maxNumber')" />
+                                class="w-lg-112 w-md-98 w-sm-112 w-xs-94 flex-fill" :placeholder="$t('maxNumber')" />
                         </div>
                     </b-form-group>
-                    <div class="ml-lg-4 ml-md-1 ml-sm-0">
-                        <!--查询-->
-                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
-                            @click="queryList">
-                            {{ $t('query') }}
-                        </b-button>
-                        <!--重置-->
-                        <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{
-                            $t('reset') }}
-                        </b-button>
-                    </div>
+                </b-col>
+
+                <b-col cols="12" md="4" class="d-flex flex-row align-items-start pt-20">
+                    <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
+                        {{ $t('query') }}
+                    </b-button>
+                    <!--重置-->
+                    <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">
+                        {{ $t('reset') }}
+                    </b-button>
                 </b-col>
 
             </b-row>

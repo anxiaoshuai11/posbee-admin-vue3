@@ -129,8 +129,8 @@
         <div class="mt-1">
             <b-form @submit.prevent id="payForm">
                 <b-row>
-                    <b-col cols="12" lg="6" md="6" sm="12"></b-col>
-                    <b-col cols="12" lg="6" md="6" sm="12">
+                    <b-col cols="12" lg="4" md="4" sm="12"></b-col>
+                    <b-col cols="12" lg="8" md="8" sm="12">
                         <b-table-simple class="group-table" responsive="lg" borderless>
                             <b-tr v-if="formData.discountAmount">
                                 <b-td class="text-right">{{ this.$t('creditForPoint') }}</b-td>

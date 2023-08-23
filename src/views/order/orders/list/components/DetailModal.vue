@@ -2,7 +2,7 @@
     <Modal v-model="visible" :title="$t('orderDetail')" :confirmText="$t('confirmBtn')" @confirm="onCancel"
         @cancel="visible = false">
 
-        <Details v-if="formData" :isDetailModal="true" :formData.sync="formData" :colsMd="2"></Details>
+        <Details v-if="formData" :isDetailModal="true" :formData.sync="formData" :colsMd="4"></Details>
 
     </Modal>
 </template>

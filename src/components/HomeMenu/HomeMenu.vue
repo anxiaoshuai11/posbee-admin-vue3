@@ -1,5 +1,5 @@
 <template>
-    <div class="subMenu">
+    <div class="subMenu px-0 d-flex flex-column">
         <div class="headerWrp">
             <div class="title">
                 {{ title }}
@@ -17,7 +17,7 @@
                 </svg>
             </div>
         </div>
-        <div class="contentWrp" v-if="isSwitch ? modal === 'list' : true">
+        <div class="contentWrp w-100 flex-fill" v-if="isSwitch ? modal === 'list' : true">
             <SubNav :menus="menus" :scrollContainerId="scrollContainerId" :positionId="positionId"></SubNav>
             <div class="modeWrp" :id="scrollContainerId">
                 <div class="cardWrp" :id="item.menus.type" :class="posClass" v-for="item in options" :key="item.menus.type">
@@ -103,7 +103,6 @@ export default {
     position: relative;
 
     .headerWrp {
-        width: 85%;
         font-weight: bold;
         font-size: 24px;
         margin-bottom: 20px;
@@ -112,22 +111,19 @@ export default {
         flex-wrap: nowrap;
         display: flex;
         justify-content: space-between;
-        margin-top: 20px;
-        position: relative;
-
-        .title{
-            width: 164px;
+        .title {
+            width: 165px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
-
         .icon {
-            position: absolute;
-            right: -6rem;
-            top: 0;
-            width: 50px;
+            width: 100px;
+            height: 100%;
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             flex-wrap: nowrap;
-
+            align-items: center;
             .active-iconItem {
                 fill: #695AFF;
             }
@@ -139,19 +135,20 @@ export default {
     }
 
     .contentWrp {
-        width: 85%;
+        // width: 85%;
         display: flex;
-        align-items: flex-start;
+        // align-items: flex-start;
         justify-content: flex-start;
 
         .modeWrp {
             width: 100%;
-            height: calc(100vh - 14rem);
+            height: calc(100vh - 8rem);
             overflow-x: inherit;
             overflow-y: scroll;
             -ms-overflow-style: none;
             scrollbar-width: none;
-            margin-top: -4rem;
+            padding: 2rem 0;
+            margin-top: -6rem;
 
             &::-webkit-scrollbar {
                 display: none;
