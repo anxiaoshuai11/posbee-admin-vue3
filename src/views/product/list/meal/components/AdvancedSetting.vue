@@ -304,8 +304,9 @@ export default {
             }
         },
         kitchenCheckChange(val) {
+            let kids = this.kitchenCheckBox.map(item => item.id)
             if (val[val.length - 1] === 0) {
-                this.setForm.printerNums = [0]
+                this.setForm.printerNums = this.setForm.printerNums.filter(item => !kids.includes(item)).concat([0])
             } else {
                 this.setForm.printerNums = val.filter(item => item !== 0)
             }
