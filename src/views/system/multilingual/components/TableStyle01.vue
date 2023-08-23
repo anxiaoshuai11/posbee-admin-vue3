@@ -1,6 +1,6 @@
 <template>
     <div class="mt-2 px-2">
-        <b-table-simple v-if="showTable">
+        <b-table-simple v-if="showTable" :responsive="tableData.length >= 1">
             <b-thead>
                 <th v-for="(header, index) in  tableColumns" :key="index" class="color999">
                     <div class="d-flex align-items-center justify-content-between">
@@ -33,13 +33,13 @@
                         <td v-if="header.name !== $t('defalutContent')">
                             <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
                                 rules="max:100">
-                                <b-form-input v-model="item[header.id]"
+                                <b-form-input class="widthandBreak" v-model="item[header.id]"
                                     @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
                                 </b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </td>
-                        <td v-else>{{ item.name }}</td>
+                        <td v-else><div class="widthandBreak">{{ item.name }}</div></td>
                     </template>
                 </b-tr>
             </b-tbody>

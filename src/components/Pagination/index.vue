@@ -102,6 +102,8 @@
       let curLocale = localStorage.getItem('posbee_lang')
       if(curLocale === 'zh-hans') {
         this.selectStyle = 'width: 130px'
+      }else{
+        this.selectStyle = 'width: 175px'
       }
     },
     methods: {}

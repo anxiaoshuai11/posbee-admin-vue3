@@ -48,8 +48,9 @@
                 this.productPrintingList()
             },
             kitchenCheckChange(val) {
+                let kids = this.kitchenCheckBox.map(item => item.id)
                 if (val[val.length - 1] === 0) {
-                    this.printerNums = [0]
+                    this.printerNums = this.printerNums.filter(item => !kids.includes(item)).concat([0])
                 } else {
                     this.printerNums = val.filter(item => item !== 0)
                 }

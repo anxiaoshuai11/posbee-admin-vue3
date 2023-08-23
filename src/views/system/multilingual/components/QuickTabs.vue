@@ -21,7 +21,7 @@
             </b-row>
         </b-form>
 
-        <b-table-simple v-if="showTable">
+        <b-table-simple v-if="showTable" :responsive="tableData.length >= 1">
             <b-thead>
                 <th v-for="(header, index) in  tableColumns" :key="index" class="color999">
                     <div class="d-flex align-items-center justify-content-between">
@@ -53,19 +53,19 @@
                     <template v-for="(header, index) in  tableColumns">
                         <td v-if="header.name !== $t('defalutContent')">
                             <validation-provider v-if="activeIndex === 2" #default="{ errors, invalid }" name="field" :vid="item[header.id]" rules="max:50">
-                                <b-form-input v-model="item[header.id]"
+                                <b-form-input v-model="item[header.id]" class="widthandBreak"
                                     @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
                                 </b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                             <validation-provider v-if="activeIndex === 3" #default="{ errors, invalid }" name="field" :vid="item[header.id]" rules="max:100">
-                                <b-form-input v-model="item[header.id]"
+                                <b-form-input v-model="item[header.id]" class="widthandBreak"
                                     @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
                                 </b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </td>
-                        <td v-else>{{ item.name }}</td>
+                        <td v-else><div class="widthandBreak">{{ item.name }}</div></td>
                     </template>
                 </b-tr>
             </b-tbody>
