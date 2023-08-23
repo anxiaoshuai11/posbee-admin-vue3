@@ -27,14 +27,14 @@
                         <td v-if="header.name !== $t('defalutContent')">
                             <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
                                 rules="max:800">
-                                <b-form-input v-model="item[header.id]"
-                                    @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
-                                </b-form-input>
+                                <b-form-textarea size="sm" v-model="item[header.id]"
+                                @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
+                                </b-form-textarea>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </td>
                         <td v-else>
-                            <div class="d-flex">
+                            <div class="d-flex widthandBreak">
                                 <div>{{ item.description }}</div>
                                 <el-popover width="200" :title="$t('relatedMeal')"
                                     v-if="spancellNum(tableData)[item.description] && spancellNum(tableData)[item.description] > 1"
@@ -268,5 +268,11 @@ export default {
 ::v-deep .el-table td.el-table_cell div {
     display: flex !important;
     align-items: center !important;
+}
+
+.widthandBreak {
+    width: 20rem;
+    word-wrap: break-word;
+    word-break: break-all;
 }
 </style>
