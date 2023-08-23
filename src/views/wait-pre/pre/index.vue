@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="d-flex flex-column flex-fill fit">
         <div class="w-100">
             <SubTitle :title="$t('preManagement')"></SubTitle>
         </div>

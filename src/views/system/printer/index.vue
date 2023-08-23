@@ -24,7 +24,7 @@
             <template #cell(name)="{item}">
                 <div class="w-280 word-break">{{item.name}}</div>
                 <div v-if="item.printerIp" class="color999">
-                    <div>{{item.deviceName}}</div>
+                    <div v-if="item.type === 1">{{item.deviceName}}</div>
                     <div>{{item.printerIp}}</div>
                 </div>
                 <div v-else class="text-danger">{{ $t('notRelated') }}</div>

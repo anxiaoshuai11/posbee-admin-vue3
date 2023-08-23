@@ -184,14 +184,25 @@ export default {
             if (!newVal.length) {
                 this.selectedTable = []
             } else {
-                this.selectedTable = newVal.map(mealId => {
-                    //如果有传入默认的餐品数组，则优先从默认的数组中查找
-                    let obj = this.defaultMealArr.find(item => item.mealId === mealId)
-                    if (!obj) {
-                        obj = this.mealTable.find(item => item.mealId === mealId)
+                // this.selectedTable = newVal.map(mealId => {
+                //     //如果有传入默认的餐品数组，则优先从默认的数组中查找
+                //     let obj = this.defaultMealArr.find(item => item.mealId === mealId)
+                //     if (!obj) {
+                //         obj = this.mealTable.find(item => item.mealId === mealId)
+                //     }
+                //     return obj
+                // })
+                let ids = this.selectedTable.map(item => item.mealId)
+                newVal.map(mealId =>{
+                    if(!ids.includes(mealId)){
+                        let obj = this.defaultMealArr.find(item => item.mealId === mealId)
+                        if (!obj) {
+                            obj = this.mealTable.find(item => item.mealId === mealId)
+                        }
+                        this.selectedTable =  this.selectedTable.concat(obj)
                     }
-                    return obj
                 })
+                this.selectedTable = this.selectedTable.filter(item => newVal.some(y => y === item.mealId))
             }
         }
     },

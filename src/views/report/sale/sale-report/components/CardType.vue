@@ -1,13 +1,13 @@
 <template>
     <div>
-        <div class="py-16 flex-row align-items-center justify-content-between" style="width: 560px">
+        <div class="py-16 flex-row align-items-center justify-content-between">
             <div>
                 <span class="table-title">{{ this.$t('cardType') }}</span>
                 <span class="table-tip ml-8">{{ this.$t('payTimeStatistics') }}</span>
             </div>
             <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>
-        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty style="width: 560px">
+        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty>
             <template v-slot:head(orderNum)="data">
                 <TextPopoverTips :label="data.label" value="cardOrderQuantity" text-tips="cardOrderQuantityTips" />
             </template>

@@ -4,7 +4,7 @@
             <span class="table-title">{{ this.$t('overview') }}</span>
             <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
         </div>
-        <b-table-simple bordered borderless striped hover style="width: 560px">
+        <b-table-simple bordered borderless striped hover>
             <b-thead>
                 <b-tr>
                     <b-th style="height: 36px" class="w-48 col-one"></b-th>
@@ -178,7 +178,7 @@
                 </b-tr>
             </b-tbody>
         </b-table-simple>
-        <b-table-simple bordered borderless striped hover class="mt-16" style="width: 560px;">
+        <b-table-simple bordered borderless striped hover class="mt-16">
             <b-tbody>
                 <b-tr class="font-700">
                     <b-td class="w-48 col-one"></b-td>

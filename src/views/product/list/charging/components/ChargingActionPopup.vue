@@ -1,6 +1,6 @@
 <template>
     <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun" @confirm="submitFun" router="">
-        <div class="wrapper mt-40 d-flex">
+        <div class="wrapper mt-40 d-flex mt-md-20 px-md-28">
             <SubNav ref="subNav" :menus="menusNav" :thresholdValue="150" :scrollContainerId="scrollContainerId"
                 :positionId="positionId">
             </SubNav>

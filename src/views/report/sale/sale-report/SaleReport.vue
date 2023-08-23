@@ -40,14 +40,12 @@
                 </b-form>
             </div>
             <div class="w-full mt-16 flex-row">
-                <!--给需要定位的div占空间-->
-                <div style="width: 288px"></div>
                 <div id="menuTab" style="width: 238px;position: fixed">
                     <MenuTab :options="tapOptions" @change="getSelectArr"/>
                 </div>
-                <div class="w-full ml-16 bg-ffffff pt-40 pb-20" style="padding-left: 100px;padding-right: 100px">
+                <div class="w-full bg-ffffff pt-40 pb-20 w-100" style="padding-left:256px;">
                     <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
-                    <div class="flex-column">
+                    <div class="d-flex flex-column" style="max-width:560px;">
                         <OverView id="overview" ref="overview" :key="'overview'+random" v-if="showTab('overview')" :end-time="endTime"
                                   :start-time="startTime" :order-type="mealtype" />
                         <EatWay id="eatWay" ref="eatWay" :key="'eatWay'+random" v-if="showTab('eatWay')" :end-time="endTime"

@@ -50,7 +50,7 @@
             </div>
         </div>
         <div class="mt-40" v-show="popupStep === 2">
-            <div class="wrapper d-flex">
+            <div class="wrapper d-flex mt-md-20 px-md-28">
                 <SubNav
                     ref="subNav"
                     :menus="menusNav"

@@ -1,18 +1,18 @@
 <template>
   <div
-    class="app-content content"
+    class="app-content content d-flex flex-column flex-fill overflow-y-scroll"
     :class="[{'show-overlay': $store.state.app.shallShowOverlay}, $route.meta.contentClass]"
   >
     <div class="content-overlay" />
     <div class="header-navbar-shadow" />
     <div
-      class="content-wrapper"
+      class="content-wrapper d-flex flex-column flex-fill"
       :class="contentWidth === 'boxed' ? 'container p-0' : null"
     >
       <slot name="breadcrumb">
         <app-breadcrumb />
       </slot>
-      <div class="content-body">
+      <div class="content-body d-flex flex-column flex-fill">
         <transition
           :name="routerTransition"
           mode="out-in"
@@ -42,6 +42,9 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+  .content {
+    max-height: calc(100% - 5rem);
+    overflow-x: hidden;
+  }
 </style>

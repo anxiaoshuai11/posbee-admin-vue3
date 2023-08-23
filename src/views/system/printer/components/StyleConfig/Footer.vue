@@ -24,7 +24,6 @@
                         cropper
                         folder="product"
                         :cropperOptions="cropperOptions"
-                        @onSuccess=""
                     />
                     <b-form-checkbox class="mt-40" v-model="bottomTextObj.checked">底部文案</b-form-checkbox>
                     <b-form-textarea
@@ -145,9 +144,7 @@
                 }
             },
             fileList(newVal) {
-                if(newVal.length) {
-                    this.receiptImageObj.imageUrl = newVal[0].url
-                }
+                this.receiptImageObj.imageUrl = newVal.length ? newVal[0].url : ''
             },
             receiptImageObj: {
                 handler(newVal) {
@@ -180,19 +177,16 @@
             },
             printed: {
                 handler(newVal) {
-                    if(this.mode === 'foreground') {
-                        this.$bus.$emit('updateTicketConfig', 'footer', {
-                            printerTime: newVal.printerTime,
-                            printerName: newVal.printerName,
-                            orderType: newVal.orderType
-                        })
-                    }else if(this.mode === 'kitchen') {
-                        this.$bus.$emit('updateTicketConfig', 'footer', {
-                            printerTime: newVal.printerTime,
-                            printerName: newVal.printerName,
-                            orderType: false
-                        })
+                    let footer = {
+                        printerTime: newVal.printerTime,
+                        printerName: newVal.printerName,
+                        orderType: newVal.orderType
                     }
+                    if(this.mode === 'foreground') {
+                        footer.orderType = false
+                    }
+                    this.$bus.$emit('updateTicketConfig', 'footer', footer)
+
                     let extendJson = this.submitParams?.extendJson || {}
                     extendJson.printed = newVal
                     this.$store.commit('printer/SUBMIT_PARAMS', {

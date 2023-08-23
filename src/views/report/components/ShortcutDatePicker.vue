@@ -4,15 +4,15 @@
         <el-date-picker
             v-model="dateValue"
             type="datetimerange"
-            style="width: 460px"
             align="right"
             ref="datePicker"
+            style="flex:1"
             :start-placeholder="$t('startDate')"
             :end-placeholder="$t('endDate')"
             format="yyyy-MM-dd hh:mm:ss A"
             :default-time="['00:00:00', '23:59:59']"
         />
-        <v-select style="width: 110px" v-model="shortcutValue" label="label" :options="options" :clearable="false" />
+        <v-select v-model="shortcutValue" label="label" class="w-160" :options="options" :clearable="false" />
     </div>
 </template>
 

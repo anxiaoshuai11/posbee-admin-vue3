@@ -1,9 +1,9 @@
 <template>
     <b-row class="m-0 tabWrp pb-12 pt-20" :class="removePaddingXClass">
-        <b-col lg="7" md="7" sm="12" class="d-flex" :class="removePaddingXClass">
+        <b-col lg="7" md="8" sm="12" class="d-flex" :class="removePaddingXClass">
             <div
                 ref="tab"
-                class="tab mx-8 px-20 cursor-pointer user-select-none color666 font-medium-2"
+                class="tab mx-8 px-20 cursor-pointer user-select-none color666 font-medium-2 d-flex align-items-md-end"
                 @click="tabChange(i)"
                 v-for="(item, i) in tabArr"
                 :key="i">
@@ -14,9 +14,9 @@
         <b-col
             v-if="$slots.right"
             lg="5"
-            md="5"
-            sm="12"
-            class="d-flex justify-content-lg-end mt-md-40"
+            md="4"
+            sm="0"
+            class="d-flex justify-content-lg-end mt-md-20 flex-wrap flex-md-column flex-lg-row align-items-md-end"
             :class="removePaddingXClass">
             <slot name="right"></slot>
         </b-col>

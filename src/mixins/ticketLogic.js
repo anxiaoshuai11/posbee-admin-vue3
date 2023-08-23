@@ -168,6 +168,7 @@ export const ticketLogic = {
             if(!langKeyList.includes(type)) {
                return
             }
+            //给default_size_赋值，成为缩放的基础值
             if(language?.code === 'all') {
                 this.ticketLanguage.map(item => {
                     if(this.curPart.size_1_0) {
