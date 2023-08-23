@@ -48,7 +48,7 @@
                 </svg>
                 <div class="canvas--mealWrp"  @click="selectPartFun('meal')" :class="activeFun(meal.type)">
                     <div class="canvas--mealWrp--meal">
-                        <div class="mealName">
+                        <div class="mealName" v-show="meal.mealName">
                             <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])" >{{item.mealName}}</div>
                         </div>
                         <div class="mealPrice" v-if="meal.mealPrice" :style="setFontSize(meal.size_1_0)">$30.99</div>
