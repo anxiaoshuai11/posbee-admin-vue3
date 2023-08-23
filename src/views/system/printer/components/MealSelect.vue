@@ -219,8 +219,8 @@
             },
             //餐品选中改变的事件
             mealCheckChangeFun(meal, menu) {
-                //独立配置不继承父级(需要联动勾选)
-                if(meal.printerExtendEnable === 0) {
+                //独立配置不继承父级或者标签方案(需要联动勾选)
+                if(this.schemeDetail.type === 3 ||  meal.printerExtendEnable === 0) {
                     //筛选出所有相同的餐品id的assId
                     let list = []
                     this.allMealList.map(item => {
