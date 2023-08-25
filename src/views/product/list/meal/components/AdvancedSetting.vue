@@ -5,7 +5,7 @@
         <div class="line"></div>
         <div class="p-40">
             <LineTitle :title="$t('inventory')" class="mb-20" id="mealInventory"></LineTitle>
-            <b-form-radio class="mb-20" v-for="item in repertoryOptions" v-model="setForm.repertoryType"
+            <b-form-radio class="mb-20" v-for="(item, index) in repertoryOptions" :key="index" v-model="setForm.repertoryType"
                 name="inherit-num-radios" :value="item.value">
                 <div>{{ item.text }}</div>
                 <validation-provider v-if="item.value === 2 && setForm.repertoryType === 2" #default="{ errors }"
@@ -74,7 +74,7 @@
                 <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
                     <!-- 选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。 -->
                     <div>{{ $t('printerSetTips') }}</div>
-                    <b-form-checkbox class="mt-20" v-for="item in kitchenCheckBox" v-model="setForm.printerNums"
+                    <b-form-checkbox class="mt-20" v-for="(item, index) in kitchenCheckBox" :key="index" v-model="setForm.printerNums"
                         :value="item.id" @change="kitchenCheckChange">{{ item.name }}
                     </b-form-checkbox>
                 </b-col>

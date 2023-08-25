@@ -26,36 +26,40 @@ Vue.use(VueRouter)
 
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password']
 
+const routes = [
+  { path: '/', redirect: { name: 'home' } },
+  ...apps,
+  ...dashboard,
+  ...formsTable,
+  ...pages,
+  // 主页
+  ...home,
+  // 等位和预约
+  ...waitPre,
+  //订单
+  ...order,
+  // 支付
+  ...pay,
+  // 系统管理
+  ...system,
+  ...customer,
+  ...product,
+  ...report,
+  {
+    path: '*',
+    redirect: 'error-404',
+  },
+]
+
+console.log(routes.length)
+
 const router = new VueRouter({
   mode: 'history',
   base: process.env.BASE_URL,
   scrollBehavior() {
     return { x: 0, y: 0 }
   },
-  routes: [
-    { path: '/', redirect: { name: 'home' } },
-    ...apps,
-    ...dashboard,
-    ...formsTable,
-    ...pages,
-    // 主页
-    ...home,
-    // 等位和预约
-    ...waitPre,
-    //订单
-    ...order,
-    // 支付
-    ...pay,
-    // 系统管理
-    ...system,
-    ...customer,
-    ...product,
-    ...report,
-    {
-      path: '*',
-      redirect: 'error-404',
-    },
-  ],
+  routes: routes,
 })
 
 router.beforeEach((to, _, next) => {

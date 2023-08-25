@@ -19,7 +19,7 @@
         </div>
         <div class="contentWrp w-100 flex-fill" v-if="isSwitch ? modal === 'list' : true">
             <SubNav :menus="menus" :scrollContainerId="scrollContainerId" :positionId="positionId"></SubNav>
-            <div class="modeWrp" :id="scrollContainerId">
+            <div class="modeWrp" :id="scrollContainerId" :class="[isSwitch?'modeWrp-pr':'']">
                 <div class="cardWrp" :id="item.menus.type" :class="posClass" v-for="item in options" :key="item.menus.type">
                     <!-- <div class="title">{{ $t(`${item.menus.label}`) }}</div> 不要 -->
                     <div class="itemWrp py-20 cursor-pointer user-select-none" v-for="(obj, index) in item.list"
@@ -97,8 +97,6 @@ export default {
 .subMenu {
     width: 100%;
     color: #333333;
-    padding-left: 90px;
-    padding-right: 90px;
     box-sizing: border-box;
     position: relative;
 
@@ -113,17 +111,16 @@ export default {
         justify-content: space-between;
         .title {
             width: 165px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
         }
         .icon {
             width: 100px;
-            height: 100%;
             display: flex;
-            flex-direction: row;
+            flex-direction: column;
             flex-wrap: nowrap;
             align-items: center;
+            position: absolute;
+            right: 0rem;
+            top: 1rem;
             .active-iconItem {
                 fill: #695AFF;
             }
@@ -154,6 +151,9 @@ export default {
                 display: none;
             }
         }
+        .modeWrp-pr {
+            padding-right: 100px;
+        }
     }
 
     .cardModal {
@@ -163,7 +163,7 @@ export default {
         overflow-y: scroll;
         -ms-overflow-style: none;
         scrollbar-width: none;
-        margin-top: 20px;
+        padding-top: 20px;
 
         &::-webkit-scrollbar {
             display: none;

@@ -19,7 +19,7 @@
                             <v-select v-model="inventory" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
                                 :options="inventoryOption" :clearable="false" />
                         </b-col>
-                        <b-col lg="6" md="6" sm="12" class="pl-40">
+                        <b-col lg="6" md="6" sm="12" class="d-flex flex-row justify-content-end pl-40">
                             <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
                                 @click="searchFun">{{ $t('query') }}
                             </b-button>

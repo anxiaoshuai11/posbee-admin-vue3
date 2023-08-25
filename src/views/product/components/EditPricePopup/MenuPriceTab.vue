@@ -1,7 +1,7 @@
 <template>
     <section class="w-100">
         <b-row class="px-0 pt-40 m-0 align-items-center">
-            <b-col class="p-0 m-0" lg="8" md="8" sm="12">
+            <b-col class="p-0 m-0" lg="8" md="12" sm="12">
                 <b-form-group
                     :label="$t('menuName')"
                     label-for="input-default"
@@ -28,7 +28,7 @@
                     </b-row>
                 </b-form-group>
             </b-col>
-            <b-col lg="4" md="4" sm="12" class="p-0 m-0 d-flex justify-content-end align-items-center">
+            <b-col lg="4" md="12" sm="12" class="p-0 m-0 d-flex justify-content-end align-items-center">
                 <!-- 已选择 <span class="text-danger">{{tableChecked.length}}</span> 个菜单 -->
                 <span class="mr-20" v-html="`${langReplace(this.$t('selectNumMenu'), String(tableChecked.length))}`"></span>
                 <b-button

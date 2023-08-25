@@ -1,5 +1,5 @@
 <template>
-    <b-row class="m-0 tabWrp pb-12 pt-20" :class="removePaddingXClass">
+    <b-row class="m-0 tabWrp pb-12 pt-20 px-sm-0" :class="removePaddingXClass">
         <b-col lg="7" md="8" sm="12" class="d-flex" :class="removePaddingXClass">
             <div
                 ref="tab"
@@ -16,7 +16,7 @@
             lg="5"
             md="4"
             sm="0"
-            class="d-flex justify-content-lg-end mt-md-20 flex-wrap flex-md-column flex-lg-row align-items-md-end"
+            class="d-flex justify-content-end mt-md-20 flex-nowrap align-items-md-end"
             :class="removePaddingXClass">
             <slot name="right"></slot>
         </b-col>

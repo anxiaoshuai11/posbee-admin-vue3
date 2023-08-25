@@ -1,11 +1,11 @@
 <template>
   <div
-    class="default-card p-32 p-xs-12 pt-xs-32"
+    class="d-flex flex-column default-card p-32 p-xs-12 pt-xs-32"
     style="min-height: 46.42rem"
   >
-    <b-row class="m-0">
+    <b-row class="m-0 w-100">
       <b-col
-        lg="6"
+        lg="12"
         md="12"
         sm="12"
         class="">
@@ -47,9 +47,9 @@
 
       </b-col>
     </b-row>
-    <b-row class="m-0">
+    <b-row class="m-0 w-100">
       <b-col
-        lg="2"
+        lg="4"
         md="6"
         sm="12"
         class="">
@@ -70,7 +70,7 @@
         </div>
       </b-col>
       <b-col
-        lg="2"
+        lg="4"
         md="6"
         sm="12"
         class="mt-xs-16"
@@ -96,7 +96,7 @@
         </div>
       </b-col>
       <b-col
-        lg="2"
+        lg="4"
         md="6"
         sm="12"
         class="mt-md-16 mt-xs-16 mt-xs-16"
