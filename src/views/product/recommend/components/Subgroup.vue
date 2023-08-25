@@ -130,10 +130,12 @@
                             active: !list.some(item => item.active),
                             level: 2
                         }, ...list]
+                        this.$emit('update:flag', true)
                     }else {
                         this.subgroupList = []
                         //没有二级菜单的时候显示空
                         this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {})
+                        this.$emit('update:flag', false)
                     }
                 })
             },

@@ -58,7 +58,7 @@
             </template>
             <template v-if="!checkAllMenu && curFirstGroup.menuId">
                 <!--分组-->
-                <Subgroup v-if="!isSearch"></Subgroup>
+                <Subgroup v-if="!isSearch" :flag.sync="flag"></Subgroup>
                 <!--分组列表-->
                 <template v-if="tableData.length">
                     <TableHeader
@@ -182,7 +182,9 @@
                 //添加已有餐品的默认选中餐品的id
                 defaultSelected: [],
                 //全部菜单按钮勾选的情况下，当前选中的分组信息
-                curGroupObj: {}
+                curGroupObj: {},
+                // 判断是否有二级分组的一个标识
+                flag:false
             }
         },
         computed: {
@@ -392,7 +394,7 @@
                 }
                 this.btnType = type
                 // 如果只有一级分组，则不需要弹窗
-                if(this.curSecondGroup.active){
+                if(this.flag){
                     this.$refs.SelectedGroupModal.visible = true
                 }else{
                     this.selectConfirmFun([this.curFirstGroup])

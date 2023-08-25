@@ -25,7 +25,8 @@
             <!-- 就餐方式  -->
             <Dingstyle v-show="activeIndex === 1" ref="dingStyle"></Dingstyle>
             <!-- 快速备注 退款原因 -->
-            <QuickTasb v-show="activeIndex === 2 || activeIndex === 3" :activeIndex="activeIndex"></QuickTasb>
+            <QuickTasb v-show="activeIndex === 2"></QuickTasb>
+            <RefundTab v-show="activeIndex === 3"></RefundTab>
             <!-- 管理语言 -->
             <LanguageModal ref="languageModal"></LanguageModal>
             <!-- 导入 -->
@@ -39,6 +40,7 @@
 import MenuTab from "./components/MenuTab.vue"
 import Dingstyle from "./components/Dingstyle.vue"
 import QuickTasb from './components/QuickTabs.vue'
+import RefundTab from './components/RefundTab.vue'
 import LanguageModal from "./components/LanguageModal.vue"
 import ImportPopup from '../components/ImportPopup'
 import { language_export } from '@/api/modules/language'
@@ -55,7 +57,8 @@ export default {
         LanguageModal,
         ImportPopup,
         QuickTasb,
-        EffectiveDate
+        EffectiveDate,
+        RefundTab
     },
     data() {
         return {

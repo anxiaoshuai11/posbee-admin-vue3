@@ -81,7 +81,8 @@ export default {
         addBtn() {
             this.sortList.push({
                 sort: this.sortList.length + 1,
-                name: '',
+                name: this.$t('diy'),
+                code: 'diy',
                 merchantId: this.merchantDetail.merchantId
             })
         }
