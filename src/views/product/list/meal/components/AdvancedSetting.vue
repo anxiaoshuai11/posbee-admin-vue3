@@ -64,7 +64,7 @@
 
             <div class="mt-40 font-medium-1">{{ $t('inheritPrinter') }}</div>
             <b-form-radio class="mt-20" v-for="item in printerExtendEnableOptions" v-model="setForm.printerExtendEnable"
-                name="kitchen-print-radios" :value="item.value" :key="item.value">
+                name="kitchen-print-radios" :value="item.value" :key="item.value" @change="printerChange">
                 <div class="d-flex">
                     <span>{{ item.text }}</span>
                     <div v-show="item.value === 1" id="meal-kitchen-print-tip" class="popover-icon ml-8"></div>
@@ -309,6 +309,12 @@ export default {
                 this.setForm.printerNums = this.setForm.printerNums.filter(item => !kids.includes(item)).concat([0])
             } else {
                 this.setForm.printerNums = val.filter(item => item !== 0)
+            }
+        },
+        printerChange(val){
+            let kids = this.kitchenCheckBox.map(item => item.id)
+            if(val === 1){
+                this.setForm.printerNums = this.setForm.printerNums.filter(item => !kids.includes(item))
             }
         },
         numKeyDownFun(event) {
