@@ -43,7 +43,7 @@
         </b-col>
       </b-row>
       <b-row>
-        <b-col class="d-flex align-items-center flex-wrap">
+        <b-col cols="8" class="d-flex align-items-center flex-wrap">
           <MobileDatePicker
             ref="MobileDatePicker"
             class="lg-dis-none md-dis-none sm-dis-none"
@@ -67,7 +67,9 @@
               :default-time="['12:00:00', '08:00:00']">
             </el-date-picker>
           </b-form-group>
-          <div class="ml-lg-4 ml-md-1 ml-sm-0">
+        </b-col>
+        <b-col cols="4">
+          <div class="d-flex justify-content-end pt-24 ml-lg-4 ml-md-1 ml-sm-0">
             <!--查询-->
             <b-button
               v-ripple.400="'rgba(255, 255, 255, 0.15)'"

@@ -12,7 +12,7 @@
       <slot name="breadcrumb">
         <app-breadcrumb />
       </slot>
-      <div class="content-body d-flex flex-column flex-fill">
+      <div class="content-body d-flex flex-column flex-fill pb-28">
         <transition
           :name="routerTransition"
           mode="out-in"

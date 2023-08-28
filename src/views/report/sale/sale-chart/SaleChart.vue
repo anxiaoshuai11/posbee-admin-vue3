@@ -29,13 +29,13 @@
                     <b-col cols="12" sm="3">
                         <div class="d-flex flex-row justify-content-end ml-lg-4 ml-md-1 ml-sm-0 mt-20">
                             <!--查询-->
-                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="flex-fill"
+                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-sm-12 px-md-12 px-lg-24"
                                       @click="searchBtnFun"
                             >
                                 {{ $t('query') }}
                             </b-button>
                             <!--重置-->
-                            <b-button class="resetBtn flex-fill cancel-btn ml-16" @click="resetSearchBtn"
+                            <b-button class="resetBtn cancel-btn ml-16 px-sm-12 px-md-12 px-lg-24" @click="resetSearchBtn"
                                       variant="outline-primary"
                             >{{
                                     $t('reset')

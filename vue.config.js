@@ -68,8 +68,6 @@ module.exports = {
     devtool:'inline-source-map'
   },
   chainWebpack: config => {
-    config.plugins.delete('preload-index');
-    config.plugins.delete('prefetch-index');
     config.optimization.minimizer('terser').tap((args) => {
       args[0].terserOptions.compress.drop_console = true
       return args

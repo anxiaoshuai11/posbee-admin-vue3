@@ -2,8 +2,8 @@
   <div class="navbar-container d-flex content align-items-center">
     <!-- Nav Menu Toggler -->
     <ul class="nav navbar-nav d-xl-none">
-      <li class="nav-item">
-        <b-link class="nav-link" @click="toggleVerticalMenuActive">
+      <li class="nav-item" @click="toggleVerticalMenuActive">
+        <b-link class="nav-link">
           <feather-icon icon="MenuIcon" size="21" />
         </b-link>
       </li>
@@ -17,7 +17,7 @@
     </div> -->
 
     <b-navbar-nav class="nav align-items-center ml-auto">
-       <locale />
+      <locale />
       <!--<dark-Toggler class="d-none d-lg-block" />
       <search-bar />
       <cart-dropdown />
@@ -62,3 +62,25 @@ export default {
   },
 }
 </script>
+
+<style lang="scss" scoped>
+.navbar-container {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+.nav-item {
+  position: relative !important;
+  padding-top: 0.8rem !important;
+  padding-bottom: 0.8rem !important;
+
+  &:after {
+    display: block;
+    content: '';
+    position: absolute;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+    top: -20%;
+  }
+}
+</style>

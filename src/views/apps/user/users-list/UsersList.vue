@@ -75,12 +75,12 @@
                     </b-form-group>
                 </b-col>
 
-                <b-col cols="12" md="4" class="d-flex flex-row align-items-start pt-20">
-                    <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
+                <b-col cols="12" md="4" class="d-flex flex-row justify-content-end justify-content-lg-start align-items-start pt-20">
+                    <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-md-16 px-lg-16" @click="queryList">
                         {{ $t('query') }}
                     </b-button>
                     <!--重置-->
-                    <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">
+                    <b-button class="resetBtn px-md-16 px-lg-16 cancel-btn" @click="resetSearchBtn" variant="outline-primary">
                         {{ $t('reset') }}
                     </b-button>
                 </b-col>
