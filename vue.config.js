@@ -1,5 +1,5 @@
 const path = require('path')
-
+const TerserPlugin = require("terser-webpack-plugin");
 const isProduction = process.env.NODE_ENV === 'production'
 
 module.exports = {
@@ -58,6 +58,13 @@ module.exports = {
     //   "axios": "axios",
     //   "vue-i18n": "VueI18n"
     // },
+    optimization: {
+      minimize: true,
+      minimizer: [new TerserPlugin({
+        minify: TerserPlugin.uglifyJsMinify,
+        parallel: true
+      })],
+    },
     devtool:'inline-source-map'
   },
   chainWebpack: config => {
