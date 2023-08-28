@@ -4,7 +4,7 @@
                 <SubTitle :title="$t('orderSet')"></SubTitle>
             </div>
         <div class="default-card mt-1">
-            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" ></Tab>
+            <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex"></Tab>
         </div>
 
         <!-- 基础设置 -->

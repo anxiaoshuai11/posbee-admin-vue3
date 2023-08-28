@@ -11,13 +11,13 @@
         <div class="default-card">
             <b-form class="px-40 pt-20">
                 <b-row>
-                    <b-col cols="12" sm="6">
+                    <b-col md="6">
                         <!--时间-->
                         <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
                             <ShortcutDatePicker ref="shortcutDatePicker" :date-picker.sync="datePicker" :shortcuts="shortcuts"/>
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" sm="3">
+                    <b-col md="3">
                         <!--就餐方式-->
                         <b-form-group :label="$t('eatWay')" label-for="input-default">
                             <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -26,7 +26,7 @@
                             />
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" sm="3">
+                    <b-col md="3" sm="12">
                         <div class="d-flex flex-row justify-content-end ml-lg-4 ml-md-1 ml-sm-0 mt-20">
                             <!--查询-->
                             <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-sm-12 px-md-12 px-lg-24"

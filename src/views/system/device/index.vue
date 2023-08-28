@@ -27,7 +27,7 @@
             />
           </b-form-group>
         </b-col>
-        <b-col cols="12" lg="3" md="4" class="d-flex align-items-center">
+        <b-col cols="12" lg="3" md="4" class="d-flex align-items-start pt-24">
           <!--查询-->
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"

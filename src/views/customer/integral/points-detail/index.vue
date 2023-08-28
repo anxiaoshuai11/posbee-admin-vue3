@@ -29,9 +29,9 @@
                         @change="mobileDateChange">
                     </MobileDatePicker>
                     <!--积分变动时间-->
-                    <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
+                    <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none w-100">
                         <!--开始日期 / 结束日期-->
-                        <el-date-picker v-model="datePicker" type="datetimerange" style="width: 460px" align="right"
+                        <el-date-picker v-model="datePicker" type="datetimerange" class="w-100" align="right"
                             :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
                             format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
                         </el-date-picker>
