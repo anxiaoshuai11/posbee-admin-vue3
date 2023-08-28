@@ -155,7 +155,7 @@ export default {
                     value: val
                 }
                 langue_cell_create(data).then(res => {
-                    // this.getList();
+                    this.getList();
                 })
             }
 

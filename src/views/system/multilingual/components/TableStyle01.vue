@@ -167,7 +167,7 @@ export default {
                     value: val
                 }
                 langue_cell_create(data).then(res => {
-                    // this.getList();
+                    this.getList();// 新建后需刷新更新id
                 })
             }
         },

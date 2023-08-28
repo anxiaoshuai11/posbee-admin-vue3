@@ -30,15 +30,15 @@
                                     <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
                                         rules="max:100">
                                         <b-form-input v-model="item[header.id]" :id="item[header.id]" class="widthandBreak"
-                                            @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid,1)">
+                                            @blur="onKeyup(item, header, invalid)">
                                         </b-form-input>
                                         <small class="text-danger">{{ errors[0] }}</small>
                                     </validation-provider>
                                 </td>
                                 <td v-else>
                                     <div class="d-flex widthandBreak">
-                                        {{ item.name }}
-                                        <el-popover width="250" v-if="item.paths.length !== 0" placement="top"
+                                        <span :class="spanClassFun(item)">{{ item.optionName ? item.optionName : item.name }}</span>
+                                        <el-popover width="200" v-if="item.paths.length !== 0" placement="top"
                                             trigger="hover">
                                             <h6 class="pt-1">{{ langReplace($t('showRelatedMeal'),
                                                 String(item.paths.length)) }}</h6>
@@ -51,35 +51,6 @@
                                 </td>
                             </template>
                         </tr>
-                    </template>
-                    <template v-if="item.children">
-                        <b-tr v-for="child in item.children">
-                            <template v-for="(header, index) in  tableColumns">
-                                <td v-if="header.name !== $t('defalutContent')">
-                                    <validation-provider #default="{ errors, invalid }" name="field" :vid="child[header.id]"
-                                        rules="max:100">
-                                        <b-form-input v-model="child[header.id]" class="widthandBreak"
-                                            @blur="onKeyup(child.optionId, header.id, child[`${header.id}_id`], child[header.id],invalid,2)">
-                                        </b-form-input>
-                                        <small class="text-danger">{{ errors[0] }}</small>
-                                    </validation-provider>
-                                </td>
-                                <td v-else>
-                                    <div class="d-flex widthandBreak">
-                                        <span class="pl-40">{{ child.name }}</span>
-                                        <el-popover width="250" v-if="child.paths.length !== 0" placement="top"
-                                            trigger="hover">
-                                            <h6 class="pt-1">{{ langReplace($t('showRelatedMeal'),
-                                                String(child.paths.length)) }}</h6>
-
-                                            <div v-for="(el, index) in child.paths" :key="index" :data-id="curUpdateKey"
-                                                class="text-primary mb-1">{{ el[0] }}</div>
-                                            <div slot="reference" class="popover-icon ml-8"></div>
-                                        </el-popover>
-                                    </div>
-                                </td>
-                            </template>
-                        </b-tr>
                     </template>
                 </template>
             </b-tbody>
@@ -152,61 +123,25 @@ export default {
             language_charge_list(data).then(res => {
                 if (res) {
                     this.totalRows = res.total
-                    let dataInfo = {}
-                    res.list.forEach(item => {
-                        let { id, name, languageList, paths } = item
-                        if (!dataInfo[id]) {
-                            dataInfo[id] = {
-                                id,
-                                name,
-                                languageList,
-                                children: [],
-                                paths
-                            }
-                        }
-                        if (item.optionId) {
-                            dataInfo[id].children.push(item)
-                        }
-
-                    })
-                    let list = Object.values(dataInfo)
                     let h_group = this.grouded(this.tableColumns, 'id')
-                    let tableList = [];
-                    list.forEach(item => {
-                        let obj = {};
-                        for (let i in h_group) {
-                            obj[i] = ''
-                        };
-                        obj.name = item.name; // 口味加料库名称
-                        obj.keyId = item.id // 口味加料库id
-                        obj.paths = item.paths // 关联
-                        obj.rowId = Math.random().toString().toString(36).slice(2) // 树形节点id
-                        obj.children = []
-                        item.languageList.forEach(a => {
+                    let tableList = []
+                    res.list.forEach(item =>{
+                        let obj = {}
+                        for (let key in h_group) {
+                            obj[key] = ''
+                        }
+                        obj.name = item.name // 口味加料库
+                        obj.optionName = item.optionName // 口味加料选项
+                        obj.keyId = item.optionId ? item.optionId : item.id
+                        obj.paths = item.paths 
+                        item.languageList.forEach(a =>{
                             obj[String(a.languageId)] = a.value;
-                            obj[String(`${a.languageId}_id`)] = a.id;
-                        });
-
-                        item.children.forEach(cc => {
-                            let ob = {}
-                            for (let i in h_group) {
-                                ob[i] = ''
-                            };
-                            ob.name = cc.optionName; // 选项集名称
-                            ob.optionId = cc.optionId // 选项集id
-                            ob.paths = cc.paths
-                            ob.rowId = Math.random().toString().toString(36).slice(3)
-                            cc.languageList.forEach(a => {
-                                ob[String(a.languageId)] = a.value;
-                                ob[String(`${a.languageId}_id`)] = a.id;
-                            });
-                            obj.children.push(ob)
+                            obj[String(`${a.languageId}_id`)] = a.id
                         })
                         tableList.push(obj)
-                    });
+                    })
 
                     this.tableData = tableList
-                    console.log(this.tableData);
 
                 }
             }).catch(err => {
@@ -224,17 +159,18 @@ export default {
             })
             return b
         },
-        // rowId: 第一列id colid:语言id 单元格id 
-        onKeyup(rowId, colId, cellId, val, invalid, type) {
-            if (invalid || !val) {
+        // item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid,1
+        onKeyup(item, header, invalid) {
+            let cellId = item[`${header.id}_id`], val = item[header.id]
+            if (invalid || !item[header.id]) {
                 return
             }
             if (cellId) {
                 let data = {
                     id: cellId,
-                    keyId: rowId,
-                    keyType: type === 2 ? 7 : 6,
-                    languageId: colId,
+                    keyId: item.keyId,
+                    keyType: item.optionName ? 7 : 6,
+                    languageId: header.id,
                     merchantId: this.userInfo.merchantId,
                     value: val
                 }
@@ -243,14 +179,14 @@ export default {
                 })
             } else {
                 let data = {
-                    keyId: rowId,
-                    keyType:  type === 2 ? 7 : 6,
-                    languageId: colId,
+                    keyId: item.keyId,
+                    keyType:  item.optionName ? 7 : 6,
+                    languageId:  header.id,
                     merchantId: this.userInfo.merchantId,
                     value: val
                 }
                 langue_cell_create(data).then(res => {
-                    // this.getList();
+                    this.getList();
                 })
             }
 
@@ -298,8 +234,8 @@ export default {
             })
 
         },
-        spanClassFun(children) {
-            return children ? '' : 'pl-40'
+        spanClassFun(item) {
+            return item.optionName ? 'pl-40' : ''
         }
     }
 }
