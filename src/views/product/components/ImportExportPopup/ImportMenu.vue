@@ -12,7 +12,7 @@
                                 href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/Menu_template.xlsx">{{
                                     $t('downExcelTemplete') }}</a>
                         </div>
-                        <b-button class="px-40 mt-90" variant="primary" :disabled="nextDisabled" @click="step = 2">
+                        <b-button class="px-40 mt-90" variant="primary" :disabled="nextDisabled" @click="importAndGo">
                             {{ $t('importAndGo') }}
                         </b-button>
                     </div>
@@ -68,6 +68,8 @@
         <MealConflictModal ref="MealConflictModal" :conflictTable.sync="conflictTable" @conflictChange="mealConflictChange"
             @cancel="mealCancelFun">
         </MealConflictModal>
+        <!-- 文件检查 -->
+        <FileChecking ref="fileChecked"></FileChecking>
     </div>
 </template>
 
@@ -77,6 +79,7 @@ import ChargingConflictModal from './ChargingConflictModal'
 import MealConflictModal from './MealConflictModal'
 import { mapState } from 'vuex'
 import i18n from '@/libs/i18n'
+import FileChecking from '../ImportChecked/Checking'
 import {
     material_import_update,
     material_import,
@@ -90,6 +93,7 @@ export default {
         TypeModal,
         ChargingConflictModal,
         MealConflictModal,
+        FileChecking
     },
     data() {
         this.modeOptions = [
@@ -129,6 +133,12 @@ export default {
         }
     },
     methods: {
+        importAndGo(){
+            this.$refs.fileChecked.visible = true
+            console.log(this.fileList, '=====fileList');
+            return
+            this.step = 2
+        },
         importFun() {
             if (this.importType === 2) {
                 this.$refs.TypeModal.visible = false

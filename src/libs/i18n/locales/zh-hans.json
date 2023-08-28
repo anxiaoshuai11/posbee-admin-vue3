@@ -1282,6 +1282,8 @@
     "singlePrinter":"单品打印",
     "singlePrintTips":"单品打印：为一个订单中每个菜品分单打印。如果不开启单品打印，则一个订单即整单打印。",
     "smallTicket":"小票",
-    "signatureUnderlined":"签字栏下划线展示"
+    "signatureUnderlined":"签字栏下划线展示",
+    "importChecked":"导入检查",
+    "fileChecking":"文件检查中，请耐心等待..."
 }
 
