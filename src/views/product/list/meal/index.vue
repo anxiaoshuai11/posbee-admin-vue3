@@ -31,7 +31,7 @@
                 </b-form-group>
             </b-col>
         </b-row>
-        <b-table class="mt-40" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
+        <b-table class="mt-40 ws-noWrp table-responsive" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
             no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" hover no-local-sorting
             :empty-text="$t('tableNoData')">
             <template v-slot:head(check)="{ item }">
@@ -62,7 +62,7 @@
                 </b-link>
             </template>
             <template #cell(name)="{ item }">
-                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
+                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap" style="min-width:6rem">
                     {{ item.name }}
                 </b-link>
             </template>
