@@ -110,7 +110,7 @@
                     this.$bus.$emit('confirmModal', {
                         visible: true,
                         title: '请检查',
-                        content: `<div>1、该打印方案是否已经在POSBEE Business端已关联打印机。</div><div class="mt-16">2、已关联的打印机是否网络连接正常，且保持该连接通畅。</div><div class="mt-16">3、POSBEE Business端是否已启动且设备屏幕不能息屏。</div>`,
+                        content: `<div>1、该打印方案是否已经在FRONT Business端已关联打印机。</div><div class="mt-16">2、已关联的打印机是否网络连接正常，且保持该连接通畅。</div><div class="mt-16">3、FRONT Business端是否已启动且设备屏幕不能息屏。</div>`,
                         confirmCallback: ({hideModal}) => {
                             hideModal()
                         }

@@ -6,10 +6,10 @@
         <b-link class="brand-logo">
           <vuexy-logo />
 
-          <h2 class="brand-text text-primary ml-1">Posbee</h2>
+          <!-- <h2 class="brand-text text-primary ml-1">Front</h2> -->
         </b-link>
 
-        <b-card-title class="mb-1"> Welcome to Posbee! 👋 </b-card-title>
+        <b-card-title class="mb-1"> Welcome to Front! 👋 </b-card-title>
         <b-card-text class="mb-2">
           Please sign-in to your account and start the adventure
         </b-card-text>

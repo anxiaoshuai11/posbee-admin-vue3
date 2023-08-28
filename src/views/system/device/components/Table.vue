@@ -80,7 +80,7 @@
             this.productTypeOption = [
                 // POS
                 {
-                    label: 'POSBEE Business',
+                    label: 'FRONT Business',
                     value: 2,
                     iosDow: 'https://testflight.apple.com/join/UCJfjqAw',
                     androidDow: `${baseUrl}/posbee-store/download/POSBEE_Business.apk`,
@@ -88,7 +88,7 @@
                 },
                 // 便携POS
                 {
-                    label: 'POSBEE Wait',
+                    label: 'FRONT Wait',
                     value: 1,
                     iosDow: 'https://testflight.apple.com/join/sqqYVnuq',
                     androidDow: `${baseUrl}/posbee-kiosk/download/POSBEE_Wait.apk`,
