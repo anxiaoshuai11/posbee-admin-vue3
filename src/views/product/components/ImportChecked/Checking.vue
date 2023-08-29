@@ -5,31 +5,108 @@
                 <section v-show="step === 1" class="check-class">
                     {{ $t('fileChecking') }}
                 </section>
-                <section v-show="step === 2" class="">
-                    <div class="check-title">检查到错误（12）行：</div>
-                    <b-table class="mt-1" :items="tableData" :fields="tableColumns" hover>
-                    </b-table>
+                <section v-show="step === 2" class="check-table">
+                    <div class="check-title mb-1">{{ langReplace($t('errorNums'), [tableData.length]) }}</div>
+                    <b-table-simple class="group-table" responsive="lg" bordered>
+                        <b-thead>
+                            <b-tr class="ws-noWrp">
+                                <b-th v-for="(header, index) in tableColumns" :key="index">
+                                    {{ header.label }}</b-th>
+                            </b-tr>
+                        </b-thead>
+                        <b-tbody>
+                            <tr v-for="(item, index) in tableData" :key="index">
+                                <td>{{ item.sheetName }}</td>
+                                <td>{{ item.rowIndex }}</td>
+                                <td>{{ rowReasonFun(item.reason) }}</td>
+                            </tr>
+                        </b-tbody>
+                    </b-table-simple>
+
+
                 </section>
             </b-col>
         </b-row>
-        <div slot="footer" v-show="step !== 1"></div>
+        <div slot="footer" v-show="step !== 1" class="d-flex justify-content-between">
+            <b-button variant="outline-primary" @click="ignoreAndGo">{{$t('ignoreAndContinue')}}</b-button>
+            <b-button variant="primary" class="ml-1" @click="onReset">{{ $t('changeAndReanew') }}</b-button>
+        </div>
     </Modal>
 </template>
 <script>
 import { import_check } from '@/api/modules/product'
+import { mapState } from 'vuex'
 export default {
+    props: {
+        checkXlsUrl: {
+            type: String,
+            default: ''
+        }
+    },
     data() {
         return {
             visible: false,
-            step: 2,
+            step: 1,
             tableColumns: [
-                { key: 'name', label: this.$t('image') },
-                { key: 'row', label: this.$t('image') },
-                { key: 'reson', label: this.$t('image') },
+                { key: 'name', label: this.$t('sheetName') },
+                { key: 'row', label: this.$t('rowIndex') },
+                { key: 'reson', label: this.$t('failReason') },
             ],
-            tableData:[]
+            tableData: []
         };
     },
+    computed: {
+        ...mapState('user', ['merchantDetail'])
+    },
+    watch: {
+        checkXlsUrl(newVal) {
+            if (newVal) {
+                this.checking()
+            }
+        }
+    },
+    methods: {
+        checking() {
+            let data = {
+                merchantId: this.merchantDetail.merchantId,
+                xlsUrl: this.checkXlsUrl
+            }
+            import_check(data).then(res => {
+                res.forEach(item => {
+                    for (let key in item.reasonMap) {
+                        let obj = {}
+                        obj.sheetName = item.sheetName
+                        obj.rowIndex = key
+                        obj.reason = item.reasonMap[key]
+                        this.tableData.push(obj)
+                    }
+                })
+                this.step = 2
+            })
+        },
+        rowReasonFun(arr) {
+            if (arr.length > 1) {
+                let arrText = arr.map((el, index) => {
+                    return index + 1 + '.' + el + ' '
+                })
+                return arrText.join('')
+            } else {
+                return arr.join('')
+            }
+        },
+        ignoreAndGo() {
+            this.$bus.$emit('confirmModal', {
+                visible: true,
+                content: this.$t('ignoreTips'),
+                confirmCallback: ({ hideModal }) => {
+                    hideModal()
+                    this.visible = false
+                    this.$emit('continue')
+                },
+            })
+        },
+        onReset() { }
+    }
 }
 
 </script>
@@ -37,7 +114,13 @@ export default {
 .check-modal {
     .modal-lg {
         width: 800px;
+
     }
+}
+
+.check-table {
+    height: 60vh;
+    overflow-y: auto;
 }
 
 .check-class {
@@ -48,7 +131,7 @@ export default {
 }
 
 .check-title {
-    margin-top: 3rem;
+    margin-top: 2rem;
     font-size: 14px;
     font-weight: 700;
 }

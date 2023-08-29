@@ -69,7 +69,7 @@
             @cancel="mealCancelFun">
         </MealConflictModal>
         <!-- 文件检查 -->
-        <FileChecking ref="fileChecked"></FileChecking>
+        <FileChecking ref="fileChecked" :checkXlsUrl.sync="xlsUrl" @continue="handleContinue"></FileChecking>
     </div>
 </template>
 
@@ -135,8 +135,11 @@ export default {
     methods: {
         importAndGo(){
             this.$refs.fileChecked.visible = true
-            console.log(this.fileList, '=====fileList');
-            return
+            this.$refs.fileUpload.commonUpload((val) => {
+                this.xlsUrl = val[0].url
+            })
+        },
+        handleContinue(){
             this.step = 2
         },
         importFun() {
@@ -144,10 +147,10 @@ export default {
                 this.$refs.TypeModal.visible = false
             }
             this.progressNum()
-            this.$refs.fileUpload.commonUpload((val) => {
-                this.xlsUrl = val[0].url
+            // this.$refs.fileUpload.commonUpload((val) => {
+            //     this.xlsUrl = val[0].url
                 this.materialImport()
-            })
+            // })
         },
         progressNum() {
             clearInterval(this.progressInter)
