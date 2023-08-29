@@ -69,7 +69,8 @@
             @cancel="mealCancelFun">
         </MealConflictModal>
         <!-- 文件检查 -->
-        <FileChecking ref="fileChecked" :checkXlsUrl.sync="xlsUrl" @continue="handleContinue"></FileChecking>
+        <FileChecking ref="fileChecked" :checkXlsUrl.sync="xlsUrl" @continue="handleContinue" @handleReset="resetUpload">
+        </FileChecking>
     </div>
 </template>
 
@@ -139,8 +140,15 @@ export default {
                 this.xlsUrl = val[0].url
             })
         },
+        //忽略并继续上传
         handleContinue(){
             this.step = 2
+        },
+        // 重新上传
+        resetUpload(file) {
+            this.fileList = Array.from(file)
+            console.log(this.fileList[0].name, '====重新上传')
+            this.$emit('update:fileList', Array.from(file))
         },
         importFun() {
             if (this.importType === 2) {
@@ -149,7 +157,7 @@ export default {
             this.progressNum()
             // this.$refs.fileUpload.commonUpload((val) => {
             //     this.xlsUrl = val[0].url
-                this.materialImport()
+            this.materialImport()
             // })
         },
         progressNum() {

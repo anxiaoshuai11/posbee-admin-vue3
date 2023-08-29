@@ -5,7 +5,7 @@
                 <section v-show="step === 1" class="check-class">
                     {{ $t('fileChecking') }}
                 </section>
-                <section v-show="step === 2" class="check-table">
+                <section v-show="step === 2" class="check-table" ref="checktable">
                     <div class="check-title mb-1">{{ langReplace($t('errorNums'), [tableData.length]) }}</div>
                     <b-table-simple class="group-table" responsive="lg" bordered>
                         <b-thead>
@@ -22,14 +22,15 @@
                             </tr>
                         </b-tbody>
                     </b-table-simple>
-
-
                 </section>
             </b-col>
         </b-row>
-        <div slot="footer" v-show="step !== 1" class="d-flex justify-content-between">
-            <b-button variant="outline-primary" @click="ignoreAndGo">{{$t('ignoreAndContinue')}}</b-button>
-            <b-button variant="primary" class="ml-1" @click="onReset">{{ $t('changeAndReanew') }}</b-button>
+        <div slot="footer" v-show="step === 2" class="d-flex justify-content-between">
+            <b-button variant="outline-primary" @click="ignoreAndGo">{{ $t('ignoreAndContinue') }}</b-button>
+            <b-button class="position-relative ml-1" target="continue-upload-img" variant="primary">
+                <span>{{ $t('changeAndReanew') }}</span>
+                <input type="file" class="file-input cursor-pointer" accept=".xlsx,.xls" @input="onReset">
+            </b-button>
         </div>
     </Modal>
 </template>
@@ -72,16 +73,22 @@ export default {
                 xlsUrl: this.checkXlsUrl
             }
             import_check(data).then(res => {
-                res.forEach(item => {
-                    for (let key in item.reasonMap) {
-                        let obj = {}
-                        obj.sheetName = item.sheetName
-                        obj.rowIndex = key
-                        obj.reason = item.reasonMap[key]
-                        this.tableData.push(obj)
-                    }
-                })
-                this.step = 2
+                if (res.length) {
+                    res.forEach(item => {
+                        for (let key in item.reasonMap) {
+                            let obj = {}
+                            obj.sheetName = item.sheetName
+                            obj.rowIndex = key
+                            obj.reason = item.reasonMap[key]
+                            this.tableData.push(obj)
+                        }
+                    })
+                    this.step = 2
+                }else{
+                    this.visible = false
+                    this.$emit('continue')
+                }
+
             })
         },
         rowReasonFun(arr) {
@@ -105,7 +112,10 @@ export default {
                 },
             })
         },
-        onReset() { }
+        onReset(e) {
+            this.step = 1
+            this.$emit('handleReset', e.target.files)
+        }
     }
 }
 
@@ -114,7 +124,6 @@ export default {
 .check-modal {
     .modal-lg {
         width: 800px;
-
     }
 }
 
@@ -134,5 +143,16 @@ export default {
     margin-top: 2rem;
     font-size: 14px;
     font-weight: 700;
+}
+
+.file-input {
+    width: inherit;
+    height: inherit;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
 }
 </style>
