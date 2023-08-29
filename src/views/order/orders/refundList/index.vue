@@ -72,14 +72,14 @@
                     </b-form-group>
                 </b-col>-->
                     <b-col cols="12" md="3" sm="6">
-                        <div class="ml-sm-0 mt-2 d-md-flex">
+                        <div class="ml-sm-0 mt-2 d-md-flex justify-content-end">
                             <!--查询-->
-                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="flex-md-fill w-94"
+                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-sm-8 px-md-12 px-lg-16"
                                 @click="queryList">
                                 {{ $t('query') }}
                             </b-button>
                             <!--重置-->
-                            <b-button class="resetBtn w-94 cancel-btn flex-md-fill" @click="resetSearchBtn" variant="outline-primary">{{
+                            <b-button class="resetBtn cancel-btn px-sm-8 px-md-12 px-lg-24" @click="resetSearchBtn" variant="outline-primary">{{
                                 $t('reset') }}
                             </b-button>
                         </div>

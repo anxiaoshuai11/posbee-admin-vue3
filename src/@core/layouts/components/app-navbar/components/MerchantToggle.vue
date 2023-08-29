@@ -3,7 +3,7 @@
         <b-col cols="12" v-if="!visitToken">
             <v-select
                 v-model="merchantName"
-                class="w-lg-200 w-md-200 w-xs-136"
+                class="w-lg-200 w-md-200 w-136"
                 :options="merchantList"
                 :clearable="false"
             />

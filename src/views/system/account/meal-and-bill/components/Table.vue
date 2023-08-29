@@ -47,17 +47,17 @@
             </el-date-picker>
           </b-form-group>
         </b-col>
-        <b-col lg="4" md="4" sm="12" class="pt-20">
+        <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end align-items-start pt-24">
           <!--查询-->
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
-            class="w-94"
+            class="flex-fill"
             @click="$bus.$emit('underDevelopment')">{{$t('query')}}
           </b-button>
           <!--重置-->
           <b-button
-            class="resetBtn w-94 cancel-btn ml-20"
+            class="resetBtn flex-fill cancel-btn ml-20"
             variant="outline-primary" @click>{{$t('reset')}}
           </b-button>
         </b-col>
