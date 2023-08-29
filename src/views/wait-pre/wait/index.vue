@@ -54,7 +54,7 @@ export default {
     },
     methods: {
         copyFun() {
-            const url = `https://wait.posbee.app/wait/mid-${this.merchantDetail.mid}`
+            const url = `https://wait.fronttab.com/wait/mid-${this.merchantDetail.mid}`
             this.$copyText(url).then(res => {
                 //复制预约网址成功！
                 this.$message.success(this.$t('copyWaitUrlSuccess'))

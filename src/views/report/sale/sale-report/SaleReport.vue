@@ -120,14 +120,17 @@ export default {
     },
     // 组件挂载后添加监听事件
     mounted () {
-        window.addEventListener('scroll', this.handleScroll)
+        window.addEventListener('scroll', this.handleScroll,true)
+    },
+    beforeDestroy() {
+        window.removeEventListener('scroll', this.handleScroll,true)
     },
     methods: {
         formatAMPM,
         // 我这里监听的是侧边的滚动条
-        handleScroll: () => {
+        handleScroll: (e) => {
             // 滚动时，距离顶部的距离
-            let scrollTop = document.documentElement.scrollTop || document.body.scrollTop
+            let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || e.target.scrollTop
             // 当滚动距离大于屏幕十分之一
             document.getElementById('menuTab').style.top = scrollTop===0 ? '288px' : scrollTop<210 ? `${288-scrollTop}px` : '90px'
         },

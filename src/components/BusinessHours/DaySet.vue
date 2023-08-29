@@ -126,9 +126,6 @@ export default {
                 let today = dateFormate(new Date(), 'yyyy/MM/dd')
                 //保存开始时间和结束时间的时间戳，用于判断时间段重叠
                 let intervalArr = []
-                if (this.timeArr.length === 1) {
-                    return resolve(error)
-                }
                 //是否都满足条件
                 error.check = this.timeArr.every(item => {
                     let startStamp = new Date(`${today} ${item.startTime}`).getTime()
