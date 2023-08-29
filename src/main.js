@@ -63,7 +63,9 @@ import * as VueGoogleMaps from 'vue2-google-maps'
 Vue.use(VueGoogleMaps,{
   load:{
     key:'AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro',
-    libraries: "places"
+    libraries: "places",
+    region:"US",
+    language: "en"
   }
 })
 
