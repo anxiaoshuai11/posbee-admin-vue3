@@ -134,7 +134,7 @@
                         <b-table-simple class="group-table" responsive="lg" borderless>
                             <b-tr v-if="formData.discountAmount">
                                 <b-td class="text-right">{{ this.$t('creditForPoint') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.discountAmount / 100).toFixed(10)) }}</b-td>
+                                <b-td>-{{ '$' + parseFloat((formData.discountAmount / 100).toFixed(10)) }}</b-td>
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>

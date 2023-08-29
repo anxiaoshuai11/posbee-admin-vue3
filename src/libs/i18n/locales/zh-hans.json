@@ -1284,6 +1284,15 @@
     "smallTicket":"小票",
     "signatureUnderlined":"签字栏下划线展示",
     "importChecked":"导入检查",
-    "fileChecking":"文件检查中，请耐心等待..."
+    "fileChecking":"文件检查中，请耐心等待...",
+    "errorNums":"检查到错误（{xxx}行）：",
+    "sheetName":"表名",
+    "rowIndex":"行",
+    "failReason":"失败原因",
+    "ignoreAndContinue":"忽略，继续上传",
+    "changeAndReanew":"我已修改，重新上传文件",
+    "ignoreTips":"如果您选择忽略以上错误要继续上传，可能会出现部分数据导入失败或者Excel表中的内容存在差异。",
+    "enterAddress":"输入地点",
+    "incoSuccessAndlogin":"注册成功,请登录"
 }
 
