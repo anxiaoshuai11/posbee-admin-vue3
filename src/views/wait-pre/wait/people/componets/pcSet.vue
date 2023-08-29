@@ -110,7 +110,7 @@ export default {
                 msg: ''
             }
             error.check=this.peopleArr.every((item)=>{
-                if(item.maxNum===null || item.minNum===null){
+                if(item.maxNum===null || item.minNum===null || item.maxNum==='' || item.minNum===''){
                     error.msg=`【${item.tableName}】的人数范围存在空值`
                     return false
                 }
