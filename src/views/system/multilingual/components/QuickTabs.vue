@@ -1,6 +1,6 @@
 <template>
     <div class="mt-2 px-2">
-        <b-form class="pb-20" v-show="activeIndex === 2">
+        <b-form class="pb-20">
             <b-row>
                 <b-col cols="12" lg="3" md="4">
                     <!--备注-->
@@ -43,22 +43,10 @@
                 </th>
             </b-thead>
             <b-tbody>
-                <!-- item.keyId: 第一列默认内容的id
-                    header.id: 表头的语言 语言id
-                    item[`${header.id}_id`]: 已创建的单元格的语言id
-                    item[header.id]: 输入框内容
-                    invalid: 是否合法
-                 -->
                 <b-tr v-for="(item, index) in  tableData" :key="item.keyId">
                     <template v-for="(header, index) in  tableColumns">
                         <td v-if="header.name !== $t('defalutContent')">
-                            <validation-provider v-if="activeIndex === 2" #default="{ errors, invalid }" name="field" :vid="item[header.id]" rules="max:50">
-                                <b-form-input v-model="item[header.id]" class="widthandBreak"
-                                    @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
-                                </b-form-input>
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </validation-provider>
-                            <validation-provider v-if="activeIndex === 3" #default="{ errors, invalid }" name="field" :vid="item[header.id]" rules="max:100">
+                            <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]" rules="max:50">
                                 <b-form-input v-model="item[header.id]" class="widthandBreak"
                                     @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
                                 </b-form-input>
@@ -116,11 +104,6 @@ export default {
                 this.showTable = true
             }, 100);
         },
-        activeIndex(newVal) {
-            if (newVal === 2 || newVal === 3) {
-                this.getTableColumn()
-            }
-        }
     },
     mounted() {
         this.getTableColumn()
@@ -139,8 +122,8 @@ export default {
             let data = {
                 condition: {
                     merchantId: this.userInfo.merchantId,
-                    name: this.activeIndex === 2 ? this.name : '',
-                    type: this.activeIndex === 3 ? 2 : 1
+                    name: this.name,
+                    type: 1
                 },
                 ...this.pageVO
             }
@@ -200,7 +183,7 @@ export default {
                     value: val
                 }
                 langue_cell_create(data).then(res => {
-                    // this.getList();
+                    this.getList();
                 })
             }
 
@@ -219,7 +202,7 @@ export default {
                         merchantId: this.userInfo.merchantId,
                         keyType: 9,
                         languageId: val.id,
-                        type: this.activeIndex === 2 ? 1 : 2
+                        type: 1
                     }
                     language_colcell_remove(data).then(res => {
                         this.$message.success()
@@ -239,7 +222,7 @@ export default {
                         merchantId: this.userInfo.merchantId,
                         keyType: 9,
                         languageId: val.id,
-                        type: this.activeIndex === 2 ? 1 : 2
+                        type: 1
                     }
                     language_colcell_reset(data).then(res => {
                         this.getList()

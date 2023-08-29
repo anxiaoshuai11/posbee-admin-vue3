@@ -1,8 +1,11 @@
 const path = require('path')
+const TerserPlugin = require("terser-webpack-plugin");
+const isProduction = process.env.NODE_ENV === 'production'
 
 module.exports = {
   publicPath: process.env.BASE_URL,
   lintOnSave: false,
+  productionSourceMap: false,
   // 指定生成的 index.html 的输出路径(相对于 outputDir)也可以是一个绝对路径。
   // indexPath: 'index.html',
   outputDir: 'dist',
@@ -44,9 +47,35 @@ module.exports = {
         },
       },
     },
+    // externals: {
+    //   "vue": "Vue",
+    //   "vuex": "Vuex",
+    //   "vue-router": "VueRouter",
+    //   "bootstrap-vue": "BootstrapVue",
+    //   "element-ui": "ELEMENT",
+    //   // "aws-sdk": "AWS",
+    //   "lodash": "_",
+    //   "axios": "axios",
+    //   "vue-i18n": "VueI18n"
+    // },
+    optimization: {
+      minimize: true,
+      minimizer: [new TerserPlugin({
+        minify: TerserPlugin.uglifyJsMinify,
+        parallel: true
+      })],
+    },
     devtool:'inline-source-map'
   },
   chainWebpack: config => {
+    config.optimization.minimizer('terser').tap((args) => {
+      args[0].terserOptions.compress.drop_console = true
+      return args
+    })
+    config.optimization.splitChunks({
+      // include all types of chunks
+      chunks: 'all',
+    })
     config.module
       .rule('vue')
       .use('vue-loader')

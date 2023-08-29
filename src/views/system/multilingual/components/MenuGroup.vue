@@ -185,7 +185,7 @@ export default {
                     value: val
                 }
                 langue_cell_create(data).then(res => {
-                    // this.getList();
+                    this.getList();
                 })
             }
 
@@ -233,7 +233,7 @@ export default {
 
         },
         spanClassFun(childMenuLevel) {
-            return childMenuLevel === 2 ? 'pl-40' : childMenuLevel === 3 ? 'pl-80' : ''
+            return childMenuLevel === 2 ? 'pl-32' : childMenuLevel === 3 ? 'pl-60' : childMenuLevel === 4 ? 'pl-90' : ''
         },
         spancellNum(arr) {
             const obj = {}

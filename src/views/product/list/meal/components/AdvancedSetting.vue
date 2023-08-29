@@ -5,7 +5,7 @@
         <div class="line"></div>
         <div class="p-40">
             <LineTitle :title="$t('inventory')" class="mb-20" id="mealInventory"></LineTitle>
-            <b-form-radio class="mb-20" v-for="item in repertoryOptions" v-model="setForm.repertoryType"
+            <b-form-radio class="mb-20" v-for="(item, index) in repertoryOptions" :key="index" v-model="setForm.repertoryType"
                 name="inherit-num-radios" :value="item.value">
                 <div>{{ item.text }}</div>
                 <validation-provider v-if="item.value === 2 && setForm.repertoryType === 2" #default="{ errors }"
@@ -64,7 +64,7 @@
 
             <div class="mt-40 font-medium-1">{{ $t('inheritPrinter') }}</div>
             <b-form-radio class="mt-20" v-for="item in printerExtendEnableOptions" v-model="setForm.printerExtendEnable"
-                name="kitchen-print-radios" :value="item.value" :key="item.value">
+                name="kitchen-print-radios" :value="item.value" :key="item.value" @change="printerChange">
                 <div class="d-flex">
                     <span>{{ item.text }}</span>
                     <div v-show="item.value === 1" id="meal-kitchen-print-tip" class="popover-icon ml-8"></div>
@@ -74,7 +74,7 @@
                 <b-col lg="6" md="6" sm="12" class="bgFAFAFF py-20 px-28">
                     <!-- 选择选项后，点餐订单从此分组下选择商品，则将会在以下的打印机票据中打印出对应餐品。 -->
                     <div>{{ $t('printerSetTips') }}</div>
-                    <b-form-checkbox class="mt-20" v-for="item in kitchenCheckBox" v-model="setForm.printerNums"
+                    <b-form-checkbox class="mt-20" v-for="(item, index) in kitchenCheckBox" :key="index" v-model="setForm.printerNums"
                         :value="item.id" @change="kitchenCheckChange">{{ item.name }}
                     </b-form-checkbox>
                 </b-col>
@@ -309,6 +309,12 @@ export default {
                 this.setForm.printerNums = this.setForm.printerNums.filter(item => !kids.includes(item)).concat([0])
             } else {
                 this.setForm.printerNums = val.filter(item => item !== 0)
+            }
+        },
+        printerChange(val){
+            let kids = this.kitchenCheckBox.map(item => item.id)
+            if(val === 1){
+                this.setForm.printerNums = this.setForm.printerNums.filter(item => !kids.includes(item))
             }
         },
         numKeyDownFun(event) {

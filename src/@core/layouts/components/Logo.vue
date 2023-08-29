@@ -1,12 +1,13 @@
 <template>
-  <div>
-    <b-img
+    <div class="w-136">
+        <!-- <b-img
       :src="require('@/assets/images/logo/posbee_logo.png')"
       height="28"
       alt="data.json"
-    />
-  </div>
-  <!-- <svg
+    /> -->
+        <b-img fluid :src="require('@/assets/images/logo/Frame.svg')" alt="data.json" />
+    </div>
+    <!-- <svg
     viewBox="0 0 139 95"
     version="1.1"
     xmlns="http://www.w3.org/2000/svg"
@@ -102,9 +103,9 @@
 import { BImg } from 'bootstrap-vue'
 
 export default {
-  components: {
-    BImg,
-  },
+    components: {
+        BImg,
+    },
 }
 </script>
 

@@ -74,7 +74,7 @@ export default {
             commit('UPDATE_TIMEZONE', 0)
             commit('UPDATE_SENDSMSNUM', 0)
             commit('UPDATA_VISITTIME_LIST', null)
-            commit('SET_MERCHANT_DETAIL', null)
+            commit('SET_MERCHANT_DETAIL', {})
         },
         // 静默登录
         silentLogin({commit}, info) {

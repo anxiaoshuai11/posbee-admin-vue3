@@ -171,7 +171,8 @@ export default {
                     ...setForm,
                     ...priceTaxForm.form,
                     salesClassId: setForm.salesClassExtendEnable === 1 ? '' : setForm.salesClassId,
-                    printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify([]) : JSON.stringify(setForm.printerNums),
+                    // printerNums: setForm.printerExtendEnable === 1 ? JSON.stringify([]) : JSON.stringify(setForm.printerNums),
+                    printerNums: JSON.stringify(setForm.printerNums), // 去除后厨打印，保留前台、标签打印关联
                     showSort: this.showSort,
                 }
                 //判断是否需要关联到某个分组

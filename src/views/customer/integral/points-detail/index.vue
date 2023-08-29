@@ -24,26 +24,28 @@
                 </b-col>
             </b-row>
             <b-row>
-                <b-col class="d-flex align-items-center flex-wrap">
+                <b-col cols="8" class="d-flex align-items-center flex-wrap">
                     <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
                         @change="mobileDateChange">
                     </MobileDatePicker>
                     <!--积分变动时间-->
-                    <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
+                    <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none w-100">
                         <!--开始日期 / 结束日期-->
-                        <el-date-picker v-model="datePicker" type="datetimerange" style="width: 460px" align="right"
+                        <el-date-picker v-model="datePicker" type="datetimerange" class="w-100" align="right"
                             :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
                             format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
                         </el-date-picker>
                     </b-form-group>
-                    <div class="ml-lg-4 ml-md-1 ml-sm-0">
+                </b-col>
+                <b-col cols="4">
+                    <div class="d-flex justify-content-end justify-content-lg-start pt-24 ml-lg-4 ml-md-1 ml-sm-0">
                         <!--查询-->
-                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
+                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-md-16 px-lg-24"
                             @click="queryList">
                             {{ $t('query') }}
                         </b-button>
                         <!--重置-->
-                        <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{
+                        <b-button class="resetBtn px-md-16 px-lg-24 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{
                             $t('reset') }}
                         </b-button>
                     </div>

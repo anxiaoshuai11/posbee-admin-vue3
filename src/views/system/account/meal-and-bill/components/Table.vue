@@ -18,43 +18,47 @@
             <b-form-input :placeholder="$t('placeholder.enterContent')"/>
           </b-form-group>
         </b-col>
-        <!--付款时间-->
-        <b-form-group class="ml-16" :label="$t('paymentTime')" label-for="input-default">
-          <!--开始日期 / 结束日期 -->
-          <el-date-picker
-            v-model="paymentTime"
-            type="datetimerange"
-            align="right"
-            :start-placeholder="$t('startDate')"
-            :end-placeholder="$t('endDate')"
-            :default-time="['12:00:00', '08:00:00']">
-          </el-date-picker>
-        </b-form-group>
-        <!--生效时间-->
-        <b-form-group class="ml-16" :label="$t('effectiveTime')" label-for="input-default">
-          <el-date-picker
-            v-model="paymentTime"
-            type="datetimerange"
-            align="right"
-            :start-placeholder="$t('startDate')"
-            :end-placeholder="$t('endDate')"
-            :default-time="['12:00:00', '08:00:00']">
-          </el-date-picker>
-        </b-form-group>
+        <b-col lg="8" md="8" sm="12">
+          <!--付款时间-->
+          <b-form-group class="ml-16 flex-fill" :label="$t('paymentTime')" label-for="input-default">
+            <!--开始日期 / 结束日期 -->
+            <el-date-picker
+              v-model="paymentTime"
+              type="datetimerange"
+              align="right"
+              :start-placeholder="$t('startDate')"
+              :end-placeholder="$t('endDate')"
+              :default-time="['12:00:00', '08:00:00']">
+            </el-date-picker>
+          </b-form-group>
+        </b-col>
       </b-row>
       <b-row>
-        <b-col cols="12">
+        <b-col lg="8" md="8" sm="12">
+          <!--生效时间-->
+          <b-form-group :label="$t('effectiveTime')" label-for="input-default">
+            <el-date-picker
+              v-model="paymentTime"
+              type="datetimerange"
+              align="right"
+              :start-placeholder="$t('startDate')"
+              :end-placeholder="$t('endDate')"
+              :default-time="['12:00:00', '08:00:00']">
+            </el-date-picker>
+          </b-form-group>
+        </b-col>
+        <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end align-items-start pt-24">
           <!--查询-->
           <b-button
             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
             variant="primary"
-            class="w-94"
+            class="flex-fill"
             @click="$bus.$emit('underDevelopment')">{{$t('query')}}
           </b-button>
           <!--重置-->
           <b-button
-            class="resetBtn w-94 cancel-btn ml-20"
-            variant="outline-primary" @click="">{{$t('reset')}}
+            class="resetBtn flex-fill cancel-btn ml-20"
+            variant="outline-primary" @click>{{$t('reset')}}
           </b-button>
         </b-col>
       </b-row>

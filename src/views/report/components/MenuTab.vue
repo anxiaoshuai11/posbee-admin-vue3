@@ -1,5 +1,5 @@
 <template>
-    <div class="items flex-column align-items-center bg-ffffff">
+    <div class="items flex-column bg-ffffff">
         <div
             v-for="(item, index) in options"
             :key="index"

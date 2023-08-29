@@ -9,9 +9,10 @@ export const $themeBreakpoints = {}
 // APP CONFIG
 export const $themeConfig = {
   app: {
-    appName: 'Posbee', // Will update name in navigation menu (Branding)
+    // appName: 'Posbee', // Will update name in navigation menu (Branding)
+    appName: require('@/assets/images/logo/Frame.svg'), // Will update name in navigation menu (Branding)
     // eslint-disable-next-line global-require
-    appLogoImage: require('@/assets/images/logo/posbee_logo.png'), // Will update logo in navigation menu (Branding)
+    appLogoImage: require('@/assets/images/logo/logo.svg'), // Will update logo in navigation menu (Branding)
   },
   layout: {
     isRTL: false,

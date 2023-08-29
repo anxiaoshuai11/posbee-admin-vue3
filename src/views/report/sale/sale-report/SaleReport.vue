@@ -10,28 +10,28 @@
             <div class="default-card">
                 <b-form class="px-40 pt-20">
                     <b-row>
-                        <b-col cols="16">
+                        <b-col md="6">
                             <!--时间-->
                             <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
                                 <ShortcutDatePicker ref="shortcutDatePicker" :date-picker.sync="datePicker" :shortcuts="shortcuts"/>
                             </b-form-group>
                         </b-col>
-                        <b-col>
+                        <b-col md="3">
                             <!--就餐方式-->
                             <b-form-group :label="$t('eatWay')" label-for="input-default">
                                 <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
                                           :options="mealTypeOPtions" :clearable="false" />
                             </b-form-group>
                         </b-col>
-                        <b-col>
-                            <div class="ml-lg-4 ml-md-1 ml-sm-0 mt-20">
+                        <b-col md="3" sm="12">
+                            <div class="d-flex flex-row justify-content-end ml-lg-4 ml-md-1 ml-sm-0 mt-20">
                                 <!--查询-->
-                                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
+                                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-sm-12 px-md-12 px-lg-24"
                                           @click="updateTableData">
                                     {{ $t('query') }}
                                 </b-button>
                                 <!--重置-->
-                                <b-button class="resetBtn w-94 cancel-btn ml-16" @click="resetSearchBtn" variant="outline-primary">{{
+                                <b-button class="resetBtn cancel-btn ml-16 px-sm-12 px-md-12 px-lg-24" @click="resetSearchBtn" variant="outline-primary">{{
                                         $t('reset') }}
                                 </b-button>
                             </div>
@@ -119,14 +119,17 @@ export default {
     },
     // 组件挂载后添加监听事件
     mounted () {
-        window.addEventListener('scroll', this.handleScroll)
+        window.addEventListener('scroll', this.handleScroll,true)
+    },
+    beforeDestroy() {
+        window.removeEventListener('scroll', this.handleScroll,true)
     },
     methods: {
         formatAMPM,
         // 我这里监听的是侧边的滚动条
-        handleScroll: () => {
+        handleScroll: (e) => {
             // 滚动时，距离顶部的距离
-            let scrollTop = document.documentElement.scrollTop || document.body.scrollTop
+            let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || e.target.scrollTop
             // 当滚动距离大于屏幕十分之一
             document.getElementById('menuTab').style.top = scrollTop===0 ? '288px' : scrollTop<210 ? `${288-scrollTop}px` : '90px'
         },

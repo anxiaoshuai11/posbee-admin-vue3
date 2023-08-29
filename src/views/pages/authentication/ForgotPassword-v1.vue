@@ -7,7 +7,7 @@
           <!-- logo -->
           <vuexy-logo />
 
-          <h2 class="brand-text text-primary ml-1">Posbee</h2>
+          <h2 class="brand-text text-primary ml-1">Front</h2>
         </b-link>
 
         <b-card-title class="mb-1"> Forgot Password? 🔒 </b-card-title>

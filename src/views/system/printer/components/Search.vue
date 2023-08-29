@@ -42,7 +42,7 @@
                             :placeholder="$t('eatWay')"
                         />
                     </b-col>
-                    <b-col lg="6" md="6" sm="12" class="pl-40">
+                    <b-col lg="6" md="6" sm="12" class="pl-40 d-flex justify-content-end">
                         <b-button
                             v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                             variant="primary"

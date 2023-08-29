@@ -15,7 +15,7 @@
                 </b-col>
             </b-row>
         </b-form-group>
-        <b-table class="mt-40" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
+        <b-table class="mt-40 table-responsive" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
             :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-sort-reset no-local-sorting hover
             :empty-text="$t('tableNoData')">
             <template v-slot:head(check)="{ item }">
@@ -32,7 +32,7 @@
                 </b-link>
             </template>
             <template #cell(optionTextArr)="{ item }">
-                <div class="color333">
+                <div class="color333" style="width: 48rem;">
                     {{ item.optionTextArr.join('、') }}
                 </div>
             </template>
