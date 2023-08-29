@@ -176,7 +176,7 @@
           //备注
           {key: 'remark', label: '备注',i18Label: 'remark', active: true},
           //操作
-          {key: 'actions' , label: this.$t('actions'), i18Label: 'actions'},
+          {key: 'actions' , label: this.$t('actions'), i18Label: 'actions', stickyColumn: true},
         ],
         tableData: [],
         defaultColumns: [],

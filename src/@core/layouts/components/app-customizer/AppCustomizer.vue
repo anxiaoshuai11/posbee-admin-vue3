@@ -303,6 +303,24 @@ export default {
 
 <style lang="scss">
 @import '@core/scss/vue/libs/vue-select.scss';
+.v-select {
+  .vs__dropdown-toggle {
+    padding-top: 3px;
+    .vs__selected-options {
+      flex-wrap: nowrap;
+      overflow: hidden;
+      .vs__selected {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-wrap: nowrap;
+      }
+      .vs__search {
+      }
+    }
+  }
+  
+  &,vs--open {}
+}
 </style>
 
 <style lang="scss" scoped>
