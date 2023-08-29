@@ -196,10 +196,9 @@ export default {
             })
             let data = {
                 merchantId: this.userInfo.merchantId,
-                maxDeliveryRange: this.maxDeliveryRange,
+                maxDeliveryRange: Number(this.maxDeliveryRange),
                 deliveryOptionDTOList: rangeOptions,
-                minOrderAmount: Number(price) * 100,
-                maxDeliveryRange: this.maxDeliveryRange
+                minOrderAmount: Number(price) * 100
             }
             delivery_post(data).then(res => {
                 this.$message.success()

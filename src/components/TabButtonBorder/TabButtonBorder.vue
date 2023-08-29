@@ -36,7 +36,6 @@
         activeIndex: {
           handler(newVal) {
             this.changeTab(newVal)
-            console.log(newVal, '===')
           },
           immediate: true
         },

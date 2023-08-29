@@ -51,10 +51,12 @@
                         :limit="1"
                         :fileList.sync="fileList"
                         cropper
+                        :cropperOptions="cropperOptions"
                         @onSuccess=""
                     />
+                    <!-- showMeal -->
                 </b-form-group>
-                <div class="color999">{{ $t('imgFormat') }}</div>
+                <div class="color999">{{ $t('mealImgFormat') }}</div>
             </b-col>
         </b-row>
         <b-row class="mt-20">
@@ -94,7 +96,12 @@
                     kdsColor: '#695AFF',
                     kitchenName: ''
                 },
-                fileList: []
+                fileList: [],
+                cropperOptions:{
+                    centerBox:true,
+                    fixed: true,
+                    fixedNumber:[3,2]
+                }
             }
         },
         watch: {
