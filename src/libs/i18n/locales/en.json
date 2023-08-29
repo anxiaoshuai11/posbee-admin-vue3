@@ -576,7 +576,7 @@
   "itemNotes": "Item Notes",
   "singleNotes": "Enable customers to add notes for each menu item.",
   "selectedLang": "Select Language",
-  "hasSelected": "Selected: ",
+  "hasSelected": "Selected:",
   "liftPrice": "Minimum Delivery Order Amount",
   "maxRange": "Maximum Delivery Distance",
   "deliverArea": "Delivery Range",
@@ -599,7 +599,8 @@
   "caluWay": "Calculation method:",
   "beforeDiscount": "Calculated before the discount amount",
   "afterDiscount": "Calculated after the discount amount",
-  "roundingMode": "Rounding Options (Tax amount)",
+  "roundingMode": "Rounding Options",
+  "taxAmount": "Tax amount",
   "roundingModeRemark": "Check your state’s tax laws before changing this setting as some states require a speific rounding method.",
   "haleCalu": "Half Even Rounding",
   "halfUP": "Half Up Rounding",
@@ -819,7 +820,7 @@
   "noticeFailedTip": "If the store's pad device isn't functioning or offline, or if it can't print the ticket for any reason, the system will quickly send you the order details using the phone number and email you specified in the Backoffice settings.",
   "addMobile": "Add Phone Number",
   "editPhone": "Edit Phone Number",
-  "item": " items",
+  "item": "items",
   "kilo": "miles",
   "editDelivery": "Edit Range",
   "selectedImportWay": "Please select an import method",
@@ -1103,6 +1104,8 @@
   "ignoreTips": "If you choose to ignore the above errors and continue uploading, there may be partial data import failures or differences in the content of the Excel table.",
   "enterAddress": "Enter address",
   "incoSuccessAndlogin": "Registration successful, please log in.",
+  "viewDetails": "View Details",
+  "editRemark": "Edit Notes",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
@@ -1239,7 +1242,8 @@
     "confirmCancelOrder": "Confirm to cancel the order?",
     "confirmReceive": "Confirm to accept the order?",
     "refundSuccessTip": "The refund amount is expected to be credited back to the customer's account within 3-5 business days.",
-    "refundOrderRecord": "Support for viewing the records of refund requests for the orders placed"
+    "refundOrderRecord": "Support for viewing the records of refund requests for the orders placed",
+    "foodAnalysis1": "The ability to filter items based on conditions and view sales analysis."
   },
   "position": {
     "takeNum": "Quene number message",
