@@ -18,7 +18,7 @@
             </div>
         </div>
         <div class="contentWrp w-100 flex-fill" v-if="isSwitch ? modal === 'list' : true">
-            <SubNav :menus="menus" :scrollContainerId="scrollContainerId" :positionId="positionId"></SubNav>
+            <SubNav :menus="menus" :scrollContainerId="scrollContainerId" :positionId="positionId" class="subnavWrp"></SubNav>
             <div class="modeWrp" :id="scrollContainerId" :class="[isSwitch?'modeWrp-pr':'']">
                 <div class="cardWrp" :id="item.menus.type" :class="posClass" v-for="item in options" :key="item.menus.type">
                     <!-- <div class="title">{{ $t(`${item.menus.label}`) }}</div> 不要 -->
@@ -136,10 +136,13 @@ export default {
         display: flex;
         // align-items: flex-start;
         justify-content: flex-start;
-
+        .subnavWrp {
+            position: sticky;
+            top: 0;
+        }
         .modeWrp {
             width: 100%;
-            height: calc(100vh - 8rem);
+            // height: calc(100vh - 8rem);
             overflow-x: inherit;
             overflow-y: scroll;
             -ms-overflow-style: none;
@@ -158,7 +161,7 @@ export default {
 
     .cardModal {
         width: 86%;
-        height: calc(100vh - 14rem);
+        // height: calc(100vh - 14rem);
         overflow-x: inherit;
         overflow-y: scroll;
         -ms-overflow-style: none;
@@ -196,7 +199,8 @@ export default {
         width: 100%;
         /*height: 114px;*/
         display: flex;
-        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
 
         &:hover {
             .menuWrp {
@@ -239,15 +243,15 @@ export default {
             width: 20%;
             height: inherit;
             display: flex;
-            justify-content: flex-end;
-            align-items: center;
-
+            justify-content: center;
+            align-items: flex-end;
+            flex-direction: column;
             .iconfill {
                 fill: #333;
             }
 
             &--btn {
-                margin-right: 20px;
+                margin-bottom: 10px;
             }
         }
     }

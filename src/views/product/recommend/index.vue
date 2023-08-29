@@ -20,7 +20,7 @@
                             style="height: 38px;"/>
                     </b-input-group>
                 </b-col>
-                <b-col lg="4" md="6" sm="12" class="d-flex justify-content-end pr-28">
+                <b-col lg="4" md="6" sm="6" class="d-flex justify-content-end pr-28">
                     <b-button
                         v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                         variant="danger"
@@ -491,7 +491,7 @@
 <style lang="scss" scoped>
     .recommend {
         width: 100%;
-        height: calc(100vh - 11rem);
+        height: calc(100vh - 11.6rem);
         background-color: #ffffff;
         display: flex;
     }

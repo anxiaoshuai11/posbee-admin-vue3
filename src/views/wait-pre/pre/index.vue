@@ -46,7 +46,7 @@ export default {
     },
     methods: {
         copyFun() {
-            let url = `https://wait.posbee.app/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
+            let url = `https://reserve.fronttab.com/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
             this.$copyText(url).then(()  => {
                 //复制预约网址成功！
                 this.$message.success(this.$t('copyReservationUrlSuccess'))

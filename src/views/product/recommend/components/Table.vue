@@ -1,14 +1,14 @@
 <template>
-    <section class="px-40">
-        <div class="item w-100 p-20 mb-12 d-flex align-items-center" v-for="(item, index) in tableData" :key="index">
+    <section class="px-40 px-md-28 px-sm-28">
+        <div class="item w-100 p-20 mb-12 d-flex justify-content-between" v-for="(item, index) in tableData" :key="index">
             <b-img class="image" :src="item.image || imageEmpty" alt=""/>
-            <div style="width: 50%;" class="mx-20">
+            <div class="d-flex align-items-center flex-fill text-truncate text-wrap mx-12">
                 <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
                     {{item.name}}
                 </b-link>
             </div>
-            <div style="width: 20%;">{{priceTextFun(item)}}</div>
-            <div style="width: 30%" class="d-flex justify-content-end">
+            <div class="d-flex align-items-center text-truncate text-wrap" style="min-width:40px">{{priceTextFun(item)}}</div>
+            <div class="d-flex justify-content-between ml-12" style="min-width:100px">
                 <b-button
                     v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                     variant="flat-primary"
@@ -19,14 +19,14 @@
                 <b-button
                     v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                     variant="flat-primary"
-                    class="p-0 ml-40"
+                    class="p-0"
                     @click="moveGroupFun(item)"
                 >{{$t('move')}}
                 </b-button>
                 <b-button
                     v-ripple.400="'rgba(255, 255, 255, 0.15)'"
                     variant="flat-primary"
-                    class="p-0 ml-40"
+                    class="p-0"
                     @click="deleteFun([item.assId])"
                 >{{$t('remove')}}
                 </b-button>

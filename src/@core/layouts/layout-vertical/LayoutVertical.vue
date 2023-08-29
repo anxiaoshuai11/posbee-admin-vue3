@@ -71,7 +71,7 @@
 
     <!-- Footer -->
     <footer
-      class="footer footer-light"
+      class="footer footer-light position-fixed"
       :class="[footerTypeClass]"
     >
       <slot name="footer">
@@ -160,4 +160,9 @@ export default {
 
 <style lang="scss">
 @import "~@core/scss/base/themes/bordered-layout.scss";
+.footer {
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
 </style>

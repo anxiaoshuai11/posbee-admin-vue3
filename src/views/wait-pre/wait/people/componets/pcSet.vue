@@ -27,11 +27,11 @@
           <div class="d-flex align-items-center ml-lg-48 ml-md-32">
             <!--人数范围-->
             <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.minNum"
-              :placeholder="$t('numberRange')" />
+              :placeholder="$t('numberRange')" min="0" />
             <span class="pl-16 pr-16">—</span>
             <!--人数范围-->
             <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.maxNum"
-              :placeholder="$t('numberRange')" />
+              :placeholder="$t('numberRange')" min="0"/>
           </div>
           <!--删除-->
           <b-button class="p-0 ml-40" variant="flat-danger" @click="deleteScaleFun(index)">{{ $t('delete') }}</b-button>
@@ -54,6 +54,7 @@ import {
   wait_setting_party
 } from '@/api/modules/wait'
 import { mapState } from 'vuex'
+import error from '@/views/pages/miscellaneous/Error.vue'
 export default {
   props: {
     peopleSet: {
@@ -102,6 +103,35 @@ export default {
         }
       })
     },
+    checkFrom() {
+        return new Promise((resolve, reject)=>{
+            let error = {
+                check: true,
+                msg: ''
+            }
+            error.check=this.peopleArr.every((item)=>{
+                if(item.maxNum===null || item.minNum===null || item.maxNum==='' || item.minNum===''){
+                    error.msg=`【${item.tableName}】的人数范围存在空值`
+                    return false
+                }
+                if(item.maxNum<0 || item.minNum<0){
+                    error.msg=`【${item.tableName}】的人数范围存在负值`
+                    return false
+                }
+                if(item.maxNum<item.minNum || item.maxNum===item.minNum){
+                    error.msg=`【${item.tableName}】的人数范围最大值小于或等于最小值`
+                    return false
+                }
+                return true
+            })
+            if (error.check) {
+                resolve(error)
+            } else {
+                reject(error)
+                this.$message.error(error.msg)
+            }
+        })
+    },
     saveBtn() {
       let params = {
         merchantId: this.userInfo.merchantId,
@@ -109,8 +139,12 @@ export default {
           ...this.peopleArr
         ]
       }
-      wait_setting_party(params).then(() => {
-        this.$message.success()
+      this.checkFrom().then(res=>{
+          wait_setting_party(params).then(() => {
+              this.$message.success()
+          })
+      }).catch(error=>{
+          console.log('人数范围校验失败', error)
       })
     }
   }
