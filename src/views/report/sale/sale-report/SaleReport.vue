@@ -3,7 +3,8 @@
         <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
-                <SubTitle :title="$t('salesReport')" back-router="report"></SubTitle>
+                <SubTitle :title="$t('salesReport')" back-rou
+                ter="report"></SubTitle>
                 <el-button type="success" @click="exportOverview">{{$t('export')}}</el-button>
             </div>
             <div class="line"></div>
@@ -40,10 +41,10 @@
                 </b-form>
             </div>
             <div class="w-full mt-16 flex-row">
-                <div id="menuTab" style="width: 238px;position: fixed">
-                    <MenuTab :options="tapOptions" @change="getSelectArr"/>
+                <div id="menuTab pt-40" style="width: 238px;">
+                    <MenuTab :options="tapOptions" @change="getSelectArr" style="position:sticky;top:0px;"/>
                 </div>
-                <div class="w-full bg-ffffff pt-40 pb-20 w-100" style="padding-left:256px;">
+                <div class="w-full bg-ffffff pt-40 pb-20 w-100 pl-24">
                     <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
                     <div class="d-flex flex-column" style="max-width:560px;">
                         <OverView id="overview" ref="overview" :key="'overview'+random" v-if="showTab('overview')" :end-time="endTime"

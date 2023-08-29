@@ -34,6 +34,8 @@ import NavCard from '@/components/NavCard/NavCard.vue'
 import MaskMenu from '@/components/MaskMenu/MaskMenu.vue'
 import PswExpiredModal from '@/components/PswExpired/PswExpiredModal'
 
+vSelect.props.searchable = false;
+
 Vue.component('AppendInput', AppendInput)
 Vue.component('Modal', Modal)
 Vue.component('Pagination', Pagination)

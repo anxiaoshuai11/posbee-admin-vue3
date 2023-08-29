@@ -88,7 +88,7 @@
             </b-row>
         </b-form>
 
-        <b-table ref="refUserListTable" class="position-relative mt-2" :items="tableData" responsive="lg" :fields="tableColumns"
+        <b-table ref="refUserListTable" class="position-relative mt-2" :items="tableData" :responsive="true" :fields="tableColumns"
             primary-key="id" show-empty :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy"
             :sort-desc.sync="sortDesc" no-local-sorting>
             <template v-slot:head(check)="{ item }">

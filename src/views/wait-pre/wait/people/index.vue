@@ -1,5 +1,5 @@
 <template>
-  <div class="default-card p-lg-40 p-md-32">
+  <div class="default-card p-40 p-sm-32 p-xs-28">
     <PcSet :peopleSet="peopleSet" v-if="screenWidth > 480"></PcSet>
     <MobileSet :peopleSet="peopleSet" v-else></MobileSet>
     <!--是否确认要删除该人数规模-->

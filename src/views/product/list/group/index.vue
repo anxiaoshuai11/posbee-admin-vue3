@@ -49,9 +49,11 @@
                     </b-td>
                     <b-td>{{ item.createTime | formatAMPM }}</b-td>
                     <b-th>
-                        <b-button variant="flat-primary" class="p-0" @click="editFun(item)">{{ $t('edit') }}</b-button>
-                        <b-button variant="flat-primary" class="p-0 ml-24"
-                            @click="deleteFun([item.childMenuId])">{{ $t('delete') }}</b-button>
+                        <div class="ws-noWrp">
+                            <b-button variant="flat-primary" class="p-0" @click="editFun(item)">{{ $t('edit') }}</b-button>
+                            <b-button variant="flat-primary" class="p-0 ml-24"
+                                @click="deleteFun([item.childMenuId])">{{ $t('delete') }}</b-button>
+                        </div>
                     </b-th>
                 </b-tr>
             </b-tbody>

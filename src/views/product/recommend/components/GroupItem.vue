@@ -1,5 +1,5 @@
 <template>
-    <div class="pl-40 pr-40">
+    <div class="px-40 px-md-24">
         <AppCollapse>
             <AppCollapseItem isVisible @visible="visibleChange">
                 <template slot="header">
