@@ -6,7 +6,7 @@
             </div>
             <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>
         </div>
-        <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty>
+        <b-table bordered borderless fixed responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
             <template v-slot:cell(index)="data">
                 {{ data.index + 1 }}
             </template>
@@ -76,9 +76,9 @@ export default {
                 {
                     key: 'modifierOptionName',
                     label: this.$t('tasteOptionsName'),
-                    thStyle: {
-                        width: '300px'
-                    }
+                    // thStyle: {
+                    //     width: '300px'
+                    // }
                 },
                 {
                     key: 'modifierGroupName',

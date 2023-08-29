@@ -31,13 +31,13 @@
                 </b-table>
             </b-col>
         </b-row>
-        <b-button class="px-40" variant="outline-primary" @click="addNewMealFun">
+        <b-button class="px-40 px-md-8" variant="outline-primary" @click="addNewMealFun">
             {{ $t('addNewItem') }}
         </b-button>
-        <b-button class="px-40 ml-32" variant="outline-primary" @click="addMealModalFun">
+        <b-button class="px-40 px-md-8 ml-32 ml-md-12" variant="outline-primary" @click="addMealModalFun">
             {{ $t('addExistItem') }}
         </b-button>
-        <b-button v-show="sortList.length" class="px-40 ml-32" variant="outline-primary" @click="copyMealModalFun()">
+        <b-button v-show="sortList.length" class="px-40 px-md-8 ml-32 ml-md-12" variant="outline-primary" @click="copyMealModalFun()">
             {{ $t('copyExistItem') }}
         </b-button>
         <CopyMealModal ref="MealModal" :showSort="false" :defaultSelected="defaultSelected" :defaultMealArr="sortList"
