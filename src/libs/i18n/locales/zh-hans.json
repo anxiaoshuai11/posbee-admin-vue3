@@ -874,6 +874,7 @@
     "posBtnColor": "POS按钮颜色",
     "menuImg": "菜单图片",
     "imgFormat": "支持图片格式：JPG、BMP、PNG、GIF，文件大小：5MB以下",
+    "mealImgFormat":"支持图片格式：JPG、JPEG、PNG，文件大小：5MB以下。图片推荐比例3:2；分辨率推荐高于1500*1000。",
     "menudes": "菜单描述",
     "groupName": "分组名称",
     "view": "查看",
