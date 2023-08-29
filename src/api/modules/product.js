@@ -65,6 +65,15 @@ export function meal_menu_ass_create_update(data) {
 
 /*====================菜单(列表)===========================*/
 
+//  导入检查
+export function import_check(data) {
+    return request({
+        url: `menu/import/check`,
+        method: 'post',
+        data
+    })
+}
+
 //导入菜单/menu/import
 export function menu_import(data) {
     return request({

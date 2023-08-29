@@ -16,7 +16,7 @@ function errorHandler(error) {
             props: {
                 title: 'Error',
                 icon: 'InfoIcon',
-                text: error.data ? `${error.data}` : `${error}`,
+                text:  `${error}`,
                 variant: 'danger',
             },
         },

@@ -304,7 +304,7 @@
                             username: this.username,
                             ver: this.validateCode,
                         }).then((res) => {
-                            this.$message.success('注册成功,请登录')
+                            this.$message.success(this.$t('incoSuccessAndlogin'))
                             this.$router.replace('/')
                         })
                         // useJwt

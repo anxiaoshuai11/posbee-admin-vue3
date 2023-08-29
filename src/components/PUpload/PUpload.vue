@@ -24,6 +24,7 @@
             ref="PCropperModal"
             :imgURL.sync="imgURL"
             :options="optionsModal"
+            :showMeal="showMeal"
             @submit="cropperSubmit">
         </PCropperModal>
         <!--预览-->
@@ -89,7 +90,11 @@
             cropperOptions: {
                 type: Object,
                 default: () => {}
-            }
+            },
+            showMeal:{
+                type: Boolean,
+                default: false
+            },
         },
         data() {
             //图片格式

@@ -15,15 +15,7 @@
                     <!-- Logo & Text -->
                     <li class="nav-item mr-auto">
                         <b-link class="navbar-brand" to="/">
-                            <!-- <span class="brand-logo">
-                                <b-img :src="appLogoImage" alt="logo" />
-                            </span> -->
-                            <!-- <h2 class="brand-text"> -->
-                            <!-- {{ appName }} --111 -->
-                            <span class="brand-logo-name">
-                                <b-img :src="appName" alt="appName" />
-                            </span>
-                            <!-- </h2> -->
+                            <b-img :src="appLogoImage" alt="appName" height="28" />
                         </b-link>
                     </li>
 
@@ -169,15 +161,5 @@ export default {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-}
-
-.brand-logo-name {
-    width: 153px;
-    margin-left: .625rem;
-
-    img {
-        width: 100%;
-        object-fit: contain;
-    }
 }
 </style>

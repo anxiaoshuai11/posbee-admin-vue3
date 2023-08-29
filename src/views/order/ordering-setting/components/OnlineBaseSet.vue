@@ -294,8 +294,8 @@ export default {
                         return item.id === langObjct.id
                     })
                 }
-                this.homeFileList = homePageImg === '' ? [] : [{ url: homePageImg }]
-                this.orderFileList = orderPageImg === '' ? [] : [{ url: orderPageImg }]
+                this.homeFileList = homePageImg ?  [{ url: homePageImg }] : []
+                this.orderFileList = orderPageImg ? [{ url: orderPageImg }] : []
 
             }).catch(err => {
 

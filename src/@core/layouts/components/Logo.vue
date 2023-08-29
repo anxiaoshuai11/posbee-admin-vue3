@@ -1,11 +1,6 @@
 <template>
-    <div class="w-136">
-        <!-- <b-img
-      :src="require('@/assets/images/logo/posbee_logo.png')"
-      height="28"
-      alt="data.json"
-    /> -->
-        <b-img fluid :src="require('@/assets/images/logo/Frame.svg')" alt="data.json" />
+    <div>
+        <b-img height="28" :src="require('@/assets/images/logo/Frame.svg')" alt="data.json" />
     </div>
     <!-- <svg
     viewBox="0 0 139 95"

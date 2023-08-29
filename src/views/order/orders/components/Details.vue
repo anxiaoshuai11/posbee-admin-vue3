@@ -15,7 +15,7 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('customerInfo')" :label-cols-md="colsMd">
-                        <div class="mt-half" v-if="formData.userId"> {{ formData.accountUsername }}(+ {{
+                        <div class="mt-half" v-if="formData.userId"> {{ formData.accountUsername }}(+1  {{
                             formData.accountMobile }})</div>
                         <div v-else class="mt-half">----</div>
                     </b-form-group>
@@ -134,7 +134,7 @@
                         <b-table-simple class="group-table" responsive="lg" borderless>
                             <b-tr v-if="formData.discountAmount">
                                 <b-td class="text-right">{{ this.$t('creditForPoint') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.discountAmount / 100).toFixed(10)) }}</b-td>
+                                <b-td>-{{ '$' + parseFloat((formData.discountAmount / 100).toFixed(10)) }}</b-td>
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>

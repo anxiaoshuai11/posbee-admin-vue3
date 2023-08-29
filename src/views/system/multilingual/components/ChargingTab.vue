@@ -162,7 +162,7 @@ export default {
         // item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid,1
         onKeyup(item, header, invalid) {
             let cellId = item[`${header.id}_id`], val = item[header.id]
-            if (invalid || !item[header.id]) {
+            if (invalid) {
                 return
             }
             if (cellId) {
