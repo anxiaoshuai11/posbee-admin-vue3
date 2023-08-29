@@ -121,6 +121,9 @@ export default {
     mounted () {
         window.addEventListener('scroll', this.handleScroll,true)
     },
+    beforeDestroy() {
+        window.removeEventListener('scroll', this.handleScroll,true)
+    },
     methods: {
         formatAMPM,
         // 我这里监听的是侧边的滚动条
