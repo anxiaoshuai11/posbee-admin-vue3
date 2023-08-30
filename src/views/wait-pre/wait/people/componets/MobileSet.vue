@@ -108,8 +108,8 @@
                         error.msg=`【${item.tableName}】的人数范围存在负值`
                         return false
                     }
-                    if(item.maxNum<item.minNum || item.maxNum===item.minNum){
-                        error.msg=`【${item.tableName}】的人数范围最大值小于或等于最小值`
+                    if(item.maxNum<item.minNum){
+                        error.msg=`【${item.tableName}】的人数范围最大值小于最小值`
                         return false
                     }
                     return true
