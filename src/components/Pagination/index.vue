@@ -1,7 +1,7 @@
 <template>
-  <div class="mx-2 mt-2 d-sm-flex align-items-sm-center justify-content-sm-end pr-lg-2 pr-md-2 pr-sm-2">
+  <div class="mx-2 mx-md-1 mx-sm-0 mt-2 d-sm-flex align-items-sm-center justify-content-sm-end pr-lg-2 pr-md-1 pr-sm-0">
     <!--总共{{totalRows}}个项目总共{{totalRows}}个项目-->
-    <div class="mr-2 font-small-3 font-small-4 color999 text-xs-center">{{totalRowsText}}</div>
+    <div class="mr-2 flex-fill mr-md-1 font-small-3 font-small-4 color999 text-xs-center text-ellipsis">{{totalRowsText}}</div>
     <div class="d-flex justify-content-xs-center mt-xs-12">
       <b-pagination
         v-model="pagination.pageNum"
@@ -10,7 +10,7 @@
         first-number
         last-number
         pills
-        class="mb-0  mt-sm-0 mr-16"
+        class="mb-0 mt-sm-0 mr-16"
       >
         <!-- prev-class="prev-item"
         next-class="next-item"-->
@@ -29,7 +29,7 @@
         :options="options"
         :clearable="false"
         style="height: 38px"
-        class="per-page-selector d-inline-block mx-50 mt-sm-12"
+        class="per-page-selector d-inline-block mx-50 mt-sm-12 mx-md-0 mx-sm-0"
       />
     </div>
   </div>
@@ -69,7 +69,7 @@
           //100条/页
           {text: this.$t('100pieces'), value: 100},
         ],
-        selectStyle: 'width: 175px'
+        selectStyle: 'width: 156px'
       }
     },
     computed: {
@@ -103,7 +103,7 @@
       if(curLocale === 'zh-hans') {
         this.selectStyle = 'width: 130px'
       }else{
-        this.selectStyle = 'width: 175px'
+        this.selectStyle = 'width: 156px'
       }
     },
     methods: {}

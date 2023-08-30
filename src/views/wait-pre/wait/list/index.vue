@@ -267,7 +267,7 @@
       },
       //表头改变了
       tableHeaderChange(val) {
-        this.tableColumns = val
+        this.tableColumns = val.filter(it => it.key !== 'check')
       },
       getWaitList(status) {
         let params = {
