@@ -592,6 +592,7 @@
   "tipPopover": "Disabling this option will remove the tip option during checkout.",
   "packPopover": "Disabling this option will remove the packaging fee during checkout.",
   "enterPwsVer": "Please enter your password for verification.",
+  "enterYourPws": "Please enter your password",
   "verify": "Verify",
   "taxRate": "Tax Rate",
   "addNewTax": "Create Tax",

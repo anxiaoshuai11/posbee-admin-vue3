@@ -832,6 +832,7 @@
     "pwsVerification": "密码验证",
     "verify": "验证",
     "enterPwsVer": "请输入您的密码进行验证",
+    "enterYourPws": "请输入您的密码",
     "enterPWS": "请输入您的账号密码",
     "userImport": "客户导入",
     "searchItem": "搜索餐品",

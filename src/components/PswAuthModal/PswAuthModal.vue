@@ -50,6 +50,7 @@
             //编辑税 - 密码验证
             pwsconfirm() {
                 if(!this.password || this.submitLoading) {
+                    this.$message.error(this.$t('enterYourPws'))
                     return
                 }
                 this.submitLoading = true
