@@ -651,6 +651,7 @@
   "orderRefund": "Order Number [{order number}] Refund, {change in points} points deducted for points earned in the previous order.",
   "pointPast": "{points} points have expired.",
   "pointSwitch": "Loyalty Points",
+  "pointRemarks":"After turning off the loyalty points function, customers will not be able to see the entrance of the points function in the “Me” interface. The points acquiring, redeeming, and other related functions will be hidden and cannot be used.",
   "earnPoints": "Earn Points",
   "orderAndPlace": "Earn points by placing an order",
   "pointsTime": "Points Posting Time",

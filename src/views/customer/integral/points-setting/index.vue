@@ -8,7 +8,7 @@
                     @change="pointsSwitchChange(1, pointsEnable)">
                 </b-form-checkbox>
             </div>
-            <div class="mt-2 font-small-2 color999">{{ $t('peopleRemark') }}</div>
+            <div class="mt-2 font-small-2 color999">{{ $t('pointRemarks') }}</div>
         </div>
         <!--下单获取积分-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">

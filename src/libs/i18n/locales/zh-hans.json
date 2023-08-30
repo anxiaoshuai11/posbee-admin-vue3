@@ -247,6 +247,7 @@
     "excess": "剩余积分",
     "operationDetails": "操作明细",
     "pointSwitch": "积分功能开关",
+    "pointRemarks":"积分功能关闭后，客户在“我的”的界面将看不到积分功能入口，且积分获取、抵现功能及其他相关功能均隐藏且不能使用",
     "earnPoints": "积分获取",
     "orderAndPlace": "点餐下单获取",
     "pointsTime": "积分获取到账时机",
