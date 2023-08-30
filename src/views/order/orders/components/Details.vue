@@ -138,7 +138,7 @@
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.modifierAmount / 100).toFixed(10)) }}</b-td>
+                                <b-td>{{ smallAmount(formData) }}</b-td>
                             </b-tr>
                             <template>
                                 <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0">
@@ -248,32 +248,17 @@ export default {
     },
     mixins: [orderAllStatus],
     data() {
-        return {
-            // payInfoForm: [
-            //     { label: this.$t('creditForPoint'), prop: "discountAmount" },
-            //     { label: this.$t('subtotal'), prop: "modifierAmount" },
-            //     { label: this.$t('tax'), prop: "taxFee" },
-            //     { label: this.$t('tip'), prop: "tip" },
-            //     { label: this.$t('package'), prop: "boxFee" },
-            //     { label: this.$t('deliveryFee'), prop: "deliveryFee" },
-            //     { label: this.$t('convFee'), prop: "convFee" },
-            //     { label: this.$t('displayNamePopover'), prop: "transactionFee" },
-            //     { label: this.$t('total'), prop: "subTotal" },
-            // ]
-        };
+        return {};
     },
     filters: {
         formatAMPM
     },
-    // computed: {
-    //     singleTax() {
-    //         let taxPrice = this.formData.taxFeeVOList.map(item => {
-    //             let str = `${item.taxName}(${parseFloat((item.rate * 100).toFixed(10))}%)`
-    //             return str
-    //         })
-    //         return taxPrice.join('')
-    //     }
-    // }
+    methods:{
+        smallAmount(formData){
+            let price = (formData.mealAmount + formData.modifierAmount) - formData.discountAmount
+            return  parseFloat((price / 100).toFixed(10))
+        }
+    }
 }
 
 
