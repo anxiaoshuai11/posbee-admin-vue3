@@ -11,10 +11,10 @@
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
             <LineTitle :title="$t('maxRange')" class="mt-2"></LineTitle>
-            <validation-provider #default="{ errors }" name="maxDeliveryRange" rules="postivedigits">
+            <validation-provider #default="{ errors }" name="maxDeliveryRange" rules="">
                 <!-- 配送范围最大距离 -->
                 <b-input-group append="miles" class="input-group-merge w-220 mt-2">
-                    <b-form-input type="text" v-model="maxDeliveryRange" onkeyup="value = value.replace(/[^\d.]/g, '')" />
+                    <b-form-input type="text" v-model="maxDeliveryRange" onkeyup="value = value.replace(/[^\d.]/g, '')"  @keydown="(e) => handleKeydown(e)" />
                 </b-input-group>
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -51,7 +51,7 @@
         </validation-observer>
         <!-- dialog -->
         <AddRangeModal ref="AddRangeModal" :isEdit="isEdit" @addNewRange="addNewRange" @editRange="editRange" :list="list"
-            :itemIndex="itemIndex">
+            :itemIndex="itemIndex" :center.sync="center">
         </AddRangeModal>
 
     </div>
@@ -112,7 +112,7 @@ export default {
     },
     mounted() {
         setTimeout(() => {
-            // this.initMap()
+            this.initMap()
         }, 1500)
 
     },
@@ -129,6 +129,18 @@ export default {
                 }
             }, 0)
 
+        },
+        handleKeydown(e){
+            positiveIntegerFractionalPart(e, this.maxDeliveryRange)
+
+            setTimeout(() => {
+                const reg = /^\d{1,6}(\.\d{1,2})?$/
+
+                let area = this.maxDeliveryRange + ''
+                if (!reg.test(area)) {
+                    this.maxDeliveryRange = this.maxDeliveryRange.slice(0, 6);
+                }
+            }, 0)
         },
         unPriceFormat() {
             let str = String(this.minOrderAmount)
@@ -153,16 +165,16 @@ export default {
 
         //地图初始化
         initMap() {
-            let { address, city, state, zipCode } = this.merchantDetail
-            let merchantAddress = `${address},${state} ${zipCode},${city}`
-
+            let { address } = this.merchantDetail
+          
             let geocoder = new this.google.maps.Geocoder()
-            geocoder.geocode({ address: merchantAddress }).then((response, status) => {
+            geocoder.geocode({ address }).then((response, status) => {
                 if (response) {
                     this.center = {
                         lat: response.results[0].geometry.location.lat(),
                         lng: response.results[0].geometry.location.lng()
                     }
+                    this.$emit('update:cneter', this.center)
                     this.$nextTick(() => {
                         this.radius = this.maxDeliveryRange ? parseFloat((this.maxDeliveryRange * 1600).toFixed(2)) : 1000
                     })
@@ -208,7 +220,7 @@ export default {
         addModalOpen() {
             this.isEdit = false
             this.$refs.AddRangeModal.visible = true;
-            // this.$refs.AddRangeModal.resetForm()
+            this.$refs.AddRangeModal.resetForm()
         },
         addNewRange(data) {
             this.deliveryOptionDTOList.push(data)
@@ -268,7 +280,7 @@ export default {
     width: 28rem;
     height: 350px;
     background-color: #f4f4f4;
-    overflow-y: scroll;
+    overflow-y: auto;
 }
 
 #map {
