@@ -275,7 +275,7 @@
     import {formatAMPM} from '@/utils/time'
     import {mapState} from 'vuex'
     import {foregroundTicket} from '@/dictionary/template/foregroundTicket'
-    import {ticketLogic} from '@/mixins/ticketLogic'
+    import {ticketLogic} from '@/mixins/printer/ticketLogic'
 
     export default {
         filters: {
