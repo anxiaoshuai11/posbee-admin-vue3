@@ -122,7 +122,7 @@
       sortDesc(newVal) {
         let orderby = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`
         this.$bus.$emit('updateWaitList', undefined, orderby)
-      },
+      }
     },
     methods: {
       actionFun(btn, row) {

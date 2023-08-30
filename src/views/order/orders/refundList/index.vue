@@ -374,7 +374,7 @@ export default {
             }
             refund_list(data).then(res => {
                 if (res) {
-                    this.tableData = res.list
+                    this.tableData = res.list || []
                     this.totalRows = res.total || 0
                 }
             })
