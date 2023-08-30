@@ -20,9 +20,10 @@
                         <div class="default-card px-40 pb-40" :class="posClass">
                             <div class=" d-flex align-items-center ">
                                 <div class="mr-20">{{ $t('sort') }}</div>
-                                <b-form-input style="width: 160px" type="number" @keydown="sortKeySortFun"
+                                <b-form-input style="width: 160px" type="number" onkeyup="value = value.replace(/[^\d]/g, '')" 
                                     v-model="showSort">
                                 </b-form-input>
+                                <!-- @keydown="sortKeySortFun" -->
                             </div>
                             <div class="color999 mt-16 pl-40">{{ $t('sortOrder') }}</div>
                         </div>
