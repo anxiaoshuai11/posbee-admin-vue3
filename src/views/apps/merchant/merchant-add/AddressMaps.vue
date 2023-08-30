@@ -4,13 +4,13 @@
         <b-row>
             <b-col cols="12">
                 <b-form-group :label="$t('detailAddress')" label-for="address">
-                    <GmapAutocomplete id="pac-input" @place_changed='setPlace' pac-container="pac-container" @keyup.enter="onKeyup" :placeholder="$t('enterAddress')" />
+                    <GmapAutocomplete v-model="address" id="pac-input" @place_changed='setPlace'
+                        pac-container="pac-container" @keyup.enter="onKeyup" :placeholder="$t('enterAddress')" />
                 </b-form-group>
             </b-col>
         </b-row>
         <b-row>
             <b-col cols="12">
-
                 <GmapMap id="map" :center="center" :zoom="14" ref="mapRef" :options="{ mapTypeControl: false }">
                     <GmapMarker :position="center"></GmapMarker>
                 </GmapMap>
@@ -23,12 +23,16 @@
 import { gmapApi } from 'vue2-google-maps'
 
 export default {
-
+    props: {
+        address: {
+            type: String,
+            default: ''
+        }
+    },
     data() {
         return {
             visible: false,
             center: { lat: 40.71643, lng: -74.00666 },
-            address: '',
             currentPlace: '',
             map: null
         };
@@ -41,7 +45,11 @@ export default {
             if (newVal) {
                 setTimeout(() => {
                     this.initMap()
+                    if (this.address) {
+                        this.getGeocoder()
+                    }
                 }, 50);
+
             }
             if (!newVal) {
                 let pacContainer = document.getElementsByClassName('pac-container')
@@ -64,13 +72,11 @@ export default {
                 strictBounds: false,
                 types: ["establisthment", 'geocode', "(cities)"]
             }
-
             this.$refs.mapRef.$mapPromise.then(map => {
                 this.map = map;
                 const input = document.getElementById('pac-input')
                 setTimeout(() => {
                     input.addEventListener('input', function () {
-
                         let pacContainer = document.getElementsByClassName('pac-container pac-logo')
                         Object.values(pacContainer).forEach(el => {
                             el.textContent === "" ? '' : el.style.zIndex = '10000'
@@ -78,13 +84,7 @@ export default {
 
                     })
                 }, 10);
-                // const autocomplete = new this.google.maps.places.Autocomplete(input, options)
-                // autocomplete.bindTo('bounds', map)
-
-
-
                 const searchBox = new this.google.maps.places.SearchBox(input)
-
                 searchBox.addListener('places_changed', () => {
                     const places = searchBox.getPlaces();
                     console.log(places, '0000000000000');
@@ -121,34 +121,29 @@ export default {
         },
         setPlace(place) {
             this.currentPlace = place
-            // const marker = new this.google.maps.Marker({
-            //     map: this.map,
-            //     anchorPoint: new this.google.maps.Point(0, -29)
-            // })
-            // marker.setVisible(false);
-
-            // if (!place.geometry || !place.geometry.location) {
-            //     // window.alert("No details available for input: '" + place.name + "'");
-            //     return;
-            // }
-            // if (place.geometry.viewport) {
-            //     this.map.fitBounds(JSON.parse(JSON.stringify(place.geometry.viewport)));
-            // } else {
-            //     this.map.setCenter(JSON.parse(JSON.stringify(place.geometry.location)));
-            //     this.map.setZoom(17);
-            // }
-
-            // marker.setPosition(JSON.parse(JSON.stringify(place.geometry.location)));
-            // marker.setVisible(true);
-
+        },
+        getGeocoder() {
+            let geocoder = new this.google.maps.Geocoder()
+            geocoder.geocode({ address: this.address }).then((response, status) => {
+                if (response) {
+                    const marker = new this.google.maps.Marker({
+                        map: this.map,
+                        anchorPoint: new this.google.maps.Point(0, -29)
+                    })
+                    marker.setVisible(false);
+                    this.map.setCenter(JSON.parse(JSON.stringify(response.results[0].geometry.location)));
+                    this.map.setZoom(17);
+                    marker.setPosition(JSON.parse(JSON.stringify(response.results[0].geometry.location)));
+                    marker.setVisible(true);
+                }
+            })
         },
         handleConfirm() {
             let input = document.getElementById('pac-input')
-            console.log(this.currentPlace, '666', input.value);
             this.currentPlace = this.currentPlace ? this.currentPlace : input.value
             this.$emit('handleConfirm', this.currentPlace)
         },
-        onKeyup(val){
+        onKeyup(val) {
             this.initMap()
         }
     }
