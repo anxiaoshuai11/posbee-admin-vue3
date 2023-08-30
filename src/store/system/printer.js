@@ -2,7 +2,8 @@ import {language_list} from '@/api/modules/language'
 import {
     printing_detail,
     order_test_print_receipt,
-    language_detail_map_key
+    language_detail_map_key,
+    order_test_print
 } from '@/api/modules/printer'
 import $store from '@/store/index'
 
@@ -117,6 +118,16 @@ export default {
                 language_detail_map_key(params).then(res => {
                     commit('ORDER_TYPE_LANGUAGE', res)
                     resolve(res)
+                })
+            })
+        },
+        //测试单打印结果查询
+        testPrintResult() {
+            return new Promise((resolve, reject) => {
+                order_test_print({orderId: 0}).then(res => {
+                    resolve()
+                }).catch(err => {
+                    reject()
                 })
             })
         }
