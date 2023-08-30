@@ -247,6 +247,7 @@
     "excess": "剩余积分",
     "operationDetails": "操作明细",
     "pointSwitch": "积分功能开关",
+    "pointRemarks":"积分功能关闭后，客户在“我的”的界面将看不到积分功能入口，且积分获取、抵现功能及其他相关功能均隐藏且不能使用",
     "earnPoints": "积分获取",
     "orderAndPlace": "点餐下单获取",
     "pointsTime": "积分获取到账时机",
@@ -261,7 +262,8 @@
     "tip": "小费",
     "tipPopover": "关闭后，结算时确认订单界面将不会出现小费",
     "packPopover": "关闭后，结算时确认订单界面将不会出现打包费",
-    "roundingMode": "取整方式(税额)",
+    "roundingMode": "取整方式",
+    "taxAmount":"税额",
     "roundingModeRemark": "由于部分州需要使用特殊的取整方式，请在修改设置之前，检查您所在州的税法",
     "template": {
         "takeNum": "排队取号成功后，自动发送该信息",
@@ -830,6 +832,7 @@
     "pwsVerification": "密码验证",
     "verify": "验证",
     "enterPwsVer": "请输入您的密码进行验证",
+    "enterYourPws": "请输入您的密码",
     "enterPWS": "请输入您的账号密码",
     "userImport": "客户导入",
     "searchItem": "搜索餐品",
@@ -874,6 +877,7 @@
     "posBtnColor": "POS按钮颜色",
     "menuImg": "菜单图片",
     "imgFormat": "支持图片格式：JPG、BMP、PNG、GIF，文件大小：5MB以下",
+    "mealImgFormat":"支持图片格式：JPG、JPEG、PNG，文件大小：5MB以下。图片推荐比例3:2；分辨率推荐高于1500*1000。",
     "menudes": "菜单描述",
     "groupName": "分组名称",
     "view": "查看",
@@ -1282,6 +1286,17 @@
     "singlePrinter":"单品打印",
     "singlePrintTips":"单品打印：为一个订单中每个菜品分单打印。如果不开启单品打印，则一个订单即整单打印。",
     "smallTicket":"小票",
-    "signatureUnderlined":"签字栏下划线展示"
+    "signatureUnderlined":"签字栏下划线展示",
+    "importChecked":"导入检查",
+    "fileChecking":"文件检查中，请耐心等待...",
+    "errorNums":"检查到错误（{xxx}行）：",
+    "sheetName":"表名",
+    "rowIndex":"行",
+    "failReason":"失败原因",
+    "ignoreAndContinue":"忽略，继续上传",
+    "changeAndReanew":"我已修改，重新上传文件",
+    "ignoreTips":"如果您选择忽略以上错误要继续上传，可能会出现部分数据导入失败或者Excel表中的内容存在差异。",
+    "enterAddress":"输入地点",
+    "incoSuccessAndlogin":"注册成功,请登录"
 }
 

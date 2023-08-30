@@ -8,7 +8,7 @@
                     @change="pointsSwitchChange(1, pointsEnable)">
                 </b-form-checkbox>
             </div>
-            <div class="mt-2 font-small-2 color999">{{ $t('peopleRemark') }}</div>
+            <div class="mt-2 font-small-2 color999">{{ $t('pointRemarks') }}</div>
         </div>
         <!--下单获取积分-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
@@ -190,13 +190,12 @@ export default {
                 this.obtainType = JSON.stringify(res.obtainType)
                 this.obtainTime = res.obtainTime
                 this.redeemEnable = res.redeemEnable === 1
-                this.earnNum = res.earnNum / 100
+                this.earnNum = res.earnNum ? res.earnNum / 100 : res.earnNum
                 this.redeemNum = res.redeemNum
                 this.expireType = JSON.stringify(res.expireType)
                 this.expireTime = res.expireTime == null ? '' : format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss')
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1
 
-                console.log(res.expireTime, '获取时间', format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss'), res.expireTime);
             })
 
         },

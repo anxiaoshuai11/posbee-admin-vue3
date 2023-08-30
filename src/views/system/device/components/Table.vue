@@ -13,7 +13,7 @@
         <b-table
                 class="position-relative"
                 :items="tableData"
-                responsive="lg"
+                :responsive="true"
                 :fields="tableColumns"
                 show-empty
                 primary-key="id"
@@ -80,7 +80,7 @@
             this.productTypeOption = [
                 // POS
                 {
-                    label: 'FRONT Business',
+                    label: 'Fronttab',
                     value: 2,
                     iosDow: 'https://testflight.apple.com/join/UCJfjqAw',
                     androidDow: `${baseUrl}/posbee-store/download/POSBEE_Business.apk`,
@@ -88,7 +88,7 @@
                 },
                 // 便携POS
                 {
-                    label: 'FRONT Wait',
+                    label: 'FRONT Waitlist',
                     value: 1,
                     iosDow: 'https://testflight.apple.com/join/sqqYVnuq',
                     androidDow: `${baseUrl}/posbee-kiosk/download/POSBEE_Wait.apk`,

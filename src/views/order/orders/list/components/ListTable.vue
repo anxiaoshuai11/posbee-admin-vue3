@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- class="table_1" -->
-    <b-table :items="tableData" :responsive="tableData.length >= 1" :fields="tableColumns" show-empty primary-key="id"
+    <b-table :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
       class="ws-noWrp" :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting>
       <template v-slot:head(check)="{ item }">
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>

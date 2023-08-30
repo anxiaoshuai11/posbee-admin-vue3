@@ -2,7 +2,7 @@
   <div class="navbar-container d-flex content align-items-center">
     <!-- Nav Menu Toggler -->
     <ul class="nav navbar-nav d-xl-none">
-      <li class="nav-item" @click="toggleVerticalMenuActive">
+      <li class="nav-item hover" @click="toggleVerticalMenuActive">
         <b-link class="nav-link">
           <feather-icon icon="MenuIcon" size="21" />
         </b-link>
@@ -69,10 +69,11 @@ export default {
   padding-bottom: 0 !important;
 }
 .nav-item {
-  position: relative !important;
   padding-top: 0.8rem !important;
   padding-bottom: 0.8rem !important;
-
+}
+.hover {
+  position: relative !important;
   &:after {
     display: block;
     content: '';

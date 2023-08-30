@@ -88,7 +88,7 @@
             </b-form>
             <!-- table -->
             <div class="mt-20">
-                <b-table :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
+                <b-table :items="tableData" :responsive="true" :fields="tableColumns" show-empty primary-key="id"
                     hover :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc"
                     no-local-sorting>
                     <template v-slot:head(check)="{ item }">
@@ -130,10 +130,12 @@
                         <div class="refund_reason_class">{{ item.refundReason }}</div>
                     </template>
                     <template #cell(actions)="{ item }">
-                        <b-button variant="flat-primary" class="p-0" @click="handleDetail(item)">{{ $t('details')
-                        }}</b-button>
-                        <b-button v-if="item.refundStatus === 3" variant="flat-primary" @click="refundRetry(item)">{{
-                            $t('refundRetry') }}</b-button>
+                        <div class="ws-noWrp">
+                            <b-button variant="flat-primary" class="p-0" @click="handleDetail(item)">{{ $t('details')
+                            }}</b-button>
+                            <b-button v-if="item.refundStatus === 3" variant="flat-primary" @click="refundRetry(item)">{{
+                                $t('refundRetry') }}</b-button>
+                        </div>
                     </template>
 
                 </b-table>
@@ -372,7 +374,7 @@ export default {
             }
             refund_list(data).then(res => {
                 if (res) {
-                    this.tableData = res.list
+                    this.tableData = res.list || []
                     this.totalRows = res.total || 0
                 }
             })

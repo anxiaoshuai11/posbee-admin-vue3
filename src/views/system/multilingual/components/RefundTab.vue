@@ -131,7 +131,7 @@ export default {
             return b
         },
         onKeyup(rowId, colId, cellId, val, invalid) {
-            if (invalid || !val) {
+            if (invalid) {
                 return
             }
             if (cellId) {

@@ -1,6 +1,6 @@
 <template>
     <div class="group">
-        <div class="p-40">
+        <div class="p-40 p-md-24">
             <SubTitle :title="$t('menuManage')"></SubTitle>
             <b-form-input
                 v-model="menuName"
@@ -21,7 +21,7 @@
         </div>
         <div class="line"></div>
         <template v-if="groupMenuArr.length && !menuName">
-            <div class="py-28 px-40 d-flex justify-content-between align-items-center">
+            <div class="py-28 px-40 px-md-24 d-flex justify-content-between align-items-center">
                 <b-form-checkbox
                     :checked="checkAllMenu"
                     class="custom-control-primary user-select-none"
@@ -59,7 +59,7 @@
             class="listWrp font-medium-4 d-flex align-items-center justify-content-center"
         >{{$t('creatNew')}}
         </div>
-        <div v-if="menuName && !groupMenuArr.length" class="pt-20 px-40 listWrp">
+        <div v-if="menuName && !groupMenuArr.length" class="pt-20 px-40 px-md-24 listWrp">
             <div>{{ $t('searchResults') }}</div>
             <div class="w-100 h-100 d-flex justify-content-center align-items-center font-weight-bolder font-medium-1">
                 {{$t('noContent')}}
@@ -254,7 +254,7 @@
 
 <style lang="scss" scoped>
     .group {
-        width: 340px;
+        width: 300px;
         height: inherit;
         border-right: 1px solid #E6E6E6;
         box-sizing: border-box;
@@ -262,7 +262,7 @@
 
     .listWrp {
         width: inherit;
-        height: calc(100% - 329px);
+        height: calc(100% - 300px);
     }
 
     .h-46 {

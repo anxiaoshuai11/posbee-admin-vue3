@@ -1,9 +1,9 @@
 <template>
     <b-row class="m-0 tabWrp pb-12 pt-20 px-sm-0" :class="removePaddingXClass">
-        <b-col :lg="$slots.right?'7':'12'" :md="$slots.right?'9':12" sm="12" class="d-flex" :class="removePaddingXClass">
+        <b-col :lg="$slots.right?'8':'12'" :md="$slots.right?'9':12" sm="12" class="d-flex" :class="removePaddingXClass">
             <div
                 ref="tab"
-                class="tab mx-8 px-20 cursor-pointer user-select-none color666 font-medium-2 d-flex align-items-md-end"
+                class="tab mx-8 px-20 px-md-12 px-sm-8 cursor-pointer user-select-none color666 font-medium-2 d-flex align-items-md-end"
                 @click="tabChange(i)"
                 v-for="(item, i) in tabArr"
                 :key="i">
@@ -13,7 +13,7 @@
         </b-col>
         <b-col
             v-if="$slots.right"
-            lg="5"
+            lg="4"
             md="3"
             sm="0"
             class="d-flex justify-content-end mt-md-20 flex-nowrap align-items-md-end"

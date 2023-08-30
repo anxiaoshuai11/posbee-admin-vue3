@@ -34,15 +34,14 @@
 </template>
 
 <script>
-    /*前台打印方案*/
     import BaseSetting from '../BaseSetting'
     import StyleConfig from './StyleConfig'
     import ChargingSelect from '../ChargingSelect'
     import Ticket from './Ticket'
     import {
-        printing_detail,
         printing_update
     } from '@/api/modules/printer'
+    import {printerPopup} from '@/mixins/printer/printerPopup'
     import {mapState} from 'vuex'
 
     export default {
@@ -52,6 +51,7 @@
             ChargingSelect,
             Ticket
         },
+        mixins: [printerPopup],
         data() {
             return {
                 visible: false,
@@ -61,7 +61,6 @@
                     { text: '样式配置'},
                     { text: '加料选择'}
                 ],
-                testLoading: false
             }
         },
         computed: {
@@ -97,26 +96,6 @@
                     })
                 })
             },
-            orderTestPrintFun() {
-                if(this.testLoading) {
-                    return
-                }
-                this.testLoading = true
-                this.$store.dispatch('printer/orderTestPrintReceipt').then(() => {
-                    this.testLoading = false
-                    this.$message.success()
-                }).catch(() => {
-                    this.testLoading = false
-                    this.$bus.$emit('confirmModal', {
-                        visible: true,
-                        title: '请检查',
-                        content: `<div>1、该打印方案是否已经在FRONT Business端已关联打印机。</div><div class="mt-16">2、已关联的打印机是否网络连接正常，且保持该连接通畅。</div><div class="mt-16">3、FRONT Business端是否已启动且设备屏幕不能息屏。</div>`,
-                        confirmCallback: ({hideModal}) => {
-                            hideModal()
-                        }
-                    })
-                })
-            }
         }
     }
 

@@ -16,7 +16,7 @@ function errorHandler(error) {
             props: {
                 title: 'Error',
                 icon: 'InfoIcon',
-                text: error.data ? `${error.data}` : `${error}`,
+                text:  `${error}`,
                 variant: 'danger',
             },
         },
@@ -67,7 +67,7 @@ request.interceptors.response.use(response => {
                 props: {
                     title: 'Error',
                     icon: 'InfoIcon',
-                    text: `${data.msg}`,
+                    text: data.msg ? `${data.msg}` : `${data.data}`,
                     variant: 'danger',
                 },
             },

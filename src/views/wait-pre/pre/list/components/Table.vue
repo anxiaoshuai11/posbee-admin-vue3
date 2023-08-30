@@ -3,7 +3,7 @@
     <b-table
       class="position-relative"
       :items="tableData"
-      responsive="lg"
+      :responsive="true"
       :fields="tableColumns"
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"

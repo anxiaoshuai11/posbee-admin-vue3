@@ -14,10 +14,10 @@
         <!--人数范围-->
         <div class="w-100 d-flex align-items-center mb-xs-16">
           <!--人数范围-->
-          <b-form-input type="number" class="w-50" v-model="item.minNum" :placeholder="$t('numberRange')"/>
+          <b-form-input type="number" class="w-50" v-model="item.minNum" :placeholder="$t('numberRange')" min="0"/>
           <span class="pl-xs-16 pr-xs-16">—</span>
           <!--人数范围-->
-          <b-form-input type="number" class="w-50" v-model="item.maxNum" :placeholder="$t('numberRange')"/>
+          <b-form-input type="number" class="w-50" v-model="item.maxNum" :placeholder="$t('numberRange')" min="0"/>
         </div>
       </div>
       <b-button
@@ -93,6 +93,35 @@
           }
         })
       },
+      checkFrom() {
+            return new Promise((resolve, reject)=>{
+                let error = {
+                    check: true,
+                    msg: ''
+                }
+                error.check=this.peopleArr.every((item)=>{
+                    if(item.maxNum===null || item.minNum===null || item.maxNum==='' || item.minNum===''){
+                        error.msg=`【${item.tableName}】的人数范围存在空值`
+                        return false
+                    }
+                    if(item.maxNum<0 || item.minNum<0){
+                        error.msg=`【${item.tableName}】的人数范围存在负值`
+                        return false
+                    }
+                    if(item.maxNum<item.minNum){
+                        error.msg=`【${item.tableName}】的人数范围最大值小于最小值`
+                        return false
+                    }
+                    return true
+                })
+                if (error.check) {
+                    resolve(error)
+                } else {
+                    reject(error)
+                    this.$message.error(error.msg)
+                }
+            })
+        },
       saveBtn() {
         let params = {
           merchantId: this.userInfo.merchantId,
@@ -100,8 +129,12 @@
             ...this.peopleArr
           ]
         }
-        wait_setting_party(params).then(() => {
-          this.$message.success()
+        this.checkFrom().then(res=>{
+          wait_setting_party(params).then(() => {
+              this.$message.success()
+          })
+        }).catch(error=>{
+          console.log('人数范围校验失败', error)
         })
       }
     }

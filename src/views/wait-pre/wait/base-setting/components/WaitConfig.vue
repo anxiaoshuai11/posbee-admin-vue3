@@ -1,5 +1,5 @@
 <template>
-  <div class="default-card mt-12 p-40">
+  <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
     <!--添加等位页的选项设置-->
     <LineTitle :title="$t('addWaitOptions')"></LineTitle>
     <b-row>

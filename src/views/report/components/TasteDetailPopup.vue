@@ -27,7 +27,7 @@
                     </div>
                 </div>
                 <div class="tableBody">
-                    <b-table bordered borderless striped hover :items="tableData" :fields="tableColumns" show-empty>
+                    <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
                         <template v-slot:cell(index)="data">
                             {{ data.index + 1 }}
                         </template>

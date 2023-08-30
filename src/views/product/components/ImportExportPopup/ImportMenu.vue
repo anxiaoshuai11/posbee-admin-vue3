@@ -12,7 +12,7 @@
                                 href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/Menu_template.xlsx">{{
                                     $t('downExcelTemplete') }}</a>
                         </div>
-                        <b-button class="px-40 mt-90" variant="primary" :disabled="nextDisabled" @click="step = 2">
+                        <b-button class="px-40 mt-90" variant="primary" :disabled="nextDisabled" @click="importAndGo">
                             {{ $t('importAndGo') }}
                         </b-button>
                     </div>
@@ -68,6 +68,9 @@
         <MealConflictModal ref="MealConflictModal" :conflictTable.sync="conflictTable" @conflictChange="mealConflictChange"
             @cancel="mealCancelFun">
         </MealConflictModal>
+        <!-- 文件检查 -->
+        <FileChecking ref="fileChecked" :checkXlsUrl.sync="xlsUrl" @continue="handleContinue" @handleReset="resetUpload">
+        </FileChecking>
     </div>
 </template>
 
@@ -77,6 +80,7 @@ import ChargingConflictModal from './ChargingConflictModal'
 import MealConflictModal from './MealConflictModal'
 import { mapState } from 'vuex'
 import i18n from '@/libs/i18n'
+import FileChecking from '../ImportChecked/Checking'
 import {
     material_import_update,
     material_import,
@@ -90,6 +94,7 @@ export default {
         TypeModal,
         ChargingConflictModal,
         MealConflictModal,
+        FileChecking
     },
     data() {
         this.modeOptions = [
@@ -129,15 +134,31 @@ export default {
         }
     },
     methods: {
+        importAndGo(){
+            this.$refs.fileChecked.visible = true
+            this.$refs.fileUpload.commonUpload((val) => {
+                this.xlsUrl = val[0].url
+            })
+        },
+        //忽略并继续上传
+        handleContinue(){
+            this.step = 2
+        },
+        // 重新上传
+        resetUpload(file) {
+            this.fileList = Array.from(file)
+            console.log(this.fileList[0].name, '====重新上传')
+            this.$emit('update:fileList', Array.from(file))
+        },
         importFun() {
             if (this.importType === 2) {
                 this.$refs.TypeModal.visible = false
             }
             this.progressNum()
-            this.$refs.fileUpload.commonUpload((val) => {
-                this.xlsUrl = val[0].url
-                this.materialImport()
-            })
+            // this.$refs.fileUpload.commonUpload((val) => {
+            //     this.xlsUrl = val[0].url
+            this.materialImport()
+            // })
         },
         progressNum() {
             clearInterval(this.progressInter)

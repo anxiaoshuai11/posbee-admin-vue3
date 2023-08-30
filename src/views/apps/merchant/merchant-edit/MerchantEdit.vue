@@ -44,7 +44,7 @@
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group></validation-provider>
                     </b-col>
-
+                    <!-- Field: address -->
                     <b-col cols="12" md="6" lg="4"><validation-provider #default="{ errors }" :name="$t('address')"
                             vid="address" rules="required">
                             <b-form-group :label="$t('detailAddress')" label-for="address">
@@ -54,6 +54,7 @@
                             </b-form-group>
                         </validation-provider>
                     </b-col>
+                    <!-- Field: floor -->
                     <b-col cols="12" md="6" lg="4"><validation-provider #default="{ errors }" :name="$t('floor')"
                             vid="floor" rules="">
                             <b-form-group :label="$t('houseNumber')" label-for="floor">
@@ -141,7 +142,7 @@
             </b-form>
         </validation-observer>
 
-        <AddressSelectModal ref="addressModal" @handleConfirm="handleConfirm"></AddressSelectModal>
+        <AddressSelectModal ref="addressModal" :address.sync="merchantAddress" @handleConfirm="handleConfirm"></AddressSelectModal>
     </b-card>
 </template>
 
@@ -203,7 +204,8 @@ export default {
             //是否跟多设置
             settingVisible: false,
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
-            stateOptions: []
+            stateOptions: [],
+            merchantAddress:""
         }
     },
     computed: {
@@ -277,6 +279,7 @@ export default {
             })
         },
         handleFocus() {
+            this.merchantAddress = this.form.address
             this.$refs.addressModal.visible = true
         },
         handleConfirm(val) {

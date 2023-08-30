@@ -1,6 +1,6 @@
 <template>
   <div class="base">
-    <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
+    <div class="default-card p-40 p-sm-32 p-xs-28">
       <!--等位开关设置-->
       <LineTitle :title="$t('waitSwitchSetting')"></LineTitle>
       <div class="mt-2 d-flex color333 flex-start">
@@ -17,7 +17,7 @@
       </div>
     </div>
     <!--等位就餐人数限制（线上）-->
-    <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
+    <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
       <LineTitle :title="$t('onlineTableLimit')"></LineTitle>
       <div class="d-sm-flex align-items-center mt-2">
         <!--人数-->
@@ -44,7 +44,7 @@
       <b-button class="w-94 mt-4" variant="primary" @click="savePeopleLimitBtn">{{$t('save')}}</b-button>
     </div>
     <!--添加等位时间限制（线上）-->
-    <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
+    <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
       <LineTitle :title="$t('addWaitingTimeLimit')"></LineTitle>
       <b-row class="mt-2">
         <b-col cols="12" lg="2" md="4">
@@ -76,7 +76,7 @@
     <!--添加等位页的选项设置-->
     <WaitConfig></WaitConfig>
     <!--客户等待时长区间设置-->
-    <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
+    <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
       <LineTitle :title="$t('customerWaitSetting')"></LineTitle>
       <IntervalSet v-model="intervalArr" ref="IntervalSet"></IntervalSet>
       <!--保存-->

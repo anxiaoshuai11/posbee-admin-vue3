@@ -11,7 +11,7 @@
             <div class="ml-8 p-lg-20 p-md-24 p-sm-20 p-xs-20">
                 <validation-observer ref="deliveryForm" #default="{ invalid }">
                     <LineTitle :title="$t('deliverArea')" class="mt-2"></LineTitle>
-                    <validation-provider #default="{ errors }" name="deliveryRange" vid="deliveryRange"
+                    <validation-provider #default="{ errors }" :name="$t('deliverArea')" vid="deliveryRange"
                         rules="required|postivedigits">
                         <!-- 配送范围 -->
                         <b-input-group append="miles" class="input-group-merge w-220 mt-2">
@@ -21,7 +21,7 @@
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
                     <LineTitle :title="$t('deliveryFee')" class="mt-2"></LineTitle>
-                    <validation-provider #default="{ errors }" name="deliveryFee" vid="deliveryFee"
+                    <validation-provider #default="{ errors }" :name="$t('deliveryFee')" vid="deliveryFee"
                         rules="required|postiveinteger">
                         <!-- 配送费 -->
                         <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
@@ -55,6 +55,10 @@ import { mapState } from 'vuex'
 import { gmapApi } from 'vue2-google-maps'
 export default {
     props: {
+        center:{
+            type: Object,
+            default: {}
+        },
         isEdit: {
             type: Boolean,
             default: false
@@ -72,9 +76,7 @@ export default {
         return {
             visible: false,
             editMap: '',
-            center: { lat: 45.508, lng: -73.587 },
-            zoom: 12,
-
+            zoom: 14,
             formdata: {
                 deliveryRange: null,
                 deliveryFee: null,

@@ -15,7 +15,7 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('customerInfo')" :label-cols-md="colsMd">
-                        <div class="mt-half" v-if="formData.userId"> {{ formData.accountUsername }}(+ {{
+                        <div class="mt-half" v-if="formData.userId"> {{ formData.accountUsername }}(+1  {{
                             formData.accountMobile }})</div>
                         <div v-else class="mt-half">----</div>
                     </b-form-group>
@@ -134,11 +134,11 @@
                         <b-table-simple class="group-table" responsive="lg" borderless>
                             <b-tr v-if="formData.discountAmount">
                                 <b-td class="text-right">{{ this.$t('creditForPoint') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.discountAmount / 100).toFixed(10)) }}</b-td>
+                                <b-td>-{{ '$' + parseFloat((formData.discountAmount / 100).toFixed(10)) }}</b-td>
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.modifierAmount / 100).toFixed(10)) }}</b-td>
+                                <b-td>${{ smallAmount(formData) }}</b-td>
                             </b-tr>
                             <template>
                                 <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0">
@@ -248,32 +248,17 @@ export default {
     },
     mixins: [orderAllStatus],
     data() {
-        return {
-            // payInfoForm: [
-            //     { label: this.$t('creditForPoint'), prop: "discountAmount" },
-            //     { label: this.$t('subtotal'), prop: "modifierAmount" },
-            //     { label: this.$t('tax'), prop: "taxFee" },
-            //     { label: this.$t('tip'), prop: "tip" },
-            //     { label: this.$t('package'), prop: "boxFee" },
-            //     { label: this.$t('deliveryFee'), prop: "deliveryFee" },
-            //     { label: this.$t('convFee'), prop: "convFee" },
-            //     { label: this.$t('displayNamePopover'), prop: "transactionFee" },
-            //     { label: this.$t('total'), prop: "subTotal" },
-            // ]
-        };
+        return {};
     },
     filters: {
         formatAMPM
     },
-    // computed: {
-    //     singleTax() {
-    //         let taxPrice = this.formData.taxFeeVOList.map(item => {
-    //             let str = `${item.taxName}(${parseFloat((item.rate * 100).toFixed(10))}%)`
-    //             return str
-    //         })
-    //         return taxPrice.join('')
-    //     }
-    // }
+    methods:{
+        smallAmount(formData){
+            let price = (formData.mealAmount + formData.modifierAmount) - formData.discountAmount
+            return  parseFloat((price / 100).toFixed(10))
+        }
+    }
 }
 
 

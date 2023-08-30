@@ -31,7 +31,7 @@
                 </b-form-group>
             </b-col>
         </b-row>
-        <b-table class="mt-40 ws-noWrp table-responsive" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
+        <b-table class="mt-40 ws-noWrp table-responsive" :items="tableData" :responsive="true" :fields="tableColumns" show-empty primary-key="id"
             no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" hover no-local-sorting
             :empty-text="$t('tableNoData')">
             <template v-slot:head(check)="{ item }">

@@ -12,7 +12,7 @@
             format="yyyy-MM-dd hh:mm:ss A"
             :default-time="['00:00:00', '23:59:59']"
         />
-        <v-select v-model="shortcutValue" label="label" class="w-136 flex-shrink-0" :options="options" :clearable="false" />
+        <v-select v-model="shortcutValue" label="label" class="w-136 flex-shrink-0 flex-grow-0" :options="options" :clearable="false" />
     </div>
 </template>
 

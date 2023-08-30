@@ -267,22 +267,23 @@
                     <!-- 取整方式 -->
                     <div class="mt-12 menuGroup">
                         <LineTitle :title="$t('roundingMode')"></LineTitle>
-                        <div class="font-medium-1 my-16">{{ $t('roundingMode') }}</div>
+                        <div class="font-medium-1 my-16">{{ $t('roundingMode') }}（{{ $t('taxAmount') }}）</div>
                         <div class="font-small-4 color999">{{ $t('roundingModeRemark') }}</div>
 
-                        <div class="roundingWrp">
-                            <b-form-radio class="mt-20" v-for="(item, index) in roundingModeOptions" v-model="roundingType"
-                                :value="item.value" @change="roundingModeChange">
-                                {{ item.text }}
-                                <div class="roundingCard mt-1" header-text-variant="white"
-                                    :class="roundingCardActive == item.value ? 'roundingCardActive' : ''">
-                                    <div class="card--title">{{ item.text }}</div>
-                                    <div class="card-text">{{ item.a }}</div>
-                                    <div class="card-text">{{ item.b }}</div>
-                                    <div class="card-text">{{ item.c }}</div>
-                                </div>
-                            </b-form-radio>
-                        </div>
+                        <b-row class="mt-20">
+                            <b-col lg="3" v-for="(item, index) in roundingModeOptions" :key="index">
+                                <b-form-radio  v-model="roundingType" :value="item.value" @change="roundingModeChange">
+                                    {{ item.text }}
+                                    <div class="roundingCard mt-1" header-text-variant="white"
+                                        :class="roundingCardActive == item.value ? 'roundingCardActive' : ''">
+                                        <div class="card--title">{{ item.text }}</div>
+                                        <div class="card-text">{{ item.a }}</div>
+                                        <div class="card-text">{{ item.b }}</div>
+                                        <div class="card-text">{{ item.c }}</div>
+                                    </div>
+                                </b-form-radio>
+                            </b-col>
+                        </b-row>
                     </div>
                 </validation-observer>
             </div>
@@ -475,7 +476,7 @@ export default {
         },
         //免税开关
         feeTaxSwtichBtn(index, val) {
-            if (!val) {
+            if (val == '0') {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     title: this.$t('confirmTitle'),
@@ -614,12 +615,6 @@ export default {
 <style lang="scss" scoped>
 .menuGroup {
     padding: 2.85rem 8.5rem;
-}
-
-.roundingWrp {
-    display: grid;
-    grid-template-columns: 22rem 22rem;
-    gap: 20;
 }
 
 .roundingCard {

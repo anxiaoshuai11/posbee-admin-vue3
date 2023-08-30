@@ -1,8 +1,8 @@
 <template>
     <b-row class="py-20 m-0 headerWrp px-28">
         <b-col
-            lg="6"
-            md="6"
+            lg="3"
+            md="4"
             sm="12"
             v-if="title"
             class="d-flex align-items-center justify-content-start"
@@ -13,23 +13,32 @@
             </div>
         </b-col>
         <b-col
-            :lg="title ? 6 : 12"
-            md="6"
+            :lg="title ? 9 : 12"
+            md="8"
             sm="12"
             class="header d-flex align-items-center justify-content-end">
-            <b-button
-                v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-                variant="outline-primary"
-                @click="$emit('newMealBtn')"
-            >{{$t('addNewItem')}}
-            </b-button>
-            <b-button
-                v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-                variant="outline-primary"
-                class="ml-24 mr-24"
-                @click="$emit('selectMealBtn')"
-            >{{$t('addExistItem')}}
-            </b-button>
+            <b-dropdown right variant="link" size="sm" class="d-lg-none py-0 h-32">
+                <template #button-content>
+                    <feather-icon icon="MoreVerticalIcon" size="28" class="align-middle text-body" />
+                </template>
+                <b-dropdown-item @click="$emit('newMealBtn')">{{ $t('addNewItem') }}</b-dropdown-item>
+                <b-dropdown-item @click="$emit('selectMealBtn')">{{ $t('addExistItem') }}</b-dropdown-item>
+            </b-dropdown>
+            <div class="justify-content-end d-lg-flex d-none">
+                <b-button
+                    v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+                    variant="outline-primary"
+                    @click="$emit('newMealBtn')"
+                >{{$t('addNewItem')}}
+                </b-button>
+                <b-button
+                    v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+                    variant="outline-primary"
+                    class="ml-24 mr-24"
+                    @click="$emit('selectMealBtn')"
+                >{{$t('addExistItem')}}
+                </b-button>
+            </div>
             <div @click="$emit('sortBtn')">
                 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path

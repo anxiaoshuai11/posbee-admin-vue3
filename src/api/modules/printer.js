@@ -85,3 +85,12 @@ export function language_detail_map_key(data) {
     })
 }
 
+//测试打印查询结果
+export function order_test_print(params) {
+    return request({
+        url: 'order/test/print/save',
+        method: 'get',
+        params
+    })
+}
+
