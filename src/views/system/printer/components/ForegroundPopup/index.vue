@@ -97,14 +97,36 @@
                     })
                 })
             },
+            queryTestPrintResult(callback) {
+                let count = 0
+                let interval = null
+                interval =  setInterval(() => {
+                    count ++
+                    if(count > 3) {
+                        this.testLoading = false
+                        callback && callback()
+                        interval && clearInterval(interval)
+                    }else {
+                        //查询
+                        this.$store.dispatch('printer/testPrintResult').then((res) => {
+                            console.log('===查询订单=', res)
+                            callback && callback()
+                            interval && clearInterval(interval)
+                        })
+                    }
+                }, 3000)
+            },
             orderTestPrintFun() {
                 if(this.testLoading) {
                     return
                 }
                 this.testLoading = true
+
                 this.$store.dispatch('printer/orderTestPrintReceipt').then(() => {
-                    this.testLoading = false
                     this.$message.success()
+                    this.queryTestPrintResult(() => {
+
+                    })
                 }).catch(() => {
                     this.testLoading = false
                     this.$bus.$emit('confirmModal', {
