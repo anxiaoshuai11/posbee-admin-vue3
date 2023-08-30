@@ -476,7 +476,7 @@ export default {
         },
         //免税开关
         feeTaxSwtichBtn(index, val) {
-            if (!val) {
+            if (val == '0') {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     title: this.$t('confirmTitle'),
@@ -615,12 +615,6 @@ export default {
 <style lang="scss" scoped>
 .menuGroup {
     padding: 2.85rem 8.5rem;
-}
-
-.roundingWrp {
-    // display: grid;
-    // grid-template-columns: 22rem 22rem 22rem 22rem;
-    // gap: 20;
 }
 
 .roundingCard {
