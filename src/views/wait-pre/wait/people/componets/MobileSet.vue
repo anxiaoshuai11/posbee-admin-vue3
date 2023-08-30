@@ -100,8 +100,8 @@
                     msg: ''
                 }
                 error.check=this.peopleArr.every((item)=>{
-                    if(item.maxNum===null || item.minNum===null || item.maxNum==='' || item.minNum===''){
-                        error.msg=`【${item.tableName}】的人数范围存在空值`
+                    if(item.minNum===null || item.minNum===''){
+                        error.msg=`【${item.tableName}】的人数范围最小值不能为空`
                         return false
                     }
                     if(item.maxNum<0 || item.minNum<0){
