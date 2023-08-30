@@ -190,13 +190,12 @@ export default {
                 this.obtainType = JSON.stringify(res.obtainType)
                 this.obtainTime = res.obtainTime
                 this.redeemEnable = res.redeemEnable === 1
-                this.earnNum = res.earnNum / 100
+                this.earnNum = res.earnNum ? res.earnNum / 100 : res.earnNum
                 this.redeemNum = res.redeemNum
                 this.expireType = JSON.stringify(res.expireType)
                 this.expireTime = res.expireTime == null ? '' : format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss')
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1
 
-                console.log(res.expireTime, '获取时间', format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss'), res.expireTime);
             })
 
         },
