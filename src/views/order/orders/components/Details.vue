@@ -138,7 +138,7 @@
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
-                                <b-td>{{ smallAmount(formData) }}</b-td>
+                                <b-td>${{ smallAmount(formData) }}</b-td>
                             </b-tr>
                             <template>
                                 <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0">
