@@ -42,7 +42,7 @@
                     </div>
                 </div>
                 <div class="tableBody">
-                    <b-table bordered borderless striped hover :items="tableData" :fields="tableColumns" show-empty>
+                    <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
                         <template v-slot:cell(index)="data">
                             {{ data.index + 1 }}
                         </template>
@@ -63,7 +63,7 @@
                         </template>
                         <template #cell(mealAmount)="{ item }">
                             ${{Number(item.mealAmount/100).toFixed(2)}}
-                        </template>
+                        </template>l
                         <template #cell(modifierAmount)="{ item }">
                             ${{Number(item.modifierAmount/100).toFixed(2)}}
                         </template>
@@ -127,9 +127,10 @@ export default {
                 {
                     key: 'menuGroupName',
                     label: this.$t('initMenuGroup'),
-                    thStyle: {
-                        width: '300px'
-                    }
+                    thClass: 'w-lg-112'
+                    // thStyle: {
+                    //     width: '300px'
+                    // }
                 },
                 {
                     key: 'unitPrice',
@@ -218,7 +219,7 @@ export default {
 
 </script>
 
-<style>
+<style lang="scss">
 .wrapper {
     width: 100%;
     height: calc(100vh - 140px);

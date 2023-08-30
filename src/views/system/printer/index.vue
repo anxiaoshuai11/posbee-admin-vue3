@@ -30,9 +30,11 @@
                 <div v-else class="text-danger">{{ $t('notRelated') }}</div>
             </template>
             <template #cell(actions)="{item}">
-                <b-button variant="flat-primary" class="p-0" @click="copyFun(item.id)">{{$t('copy')}}</b-button>
-                <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{$t('edit')}}</b-button>
-                <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item.id)">{{$t('delete')}}</b-button>
+                <div class="ws-noWrp">
+                    <b-button variant="flat-primary" class="p-0" @click="copyFun(item.id)">{{$t('copy')}}</b-button>
+                    <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{$t('edit')}}</b-button>
+                    <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item.id)">{{$t('delete')}}</b-button>
+                </div>
             </template>
         </b-table>
         <!--新建打印方案-->
@@ -71,7 +73,7 @@
         },
         data() {
             this.tableColumns = [
-                {key: 'name', label: this.$t('printPlanName'), width: '100px'},
+                {key: 'name', label: this.$t('printPlanName')},
                 {key: 'typeText', label: this.$t('planType')},
                 {key: 'dingStyleIdsText', label: this.$t('eatWay')},
                 {key: 'receiptText', label: this.$t('involvedReceipts')},

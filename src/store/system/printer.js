@@ -125,9 +125,9 @@ export default {
         testPrintResult() {
             return new Promise((resolve, reject) => {
                 order_test_print({orderId: 0}).then(res => {
-                    resolve()
+                    resolve(res)
                 }).catch(err => {
-                    reject()
+                    reject(err)
                 })
             })
         }
