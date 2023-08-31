@@ -2,7 +2,7 @@
     <div class="default-card p-40 mt-12">
         <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('modifierName')}}</div>
         <b-row>
-            <b-col lg="6" md="12" sm="12">
+            <b-col xl="8" lg="10" md="12" sm="12">
                 <b-table
                     v-show="sortList && sortList.length"
                     ref="dragTable"

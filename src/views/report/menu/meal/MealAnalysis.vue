@@ -64,7 +64,7 @@
                         <span class="color695AFF pl-8">{{ this.resultData.totalSaleNum }}</span>
                     </div>
                 </div>
-                <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty
+                <b-table bordered borderless responsive :items="tableData" :fields="tableColumns" show-empty
                          :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting @sort-changed="sortingChanged">
                     <template v-slot:cell(index)="data">
                         {{ data.index + 1 }}

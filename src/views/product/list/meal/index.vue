@@ -40,7 +40,7 @@
             <template v-slot:head(usableSaleNum)="{ item }">
                 <div class="d-flex">
                     <span>{{ $t('todayCanUse') }}</span>
-                    <div id="sale-num-tip" class="popover-icon ml-8"></div>
+                    <div><div id="sale-num-tip" class="popover-icon ml-8"></div></div>
                 </div>
             </template>
             <template v-slot:head(actions)="{ item }">

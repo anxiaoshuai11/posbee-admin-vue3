@@ -1,10 +1,18 @@
 <template>
   <div>
     <!-- class="table_1" -->
-    <b-table :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
+    <b-table :items="tableData" responsive :fields="defaultColumns" show-empty primary-key="id"
       class="ws-noWrp" :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting>
-      <template v-slot:head(check)="{ item }">
+      <template v-slot:head(check)>
         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+      </template>
+      <template v-slot:head(actions)>
+        <div class="d-flex justify-content-between algin-items-center">
+          <span class="mr-1">{{ $t('actions') }}</span>
+          <TableSet :headerType="4" :defaultColumns="tableColumns" 
+            @change="(val) => defaultColumns = val">
+          </TableSet>
+        </div>
       </template>
       <template #cell(check)="{ item }">
         <b-form-checkbox v-model="tableChecked" :value="item.orderId"></b-form-checkbox>
@@ -109,10 +117,10 @@ export default {
     showTipCallBack
   },
   props: {
-    tableColumns: {
-      type: Array,
-      dafault: () => []
-    },
+    // tableColumns: {
+    //   type: Array,
+    //   dafault: () => []
+    // },
     tableData: {
       type: Array,
       default: () => []
@@ -125,6 +133,22 @@ export default {
   mixins: [orderAllStatus, tableCheck],
   data() {
     return {
+      tableColumns: [
+        { key: 'check', label: '', i18Label: '' },
+        { key: 'createTime', label: this.$t('timeofOrder'), i18Label: 'timeofOrder', sortable: true, active: true },
+        { key: 'orderSort', label: this.$t('number'), i18Label: 'number', sortable: true, active: true },
+        { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: false },
+        { key: 'userInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
+        { key: 'mealName', label: this.$t('mealName'), i18Label: 'mealName', active: false },
+        { key: 'totalAmount', label: this.$t('total'), i18Label: 'total', sortable: true, active: true },
+        { key: 'orderType', label: this.$t('eatWay'), i18Label: 'eatWay', active: true },
+        { key: 'orderWay', label: this.$t('orderWay'), i18Label: 'orderWay', active: true },
+        { key: 'orderStatus', label: this.$t('orderStatus'), i18Label: 'orderStatus', active: true },
+        { key: 'payType', label: this.$t('paymentMethods'), i18Label: 'paymentMethods', active: true },
+        { key: 'note', label: this.$t('remark'), i18Label: 'remark', active: false },
+        { key: 'actions', label: this.$t('actions'), i18Label: 'actions' },
+      ],
+      defaultColumns: [],
       isShowDialog: false,
       tableChecked: [],
       pagination: {
@@ -149,9 +173,10 @@ export default {
     sortDesc(newVal) {
       let orderby = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`
       this.$bus.$emit('updateOrderList', undefined, orderby)
-    },
+    }
   },
   mounted() {
+    this.defaultColumns = [...this.tableColumns]
     this.$store.commit('order/SET_infoData_POPUP', { visible: false })
   },
   methods: {

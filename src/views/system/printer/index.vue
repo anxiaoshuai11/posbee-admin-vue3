@@ -22,7 +22,7 @@
             :empty-text="$t('tableNoData')"
         >
             <template #cell(name)="{item}">
-                <div class="w-280 word-break">{{item.name}}</div>
+                <div class="w-184 word-break">{{item.name}}</div>
                 <div v-if="item.printerIp" class="color999">
                     <div v-if="item.type === 1">{{item.deviceName}}</div>
                     <div>{{item.printerIp}}</div>

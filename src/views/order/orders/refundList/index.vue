@@ -3,7 +3,7 @@
         <div class="w-100">
             <SubTitle :title="$t('refundList')"></SubTitle>
         </div>
-        <div class="defalut-card pb-24 mt-1">
+        <div class="defalut-card mt-1">
 
             <!-- search -->
             <b-form class="px-40 pt-20">
@@ -88,7 +88,7 @@
             </b-form>
             <!-- table -->
             <div class="mt-20">
-                <b-table :items="tableData" :responsive="true" :fields="tableColumns" show-empty primary-key="id"
+                <b-table :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
                     hover :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc"
                     no-local-sorting>
                     <template v-slot:head(check)="{ item }">
@@ -101,7 +101,7 @@
                         <div class="d-flex justify-content-between algin-items-center">
                             <span class="mr-1">{{ $t('actions') }}</span>
                             <TableSet :headerType="5" :defaultColumns="defaultColumns"
-                                @change="(val) => tableColumns = val">
+                                @change="(val) => tableColumns = val" style="right:10px">
                             </TableSet>
                         </div>
                     </template>
@@ -118,10 +118,10 @@
                         <small class="color999" v-if="data.item.mobile">+{{ data.item.mobile }}</small>
                     </template>
                     <template #cell(refundStatus)="{ item }">
-                        {{ selectDictLabel(refundOPtions, item.refundStatus) }}
+                        <div>{{ selectDictLabel(refundOPtions, item.refundStatus) }}</div>
                     </template>
                     <template #cell(refundType)="{ item }">
-                        {{ selectDictLabel(payTypeOption, item.refundType) }}
+                        <div>{{ selectDictLabel(payTypeOption, item.refundType) }}</div>
                     </template>
                     <template #cell(refundAmount)="{ item }">
                         <div class="ws-noWrp">$ {{ item.refundAmount / 100 }}</div>

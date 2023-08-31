@@ -6,7 +6,7 @@
                 <b-button size="md" variant="primary" @click="handleExport">{{ $t('export') }}</b-button>
             </div>
         </div>
-        <div class="default-card pb-24 mt-1">
+        <div class="default-card mt-1">
 
 
             <b-form class="px-40 pt-20">
@@ -83,18 +83,18 @@
                 </b-row>
             </b-form>
 
-            <div class="orderList">
-                <div class="d-flex justify-content-end algin-items-center mr-2 mb-1 orderList--header">
+            <div class="orderList mt-20">
+                <!-- <div class="d-flex justify-content-end algin-items-center mr-2 mb-1 orderList--header"> -->
                     <!-- <b-tabs>
                     <b-tab :title-item-class="['w-lg-120', 'w-md-112', 'w-sm-90']" :title="item.title" :active="item.active"
                         v-for="(item, index) in statusTabs" :key="index" @click="changeTableTab(index)">
                     </b-tab> 本期不需要
                 </b-tabs> -->
-                    <TableSet :headerType="4" :defaultColumns="defaultColumns" @change="(val) => tableColumns = val">
-                    </TableSet>
+                    <!-- <TableSet :headerType="4" :defaultColumns="defaultColumns" @change="(val) => tableColumns = val">
+                    </TableSet> -->
 
-                </div>
-                <AllistTable :tableColumns="tableColumns" :tableData.sync="tableData" :totalRows="totalRows"></AllistTable>
+                <!-- </div> -->
+                <AllistTable :tableData.sync="tableData" :totalRows="totalRows"></AllistTable>
             </div>
         </div>
     </div>
@@ -123,23 +123,9 @@ export default {
             //     { status: '1', title: '在线点餐', active: false },
             //     { status: '2', title: '门店POS点餐', active: false },
             // ],
-            tableColumns: [
-                { key: 'check', label: '', i18Label: '' },
-                { key: 'createTime', label: this.$t('timeofOrder'), i18Label: 'timeofOrder', sortable: true, active: true },
-                { key: 'orderSort', label: this.$t('number'), i18Label: 'number', sortable: true, active: true },
-                { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: false },
-                { key: 'userInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
-                { key: 'mealName', label: this.$t('mealName'), i18Label: 'mealName', active: false },
-                { key: 'totalAmount', label: this.$t('total'), i18Label: 'total', sortable: true, active: true },
-                { key: 'orderType', label: this.$t('eatWay'), i18Label: 'eatWay', active: true },
-                { key: 'orderWay', label: this.$t('orderWay'), i18Label: 'orderWay', active: true },
-                { key: 'orderStatus', label: this.$t('orderStatus'), i18Label: 'orderStatus', active: true },
-                { key: 'payType', label: this.$t('paymentMethods'), i18Label: 'paymentMethods', active: true },
-                { key: 'note', label: this.$t('remark'), i18Label: 'remark', active: false },
-                { key: 'actions', label: this.$t('actions'), i18Label: 'actions' },
-            ],
+            
             tableData: [],
-            defaultColumns: [],
+            
             totalRows: 0,
             activeIndex: 0,
             // 订单状态
@@ -194,7 +180,6 @@ export default {
         }
     },
     mounted() {
-        this.defaultColumns = this.tableColumns
         this.getOrderList()
         let routerMobile = this.$route.params?.mobile
         this.keyword = routerMobile

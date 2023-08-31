@@ -58,7 +58,6 @@
             <!--开始日期 /结束日期 -->
             <el-date-picker
               v-model="datePicker"
-              style="width: 480px"
               type="datetimerange"
               align="right"
               :start-placeholder="$t('startDate')"
@@ -339,7 +338,7 @@
     &--tableCard {
       width: 100%;
       background-color: #ffffff;
-      padding: 20px 0;
+      padding: 20px 0 0;
 
       &--header {
         width: 100%;
