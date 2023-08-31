@@ -118,7 +118,7 @@ export default {
                     error.msg=this.langReplace(this.$t('peopleRangeErrorText2'),item.tableName)
                     return false
                 }
-                if(item.maxNum<item.minNum){
+                if(item.maxNum<item.minNum && item.maxNum){
                     error.msg=this.langReplace(this.$t('peopleRangeErrorText3'),item.tableName)
                     return false
                 }
