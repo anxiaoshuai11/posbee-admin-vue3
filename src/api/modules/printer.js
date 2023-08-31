@@ -69,11 +69,11 @@ export function printing_all_meal_list(merchantId) {
 }
 
 //打印测试小票/order/test/print/receipt
-export function order_test_print_receipt(params) {
+export function order_test_print_receipt(data) {
     return request({
         url: `order/test/print/receipt`,
-        method: 'get',
-        params
+        method: 'post',
+        data
     })
 }
 //获取商家keyId对应的配置language/detail/map/key

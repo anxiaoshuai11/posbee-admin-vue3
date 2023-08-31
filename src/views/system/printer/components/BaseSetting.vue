@@ -428,8 +428,7 @@
                     let languageIds = JSON.stringify(this.language.map(item => {
                         return item.id
                     }))
-                    //保存数据
-                    this.$store.commit('printer/SUBMIT_PARAMS', {
+                    let params = {
                         id: this.schemeDetail.id,
                         //就餐方式ids
                         dingStyleIds,
@@ -441,8 +440,10 @@
                         type: schemeType?.value,
                         // printerType: 1,
                         printerIp: this.schemeDetail.printerIp
-                    })
-                    callback && callback()
+                    }
+                    //保存数据
+                    this.$store.commit('printer/SUBMIT_PARAMS', params)
+                    callback && callback(params)
                 })
             },
             deleteLanguageFun(index) {
