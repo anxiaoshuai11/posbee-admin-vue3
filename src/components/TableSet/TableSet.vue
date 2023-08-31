@@ -112,7 +112,6 @@
                         if (!this.headerType) {
                             return
                         }
-
                         // update_table_header({
                         //   htmlJson: '',
                         //   merchantId: this.userInfo.merchantId,
@@ -138,7 +137,6 @@
                         })
                         this.columnsArr = JSON.parse(JSON.stringify(columns))
                         this.filterColumns = JSON.parse(JSON.stringify(columns))
-
                         this.$nextTick(() => {
                             let newArr = columns.filter(item => item.active)
                             //还原数组
