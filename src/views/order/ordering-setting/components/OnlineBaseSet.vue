@@ -24,7 +24,7 @@
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">{{ langSwitchEnable ? $t('selectedLang') : $t('defaultLang') }}</div>
                 <b-form-group class="w-160 mt-1">
-                    <v-select style="min-width: 12rem" v-model="language" label="name" :options="langueOptions"
+                    <v-select style="min-width: 13rem" v-model="language" label="name" :options="langueOptions"
                         :clearable="true" v-show="!langSwitchEnable" :placeholder="$t('selectLangPlease')"></v-select>
 
                     <b-form-tags style="min-width: 14rem" no-outer-focus v-show="langSwitchEnable">
@@ -294,7 +294,7 @@ export default {
                         return item.id === langObjct.id
                     })
                 }
-                this.homeFileList = homePageImg ?  [{ url: homePageImg }] : []
+                this.homeFileList = homePageImg ? [{ url: homePageImg }] : []
                 this.orderFileList = orderPageImg ? [{ url: orderPageImg }] : []
 
             }).catch(err => {
@@ -517,6 +517,15 @@ export default {
 
     span {
         line-height: 1.28rem;
+    }
+}
+
+::v-deep .v-select {
+    border: 1px solid #000;
+
+    input::placeholder {
+        font-size: 12px;
+
     }
 }
 </style>
