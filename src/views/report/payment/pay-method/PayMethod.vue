@@ -3,7 +3,7 @@
         <MaskMenu :options="menuOptions"/>
         <div class="w-full">
             <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
-                <SubTitle :title="$t('paymentMethod')" back-router="report"></SubTitle>
+                <SubTitle :title="$t('paymentMethods')" back-router="report"></SubTitle>
                 <el-button type="success" @click="exportPayMethod">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
@@ -225,7 +225,7 @@ export default {
             }
             export_report_pay_type(params)
                 .then(response => {
-                    exportFileFun(response, `${this.$t('paymentMethod')}.xlsx`)
+                    exportFileFun(response, `${this.$t('paymentMethods')}.xlsx`)
                 })
         },
         getPaymentData() {

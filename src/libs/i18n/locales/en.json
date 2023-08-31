@@ -259,7 +259,7 @@
   "customerContacts": "Customer Information",
   "customerEnterPlaceholder": "Please enter the customer’s name, phone number and email address in the following format:\\n\n1.Fill in the phone number in “()”, for example: Lucy(+122554545454)\\n\n2.Separate different customers with “,”, for example: Lucy(+122554545454), Lili(+1666666666)",
   "startConversation": "Start Conversation",
-  "contact": "Contacts",
+  "contacts": "Contacts",
   "enterYourMessage": "Enter your message",
   "upload": "Upload",
   "merchantInformation": "Merchant Information",
