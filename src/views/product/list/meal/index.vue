@@ -231,6 +231,7 @@ export default {
             this.getMealPage()
         },
         editFun(item) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.id,
@@ -238,6 +239,7 @@ export default {
             })
         },
         copyFun(item){
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.id,
@@ -249,6 +251,7 @@ export default {
             this.$refs.UsageModal.visible = true
         },
         deleteFun(ids) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             ids = ids || this.tableChecked
             this.checkEmptyMsg(ids, () => {
                 this.$bus.$emit('confirmModal', {

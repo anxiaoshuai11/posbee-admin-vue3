@@ -413,7 +413,7 @@ export default {
         },
 
         refundRetry(val) {
-
+            if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
                 merchantId: this.userInfo.merchantId,
                 refundId: val.refundId

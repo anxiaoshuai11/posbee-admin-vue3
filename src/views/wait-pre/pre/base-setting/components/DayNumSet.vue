@@ -37,6 +37,7 @@
     },
     methods: {
       limitSave() {
+        if(this.$permissionIntercept(this.$route.name)) return
         if(!String(this.availableDay).trim()) {
           return
         }

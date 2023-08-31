@@ -8,6 +8,7 @@
       <b-form-checkbox
         :checked="onlineEnable"
         name="check-button"
+        v-permiss="$route.name"
         switch
         inline
         @change="onlinePreChange"
@@ -24,6 +25,7 @@
           <b-form-checkbox
             :checked="onlineVerifyEnable"
             name="check-button"
+            v-permiss="$route.name"
             switch
             inline
             @change="authenticationChange"
@@ -40,6 +42,7 @@
           <b-form-checkbox
             :checked="onlineRemarkEnable"
             name="check-button"
+            v-permiss="$route.name"
             switch
             inline
             @change="remarkChange"
@@ -78,6 +81,7 @@
           class="ml-1"
           :checked="mobileLimitEnable"
           name="check-button"
+          v-permiss="$route.name"
           switch
           inline
           @change="mobileLimitEnableChange"
@@ -150,6 +154,7 @@
     },
     methods: {
       onlinePreChange(val) {
+        if(this.$permissionIntercept(this.$route.name)) return
         const {merchantId} = this.userInfo
         set_online_enable(merchantId).then(() => {
           this.$message.success()
@@ -158,6 +163,7 @@
         })
       },
       authenticationChange(val) {
+        if(this.$permissionIntercept(this.$route.name)) return
         const {merchantId} = this.userInfo
         set_online_verify_enable(merchantId).then(() => {
           this.$message.success()
@@ -166,6 +172,7 @@
         })
       },
       remarkChange() {
+        if(this.$permissionIntercept(this.$route.name)) return
         const {merchantId} = this.userInfo
         set_online_remark_enable(merchantId).then(() => {
           this.$message.success()
@@ -174,6 +181,7 @@
         })
       },
       preShowSave() {
+        if(this.$permissionIntercept(this.$route.name)) return
         const {preShow} = this
         let obj = this.preOption.find(item => item.value === preShow.value)
         set_show_reservation_enable({
@@ -184,9 +192,11 @@
         })
       },
       mobileLimitEnableChange(val) {
+        if(this.$permissionIntercept(this.$route.name)) return
         this.mobileLimitEnable = val
       },
       limitNumSave() {
+        if(this.$permissionIntercept(this.$route.name)) return
         if(!this.limitNum.trim()) {
           return
         }

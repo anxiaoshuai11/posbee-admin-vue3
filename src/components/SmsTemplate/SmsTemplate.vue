@@ -5,6 +5,7 @@
       <b-form-checkbox
         v-show="showSwitch"
         v-model="switchChecked"
+        v-permiss="$route.name"
         name="check-button"
         switch
         inline
@@ -153,6 +154,7 @@
     },
     methods: {
       saveFun() {
+        if (this.$permissionIntercept(this.$route.name)) return
         const {smsId, switchChecked} = this
         this.$emit('saveBtn', {smsId, switchChecked, ...this.SMS})
       },
@@ -160,6 +162,7 @@
         this.SMS = val
       },
       switchChange(val) {
+        if (this.$permissionIntercept(this.$route.name)) return
         this.$emit('switchChange', {smsId: this.smsId, switch: val})
       }
     }

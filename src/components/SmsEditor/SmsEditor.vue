@@ -130,6 +130,7 @@
         this.editorHTML = this.$refs['contentWrp'].innerHTML
       },
       addVariableFun(item) {
+        if (this.$permissionIntercept(this.$route.name)) return
         this.$nextTick(() => {
           setTimeout(() => {
             const {editorHTML, cursor} = this
@@ -146,6 +147,7 @@
         })
       },
       editorClickFun(e) {
+        if (this.$permissionIntercept(this.$route.name)) return
         const {dataset} = e.target
         //是否是删除变量
         if(dataset?.delete) {

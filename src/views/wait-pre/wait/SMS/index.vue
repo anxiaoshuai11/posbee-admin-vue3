@@ -94,6 +94,7 @@
             <b-form-checkbox
               v-model="seatTimeSwitch"
               name="check-button"
+              v-permiss="$route.name"
               switch
               inline
               @change="(val) => switchChange(val,'seatTime')"
@@ -269,6 +270,7 @@
       },
       //开关
       switchChange(val, type) {
+        if (this.$permissionIntercept(this.$route.name)) return
         const {merchantId} = this.userInfo
         if(type === 'takeNum') {
           wait_sms_invite(merchantId).then(() => {
