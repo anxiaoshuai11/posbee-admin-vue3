@@ -15,7 +15,10 @@
                     <!-- Logo & Text -->
                     <li class="nav-item mr-auto">
                         <b-link class="navbar-brand" to="/">
-                            <b-img :src="appLogoImage" alt="appName" height="28" />
+                            <div class="admin-logo">
+                                <b-img :src="appLogoImage" alt="appName" />
+                            </div>
+                            <!-- height="26" -->
                         </b-link>
                     </li>
 
@@ -161,5 +164,14 @@ export default {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.admin-logo{
+    width: 114px;
+    margin-left: 11px;
+    img{
+        width: 100%;
+        height: 100%;
+    }
 }
 </style>
