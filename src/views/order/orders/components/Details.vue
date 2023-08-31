@@ -55,14 +55,14 @@
                 <b-col cols="12" v-if="formData.orderType === 3 || formData.orderType === 4">
                     <b-form-group :label="$t('cancatInfo')" :label-cols-md="colsMd">
                         <div class="mt-half" v-if="formData.username || formData.mobile">
-                            {{ formData.username }}(+ {{ formData.mobile }})</div>
+                            {{ formData.username }}(+1 {{ formData.mobile }})</div>
                         <div class="mt-half" v-else>----</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderType === 2">
                     <b-form-group :label="$t('harvestInfo')" :label-cols-md="colsMd">
                         <div class="mt-half"> {{ formData.address }}</div>
-                        <div class="mt-half" v-if="formData.username || formData.mobile"> {{ formData.username }}(+ {{
+                        <div class="mt-half" v-if="formData.username || formData.mobile"> {{ formData.username }}(+1 {{
                             formData.mobile }})</div>
                     </b-form-group>
                 </b-col>
