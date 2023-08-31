@@ -111,15 +111,15 @@ export default {
             }
             error.check=this.peopleArr.every((item)=>{
                 if(item.minNum===null || item.minNum===''){
-                    error.msg=`【${item.tableName}】的人数范围最小值不能为空`
+                    error.msg=this.langReplace(this.$t('peopleRangeErrorText1'),item.tableName)
                     return false
                 }
                 if(item.maxNum<0 || item.minNum<0){
-                    error.msg=`【${item.tableName}】的人数范围存在负值`
+                    error.msg=this.langReplace(this.$t('peopleRangeErrorText2'),item.tableName)
                     return false
                 }
                 if(item.maxNum<item.minNum){
-                    error.msg=`【${item.tableName}】的人数范围最大值小于最小值`
+                    error.msg=this.langReplace(this.$t('peopleRangeErrorText3'),item.tableName)
                     return false
                 }
                 return true

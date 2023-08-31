@@ -1297,6 +1297,9 @@
     "changeAndReanew":"我已修改，重新上传文件",
     "ignoreTips":"如果您选择忽略以上错误要继续上传，可能会出现部分数据导入失败或者Excel表中的内容存在差异。",
     "enterAddress":"输入地点",
-    "incoSuccessAndlogin":"注册成功,请登录"
+    "incoSuccessAndlogin":"注册成功,请登录",
+    "peopleRangeErrorText1": "【{xx}】的人数范围最小值不能为空",
+    "peopleRangeErrorText2": "【{xx}】的人数范围存在负值",
+    "peopleRangeErrorText3": "【{xx}】的人数范围最大值小于最小值"
 }
 
