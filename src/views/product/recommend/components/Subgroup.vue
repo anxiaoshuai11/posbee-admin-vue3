@@ -140,12 +140,14 @@
                 })
             },
             editFun(menuId) {
+                if (this.$permissionIntercept(this.$route.name)) return;
                 this.$store.commit('groupList/SET_ACTION_POPUP', {
                     visible: true,
                     menuId
                 })
             },
             deleteFun(ids, level) {
+                if (this.$permissionIntercept(this.$route.name)) return;
                 const {merchantDetail} = this
                 this.$bus.$emit('confirmModal', {
                     visible: true,
@@ -229,6 +231,7 @@
             },
             //管理子分组
             manageGroupFun() {
+                if (this.$permissionIntercept(this.$route.name)) return;
                 this.$store.commit('groupList/SET_ACTION_POPUP', {
                     visible: true,
                     menuId: this.curTableGroup.menuId,

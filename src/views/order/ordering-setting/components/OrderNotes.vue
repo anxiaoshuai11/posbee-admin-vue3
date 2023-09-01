@@ -72,7 +72,7 @@ export default {
             return tag.length < 50
         },
         saveNoteBtn() {
-
+            if (this.$permissionIntercept(this.$route.name)) return;
             let arr1 = this.fastNoteOption
             let arr2 = this.fastNoteOptionVOList
             let tags = this.trans(arr1, arr2)

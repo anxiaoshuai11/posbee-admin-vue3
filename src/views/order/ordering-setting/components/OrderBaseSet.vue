@@ -97,6 +97,7 @@ export default {
         },
         //保存单号
         saveIntervalBtn() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
                 startNum: Number(this.propertyPrarms.startNum),
                 merchantId: this.userInfo.merchantId
@@ -119,6 +120,7 @@ export default {
 
         //预计取餐时间
         saveTakePackTime() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
                 estimatesTime: this.propertyPrarms.estimatesTime,
                 merchantId: this.userInfo.merchantId
@@ -129,6 +131,7 @@ export default {
         },
         //自动接单
         saveAutoAccept() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
                 autoAccept: this.propertyPrarms.autoAccept,
                 merchantId: this.userInfo.merchantId

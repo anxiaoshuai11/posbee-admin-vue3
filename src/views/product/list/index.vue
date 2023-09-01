@@ -4,10 +4,10 @@
             <SubTitle :title="$t('menuManageList')"></SubTitle>
             <div>
                 <b-button size="md" variant="primary"
-                    @click="$refs.ImportExportPopup.visible = true">{{ $t('importAndExport') }}
+                    @click="ImportExport">{{ $t('importAndExport') }}
                 </b-button>
                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" class="ml-20"
-                    @click.stop="$refs.EffectiveDate.visible = true">
+                    @click.stop="releaseFun">
                     <div>{{ $t('publishUpdate') }} <span>{{ publiceTime }}</span></div>
                 </b-button>
             </div>
@@ -18,14 +18,14 @@
                     <b-dropdown @click="addNewMenuFun" right split :text="$t('addNew')" variant="primary" size="sm" class="d-lg-none py-0 h-32">
                         <b-dropdown-item @click="$refs.Menu.sortVisible = true">{{ $t('sortManager') }}</b-dropdown-item>
                         <b-dropdown-divider></b-dropdown-divider>
-                        <b-dropdown-item @click="$refs.Menu.deleteFun()">{{ $t('delete') }}</b-dropdown-item>
+                        <b-dropdown-item @click="deleteFun('Menu')">{{ $t('delete') }}</b-dropdown-item>
                     </b-dropdown>
                     <div class="justify-content-end d-lg-flex d-none">
                         <b-button @click="$refs.Menu.sortVisible = true" class="resetBtn cancel-btn py-0 h-32"
                             variant="outline-primary">
                             {{ $t('sortManager') }}
                         </b-button>
-                        <b-button @click="$refs.Menu.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 mt-md-8"
+                        <b-button @click="deleteFun('Menu')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 mt-md-8"
                             variant="outline-primary">
                             {{ $t('delete') }}
                         </b-button>
@@ -38,15 +38,15 @@
                 </template>
                 <template slot="right" v-if="activeIndex === 1">
                     <b-dropdown @click="addMenuGroupFun" right split :text="$t('addNewMenuGroup')" variant="primary" size="sm" class="d-lg-none py-0 h-32">
-                        <b-dropdown-item @click="$refs.Group.updateChannelFun()">{{ $t('updateOrdering') }}</b-dropdown-item>
+                        <b-dropdown-item @click="updateChannelFun('Group')">{{ $t('updateOrdering') }}</b-dropdown-item>
                         <b-dropdown-divider></b-dropdown-divider>
-                        <b-dropdown-item @click="$refs.Group.deleteFun()">{{ $t('delete') }}</b-dropdown-item>
+                        <b-dropdown-item @click="deleteFun('Group')">{{ $t('delete') }}</b-dropdown-item>
                     </b-dropdown>
                     <div class="justify-content-end d-lg-flex d-none">
-                        <b-button @click="$refs.Group.updateChannelFun()" class="resetBtn cancel-btn py-0 h-32"
+                        <b-button @click="updateChannelFun('Group')" class="resetBtn cancel-btn py-0 h-32"
                             variant="outline-primary">{{ $t('updateOrdering') }}
                         </b-button>
-                        <b-button @click="$refs.Group.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 mt-md-8"
+                        <b-button @click="deleteFun('Group')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 mt-md-8"
                             variant="outline-primary">{{ $t('delete') }}
                         </b-button>
                         <b-button @click="addMenuGroupFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center mt-md-8"
@@ -58,21 +58,21 @@
                 </template>
                 <template slot="right" v-if="activeIndex === 2">
                     <b-dropdown @click="addMealFun" right split :text="$t('addNewMeal')" variant="primary" size="sm" class="d-lg-none py-0 h-32">
-                        <b-dropdown-item @click="$refs.Meal.editTaxFun()">{{ $t('taxChannge') }}</b-dropdown-item>
-                        <b-dropdown-item @click="$refs.Meal.editDescriptionFun()">{{ $t('updateDes') }}</b-dropdown-item>
+                        <b-dropdown-item @click="editTaxFun('Meal')">{{ $t('taxChannge') }}</b-dropdown-item>
+                        <b-dropdown-item @click="editDescriptionFun('Meal')">{{ $t('updateDes') }}</b-dropdown-item>
                         <b-dropdown-divider></b-dropdown-divider>
-                        <b-dropdown-item @click="$refs.Meal.deleteFun()">{{ $t('delete') }}</b-dropdown-item>
+                        <b-dropdown-item @click="deleteFun('Meal')">{{ $t('delete') }}</b-dropdown-item>
                     </b-dropdown>
                     <div class="justify-content-end d-lg-flex d-none">
-                        <b-button @click="$refs.Meal.editTaxFun()" class="resetBtn cancel-btn py-0 h-32"
+                        <b-button @click="editTaxFun('Meal')" class="resetBtn cancel-btn py-0 h-32"
                             variant="outline-primary">
                             {{ $t('taxChannge') }}
                         </b-button>
-                        <b-button @click="$refs.Meal.editDescriptionFun()" class="resetBtn cancel-btn py-0 h-32 ml-20 mt-md-8"
+                        <b-button @click="editDescriptionFun('Meal')" class="resetBtn cancel-btn py-0 h-32 ml-20 mt-md-8"
                             variant="outline-primary">
                             {{ $t('updateDes') }}
                         </b-button>
-                        <b-button @click="$refs.Meal.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 mt-md-8"
+                        <b-button @click="deleteFun('Meal')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 mt-md-8"
                             variant="outline-primary">{{ $t('delete') }}
                         </b-button>
                         <b-button @click="addMealFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center mt-md-8"
@@ -83,10 +83,10 @@
                 </template>
                 <template slot="right" v-if="activeIndex === 3">
                     <b-dropdown @click="addChargingFun" right split :text="$t('addModifier')" variant="primary" size="sm" class="d-lg-none py-0 h-32">
-                        <b-dropdown-item @click="$refs.Charging.deleteFun()">{{ $t('delete') }}</b-dropdown-item>
+                        <b-dropdown-item @click="deleteFun('Charging')">{{ $t('delete') }}</b-dropdown-item>
                     </b-dropdown>
                     <div class="justify-content-end d-lg-flex d-none">
-                        <b-button @click="$refs.Charging.deleteFun()" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
+                        <b-button @click="deleteFun('Charging')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32"
                             variant="outline-primary">{{ $t('delete') }}
                         </b-button>
                         <b-button @click="addChargingFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center mt-md-8"
@@ -175,24 +175,55 @@ export default {
         this.$bus.$off('updatePublishTime')
     },
     methods: {
+        // 进出口
+        ImportExport() {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$refs.ImportExportPopup.visible = true
+        },
+        // 发布
+        releaseFun() {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$refs.EffectiveDate.visible = true
+        },
+        // 删除 
+        deleteFun(refName) {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$refs[refName].deleteFun()
+        },
+        updateChannelFun(refName) {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$refs[refName].updateChannelFun()
+        },
+        editTaxFun(refName) {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$refs[refName].editTaxFun()
+        },
+        editDescriptionFun(refName) {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$refs[refName].editDescriptionFun()
+        },
         //新建菜单
         addNewMenuFun() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('menuList/SET_ACTION_POPUP', {
                 visible: true
             })
         },
         //新建菜单分组
         addMenuGroupFun() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('groupList/SET_ACTION_POPUP', {
                 visible: true
             })
         },
         addChargingFun() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('chargingList/SET_ACTION_POPUP', {
                 visible: true
             })
         },
         addMealFun() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true
             })

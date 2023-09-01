@@ -91,6 +91,7 @@
             <b-form-checkbox
               v-model="seatAfterSwitch"
               name="check-button"
+              v-permiss="$route.name"
               switch
               inline
               @change="(val) => switchChangeFun(val,'seatAfter')"
@@ -125,6 +126,7 @@
         <div class="mr-20 color333">{{$t('advanceWarning')}}</div>
         <b-form-checkbox
           name="check-button"
+          v-permiss="$route.name"
           v-model="remindSwitch"
           switch
           inline
@@ -375,6 +377,7 @@
         })
       },
       switchChangeFun(val, type) {
+        if(this.$permissionIntercept(this.$route.name)) return
         const {merchantId} = this.userInfo
         if(type === 'addAuto') {
 
@@ -501,6 +504,7 @@
         this.twoWayCancel = val
       },
       remindSaveBtn() {
+        if(this.$permissionIntercept(this.$route.name)) return
         let advanceFifteenMin = 0
         let advanceOneHour = 0
         let advanceSixHour = 0

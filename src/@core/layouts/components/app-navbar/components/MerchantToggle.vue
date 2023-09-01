@@ -13,6 +13,7 @@
 
 <script>
     import {setLastMerchant, getMerchantDetail} from '@/api/modules/merchant'
+    import {getFunctionSwitch} from '@/api/modules/permission'
     import {
         BNavbarNav,
         BNavItem,
@@ -97,6 +98,8 @@
                     this.$store.commit('user/UPDATE_SENDSMSNUM', sendSmsNum)
                     //保存店铺详情
                     this.$store.commit('user/SET_MERCHANT_DETAIL', res)
+                    this.getFunctionSwitch(this.merchantId)
+
                 })
             },
             toggleMerchant() {
@@ -118,6 +121,15 @@
                     //保存店铺详情
                     this.$store.commit('user/SET_MERCHANT_DETAIL', res)
                     window.location.reload()
+                }
+            },
+            // 获取功能开关
+            async getFunctionSwitch(merchantId) {
+                const res = await getFunctionSwitch(merchantId)
+                if (res) {
+                    //保存功能开关权限
+                    this.$store.commit('user/SET_SWITCH_PERMISSION', res)
+                    localStorage.setItem('SWITCH_PERMISSION', JSON.stringify(res))
                 }
             }
         },

@@ -260,6 +260,7 @@ export default {
         //     })
         // },
         handleExport() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             let params = {
                 endTime: this.endTime,
                 keyword: this.keyword,

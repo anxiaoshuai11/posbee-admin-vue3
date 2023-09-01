@@ -1,7 +1,7 @@
 import {language_list} from '@/api/modules/language'
 import {
     printing_detail,
-    order_test_print_receipt,
+
     language_detail_map_key,
     order_test_print
 } from '@/api/modules/printer'
@@ -79,30 +79,6 @@ export default {
                     res.languageIds = JSON.parse(res.languageIds)
                 }
                 commit('SCHEME_DETAIL', res)
-            })
-        },
-        //打印测试单
-        orderTestPrintReceipt({state}) {
-            return new Promise((resolve, reject) => {
-                //判断是否关联了打印机
-                if(!state.schemeDetail.printerIp) {
-                    reject()
-                    return
-                }
-                let params = {
-                    merchantId: $store.state.user.merchantDetail.merchantId,
-                    orderId: 0,
-                    schemeId: state.schemeDetail.id
-                }
-                order_test_print_receipt(params).then((res) => {
-                    if(res) {
-                        resolve(res)
-                    }else {
-                        reject(res)
-                    }
-                }).catch((err) => {
-                    reject(err)
-                })
             })
         },
         //获取商家的配置的多语言信息

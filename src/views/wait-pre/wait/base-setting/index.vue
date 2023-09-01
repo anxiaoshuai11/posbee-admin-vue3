@@ -9,6 +9,7 @@
         <b-form-checkbox
           v-model="waitSwitch"
           name="check-button"
+          v-permiss="$route.name"
           switch
           inline
           @change="waitSwitchChange"
@@ -140,6 +141,7 @@
     },
     methods: {
       saveBusinessBtn() {
+        if (this.$permissionIntercept(this.$route.name)) return
         let baseParams = {
           availableType: this.limitTmeType.availableType,
           merchantId: this.userInfo.merchantId,
@@ -190,6 +192,7 @@
         })
       },
       saveIntervalBtn() {
+        if (this.$permissionIntercept(this.$route.name)) return
         this.$refs['IntervalSet'].checkFrom().then(obj => {
           let timerOptionStr = this.intervalArr.map((item, index) => {
               return {
@@ -243,6 +246,7 @@
       },
       //等位开关设置
       waitSwitchChange(val) {
+        if (this.$permissionIntercept(this.$route.name)) return
         let params = {
           merchantId: this.userInfo.merchantId,
           status: val ? 1 : 0
@@ -254,6 +258,7 @@
         })
       },
       savePeopleLimitBtn() {
+        if (this.$permissionIntercept(this.$route.name)) return
         let params = {
           ...this.peopleLimit,
           merchantId: this.userInfo.merchantId

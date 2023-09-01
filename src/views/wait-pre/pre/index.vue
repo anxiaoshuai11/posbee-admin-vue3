@@ -46,6 +46,7 @@ export default {
     },
     methods: {
         copyFun() {
+            if(this.$permissionIntercept(this.$route.name)) return
             let url = `https://reserve.fronttab.com/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
             this.$copyText(url).then(()  => {
                 //复制预约网址成功！

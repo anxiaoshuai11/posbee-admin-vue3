@@ -82,6 +82,7 @@
         },
         methods: {
             submitFun() {
+                if (this.$permissionIntercept(this.$route.name)) return;
                 const {curItem} = this
                 meal_move({
                     assId: curItem.assId,

@@ -122,6 +122,7 @@
         })
       },
       saveBusinessBtn() {
+        if(this.$permissionIntercept(this.$route.name)) return
         let baseParams = {
           availableType: this.limitTmeType.availableType,
           merchantId: this.userInfo.merchantId,

@@ -70,6 +70,7 @@
     },
     methods: {
       addScaleFun() {
+        if (this.$permissionIntercept(this.$route.name)) return
         const {peopleArr} = this
         let obj = {
           tableName: '',
@@ -84,6 +85,7 @@
         this.peopleArr.push(obj)
       },
       deleteScaleFun(index) {
+        if (this.$permissionIntercept(this.$route.name)) return
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: this.$t('confirm.deleteNumberRange'),
@@ -123,6 +125,7 @@
             })
         },
       saveBtn() {
+        if (this.$permissionIntercept(this.$route.name)) return
         let params = {
           merchantId: this.userInfo.merchantId,
           partyTypeList: [

@@ -153,6 +153,7 @@ export default {
             this.getMenuChildList()
         },
         editFun(item) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('groupList/SET_ACTION_POPUP', {
                 visible: true,
                 menuId: item.childMenuId
@@ -170,6 +171,7 @@ export default {
             callback && callback()
         },
         deleteFun(ids) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             ids = ids || this.tableChecked
             this.checkEmptyMsg(ids, () => {
                 this.$bus.$emit('confirmModal', {

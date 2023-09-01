@@ -54,6 +54,7 @@ export default {
     },
     methods: {
         copyFun() {
+            if (this.$permissionIntercept(this.$route.name)) return
             const url = `https://wait.fronttab.com/wait/mid-${this.merchantDetail.mid}`
             this.$copyText(url).then(res => {
                 //复制预约网址成功！
