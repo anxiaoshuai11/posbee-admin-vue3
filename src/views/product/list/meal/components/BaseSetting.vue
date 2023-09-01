@@ -51,6 +51,7 @@
                         :limit="1"
                         :fileList.sync="fileList"
                         cropper
+                        showMeal
                         :cropperOptions="cropperOptions"
                         @onSuccess=""
                     />
@@ -100,7 +101,9 @@
                 cropperOptions:{
                     centerBox:true,
                     fixed: true,
-                    fixedNumber:[3,2]
+                    fixedNumber:[3,2],
+                    infoTrue: true,
+                    full: true
                 }
             }
         },

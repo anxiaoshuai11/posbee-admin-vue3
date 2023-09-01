@@ -1,42 +1,51 @@
 <template>
     <Modal v-model="cropperVisible" title="" :confirm-text="$t('confirmBtn')" @confirm="submitFun"
-        @cancel="cropperVisible = false"  size="lg" modal-class="copper-modal" id="copperModal">
+        @cancel="cropperVisible = false" size="lg" modal-class="copper-modal" id="copperModal">
         <b-overlay :show="showLoading" rounded="lg">
             <b-row>
                 <b-col :lg="showMeal ? 8 : 12" md="12" sm="12">
-                    <div class="modalWrp">
+                    <div class="modalWrp" :style="{ height: showMeal ? '46vh' : '60vh' }">
                         <vueCropper ref="cropper" :img="imgURL" :outputSize="0.5" outputType="jpeg" :fixed="options.fixed"
-                            :centerBox="options.centerBox" autoCrop :autoCropWidth="250" :autoCropHeight="250"
-                            :fixedNumber="options.fixedNumber" @realTime="realPreview">
+                            :centerBox="options.centerBox" autoCrop :autoCropWidth="autoCropWidth"
+                            :autoCropHeight="autoCropHeight" :fixedNumber="options.fixedNumber" :full="options.full"
+                            :high="options.high" @realTime="realPreview" @imgLoad="imgLoad" :infoTrue="options.infoTrue">
                         </vueCropper>
                     </div>
                 </b-col>
                 <b-col lg="4" md="12" sm="12" v-if="showMeal">
-                    <div class="w-100 d-flex flex-column justify-content-center show-preview">
-                        <span class="mb-1 font-medium-2">详情页预览</span>
-                        <div :style="previews.div">
-                            <!-- <img :src="previews.url" :style="previews.img" /> -->
+                    <div class="w-100 d-flex flex-column justify-content-center my-40">
+                        <span class="mb-1 font-medium-2">{{ $t('detailImgView') }}</span>
+                        <div :style="preViewStyle1">
+                            <div :style="previews.div">
+                                <img :src="previews.url" :style="previews.img" />
+                            </div>
                         </div>
                     </div>
                     <div class="w-100 d-flex flex-column justify-content-center">
-                        <span class="mb-1 font-medium-2">图标预览</span>
-                        <b-img src="@/assets/images/elements/decore-left.png" height="110" />
+                        <span class="mb-1 font-medium-2">{{ $t('iconImgView') }}</span>
+                        <div style="width: 200px;height: 200px;overflow: hidden;zoom: 0.5;">
+                            <img :style="{ backgroundImage: `url(${copperImg})` }" class="copperIcon">
+                        </div>
                     </div>
                 </b-col>
             </b-row>
-            <div class="my-32 d-flex justify-content-center">
-                <b-button class="cancel-btn position-relative" variant="outline-primary">
-                    <input type="file" class="file-input cursor-pointer"
-                        accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp" @change="changeImageFun">
-                    <span>{{ $t('reselected') }}</span>
-                </b-button>
-                <b-button class="cancel-btn ml-32" variant="outline-primary" @click="flipFun">
-                    {{ $t('filp') }}
-                </b-button>
-                <b-button class="cancel-btn ml-32" variant="outline-primary" @click="$refs.cropper.rotateRight()">
-                    {{ $t('rotate') }}
-                </b-button>
-            </div>
+            <b-row>
+                <b-col :lg="showMeal ? 8 : 12" md="12" sm="12">
+                    <div class="my-32 d-flex justify-content-center">
+                        <b-button class="cancel-btn position-relative" variant="outline-primary">
+                            <input type="file" class="file-input cursor-pointer"
+                                accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp" @change="changeImageFun">
+                            <span>{{ $t('reselected') }}</span>
+                        </b-button>
+                        <b-button class="cancel-btn ml-32" variant="outline-primary" @click="flipFun">
+                            {{ $t('filp') }}
+                        </b-button>
+                        <b-button class="cancel-btn ml-32" variant="outline-primary" @click="$refs.cropper.rotateRight()">
+                            {{ $t('rotate') }}
+                        </b-button>
+                    </div>
+                </b-col>
+            </b-row>
         </b-overlay>
     </Modal>
 </template>
@@ -50,7 +59,7 @@ export default {
         VueCropper
     },
     props: {
-        showMeal:{
+        showMeal: {
             type: Boolean,
             default: false
         },
@@ -80,7 +89,12 @@ export default {
             cropperVisible: false,
             showLoading: false,
             base64Url: '',
-            previews:{}
+            previews: {},
+            preViewStyle1: {},
+            preViewStyle2: {},
+            autoCropWidth: 250,
+            autoCropHeight: 250,
+            copperImg: ''
         }
     },
     methods: {
@@ -164,27 +178,65 @@ export default {
             };
         },
         //实时预览
-        realPreview(data){
+        realPreview(data) {
             this.previews = data
+            this.preViewStyle1 = {
+                width: data.w + 'px',
+                height: data.h + 'px',
+                overflow: 'hidden',
+                margin: '0',
+                zoom: 230 / data.w
+            }
+            this.$refs.cropper.getCropData(img => {
+                this.copperImg = img
+                this.preViewStyle2 = {
+                    width: img.h + 'px',
+                    height: img.h + 'px',
+                    overflow: 'hidden',
+                    margin: '0',
+                    zoom: 0.5
+                }
+            })
+        },
+        imgLoad() {
+            if (this.showMeal) {
+               
+                let cdom = this.$refs.cropper;
+                let w = cdom.trueWidth;
+                let h = cdom.trueHeight;
+                console.log('====', w, h)
+                if (w > h) {
+                    this.autoCropWidth = Math.round(h * 3 / 2)
+                    this.autoCropHeight = h
+                } else if (w < h) {
+                    this.autoCropWidth = w
+                    this.autoCropHeight = Math.round(w / 3 * 2)
+                }
+            }
         }
     }
 }
 
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
 .copper-modal {
     .modal-lg {
-        width: 1000px !important;
+        max-width: 1000px !important;
     }
 }
-#copperModal .modal-dialog{
-    width: 1000px;
+
+.copperIcon {
+    background-repeat: no-repeat;
+    background-position: center center;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
 }
 
 .modalWrp {
     width: 100%;
-    height: 60vh;
+    // height: 60vh;
 }
 
 .file-input {
