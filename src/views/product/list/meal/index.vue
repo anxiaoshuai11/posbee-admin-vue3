@@ -31,58 +31,65 @@
                 </b-form-group>
             </b-col>
         </b-row>
-        <b-table class="mt-40 ws-noWrp table-responsive" :items="tableData" :responsive="true" :fields="tableColumns" show-empty primary-key="id"
-            no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" hover no-local-sorting
-            :empty-text="$t('tableNoData')">
-            <template v-slot:head(check)="{ item }">
-                <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
-            </template>
-            <template v-slot:head(usableSaleNum)="{ item }">
-                <div class="d-flex">
-                    <span>{{ $t('todayCanUse') }}</span>
-                    <div><div id="sale-num-tip" class="popover-icon ml-8"></div></div>
-                </div>
-            </template>
-            <template v-slot:head(actions)="{ item }">
-                <div class="d-flex justify-content-between">
-                    <span>{{ $t('actions') }}</span>
-                    <TableSet size="18" :defaultColumns="defaultColumns" :headerType="3"
-                        @change="(val) => tableColumns = val">
-                    </TableSet>
-                </div>
-            </template>
-            <template #cell(check)="{ item }">
-                <b-form-checkbox-group v-model="tableChecked">
-                    <b-form-checkbox :value="item.id"></b-form-checkbox>
-                </b-form-checkbox-group>
-            </template>
-            <template #cell(image)="{ item }">
-                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
-                    <b-img width="50px" v-if="item.image" :src="item.image" alt="" />
-                </b-link>
-            </template>
-            <template #cell(name)="{ item }">
-                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap" style="min-width:6rem">
-                    {{ item.name }}
-                </b-link>
-            </template>
-            <template #cell(createTime)="{ item }">
-                <div class="ws-noWrp">
-                    <div class="color333">{{ item.createTime | formatAMPM() }}</div>
-                </div>
-            </template>
 
-            <template #cell(actions)="{ item }">
-                <div class="ws-noWrp">
-                    <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">{{ $t('usage') }}</b-button>
-                    <b-button variant="flat-primary" class="p-0 ml-24" @click="copyFun(item)">{{ $t('copy') }}</b-button>
-                    <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{ $t('edit') }}</b-button>
-                    <b-button variant="flat-primary" class="p-0 ml-24"
-                        @click="deleteFun([item.id])">{{ $t('delete') }}</b-button>
-                </div>
-            </template>
-        </b-table>
-        <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+        <div class="position-relative mt-40">
+            <b-table class="ws-noWrp table-responsive" :items="tableData" :responsive="true" :fields="tableColumns" show-empty primary-key="id"
+                no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" hover no-local-sorting
+                :empty-text="$t('tableNoData')">
+                <template v-slot:head(check)>
+                    <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+                </template>
+                <template v-slot:head(usableSaleNum)>
+                    <div class="d-flex">
+                        <span>{{ $t('todayCanUse') }}</span>
+                        <div><div id="sale-num-tip" class="popover-icon ml-8"></div></div>
+                    </div>
+                </template>
+                <template v-slot:head(actions)>
+                    <div class="d-flex justify-content-between algin-items-center" style="min-width: 10rem;">
+                        <span>{{ $t('actions') }}</span>
+                    </div>
+                </template>
+                <template #cell(check)="{ item }">
+                    <b-form-checkbox-group v-model="tableChecked">
+                        <b-form-checkbox :value="item.id"></b-form-checkbox>
+                    </b-form-checkbox-group>
+                </template>
+                <template #cell(image)="{ item }">
+                    <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
+                        <b-img width="50px" v-if="item.image" :src="item.image" alt="" />
+                    </b-link>
+                </template>
+                <template #cell(name)="{ item }">
+                    <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap" style="min-width:6rem">
+                        {{ item.name }}
+                    </b-link>
+                </template>
+                <template #cell(createTime)="{ item }">
+                    <div class="ws-noWrp">
+                        <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+                    </div>
+                </template>
+
+                <template #cell(actions)="{ item }">
+                    <div class="ws-noWrp">
+                        <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">{{ $t('usage') }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="copyFun(item)">{{ $t('copy') }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{ $t('edit') }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24"
+                            @click="deleteFun([item.id])">{{ $t('delete') }}</b-button>
+                    </div>
+                </template>
+            </b-table>
+            <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+
+            <div class="position-absolute d-flex align-items-center px-2 right-0 top-0 bg-body-secondary" style="border-left:1px solid #ddd;background-color: #f3f2f7;height:42px;">
+                <TableSet size="18" :defaultColumns="defaultColumns" :headerType="3"
+                    @change="(val) => tableColumns = val">
+                </TableSet>
+            </div>
+        </div>
+        
         <b-popover target="sale-num-tip" triggers="hover" placement="top">
             <span>{{ $t('inventoryTooltip') }}</span>
         </b-popover>

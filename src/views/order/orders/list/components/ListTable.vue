@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="position-relative">
     <!-- class="table_1" -->
     <b-table
       :items="tableData"
@@ -21,13 +21,8 @@
         ></b-form-checkbox>
       </template>
       <template v-slot:head(actions)>
-        <div class="d-flex justify-content-between algin-items-center">
+        <div class="d-flex justify-content-between algin-items-center" style="min-width: 10rem;">
           <span class="mr-1">{{ $t('actions') }}</span>
-          <div class="position-sticky overflow-visible top-0 bottom-0 right-0 px-2" style="border-left:1px solid #ddd;">
-            <TableSet :headerType="4" :defaultColumns="tableColumns" 
-              @change="(val) => defaultColumns = val">
-            </TableSet>
-          </div>
         </div>
       </template>
       <template #cell(check)="{ item }">
@@ -151,6 +146,12 @@
       :totalRows="totalRows"
       @pagination="paginationFun"
     />
+
+    <div class="position-absolute d-flex align-items-center px-2 right-0 top-0 bg-body-secondary" style="border-left:1px solid #ddd;background-color: #f3f2f7;height:42px;">
+      <TableSet :headerType="4" :defaultColumns="tableColumns" 
+        @change="(val) => defaultColumns = val">
+      </TableSet>
+    </div>
 
     <!-- 详情弹层 -->
     <DetailModal ref="detailModal" :formData="list"></DetailModal>

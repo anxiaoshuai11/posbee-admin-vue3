@@ -87,7 +87,7 @@
                 </b-row>
             </b-form>
             <!-- table -->
-            <div class="mt-20">
+            <div class="position-relative mt-20">
                 <b-table :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
                     hover :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc"
                     no-local-sorting>
@@ -98,13 +98,8 @@
                         <b-form-checkbox v-model="tableChecked" :value="item.orderId"></b-form-checkbox>
                     </template>
                     <template v-slot:head(actions)>
-                        <div class="d-flex justify-content-between algin-items-center">
+                        <div class="d-flex justify-content-between algin-items-center" style="min-width: 10rem;">
                             <span class="mr-1">{{ $t('actions') }}</span>
-                            <div class="position-sticky px-2" style="left:100px;border-left:1px solid #ddd;">
-                                <TableSet :headerType="5" :defaultColumns="defaultColumns"
-                                    @change="(val) => tableColumns = val">
-                                </TableSet>
-                            </div>
                         </div>
                     </template>
                     <template #cell(createTime)="{ item }">
@@ -142,6 +137,11 @@
 
                 </b-table>
                 <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+                <div class="position-absolute d-flex align-items-center px-2 right-0 top-0 bg-body-secondary" style="border-left:1px solid #ddd;background-color: #f3f2f7;height:42px;">
+                    <TableSet :headerType="5" :defaultColumns="defaultColumns"
+                        @change="(val) => tableColumns = val">
+                    </TableSet>
+                </div>
             </div>
 
             <!-- 退款详情 -->

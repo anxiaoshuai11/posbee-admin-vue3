@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="position-relative">
     <b-table
       class="position-relative"
       :items="tableData"
@@ -13,6 +13,11 @@
       primary-key="id"
       :empty-text="$t('tableNoData')"
     >
+      <template v-slot:head(actions)>
+        <div class="d-flex justify-content-between algin-items-center" style="min-width: 10rem;">
+          <span class="mr-1">{{ $t('actions') }}</span>
+        </div>
+      </template>
       <template #cell(customerInfo)="{item}">
         <div class="ws-noWrp">
           <div class="color333">{{item.customerName}}</div>
@@ -60,6 +65,15 @@
       :totalRows="totalRows"
       @pagination="(val) => $bus.$emit('updatePreList', val)"
     />
+
+    <div class="position-absolute d-flex align-items-center px-2 right-0 top-0 bg-body-secondary" style="border-left:1px solid #ddd;background-color: #f3f2f7;height:42px;">
+      <TableSet
+        :headerType="2"
+        :defaultColumns="defaultColumns"
+        @change="tableHeaderChange">
+      </TableSet>
+    </div>
+
     <DetailModel ref="DetailModel" :rid="curItem.rid"></DetailModel>
     <ActionModel ref="ActionModel" :actionType="actionType" :rid="curItem.rid"></ActionModel>
     <RemarkModal ref="RemarkModal" :curItem="curItem" @confirm="remarkSubmit"></RemarkModal>
@@ -100,10 +114,6 @@
       ActionDropdown,
     },
     props: {
-      tableColumns: {
-        type: Array,
-        default: () => []
-      },
       tableData: {
         type: Array,
         default: () => []
@@ -134,6 +144,25 @@
         sortBy: 'createTime',
         //默认降序
         sortDesc: true,
+        tableColumns: [
+          //客户信息
+          { key: 'customerInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true},
+          //预约信息
+          { key: 'reservationInfo', label: this.$t('reservationInfo'),i18Label: 'reservationInfo', active: true},
+          //预约时间
+          { key: 'reservationTime', label: this.$t('reservationTime'),i18Label: 'reservationTime',sortable: true, active: true},
+          //提交时间
+          { key: 'createTime', label: this.$t('creatTime'),i18Label: 'creatTime',sortable: true, active: true},
+          //订单状态
+          {key: 'orderStatus', label: this.$t('orderStatus'),i18Label: 'orderStatus', active: true},
+          //来源渠道
+          {key: 'source', label: this.$t('source'),i18Label: 'source', active: true},
+          //备注
+          {key: 'remark', label: this.$t('remark'),i18Label: 'remark', active: true},
+          //操作
+          { key: 'actions' , label: this.$t('actions'),i18Label: 'actions'},
+        ],
+        defaultColumns: [],
       }
     },
     computed: {
@@ -151,6 +180,9 @@
         let obj = this.sortArr.find(item => (item.sortBy === newVal.sortBy && item.sortDesc === newVal.sortDesc))
         this.$bus.$emit('updatePreList', undefined, obj.sort)
       }
+    },
+    mounted() {
+      this.defaultColumns =  this.tableColumns
     },
     methods: {
       actionFun(btn, row) {
@@ -275,6 +307,10 @@
       setOrderStatus(item) {
         let obj = this.orderStatusOption?.find(obj => item.status == obj.value)
         return obj ? obj.label : '-'
+      },
+      //表头改变了
+      tableHeaderChange(val) {
+        this.tableColumns = val.filter(it => it.key !== 'check')
       },
       //修改备注
       remarkSubmit(remark) {
