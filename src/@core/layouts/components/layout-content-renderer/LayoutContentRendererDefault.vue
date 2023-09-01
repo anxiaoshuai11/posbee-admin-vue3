@@ -36,6 +36,7 @@
 import AppBreadcrumb from '@core/layouts/components/AppBreadcrumb.vue'
 import AppFooter from '@core/layouts/components/AppFooter.vue'
 import useAppConfig from '@core/app-config/useAppConfig'
+import useVerticalLayout from '@core/layouts/layout-vertical/useVerticalLayout'
 
 export default {
   components: {
@@ -43,10 +44,11 @@ export default {
     AppFooter
   },
   setup() {
-    const { routerTransition, contentWidth } = useAppConfig()
+    const { routerTransition, contentWidth, navbarType, footerType } = useAppConfig()
+    const { footerTypeClass } = useVerticalLayout(navbarType, footerType)
 
     return {
-      routerTransition, contentWidth,
+      routerTransition, contentWidth, footerTypeClass
     }
   },
 }
@@ -72,3 +74,4 @@ export default {
     padding: 2rem 2rem 0 !important;
   }
 </style>
+l
