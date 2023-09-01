@@ -62,7 +62,7 @@
       @pagination="(val) => $bus.$emit('updateWaitList', val)"
     />
 
-    <div class="position-absolute d-flex align-items-center px-2 right-0 top-0" style="border-top:1px solid #ebe9f1;background-color: #f3f2f7;height:39px;">
+    <div class="position-absolute d-flex align-items-center px-2 right-0 top-0" style="border-top:1px solid #ebe9f1;background-color: #f3f2f7;height:38.5px;">
       <TableSet
         :headerType="1"
         :defaultColumns="defaultColumns"
