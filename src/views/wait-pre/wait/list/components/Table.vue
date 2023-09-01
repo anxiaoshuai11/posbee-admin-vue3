@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="position-relative">
     <b-table
       class="position-relative"
       :items="tableData"
@@ -14,6 +14,11 @@
       no-local-sorting
       :empty-text="$t('tableNoData')"
     >
+      <template v-slot:head(actions)>
+        <div class="d-flex justify-content-between algin-items-center" style="min-width: 10rem;">
+          <span class="mr-1">{{ $t('actions') }}</span>
+        </div>
+      </template>
       <template #cell(userInfo)="{item}">
         <div class="ws-noWrp">
           <div class="color333">{{item.customerName}}</div>
@@ -56,6 +61,15 @@
       :totalRows="totalRows"
       @pagination="(val) => $bus.$emit('updateWaitList', val)"
     />
+
+    <div class="position-absolute d-flex align-items-center px-2 right-0 top-0 bg-body-secondary" style="border-left:1px solid #ddd;background-color: #f3f2f7;height:42px;">
+      <TableSet
+        :headerType="1"
+        :defaultColumns="defaultColumns"
+        @change="tableHeaderChange">
+      </TableSet>
+    </div>
+
     <DetailModel ref="DetailModel" :waitId="curItem.waitId"></DetailModel>
     <RemarkModal ref="RemarkModal" :curItem="curItem" @confirm="remarkSubmit"></RemarkModal>
     <ArrivalModal ref="ArrivalModal" :status="curItem.status" @confirm="updateStatus"></ArrivalModal>
@@ -89,10 +103,6 @@
       ActionDropdown,
     },
     props: {
-      tableColumns: {
-        type: Array,
-        default: () => []
-      },
       tableData: {
         type: Array,
         default: () => []
@@ -114,6 +124,25 @@
         sortBy: 'createTime',
         //默认降序
         sortDesc: true,
+        tableColumns: [
+          //客户信息
+          {key: 'userInfo', label: '客户信息',i18Label: 'customerInfo', active: true, class: ''},
+          //等位信息
+          {key: 'waitInfo', label: '等位信息',i18Label: 'waitInfo',active: true, class: '' },
+          //提交时间
+          {key: 'createTime', label: '提交时间',i18Label: 'creatTime', sortable: true, active: true},
+          //等待/预估时长
+          {key: 'waitTime', label: '等待/预估时长',i18Label: 'waitEstimatedTime', active: true, class: 'w-200'},
+          //订单状态
+          {key: 'orderStatus', label: '订单状态',i18Label: 'orderStatus', active: true},
+          //来源渠道
+          {key: 'source', label: '来源渠道',i18Label: 'source', active: true},
+          //备注
+          {key: 'remark', label: '备注',i18Label: 'remark', active: true},
+          //操作
+          {key: 'actions' , label: this.$t('actions'), i18Label: 'actions'},
+        ],
+        defaultColumns: [],
       }
     },
     computed: {
@@ -125,6 +154,9 @@
         let orderby = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`
         this.$bus.$emit('updateWaitList', undefined, orderby)
       }
+    },
+    mounted() {
+      this.defaultColumns =  this.tableColumns
     },
     methods: {
       actionFun(btn, row) {
@@ -246,6 +278,10 @@
       setOrderStatus(item) {
         let obj = this.orderStatusOption?.find(obj => item.status == obj.value)
         return obj ? obj.label : '-'
+      },
+      //表头改变了
+      tableHeaderChange(val) {
+        this.tableColumns = val.filter(it => it.key !== 'check')
       },
       remarkSubmit(remark) {
         update_wait_remark({

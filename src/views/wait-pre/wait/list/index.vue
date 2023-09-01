@@ -101,14 +101,8 @@
             :key="index">
           </b-tab>
         </b-tabs>
-        <TableSet
-          :headerType="1"
-          :defaultColumns="defaultColumns"
-          @change="tableHeaderChange">
-        </TableSet>
       </div>
       <Table
-          :tableColumns="tableColumns"
           :tableData="tableData"
           :totalRows="totalRows"
           :sourceOption="sourceOption">
@@ -159,26 +153,8 @@
           //已取消
           {status: '2', title: this.$t('cancelled'), active: false},
         ],
-        tableColumns: [
-          //客户信息
-          {key: 'userInfo', label: '客户信息',i18Label: 'customerInfo', active: true, class: ''},
-          //等位信息
-          {key: 'waitInfo', label: '等位信息',i18Label: 'waitInfo',active: true, class: '' },
-          //提交时间
-          {key: 'createTime', label: '提交时间',i18Label: 'creatTime', sortable: true, active: true},
-          //等待/预估时长
-          {key: 'waitTime', label: '等待/预估时长',i18Label: 'waitEstimatedTime', active: true, class: 'w-200'},
-          //订单状态
-          {key: 'orderStatus', label: '订单状态',i18Label: 'orderStatus', active: true},
-          //来源渠道
-          {key: 'source', label: '来源渠道',i18Label: 'source', active: true},
-          //备注
-          {key: 'remark', label: '备注',i18Label: 'remark', active: true},
-          //操作
-          {key: 'actions' , label: this.$t('actions'), i18Label: 'actions'},
-        ],
+        
         tableData: [],
-        defaultColumns: [],
         pagination: {
           pageSize: 10,
           pageNum: 1,
@@ -210,7 +186,6 @@
       }
     },
     mounted() {
-      this.defaultColumns =  this.tableColumns
       this.getWaitList()
       this.getSelectOptions()
       //全局定义更新等位列表的方法
@@ -264,10 +239,7 @@
         }
         this.getWaitList()
       },
-      //表头改变了
-      tableHeaderChange(val) {
-        this.tableColumns = val.filter(it => it.key !== 'check')
-      },
+      
       getWaitList(status) {
         let params = {
           kewords: this.kewords,

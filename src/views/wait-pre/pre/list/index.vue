@@ -101,14 +101,8 @@
             :key="index">
           </b-tab>
         </b-tabs>
-        <TableSet
-          :headerType="2"
-          :defaultColumns="defaultColumns"
-          @change="tableHeaderChange">
-        </TableSet>
       </div>
       <Table
-        :tableColumns="tableColumns"
         :tableData="tableData"
         :totalRows="totalRows"
       ></Table>
@@ -148,26 +142,9 @@
           {status: '2,3', title: this.$t('cancelled'), active: false},
         ],
         orderStatusOption: [],
-        tableColumns: [
-          //客户信息
-          { key: 'customerInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true},
-          //预约信息
-          { key: 'reservationInfo', label: this.$t('reservationInfo'),i18Label: 'reservationInfo', active: true},
-          //预约时间
-          { key: 'reservationTime', label: this.$t('reservationTime'),i18Label: 'reservationTime',sortable: true, active: true},
-          //提交时间
-          { key: 'createTime', label: this.$t('creatTime'),i18Label: 'creatTime',sortable: true, active: true},
-          //订单状态
-          {key: 'orderStatus', label: this.$t('orderStatus'),i18Label: 'orderStatus', active: true},
-          //来源渠道
-          {key: 'source', label: this.$t('source'),i18Label: 'source', active: true},
-          //备注
-          {key: 'remark', label: this.$t('remark'),i18Label: 'remark', active: true},
-          //操作
-          { key: 'actions' , label: this.$t('actions'),i18Label: 'actions'},
-        ],
+        
         tableData: [],
-        defaultColumns: [],
+        
         pagination: {
           pageSize: 10,
           pageNum: 1
@@ -201,7 +178,6 @@
       }
     },
     mounted() {
-      this.defaultColumns =  this.tableColumns
       this.getOption()
       this.getPreList()
       //全局定义更新等位列表的方法
@@ -267,10 +243,7 @@
           }
         })
       },
-      //表头改变了
-      tableHeaderChange(val) {
-        this.tableColumns = val.filter(it => it.key !== 'check')
-      },
+      
       getPreList(status) {
         let params = {
           merchantId: this.userInfo.merchantId,

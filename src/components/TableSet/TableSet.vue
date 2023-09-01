@@ -4,6 +4,7 @@
         no-caret
         toggle-class="p-0"
         right
+        no-flip
         class="p-0"
     >
         <template #button-content>
