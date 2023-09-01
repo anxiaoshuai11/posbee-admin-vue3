@@ -1,12 +1,6 @@
 <template>
   <div>
     <!-- class="table_1" -->
-<<<<<<< Updated upstream
-    <b-table :items="tableData" responsive :fields="defaultColumns" show-empty primary-key="id"
-      class="ws-noWrp" :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting>
-      <template v-slot:head(check)>
-        <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
-=======
     <b-table
       :items="tableData"
       :responsive="tableData.length >= 1"
@@ -25,7 +19,6 @@
           v-model="isCheckAll"
           @change="checkAllChange"
         ></b-form-checkbox>
->>>>>>> Stashed changes
       </template>
       <template v-slot:head(actions)>
         <div class="d-flex justify-content-between algin-items-center">
