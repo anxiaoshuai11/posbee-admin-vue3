@@ -232,7 +232,7 @@ export default {
           if (contentHeight >= app.clientHeight) {
               document.getElementById('blankWrp').style.height = 0
           } else {
-              document.getElementById('blankWrp').style.height = `${app.clientHeight - contentHeight - 84}px`
+              document.getElementById('blankWrp').style.height = `${app.clientHeight - contentHeight - 131}px`
           }
       },
       // 我这里监听的是侧边的滚动条
