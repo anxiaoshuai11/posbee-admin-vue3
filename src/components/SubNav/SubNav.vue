@@ -99,11 +99,25 @@ export default {
     return {
       menusArr: [],
       isClick: false,
+        heightArr: []
     };
   },
   computed: {
     ...mapState("user", ["switchPermission"]),
   },
+    // 组件挂载后添加监听事件
+    mounted() {
+        // 如果未提供容器id，监听window
+        if(this.scrollContainerId===''){
+            this.getHeightArr()
+            window.addEventListener('scroll', this.handleScroll, true)
+        }
+    },
+    beforeDestroy() {
+        if(this.scrollContainerId===''){
+            window.removeEventListener('scroll', this.handleScroll, true)
+        }
+    },
   watch: {
     menus: {
       handler(newVal) {
@@ -165,30 +179,76 @@ export default {
     },
   },
   methods: {
-    changeMenuFun(obj) {
-      this.isClick = true;
-      //滚动list的容器
-      this.menusArr = this.menusArr.map((item) => {
-        item.active = item.type === obj.type;
+      getHeightArr() {
+          let contentHeight = 0
+          let arr = []
+          this.menusArr.forEach((item) => {
+              let contentItem = document.getElementById(item.type)
+              arr.push({
+                  min: contentHeight,
+                  max: contentHeight+=contentItem.clientHeight
+              })
+          })
+          this.heightArr = arr
+      },
+      changeMenuFun(obj) {
+          this.isClick = true
+          //滚动list的容器
+          this.menusArr = this.menusArr.map((item, index) => {
+              item.active = item.type === obj.type
 
-        item.children?.map((child) => {
-          child.active = false;
-          return child;
-        });
-        if (item.type === obj.type) {
-          let ele = document.getElementById(obj.type);
-          ele &&
-            this.containerEle.scrollTo({
-              top: ele.offsetTop - Number(this.thresholdValue),
-              behavior: "smooth",
-            });
-          setTimeout(() => {
-            this.isClick = false;
-          }, 500);
-        }
-        return item;
-      });
-    },
+              item.children?.map(child => {
+                  child.active = false
+                  return child
+              })
+              if (item.type === obj.type) {
+                  let ele = document.getElementById(obj.type)
+                  // 判断是否有容器
+                  if(ele && this.containerEle){
+                      ele && this.containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
+                  }else {
+                      let appContent = document.getElementsByClassName('app-content')[0]
+                      // 设置底部留白blankWrp的高度
+                      this.setBlankHeight(this.menusArr.slice(index), appContent)
+                      ele && appContent.scrollTo({
+                          top: ele.offsetTop,
+                          behavior: 'smooth'
+                      })
+                  }
+                  setTimeout(() => {
+                      this.isClick = false
+                  }, 500)
+              }
+              return item
+          })
+      },
+      setBlankHeight(menusArr, app) {
+          let contentHeight = 0
+          menusArr.forEach(item => {
+              let contentItem = document.getElementById(item.type)
+              contentHeight += contentItem.clientHeight
+          })
+          // 根据内容高度设置窗口高度
+          if (contentHeight >= app.clientHeight) {
+              document.getElementById('blankWrp').style.height = 0
+          } else {
+              document.getElementById('blankWrp').style.height = `${app.clientHeight - contentHeight - 131}px`
+          }
+      },
+      // 我这里监听的是侧边的滚动条
+      handleScroll(e) {
+          // 滚动时，距离顶部的距离
+          let scrollTop = document.documentElement.scrollTop || document.body.scrollTop || e.target.scrollTop
+          // 找出符合要求的div，并高亮
+          let index = this.heightArr.findIndex(height => scrollTop + 100 >= height.min && scrollTop + 100<height.max)
+          if(!this.isClick && index!==-1){
+              this.menusArr = this.menusArr.map((item) => {
+                  item.active = false
+                  return item
+              })
+              this.menusArr[index].active = true
+          }
+      },
     //回到顶部
     toPageTopFun() {
       let containerEle = document.getElementById(this.scrollContainerId);

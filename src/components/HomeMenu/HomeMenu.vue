@@ -18,7 +18,7 @@
             </div>
         </div>
         <div class="contentWrp w-100 flex-fill" v-if="isSwitch ? modal === 'list' : true">
-            <SubNav :menus="menus" :scrollContainerId="scrollContainerId" :positionId="positionId" class="subnavWrp"></SubNav>
+            <SubNav :menus="menus" class="subnavWrp"></SubNav>
             <div class="modeWrp" :id="scrollContainerId" :class="[isSwitch?'modeWrp-pr':'']">
                 <div class="cardWrp" :id="item.menus.type" :class="posClass" v-for="item in options" :key="item.menus.type">
                     <!-- <div class="title">{{ $t(`${item.menus.label}`) }}</div> 不要 -->
@@ -48,6 +48,7 @@
                 <NavCard :menus="item.list" />
             </div>
         </div>
+        <div id="blankWrp" class="w-full"></div>
     </div>
 </template>
 
@@ -115,12 +116,11 @@ export default {
         .icon {
             width: 100px;
             display: flex;
-            flex-direction: column;
             flex-wrap: nowrap;
             align-items: center;
-            position: absolute;
-            right: 0rem;
-            top: 1rem;
+            position: fixed;
+            right: 1.5rem;
+            top: 6rem;
             .active-iconItem {
                 fill: #695AFF;
             }
