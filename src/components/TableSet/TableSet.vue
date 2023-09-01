@@ -135,8 +135,17 @@
                             item.label = this.$t(item.i18Label)
                             return item
                         })
-                        this.columnsArr = JSON.parse(JSON.stringify(columns))
-                        this.filterColumns = JSON.parse(JSON.stringify(columns))
+                        // 此处应当遍历附加，不能覆盖
+                        this.columnsArr.forEach(it => {
+                            let col = columns.find(on => on.key === it.key)
+                            it.active = col ? col.active : false
+                        });
+                        this.filterColumns.forEach(it => {
+                            let col = columns.find(on => on.key === it.key)
+                            it.active = col ? col.active : false
+                        });
+                        // this.columnsArr = JSON.parse(JSON.stringify(columns))
+                        // this.filterColumns = JSON.parse(JSON.stringify(columns))
                         this.$nextTick(() => {
                             let newArr = columns.filter(item => item.active)
                             //还原数组

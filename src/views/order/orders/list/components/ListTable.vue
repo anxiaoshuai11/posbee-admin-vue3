@@ -9,7 +9,7 @@
       <template v-slot:head(actions)>
         <div class="d-flex justify-content-between algin-items-center">
           <span class="mr-1">{{ $t('actions') }}</span>
-          <div class="position-absolute top-0 bottom-0 right-0 px-2" style="border-left:1px solid #ddd;">
+          <div class="position-sticky overflow-visible top-0 bottom-0 right-0 px-2" style="border-left:1px solid #ddd;">
             <TableSet :headerType="4" :defaultColumns="tableColumns" 
               @change="(val) => defaultColumns = val">
             </TableSet>
