@@ -5,13 +5,13 @@ export function permissionIntercept(routeName) {
     window.console.log(routeName)
   let isLimit = false;
   if (routeName.includes('wait')) {
-    if (switchPermission.waitList === 1) isLimit = true;
+    if (switchPermission.waitList === 0) isLimit = true;
   }else if (routeName.includes('pre')) {
-    if (switchPermission.reservation === 1) isLimit = true;
+    if (switchPermission.reservation === 0) isLimit = true;
   }else if (routeName.includes('product')) {
-    if (switchPermission.onlineOrdering === 1) isLimit = true;
+    if (switchPermission.onlineOrdering === 0) isLimit = true;
   }else if (routeName.includes('order')) {
-    if (switchPermission.onlineOrdering === 1) isLimit = true;
+    if (switchPermission.onlineOrdering === 0) isLimit = true;
   }
   if (isLimit) {
     this.$message.error(this.$t('The relevant functions have not been activated yet. If you have any questions, please contact customer service.'))
