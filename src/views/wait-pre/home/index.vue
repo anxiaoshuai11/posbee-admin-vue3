@@ -1,5 +1,5 @@
 <template>
-  <section class="d-flex flex-fill">
+  <section>
     <HomeMenu :title="$t('waitAndReservation')" :options="menuOptions" @clickItem="clickItemFun"></HomeMenu>
   </section>
 </template>
