@@ -128,7 +128,6 @@ export default {
           this.menusArr = newVal.map((item, index) => {
             item.active = index === 0;
             if (item.label === "Waitlist") {
-                window.console.log("Waitlist", item);
               if (this.switchPermission.waitList) {
                 item.label = `${item.label}(upopened)`;
               }
@@ -211,7 +210,6 @@ export default {
                       ele && this.containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
                   }else {
                       const appContent = document.getElementsByClassName('app-content')[0]
-                      console.log(ele.offsetTop)
                       ele && appContent.scrollTo({
                           top: ele.offsetTop,
                           behavior: 'smooth'
