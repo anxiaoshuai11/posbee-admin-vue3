@@ -1,6 +1,6 @@
 <template>
   <div class="navWrp">
-    <div class="line"></div>
+    <!-- <div class="line"></div> 这个是干啥用的 -->
     <div class="contentWrp">
       <div v-for="(obj, index) in menusArr" :key="index">
         <div
