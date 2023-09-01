@@ -211,7 +211,7 @@ export default {
                   }else {
                       const appContent = document.getElementsByClassName('app-content')[0]
                       ele && appContent.scrollTo({
-                          top: ele.offsetTop,
+                          top: index===0 ? 0 : ele.offsetTop,
                           behavior: 'smooth'
                       })
                   }
