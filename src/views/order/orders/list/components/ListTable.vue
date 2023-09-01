@@ -14,7 +14,7 @@
       :sort-desc.sync="sortDesc"
       no-local-sorting
     >
-      <template v-slot:head(check)="{ item }">
+      <template v-slot:head(check)>
         <b-form-checkbox
           v-model="isCheckAll"
           @change="checkAllChange"
@@ -187,10 +187,10 @@ export default {
     showTipCallBack,
   },
   props: {
-    tableColumns: {
-      type: Array,
-      dafault: () => [],
-    },
+    // tableColumns: {
+    //   type: Array,
+    //   dafault: () => [],
+    // },
     tableData: {
       type: Array,
       default: () => [],
