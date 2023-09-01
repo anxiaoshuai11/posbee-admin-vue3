@@ -12,13 +12,13 @@ export default {
     window.console.log("指令所在路由：",vNode);
     let isLimit = false;
     if (routeName.includes("wait")) {
-      if (switchPermission.waitList === 1) isLimit = true;
+      if (switchPermission.waitList === 0) isLimit = true;
     } else if (routeName.includes("pre")) {
-      if (switchPermission.reservation === 1) isLimit = true;
+      if (switchPermission.reservation === 0) isLimit = true;
     } else if (routeName.includes("product")) {
-      if (switchPermission.onlineOrdering === 1) isLimit = true;
+      if (switchPermission.onlineOrdering === 0) isLimit = true;
     } else if (routeName.includes("order")) {
-      if (switchPermission.onlineOrdering === 1) isLimit = true;
+      if (switchPermission.onlineOrdering === 0) isLimit = true;
     }
     if (isLimit) {
         const child = el.querySelector('input')
