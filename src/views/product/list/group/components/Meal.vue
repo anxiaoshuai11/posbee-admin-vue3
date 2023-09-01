@@ -10,7 +10,7 @@
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
                     </template>
                     <template #cell(name)="{ item }">
-                        <validation-provider #default="{ errors }" name="name" :vid="item" rules="max:100">
+                        <validation-provider #default="{ errors }" name="name" :vid="item.inputMealName" rules="max:100">
                         <b-form-input v-model="item.name" :placeholder="$t('placeholder.inputMealName')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>

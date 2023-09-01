@@ -256,6 +256,8 @@ export default {
                 this.tableList[0].curbsideEnable = driveThruPickupEnable === 1
                 this.orderAheadEnable = orderAheadEnable === 1
                 this.langSwitchEnable = langSwitchEnable === 1
+                this.homeFileList = homePageImg ?  [{ url: homePageImg }] : []
+                this.orderFileList = orderPageImg ? [{ url: orderPageImg }] : []
 
                 //按天或按周
                 this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === availableType)
@@ -294,8 +296,7 @@ export default {
                         return item.id === langObjct.id
                     })
                 }
-                this.homeFileList = homePageImg ?  [{ url: homePageImg }] : []
-                this.orderFileList = orderPageImg ? [{ url: orderPageImg }] : []
+
 
             }).catch(err => {
 
