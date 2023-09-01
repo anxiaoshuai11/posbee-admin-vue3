@@ -130,7 +130,7 @@ export default {
       overlayClasses,
       resizeHandler,
       navbarTypeClass,
-      footerTypeClass,
+      // footerTypeClass,
     } = useVerticalLayout(navbarType, footerType)
 
     // Resize handler
@@ -147,7 +147,7 @@ export default {
       overlayClasses,
       layoutClasses,
       navbarTypeClass,
-      footerTypeClass,
+      // footerTypeClass,
 
       // App Config
       routerTransition,
