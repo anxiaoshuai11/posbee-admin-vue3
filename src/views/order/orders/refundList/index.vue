@@ -91,18 +91,18 @@
                 <b-table :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
                     hover :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc"
                     no-local-sorting>
-                    <template v-slot:head(check)="{ item }">
+                    <template v-slot:head(check)>
                         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
                     </template>
                     <template #cell(check)="{ item }">
                         <b-form-checkbox v-model="tableChecked" :value="item.orderId"></b-form-checkbox>
                     </template>
-                    <template v-slot:head(actions)="{ item }">
+                    <template v-slot:head(actions)>
                         <div class="d-flex justify-content-between algin-items-center">
                             <span class="mr-1">{{ $t('actions') }}</span>
-                            <div class="position-absolute top-0 bottom-0 right-0 px-2" style="border-left:1px solid #ddd;">
+                            <div class="position-sticky px-2" style="left:100px;border-left:1px solid #ddd;">
                                 <TableSet :headerType="5" :defaultColumns="defaultColumns"
-                                    @change="(val) => tableColumns = val" style="right:10px">
+                                    @change="(val) => tableColumns = val">
                                 </TableSet>
                             </div>
                         </div>

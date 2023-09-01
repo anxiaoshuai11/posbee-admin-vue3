@@ -21,16 +21,26 @@
         </transition>
       </div>
     </div>
+    <footer
+      class="footer footer-light position-fixed"
+      :class="[footerTypeClass]"
+    >
+      <slot name="footer">
+        <app-footer />
+      </slot>
+    </footer>
   </div>
 </template>
 
 <script>
 import AppBreadcrumb from '@core/layouts/components/AppBreadcrumb.vue'
+import AppFooter from '@core/layouts/components/AppFooter.vue'
 import useAppConfig from '@core/app-config/useAppConfig'
 
 export default {
   components: {
     AppBreadcrumb,
+    AppFooter
   },
   setup() {
     const { routerTransition, contentWidth } = useAppConfig()
@@ -42,12 +52,23 @@ export default {
 }
 </script>
 
+<style lang="scss">
+@import "~@core/scss/base/themes/bordered-layout.scss";
+.footer {
+  position: static !important;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin-top: 2rem;
+}
+</style>
+
 <style scoped>
   .content {
-    min-height: calc(100% - 7.6rem);
-    max-height: calc(100% - 7.6rem);
+    min-height: calc(100% - 4.5rem);
+    max-height: calc(100% - 4.5rem);
     overflow-x: hidden;
     top: 4.45rem;
-    padding: 2rem !important;
+    padding: 2rem 2rem 0 !important;
   }
 </style>
