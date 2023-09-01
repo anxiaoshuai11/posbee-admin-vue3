@@ -201,6 +201,7 @@ export default {
         },
         //保存
         saveIntervalBtn() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             let price = String(this.minOrderAmount).includes(',') ? this.minOrderAmount.replace(/,/g, '') : this.minOrderAmount
             let rangeOptions = JSON.parse(JSON.stringify(this.deliveryOptionDTOList))
             rangeOptions.map(item => {
@@ -218,6 +219,7 @@ export default {
         },
         // 打开modal
         addModalOpen() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.isEdit = false
             this.$refs.AddRangeModal.visible = true;
             this.$refs.AddRangeModal.resetForm()

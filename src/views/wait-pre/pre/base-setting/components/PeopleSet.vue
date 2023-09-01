@@ -57,6 +57,7 @@
     },
     methods: {
       peopleSave() {
+        if(this.$permissionIntercept(this.$route.name)) return
         const {form} = this
         if(!form.minNum && !form.maxNum){
           return

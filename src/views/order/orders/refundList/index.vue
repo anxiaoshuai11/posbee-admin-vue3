@@ -3,7 +3,7 @@
         <div class="w-100">
             <SubTitle :title="$t('refundList')"></SubTitle>
         </div>
-        <div class="defalut-card pb-24 mt-1">
+        <div class="defalut-card mt-1">
 
             <!-- search -->
             <b-form class="px-40 pt-20">
@@ -88,21 +88,23 @@
             </b-form>
             <!-- table -->
             <div class="mt-20">
-                <b-table :items="tableData" :responsive="true" :fields="tableColumns" show-empty primary-key="id"
+                <b-table :items="tableData" responsive :fields="tableColumns" show-empty primary-key="id"
                     hover :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc"
                     no-local-sorting>
-                    <template v-slot:head(check)="{ item }">
+                    <template v-slot:head(check)>
                         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
                     </template>
                     <template #cell(check)="{ item }">
                         <b-form-checkbox v-model="tableChecked" :value="item.orderId"></b-form-checkbox>
                     </template>
-                    <template v-slot:head(actions)="{ item }">
+                    <template v-slot:head(actions)>
                         <div class="d-flex justify-content-between algin-items-center">
                             <span class="mr-1">{{ $t('actions') }}</span>
-                            <TableSet :headerType="5" :defaultColumns="defaultColumns"
-                                @change="(val) => tableColumns = val">
-                            </TableSet>
+                            <div class="position-sticky px-2" style="left:100px;border-left:1px solid #ddd;">
+                                <TableSet :headerType="5" :defaultColumns="defaultColumns"
+                                    @change="(val) => tableColumns = val">
+                                </TableSet>
+                            </div>
                         </div>
                     </template>
                     <template #cell(createTime)="{ item }">
@@ -118,10 +120,10 @@
                         <small class="color999" v-if="data.item.mobile">+{{ data.item.mobile }}</small>
                     </template>
                     <template #cell(refundStatus)="{ item }">
-                        {{ selectDictLabel(refundOPtions, item.refundStatus) }}
+                        <div>{{ selectDictLabel(refundOPtions, item.refundStatus) }}</div>
                     </template>
                     <template #cell(refundType)="{ item }">
-                        {{ selectDictLabel(payTypeOption, item.refundType) }}
+                        <div>{{ selectDictLabel(payTypeOption, item.refundType) }}</div>
                     </template>
                     <template #cell(refundAmount)="{ item }">
                         <div class="ws-noWrp">$ {{ item.refundAmount / 100 }}</div>
@@ -411,7 +413,7 @@ export default {
         },
 
         refundRetry(val) {
-
+            if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
                 merchantId: this.userInfo.merchantId,
                 refundId: val.refundId

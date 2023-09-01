@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-2 mx-md-1 mx-sm-0 mt-2 d-sm-flex align-items-sm-center justify-content-sm-end pr-lg-2 pr-md-1 pr-sm-0">
+  <div class="mx-2 mx-md-1 mx-sm-0 mt-2 pb-12 d-sm-flex align-items-sm-center justify-content-sm-end px-lg-2 pr-md-0 pr-sm-0">
     <!--总共{{totalRows}}个项目总共{{totalRows}}个项目-->
     <div class="mr-2 flex-fill mr-md-1 font-small-3 font-small-4 color999 text-xs-center text-ellipsis">{{totalRowsText}}</div>
     <div class="d-flex justify-content-xs-center mt-xs-12">
@@ -29,7 +29,7 @@
         :options="options"
         :clearable="false"
         style="height: 38px"
-        class="per-page-selector d-inline-block mx-50 mt-sm-12 mx-md-0 mx-sm-0"
+        class="per-page-selector d-inline-block mx-50 mx-md-0 mx-sm-0"
       />
     </div>
   </div>

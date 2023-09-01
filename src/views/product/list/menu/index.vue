@@ -115,6 +115,7 @@ export default {
     },
     methods: {
         editFun(item) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('menuList/SET_ACTION_POPUP', {
                 menuId: item.id,
                 visible: true
@@ -155,6 +156,7 @@ export default {
             this.menuTableList()
         },
         deleteFun(ids) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             ids = ids || this.tableChecked
             if (!ids.length) {
                 this.$message.show({

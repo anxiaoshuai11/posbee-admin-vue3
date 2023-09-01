@@ -93,6 +93,7 @@
         },
         methods: {
             modalConfirmFun(val) {
+                if (this.$permissionIntercept(this.$route.name)) return;
                 this.$emit('confirm', this.sortList, val)
             }
         }

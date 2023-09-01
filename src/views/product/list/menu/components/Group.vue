@@ -23,19 +23,21 @@
                         <b-form-input v-model="item.name" :placeholder="$t('groupName')"/>
                     </template>
                     <template #cell(actions)="{item, index}">
-                        <b-button
-                            v-if="item.menuId"
-                            variant="flat-primary"
-                            class="p-0 mr-20"
-                            @click="toEditPage(item)"
-                        >{{$t('view')}}
-                        </b-button>
-                        <b-button
-                            variant="flat-primary"
-                            class="p-0"
-                            @click="deleteGroup(item, index)"
-                        >{{$t('delete')}}
-                        </b-button>
+                        <div class="ws-noWrp">
+                            <b-button
+                                v-if="item.menuId"
+                                variant="flat-primary"
+                                class="p-0 mr-20"
+                                @click="toEditPage(item)"
+                            >{{$t('view')}}
+                            </b-button>
+                            <b-button
+                                variant="flat-primary"
+                                class="p-0"
+                                @click="deleteGroup(item, index)"
+                            >{{$t('delete')}}
+                            </b-button>
+                        </div>
                     </template>
                 </b-table>
             </b-col>

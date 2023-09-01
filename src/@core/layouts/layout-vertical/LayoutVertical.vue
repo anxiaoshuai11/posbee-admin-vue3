@@ -70,14 +70,14 @@
     <!--/ Content -->
 
     <!-- Footer -->
-    <footer
+    <!-- <footer
       class="footer footer-light position-fixed"
       :class="[footerTypeClass]"
     >
       <slot name="footer">
         <app-footer />
       </slot>
-    </footer>
+    </footer> -->
     <!-- /Footer -->
 
     <slot name="customizer" />
@@ -87,7 +87,7 @@
 <script>
 import { onUnmounted } from '@vue/composition-api'
 import AppNavbarVerticalLayout from '@core/layouts/components/app-navbar/AppNavbarVerticalLayout.vue'
-import AppFooter from '@core/layouts/components/AppFooter.vue'
+// import AppFooter from '@core/layouts/components/AppFooter.vue'
 import useAppConfig from '@core/app-config/useAppConfig'
 import { BNavbar } from 'bootstrap-vue'
 import LayoutContentRendererDefault from '@core/layouts/components/layout-content-renderer/LayoutContentRendererDefault.vue'
@@ -101,7 +101,7 @@ export default {
   components: {
     // AppBreadcrumb,
     AppNavbarVerticalLayout,
-    AppFooter,
+    // AppFooter,
     VerticalNavMenu,
     BNavbar,
     LayoutContentRendererLeftDetached,
@@ -130,7 +130,7 @@ export default {
       overlayClasses,
       resizeHandler,
       navbarTypeClass,
-      footerTypeClass,
+      // footerTypeClass,
     } = useVerticalLayout(navbarType, footerType)
 
     // Resize handler
@@ -147,7 +147,7 @@ export default {
       overlayClasses,
       layoutClasses,
       navbarTypeClass,
-      footerTypeClass,
+      // footerTypeClass,
 
       // App Config
       routerTransition,
@@ -158,11 +158,12 @@ export default {
 }
 </script>
 
-<style lang="scss">
+<!-- <style lang="scss">
 @import "~@core/scss/base/themes/bordered-layout.scss";
 .footer {
+  position: sticky;
   bottom: 0;
   left: 0;
   right: 0;
 }
-</style>
+</style> -->

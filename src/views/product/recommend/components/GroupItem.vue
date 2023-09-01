@@ -78,6 +78,7 @@
                 return group.highlight ? 'highlight' : (group.active ? 'item-active' : '')
             },
             deleteFun() {
+                if (this.$permissionIntercept(this.$route.name)) return;
                 const {curItem, merchantDetail} = this
 
                 this.$bus.$emit('confirmModal', {
@@ -100,6 +101,7 @@
                 })
             },
             editFun() {
+                if (this.$permissionIntercept(this.$route.name)) return;
                 this.$store.commit('menuList/SET_ACTION_POPUP', {
                     visible: true,
                     menuId: this.curItem.menuId

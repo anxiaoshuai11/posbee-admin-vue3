@@ -252,11 +252,11 @@ export default {
 
 .optionalWrp {
     width: 100%;
-    height: calc(100vh - 390px);
+    height: 25vh;
 }
 
 .selectedWrp {
     width: 100%;
-    height: calc(100vh - 350px);
+    height: 25vh;
 }
 </style>

@@ -68,6 +68,7 @@
         },
         methods: {
             deleteFun(ids) {
+                if (this.$permissionIntercept(this.$route.name)) return;
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     content: this.$t('sureMoveItem'),
@@ -99,12 +100,14 @@
                 }
             },
             editFun(item) {
+                if (this.$permissionIntercept(this.$route.name)) return;
                 this.$store.commit('mealList/SET_ACTION_POPUP', {
                     visible: true,
                     id: item.mealId
                 })
             },
             moveGroupFun(item) {
+                if (this.$permissionIntercept(this.$route.name)) return;
                 this.curItem = item
                 this.$refs.MoveGroupModal.visible = true
             }

@@ -17,6 +17,8 @@ export default {
         allCustomerObj: {},
         // 门店详情
         merchantDetail: {},
+        // 功能开关权限
+        switchPermission: {},
         //客户导入失败的数据
         infoData:{
             visible:false,
@@ -65,6 +67,9 @@ export default {
         },
         SET_MERCHANT_DETAIL(state, merchantDetail) {
             state.merchantDetail = merchantDetail
+        },
+        SET_SWITCH_PERMISSION(state, switchPermission) {
+            state.switchPermission = switchPermission
         },
     },
     actions: {

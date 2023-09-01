@@ -154,6 +154,7 @@
     },
     methods: {
       tableNumSave() {
+        if (this.$permissionIntercept(this.$route.name)) return
         const {waitTableFrom, userInfo} = this
         let params = {
           merchantId: userInfo.merchantId,
@@ -165,6 +166,7 @@
         })
       },
       noReplySave() {
+        if (this.$permissionIntercept(this.$route.name)) return
         const {noReplyFrom, userInfo} = this
         let params = {
           merchantId: userInfo.merchantId,
@@ -177,6 +179,7 @@
       },
       //自动过号（回复后）
       replySave() {
+        if (this.$permissionIntercept(this.$route.name)) return
         const {replyFrom, userInfo} = this
         let params = {
           merchantId: userInfo.merchantId,

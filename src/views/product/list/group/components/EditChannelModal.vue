@@ -164,6 +164,7 @@
 <style lang="scss" scoped>
     .h-24vh {
         width: 100%;
-        height: 24vh;
+        height: 7vh;
+        max-height: 24vh;
     }
 </style>

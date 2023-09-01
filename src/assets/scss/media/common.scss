@@ -418,3 +418,44 @@
 .pb-40{
   padding-bottom: 2.85rem;
 }
+
+
+.top-none {
+  top: unset !important;
+}
+.top-0 {
+  top: 0;
+}
+.right-none {
+  right: unset !important;
+}
+.right-0 {
+  right: 0;
+}
+.bottom-none {
+  bottom: unset !important;
+}
+.bottom-0 {
+  bottom: 0;
+}
+.left-none {
+  left: unset !important;
+}
+.left-0 {
+  left: 0;
+}
+
+.text-truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.text-truncate-2 {
+  display: block;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+}

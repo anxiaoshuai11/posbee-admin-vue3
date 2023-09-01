@@ -43,12 +43,18 @@ import './utils/element'
 import './utils/components'
 import './assets/font/index.css'
 
+// 全局引入自定义指令
+import "./directive/index"
+
+
 import { langReplace, debounceFun, throttleFun, selectDictLabel } from './utils/tools'
+import { permissionIntercept } from './utils/permission'
 
 Vue.prototype.langReplace = langReplace
 Vue.prototype.debounceFun = debounceFun
 Vue.prototype.throttleFun = throttleFun
 Vue.prototype.selectDictLabel = selectDictLabel
+Vue.prototype.$permissionIntercept = permissionIntercept
 
 // BSV Plugin Registration
 Vue.use(ToastPlugin)

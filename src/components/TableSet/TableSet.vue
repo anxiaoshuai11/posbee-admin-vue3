@@ -65,8 +65,7 @@
         props: {
             defaultColumns: {
                 type: Array,
-                default: () => {
-                }
+                default: () => []
             },
             //表头的类型服务类型 1-》等位 2-》预约3->餐品列表 4->在线点餐订单列表 5->退款订单列表 6-> 前台门店 报表订单
             headerType: {
@@ -83,8 +82,8 @@
             }
         },
         data() {
-            this.actionObj = {key: 'actions', label: this.$t('actions'), i18Label: 'actions'}
-            this.checkObj = {key: 'check', label: ''}
+            this.actionObj = null
+            this.checkObj = null
             return {
                 //去除'操作'列表之后的数组
                 columnsArr: [],
@@ -113,7 +112,6 @@
                         if (!this.headerType) {
                             return
                         }
-
                         // update_table_header({
                         //   htmlJson: '',
                         //   merchantId: this.userInfo.merchantId,
@@ -123,7 +121,7 @@
                         this.getTableHeaderFun()
                     })
                 },
-                // immediate: true
+                immediate: true
             }
         },
         methods: {
@@ -137,9 +135,17 @@
                             item.label = this.$t(item.i18Label)
                             return item
                         })
-                        this.columnsArr = JSON.parse(JSON.stringify(columns))
-                        this.filterColumns = JSON.parse(JSON.stringify(columns))
-
+                        // 此处应当遍历附加，不能覆盖
+                        this.columnsArr.forEach(it => {
+                            let col = columns.find(on => on.key === it.key)
+                            it.active = col ? col.active : false
+                        });
+                        this.filterColumns.forEach(it => {
+                            let col = columns.find(on => on.key === it.key)
+                            it.active = col ? col.active : false
+                        });
+                        // this.columnsArr = JSON.parse(JSON.stringify(columns))
+                        // this.filterColumns = JSON.parse(JSON.stringify(columns))
                         this.$nextTick(() => {
                             let newArr = columns.filter(item => item.active)
                             //还原数组
@@ -208,26 +214,37 @@
             restoreArrayFun(val) {
                 return new Promise((resolve, reject) => {
                     this.filterArrFun(val).then(result => {
-                        this.needFilter.map(key => {
-                            //多选
-                            if (key === 'check') {
-                                result.unshift(this.checkObj)
-                            } else if (key === 'actions') {
-                                result.push(this.actionObj)
-                            }
-                        })
+                        if (this.needFilter && this.needFilter.length) {
+                            this.needFilter.forEach(key => {
+                                //多选
+                                if (key === 'check' && this.checkObj) {
+                                    result.unshift(this.checkObj)
+                                } else if (key === 'actions' && this.actionObj) {
+                                    result.push(this.actionObj)
+                                }
+                            })
+                        }
+                        
                         resolve(result)
                     })
                 })
             },
             //过滤数组
             filterArrFun(val) {
-                return new Promise((resolve, reject) => {
-                    resolve(
-                        val.filter(item => {
-                            return !this.needFilter.some(key => key === item.key)
-                        })
-                    )
+                let checkIndex = val.findIndex(it => it === 'check' || it.key === 'check')
+                let actionIndex = val.findIndex(it => it === 'actions' || it.key === 'actions')
+
+                if (checkIndex >= 0) {
+                    this.checkObj = Object.assign({}, val[checkIndex])
+                }
+                if (actionIndex >= 0) {
+                    this.actionObj = Object.assign({}, val[actionIndex])
+                }
+                return new Promise(resolve => {
+                    let needs = val.filter ? val.filter((item, index) => {
+                            return !this.needFilter.some(key => key === (item.key || item))
+                        }) : val
+                    resolve(needs)
                 })
             }
         }

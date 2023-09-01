@@ -59,7 +59,6 @@
             <el-date-picker
               v-model="datePicker"
               type="datetimerange"
-              style="width: 480px"
               align="right"
               :start-placeholder="$t('startDate')"
               :end-placeholder="$t('endDate')"
@@ -162,13 +161,13 @@
         ],
         tableColumns: [
           //客户信息
-          {key: 'userInfo', label: '客户信息',i18Label: 'customerInfo', active: true},
+          {key: 'userInfo', label: '客户信息',i18Label: 'customerInfo', active: true, class: ''},
           //等位信息
-          {key: 'waitInfo', label: '等位信息',i18Label: 'waitInfo',active: true },
+          {key: 'waitInfo', label: '等位信息',i18Label: 'waitInfo',active: true, class: '' },
           //提交时间
           {key: 'createTime', label: '提交时间',i18Label: 'creatTime', sortable: true, active: true},
           //等待/预估时长
-          {key: 'waitTime', label: '等待/预估时长',i18Label: 'waitEstimatedTime', active: true},
+          {key: 'waitTime', label: '等待/预估时长',i18Label: 'waitEstimatedTime', active: true, class: 'w-200'},
           //订单状态
           {key: 'orderStatus', label: '订单状态',i18Label: 'orderStatus', active: true},
           //来源渠道
@@ -176,7 +175,7 @@
           //备注
           {key: 'remark', label: '备注',i18Label: 'remark', active: true},
           //操作
-          {key: 'actions' , label: this.$t('actions'), i18Label: 'actions', stickyColumn: true},
+          {key: 'actions' , label: this.$t('actions'), i18Label: 'actions'},
         ],
         tableData: [],
         defaultColumns: [],
@@ -348,7 +347,7 @@
     &--tableCard {
       width: 100%;
       background-color: #ffffff;
-      padding: 20px 0;
+      padding: 20px 0 0;
 
       &--header {
         width: 100%;
@@ -364,6 +363,12 @@
   }
   .resetBtn {
     margin-left: 20px;
+  }
+
+  ::v-deep {
+    .col-waitTime {
+      min-width: 14rem;
+    }
   }
 
 </style>

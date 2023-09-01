@@ -104,6 +104,9 @@
     },
     methods: {
       handleClick(btn) {
+        if(btn.type !== 'detail') {
+            if(this.$permissionIntercept(this.$route.name)) return
+        }
         this.$emit('action', btn, {...this.item})
       }
     }

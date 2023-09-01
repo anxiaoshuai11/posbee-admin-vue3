@@ -315,6 +315,7 @@ export default {
         },
         //添加电话
         mobileBtn(val) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             val === 1 ? this.$refs.OrderNoticeFail.title = this.$t('addMobile') : this.$refs.OrderNoticeFail.title = this.$t('editPhone')
             this.tableColumns = [{ key: 'mobile', label: this.$t('phoneNumber') }, { key: 'actions', label: '' }]
             this.$refs.OrderNoticeFail.visible = true
@@ -322,12 +323,14 @@ export default {
         },
         //添加邮箱
         emilBtn(val) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             val === 1 ? this.$refs.OrderNoticeFail2.title = this.$t('addEmail') : this.$refs.OrderNoticeFail2.title = this.$t('editMail')
             this.tableColumns = [{ key: 'email', label: this.$t('email') }, { key: 'actions', label: '' }]
             this.$refs.OrderNoticeFail2.visible = true
             this.$refs.OrderNoticeFail2.getTableList()
         },
         saveBusinessBtn() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             let baseParams = {
                 availableType: this.limitTmeType.availableType,
                 merchantId: this.userInfo.merchantId,
@@ -388,6 +391,7 @@ export default {
         },
         //预点餐
         preOrderSwitchChange(val) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             let params = {
                 orderAheadEnable: val ? 1 : 0,
                 merchantId: this.userInfo.merchantId,
@@ -400,6 +404,7 @@ export default {
         },
         //线上点餐开关
         saveLangSwitchBtn() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             order_online_base_post({
                 curbsideEnable: this.tableList[0].curbsideEnable ? 1 : 0,
                 pickupEnable: this.tableList[0].pickupEnable ? 1 : 0,
@@ -415,6 +420,7 @@ export default {
             this.tableList.filter(item => item[row.field.key] = row.value)
         },
         saveImgBtn() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
                 merchantId: this.userInfo.merchantId,
                 homePageImg: this.homeFileList[0].url,
@@ -426,6 +432,7 @@ export default {
         },
         //保存选中的语言选项
         saveIntervalBtn() {
+            if (this.$permissionIntercept(this.$route.name)) return;
             let langArr = []
             let langObj = {}
             if (this.langSwitchEnable && this.langOption.length !== 0) {

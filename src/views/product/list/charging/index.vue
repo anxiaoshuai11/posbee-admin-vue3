@@ -147,6 +147,7 @@ export default {
             this.materialPageList()
         },
         editFun(item) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('chargingList/SET_ACTION_POPUP', {
                 visible: true,
                 id:item.id,
@@ -154,6 +155,7 @@ export default {
             })
         },
         copyFun(item){
+            if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('chargingList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.id,
@@ -165,6 +167,7 @@ export default {
             this.$refs.UsageModal.visible = true
         },
         deleteFun(ids) {
+            if (this.$permissionIntercept(this.$route.name)) return;
             ids = ids || this.tableChecked
             if (!ids.length) {
                 this.$message.show({

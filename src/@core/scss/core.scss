@@ -20,3 +20,76 @@ $b-table-sort-icon-bg-dark-descending: url("data:image/svg+xml,%3Csvg xmlns='htt
 
 // Vue Specific
 @import 'vue/index';
+
+th.b-table-sticky-column {
+  z-index: 0 !important;
+}
+td.b-table-sticky-column {
+  // display: inline-block !important;
+  // z-index: 0 !important;
+  background-color: white !important;
+  background-image: none !important;
+  // box-shadow: -4px 0px 12px 0 rgba(0,0,0,.1) !important;
+  // top: unset !important;
+  // bottom: unset !important;
+}
+
+table.b-table {
+  & > thead {
+    & > tr {
+      & > th:not([aria-label=Check]) {
+        position: relative;
+        vertical-align: middle;
+        text-wrap: nowrap;
+        white-space: nowrap;
+        
+        & > :first-child {
+          display: flex !important;
+          vertical-align: middle;
+          margin: auto 0;
+          align-items: center !important;
+          justify-content: flex-start !important;
+          overflow: hidden;
+          
+          & > :first-child {
+            display: inline-block !important;
+            vertical-align: middle;
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            line-clamp: 2;
+            -webkit-line-clamp: 2;
+            text-overflow: ellipsis;
+          }
+          & > :nth-child(2) {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 4px;
+            display: flex;
+            align-items: center;
+          }
+        }
+      }
+      & > [aria-sort] {
+        background-size: 0.7rem !important;
+        background-position: right calc(5rem / 2) center !important;
+        padding-right: 4rem !important;
+      }
+    }
+  }
+}
+
+
+// [dir] .table.b-table > thead > tr > [aria-sort=none], [dir] .table.b-table > tfoot > tr > [aria-sort=none] {
+//   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='14px' height='26px' viewBox='0 0 14 26' version='1.1'%3E%3Ctitle%3Earrows%3C/title%3E%3Cg id='Page-1' stroke='none' stroke-width='1' fill='none' fill-rule='evenodd' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg id='Artboard' transform='translate(-257.000000, -561.000000)' stroke='%23C6C4D0' stroke-width='2'%3E%3Cg id='arrows' transform='translate(258.000000, 562.000000)'%3E%3Cg id='chevron-down' transform='translate(0.000000, 18.000000)'%3E%3Cpolyline id='Path' points='0 0 6 6 12 0'/%3E%3C/g%3E%3Cg id='chevron-up'%3E%3Cpolyline id='Path' points='12 6 6 0 0 6'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+// }
+// [dir] .table.b-table > thead > tr > [aria-sort=ascending], [dir] .table.b-table > tfoot > tr > [aria-sort=ascending] {
+//   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='14px' height='26px' viewBox='0 0 14 26' version='1.1'%3E%3Ctitle%3Eactive-up%3C/title%3E%3Cg id='Page-1' stroke='none' stroke-width='1' fill='none' fill-rule='evenodd' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg id='Artboard' transform='translate(-197.000000, -561.000000)' stroke-width='2'%3E%3Cg id='active-up' transform='translate(198.000000, 562.000000)'%3E%3Cg id='chevron-down' transform='translate(0.000000, 18.000000)' stroke='%23C6C4D0'%3E%3Cpolyline id='Path' points='0 0 6 6 12 0'/%3E%3C/g%3E%3Cg id='chevron-up' stroke='%235E5873'%3E%3Cpolyline id='Path' points='12 6 6 0 0 6'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+// }
+// [dir] .table.b-table > thead > tr > [aria-sort=descending], [dir] .table.b-table > tfoot > tr > [aria-sort=descending] {
+//   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='14px' height='26px' viewBox='0 0 14 26' version='1.1'%3E%3Ctitle%3Eactive-down%3C/title%3E%3Cg id='Page-1' stroke='none' stroke-width='1' fill='none' fill-rule='evenodd' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg id='Artboard' transform='translate(-227.000000, -561.000000)' stroke-width='2'%3E%3Cg id='active-down' transform='translate(228.000000, 562.000000)'%3E%3Cg id='chevron-down' transform='translate(0.000000, 18.000000)' stroke='%235E5873'%3E%3Cpolyline id='Path' points='0 0 6 6 12 0'/%3E%3C/g%3E%3Cg id='chevron-up' stroke='%23C6C4D0'%3E%3Cpolyline id='Path' points='12 6 6 0 0 6'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+// }
+// [dir] .table.b-table.table-dark > thead > tr > [aria-sort=none], [dir] .table.b-table.table-dark > tfoot > tr > [aria-sort=none], [dir] .table.b-table > .thead-dark > tr > [aria-sort=none] {
+//   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='14px' height='26px' viewBox='0 0 14 26' version='1.1'%3E%3Ctitle%3Earrow-dark%3C/title%3E%3Cg id='Page-1' stroke='none' stroke-width='1' fill='none' fill-rule='evenodd' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg id='Artboard' transform='translate(-259.000000, -621.000000)' stroke='%23747A88' stroke-width='2'%3E%3Cg id='arrow-dark' transform='translate(260.000000, 622.000000)'%3E%3Cg id='chevron-down' transform='translate(0.000000, 18.000000)'%3E%3Cpolyline id='Path' points='0 0 6 6 12 0'/%3E%3C/g%3E%3Cg id='chevron-up'%3E%3Cpolyline id='Path' points='12 6 6 0 0 6'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+// }

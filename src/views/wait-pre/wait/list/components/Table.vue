@@ -33,8 +33,10 @@
         </div>
       </template>
       <template #cell(waitTime)="{item}">
-        <div class="color333">{{startTimeReduceFun(item).reduce}}</div>
-        <div style="color: #999999">{{startTimeReduceFun(item).text}}</div>
+        <div class="ws-noWrp">
+          <div class="color333">{{startTimeReduceFun(item).reduce}}</div>
+          <div style="color: #999999">{{startTimeReduceFun(item).text}}</div>
+        </div>
       </template>
       <template #cell(orderStatus)="{item}">
        <div class="ws-noWrp">

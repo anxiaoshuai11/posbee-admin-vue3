@@ -70,6 +70,7 @@
     },
     methods: {
       addScaleFun() {
+        if (this.$permissionIntercept(this.$route.name)) return
         const {peopleArr} = this
         let obj = {
           tableName: '',
@@ -84,6 +85,7 @@
         this.peopleArr.push(obj)
       },
       deleteScaleFun(index) {
+        if (this.$permissionIntercept(this.$route.name)) return
         this.$bus.$emit('confirmModal', {
           visible: true,
           content: this.$t('confirm.deleteNumberRange'),
@@ -100,16 +102,16 @@
                     msg: ''
                 }
                 error.check=this.peopleArr.every((item)=>{
-                    if(item.maxNum===null || item.minNum===null || item.maxNum==='' || item.minNum===''){
-                        error.msg=`【${item.tableName}】的人数范围存在空值`
+                    if(item.minNum===null || item.minNum===''){
+                        error.msg=this.langReplace(this.$t('peopleRangeErrorText1'),item.tableName)
                         return false
                     }
                     if(item.maxNum<0 || item.minNum<0){
-                        error.msg=`【${item.tableName}】的人数范围存在负值`
+                        error.msg=this.langReplace(this.$t('peopleRangeErrorText2'),item.tableName)
                         return false
                     }
-                    if(item.maxNum<item.minNum){
-                        error.msg=`【${item.tableName}】的人数范围最大值小于最小值`
+                    if(item.maxNum<item.minNum && item.maxNum){
+                        error.msg=this.langReplace(this.$t('peopleRangeErrorText3'),item.tableName)
                         return false
                     }
                     return true
@@ -123,6 +125,7 @@
             })
         },
       saveBtn() {
+        if (this.$permissionIntercept(this.$route.name)) return
         let params = {
           merchantId: this.userInfo.merchantId,
           partyTypeList: [

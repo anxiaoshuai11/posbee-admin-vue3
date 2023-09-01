@@ -1,0 +1,30 @@
+import $store from "@/store/index";
+export default {
+  /**
+   * inserted:被绑定元素插入父节点时调用
+   * el:指令所绑定的元素，可以用来直接操作DOM
+   * binding.value:指令的绑定值
+   */
+
+  bind(el, binding, vNode) {
+    const { switchPermission } = $store.state.user;
+    const routeName = binding.value;
+    window.console.log("指令所在路由：",vNode);
+    let isLimit = false;
+    if (routeName.includes("wait")) {
+      if (switchPermission.waitList === 1) isLimit = true;
+    } else if (routeName.includes("pre")) {
+      if (switchPermission.reservation === 1) isLimit = true;
+    } else if (routeName.includes("product")) {
+      if (switchPermission.onlineOrdering === 1) isLimit = true;
+    } else if (routeName.includes("order")) {
+      if (switchPermission.onlineOrdering === 1) isLimit = true;
+    }
+    if (isLimit) {
+        const child = el.querySelector('input')
+        child.setAttribute('disabled',true) 
+    }
+    
+    // disabled = true
+  },
+};
