@@ -47,7 +47,14 @@ export default {
     methods: {
         copyFun() {
             if(this.$permissionIntercept(this.$route.name)) return
-            let url = `https://reserve.fronttab.com/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
+            let base = 'https://wait.fronttab.com'
+            if(process.env.NODE_ENV !== 'production') {
+                let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
+                if(obj) {
+                    base = obj.origin
+                }
+            }
+            const url = `${base}/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
             this.$copyText(url).then(()  => {
                 //复制预约网址成功！
                 this.$message.success(this.$t('copyReservationUrlSuccess'))
