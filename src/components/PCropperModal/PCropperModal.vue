@@ -1,6 +1,6 @@
 <template>
     <Modal v-model="cropperVisible" title="" :confirm-text="$t('confirmBtn')" @confirm="submitFun"
-        @cancel="cropperVisible = false" size="lg" modal-class="copperModal">
+        @cancel="cropperVisible = false" size="lg" modalClass="copperModal">
         <b-overlay :show="showLoading" rounded="lg">
             <b-row>
                 <b-col :lg="showMeal ? 8 : 12" md="12" sm="12">
@@ -13,16 +13,16 @@
                     </div>
                 </b-col>
                 <b-col lg="4" md="12" sm="12" v-if="showMeal">
-                    <div class="w-100 d-flex flex-column justify-content-center show-preview">
-                        <span class="mb-1 font-medium-2">详情页预览</span>
+                    <div class="w-100 d-flex flex-column justify-content-center my-40">
+                        <span class="mb-1 font-medium-2">{{$t('detailImgView')}}</span>
                         <div :style="previewStyle1">
                             <div :style="previews.div">
                                 <img :src="previews.url" :style="previews.img">
                             </div>
                         </div>
                     </div>
-                    <div class="w-100 d-flex flex-column justify-content-center mt-32">
-                        <span class="mb-1 font-medium-2">图标预览</span>
+                    <div class="w-100 d-flex flex-column justify-content-center">
+                        <span class="mb-1 font-medium-2">{{ $t('iconImgView') }}</span>
                         <div style="width: 200px;height: 200px;overflow: hidden;zoom: 0.5;">
                             <img :style="{ backgroundImage: `url(${copperImg})` }" class="copperIcon">
                         </div>
@@ -182,7 +182,7 @@ export default {
                 height: data.h + 'px',
                 overflow: "hidden",
                 margin: "0",
-                zoom: 220 / data.w
+                zoom: 230 / data.w
             }
 
             this.$refs.cropper.getCropData(img => {
@@ -218,12 +218,12 @@ export default {
 
 </script>
 
-<style lang="scss" scoped>
-.copperModal {
-    .modal-lg {
-        width: 1000px !important;
-    }
+<style lang="scss">
+
+.copperModal .modal-lg{
+    max-width: 1000px !important;
 }
+
 
 .copperIcon {
     background-repeat: no-repeat;

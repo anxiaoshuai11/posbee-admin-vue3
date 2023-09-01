@@ -1300,6 +1300,8 @@
     "incoSuccessAndlogin":"注册成功,请登录",
     "peopleRangeErrorText1": "【{xx}】的人数范围最小值不能为空",
     "peopleRangeErrorText2": "【{xx}】的人数范围存在负值",
-    "peopleRangeErrorText3": "【{xx}】的人数范围最大值小于最小值"
+    "peopleRangeErrorText3": "【{xx}】的人数范围最大值小于最小值",
+    "detailImgView":"详情页预览",
+    "iconImgView":"图标预览"
 }
 
