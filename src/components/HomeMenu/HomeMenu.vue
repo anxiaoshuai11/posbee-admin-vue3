@@ -1,8 +1,36 @@
 <template>
     <div class="subMenu px-0 d-flex flex-column">
-        <div class="headerWrp">
-            <div class="title">
-                {{ title }}
+        <div class="contentWrp">
+            <div class="headerWrp flex-column">
+                <div class="title">
+                    {{ title }}
+                </div>
+                <SubNav v-if="isSwitch ? modal === 'list' : true" :menus="menus" class="subnavWrp"></SubNav>
+            </div>
+            <div class="menusWrp w-100 flex-fill" v-if="isSwitch ? modal === 'list' : true">
+                <div class="modeWrp" :class="[isSwitch?'modeWrp-pr':'']">
+                    <div class="cardWrp" :id="item.menus.type" :class="posClass" v-for="item in options" :key="item.menus.type">
+                        <!-- <div class="title">{{ $t(`${item.menus.label}`) }}</div> 不要 -->
+                        <div class="itemWrp py-20 cursor-pointer user-select-none" v-for="(obj, index) in item.list"
+                             :key="index" @click="$emit('clickItem', obj)">
+                            <div class="menuWrp">
+                                <div class="text" v-if="obj.label">{{ $t(`${obj.label}`) }}</div>
+                                <div class="remark">{{ $t(`${obj.remark}`) }}</div>
+                            </div>
+
+                            <div class="iconWrp">
+                                <b-button v-if="obj.urlBtn" size="sm" variant="primary" class="ws-noWrp iconWrp--btn"
+                                          @click.stop="$emit('copyFun')">{{ $t(obj.urlBtn) }}</b-button>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25"
+                                     class="iconfill">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                          d="M9.2997 18.2423C9.69931 18.5859 10.3472 18.5859 10.7468 18.2423L16.7003 13.1223C17.0999 12.7786 17.0999 12.2214 16.7003 11.8777L10.7468 6.75775C10.3472 6.41408 9.69931 6.41408 9.2997 6.75775C8.9001 7.10141 8.9001 7.65859 9.2997 8.00225L14.5296 12.5L9.2997 16.9977C8.9001 17.3414 8.9001 17.8986 9.2997 18.2423Z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="blankWrp" class="w-full"></div>
             </div>
             <div class="icon" v-show="isSwitch">
                 <svg class="cursor-pointer" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"
@@ -17,38 +45,12 @@
                 </svg>
             </div>
         </div>
-        <div class="contentWrp w-100 flex-fill" v-if="isSwitch ? modal === 'list' : true">
-            <SubNav :menus="menus" class="subnavWrp"></SubNav>
-            <div class="modeWrp" :id="scrollContainerId" :class="[isSwitch?'modeWrp-pr':'']">
-                <div class="cardWrp" :id="item.menus.type" :class="posClass" v-for="item in options" :key="item.menus.type">
-                    <!-- <div class="title">{{ $t(`${item.menus.label}`) }}</div> 不要 -->
-                    <div class="itemWrp py-20 cursor-pointer user-select-none" v-for="(obj, index) in item.list"
-                        :key="index" @click="$emit('clickItem', obj)">
-                        <div class="menuWrp">
-                            <div class="text" v-if="obj.label">{{ $t(`${obj.label}`) }}</div>
-                            <div class="remark">{{ $t(`${obj.remark}`) }}</div>
-                        </div>
-
-                        <div class="iconWrp">
-                            <b-button v-if="obj.urlBtn" size="sm" variant="primary" class="ws-noWrp iconWrp--btn"
-                                @click.stop="$emit('copyFun')">{{ $t(obj.urlBtn) }}</b-button>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25"
-                                class="iconfill">
-                                <path fill-rule="evenodd" clip-rule="evenodd"
-                                    d="M9.2997 18.2423C9.69931 18.5859 10.3472 18.5859 10.7468 18.2423L16.7003 13.1223C17.0999 12.7786 17.0999 12.2214 16.7003 11.8777L10.7468 6.75775C10.3472 6.41408 9.69931 6.41408 9.2997 6.75775C8.9001 7.10141 8.9001 7.65859 9.2997 8.00225L14.5296 12.5L9.2997 16.9977C8.9001 17.3414 8.9001 17.8986 9.2997 18.2423Z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="cardModal" v-if="isSwitch && modal === 'card'">
             <div v-for="(item, index) in options" :key="index">
                 <div class="menuCard pb-1">{{ $t(`${item.menus.label}`) }}</div>
                 <NavCard :menus="item.list" />
             </div>
         </div>
-        <div id="blankWrp" class="w-full"></div>
     </div>
 </template>
 
@@ -99,9 +101,9 @@ export default {
     width: 100%;
     color: #333333;
     box-sizing: border-box;
-    position: relative;
+    //position: relative;
 
-    .headerWrp {
+    .contentWrp {
         font-weight: bold;
         font-size: 24px;
         margin-bottom: 20px;
@@ -110,17 +112,38 @@ export default {
         flex-wrap: nowrap;
         display: flex;
         justify-content: space-between;
-        .title {
-            width: 165px;
+        .headerWrp {
+            height: 100%;
+            position: sticky;
+            top: 0;
+            gap: 20px;
+            .title {
+                width: 165px;
+            }
         }
+
+        .menusWrp {
+            // width: 85%;
+            display: flex;
+            // align-items: flex-start;
+            flex-direction: column;
+            justify-content: flex-start;
+            .modeWrp {
+                width: 100%;
+            }
+            .modeWrp-pr {
+                padding-right: 20px;
+            }
+        }
+
         .icon {
             width: 100px;
+            height: 100%;
             display: flex;
             flex-wrap: nowrap;
-            align-items: center;
-            position: fixed;
-            right: 1.5rem;
-            top: 6rem;
+            align-items: flex-start;
+            position: sticky;
+            top: 0;
             .active-iconItem {
                 fill: #695AFF;
             }
@@ -131,46 +154,8 @@ export default {
         }
     }
 
-    .contentWrp {
-        // width: 85%;
-        display: flex;
-        // align-items: flex-start;
-        justify-content: flex-start;
-        .subnavWrp {
-            position: sticky;
-            top: 0;
-        }
-        .modeWrp {
-            width: 100%;
-            // height: calc(100vh - 8rem);
-            overflow-x: inherit;
-            overflow-y: scroll;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-            padding: 2rem 0;
-            margin-top: -6rem;
-
-            &::-webkit-scrollbar {
-                display: none;
-            }
-        }
-        .modeWrp-pr {
-            padding-right: 100px;
-        }
-    }
-
     .cardModal {
         width: 86%;
-        // height: calc(100vh - 14rem);
-        overflow-x: inherit;
-        overflow-y: scroll;
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-        padding-top: 20px;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
 
         .menuCard {
             color: var(--b-20, #333);

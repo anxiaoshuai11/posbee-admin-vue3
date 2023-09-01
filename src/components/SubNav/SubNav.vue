@@ -110,11 +110,14 @@ export default {
         // 如果未提供容器id，监听window
         if(this.scrollContainerId===''){
             this.getHeightArr()
+            // 设置底部留白blankWrp的高度
+            this.setBlankHeight()
             window.addEventListener('scroll', this.handleScroll, true)
         }
     },
     beforeDestroy() {
         if(this.scrollContainerId===''){
+            document.getElementsByClassName('app-content')[0].scrollTo({top:0})
             window.removeEventListener('scroll', this.handleScroll, true)
         }
     },
@@ -125,7 +128,6 @@ export default {
           this.menusArr = newVal.map((item, index) => {
             item.active = index === 0;
             if (item.label === "Waitlist") {
-                window.console.log("Waitlist", item);
               if (this.switchPermission.waitList) {
                 item.label = `${item.label}(upopened)`;
               }
@@ -207,11 +209,9 @@ export default {
                   if(ele && this.containerEle){
                       ele && this.containerEle.scrollTo({ top: ele.offsetTop - Number(this.thresholdValue), behavior: "smooth" });
                   }else {
-                      let appContent = document.getElementsByClassName('app-content')[0]
-                      // 设置底部留白blankWrp的高度
-                      this.setBlankHeight(this.menusArr.slice(index), appContent)
+                      const appContent = document.getElementsByClassName('app-content')[0]
                       ele && appContent.scrollTo({
-                          top: ele.offsetTop,
+                          top: index===0 ? 0 : ele.offsetTop,
                           behavior: 'smooth'
                       })
                   }
@@ -222,18 +222,12 @@ export default {
               return item
           })
       },
-      setBlankHeight(menusArr, app) {
-          let contentHeight = 0
-          menusArr.forEach(item => {
-              let contentItem = document.getElementById(item.type)
-              contentHeight += contentItem.clientHeight
-          })
-          // 根据内容高度设置窗口高度
-          if (contentHeight >= app.clientHeight) {
-              document.getElementById('blankWrp').style.height = 0
-          } else {
-              document.getElementById('blankWrp').style.height = `${app.clientHeight - contentHeight - 131}px`
-          }
+      setBlankHeight() {
+          const appContent = document.getElementsByClassName('app-content')[0]
+          // 获取最后一个menus的id
+          const lastMenu= this.menusArr[this.menusArr.length-1].type
+          const ele = document.getElementById(lastMenu)
+          document.getElementById('blankWrp').style.height = `${appContent.clientHeight - ele.clientHeight - 122}px`
       },
       // 我这里监听的是侧边的滚动条
       handleScroll(e) {
