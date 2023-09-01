@@ -41,7 +41,7 @@
                 </b-form>
             </div>
             <div class="w-full mt-16 flex-row">
-                <div id="menuTab pt-40" style="width: 238px;">
+                <div id="menuTab" style="width: 238px;">
                     <MenuTab :options="tapOptions" @change="getSelectArr" style="position:sticky;top:0px;"/>
                 </div>
                 <div class="w-full bg-ffffff pt-40 pb-20 w-100 pl-24">

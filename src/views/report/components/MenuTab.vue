@@ -93,7 +93,7 @@ export default {
             this.options = this.options.map(item => {
                 if(item.label === obj.label){
                     let ele = document.getElementById(obj.label)
-                    ele && window.scrollTo({ top: rollingHeight, behavior: "smooth" });
+                    ele && document.getElementsByClassName('app-content')[0].scrollTo({ top: rollingHeight, behavior: "smooth" });
                     setTimeout(() => {
                         this.isClick = false
                     }, 500)
