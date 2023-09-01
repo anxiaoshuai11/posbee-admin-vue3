@@ -80,7 +80,9 @@ table.b-table {
   }
 }
 
-
+.table-responsive {
+  -webkit-overflow-scrolling: auto !important;
+}
 /* 滚动条整体部分 */
 .table-responsive::-webkit-scrollbar{
   width: 6px; /* 纵向滚动条宽度 */
