@@ -26,6 +26,7 @@ import SMS from "./SMS/index.vue"
 import SendMsg from "./send-msg/index.vue"
 import PeopleScale from "./people/index.vue"
 import {mapState} from 'vuex'
+import {domainNameList} from '@/dictionary/domain'
 export default {
     components: {
         WaitList,
@@ -55,7 +56,14 @@ export default {
     methods: {
         copyFun() {
             if (this.$permissionIntercept(this.$route.name)) return
-            const url = `https://wait.fronttab.com/wait/mid-${this.merchantDetail.mid}`
+            let base = 'https://wait.fronttab.com'
+            if(process.env.NODE_ENV !== 'production') {
+               let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
+                if(obj) {
+                    base = obj.origin
+                }
+            }
+            const url = `${base}/wait/mid-${this.merchantDetail.mid}`
             this.$copyText(url).then(res => {
                 //复制预约网址成功！
                 this.$message.success(this.$t('copyWaitUrlSuccess'))
