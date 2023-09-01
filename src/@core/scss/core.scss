@@ -82,20 +82,20 @@ table.b-table {
 
 
 /* 滚动条整体部分 */
-.table-responsive::-webkit-scrollbar{
+::-webkit-scrollbar{
   width: 6px; /* 纵向滚动条宽度 */
   height: 6px;/* 横向滚动条高度 */
   background-color: #F5F5F5; /* 滚动条整体背景，一般被覆盖着 */
 }
 /* 滚动条里面的滑块 */
-.table-responsive::-webkit-scrollbar-thumb{
+::-webkit-scrollbar-thumb{
   border-radius: 10px; /* 滚动条滑块圆角 */
   -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3); /* 滚动条滑块阴影 */
   background-color: rgba(105,90,255,0.7); /* 滚动条滑块颜色 */
 }
 /* 滚动条的轨道（里面装有Thumb） */
-// .table-responsive::-webkit-scrollbar-track{
-//   -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3); /* 滚动条轨道阴影 */
-//   border-radius: 10px; /* 滚动条轨道圆角 */
-//   background-color: #F5F5F5; /* 滚动条轨道背景 */
-// }
+::-webkit-scrollbar-track{
+  -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.1); /* 滚动条轨道阴影 */
+  border-radius: 10px; /* 滚动条轨道圆角 */
+  background-color: #F5F5F5; /* 滚动条轨道背景 */
+}
