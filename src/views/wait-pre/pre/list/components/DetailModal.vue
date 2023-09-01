@@ -102,12 +102,12 @@
         </div>
         <div class="itemWrp w-100">
           <!--备注-->
-          <div class="itemWrp-title" style="width: 15%;">{{$t('remark')}}</div>
+          <div class="itemWrp-title" style="width: 20%;">{{$t('remark')}}</div>
           <div class="itemWrp-text">{{curItem.remark}}</div>
         </div>
         <div class="itemWrp w-100">
           <!--标签-->
-          <div class="itemWrp-title" style="width: 15%;">{{$t('tag')}}</div>
+          <div class="itemWrp-title" style="width: 20%;">{{$t('tag')}}</div>
           <div class="itemWrp-text">
             <div class="itemWrp-text-tag" v-for="(item, index) in curItem.userTagDTOList" :key="index">{{item.tagName}}</div>
           </div>
@@ -220,7 +220,7 @@
           display: flex;
           justify-content: flex-start;
           &-title{
-            width: 30%;
+            width: 40%;
             background-color: #F5F5FA;
             text-align: right;
             display: flex;
