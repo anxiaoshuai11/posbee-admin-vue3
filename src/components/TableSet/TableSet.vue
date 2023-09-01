@@ -215,11 +215,11 @@
                 return new Promise((resolve, reject) => {
                     this.filterArrFun(val).then(result => {
                         if (this.needFilter && this.needFilter.length) {
-                            this.needFilter.map(key => {
+                            this.needFilter.forEach(key => {
                                 //多选
-                                if (key === 'check') {
+                                if (key === 'check' && this.checkObj) {
                                     result.unshift(this.checkObj)
-                                } else if (key === 'actions') {
+                                } else if (key === 'actions' && this.actionObj) {
                                     result.push(this.actionObj)
                                 }
                             })
@@ -241,11 +241,10 @@
                     this.actionObj = Object.assign({}, val[actionIndex])
                 }
                 return new Promise(resolve => {
-                    resolve(
-                        val.filter ? val.filter((item, index) => {
+                    let needs = val.filter ? val.filter((item, index) => {
                             return !this.needFilter.some(key => key === (item.key || item))
                         }) : val
-                    )
+                    resolve(needs)
                 })
             }
         }
