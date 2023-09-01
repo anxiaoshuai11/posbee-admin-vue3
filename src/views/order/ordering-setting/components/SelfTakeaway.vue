@@ -134,11 +134,11 @@ export default {
             positiveIntegerFractionalPart(e, this.maxDeliveryRange)
 
             setTimeout(() => {
-                const reg = /^\d{1,6}(\.\d{1,2})?$/
+                const reg = /^\d{1,5}(\.\d{1,2})?$/
 
                 let area = this.maxDeliveryRange + ''
                 if (!reg.test(area)) {
-                    this.maxDeliveryRange = this.maxDeliveryRange.slice(0, 6);
+                    this.maxDeliveryRange = this.maxDeliveryRange.slice(0, 5);
                 }
             }, 0)
         },
