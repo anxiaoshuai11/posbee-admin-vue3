@@ -313,6 +313,7 @@ export default {
         overflow: hidden;
         text-overflow: ellipsis;
         text-wrap: nowrap;
+        white-space: nowrap;
       }
       .vs__search {
       }
