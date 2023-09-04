@@ -1,6 +1,6 @@
 <template>
     <div class="subMenu px-0 d-flex flex-column">
-        <div class="contentWrp">
+        <div class="contentWrp">         
             <div class="headerWrp flex-column">
                 <div class="title">
                     {{ title }}
@@ -14,13 +14,15 @@
                         <div class="itemWrp py-20 cursor-pointer user-select-none" v-for="(obj, index) in item.list"
                              :key="index" @click="$emit('clickItem', obj)">
                             <div class="menuWrp">
-                                <div class="text" v-if="obj.label">{{ $t(`${obj.label}`) }}</div>
+                                <div class="text d-flex items-align-center" v-if="obj.label">
+                                    <span class="mr-8">{{ $t(`${obj.label}`) }}</span>
+                                    <b-button v-if="obj.urlBtn" size="sm" variant="primary" class="ws-noWrp iconWrp--btn"
+                                        @click.stop="$emit('copyFun')">{{ $t(obj.urlBtn) }}</b-button>
+                                </div>
                                 <div class="remark">{{ $t(`${obj.remark}`) }}</div>
                             </div>
 
                             <div class="iconWrp">
-                                <b-button v-if="obj.urlBtn" size="sm" variant="primary" class="ws-noWrp iconWrp--btn"
-                                          @click.stop="$emit('copyFun')">{{ $t(obj.urlBtn) }}</b-button>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25"
                                      class="iconfill">
                                     <path fill-rule="evenodd" clip-rule="evenodd"
