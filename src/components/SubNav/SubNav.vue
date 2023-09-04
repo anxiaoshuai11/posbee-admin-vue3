@@ -127,18 +127,9 @@ export default {
         if (newVal.length) {
           this.menusArr = newVal.map((item, index) => {
             item.active = index === 0;
-            if (item.label === "Waitlist") {
-              if (this.switchPermission.waitList) {
-                item.label = `${item.label}(upopened)`;
-              }
-            }
-            if (item.label === "Reservation") {
-              if (this.switchPermission.reservation) {
-                item.label = `${item.label}(upopened)`;
-              }
-            }
+            if (item.label.includes("wait") && !this.switchPermission.waitList) item.label = `${item.label}(unopened)`;
+            if (item.label.includes("pre") && !this.switchPermission.reservation) item.label = `${item.label}(unopened)`;
             item.label = this.$t(`${item.label}`);
-
             if (item.children?.length) {
               item.children?.map((child) => {
                 child.active = false;

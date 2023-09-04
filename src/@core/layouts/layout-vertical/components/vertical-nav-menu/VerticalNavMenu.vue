@@ -104,14 +104,14 @@ export default {
 				switch (item.title) {
 					case "waitAndReservation":
 						if (
-							this.switchPermission.reservation === 1 &&
-							this.switchPermission.waitList === 1
+							this.switchPermission.reservation === 0 &&
+							this.switchPermission.waitList === 0
 						) {
 							item.title = `${item.title}(unopened)`;
 						}
 						break;
 					case "menu":
-						if (this.switchPermission.onlineOrdering === 1) {
+						if (this.switchPermission.onlineOrdering === 0) {
 							item.title = `${item.title}(unopened)`;
 						}
 						break;
