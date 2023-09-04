@@ -4,7 +4,7 @@
         <b-row>
             <b-col cols="12">
                 <b-form-group :label="$t('detailAddress')" label-for="address">
-                    <GmapAutocomplete v-model="address" id="pac-input" @place_changed='setPlace'
+                    <GmapAutocomplete id="pac-input" @place_changed='setPlace' v-model="merAddress"
                         pac-container="pac-container" @keyup.enter="onKeyup" :placeholder="$t('enterAddress')" />
                 </b-form-group>
             </b-col>
@@ -38,7 +38,13 @@ export default {
         };
     },
     computed: {
-        google: gmapApi
+        google: gmapApi,
+        merAddress:{
+            get(){
+                return this.address
+            },
+            set(v){}
+        }
     },
     watch: {
         visible(newVal) {

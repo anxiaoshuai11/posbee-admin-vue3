@@ -232,7 +232,7 @@ export default {
             getMerchantDetail({ merchantId: this.$router.currentRoute.params.id }).then(res => {
                 this.form = {
                     address: res.address,
-                    businessTime: res.businessTime ? JSON.parse(res.businessTime) : [],
+                    businessTime: this.isJSON(res.businessTime) ? JSON.parse(res.businessTime) : [],
                     contactMobile: res.concatMobile || '',
                     logo: res.logo || '',
                     merchantId: this.$router.currentRoute.params.id,
@@ -241,14 +241,24 @@ export default {
                     floor: res.floor || '',
                     state: res.state || ''
                 }
-                this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
-                if (JSON.parse(res.businessTime)?.length) {
+                if(res.businessTimeType) this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
+                if (this.form.businessTime.length) {
                     this.setDayAvailableTimeVO(JSON.parse(res.businessTime))
                 }
                 if (res.businessTimeList.hasOwnProperty('1')) {
                     this.setWeekAvailableTimeVO(res.businessTimeList)
                 }
             })
+        },
+        isJSON(str) {
+            if (typeof str == 'string') {
+                try {
+                    var obj = JSON.parse(str);
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
         },
         removeItem(idx) {
             this.form.businessTime.splice(idx, 1)

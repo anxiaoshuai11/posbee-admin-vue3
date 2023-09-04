@@ -173,7 +173,6 @@
         <TipModal ref="tipModal" @confirm="tipModalConfirm"></TipModal>
         <!-- 编辑打包费 -->
         <PackingModal ref="packFee" @confirm="savePackfeeBtn" :formData.sync="packageData"></PackingModal>
-        <PswExpiredModal ref="PswExpiredModal"></PswExpiredModal>
     </div>
 </template>
 <script>
@@ -348,10 +347,7 @@ export default {
             })
         },
         checkPswErrorFun(error) {
-            if (error.code == 401) {
-                this.$refs.PswExpiredModal.visible = true
-                this.$refs.PswAuthModal.visible = false
-            }
+            this.$refs.PswAuthModal.visible = false
         },
         waitSwitchChange(type, val) {
             let data = {

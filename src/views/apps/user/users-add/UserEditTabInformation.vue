@@ -5,7 +5,7 @@
                 <b-row>
                     <!-- Field: userName -->
                     <b-col cols="12" md="6" lg="6">
-                        <validation-provider #default="{ errors }" :name="$t('userName')" vid="username" rules="required">
+                        <validation-provider #default="{ errors }" :name="$t('userName')" vid="username" rules="required|max:40">
                             <b-form-group :label="$t('userName')">
                                 <b-form-input id="username" v-model="form.username"
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('userName')" />

@@ -26,7 +26,7 @@
                         hover
                         :empty-text="$t('tableNoData')"
                     >
-                        <template #cell(sort)="{item}">
+                        <template #cell(sort)>
                             <feather-icon icon="ListIcon" size="24" class="cursor-pointer"/>
                         </template>
                     </b-table>

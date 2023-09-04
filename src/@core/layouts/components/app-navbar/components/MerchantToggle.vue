@@ -128,8 +128,8 @@
                 const res = await getFunctionSwitch(merchantId)
                 if (res) {
                     //保存功能开关权限
+                    console.log("res",res);
                     this.$store.commit('user/SET_SWITCH_PERMISSION', res)
-                    localStorage.setItem('SWITCH_PERMISSION', JSON.stringify(res))
                 }
             }
         },

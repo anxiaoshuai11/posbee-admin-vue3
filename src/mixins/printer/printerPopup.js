@@ -58,7 +58,7 @@ export const printerPopup = {
             let interval = null
             interval =  setInterval(() => {
                 count ++
-                if(count > 3) {
+                if(count > 4) {
                     this.testLoading = false
                     this.errorPrintModal()
                     interval && clearInterval(interval)
@@ -74,7 +74,7 @@ export const printerPopup = {
                         interval && clearInterval(interval)
                     })
                 }
-            }, 2500)
+            }, 2000)
         },
 
         errorPrintModal() {

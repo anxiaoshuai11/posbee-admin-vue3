@@ -4,6 +4,7 @@ import store from '@/store'
 import router from '@/router'
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
 import Vue from 'vue'
+import i18n from '@/libs/i18n'
 // 设置api前缀
 // axios.defaults.baseURL = process.env.NODE_ENV == 'production' ? '/api/' : '/api/'
 axios.defaults.baseURL = process.env.VUE_APP_BASE_API
@@ -59,6 +60,21 @@ request.interceptors.request.use(config => {
 // 设置相应拦截器
 request.interceptors.response.use(response => {
     const {data, headers} = response
+
+    if(data.code && String(data.code) === '401'){
+        Vue.prototype.$bus.$emit('confirmModal', {
+            visible: true,
+            title: i18n.t('tips'),
+            content: `<div class="my-40 text-center">${i18n.t('loginExpiredTips')}</div>`,
+            confirmText: i18n.t('signInTex'),
+            confirmCallback: ({hideModal}) => {
+                hideModal()
+                router.push('/login')
+            }
+        })
+        return Promise.reject(data)
+    }
+
     // 判断自定义状态码
     if (data.code && String(data.code) !== '200') {
         Vue.prototype.$toast(

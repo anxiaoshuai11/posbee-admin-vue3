@@ -277,7 +277,7 @@ export default {
 
 <style lang="scss" scoped>
 .group {
-  width: 300px;
+  width: 260px;
   height: inherit;
   border-right: 1px solid #e6e6e6;
   box-sizing: border-box;
@@ -285,7 +285,7 @@ export default {
 
 .listWrp {
   width: inherit;
-  height: calc(100% - 300px);
+  height: calc(100% - 310px);
 }
 
 .h-46 {

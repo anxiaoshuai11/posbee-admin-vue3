@@ -1115,6 +1115,9 @@
   "mealImgFormat": "Support image formats: JPG, JPEG, PNG, file size: 5MB or less. Image recommendation ratio 3:2; The recommended resolution is higher than 1500 * 1000.",
   "detailImgView": "Background image preview",
   "iconImgView": "Icon preview",
+  "itemSorting": "Item Sorting",
+  "state":"State/Province",
+  "mobile":"Mobile",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",

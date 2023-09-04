@@ -3,33 +3,51 @@
         <div class="item w-100 p-20 mb-12 d-flex justify-content-between" v-for="(item, index) in tableData" :key="index">
             <b-img class="image" :src="item.image || imageEmpty" alt=""/>
             <div class="d-flex align-items-center flex-fill text-truncate text-wrap mx-12">
-                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap">
+                <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block">
                     {{item.name}}
                 </b-link>
             </div>
-            <div class="d-flex align-items-center text-truncate text-wrap" style="min-width:40px">{{priceTextFun(item)}}</div>
-            <div class="d-flex justify-content-between ml-12" style="min-width:100px">
-                <b-button
-                    v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-                    variant="flat-primary"
-                    class="p-0"
-                    @click="editFun(item)"
-                >{{$t('edit')}}
-                </b-button>
-                <b-button
-                    v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-                    variant="flat-primary"
-                    class="p-0"
-                    @click="moveGroupFun(item)"
-                >{{$t('move')}}
-                </b-button>
-                <b-button
-                    v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-                    variant="flat-primary"
-                    class="p-0"
-                    @click="deleteFun([item.assId])"
-                >{{$t('remove')}}
-                </b-button>
+            <div class="d-flex align-items-center text-truncate text-wrap" style="min-width:60px">{{priceTextFun(item)}}</div>
+            <div class="d-flex justify-content-between justify-content-end ml-12">
+                <b-dropdown right no-caret variant="link" class="d-lg-none py-0 h-32">
+                    <template #button-content>
+                        <!--更多-->
+                        {{ $t("actions") }}
+                    </template>
+                    <b-dropdown-item @click="editFun(item)">{{
+                    $t("edit")
+                    }}</b-dropdown-item>
+                    <b-dropdown-item @click="moveGroupFun(item)">{{
+                    $t("move")
+                    }}</b-dropdown-item>
+                    <b-dropdown-divider></b-dropdown-divider>
+                    <b-dropdown-item @click="deleteFun([item.assId])">{{
+                    $t("remove")
+                    }}</b-dropdown-item>
+                </b-dropdown>
+                <div class="justify-content-end d-lg-flex d-none" style="min-width:130px;">
+                    <b-button
+                        v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+                        variant="flat-primary"
+                        class="p-0"
+                        @click="editFun(item)"
+                    >{{$t('edit')}}
+                    </b-button>
+                    <b-button
+                        v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+                        variant="flat-primary"
+                        class="p-0 ml-8"
+                        @click="moveGroupFun(item)"
+                    >{{$t('move')}}
+                    </b-button>
+                    <b-button
+                        v-ripple.400="'rgba(255, 255, 255, 0.15)'"
+                        variant="flat-primary"
+                        class="p-0 ml-8"
+                        @click="deleteFun([item.assId])"
+                    >{{$t('remove')}}
+                    </b-button>
+                </div>
             </div>
         </div>
         <!--移动分组-->
