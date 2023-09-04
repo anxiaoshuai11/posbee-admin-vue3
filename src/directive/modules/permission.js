@@ -6,10 +6,10 @@ export default {
    * binding.value:指令的绑定值
    */
 
-  bind(el, binding, vNode) {
+  bind(el, binding) {
     const { switchPermission } = $store.state.user;
     const routeName = binding.value;
-    window.console.log("指令所在路由：",vNode);
+    window.console.log("指令所在路由：",routeName);
     let isLimit = false;
     if (routeName.includes("wait")) {
       if (switchPermission.waitList === 0) isLimit = true;

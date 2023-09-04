@@ -69,7 +69,8 @@
             @cancel="mealCancelFun">
         </MealConflictModal>
         <!-- 文件检查 -->
-        <FileChecking ref="fileChecked" :checkXlsUrl.sync="xlsUrl" @continue="handleContinue" @handleReset="resetUpload">
+        <FileChecking ref="fileChecked" :checkXlsUrl.sync="xlsUrl" :importFailed.sync="importFailedNums"
+            :failedData.sync="failedTable" @continue="handleContinue" @handleReset="resetUpload">
         </FileChecking>
     </div>
 </template>
@@ -81,6 +82,7 @@ import MealConflictModal from './MealConflictModal'
 import { mapState } from 'vuex'
 import i18n from '@/libs/i18n'
 import FileChecking from '../ImportChecked/Checking'
+import { common_upload } from '@/api/modules/upload'
 import {
     material_import_update,
     material_import,
@@ -111,7 +113,12 @@ export default {
             importStatus: '',
             //冲突的数组
             conflictTable: [],
-            xlsUrl: ''
+            xlsUrl: '',
+            // 导入失败的数据集合
+            failedTable: [],
+            importFailedNums: false,
+            //重置文件
+            resetFile: false
         }
     },
     computed: {
@@ -134,21 +141,23 @@ export default {
         }
     },
     methods: {
-        importAndGo(){
+        importAndGo() {
             this.$refs.fileChecked.visible = true
             this.$refs.fileUpload.commonUpload((val) => {
                 this.xlsUrl = val[0].url
             })
         },
         //忽略并继续上传
-        handleContinue(){
+        handleContinue() {
             this.step = 2
         },
         // 重新上传
         resetUpload(file) {
             this.fileList = Array.from(file)
             console.log(this.fileList[0].name, '====重新上传')
-            this.$emit('update:fileList', Array.from(file))
+            common_upload(this.fileList[0], 'uploadExcel/product').then(res => {
+                this.xlsUrl = res?.Location || ''
+            })
         },
         importFun() {
             if (this.importType === 2) {
@@ -174,10 +183,16 @@ export default {
         //导入口味加料库
         materialImport() {
             material_import(this.importParams).then(res => {
+                const { conflictList, importCheckVO } = res
+                this.failedTable = []
+                // 是否有不合法数据
+                if (Object.keys(importCheckVO.reasonMap).length) {
+                    this.failedTable.push(importCheckVO)
+                }
                 //是否有冲突
-                if (res?.length) {
+                if (conflictList.length) {
                     clearInterval(this.progressInter)
-                    this.conflictTable = res || []
+                    this.conflictTable = conflictList || []
                     this.$refs.ChargingConflictModal.visible = true
                 } else {
                     this.mealImport()
@@ -189,9 +204,14 @@ export default {
         //导入餐品
         mealImport() {
             meal_import(this.importParams).then(res => {
-                if (res?.length) {
+                const { conflictList, importCheckVO } = res
+                // 是否有不合法数据
+                if (Object.keys(importCheckVO.reasonMap).length) {
+                    this.failedTable.push(importCheckVO)
+                }
+                if (conflictList.length) {
                     clearInterval(this.progressInter)
-                    this.conflictTable = res || []
+                    this.conflictTable = conflictList || []
                     this.$refs.MealConflictModal.visible = true
                 } else {
                     this.menuImport()
@@ -203,6 +223,11 @@ export default {
         //导入菜单
         menuImport() {
             menu_import(this.importParams).then(res => {
+                const { importCheckVO } = res
+                // 是否有不合法数据
+                if (Object.keys(importCheckVO.reasonMap).length) {
+                    this.failedTable.push(importCheckVO)
+                }
                 this.menuChildImport()
             }).catch(err => {
                 this.importStatus = 'error'
@@ -211,10 +236,20 @@ export default {
         //导入菜单分组
         menuChildImport() {
             menu_child_import(this.importParams).then(res => {
-                this.importProgress = 100
-                setTimeout(() => {
-                    this.importStatus = 'success'
-                }, 1000)
+                const { importCheckVO } = res
+                if (Object.keys(importCheckVO.reasonMap).length) {
+                    this.failedTable.push(importCheckVO)
+                }
+                if (this.failedTable.length) {
+                    this.importFailedNums = true
+                    this.$refs.fileChecked.visible = true
+                    this.importStatus = 'error'
+                } else {
+                    this.importProgress = 100
+                    setTimeout(() => {
+                        this.importStatus = 'success'
+                    }, 1000)
+                }
             }).catch(err => {
                 this.importStatus = 'error'
             })
@@ -248,7 +283,7 @@ export default {
         },
         retryFun() {
             Object.assign(this.$data, this.$options.data())
-            this.importFun()
+            this.importAndGo()
         },
         //跳过口味加料库
         chargingCancelFun() {

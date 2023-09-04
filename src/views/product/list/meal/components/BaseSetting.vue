@@ -98,11 +98,11 @@
                 },
                 fileList: [],
                 cropperOptions:{
-                    centerBox:true,  // 截图框限制在图片内
-                    fixed: true,  // 是否开启截图框固定宽高比
-                    fixedNumber:[3,2], // 截图框固定宽高比
-                    infoTrue: true,  // 展示真实输出图片宽高
-                    full:true  // 是否输出原图比例的截图
+                    centerBox:true,
+                    fixed: true,
+                    fixedNumber:[3,2],
+                    infoTrue: true,
+                    full: true
                 }
             }
         },

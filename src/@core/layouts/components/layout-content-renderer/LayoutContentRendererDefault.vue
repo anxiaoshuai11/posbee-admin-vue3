@@ -72,6 +72,8 @@ export default {
     overflow-x: hidden;
     top: 4.45rem;
     padding: 2rem 2rem 0 !important;
+    -webkit-overflow-scrolling: auto !important;
+    overflow-y: auto;
   }
 </style>
 l
