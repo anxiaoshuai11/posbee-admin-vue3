@@ -56,10 +56,10 @@
                                             </b-tr>
                                             <b-tr>
                                                 <b-td></b-td>
-                                                <b-td>
+                                                <b-td  @click="addNewGroup">
                                                     <img src="../../../../assets/image/common/add-primary.svg" />
                                                     <b-button variant="flat-primary" class="p-0"
-                                                        style="margin-left: 0.5rem;" @click="addNewGroup">
+                                                        style="margin-left: 0.5rem;">
                                                         {{ $t('addNewTax') }}</b-button>
                                                 </b-td>
                                                 <b-td></b-td>
@@ -173,10 +173,10 @@
                                             <!-- 新建税   S -->
                                             <b-tr>
                                                 <b-td></b-td>
-                                                <b-td>
+                                                <b-td @click="addNewGroup">
                                                     <img src="../../../../assets/image/common/add-primary.svg" />
                                                     <b-button variant="flat-primary" class="p-0"
-                                                        style="margin-left: 0.5rem;" @click="addNewGroup">
+                                                        style="margin-left: 0.5rem;">
                                                         {{ $t('addNewTax') }}</b-button>
                                                 </b-td>
                                                 <b-td></b-td>
@@ -272,7 +272,7 @@
 
                         <b-row class="mt-20">
                             <b-col lg="3" v-for="(item, index) in roundingModeOptions" :key="index">
-                                <b-form-radio  v-model="roundingType" :value="item.value" @change="roundingModeChange">
+                                <b-form-radio v-model="roundingType" :value="item.value" @change="roundingModeChange">
                                     {{ item.text }}
                                     <div class="roundingCard mt-1" header-text-variant="white"
                                         :class="roundingCardActive == item.value ? 'roundingCardActive' : ''">
@@ -322,6 +322,11 @@ export default {
             noTaxEnable: true,
             taxList1: [],
             taxList2: [],
+            defaultData: [
+                { deliveryRate: null, dineInRate: null,isTaxExempt:0, pickupRate:null,remark:this.$t('salestax'),taxName:'Tax1',taxRate:null},
+                { deliveryRate: null, dineInRate: null,isTaxExempt:0, pickupRate:null,remark:this.$t('localBeer'),taxName:'Tax2',taxRate:null},
+                { deliveryRate: null, dineInRate: null,isTaxExempt:0, pickupRate:null,remark:this.$t('localhelth'),taxName:'Tax3',taxRate:null},
+            ],
             modeOptions: [
                 { text: this.$t('beforeDiscount'), value: 1 },
                 { text: this.$t('afterDiscount'), value: 2 }
@@ -379,6 +384,13 @@ export default {
                     el.deliveryRate = el.deliveryRate === null ? '' : parseFloat((el.deliveryRate * 100).toFixed(10))
                     return el
                 })
+                if(res.taxListMap[1].length === 1 && res.taxListMap[1].at(-1).isTaxExempt === 1){
+                    this.taxList1.unshift(...this.defaultData)
+                }
+                if(res.taxListMap[2].length === 1 && res.taxListMap[2].at(-1).isTaxExempt === 1){
+                    this.taxList2.unshift(...this.defaultData)
+                }
+                console.log(this.taxList1, '=== -1')
 
                 this.taxCalculateType = res.calculateType
                 this.roundingType = res.roundingType
