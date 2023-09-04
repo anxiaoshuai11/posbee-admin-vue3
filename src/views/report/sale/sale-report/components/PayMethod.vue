@@ -2,7 +2,7 @@
     <div>
         <div class="py-16 flex-row align-items-center justify-content-between">
             <div>
-                <span class="table-title">{{ this.$t('paymentMethod') }}</span>
+                <span class="table-title">{{ this.$t('paymentMethods') }}</span>
                 <span class="table-tip ml-8">{{ this.$t('payTimeStatistics') }}</span>
             </div>
             <el-button @click="goRouter">{{this.$t('seeMore')}}</el-button>

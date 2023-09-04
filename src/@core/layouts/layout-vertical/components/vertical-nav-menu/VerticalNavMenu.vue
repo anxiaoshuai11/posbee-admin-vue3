@@ -195,4 +195,13 @@ export default {
 		height: 100%;
 	}
 }
+
+.admin-logo{
+    width: 114px;
+    margin-left: 11px;
+    img{
+        width: 100%;
+        height: 100%;
+    }
+}
 </style>

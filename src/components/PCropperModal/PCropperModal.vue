@@ -234,6 +234,7 @@ export default {
     background-size: cover;
 }
 
+
 .modalWrp {
     width: 100%;
     // height: 60vh;

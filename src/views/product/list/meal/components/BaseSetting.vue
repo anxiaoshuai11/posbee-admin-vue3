@@ -55,7 +55,6 @@
                         :cropperOptions="cropperOptions"
                         @onSuccess=""
                     />
-                    <!-- showMeal -->
                 </b-form-group>
                 <div class="color999">{{ $t('mealImgFormat') }}</div>
             </b-col>

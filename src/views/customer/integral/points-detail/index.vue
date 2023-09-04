@@ -124,7 +124,7 @@ export default {
         return {
             keyword: '',
             orderSn: '',
-            earnType: {},
+            earnType: { label: this.$t('allTypes'), value: 0 },
             pageVO: {
                 pageNum: 1,
                 pageSize: 10,
@@ -143,6 +143,7 @@ export default {
                 { key: 'operationDetails', label: this.$t('operationDetails'), },
             ],
             earnTypeOPtions: [
+                { label: this.$t('allTypes'), value: 0 }, // 所有类型
                 { label: this.$t('rootAdd'), value: 1 }, // 系统增加
                 { label: this.$t('rootCut'), value: 2 }, // 系统减少
                 { label: this.$t('orderACQ'), value: 3 }, // 下单赠送积分

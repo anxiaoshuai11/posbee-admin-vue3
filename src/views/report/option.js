@@ -63,7 +63,7 @@ export const reportOption = [
         },
         list: [
             {
-                label: 'paymentMethod',
+                label: 'paymentMethods',
                 remark: 'template.paymentMethod',
                 name: 'pay-method',
                 icon: 'pay'
@@ -104,7 +104,7 @@ export const tapOptions = [
     {
         id: 5,
         type: 'item',
-        label: 'paymentMethod',
+        label: 'paymentMethods',
         tip: 'payTimeStatistics'
     },
     {
