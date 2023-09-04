@@ -327,7 +327,7 @@ export default {
 
 <style lang="scss" scoped>
 .w-160 {
-    width: 160px;
+    width: 230px;
 }
 
 .w-fit {

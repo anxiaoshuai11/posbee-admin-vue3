@@ -32,7 +32,7 @@
             <b-col cols="12" xl="8" class="mt-1">
                 <table class="mt-2 mt-xl-0 w-100">
                     <tr>
-                        <th class="pb-50">
+                        <th class="pb-50 w-120">
                             <feather-icon icon="UserIcon" class="mr-75" />
                             <span class="font-weight-bold">{{ $t('merName') }}</span>
                         </th>
@@ -41,7 +41,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <th class="pb-50">
+                        <th class="pb-50 w-120">
                             <feather-icon icon="UserIcon" class="mr-75" />
                             <span class="font-weight-bold">{{ $t('dedicatedPhoneNumber') }}</span>
                         </th>
@@ -50,7 +50,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <th class="pb-50">
+                        <th class="pb-50 w-120">
                             <feather-icon icon="PhoneIcon" class="mr-75" />
                             <!--Contact Mobile-->
                             <span class="font-weight-bold">{{ $t('contactMobile') }}</span>
@@ -61,7 +61,7 @@
                     </tr>
              
                     <tr>
-                        <th class="pb-50">
+                        <th class="pb-50 w-120">
                             <feather-icon icon="MapPinIcon" class="mr-75" />
                             <!--Address-->
                             <span class="font-weight-bold">{{ $t('state') }}</span>
@@ -72,7 +72,7 @@
                     </tr>
                
                     <tr>
-                        <th class="pb-50">
+                        <th class="pb-50 w-120">
                             <feather-icon icon="MapPinIcon" class="mr-75" />
                             <!--Address-->
                             <span class="font-weight-bold">{{ $t('address') }}</span>
@@ -85,7 +85,7 @@
 
                     <!--营业时间-->
                     <tr>
-                        <th class="pb-50">
+                        <th class="pb-50 w-120">
                             <feather-icon icon="ClockIcon" class="mr-75" />
                             <!--Business Time-->
                             <span class="font-weight-bold">{{ $t('businessTime') }}</span>

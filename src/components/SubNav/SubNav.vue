@@ -104,23 +104,24 @@ export default {
   },
   computed: {
     ...mapState("user", ["switchPermission"]),
+    ...mapState("app", ['windowHeight'])
   },
-    // 组件挂载后添加监听事件
-    mounted() {
-        // 如果未提供容器id，监听window
-        if(this.scrollContainerId===''){
-            this.getHeightArr()
-            // 设置底部留白blankWrp的高度
-            this.setBlankHeight()
-            window.addEventListener('scroll', this.handleScroll, true)
-        }
-    },
-    beforeDestroy() {
-        if(this.scrollContainerId===''){
-            document.getElementsByClassName('app-content')[0].scrollTo({top:0})
-            window.removeEventListener('scroll', this.handleScroll, true)
-        }
-    },
+  // 组件挂载后添加监听事件
+  mounted() {
+    // 如果未提供容器id，监听window
+    if(this.scrollContainerId===''){
+        this.getHeightArr()
+        // 设置底部留白blankWrp的高度
+        this.setBlankHeight()
+        window.addEventListener('scroll', this.handleScroll, true)
+    }
+  },
+  beforeDestroy() {
+    if(this.scrollContainerId===''){
+        document.getElementsByClassName('app-content')[0].scrollTo({top:0})
+        window.removeEventListener('scroll', this.handleScroll, true)
+    }
+  },
   watch: {
     menus: {
       handler(newVal) {
@@ -170,6 +171,10 @@ export default {
       },
       immediate: true,
     },
+    //监听window高度变化，更改留白高度
+    windowHeight(newVal) {
+        this.setBlankHeight()
+    }
   },
   methods: {
       getHeightArr() {
