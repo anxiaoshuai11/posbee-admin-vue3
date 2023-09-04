@@ -48,7 +48,6 @@
                             label="label"
                             :options="blankOptions"
                             :clearable="false"
-                            @input="bottomBlankFun"
                         />
                     </div>
                 </b-col>
@@ -122,6 +121,9 @@
                 }
                 if(extendJson?.bottomTextObj) {
                     this.bottomTextObj = extendJson.bottomTextObj
+                }
+                if(extendJson?.bottomBlank) {
+                    this.bottomBlank = extendJson.bottomBlank
                 }
                 //判断是否需要折叠
                 const {receiptImageObj, bottomTextObj, printed} = this
@@ -201,6 +203,9 @@
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
                 })
+                this.$bus.$emit('updateTicketConfig', 'footer', {
+                    bottomBlank: newVal.value
+                })
             }
         },
         created() {
@@ -228,11 +233,6 @@
         methods: {
             visibleChange(val) {
                 this.contraction = val
-            },
-            bottomBlankFun(val) {
-                this.$bus.$emit('updateTicketConfig', 'footer', {
-                    bottomBlank: val.value
-                })
             }
         }
     }
