@@ -1,38 +1,20 @@
 <template>
   <div @click.stop>
-    <b-sidebar
-      :visible="isCustomizerOpen"
-      bg-variant="white"
-      right
-      no-header
-      shadow
-    >
+    <b-sidebar :visible="isCustomizerOpen" bg-variant="white" right no-header shadow>
       <div class="pl-32 pt-32 pl-xs-24">
-        <div class="color999 mb-16">{{$t('directory')}}</div>
-        <a href="javascript:void(0);"  v-for="(item, index) in position" :key="index">
-          <div
-            ref="position"
-            class="position color333 mb-16"
-            :class="item.active ? 'position-active' : ''"
-            @click.stop="scrollToFun(index)"
-          >
-            <div v-if="item.secondTitle" class="secondTitle">{{item.label}}</div>
-            <div v-else>{{item.label}}</div>
+        <div class="color999 mb-16">{{ $t('directory') }}</div>
+        <a href="javascript:void(0);" v-for="(item, index) in position" :key="index">
+          <div ref="position" class="position color333 mb-16" :class="item.active ? 'position-active' : ''"
+            @click.stop="scrollToFun(index)">
+            <div v-if="item.secondTitle" class="secondTitle">{{ item.label }}</div>
+            <div v-else>{{ item.label }}</div>
           </div>
         </a>
       </div>
     </b-sidebar>
     <div class="flex-btn">
-      <b-button
-        v-ripple.400="'rgba(255, 255, 255, 0.15)'"
-        variant="primary"
-        class="btn-icon"
-        @click.stop="openSlideNav"
-      >
-        <feather-icon
-          icon="AlignLeftIcon"
-          size="16"
-        />
+      <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="btn-icon" @click.stop="openSlideNav">
+        <feather-icon icon="AlignLeftIcon" size="16" />
       </b-button>
     </div>
   </div>
@@ -68,7 +50,7 @@ export default {
     positionId(newVal) {
       this.position = this.position.map(item => {
         item.active = false
-        if(item.id === newVal) {
+        if (item.id === newVal) {
           item.active = true
         }
         return item
@@ -88,9 +70,10 @@ export default {
     scrollToFun(index) {
       this.position = this.position.map((obj, i) => {
         obj.active = false
-        if(index === i) {
+        if (index === i) {
           let ele = document.getElementById(obj.id)
-          window.scrollTo({ top: ele.offsetTop - 100, behavior: "smooth" });
+          const appContent = document.getElementsByClassName('app-content')[0]
+          ele && appContent.scrollTo({ top: ele.offsetTop - 100, behavior: 'smooth'})
           obj.active = true
         }
         return obj
@@ -107,22 +90,27 @@ export default {
 <style lang="scss" scoped>
 @import '~@core/scss/base/bootstrap-extended/include';
 @import '~@core/scss/base/components/variables-dark';
-  ::v-deep .b-sidebar{
-    width: 17rem;
-  }
-  .position{
-    cursor: pointer;
-  }
-  .position-active{
-    color: #695AFF;
-  }
-  .secondTitle{
-    padding-left: 1.1rem;
-  }
-  .flex-btn{
-    position: fixed;
-    bottom: 8rem;
-    right: 30px;
-    z-index: 99;
-  }
+
+::v-deep .b-sidebar {
+  width: 17rem;
+}
+
+.position {
+  cursor: pointer;
+}
+
+.position-active {
+  color: #695AFF;
+}
+
+.secondTitle {
+  padding-left: 1.1rem;
+}
+
+.flex-btn {
+  position: fixed;
+  bottom: 8rem;
+  right: 30px;
+  z-index: 99;
+}
 </style>

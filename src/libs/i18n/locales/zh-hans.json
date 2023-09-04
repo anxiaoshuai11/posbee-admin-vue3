@@ -1120,6 +1120,8 @@
     "iconImgView": "图标预览",
     "importFailResult": "导入失败结果",
     "importFailNums": "以下导入失败（{xx}行）",
+    "state":"省/州",
+    "mobile":"手机号",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",

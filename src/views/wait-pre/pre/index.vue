@@ -20,6 +20,7 @@
 <script>
 import ReservationList from './list/index.vue';
 import BaseSetting from "./base-setting/index.vue"
+import {domainNameList} from '@/dictionary/domain'
 import SMS from "./SMS/index.vue"
 import {mapState} from 'vuex'
 export default {
@@ -47,7 +48,7 @@ export default {
     methods: {
         copyFun() {
             if(this.$permissionIntercept(this.$route.name)) return
-            let base = 'https://wait.fronttab.com'
+            let base = 'https://reserve.fronttab.com'
             if(process.env.NODE_ENV !== 'production') {
                 let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
                 if(obj) {
