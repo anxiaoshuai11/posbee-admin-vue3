@@ -5,6 +5,7 @@
         :right="right"
         toggle-class="p-0"
         :offset="offset"
+        style="width:40px;height: 40px;"
     >
         <template #button-content>
             <svg :width="iconSize" :height="iconSize" viewBox="0 0 20 20" fill="none"

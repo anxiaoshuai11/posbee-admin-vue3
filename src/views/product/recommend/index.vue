@@ -59,7 +59,7 @@
             @selectMealBtn="newMealBtnFun('select', item)"
           >
           </TableHeader>
-          <Table :tableData="item.mealList" @moveBtn="productMoveFun"> </Table>
+          <Table :tableData="item.mealList" @moveBtn="productMoveFun"></Table>
         </section>
       </template>
       <!--没有搜索到内容-->

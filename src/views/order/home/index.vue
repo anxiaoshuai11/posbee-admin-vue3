@@ -13,6 +13,7 @@
 <script>
     import {orderOption} from "./option";
     import {mapState} from "vuex";
+    import {domainNameList} from '@/dictionary/domain'
 
     export default {
         data() {
@@ -35,7 +36,7 @@
             },
             copyOnlineOrderUrl() {
                 if (this.$permissionIntercept(this.$route.name)) return;
-                let base = 'https://wait.fronttab.com'
+                let base = 'https://table.fronttab.com'
                 if (process.env.NODE_ENV !== 'production') {
                     let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
                     if (obj) {
