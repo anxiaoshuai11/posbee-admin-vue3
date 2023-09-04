@@ -145,9 +145,12 @@ export default {
 
     // Set Window Width in store
     store.commit('app/UPDATE_WINDOW_WIDTH', window.innerWidth)
-    const { width: windowWidth } = useWindowSize()
+    const { width: windowWidth, height: windowHeight } = useWindowSize()
     watch(windowWidth, val => {
       store.commit('app/UPDATE_WINDOW_WIDTH', val)
+    })
+    watch(windowHeight, val => {
+      store.commit('app/UPDATE_WINDOW_HEIGHT', val)
     })
 
     return {
