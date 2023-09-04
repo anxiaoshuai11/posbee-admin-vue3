@@ -194,6 +194,13 @@
                     })
                 },
                 deep: true
+            },
+            bottomBlank(newVal) {
+                let extendJson = this.submitParams?.bottomBlank || {}
+                extendJson.bottomBlank = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
             }
         },
         created() {
