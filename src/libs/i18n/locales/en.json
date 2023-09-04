@@ -1116,6 +1116,7 @@
   "detailImgView": "Background image preview",
   "iconImgView": "Icon preview",
   "state":"State/Province",
+  "mobile":"Mobile",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
