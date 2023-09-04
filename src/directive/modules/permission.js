@@ -9,7 +9,6 @@ export default {
   bind(el, binding) {
     const { switchPermission } = $store.state.user;
     const routeName = binding.value;
-    window.console.log("指令所在路由：",routeName);
     let isLimit = false;
     if (routeName.includes("wait")) {
       if (switchPermission.waitList === 0) isLimit = true;

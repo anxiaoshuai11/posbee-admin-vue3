@@ -100,7 +100,6 @@ export default {
 				if (this.visitToken && item.title === "Merchant") {
 					item.route = "apps-merchant-view";
 				}
-				window.console.log(item.title);
 				switch (item.title) {
 					case "waitAndReservation":
 						if (

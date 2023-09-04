@@ -2,7 +2,6 @@
 import $store from "@/store/index";
 const { switchPermission } = $store.state.user;
 export function permissionIntercept(routeName) {
-    window.console.log(routeName)
   let isLimit = false;
   if (routeName.includes('wait')) {
     if (switchPermission.waitList === 0) isLimit = true;
