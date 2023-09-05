@@ -37,11 +37,7 @@
             @confirm="previewVisible = false"
         >
             <div class="w-100 d-flex justify-content-center my-40">
-<<<<<<< HEAD
                 <img :src="previewUrl" alt="" style="max-width: 100%;">
-=======
-                <img :src="previewUrl" alt="" style="max-width:100%">
->>>>>>> dev/2.1.1
             </div>
         </Modal>
     </div>
