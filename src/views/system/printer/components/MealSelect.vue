@@ -1,13 +1,13 @@
 <template>
     <div class="w-100">
-        <div class="pb-20 font-weight-bold">餐品</div>
+        <div class="pb-20 font-weight-bold">{{$t('meal')}}</div>
         <div class="line"></div>
         <div class="p-20 bg-FAFAFA mt-24">
             <b-form-checkbox
                 v-model="isCheckAll"
                 :indeterminate="allIndeterminate"
                 @change="checkAllChangeFun"
-            >全部餐品
+            >{{$t('allMeals')}}
             </b-form-checkbox>
         </div>
         <div class="line bg-FAFAFA"></div>
@@ -256,8 +256,9 @@
                     let mealText = this.printerExtendEnableMealList.map(item => item.name).join('、')
                     this.$bus.$emit('confirmModal', {
                         visible: true,
-                        title: '提示',
-                        content: `<div>餐品：${mealText}</div><div class="mt-20">以上餐品打印机方案为继承父级，由于您选择的与其父级配置不一致，则保存后相关餐品的后厨打印机设置就变为独立配置。</div>`,
+                        title: this.$t('tips'),
+                        // <div>餐品：${mealText}</div><div class="mt-20">以上餐品打印机方案为继承父级，由于您选择的与其父级配置不一致，则保存后相关餐品的后厨打印机设置就变为独立配置。</div>
+                        content: `${this.langReplace(this.$t('isPrintExtendTips'), mealText)}`,
                         confirmCallback: ({hideModal}) => {
                             hideModal()
                             callback && callback()

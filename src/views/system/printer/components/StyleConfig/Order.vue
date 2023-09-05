@@ -2,7 +2,7 @@
     <AppCollapse>
         <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <CollapseHeader title="订单信息" :contraction="contraction"></CollapseHeader>
+                <CollapseHeader :title="$t('orderInformation')" :contraction="contraction"></CollapseHeader>
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
@@ -11,7 +11,7 @@
                            v-model="isCheckAllOrder"
                            :indeterminate="indeterminateOrder"
                            @change="checkAllOrderInfo"
-                       >订单信息
+                       >{{$t('orderInformation')}}
                        </b-form-checkbox>
                        <div class="d-flex flex-wrap mt-20 mb-40">
                            <b-form-checkbox
@@ -30,7 +30,7 @@
                             v-model="isCheckAllPrice"
                             :indeterminate="indeterminatePrice"
                             @change="checkAllPriceFun"
-                        >价格信息
+                        >{{$t('priceInformation')}}
                         </b-form-checkbox>
                         <div class="d-flex flex-wrap mb-40">
                             <b-form-checkbox
