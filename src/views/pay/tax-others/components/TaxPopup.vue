@@ -8,7 +8,7 @@
                     <div class="mt-12 menuGroup">
                         <LineTitle :title="$t('baseSetting')" class="mb-2"></LineTitle>
                         <b-row>
-                            <b-col lg="10" md="12" sm="12">
+                            <b-col lg="11" md="12" sm="12">
                                 <!-- 方式一(统一税) -->
                                 <validation-observer ref="modalTable01" #default="{ invalid }">
                                     <b-table-simple v-if="type == 1" striped class="w-100 border-e6e6e6" responsive="lg"
@@ -118,7 +118,7 @@
                                             <b-tr v-for="(item, index) in taxList2.filter(item => !item.isTaxExempt)"
                                                 :key="index">
                                                 <b-td>{{ index + 1 }}</b-td>
-                                                <b-td>
+                                                <b-td class="w-172">
                                                     <validation-provider #default="{ errors }" name="taxName"
                                                         :vid="item.taxName" rules="required|max:50">
                                                         <b-input-group>
@@ -128,7 +128,7 @@
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="w-172">
                                                     <validation-provider #default="{ errors }" name="dineInRate"
                                                         :vid="String(item.dineInRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
@@ -138,7 +138,7 @@
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="w-172">
                                                     <validation-provider #default="{ errors }" name="pickupRate"
                                                         :vid="String(item.pickupRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
@@ -148,7 +148,7 @@
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="w-172">
                                                     <validation-provider #default="{ errors }" name="deliveryRate"
                                                         :vid="String(item.deliveryRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
@@ -358,11 +358,18 @@ export default {
     watch: {
         actionPopup(newVal) {
             if (newVal.visible) {
+                const {taxList1,taxList2} = this
                 this.visibleOpenTime = new Date().getTime()
                 this.type = newVal.taxType
                 this.authCode = newVal.verifyCode
                 if (this.merchantDetail.state === 'OH') {
                     this.selectTypeChange(newVal.taxType)
+                }
+                if(taxList1.length === 1 && taxList1.at(-1).isTaxExempt === 1){
+                    taxList1.unshift(...this.defaultData)
+                }
+                if(taxList2.length === 1 && taxList2.at(-1).isTaxExempt === 1){
+                    taxList2.unshift(...this.defaultData)
                 }
             }
         },
@@ -384,13 +391,7 @@ export default {
                     el.deliveryRate = el.deliveryRate === null ? '' : parseFloat((el.deliveryRate * 100).toFixed(10))
                     return el
                 })
-                if(res.taxListMap[1].length === 1 && res.taxListMap[1].at(-1).isTaxExempt === 1){
-                    this.taxList1.unshift(...this.defaultData)
-                }
-                if(res.taxListMap[2].length === 1 && res.taxListMap[2].at(-1).isTaxExempt === 1){
-                    this.taxList2.unshift(...this.defaultData)
-                }
-                console.log(this.taxList1, '=== -1')
+
 
                 this.taxCalculateType = res.calculateType
                 this.roundingType = res.roundingType
