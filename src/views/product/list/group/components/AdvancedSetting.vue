@@ -7,7 +7,7 @@
             <LineTitle :title="$t('saleClass')" class="mb-20 groupAddPos" id="groupSales"></LineTitle>
             <div>{{ $t('inheritParent') }}</div>
             <b-form-radio class="mt-20" v-for="(item, index) in options" v-model="setForm.salesClassExtendEnable"
-                name="sales-radios" :value="item.value" :key="index + 'mealS'" @change="handleSalesChange">
+                name="sales-radios" :value="item.value" :key="index + 'mealS'">
                 <span>{{ item.text }}</span>
             </b-form-radio>
             <v-select class="mt-24 w-280" v-model="salesClass" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -134,6 +134,9 @@ export default {
                 } else if (!this.initData.name) {
                     //如果不是编辑，则默认选中第一个
                     this.salesClass = res ? res[0] : null
+                } else {
+                    //如果在下拉框中找不到，且不为编辑，则显示未选中状态
+                    this.salesClass =  null
                 }
                 res.push({
                     id: '',
@@ -182,11 +185,6 @@ export default {
             if (!val.id) {
                 this.salesClass = this.oldSalesClass
                 this.$refs.ActionsModal.visible = true
-            }
-        },
-        handleSalesChange(val) {
-            if (val === 1) {
-                this.salesClass = this.salesclassOptions[0]
             }
         },
         handleRelatedChange(val) {
