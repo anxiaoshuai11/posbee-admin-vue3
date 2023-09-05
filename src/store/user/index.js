@@ -23,7 +23,9 @@ export default {
         infoData:{
             visible:false,
             failedData:[]
-        }
+        },
+        // 保存当前路由
+        preRoute:''
     },
     getters: {
         merchantName(state) {
@@ -32,6 +34,9 @@ export default {
         },
     },
     mutations: {
+        UPDATE_PREROUTE(state, route){
+            state.preRoute = route
+        },
         UPDATE_USERINFO(state, userInfo) {
             if(Object.keys(userInfo || {}).length === 0) {
                 state.userInfo = {}

@@ -62,6 +62,8 @@ request.interceptors.response.use(response => {
     const {data, headers} = response
 
     if(data.code && String(data.code) === '401'){
+        console.log(router, '====响应拦截当前route')
+        store.commit('user/UPDATE_PREROUTE', router.currentRoute.fullPath)
         Vue.prototype.$bus.$emit('confirmModal', {
             visible: true,
             title: i18n.t('tips'),

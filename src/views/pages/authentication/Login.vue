@@ -284,7 +284,13 @@ export default {
                                 const merchantList = await getMerchantList()
                                 this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList)
                                 // const lastMerchant = await getLastMerchant()
-                                this.$router.replace('/')
+                               
+                              let curr = store.state.user.preRoute
+                                if(!curr){
+                                    this.$router.replace('/')
+                                }else{
+                                    this.$router.push({path: curr, replace: true})
+                                }
                             })
                             .catch(err => {
                                 this.$refs.loginForm.setErrors(`${err}`)
