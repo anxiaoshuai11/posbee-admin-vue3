@@ -1118,6 +1118,7 @@
   "itemSorting": "Item Sorting",
   "state":"State/Province",
   "mobile":"Mobile",
+  "password":"Password",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",

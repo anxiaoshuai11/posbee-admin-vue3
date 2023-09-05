@@ -1123,6 +1123,7 @@
     "itemSorting": "菜单排序",
     "state":"省/州",
     "mobile":"手机号",
+    "password":"密码",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
