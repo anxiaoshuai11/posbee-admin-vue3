@@ -698,7 +698,6 @@
     "diy": "自定义",
     "hasAddLang": "该语言已添加过。",
     "multLangImport": "多语言导入",
-    "importReplace": "上传后将会把已有的语言包替换为最新的内容，请再次确认",
     "importFile": "将文件拖到此处，或<em>点击上传</em>",
     "confirmUpload": "确认上传",
     "salesReport": "销售报表",
@@ -1205,6 +1204,7 @@
         "unbindDevice": "是否解除绑定该设备？"
     },
     "template": {
+        "importReplace": "上传后将会把已有的语言包替换为最新的内容，请再次确认",
         "takeNum": "排队取号成功后，自动发送该信息",
         "waitPass": "等位过号，自动发送该信息",
         "customerCancel": "商家取消等位订单，自动发送该信息",
