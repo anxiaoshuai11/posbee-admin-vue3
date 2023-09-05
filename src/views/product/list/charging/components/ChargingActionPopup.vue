@@ -128,7 +128,7 @@ export default {
                 let optionForm = this.$refs.OptionSetting.optionForm
                 let mealList = this.$refs.AssociatedMeal.mealList
                 let channelIds = this.$refs.Channel.channelIds
-                let printerNums = this.$refs.Print.printerNums
+                let optionArr = this.$refs.Print.optionArr
 
                 let assMaterialDTO = {}
                 if (this.actionPopup.copy) {
@@ -150,7 +150,11 @@ export default {
                         //关联的餐品添加修改列表
                         mealList,
                         //选项列表(价格为分)
-                        optionList
+                        optionList: optionList.map((item,index)=>({
+                            ...item,
+                            //打印机编号集,数组[1,2,3]
+                            printerNums: JSON.stringify(optionArr[index].printerNums)
+                        }))
                     }
                 }
                 let params = {
@@ -158,8 +162,6 @@ export default {
                     ...baseForm,
                     ...optionForm,
                     merchantId: this.merchantDetail.merchantId,
-                    //打印机编号集,数组[1,2,3]
-                    printerNums: printerNums ? JSON.stringify(printerNums) : JSON.stringify([])
                 }
                 if (this.actionPopup.id && !this.actionPopup.copy) {
                     this.materialUpdateFun(params, { showSubmitLoading })
