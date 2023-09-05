@@ -211,7 +211,7 @@
                 </b-popover>
             </b-col>
         </b-row>
-        <b-row class="mt-40">
+        <!--<b-row class="mt-40">
             <b-col>
                 <div class="font-weight-bolder">{{$t('involvedReceipts')}}</div>
                 <validation-provider
@@ -260,7 +260,7 @@
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
             </b-col>
-        </b-row>
+        </b-row>-->
     </validation-observer>
 </template>
 
@@ -402,7 +402,8 @@
                     extendJson.copies = this.copies
                     extendJson.printSize = this.printSize
                     extendJson.receiptOptions = this.receiptOptions
-                    extendJson.receiptIds = this.receiptIds
+                    // extendJson.receiptIds = this.receiptIds
+                    extendJson.receiptIds = []
                     extendJson.type = this.schemeType?.value
                     extendJson.orderOnlinePrinter = this.orderOnlinePrinter
                     extendJson.pictureMode = this.pictureMode
