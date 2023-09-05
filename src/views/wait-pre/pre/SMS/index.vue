@@ -120,10 +120,10 @@
     </SmsTemplate>
     <!--提醒已预约的客户准时到店-->
     <div id="arrivalPoint" class="default-card mt-12 p-40 p-xs-28 smsPrePos">
-      <LineTitle class="mb-20" :title="$t('remindOnTime')"></LineTitle>
+      <LineTitle class="mb-20" :title="$t('template.remindOnTime')"></LineTitle>
       <div class="d-flex align-items-center mb-20">
         <!--提前提醒已预约客户准时到店，发送给该消息-->
-        <div class="mr-20 color333">{{$t('advanceWarning')}}</div>
+        <div class="mr-20 color333">{{$t('template.advanceWarning')}}</div>
         <b-form-checkbox
           name="check-button"
           v-permiss="$route.name"
@@ -217,7 +217,7 @@
       :showSwitch="false"
       :defaultSwitch="false"
       :defaultHTML="SMSsetting.tableReadyEnSms"
-      :title="$t('template.arrivalPoint')"
+      :title="$t('arrivalPoint')"
       :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'customer_num']"
       @saveBtn="ontimeSave"
     >

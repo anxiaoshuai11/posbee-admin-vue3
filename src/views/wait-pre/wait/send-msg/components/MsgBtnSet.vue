@@ -75,7 +75,7 @@
     <!-- popover -->
     <b-popover target="popover-time-tip" triggers="hover" placement="top">
       <!--提醒客户餐桌还需要多长时间准备-->
-      <span>*{{ $t("remindCustomersTimeRemark") }}</span>
+      <span>*{{ $t("template.remindCustomersTimeRemark") }}</span>
     </b-popover>
   </div>
 </template>
