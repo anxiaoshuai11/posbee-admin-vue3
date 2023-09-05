@@ -11,7 +11,6 @@
                     </PDragUpload>
                     <div class="mt-40">
                         <span class="color999">{{ $t('template.importingTip') }}</span>
-                        <!-- https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/language.xlsx -->
                         <a href="javascript:void(0)" @click="downloadTemplate">{{ $t('downMultLang') }}</a>
                     </div>
                     <b-button class="px-40 mt-90" variant="primary" :disabled="nextDisabled" @click="uploadFun">{{

@@ -129,8 +129,8 @@
 
                 // Reset ability
                 // this.$ability.update(initialAbility)
-
                 //重置vuex中所有数据
+                this.$store.commit('user/UPDATE_PREROUTE', '')
                 this.$resetStoreState().then(() => {
                     // 跳转到登录页面
                     // Redirect to login page

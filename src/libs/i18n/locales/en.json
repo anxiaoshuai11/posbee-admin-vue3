@@ -688,7 +688,6 @@
   "diy": "Custom",
   "hasAddLang": "This language has been added.",
   "multLangImport": "Multiple Language Import",
-  "importReplace": "After uploading, the existing language packages will be replaced with the latest content. Please confirm again.",
   "importFile": "Drag the file here, or <em>click to upload</em>.",
   "confirmUpload": "Confirm Upload",
   "salesReport": "Sales Report",
@@ -1120,6 +1119,7 @@
   "itemSorting": "Item Sorting",
   "state":"State/Province",
   "mobile":"Mobile",
+  "password":"Password",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
@@ -1175,6 +1175,7 @@
   },
   "template": {
     "takeNum": "Invite message",
+    "importReplace": "After uploading, the existing language packages will be replaced with the latest content. Please confirm again.",
     "waitPass": "No see remind message",
     "customerCancel": "Automatically send message when the merchant cancels waiting list",
     "merchantDelete": "Automatically send message when the merchant removes waiting list",
@@ -1242,7 +1243,7 @@
     "mutliManger": "Supports multi-language management for menu items, ordering methods, individual item notes, and refund reasons.",
     "multiImportTip": "Provide multiple language import/export functions.",
     "langToolTip": "The language name will be applied to the dining-related interface and will be viewed by waiters and customers.",
-    "importingTip": "You can export existing languages first, then modify and upload them. Download Multiple Languages template.",
+    "importingTip": "You can export existing languages first, then modify and upload them.",
     "salesReport": "Quickly view sales information related to ordering method, payment method, and menus.",
     "salesChart": "Support to view corresponding sales data.",
     "menuLeaderboard": "Quickly view the TOP 10 rankings for items, modifier groups, and sales category.",

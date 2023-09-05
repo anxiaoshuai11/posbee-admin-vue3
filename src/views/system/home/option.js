@@ -15,12 +15,18 @@ export const systemOption = [
             {
                 label: 'personalData',
                 remark: 'template.userInfoEdit',
-                name: 'account'
+                name: 'account',
+                params: {
+                    tabIndex: 0
+                }
             },
             {
                 label: 'packageAndBill',
                 remark: 'template.lookRecord',
-                name: 'account'
+                name: 'account',
+                params: {
+                    tabIndex: 1
+                }
             },
         ]
     },
