@@ -9,8 +9,8 @@
                             <div v-if="index === 3 || index === 4">{{ item.options }}</div>
                             <validation-provider v-else #default="{ errors }" :vid="item.rules" :name="item.rules"
                                 rules="postiveinteger">
-                                <b-input-group append="%">
-                                    <b-form-input :id="item.rules" v-model="item.options" type="number" />
+                                <b-input-group append="%" class="d-flex flex-nowrap">
+                                    <b-form-input :id="item.rules" v-model="item.options" type="number" style="min-width:70px" />
                                 </b-input-group>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>

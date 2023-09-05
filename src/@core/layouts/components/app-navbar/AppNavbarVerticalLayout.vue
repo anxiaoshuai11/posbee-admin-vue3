@@ -16,7 +16,7 @@
       <bookmarks />
     </div> -->
 
-    <b-navbar-nav class="nav align-items-center ml-auto">
+    <b-navbar-nav class="nav align-items-center ml-auto nav-right-area">
       <locale />
       <!--<dark-Toggler class="d-none d-lg-block" />
       <search-bar />
@@ -82,6 +82,11 @@ export default {
     width: 140%;
     height: 140%;
     top: -20%;
+  }
+}
+.nav-right-area {
+  & > li {
+    position: relative !important;
   }
 }
 </style>

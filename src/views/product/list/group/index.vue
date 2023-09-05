@@ -20,7 +20,7 @@
             :empty-text="$t('tableNoData')">
             <b-thead>
                 <b-tr>
-                    <b-th style="width: 50px">
+                    <b-th aria-label="Check" style="width: 50px">
                         <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
                     </b-th>
                     <b-th style="width: 200px">{{ $t('menuName') }}</b-th>
