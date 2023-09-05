@@ -62,6 +62,7 @@ export default {
   left: 0;
   right: 0;
   margin-top: 2rem;
+  margin-left: 0 !important;
 }
 </style>
 

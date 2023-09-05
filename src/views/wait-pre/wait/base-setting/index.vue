@@ -5,6 +5,19 @@
       <LineTitle :title="$t('waitSwitchSetting')"></LineTitle>
       <div class="mt-2 d-flex color333 flex-start">
         <!--在线等位功能开关-->
+        <span class="mr-1">{{$t('storePadAllelicSwitch')}}</span>
+        <b-form-checkbox
+          v-model="padSwitch"
+          name="check-button"
+          v-permiss="$route.name"
+          switch
+          inline
+          @change="padSwitchChange"
+        >
+        </b-form-checkbox>
+      </div>
+      <div class="mt-2 d-flex color333 flex-start">
+        <!--在线等位功能开关-->
         <span class="mr-1">{{$t('onlineAllelicSwitch')}}</span>
         <b-form-checkbox
           v-model="waitSwitch"
@@ -96,6 +109,7 @@
   import {mapState} from 'vuex'
   import {
     get_wait_base_setting,
+    set_wait_store_pad_open,
     set_wait_online_open,
     set_people_limit,
     set_wait_timer,
@@ -121,6 +135,7 @@
         {type: 'week', title: this.$t('weeklySetting'),availableType: 2, active: false},
       ]
       return {
+        padSwitch: false,
         waitSwitch: false,
         peopleLimit: {
           minNum: '',
@@ -222,9 +237,9 @@
             return
           }
           const {onlineWaitlistOpen,padWaitlistOpen,dayAvailableTimeVO, weekAvailableTimeVO} = res
-          if (onlineWaitlistOpen && padWaitlistOpen) {
-            this.waitSwitch = true
-          }
+          
+          this.padSwitch = !!padWaitlistOpen
+          this.waitSwitch = !!onlineWaitlistOpen
           this.peopleLimit.minNum = res.minNum
           this.peopleLimit.maxNum = res.maxNum
           //按天或按周
@@ -244,7 +259,20 @@
           this.intervalArr = JSON.parse(res)
         })
       },
-      //等位开关设置
+      padSwitchChange(val) {
+        if (this.$permissionIntercept(this.$route.name)) return
+        let params = {
+          merchantId: this.userInfo.merchantId,
+          status: val ? 1 : 0
+        }
+        console.log(JSON.stringify(params))
+        set_wait_store_pad_open(params).then(res => {
+          this.$message.success()
+        }, (err) => {
+          this.padSwitch = !val
+        })
+      },
+      //门店 PAD等位开关设置
       waitSwitchChange(val) {
         if (this.$permissionIntercept(this.$route.name)) return
         let params = {
