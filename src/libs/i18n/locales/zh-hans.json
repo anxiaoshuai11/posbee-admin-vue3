@@ -1204,6 +1204,7 @@
         "unbindDevice": "是否解除绑定该设备？"
     },
     "template": {
+        "importReplace": "上传后将会把已有的语言包替换为最新的内容，请再次确认",
         "takeNum": "排队取号成功后，自动发送该信息",
         "waitPass": "等位过号，自动发送该信息",
         "customerCancel": "商家取消等位订单，自动发送该信息",
@@ -1273,7 +1274,6 @@
         "multiImportTip": "提供了多语言的导入、导出功能",
         "langToolTip": "该语言名称将会应用在点餐相关界面，会被服务员、客户所浏览",
         "importingTip": "您可以先导出已存在的语言，然后进行修改后上传。",
-        "importReplace": "上传后将会把已有的语言包替换为最新的内容，请再次确认",
         "salesReport": "快速查看就餐方式、支付方式、菜单相关等销售数据",
         "salesChart": "支持查看对应销售情况",
         "menuLeaderboard": "菜单支持快速查看餐品、口味加料、销售分类TOP10排行榜",
