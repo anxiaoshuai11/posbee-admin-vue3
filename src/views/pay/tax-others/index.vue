@@ -1,7 +1,7 @@
 <template>
     <div>
         <!--信用卡手续费-->
-        <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
+        <div class="default-card p-40 p-xs-28">
             <LineTitle :title="$t('displayNamePopover')"></LineTitle>
             <validation-observer #default="{ invalid }" ref="nameObserver">
                 <div class="d-sm-flex align-items-center mb-20 mt-40 flex-wrap">
@@ -23,7 +23,7 @@
             </validation-observer>
         </div>
         <!-- 税 -->
-        <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28 mt-1">
+        <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
                 <b-col lg="6" md="12" sm="12">
                     <div class="d-flex algin-items-center justify-content-between">
@@ -56,7 +56,7 @@
             </b-row>
         </div>
         <!-- 小费 -->
-        <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28 mt-1">
+        <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
                 <b-col lg="6" md="12" sm="12">
                     <div class="d-flex algin-items-center justify-content-between">
@@ -116,7 +116,7 @@
             </b-row>
         </div>
         <!-- 打包费 -->
-        <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28 mt-1">
+        <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
                 <b-col lg="6" md="12" sm="12">
                     <div class="d-flex algin-items-center justify-content-between">
