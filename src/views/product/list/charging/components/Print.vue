@@ -63,10 +63,15 @@ export default {
     },
     watch: {
         initData(newVal) {
-            this.optionArr = newVal.optionList.map(item => ({
-                ...item,
-                printerNums: JSON.parse(item.printerNums)
-            }))
+            this.optionArr = newVal.optionList.map(item => {
+                if(item.printerNums===null){
+                    item.printerNums='[]'
+                }
+                return ({
+                    ...item,
+                    printerNums: JSON.parse(item.printerNums)
+                })
+            })
         }
     },
     methods: {
@@ -75,7 +80,9 @@ export default {
             this.productPrintingList()
         },
         kitchenCheckChange(val, index) {
-            this.optionArr[index].printerNums = val
+            const arr = []
+            arr.push(val)
+            this.optionArr[index].printerNums = typeof val === 'number' ? arr : val
         },
         //获取商家打印方案列表
         productPrintingList() {
