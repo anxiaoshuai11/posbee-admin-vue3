@@ -90,7 +90,7 @@ export default {
     margin-left: 260px;
     margin-top: 65px;
     display: flex;
-    z-index: 9999;
+    z-index: 996;
 
     .mask-left{
         width: 200px;

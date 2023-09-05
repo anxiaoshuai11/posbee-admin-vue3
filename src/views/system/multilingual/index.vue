@@ -74,10 +74,14 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail'])
     },
     mounted() {
         this.getPubilceTime()
+        this.$bus.$on('updatePublishTime', this.getPubilceTime)
+    },
+    beforeDestroy() {
+        this.$bus.$off('updatePublishTime')
     },
     methods: {
         languageManager() {

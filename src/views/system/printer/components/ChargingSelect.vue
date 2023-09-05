@@ -1,13 +1,13 @@
 <template>
     <div class="w-100">
-        <div class="pb-20 font-weight-bold">口味加料库</div>
+        <div class="pb-20 font-weight-bold">{{ $t('charge') }}</div>
         <div class="line"></div>
         <div class="p-20 bg-FAFAFA mt-24 user-select-none">
             <b-form-checkbox
                 v-model="isCheckAll"
                 @change="checkAllChangeFun"
                 :indeterminate="indeterminate"
-            >全部口味加料库
+            >{{$t('allCharge')}}
             </b-form-checkbox>
         </div>
         <div class="line bg-FAFAFA"></div>

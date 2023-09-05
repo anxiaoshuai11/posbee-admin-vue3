@@ -10,11 +10,11 @@
                         ghostClass="ghostClass" chosenClass="chosenClass" filter=".disableDrag">
                         <div class="drag-item" v-for="(item, rowIndex) in sortList" :key="rowIndex">
                             <feather-icon icon="ListIcon" size="32" class="cursor-pointer" />
-                            <b-input-group class="mx-20">
+                            <b-input-group class="mx-20 d-flex flex-nowrap flex-fill justify-content-between">
                                 <b-form-input maxlength="50" v-model="item.name"
-                                    :placeholder="$t('placeholder.inputDes')" />
-                                <b-input-group-append>
-                                    <b-dropdown :text="setLangText(item.code)" variant="outline-primary">
+                                    :placeholder="$t('placeholder.inputDes')" class="flex-fill" />
+                                <b-input-group-append class="w-136 d-flex">
+                                    <b-dropdown :text="setLangText(item.code)" variant="outline-primary" toggle-class="w-136 text-truncate" class="flex-fill">
                                         <b-dropdown-item v-for="(option, opIndex) in codeOptions" :key="opIndex"
                                             @click="selectLanguageFun(option, rowIndex)">{{ option.codeText }}
                                         </b-dropdown-item>

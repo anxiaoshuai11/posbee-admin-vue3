@@ -19,7 +19,7 @@
         <b-table class="mt-40" :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id"
             :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-sort-reset no-local-sorting hover
             :empty-text="$t('tableNoData')">
-            <template v-slot:head(check)="{ item }">
+            <template v-slot:head(check)>
                 <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
             </template>
             <template #cell(check)="{ item }">

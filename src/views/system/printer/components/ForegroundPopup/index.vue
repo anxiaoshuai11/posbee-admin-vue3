@@ -28,7 +28,7 @@
             </b-col>
         </b-row>
         <div slot="customBtn" class="mr-20">
-            <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" text="打印测试单" />
+            <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" :text="$t('testPrintOrder')" />
         </div>
     </PSidebar>
 </template>
@@ -57,9 +57,9 @@
                 visible: false,
                 activeIndex: 0,
                 tabArr: [
-                    { text: '基础配置'},
-                    { text: '样式配置'},
-                    { text: '加料选择'}
+                    { text: this.$t('baseConfigure')},
+                    { text: this.$t('styleCongigure')},
+                    { text: this.$t('dosingSelection')}
                 ],
             }
         },
