@@ -143,6 +143,9 @@
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
                 })
+                this.$bus.$emit('updateTicketConfig', 'merchant', {
+                    topBlank: newVal.value
+                })
             },
             schemeDetail(newVal) {
                 const {extendJson} = newVal

@@ -481,14 +481,14 @@
             },
             schemeTypeChangeFun(val) {
                 if(val.value === 1) {
-                    this.receiptIds = [1, 2]
+                    // this.receiptIds = [1, 2]
                     this.orderOnlinePrinter = false
                     this.diningStyleDisabled = false
                 }else if(val.value === 2) {
-                    this.receiptIds = 3
+                    // this.receiptIds = 3
                     this.diningStyleDisabled = false
                 }else if(val.value === 3) {
-                    this.receiptIds = 4
+                    // this.receiptIds = 4
                     this.diningStyleDisabled = false
                 }
             }
