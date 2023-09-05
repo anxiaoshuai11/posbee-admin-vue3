@@ -7,26 +7,26 @@
             <b-col lg="12" md="10" sm="12">
                 <b-row>
                     <b-col lg="6" md="6" sm="12">
-                        <b-form-group label="字体">
+                        <b-form-group :label="$t('font')">
                             <v-select
                                 v-model="font"
                                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                                 label="label"
                                 :options="fontOption"
-                                placeholder="字体"
+                                :placeholder="$t('font')"
                                 :clearable="false"
                                 @input="fontChangeFun"
                             />
                         </b-form-group>
                     </b-col>
                     <b-col lg="6" md="6" sm="12">
-                        <b-form-group label="餐品价格为0">
+                        <b-form-group :label="$t('mealPriceOf0')">
                             <v-select
                                 v-model="price0"
                                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                                 label="label"
                                 :options="priceOption"
-                                placeholder="餐品价格为0"
+                                :placeholder="$t('mealPriceOf0')"
                                 :clearable="false"
                                 @input="mealPriceChangeFun"
                             />

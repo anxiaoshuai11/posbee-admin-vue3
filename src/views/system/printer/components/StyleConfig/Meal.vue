@@ -2,7 +2,7 @@
     <AppCollapse>
         <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <CollapseHeader title="餐品信息" :contraction="contraction"></CollapseHeader>
+                <CollapseHeader :title="$t('mealInformation')" :contraction="contraction"></CollapseHeader>
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
@@ -10,7 +10,7 @@
                         v-model="isCheckAll"
                         :indeterminate="indeterminate"
                         @change="checkAllChange"
-                    >餐品信息
+                    >{{$t('mealInformation')}}
                     </b-form-checkbox>
                     <div class="d-flex flex-wrap mt-20 mb-40">
                         <b-form-checkbox
