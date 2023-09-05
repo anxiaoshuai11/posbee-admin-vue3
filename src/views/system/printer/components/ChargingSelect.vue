@@ -14,17 +14,22 @@
         <vue-perfect-scrollbar :settings="{maxScrollbarLength: 150}" style="height: 60vh">
             <div class="px-40 bg-FAFAFA py-20" v-for="(charging, charIndex) in tableData" :key="charIndex">
                 <b-form-checkbox
-                    v-model="tableChecked"
-                    :value="charging.id"
-                >{{charging.name}}
+                    :checked="charging.check"
+                    :indeterminate="setIndeterminate(charging.optionList)"
+                    @change="(check) => checkChargingFun(check, charging)"
+                >{{ charging.name }}
                 </b-form-checkbox>
                 <div class="pl-40 d-flex flex-wrap">
-                    <span
-                        class="mr-32 mt-20"
-                        v-for="(option, opIndex) in charging.optionList"
+                    <b-form-checkbox
+                        class="mt-20"
+                        v-model="optionChecked"
+                        :value="option.id"
                         :key="opIndex"
-                    >{{option.name}}
-                    </span>
+                        @change="(val) => this.optionChecked=val"
+                        v-for="(option, opIndex) in charging.optionList"
+                    >
+                        <span class="mr-32">{{ option.name }}</span>
+                    </b-form-checkbox>
                 </div>
             </div>
         </vue-perfect-scrollbar>
@@ -32,66 +37,105 @@
 </template>
 
 <script>
-    import {printing_all_material_list} from '@/api/modules/printer'
-    import {mapState} from 'vuex'
+import { printing_all_material_list } from '@/api/modules/printer'
+import { mapState } from 'vuex'
 
-    export default {
-        data() {
-            return {
-                tableData: [],
-                tableChecked: []
-            }
-        },
-        computed: {
-            ...mapState('user', ['merchantDetail']),
-            ...mapState('printer', ['schemeDetail', 'submitParams']),
-            isCheckAll: {
-                get() {
-                    return this.tableData.length === this.tableChecked.length
-                },
-                set(val) {
-                    if(val) {
-                        this.tableChecked = val ? this.tableData.map(item => item.id) : []
-                    }
-                }
+export default {
+    data() {
+        return {
+            tableData: [],
+            optionChecked: [],
+        }
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        ...mapState('printer', ['schemeDetail', 'submitParams']),
+        isCheckAll: {
+            get() {
+                return this.tableData.every(item=>item.check===true)
             },
-            indeterminate() {
-                const {tableData, tableChecked} = this
-                return Boolean(tableChecked.length !== 0 && tableChecked.length < tableData.length)
-            }
-        },
-        watch: {
-            schemeDetail: {
-                handler(newVal) {
-                    this.tableChecked = newVal.materialIds || []
-                },
-                deep: true
-            },
-            tableChecked(newVal) {
-                let assPrintingDTO = this.submitParams?.assPrintingDTO || {}
-                assPrintingDTO.materialIds = newVal
-                //判断方案类型，如果是前台打印，则mealIds为空
-                if(this.schemeDetail.type === 1) {
-                    assPrintingDTO.mealIds = []
+            set(val) {
+                if(val){
+                    this.tableData.map(item=>{
+                        this.checkChargingFun(true,item)
+                    })
                 }
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    assPrintingDTO
-                })
             }
         },
-        created() {
-            printing_all_material_list(this.merchantDetail.merchantId).then(res => {
+        indeterminate() {
+            const {
+                tableData,
+                isCheckAll
+            } = this
+            return Boolean(!isCheckAll && tableData.some(item=>item.check===true))
+        },
+    },
+    watch: {
+        schemeDetail: {
+            handler(newVal) {
+                this.optionChecked = newVal.materialOptionIds || []
+            },
+            deep: true
+        },
+        optionChecked(newVal) {
+            this.tableData=this.tableData.map(item=>{
+                if(item.optionList.every(option=>newVal.indexOf(option.id)!==-1)){
+                    item.check = true
+                }
+                if(item.optionList.every(option=>newVal.indexOf(option.id)===-1)){
+                    item.check = false
+                }
+                return item
+            })
+            let assPrintingDTO = this.submitParams?.assPrintingDTO || {}
+            assPrintingDTO.materialOptionsIds = newVal
+            //判断方案类型，如果是前台打印，则mealIds为空
+            if (this.schemeDetail.type === 1) {
+                assPrintingDTO.mealIds = []
+            }
+            this.$store.commit('printer/SUBMIT_PARAMS', {
+                assPrintingDTO
+            })
+        }
+    },
+    created() {
+        printing_all_material_list(this.merchantDetail.merchantId)
+            .then(res => {
                 this.tableData = res || []
             })
+    },
+    methods: {
+        checkAllChangeFun(val) {
+            if (!val) {
+                this.optionChecked = []
+            }
         },
-        methods: {
-            checkAllChangeFun(val) {
-                if(!val) {
-                    this.tableChecked = []
-                }
+        setIndeterminate(optionList) {
+            const {optionChecked} = this
+            if(optionList.every((item)=>optionChecked.includes(item.id))){
+                return false
+            }
+            return optionList.some((item)=>optionChecked.includes(item.id))
+        },
+        checkChargingFun(check, charging) {
+            const {optionList} = charging
+            if(check){
+                optionList.forEach((item)=>{
+                    if(this.optionChecked.indexOf(item.id)===-1){
+                        this.optionChecked.push(item.id)
+                    }
+                })
+            }else {
+                optionList.forEach((item)=>{
+                    const index=this.optionChecked.indexOf(item.id)
+                    if(index!==-1){
+                        this.optionChecked.splice(index,1)
+                    }
+                })
             }
         }
     }
+}
 
 </script>
 
