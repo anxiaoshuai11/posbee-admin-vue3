@@ -13,8 +13,8 @@
                             <b-input-group class="mx-20 d-flex flex-nowrap flex-fill justify-content-between">
                                 <b-form-input maxlength="50" v-model="item.name"
                                     :placeholder="$t('placeholder.inputDes')" class="flex-fill" />
-                                <b-input-group-append class="w-112 d-flex">
-                                    <b-dropdown :text="setLangText(item.code)" variant="outline-primary" class="flex-fill">
+                                <b-input-group-append class="w-136 d-flex">
+                                    <b-dropdown :text="setLangText(item.code)" variant="outline-primary" toggle-class="w-136 text-truncate" class="flex-fill">
                                         <b-dropdown-item v-for="(option, opIndex) in codeOptions" :key="opIndex"
                                             @click="selectLanguageFun(option, rowIndex)">{{ option.codeText }}
                                         </b-dropdown-item>

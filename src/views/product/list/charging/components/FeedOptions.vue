@@ -135,6 +135,10 @@
                     // materialId: ''
                     //id
                 })
+                this.$bus.$emit('transferOptions', {
+                    option: this.sortList.slice(-1)[0],
+                    operate: 'add'
+                })
             },
             deleteFun(val, index) {
                 const {actionPopup} = this
@@ -146,6 +150,10 @@
                     })
                 }
                 this.sortList.splice(index, 1)
+                this.$bus.$emit('transferOptions', {
+                    index,
+                    operate: 'delete'
+                })
             },
             priceKeyDownFun(event, val) {
                 positiveIntegerFractionalPart(event, val)
