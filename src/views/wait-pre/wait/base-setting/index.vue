@@ -236,10 +236,10 @@
           if(!res) {
             return
           }
-          const {onlineWaitlistOpen,padWaitlistOpen,dayAvailableTimeVO, weekAvailableTimeVO} = res
+          const {onlineWaitlistOpen,padWaitlistOpen,merchantWaitList,dayAvailableTimeVO, weekAvailableTimeVO} = res
           
-          this.padSwitch = !!padWaitlistOpen
-          this.waitSwitch = !!onlineWaitlistOpen
+          this.waitSwitch = onlineWaitlistOpen && padWaitlistOpen
+          this.padSwitch = !!merchantWaitList
           this.peopleLimit.minNum = res.minNum
           this.peopleLimit.maxNum = res.maxNum
           //按天或按周
@@ -263,7 +263,7 @@
         if (this.$permissionIntercept(this.$route.name)) return
         let params = {
           merchantId: this.userInfo.merchantId,
-          status: val ? 1 : 0
+          merchantWaitList: val ? 1 : 0
         }
         console.log(JSON.stringify(params))
         set_wait_store_pad_open(params).then(res => {

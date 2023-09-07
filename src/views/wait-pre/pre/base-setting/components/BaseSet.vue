@@ -160,6 +160,7 @@
     },
     watch: {
       baseSetting(newVal) {
+        this.padEnable = newVal.merchantReservation === 1
         this.onlineEnable = newVal.onlineEnable === 1
         this.onlineRemarkEnable = newVal.onlineRemarkEnable === 1
         this.onlineVerifyEnable = newVal.onlineVerifyEnable === 1
@@ -176,7 +177,7 @@
         if (this.$permissionIntercept(this.$route.name)) return
         let params = {
           merchantId: this.userInfo.merchantId,
-          status: val ? 1 : 0
+          merchantReservation: val ? 1 : 0
         }
         console.log(JSON.stringify(params))
         set_store_pad_enable(params).then(() => {

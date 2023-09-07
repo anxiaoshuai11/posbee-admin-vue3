@@ -824,7 +824,7 @@
     "noticeFailedTip": "当门店pad设备状态处于离线，或其他原因导致系统无法通知门店pad打印小票的时候，系统将会根据您配置的电话号码、邮箱给您及时发送订单信息",
     "addMobile": "添加电话",
     "editPhone": "编辑电话",
-    "item": "{num}项",
+    "item": " 项",
     "kilo": "英里",
     "editDelivery": "编辑范围",
     "selectedImportWay": "请选择导入方式",

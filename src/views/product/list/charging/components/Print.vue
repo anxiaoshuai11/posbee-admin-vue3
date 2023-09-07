@@ -1,69 +1,99 @@
 <template>
     <div class="default-card p-40 mt-12">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('printerRelated')}}</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{ $t('printerRelated') }}</div>
         <div class="mt-40">{{ $t('printerModifer') }}</div>
-        <b-form-checkbox
-            class="mt-20"
-            v-model="printerNums"
-            v-for="(item, index) in kitchenCheckBox"
-            :key="index"
-            :value="item.id"
-            @change="kitchenCheckChange"
-        >{{item.name}}
-        </b-form-checkbox>
+        <div v-for="(option,opIndex) in optionArr" :key="opIndex">
+            <div class="mt-40">{{ option.name }}</div>
+            <div class="d-flex flex-wrap" style="gap: 50px">
+                <b-form-checkbox
+                    class="mt-20"
+                    v-model="option.printerNums"
+                    v-for="(item, index) in kitchenCheckBox"
+                    :key="index"
+                    :value="item.id"
+                    @change="(val)=>kitchenCheckChange(val,opIndex)"
+                >{{ item.name }}
+                </b-form-checkbox>
+            </div>
+        </div>
     </div>
 </template>
 
 <script>
-    import {mapState} from 'vuex'
-    import {printing_list} from '@/api/modules/printer'
+import { mapState } from 'vuex'
+import { printing_list } from '@/api/modules/printer'
 
-    export default {
-        props: {
-            initData: {
-                type: Object,
-                default: () => {
-                }
+export default {
+    props: {
+        initData: {
+            type: Object,
+            default: () => {
             }
-        },
-        data() {
-            return {
-                printerNums: [],
-                kitchenCheckBox: []
-            }
-        },
-        computed: {
-            ...mapState('user', ['merchantDetail'])
-        },
-        watch: {
-            initData(newVal) {
-                if (newVal?.printerNums) {
-                    this.printerNums = JSON.parse(newVal.printerNums)
+        }
+    },
+    data() {
+        return {
+            printerNums: [],
+            kitchenCheckBox: [],
+            optionArr: []
+        }
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail'])
+    },
+    created() {
+        this.$bus.$on('transferOptions', res => {
+            if (res.operate === 'add') {
+                const arr = []
+                if (this.kitchenCheckBox[0].id !== 0) {
+                    arr.push(this.kitchenCheckBox[0].id)
                 }
+                this.optionArr.push({
+                    ...res.option,
+                    printerNums: arr //默认选择第一项
+                })
             }
-        },
-        methods: {
-            resetData() {
-                Object.assign(this.$data, this.$options.data())
-                this.productPrintingList()
-            },
-            kitchenCheckChange(val) {
-                let kids = this.kitchenCheckBox.map(item => item.id)
-                if (val[val.length - 1] === 0) {
-                    this.printerNums = this.printerNums.filter(item => !kids.includes(item)).concat([0])
-                } else {
-                    this.printerNums = val.filter(item => item !== 0)
+            if (res.operate === 'delete') {
+                this.optionArr.splice(res.index, 1)
+            }
+        })
+    },
+    beforeDestroy() {
+        this.$bus.$off('transferOptions')
+    },
+    watch: {
+        initData(newVal) {
+            this.optionArr = newVal.optionList.map(item => {
+                if(item.printerNums===null){
+                    item.printerNums='[]'
                 }
-            },
-            //获取商家打印方案列表
-            productPrintingList() {
-                printing_list({
-                    dingStyleId: 0,
-                    merchantId: this.merchantDetail.merchantId,
-                    name: '',
-                    //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
-                    type: 2
-                }).then(res => {
+                return ({
+                    ...item,
+                    printerNums: JSON.parse(item.printerNums)
+                })
+            })
+        }
+    },
+    methods: {
+        resetData() {
+            Object.assign(this.$data, this.$options.data())
+            this.productPrintingList()
+        },
+        kitchenCheckChange(val, index) {
+            const arr = []
+            arr.push(val)
+            this.optionArr[index].printerNums = typeof val === 'number' ? arr : val
+        },
+        //获取商家打印方案列表
+        productPrintingList() {
+            printing_list({
+                dingStyleId: 0,
+                merchantId: this.merchantDetail.merchantId,
+                name: '',
+                //方案类型 1:前台打印机 2:后厨打印机 3:标签打印机
+                type: 2
+            })
+                .then(res => {
                     res.push({
                         dingStyleIds: '',
                         id: 0,
@@ -73,9 +103,9 @@
                     })
                     this.kitchenCheckBox = res
                 })
-            },
-        }
+        },
     }
+}
 
 </script>
 

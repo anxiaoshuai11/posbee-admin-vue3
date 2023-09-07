@@ -71,10 +71,14 @@ export function get_base_setting(params) {
 }
 
 // 设置门店Pad预约功能开关
-export function set_store_pad_enable(merchantId) {
+export function set_store_pad_enable(data) {
   return request({
-    url: ``,
+    url: `merchant/function`,
     method: 'post',
+    data: Object.assign(data, {
+      merchantOnlineOrdering: '',
+      merchantWaitList: ''
+    }),
   })
 }
 
