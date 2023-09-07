@@ -142,10 +142,12 @@ export default {
                 let baseForm = this.$refs.BaseSetting.baseForm
 
                 //口味加料库
-                let materilalAddList = this.$refs.Charging.materialAssList?.map(item => {
+                let materilalAddList = []
+                if(actionPopup.copy){
+                    materilalAddList = this.$refs.Charging.materialAssList?.map(item => {
                     return {
                         //关联id
-                        assId: item.assId || null,
+                        assId: null,
                         //是否删除
                         isDelete: item.isDelete || 0,
                         //添加的口味加料库id
@@ -154,6 +156,20 @@ export default {
                         sort: item.sort
                     }
                 })
+                }else {            
+                    materilalAddList = this.$refs.Charging.materialAssList?.map(item => {
+                    return {
+                            //关联id
+                            assId: item.assId || null,
+                            //是否删除
+                            isDelete: item.isDelete || 0,
+                            //添加的口味加料库id
+                            materialId: item.id,
+                            //排序
+                            sort: item.sort
+                        }
+                    })
+                }
                 let channelIds = this.$refs.Channel.channelIds
                 let setForm = this.$refs.AdvancedSetting.setForm
 
