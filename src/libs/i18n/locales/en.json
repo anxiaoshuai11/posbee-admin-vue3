@@ -1146,7 +1146,10 @@
   "receiptImg": "Receipt image",
   "pagefooterImgSize": "JPG, BMP, PNG, GIF, file size: less than 5MB",
   "bottomCopyWriting": "Footer copy",
-  "numberDiners":"Number of Diners",
+  "storePadAllelicSwitch": "AllelicSwitch",
+  "storePadReservationSwitch": "storePadReservationSwitch",
+  "numberDiners": "Number of Diners",
+  "confirmDelSelectMeal":"Are you sure you want to delete the selected item?",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
