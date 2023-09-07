@@ -25,7 +25,7 @@
                         v-model="optionChecked"
                         :value="option.id"
                         :key="opIndex"
-                        @change="(val) => this.optionChecked=val"
+                        @change="(val) => optionChecked=val"
                         v-for="(option, opIndex) in charging.optionList"
                     >
                         <span class="mr-32">{{ option.name }}</span>
@@ -73,6 +73,7 @@ export default {
     watch: {
         schemeDetail: {
             handler(newVal) {
+                console.log(newVal.materialOptionIds)
                 this.optionChecked = newVal.materialOptionIds || []
             },
             deep: true
