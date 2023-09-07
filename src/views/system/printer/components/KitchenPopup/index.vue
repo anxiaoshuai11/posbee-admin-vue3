@@ -94,6 +94,8 @@
                     this.$refs['BaseSetting'].validate(() => {
                         let params = JSON.parse(JSON.stringify(this.submitParams))
                         //将配置项转为json进行存储
+                        params.dingStyleIds = JSON.stringify(params.dingStyleIds)
+                        params.languageIds = JSON.stringify(params.languageIds)
                         params.extendJson = JSON.stringify(params.extendJson)
                         params.ticketConfig = JSON.stringify(params.ticketConfig)
                         printing_update(params).then(res => {
