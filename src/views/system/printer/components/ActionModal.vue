@@ -89,10 +89,10 @@
                             })
                         }
                     }
+                    //将配置项转为json进行存储
                     params.dingStyleIds = JSON.stringify(params.dingStyleIds)
                     params.languageIds = JSON.stringify(params.languageIds)
                     params.ticketConfig = JSON.stringify(ticket)
-                    //将配置项转为json进行存储
                     params.extendJson = JSON.stringify(params.extendJson || {})
                     printing_create(params).then(res => {
                         this.$bus.$emit('productPrintingList')
