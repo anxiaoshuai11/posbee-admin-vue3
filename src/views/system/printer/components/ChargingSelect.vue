@@ -73,7 +73,6 @@ export default {
     watch: {
         schemeDetail: {
             handler(newVal) {
-                console.log(newVal.materialOptionIds)
                 this.optionChecked = newVal.materialOptionIds || []
             },
             deep: true
