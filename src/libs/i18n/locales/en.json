@@ -1149,6 +1149,7 @@
   "preManagement(unopened)": "Reservation (Not enabled)",
   "itemSorting": "Menu Sorting",
   "numberDiners": "Number of Diners",
+  "confirmDelSelectMeal":"Are you sure you want to delete the selected item?",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",

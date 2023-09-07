@@ -1149,6 +1149,7 @@
     "pagefooterImgSize":"JPG、BMP、PNG、GIF，文件大小：5MB以下",
     "bottomCopyWriting":"底部文案",
     "numberDiners":"就餐人数",
+    "confirmDelSelectMeal":"确认要删除已选择的餐品？",
     "placeholder": {
         "receiptdes":"请输入小票描述",
         "copyWritingContent":"请输入文案内容",
