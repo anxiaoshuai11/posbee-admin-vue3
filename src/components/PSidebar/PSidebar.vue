@@ -5,7 +5,7 @@
             <!-- lg="10" md="10" sm="12" -->
             <b-col class="headerWrpSpace">
                 <div class="headerWrp d-flex align-items-center">
-                    <div class="font-large-1 font-weight-bolder">{{ title }}</div>
+                    <div class="titleWrp font-large-1 font-weight-bolder">{{ title }}</div>
                     <div class="ml-20">{{ router }}</div>
                     <div class="buttonWrp">
                         <slot name="footer"></slot>
@@ -115,6 +115,13 @@ export default {
         position: relative;
         height: 72px;
         line-height: 2.5;
+
+        .titleWrp {
+            overflow: hidden;
+            text-overflow:ellipsis;
+            white-space: nowrap;
+            width: 50vw;
+        }
 
         .buttonWrp {
             position: absolute;
