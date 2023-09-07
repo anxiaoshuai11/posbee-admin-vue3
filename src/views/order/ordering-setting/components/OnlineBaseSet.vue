@@ -121,7 +121,7 @@
                             @click="mobileBtn(2)">{{ $t('edit') }}</b-button>
                         <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeMobile">
                             <li v-for="(tag, index) in propertyPrarms.noticeMobile" :key="index" class="list-inline-item">
-                                <el-tag :key="index">
+                                <el-tag :key="index" closable @close="removePhoneTag(tag)" :disable-transitions="false">
                                     {{ tag.mobile }}
                                 </el-tag>
                             </li>
@@ -139,7 +139,7 @@
                             @click="emilBtn(2)">{{ $t('edit') }}</b-button>
                         <ul class="list-inline d-block mt-1">
                             <li v-for="(tag, index) in propertyPrarms.noticeEmail" :key="index" class="list-inline-item">
-                                <el-tag :key="index" @close="removeTag(tag)">
+                                <el-tag :key="index" @close="removeEmailTag(tag)" closable :disable-transitions="false">
                                     {{ tag.email }}
                                 </el-tag>
                             </li>
@@ -328,6 +328,33 @@ export default {
             this.tableColumns = [{ key: 'email', label: this.$t('email') }, { key: 'actions', label: '' }]
             this.$refs.OrderNoticeFail2.visible = true
             this.$refs.OrderNoticeFail2.getTableList()
+        },
+        // 移除单个电话标签
+        removePhoneTag(tag){
+            const { noticeMobile } = this.propertyPrarms
+            this.propertyPrarms.noticeMobile = noticeMobile.filter(item => item !== tag)
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                noticeMobile: JSON.stringify(noticeMobile.filter(item => item !== tag))
+            }
+            order_base_post(data).then(res =>{
+                this.$message.success()
+                this.getMobileEmail()
+            })
+
+        },
+        // 移除单个邮箱
+        removeEmailTag(tag){
+            const { noticeEmail } = this.propertyPrarms
+            this.propertyPrarms.noticeEmail = noticeEmail.filter(item => item !== tag)
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                noticeEmail: JSON.stringify(noticeEmail.filter(item => item !== tag))
+            }
+            order_base_post(data).then(res =>{
+                this.$message.success()
+                this.getMobileEmail()
+            })
         },
         saveBusinessBtn() {
             if (this.$permissionIntercept(this.$route.name)) return;
