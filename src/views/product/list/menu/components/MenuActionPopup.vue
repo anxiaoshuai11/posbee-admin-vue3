@@ -199,6 +199,7 @@
         height: 100vh;
         padding: 0 8vw;
         box-sizing: border-box;
+        background-color: #fafafa;
 
         .contentWrp {
             height: calc(100vh - 116px);
@@ -216,23 +217,6 @@
         .formWrp {
             width: 100%;
             // padding-bottom: 98px;
-        }
-
-        .footerWrp {
-            width: 100%;
-            height: 98px;
-            position: absolute;
-            bottom: 142px;
-            left: 0;
-            box-sizing: border-box;
-            z-index: 20;
-            padding-left: 60px;
-            filter: drop-shadow(0px -1px 20px rgba(0, 0, 0, 0.05));
-
-            .btnWrp {
-                height: inherit;
-                background-color: #ffffff;
-            }
         }
     }
 </style>

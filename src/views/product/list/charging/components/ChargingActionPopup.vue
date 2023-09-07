@@ -216,6 +216,7 @@ export default {
     height: 100vh;
     padding: 0 8vw;
     box-sizing: border-box;
+    background-color: #fafafa;
 
     .contentWrp {
         height: calc(100vh - 116px);
