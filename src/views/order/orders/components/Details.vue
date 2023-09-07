@@ -108,8 +108,7 @@
                     <h5 class="mt-0">{{ meal.mealName }}</h5>
                     <span class="mb-0 color999" v-if="meal.mealSpecification">{{ meal.mealSpecification.name }}</span>
                     <p v-for="(itemVOList, index) in meal.orderModifierInfoVOList" :key="index" class="mb-0 color999">
-                        +{{ itemVOList.modifierName }} ({{ itemVOList.quantity }}份) {{ '$' +
-                            parseFloat((itemVOList.totalAmount / 100).toFixed(10)) }}
+                        +{{ itemVOList.modifierName }} ({{ itemVOList.quantity }}份) {{ '$' + except100(itemVOList.totalAmount) }}
                     </p>
 
                 </div>
@@ -117,7 +116,7 @@
                     <div class="mr-3 font-medium-2">{{ 'x ' + meal.quantity }}</div>
                     <div class="bbb">
                         <small v-if="meal.taxFee === 0" class="text-muted"> tax exempt</small>
-                        <div class="ml-2 font-medium-1">{{ '$' + parseFloat((meal.totalAmount / 100).toFixed(10)) }}
+                        <div class="ml-2 font-medium-1">{{ '$' + except100(meal.totalAmount) }}
                         </div>
                     </div>
                 </div>
@@ -134,7 +133,7 @@
                         <b-table-simple class="group-table" responsive="lg" borderless>
                             <b-tr v-if="formData.discountAmount">
                                 <b-td class="text-right">{{ this.$t('creditForPoint') }}</b-td>
-                                <b-td>-{{ '$' + parseFloat((formData.discountAmount / 100).toFixed(10)) }}</b-td>
+                                <b-td>-{{ '$' + except100(formData.discountAmount) }}</b-td>
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
@@ -143,38 +142,38 @@
                             <template>
                                 <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0">
                                     <b-tr v-for="(tax, index) in formData.taxFeeVOList" :key="index">
-                                        <b-td class="text-right">{{ tax.taxName }} ({{ parseFloat((tax.rate * 100).toFixed(10)) }}%)</b-td>
-                                        <b-td>{{ '$' + parseFloat((tax.taxFee / 100).toFixed(10)) }}</b-td>
+                                        <b-td class="text-right">{{ tax.taxName }} ({{ formatBy100(tax.rate) }}%)</b-td>
+                                        <b-td>{{ '$' + except100(tax.taxFee) }}</b-td>
                                     </b-tr>
                                 </template>
                                 <template v-else>
                                     <b-td class="text-right">{{ this.$t('tax') }}</b-td>
-                                    <b-td>{{ '$' + parseFloat((formData.taxFee / 100).toFixed(10)) }}</b-td>
+                                    <b-td>{{ '$' +  except100(formData.taxFee) }}</b-td>
                                 </template>
                             </template>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('tip') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.tip / 100).toFixed(10)) }}</b-td>
+                                <b-td>{{ '$' + except100(formData.tip) }}</b-td>
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('package') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.boxFee / 100).toFixed(10)) }}</b-td>
+                                <b-td>{{ '$' + except100(formData.boxFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.orderType == 2">
                                 <b-td class="text-right">{{ this.$t('deliveryFee') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.deliveryFee / 100).toFixed(10)) }}</b-td>
+                                <b-td>{{ '$' + except100(formData.deliveryFee) }}</b-td>
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('convFee') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.convFee / 100).toFixed(10)) }}</b-td>
+                                <b-td>{{ '$' + except100(formData.convFee) }}</b-td>
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('displayNamePopover') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.transactionFee / 100).toFixed(10)) }}</b-td>
+                                <b-td>{{ '$' + except100(formData.transactionFee) }}</b-td>
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('total') }}</b-td>
-                                <b-td>{{ '$' + parseFloat((formData.subTotal / 100).toFixed(10)) }}</b-td>
+                                <b-td>{{ '$' + except100(formData.subTotal) }}</b-td>
                             </b-tr>
                         </b-table-simple>
                     </b-col>
@@ -198,8 +197,7 @@
                     </b-col>
                     <b-col cols="12">
                         <b-form-group :label="$t('refundPrice')" :label-cols-md="colsMd">
-                            <div class="mt-half">${{ parseFloat((refundVo.refundAmount /
-                                100).toFixed(10)) }}</div>
+                            <div class="mt-half">${{ except100(refundVo.refundAmount) }}</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12">
@@ -256,7 +254,7 @@ export default {
     methods:{
         smallAmount(formData){
             let price = (formData.mealAmount + formData.modifierAmount) - formData.discountAmount
-            return  parseFloat((price / 100).toFixed(10))
+            return  this.except100(price)
         }
     }
 }
