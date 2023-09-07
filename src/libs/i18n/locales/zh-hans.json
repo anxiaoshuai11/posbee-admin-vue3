@@ -1148,6 +1148,7 @@
     "receiptImg": "小票图片",
     "pagefooterImgSize": "JPG、BMP、PNG、GIF，文件大小：5MB以下",
     "bottomCopyWriting": "底部文案",
+    "numberDiners":"就餐人数",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",

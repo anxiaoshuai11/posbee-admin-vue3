@@ -1146,6 +1146,7 @@
   "receiptImg": "Receipt image",
   "pagefooterImgSize": "JPG, BMP, PNG, GIF, file size: less than 5MB",
   "bottomCopyWriting": "Footer copy",
+  "numberDiners":"Number of Diners",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
