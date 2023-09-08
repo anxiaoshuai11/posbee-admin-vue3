@@ -231,17 +231,17 @@
                 this.minMaxLimitError = errors[0]
                 return ''
             },
-            submitBtn() {
+            submitBtn({ showSubmitLoading }) {
                 this.$refs['waitConfigRules'].validate().then(success => {
                     if (!success) {
                         return
                     }
-                    this.debounceFun(() => {
-                        this.addWaitOption()
-                    })()
+                    // this.debounceFun(() => {
+                        this.addWaitOption({ showSubmitLoading })
+                    // })()
                 })
             },
-            addWaitOption() {
+            addWaitOption({ showSubmitLoading }) {
                 const {curItem, form} = this
                 let options = []
                 let minNum = form.minNum === '' ? 0 : form.minNum
@@ -262,6 +262,7 @@
                     options: options.length ? JSON.stringify(options) : '',
                     merchantId: this.merchantDetail.merchantId
                 }
+                showSubmitLoading(true)
                 //编辑
                 if (curItem.id) {
                     params.id = curItem.id
@@ -269,6 +270,7 @@
                         this.visible = false
                         this.$bus.$emit('merchantOptionsList')
                         this.$message.success()
+                        showSubmitLoading(false)
                     })
                 } else {
                     //新增
@@ -276,6 +278,7 @@
                         this.visible = false
                         this.$bus.$emit('merchantOptionsList')
                         this.$message.success()
+                        showSubmitLoading(false)
                     })
                 }
             }
