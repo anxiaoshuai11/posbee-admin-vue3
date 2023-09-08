@@ -45,6 +45,15 @@ export function getMerchantDetail(params) {
   })
 }
 
+// 用户详情
+export function getManageUserVO(params) {
+    return request({
+      url: 'merchant/account/manage/user',
+      method: 'get',
+      params,
+    })
+  }
+
 // 编辑门店
 export function updateMerchant(data) {
   return request({
