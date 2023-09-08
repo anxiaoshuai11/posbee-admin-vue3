@@ -262,6 +262,7 @@
                     options: options.length ? JSON.stringify(options) : '',
                     merchantId: this.merchantDetail.merchantId
                 }
+                showSubmitLoading(true)
                 //编辑
                 showSubmitLoading(true)
                 if (curItem.id) {
