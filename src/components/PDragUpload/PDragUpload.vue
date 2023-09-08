@@ -72,6 +72,11 @@
             multiple: {
                 type: Boolean,
                 default: false
+            },
+            // limit为1时 是否是允许替换
+            replace:{
+                type: Boolean,
+                default: false
             }
         },
         data() {
@@ -153,11 +158,14 @@
 
                 if (this.limit === 1) {
                     this.$emit('update:fileList', [obj])
-                } else {
+                } else if(this.limit === 2 && this.replace){
+                    // 菜单导入limit:2 允许替换 覆盖掉前一个
+                    this.$emit('update:fileList', [obj])
+                }else{
                     //上传多个
                     this.$emit('update:fileList', [...this.fileList, obj])
                 }
-
+                console.log(obj, this.fileList, '==========before', this.replace)
                 if (this.autoUpload) {
                     this.commonUpload()
                 }
