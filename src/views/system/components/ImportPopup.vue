@@ -4,7 +4,7 @@
         <b-row class="d-flex justify-content-center">
             <b-col lg="10" md="10" sm="12" class="pt-20">
                 <div class="d-flex flex-column align-items-center mt-10vh">
-                    <PDragUpload ref="fileUpload" folder="uploadExcel/language" :fileList.sync="fileList">
+                    <PDragUpload ref="fileUpload" folder="uploadExcel/language" :fileList.sync="fileList" :limit="2" replace>
                         <template slot="upload-text">
                             <div class="el-upload__text mt-20" v-html="`${$t('template.importToolTip')}`"></div>
                         </template>

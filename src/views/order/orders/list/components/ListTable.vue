@@ -39,7 +39,7 @@
       </template>
       <template #cell(orderSort)="{ item }"> #{{ item.orderSort }} </template>
       <template #cell(totalAmount)="{ item }">
-        ${{ parseFloat((item.totalAmount / 100).toFixed(10)) }}
+        ${{ except100(item.totalAmount) }}
       </template>
       <template #cell(userInfo)="data">
         <div>

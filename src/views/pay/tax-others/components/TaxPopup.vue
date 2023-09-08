@@ -382,13 +382,13 @@ export default {
             }
             payment_tax_get(params).then(res => {
                 this.taxList1 = res.taxListMap[1].map(el => {
-                    el.taxRate = el.taxRate === null ? '' : parseFloat((el.taxRate * 100).toFixed(10))
+                    el.taxRate = el.taxRate === null ? '' : this.formatBy100(el.taxRate)
                     return el
                 })
                 this.taxList2 = res.taxListMap[2].map(el => {
-                    el.dineInRate = el.dineInRate === null ? '' : parseFloat((el.dineInRate * 100).toFixed(10))
-                    el.pickupRate = el.pickupRate === null ? '' : parseFloat((el.pickupRate * 100).toFixed(10))
-                    el.deliveryRate = el.deliveryRate === null ? '' : parseFloat((el.deliveryRate * 100).toFixed(10))
+                    el.dineInRate = el.dineInRate === null ? '' : this.formatBy100(el.dineInRate)
+                    el.pickupRate = el.pickupRate === null ? '' : this.formatBy100(el.pickupRate)
+                    el.deliveryRate = el.deliveryRate === null ? '' : this.formatBy100(el.deliveryRate)
                     return el
                 })
 
@@ -532,7 +532,7 @@ export default {
                     }
                     let arr1 = JSON.parse(JSON.stringify(this.taxList1))
                     arr1.map(el => {
-                        el.taxRate = parseFloat((el.taxRate / 100).toFixed(10))
+                        el.taxRate = this.except100(el.taxRate)
                         return el
                     })
                     let data = {
@@ -575,9 +575,9 @@ export default {
                     }
                     let arr2 = JSON.parse(JSON.stringify(this.taxList2))
                     arr2.map(el => {
-                        el.dineInRate = parseFloat((el.dineInRate / 100).toFixed(10))
-                        el.pickupRate = parseFloat((el.pickupRate / 100).toFixed(10))
-                        el.deliveryRate = parseFloat((el.deliveryRate / 100).toFixed(10))
+                        el.dineInRate = this.except100(el.dineInRate)
+                        el.pickupRate = this.except100(el.pickupRate)
+                        el.deliveryRate = this.except100(el.deliveryRate)
                         return el
                     })
                     let data = {

@@ -176,7 +176,7 @@ export default {
                     }
                     this.$emit('update:cneter', this.center)
                     this.$nextTick(() => {
-                        this.radius = this.maxDeliveryRange ? parseFloat((this.maxDeliveryRange * 1600).toFixed(2)) : 1000
+                        this.radius = this.maxDeliveryRange ? this.formatBy100(this.maxDeliveryRange) : 1000
                     })
                 }
             })
