@@ -264,6 +264,7 @@
                 }
                 showSubmitLoading(true)
                 //编辑
+                showSubmitLoading(true)
                 if (curItem.id) {
                     params.id = curItem.id
                     edit_options_options(params).then(() => {
