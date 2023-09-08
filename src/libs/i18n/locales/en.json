@@ -1152,7 +1152,7 @@
   "storePadAllelicSwitch": "AllelicSwitch",
   "storePadReservationSwitch": "storePadReservationSwitch",
   "numberDiners": "Number of Diners",
-  "confirmDelSelectMeal": "Are you sure you want to delete the selected item?",
+  "confirmDelSelectMeal":"Are you sure you want to delete the selected item?",
   "addedOptionEquipage": "Options",
   "popoverWaitConfig_1": "Option Rules: min number and max number of options a customer must select. Max number can not be less than Min number.",
   "example": "Example: ",
