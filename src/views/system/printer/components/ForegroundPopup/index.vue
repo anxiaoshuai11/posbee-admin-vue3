@@ -14,7 +14,7 @@
                 >
                 </Tab>
                 <b-row class="mt-40">
-                    <b-col lg="8" md="12" sm="12" class="pr-10vw" v-show="activeIndex !== 2">
+                    <b-col lg="8" md="12" sm="12" v-show="activeIndex !== 2">
                         <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
