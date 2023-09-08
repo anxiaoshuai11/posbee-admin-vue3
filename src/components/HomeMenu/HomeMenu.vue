@@ -16,13 +16,15 @@
                             <div class="menuWrp">
                                 <div class="text d-flex items-align-center" v-if="obj.label">
                                     <span class="mr-8">{{ $t(`${obj.label}`) }}</span>
-                                    <b-button v-if="obj.urlBtn" size="sm" variant="primary" class="ws-noWrp iconWrp--btn"
+                                    <b-button v-if="obj.urlBtn" size="sm" variant="primary" class="ws-noWrp iconWrp--btn d-sm-inline-block d-md-inline-block d-lg-none"
                                         @click.stop="$emit('copyFun')">{{ $t(obj.urlBtn) }}</b-button>
                                 </div>
                                 <div class="remark">{{ $t(`${obj.remark}`) }}</div>
                             </div>
 
                             <div class="iconWrp">
+                                <b-button v-if="obj.urlBtn" size="sm" variant="primary" class="ws-noWrp iconWrp--btn d-none d-lg-inline-block"
+                                    @click.stop="$emit('copyFun')">{{ $t(obj.urlBtn) }}</b-button>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25"
                                      class="iconfill">
                                     <path fill-rule="evenodd" clip-rule="evenodd"

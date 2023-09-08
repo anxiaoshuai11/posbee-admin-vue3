@@ -7,13 +7,13 @@
             <b-col lg="12" md="10" sm="12">
                 <b-row>
                     <b-col lg="6" md="6" sm="12">
-                        <b-form-group label="字体">
+                        <b-form-group :label="$t('font')">
                             <v-select
                                 v-model="font"
                                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                                 label="label"
                                 :options="fontOption"
-                                placeholder="字体"
+                                :placeholder="$t('font')"
                                 :clearable="false"
                                 @input="fontChangeFun"
                             />

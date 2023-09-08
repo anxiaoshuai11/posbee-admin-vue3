@@ -64,7 +64,7 @@
 
             <div class="mt-40 font-medium-1">{{ $t('inheritPrinter') }}</div>
             <b-form-radio class="mt-20" v-for="item in printerExtendEnableOptions" v-model="setForm.printerExtendEnable"
-                name="kitchen-print-radios" :value="item.value" :key="item.value" @change="printerChange">
+                name="kitchen-print-radios" :value="item.value" :key="item.value + 'printE'" @change="printerChange">
                 <div class="d-flex">
                     <span>{{ item.text }}</span>
                     <div v-show="item.value === 1" id="meal-kitchen-print-tip" class="popover-icon ml-8"></div>

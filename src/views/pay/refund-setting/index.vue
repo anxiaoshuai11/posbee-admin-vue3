@@ -1,7 +1,7 @@
 <template>
     <div>
         <!-- 退款开关设置 -->
-        <div class="default-card p-lg-40 p-md-40">
+        <div class="default-card p-40 p-xs-28">
             <LineTitle :title="$t('refundSwitchSet')"></LineTitle>
             <b-row>
                 <b-col cols="12" lg="6" md="12" sm="12">
@@ -18,7 +18,7 @@
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 退款原因设置 -->
-        <div class="default-card p-lg-40 p-md-40 mt-1">
+        <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
                 <b-col cols="12" lg="6" md="12" sm="12">
                     <div class="d-flex justify-content-between">

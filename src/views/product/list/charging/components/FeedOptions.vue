@@ -23,6 +23,7 @@
                         <b-form-input
                             v-model="item.name"
                             maxlength="100"
+                            @change="(val) => updateOptionName(val,item.key)"
                             :placeholder="$t('enterOptions')"/>
                     </template>
                     <template #cell(price)="{item}">
@@ -65,6 +66,7 @@
     import {mapState} from 'vuex'
     import {positiveIntegerFractionalPart} from '@/utils/validators'
     import i18n from '@/libs/i18n'
+    import { v4 as uuidv4 } from 'uuid'
 
     export default {
         props: {
@@ -114,6 +116,7 @@
                 }
                 this.sortList = newVal.optionList?.map(item => {
                     item.price = Number(item.price) / 100
+                    item.key=item.id
                     return item
                 })
             }
@@ -131,9 +134,14 @@
                     name: '',
                     price: '',
                     isDelete: 0,
+                    key: uuidv4()
                     // merchantId: this.merchantDetail.merchantId
                     // materialId: ''
-                    //id
+                    // id
+                })
+                this.$bus.$emit('transferOptions', {
+                    option: this.sortList.slice(-1)[0],
+                    operate: 'add'
                 })
             },
             deleteFun(val, index) {
@@ -146,9 +154,20 @@
                     })
                 }
                 this.sortList.splice(index, 1)
+                this.$bus.$emit('transferOptions', {
+                    index,
+                    operate: 'delete'
+                })
             },
             priceKeyDownFun(event, val) {
                 positiveIntegerFractionalPart(event, val)
+            },
+            updateOptionName(val,key) {
+                this.$bus.$emit('transferOptions', {
+                    name: val,
+                    key,
+                    operate: 'update'
+                })
             }
         }
     }

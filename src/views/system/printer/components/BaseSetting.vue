@@ -211,7 +211,7 @@
                 </b-popover>
             </b-col>
         </b-row>
-        <b-row class="mt-40">
+        <!--<b-row class="mt-40">
             <b-col>
                 <div class="font-weight-bolder">{{$t('involvedReceipts')}}</div>
                 <validation-provider
@@ -260,7 +260,7 @@
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
             </b-col>
-        </b-row>
+        </b-row>-->
     </validation-observer>
 </template>
 
@@ -396,25 +396,24 @@
                     if(!success) {
                         return
                     }
-                    const {schemeType} = this
                     let extendJson = this.submitParams?.extendJson || {}
                     extendJson.cueTone = this.cueTone
                     extendJson.copies = this.copies
                     extendJson.printSize = this.printSize
                     extendJson.receiptOptions = this.receiptOptions
-                    extendJson.receiptIds = this.receiptIds
+                    // extendJson.receiptIds = this.receiptIds
                     extendJson.type = this.schemeType?.value
                     extendJson.orderOnlinePrinter = this.orderOnlinePrinter
                     extendJson.pictureMode = this.pictureMode
                     extendJson.singlePrint = this.singlePrint
                     if(!this.isEdit) {
                         //新建的时候提交默认值
-                        if(schemeType?.value === 1) {
+                        if(extendJson.type === 1) {
                             //前台页脚默认配置
                             extendJson.receiptImageObj = forReceiptImageOptions
                             extendJson.bottomTextObj = forBottomTextOptions
                             extendJson.printed = forPrintedOptions
-                        }else {
+                        }else if(extendJson.type === 2) {
                             //后厨页脚默认配置
                             extendJson.receiptImageObj = kitReceiptImageOptions
                             extendJson.bottomTextObj = kitBottomTextOptions
@@ -422,12 +421,12 @@
                         }
                     }
 
-                    let dingStyleIds = JSON.stringify(this.diningStyle?.map(item => {
+                    let dingStyleIds = this.diningStyle?.map(item => {
                         return item.value
-                    }))
-                    let languageIds = JSON.stringify(this.language.map(item => {
+                    })
+                    let languageIds = this.language.map(item => {
                         return item.id
-                    }))
+                    })
                     let params = {
                         id: this.schemeDetail.id,
                         //就餐方式ids
@@ -437,7 +436,7 @@
                         languageIds,
                         merchantId: this.merchantDetail.merchantId,
                         name: this.schemeName,
-                        type: schemeType?.value,
+                        type: this.schemeType?.value,
                         // printerType: 1,
                         printerIp: this.schemeDetail.printerIp
                     }
@@ -480,14 +479,14 @@
             },
             schemeTypeChangeFun(val) {
                 if(val.value === 1) {
-                    this.receiptIds = [1, 2]
+                    // this.receiptIds = [1, 2]
                     this.orderOnlinePrinter = false
                     this.diningStyleDisabled = false
                 }else if(val.value === 2) {
-                    this.receiptIds = 3
+                    // this.receiptIds = 3
                     this.diningStyleDisabled = false
                 }else if(val.value === 3) {
-                    this.receiptIds = 4
+                    // this.receiptIds = 4
                     this.diningStyleDisabled = false
                 }
             }

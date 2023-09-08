@@ -178,7 +178,6 @@ export default {
         }
     },
     mounted() {
-        this.getOrderList()
         let routerMobile = this.$route.params?.mobile
         this.keyword = routerMobile
         this.$bus.$on('updateOrderList', (pagination, orderby) => {
@@ -190,6 +189,7 @@ export default {
             }
             this.getOrderList()
         });
+        this.getOrderList()
     },
     beforeDestroy() {
         this.$bus.$off('updateOrderList')
@@ -208,11 +208,11 @@ export default {
             this.getOrderList()
         },
         //获取列表
-        getOrderList(routerMobile) {
+        getOrderList() {
             let params = {
                 endTime: this.endTime,
                 orderSn: this.orderSn,
-                keyword: this.keyword || routerMobile,
+                keyword: this.keyword,
                 orderStatus: this.orderstatus,
                 orderType: this.mealtype,
                 merchantId: this.userInfo.merchantId,
@@ -242,21 +242,7 @@ export default {
             this.keyword = ''
             this.orderSn = ''
             this.datePicker = []
-            // this.getOrderList()
         },
-        // //切换tab
-        // changeTableTab(index) {
-        //     this.statusTabs.map((item, i) => {
-        //         item.active = false
-        //         if (index === i) {
-        //             item.active = true
-        //             this.pagination.pageNum = 1
-        //             this.status = item.status
-        //             this.getOrderList(item.status)
-        //         }
-        //         return item
-        //     })
-        // },
         handleExport() {
             if (this.$permissionIntercept(this.$route.name)) return;
             let params = {

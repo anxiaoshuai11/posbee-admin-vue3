@@ -2,19 +2,35 @@
   <div class="default-card p-40 p-xs-28">
     <!--预约基础设置-->
     <LineTitle class="mb-20" :title="$t('reservationBaseSet')"></LineTitle>
-    <div class="d-flex align-items-center">
-      <!--在线预约功能开关-->
-      <div class="mr-12 color333">{{$t('onlineReservationSwitch')}}</div>
-      <b-form-checkbox
-        :checked="onlineEnable"
-        name="check-button"
-        v-permiss="$route.name"
-        switch
-        inline
-        @change="onlinePreChange"
-      >
-      </b-form-checkbox>
+    <div class="d-flex flex-column">
+      <div class="d-flex align-items-center">
+        <!--在线预约功能开关-->
+        <div class="mr-12 color333">{{$t('storePadReservationSwitch')}}</div>
+        <b-form-checkbox
+          :checked="padEnable"
+          name="check-button"
+          v-permiss="$route.name"
+          switch
+          inline
+          @change="padPreChange"
+        >
+        </b-form-checkbox>
+      </div>
+      <div class="d-flex align-items-center mt-12">
+        <!--在线预约功能开关-->
+        <div class="mr-12 color333">{{$t('onlineReservationSwitch')}}</div>
+        <b-form-checkbox
+          :checked="onlineEnable"
+          name="check-button"
+          v-permiss="$route.name"
+          switch
+          inline
+          @change="onlinePreChange"
+        >
+        </b-form-checkbox>
+      </div>
     </div>
+    
     <!--分割线-->
     <div class="line mb-40 mt-40"></div>
     <b-row>
@@ -102,6 +118,7 @@
     set_online_enable,
     set_online_verify_enable,
     set_online_remark_enable,
+    set_store_pad_enable,
     set_show_reservation_enable,
     set_online_mobile_limit,
     set_online_mobile_enable
@@ -119,6 +136,7 @@
     },
     data() {
       return {
+        padEnable: false,
         onlineEnable: false,
         onlineVerifyEnable: false,
         onlineRemarkEnable: false,
@@ -142,6 +160,7 @@
     },
     watch: {
       baseSetting(newVal) {
+        this.padEnable = newVal.merchantReservation === 1
         this.onlineEnable = newVal.onlineEnable === 1
         this.onlineRemarkEnable = newVal.onlineRemarkEnable === 1
         this.onlineVerifyEnable = newVal.onlineVerifyEnable === 1
@@ -153,6 +172,20 @@
       }
     },
     methods: {
+      // 门店 PAD 预约功能开关
+      padPreChange(val) {
+        if (this.$permissionIntercept(this.$route.name)) return
+        let params = {
+          merchantId: this.userInfo.merchantId,
+          merchantReservation: val ? 1 : 0
+        }
+        console.log(JSON.stringify(params))
+        set_store_pad_enable(params).then(() => {
+          this.$message.success()
+        }).catch(() => {
+          this.padEnable = !val
+        })
+      },
       onlinePreChange(val) {
         if(this.$permissionIntercept(this.$route.name)) return
         const {merchantId} = this.userInfo

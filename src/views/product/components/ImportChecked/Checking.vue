@@ -28,23 +28,25 @@
         <b-row class="p-0 m-0 d-flex justify-content-center" v-if="importFailed && step === 3">
             <b-col lg="12" md="12" sm="12">
                 <section class="check-table" ref="failedtable">
-                <div class="check-title mb-1">{{ langReplace($t('importFailNums'), [resultTable.length]) }}</div>
-                <b-table-simple class="group-table" responsive="lg" bordered>
-                    <b-thead>
-                        <b-tr class="ws-noWrp">
-                            <b-th v-for="(header, index) in tableColumns" :key="index">
-                                {{ header.label }}</b-th>
-                        </b-tr>
-                    </b-thead>
-                    <b-tbody>
-                        <tr v-for="(item, index) in resultTable" :key="index">
-                            <td>{{ item.sheetName }}</td>
-                            <td>{{ item.rowIndex }}</td>
-                            <td>{{ rowReasonFun(item.reason) }}</td>
-                        </tr>
-                    </b-tbody>
-                </b-table-simple>
-            </section>
+                    <div class="check-title mb-1 font-medium-3 font-weight-bolder">{{ $t('importComplete') }}</div>
+                    <div class="check-title mb-1 colorFF3A3A">{{ langReplace($t('importFailNums'), [resultTable.length]) }}
+                    </div>
+                    <b-table-simple class="group-table" responsive="lg" bordered>
+                        <b-thead>
+                            <b-tr class="ws-noWrp text-center">
+                                <b-th v-for="(header, index) in tableColumns" :key="index">
+                                    {{ header.label }}</b-th>
+                            </b-tr>
+                        </b-thead>
+                        <b-tbody>
+                            <tr v-for="(item, index) in resultTable" :key="index">
+                                <td>{{ item.sheetName }}</td>
+                                <td>{{ item.rowIndex }}</td>
+                                <td> {{ $t('failedReason') }} {{ rowReasonFun(item.reason) }}</td>
+                            </tr>
+                        </b-tbody>
+                    </b-table-simple>
+                </section>
             </b-col>
 
         </b-row>
@@ -89,7 +91,7 @@ export default {
             visible: false,
             step: 1,
             tableData: [],
-            resultTable:[]
+            resultTable: []
         };
     },
     computed: {
@@ -104,8 +106,8 @@ export default {
                 this.checking()
             }
         },
-        importFailed(newVal){
-            if(newVal){
+        importFailed(newVal) {
+            if (newVal) {
                 this.step = 3
                 this.resultTable = this.dataFormat(this.failedData)
             }
@@ -169,10 +171,11 @@ export default {
             this.step = 1
             this.$emit('handleReset', e.target.files)
         },
-        handleClose(){
+        handleClose() {
             this.visible = false
             this.step = 1
             Object.assign(this.$data, this.$options.data())
+            this.$emit('iKnow')
         }
     }
 }
@@ -188,6 +191,15 @@ export default {
 .check-table {
     height: 60vh;
     overflow-y: auto;
+}
+
+::-webkit-scrollbar {
+    width: 0 !important;
+}
+
+::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0;
 }
 
 .check-class {
@@ -212,5 +224,4 @@ export default {
     right: 0;
     bottom: 0;
     opacity: 0;
-}
-</style>
+}</style>

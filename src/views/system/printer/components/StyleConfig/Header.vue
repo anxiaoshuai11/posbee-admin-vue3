@@ -2,7 +2,7 @@
     <AppCollapse>
         <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <CollapseHeader title="页眉" :contraction="contraction"></CollapseHeader>
+                <CollapseHeader :title="$t('pageHeader')" :contraction="contraction"></CollapseHeader>
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
@@ -10,7 +10,7 @@
                         v-model="isCheckAll"
                         :indeterminate="indeterminate"
                         @change="MerchantAllChange"
-                    >门店信息
+                    >{{$t('merchantInformation')}}
                     </b-form-checkbox>
                     <div class="d-flex flex-wrap mt-20 mb-40">
                         <b-form-checkbox
@@ -44,7 +44,7 @@
                         </b-form-checkbox>
                     </div>
                     <div class="d-flex align-items-center pt-20">
-                        <span class="mr-20">顶部留白</span>
+                        <span class="mr-20">{{$t('topBlank')}}</span>
                         <v-select
                             style="background-color: #ffffff"
                             class="w-160"
@@ -142,6 +142,9 @@
                 extendJson.topBlank = newVal
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
+                })
+                this.$bus.$emit('updateTicketConfig', 'merchant', {
+                    topBlank: newVal.value
                 })
             },
             schemeDetail(newVal) {

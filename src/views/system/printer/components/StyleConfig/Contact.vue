@@ -2,7 +2,7 @@
     <AppCollapse>
         <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <CollapseHeader title="联系信息" :contraction="contraction"></CollapseHeader>
+                <CollapseHeader :title="$t('cancatInfo')" :contraction="contraction"></CollapseHeader>
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12" class="d-flex">

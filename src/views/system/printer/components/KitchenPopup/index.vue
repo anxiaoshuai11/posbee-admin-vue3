@@ -31,7 +31,7 @@
             </b-col>
         </b-row>
         <div slot="customBtn" class="mr-20">
-            <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" text="打印测试单" />
+            <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" :text="$t('testPrintOrder')" />
         </div>
     </PSidebar>
 </template>
@@ -62,10 +62,10 @@
                 visible: false,
                 activeIndex: 0,
                 tabArr: [
-                    { text: '基础配置'},
-                    { text: '样式配置'},
-                    { text: '餐品选择'},
-                    { text: '加料选择'}
+                    { text: this.$t('baseConfigure')},
+                    { text: this.$t('styleCongigure')},
+                    { text: this.$t('mealSelection')},
+                    { text: this.$t('dosingSelection')}
                 ],
             }
         },
@@ -94,6 +94,8 @@
                     this.$refs['BaseSetting'].validate(() => {
                         let params = JSON.parse(JSON.stringify(this.submitParams))
                         //将配置项转为json进行存储
+                        params.dingStyleIds = JSON.stringify(params.dingStyleIds)
+                        params.languageIds = JSON.stringify(params.languageIds)
                         params.extendJson = JSON.stringify(params.extendJson)
                         params.ticketConfig = JSON.stringify(params.ticketConfig)
                         printing_update(params).then(res => {

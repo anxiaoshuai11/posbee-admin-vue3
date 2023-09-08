@@ -5,14 +5,14 @@
             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
             label="name"
             :options="ticketLanguage"
-            placeholder="请选择语言"
+            :placeholder="$t('selectLangPlease')"
             :clearable="false"
             @input="langSelectFun"
         />
         <div class="ticket--slider mt-32">
             <vue-slider v-model="sliderValue" :min="0" @change="sliderChangeFun" :max="100" direction="ltr"/>
         </div>
-        <div class="ticket-instructions">* 点击小票中的模块，可以对该模块进行整体文字大小调整</div>
+        <div class="ticket-instructions">{{ $t('textAdjustmentTips') }}</div>
         <vue-perfect-scrollbar
             :settings="{maxScrollbarLength: 150}"
             class="mt-28"

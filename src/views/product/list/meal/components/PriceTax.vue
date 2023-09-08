@@ -10,8 +10,8 @@
             <b-col lg="2" md="6" sm="12">
                 <validation-provider #default="{ errors }" :name="$t('cost')" rules="required">
                     <b-input-group prepend="$" append="" class="input-group-merge">
-                        <b-form-input type="number" @keydown="(event) => keyDownFun(event, basePrice)"
-                            v-model="basePrice" @mousewheel.native.prevent @DOMMouseScroll.native.prevent />
+                        <b-form-input type="number" @keydown="(event) => keyDownFun(event, basePrice)" v-model="basePrice"
+                            @mousewheel.native.prevent @DOMMouseScroll.native.prevent />
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -28,12 +28,13 @@
                     <template #cell(price)="{ item, index }">
                         <b-input-group prepend="$" append="" class="input-group-merge">
                             <b-form-input type="number" @keydown="(event) => keyDownFun(event, item.price)"
-                                v-model="item.price" :placeholder="$t('enterPrice')" @mousewheel.native.prevent @DOMMouseScroll.native.prevent />
+                                v-model="item.price" :placeholder="$t('enterPrice')" @mousewheel.native.prevent
+                                @DOMMouseScroll.native.prevent />
                         </b-input-group>
                     </template>
                     <template #cell(actions)="{ item, index }">
-                        <b-button variant="flat-primary" class="p-0 ws-noWrp"
-                            @click="deleteSpecFun(item, index)">{{ $t('delete') }}
+                        <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="deleteSpecFun(item, index)">{{
+                            $t('delete') }}
                         </b-button>
                     </template>
                 </b-table>
@@ -82,8 +83,8 @@
                 :value="item.value" :key="item.value">
                 <div class="d-flex">
                     <span>{{ item.text }}</span>
-                    <div v-show="item.value === 1 && popoverDataObj.id && popoverDataObj.extendList.length" id="tax-father-tip"
-                        class="popover-icon ml-8">
+                    <div v-show="item.value === 1 && popoverDataObj.id && popoverDataObj.extendList.length"
+                        id="tax-father-tip" class="popover-icon ml-8">
                     </div>
                 </div>
             </b-form-radio>
@@ -94,17 +95,18 @@
                     :value="item.taxId" :key="index" @change="taxChangeFun">
                     <span>{{ item.taxName }} </span>
                     <!--统一税-->
-                    <span v-if="!item.isTaxExempt && item.type === 1">({{ parseFloat((item.taxRate * 100).toFixed(10)) }}%)</span>
+                    <span v-if="!item.isTaxExempt && item.type === 1">({{ formatBy100(item.taxRate) }}%)</span>
                     <!--按就餐方式区分-->
                     <span v-if="!item.isTaxExempt && item.type === 2">
-                        ( {{ $t('dine') }}：{{ parseFloat((item.dineInRate * 100).toFixed(10)) }}%， {{ $t('pickupAndCar') }}：{{ parseFloat((item.pickupRate * 100).toFixed(10)) }}%，{{
-                            $t('delivery') }}：{{ parseFloat((item.deliveryRate * 100).toFixed(10))  }}%)
+                            ({{ $t('dine') }}：{{ formatBy100(item.dineInRate) }}%， 
+                            {{ $t('pickupAndCar') }}：{{ formatBy100(item.pickupRate) }}%，
+                            {{ $t('delivery') }}：{{ formatBy100(item.deliveryRate) }}%)
                     </span>
                 </b-form-checkbox>
             </div>
         </template>
-        <b-popover v-if="popoverDataObj.extendList && popoverDataObj.extendList.length" target="tax-father-tip" triggers="hover"
-            placement="top">
+        <b-popover v-if="popoverDataObj.extendList && popoverDataObj.extendList.length" target="tax-father-tip"
+            triggers="hover" placement="top">
             <div>
                 <!-- 该餐品关联了{{initData.extendList.length}}个分组及对应的配置： -->
                 <div>{{ langReplace($t('mealLinkWith'), [popoverDataObj.extendList.length]) }}</div>
@@ -179,9 +181,9 @@ export default {
             taxListMap: [],
             //删除的多规格数组
             deleteSpecification: [],
-            taxType:'',
+            taxType: '',
             //popover 数据对象
-            popoverDataObj:{}
+            popoverDataObj: {}
         }
     },
     computed: {

@@ -47,13 +47,15 @@ import './assets/font/index.css'
 import "./directive/index"
 
 
-import { langReplace, debounceFun, throttleFun, selectDictLabel } from './utils/tools'
+import { langReplace, debounceFun, throttleFun, selectDictLabel, formatBy100, except100 } from './utils/tools'
 import { permissionIntercept } from './utils/permission'
 
 Vue.prototype.langReplace = langReplace
 Vue.prototype.debounceFun = debounceFun
 Vue.prototype.throttleFun = throttleFun
 Vue.prototype.selectDictLabel = selectDictLabel
+Vue.prototype.formatBy100 = formatBy100
+Vue.prototype.except100 = except100
 Vue.prototype.$permissionIntercept = permissionIntercept
 
 // BSV Plugin Registration

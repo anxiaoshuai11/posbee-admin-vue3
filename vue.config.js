@@ -59,7 +59,7 @@ module.exports = {
     //   "vue-i18n": "VueI18n"
     // },
     optimization: {
-      minimize: true,
+      minimize: process.env.NODE_ENV === 'production',
       minimizer: [new TerserPlugin({
         minify: TerserPlugin.uglifyJsMinify,
         parallel: true

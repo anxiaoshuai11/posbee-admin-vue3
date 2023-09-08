@@ -2,18 +2,18 @@
     <AppCollapse>
         <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
             <template slot="header">
-                <CollapseHeader title="页脚" :contraction="contraction"></CollapseHeader>
+                <CollapseHeader :title="$t('pagefooter')" :contraction="contraction"></CollapseHeader>
             </template>
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
                     <b-form-checkbox v-model="receiptImageObj.checked">
-                        <div>小票图片</div>
-                        <div class="color999">JPG、BMP、PNG、GIF，文件大小：5MB以下</div>
+                        <div>{{$t('receiptImg')}}</div>
+                        <div class="color999">{{ $t('pagefooterImgSize') }}</div>
                     </b-form-checkbox>
                     <b-form-textarea
                             class="mt-20"
                             v-model="receiptImageObj.instructions"
-                            placeholder="请输入小票描述"
+                            :placeholder="$t('placeholder.receiptdes')"
                             rows="4"
                             maxlength="300"
                     />
@@ -25,21 +25,21 @@
                         folder="product"
                         :cropperOptions="cropperOptions"
                     />
-                    <b-form-checkbox class="mt-40" v-model="bottomTextObj.checked">底部文案</b-form-checkbox>
+                    <b-form-checkbox class="mt-40" v-model="bottomTextObj.checked">{{$t('bottomCopyWriting')}}</b-form-checkbox>
                     <b-form-textarea
                         class="mt-20"
                         v-model="bottomTextObj.instructions"
-                        placeholder="请输入文案内容"
+                        :placeholder="$t('placeholder.copyWritingContent')"
                         rows="4"
                         maxlength="300"
                     />
                     <div class="d-flex mt-40">
-                        <b-form-checkbox class="mr-20" v-if="mode === 'kitchen'" v-model="printed.orderType">就餐方式</b-form-checkbox>
-                        <b-form-checkbox v-model="printed.printerTime">打印时间</b-form-checkbox>
-                        <b-form-checkbox class="ml-20" v-model="printed.printerName">打印机名称</b-form-checkbox>
+                        <b-form-checkbox class="mr-20" v-if="mode === 'kitchen'" v-model="printed.orderType">{{$t('eatWay')}}</b-form-checkbox>
+                        <b-form-checkbox v-model="printed.printerTime">{{$t('printTime')}}</b-form-checkbox>
+                        <b-form-checkbox class="ml-20" v-model="printed.printerName">{{$t('printerName')}}</b-form-checkbox>
                     </div>
                     <div class="d-flex align-items-center pt-20">
-                        <span class="mr-20">底部留白</span>
+                        <span class="mr-20">{{$t('bottomBlank')}}</span>
                         <v-select
                             style="background-color: #ffffff"
                             class="w-160"
@@ -48,7 +48,6 @@
                             label="label"
                             :options="blankOptions"
                             :clearable="false"
-                            @input="bottomBlankFun"
                         />
                     </div>
                 </b-col>
@@ -123,6 +122,9 @@
                 if(extendJson?.bottomTextObj) {
                     this.bottomTextObj = extendJson.bottomTextObj
                 }
+                if(extendJson?.bottomBlank) {
+                    this.bottomBlank = extendJson.bottomBlank
+                }
                 //判断是否需要折叠
                 const {receiptImageObj, bottomTextObj, printed} = this
                 let visible = true
@@ -194,6 +196,16 @@
                     })
                 },
                 deep: true
+            },
+            bottomBlank(newVal) {
+                let extendJson = this.submitParams?.bottomBlank || {}
+                extendJson.bottomBlank = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
+                this.$bus.$emit('updateTicketConfig', 'footer', {
+                    bottomBlank: newVal.value
+                })
             }
         },
         created() {
@@ -221,11 +233,6 @@
         methods: {
             visibleChange(val) {
                 this.contraction = val
-            },
-            bottomBlankFun(val) {
-                this.$bus.$emit('updateTicketConfig', 'footer', {
-                    bottomBlank: val.value
-                })
             }
         }
     }

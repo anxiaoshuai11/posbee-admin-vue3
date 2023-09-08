@@ -1,7 +1,7 @@
 <template>
     <div>
         <!--信用卡手续费-->
-        <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
+        <div class="default-card p-40 p-xs-28">
             <LineTitle :title="$t('displayNamePopover')"></LineTitle>
             <validation-observer #default="{ invalid }" ref="nameObserver">
                 <div class="d-sm-flex align-items-center mb-20 mt-40 flex-wrap">
@@ -23,7 +23,7 @@
             </validation-observer>
         </div>
         <!-- 税 -->
-        <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28 mt-1">
+        <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
                 <b-col lg="6" md="12" sm="12">
                     <div class="d-flex algin-items-center justify-content-between">
@@ -43,12 +43,12 @@
                 <b-col lg="6" md="12" sm="12">
                     <b-table outlined striped hover class="mt-16 ws-noWrp" :items="taxTable" :fields="tableColumns">
                         <template #cell(taxRate)="data">
-                            <div v-if="actionPopup.taxType === 1">{{ parseFloat((data.item.taxRate * 100).toFixed(10)) }}%
+                            <div v-if="actionPopup.taxType === 1">{{ formatBy100(data.item.taxRate) }}%
                             </div>
                             <div v-if="actionPopup.taxType === 2">
-                                {{ $t('dine') }} {{ parseFloat((data.item.dineInRate * 100).toFixed(10)) }} %,
-                                {{ $t('pickupAndCar') }}{{ parseFloat((data.item.pickupRate * 100).toFixed(10)) }} %,
-                                {{ $t('delivery') }}{{ parseFloat((data.item.deliveryRate * 100).toFixed(10)) }} %
+                                {{ $t('dine') }} {{ formatBy100(data.item.dineInRate) }} %,
+                                {{ $t('pickupAndCar') }}{{ formatBy100(data.item.pickupRate) }} %,
+                                {{ $t('delivery') }}{{ formatBy100(data.item.deliveryRate) }} %
                             </div>
                         </template>
                     </b-table>
@@ -56,7 +56,7 @@
             </b-row>
         </div>
         <!-- 小费 -->
-        <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28 mt-1">
+        <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
                 <b-col lg="6" md="12" sm="12">
                     <div class="d-flex algin-items-center justify-content-between">
@@ -116,7 +116,7 @@
             </b-row>
         </div>
         <!-- 打包费 -->
-        <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28 mt-1">
+        <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
                 <b-col lg="6" md="12" sm="12">
                     <div class="d-flex algin-items-center justify-content-between">
@@ -316,7 +316,7 @@ export default {
             this.packTable[0].type = packFeeVO.packFeeType
             this.packTable[0].packFeeType = packFeeVO.packFeeType
 
-            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + parseFloat((packFeeVO.packFeeCents / 100).toFixed(10)) : parseFloat((packFeeVO.packFeePercent * 100).toFixed(10)) + '%'
+            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + except100(packFeeVO.packFeeCents) : formatBy100(packFeeVO.packFeePercent) + '%'
 
         },
         // 税名称 - 保存

@@ -30,6 +30,18 @@ export function get_wait_base_setting(params) {
   })
 }
 
+// 设置门店Pad等位功能开关
+export function set_wait_store_pad_open(data) {
+  return request({
+    url: `merchant/function`,
+    method: 'post',
+    data: Object.assign(data, {
+      merchantOnlineOrdering: '',
+      merchantReservation: ''
+    }),
+  })
+}
+
 // 设置在线等位开关状态/wait/setting/online
 export function set_wait_online_open(data) {
   return request({

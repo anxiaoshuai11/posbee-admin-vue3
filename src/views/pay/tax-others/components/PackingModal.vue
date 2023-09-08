@@ -85,13 +85,13 @@ export default {
                 if (formData.packFeeType !== 1) {
                     this.disabledA = true
                     this.disabledB = false
-                    this.packFeePercent = parseFloat((formData.packFeePercent * 100).toFixed(2))
+                    this.packFeePercent = this.formatBy100(formData.packFeePercent, 2)
                     this.selected = '2'
                     this.modeValue = formData.packFeeType
                 } else {
                     this.disabledB = true
                     this.disabledA = false
-                    this.packFeeCents = formData.packFeeCents / 100
+                    this.packFeeCents = this.except100(formData.packFeeCents)
                     this.selected = '1'
                 }
             }
