@@ -1,5 +1,5 @@
 <template>
-    <div class="ticket" style="height:84vh;">
+    <div class="ticket">
         <v-select
             v-model="language"
             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -16,6 +16,7 @@
         <vue-perfect-scrollbar
             :settings="{maxScrollbarLength: 150}"
             class="mt-28 vh-lg-75 h-md-100 h-sm-100 w-100"
+            style="height:70vh"
         >
             <div class="canvas cursor-pointer" :style="canvasStyle">
                 <div class="canvas--merchant" :class="activeFun(merchant)" v-if="merchant.showPart"
