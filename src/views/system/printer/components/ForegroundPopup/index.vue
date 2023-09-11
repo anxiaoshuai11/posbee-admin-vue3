@@ -20,8 +20,8 @@
             <div v-show="activeIndex === 2" class="flex-fill">
                 <ChargingSelect ref="ChargingSelect"></ChargingSelect>
             </div>
-            <div v-show="activeIndex !== 2" class="pl-lg-40">
-                <Ticket class="mb-lg-0 mb-md-40 mb-sm-28"></Ticket>
+            <div v-show="activeIndex !== 2" class="pl-lg-2 pl-xl-4">
+                <Ticket class="mb-lg-0 mb-md-40 mb-sm-28 mt-lg-0 mt-sm-40 mt-md-40"></Ticket>
             </div>
         </div>
         <div slot="customBtn" class="mr-20">
