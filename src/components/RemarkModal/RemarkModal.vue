@@ -4,19 +4,23 @@
     v-model="visible"
     :title="$t('editRemark')"
     size="md"
-    @confirm="$emit('confirm', remark)"
+    @confirm="handleConfirm"
     @cancel="visible = false"
   >
     <b-row class="mb-20">
       <b-col>
+        <validation-observer ref="remarkForm" #default="{ invalid }">
+        <validation-provider #default="{ errors }" :name="$t('remark')" rules="max:200">
         <b-form-group :label="$t('remark')">
           <b-form-textarea
             id="textarea-default"
             v-model="remark"
-            placeholder="Textarea"
             rows="6"
           />
         </b-form-group>
+        <small class="text-danger">{{ errors[0] }}</small>
+      </validation-provider>
+      </validation-observer>
       </b-col>
     </b-row>
   </Modal>
@@ -42,7 +46,14 @@
       }
     },
     methods: {
-
+		handleConfirm(){
+			this.$refs.remarkForm.validate().then((success) => {
+				if(!success){
+					return
+				}
+				this.$emit('confirm', this.remark)
+			})
+		}
     }
   }
 
