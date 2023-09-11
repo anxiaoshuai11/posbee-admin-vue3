@@ -39,7 +39,9 @@
                 </div>
             </b-col>
         </b-row>
-        <slot v-if="visible"></slot>
+        <div class="flex-fill d-flex flex-column" style="overflow-x:hidden;overflow-y: auto;">
+            <slot v-if="visible"></slot>
+        </div>
     </div>
 </template>
 
@@ -104,6 +106,8 @@ export default {
     left: 0;
     z-index: 1040;
     transition: all 500ms;
+    display: flex;
+    flex-direction: column;
 
     .headerWrpSpace {
         padding: 0 88px 0 120px;

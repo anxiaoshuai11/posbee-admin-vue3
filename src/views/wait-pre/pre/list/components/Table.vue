@@ -3,7 +3,7 @@
     <b-table
       class="position-relative"
       :items="tableData"
-      :responsive="true"
+      responsive="lg"
       :fields="tableColumns"
       :sort-by.sync="sortBy"
       :sort-desc.sync="sortDesc"
@@ -52,7 +52,7 @@
         <div class="color333 ws-noWrp">{{setSource(item)}}</div>
       </template>
       <template #cell(remark)="{item}">
-        <div class="ws-noWrp" v-if="item.remark">
+        <div class="w-200" v-if="item.remark">
           <div class="color333">{{item.remark}}</div>
         </div>
       </template>

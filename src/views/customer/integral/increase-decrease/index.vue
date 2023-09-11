@@ -33,7 +33,7 @@
                 </b-row>
                 <b-row>
                     <b-col cols="12" md="4">
-                        <validation-provider #default="{ errors }" name="points" vid="points"
+                        <validation-provider #default="{ errors }" :name="$t('inteValue')" vid="points"
                             rules="required|positive|integer|reduceLimit">
                             <b-form-group :label="$t('inteValue')">
                                 <b-form-input v-model="points" type="number" id="points"

@@ -1,30 +1,27 @@
 <template>
     <PSidebar
-        style="background-color: #ffffff"
+        style="background-color: #ffffff;"
         :visible.sync="visible"
         :title="sliderTitle"
         @confirm="submitFun"
     >
-        <b-row class="d-flex justify-content-center mt-12">
-            <b-col lg="10" md="10" sm="12">
-                <Tab
-                    :tabArr.sync="tabArr"
-                    removePaddingX
-                    :activeIndex.sync="activeIndex"
-                >
-                </Tab>
-                <b-row class="mt-40">
-                    <b-col lg="8" md="12" sm="12" v-show="activeIndex !== 2">
-                        <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
-                        <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
-                    </b-col>
-                    <b-col lg="4" md="12" sm="12" v-show="activeIndex !== 2">
-                        <Ticket></Ticket>
-                    </b-col>
-                    <b-col lg="12" md="12" sm="12" v-show="activeIndex === 2">
-                        <ChargingSelect ref="ChargingSelect"></ChargingSelect>
-                    </b-col>
-                </b-row>
+        <Tab
+            :tabArr.sync="tabArr"
+            removePaddingX
+            :activeIndex.sync="activeIndex"
+            class="mt-12"
+        >
+        </Tab>
+        <b-row class="flex-fill mt-40 px-40 px-md-28" style="overflow-y:auto;">
+            <b-col lg="8" md="12" sm="12" v-show="activeIndex !== 2">
+                <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
+                <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
+            </b-col>
+            <b-col lg="4" md="12" sm="12" v-show="activeIndex !== 2" class="pt-40 pt-lg-0">
+                <Ticket class="mb-lg-0 mb-md-40 mb-sm-28"></Ticket>
+            </b-col>
+            <b-col lg="12" md="12" sm="12" v-show="activeIndex === 2">
+                <ChargingSelect ref="ChargingSelect"></ChargingSelect>
             </b-col>
         </b-row>
         <div slot="customBtn" class="mr-20">
@@ -108,4 +105,5 @@
         padding-right: 10vw;
         box-sizing: border-box;
     }
+
 </style>

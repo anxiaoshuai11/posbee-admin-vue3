@@ -1,8 +1,9 @@
 <template>
     <Modal v-model="visible" :title="$t('editPackage')" @confirm="confirm" @cancel="cancel">
 
-        <b-row class="px-40">
-            <b-col cols="12" md="12">
+        <b-row>
+            <b-col cols="12" md="4"></b-col>
+            <b-col cols="12" md="8">
                 <div class="font-medium-2 mt-2">{{ $t('package') }}</div>
                 <validation-observer ref="packfeeForm">
                     <b-form-radio class="my-2" v-model="selected" name="some-radios" value="1">{{ $t('fixedPrice') }}

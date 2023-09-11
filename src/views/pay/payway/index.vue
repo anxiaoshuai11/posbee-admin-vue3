@@ -5,7 +5,7 @@
             <b-media v-for="(item, index) in channelList" :key="index" tag="li" class="email-media-list-item" vertical-align="center">
                 <template v-slot:aside>
                     <b-form-checkbox v-model="item.enable" :value="1" :unchecked-value="0"
-                        :disabled="item.payChannelType === 2 && item.extent === null" />
+                        :disabled="item.payChannelType === 2 && item.onlineTransactionFeeEnable !== 1" />
                 </template>
 
                 <div v-if="item.payChannelType === 1">
@@ -14,14 +14,14 @@
                        {{$t('template.payInStoreContent')}}
                     </p>
                 </div>
-                <div class="d-flex justify-content-between align-items-center" :class="{ 'mt-24' : item.extent ? 'mt-24' : ''}" v-if="item.payChannelType === 2">
+                <div class="d-flex justify-content-between align-items-center" :class="{ 'mt-24' : item.onlineTransactionFeeEnable ? 'mt-24' : ''}" v-if="item.payChannelType === 2">
                     <div>
                         <h5 class="mt-0 mb-1">{{ item.payChannelName }}</h5>
-                        <p class="mb-0 colorFF3A3A" v-if="item.extent === null">
+                        <p class="mb-0 colorFF3A3A" v-if="item.onlineTransactionFeeEnable !== 1">
                            {{ $t('template.payInCardConent') }}
                         </p>
                     </div>
-                    <div @click="visible = true">
+                    <div @click="visible = true" style="cursor: pointer;">
                         <i class="el-icon-service color695AFF"></i>
                     </div>
                 </div>

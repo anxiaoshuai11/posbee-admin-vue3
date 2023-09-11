@@ -61,7 +61,6 @@
                         :placeholder="$t('printSize')"
                         :clearable="false"
                         disabled
-                        @input=""
                     />
                 </b-form-group>
             </b-col>
