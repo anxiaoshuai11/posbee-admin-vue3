@@ -12,18 +12,18 @@
             class="mt-12"
         >
         </Tab>
-        <b-row class="flex-fill mt-40 px-40 px-md-28" style="overflow-y:auto;">
-            <b-col lg="8" md="12" sm="12" v-show="activeIndex !== 2">
+        <div class="d-flex mt-40 px-40 px-md-28 flex-sm-column flex-md-column flex-lg-row">
+            <div v-show="activeIndex !== 2" class="flex-fill">
                 <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
                 <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
-            </b-col>
-            <b-col lg="4" md="12" sm="12" v-show="activeIndex !== 2" class="pt-40 pt-lg-0">
-                <Ticket class="mb-lg-0 mb-md-40 mb-sm-28"></Ticket>
-            </b-col>
-            <b-col lg="12" md="12" sm="12" v-show="activeIndex === 2">
+            </div>
+            <div v-show="activeIndex === 2" class="flex-fill">
                 <ChargingSelect ref="ChargingSelect"></ChargingSelect>
-            </b-col>
-        </b-row>
+            </div>
+            <div v-show="activeIndex !== 2" class="pl-lg-2 pl-xl-4">
+                <Ticket class="mb-lg-0 mb-md-40 mb-sm-28 mt-lg-0 mt-sm-40 mt-md-40"></Ticket>
+            </div>
+        </div>
         <div slot="customBtn" class="mr-20">
             <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" :text="$t('testPrintOrder')" />
         </div>
