@@ -22,7 +22,7 @@
       </div>
     </div>
     <footer
-      class="footer footer-light position-fixed"
+      class="footer footer-light"
       :class="[footerTypeClass]"
     >
       <slot name="footer">
