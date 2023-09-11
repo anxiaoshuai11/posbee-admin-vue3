@@ -48,7 +48,7 @@
           <!--预估就餐时长-->
           <b-form-group
             :label="$t('mealTime')">
-            <AppendInput :appendVal="$t('minutes')" v-model="form.useTime"></AppendInput>
+            <AppendInput :classArr="['w-136', 'input-group-merge']" :appendVal="$t('minutes')" v-model="form.useTime"></AppendInput>
           </b-form-group>
           <!--备注-->
           <b-form-group
