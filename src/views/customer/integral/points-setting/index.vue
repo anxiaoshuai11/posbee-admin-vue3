@@ -76,7 +76,7 @@
                         <b-input-group :append="$t('integral')" class="input-group-merge w-220">
                             <b-form-input type="number" v-model="redeemNum" :placeholder="$t('placeholder.howMoneyCut')" />
                         </b-input-group>
-                        <div class="mx-2"> = {{ '$' + $t('one') }} </div>
+                        <div class="mx-2"> = $1 </div>
                     </div>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -95,7 +95,7 @@
             </b-form-group>
             <!-- 设定时间 -->
             <div v-show="expireType === '2'">
-                <validation-provider #default="{ errors }" name="expireTime" rules="required">
+                <validation-provider #default="{ errors }" :name="$t('dayTime')" rules="required">
                     <b-form-group>
                         <el-date-picker v-model="expireTime" type="date" format="MM/dd [11:59PM]"
                         value-format="yyyy-MM-dd" :picker-options="{ disabledDate: selectYear }" :default-value="new Date()" >

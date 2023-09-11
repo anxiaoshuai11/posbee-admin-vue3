@@ -37,7 +37,7 @@
                   v-model.trim="sendFrom.mobile"
                   type="number"
                   trim
-                  :placeholder="$t('enterDeviceCodeMobile')"
+                  :placeholder="$t('placeholder.enterDeviceCodeMobile')"
                 />
               </b-input-group>
             </b-form-group>

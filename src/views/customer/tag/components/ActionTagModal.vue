@@ -30,7 +30,7 @@
             </validation-provider>
           </b-form-group>
           <!--标签选项-->
-          <b-form-group :label="$t('tagOption')">
+          <b-form-group :label="$t('placeholder.tagOption')">
             <div v-for="(item, index) in tagList" :key="index" class="d-flex align-items-center mb-16">
               <div class="tag d-flex align-items-center" style="width: 80%">
                 <b-form-input v-model="item.tagName" :placeholder="$t('tag')" />

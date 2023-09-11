@@ -1,8 +1,8 @@
 <template>
 	<div>
 		<TabButton :tab-data="tabsArr" :active-index="tabIndex" @change="changeTab" />
-		<Personal v-show="tabIndex === 0" />
-		<MealAndBill v-show="tabIndex === 1" />
+		<Personal v-if="tabIndex === 0" />
+		<MealAndBill v-if="tabIndex === 1" />
 	</div>
 </template>
 
