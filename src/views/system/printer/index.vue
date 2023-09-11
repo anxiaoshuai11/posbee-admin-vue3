@@ -7,46 +7,46 @@
                 <span class="ml-8">{{$t('addNewPrintePlan')}}</span>
             </b-button>
         </div>
-    <div class="default-card pb-20 mt-1">
-        <Search v-model="searchForm" @search="productPrintingList"></Search>
-        <b-table
-            class="mt-20"
-            :items="tableData"
-            responsive="lg"
-            :fields="tableColumns"
-            show-empty
-            primary-key="id"
-            no-sort-reset
-            hover
-            no-local-sorting
-            :empty-text="$t('tableNoData')"
-        >
-            <template #cell(name)="{item}">
-                <div class="w-184 word-break">{{item.name}}</div>
-                <div v-if="item.printerIp" class="color999">
-                    <div v-if="item.type === 1">{{item.deviceName}}</div>
-                    <div>{{item.printerIp}}</div>
-                </div>
-                <div v-else class="text-danger">{{ $t('notRelated') }}</div>
-            </template>
-            <template #cell(actions)="{item}">
-                <div class="ws-noWrp">
-                    <b-button variant="flat-primary" class="p-0" @click="copyFun(item.id)">{{$t('copy')}}</b-button>
-                    <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{$t('edit')}}</b-button>
-                    <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item.id)">{{$t('delete')}}</b-button>
-                </div>
-            </template>
-        </b-table>
-        <!--新建打印方案-->
-        <ActionModal ref="ActionModal"></ActionModal>
-        <!--前台打印方案-->
-        <ForegroundPopup ref="ForegroundPopup"></ForegroundPopup>
-        <!--后厨打印方案-->
-        <KitchenPopup ref="KitchenPopup"></KitchenPopup>
-        <!--标签打印方案-->
-        <TagPopup ref="TagPopup"></TagPopup>
+        <div class="default-card pb-20 mt-1">
+            <Search v-model="searchForm" @search="productPrintingList"></Search>
+            <b-table
+                class="mt-20 ws-noWrp"
+                :items="tableData"
+                responsive
+                :fields="tableColumns"
+                show-empty
+                primary-key="id"
+                no-sort-reset
+                hover
+                no-local-sorting
+                :empty-text="$t('tableNoData')"
+            >
+                <template #cell(name)="{item}">
+                    <div class="w-184 word-break">{{item.name}}</div>
+                    <div v-if="item.printerIp" class="color999">
+                        <div v-if="item.type === 1">{{item.deviceName}}</div>
+                        <div>{{item.printerIp}}</div>
+                    </div>
+                    <div v-else class="text-danger">{{ $t('notRelated') }}</div>
+                </template>
+                <template #cell(actions)="{item}">
+                    <div class="ws-noWrp">
+                        <b-button variant="flat-primary" class="p-0" @click="copyFun(item.id)">{{$t('copy')}}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{$t('edit')}}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item.id)">{{$t('delete')}}</b-button>
+                    </div>
+                </template>
+            </b-table>
+            <!--新建打印方案-->
+            <ActionModal ref="ActionModal"></ActionModal>
+            <!--前台打印方案-->
+            <ForegroundPopup ref="ForegroundPopup"></ForegroundPopup>
+            <!--后厨打印方案-->
+            <KitchenPopup ref="KitchenPopup"></KitchenPopup>
+            <!--标签打印方案-->
+            <TagPopup ref="TagPopup"></TagPopup>
+        </div>
     </div>
-</div>
 </template>
 
 <script>
