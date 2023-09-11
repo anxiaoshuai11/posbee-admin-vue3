@@ -264,7 +264,7 @@
     "customerContacts": "客户信息",
     "customerEnterPlaceholder": "请输入客户的姓名、电话号码，具体格式：\n 1、电话号码填写在\"()\"中，如：Lucy(+122554545454) \n 2、不同的客户之间使用 \",\" 隔开，如：Lucy(+122554545454)，Lili(+1666666666)",
     "startConversation": "开始对话",
-    "contact": "信息",
+    "contacts": "信息",
     "enterYourMessage": "输入您的信息",
     "upload": "上传",
     "merchantInformation": "门店信息",
