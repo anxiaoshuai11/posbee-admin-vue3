@@ -1,10 +1,10 @@
 <template>
     <vue-perfect-scrollbar
         :settings="{maxScrollbarLength: 150}"
-        style="height: 77vh"
+        style="height: 84vh"
     >
         <b-row class="m-0">
-            <b-col lg="12" md="10" sm="12">
+            <b-col lg="12" md="12" sm="12">
                 <b-row>
                     <b-col lg="6" md="6" sm="12">
                         <b-form-group :label="$t('font')">

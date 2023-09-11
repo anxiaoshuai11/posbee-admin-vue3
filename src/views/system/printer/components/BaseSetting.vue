@@ -61,7 +61,6 @@
                         :placeholder="$t('printSize')"
                         :clearable="false"
                         disabled
-                        @input=""
                     />
                 </b-form-group>
             </b-col>
@@ -150,7 +149,7 @@
         </validation-provider>
 
         <b-row class="mt-40">
-            <b-col lg="4" md="6" sm="12" class="d-flex align-items-center" v-if="schemeType && schemeType.value === 1">
+            <b-col lg="4" md="6" sm="6" class="d-flex align-items-center" v-if="schemeType && schemeType.value === 1">
                 <div>{{$t('printOrderOnline')}}</div>
                 <div id="online-print-order-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox
@@ -171,7 +170,7 @@
                     <div>{{ $t('openOnlinePrinteTips') }}</div>
                 </b-popover>
             </b-col>
-            <b-col lg="4" md="6" sm="12" class="d-flex align-items-center">
+            <b-col lg="4" md="6" sm="6" class="d-flex align-items-center">
                 <div>{{$t('pictureMode')}}</div>
                 <div id="print-image-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox

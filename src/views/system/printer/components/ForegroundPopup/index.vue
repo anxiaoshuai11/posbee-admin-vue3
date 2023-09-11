@@ -1,32 +1,29 @@
 <template>
     <PSidebar
-        style="background-color: #ffffff"
+        style="background-color: #ffffff;"
         :visible.sync="visible"
         :title="sliderTitle"
         @confirm="submitFun"
     >
-        <b-row class="d-flex justify-content-center mt-12">
-            <b-col lg="10" md="10" sm="12">
-                <Tab
-                    :tabArr.sync="tabArr"
-                    removePaddingX
-                    :activeIndex.sync="activeIndex"
-                >
-                </Tab>
-                <b-row class="mt-40">
-                    <b-col lg="8" md="12" sm="12" v-show="activeIndex !== 2">
-                        <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
-                        <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
-                    </b-col>
-                    <b-col lg="4" md="12" sm="12" v-show="activeIndex !== 2">
-                        <Ticket></Ticket>
-                    </b-col>
-                    <b-col lg="12" md="12" sm="12" v-show="activeIndex === 2">
-                        <ChargingSelect ref="ChargingSelect"></ChargingSelect>
-                    </b-col>
-                </b-row>
-            </b-col>
-        </b-row>
+        <Tab
+            :tabArr.sync="tabArr"
+            removePaddingX
+            :activeIndex.sync="activeIndex"
+            class="mt-12"
+        >
+        </Tab>
+        <div class="d-flex mt-40 px-40 px-md-28 flex-sm-column flex-md-column flex-lg-row">
+            <div v-show="activeIndex !== 2" class="flex-fill">
+                <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
+                <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
+            </div>
+            <div v-show="activeIndex === 2" class="flex-fill">
+                <ChargingSelect ref="ChargingSelect"></ChargingSelect>
+            </div>
+            <div v-show="activeIndex !== 2" class="pl-lg-2 pl-xl-4">
+                <Ticket class="mb-lg-0 mb-md-40 mb-sm-28 mt-lg-0 mt-sm-40 mt-md-40"></Ticket>
+            </div>
+        </div>
         <div slot="customBtn" class="mr-20">
             <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" :text="$t('testPrintOrder')" />
         </div>
@@ -108,4 +105,5 @@
         padding-right: 10vw;
         box-sizing: border-box;
     }
+
 </style>

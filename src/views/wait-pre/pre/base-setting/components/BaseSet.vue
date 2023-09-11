@@ -92,7 +92,7 @@
     <div class="d-lg-flex align-items-center mt-40">
       <div class="color333 mr-16">{{$t('mobilePreNum')}}</div>
       <div class="d-flex align-items-center flex-wrap mt-12 mt-lg-0">
-        <AppendInput v-model="limitNum" :appendVal="$t('time')" :placeholder="$t('frequency')"></AppendInput>
+        <AppendInput v-model="limitNum" :classArr="['w-136', 'input-group-merge']" :appendVal="$t('time')" :placeholder="$t('frequency')"></AppendInput>
         <b-form-checkbox
           class="ml-1"
           :checked="mobileLimitEnable"
