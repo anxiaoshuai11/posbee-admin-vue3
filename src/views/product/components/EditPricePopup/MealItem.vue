@@ -86,7 +86,7 @@ export default {
                 this.canEdit = false
                 return
             }
-            let data = { basePrice: parseFloat((this.price * 100).toFixed(10)), id }
+            let data = { basePrice: this.formatBy100(this.price), id } 
             mealSingle_update(data).then(res => {
                 this.canEdit = false
                 this.$message.success()

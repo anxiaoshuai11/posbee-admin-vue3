@@ -88,7 +88,7 @@ export default {
         },
         // 静默登录
         silentLogin({commit}, info) {
-            commit('UPDATE_USERINFO', {})
+            commit('UPDATE_USERINFO', info)
             commit('UPDATE_TIMEZONE', info.timeZone)
             // 短信用量
             commit('UPDATE_SENDSMSNUM', info.sendSmsNum)

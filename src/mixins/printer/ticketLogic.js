@@ -134,19 +134,37 @@ export const ticketLogic = {
                 //往配置中插入对应语言的slider初始值
                 this.selectLanguageList.map(item => {
                     if(key !== 'other') {
-                        this.ticketConfig[key][`slider_${item.id}`] = 50
+                        if(!this.ticketConfig[key][`slider_${item.id}`]) {
+                            this.ticketConfig[key][`slider_${item.id}`] = 50
+                        }
                     }
                     //初始化语言对应的字号
                     if(key === 'order') {
-                        this.ticketConfig[key][`size_1_${item.id}`] = 16
-                        this.ticketConfig[key][`size_2_${item.id}`] = 28
-                        this.ticketConfig[key][`default_size_1_${item.id}`] = 16
-                        this.ticketConfig[key][`default_size_2_${item.id}`] = 28
+                        if(!this.ticketConfig[key][`size_1_${item.id}`]) {
+                            this.ticketConfig[key][`size_1_${item.id}`] = 16
+                        }
+                        if(!this.ticketConfig[key][`size_2_${item.id}`]) {
+                            this.ticketConfig[key][`size_2_${item.id}`] = 28
+                        }
+                        if(!this.ticketConfig[key][`default_size_1_${item.id}`]) {
+                            this.ticketConfig[key][`default_size_1_${item.id}`] = 16
+                        }
+                        if(!this.ticketConfig[key][`default_size_2_${item.id}`]) {
+                            this.ticketConfig[key][`default_size_2_${item.id}`] = 28
+                        }
                     }else if(['meal', 'expense'].includes(key)) {
-                        this.ticketConfig[key][`size_1_${item.id}`] = 16
-                        this.ticketConfig[key][`size_2_${item.id}`] = 20
-                        this.ticketConfig[key][`default_size_1_${item.id}`] = 16
-                        this.ticketConfig[key][`default_size_2_${item.id}`] = 20
+                        if(!this.ticketConfig[key][`size_1_${item.id}`]) {
+                            this.ticketConfig[key][`size_1_${item.id}`] = 16
+                        }
+                        if(!this.ticketConfig[key][`size_2_${item.id}`]) {
+                            this.ticketConfig[key][`size_2_${item.id}`] = 20
+                        }
+                        if(!this.ticketConfig[key][`default_size_1_${item.id}`]) {
+                            this.ticketConfig[key][`default_size_1_${item.id}`] = 16
+                        }
+                        if(!this.ticketConfig[key][`default_size_2_${item.id}`]) {
+                            this.ticketConfig[key][`default_size_2_${item.id}`] = 20
+                        }
                     }
                 })
             }

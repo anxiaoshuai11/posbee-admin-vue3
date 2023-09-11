@@ -4,7 +4,7 @@
             <b-col lg="6" md="10" sm="12">
                 <section v-show="step === 1">
                     <div class="d-flex flex-column align-items-center mt-10vh">
-                        <PDragUpload ref="fileUpload" folder="uploadExcel/product" :fileList.sync="fileList">
+                        <PDragUpload ref="fileUpload" folder="uploadExcel/product" :fileList.sync="fileList" :limit="2" replace>
                         </PDragUpload>
                         <div class="mt-40">
                             <span class="color999">{{ $t('accordTempleteImport') }}</span>
@@ -41,9 +41,9 @@
                             <div class="text-danger mt-40">{{ $t('updateMealOrMoifider') }}</div>
                         </div>
                         <div class="mt-120" v-show="!importProgress">
-                            <b-button class="w-120 cancel-btn" variant="outline-primary" @click="step = 1">{{$t('lastStep')}}
+                            <b-button class="w-120 cancel-btn" variant="outline-primary" @click="step = 1">{{ $t('lastStep') }}
                             </b-button>
-                            <b-button class="w-120 ml-40" variant="primary" @click="importFun">{{$t('import')}}</b-button>
+                            <b-button class="w-120 ml-40" variant="primary" @click="importFun">{{ $t('import') }}</b-button>
                         </div>
                         <div class="progressWrp mt-120" v-show="showProgress">
                             <b-progress v-model="importProgress" show-value animated max="100" />
@@ -70,7 +70,7 @@
         </MealConflictModal>
         <!-- 文件检查 -->
         <FileChecking ref="fileChecked" :checkXlsUrl.sync="xlsUrl" :importFailed.sync="importFailedNums"
-            :failedData.sync="failedTable" @continue="handleContinue" @handleReset="resetUpload">
+            :failedData.sync="failedTable" @continue="handleContinue" @handleReset="resetUpload" @iKnow="handleReset">
         </FileChecking>
     </div>
 </template>
@@ -116,6 +116,7 @@ export default {
             xlsUrl: '',
             // 导入失败的数据集合
             failedTable: [],
+            //一个失败还是成功的标识
             importFailedNums: false,
             //重置文件
             resetFile: false
@@ -241,18 +242,21 @@ export default {
                     this.failedTable.push(importCheckVO)
                 }
                 if (this.failedTable.length) {
+                    this.step = 1
                     this.importFailedNums = true
                     this.$refs.fileChecked.visible = true
-                    this.importStatus = 'error'
-                } else {
-                    this.importProgress = 100
-                    setTimeout(() => {
-                        this.importStatus = 'success'
-                    }, 1000)
                 }
+                this.importProgress = 100
+                setTimeout(() => {
+                    this.importStatus = 'success'
+                }, 1000)
             }).catch(err => {
                 this.importStatus = 'error'
             })
+        },
+        // 重置文件
+        handleReset(){
+            Object.assign(this.$data, this.$options.data())
         },
         typeChangeFun(val) {
             if (val === 2) {

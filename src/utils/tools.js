@@ -90,3 +90,13 @@ export function selectDictLabel(datas, val) {
     return actions.join('')
 }
 
+// 金额转化 分
+export function formatBy100(value, dig = 10) {
+    return parseFloat((value * 100).toFixed(dig))
+}
+
+// 金额转化 分
+export function except100(value, dig = 10) {
+    return parseFloat((value / 100).toFixed(dig))
+}
+

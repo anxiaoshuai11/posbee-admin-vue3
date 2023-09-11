@@ -24,13 +24,11 @@
                             </validation-provider>
                             <div>
                                 <small v-if="formData && formData.subTotal" class="color999">
-                                    {{ $t('actuallyPaid') }}: ${{ parseFloat((formData.subTotal / 100).toFixed(10)) }}，{{
+                                    {{ $t('actuallyPaid') }}: ${{ except100(formData.subTotal) }}，{{
                                         $t('upToReturn') }}
                                     <span v-if="refunInfo.balanceAmount != null" class="colorFF3A3A">${{
-                                        parseFloat((refunInfo.balanceAmount /
-                                            100).toFixed(10)) }}</span>
-                                    <span v-else class="colorFF3A3A">$ {{ parseFloat((formData.subTotal /
-                                        100).toFixed(10)) }}</span>
+                                       except100(refunInfo.balanceAmount) }}</span>
+                                    <span v-else class="colorFF3A3A">$ {{ except100(formData.subTotal) }}</span>
                                 </small>
                             </div>
                             <!-- 退款金额 End--- -->
@@ -139,9 +137,9 @@ export default {
         this.$extend('pricelimit', {
             validate: (val) => {
                 if (this.refunInfo.balanceAmount) {
-                    return val <= parseFloat((this.refunInfo.balanceAmount / 100).toFixed(10)) && val > 0 ? true : false
+                    return val <= this.except100(this.refunInfo.balanceAmount) && val > 0 ? true : false
                 } else if (this.formData.subTotal) {
-                    return val <= parseFloat((this.formData.subTotal / 100).toFixed(10)) && val > 0 ? true : false
+                    return val <= this.except100(this.formData.subTotal) && val > 0 ? true : false
                 }
             },
             // 不能超过最多可退金额
@@ -226,7 +224,7 @@ export default {
             order_refund_info(params).then(res => {
                 if (res) {
                     this.refunInfo = res
-                    this.refundAmount = res.balanceAmount === null ? parseFloat((this.formData.subTotal / 100).toFixed(10)) : parseFloat((res.balanceAmount / 100).toFixed(10))
+                    this.refundAmount = res.balanceAmount === null ? this.except100(this.formData.subTotal) : this.except100(res.balanceAmount)
                 }
             })
         },
@@ -261,7 +259,7 @@ export default {
                 let data = {
                     merchantId: this.userInfo.merchantId,
                     orderId: this.formData.orderId,
-                    refundAmount: parseFloat((price2num * 100).toFixed(10)),
+                    refundAmount: this.formatBy100(price2num),
                     refundChannel: this.channel,
                     reasonId: this.refundReason.id,
                     refundText: this.refundReason.name === this.$t('otherReason') ? this.otherRefundReason : this.refundReason.name,
@@ -310,9 +308,9 @@ export default {
         //最多可退
         handleMaxReturn() {
             if (!this.refunInfo.balanceAmount) {
-                this.refundAmount = parseFloat((this.formData.subTotal / 100).toFixed(10))
+                this.refundAmount = this.except100(this.formData.subTotal)
             } else {
-                this.refundAmount = parseFloat((this.refunInfo.balanceAmount / 100).toFixed(10))
+                this.refundAmount = this.except100(this.refunInfo.balanceAmount)
             }
 
         },

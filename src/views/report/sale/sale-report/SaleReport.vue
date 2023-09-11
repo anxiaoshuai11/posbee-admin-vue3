@@ -51,7 +51,7 @@
                                   :start-time="startTime" :order-type="mealtype" />
                         <EatWay id="eatWay" ref="eatWay" :key="'eatWay'+random" v-if="showTab('eatWay')" :end-time="endTime"
                                    :start-time="startTime" :order-type="mealtype" />
-                        <PayMethod id="paymentMethod" ref="paymentMethod" :key="'paymentMethod'+random" v-if="showTab('paymentMethod')" :end-time="endTime"
+                        <PayMethod id="paymentMethods" ref="paymentMethods" :key="'paymentMethods'+random" v-if="showTab('paymentMethods')" :end-time="endTime"
                                   :start-time="startTime" :order-type="mealtype" />
                         <CardType id="cardType" ref="cardType" :key="'cardType'+random" v-if="showTab('cardType')" :end-time="endTime"
                                    :start-time="startTime" :order-type="mealtype" />
@@ -150,7 +150,7 @@ export default {
             }else {
                 this.$refs.overview.getSaleOverview()
                 this.$refs.eatWay.getSaleOrderType()
-                this.$refs.paymentMethod.getSalePay()
+                this.$refs.paymentMethods.getSalePay()
                 this.$refs.cardType.getSaleCard()
                 this.$refs.integral.getSalePoint()
                 this.$refs.tax.getSaleTax()

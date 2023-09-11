@@ -56,6 +56,14 @@ export default {
             if (res.operate === 'delete') {
                 this.optionArr.splice(res.index, 1)
             }
+            if (res.operate === 'update') {
+                this.optionArr=this.optionArr.map((item)=>{
+                    if(item.key===res.key){
+                        item.name=res.name
+                    }
+                    return item
+                })
+            }
         })
     },
     beforeDestroy() {
@@ -63,10 +71,16 @@ export default {
     },
     watch: {
         initData(newVal) {
-            this.optionArr = newVal.optionList.map(item => ({
-                ...item,
-                printerNums: JSON.parse(item.printerNums)
-            }))
+            this.optionArr = newVal.optionList.map(item => {
+                if(item.printerNums===null){
+                    item.printerNums='[]'
+                }
+                item.key=item.id
+                return ({
+                    ...item,
+                    printerNums: JSON.parse(item.printerNums)
+                })
+            })
         }
     },
     methods: {
@@ -75,7 +89,9 @@ export default {
             this.productPrintingList()
         },
         kitchenCheckChange(val, index) {
-            this.optionArr[index].printerNums = val
+            const arr = []
+            arr.push(val)
+            this.optionArr[index].printerNums = typeof val === 'number' ? arr : val
         },
         //获取商家打印方案列表
         productPrintingList() {

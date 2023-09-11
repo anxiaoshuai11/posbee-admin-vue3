@@ -48,17 +48,14 @@
         },
         methods: {
             submitFun() {
-                this.$refs['BaseSetting'].validate(() => {
-                    let params = JSON.parse(JSON.stringify(this.submitParams))
-                    let languageIds = typeof params.languageIds === 'string' ? JSON.parse(params.languageIds) : params.languageIds
-                    let ticket = {}
-
+                this.$refs['BaseSetting'].validate((params) => {
+                    let ticket = null
                     //在ticketConfig中添加选中语言的默认字号
                     if(params.type === 3) {
                         ticket = JSON.parse(JSON.stringify(tagTicket))
                         for (let key in ticket) {
                             //往配置中插入对应语言的slider初始值
-                            languageIds.map(langId => {
+                            params.languageIds.map(langId => {
                                 if(key !== 'other') {
                                     ticket[key][`slider_${langId}`] = 50
                                 }
@@ -72,7 +69,7 @@
                     }else {
                         ticket = params.type === 1 ? JSON.parse(JSON.stringify(foregroundTicket)) : JSON.parse(JSON.stringify(kitchenTicket))
                         for (let key in ticket) {
-                            languageIds.map(langId => {
+                            params.languageIds.map(langId => {
                                 //往配置中插入对应语言的slider初始值
                                 if(key !== 'other') {
                                     ticket[key][`slider_${langId}`] = 50
@@ -92,8 +89,10 @@
                             })
                         }
                     }
-                    params.ticketConfig = JSON.stringify(ticket)
                     //将配置项转为json进行存储
+                    params.dingStyleIds = JSON.stringify(params.dingStyleIds)
+                    params.languageIds = JSON.stringify(params.languageIds)
+                    params.ticketConfig = JSON.stringify(ticket)
                     params.extendJson = JSON.stringify(params.extendJson || {})
                     printing_create(params).then(res => {
                         this.$bus.$emit('productPrintingList')

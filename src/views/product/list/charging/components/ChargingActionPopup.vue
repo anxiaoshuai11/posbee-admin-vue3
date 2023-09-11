@@ -136,10 +136,14 @@ export default {
                         //勾选的渠道ids
                         channelIds,
                         //关联的餐品添加修改列表
-                        mealList,
+                        mealList: mealList.map(item => {
+                            delete item.assId
+                            return item
+                        }),
                         //选项列表(价格为分)
-                        optionList: optionList.map(item => {
+                        optionList: optionList.map((item, index) => {
                             delete item.id
+                            item.printerNums = JSON.stringify(optionArr[index].printerNums)
                             return item
                         })
                     }
@@ -216,6 +220,7 @@ export default {
     height: 100vh;
     padding: 0 8vw;
     box-sizing: border-box;
+    background-color: #fafafa;
 
     .contentWrp {
         height: calc(100vh - 116px);
