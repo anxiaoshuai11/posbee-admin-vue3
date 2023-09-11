@@ -141,7 +141,7 @@
           //广播&单向短信
           {id: 'oneWay', label: this.$t('position.oneWay'), secondTitle: true, active: false},
           //双向短信
-          {id: 'twoWay', label: this.$t('position.twoWay'), secondTitle: true, active: false},
+          {id: 'twoWay', label: this.$t('twowaySMS'), secondTitle: true, active: false},
           //更多时间准备
           {id: 'moreTime', label: this.$t('position.moreTime'), secondTitle: true, active: false},
         ],
