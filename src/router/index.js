@@ -51,7 +51,6 @@ const routes = [
   },
 ]
 
-console.log(routes.length)
 
 const router = new VueRouter({
   mode: 'history',

@@ -83,7 +83,6 @@ export default {
                 startTime: this.customReportDetail.startTime,
                 endTime: this.customReportDetail.endTime
             }
-            console.log(params)
             report_customer_card_detail(params)
                 .then((res) => {
                     this.tableData = res

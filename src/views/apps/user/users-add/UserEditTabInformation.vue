@@ -180,7 +180,6 @@ export default {
                 if (success) {
                     if (this.form.email) {
                         let res = await checkEmail({ email: this.form.email })
-                        console.log(res, 'res');
                         res?.code === 500 ? this.flag = true : this.flag = false
                     }
                     if (this.flag) {
@@ -213,7 +212,6 @@ export default {
                 }
                 this.selectedTags.push(obj)
             })
-            console.log(arr, 'select--');
 
         },
         handleRemove(tag) {

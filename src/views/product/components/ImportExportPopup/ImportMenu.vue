@@ -155,7 +155,6 @@ export default {
         // 重新上传
         resetUpload(file) {
             this.fileList = Array.from(file)
-            console.log(this.fileList[0].name, '====重新上传')
             common_upload(this.fileList[0], 'uploadExcel/product').then(res => {
                 this.xlsUrl = res?.Location || ''
             })

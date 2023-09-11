@@ -270,9 +270,7 @@ export default {
                     confirmCallback: ({ hideModal, showSubmitLoading }) => {
                         showSubmitLoading(true)
                         order_refund_post(data).then(res => {
-                            console.log(res, '退款成功提示---');
                             showSubmitLoading(false)
-                            // this.$message.success()
                             hideModal()
                             this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
                             this.$parent.$parent.getOrderList()

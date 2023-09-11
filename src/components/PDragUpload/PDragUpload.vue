@@ -165,7 +165,6 @@
                     //上传多个
                     this.$emit('update:fileList', [...this.fileList, obj])
                 }
-                console.log(obj, this.fileList, '==========before', this.replace)
                 if (this.autoUpload) {
                     this.commonUpload()
                 }

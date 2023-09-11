@@ -111,7 +111,6 @@ request.interceptors.request.use(config => {
     if (store.state.user && store.state.user.token) {
         config.headers.Authorization = `Bearer ${store.state.user.token}`
     }
-    // console.log('config', config)
     return config
 })
 

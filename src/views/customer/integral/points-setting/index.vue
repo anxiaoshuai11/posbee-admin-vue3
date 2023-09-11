@@ -171,7 +171,6 @@ export default {
                 expireType: this.expireType ? Number(this.expireType) : 1,
                 expireTime: timeStamp(expireTime),
             }
-            console.log(data, '保存data', this.expireTime, expireTime);
             
             point_setting_post(data).then(res => {
                 this.$message.success()

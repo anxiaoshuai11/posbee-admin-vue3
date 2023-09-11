@@ -239,7 +239,6 @@ export default {
                 })
             }
             this.$set(this.deliveryOptionDTOList, index, data)
-            console.log(data, index, '=========单个确定');
         },
 
         //删除单个外卖范围
@@ -258,7 +257,6 @@ export default {
                     this.deliveryOptionDTOList.splice(index, 1)
                 }
             })
-            console.log(val, index, '=========删除单个');
 
         },
         //编辑单个外卖范围

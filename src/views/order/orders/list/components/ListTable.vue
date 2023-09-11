@@ -328,7 +328,6 @@ export default {
       };
       order_retry_batch(data)
         .then((res) => {
-          console.log(res, "退款重试");
           this.$store.commit("order/SET_infoData_POPUP", {
             visible: true,
             info: res[0],

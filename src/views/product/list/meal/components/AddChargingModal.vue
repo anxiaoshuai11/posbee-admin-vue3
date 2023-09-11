@@ -211,7 +211,6 @@ export default {
                 }
             })
             this.$emit('update:sortList', list)
-            console.log(list, '===添加')
         },
         searchFun() {
             return new Promise((resolve, reject) => {
