@@ -16,7 +16,7 @@
         <vue-perfect-scrollbar
                 :settings="{maxScrollbarLength: 150}"
                 class="mt-28"
-                style="height: 61vh"
+                style="height: 60vh"
         >
             <div class="canvas cursor-pointer" :style="canvasStyle">
                 <div class="canvas--merchant" :class="activeFun(merchant)" v-if="merchant.showPart"
