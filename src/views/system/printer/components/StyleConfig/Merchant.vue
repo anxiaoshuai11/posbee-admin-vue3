@@ -63,17 +63,10 @@
 </template>
 
 <script>
-    /*页眉*/
     import {mapState} from 'vuex'
     import CollapseHeader from './CollapseHeader'
     import {storeInfoOptions, merchantOther_1, merchantOther_2, blankOptions} from '@/dictionary/printer'
     export default {
-        props: {
-            mode: {
-                type: String,
-                default: 'foreground'
-            }
-        },
         components: {
             CollapseHeader
         },
@@ -124,11 +117,11 @@
                 this.$bus.$emit('updateTicketConfig', 'order', {
                     showPart: newVal.length !== 0
                 })
+                let obj = {}
                 this.merchantOtherChecked.map(key => {
-                    this.$bus.$emit('updateTicketConfig', 'order', {
-                        [key]: newVal.includes(key)
-                    })
+                    obj[key] = newVal.includes(key)
                 })
+                this.$bus.$emit('updateTicketConfig', 'order', obj)
             },
             storeInfo(newVal) {
                 let extendJson = this.submitParams?.extendJson || {}
@@ -149,12 +142,26 @@
             },
             schemeDetail(newVal) {
                 const {extendJson} = newVal
+                //数据回填
                 if(extendJson?.storeInfo) {
-                    //编辑回填
                     this.storeInfo = extendJson.storeInfo
+                }else {
+                    //没有数据时使用默认数据
+                    if(newVal.type === 1) {
+                        this.storeInfo = this.merchantChecked
+                    }else if(newVal.type === 2) {
+                        this.storeInfo = []
+                    }
                 }
                 if(extendJson?.otherChecked) {
                     this.otherChecked = extendJson.otherChecked
+                }else {
+                    //没有数据时使用默认数据
+                    if(newVal.type === 1) {
+                        this.otherChecked = this.merchantOtherChecked
+                    }else if(newVal.type === 2) {
+                        this.otherChecked = ['orderSort', 'orderType','ticketNum', 'createTime']
+                    }
                 }
                 if(extendJson?.topBlank) {
                     this.topBlank = extendJson.topBlank
@@ -165,17 +172,6 @@
                     this.contraction = false
                 }
             },
-        },
-        created() {
-            const {mode} = this
-            if(mode === 'foreground') {
-                //默认店铺信息全部选中
-                this.storeInfo = this.merchantChecked
-                this.otherChecked = this.merchantOtherChecked
-            }else if(mode === 'kitchen') {
-                this.storeInfo = []
-                this.otherChecked = ['orderSort', 'orderType','ticketNum', 'createTime']
-            }
         },
         methods: {
             visibleChange(val) {
