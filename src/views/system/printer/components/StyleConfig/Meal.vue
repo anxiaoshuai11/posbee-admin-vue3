@@ -19,7 +19,6 @@
                             v-model="mealChecked"
                             :value="item.value"
                             :key="index"
-                            @change="mealChangeFun"
                         >{{item.label}}
                         </b-form-checkbox>
                     </div>
@@ -34,12 +33,6 @@
     import {mealOptions} from '@/dictionary/printer'
     import {mapState} from 'vuex'
     export default {
-        props: {
-            mode: {
-                type: String,
-                default: 'foreground'
-            }
-        },
         components: {
             CollapseHeader
         },
@@ -73,9 +66,16 @@
         watch: {
             schemeDetail(newVal) {
                 const {extendJson} = newVal
+                //数据回填
                 if(extendJson?.mealChecked) {
-                    //编辑回填
                     this.mealChecked = extendJson.mealChecked
+                }else {
+                    //没有数据时使用默认值
+                    if(newVal.type === 1) {
+                        this.mealChecked = this.defaultMeal
+                    }else if(newVal.type === 2) {
+                        this.mealChecked = ['quantity', 'mealName']
+                    }
                 }
                 if(!this.mealChecked.length) {
                     this.defaultVisible = false
@@ -88,15 +88,14 @@
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
                 })
-            }
-        },
-        created() {
-            const {mode} = this
-            if(mode === 'foreground') {
-                //默认店铺信息全部选中
-                this.mealChecked = this.defaultMeal
-            }else if(mode === 'kitchen') {
-                this.mealChecked = ['quantity', 'mealName']
+                let obj = {}
+                this.defaultMeal.map(key => {
+                    obj[key] = newVal.includes(key)
+                })
+                this.$bus.$emit('updateTicketConfig', 'meal', {
+                    showPart: newVal.length !== 0,
+                    ...obj
+                })
             }
         },
         methods: {
@@ -107,24 +106,6 @@
                 if(!val) {
                     this.mealChecked = []
                 }
-                let obj = {}
-                this.defaultMeal.map(key => {
-                    obj[key] = val
-                })
-                this.$bus.$emit('updateTicketConfig', 'meal', {
-                    showPart: val,
-                    ...obj
-                })
-            },
-            mealChangeFun(val) {
-                let obj = {}
-                this.defaultMeal.map(key => {
-                    obj[key] = val.includes(key)
-                })
-                this.$bus.$emit('updateTicketConfig', 'meal', {
-                    showPart: val.length !== 0,
-                    ...obj
-                })
             }
         }
     }
