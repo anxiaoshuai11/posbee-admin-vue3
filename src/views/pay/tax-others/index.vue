@@ -143,8 +143,7 @@
             </b-row>
             <b-row>
                 <b-col lg="6" md="12" sm="12">
-                    <b-table class="border-e6e6e6 w-100 mt-2" :items="packTable" responsive="lg" :fields="packTableColumns"
-                        show-empty primary-key="id" no-sort-reset hover :empty-text="$t('tableNoData')">
+                    <b-table class="w-100 mt-2" outlined :items="packTable" responsive="lg" :fields="packTableColumns">
                         <template #cell(type)="{ item }">
                             {{ item.type === 1 ? $t('fixedPrice') : $t('pricePercent') }}
                         </template>
@@ -316,7 +315,7 @@ export default {
             this.packTable[0].type = packFeeVO.packFeeType
             this.packTable[0].packFeeType = packFeeVO.packFeeType
 
-            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + except100(packFeeVO.packFeeCents) : formatBy100(packFeeVO.packFeePercent) + '%'
+            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + this.except100(packFeeVO.packFeeCents) : this.formatBy100(packFeeVO.packFeePercent) + '%'
 
         },
         // 税名称 - 保存
