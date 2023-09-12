@@ -1227,7 +1227,7 @@
   "template": {
     "takeNum": "Invite message",
     "waitPass": "No see remind message",
-    "customerCancel": "Automatically send message when the merchant cancels waiting list",
+    "customerCancel": "Automatically send message when the customer cancels",
     "merchantDelete": "Automatically send message when the merchant removes waiting list",
     "signIn": "Check in remind message",
     "seat": "Seat notification",
