@@ -286,7 +286,6 @@
             return {
                 language: null,
                 sliderValue: 50,
-                languageOptions: [],
                 //当前选中的模块
                 curPart: null,
                 //小票的配置

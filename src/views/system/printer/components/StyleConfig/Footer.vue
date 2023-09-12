@@ -34,7 +34,7 @@
                         maxlength="300"
                     />
                     <div class="d-flex mt-40">
-                        <b-form-checkbox class="mr-20" v-if="mode === 'kitchen'" v-model="printed.orderType">{{$t('eatWay')}}</b-form-checkbox>
+                        <b-form-checkbox class="mr-20" v-if="schemeDetail.type === 1" v-model="printed.orderType">{{$t('eatWay')}}</b-form-checkbox>
                         <b-form-checkbox v-model="printed.printerTime">{{$t('printTime')}}</b-form-checkbox>
                         <b-form-checkbox class="ml-20" v-model="printed.printerName">{{$t('printerName')}}</b-form-checkbox>
                     </div>
@@ -61,12 +61,6 @@
     import {blankOptions} from '@/dictionary/printer'
     import {mapState} from 'vuex'
     export default {
-        props: {
-            mode: {
-                type: String,
-                default: 'foreground'
-            }
-        },
         components: {
             CollapseHeader
         },
@@ -115,12 +109,29 @@
                     if(this.receiptImageObj.imageUrl) {
                         this.fileList = [{name: '', url: this.receiptImageObj.imageUrl}]
                     }
+                }else if(newVal.type === 2) {
+                    this.receiptImageObj = {
+                        checked: false,
+                        instructions: null,
+                        imageUrl: null
+                    }
                 }
                 if(extendJson?.printed) {
                     this.printed = extendJson.printed
+                }else if(newVal.type === 2) {
+                    this.printed = {
+                        printerTime: true,
+                        printerName: false,
+                        orderType: true
+                    }
                 }
                 if(extendJson?.bottomTextObj) {
                     this.bottomTextObj = extendJson.bottomTextObj
+                }else if(newVal.type === 2) {
+                    this.bottomTextObj = {
+                        checked: false,
+                        instructions: null
+                    }
                 }
                 if(extendJson?.bottomBlank) {
                     this.bottomBlank = extendJson.bottomBlank
@@ -184,7 +195,8 @@
                         printerName: newVal.printerName,
                         orderType: newVal.orderType
                     }
-                    if(this.mode === 'foreground') {
+                    //前台
+                    if(this.schemeDetail.type === 1) {
                         footer.orderType = false
                     }
                     this.$bus.$emit('updateTicketConfig', 'footer', footer)
@@ -206,28 +218,6 @@
                 this.$bus.$emit('updateTicketConfig', 'footer', {
                     bottomBlank: newVal.value
                 })
-            }
-        },
-        created() {
-            const {mode} = this
-            if(mode === 'foreground') {
-                //默认店铺信息全部选中
-            }else if(mode === 'kitchen') {
-                //后厨
-                this.receiptImageObj = {
-                    checked: false,
-                    instructions: null,
-                    imageUrl: null
-                }
-                this.bottomTextObj = {
-                    checked: false,
-                    instructions: null
-                }
-                this.printed = {
-                    printerTime: true,
-                    printerName: false,
-                    orderType: true
-                }
             }
         },
         methods: {
