@@ -1,7 +1,7 @@
 <template>
     <vue-perfect-scrollbar
         :settings="{maxScrollbarLength: 150}"
-        style="height: 84vh"
+        style="height: 76vh"
     >
         <b-row class="m-0">
             <b-col lg="12" md="12" sm="12">
