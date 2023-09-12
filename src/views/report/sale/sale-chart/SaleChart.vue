@@ -73,7 +73,7 @@
             </div>
             <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty>
                 <template v-slot:head(orderNum)="data">
-                    <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="chartOrderQuantityTips"/>
+                    <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="chartOrderAmountTips"/>
                 </template>
                 <template v-slot:head(saleNum)="data">
                     <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="chartSaleQuantityTips"/>

@@ -1169,6 +1169,7 @@
   "miles": "miles",
   "hours": "Hour",
   "deviceCode": "Device Code",
+  "cardAmountTips": "The quantity corresponding to the credit card type is the number of payments.\nThe quantity corresponding to the refund is the quantity of the refund order.",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",

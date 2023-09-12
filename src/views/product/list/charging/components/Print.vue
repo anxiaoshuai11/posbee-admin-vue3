@@ -11,7 +11,7 @@
                     v-for="(item, index) in kitchenCheckBox"
                     :key="index"
                     :value="item.id"
-                    @change="(val)=>kitchenCheckChange(val,opIndex)"
+                    @change="(val)=>kitchenCheckChange(val,opIndex,item.id)"
                 >{{ item.name }}
                 </b-form-checkbox>
             </div>
@@ -35,7 +35,8 @@ export default {
         return {
             printerNums: [],
             kitchenCheckBox: [],
-            optionArr: []
+            optionArr: [],
+            filterCheckBox: [] //过滤出没有无需打印的打印机id
         }
     },
     computed: {
@@ -88,7 +89,13 @@ export default {
             Object.assign(this.$data, this.$options.data())
             this.productPrintingList()
         },
-        kitchenCheckChange(val, index) {
+        kitchenCheckChange(val, index, id) {
+            // 无需打印id与其他id互斥
+            if(id===0){
+                val=val.filter(item=>this.filterCheckBox.indexOf(item)===-1)
+            }else {
+                val=val.filter(item=>item!==0)
+            }
             const arr = []
             arr.push(val)
             this.optionArr[index].printerNums = typeof val === 'number' ? arr : val
@@ -103,6 +110,7 @@ export default {
                 type: 2
             })
                 .then(res => {
+                    this.filterCheckBox = res.map(item=>item.id)
                     res.push({
                         dingStyleIds: '',
                         id: 0,
