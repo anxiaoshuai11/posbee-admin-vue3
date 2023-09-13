@@ -93,7 +93,6 @@ export default {
                 const searchBox = new this.google.maps.places.SearchBox(input)
                 searchBox.addListener('places_changed', () => {
                     const places = searchBox.getPlaces();
-                    console.log(places, '0000000000000');
                     if (places.length == 0) {
                         return;
                     }
@@ -106,7 +105,6 @@ export default {
 
                     places.forEach((place) => {
                         if (!place.geometry || !place.geometry.location) {
-                            console.log("Returned place contains no geometry");
                             return;
                         }
 

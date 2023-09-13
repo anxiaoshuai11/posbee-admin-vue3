@@ -27,7 +27,6 @@ import locale from 'element-ui/lib/locale'
 
 // 中英文切换
 const curLocale = localStorage.getItem('posbee_lang')
-console.log(curLocale, '=======curLocale')
 if (curLocale === 'en') {
   locale.use(langEN)
 }

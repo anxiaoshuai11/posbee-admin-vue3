@@ -367,7 +367,6 @@ export default {
             // }
         },
         getCustomerList() {
-            console.log(this.listParams.orderType, 'this.listParams=====');
             getCustomerList({
                 ...this.listParams,
                 pageVO: this.queryParams.pageVO

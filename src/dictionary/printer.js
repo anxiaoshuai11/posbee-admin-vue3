@@ -115,7 +115,7 @@ export const barCodeOptions = [
     {label: i18n.t('orderBarcode'), value: 'barCode'},
 ]
 //餐品价格为0
-export const priceOption = [
+export const hideMealPriceOption = [
     {label: i18n.t('notHideMeals'), value: true},
     {label: i18n.t('hideMeals'), value: false}
 ]

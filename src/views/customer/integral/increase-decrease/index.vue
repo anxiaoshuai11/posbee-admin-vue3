@@ -134,7 +134,6 @@ export default {
                     let points = '';
                     if (this.creaseType === 2) { // 减少
                         points = -Number(this.points)
-                        console.log(-Number(this.points), '积分');
                     } else if (this.creaseType === 1) { // 增加
                         points = Number(this.points)
                     }

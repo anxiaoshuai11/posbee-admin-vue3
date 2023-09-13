@@ -40,7 +40,6 @@ export default {
                 orderId: val.orderId
             }
             order_list_detail(data).then(res => {
-                console.log(res, '页面详情');
                 if (res) {
                     this.formData = res
                 }
