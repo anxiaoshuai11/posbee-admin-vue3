@@ -125,6 +125,9 @@
             },
             // 获取功能开关
             async getFunctionSwitch(merchantId) {
+                if (!merchantId) {
+                    return Promise.reject()
+                }
                 const res = await getFunctionSwitch(merchantId)
                 if (res) {
                     //保存功能开关权限
