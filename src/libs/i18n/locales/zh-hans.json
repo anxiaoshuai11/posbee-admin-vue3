@@ -1170,6 +1170,8 @@
     "hours": "小时",
     "deviceCode": "设备码",
     "cardAmountTips": "信用卡类型对应的数量为支付次数。\n退款对应的数量为退款单数量。",
+    "selectRefundReason":"请选择退款原因",
+    "refundErrorText":"不能超过最多可退金额",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
