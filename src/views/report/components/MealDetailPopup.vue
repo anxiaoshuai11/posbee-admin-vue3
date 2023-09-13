@@ -8,7 +8,7 @@
                         <div class="mealName">
                             {{ resultData.mealName }}
                             <b-img :id="`meal-${resultData.mealId}-detail`" src="@/assets/image/report/tips.svg" />
-                            <b-popover :target="`meal-${resultData.mealId}-detail`" triggers="click" placement="right">
+                            <b-popover :target="`meal-${resultData.mealId}-detail`" triggers="hover" placement="right">
                                 <div>
                                     {{langReplace($t('mealGroupTips'), [resultData.menuGroupName && resultData.menuGroupName.length])}}
                                     <div

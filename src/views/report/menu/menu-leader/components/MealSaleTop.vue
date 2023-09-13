@@ -23,7 +23,7 @@
                 <div class="flex-row align-items-center">
                     {{item.name}}
                     <b-img v-if="item.isDel!==1" :id="`meal-${item.mealId}`" src="@/assets/image/report/tips.svg" />
-                    <b-popover :target="`meal-${item.mealId}`" triggers="click" placement="top">
+                    <b-popover :target="`meal-${item.mealId}`" triggers="hover" placement="top">
                         <div>
                             {{langReplace($t('mealGroupTips'), [item.menuPathName.length])}}
                             <div
