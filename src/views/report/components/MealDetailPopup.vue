@@ -41,7 +41,7 @@
                         <span class="color695AFF pl-8">{{ this.resultData.totalSaleNum }}</span>
                     </div>
                 </div>
-                <div class="tableBody">
+                <div>
                     <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
                         <template v-slot:cell(index)="data">
                             {{ data.index + 1 }}
@@ -222,22 +222,10 @@ export default {
 <style lang="scss">
 .wrapper {
     width: 100%;
-    height: calc(100vh - 140px);
+    height: 100%;
     padding: 0 8vw;
     box-sizing: border-box;
     background-color: #FFFFFF;
-
-    .tableBody {
-        height: 400px;
-        overflow-x: hidden;
-        overflow-y: scroll;
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
-    }
 
     .mealName {
         font-size: 16px;

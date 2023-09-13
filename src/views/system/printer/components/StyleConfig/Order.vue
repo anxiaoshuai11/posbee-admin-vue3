@@ -198,7 +198,7 @@
                 })
                 let obj = {}
                 this.defaultBarCode.map(key => {
-                    obj[key] = val.includes(key)
+                    obj[key] = newVal.includes(key)
                 })
                 this.$bus.$emit('updateTicketConfig', 'pay', {
                     ...obj

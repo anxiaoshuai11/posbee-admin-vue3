@@ -37,22 +37,10 @@
 </template>
 
 <script>
-    import Header from '../StyleConfig/Header'
-    import Contact from '../StyleConfig/Contact'
-    import Meal from '../StyleConfig/Meal'
-    import Order from '../StyleConfig/Order'
-    import Footer from '../StyleConfig/Footer'
     import {fontOption, tagTicketOptions} from '@/dictionary/printer'
     import {mapState} from 'vuex'
 
     export default {
-        components: {
-            Header,
-            Contact,
-            Meal,
-            Order,
-            Footer
-        },
         data() {
             this.fontOption = fontOption
             this.tagTicketOptions = tagTicketOptions
