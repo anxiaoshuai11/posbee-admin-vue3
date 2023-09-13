@@ -1,7 +1,7 @@
 <template>
     <vue-perfect-scrollbar
         :settings="{maxScrollbarLength: 150}"
-        style="height: 84vh"
+        style="height: 76vh"
     >
         <b-row class="m-0">
             <b-col lg="12" md="12" sm="12">
@@ -33,7 +33,7 @@
                         </b-form-group>
                     </b-col>
                 </b-row>
-                <Header mode="foreground"></Header>
+                <Merchant mode="foreground"></Merchant>
                 <Contact class="mt-20" mode="foreground"></Contact>
                 <Meal class="mt-20" mode="foreground"></Meal>
                 <Order class="mt-20" mode="foreground"></Order>
@@ -44,7 +44,7 @@
 </template>
 
 <script>
-    import Header from '../StyleConfig/Header'
+    import Merchant from '../StyleConfig/Merchant'
     import Contact from '../StyleConfig/Contact'
     import Meal from '../StyleConfig/Meal'
     import Order from '../StyleConfig/Order'
@@ -54,7 +54,7 @@
 
     export default {
         components: {
-            Header,
+            Merchant,
             Contact,
             Meal,
             Order,

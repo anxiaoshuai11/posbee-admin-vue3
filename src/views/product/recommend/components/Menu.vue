@@ -285,7 +285,7 @@ export default {
 
 .listWrp {
   width: inherit;
-  height: calc(100% - 310px);
+  height: calc(100% - 336px);
 }
 
 .h-46 {

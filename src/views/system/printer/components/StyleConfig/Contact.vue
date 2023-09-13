@@ -12,7 +12,6 @@
                         v-model="userChecked"
                         :value="item.value"
                         :key="index"
-                        @change="userChangeFun"
                     >{{item.label}}
                     </b-form-checkbox>
                 </b-col>
@@ -26,12 +25,6 @@
     import {userOptions} from '@/dictionary/printer'
     import {mapState} from 'vuex'
     export default {
-        props: {
-            mode: {
-                type: String,
-                default: 'foreground'
-            }
-        },
         components: {
             CollapseHeader
         },
@@ -61,6 +54,15 @@
                         this.defaultVisible = true
                         this.contraction = true
                     }
+                }else {
+                    //初始化
+                    if(newVal.type === 1) {
+                        //前台
+                        this.userChecked = this.defaultUser
+                    }else {
+                        //后厨
+                        this.userChecked = []
+                    }
                 }
             },
             userChecked(newVal) {
@@ -69,30 +71,20 @@
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
                 })
-            }
-        },
-        created() {
-            const {mode} = this
-            if(mode === 'foreground') {
-                //默认店铺信息全部选中
-                this.userChecked = this.defaultUser
-            }else if(mode === 'kitchen') {
-                this.userChecked = []
+                let obj = {}
+                this.defaultUser.map(key => {
+                    obj[key] = newVal.includes(key)
+                })
+                this.$bus.$emit('updateTicketConfig', 'user', obj)
+
+                this.$bus.$emit('updateTicketConfig', 'user', {
+                    showPart: newVal.length !== 0
+                })
             }
         },
         methods: {
             visibleChange(val) {
                 this.contraction = val
-            },
-            userChangeFun(val) {
-                this.defaultUser.map(key => {
-                    this.$bus.$emit('updateTicketConfig', 'user', {
-                        [key]: val.includes(key)
-                    })
-                })
-                this.$bus.$emit('updateTicketConfig', 'user', {
-                    showPart: val.length !== 0
-                })
             }
         }
     }

@@ -20,7 +20,6 @@
                                v-model="orderChecked"
                                :value="item.value"
                                :key="index"
-                               @change="orderInfoChangeFun"
                            >{{item.label}}
                            </b-form-checkbox>
                        </div>
@@ -39,7 +38,6 @@
                                 v-model="priceChecked"
                                 :value="item.value"
                                 :key="index"
-                                @change="priceChangeFun"
                             >{{item.label}}
                             </b-form-checkbox>
                         </div>
@@ -49,7 +47,6 @@
                         v-model="barCodeChecked"
                         :value="item.value"
                         :key="index"
-                        @change="codeChangeFun"
                     >{{item.label}}
                     </b-form-checkbox>
                 </b-col>
@@ -64,12 +61,6 @@
     import {mapState} from 'vuex'
 
     export default {
-        props: {
-            mode: {
-                type: String,
-                default: 'foreground'
-            }
-        },
         components: {
             CollapseHeader
         },
@@ -128,15 +119,36 @@
         watch: {
             schemeDetail(newVal) {
                 const {extendJson} = newVal
+                //数据回填
                 if(extendJson?.orderChecked) {
-                    //编辑回填
                     this.orderChecked = extendJson.orderChecked
+                }else {
+                    //没有数据时使用默认值
+                    if(newVal.type === 1) {
+                        this.orderChecked = this.defaultOrder
+                    }else {
+                        this.orderChecked =  ['orderNote']
+                    }
                 }
                 if(extendJson?.priceChecked) {
                     this.priceChecked = extendJson.priceChecked
+                }else {
+                    //没有数据时使用默认值
+                    if(newVal.type === 1) {
+                        this.priceChecked = this.defaultPrice
+                    }else {
+                        this.priceChecked = []
+                    }
                 }
                 if(extendJson?.barCodeChecked) {
                     this.barCodeChecked = extendJson.barCodeChecked
+                }else {
+                    //没有数据时使用默认值
+                    if(newVal.type === 1) {
+                        this.barCodeChecked = this.defaultBarCode
+                    }else {
+                        this.barCodeChecked = []
+                    }
                 }
                 if(!this.orderChecked.length && !this.priceChecked.length && !this.barCodeChecked.length) {
                     this.contraction = false
@@ -149,12 +161,33 @@
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
                 })
+                //是否显示其他订单信息
+                let obj = {}
+                this.defaultOrder.map(key => {
+                    obj[key] = newVal.includes(key)
+                })
+                this.$bus.$emit('updateTicketConfig', 'pay', {
+                    showPart: newVal.length !== 0,
+                    ...obj
+                })
+                this.$bus.$emit('updateTicketConfig', 'note', {
+                    orderNote: newVal.includes('orderNote')
+                })
             },
             priceChecked(newVal) {
                 let extendJson = this.submitParams?.extendJson || {}
                 extendJson.priceChecked = newVal
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
+                })
+                //是否显示其他订单信息
+                let obj = {}
+                this.defaultPrice.map(key => {
+                    obj[key] = newVal.includes(key)
+                })
+                this.$bus.$emit('updateTicketConfig', 'expense', {
+                    showPart: newVal.length !== 0,
+                    ...obj
                 })
             },
             barCodeChecked(newVal) {
@@ -163,19 +196,13 @@
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
                 })
-            }
-        },
-        created() {
-            const {mode} = this
-            if(mode === 'foreground') {
-                //默认店铺信息全部选中
-                this.orderChecked = this.defaultOrder
-                this.priceChecked = this.defaultPrice
-                this.barCodeChecked = this.defaultBarCode
-            }else if(mode === 'kitchen') {
-                this.orderChecked =  ['orderNote']
-                this.priceChecked = []
-                this.barCodeChecked = []
+                let obj = {}
+                this.defaultBarCode.map(key => {
+                    obj[key] = newVal.includes(key)
+                })
+                this.$bus.$emit('updateTicketConfig', 'pay', {
+                    ...obj
+                })
             }
         },
         methods: {
@@ -186,65 +213,11 @@
                 if(!val) {
                     this.orderChecked = []
                 }
-                //是否显示订单备注
-                this.$bus.$emit('updateTicketConfig', 'note', {
-                    orderNote: val
-                })
-                let obj = {}
-                this.defaultOrder.map(key => {
-                    obj[key] = val
-                })
-                this.$bus.$emit('updateTicketConfig', 'pay', {
-                    showPart: val,
-                    ...obj
-                })
-            },
-            orderInfoChangeFun(val) {
-                //是否显示其他订单信息
-                let obj = {}
-                this.defaultOrder.map(key => {
-                    obj[key] = val.includes(key)
-                })
-                this.$bus.$emit('updateTicketConfig', 'pay', {
-                    showPart: val.length !== 0,
-                    ...obj
-                })
-                this.$bus.$emit('updateTicketConfig', 'note', {
-                    orderNote: val.includes('orderNote')
-                })
             },
             checkAllPriceFun(val) {
                 if(!val) {
                     this.priceChecked = []
                 }
-                let obj = {}
-                this.defaultPrice.map(key => {
-                    obj[key] = val
-                })
-                this.$bus.$emit('updateTicketConfig', 'expense', {
-                    showPart: val,
-                    ...obj
-                })
-            },
-            priceChangeFun(val) {
-                //是否显示其他订单信息
-                let obj = {}
-                this.defaultPrice.map(key => {
-                    obj[key] = val.includes(key)
-                })
-                this.$bus.$emit('updateTicketConfig', 'expense', {
-                    showPart: val.length !== 0,
-                    ...obj
-                })
-            },
-            codeChangeFun(val) {
-                let obj = {}
-                this.defaultBarCode.map(key => {
-                    obj[key] = val.includes(key)
-                })
-                this.$bus.$emit('updateTicketConfig', 'pay', {
-                   ...obj
-                })
             }
         }
     }

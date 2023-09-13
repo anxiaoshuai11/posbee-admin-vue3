@@ -16,7 +16,7 @@
         <vue-perfect-scrollbar
             :settings="{maxScrollbarLength: 150}"
             class="mt-28 vh-lg-75 h-md-100 h-sm-100 w-100"
-            style="height:70vh"
+            style="height:60vh"
         >
             <div class="canvas cursor-pointer" :style="canvasStyle">
                 <div class="canvas--merchant" :class="activeFun(merchant)" v-if="merchant.showPart"
@@ -286,7 +286,6 @@
             return {
                 language: null,
                 sliderValue: 50,
-                languageOptions: [],
                 //当前选中的模块
                 curPart: null,
                 //小票的配置
