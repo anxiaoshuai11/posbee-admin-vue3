@@ -1,8 +1,8 @@
 <template>
 	<div>
-		<TabButton :tab-data="tabsArr" :active-index="tabIndex" @change="changeTab" />
-		<Personal v-if="tabIndex === 0" />
-		<MealAndBill v-if="tabIndex === 1" />
+		<TabButton :tab-data.sync="tabsArr" :activeIndex.sync="tabIndex" @change="changeTab"/>
+		<div v-show="tabIndex == 0"><Personal /></div>
+		<MealAndBill v-show="tabIndex === 1" />
 	</div>
 </template>
 
@@ -29,7 +29,7 @@ export default {
 		}
 	},
 	created() {
-		this.tabIndex = this.$route.params?.tabIndex
+		this.tabIndex = this.$route.params?.tabIndex || 0
 	},
 	methods: {
 		changeTab(val) {

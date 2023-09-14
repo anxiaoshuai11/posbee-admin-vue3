@@ -32,7 +32,7 @@
             <b-col cols="12" xl="8" class="mt-1">
                 <table class="mt-2 mt-xl-0 w-100">
                     <tr>
-                        <th class="pb-50 w-120">
+                        <th class="pb-50" :class="[curLocale === 'en' ? 'w-136' : '120']">
                             <feather-icon icon="UserIcon" class="mr-75" />
                             <span class="font-weight-bold">{{ $t('merName') }}</span>
                         </th>
@@ -41,7 +41,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <th class="pb-50 w-120">
+                        <th class="pb-50" :class="[curLocale === 'en' ? 'w-200' : '120']">
                             <feather-icon icon="UserIcon" class="mr-75" />
                             <span class="font-weight-bold">{{ $t('dedicatedPhoneNumber') }}</span>
                         </th>
@@ -133,10 +133,13 @@ export default {
     },
     setup() {
         // const { resolveUserRoleVariant } = useUsersList()
+        let curLocale = localStorage.getItem('posbee_lang')
+       
         return {
             avatarText,
             // resolveUserRoleVariant,
-            businessTimeList: []
+            businessTimeList: [],
+            curLocale
         }
     },
     watch: {

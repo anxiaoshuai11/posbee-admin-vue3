@@ -124,7 +124,7 @@ export const ticketLogic = {
             this.ticketLanguage = [{
                 id: 0,
                 code: 'all',
-                name: '全部语言'
+                name: this.$t('allLang')
             }, ...list]
             this.language = this.ticketLanguage[0]
             this.setLangSizeFun()

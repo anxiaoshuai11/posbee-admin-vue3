@@ -553,7 +553,7 @@
   "autoAccess": "Automatic Confirm",
   "notAutoAccess": "Manual Confirm",
   "autoAccessTip": "Automatic confirm means that the merchant does not need to confirm the order, and can directly send the order to the kitchen after the customer places the order",
-  "notAutoAccessTip": "manual confirm means that the merchant needs to manually confirm the order before sending the order to the kitchen.",
+  "notAutoAccessTip": "Manual confirm means that the merchant needs to manually confirm the order before sending the order to the kitchen.",
   "numberManage": "Order Number Management",
   "setNumberTip": "If there is already an order for the day, the rule will take effect on the next day.",
   "onlineSMSSetting": "Notification Setting",
@@ -1176,6 +1176,9 @@
   "selectRefundReason": "Please select the reason for the refund.",
   "refundErrorText": "Cannot exceed the customer’s paid amount.",
   "pointsChanges": "Points change",
+  "allLang":"全部语言",
+  "checkPlease":"Please Check",
+  "downloadTips":"扫描二维码下载App 官网地址：http://POSBEE.com",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",

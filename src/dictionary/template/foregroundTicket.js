@@ -1,5 +1,5 @@
 //前台打印模板
-
+import i18n from '@/libs/i18n'
 export const foregroundTicket = {
     other: {
         font: 'default',
@@ -122,7 +122,7 @@ export const foregroundTicket = {
     footer: {
         type: 'footer',
         ticketImage: true,
-        imageInstructions: '扫描二维码下载App 官网地址：http://POSBEE.com',
+        imageInstructions: i18n.t('downloadTips'),
         imageUrl: null,
         bottomText: true,
         bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
@@ -145,7 +145,7 @@ export const foregroundTicket = {
 //小票图片
 export const forReceiptImageOptions = {
     checked: true,
-    instructions: '扫描二维码下载App 官网地址：http://POSBEE.com',
+    instructions: i18n.t('downloadTips'),
     imageUrl: null
 }
 //底部文案
