@@ -69,7 +69,15 @@
         </div>
         <Modal v-model="visible" :title="$t('sendCardReport')" size="md">
             <b-form-group :label="$t('email')" label-for="input-default" class="mx-20 my-32">
-                <b-form-input v-model="email" :placeholder="$t('placeholder.inputReportEmail')"/>
+                <validation-provider
+                    #default="{ errors }"
+                    :name="$t('email')"
+                    rules="inputRequired"
+                    ref="email"
+                >
+                    <b-form-input v-model="email" :placeholder="$t('placeholder.inputReportEmail')"/>
+                    <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
             </b-form-group>
             <div class="footer" slot="footer">
                 <div>
@@ -243,18 +251,23 @@ export default {
             }
         },
         sendEmail() {
-            const data = {
-                startTime: this.startTime,
-                endTime: this.endTime,
-                orderType: this.mealtype,
-                merchantId: this.merchantDetail.merchantId,
-                email: this.email
-            }
-            send_report_card_email(data)
-                .then(res => {
-                    this.$message.success()
-                    this.visible = false
-                })
+            this.$refs.email.validate().then(result => {
+                if(!result.valid) {
+                    return
+                }
+                const data = {
+                    startTime: this.startTime,
+                    endTime: this.endTime,
+                    orderType: this.mealtype,
+                    merchantId: this.merchantDetail.merchantId,
+                    email: this.email
+                }
+                send_report_card_email(data)
+                    .then(res => {
+                        this.$message.success()
+                        this.visible = false
+                    })
+            })
         },
         sortingChanged(desc,by) {
             if(desc) this.orderBy = by+' desc'
