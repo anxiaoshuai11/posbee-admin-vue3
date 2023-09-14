@@ -1176,9 +1176,8 @@
   "selectRefundReason": "Please select the reason for the refund.",
   "refundErrorText": "Cannot exceed the customer’s paid amount.",
   "pointsChanges": "Points change",
-  "allLang":"全部语言",
+  "allLang":"All languages",
   "checkPlease":"Please Check",
-  "downloadTips":"扫描二维码下载App 官网地址：http://POSBEE.com",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
