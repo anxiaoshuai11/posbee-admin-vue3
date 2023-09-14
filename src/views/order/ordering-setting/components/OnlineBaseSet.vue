@@ -229,7 +229,7 @@ export default {
     watch: {
         langOption() {
             if (this.langOption) {
-                this.langOption?.length === 0 ? this.languageContent = this.$t('selectLangPlease') : this.languageContent = this.$t('hasSelected') + this.langOption.length + this.$t('item')
+                this.languageContent = this.langOption?.length === 0 ? this.$t('selectLangPlease') : this.$t('hasSelected') + this.langOption.length + ' ' + this.$t('item')
             } else {
                 this.languageContent = this.$t('selectLangPlease')
             }
