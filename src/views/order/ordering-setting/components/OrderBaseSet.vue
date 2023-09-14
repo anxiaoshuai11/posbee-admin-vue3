@@ -7,7 +7,7 @@
                 <validation-provider #default="{ errors }" vid="estimatesTime" :name="$t('estimatesTime')"
                     rules="required|positive|integer">
                     <div>
-                        <b-input-group :append="$t('minutes')" class="input-group-merge w-112 mt-2">
+                        <b-input-group :append="$t('minutes')" class="input-group-merge w-128 mt-2">
                             <!--时长-->
                             <b-form-input type="text" id="estimatesTime" v-model="propertyPrarms.estimatesTime"
                                 :placeholder="$t('duration')" onkeyup="value = value.replace(/[^\d.]/g, '')" />

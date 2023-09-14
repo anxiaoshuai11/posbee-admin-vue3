@@ -30,7 +30,7 @@ export const printerPopup = {
                     return
                 }
                 if(!this.submitParams?.ticketConfig) {
-                    this.$message.error('获取小票配置失败')
+                    this.$message.error(this.$t('getRConfigFail'))
                     return
                 }
                 let params = {
@@ -81,8 +81,8 @@ export const printerPopup = {
             this.testLoading = false
             this.$bus.$emit('confirmModal', {
                 visible: true,
-                title: '请检查',
-                content: `<div>1、该打印方案是否已经在FRONT Business端已关联打印机。</div><div class="mt-16">2、已关联的打印机是否网络连接正常，且保持该连接通畅。</div><div class="mt-16">3、Fronttab端是否已启动且设备屏幕不能息屏。</div>`,
+                title: this.$t('checkPlease'),
+                content: this.$t('printErrPrompt'),
                 confirmCallback: ({hideModal}) => {
                     hideModal()
                 }

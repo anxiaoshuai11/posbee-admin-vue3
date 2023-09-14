@@ -64,6 +64,7 @@
                     this.visible = false
                     this.password = ''
                 }).catch(err => {
+                    this.password = ''
                     this.$emit('onError', err)
                     this.submitLoading = false
                 })

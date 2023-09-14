@@ -261,6 +261,7 @@
 
         span {
             line-height: 1.28rem;
+            padding-top: 0.3rem;
         }
     }
 </style>

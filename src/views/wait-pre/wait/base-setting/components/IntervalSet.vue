@@ -10,7 +10,7 @@
           <!--分钟-->
           <b-input-group
             :append="$t('minutes')"
-            class="input-group-merge w-112"
+            class="input-group-merge w-128"
           >
             <!--时长-->
             <b-form-input type="number" v-model="item.start" :placeholder="$t('duration')"/>
@@ -19,7 +19,7 @@
           <!--分钟-->
           <b-input-group
             :append="$t('minutes')"
-            class="input-group-merge w-112"
+            class="input-group-merge w-128"
           >
             <!--时长-->
             <b-form-input type="number" v-model="item.end" :placeholder="$t('duration')"/>

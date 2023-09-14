@@ -254,7 +254,6 @@ export default {
                 if (!success) {
                     return
                 }
-                console.log(this.refundAmount, 'this.refundAmount=====', String(this.refundAmount).includes(','))
                 let price = String(this.refundAmount).includes(',') ? this.refundAmount.replace(/,/g, '') : this.refundAmount
                 let price2num = parseFloat(price)
                 let data = {
@@ -275,13 +274,13 @@ export default {
                             hideModal()
                             this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
                             this.$parent.$parent.getOrderList()
-                            this.refundReason = ''
+                            this.onClose()
                         }).catch(err => {
                             showSubmitLoading(false)
                             this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} })
                             hideModal()
+                            this.onClose()
                         })
-                        this.visible = false
                     },
                 })
             })
