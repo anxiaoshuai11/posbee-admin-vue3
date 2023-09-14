@@ -534,6 +534,7 @@
   "successful": "Successful",
   "image": "Image",
   "enterScaleName": "Please enter the sales category name.",
+  "scaleCateRequired": "Please enter the sales category.",
   "describle": "Description",
   "confirmDelSalesClass": "Are you sure you want to delete this sales category?",
   "requireSalesName": "Required, sales category name",

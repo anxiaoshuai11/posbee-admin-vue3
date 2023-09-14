@@ -534,6 +534,7 @@
     "successful": "处理成功",
     "image": "图片",
     "enterScaleName": "请输入销售分类名称",
+    "scaleCateRequired": "请输入销售分类",
     "describle": "描述",
     "confirmDelSalesClass": "确认要删除该销售分类？",
     "requireSalesName": "必填，销售分类名称",
