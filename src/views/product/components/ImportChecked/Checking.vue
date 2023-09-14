@@ -56,7 +56,7 @@
                 <b-button variant="outline-primary" @click="ignoreAndGo">{{ $t('ignoreAndContinue') }}</b-button>
                 <b-button class="position-relative ml-1" target="continue-upload-img" variant="primary">
                     <span>{{ $t('changeAndReanew') }}</span>
-                    <input type="file" class="file-input cursor-pointer" accept=".xlsx,.xls" @input="onReset">
+                    <input type="file" id="inputFile" class="file-input cursor-pointer" accept=".xlsx,.xls" @input="onReset">
                 </b-button>
             </div>
         </div>
@@ -170,6 +170,7 @@ export default {
         onReset(e) {
             this.step = 1
             this.$emit('handleReset', e.target.files)
+            document.getElementById('inputFile').value = ''
         },
         handleClose() {
             this.visible = false

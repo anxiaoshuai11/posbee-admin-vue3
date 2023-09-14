@@ -143,7 +143,7 @@ export default {
                 }
             },
             // 不能超过最多可退金额
-            message: 'Field invalid'
+            message: this.$t('refundErrorText')
         })
     },
     methods: {
@@ -244,7 +244,7 @@ export default {
             const _this = this
             if (!this.refundReason) {
                 this.$message.show({
-                    title: '请选择退款原因',
+                    title: this.$t('selectRefundReason'),
                     icon: 'none',
                     variant: 'secondary'
                 })
@@ -254,7 +254,8 @@ export default {
                 if (!success) {
                     return
                 }
-                let price = this.refundAmount.includes(',') ? this.refundAmount.replace(/,/g, '') : this.refundAmount
+                console.log(this.refundAmount, 'this.refundAmount=====', String(this.refundAmount).includes(','))
+                let price = String(this.refundAmount).includes(',') ? this.refundAmount.replace(/,/g, '') : this.refundAmount
                 let price2num = parseFloat(price)
                 let data = {
                     merchantId: this.userInfo.merchantId,
@@ -274,6 +275,7 @@ export default {
                             hideModal()
                             this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
                             this.$parent.$parent.getOrderList()
+                            this.refundReason = ''
                         }).catch(err => {
                             showSubmitLoading(false)
                             this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} })

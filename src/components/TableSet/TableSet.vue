@@ -16,7 +16,7 @@
             <b-dropdown-divider/>
             <div class="mt-16 mb-16 pl-2 pr-2">
                 <b-input-group>
-                    <b-form-input v-model="search" placeholder="Search"/>
+                    <b-form-input v-model="search"/>
                     <b-input-group-append>
                         <b-button variant="outline-primary" @click="searchFun">
                             <feather-icon icon="SearchIcon"/>
