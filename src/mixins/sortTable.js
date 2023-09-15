@@ -38,6 +38,7 @@ export const sortTable = {
                             })
                         })
                     },
+                    handle: ".cursor-pointer"
                 });
             });
         },
