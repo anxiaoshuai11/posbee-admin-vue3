@@ -402,6 +402,7 @@
     "copyExistGroup": "复制已有分组",
     "selectScale": "请选择销售分类",
     "addNewSalesCategory": "新建销售分类",
+    "editSalesClass": "编辑销售分类",
     "groupDes": "分组描述",
     "subGroup": "子分组",
     "inheritPraentTAX": "继承父级税设置",

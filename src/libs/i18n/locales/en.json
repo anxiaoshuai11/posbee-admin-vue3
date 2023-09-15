@@ -402,6 +402,7 @@
   "copyExistGroup": "Copy Existing Category",
   "selectScale": "Please select a sales category.",
   "addNewSalesCategory": "Create Sales Category",
+  "editSalesClass": "Edit Sales Category",
   "groupDes": "Category Description",
   "subGroup": "Subgroup",
   "inheritPraentTAX": "Inherit Parent Tax Settings",
