@@ -84,15 +84,15 @@
                     value: 2,
                     iosDow: 'https://apps.apple.com/us/app/fronttab/id6463403925',
                     androidDow: `${baseUrl}/posbee-store/download/POSBEE_Business.apk`,
-                    appUrl: `${baseUrl}/posbee-store/download/prod_download_biz.png`,
+                    appUrl: `${baseUrl}/posbee-store/download/prod_download.png`,
                 },
                 // 便携POS
                 {
                     label: 'FRONT Waitlist',
                     value: 1,
-                    iosDow: 'https://testflight.apple.com/join/sqqYVnuq',
+                    iosDow: 'https://apps.apple.com/us/app/front-waitlist/id6463503137',
                     androidDow: `${baseUrl}/posbee-kiosk/download/POSBEE_Wait.apk`,
-                    appUrl: `${baseUrl}/posbee-kiosk/download/prod_download_wait.png`,
+                    appUrl: `${baseUrl}/posbee-store/download/prod_download.png`,
                 },
             ]
             this.userStatusOptions = [
