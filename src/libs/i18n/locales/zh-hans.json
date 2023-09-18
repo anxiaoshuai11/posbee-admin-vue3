@@ -230,7 +230,7 @@
     "leastOptional": "最少可选",
     "mostOptional": "最多可选",
     "product": "产品",
-    "deviceIOSmodeTwoTestFlight": "方法2：App Store 中搜索并安装 TestFlight，然后在iOS设备上打开以下链接：",
+    "deviceIOSmodeTwoTestFlight": "方法2：App Store 中搜索并安装 {xx}，然后在iOS设备上打开以下链接：",
     "welcomePosbee": "欢迎使用 FRONT！",
     "signInAccountAdventure": "请登录您的账号",
     "rememberMe": "记住我",
