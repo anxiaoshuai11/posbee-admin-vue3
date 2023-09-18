@@ -82,7 +82,7 @@
                 {
                     label: 'Fronttab',
                     value: 2,
-                    iosDow: 'https://testflight.apple.com/join/UCJfjqAw',
+                    iosDow: 'https://apps.apple.com/us/app/fronttab/id6463403925',
                     androidDow: `${baseUrl}/posbee-store/download/POSBEE_Business.apk`,
                     appUrl: `${baseUrl}/posbee-store/download/prod_download_biz.png`,
                 },
