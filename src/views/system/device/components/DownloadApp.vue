@@ -24,7 +24,6 @@
           <!--方式2: App Store 搜索 POSBEE POS 下载-->
           <div class="color999">
             <span>{{ langReplace($t('deviceIOSmodeTwoTestFlight'), deviceType.label) }} </span>
-            <a :href="deviceType.iosDow" target="_blank">{{ deviceType.iosDow }}</a>
           </div>
         </div>
         <div v-show="systemType === 'android'" class="remark">
