@@ -8,7 +8,8 @@ export const ticketLogic = {
     data() {
         return {
             //默认语言
-            defaultLangId: null
+            defaultLangId: null,
+            defaultLangCode: null
         }
     },
     computed: {
@@ -121,6 +122,7 @@ export const ticketLogic = {
                 return item
             })
             this.defaultLangId = val[0]?.id
+            this.defaultLangCode = val[0].code
             this.ticketLanguage = [{
                 id: 0,
                 code: 'all',
