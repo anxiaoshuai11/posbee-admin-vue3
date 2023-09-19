@@ -471,11 +471,13 @@ export default {
                     langArr.push(obj)
                 })
                 langArr[0].isDefault = 1
+                langArr = JSON.stringify(langArr)
             } else if (!this.langSwitchEnable && this.language) {
                 langObj = {
                     id: this.language.id,
                     sort: this.language.sort
                 }
+                langObj = JSON.stringify(langObj)
             } else {
                 langArr = ''
                 langObj = ''
@@ -483,7 +485,7 @@ export default {
             let data = {
                 merchantId: this.userInfo.merchantId,
                 langSwitchEnable: this.langSwitchEnable ? 1 : 0,
-                langOption: this.langSwitchEnable ? JSON.stringify(langArr) : JSON.stringify(langObj)
+                langOption: this.langSwitchEnable ? langArr : langObj
             }
             order_online_base_post(data).then(res => {
                 this.$message.success()
