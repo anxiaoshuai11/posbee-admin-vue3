@@ -369,7 +369,7 @@
                         }
                     })
                 }else {
-                    this.language = [this.languageList[0]]
+                    this.language = this.languageList.filter((item, index) => index === 0)
                 }
                 this.orderOnlinePrinter = newVal.extendJson.orderOnlinePrinter
                 this.pictureMode = newVal.extendJson.pictureMode
@@ -390,6 +390,9 @@
                 Object.assign(this.$data, this.$options.data())
                 this.schemeType = this.typeOption[0]
                 this.diningStyle = JSON.parse(JSON.stringify(this.diningStyleOption))
+                if(this.languageList?.length) {
+                    this.language = this.languageList.filter((item, index) => index === 0)
+                }
             },
             validate(callback) {
                 this.$refs['newPrint'].validate().then(success => {
