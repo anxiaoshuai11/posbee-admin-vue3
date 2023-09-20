@@ -39,9 +39,11 @@ export const printerPopup = {
                     schemeId: this.schemeDetail.id,
                     ticketConfig: JSON.stringify({
                         ...res,
-                        ticketConfig: this.submitParams.ticketConfig
+                        ticketConfig: this.submitParams.ticketConfig,
+                        testPrinterInfo: this.$refs['Ticket'].getTestPrinterInfoFun()
                     })
                 }
+
                 order_test_print_receipt(params).then((res) => {
                     if(res) {
                         this.queryTestPrintResult()

@@ -85,6 +85,20 @@ export const ticketLogic = {
                     specName: item.code === 'zh_hans' ? '咖啡冻' :  'coffee jelly'
                 }
             })
+        },
+        mealSpecification() {
+            let list = []
+            this.selectLanguageList.map(item => {
+                if(item.code === 'diy' && list.some(val => val.code === 'en')) {
+                    return
+                }else {
+                    list.push({
+                        ...item,
+                        name: item.code === 'zh_hans' ? '大份' :  'Large'
+                    })
+                }
+            })
+            return list
         }
     },
     mounted() {
