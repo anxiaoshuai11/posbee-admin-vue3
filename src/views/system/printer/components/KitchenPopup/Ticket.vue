@@ -101,9 +101,7 @@
                             <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0)">2</div>
                             <div class="part" v-show="meal.mealName">
                                 <div class="mealName">
-                                    <div v-for="(item, index) in mealNameList" :key="index"
-                                         :style="setFontSize(meal[`size_2_${item.id}`])">{{item.mealName}}
-                                    </div>
+                                    <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])">{{item.mealName}}</div>
                                 </div>
                                 <div class="modifier">
                                     <span :style="setFontSize(meal.size_1_0)">+1* </span>
@@ -115,9 +113,7 @@
                         </div>
                         <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$14.50</div>
                     </div>
-                    <div class="canvas--mealInfo-note" :style="setFontSize(meal.size_1_0)" v-show="meal.note">Note：no
-                        spice
-                    </div>
+                    <div class="canvas--mealInfo-note" :style="setFontSize(meal.size_1_0)" v-show="meal.note">Note：no spice</div>
                     <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
                          viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
@@ -131,9 +127,9 @@
                                          :style="setFontSize(meal[`size_2_${item.id}`])">{{item.mealName}}
                                     </div>
                                 </div>
+                                <!--规格-->
                                 <div class="modifier" :style="setFontSize(meal.size_1_0)">
-                                    <span v-if="english">Large </span>
-                                    <span v-if="zhHans">大份</span>
+                                    <span v-for="(item, index) in mealSpecification" :key="index">{{item.name}}</span>
                                 </div>
                                 <div class="modifier">
                                     <span :style="setFontSize(meal.size_1_0)">+1* </span>
@@ -288,7 +284,7 @@
                              fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                         </svg>
-                        <div class="orderType-text" :class="setOrderTypeActive(footer)">{{orderTypeText}}</div>
+                        <div class="orderType-text" :class="setOrderTypeActive(footer)" v-if="defaultLangOrderTypeText">{{defaultLangOrderTypeText}}</div>
                     </div>
                     <div class="canvas--footer-printed" :style="setFontSize(footer.size_1_0)"
                          v-if="footer.printerTime || footer.printerName">
@@ -323,7 +319,6 @@
                 ticketConfig: kitchenTicket,
                 //小票需要现实的语言
                 ticketLanguage: [],
-                showOrderType: []
             }
         },
         computed: {
@@ -348,17 +343,18 @@
                     }
                 })
             },
-            orderTypeText() {
-                return this.orderTypeList.map(item => {
-                    return item.label
-                }).join(' ')
+            defaultLangOrderTypeText() {
+                let obj = this.orderTypeList.find(item => item.code === this.defaultLangCode)
+                return obj ? obj.label : null
             },
             mealNameList() {
                 return this.selectLanguageList.map(item => {
-                    item.mealName = item.code === 'zh_hans' ? '热白巧克力摩卡' : 'Hot Chocolate Mocha'
-                    return item
+                    return {
+                        ...item,
+                        mealName: item.code === 'zh_hans' ? '热白巧克力摩卡' : 'Hot Chocolate Mocha'
+                    }
                 })
-            }
+            },
         },
         watch: {
             schemeDetail(newVal) {
@@ -382,6 +378,43 @@
         methods: {
             setOrderTypeActive(val) {
                 return val.type === this.curPart?.type ? 'orderType-active' : ''
+            },
+            //获取打印的内容
+            getTestPrinterInfoFun() {
+                return {
+                    ticketLanguage: this.selectLanguageList,
+                    orderTypeList: this.orderTypeList,
+
+                    // ticketLanguage: this.ticketLanguage,
+                    // orderTypeList: this.orderTypeList,
+                    // defaultLangOrderTypeText: this.defaultLangOrderTypeText,
+                    // createTime: '12/8/2022 7:58:11 AM',
+                    // mockMeal: [
+                    //     {
+                    //         quantity: 2,
+                    //         mealNameList: this.mealNameList,
+                    //         mealSpecification: [],
+                    //         orderModifierInfoVOList: []
+                    //     },
+                    //     {
+                    //         quantity: 2,
+                    //         mealNameList: this.mealNameList,
+                    //         mealSpecification: [],
+                    //         orderModifierInfoVOList: [
+                    //             {
+                    //                 quantity: 1,
+                    //
+                    //             }
+                    //         ]
+                    //     },
+                    //     {
+                    //         quantity: 2,
+                    //         mealNameList: this.mealNameList,
+                    //         mealSpecification: this.mealSpecification,
+                    //         orderModifierInfoVOList: []
+                    //     }
+                    // ]
+                }
             }
         }
     }

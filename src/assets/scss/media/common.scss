@@ -20,6 +20,9 @@
 .w-120 {
   width: 8.57rem;
 }
+.w-128{
+  width: 9rem;
+}
 .w-136{
   width: 9.71rem;
 }
@@ -288,15 +291,16 @@
 .pl-40{
   padding-left: 2.85rem;
 }
-
-.pl-60{
+.pl-60,
+.px-60{
   padding-left: 5.0625rem;
 }
-
-.pl-80{
+.pl-80,
+.px-80{
   padding-left: 5.6rem;
 }
-.pl-90{
+.pl-90,
+.px-90{
   padding-left: 7.2rem;
 }
 
@@ -340,6 +344,18 @@
 .px-52,
 .pr-52{
   padding-right: 3.71rem;
+}
+.pr-60,
+.px-60{
+  padding-right: 5.0625rem;
+}
+.pr-80,
+.px-80{
+  padding-right: 5.6rem;
+}
+.pr-90,
+.px-90{
+  padding-right: 7.2rem;
 }
 
 /*padding-top*/

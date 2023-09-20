@@ -18,7 +18,7 @@
             </div>
             <div class="weekSet--item mt-1 d-sm-flex align-items-center" v-for="(item, index) in week.timeArr" :key="index">
                 <!--开始时间-->
-                <div class="lg-dis-none md-dis-none sm-dis-none">{{ $t('startTime') }}</div>
+                <div class="d-none">{{ $t('startTime') }}</div>
                 <TimePicker v-model="item.startTime" :class="options.timePickerClass">
                 </TimePicker>
 
@@ -26,7 +26,7 @@
 
                 <div class="ml-lg-2 mr-lg-2  ml-md-1 mr-md-1 xs-dis-none">{{ $t('to') }}</div>
                 <!--结束时间-->
-                <div class="mt-xs-12 lg-dis-none md-dis-none sm-dis-none">{{ $t('endTime') }}</div>
+                <div class="mt-xs-12 d-none">{{ $t('endTime') }}</div>
 
                 <TimePicker v-model="item.endTime" :class="options.timePickerClass">
                 </TimePicker>
@@ -60,7 +60,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="lg-dis-none md-dis-none sm-dis-none">
+                <div class="d-none">
                     <b-button v-ripple.400="'rgba(234, 84, 85, 0.15)'" variant="outline-primary"
                         class="w-100 mt-xs-20 lg-dis-none md-dis-none sm-dis-none" @click="addBtn(weekIndex, index)">{{
                             $t('add') }}

@@ -204,7 +204,7 @@
                             </div>
                         </div>
                         <b-button id="popover-target-1" variant="flat-primary" class="p-0">{{ $t('details') }}</b-button>
-                        <b-popover target="popover-target-1" triggers="click" placement="right">
+                        <b-popover target="popover-target-1" triggers="hover" placement="right">
                             <div style="width: 350px">
                                 <div class="mb-12">
                                     {{ this.$t('refundAmount') }}

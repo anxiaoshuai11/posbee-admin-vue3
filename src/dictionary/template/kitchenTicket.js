@@ -1,3 +1,4 @@
+import i18n from '@/libs/i18n'
 export const kitchenTicket = {
     other: {
         font: 'default',
@@ -115,7 +116,7 @@ export const kitchenTicket = {
     footer: {
         type: 'footer',
         ticketImage: false,
-        imageInstructions: '扫描二维码下载App 官网地址：http://POSBEE.com',
+        imageInstructions: i18n.t('downloadTips'),
         imageUrl: null,
         bottomText: false,
         bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',

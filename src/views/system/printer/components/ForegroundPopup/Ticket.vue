@@ -117,8 +117,7 @@
                                     <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])" >{{item.mealName}}</div>
                                 </div>
                                 <div class="modifier" :style="setFontSize(meal.size_1_0)">
-                                    <span v-if="english">Large </span>
-                                    <span v-if="zhHans">大份</span>
+                                    <span v-for="(item, index) in mealSpecification" :key="index">{{item.name}}</span>
                                 </div>
                                 <div class="modifier">
                                     <span :style="setFontSize(meal.size_1_0)">+1* </span>
@@ -334,6 +333,15 @@
                     })
                 },
                 deep: true
+            }
+        },
+        methods: {
+            //获取打印的内容
+            getTestPrinterInfoFun() {
+                return {
+                    ticketLanguage: this.selectLanguageList,
+                    orderTypeList: this.orderTypeList,
+                }
             }
         }
     }

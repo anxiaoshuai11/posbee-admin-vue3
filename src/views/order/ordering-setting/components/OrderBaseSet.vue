@@ -1,13 +1,13 @@
 <template>
     <div>
         <!-- 预计取餐时间 -->
-        <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
+        <div class="default-card p-40 p-sm-32 p-xs-28">
             <validation-observer #default="{ invalid }">
                 <LineTitle :title="$t('estimatedPickupTime')"></LineTitle>
                 <validation-provider #default="{ errors }" vid="estimatesTime" :name="$t('estimatesTime')"
                     rules="required|positive|integer">
                     <div>
-                        <b-input-group :append="$t('minutes')" class="input-group-merge w-112 mt-2">
+                        <b-input-group :append="$t('minutes')" class="input-group-merge w-128 mt-2">
                             <!--时长-->
                             <b-form-input type="text" id="estimatesTime" v-model="propertyPrarms.estimatesTime"
                                 :placeholder="$t('duration')" onkeyup="value = value.replace(/[^\d.]/g, '')" />
@@ -22,7 +22,7 @@
         </div>
 
         <!-- 商家接单方式 -->
-        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
+        <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('merchantsTakeOrdersMethods')"></LineTitle>
             <b-form-group class="mt-16">
                 <b-form-radio-group v-model="propertyPrarms.autoAccept"
@@ -33,7 +33,7 @@
             <b-button class="w-94 mt-2" variant="primary" @click="saveAutoAccept">{{ $t('save') }}</b-button>
         </div>
         <!-- 单号管理 -->
-        <div class="default-card mt-1 p-lg-40 p-md-40 p-sm-32 p-xs-28">
+        <div class="default-card mt-1 p-40 p-sm-32 p-xs-28">
             <validation-observer #default="{ invalid }">
                 <LineTitle :title="$t('numberManage')"></LineTitle>
                 <div class="d-flex align-items-center mt-2">

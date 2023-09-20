@@ -16,7 +16,8 @@
                                     rules="required"
                                 >
                                     <b-form-input v-model="form.name" maxlength="100" :placeholder="$t('requireSalesName')"/>
-                                    <small class="text-danger">{{ errors[0] }}</small>
+                                    <!-- <small class="text-danger">{{ errors[0] }}</small> -->
+                                    <small class="text-danger" v-if="errors[0]">{{ $t('scaleCateRequired') }}</small>
                                 </validation-provider>
                             </b-form-group>
                         </b-col>

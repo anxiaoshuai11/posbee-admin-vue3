@@ -34,7 +34,7 @@
                         maxlength="300"
                     />
                     <div class="d-flex mt-40">
-                        <b-form-checkbox class="mr-20" v-if="schemeDetail.type === 1" v-model="printed.orderType">{{$t('eatWay')}}</b-form-checkbox>
+                        <b-form-checkbox class="mr-20" v-if="schemeDetail.type === 2" v-model="printed.orderType">{{$t('eatWay')}}</b-form-checkbox>
                         <b-form-checkbox v-model="printed.printerTime">{{$t('printTime')}}</b-form-checkbox>
                         <b-form-checkbox class="ml-20" v-model="printed.printerName">{{$t('printerName')}}</b-form-checkbox>
                     </div>
