@@ -77,7 +77,7 @@ export const blankOptions = [
 ]
 //联系人信息
 export const userOptions = [
-    {label: i18n.t('contacts'), value: 'userName'},
+    {label: i18n.t('contactPeople'), value: 'userName'},
     {label: i18n.t('shippingAddress'), value: 'address'},
     {label: i18n.t('contactMobile'), value: 'mobile'},
 ]
