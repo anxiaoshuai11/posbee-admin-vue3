@@ -1146,12 +1146,18 @@
     "storePadReservationSwitch": "门店Pad预约功能开关",
     "waitAndReservation(unopened)": "等位&预约(未开启)",
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 976f6b0b16e6fd16a6183c13afdac8b5ff1f2f26
     "waitManagement(unopened)": "等位管理(未开启)",
     "preManagement(unopened)": "预约管理(未开启)",
     "menu(unopened)": "菜单(未开启)",
     "order(unopened)": "订单(未开启)",
+<<<<<<< HEAD
 >>>>>>> dev/2.1.1
+=======
+>>>>>>> 976f6b0b16e6fd16a6183c13afdac8b5ff1f2f26
     "itemSorting": "菜单排序",
     "numberDiners": "就餐人数",
     "confirmDelSelectMeal": "确认要删除已选择的餐品？",
