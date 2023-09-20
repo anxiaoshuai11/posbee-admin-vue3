@@ -11,7 +11,7 @@
                             <b-col lg="11" md="12" sm="12">
                                 <!-- 方式一(统一税) -->
                                 <validation-observer ref="modalTable01" #default="{ invalid }">
-                                    <b-table-simple v-if="type == 1" striped class="w-100 border-e6e6e6" responsive="lg"
+                                    <b-table-simple v-if="type == 1" striped class="w-100 border-e6e6e6" responsive
                                         :empty-text="$t('tableNoData')">
                                         <b-thead>
                                             <b-tr>
@@ -22,7 +22,7 @@
                                         <b-tbody>
                                             <b-tr v-for="(item, index) in taxList1.filter(item => !item.isTaxExempt)"
                                                 :key="index">
-                                                <b-td class="px-1 px-md-20">{{ index + 1 }}</b-td>
+                                                <b-td class="px-1 px-md-2">{{ index + 1 }}</b-td>
                                                 <b-td class="px-1 px-md-2">
                                                     <validation-provider #default="{ errors }" name="taxName"
                                                         :vid="item.taxName" rules="required|max:50">
@@ -154,7 +154,7 @@
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="w-172">
                                                     <validation-provider #default="{ errors }" :vid="item.remark"
                                                         name="remark" rules="max:50">
                                                         <b-form-input id="remark" v-model="item.remark"
@@ -170,17 +170,12 @@
                                             <!-- 新建税   S -->
                                             <b-tr>
                                                 <b-td></b-td>
-                                                <b-td @click="addNewGroup">
+                                                <b-td colspan="11" @click="addNewGroup">
                                                     <img src="../../../../assets/image/common/add-primary.svg" />
                                                     <b-button variant="flat-primary" class="p-0"
                                                         style="margin-left: 0.5rem;">
                                                         {{ $t('addNewTax') }}</b-button>
                                                 </b-td>
-                                                <b-td></b-td>
-                                                <b-td></b-td>
-                                                <b-td></b-td>
-                                                <b-td></b-td>
-                                                <b-td></b-td>
                                             </b-tr>
                                             <!-- 新建税   E -->
                                         </b-tbody>
@@ -268,7 +263,7 @@
                         <div class="font-small-4 color999">{{ $t('roundingModeRemark') }}</div>
 
                         <b-row class="mt-20">
-                            <b-col xl="3" lg="4" md="4" sm="6" xs="12" v-for="(item, index) in roundingModeOptions" :key="index">
+                            <b-col cols="6" xl="3" lg="4" md="6" sm="6" xs="12" v-for="(item, index) in roundingModeOptions" :key="index">
                                 <b-form-radio v-model="roundingType" :value="item.value" @change="roundingModeChange">
                                     {{ item.text }}
                                     <div class="roundingCard mt-1" header-text-variant="white"
@@ -680,5 +675,8 @@ export default {
         width: 100%;
         // padding-bottom: 98px;
     }
+}
+.w-172 {
+    min-width: 12.28rem;
 }
 </style>
