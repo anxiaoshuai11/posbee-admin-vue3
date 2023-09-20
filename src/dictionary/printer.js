@@ -77,7 +77,7 @@ export const blankOptions = [
 ]
 //联系人信息
 export const userOptions = [
-    {label: i18n.t('contacts'), value: 'userName'},
+    {label: i18n.t('contactPeople'), value: 'userName'},
     {label: i18n.t('shippingAddress'), value: 'address'},
     {label: i18n.t('contactMobile'), value: 'mobile'},
 ]
@@ -121,7 +121,7 @@ export const priceOption = [
 ]
 //标签打印的配置
 export const tagTicketOptions = [
-    {type: 'merchant', label: i18n.t('contacts'), value: 'userName'},
+    {type: 'merchant', label: i18n.t('contactPeople'), value: 'userName'},
     {type: 'merchant', label: i18n.t('phoneTailNumber'), value: 'userMobileEnd'},
     {type: 'merchant', label: i18n.t('merchantName'), value: 'merchantName'},
     {type: 'merchant', label: i18n.t('storePhone'), value: 'merchantMobile'},
