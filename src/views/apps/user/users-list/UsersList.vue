@@ -12,7 +12,7 @@
                     <span class="text-nowrap">{{ $t('addCustomer') }}</span>
                 </b-button>
                 
-                <b-dropdown id="dropdown-1" right no-caret variant="outline-primary" toggle-class="px-12" class="d-lg-none py-0 ml-8">
+                <b-dropdown id="dropdown-1" right no-caret variant="outline-primary" toggle-class="px-12" class="py-0 ml-8">
                     <template v-slot:button-content>
                         <feather-icon
                             icon="ChevronDownIcon"
@@ -42,7 +42,7 @@
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" md="4">
-                    <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
+                    <MobileDatePicker ref="MobileDatePicker" class="d-none"
                         @change="mobileDateChange">
                     </MobileDatePicker>
                     <!--首次活跃时间-->
@@ -56,7 +56,7 @@
             </b-row>
             <b-row>
                 <b-col cols="12" md="4">
-                    <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
+                    <MobileDatePicker ref="MobileDatePicker" class="d-none"
                         @change="mobileDateChange">
                     </MobileDatePicker>
                     <!--最近活跃时间-->

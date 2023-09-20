@@ -1,7 +1,7 @@
 <template>
     <div>
         <!-- 线上点餐设置 -->
-        <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
+        <div class="default-card p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('onlineOrderSwitchSetting')"></LineTitle>
             <b-table :items="tableList" :fields="fields" outlined responsive="lg" class="mt-2 w-560">
                 <template v-slot:cell(name)="data">{{ $t('orderFun') }}</template>
@@ -12,7 +12,7 @@
             <b-button class="w-94 mt-2" variant="primary" @click="saveLangSwitchBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 多语言 -->
-        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
+        <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('onlineOrderLanguage')"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
                 <span class="mr-1">{{ $t('multiLanguageSwitch') }}</span>
@@ -61,7 +61,7 @@
 
         </div>
         <!-- 线上营业时间 -->
-        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
+        <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('onlineBussinessHours')"></LineTitle>
             <b-row class="mt-2">
                 <b-col cols="12" lg="2" md="4">
@@ -80,7 +80,7 @@
             <b-button class="w-95 mt-4" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
         </div>
         <!-- 预点单 -->
-        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
+        <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('preOrderSet')"></LineTitle>
             <div class="mt-2 d-flex color333 flex-start">
                 <span class="mr-1">{{ $t('supportPreOrder') }}</span>
@@ -90,7 +90,7 @@
             <div class="color999 mt-2">{{ $t('preOrderTip') }}</div>
         </div>
         <!-- 背景图 -->
-        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
+        <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('backgroundImage')"></LineTitle>
             <div class="d-flex mt-2 color999 ">
                 <div class="mr-40">
@@ -109,7 +109,7 @@
         <OrderNotes></OrderNotes>
 
         <!-- 订单通知设备失败 -->
-        <div class="default-card mt-1 p-lg-40 p-md-40 p-sm-32 p-xs-28">
+        <div class="default-card mt-1 p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('orderNoticeFail')"></LineTitle>
             <b-form-group class="color999 mt-1" :label="$t('noticeFailedTip')">
                 <b-form-tags no-outer-focus class="pt-1">

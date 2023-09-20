@@ -1,5 +1,5 @@
 <template>
-    <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
+    <div class="default-card p-40 p-sm-32 p-xs-28">
         <validation-observer #default="{ invalid }">
             <LineTitle :title="$t('liftPrice')"></LineTitle>
             <validation-provider #default="{ errors }" name="minOrderAmount" rules="">

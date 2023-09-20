@@ -43,7 +43,7 @@
 
                     <!--提交时间-->
                     <b-col cols="12" md="3" class="d-flex flex-wrap">
-                        <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none dis-none"
+                        <MobileDatePicker ref="MobileDatePicker" class="d-none"
                             @change="mobileDateChange">
                         </MobileDatePicker>
                         <b-form-group :label="$t('creatTime')" label-for="input-default" class="xs-dis-none">
@@ -55,7 +55,7 @@
                     </b-col>
                     <b-col cols="12" md="3" class="d-flex flex-wrap">
                         <!--退款时间-->
-                        <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none"
+                        <MobileDatePicker ref="MobileDatePicker" class="d-none"
                             @change="mobileDateChange">
                         </MobileDatePicker>
                         <b-form-group :label="$t('refundTime')" label-for="input-default" class="xs-dis-none">

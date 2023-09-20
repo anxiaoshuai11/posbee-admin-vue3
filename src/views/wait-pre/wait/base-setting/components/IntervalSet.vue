@@ -5,7 +5,7 @@
          v-for="(item, index) in intervalArr"
          :key="index"
     >
-      <div class="interval pl-lg-20 pr-lg-20 pt-lg-12 pb-lg-12 pl-md-20 pr-md-20 pt-md-12 pb-md-12 p-sm-12 p-xs-12 d-sm-flex align-items-center">
+      <div class="interval px-20 py-12 p-sm-12 p-xs-12 d-flex align-items-center">
         <div class="d-flex align-items-center">
           <!--分钟-->
           <b-input-group
@@ -25,13 +25,13 @@
             <b-form-input type="number" v-model="item.end" :placeholder="$t('duration')"/>
           </b-input-group>
         </div>
-        <div class="interval--close ml-2 xs-dis-none" @click="deleteIntervalBtn(index)">
+        <div class="interval--close ml-2" @click="deleteIntervalBtn(index)">
           <feather-icon size="20" icon="XIcon"/>
         </div>
         <b-button
           v-ripple.400="'rgba(234, 84, 85, 0.15)'"
           variant="outline-danger"
-          class="w-100 mt-xs-20 lg-dis-none md-dis-none sm-dis-none"
+          class="w-100 mt-xs-20 d-none"
           @click="deleteIntervalBtn(index)"
         >
           {{$t('delete')}}
