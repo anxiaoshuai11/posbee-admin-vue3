@@ -74,7 +74,7 @@ export default {
             state.merchantDetail = merchantDetail
         },
         SET_SWITCH_PERMISSION(state, switchPermission) {
-            state.switchPermission = switchPermission
+            state.switchPermission = Object.assign(state.switchPermission, switchPermission)
         },
     },
     actions: {
