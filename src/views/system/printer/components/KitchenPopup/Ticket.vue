@@ -127,9 +127,9 @@
                                          :style="setFontSize(meal[`size_2_${item.id}`])">{{item.mealName}}
                                     </div>
                                 </div>
+                                <!--规格-->
                                 <div class="modifier" :style="setFontSize(meal.size_1_0)">
-                                    <span v-if="english">Large </span>
-                                    <span v-if="zhHans">大份</span>
+                                    <span v-for="(item, index) in mealSpecification" :key="index">{{item.name}}</span>
                                 </div>
                                 <div class="modifier">
                                     <span :style="setFontSize(meal.size_1_0)">+1* </span>
@@ -319,7 +319,6 @@
                 ticketConfig: kitchenTicket,
                 //小票需要现实的语言
                 ticketLanguage: [],
-                showOrderType: []
             }
         },
         computed: {
@@ -350,10 +349,12 @@
             },
             mealNameList() {
                 return this.selectLanguageList.map(item => {
-                    item.mealName = item.code === 'zh_hans' ? '热白巧克力摩卡' : 'Hot Chocolate Mocha'
-                    return item
+                    return {
+                        ...item,
+                        mealName: item.code === 'zh_hans' ? '热白巧克力摩卡' : 'Hot Chocolate Mocha'
+                    }
                 })
-            }
+            },
         },
         watch: {
             schemeDetail(newVal) {
@@ -377,6 +378,43 @@
         methods: {
             setOrderTypeActive(val) {
                 return val.type === this.curPart?.type ? 'orderType-active' : ''
+            },
+            //获取打印的内容
+            getTestPrinterInfoFun() {
+                return {
+                    ticketLanguage: this.selectLanguageList,
+                    orderTypeList: this.orderTypeList,
+
+                    // ticketLanguage: this.ticketLanguage,
+                    // orderTypeList: this.orderTypeList,
+                    // defaultLangOrderTypeText: this.defaultLangOrderTypeText,
+                    // createTime: '12/8/2022 7:58:11 AM',
+                    // mockMeal: [
+                    //     {
+                    //         quantity: 2,
+                    //         mealNameList: this.mealNameList,
+                    //         mealSpecification: [],
+                    //         orderModifierInfoVOList: []
+                    //     },
+                    //     {
+                    //         quantity: 2,
+                    //         mealNameList: this.mealNameList,
+                    //         mealSpecification: [],
+                    //         orderModifierInfoVOList: [
+                    //             {
+                    //                 quantity: 1,
+                    //
+                    //             }
+                    //         ]
+                    //     },
+                    //     {
+                    //         quantity: 2,
+                    //         mealNameList: this.mealNameList,
+                    //         mealSpecification: this.mealSpecification,
+                    //         orderModifierInfoVOList: []
+                    //     }
+                    // ]
+                }
             }
         }
     }

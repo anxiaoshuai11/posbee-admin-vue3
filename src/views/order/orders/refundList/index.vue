@@ -157,7 +157,7 @@
                         </b-col>
                         <b-col cols="12">
                             <b-form-group :label="$t('number')" label-cols-md="2">
-                                <div class="mt-half">{{ refundInfo.orderSort }}</div>
+                                <div class="mt-half">#{{ refundInfo.orderSort }}</div>
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
