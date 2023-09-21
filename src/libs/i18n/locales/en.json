@@ -1145,15 +1145,11 @@
   "bottomCopyWriting": "Footer copy",
   "storePadAllelicSwitch": "Store Pad Waitlist Switch",
   "storePadReservationSwitch": "Store Pad Reservation Switch",
-<<<<<<< HEAD
-=======
   "waitAndReservation(unopened)": "Waitlist & Reservation (Not enabled)",
   "waitManagement(unopened)": "Waitlist (Not enabled)",
   "preManagement(unopened)": "Reservation (Not enabled)",
   "menu(unopened)": "Menu (Not enabled)",
   "order(unopened)": "Order (Not enabled)",
-  "itemSorting": "Menu Sorting",
->>>>>>> dev/2.1.1
   "numberDiners": "Number of Diners",
   "confirmDelSelectMeal": "Are you sure you want to delete the selected item?",
   "hideMeals": "Hide item",
