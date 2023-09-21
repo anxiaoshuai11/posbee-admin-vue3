@@ -14,7 +14,7 @@
         </div>
       </b-col>
       <b-col lg="6" md="12" class="p-0">
-        <div class="editor--previewWrp p-lg-28 p-md-24">
+        <div class="editor--previewWrp p-12 p-lg-28 p-md-24">
           <!--短信预览-->
           <div class="color999">{{$t('SMSpreview')}}</div>
           <div class="mt-20 color333">
