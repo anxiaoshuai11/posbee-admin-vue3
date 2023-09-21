@@ -1183,6 +1183,7 @@
   "editSalesClass": "Edit Sales Category",
   "startTime": "Start Time",
   "endTime": "End Time",
+  "unopenTips":"The relevant functions have not been activated yet. If you have any questions, please contact customer service.",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
