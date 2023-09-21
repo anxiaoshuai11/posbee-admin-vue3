@@ -1183,6 +1183,7 @@
     "editSalesClass": "编辑销售分类",
     "startTime": "开始时间",
     "endTime": "结束时间",
+    "unopenTips":"相关功能还未开启，如有疑问，请联系客服。",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
