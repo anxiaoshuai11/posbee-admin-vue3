@@ -210,6 +210,8 @@
     line-height: 2.85rem;
     -webkit-user-modify: read-write-plaintext-only;
     word-break: break-all;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
     ::v-deep .editor-variable{
       line-height: 1.71rem;
       display: inline-block;
