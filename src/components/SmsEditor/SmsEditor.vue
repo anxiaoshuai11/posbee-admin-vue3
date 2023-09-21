@@ -209,9 +209,9 @@
     height: 100%;
     line-height: 2.85rem;
     -webkit-user-modify: read-write-plaintext-only;
-    word-break: break-all;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+    word-break: break-all !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
     ::v-deep .editor-variable{
       line-height: 1.71rem;
       display: inline-block;
@@ -240,8 +240,9 @@
     height: 100%;
     background-color: #FAFAFA;
 
-    word-wrap: break-word;
-    word-break: break-all;
+    word-break: break-all !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
   }
   &--variableWrp{
       .tag{
