@@ -88,7 +88,7 @@
                 },
                 // 便携POS
                 {
-                    label: 'FRONT Waitlist',
+                    label: 'Front Waitlist',
                     value: 1,
                     iosDow: 'https://apps.apple.com/us/app/front-waitlist/id6463503137',
                     androidDow: `${baseUrl}/posbee-kiosk/download/POSBEE_Wait.apk`,
