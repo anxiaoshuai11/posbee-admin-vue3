@@ -231,7 +231,7 @@
   "leastOptional": "Min",
   "mostOptional": "Max",
   "product": "Product",
-  "deviceIOSmodeTwoTestFlight": "Option 2: Search for ' {type}' in the App Store and download it.",
+  "deviceIOSmodeTwoTestFlight": "Option 2: Search for '{type}' in the App Store and download it.",
   "welcomePosbee": "Welcome to FRONT!",
   "signInAccountAdventure": "Please sign-in to your account and start the adventure",
   "rememberMe": "Remember Me",
