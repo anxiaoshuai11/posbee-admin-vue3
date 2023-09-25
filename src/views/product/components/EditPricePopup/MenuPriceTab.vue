@@ -111,7 +111,7 @@
             changePriceFun() {
                 if (!this.tableChecked.length) {
                     this.$message.show({
-                        title: this.$t('selectedItems'),
+                        title: this.$t('placeholder.selectmenu'),
                         icon: 'none',
                         variant: 'secondary'
                     })
