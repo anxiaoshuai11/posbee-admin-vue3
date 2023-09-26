@@ -72,7 +72,7 @@
                 <validation-provider
                     #default="{ errors }"
                     :name="$t('email')"
-                    rules="inputRequired"
+                    rules="inputRequired|email"
                     ref="email"
                 >
                     <b-form-input v-model="email" :placeholder="$t('placeholder.inputReportEmail')"/>

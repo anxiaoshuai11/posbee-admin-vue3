@@ -1186,6 +1186,7 @@
     "unopenTips":"相关功能还未开启，如有疑问，请联系客服。",
     "selectPlease":"请选择",
     "writePlease":"请填写",
+    "send": "发送",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
