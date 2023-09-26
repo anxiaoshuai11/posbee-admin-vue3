@@ -160,10 +160,10 @@
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
                 <div
-                        class="canvas--expense"
-                        :class="activeFun(expense)"
-                        @click="selectPartFun('expense')"
-                        v-if="expense.showPart"
+                    class="canvas--expense"
+                    :class="activeFun(expense)"
+                    @click="selectPartFun('expense')"
+                    v-if="expense.showPart"
                 >
                     <div class="canvas--expense--item" v-show="expense.discountAmount">
                         <div>
@@ -278,13 +278,13 @@
                     <div class="canvas--footer-instructions" :style="setFontSize(footer.size_2_0)"
                          v-show="footer.bottomText">{{footer.bottomTextInstructions}}
                     </div>
-                    <div class="canvas--footer--orderType" v-if="footer.orderType">
+                    <div class="canvas--footer--orderType" v-if="footer.orderType && orderTypeText">
                         <svg class="orderType-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
                              viewBox="0 0 380 2"
                              fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                         </svg>
-                        <div class="orderType-text" :class="setOrderTypeActive(footer)" v-if="defaultLangOrderTypeText">{{defaultLangOrderTypeText}}</div>
+                        <div class="orderType-text" :class="setOrderTypeActive(footer)" v-if="orderTypeText">{{orderTypeText}}</div>
                     </div>
                     <div class="canvas--footer-printed" :style="setFontSize(footer.size_1_0)"
                          v-if="footer.printerTime || footer.printerName">
@@ -343,10 +343,15 @@
                     }
                 })
             },
-            defaultLangOrderTypeText() {
-                let obj = this.orderTypeList.find(item => item.code === this.defaultLangCode)
-                return obj ? obj.label : null
+            orderTypeText() {
+                return this.orderTypeList.map(item => {
+                    return item.label
+                }).join('')
             },
+            // defaultLangOrderTypeText() {
+            //     let obj = this.orderTypeList.find(item => item.code === this.defaultLangCode)
+            //     return obj ? obj.label : null
+            // },
             mealNameList() {
                 return this.selectLanguageList.map(item => {
                     return {
