@@ -122,7 +122,7 @@ export const foregroundTicket = {
     footer: {
         type: 'footer',
         ticketImage: true,
-        imageInstructions: i18n.t('downloadTips'),
+        imageInstructions: null,
         imageUrl: null,
         bottomText: true,
         bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
@@ -145,7 +145,7 @@ export const foregroundTicket = {
 //小票图片
 export const forReceiptImageOptions = {
     checked: true,
-    instructions: i18n.t('downloadTips'),
+    instructions: null,
     imageUrl: null
 }
 //底部文案
