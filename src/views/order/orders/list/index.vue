@@ -12,7 +12,7 @@
                     <b-col cols="12" md="4">
                         <!--订单号-->
                         <b-form-group :label="$t('orderNumber')" label-for="input-default">
-                            <b-form-input v-model="orderSn" :placeholder="$t('placeholder.orderNumber')" />
+                            <b-form-input v-model="orderSn" :placeholder="$t('placeholder.enterOrderNumber')" />
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="4">
