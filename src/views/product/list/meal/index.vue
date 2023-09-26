@@ -12,29 +12,23 @@
                         :options="strategyOption" :clearable="false" />
                 </b-form-group>
             </b-col>
-            <b-col lg="8" md="12" sm="12">
+            <b-col lg="2" md="6" sm="12">
                 <b-form-group :label="$t('inventory')" label-for="input-default" class="m-0">
-                    <b-row class="p-0">
-                        <b-col lg="3" md="6" sm="12" class="">
-                            <v-select v-model="inventory" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-                                :options="inventoryOption" :clearable="false" />
-                        </b-col>
-                        <b-col lg="6" md="6" sm="12" class="d-flex flex-row justify-content-end pl-40">
-                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
-                                @click="searchFun">{{ $t('query') }}
-                            </b-button>
-                            <b-button class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary"
-                                @click="resetFun">{{ $t('reset') }}
-                            </b-button>
-                        </b-col>
-                    </b-row>
+                    <v-select v-model="inventory" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
+                        :options="inventoryOption" :clearable="false" />
                 </b-form-group>
+            </b-col>
+            <b-col lg="2" md="6" sm="12" class="d-flex pt-2">
+                <b-button  variant="primary" class="w-94 ws-noWrp" @click="searchFun">{{ $t('query') }}
+                </b-button>
+                <b-button variant="outline-primary" class="resetBtn cancel-btn w-94  ml-20 ws-noWrp" @click="resetFun">{{ $t('reset')}}
+                </b-button>
             </b-col>
         </b-row>
 
         <div class="position-relative mt-40">
-            <b-table class="ws-noWrp" :items="tableData" :responsive="true" :fields="tableColumns" show-empty primary-key="id"
-                no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" hover no-local-sorting
+            <b-table class="ws-noWrp" :items="tableData" :responsive="true" :fields="tableColumns" show-empty
+                primary-key="id" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" hover no-local-sorting
                 :empty-text="$t('tableNoData')">
                 <template v-slot:head(check)>
                     <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
@@ -42,7 +36,9 @@
                 <template v-slot:head(usableSaleNum)>
                     <div class="d-flex">
                         <span>{{ $t('todayCanUse') }}</span>
-                        <div><div id="sale-num-tip" class="popover-icon ml-8"></div></div>
+                        <div>
+                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
+                        </div>
                     </div>
                 </template>
                 <template v-slot:head(actions)>
@@ -61,7 +57,8 @@
                     </b-link>
                 </template>
                 <template #cell(name)="{ item }">
-                    <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap" style="min-width:6rem">
+                    <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap"
+                        style="min-width:6rem">
                         {{ item.name }}
                     </b-link>
                 </template>
@@ -74,22 +71,24 @@
                 <template #cell(actions)="{ item }">
                     <div class="ws-noWrp">
                         <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">{{ $t('usage') }}</b-button>
-                        <b-button variant="flat-primary" class="p-0 ml-24" @click="copyFun(item)">{{ $t('copy') }}</b-button>
-                        <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{ $t('edit') }}</b-button>
-                        <b-button variant="flat-primary" class="p-0 ml-24"
-                            @click="deleteFun([item.id])">{{ $t('delete') }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="copyFun(item)">{{ $t('copy')
+                        }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{ $t('edit')
+                        }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">{{ $t('delete')
+                        }}</b-button>
                     </div>
                 </template>
             </b-table>
             <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
-            <div class="position-absolute d-flex align-items-center px-2 right-0 top-0" style="border-top:1px solid #ebe9f1;background-color: #f3f2f7;height:38.5px;">
-                <TableSet size="18" :defaultColumns="defaultColumns" :headerType="3"
-                    @change="(val) => tableColumns = val">
+            <div class="position-absolute d-flex align-items-center px-2 right-0 top-0"
+                style="border-top:1px solid #ebe9f1;background-color: #f3f2f7;height:38.5px;">
+                <TableSet size="18" :defaultColumns="defaultColumns" :headerType="3" @change="(val) => tableColumns = val">
                 </TableSet>
             </div>
         </div>
-        
+
         <b-popover target="sale-num-tip" triggers="hover" placement="top">
             <span>{{ $t('inventoryTooltip') }}</span>
         </b-popover>
@@ -242,15 +241,15 @@ export default {
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.id,
-                copy:false
+                copy: false
             })
         },
-        copyFun(item){
+        copyFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.id,
-                copy:true
+                copy: true
             })
         },
         usageFun(item) {
