@@ -2,22 +2,25 @@
     <!--点餐渠道-->
     <div class="default-card p-40 mt-12">
         <div class="color333 font-weight-bolder font-medium-4 mb-40 ">{{ $t('orderWay') }}</div>
-        <b-row class="m-0 p-0">
-            <b-col lg="12" md="12" sm="12">
-                <b-form-checkbox v-model="channelSelected" v-for="(item) in channelOptions" :key="item.id" :value="item.id"
-                    @change="channelChangeFun">
-                    {{ item.name }}
-                </b-form-checkbox>
-            </b-col>
-        </b-row>
-        <b-row class="m-0 p-0">
-            <b-col lg="12" md="12" sm="12" class="d-flex pl-40 mt-20">
-                <b-form-checkbox class="mr-20" v-model="modeSelected" v-for="(item) in modeOptions" :key="item.id"
-                    :value="item.id" @change="modeChangeFun">
-                    {{ item.name }}
-                </b-form-checkbox>
-            </b-col>
-        </b-row>
+
+        <div class="mb-1 p-0" v-for="(item, index) in channelArr" :key="index">
+            <b-row class="m-0 p-0">
+                <b-col lg="12" md="12" sm="12">
+                    <b-form-checkbox :checked="item.check" 
+                        @change="check => channelChangeFun(check, item)">
+                        {{ item.name }}
+                    </b-form-checkbox>
+                </b-col>
+            </b-row>
+            <b-row class="m-0 p-0">
+                <b-col lg="12" md="12" sm="12" class="d-flex mt-20 pl-60">
+                    <b-form-checkbox class="mr-20" v-model="modeSelected" v-for="(child) in item.list" :key="child.id"
+                        :value="child.id" @change="val => modeSelected = val">
+                        {{ child.name }}
+                    </b-form-checkbox>
+                </b-col>
+            </b-row>
+        </div>
     </div>
 </template>
 
@@ -37,28 +40,16 @@ export default {
         return {
             //服务端返回的渠道数据
             channelArr: [],
-            channelSelected: null,
+            channelSelected: [],
             modeSelected: [],
         }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        channelOptions() {
-            this.channelSelected = this.channelArr[0]?.id
-            return this.channelArr.map(item => {
-                return {
-                    id: item.id,
-                    name: item.name
-                }
-            })
-        },
-        modeOptions() {
-            return this.channelArr[0]?.list
-        },
         //勾选的渠道ids，用于表单提交
         channelIds() {
             if (this.channelSelected) {
-                return [this.channelSelected, ...this.modeSelected]
+                return [...this.channelSelected, ...this.modeSelected]
             }
         }
     },
@@ -71,11 +62,25 @@ export default {
             if (!channelList) {
                 return
             }
-            this.channelSelected = channelList[0].isChange ? channelList[0].changeChannelOrderingId : null
+            // this.channelSelected = channelList[0].isChange ? channelList[0].changeChannelOrderingId : null
             let modeArr = channelList[0].child.filter(item => item.isChange)
             this.modeSelected = modeArr.map(item => {
                 return item.changeChannelOrderingId
             })
+        },
+        modeSelected(newVal) {
+            this.channelArr = this.channelArr.map(item => {
+                if (item.list.some(option => newVal.indexOf(option.id) !== -1)) {
+                    item.check = true
+                    this.channelSelected.indexOf(item.id) === -1 ? this.channelSelected.push(item.id) : ""
+                }
+                if (item.list.every(option => newVal.indexOf(option.id) === -1)) {
+                    item.check = false
+                    this.channelSelected = this.channelSelected.filter(v => v !== item.id)
+                }
+                return item
+            })
+           
         }
     },
     mounted() {
@@ -90,25 +95,27 @@ export default {
             menu_channel(this.merchantDetail.merchantId).then(res => {
                 this.channelArr = res
 
-                this.modeSelected = res[0]?.list.map(item => {
-                    return item.id
-                })
+                let allIds = res.map(item => item.list?.map(option => option.id))
+                this.modeSelected = [...allIds[0], ...allIds[1]]
             })
         },
-        channelChangeFun(val) {
-            if (val) {
-                this.modeSelected = this.channelArr[0]?.list.map(item => {
-                    return item.id
+        channelChangeFun(check, item) {
+            const { list } = item;
+            if (check) {
+                list.forEach(option => {
+                    if (this.modeSelected.indexOf(option.id) === -1) {
+                        this.modeSelected.push(option.id)
+                    }
                 })
+                this.channelSelected.push(item.id)
             } else {
-                this.modeSelected = []
-            }
-        },
-        modeChangeFun(val) {
-            if (val.length) {
-                this.channelSelected = this.channelArr[0]?.id
-            } else {
-                this.channelSelected = null
+                list.forEach(option => {
+                    const index = this.modeSelected.indexOf(option.id)
+                    if (index !== -1) {
+                        this.modeSelected.splice(index, 1)
+                    }
+                })
+                this.channelSelected = this.channelSelected.filter(v => v !== item.id)
             }
         }
     }
