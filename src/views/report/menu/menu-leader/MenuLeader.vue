@@ -10,28 +10,28 @@
             <div class="default-card">
                 <b-form class="px-40 pt-20">
                     <b-row>
-                        <b-col cols="12" sm="6">
+                        <b-col col="12" xl="7" lg="9" md="12">
                             <!--时间-->
                             <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
                                 <ShortcutDatePicker ref="shortcutDatePicker" :date-picker.sync="datePicker" :shortcuts="shortcuts"/>
                             </b-form-group>
                         </b-col>
-                        <b-col cols="12" sm="3">
+                        <b-col xl="2" lg="3" md="6">
                             <!--就餐方式-->
                             <b-form-group :label="$t('eatWay')" label-for="input-default">
                                 <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
                                           :options="mealTypeOPtions" :clearable="false" />
                             </b-form-group>
                         </b-col>
-                        <b-col cols="12" sm="3">
-                            <div class="d-flex flex-row justify-content-end ml-lg-4 ml-md-1 ml-sm-0 mt-20">
+                        <b-col xl="3" lg="12" md="6" sm="12">
+                            <div class="d-flex flex-row justify-content-end mt-20 mb-1">
                                 <!--查询-->
-                                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-sm-12 px-md-12 px-lg-24"
+                                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-24"
                                           @click="updateTableData">
                                     {{ $t('query') }}
                                 </b-button>
                                 <!--重置-->
-                                <b-button class="resetBtn cancel-btn ml-16 px-sm-12 px-md-12 px-lg-24" @click="resetSearchBtn" variant="outline-primary">{{
+                                <b-button class="resetBtn cancel-btn ml-16 px-24" @click="resetSearchBtn" variant="outline-primary">{{
                                         $t('reset') }}
                                 </b-button>
                             </div>
@@ -39,7 +39,7 @@
                     </b-row>
                 </b-form>
             </div>
-            <div class="default-card p-md-40 p-lg-20 w-full mt-16" v-if="isMounted">
+            <div class="default-card p-40 w-full mt-16" v-if="isMounted">
                 <MealSaleTop :key="'meal'+random" ref="meal" :end-time="endTime"
                              :start-time="startTime"  :order-type="mealtype"/>
                 <TasteSaleTop :key="'taste'+random" ref="taste" :end-time="endTime"

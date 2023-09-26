@@ -25,13 +25,13 @@
             </Tab>
             <b-form class="px-40 pt-20">
                 <b-row>
-                    <b-col md="6">
+                    <b-col col="12" xl="7" lg="9" md="12">
                         <!--时间-->
                         <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
                             <ShortcutDatePicker ref="shortcutDatePicker" :date-picker.sync="datePicker" :shortcuts="shortcuts"/>
                         </b-form-group>
                     </b-col>
-                    <b-col md="3">
+                    <b-col xl="2" lg="3" md="6">
                         <!--就餐方式-->
                         <b-form-group :label="$t('eatWay')" label-for="input-default">
                             <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -40,16 +40,16 @@
                             />
                         </b-form-group>
                     </b-col>
-                    <b-col md="3" sm="12">
-                        <div class="d-flex flex-row justify-content-end ml-lg-4 ml-md-1 ml-sm-0 mt-20">
+                    <b-col xl="3" lg="12" md="6" sm="12">
+                        <div class="d-flex flex-row justify-content-end mt-20 mb-1">
                             <!--查询-->
-                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-sm-12 px-md-12 px-lg-24"
+                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-24"
                                       @click="searchBtnFun"
                             >
                                 {{ $t('query') }}
                             </b-button>
                             <!--重置-->
-                            <b-button class="resetBtn cancel-btn ml-16 px-sm-12 px-md-12 px-lg-24" @click="resetSearchBtn"
+                            <b-button class="resetBtn cancel-btn ml-16 px-24" @click="resetSearchBtn"
                                       variant="outline-primary"
                             >
                                 {{ $t('reset') }}
@@ -58,7 +58,7 @@
                     </b-col>
                 </b-row>
             </b-form>
-            <div class="default-card p-md-40 p-lg-20 w-full">
+            <div class="default-card p-40 w-full">
                 <template v-if="activeIndex===0">
                     <Overview v-if="isMounted" :data="resultData" :start-time="startTime" :end-time="endTime" :chart-data="chartData"/>
                 </template>
@@ -69,7 +69,15 @@
         </div>
         <Modal v-model="visible" :title="$t('sendCardReport')" size="md">
             <b-form-group :label="$t('email')" label-for="input-default" class="mx-20 my-32">
-                <b-form-input v-model="email" :placeholder="$t('placeholder.inputReportEmail')"/>
+                <validation-provider
+                    #default="{ errors }"
+                    :name="$t('email')"
+                    rules="inputRequired|email"
+                    ref="email"
+                >
+                    <b-form-input v-model="email" :placeholder="$t('placeholder.inputReportEmail')"/>
+                    <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
             </b-form-group>
             <div class="footer" slot="footer">
                 <div>
@@ -243,18 +251,23 @@ export default {
             }
         },
         sendEmail() {
-            const data = {
-                startTime: this.startTime,
-                endTime: this.endTime,
-                orderType: this.mealtype,
-                merchantId: this.merchantDetail.merchantId,
-                email: this.email
-            }
-            send_report_card_email(data)
-                .then(res => {
-                    this.$message.success()
-                    this.visible = false
-                })
+            this.$refs.email.validate().then(result => {
+                if(!result.valid) {
+                    return
+                }
+                const data = {
+                    startTime: this.startTime,
+                    endTime: this.endTime,
+                    orderType: this.mealtype,
+                    merchantId: this.merchantDetail.merchantId,
+                    email: this.email
+                }
+                send_report_card_email(data)
+                    .then(res => {
+                        this.$message.success()
+                        this.visible = false
+                    })
+            })
         },
         sortingChanged(desc,by) {
             if(desc) this.orderBy = by+' desc'

@@ -163,7 +163,7 @@
                                 <b-td class="text-right">{{ this.$t('deliveryFee') }}</b-td>
                                 <b-td>{{ '$' + except100(formData.deliveryFee) }}</b-td>
                             </b-tr>
-                            <b-tr>
+                            <b-tr v-if="formData.convFee">
                                 <b-td class="text-right">{{ this.$t('convFee') }}</b-td>
                                 <b-td>{{ '$' + except100(formData.convFee) }}</b-td>
                             </b-tr>
@@ -254,6 +254,7 @@ export default {
     methods:{
         smallAmount(formData){
             let price = (formData.mealAmount + formData.modifierAmount) - formData.discountAmount
+            console.log(price, '====price', this.except100(price))
             return  this.except100(price)
         }
     }

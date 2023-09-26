@@ -13,7 +13,7 @@ export function permissionIntercept(routeName) {
     if (switchPermission.onlineOrdering === 0) isLimit = true;
   }
   if (isLimit) {
-    this.$message.error(this.$t('The relevant functions have not been activated yet. If you have any questions, please contact customer service.'))
+    this.$message.error(this.$t('unopenTips'))
   }
   return isLimit;
 }

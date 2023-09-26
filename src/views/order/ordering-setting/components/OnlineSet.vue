@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="default-card pt-1">
+        <div class="default-card pt-1 pl-2">
             <TabButton :tabData.sync="tabArr" :activeIndex.sync="tabIndex" class="mt-2 mx-2" @change="changeTab" />
         </div>
         <!-- 线上点餐 基础设置 -->

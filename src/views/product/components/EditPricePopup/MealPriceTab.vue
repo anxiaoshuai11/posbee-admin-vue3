@@ -121,7 +121,7 @@
             changePriceFun() {
                 if (!this.mealIds.length) {
                     this.$message.show({
-                        title: this.$t('selectedItems'),
+                        title: this.$t('placeholder.selectMeal'),
                         icon: 'none',
                         variant: 'secondary'
                     })

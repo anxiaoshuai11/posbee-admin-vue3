@@ -16,7 +16,7 @@
         <vue-perfect-scrollbar
             :settings="{maxScrollbarLength: 150}"
             class="mt-28 vh-lg-75 h-md-100 h-sm-100 w-100"
-            style="height:70vh"
+            style="height:60vh"
         >
             <div class="canvas cursor-pointer" :style="canvasStyle">
                 <div class="canvas--merchant" :class="activeFun(merchant)" v-if="merchant.showPart"
@@ -117,8 +117,7 @@
                                     <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])" >{{item.mealName}}</div>
                                 </div>
                                 <div class="modifier" :style="setFontSize(meal.size_1_0)">
-                                    <span v-if="english">Large </span>
-                                    <span v-if="zhHans">大份</span>
+                                    <span v-for="(item, index) in mealSpecification" :key="index">{{item.name}}</span>
                                 </div>
                                 <div class="modifier">
                                     <span :style="setFontSize(meal.size_1_0)">+1* </span>
@@ -286,7 +285,6 @@
             return {
                 language: null,
                 sliderValue: 50,
-                languageOptions: [],
                 //当前选中的模块
                 curPart: null,
                 //小票的配置
@@ -335,6 +333,15 @@
                     })
                 },
                 deep: true
+            }
+        },
+        methods: {
+            //获取打印的内容
+            getTestPrinterInfoFun() {
+                return {
+                    ticketLanguage: this.selectLanguageList,
+                    orderTypeList: this.orderTypeList,
+                }
             }
         }
     }

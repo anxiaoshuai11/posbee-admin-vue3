@@ -5,16 +5,16 @@
             <div class="color333 font-small-4 mr-20 mb-20" :class="titleClass">{{ $t('everyDay') }}</div>
             <div class="daySet--item d-sm-flex align-items-center">
                 <!--每天-->
-                <div class="color333 font-small-4 mr-20 xs-dis-none" v-if="!options.titleWrp">{{ $t('everyDay') }}</div>
+                <div class="color333 font-small-4 mr-20 d-xs-none" v-if="!options.titleWrp">{{ $t('everyDay') }}</div>
                 <!--开始时间-->
-                <div class="lg-dis-none md-dis-none sm-dis-none">{{ $t('startTime') }}</div>
+                <div class="d-none">{{ $t('startTime') }}</div>
                 <TimePicker v-model="item.startTime" :class="options.timePickerClass"></TimePicker>
 
                 <slot name="startAfter" :data="item"></slot>
 
-                <div class="ml-lg-2 mr-lg-2 ml-md-1 mr-md-1 xs-dis-none">{{ $t('to') }}</div>
+                <div class="ml-lg-2 mr-lg-2 ml-md-1 mr-md-1 d-xs-none">{{ $t('to') }}</div>
                 <!--结束时间-->
-                <div class="mt-xs-12 lg-dis-none md-dis-none sm-dis-none">{{ $t('endTime') }}</div>
+                <div class="mt-xs-12 d-none">{{ $t('endTime') }}</div>
                 <TimePicker v-model="item.endTime" :class="options.timePickerClass"></TimePicker>
 
                 <slot name="endAfter" :data="item"></slot>
@@ -47,7 +47,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="lg-dis-none md-dis-none sm-dis-none">
+                <div class="d-none">
                     <!--add-->
                     <b-button v-ripple.400="'rgba(234, 84, 85, 0.15)'" variant="outline-primary"
                         class="w-100 mt-xs-20 lg-dis-none md-dis-none sm-dis-none" @click="addBtn(index)">
@@ -83,7 +83,7 @@ export default {
             default: () => {
                 return {
                     //picker的class
-                    timePickerClass: 'w-lg-280 w-md-220 w-sm-200',
+                    timePickerClass: 'w-lg-280 w-md-200 w-sm-200',
                     //标题独占一行
                     titleWrp: false
                 }

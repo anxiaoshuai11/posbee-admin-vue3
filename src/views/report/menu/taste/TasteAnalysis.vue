@@ -10,27 +10,25 @@
             <div class="default-card">
                 <b-form class="px-40 pt-20">
                     <b-row>
-                        <b-col cols="12" sm="6">
+                        <b-col col="12" xl="7" lg="9" md="12">
                             <!--时间-->
                             <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
                                 <ShortcutDatePicker ref="shortcutDatePicker" :date-picker.sync="datePicker" :shortcuts="shortcuts"/>
                             </b-form-group>
                         </b-col>
-                        <b-col>
+                        <b-col xl="2" lg="3" md="4">
                             <!--口味加料库选项名称-->
                             <b-form-group :label="$t('tasteOptionsName')" label-for="input-default" class="m-0">
                                 <b-form-input v-model="optionName" :placeholder="$t('placeholder.tasteOptionsName')"/>
                             </b-form-group>
                         </b-col>
-                        <b-col>
+                        <b-col xl="3" lg="4" md="4">
                             <!--口味加料库名称-->
                             <b-form-group :label="$t('chargeName')" label-for="input-default" class="m-0">
                                 <b-form-input v-model="groupName" :placeholder="$t('placeholder.inputchargeName')"/>
                             </b-form-group>
                         </b-col>
-                    </b-row>
-                    <b-row>
-                        <b-col>
+                        <b-col xl="4" lg="4" md="4" sm="12">
                             <!--就餐方式-->
                             <b-form-group :label="$t('eatWay')" label-for="input-default">
                                 <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -39,8 +37,8 @@
                                 />
                             </b-form-group>
                         </b-col>
-                        <b-col>
-                            <div class="d-flex flex-row justify-content-end mt-20">
+                        <b-col xl="8" lg="4" md="12" sm="12">
+                            <div class="d-flex flex-row justify-content-end mt-20 mb-1">
                                 <!--查询-->
                                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
                                           @click="searchBtnFun"
@@ -59,7 +57,7 @@
                     </b-row>
                 </b-form>
             </div>
-            <div class="default-card p-md-40 p-lg-20 w-full">
+            <div class="default-card p-40 w-full">
                 <div class="flex-row pb-16">
                     <div>
                         <span>{{ this.$t('sumSales') }}</span>

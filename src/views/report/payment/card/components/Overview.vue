@@ -121,7 +121,7 @@
                 <b-tr>
                     <b-th class="w-1_3">{{ this.$t('cardType') }}</b-th>
                     <b-th class="w-1_3">
-                        <TextPopoverTips :label="$t('amount')" value="cardAmount" text-tips="cardAmount"/>
+                        <TextPopoverTips :label="$t('amount')" value="cardAmount" text-tips="cardAmountTips"/>
                     </b-th>
                     <b-th class="w-1_3">
                         {{ this.$t('price') }}

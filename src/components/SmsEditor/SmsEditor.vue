@@ -14,7 +14,7 @@
         </div>
       </b-col>
       <b-col lg="6" md="12" class="p-0">
-        <div class="editor--previewWrp p-lg-28 p-md-24">
+        <div class="editor--previewWrp p-12 p-lg-28 p-md-24">
           <!--短信预览-->
           <div class="color999">{{$t('SMSpreview')}}</div>
           <div class="mt-20 color333">
@@ -209,7 +209,9 @@
     height: 100%;
     line-height: 2.85rem;
     -webkit-user-modify: read-write-plaintext-only;
-    word-break: break-all;
+    word-break: break-all !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
     ::v-deep .editor-variable{
       line-height: 1.71rem;
       display: inline-block;
@@ -238,8 +240,9 @@
     height: 100%;
     background-color: #FAFAFA;
 
-    word-wrap: break-word;
-    word-break: break-all;
+    word-break: break-all !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
   }
   &--variableWrp{
       .tag{

@@ -1,4 +1,5 @@
 import Vue from 'vue'
+import i18n from '@/libs/i18n'
 import {
   ValidationObserver,
   ValidationProvider,
@@ -30,12 +31,12 @@ if (curLocale === 'zh-hans') {
 // input必填校验
 extend("inputRequired", {
   ...required,
-  message: "请填写{_field_}",
+  message: i18n.t('writePlease') + " {_field_}",
 })
 //select必选校验
 extend("selectRequired", {
     ...required,
-    message: "请选择{_field_}",
+    message: i18n.t('selectPlease') + " {_field_}",
 })
 
 // 手机号校验

@@ -46,7 +46,7 @@
         <b-col cols="8" class="d-flex align-items-center flex-wrap">
           <MobileDatePicker
             ref="MobileDatePicker"
-            class="lg-dis-none md-dis-none sm-dis-none"
+            class="d-none"
             @change="mobileDateChange">
           </MobileDatePicker>
           <!--提交时间-->

@@ -11,13 +11,13 @@
         <div class="default-card">
             <b-form class="px-40 pt-20">
                 <b-row>
-                    <b-col md="6">
+                    <b-col col="12" xl="7" lg="9" md="12">
                         <!--时间-->
                         <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
                             <ShortcutDatePicker ref="shortcutDatePicker" :date-picker.sync="datePicker" :shortcuts="shortcuts"/>
                         </b-form-group>
                     </b-col>
-                    <b-col md="3">
+                    <b-col xl="2" lg="3" md="6">
                         <!--就餐方式-->
                         <b-form-group :label="$t('eatWay')" label-for="input-default">
                             <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -26,16 +26,16 @@
                             />
                         </b-form-group>
                     </b-col>
-                    <b-col md="3" sm="12">
-                        <div class="d-flex flex-row justify-content-end ml-lg-4 ml-md-1 ml-sm-0 mt-20">
+                    <b-col xl="3" lg="12" md="6" sm="12">
+                        <div class="d-flex flex-row justify-content-end mt-20 mb-1">
                             <!--查询-->
-                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-sm-12 px-md-12 px-lg-24"
+                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-24"
                                       @click="searchBtnFun"
                             >
                                 {{ $t('query') }}
                             </b-button>
                             <!--重置-->
-                            <b-button class="resetBtn cancel-btn ml-16 px-sm-12 px-md-12 px-lg-24" @click="resetSearchBtn"
+                            <b-button class="resetBtn cancel-btn ml-16 px-24" @click="resetSearchBtn"
                                       variant="outline-primary"
                             >{{
                                     $t('reset')
@@ -46,7 +46,7 @@
                 </b-row>
             </b-form>
         </div>
-        <div class="default-card min-h-420 mt-16 p-md-40 p-lg-20">
+        <div class="default-card min-h-420 mt-16 p-40">
             <div>
                 <span class="table-title"
                 >{{ formatAMPM(datePicker[0], 'yyyy/MM/dd') }}-{{ formatAMPM(datePicker[1], 'yyyy/MM/dd') }}</span>
@@ -73,7 +73,7 @@
             </div>
             <b-table bordered borderless fixed striped hover :items="tableData" :fields="tableColumns" show-empty>
                 <template v-slot:head(orderNum)="data">
-                    <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="chartOrderQuantityTips"/>
+                    <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="chartOrderAmountTips"/>
                 </template>
                 <template v-slot:head(saleNum)="data">
                     <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="chartSaleQuantityTips"/>

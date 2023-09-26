@@ -219,16 +219,16 @@
                     rules="selectRequired"
                 >
                     <template  v-if="schemeType && schemeType.value === 1">
-                        <div class="d-flex align-items-center mt-20" v-for="item in receiptOptions" :key="item.value">
+                        <div class="d-flex align-items-center mt-20">
+                        <div class="r_wrapper mr-40" v-for="item in receiptOptions" :key="item.value">
                             <b-form-checkbox-group  v-model="receiptIds">
                                 <b-form-checkbox :value="item.value">
                                     <span>{{item.label}}</span>
                                 </b-form-checkbox>
                             </b-form-checkbox-group>
-                            <div class="d-flex align-items-center">
-                                <span class="ml-40">{{$t('signatureUnderlined')}}</span>
+                            <div class="d-flex align-items-center mt-20">
+                                <span class="mr-20 ws-noWrp">{{$t('signatureUnderlined')}}</span>
                                 <b-form-checkbox
-                                        class="ml-20"
                                         v-model="item.switched"
                                         name="print-image"
                                         switch
@@ -236,6 +236,7 @@
                                 ></b-form-checkbox>
                             </div>
                         </div>
+                    </div>
                     </template>
                     <template v-if="schemeType && schemeType.value === 2">
                         <b-form-checkbox
@@ -368,7 +369,7 @@
                         }
                     })
                 }else {
-                    this.language = [this.languageList[0]]
+                    this.language = this.languageList.filter((item, index) => index === 0)
                 }
                 this.orderOnlinePrinter = newVal.extendJson.orderOnlinePrinter
                 this.pictureMode = newVal.extendJson.pictureMode
@@ -389,6 +390,9 @@
                 Object.assign(this.$data, this.$options.data())
                 this.schemeType = this.typeOption[0]
                 this.diningStyle = JSON.parse(JSON.stringify(this.diningStyleOption))
+                if(this.languageList?.length) {
+                    this.language = this.languageList.filter((item, index) => index === 0)
+                }
             },
             validate(callback) {
                 this.$refs['newPrint'].validate().then(success => {
@@ -501,5 +505,13 @@
         align-items: center;
         border: 1px solid #695AFF;
         border-radius: 4px;
+    }
+    .r_wrapper{
+        width: 214px;
+        height: 96px;
+        background-color: #fafafa;
+        border-radius: 8px;
+        padding: 12px 12px 12px 22px;
+        box-sizing: border-box;
     }
 </style>

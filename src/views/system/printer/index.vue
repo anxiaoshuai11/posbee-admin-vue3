@@ -76,7 +76,7 @@
                 {key: 'name', label: this.$t('printPlanName')},
                 {key: 'typeText', label: this.$t('planType')},
                 {key: 'dingStyleIdsText', label: this.$t('eatWay')},
-                {key: 'receiptText', label: this.$t('involvedReceipts')},
+                // {key: 'receiptText', label: this.$t('involvedReceipts')},
                 {key: 'actions', label: this.$t('actions')},
             ]
             this.typeOption = typeOption

@@ -8,7 +8,8 @@ export const ticketLogic = {
     data() {
         return {
             //默认语言
-            defaultLangId: null
+            defaultLangId: null,
+            defaultLangCode: null
         }
     },
     computed: {
@@ -84,6 +85,20 @@ export const ticketLogic = {
                     specName: item.code === 'zh_hans' ? '咖啡冻' :  'coffee jelly'
                 }
             })
+        },
+        mealSpecification() {
+            let list = []
+            this.selectLanguageList.map(item => {
+                if(item.code === 'diy' && list.some(val => val.code === 'en')) {
+                    return
+                }else {
+                    list.push({
+                        ...item,
+                        name: item.code === 'zh_hans' ? '大份' :  'Large'
+                    })
+                }
+            })
+            return list
         }
     },
     mounted() {
@@ -121,10 +136,11 @@ export const ticketLogic = {
                 return item
             })
             this.defaultLangId = val[0]?.id
+            this.defaultLangCode = val[0].code
             this.ticketLanguage = [{
                 id: 0,
                 code: 'all',
-                name: '全部语言'
+                name: this.$t('allLang')
             }, ...list]
             this.language = this.ticketLanguage[0]
             this.setLangSizeFun()

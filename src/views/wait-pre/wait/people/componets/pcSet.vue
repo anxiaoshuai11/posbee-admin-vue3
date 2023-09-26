@@ -8,37 +8,45 @@
             <!--人数范围-->
             <div class="ml-lg-48 ml-md-32">{{ $t("numberRange") }}</div>
         </div>
-        <div class="setWrp" v-for="(item, index) in peopleArr" :key="index">
-            <div class="scale pt-16 pr-28 pb-16 pl-20 bgF5F5FA">
-                <div class="d-flex">
-                    <!--人数规模名称-->
-                    <div>
+        <validation-observer ref="partyForm" #default="{ invalid }">
+            <div class="setWrp" v-for="(item, index) in peopleArr" :key="index">
+                <div class="scale pt-16 pr-28 pb-16 pl-20 bgF5F5FA">
+                    <div class="d-flex">
                         <!--人数规模名称-->
-                        <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.tableName"
-                            :placeholder="$t('namePopulationSize')" />
-                    </div>
-                    <!--规模前缀-->
-                    <div class="ml-lg-48 ml-md-32">
+                        <div>
+                            <validation-provider #default="{ errors }" :name="$t('namePopulationSize')" rules="max:10">
+                                <!--人数规模名称-->
+                                <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.tableName"
+                                    :placeholder="$t('namePopulationSize')" />
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </validation-provider>
+                        </div>
                         <!--规模前缀-->
-                        <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.serialName"
-                            :placeholder="$t('scalePrefix')" />
-                    </div>
-                    <!--人数范围-->
-                    <div class="d-flex align-items-center ml-lg-48 ml-md-32">
+                        <div class="ml-lg-48 ml-md-32">
+                            <validation-provider #default="{ errors }" :name="$t('scalePrefix')" rules="max:10">
+                                <!--规模前缀-->
+                                <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.serialName"
+                                    :placeholder="$t('scalePrefix')" />
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </validation-provider>
+                        </div>
                         <!--人数范围-->
-                        <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.minNum"
-                            :placeholder="$t('numberRange')" min="0" />
-                        <span class="pl-16 pr-16">—</span>
-                        <!--人数范围-->
-                        <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.maxNum"
-                            :placeholder="$t('numberRange')" min="0" />
+                        <div class="d-flex align-items-center ml-lg-48 ml-md-32">
+                            <!--人数范围-->
+                            <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.minNum"
+                                :placeholder="$t('numberRange')" min="0" />
+                            <span class="pl-16 pr-16">—</span>
+                            <!--人数范围-->
+                            <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.maxNum"
+                                :placeholder="$t('numberRange')" min="0" />
+                        </div>
+                        <!--删除-->
+                        <b-button class="p-0 ml-40" variant="flat-danger" @click="deleteScaleFun(index)">{{ $t("delete")
+                        }}</b-button>
                     </div>
-                    <!--删除-->
-                    <b-button class="p-0 ml-40" variant="flat-danger" @click="deleteScaleFun(index)">{{ $t("delete")
-                    }}</b-button>
                 </div>
             </div>
-        </div>
+        </validation-observer>
         <div class="mt-20">
             <!--新增规模-->
             <b-button class="p-0" variant="flat-primary" @click="addScaleFun">+ {{ $t("newScale") }}</b-button>
@@ -117,15 +125,15 @@ export default {
                         item.minNum === null ||
                         item.minNum === ""
                     ) {
-                        error.msg = `【${item.tableName}】的人数范围存在空值`;
+                        error.msg = this.langReplace(this.$t('peopleRangeErrorText1'), item.tableName)
                         return false;
                     }
                     if (item.maxNum < 0 || item.minNum < 0) {
-                        error.msg = `【${item.tableName}】的人数范围存在负值`;
+                        error.msg = this.langReplace(this.$t('peopleRangeErrorText2'), item.tableName)
                         return false;
                     }
                     if (item.maxNum && item.maxNum < item.minNum || item.maxNum === item.minNum) {
-                        error.msg = `【${item.tableName}】的人数范围最大值小于或等于最小值`;
+                        error.msg = this.langReplace(this.$t('peopleRangeErrorText3'), item.tableName)
                         return false;
                     }
                     return true;
@@ -140,19 +148,25 @@ export default {
         },
         saveBtn() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            let params = {
-                merchantId: this.userInfo.merchantId,
-                partyTypeList: [...this.peopleArr],
-            };
-            this.checkFrom()
-                .then((res) => {
-                    wait_setting_party(params).then(() => {
-                        this.$message.success();
+            this.$refs.partyForm.validate().then((success) => {
+                if (!success) {
+                    return
+                }
+                let params = {
+                    merchantId: this.userInfo.merchantId,
+                    partyTypeList: [...this.peopleArr],
+                };
+                this.checkFrom()
+                    .then((res) => {
+                        wait_setting_party(params).then(() => {
+                            this.$message.success();
+                        });
+                    })
+                    .catch((error) => {
+                        console.log("人数范围校验失败", error);
                     });
-                })
-                .catch((error) => {
-                    console.log("人数范围校验失败", error);
-                });
+            })
+
         },
     },
 };

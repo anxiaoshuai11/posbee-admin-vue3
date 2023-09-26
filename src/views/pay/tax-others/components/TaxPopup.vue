@@ -5,13 +5,13 @@
             <div class="contentWrp">
                 <validation-observer class="formWrp" ref="formWrp" tag="form">
                     <!-- 基础设置 -->
-                    <div class="mt-12 menuGroup">
+                    <div class="mt-12 menuGroup px-90 px-xs-0 px-sm-20 px-md-20">
                         <LineTitle :title="$t('baseSetting')" class="mb-2"></LineTitle>
                         <b-row>
                             <b-col lg="11" md="12" sm="12">
                                 <!-- 方式一(统一税) -->
                                 <validation-observer ref="modalTable01" #default="{ invalid }">
-                                    <b-table-simple v-if="type == 1" striped class="w-100 border-e6e6e6" responsive="lg"
+                                    <b-table-simple v-if="type == 1" striped class="w-100 border-e6e6e6" responsive
                                         :empty-text="$t('tableNoData')">
                                         <b-thead>
                                             <b-tr>
@@ -22,8 +22,8 @@
                                         <b-tbody>
                                             <b-tr v-for="(item, index) in taxList1.filter(item => !item.isTaxExempt)"
                                                 :key="index">
-                                                <b-td>{{ index + 1 }}</b-td>
-                                                <b-td>
+                                                <b-td class="px-1 px-md-2">{{ index + 1 }}</b-td>
+                                                <b-td class="px-1 px-md-2">
                                                     <validation-provider #default="{ errors }" name="taxName"
                                                         :vid="item.taxName" rules="required|max:50">
                                                         <b-form-input :id="item.taxName" v-model="item.taxName"
@@ -31,7 +31,7 @@
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="px-1 px-md-2">
                                                     <validation-provider #default="{ errors }" name="taxRate"
                                                         :vid="String(item.taxRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
@@ -41,7 +41,7 @@
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="px-1 px-md-2">
                                                     <validation-provider #default="{ errors }" :vid="item.remark"
                                                         name="remark" rules="max:50">
                                                         <b-form-input :id="item.remark" v-model="item.remark"
@@ -49,28 +49,25 @@
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="px-1 px-md-2">
                                                     <img src="../../../../assets/image/common/delete_d.svg"
                                                         @click="deleteGroup(index, item.taxId)" />
                                                 </b-td>
                                             </b-tr>
                                             <b-tr>
-                                                <b-td></b-td>
-                                                <b-td  @click="addNewGroup">
+                                                <b-td class="px-1 px-md-2"></b-td>
+                                                <b-td  @click="addNewGroup" colspan="11" class="px-1 px-md-2">
                                                     <img src="../../../../assets/image/common/add-primary.svg" />
                                                     <b-button variant="flat-primary" class="p-0"
                                                         style="margin-left: 0.5rem;">
                                                         {{ $t('addNewTax') }}</b-button>
                                                 </b-td>
-                                                <b-td></b-td>
-                                                <b-td></b-td>
-                                                <b-td></b-td>
                                             </b-tr>
                                         </b-tbody>
                                         <b-tfoot>
                                             <b-tr>
-                                                <b-td>-</b-td>
-                                                <b-td>
+                                                <b-td class="px-1 px-md-2">-</b-td>
+                                                <b-td class="px-1 px-md-2">
                                                     <validation-provider #default="{ errors }" name="taxName" vid="taxName"
                                                         rules="required|max:50">
                                                         <b-form-input id="taxName"
@@ -79,13 +76,13 @@
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="px-1 px-md-2">
                                                     <b-input-group append="%" class="input-group-merge">
                                                         <b-form-input :disabled="true"
                                                             v-model="taxList1[taxList1.length - 1].taxRate" />
                                                     </b-input-group>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="px-1 px-md-2">
                                                     <validation-provider #default="{ errors }" vid="remark" name="remark"
                                                         rules="max:50">
                                                         <b-form-input id="remark"
@@ -94,7 +91,7 @@
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="px-1 px-md-2">
                                                     <b-form-checkbox v-model="taxList1[taxList1.length - 1].taxEnable"
                                                         value="1" unchecked-value="0" name="check-button" switch inline
                                                         @change="feeTaxSwtichBtn(1, taxList1[taxList1.length - 1].taxEnable)">
@@ -157,7 +154,7 @@
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
                                                 </b-td>
-                                                <b-td>
+                                                <b-td class="w-172">
                                                     <validation-provider #default="{ errors }" :vid="item.remark"
                                                         name="remark" rules="max:50">
                                                         <b-form-input id="remark" v-model="item.remark"
@@ -173,17 +170,12 @@
                                             <!-- 新建税   S -->
                                             <b-tr>
                                                 <b-td></b-td>
-                                                <b-td @click="addNewGroup">
+                                                <b-td colspan="11" @click="addNewGroup">
                                                     <img src="../../../../assets/image/common/add-primary.svg" />
                                                     <b-button variant="flat-primary" class="p-0"
                                                         style="margin-left: 0.5rem;">
                                                         {{ $t('addNewTax') }}</b-button>
                                                 </b-td>
-                                                <b-td></b-td>
-                                                <b-td></b-td>
-                                                <b-td></b-td>
-                                                <b-td></b-td>
-                                                <b-td></b-td>
                                             </b-tr>
                                             <!-- 新建税   E -->
                                         </b-tbody>
@@ -254,7 +246,7 @@
                     </div>
                     <div class="line"></div>
                     <!-- 计算方式 -->
-                    <div class="mt-12 menuGroup">
+                    <div class="mt-12 menuGroup px-90 px-xs-0 px-sm-20 px-md-20">
                         <LineTitle :title="$t('caluWay')"></LineTitle>
                         <div class="d-flex mt-28">
                             <b-form-radio v-for="item in modeOptions" v-model="taxCalculateType" class="mr-20"
@@ -265,13 +257,13 @@
                     </div>
                     <div class="line"></div>
                     <!-- 取整方式 -->
-                    <div class="mt-12 menuGroup">
+                    <div class="mt-12 menuGroup px-90 px-xs-0 px-sm-20 px-md-20">
                         <LineTitle :title="$t('roundingMode')"></LineTitle>
                         <div class="font-medium-1 my-16">{{ $t('roundingMode') }}（{{ $t('taxAmount') }}）</div>
                         <div class="font-small-4 color999">{{ $t('roundingModeRemark') }}</div>
 
                         <b-row class="mt-20">
-                            <b-col lg="3" v-for="(item, index) in roundingModeOptions" :key="index">
+                            <b-col cols="6" xl="3" lg="4" md="6" sm="6" xs="12" v-for="(item, index) in roundingModeOptions" :key="index">
                                 <b-form-radio v-model="roundingType" :value="item.value" @change="roundingModeChange">
                                     {{ item.text }}
                                     <div class="roundingCard mt-1" header-text-variant="white"
@@ -627,7 +619,8 @@ export default {
  
 <style lang="scss" scoped>
 .menuGroup {
-    padding: 2.85rem 8.5rem;
+    padding-top: 2.85rem;
+    padding-bottom: 2.85rem;
 }
 
 .roundingCard {
@@ -682,5 +675,8 @@ export default {
         width: 100%;
         // padding-bottom: 98px;
     }
+}
+.w-172 {
+    min-width: 12.28rem;
 }
 </style>

@@ -237,8 +237,7 @@
             return
           }
           const {onlineWaitlistOpen,padWaitlistOpen,merchantWaitList,dayAvailableTimeVO, weekAvailableTimeVO} = res
-          
-          this.waitSwitch = onlineWaitlistOpen && padWaitlistOpen
+          this.waitSwitch = !!onlineWaitlistOpen && !!padWaitlistOpen
           this.padSwitch = !!merchantWaitList
           this.peopleLimit.minNum = res.minNum
           this.peopleLimit.maxNum = res.maxNum

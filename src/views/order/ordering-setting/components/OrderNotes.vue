@@ -1,5 +1,5 @@
 <template>
-    <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
+    <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
         <LineTitle :title="$t('orderNoteManage')"></LineTitle>
         <!-- 快速备注 -->
         <div class="mt-2 d-flex color333 flex-start">
