@@ -1184,8 +1184,8 @@
   "startTime": "Start Time",
   "endTime": "End Time",
   "unopenTips":"The relevant functions have not been activated yet. If you have any questions, please contact customer service.",
-  "selectPlease":"Please select",
-  "writePlease":"Please enter",
+  "selectPlease":"Please select ",
+  "writePlease":"Please enter ",
   "send":"Send",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
