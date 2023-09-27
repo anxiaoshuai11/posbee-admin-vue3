@@ -103,6 +103,7 @@
                             price: parseInt(Number(item.price) * 100),
                             materialId: this.actionPopup?.id || null,
                             name: item.name,
+                            key: item.key,
                             sort
                         }
                     })
