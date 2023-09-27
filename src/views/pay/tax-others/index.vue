@@ -10,9 +10,9 @@
                         <div id="displayName-popover" class="popover-icon ml-8"></div>
                     </div>
                     <div class="d-flex align-items-center mt-xs-12 ml-16 ml-xs-0">
-                        <validation-provider #default="{ errors }" name="name" rules="required|max:50">
+                        <validation-provider #default="{ errors }" :name="$t('taxName')" rules="required|max:50">
                             <b-input-group class="input-group-merge mr-16 ">
-                                <b-form-input type="text" v-model="name" placeholder="Other Free" />
+                                <b-form-input type="text" v-model="name" placeholder="Other Fee" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
