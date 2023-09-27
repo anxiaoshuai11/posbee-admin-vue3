@@ -102,7 +102,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$14.50</div>
+                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$15.50</div>
                     </div>
                     <div class="canvas--mealInfo-note" :style="setFontSize(meal.size_1_0)" v-show="meal.note">Note：no spice</div>
                     <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
@@ -131,7 +131,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$14.50</div>
+                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$16.50</div>
                     </div>
                 </div>
                 <svg v-if="meal.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2"
@@ -209,7 +209,7 @@
                             <span v-if="english || diy" :style="setFontSize(expense[`size_2_${en_id}`])">Total </span>
                             <span v-if="zhHans" :style="setFontSize(expense[`size_2_${zh_hans_id}`])">总计</span>
                         </div>
-                        <div class="text-right" :style="setFontSize(expense.size_2_0)">$2.00</div>
+                        <div class="text-right" :style="setFontSize(expense.size_2_0)">$72.38</div>
                     </div>
                 </div>
                 <svg v-if="expense.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
