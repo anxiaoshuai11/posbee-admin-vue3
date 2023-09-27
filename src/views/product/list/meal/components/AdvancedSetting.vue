@@ -232,6 +232,7 @@ export default {
             //创建
             if (!this.initData.name) {
                 this.getSalesClass()
+                this.productPrintingList()
             }
         },
         getExtendList(data) {
