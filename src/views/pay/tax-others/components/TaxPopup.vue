@@ -24,7 +24,7 @@
                                                 :key="index">
                                                 <b-td class="px-1 px-md-2">{{ index + 1 }}</b-td>
                                                 <b-td class="px-1 px-md-2">
-                                                    <validation-provider #default="{ errors }" name="taxName"
+                                                    <validation-provider #default="{ errors }" :name="$t('taxName')"
                                                         :vid="item.taxName" rules="required|max:50">
                                                         <b-form-input :id="item.taxName" v-model="item.taxName"
                                                             :placeholder="$t('taxName')" />
@@ -32,7 +32,7 @@
                                                     </validation-provider>
                                                 </b-td>
                                                 <b-td class="px-1 px-md-2">
-                                                    <validation-provider #default="{ errors }" name="taxRate"
+                                                    <validation-provider #default="{ errors }" :name="$t('taxRate')"
                                                         :vid="String(item.taxRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
                                                             <b-form-input :id="String(item.taxRate)"
@@ -116,7 +116,7 @@
                                                 :key="index">
                                                 <b-td>{{ index + 1 }}</b-td>
                                                 <b-td class="w-172">
-                                                    <validation-provider #default="{ errors }" name="taxName"
+                                                    <validation-provider #default="{ errors }" :name="$t('taxName')"
                                                         :vid="item.taxName" rules="required|max:50">
                                                         <b-input-group>
                                                             <b-form-input id="taxName" v-model="item.taxName"
@@ -126,7 +126,7 @@
                                                     </validation-provider>
                                                 </b-td>
                                                 <b-td class="w-172">
-                                                    <validation-provider #default="{ errors }" name="dineInRate"
+                                                    <validation-provider #default="{ errors }" :name="$t('taxRate')"
                                                         :vid="String(item.dineInRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
                                                             <b-form-input id="dineInRate" type="number"
@@ -136,7 +136,7 @@
                                                     </validation-provider>
                                                 </b-td>
                                                 <b-td class="w-172">
-                                                    <validation-provider #default="{ errors }" name="pickupRate"
+                                                    <validation-provider #default="{ errors }" :name="$t('taxRate')"
                                                         :vid="String(item.pickupRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
                                                             <b-form-input id="pickupRate" type="number"
@@ -146,7 +146,7 @@
                                                     </validation-provider>
                                                 </b-td>
                                                 <b-td class="w-172">
-                                                    <validation-provider #default="{ errors }" name="deliveryRate"
+                                                    <validation-provider #default="{ errors }" :name="$t('taxRate')"
                                                         :vid="String(item.deliveryRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
                                                             <b-form-input id="deliveryRate" v-model="item.deliveryRate" />
