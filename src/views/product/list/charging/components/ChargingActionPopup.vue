@@ -153,7 +153,7 @@ export default {
                         optionList: optionList.map((item,index)=>({
                             ...item,
                             //打印机编号集,数组[1,2,3]
-                            printerNums: JSON.stringify(optionArr.find(option => option.id === item.id)?.printerNums)
+                            printerNums: JSON.stringify(optionArr.find(option => option.key === item.key)?.printerNums)
                         }))
                     }
                 }
