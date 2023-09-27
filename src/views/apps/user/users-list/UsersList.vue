@@ -11,159 +11,161 @@
                     <!--Add Customer-->
                     <span class="text-nowrap">{{ $t('addCustomer') }}</span>
                 </b-button>
-                
-                <b-dropdown id="dropdown-1" right no-caret variant="outline-primary" toggle-class="px-12" class="py-0 ml-8">
+
+                <b-dropdown id="dropdown-1" right no-caret variant="outline-primary" toggle-class="px-12" class="py-0 ml-8 lg-dis-none">
                     <template v-slot:button-content>
-                        <feather-icon
-                            icon="ChevronDownIcon"
-                            size="16"
-                        />
+                        <feather-icon icon="ChevronDownIcon" size="16" />
                     </template>
+                    <b-dropdown-item @click="$refs.ImportUserPopup.visible = true">{{ $t('import') }}</b-dropdown-item>
+                    <b-dropdown-item @click="exportFun">{{ $t('export') }}</b-dropdown-item>
+                </b-dropdown>
+                <b-dropdown id="dropdown-1" :text="$t('batchActions')" class="m-md-2 xs-dis-none sm-dis-none md-dis-none" variant="primary">
                     <b-dropdown-item @click="$refs.ImportUserPopup.visible = true">{{ $t('import') }}</b-dropdown-item>
                     <b-dropdown-item @click="exportFun">{{ $t('export') }}</b-dropdown-item>
                 </b-dropdown>
             </div>
         </div>
-    <div class="default-card pb-24 mt-1">
-        <!-- search form -->
-        <b-form class="px-40 pt-20">
-            <b-row>
-                <b-col cols="12" md="4">
-                    <!--客户信息-->
-                    <b-form-group :label="$t('customerInfo')" label-for="input-default">
-                        <b-form-input v-model="queryParams.info" :placeholder="$t('placeholder.integralInput')" />
-                    </b-form-group>
-                </b-col>
-                <b-col cols="12" md="4">
-                    <!--客户类型-->
-                    <b-form-group :label="$t('customerType')" label-for="input-default">
-                        <v-select v-model="type" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-                            :options="typeOPtions" :clearable="false" :placeholder="$t('customerType')" />
-                    </b-form-group>
-                </b-col>
-                <b-col cols="12" md="4">
-                    <MobileDatePicker ref="MobileDatePicker" class="d-none"
-                        @change="mobileDateChange">
-                    </MobileDatePicker>
-                    <!--首次活跃时间-->
-                    <b-form-group :label="$t('firstActiveTime')" label-for="input-default" class="xs-dis-none">
-                        <el-date-picker class="w-100" v-model="firstdatePicker" type="datetimerange" align="right"
-                            :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
-                            format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
-                        </el-date-picker>
-                    </b-form-group>
-                </b-col>
-            </b-row>
-            <b-row>
-                <b-col cols="12" md="4">
-                    <MobileDatePicker ref="MobileDatePicker" class="d-none"
-                        @change="mobileDateChange">
-                    </MobileDatePicker>
-                    <!--最近活跃时间-->
-                    <b-form-group :label="$t('lastActiveTime')" label-for="input-default" class="xs-dis-none">
-                        <el-date-picker class="w-100" v-model="lastdatePicker" type="datetimerange" align="right"
-                            :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
-                            format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
-                        </el-date-picker>
-                    </b-form-group>
-                </b-col>
+        <div class="default-card pb-24 mt-1">
+            <!-- search form -->
+            <b-form class="px-40 pt-20">
+                <b-row>
+                    <b-col cols="12" md="4">
+                        <!--客户信息-->
+                        <b-form-group :label="$t('customerInfo')" label-for="input-default">
+                            <b-form-input v-model="queryParams.info" :placeholder="$t('placeholder.integralInput')" />
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="4">
+                        <!--客户类型-->
+                        <b-form-group :label="$t('customerType')" label-for="input-default">
+                            <v-select v-model="type" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
+                                :options="typeOPtions" :clearable="false" :placeholder="$t('customerType')" />
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="4">
+                        <MobileDatePicker ref="MobileDatePicker" class="d-none" @change="mobileDateChange">
+                        </MobileDatePicker>
+                        <!--首次活跃时间-->
+                        <b-form-group :label="$t('firstActiveTime')" label-for="input-default" class="xs-dis-none">
+                            <el-date-picker class="w-100" v-model="firstdatePicker" type="datetimerange" align="right"
+                                :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
+                                format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
+                            </el-date-picker>
+                        </b-form-group>
+                    </b-col>
+                </b-row>
+                <b-row>
+                    <b-col cols="12" md="4">
+                        <MobileDatePicker ref="MobileDatePicker" class="d-none" @change="mobileDateChange">
+                        </MobileDatePicker>
+                        <!--最近活跃时间-->
+                        <b-form-group :label="$t('lastActiveTime')" label-for="input-default" class="xs-dis-none">
+                            <el-date-picker class="w-100" v-model="lastdatePicker" type="datetimerange" align="right"
+                                :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
+                                format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
+                            </el-date-picker>
+                        </b-form-group>
+                    </b-col>
 
-                <b-col cols="12" md="4" class="d-flex flex-wrap">
-                    <!-- 积分 -->
-                    <b-form-group :label="$t('integral')" label-for="input-default" class="xs-dis-none">
-                        <div class="d-flex align-items-center mt-xs-12">
-                            <b-form-input v-model.number="queryParams.mixPoints" type="number"
-                                class="w-lg-112 w-md-90 w-sm-90 w-xs-90 flex-fill" :placeholder="$t('minNumber')" />
-                            <span class="color333 mr-1 ml-1 mx-md-8">-</span>
-                            <b-form-input v-model.number="queryParams.maxPoints" type="number"
-                                class="w-lg-112 w-md-90 w-sm-90 w-xs-90 flex-fill" :placeholder="$t('maxNumber')" />
-                        </div>
-                    </b-form-group>
-                </b-col>
+                    <b-col cols="12" md="4" class="d-flex flex-wrap">
+                        <!-- 积分 -->
+                        <b-form-group :label="$t('integral')" label-for="input-default" class="xs-dis-none">
+                            <div class="d-flex align-items-center mt-xs-12">
+                                <b-form-input v-model.number="queryParams.mixPoints" type="number"
+                                    class="w-lg-112 w-md-90 w-sm-90 w-xs-90 flex-fill" :placeholder="$t('minNumber')" />
+                                <span class="color333 mr-1 ml-1 mx-md-8">-</span>
+                                <b-form-input v-model.number="queryParams.maxPoints" type="number"
+                                    class="w-lg-112 w-md-90 w-sm-90 w-xs-90 flex-fill" :placeholder="$t('maxNumber')" />
+                            </div>
+                        </b-form-group>
+                    </b-col>
 
-                <b-col cols="12" md="4" class="d-flex justify-content-end justify-content-lg-start align-items-start pt-24">
-                    <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-md-16 px-lg-16" @click="queryList">
-                        {{ $t('query') }}
-                    </b-button>
-                    <!--重置-->
-                    <b-button class="resetBtn px-md-16 px-lg-16 cancel-btn" @click="resetSearchBtn" variant="outline-primary">
-                        {{ $t('reset') }}
-                    </b-button>
-                </b-col>
+                    <b-col cols="12" md="4"
+                        class="d-flex justify-content-end justify-content-lg-start align-items-start pt-24">
+                        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-md-16 px-lg-16"
+                            @click="queryList">
+                            {{ $t('query') }}
+                        </b-button>
+                        <!--重置-->
+                        <b-button class="resetBtn px-md-16 px-lg-16 cancel-btn" @click="resetSearchBtn"
+                            variant="outline-primary">
+                            {{ $t('reset') }}
+                        </b-button>
+                    </b-col>
 
-            </b-row>
-        </b-form>
+                </b-row>
+            </b-form>
 
-        <b-table ref="refUserListTable" class="position-relative mt-2" :items="tableData" :responsive="true" :fields="tableColumns"
-            primary-key="id" show-empty :empty-text="$t('tableNoData')" no-sort-reset :sort-by.sync="sortBy"
-            :sort-desc.sync="sortDesc" no-local-sorting>
-            <template v-slot:head(check)="{ item }">
-                <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
-            </template>
-            <template #cell(check)="{ item }">
-                <b-form-checkbox v-model="tableChecked" :value="item.userId"></b-form-checkbox>
-            </template>
-            <!-- Column: User -->
-            <template #cell(username)="data">
-                <b-media vertical-align="center" style="align-items: center">
-                    <template #aside>
-                        <b-avatar size="32" :src="data.item.headImg" variant="light-primary" :to="{
+            <b-table ref="refUserListTable" class="position-relative mt-2" :items="tableData" :responsive="true"
+                :fields="tableColumns" primary-key="id" show-empty :empty-text="$t('tableNoData')" no-sort-reset
+                :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" no-local-sorting>
+                <template v-slot:head(check)="{ item }">
+                    <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
+                </template>
+                <template #cell(check)="{ item }">
+                    <b-form-checkbox v-model="tableChecked" :value="item.userId"></b-form-checkbox>
+                </template>
+                <!-- Column: User -->
+                <template #cell(username)="data">
+                    <b-media vertical-align="center" style="align-items: center">
+                        <template #aside>
+                            <b-avatar size="32" :src="data.item.headImg" variant="light-primary" :to="{
+                                name: 'apps-users-view',
+                                params: { id: data.item.userId },
+                            }" />
+                        </template>
+                        <b-link :to="{
                             name: 'apps-users-view',
                             params: { id: data.item.userId },
-                        }" />
-                    </template>
-                    <b-link :to="{
-                        name: 'apps-users-view',
-                        params: { id: data.item.userId },
-                    }" class="font-weight-bold d-block text-nowrap">
-                        {{ data.item.username }}
-                    </b-link>
-                </b-media>
-            </template>
-            <template #cell(type)="{ item }">
-                {{ selectDictLabel(typeOPtions, item.type) }}
-            </template>
-            <template #cell(firstActive)="data">
-                {{ utc2currTime(data.item.firstActive) }}
-            </template>
+                        }" class="font-weight-bold d-block text-nowrap">
+                            {{ data.item.username }}
+                        </b-link>
+                    </b-media>
+                </template>
+                <template #cell(type)="{ item }">
+                    {{ selectDictLabel(typeOPtions, item.type) }}
+                </template>
+                <template #cell(firstActive)="data">
+                    {{ utc2currTime(data.item.firstActive) }}
+                </template>
 
-            <template #cell(lastActive)="data">
-                {{ utc2currTime(data.item.lastActive) }}
-            </template>
+                <template #cell(lastActive)="data">
+                    {{ utc2currTime(data.item.lastActive) }}
+                </template>
 
-            <!-- Column: Actions -->
-            <template #cell(actions)="data">
-                <b-dropdown variant="link" no-caret :right="$store.state.appConfig.isRTL">
-                    <template #button-content>
-                        <feather-icon icon="MoreVerticalIcon" size="16" class="align-middle text-body" />
-                    </template>
-                    <b-dropdown-item :to="{
-                        name: 'apps-users-view',
-                        params: { id: data.item.userId }
-                    }">
-                        <feather-icon icon="FileTextIcon" />
-                        <!--Details-->
-                        <span class="align-middle ml-50">{{ $t('details') }}</span>
-                    </b-dropdown-item>
+                <!-- Column: Actions -->
+                <template #cell(actions)="data">
+                    <b-dropdown variant="link" no-caret :right="$store.state.appConfig.isRTL">
+                        <template #button-content>
+                            <feather-icon icon="MoreVerticalIcon" size="16" class="align-middle text-body" />
+                        </template>
+                        <b-dropdown-item :to="{
+                            name: 'apps-users-view',
+                            params: { id: data.item.userId }
+                        }">
+                            <feather-icon icon="FileTextIcon" />
+                            <!--Details-->
+                            <span class="align-middle ml-50">{{ $t('details') }}</span>
+                        </b-dropdown-item>
 
-                    <b-dropdown-item @click="handleEditUser(data.item.userId)">
-                        <!-- params: { id: data.item.userId }, -->
-                        <feather-icon icon="EditIcon" />
-                        <span class="align-middle ml-50">{{ $t('edit') }}</span>
-                    </b-dropdown-item>
-                </b-dropdown>
-            </template>
-        </b-table>
+                        <b-dropdown-item @click="handleEditUser(data.item.userId)">
+                            <!-- params: { id: data.item.userId }, -->
+                            <feather-icon icon="EditIcon" />
+                            <span class="align-middle ml-50">{{ $t('edit') }}</span>
+                        </b-dropdown-item>
+                    </b-dropdown>
+                </template>
+            </b-table>
 
-        <Pagination :tableData="tableData" :totalRows="totalUsers" @pagination="paginationFun" />
+            <Pagination :tableData="tableData" :totalRows="totalUsers" @pagination="paginationFun" />
 
 
-        <ImportUserPopup ref="ImportUserPopup"></ImportUserPopup>
+            <ImportUserPopup ref="ImportUserPopup"></ImportUserPopup>
 
-        <UserAddModal ref="useraddModal"></UserAddModal>
-        <UserEditModal ref="editCustomerModal" :updateId="updateId"></UserEditModal>
+            <UserAddModal ref="useraddModal"></UserAddModal>
+            <UserEditModal ref="editCustomerModal" :updateId="updateId"></UserEditModal>
+        </div>
     </div>
-</div>
 </template>
 
 <script>
@@ -345,7 +347,7 @@ export default {
         this.getCustomerList()
         this.$bus.$on('customerList', this.getCustomerList)
     },
-    beforeDestroy(){
+    beforeDestroy() {
         this.$bus.$off('customerList')
     },
     methods: {
