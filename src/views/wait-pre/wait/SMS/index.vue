@@ -50,7 +50,7 @@
       @switchChange="(val) => switchChange(val, 'merchantDelete')">
     </SmsTemplate>
 
-    <!--已签到，自动发送该信息-->
+    <!--已签到，自动发送该信息 'feedback_url' -->
     <SmsTemplate
       id="signIn"
       smsId="signIn"
@@ -58,7 +58,7 @@
       :defaultSwitch="signInSwitch"
       :defaultHTML="SMSsetting.checkinEnSms"
       :title="$t('template.signIn')"
-      :defaultVariable="['merchant_name', 'customer_name', 'wait_num', 'feedback_url']"
+      :defaultVariable="['merchant_name', 'customer_name', 'wait_num']"
       @saveBtn="(val) => saveBtn(val, 'signIn')"
       @switchChange="(val) => switchChange(val, 'signIn')">
     </SmsTemplate>
@@ -75,8 +75,8 @@
       @saveBtn="(val) => saveBtn(val, 'seat')"
       @switchChange="(val) => switchChange(val, 'seat')">
     </SmsTemplate>
-    <!--入座后，发送邀请评分信息-->
-    <SmsTemplate
+    <!--入座后，发送邀请评分信息 => 隐藏-->
+<!--    <SmsTemplate
       id="seatTime"
       smsId="seatTime"
       class="mt-12 smsPosition pt-40"
@@ -86,7 +86,7 @@
       :showSaveBtn="false"
       @change="seatTimeTemplateChange"
       >
-      <!--@saveBtn="(val) => saveBtn(val, 'seatTime')"-->
+      <!~~@saveBtn="(val) => saveBtn(val, 'seatTime')"~~>
       <div slot="top">
         <b-row class="mb-1">
           <b-col lg="5" md="12" class="d-flex align-items-center">
@@ -102,15 +102,15 @@
             </b-form-checkbox>
           </b-col>
           <b-col lg="7" md="12" class="d-flex align-items-center mt-xs-12">
-            <!--入座后等待多久发送-->
+            <!~~入座后等待多久发送~~>
             <span class="mr-8">{{$t('seatTemplateSendTime')}}</span>
             <AppendInput v-model="feedbackTime" :appendVal="$t('minutes')" :placeholder="$t('minutes')"></AppendInput>
           </b-col>
         </b-row>
       </div>
-    </SmsTemplate>
-    <!--有回复时，自动发送该信息-->
-    <SmsTemplate
+    </SmsTemplate>-->
+    <!--有回复时，自动发送该信息 => 隐藏-->
+    <!-- <SmsTemplate
       id="reply"
       smsId="reply"
       class="smsPosition"
@@ -120,7 +120,7 @@
       :defaultVariable="['feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'replyAndSeatTime')"
       >
-    </SmsTemplate>
+    </SmsTemplate> -->
     <RightNavDrawer :positionId="positionId" :positionArr="positionArr"></RightNavDrawer>
   </div>
 </template>

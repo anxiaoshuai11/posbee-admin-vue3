@@ -72,8 +72,8 @@
       @saveBtn="(val) => saveBtn(val, 'seatAuto')"
       @switchChange="(val) => switchChangeFun(val, 'seatAuto')">
     </SmsTemplate>
-    <!--入座后，发送邀请评分信息-->
-    <SmsTemplate
+    <!--入座后，发送邀请评分信息 => 隐藏-->
+<!--    <SmsTemplate
       id="seatAfter"
       smsId="seatAfter"
       class="mt-12 smsPrePos pt-40"
@@ -83,7 +83,7 @@
       :showSaveBtn="false"
       @change="seatAfterTemplateChange"
      >
-      <!--@saveBtn="(val) => saveBtn(val, 'seatAfter')"-->
+      <!~~@saveBtn="(val) => saveBtn(val, 'seatAfter')"~~>
       <div slot="top">
         <b-row class="mb-1">
           <b-col lg="5" md="12" class="d-flex align-items-center">
@@ -99,15 +99,15 @@
             </b-form-checkbox>
           </b-col>
           <b-col lg="7" md="12" class="d-flex align-items-center">
-            <!--入座后等待多久发送-->
+            <!~~入座后等待多久发送~~>
             <span class="mr-8">{{$t('seatTemplateSendTime')}}</span>
             <AppendInput v-model="feedbackTime" :appendVal="$t('minutes')" :placeholder="$t('minutes')"></AppendInput>
           </b-col>
         </b-row>
       </div>
-    </SmsTemplate>
-    <!--有回复时，自动发送该信息-->
-    <SmsTemplate
+    </SmsTemplate>-->
+    <!--有回复时，自动发送该信息 => 隐藏-->
+    <!-- <SmsTemplate
       id="replyPre"
       smsId="replyPre"
       class="smsPrePos"
@@ -117,7 +117,7 @@
       :defaultVariable="['feedback_url']"
       @saveBtn="(val) => saveBtn(val, 'replyPreAndSeatAfter')"
       @switchChange="(val) => switchChange(val, 'replyPre')">
-    </SmsTemplate>
+    </SmsTemplate> -->
     <!--提醒已预约的客户准时到店-->
     <div id="arrivalPoint" class="default-card mt-12 p-40 p-xs-28 smsPrePos">
       <LineTitle class="mb-20" :title="$t('template.remindOnTime')"></LineTitle>

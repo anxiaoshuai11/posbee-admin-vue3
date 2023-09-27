@@ -60,13 +60,13 @@ export default {
                 activeIcon: require('../../assets/image/menus/report-active.svg'),
                 route: 'report',
             },
-            {
-                //反馈
-                title: 'feedback',
-                route: 'apps-feedback-list',
-                icon: require('../../assets/image/menus/feedback.svg'),
-                activeIcon: require('../../assets/image/menus/feedback-active.svg'),
-            },
+            // {
+            //     //反馈 =>隐藏
+            //     title: 'feedback',
+            //     route: 'apps-feedback-list',
+            //     icon: require('../../assets/image/menus/feedback.svg'),
+            //     activeIcon: require('../../assets/image/menus/feedback-active.svg'),
+            // },
             // {
             //     //chat
             //     title: 'chat',

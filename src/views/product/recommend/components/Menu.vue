@@ -22,7 +22,7 @@
       </b-button>
     </div>
     <div class="line"></div>
-    <template v-if="groupMenuArr.length && !menuName">
+    <template v-if="groupMenuArr.length">
       <div
         class="py-28 px-40 px-md-24 d-flex justify-content-between align-items-center"
       >
