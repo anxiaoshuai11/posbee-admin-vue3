@@ -118,9 +118,9 @@
             >
               {{ $t("cancelReceive") }}
             </b-dropdown-item>
-            <!-- 退款 -->
+            <!-- 退款 item.payStatus === 2  || item.payStatus === 3 || item.payStatus === 4-->  
             <b-dropdown-item
-              v-if="(item.orderStatus !== 1 && item.payStatus === 2  || item.payStatus === 3 || item.payStatus === 4) || (item.payStatus === 6 && item.refundAmount !== item.totalAmount)"
+              v-if="(item.orderStatus !== 1 && [2,3,4].includes(item.payStatus)) || (item.payStatus === 6 && item.refundAmount !== item.totalAmount)"
               @click="refundBtn(item)"
             >
               {{ $t("refunded") }}
