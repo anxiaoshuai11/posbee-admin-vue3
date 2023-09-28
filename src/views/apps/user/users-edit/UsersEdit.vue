@@ -95,7 +95,7 @@
                         <!-- 展示标签 -->
                         <div class="d-flex align-items-center mt-2" v-if="selectedTags.length">
                             <div class="color333 ml-50 mr-1">已选择</div>
-                            <draggable animation="300" dragClass="dragClass" ghostClass="ghostClass"
+                            <draggable v-model="selectedTags" animation="300" dragClass="dragClass" ghostClass="ghostClass"
                                 chosenClass="chosenClass" @end="(val) => onEnd(val)">
                                 <el-tag v-for="(tag, index) in selectedTags" :key="index" closable class="mx-8"
                                     @close="deleteTags(tag)">
@@ -179,7 +179,13 @@ export default {
                         return this.selectLable(x.tag, this.categoryArr)
                     })
                     this.$nextTick(() => {
-                        this.handleChange()
+                        let arr = this.$refs.cascaderTag.getCheckedNodes({ leafOnly: true }).map(el => {
+                            return {
+                                value: el.value,
+                                label: el.label
+                            }
+                        })
+                        this.selectedTags = this.form.tags.map(id => arr.find(item => item.value === id))
                     })
 
                 }
@@ -288,7 +294,9 @@ export default {
                 this.handleChange()
             })
         },
-        onEnd() { },
+        onEnd() {
+            this.form.tags = this.selectedTags.map(item => item.value)
+        },
     }
 }
 </script>

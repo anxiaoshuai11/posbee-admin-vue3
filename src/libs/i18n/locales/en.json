@@ -1188,6 +1188,7 @@
   "writePlease":"Please enter ",
   "send":"Send",
   "threedigitsTips":"Please enter 1~3 decimal positive real number",
+  "editCustomer":"编辑客户",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
