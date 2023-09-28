@@ -101,7 +101,7 @@
               item.payStatus === 2 ||
               item.payStatus === 3 ||
               item.payStatus === 4 ||
-              item.refundStatus === 3
+              item.refundStatus == 3
             "
           >
             <!-- 接单 -->
@@ -120,12 +120,7 @@
             </b-dropdown-item>
             <!-- 退款 -->
             <b-dropdown-item
-              v-if="
-                (item.payStatus === 2 ||
-                  item.payStatus === 4 ||
-                  item.payStatus === 3) &&
-                item.orderStatus !== 1
-              "
+              v-if="(item.orderStatus !== 1 && item.payStatus === 2  || item.payStatus === 3 || item.payStatus === 4) || (item.payStatus === 6 && item.refundAmount !== item.totalAmount)"
               @click="refundBtn(item)"
             >
               {{ $t("refunded") }}

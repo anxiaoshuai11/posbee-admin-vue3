@@ -123,8 +123,9 @@ export default {
         },
         submitFun({ showSubmitLoading }) {
             if (this.mealIds?.length) {
+                let selectItem = this.mealIds.map(id => this.checkedList.find(item => item.mealId === id))
                 //其中是否有继承父级的
-                let extendArr = this.checkedList.filter(item => item.taxExtendEnable === 1)
+                let extendArr = selectItem.filter(item => item.taxExtendEnable === 1)
                 if (extendArr?.length) {
                     let mealNameText = extendArr.map(item => {
                         return item.name

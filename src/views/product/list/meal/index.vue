@@ -37,7 +37,7 @@
                     <div class="d-flex">
                         <span>{{ $t('todayCanUse') }}</span>
                         <div>
-                            <div id="sale-num-tip" class="popover-icon ml-8"></div>
+                            <div id="sale-num-tip" class="popover-icon ml-8" v-on:mouseenter="showTipsPopover" v-on:mouseleave="hideTipsPopover"></div>
                         </div>
                     </div>
                 </template>
@@ -89,7 +89,7 @@
             </div>
         </div>
 
-        <b-popover target="sale-num-tip" triggers="hover" placement="top">
+        <b-popover target="sale-num-tip" placement="top">
             <span>{{ $t('inventoryTooltip') }}</span>
         </b-popover>
         <UsageModal ref="UsageModal" usageType="meal" :curItem="curItem"></UsageModal>
@@ -191,6 +191,12 @@ export default {
         this.$bus.$off('getMealPage')
     },
     methods: {
+        showTipsPopover(){
+            this.$root.$emit('bv::show::popover', 'sale-num-tip')
+        },
+        hideTipsPopover(){
+            this.$root.$emit('bv::hide::popover', 'sale-num-tip')
+        },
         getMealPage() {
             meal_page({
                 condition: {

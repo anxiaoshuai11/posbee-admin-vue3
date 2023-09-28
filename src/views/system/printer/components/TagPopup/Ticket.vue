@@ -166,6 +166,13 @@
             this.$bus.$off('updateTicketLanguage')
         },
         methods: {
+            //获取打印的内容
+            getTestPrinterInfoFun() {
+                return {
+                    ticketLanguage: this.selectLanguageList,
+                    orderTypeList: this.orderTypeList,
+                }
+            },
             activeFun(type) {
                 if (type === this.curPart?.type) {
                     return 'part-active'
