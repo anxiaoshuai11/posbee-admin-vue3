@@ -1187,6 +1187,7 @@
     "selectPlease":"请选择",
     "writePlease":"请填写",
     "send": "发送",
+    "threedigitsTips":"支持3位小数点；不能填写负数",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
