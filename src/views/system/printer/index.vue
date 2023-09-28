@@ -123,7 +123,7 @@
                         if(item.dingStyleIds) {
                             item.dingStyleIds = JSON.parse(item.dingStyleIds).map(item => {
                                 let obj = this.diningStyleOption.find(option => option.value === item)
-                                return obj.label
+                                return obj ? obj.label : ''
                             })
                             item.dingStyleIdsText = item.dingStyleIds.join('、')
                         }

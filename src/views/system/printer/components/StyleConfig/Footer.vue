@@ -104,6 +104,9 @@
             schemeDetail(newVal) {
                 //编辑回填
                 const {extendJson} = newVal
+                this.$store.commit('printer/SUBMIT_PARAMS', {
+                    extendJson
+                })
                 if(extendJson?.receiptImageObj) {
                     this.receiptImageObj = extendJson.receiptImageObj
                     if(this.receiptImageObj.imageUrl) {
@@ -160,30 +163,40 @@
                 this.receiptImageObj.imageUrl = newVal.length ? newVal[0].url : ''
             },
             receiptImageObj: {
-                handler(newVal) {
+                handler(newVal, oldVal) {
+                    if(JSON.stringify(newVal) === JSON.stringify(oldVal)) {
+                        return
+                    }
                     this.$bus.$emit('updateTicketConfig', 'footer', {
                         ticketImage: newVal.checked,
                         imageUrl: newVal.imageUrl,
                         imageInstructions: newVal.instructions
                     })
-                    let extendJson = this.submitParams?.extendJson || {}
-                    extendJson.receiptImageObj = newVal
-                    this.$store.commit('printer/SUBMIT_PARAMS', {
-                        extendJson
+                    this.$nextTick(() => {
+                        let extendJson = this.submitParams?.extendJson || {}
+                        extendJson.receiptImageObj = newVal
+                        this.$store.commit('printer/SUBMIT_PARAMS', {
+                            extendJson
+                        })
                     })
                 },
                 deep: true
             },
             bottomTextObj: {
-                handler(newVal) {
+                handler(newVal, oldVal) {
+                    if(JSON.stringify(newVal) === JSON.stringify(oldVal)) {
+                        return
+                    }
                     this.$bus.$emit('updateTicketConfig', 'footer', {
                         bottomText: newVal.checked,
                         bottomTextInstructions:  newVal.instructions
                     })
-                    let extendJson = this.submitParams?.extendJson || {}
-                    extendJson.bottomTextObj = newVal
-                    this.$store.commit('printer/SUBMIT_PARAMS', {
-                        extendJson
+                    this.$nextTick(() => {
+                        let extendJson = this.submitParams?.extendJson || {}
+                        extendJson.bottomTextObj = newVal
+                        this.$store.commit('printer/SUBMIT_PARAMS', {
+                            extendJson
+                        })
                     })
                 },
                 deep: true
