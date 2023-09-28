@@ -100,6 +100,7 @@ export default {
                         this.showSort = res.showSort
                         if(newVal.copy){
                             res.extendList = []
+                            res.printerNums = []
                         }
                     })
                 }
