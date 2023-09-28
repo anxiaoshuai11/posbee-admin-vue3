@@ -19,7 +19,7 @@
         </b-row>
         <!--多规格-->
         <b-row v-if="priceStrategyType === 2" class="px-40 mx-0">
-            <b-col lg="6" md="6" sm="12">
+            <b-col lg="7" md="7" sm="12">
                 <b-table class="w-100 mt-20 mb-0 border-e6e6e6" :items="mealSpecificationList" responsive="lg"
                     :fields="priceColumns" show-empty primary-key="id" :empty-text="$t('tableNoData')">
                     <template #cell(name)="{ item, index }">
@@ -58,7 +58,7 @@
             </b-col>
         </b-row>
         <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
-            <b-col lg="6" md="12" sm="12">
+            <b-col lg="7" md="12" sm="12">
                 <div class="d-flex align-items-center">
                     <div>{{ $t('timeAvaliable') }}</div>
                     <b-button v-show="!timeTable.length" style="min-width: 200px;" class="ml-20" variant="outline-primary"

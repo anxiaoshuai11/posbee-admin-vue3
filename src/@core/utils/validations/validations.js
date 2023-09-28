@@ -16,6 +16,7 @@ import {
 } from 'vee-validate/dist/rules'
 import ar from 'vee-validate/dist/locale/ar.json'
 import en from 'vee-validate/dist/locale/en.json'
+import i18n from '@/libs/i18n'
 
 // eslint-disable-next-line object-curly-newline
 import { validatorPositive, validatorUrlValidator, validatorPassword, validatorCreditCard, validatorPostiveDigits, validatorPostiveInteger, validatorThreeDigits, validatorOneDigits } from './validators'
@@ -82,7 +83,7 @@ export const postiveinteger = extend('postiveinteger', {
 
 export const threedigits = extend('threedigits', {
   validate: validatorThreeDigits,
-  message: 'Please enter 1~3 decimal positive real number',
+  message: i18n.t('threedigitsTips'),
 })
 
 export const onedigits = extend('onedigits', {

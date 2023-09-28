@@ -102,7 +102,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$14.50</div>
+                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$15.50</div>
                     </div>
                     <div class="canvas--mealInfo-note" :style="setFontSize(meal.size_1_0)" v-show="meal.note">Note：no spice</div>
                     <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
@@ -131,7 +131,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$14.50</div>
+                        <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$16.50</div>
                     </div>
                 </div>
                 <svg v-if="meal.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2"
@@ -152,14 +152,22 @@
                     v-if="expense.showPart"
                     >
                     <div class="canvas--expense--item" v-show="expense.discountAmount">
-                        <div>
-                            <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Redeem Points </span>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">积分抵现 </span>
+                            <span v-if="english || diy " :style="setFontSize(expense[`size_1_${en_id}`])">Redeem Points </span>
+                        </div>
+                        <div v-else>
+                            <span v-if="english || diy " :style="setFontSize(expense[`size_1_${en_id}`])">Redeem Points </span>
                             <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">积分抵现</span>
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_1_0)">-$2.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.smallTotal">
-                        <div>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">小计 </span>
+                            <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Subtotal </span>
+                        </div>
+                        <div v-else>
                             <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Subtotal </span>
                             <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">小计</span>
                         </div>
@@ -170,46 +178,70 @@
                         <div class="text-right" :style="setFontSize(expense.size_1_0)">$1.68</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.tip">
-                        <div>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">小费 </span>
+                            <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Tip </span>
+                        </div>
+                        <div v-else>
                             <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Tip </span>
                             <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">小费</span>
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_1_0)">$2.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.boxFee">
-                        <div>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">打包费 </span>
+                            <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Packaging Fee </span>
+                        </div>
+                        <div v-else>
                             <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Packaging Fee </span>
                             <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">打包费</span>
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_1_0)">$1.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.deliveryFee">
-                        <div>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">配送费 </span>
+                            <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Delivery Fee </span>
+                        </div>
+                        <div v-else>
                             <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Delivery Fee </span>
                             <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">配送费</span>
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_1_0)">$3.00</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.convFee">
-                        <div>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">平台费 </span>
+                            <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Convenience Fee </span>
+                        </div>
+                        <div v-else>
                             <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Convenience Fee </span>
                             <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">平台费</span>
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_1_0)">$3.10</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.transactionFee">
-                        <div>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">信用卡手续费 </span>
+                            <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Other Feee </span>
+                        </div>
+                        <div v-else>
                             <span v-if="english || diy" :style="setFontSize(expense[`size_1_${en_id}`])">Other Feee </span>
                             <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">信用卡手续费</span>
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_1_0)">$3.10</div>
                     </div>
                     <div class="canvas--expense--total" v-show="expense.subTotal">
-                        <div>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_2_${zh_hans_id}`])">总计 </span>
+                            <span v-if="english || diy" :style="setFontSize(expense[`size_2_${en_id}`])">Total </span>
+                        </div>
+                        <div v-else>
                             <span v-if="english || diy" :style="setFontSize(expense[`size_2_${en_id}`])">Total </span>
                             <span v-if="zhHans" :style="setFontSize(expense[`size_2_${zh_hans_id}`])">总计</span>
                         </div>
-                        <div class="text-right" :style="setFontSize(expense.size_2_0)">$2.00</div>
+                        <div class="text-right" :style="setFontSize(expense.size_2_0)">$72.38</div>
                     </div>
                 </div>
                 <svg v-if="expense.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"

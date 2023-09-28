@@ -1184,9 +1184,10 @@
   "startTime": "Start Time",
   "endTime": "End Time",
   "unopenTips":"The relevant functions have not been activated yet. If you have any questions, please contact customer service.",
-  "selectPlease":"Please select",
-  "writePlease":"Please enter",
+  "selectPlease":"Please select ",
+  "writePlease":"Please enter ",
   "send":"Send",
+  "threedigitsTips":"Please enter 1~3 decimal positive real number",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",

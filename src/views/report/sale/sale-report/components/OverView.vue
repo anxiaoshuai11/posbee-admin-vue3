@@ -71,7 +71,7 @@
                         <b-img src="@/assets/image/report/add.svg" />
                     </b-td>
                     <b-td class="col-two">
-                        <TextPopoverTips :label="this.$t('fee')" value="fee" text-tips="feeTips" />
+                        {{this.$t('fee')}}
                     </b-td>
                     <b-td >-</b-td>
                     <b-td style="height: 60px" class="flex-row justify-content-end align-items-center col-three">

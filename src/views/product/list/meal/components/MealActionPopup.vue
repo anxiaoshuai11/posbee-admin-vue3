@@ -98,6 +98,10 @@ export default {
                         }
                         this.detailData = res
                         this.showSort = res.showSort
+                        if(newVal.copy){
+                            res.extendList = []
+                            res.printerNums = []
+                        }
                     })
                 }
             }

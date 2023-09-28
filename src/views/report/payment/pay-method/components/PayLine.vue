@@ -58,11 +58,7 @@ export default {
                         min: 0,
                         axisLabel: {
                             formatter: (value) => {
-                                if (value < 1000) {
-                                    return `${value} 元`
-                                } else {
-                                    return `${(value / 1000).toFixed(1)} k`
-                                }
+                                return `${value}`
                             }
                         }
                     }

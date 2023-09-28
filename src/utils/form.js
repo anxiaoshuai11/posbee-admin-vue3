@@ -31,12 +31,12 @@ if (curLocale === 'zh-hans') {
 // input必填校验
 extend("inputRequired", {
   ...required,
-  message: i18n.t('writePlease') + " {_field_}",
+  message: i18n.t('writePlease') + "{_field_}",
 })
 //select必选校验
 extend("selectRequired", {
     ...required,
-    message: i18n.t('selectPlease') + " {_field_}",
+    message: i18n.t('selectPlease') + "{_field_}",
 })
 
 // 手机号校验
