@@ -101,7 +101,7 @@
               item.payStatus === 2 ||
               item.payStatus === 3 ||
               item.payStatus === 4 ||
-              item.refundStatus === 3
+              item.refundStatus == 3
             "
           >
             <!-- 接单 -->
