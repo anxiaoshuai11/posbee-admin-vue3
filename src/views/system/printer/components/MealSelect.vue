@@ -174,7 +174,7 @@
                         assPrintingDTO: {
                             mealAddIds: [],
                             mealRemoveIds: [],
-                            materialIds: this.schemeDetail.materialIds
+                            materialIds: this.schemeDetail.materialIds || []
                         }
                     })
                 })

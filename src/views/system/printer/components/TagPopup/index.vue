@@ -19,7 +19,7 @@
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
                     <b-col lg="4" md="12" sm="12" v-show="activeIndex === 0 || activeIndex === 1">
-                        <Ticket></Ticket>
+                        <Ticket ref="Ticket"></Ticket>
                     </b-col>
                     <b-col lg="12" md="12" sm="12" v-show="activeIndex === 2">
                         <MealSelect ref="MealSelect"></MealSelect>
