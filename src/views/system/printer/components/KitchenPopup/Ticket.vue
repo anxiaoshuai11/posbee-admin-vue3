@@ -284,7 +284,7 @@
                              fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                         </svg>
-                        <div class="orderType-text" :class="setOrderTypeActive(footer)" v-if="orderTypeText">{{orderTypeText}}</div>
+                        <div class="orderType-text" :style="setFontSize(footer.size_1_0)" :class="setOrderTypeActive(footer)" v-if="orderTypeText">{{orderTypeText}}</div>
                     </div>
                     <div class="canvas--footer-printed" :style="setFontSize(footer.size_1_0)"
                          v-if="footer.printerTime || footer.printerName">
