@@ -231,7 +231,7 @@ export const ticketLogic = {
             let changeVal = Number(((Number(val - 50) / 100) + 1).toFixed(2))
             this.ticketConfig[curPart.type][`slider_${language.id}`] = val
 
-            if (language?.code === 'all') {
+            if (language?.code === 'all' || this.defaultLangId === language.id) {
                 if(curPart.size_1_0) {
                     this.ticketConfig[curPart.type].size_1_0 = curPart.default_size_1_0 * changeVal
                 }
