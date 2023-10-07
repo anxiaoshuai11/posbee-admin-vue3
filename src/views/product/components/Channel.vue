@@ -80,7 +80,6 @@ export default {
                 }
                 return item
             })
-           
         }
     },
     mounted() {
@@ -96,7 +95,7 @@ export default {
                 this.channelArr = res
 
                 let allIds = res.map(item => item.list?.map(option => option.id))
-                this.modeSelected = [...allIds[0], ...allIds[1]]
+                this.modeSelected = allIds.length > 1 ? [...allIds[0], ...allIds[1]] : [...allIds[0]]
             })
         },
         channelChangeFun(check, item) {
