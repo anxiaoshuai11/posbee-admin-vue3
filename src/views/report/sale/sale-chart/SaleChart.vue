@@ -53,7 +53,7 @@
                 <span class="table-title px-12">{{ this.$t('orderingSituation') }}</span>
                 <span>({{ this.$t('orderTimeStatistics') }})</span>
             </div>
-            <ColumnAndLine :key="this.random" :data="this.tableData"
+            <ColumnAndLine :key="this.random" :data="this.chartData"
                            :x-axis-data="this.xAxisData"
             />
             <div class="table-title">{{ this.$t('saleList') }}</div>
@@ -152,6 +152,7 @@ export default {
             tableData: [],
             xAxisData: [],
             random: 0,
+            chartData: [],
         }
     },
     methods: {
@@ -187,15 +188,23 @@ export default {
                 orderType: this.mealtype,
                 merchantId: this.merchantDetail.merchantId,
                 orderBy: this.orderBy,
-                pageVO: this.pagination
             }
+            // 不分页获取全部数据渲染图表
             report_sale_chart(data)
+                .then((res) => {
+                    this.chartData = res.saleChartInfoVOList?.list.map((item) => ({
+                        ...item,
+                        time: formatAMPM(item.orderDay, 'yyyy-MM-dd'),
+                        totalAmount: (item.totalAmount/100).toFixed(2)
+                    }))
+                    this.getBeforeTime([formatAMPM(this.datePicker[0], 'yyyy-MM-dd'), formatAMPM(this.datePicker[1], 'yyyy-MM-dd')])
+                    this.random = Math.random()
+                })
+            report_sale_chart({ ...data,pageVO: this.pagination })
                 .then((res) => {
                     this.resultData = res
                     this.getTableData()
-                    this.getBeforeTime([formatAMPM(this.datePicker[0], 'yyyy-MM-dd'), formatAMPM(this.datePicker[1], 'yyyy-MM-dd')])
                     this.total = res.saleChartInfoVOList.total
-                    this.random = Math.random()
                 })
         },
         searchBtnFun() {

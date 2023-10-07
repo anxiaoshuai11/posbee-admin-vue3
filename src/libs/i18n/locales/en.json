@@ -1187,8 +1187,8 @@
   "selectPlease":"Please select ",
   "writePlease":"Please enter ",
   "send":"Send",
-  "threedigitsTips":"Support 3 decimal points; Cannot fill in negative numbers",
-  "editCustomer":"编辑客户",
+  "threedigitsTips":"Support 3 decimal places; Negative numbers cannot be filled",
+  "editCustomer":"Edit  Customer",
   "checkPriceTips":"有指定时间价格未填写，请检查",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
