@@ -69,6 +69,7 @@ export default {
             })
         },
         modeSelected(newVal) {
+            console.log(newVal, '----modeSelected')
             this.channelArr = this.channelArr.map(item => {
                 if (item.list.some(option => newVal.indexOf(option.id) !== -1)) {
                     item.check = true
@@ -80,7 +81,6 @@ export default {
                 }
                 return item
             })
-           
         }
     },
     mounted() {
@@ -96,7 +96,7 @@ export default {
                 this.channelArr = res
 
                 let allIds = res.map(item => item.list?.map(option => option.id))
-                this.modeSelected = [...allIds[0], ...allIds[1]]
+                this.modeSelected = allIds.length > 1 ? [...allIds[0], ...allIds[1]] : [...allIds[0]]
             })
         },
         channelChangeFun(check, item) {

@@ -168,7 +168,7 @@ export const ticketLogic = {
                         if(!this.ticketConfig[key][`default_size_2_${item.id}`]) {
                             this.ticketConfig[key][`default_size_2_${item.id}`] = 28
                         }
-                    }else if(['meal', 'expense'].includes(key)) {
+                    }else if(['meal', 'expense', 'footer'].includes(key)) {
                         if(!this.ticketConfig[key][`size_1_${item.id}`]) {
                             this.ticketConfig[key][`size_1_${item.id}`] = 16
                         }
@@ -196,7 +196,7 @@ export const ticketLogic = {
         selectPartFun(type) {
             const {language} = this
             //需要处理多语言的模块
-            let langKeyList = ['order', 'meal', 'expense']
+            let langKeyList = ['order', 'meal', 'expense', 'footer']
             this.curPart = this.ticketConfig[type]
             this.sliderValue =  this.curPart[`slider_${language.id}`]
             if(!langKeyList.includes(type)) {
@@ -227,11 +227,11 @@ export const ticketLogic = {
                 return
             }
             //需要处理多语言的模块
-            let langKeyList = ['merchant', 'order', 'meal', 'expense']
+            let langKeyList = ['merchant', 'order', 'meal', 'expense', 'footer']
             let changeVal = Number(((Number(val - 50) / 100) + 1).toFixed(2))
             this.ticketConfig[curPart.type][`slider_${language.id}`] = val
 
-            if (language?.code === 'all') {
+            if (language?.code === 'all' || this.defaultLangId === language.id) {
                 if(curPart.size_1_0) {
                     this.ticketConfig[curPart.type].size_1_0 = curPart.default_size_1_0 * changeVal
                 }

@@ -1188,6 +1188,8 @@
     "writePlease":"请填写",
     "send": "发送",
     "threedigitsTips":"支持3位小数点；不能填写负数",
+    "editCustomer":"编辑客户",
+    "checkPriceTips":"有指定时间价格未填写，请检查",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",

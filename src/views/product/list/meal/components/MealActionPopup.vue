@@ -101,6 +101,10 @@ export default {
                         if(newVal.copy){
                             res.extendList = []
                             res.printerNums = []
+                            res.mealSpecificationList = res.mealSpecificationList.map(item => {
+                                delete item.id
+                                return item
+                            })
                         }
                     })
                 }

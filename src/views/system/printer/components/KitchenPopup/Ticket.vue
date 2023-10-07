@@ -284,7 +284,10 @@
                              fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                         </svg>
-                        <div class="orderType-text" :class="setOrderTypeActive(footer)" v-if="orderTypeText">{{orderTypeText}}</div>
+                        <div class="orderType-text" :class="setOrderTypeActive(footer)" v-if="orderTypeList.length>0">
+                            <span v-for="(way, index) in orderTypeList" :key="index"
+                                  :style="setFontSize(footer[`size_2_${way.id}`])"> {{way.label}}</span>
+                        </div>
                     </div>
                     <div class="canvas--footer-printed" :style="setFontSize(footer.size_1_0)"
                          v-if="footer.printerTime || footer.printerName">

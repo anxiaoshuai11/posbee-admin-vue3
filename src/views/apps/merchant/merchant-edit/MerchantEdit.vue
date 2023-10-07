@@ -322,7 +322,7 @@ export default {
                 businessTime: JSON.stringify(businessTimeList),
                 updateBusinessInfoDTO: {
                     availableType: limitTmeType.availableType,
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.$router.currentRoute.params.id,
                     // reservationInterval: ''
                     type: 1,
                     updateBusinessTime: {
@@ -341,7 +341,7 @@ export default {
                 businessTime: JSON.stringify(businessTimeList),
                 updateBusinessInfoDTO: {
                     availableType: limitTmeType.availableType,
-                    merchantId: this.userInfo.merchantId,
+                    merchantId: this.$router.currentRoute.params.id,
                     // reservationInterval: ''
                     type: 1,
                     updateBusinessTime: {

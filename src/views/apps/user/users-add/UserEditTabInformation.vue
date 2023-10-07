@@ -94,7 +94,7 @@
                         <!-- 展示标签 -->
                         <div class="d-flex align-items-center mt-2" v-if="form.tagList.length">
                             <div class="color333 ml-50 mr-1">已选择</div>
-                            <draggable animation="300" dragClass="dragClass" ghostClass="ghostClass"
+                            <draggable v-model="selectedTags" animation="300" dragClass="dragClass" ghostClass="ghostClass"
                                 chosenClass="chosenClass" @end="(val) => onEnd(val)">
                                 <el-tag v-for="(tag, index) in selectedTags" :key="index" closable class="mx-8"
                                     @close="deleteTags(tag)">
@@ -151,6 +151,9 @@ export default {
         this.getTagCategoryList()
     },
     methods: {
+        onEnd(){
+            this.form.tagList = this.selectedTags.map(item => item.value)
+        },
         getTagCategoryList() {
             get_tag_category({
                 merchantId: this.userInfo.merchantId
@@ -193,7 +196,6 @@ export default {
                 }
             })
         },
-        onEnd() { },
         deleteTags(tag) {
             this.showCascader = false
             this.form.tagList.splice(this.form.tagList.indexOf(tag.value), 1);
@@ -212,7 +214,6 @@ export default {
                 }
                 this.selectedTags.push(obj)
             })
-
         },
         handleRemove(tag) {
             this.$nextTick(() => {

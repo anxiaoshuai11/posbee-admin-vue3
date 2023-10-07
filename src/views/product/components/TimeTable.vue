@@ -19,7 +19,7 @@
                 <b-th rowspan="999" v-if="item.dateOfWeek === 'day' && index === 0">{{$t('everyDay')}}</b-th>
                 <b-th :rowspan="item.rowspan || 1" v-if="showWeekFun(item)">{{item.title}}</b-th>
                 <b-td>{{item.startTime | formatAMPM('hh:mm AM/PM')}} - {{item.endTime | formatAMPM('hh:mm AM/PM')}}</b-td>
-                <b-td v-if="showPrice">{{item.price ? `$ ${Number(item.price) || ''}` : ''}}</b-td>
+                <b-td v-if="showPrice">{{ `$ ${Number(item.price)}`}}</b-td>
                 <b-th rowspan="999" v-if="index === 0">
                     <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="$emit('edit')">{{$t('edit')}}</b-button>
                     <b-button variant="flat-primary" class="p-0 ws-noWrp ml-40" @click="$emit('delete')">

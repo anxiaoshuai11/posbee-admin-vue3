@@ -219,10 +219,10 @@ export default {
                     } else if (item.repertoryType === 3) {
                         item.usableSaleNum = item.repertoryNum = this.$t('outOfStock')
                     }
-                    //单规格，或者最大最小值相等时
-                    if (item.priceStrategyType === 1 || item.minPrice === item.maxPrice) {
+                    //单规格
+                    if (item.priceStrategyType === 1) {
                         item.priceRange = `$${Number(item.basePrice) / 100}`
-                    } else {
+                    } else { // 多规格
                         item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
                     }
                     return item
