@@ -129,7 +129,7 @@
                                                     <validation-provider #default="{ errors }" :name="$t('taxRate')"
                                                         :vid="String(item.dineInRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
-                                                            <b-form-input id="dineInRate" type="number"
+                                                            <b-form-input id="dineInRate" type="number" step="0.0001"
                                                                 v-model="item.dineInRate" />
                                                         </b-input-group>
                                                         <small class="text-danger">{{ errors[0] }}</small>
@@ -139,7 +139,7 @@
                                                     <validation-provider #default="{ errors }" :name="$t('taxRate')"
                                                         :vid="String(item.pickupRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
-                                                            <b-form-input id="pickupRate" type="number"
+                                                            <b-form-input id="pickupRate" type="number" step="0.0001"
                                                                 v-model="item.pickupRate" />
                                                         </b-input-group>
                                                         <small class="text-danger">{{ errors[0] }}</small>
@@ -149,7 +149,7 @@
                                                     <validation-provider #default="{ errors }" :name="$t('taxRate')"
                                                         :vid="String(item.deliveryRate)" rules="required|threedigits">
                                                         <b-input-group append="%" class="input-group-merge">
-                                                            <b-form-input id="deliveryRate" v-model="item.deliveryRate" />
+                                                            <b-form-input id="deliveryRate" v-model="item.deliveryRate" step="0.0001" />
                                                         </b-input-group>
                                                         <small class="text-danger">{{ errors[0] }}</small>
                                                     </validation-provider>
