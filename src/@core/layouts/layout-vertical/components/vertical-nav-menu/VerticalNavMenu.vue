@@ -94,8 +94,11 @@ export default {
 	},
 	computed: {
 		...mapState("user", ["visitToken", "userInfo", "switchPermission"]),
+		...mapState("menu", ["meuns"]),
 		navMenuItems() {
-			return this.$store.state.menu.meuns.filter((item) => {
+			const {meuns,switchPermission} = this
+			return meuns.map((m) => {
+				let item = Object.assign({}, m)
 				//如果是静默登录，则直接显示店铺的详情页面
 				if (this.visitToken && item.title === "Merchant") {
 					item.route = "apps-merchant-view";
@@ -103,24 +106,25 @@ export default {
 				switch (item.title) {
 					case "waitAndReservation":
 						if (
-							this.switchPermission.reservation === 0 &&
-							this.switchPermission.waitList === 0
+							switchPermission &&
+							switchPermission.reservation === 0 &&
+							switchPermission.waitList === 0
 						) {
 							item.title = `${item.title}(unopened)`;
 						}
 						break;
 					case "menu":
-						if (this.switchPermission.onlineOrdering === 0) {
+						if (switchPermission && switchPermission.onlineOrdering === 0) {
 							item.title = `${item.title}(unopened)`;
 						}
 						break;
 					case "order":
-						if (this.switchPermission.onlineOrdering === 0) {
+						if (switchPermission && switchPermission.onlineOrdering === 0) {
 							item.title = `${item.title}(unopened)`;
 						}
 						break;
 				}
-				return true;
+				return item;
 			});
 		},
 	},
