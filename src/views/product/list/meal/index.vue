@@ -227,6 +227,7 @@ export default {
                     }
                     return item
                 })
+                console.log(JSON.stringify(this.tableData))
             })
         },
         resetFun() {

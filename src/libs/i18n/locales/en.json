@@ -1187,7 +1187,7 @@
   "selectPlease":"Please select ",
   "writePlease":"Please enter ",
   "send":"Send",
-  "threedigitsTips":"Please enter 1~3 decimal positive real number",
+  "threedigitsTips":"Support 3 decimal points; Cannot fill in negative numbers",
   "editCustomer":"编辑客户",
   "checkPriceTips":"有指定时间价格未填写，请检查",
   "placeholder": {
