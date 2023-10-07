@@ -142,7 +142,6 @@ export default {
             this.$emit('update:availableType', this.limitTmeType.availableType)
         },
         checkPrice(value) {
-            console.log(value, '???')
             return new Promise((resolve, reject) => {
                 let error = {
                     check: true,
@@ -150,7 +149,7 @@ export default {
                 }
                 error.check = value.every(item => {
                     if (!item.price) {
-                        error.msg = '有指定时间价格未填写，请检查'
+                        error.msg = this.$t('checkPriceTips')
                         return false
                     }
                     return true

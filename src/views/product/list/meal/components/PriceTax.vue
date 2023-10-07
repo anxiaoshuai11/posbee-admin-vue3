@@ -203,7 +203,7 @@ export default {
             let list = this.timeTable.map(item => {
                 return {
                     ...item,
-                    price: item.price ? parseInt(Number(item.price) * 100) : undefined
+                    price: item.price === '0' ? 0 : parseInt(Number(item.price) * 100)
                 }
             })
             let priceStrategyJson = JSON.stringify({
