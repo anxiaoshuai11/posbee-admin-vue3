@@ -147,10 +147,11 @@
             },
             deleteFun(val, index) {
                 const {actionPopup} = this
-                //是编辑且当前的item有id，表示是服务端返回的,isDelete改为1
+                //是编辑且当前的item有id，表示是服务端返回的,isDelete改为1, 价格乘以100
                 if(actionPopup.id && val?.id) {
                     this.deleteList.push({
                         ...val,
+                        price: val.price * 100,
                         isDelete: 1
                     })
                 }
