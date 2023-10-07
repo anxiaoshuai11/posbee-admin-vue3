@@ -88,7 +88,7 @@ export default {
       }
       getMerchantDetail({ merchantId}).then((res) => {
           this.userData = res
-          this.$store.commit('user/SET_MERCHANT_DETAIL', res)
+          // this.$store.commit('user/SET_MERCHANT_DETAIL', res)
         }
       )
     },
