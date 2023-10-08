@@ -60,7 +60,11 @@ export default {
   },
   mounted() {
     this.getCustomerDetail()
+    this.$bus.$on('customerDetail', this.getCustomerDetail)
     this.getTagCategoryList()
+  },
+  beforeDestroy(){
+    this.$bus.$off('customerDetail')
   },
   methods: {
     getCustomerDetail() {

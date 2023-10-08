@@ -54,7 +54,7 @@
                         <div class="mealPrice" v-if="meal.mealPrice" :style="setFontSize(meal.size_1_0)">$30.99</div>
                     </div>
                     <div class="canvas--mealWrp-other" v-if="meal.mealName" :style="setFontSize(meal.size_1_0)">
-                        <span>Large + No Veg + 1* </span>
+                        <span>Large + 1* </span>
                         <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName}}</span>
                     </div>
                     <div v-if="meal.mealNote" :style="setFontSize(meal.size_1_0)">Note：no spice</div>

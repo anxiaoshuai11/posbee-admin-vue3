@@ -273,7 +273,7 @@ export default {
                             showSubmitLoading(false)
                             hideModal()
                             this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
-                            this.$parent.$parent.getOrderList()
+                            this.$bus.$emit('updateOrderList')
                             this.onClose()
                         }).catch(err => {
                             showSubmitLoading(false)

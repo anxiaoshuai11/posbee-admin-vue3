@@ -53,11 +53,10 @@ export default {
                         type: 'value',
                         name: this.$t('orderAmount'),
                         min: 0,
-                        max: 10000,
                         axisLabel: {
                             formatter: (value) => {
                                 if (value < 1000) {
-                                    return `${value} 元`
+                                    return `${value} `
                                 } else {
                                     return `${(value / 1000).toFixed(1)} k`
                                 }
