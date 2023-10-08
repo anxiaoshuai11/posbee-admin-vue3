@@ -277,7 +277,7 @@ export default {
           order_status_update(data).then((res) => {
             showSubmitLoading(false);
             this.$message.success();
-            this.$parent.getOrderList();
+            this.$bus.$emit('updateOrderList')
             hideModal();
           });
         },
@@ -300,7 +300,7 @@ export default {
           order_status_update(data).then((res) => {
             showSubmitLoading(false);
             this.$message.success();
-            this.$parent.getOrderList();
+            this.$bus.$emit('updateOrderList')
             hideModal();
           });
         },
