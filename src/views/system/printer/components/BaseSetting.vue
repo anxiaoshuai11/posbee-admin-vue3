@@ -358,6 +358,8 @@
                 this.diningStyle = diningStyleOption.filter(item => {
                     return newVal.dingStyleIds.includes(item.value)
                 })
+                //获取ticket样式的就餐方式多语言配置
+                this.$store.dispatch('printer/languageDetailMapKey',  this.diningStyle[0].value)
                 this.cueTone = newVal.extendJson.cueTone
                 this.copies = newVal.extendJson.copies
                 this.receiptIds = newVal.extendJson.receiptIds
@@ -468,9 +470,13 @@
             selectableFun() {
                 return !this.diningStyleDisabled
             },
-            diningStyleSelectFun() {
+            diningStyleSelectFun(val) {
                 if(this.diningStyleDisabled) {
                     this.diningStyle = [...diningStyleOption]
+                }
+                if(val[0].value) {
+                    //获取ticket样式的就餐方式多语言配置
+                    this.$store.dispatch('printer/languageDetailMapKey', val[0].value)
                 }
             },
             pictureModeChange(val) {

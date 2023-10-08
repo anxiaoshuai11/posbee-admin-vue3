@@ -82,11 +82,11 @@ export default {
             })
         },
         //获取商家的配置的多语言信息
-        languageDetailMapKey({commit}) {
+        languageDetailMapKey({commit}, keyId=2) {
             return new Promise((resolve, reject) => {
                 let params = {
                     //需要配置多语言的字段id
-                    keyId: 2,
+                    keyId,
                     //字段类型 1:菜单 2:菜单分组 3:餐品名称 4:餐品描述 5:餐品规格 6:口味加料库 7:口味加料库-选项 8:就餐方式 9:快速备注
                     keyType: 8,
                     merchantId: $store.state.user.merchantDetail.merchantId
