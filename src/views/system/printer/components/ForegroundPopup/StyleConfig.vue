@@ -25,7 +25,7 @@
                                 v-model="price0"
                                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                                 label="label"
-                                :options="priceOption"
+                                :options="hideMealPriceOption"
                                 :placeholder="$t('mealPriceOf0')"
                                 :clearable="false"
                                 @input="mealPriceChangeFun"
@@ -49,7 +49,7 @@
     import Meal from '../StyleConfig/Meal'
     import Order from '../StyleConfig/Order'
     import Footer from '../StyleConfig/Footer'
-    import {fontOption, priceOption} from '@/dictionary/printer'
+    import {fontOption, hideMealPriceOption} from '@/dictionary/printer'
     import {mapState} from 'vuex'
 
     export default {
@@ -62,10 +62,10 @@
         },
         data() {
             this.fontOption = fontOption
-            this.priceOption = priceOption
+            this.hideMealPriceOption = hideMealPriceOption
             return {
                 font: fontOption[0],
-                price0: priceOption[0],
+                price0: hideMealPriceOption[0],
             }
         },
         computed: {
@@ -84,7 +84,7 @@
                         return
                     }
                     this.font = fontOption.find(item => item.value === newVal.ticketConfig.other.font)
-                    this.price0 = priceOption.find(item => item.value === newVal.ticketConfig.other.showMealPrice0)
+                    this.price0 = hideMealPriceOption.find(item => item.value === newVal.ticketConfig.other.showMealPrice0)
                 },
                 deep: true
             }

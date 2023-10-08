@@ -31,7 +31,6 @@ export default {
             },
             set(newVal) {
                 this.showTipCallBack = this.infoData.info
-                console.log(this.showTipCallBack, '>>>>>>>>>>>>showTipCallBack', this.infoData.info);
                 this.$store.commit('order/SET_infoData_POPUP', { visible: newVal })
             }
         }

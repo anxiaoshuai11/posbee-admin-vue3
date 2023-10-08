@@ -420,11 +420,9 @@ export default {
             }
             refund_retry(data).then(res => {
                 this.refundCallBackInfo = res
-                console.log(res, 'cshi1');
                 this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res })
             }).catch(err => {
                 this.refundCallBackInfo = err
-                console.log(err, 'cshi1');
                 this.$store.commit('order/SET_infoData_POPUP', { visible: false })
             })
         },

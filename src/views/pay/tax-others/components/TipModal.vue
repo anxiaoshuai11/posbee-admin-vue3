@@ -91,7 +91,6 @@ export default {
                 let pickupTip = new Map()
                 let deliveryTip = new Map()
                 let table = JSON.parse(JSON.stringify(this.tipTable))
-                console.log(table, '===========================table');
                 table.map((v, i) => {
                     if (v.options == this.$t('noTip')) {
                         v.options = "noTip"

@@ -204,7 +204,6 @@ export default {
                 let cdom = this.$refs.cropper;
                 let w = cdom.trueWidth;
                 let h = cdom.trueHeight;
-                console.log('====', w, h)
                 if (w > h) {
                     this.autoCropWidth = Math.round(h * 3 / 2)
                     this.autoCropHeight = h

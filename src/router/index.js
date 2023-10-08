@@ -51,7 +51,6 @@ const routes = [
   },
 ]
 
-console.log(routes.length)
 
 const router = new VueRouter({
   mode: 'history',
@@ -64,16 +63,6 @@ const router = new VueRouter({
 
 router.beforeEach((to, _, next) => {
   const { user } = store.state
-
-  //
-  // if (to.meta.hasOwnProperty('breadcrumb')) {
-  //   to.meta.breadcrumb.forEach(item => {
-  //     item.text = i18n.t(item.text)
-  //   })
-  // }
-  // if (to.meta.hasOwnProperty('pageTitle')) {
-  //   to.meta.pageTitle = i18n.t(to.meta.pageTitle)
-  // }
 
   if (noAuthRoute.includes(to.name)) {
     next()
