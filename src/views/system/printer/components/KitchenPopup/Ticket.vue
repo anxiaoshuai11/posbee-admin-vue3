@@ -322,7 +322,7 @@
                 //当前选中的模块
                 curPart: null,
                 //小票的配置
-                ticketConfig: kitchenTicket,
+                ticketConfig: JSON.parse(JSON.stringify(kitchenTicket)),
                 //小票需要现实的语言
                 ticketLanguage: [],
             }
