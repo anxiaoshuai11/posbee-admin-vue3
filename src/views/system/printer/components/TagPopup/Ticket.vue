@@ -80,7 +80,7 @@
                 //当前选中的模块
                 curPart: null,
                 //小票的配置
-                ticketConfig: tagTicket,
+                ticketConfig: JSON.parse(JSON.stringify(tagTicket)),
                 //小票需要现实的语言
                 ticketLanguage: [],
                 //默认语言

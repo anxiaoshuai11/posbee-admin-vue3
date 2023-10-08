@@ -94,6 +94,7 @@
                     params.languageIds = JSON.stringify(params.languageIds)
                     params.ticketConfig = JSON.stringify(ticket)
                     params.extendJson = JSON.stringify(params.extendJson || {})
+
                     printing_create(params).then(res => {
                         this.$bus.$emit('productPrintingList')
                         this.$message.success()
