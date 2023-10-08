@@ -41,9 +41,9 @@
                     <div class="canvas--order--way">
                         <div v-show="order.orderSort" :style="setFontSize(order.size_2_0)">#1</div>
                         <div v-show="order.ticketNum" :style="setFontSize(order.size_2_0)">DE001</div>
-                        <div class="text-right word-break" v-show="order.orderType">
-                            <span v-for="(way, index) in orderTypeList" :key="index"
-                                  :style="setFontSize(order[`size_2_${way.id}`])"> {{way.label}}</span>
+                        <div class="text-right" v-show="order.orderType">
+                            <div v-for="(way, index) in orderTypeList" :key="index"
+                                  :style="setFontSize(order[`size_2_${way.id}`])"> {{way.label}}</div>
                         </div>
                     </div>
                     <div class="canvas--order--channel">
@@ -460,7 +460,7 @@
                 font-size: 28px;
                 font-weight: bold;
                 display: grid;
-                grid-template-columns: 33.33% 33.33% 33.33%;
+                grid-template-columns: 32.5% 32.5% 35%;
                 font-family: DIN-Bold;
             }
 
