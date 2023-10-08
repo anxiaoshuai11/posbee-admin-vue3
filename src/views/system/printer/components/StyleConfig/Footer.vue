@@ -164,9 +164,6 @@
             },
             receiptImageObj: {
                 handler(newVal, oldVal) {
-                    if(JSON.stringify(newVal) === JSON.stringify(oldVal)) {
-                        return
-                    }
                     this.$bus.$emit('updateTicketConfig', 'footer', {
                         ticketImage: newVal.checked,
                         imageUrl: newVal.imageUrl,
@@ -184,9 +181,6 @@
             },
             bottomTextObj: {
                 handler(newVal, oldVal) {
-                    if(JSON.stringify(newVal) === JSON.stringify(oldVal)) {
-                        return
-                    }
                     this.$bus.$emit('updateTicketConfig', 'footer', {
                         bottomText: newVal.checked,
                         bottomTextInstructions:  newVal.instructions
