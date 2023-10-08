@@ -81,7 +81,7 @@
 
                 <!-- Header: Personal Info -->
                 <div class="d-flex mt-2">
-                    <feather-icon icon="TagIcon" size="19" />
+                    <!-- <feather-icon icon="TagIcon" size="19" /> -->
                     <!--Customer Tags-->
                     <h4 class="mb-0 ml-50">{{ $t('customerTags') }}</h4>
                 </div>
@@ -226,9 +226,9 @@ export default {
                         this.$message.success()
                         showSubmitLoading(false)
                         if (curPage.includes('list')) {
-                            this.$parent.getCustomerList()
+                            this.$bus.$emit('customerList')
                         } else {
-                            this.$parent.$parent.getCustomerDetail()
+                            this.$bus.$emit('customerDetail')
                         }
                         hideModal()
                     })
