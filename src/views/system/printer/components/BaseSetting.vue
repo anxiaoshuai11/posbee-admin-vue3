@@ -440,7 +440,7 @@
                         merchantId: this.merchantDetail.merchantId,
                         name: this.schemeName,
                         type: this.schemeType?.value,
-                        // printerType: 1,
+                        printerType: this.schemeType?.value,
                         printerIp: this.schemeDetail.printerIp
                     }
                     //保存数据

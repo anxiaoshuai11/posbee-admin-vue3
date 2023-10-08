@@ -31,6 +31,7 @@ export const printerPopup = {
                 }
                 if(!this.submitParams?.ticketConfig) {
                     this.$message.error(this.$t('getRConfigFail'))
+                    this.testLoading = false
                     return
                 }
                 let params = {
@@ -43,7 +44,6 @@ export const printerPopup = {
                         testPrinterInfo: this.$refs['Ticket'].getTestPrinterInfoFun()
                     })
                 }
-
                 order_test_print_receipt(params).then((res) => {
                     if(res) {
                         this.queryTestPrintResult()
@@ -71,9 +71,10 @@ export const printerPopup = {
                             return
                         }
                         //打印成功
-                        this.testLoading = false
                         this.$message.success()
                         interval && clearInterval(interval)
+                    }).finally(() => {
+                        this.testLoading = false
                     })
                 }
             }, 2000)
