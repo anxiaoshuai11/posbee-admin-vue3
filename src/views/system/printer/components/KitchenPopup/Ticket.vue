@@ -238,22 +238,25 @@
                 </svg>
                 <div class="canvas--payWrp" :class="activeFun(pay)" @click="selectPartFun('pay')">
                     <div class="canvas--payWrp--item" v-show="pay.orderSn" :style="setFontSize(pay[`size_1_${defaultLangId}`])">
-                        <div v-if="defaultLangId === en_id">Order Number</div>
-                        <div v-else-if="defaultLangId === zh_hans_id">订单号</div>
+                        <div v-if="defaultLangId === zh_hans_id">订单号</div>
                         <div v-else>Order Number</div>
                         <div class="text-right">202212310835001</div>
                     </div>
                     <div class="canvas--payWrp--item" v-show="pay.payStatus" :style="setFontSize(pay[`size_1_${defaultLangId}`])">
-                        <div v-if="defaultLangId === en_id">Payment Status</div>
-                        <div v-else-if="defaultLangId === zh_hans_id">支付状态</div>
+                        <div v-if="defaultLangId === zh_hans_id">支付状态</div>
                         <div v-else>Payment Status</div>
-                        <div class="text-right">Paid</div>
+                        <div class="text-right">
+                            <span v-if="defaultLangId === zh_hans_id">已支付</span>
+                            <span v-else>Paid</span>
+                        </div>
                     </div>
                     <div class="canvas--payWrp--item" v-show="pay.payType" :style="setFontSize(pay[`size_1_${defaultLangId}`])">
-                        <div v-if="defaultLangId === en_id">Payment Method</div>
-                        <div v-else-if="defaultLangId === zh_hans_id">支付方式</div>
+                        <div v-if="defaultLangId === zh_hans_id">支付方式</div>
                         <div v-else>Payment Method</div>
-                        <div class="text-right">CardPointe</div>
+                        <div class="text-right">
+                            <span v-if="defaultLangId === zh_hans_id">信用卡支付</span>
+                            <span v-else>CardPointe</span>
+                        </div>
                     </div>
                     <svg v-if="pay.barCode" class="bar-code" xmlns="http://www.w3.org/2000/svg" width="380" height="74"
                          viewBox="0 0 380 74" fill="none">
