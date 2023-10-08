@@ -1189,7 +1189,7 @@
   "send":"Send",
   "threedigitsTips":"Support 3 decimal places; Negative numbers cannot be filled",
   "editCustomer":"Edit  Customer",
-  "checkPriceTips":"有指定时间价格未填写，请检查",
+  "checkPriceTips":"Please check the price of the specified time",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
