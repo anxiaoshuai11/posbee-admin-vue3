@@ -57,9 +57,16 @@ export default {
         copyFun() {
             if (this.$permissionIntercept(this.$route.name)) return
             let base = 'https://wait.fronttab.com'
-            if(process.env.NODE_ENV !== 'production') {
-               let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
-                if(obj) {
+            // if(process.env.NODE_ENV !== 'production') {
+            //    let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
+            //     if(obj) {
+            //         base = obj.origin
+            //     }
+            // }
+            if (process.env.NODE_ENV !== 'production') {
+                let env = process.env.NODE_ENV === "development" ? "pre" : process.env.NODE_ENV
+                let obj = domainNameList.find(item => item.env === env)
+                if (obj) {
                     base = obj.origin
                 }
             }
