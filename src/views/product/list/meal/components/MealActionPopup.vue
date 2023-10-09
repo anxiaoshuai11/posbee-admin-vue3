@@ -143,7 +143,7 @@ export default {
 
                 //判度价格税中是否有未填写的价格
                 let priceTaxForm = this.$refs.PriceTax.priceTaxForm
-                if (priceTaxForm.assMealDTO.mealSpecificationList.some(item => !item.price)) {
+                if (priceTaxForm.assMealDTO.mealSpecificationList.some(item => item.price === undefined)) {
                     this.$message.error(`${this.$t('enterMealPriceTips')}`)
                     return
                 }

@@ -216,7 +216,7 @@ export default {
                 specificationList = mealSpecificationList.map(item => {
                     return {
                         ...item,
-                        price: item.price ? Number(item.price) * 100 : undefined
+                        price: item.price === "" ? undefined : item.price === 0 ? 0 : Number(item.price) * 100
                     }
                 })
             }
