@@ -69,7 +69,6 @@ export default {
             })
         },
         modeSelected(newVal) {
-            console.log(newVal, '----modeSelected')
             this.channelArr = this.channelArr.map(item => {
                 if (item.list.some(option => newVal.indexOf(option.id) !== -1)) {
                     item.check = true

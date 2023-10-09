@@ -1190,6 +1190,7 @@
     "threedigitsTips":"支持3位小数点；不能填写负数",
     "editCustomer":"编辑客户",
     "checkPriceTips":"有指定时间价格未填写，请检查",
+    "enterMealPriceTips":"餐品中有部分餐品没有填写价格，请输入餐品价格",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
