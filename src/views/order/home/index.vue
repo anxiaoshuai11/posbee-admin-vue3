@@ -43,6 +43,7 @@
                         base = obj.origin
                     }
                 }
+                console.log(process.env, '===env', domainNameList)
                 const url = `${base}/product/pos/home/home?mid=${this.merchantDetail.mid}`;
                 this.$copyText(url)
                     .then((res) => {
