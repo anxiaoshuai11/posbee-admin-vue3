@@ -7,7 +7,7 @@
         </b-form-group>
         <!--单规格-->
         <b-row v-if="priceStrategyType === 1" class="px-40 mx-0">
-            <b-col lg="2" md="6" sm="12">
+            <b-col lg="7" md="7" sm="12">
                 <validation-provider #default="{ errors }" :name="$t('cost')" rules="required">
                     <b-input-group prepend="$" append="" class="input-group-merge">
                         <b-form-input type="number" @keydown="(event) => keyDownFun(event, basePrice)" v-model="basePrice"
@@ -46,7 +46,7 @@
         </b-row>
         <!--指定时间价格-->
         <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
-            <b-col lg="3" md="12" sm="12" class="d-flex align-items-center">
+            <b-col lg="7" md="7" sm="12" class="d-flex align-items-center">
                 <div class="mr-20 ws-noWrp">{{ $t('basePrice') }}</div>
                 <validation-provider #default="{ errors }" :name="$t('cost')" rules="required">
                     <b-input-group prepend="$" append="" class="input-group-merge">
@@ -58,7 +58,7 @@
             </b-col>
         </b-row>
         <b-row v-if="priceStrategyType === 3" class="mt-32 px-40 mx-0">
-            <b-col lg="7" md="12" sm="12">
+            <b-col lg="8" md="12" sm="12">
                 <div class="d-flex align-items-center">
                     <div>{{ $t('timeAvaliable') }}</div>
                     <b-button v-show="!timeTable.length" style="min-width: 200px;" class="ml-20" variant="outline-primary"

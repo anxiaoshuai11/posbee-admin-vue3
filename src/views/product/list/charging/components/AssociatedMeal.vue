@@ -2,13 +2,13 @@
     <div class="default-card p-40 mt-12">
         <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('relatedItems')}}</div>
         <b-row>
-            <b-col lg="6" md="12" sm="12">
+            <b-col lg="8" md="12" sm="12">
                 <b-table
                     v-show="sortList.length"
                     ref="dragTable"
                     class="border-e6e6e6 w-100"
                     :items="sortList"
-                    responsive="lg"
+                    responsive
                     :fields="tableColumns"
                     show-empty
                     primary-key="id"
