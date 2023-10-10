@@ -11,7 +11,7 @@
         <div class="default-card">
             <b-form class="px-40 pt-20">
                 <b-row>
-                    <b-col col="12" xl="7" lg="9" md="12">
+                    <b-col cols="12" xl="7" lg="9" md="12">
                         <!--时间-->
                         <b-form-group :label="$t('dayTime')" label-for="input-default" class="xs-dis-none">
                             <ShortcutDatePicker ref="shortcutDatePicker" :date-picker.sync="datePicker" :shortcuts="shortcuts"/>
