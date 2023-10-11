@@ -63,7 +63,7 @@ export default {
                 return
             }
             // this.channelSelected = channelList[0].isChange ? channelList[0].changeChannelOrderingId : null
-            let modeArr = channelList[0].child.filter(item => item.isChange)
+            let modeArr = channelList.flatMap(item => item.child.filter(v => v.isChange))
             this.modeSelected = modeArr.map(item => {
                 return item.changeChannelOrderingId
             })
@@ -94,8 +94,7 @@ export default {
             menu_channel(this.merchantDetail.merchantId).then(res => {
                 this.channelArr = res
 
-                let allIds = res.map(item => item.list?.map(option => option.id))
-                this.modeSelected = allIds.length > 1 ? [...allIds[0], ...allIds[1]] : [...allIds[0]]
+                this.modeSelected = res.flatMap(item => item.list?.map(option => option.id))
             })
         },
         channelChangeFun(check, item) {
