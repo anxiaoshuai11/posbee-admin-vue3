@@ -9,7 +9,8 @@ export const ticketLogic = {
         return {
             //默认语言
             defaultLangId: null,
-            defaultLangCode: null
+            defaultLangCode: null,
+            selectLandId: null
         }
     },
     computed: {
@@ -44,6 +45,10 @@ export const ticketLogic = {
         },
         zh_hans_id() {
             let obj = this.ticketLanguage.find(item => item.code === 'zh_hans')
+            return obj ? obj.id : 0
+        },
+        diy_id() {
+            let obj = this.ticketLanguage.find(item => item.code === 'diy')
             return obj ? obj.id : 0
         },
         english() {
@@ -99,6 +104,14 @@ export const ticketLogic = {
                 }
             })
             return list
+        },
+        //当默认语言是自定义并且选择英语
+        defDiyAndSelectEn() {
+            return this.defaultLangId === this.diy_id && this.selectLandId === this.en_id ? this.en_id : this.defaultLangId
+        },
+        //当默认语言是自定义需要选择英语或者自定义都可以进行改变
+        defDiyAndSelectEnOrDiy() {
+            return this.defaultLangId === this.diy_id && (this.selectLandId === this.diy_id || this.selectLandId === this.en_id) ? this.selectLandId : this.en_id
         }
     },
     mounted() {
@@ -195,6 +208,7 @@ export const ticketLogic = {
         },
         selectPartFun(type) {
             const {language} = this
+            this.selectLandId = language.id
             //需要处理多语言的模块
             let langKeyList = ['order', 'meal', 'expense', 'footer', 'pay']
             this.curPart = this.ticketConfig[type]
