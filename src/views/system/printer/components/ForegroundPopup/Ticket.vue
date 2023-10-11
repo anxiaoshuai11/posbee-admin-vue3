@@ -151,7 +151,6 @@
                     @click="selectPartFun('expense')"
                     v-if="expense.showPart"
                     >
-                    {{expense_diy_id}}-{{expense[`size_1_${expense_diy_id}`]}}-{{}}
                     <div class="canvas--expense--item" v-show="expense.discountAmount">
                         <div v-if="defaultLangCode === 'zh_hans'">
                             <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">积分抵现 </span>

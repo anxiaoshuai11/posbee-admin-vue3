@@ -50,7 +50,7 @@ export const ticketLogic = {
         },
         expense_diy_id() {
             let obj = this.ticketLanguage.find(item => item.code === 'diy')
-            return this.en_id ? this.en_id : obj.id
+            return this.en_id ? this.en_id : (obj ? obj.id : 0)
         },
         english() {
             let obj = this.selectLanguageList.find(item => item.code === 'en')
@@ -176,7 +176,6 @@ export const ticketLogic = {
                     }else if(key === 'expense' && ['diy', 'en'].includes(item.code)) {
                         //英文的字号等于diy的字号
                         let langCode = item.code === 'en' ? 'diy' : 'en'
-                        console.log("this.selectLanguageList==",  this.selectLanguageList)
                         let obj = this.selectLanguageList.find(diy => diy.code === langCode)
 
                         if(!this.ticketConfig[key][`size_1_${item.id}`]) {
