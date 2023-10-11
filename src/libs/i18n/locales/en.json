@@ -756,7 +756,7 @@
   "refundWay": "Refund method",
   "refundNumber": "Refund order number",
   "preOrderSet": "Online order pre-ordering configuration",
-  "supportPreOrder": "Support for configuring tax, tip, packaging fees, and other fees.",
+  "supportPreOrder": "Support for placing orders in advance",
   "preOrderTip": "If enabled, customers can place orders up to one week in advance. If disabled, orders can only be placed during business hours.",
   "consignee": "Recipient",
   "pendingOrder": "Needs Approval",

@@ -1,7 +1,7 @@
 <template>
     <b-table-simple
         class="w-100 mb-0 border-e6e6e6 mt-16"
-        responsive="lg"
+        responsive
         show-empty
         primary-key="id"
         :empty-text="$t('tableNoData')"
@@ -22,7 +22,7 @@
                 <b-td v-if="showPrice">{{ `$ ${Number(item.price)}`}}</b-td>
                 <b-th rowspan="999" v-if="index === 0">
                     <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="$emit('edit')">{{$t('edit')}}</b-button>
-                    <b-button variant="flat-primary" class="p-0 ws-noWrp ml-40" @click="$emit('delete')">
+                    <b-button variant="flat-primary" class="p-0 ws-noWrp ml-20" @click="$emit('delete')">
                         {{$t('delete')}}
                     </b-button>
                 </b-th>
