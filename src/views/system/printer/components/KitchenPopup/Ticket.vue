@@ -106,7 +106,7 @@
                                 <div class="modifier">
                                     <span :style="setFontSize(meal.size_1_0)">+1* </span>
                                     <span v-for="(item, index) in soyMilkList" :key="index"
-                                          :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName}}</span>
+                                          :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName + ' '}}</span>
                                     <span> $0.50</span>
                                 </div>
                             </div>
@@ -129,18 +129,18 @@
                                 </div>
                                 <!--规格-->
                                 <div class="modifier" :style="setFontSize(meal.size_1_0)">
-                                    <span v-for="(item, index) in mealSpecification" :key="index">{{item.name}}</span>
+                                    <span v-for="(item, index) in mealSpecification" :key="index">{{item.specName + ' '}}</span>
                                 </div>
                                 <div class="modifier">
                                     <span :style="setFontSize(meal.size_1_0)">+1* </span>
                                     <span v-for="(item, index) in soyMilkList" :key="index"
-                                          :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName}}</span>
+                                          :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName + ' '}}</span>
                                     <span> $0.50</span>
                                 </div>
                                 <div class="modifier">
                                     <span :style="setFontSize(meal.size_1_0)">+2* </span>
                                     <span v-for="(item, index) in coffeeJelly" :key="index"
-                                          :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName}}</span>
+                                          :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName + ' '}}</span>
                                     <span> $1.00</span>
                                 </div>
                             </div>
