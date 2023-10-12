@@ -41,7 +41,7 @@
                     this.$store.commit('printer/SUBMIT_PARAMS', {})
                     this.$store.commit('printer/SCHEME_DETAIL', {})
                     this.$nextTick(() => {
-                        this.$refs['BaseSetting'].resetData()
+                        this.$refs['BaseSetting'].resetData('create')
                     })
                 }
             }

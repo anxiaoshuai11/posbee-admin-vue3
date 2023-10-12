@@ -388,11 +388,11 @@
         },
         methods: {
             //重置data数据
-            resetData() {
+            resetData(type) {
                 Object.assign(this.$data, this.$options.data())
                 this.schemeType = this.typeOption[0]
                 this.diningStyle = JSON.parse(JSON.stringify(this.diningStyleOption))
-                if(this.languageList?.length) {
+                if(type === 'create' && this.languageList?.length) {
                     this.language = this.languageList.filter((item, index) => index === 0)
                 }
             },
