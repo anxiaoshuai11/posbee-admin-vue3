@@ -217,7 +217,7 @@ export const ticketLogic = {
             }
             //切换语言时初始化配置（重置多语言的_defalut相关字段的值）
             this.selectPartFun(this.curPart.type)
-            // this.sliderValue = this.curPart[`slider_${val.id}`]
+            this.sliderValue = this.curPart[`slider_${val.id}`]
         },
         selectPartFun(type) {
             const {language} = this
@@ -225,7 +225,7 @@ export const ticketLogic = {
             let langKeyList = ['order', 'meal', 'expense', 'footer', 'pay']
             this.curPart = this.ticketConfig[type]
             this.sliderBase = this.curPart[`slider_${language.id}`]
-            this.sliderValue =  this.curPart[`slider_${language.id}`]
+            // this.sliderValue =  this.curPart[`slider_${language.id}`]
             if(!langKeyList.includes(type)) {
                return
             }

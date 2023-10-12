@@ -442,7 +442,8 @@
                         merchantId: this.merchantDetail.merchantId,
                         name: this.schemeName,
                         type: this.schemeType?.value,
-                        printerType: this.schemeType?.value,
+                        //网口，usb，蓝牙
+                        printerType: null,
                         printerIp: this.schemeDetail.printerIp
                     }
                     //保存数据
