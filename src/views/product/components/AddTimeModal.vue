@@ -115,7 +115,7 @@ export default {
         saveFun() {
             if (this.limitTmeType.type === 'day') {
                 this.$refs['DaySet'].checkFrom().then(res => {
-                    
+
                     this.checkPrice(this.getDayBusiness()).then(success => {
                         if (!success) {
                             return
@@ -128,7 +128,7 @@ export default {
             } else if (this.limitTmeType.type === 'week') {
 
                 this.$refs['WeekSet'].checkFrom().then(res => {
-                    
+
 
                     this.checkPrice(this.getWeekBusiness()).then(success => {
                         if (!success) {
@@ -147,13 +147,16 @@ export default {
                     check: true,
                     msg: ''
                 }
-                error.check = value.every(item => {
-                    if (!item.price) {
-                        error.msg = this.$t('checkPriceTips')
-                        return false
-                    }
-                    return true
-                })
+                if (this.showPrice) {
+                    error.check = value.every(item => {
+                        if (!item.price) {
+                            error.msg = this.$t('checkPriceTips')
+                            return false
+                        }
+                        return true
+                    })
+                }
+
                 if (error.check) {
                     resolve(error)
                 } else {
