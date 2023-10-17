@@ -3,7 +3,7 @@
     <b-table
       class="position-relative"
       :items="tableData"
-      responsive
+      responsive="lg"
       :fields="tableColumns"
       show-empty
       primary-key="id"
