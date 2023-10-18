@@ -162,7 +162,11 @@
       },
       status() {
         let obj = this.orderStatusOption.find(item => item.label === this.orderStatus.label)
-        return obj?.value || '1,2,3,4,,5,6,7,8'
+        return obj?.value || ''
+      },
+      tabsStatus(){
+        let obj = this.statusTabs.find(item => item.active)
+        return obj?.status || '1,2,3,4,,5,6,7,8'
       },
       startTime() {
         if(this.datePicker?.length) {
@@ -248,7 +252,7 @@
         let params = {
           merchantId: this.userInfo.merchantId,
           keyword: this.keyword,
-          status: status ? status : this.status,
+          status: status ? status : this.status ? this.status : this.tabsStatus,
           joinType: this.joinType,
           //1->预约时间升序 2->预约时间降序 3->创建时间升序 4->创建时间降序
           sort: this.orderby,
