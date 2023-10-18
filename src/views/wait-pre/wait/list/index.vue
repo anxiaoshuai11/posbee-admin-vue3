@@ -170,7 +170,11 @@
       },
       status() {
         let obj = this.orderStatusOption.find(item => item.label === this.orderStatus.label)
-        return obj?.value || '1,2,3,4,5,6,7,8,9,10'
+        return obj?.value || ''
+      },
+      tabsStatus(){
+        let obj = this.statusTabs.find(item => item.active)
+        return obj?.status || '1,2,3,4,5,6,7,8,9,10'
       },
       startTime() {
         if(this.datePicker?.length) {
@@ -244,7 +248,7 @@
         let params = {
           kewords: this.kewords,
           merchantId: this.userInfo.merchantId,
-          status: status ? status : this.status,
+          status: status ? status : this.status ? this.status : this.tabsStatus,
           joinType: this.joinType,
           //排序，1是倒叙
           sortType: '',
