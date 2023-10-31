@@ -21,13 +21,13 @@ import {
   Checkbox
 } from 'element-ui'
 import langEN from 'element-ui/lib/locale/lang/en' // 引入英文语言包
-import localezhhans from 'element-ui/lib/locale/lang/zh-CN' // 引入英文语言包
+import localezhhans from 'element-ui/lib/locale/lang/zh-CN' // 引入中文语言包
 import { setLocale } from 'element-ui/lib/locale'
 import locale from 'element-ui/lib/locale'
 
 // 中英文切换
 const curLocale = localStorage.getItem('posbee_lang')
-if (curLocale === 'en') {
+if (!curLocale || curLocale === 'en') {
   locale.use(langEN)
 }
 
