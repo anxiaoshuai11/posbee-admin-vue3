@@ -205,6 +205,8 @@ export default {
                 params = {
                     merchantId: this.userInfo.merchantId,
                     pointsEnable: val ? 1 : 0,
+                    earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
+                    redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
                 }
                 point_setting_post(params).then(res => {
                     this.$message.success()
