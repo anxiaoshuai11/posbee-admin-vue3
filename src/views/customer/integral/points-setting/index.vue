@@ -40,7 +40,7 @@
                     </validation-provider>
                 </div>
                 <!--保存-->
-                <b-button class="w-94 mt-4" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save')
+                <b-button class="w-94 mt-4" :disabled="invalid && obtainType === '2'" variant="primary" @click="saveIntervalBtn">{{ $t('save')
                 }}</b-button>
             </validation-observer>
         </div>
