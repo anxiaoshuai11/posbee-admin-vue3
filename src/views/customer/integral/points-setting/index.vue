@@ -200,13 +200,16 @@ export default {
         },
         //开关设置
         pointsSwitchChange(type, val) {
+            let base = {
+                merchantId: this.userInfo.merchantId,
+                earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
+                redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
+            }
             let params;
             if (type === 1) { //  积分功能开关
                 params = {
-                    merchantId: this.userInfo.merchantId,
-                    pointsEnable: val ? 1 : 0,
-                    earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
-                    redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
+                    ...base,
+                    pointsEnable: val ? 1 : 0
                 }
                 point_setting_post(params).then(res => {
                     this.$message.success()
@@ -215,8 +218,8 @@ export default {
                 })
             } else if (type === 2) { //积分下单抵现
                 params = {
-                    merchantId: this.userInfo.merchantId,
-                    redeemEnable: val ? 1 : 0,
+                    ...base,
+                    redeemEnable: val ? 1 : 0
                 }
                 point_setting_post(params).then(res => {
                     this.$message.success()
@@ -225,7 +228,7 @@ export default {
                 })
             } else if (type === 3) { // 退款自动扣除积分
                 params = {
-                    merchantId: this.userInfo.merchantId,
+                    ...base,
                     orderRefundDeductEnable: val ? 1 : 0
                 }
                 point_setting_post(params).then(res => {
