@@ -18,7 +18,7 @@
                             <b-form-input type="text" v-model="formdata.deliveryRange" id="deliveryRange"
                                 @blur="handleRangeChange" onkeyup="value = value.replace(/[^\d.]/g, '')" />
                         </b-input-group>
-                        <small class="text-danger">{{ errors[0] }}</small>
+                        <small class="text-danger w-220" style="display: inline-block;">{{ errors[0] }}</small>
                     </validation-provider>
                     <LineTitle :title="$t('deliveryFee')" class="mt-2"></LineTitle>
                     <validation-provider #default="{ errors }" :name="$t('deliveryFee')" vid="deliveryFee"
@@ -28,18 +28,18 @@
                             <b-form-input type="number" v-model="formdata.deliveryFee" id="deliveryFee"
                                 onkeyup="value = (/^\d{1,5}$/).test(value) ? value : value.slice(0,5)" />
                         </b-input-group>
-                        <small class="text-danger">{{ errors[0] }}</small>
+                        <small class="text-danger w-220" style="display: inline-block;">{{ errors[0] }}</small>
                     </validation-provider>
 
                     <LineTitle :title="$t('deliveryTime')" class="mt-2"></LineTitle>
-                    <validation-provider #default="{ errors }" name="deliveryTime" vid="deliveryTime"
+                    <validation-provider #default="{ errors }" :name="$t('deliveryTime')" vid="deliveryTime"
                         rules="required|positive|integer">
-                        <!-- 配送距离 -->
+                        <!-- 配送时长 -->
                         <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
                             <b-form-input type="text" v-model="formdata.deliveryTime" id="deliveryTime"
                                 onkeyup="value = value.replace(/[^\d.]/g, '')" />
                         </b-input-group>
-                        <small class="text-danger">{{ errors[0] }}</small>
+                        <small class="text-danger w-220" style="display: inline-block;">{{ errors[0] }}</small>
                     </validation-provider>
                 </validation-observer>
             </div>

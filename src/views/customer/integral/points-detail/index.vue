@@ -66,7 +66,7 @@
             <template #cell(customerInfo)="data">
                 <b-media vertical-align="center" style="align-items: center">
                     <template #aside>
-                        <b-avatar size="32" :src="data.item.avatar" variant="light-primary" />
+                        <b-avatar size="32" :src="data.item.headImg" variant="light-primary" />
                     </template>
                     <div>{{ data.item.username }}</div>
                     <div class="color999">{{ data.item.mobile }}</div>

@@ -53,12 +53,12 @@ export const length = extend('length', rule_length)
 
 export const positive = extend('positive', {
   validate: validatorPositive,
-  message: 'Please enter positive number!',
+  message: i18n.t("validatorPositive"),
 })
 
 export const credit = extend('credit-card', {
   validate: validatorCreditCard,
-  message: 'It is not valid credit card!',
+  message: i18n.t('validatorCreditCard'),
 })
 
 export const password = extend('password', {
@@ -68,17 +68,17 @@ export const password = extend('password', {
 
 export const url = extend('url', {
   validate: validatorUrlValidator,
-  message: 'URL is invalid',
+  message: i18n.t('validatorUrlValidator'),
 })
 
 export const postivedigits = extend('postivedigits', {
   validate: validatorPostiveDigits,
-  message: 'It is supports positive numbers and two decimal points',
+  message: i18n.t('validatorPostiveDigits'),
 })
 
 export const postiveinteger = extend('postiveinteger', {
   validate: validatorPostiveInteger,
-  message: 'Please enter positive integer',
+  message: i18n.t('validatorPostiveInteger'),
 })
 
 export const threedigits = extend('threedigits', {
@@ -88,7 +88,7 @@ export const threedigits = extend('threedigits', {
 
 export const onedigits = extend('onedigits', {
   validate: validatorOneDigits,
-  message: 'Please enter 1 decimal positive real number',
+  message: i18n.t('validatorOneDigits'),
 })
 
 // Install English and Arabic localizations.
