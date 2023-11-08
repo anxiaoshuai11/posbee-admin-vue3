@@ -1197,6 +1197,7 @@
   "editCustomer":"Edit  Customer",
   "checkPriceTips":"Please check the price of the specified time",
   "enterMealPriceTips":"Some food items do not have prices listed. Please enter the prices of the food items.",
+  "part":"part",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
