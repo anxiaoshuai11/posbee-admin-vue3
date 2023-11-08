@@ -308,10 +308,10 @@
           {id: 'merchantDeleteAuto', label:this.$t('position.merchantDeleteAuto'), active: false},
           //已入座信息
           {id: 'seatAuto', label: this.$t('position.seatAuto'), active: false},
-          //入座一段时间后
-          {id: 'seatAfter', label: this.$t('position.seatAfter'), active: false},
-          //有回复时
-          {id: 'replyPre', label: this.$t('position.reply'), active: false},
+          //入座一段时间后 --隐藏
+          // {id: 'seatAfter', label: this.$t('position.seatAfter'), active: false},
+          //有回复时 --隐藏
+          // {id: 'replyPre', label: this.$t('position.reply'), active: false},
           //预约就餐提醒
           {id: '', label: this.$t('position.remindTime'), active: false},
           //预约提前提醒

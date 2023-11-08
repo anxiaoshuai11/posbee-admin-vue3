@@ -145,7 +145,8 @@
           //更多时间准备
           {id: 'moreTime', label: this.$t('position.moreTime'), secondTitle: true, active: false},
         ],
-        posClass: 'waitMsgPosition'
+        posClass: 'waitMsgPosition',
+        rootMargin: "-55% 0% -45% 0%"
       }
     },
     computed: {

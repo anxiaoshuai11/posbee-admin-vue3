@@ -180,12 +180,13 @@
           {id: 'signIn', label: this.$t('signIn'),active: false},
           //已入座消息
           {id: 'seat', label: this.$t('seat'),active: false},
-          //入座后消息
-          {id: 'seatTime', label: this.$t('position.seatTime'),active: false},
-          //有回复时消息
-          {id: 'reply', label: this.$t('position.reply'), active: false},
+          //入座后消息 -- 隐藏
+          // {id: 'seatTime', label: this.$t('position.seatTime'),active: false},
+          //有回复时消息 -- 隐藏
+          // {id: 'reply', label: this.$t('position.reply'), active: false},
         ],
-        posClass: 'smsPosition'
+        posClass: 'smsPosition',
+        rootMargin: "-55% 0% -45% 0%"
       }
     },
     computed: {
