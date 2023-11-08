@@ -319,7 +319,8 @@
           //预约到点提醒
           {id: 'onTime', label: this.$t('position.onTime'),secondTitle: true, active: false},
         ],
-        posClass: 'smsPrePos'
+        posClass: 'smsPrePos',
+        rootMargin: "-55% 0% -45% 0%"
       }
     },
     computed: {
