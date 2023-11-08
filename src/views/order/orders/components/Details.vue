@@ -108,7 +108,7 @@
                     <h5 class="mt-0">{{ meal.mealName }}</h5>
                     <span class="mb-0 color999" v-if="meal.mealSpecification">{{ meal.mealSpecification.name }}</span>
                     <p v-for="(itemVOList, index) in meal.orderModifierInfoVOList" :key="index" class="mb-0 color999">
-                        +{{ itemVOList.modifierName }} ({{ itemVOList.quantity }}份) {{ '$' + except100(itemVOList.totalAmount) }}
+                        +{{ itemVOList.modifierName }} ({{ itemVOList.quantity / meal.quantity }}{{$t('part')}}) {{ '$' + except100(itemVOList.totalAmount / meal.quantity) }}
                     </p>
 
                 </div>
@@ -116,7 +116,7 @@
                     <div class="mr-3 font-medium-2">{{ 'x ' + meal.quantity }}</div>
                     <div class="bbb">
                         <small v-if="meal.taxFee === 0" class="text-muted"> tax exempt</small>
-                        <div class="ml-2 font-medium-1">{{ '$' + except100(meal.totalAmount) }}
+                        <div class="ml-2 font-medium-1">{{ '$' + unitTotal(meal)}}
                         </div>
                     </div>
                 </div>
@@ -254,8 +254,16 @@ export default {
     methods:{
         smallAmount(formData){
             let price = (formData.mealAmount + formData.modifierAmount) - formData.discountAmount
-            console.log(price, '====price', this.except100(price))
             return  this.except100(price)
+        },
+        // 单品总价 单餐品+总加料项 
+        unitTotal(meal){
+           let unitMater =  meal.orderModifierInfoVOList.map(item => item.totalAmount)
+           let unitMaterPrice = this.sum(unitMater) + meal.totalAmount
+           return this.except100(unitMaterPrice)
+        },
+        sum(arr){
+            return eval(arr.join("+"))
         }
     }
 }
