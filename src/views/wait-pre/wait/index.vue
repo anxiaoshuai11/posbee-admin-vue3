@@ -70,7 +70,7 @@ export default {
                     base = obj.origin
                 }
             }
-            const url = `${base}/wait/mid-${this.merchantDetail.mid}`
+            const url = `${base}/#/wait/mid-${this.merchantDetail.mid}`
             this.$copyText(url).then(res => {
                 //复制预约网址成功！
                 this.$message.success(this.$t('copyWaitUrlSuccess'))
