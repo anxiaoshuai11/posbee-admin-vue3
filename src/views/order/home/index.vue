@@ -36,21 +36,13 @@
             },
             copyOnlineOrderUrl() {
                 if (this.$permissionIntercept(this.$route.name)) return;
-                let base = 'https://table.fronttab.com'
-                // if (process.env.NODE_ENV !== 'production') {
-                //     let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
-                //     if (obj) {
-                //         base = obj.origin
-                //     }
-                // }
+                let base = 'www.fronteats.com'
                 if (process.env.NODE_ENV !== 'production') {
-                    let env = process.env.NODE_ENV === "development" ? "pre" : process.env.NODE_ENV
-                    let obj = domainNameList.find(item => item.env === env)
+                    let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
                     if (obj) {
                         base = obj.origin
                     }
                 }
-                console.log(process.env, '===env', domainNameList)
                 const url = `${base}/product/pos/home/home?mid=${this.merchantDetail.mid}`;
                 this.$copyText(url)
                     .then((res) => {
