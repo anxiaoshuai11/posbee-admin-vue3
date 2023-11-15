@@ -83,7 +83,7 @@
                     label: 'Fronttab',
                     value: 2,
                     iosDow: 'https://apps.apple.com/us/app/fronttab/id6463403925',
-                    androidDow: `${baseUrl}/posbee-store/download/POSBEE_Business.apk`,
+                    androidDow: `${baseUrl}/posbee-store/download/Fronttab.apk`,
                     appUrl: `${baseUrl}/posbee-store/download/prod_download.png`,
                 },
                 // 便携POS
@@ -91,7 +91,7 @@
                     label: 'Front Waitlist',
                     value: 1,
                     iosDow: 'https://apps.apple.com/us/app/front-waitlist/id6463503137',
-                    androidDow: `${baseUrl}/posbee-kiosk/download/POSBEE_Wait.apk`,
+                    androidDow: `${baseUrl}/posbee-kiosk/download/Front_Waitlist.apk`,
                     appUrl: `${baseUrl}/posbee-store/download/prod_download.png`,
                 },
             ]
