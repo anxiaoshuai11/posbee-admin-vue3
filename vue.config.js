@@ -1,14 +1,17 @@
 const path = require('path')
 const TerserPlugin = require("terser-webpack-plugin");
 const isProduction = process.env.NODE_ENV === 'production'
+const dayjs = require("dayjs");
+const version = dayjs(new Date()).format("YYYYMMDDhhmm")
 
 module.exports = {
-  publicPath: process.env.BASE_URL,
+  publicPath: './',
   lintOnSave: false,
   productionSourceMap: false,
   // 指定生成的 index.html 的输出路径(相对于 outputDir)也可以是一个绝对路径。
   // indexPath: 'index.html',
   outputDir: 'dist',
+  assetsDir: 'static_' + version,
   css: {
     extract: true,
     loaderOptions: {
