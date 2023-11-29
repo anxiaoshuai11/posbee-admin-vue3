@@ -258,8 +258,13 @@ export default {
         },
         // 单品总价 单餐品+总加料项 
         unitTotal(meal){
-           let unitMater =  meal.orderModifierInfoVOList.map(item => item.totalAmount)
-           let unitMaterPrice = this.sum(unitMater) + meal.totalAmount
+            let unitMaterPrice;
+            if(meal.orderModifierInfoVOList.length){
+                let unitMater =  meal.orderModifierInfoVOList?.map(item => item.totalAmount)
+                unitMaterPrice = this.sum(unitMater) + meal.totalAmount
+            }else{
+                unitMaterPrice = meal.totalAmount
+            }
            return this.except100(unitMaterPrice)
         },
         sum(arr){

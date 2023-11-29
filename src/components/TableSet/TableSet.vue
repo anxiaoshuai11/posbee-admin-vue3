@@ -122,7 +122,7 @@
                         this.getTableHeaderFun()
                     })
                 },
-                immediate: true
+                // immediate: true
             }
         },
         methods: {
