@@ -217,7 +217,7 @@
                 deep: true
             },
             bottomBlank(newVal) {
-                let extendJson = this.submitParams?.bottomBlank || {}
+                let extendJson = this.submitParams?.extendJson || {}
                 extendJson.bottomBlank = newVal
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     extendJson
