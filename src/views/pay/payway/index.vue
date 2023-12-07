@@ -5,16 +5,16 @@
             <b-media v-for="(item, index) in channelList" :key="index" tag="li" class="email-media-list-item" vertical-align="center">
                 <template v-slot:aside>
                     <b-form-checkbox v-model="item.enable" :value="1" :unchecked-value="0"
-                        :disabled="item.payChannelType === 2 && item.onlineTransactionFeeEnable !== 1" />
+                        :disabled="item.paymentChannelId === 2 && item.onlineTransactionFeeEnable !== 1" />
                 </template>
 
-                <div v-if="item.payChannelType === 1">
+                <div v-if="item.paymentChannelId === 1">
                     <h5 class="mt-0 mb-1">{{ item.payChannelName }}</h5>
                     <p class="mb-0 color999">
                        {{$t('template.payInStoreContent')}}
                     </p>
                 </div>
-                <div class="d-flex justify-content-between align-items-center" :class="{ 'mt-24' : item.onlineTransactionFeeEnable ? 'mt-24' : ''}" v-if="item.payChannelType === 2">
+                <div class="d-flex justify-content-between align-items-center" :class="{ 'mt-24' : item.onlineTransactionFeeEnable ? 'mt-24' : ''}" v-if="item.paymentChannelId === 2">
                     <div>
                         <h5 class="mt-0 mb-1">{{ item.payChannelName }}</h5>
                         <p class="mb-0 colorFF3A3A" v-if="item.onlineTransactionFeeEnable !== 1">
@@ -62,8 +62,8 @@ export default {
             cardPointSwitchDisabled: true,
             visible: false,
             channelList: [
-                { enable: 0, extent: null, merchantId: null, payChannelName: this.$t('storePay'), payChannelType: 1, type: 1 },
-                { enable: 0, extent: null, merchantId: null, payChannelName: this.$t('cardPoint'), payChannelType: 2, type: 1 }
+                { enable: 0, extent: null, merchantId: null, payChannelName: this.$t('storePay'), paymentChannelId: 1, type: 1 },
+                { enable: 0, extent: null, merchantId: null, payChannelName: this.$t('cardPoint'), paymentChannelId: 2, type: 1 }
             ],
             serviceMobile: ''
 
