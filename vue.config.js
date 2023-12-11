@@ -1,8 +1,62 @@
 const path = require('path')
 const TerserPlugin = require("terser-webpack-plugin");
-const isProduction = process.env.NODE_ENV === 'production'
 const dayjs = require("dayjs");
-const version = dayjs(new Date()).format("YYYYMMDDhhmm")
+const version = dayjs(new Date()).format("YYYYMMDDhhmm");
+
+let ENV = ""
+let devtool = ""
+let externals = {
+  "vue": "Vue",
+  "vue-router": "VueRouter",
+  "vuex": "Vuex",
+  "vue-i18n": "VueI18n",
+  "axios": "axios",
+  "lodash": "_",
+  // "bootstrap-vue": "BootstrapVue",
+  "element-ui": "ELEMENT",
+  "aws-sdk": "AWS",
+}
+let cdn = {
+  "version": new Date().getTime(),
+  "js": [
+    "https://cdn.bootcss.com/vue/2.6.11/vue.min.js",
+    "https://cdn.jsdelivr.net/npm/vue-router@3.2.0/dist/vue-router.min.js",
+    "https://cdn.jsdelivr.net/npm/vuex@3.6.0/dist/vuex.min.js",
+    "https://cdn.jsdelivr.net/npm/vue-i18n@8.22.2/dist/vue-i18n.min.js",
+    "https://cdn.jsdelivr.net/npm/axios@0.21.1/dist/axios.min.js",
+    "https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js",
+    // "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.js",
+    "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/index.min.js",
+    "https://sdk.amazonaws.com/js/aws-sdk-2.1413.0.min.js"
+  ],
+  "css": [
+    "https://unpkg.com/element-ui/lib/theme-chalk/index.css"
+  ]
+}
+
+
+switch (process.env.NODE_ENV) {
+  case "dev":
+  case "development":
+    ENV = "development"
+    break;
+  case "test":
+  case "testing":
+    ENV = "test"
+    break;
+  case "pre":
+  case "production":
+    ENV = "production"
+    break;
+}
+
+if (ENV === "production") {
+  devtool = "nosources-source-map"
+} else {
+  devtool = "eval-cheap-module-source-map"
+}
+
+console.log("ENV: " + ENV)
 
 module.exports = {
   publicPath: './',
@@ -23,6 +77,8 @@ module.exports = {
     },
   },
   configureWebpack: {
+    devtool,
+    externals,
     resolve: {
       alias: {
         '@themeConfig': path.resolve(__dirname, 'themeConfig.js'),
@@ -32,7 +88,7 @@ module.exports = {
           'src/@core/utils/validations/validations.js',
         ),
         '@axios': path.resolve(__dirname, 'src/libs/axios'),
-      },
+      }
     },
     devServer: {
       // 0.0.0.0配置，可以让loaclhost与本机ip地址都能访问项目
@@ -50,29 +106,17 @@ module.exports = {
         },
       },
     },
-    // externals: {
-    //   "vue": "Vue",
-    //   "vuex": "Vuex",
-    //   "vue-router": "VueRouter",
-    //   "bootstrap-vue": "BootstrapVue",
-    //   "element-ui": "ELEMENT",
-    //   // "aws-sdk": "AWS",
-    //   "lodash": "_",
-    //   "axios": "axios",
-    //   "vue-i18n": "VueI18n"
-    // },
     optimization: {
       minimize: process.env.NODE_ENV === 'production',
       minimizer: [new TerserPlugin({
         minify: TerserPlugin.uglifyJsMinify,
         parallel: true
       })],
-    },
-    devtool:'inline-source-map'
+    }
   },
   chainWebpack: config => {
     config.optimization.minimizer('terser').tap((args) => {
-      args[0].terserOptions.compress.drop_console = isProduction
+      args[0].terserOptions.compress.drop_console = ENV === "production"
       return args
     })
     config.optimization.splitChunks({
@@ -98,7 +142,11 @@ module.exports = {
           'b-embed': 'src',
         }
         return options
-      })
+      });
+    config.plugin("html").tap(args => {
+      args[0].cdn = cdn;
+      return args;
+    });
   },
   transpileDependencies: ['vue-echarts', 'resize-detector'],
 }
