@@ -1,10 +1,12 @@
 const path = require('path')
+const webpack = require("webpack");
 const TerserPlugin = require("terser-webpack-plugin");
 const dayjs = require("dayjs");
 const version = dayjs(new Date()).format("YYYYMMDDhhmm");
 
 let ENV = ""
 let devtool = ""
+let webpackPlugins = [];
 let externals = {
   "vue": "Vue",
   "vue-router": "VueRouter",
@@ -26,14 +28,17 @@ let cdn = {
     "https://cdn.jsdelivr.net/npm/axios@0.21.1/dist/axios.min.js",
     "https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js",
     // "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.js",
+    // "https://unpkg.com/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.js",
+    // "https://unpkg.com/bootstrap-vue@2.21.1/dist/bootstrap-vue-icons.min.js",
     "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/index.min.js",
     "https://sdk.amazonaws.com/js/aws-sdk-2.1413.0.min.js"
   ],
   "css": [
+    // "https://unpkg.com/bootstrap@4.6.0/dist/css/bootstrap.min.css",
+    // "https://unpkg.com/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.css",
     "https://unpkg.com/element-ui/lib/theme-chalk/index.css"
   ]
 }
-
 
 switch (process.env.NODE_ENV) {
   case "dev":
@@ -115,14 +120,22 @@ module.exports = {
     }
   },
   chainWebpack: config => {
-    config.optimization.minimizer('terser').tap((args) => {
-      args[0].terserOptions.compress.drop_console = ENV === "production"
-      return args
-    })
+    if (ENV === "production") {
+      config.optimization.minimizer('terser').tap((args) => {
+        args[0].terserOptions.compress.drop_console = true
+        args[0].terserOptions.compress.drop_debugger = true
+        args[0].terserOptions.output = {
+          comments: false
+        }
+        return args
+      });
+    }
+    
     config.optimization.splitChunks({
       // include all types of chunks
-      chunks: 'all',
-    })
+      chunks: 'all'
+    });
+    
     config.module
       .rule('vue')
       .use('vue-loader')
@@ -147,6 +160,7 @@ module.exports = {
       args[0].cdn = cdn;
       return args;
     });
+    
   },
   transpileDependencies: ['vue-echarts', 'resize-detector'],
 }
