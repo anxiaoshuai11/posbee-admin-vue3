@@ -16,12 +16,12 @@
       rel="stylesheet"
     />
     <title>Front</title>
-    <!-- 引入样式 -->
+    <!-- styles -->
     <% for(var css of htmlWebpackPlugin.options.cdn.css) { %>
       <link rel="stylesheet" href="<%=css%>">
     <% } %>
 
-    <!-- 引入JS -->
+    <!-- javascripts -->
     <% for(var js of htmlWebpackPlugin.options.cdn.js) { %>
       <script src="<%=js%>"></script>
     <% } %>

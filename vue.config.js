@@ -13,7 +13,7 @@ let externals = {
   "vuex": "Vuex",
   "vue-i18n": "VueI18n",
   "axios": "axios",
-  "lodash": "_",
+  // "bootstrap": "Bootstrap",
   // "bootstrap-vue": "BootstrapVue",
   "element-ui": "ELEMENT",
   "aws-sdk": "AWS",
@@ -21,22 +21,20 @@ let externals = {
 let cdn = {
   "version": new Date().getTime(),
   "js": [
-    "https://cdn.bootcss.com/vue/2.6.11/vue.min.js",
+    // "https://cdn.bootcss.com/vue/2.6.11/vue.min.js",
+    "https://cdn.jsdelivr.net/npm/vue@2.6.11/dist/vue.min.js",
     "https://cdn.jsdelivr.net/npm/vue-router@3.2.0/dist/vue-router.min.js",
     "https://cdn.jsdelivr.net/npm/vuex@3.6.0/dist/vuex.min.js",
     "https://cdn.jsdelivr.net/npm/vue-i18n@8.22.2/dist/vue-i18n.min.js",
     "https://cdn.jsdelivr.net/npm/axios@0.21.1/dist/axios.min.js",
-    "https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js",
     // "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.js",
-    // "https://unpkg.com/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.js",
-    // "https://unpkg.com/bootstrap-vue@2.21.1/dist/bootstrap-vue-icons.min.js",
+    // "https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js",
     "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/index.min.js",
     "https://sdk.amazonaws.com/js/aws-sdk-2.1413.0.min.js"
   ],
   "css": [
-    // "https://unpkg.com/bootstrap@4.6.0/dist/css/bootstrap.min.css",
-    // "https://unpkg.com/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.css",
-    "https://unpkg.com/element-ui/lib/theme-chalk/index.css"
+    // "https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css",
+    "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/theme-chalk/index.css"
   ]
 }
 
@@ -63,6 +61,19 @@ if (ENV === "production") {
 
 console.log("ENV: " + ENV)
 
+externals["bn.js"] = "BN"
+cdn.js.push(...[
+  "https://cdn.jsdelivr.net/npm/bn.js@4.10.0/lib/bn.min.js"
+]);
+
+externals.lodash = {
+  commonjs: 'lodash',
+  amd: 'lodash',
+  root: '_', // 指向全局变量
+};
+cdn.js.push("https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js")
+
+
 module.exports = {
   publicPath: './',
   lintOnSave: false,
@@ -84,6 +95,9 @@ module.exports = {
   configureWebpack: {
     devtool,
     externals,
+    // module: {
+    //   noParse: /jquery|lodash/
+    // },
     resolve: {
       alias: {
         '@themeConfig': path.resolve(__dirname, 'themeConfig.js'),
@@ -130,6 +144,14 @@ module.exports = {
         return args
       });
     }
+
+    config.plugin('preload').tap(() => [
+      {
+        rel: 'preload',
+        fileBlacklist: [/\.map$/, /hot-update\.js$/, /runtime\..*\.js$/],
+        include: 'initial'
+      }
+    ]);
     
     config.optimization.splitChunks({
       // include all types of chunks
