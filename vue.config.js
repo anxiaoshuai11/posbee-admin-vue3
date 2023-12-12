@@ -13,29 +13,34 @@ let externals = {
   "vuex": "Vuex",
   "vue-i18n": "VueI18n",
   "axios": "axios",
+  // "jquery": "jQuery",
   // "bootstrap": "Bootstrap",
   // "bootstrap-vue": "BootstrapVue",
   "element-ui": "ELEMENT",
   "aws-sdk": "AWS",
+  "echarts": "echarts"
 }
 let cdn = {
   "version": new Date().getTime(),
   "js": [
-    // "https://cdn.bootcss.com/vue/2.6.11/vue.min.js",
-    "https://cdn.jsdelivr.net/npm/vue@2.6.11/dist/vue.min.js",
+    "https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.min.js",
     "https://cdn.jsdelivr.net/npm/vue-router@3.2.0/dist/vue-router.min.js",
     "https://cdn.jsdelivr.net/npm/vuex@3.6.0/dist/vuex.min.js",
     "https://cdn.jsdelivr.net/npm/vue-i18n@8.22.2/dist/vue-i18n.min.js",
     "https://cdn.jsdelivr.net/npm/axios@0.21.1/dist/axios.min.js",
-    // "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.js",
+    // "https://cdn.jsdelivr.net/npm/jquery@2.2.4/dist/jquery.min.js",
     // "https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js",
+    // "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.js",
     "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/index.min.js",
-    "https://sdk.amazonaws.com/js/aws-sdk-2.1413.0.min.js"
+    "https://sdk.amazonaws.com/js/aws-sdk-2.1413.0.min.js",
+    "https://cdn.jsdelivr.net/npm/echarts@4.8.0/dist/echarts.min.js"
   ],
   "css": [
     // "https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css",
+    // "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.css",
     "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/theme-chalk/index.css"
-  ]
+  ],
+  "preload": []
 }
 
 switch (process.env.NODE_ENV) {
@@ -62,16 +67,21 @@ if (ENV === "production") {
 console.log("ENV: " + ENV)
 
 externals["bn.js"] = "BN"
-cdn.js.push(...[
-  "https://cdn.jsdelivr.net/npm/bn.js@4.10.0/lib/bn.min.js"
-]);
+cdn.js.push("https://cdn.jsdelivr.net/npm/bn.js@4.10.0/lib/bn.min.js");
 
 externals.lodash = {
   commonjs: 'lodash',
   amd: 'lodash',
-  root: '_', // 指向全局变量
+  root: '_',
 };
-cdn.js.push("https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js")
+cdn.preload.push("https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js")
+
+externals.xlsx = "XLSX"
+cdn.preload.push("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js")
+
+externals.quill = "_Quill"
+cdn.preload.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/quill.min.js")
+cdn.preload.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.min.css")
 
 
 module.exports = {
@@ -126,7 +136,7 @@ module.exports = {
       },
     },
     optimization: {
-      minimize: process.env.NODE_ENV === 'production',
+      minimize: ENV === 'production' || ENV === 'test',
       minimizer: [new TerserPlugin({
         minify: TerserPlugin.uglifyJsMinify,
         parallel: true

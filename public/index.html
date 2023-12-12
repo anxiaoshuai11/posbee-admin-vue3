@@ -20,6 +20,13 @@
     <% for(var css of htmlWebpackPlugin.options.cdn.css) { %>
       <link rel="stylesheet" href="<%=css%>">
     <% } %>
+    <% for(var tool of htmlWebpackPlugin.options.cdn.preload) { %>
+      <% if(/.*\.js$/i.test(tool)) { %>
+        <link rel="preload" href="<%=tool%>" as="script">
+      <% } else if(/.*\.css$/i.test(tool)) { %>
+        <link rel="preload" href="<%=tool%>" as="style">
+      <% } %>
+    <% } %>
 
     <!-- javascripts -->
     <% for(var js of htmlWebpackPlugin.options.cdn.js) { %>
