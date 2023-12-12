@@ -17,8 +17,7 @@ let externals = {
   // "bootstrap": "Bootstrap",
   // "bootstrap-vue": "BootstrapVue",
   "element-ui": "ELEMENT",
-  "aws-sdk": "AWS",
-  "echarts": "echarts"
+  "aws-sdk": "AWS"
 }
 let cdn = {
   "version": new Date().getTime(),
@@ -32,12 +31,11 @@ let cdn = {
     // "https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js",
     // "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.js",
     "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/index.min.js",
-    "https://sdk.amazonaws.com/js/aws-sdk-2.1413.0.min.js",
-    "https://cdn.jsdelivr.net/npm/echarts@4.8.0/dist/echarts.min.js"
+    "https://sdk.amazonaws.com/js/aws-sdk-2.1413.0.min.js"
   ],
   "css": [
-    // "https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css",
-    // "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.css",
+    "https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css",
+    "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.css",
     "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/theme-chalk/index.css"
   ],
   "preload": []
@@ -69,6 +67,9 @@ console.log("ENV: " + ENV)
 externals["bn.js"] = "BN"
 cdn.js.push("https://cdn.jsdelivr.net/npm/bn.js@4.10.0/lib/bn.min.js");
 
+externals["vue-feather-icons"] = "vueFeatherIcons"
+cdn.js.push("https://cdn.jsdelivr.net/npm/vue-feather-icons@5.1.0/dist/vue-feather-icons.min.js");
+
 externals.lodash = {
   commonjs: 'lodash',
   amd: 'lodash',
@@ -82,6 +83,21 @@ cdn.preload.push("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js
 externals.quill = "_Quill"
 cdn.preload.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/quill.min.js")
 cdn.preload.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.min.css")
+
+// externals.echarts = "echarts"
+// cdn.preload.push("https://cdn.jsdelivr.net/npm/echarts@4.8.0/dist/echarts.min.js")
+
+externals["vue-tour"] = "VueTour"
+cdn.preload.push("https://cdn.jsdelivr.net/npm/vue-tour@1.5.0/dist/vue-tour.common.min.js")
+cdn.preload.push("https://cdn.jsdelivr.net/npm/vue-tour@1.5.0/dist/vue-tour.min.css")
+
+externals["vue-sweetalert2"] = "VueSweetalert2"
+cdn.preload.push("https://cdn.jsdelivr.net/npm/vue-sweetalert2@4.1.1/dist/index.min.js")
+
+
+webpackPlugins.push(new webpack.ProvidePlugin({}));
+webpackPlugins.push(new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/));
+
 
 
 module.exports = {
@@ -135,6 +151,7 @@ module.exports = {
         },
       },
     },
+    plugins: webpackPlugins,
     optimization: {
       minimize: ENV === 'production' || ENV === 'test',
       minimizer: [new TerserPlugin({
