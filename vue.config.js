@@ -1,6 +1,7 @@
 const path = require('path')
 const webpack = require("webpack");
 const TerserPlugin = require("terser-webpack-plugin");
+const OptimizeCssAssetsPlugin = require('optimize-css-assets-webpack-plugin');
 const dayjs = require("dayjs");
 const version = dayjs(new Date()).format("YYYYMMDDhhmm");
 
@@ -109,6 +110,19 @@ cdn.prefetch.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.min.
 //   })
 // );
 webpackPlugins.push(new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/));
+
+if (ENV !== "development") {
+  webpackPlugins.push(
+    new OptimizeCssAssetsPlugin({
+      assetNameRegExp: /\.css$/g,
+      cssProcessor: require('cssnano'),
+      cssProcessorPluginOptions: {
+        preset: ['default', { discardComments: { removeAll: true } }],
+      },
+      canPrint: true
+    })
+  );
+}
 
 
 module.exports = {
