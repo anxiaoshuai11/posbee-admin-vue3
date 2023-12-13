@@ -4,6 +4,7 @@ const TerserPlugin = require("terser-webpack-plugin");
 const dayjs = require("dayjs");
 const version = dayjs(new Date()).format("YYYYMMDDhhmm");
 
+
 let ENV = ""
 let devtool = ""
 let webpackPlugins = [];
@@ -17,8 +18,7 @@ let externals = {
   // "bootstrap": "Bootstrap",
   // "bootstrap-vue": "BootstrapVue",
   "element-ui": "ELEMENT",
-  "aws-sdk": "AWS",
-  "echarts": "echarts"
+  "aws-sdk": "AWS"
 }
 let cdn = {
   "version": new Date().getTime(),
@@ -28,22 +28,16 @@ let cdn = {
     "https://cdn.jsdelivr.net/npm/vuex@3.6.0/dist/vuex.min.js",
     "https://cdn.jsdelivr.net/npm/vue-i18n@8.22.2/dist/vue-i18n.min.js",
     "https://cdn.jsdelivr.net/npm/axios@0.21.1/dist/axios.min.js",
-    // "https://cdn.jsdelivr.net/npm/jquery@2.2.4/dist/jquery.min.js",
-    // "https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js",
-    // "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.js",
     "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/index.min.js",
-    "https://sdk.amazonaws.com/js/aws-sdk-2.1413.0.min.js",
-    "https://cdn.jsdelivr.net/npm/echarts@4.8.0/dist/echarts.min.js"
+    "https://sdk.amazonaws.com/js/aws-sdk-2.1413.0.min.js"
   ],
   "css": [
-    // "https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css",
-    // "https://cdn.jsdelivr.net/npm/bootstrap-vue@2.21.1/dist/bootstrap-vue.min.css",
     "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/theme-chalk/index.css"
   ],
   "preload": []
 }
 
-switch (process.env.NODE_ENV) {
+switch (process.env.ENV) {
   case "dev":
   case "development":
     ENV = "development"
@@ -83,6 +77,39 @@ externals.quill = "_Quill"
 cdn.preload.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/quill.min.js")
 cdn.preload.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.min.css")
 
+// externals["vue-feather-icons"] = "icons"
+// cdn.js.push("https://cdn.jsdelivr.net/npm/vue-feather-icons@5.1.0/dist/vue-feather-icons.min.js")
+
+// externals.echarts = "echarts"
+// cdn.preload.push("https://cdn.jsdelivr.net/npm/echarts@4.8.0/dist/echarts.min.js")
+
+// externals["vue-tour"] = "VueTour"
+// cdn.js.push("https://cdn.jsdelivr.net/npm/vue-tour@1.5.0/dist/vue-tour.common.min.js")
+// cdn.js.push("https://cdn.jsdelivr.net/npm/vue-tour@1.5.0/dist/vue-tour.min.css")
+
+// externals["sweetalert2"] = "Swal"
+// externals["vue-sweetalert2"] = "VueSweetalert2"
+// cdn.js.push("https://cdn.jsdelivr.net/npm/sweetalert2@10.16.11/dist/sweetalert2.all.min.js")
+// cdn.js.push("https://cdn.jsdelivr.net/npm/sweetalert2@10.16.11/dist/sweetalert2.min.css")
+// cdn.js.push("https://cdn.jsdelivr.net/npm/vue-sweetalert2@4.1.1/dist/index.min.js")
+
+
+// webpackPlugins.push(new webpack.ProvidePlugin({}));
+// webpackPlugins.push(new webpack.IgnorePlugin({
+//   checkResource(resource) {
+    
+//     return true | false;
+//   },
+// }));
+
+// webpackPlugins.push(
+//   new webpack.IgnorePlugin({
+//     resourceRegExp: /\/icons\//,
+//     contextRegExp: /bootstrap-vue/,
+//   })
+// );
+webpackPlugins.push(new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/));
+
 
 module.exports = {
   publicPath: './',
@@ -109,7 +136,10 @@ module.exports = {
     //   noParse: /jquery|lodash/
     // },
     resolve: {
+      extensions: ['.js', '.json', '.jsx'],
       alias: {
+        'vue$': 'vue/dist/vue.runtime.esm.js',
+        'bootstrap-vue$': 'bootstrap-vue/dist/bootstrap-vue.esm.min.js',
         '@themeConfig': path.resolve(__dirname, 'themeConfig.js'),
         '@core': path.resolve(__dirname, 'src/@core'),
         '@validations': path.resolve(
@@ -117,8 +147,12 @@ module.exports = {
           'src/@core/utils/validations/validations.js',
         ),
         '@axios': path.resolve(__dirname, 'src/libs/axios'),
+        '@assets': path.resolve(__dirname, 'src/assets'),
+        '@components': path.resolve(__dirname, 'src/components'),
+        '@pages': path.resolve(__dirname, 'src/views'),
       }
     },
+    plugins: webpackPlugins,
     devServer: {
       // 0.0.0.0配置，可以让loaclhost与本机ip地址都能访问项目
       host: '0.0.0.0',
@@ -136,11 +170,12 @@ module.exports = {
       },
     },
     optimization: {
+      usedExports: true,
       minimize: ENV === 'production' || ENV === 'test',
       minimizer: [new TerserPlugin({
         minify: TerserPlugin.uglifyJsMinify,
         parallel: true
-      })],
+      })]
     }
   },
   chainWebpack: config => {
@@ -165,7 +200,7 @@ module.exports = {
     
     config.optimization.splitChunks({
       // include all types of chunks
-      chunks: 'all'
+      chunks: 'all',
     });
     
     config.module
@@ -188,6 +223,7 @@ module.exports = {
         }
         return options
       });
+    
     config.plugin("html").tap(args => {
       args[0].cdn = cdn;
       return args;
