@@ -34,7 +34,7 @@ let cdn = {
   "css": [
     "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/theme-chalk/index.css"
   ],
-  "preload": []
+  "prefetch": []
 }
 
 switch (process.env.ENV) {
@@ -63,25 +63,25 @@ console.log("ENV: " + ENV)
 externals["bn.js"] = "BN"
 cdn.js.push("https://cdn.jsdelivr.net/npm/bn.js@4.10.0/lib/bn.min.js");
 
-externals.lodash = {
-  commonjs: 'lodash',
-  amd: 'lodash',
-  root: '_',
-};
-cdn.preload.push("https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js")
+// externals.lodash = {
+//   commonjs: 'lodash',
+//   amd: 'lodash',
+//   root: '_',
+// };
+// cdn.prefetch.push("https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js")
 
 externals.xlsx = "XLSX"
-cdn.preload.push("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js")
+cdn.prefetch.push("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js")
 
 externals.quill = "_Quill"
-cdn.preload.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/quill.min.js")
-cdn.preload.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.min.css")
+cdn.prefetch.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/quill.min.js")
+cdn.prefetch.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.min.css")
 
 // externals["vue-feather-icons"] = "icons"
 // cdn.js.push("https://cdn.jsdelivr.net/npm/vue-feather-icons@5.1.0/dist/vue-feather-icons.min.js")
 
 // externals.echarts = "echarts"
-// cdn.preload.push("https://cdn.jsdelivr.net/npm/echarts@4.8.0/dist/echarts.min.js")
+// cdn.prefetch.push("https://cdn.jsdelivr.net/npm/echarts@4.8.0/dist/echarts.min.js")
 
 // externals["vue-tour"] = "VueTour"
 // cdn.js.push("https://cdn.jsdelivr.net/npm/vue-tour@1.5.0/dist/vue-tour.common.min.js")

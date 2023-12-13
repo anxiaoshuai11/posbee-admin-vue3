@@ -20,11 +20,11 @@
     <% for(var css of htmlWebpackPlugin.options.cdn.css) { %>
       <link rel="stylesheet" href="<%=css%>">
     <% } %>
-    <% for(var tool of htmlWebpackPlugin.options.cdn.preload) { %>
+    <% for(var tool of htmlWebpackPlugin.options.cdn.prefetch) { %>
       <% if(/.*\.js$/i.test(tool)) { %>
-        <link rel="preload" href="<%=tool%>" as="script">
+        <link rel="prefetch" href="<%=tool%>" as="script">
       <% } else if(/.*\.css$/i.test(tool)) { %>
-        <link rel="preload" href="<%=tool%>" as="style">
+        <link rel="prefetch" href="<%=tool%>" as="style">
       <% } %>
     <% } %>
 
