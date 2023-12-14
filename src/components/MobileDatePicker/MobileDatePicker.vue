@@ -28,7 +28,7 @@
 <script>
   import 'flatpickr/dist/flatpickr.css';				//引入他的css样式
   import {Mandarin} from 'flatpickr/dist/l10n/zh.js';	//引入普通话语言包
-
+  
   export default {
     data() {
       return {
@@ -40,7 +40,7 @@
           altInput: true,
           disable:[{from:'1970-01-01',to:'1970-01-01'}],
           // altInputClass: 'time-picker'
-          locale: localStorage.getItem('posbee_lang') === 'zh-hans' ? Mandarin	: ''		//中文
+          locale: localStorage.getItem('posbee_lang') === 'zh-hans' ? Mandarin	: 'en'		//中文
         }
       }
     },
