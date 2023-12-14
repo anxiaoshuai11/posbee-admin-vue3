@@ -78,6 +78,17 @@
                         </validation-provider>
                     </b-col>
 
+                    <!-- Field: saleCode -->
+                    <b-col cols="12" md="6" lg="4">
+                        <validation-provider #default="{ errors }" :name="$t('saleCode')" vid="saleCode" rules="">
+                            <b-form-group :label="$t('saleCode')" label-for="saleCode">
+                                <b-form-input id="saleCode" v-model="form.saleCode"
+                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('saleCode')" />
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </b-form-group>
+                        </validation-provider>
+                    </b-col>
+
                 </b-row>
 
                 <!-- Header: Personal Info -->
@@ -162,7 +173,7 @@ export default {
                 timeZone: '',
                 // tax: '',
                 businessTime: [],
-                // saleCode: '',
+                saleCode: '',
                 // placeId: '',
                 // city: '',
                 // zipCode: '',

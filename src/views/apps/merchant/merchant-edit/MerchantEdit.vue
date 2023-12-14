@@ -193,7 +193,8 @@ export default {
                 merchantName: '',
                 timeZone: '',
                 state: '',
-                floor: ''
+                floor: '',
+                saleCode: ''
             },
             //生日的短信文案
             birContent: '',
