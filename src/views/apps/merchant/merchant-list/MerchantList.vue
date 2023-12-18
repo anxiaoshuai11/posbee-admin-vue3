@@ -32,6 +32,9 @@
                         </b-link>
                     </b-media>
                 </template>
+                <template #cell(mid)="{ item }">
+                    <div style="width: 80px">{{ item.mid }}</div>
+                </template>
                 <template #cell(level)="{ item }">
                     <div style="width: 50px">{{ item.level }}</div>
                 </template>
@@ -102,6 +105,8 @@ export default {
             tableColumns: [
                 //'Merchant Name
                 { key: 'merchantName', label: this.$t('merName') },
+                //'Merchant id
+                { key: 'mid', label: this.$t('merID') },
                 //Contact Mobile
                 { key: 'concatMobile', label: this.$t('contactMobile') },
                 //Address

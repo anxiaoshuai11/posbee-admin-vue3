@@ -41,6 +41,15 @@
                         </td>
                     </tr>
                     <tr>
+                        <th class="pb-50" :class="[curLocale === 'en' ? 'w-136' : '120']">
+                            <feather-icon icon="UserIcon" class="mr-75" />
+                            <span class="font-weight-bold">{{ $t('merID') }}</span>
+                        </th>
+                        <td class="pb-50">
+                            {{ userData.mid }}
+                        </td>
+                    </tr>
+                    <tr>
                         <th class="pb-50" :class="[curLocale === 'en' ? 'w-200' : '120']">
                             <feather-icon icon="UserIcon" class="mr-75" />
                             <span class="font-weight-bold">{{ $t('dedicatedPhoneNumber') }}</span>
