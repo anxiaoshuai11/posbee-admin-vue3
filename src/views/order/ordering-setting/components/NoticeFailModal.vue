@@ -6,6 +6,14 @@
                     <validation-observer ref="modalTable" #default="{ invalid }">
                         <b-table v-show="tableList.length" class="border-e6e6e6 w-100" :items="tableList" responsive="lg"
                             :fields="tableColumns" primary-key="id" hover>
+                            <template #cell(voice)="{ item }">
+                                <validation-provider #default="{ errors }" vid="voice" :name="$t('voicePhone')"
+                                    rules="required|length:10">
+                                    <b-form-input id="mobile" type="number" v-model="item.voice"
+                                        onkeyup="value = value.replace(/[^\d]/g, '')" />
+                                    <small class="text-danger">{{ errors[0] }}</small>
+                                </validation-provider>
+                            </template>
                             <template #cell(mobile)="{ item }">
                                 <validation-provider #default="{ errors }" vid="mobile" :name="$t('mobile')"
                                     rules="required|length:10">
@@ -51,6 +59,12 @@ import { ValidationProvider, ValidationObserver } from 'vee-validate'
 import { required, email } from '@validations'
 export default {
     props: {
+        // 0 语音电话 1 短信 2 邮箱
+        tableType: {
+            type: Number,
+            required: true,
+            default: 0
+        },
         tableColumns: {
             type: Array,
             default: () => []
@@ -72,6 +86,7 @@ export default {
     methods: {
         //获取基础设置
         getTableList() {
+            let that = this
             let params = {
                 merchantId: this.userInfo.merchantId
             }
@@ -79,18 +94,28 @@ export default {
                 ...params
 
             }).then(res => {
-                if (this.title.includes(this.$t('phoneNumber'))) {
-                    if (res.noticeMobile) {
-                        this.tableList = typeof JSON.parse(res.noticeMobile) == 'object' ? JSON.parse(res.noticeMobile) : []
-                    } else {
-                        this.tableList = []
-                    }
-                } else {
-                    if (res.noticeEmail) {
-                        this.tableList = typeof JSON.parse(res.noticeEmail) == 'object' ? JSON.parse(res.noticeEmail) : []
-                    } else {
-                        this.tableList = []
-                    }
+                switch(that.tableType) {
+                    case 0:
+                        if (res.noticeVoice) {
+                            this.tableList = typeof JSON.parse(res.noticeVoice) == 'object' ? JSON.parse(res.noticeVoice) : []
+                        } else {
+                            this.tableList = []
+                        }
+                        break;
+                    case 1:
+                        if (res.noticeMobile) {
+                            this.tableList = typeof JSON.parse(res.noticeMobile) == 'object' ? JSON.parse(res.noticeMobile) : []
+                        } else {
+                            this.tableList = []
+                        }
+                        break;
+                    case 2:
+                        if (res.noticeEmail) {
+                            this.tableList = typeof JSON.parse(res.noticeEmail) == 'object' ? JSON.parse(res.noticeEmail) : []
+                        } else {
+                            this.tableList = []
+                        }
+                        break;
                 }
             }).catch(err => { })
         },
@@ -104,62 +129,85 @@ export default {
                     return
                 }
 
-                if (this.title.includes(this.$t('phoneNumber'))) {
-                    const newtabLength = new Set(this.tableList.map(item => item.mobile)).size
-                    if (this.tableList.length > newtabLength) {
-                        this.$message.show({
-                            title: this.$t('phoneRepeat'),
-                            icon: 'none',
-                            variant: 'secondary'
-                        })
-                        return
-                    }
-                    showSubmitLoading(true)
-                    order_base_post({
-                        ...data,
-                        noticeMobile: JSON.stringify(this.tableList)
-                    }).then(res => {
-                        showSubmitLoading(false)
-                        this.$message.success()
-                        hideModal()
-                        this.$parent.getMobileEmail()
-                    }).catch(err => {
+                let tableListCount = 0
+                let data = null;
 
-                    })
-                } else {
-                    const newtabLength = new Set(this.tableList.map(item => item.email)).size
-                    if (this.tableList.length > newtabLength) {
-                        this.$message.show({
-                            title: this.$t('emailRepeat'),
-                            icon: 'none',
-                            variant: 'secondary'
-                        })
-                        return
-                    }
-                    showSubmitLoading(true)
-                    order_base_post({
-                        ...data,
-                        noticeEmail: JSON.stringify(this.tableList)
-                    }).then(res => {
-                        showSubmitLoading(false)
-                        this.$message.success()
-                        hideModal()
-                        this.$parent.getMobileEmail()
-                    }).catch(err => {
-
-                    })
+                switch (this.tableType) {
+                    case 0:
+                        tableListCount = new Set(this.tableList.map(item => item.voice)).size
+                        if (this.tableList.length > tableListCount) {
+                            this.$message.show({
+                                title: this.$t('voicePhoneRepeat'),
+                                icon: 'none',
+                                variant: 'secondary'
+                            })
+                            return
+                        }
+                        data = {
+                            ...data,
+                            noticeVoice: JSON.stringify(this.tableList)
+                        }
+                        break;
+                    case 1:
+                        tableListCount = new Set(this.tableList.map(item => item.mobile)).size
+                        if (this.tableList.length > tableListCount) {
+                            this.$message.show({
+                                title: this.$t('phoneRepeat'),
+                                icon: 'none',
+                                variant: 'secondary'
+                            })
+                            return
+                        }
+                        data = {
+                            ...data,
+                            noticeMobile: JSON.stringify(this.tableList)
+                        }
+                        break;
+                    case 2:
+                        tableListCount = new Set(this.tableList.map(item => item.email)).size
+                        if (this.tableList.length > tableListCount) {
+                            this.$message.show({
+                                title: this.$t('emailRepeat'),
+                                icon: 'none',
+                                variant: 'secondary'
+                            })
+                            return
+                        }
+                        data = {
+                            ...data,
+                            noticeEmail: JSON.stringify(this.tableList)
+                        }
+                        break;
                 }
+
+                showSubmitLoading(true)
+                order_base_post(data).then(res => {
+                    showSubmitLoading(false)
+                    this.$message.success()
+                    hideModal()
+                    this.$parent.getMobileEmail()
+                }).catch(err => {
+
+                })
             })
         },
         addNewFun() {
-            if (this.title.includes(this.$t('phoneNumber'))) {
-                this.tableList.push({
-                    mobile: '',
-                })
-            } else {
-                this.tableList.push({
-                    email: '',
-                })
+            switch (this.tableType) {
+                case 0:
+                    this.tableList.push({
+                        voice: '',
+                    })
+                    break;
+                case 1:
+                    this.tableList.push({
+                        mobile: '',
+                    })
+                    break;
+                case 2:
+                    this.tableList.push({
+                        email: '',
+                    })
+                    break;
             }
 
         },
