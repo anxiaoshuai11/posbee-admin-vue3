@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="visible" :title="title" @confirm="addMobileConfirm" @cancel="visible = false">
+    <Modal v-model="visible" :title="title" :confirmText="$t('add')" @confirm="addMobileConfirm" @cancel="visible = false">
         <div class="p-lg-20 p-md-20">
             <b-row>
                 <b-col lg="12" md="12" sm="12">
@@ -9,7 +9,7 @@
                             <template #cell(voice)="{ item }">
                                 <validation-provider #default="{ errors }" vid="voice" :name="$t('voicePhone')"
                                     rules="required|length:10">
-                                    <b-form-input id="mobile" type="number" v-model="item.voice"
+                                    <b-form-input id="mobile" type="number" v-model="item.mobile"
                                         onkeyup="value = value.replace(/[^\d]/g, '')" />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
@@ -75,8 +75,6 @@ export default {
             visible: false,
             tableList: [],
             title: ''
-
-
         };
     },
     computed: {
@@ -96,24 +94,24 @@ export default {
             }).then(res => {
                 switch(that.tableType) {
                     case 0:
-                        if (res.noticeVoice) {
-                            this.tableList = typeof JSON.parse(res.noticeVoice) == 'object' ? JSON.parse(res.noticeVoice) : []
+                        if (res.noticeCallPhone) {
+                            that.tableList = typeof JSON.parse(res.noticeCallPhone) == 'object' ? JSON.parse(res.noticeCallPhone) : []
                         } else {
-                            this.tableList = []
+                            that.tableList = []
                         }
                         break;
                     case 1:
                         if (res.noticeMobile) {
-                            this.tableList = typeof JSON.parse(res.noticeMobile) == 'object' ? JSON.parse(res.noticeMobile) : []
+                            that.tableList = typeof JSON.parse(res.noticeMobile) == 'object' ? JSON.parse(res.noticeMobile) : []
                         } else {
-                            this.tableList = []
+                            that.tableList = []
                         }
                         break;
                     case 2:
                         if (res.noticeEmail) {
-                            this.tableList = typeof JSON.parse(res.noticeEmail) == 'object' ? JSON.parse(res.noticeEmail) : []
+                            that.tableList = typeof JSON.parse(res.noticeEmail) == 'object' ? JSON.parse(res.noticeEmail) : []
                         } else {
-                            this.tableList = []
+                            that.tableList = []
                         }
                         break;
                 }
@@ -121,20 +119,20 @@ export default {
         },
         //保存
         addMobileConfirm({ hideModal, showSubmitLoading }) {
-            let data = {
-                merchantId: this.userInfo.merchantId,
-            }
+            // let data = {
+            //     merchantId: this.userInfo.merchantId,
+            // }
+            let that = this
             this.$refs.modalTable.validate().then(success => {
                 if (!success) {
                     return
                 }
 
                 let tableListCount = 0
-                let data = null;
 
                 switch (this.tableType) {
                     case 0:
-                        tableListCount = new Set(this.tableList.map(item => item.voice)).size
+                        tableListCount = new Set(this.tableList.map(item => item.mobile)).size
                         if (this.tableList.length > tableListCount) {
                             this.$message.show({
                                 title: this.$t('voicePhoneRepeat'),
@@ -143,10 +141,10 @@ export default {
                             })
                             return
                         }
-                        data = {
-                            ...data,
-                            noticeVoice: JSON.stringify(this.tableList)
-                        }
+                        // data = {
+                        //     ...data,
+                        //     noticeCallPhone: JSON.stringify(this.tableList)
+                        // }
                         break;
                     case 1:
                         tableListCount = new Set(this.tableList.map(item => item.mobile)).size
@@ -158,10 +156,10 @@ export default {
                             })
                             return
                         }
-                        data = {
-                            ...data,
-                            noticeMobile: JSON.stringify(this.tableList)
-                        }
+                        // data = {
+                        //     ...data,
+                        //     noticeMobile: JSON.stringify(this.tableList)
+                        // }
                         break;
                     case 2:
                         tableListCount = new Set(this.tableList.map(item => item.email)).size
@@ -173,29 +171,31 @@ export default {
                             })
                             return
                         }
-                        data = {
-                            ...data,
-                            noticeEmail: JSON.stringify(this.tableList)
-                        }
+                        // data = {
+                        //     ...data,
+                        //     noticeEmail: JSON.stringify(this.tableList)
+                        // }
                         break;
                 }
 
-                showSubmitLoading(true)
-                order_base_post(data).then(res => {
-                    showSubmitLoading(false)
-                    this.$message.success()
-                    hideModal()
-                    this.$parent.getMobileEmail()
-                }).catch(err => {
+                that.$emit("confirm", this.tableList)
+                hideModal()
+                // showSubmitLoading(true)
+                // order_base_post(data).then(res => {
+                //     showSubmitLoading(false)
+                //     this.$message.success()
+                //     hideModal()
+                //     this.$parent.getMobileEmail()
+                // }).catch(err => {
 
-                })
+                // })
             })
         },
         addNewFun() {
             switch (this.tableType) {
                 case 0:
                     this.tableList.push({
-                        voice: '',
+                        mobile: '',
                     })
                     break;
                 case 1:
