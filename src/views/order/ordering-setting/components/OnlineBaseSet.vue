@@ -111,14 +111,53 @@
         <!-- 订单通知设备失败 -->
         <div class="default-card mt-1 p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('orderNoticeFail')"></LineTitle>
+            <!-- <div class="mt-2 d-flex color333 flex-start">
+                <span class="mr-1">语音提醒</span>
+                <b-form-checkbox v-model="notifyFailVoiceEnable" switch inline>
+                </b-form-checkbox>
+            </div> -->
+            <div class="mt-2 d-flex color333 flex-start">
+                <span class="mr-1">{{ $t('orderNotice') }}</span>
+                <b-form-checkbox v-model="notifyFailOrderEnable" switch inline @change="notifyFailOrderChange">
+                </b-form-checkbox>
+            </div>
+            <!-- <b-form-group class="mt-16">
+                <b-form-radio-group v-model="propertyPrarms.autoAccept" stacked 
+                    :options="notifyFailOptions">
+                </b-form-radio-group>
+            </b-form-group> -->
+            <b-form-radio class="mt-20" v-for="item in notifyFailOptions" v-model="notifyFailOrderMethod"
+                name="notify-fail-options" :value="item.value" :key="item.value + ''" :disabled="!notifyFailOrderEnable">
+                <div class="d-flex">
+                    <span>{{ item.text }}</span>
+                </div>
+            </b-form-radio>
             <b-form-group class="color999 mt-1" :label="$t('noticeFailedTip')">
                 <b-form-tags no-outer-focus class="pt-1">
                     <template v-slot="{ removeTag }">
-                        <span class="mr-2">{{ $t('SMS') }}</span>
-                        <b-button variant="outline-primary" @click="mobileBtn(1)"><feather-icon icon="PlusIcon" size="16"
+                        <span class="d-inline-block mr-2" style="min-width:70px">{{ $t('voicePhone') }}</span>
+                        <b-button variant="outline-primary" @click="addOrderNoticeFail(0, 1)"><feather-icon icon="PlusIcon" size="16"
+                                class="mr-1" />{{ $t('addMobile') }}</b-button>
+                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeVoice.length >= 1"
+                            @click="addOrderNoticeFail(0, 2)">{{ $t('edit') }}</b-button>
+                        <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeVoice">
+                            <li v-for="(tag, index) in propertyPrarms.noticeVoice" :key="index" class="list-inline-item">
+                                <el-tag :key="index" closable @close="removeVoiceTag(tag)" :disable-transitions="false">
+                                    {{ tag.mobile }}
+                                </el-tag>
+                            </li>
+                        </ul>
+                    </template>
+                </b-form-tags>
+            </b-form-group>
+            <b-form-group class="color999 mt-1">
+                <b-form-tags no-outer-focus class="pt-1">
+                    <template v-slot="{ removeTag }">
+                        <span class="d-inline-block mr-2" style="min-width:70px">{{ $t('SMS') }}</span>
+                        <b-button variant="outline-primary" @click="addOrderNoticeFail(1, 1)"><feather-icon icon="PlusIcon" size="16"
                                 class="mr-1" />{{ $t('addMobile') }}</b-button>
                         <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeMobile.length >= 1"
-                            @click="mobileBtn(2)">{{ $t('edit') }}</b-button>
+                            @click="addOrderNoticeFail(1, 2)">{{ $t('edit') }}</b-button>
                         <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeMobile">
                             <li v-for="(tag, index) in propertyPrarms.noticeMobile" :key="index" class="list-inline-item">
                                 <el-tag :key="index" closable @close="removePhoneTag(tag)" :disable-transitions="false">
@@ -132,11 +171,11 @@
             <b-form-group class="color999 mt-1">
                 <b-form-tags no-outer-focus class="pt-1">
                     <template v-slot="{ removeTag }">
-                        <span class="mr-2">{{ $t('email') }}</span>
-                        <b-button variant="outline-primary" @click="emilBtn(1)"><feather-icon icon="PlusIcon" size="16"
+                        <span class="d-inline-block mr-2" style="min-width:70px">{{ $t('email') }}</span>
+                        <b-button variant="outline-primary" @click="addOrderNoticeFail(2, 1)"><feather-icon icon="PlusIcon" size="16"
                                 class="mr-1" />{{ $t('addEmail') }}</b-button>
                         <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeEmail.length >= 1"
-                            @click="emilBtn(2)">{{ $t('edit') }}</b-button>
+                            @click="addOrderNoticeFail(2, 2)">{{ $t('edit') }}</b-button>
                         <ul class="list-inline d-block mt-1">
                             <li v-for="(tag, index) in propertyPrarms.noticeEmail" :key="index" class="list-inline-item">
                                 <el-tag :key="index" @close="removeEmailTag(tag)" closable :disable-transitions="false">
@@ -148,15 +187,13 @@
                 </b-form-tags>
             </b-form-group>
 
-
+            <b-button class="w-94 mt-2" variant="primary" @click="saveOrderNotifyFail">{{ $t('save') }}</b-button>
         </div>
-        <NoticeFailModal ref="OrderNoticeFail" :tableColumns="tableColumns"></NoticeFailModal>
-        <NoticeFailModal ref="OrderNoticeFail2" :tableColumns="tableColumns"></NoticeFailModal>
+        <NoticeFailModal ref="OrderNoticeFail" :tableType="tableType" :tableColumns="tableColumns" @confirm="orderNotifyFailTagChange"></NoticeFailModal>
 
     </div>
 </template>
- 
-  
+
 <script>
 import draggable from 'vuedraggable'
 import vSelect from 'vue-select'
@@ -207,7 +244,6 @@ export default {
             ],
             langueOptions: [], // 语言下拉框
             langOption: [], // 选中的需要展示的标签语言
-
             // ---------
             languageContent: this.$t('selectLangPlease'),
             language: '',
@@ -215,12 +251,23 @@ export default {
             orderFileList: [],
             orderAheadEnable: false,
             langSwitchEnable: false,
+            // 0 语音电话 1 短信 2 邮箱
+            tableType: 0,
             //订单通知设备失败
             tableColumns: [],
             propertyPrarms: {
+                noticeVoice: [],
                 noticeMobile: [],
                 noticeEmail: []
             },
+
+            notifyFailOptions: [
+                { text: this.$t('notifyFailEveryOneOrder'), value: 2 },
+                { text: this.$t('notifyFailTimeout5Unresponse'), value: 1 }
+            ],
+            // notifyFailVoiceEnable: false,
+            notifyFailOrderEnable: false,
+            notifyFailOrderMethod: 0
         }
     },
     computed: {
@@ -303,58 +350,106 @@ export default {
         },
         //获取电话、邮箱设置
         getMobileEmail() {
+            let that = this
             let params = {
                 merchantId: this.userInfo.merchantId
             }
             order_base_get({
                 ...params
             }).then(res => {
-                this.propertyPrarms.noticeMobile = res.noticeMobile == '' ? [] : JSON.parse(res.noticeMobile) instanceof Array ? JSON.parse(res.noticeMobile) : []
-                this.propertyPrarms.noticeEmail = res.noticeEmail == '' ? [] : JSON.parse(res.noticeEmail) instanceof Array ? JSON.parse(res.noticeEmail) : []
+                that.propertyPrarms.noticeVoice = res.noticeCallPhone && JSON.parse(res.noticeCallPhone) || []
+                that.propertyPrarms.noticeMobile = res.noticeMobile && JSON.parse(res.noticeMobile) || []
+                that.propertyPrarms.noticeEmail = res.noticeEmail && JSON.parse(res.noticeEmail) || []
+
+                that.notifyFailOrderEnable = !!res.noticeEnable
+                that.notifyFailOrderMethod = res.noticeType
             }).catch(err => { })
         },
-        //添加电话
-        mobileBtn(val) {
+        //添加订单通知失败
+        addOrderNoticeFail(type, op) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            val === 1 ? this.$refs.OrderNoticeFail.title = this.$t('addMobile') : this.$refs.OrderNoticeFail.title = this.$t('editPhone')
-            this.tableColumns = [{ key: 'mobile', label: this.$t('phoneNumber') }, { key: 'actions', label: '' }]
+
+            const { propertyPrarms:{ noticeVoice, noticeMobile, noticeEmail } } = this
+            this.tableType = type
+
+            switch (type) {
+                case 0:
+                    //添加语音电话
+                    this.tableColumns = [{ key: 'mobile', label: this.$t('voicePhone') }, { key: 'actions', label: '' }]
+                    this.$refs.OrderNoticeFail.title = op === 1 ? this.$t('addVoicePhone') : this.$t('editVoicePhone')
+                    this.$refs.OrderNoticeFail.tableList = noticeVoice
+                    break
+                case 1:
+                    //添加电话
+                    this.tableColumns = [{ key: 'mobile', label: this.$t('phoneNumber') }, { key: 'actions', label: '' }]
+                    this.$refs.OrderNoticeFail.title = op === 1 ? this.$t('addMobile') : this.$t('editPhone')
+                    this.$refs.OrderNoticeFail.tableList = noticeMobile
+                    break
+                case 2:
+                    //添加邮箱
+                    this.tableColumns = [{ key: 'email', label: this.$t('email') }, { key: 'actions', label: '' }]
+                    this.$refs.OrderNoticeFail.title = op === 1 ? this.$t('addEmail') : this.$t('editMail')
+                    this.$refs.OrderNoticeFail.tableList = noticeEmail
+                    break
+            }
             this.$refs.OrderNoticeFail.visible = true
             this.$refs.OrderNoticeFail.getTableList()
         },
-        //添加邮箱
-        emilBtn(val) {
-            if (this.$permissionIntercept(this.$route.name)) return;
-            val === 1 ? this.$refs.OrderNoticeFail2.title = this.$t('addEmail') : this.$refs.OrderNoticeFail2.title = this.$t('editMail')
-            this.tableColumns = [{ key: 'email', label: this.$t('email') }, { key: 'actions', label: '' }]
-            this.$refs.OrderNoticeFail2.visible = true
-            this.$refs.OrderNoticeFail2.getTableList()
+        orderNotifyFailTagChange(tags) {
+            console.log(JSON.stringify(tags))
+            const { tableType } = this
+            const { noticeVoice, noticeMobile, noticeEmail } = this.propertyPrarms
+            switch (tableType) {
+                case 0:
+                    noticeVoice.splice(0, noticeVoice.length, ...tags)
+                    break
+                case 1:
+                    noticeMobile.splice(0, noticeMobile.length, ...tags)
+                    break
+                case 2:
+                    noticeEmail.splice(0, noticeEmail.length, ...tags)
+                    break 
+            }
+        },
+        // 移除单个语音电话标签
+        removeVoiceTag(tag){
+            const { noticeVoice } = this.propertyPrarms
+            this.propertyPrarms.noticeVoice = noticeVoice.filter(item => item !== tag)
+            // let data = {
+            //     merchantId: this.userInfo.merchantId,
+            //     noticeCallPhone: JSON.stringify(noticeVoice.filter(item => item !== tag))
+            // }
+            // order_base_post(data).then(res =>{
+            //     this.$message.success()
+            //     this.getMobileEmail()
+            // })
         },
         // 移除单个电话标签
         removePhoneTag(tag){
             const { noticeMobile } = this.propertyPrarms
             this.propertyPrarms.noticeMobile = noticeMobile.filter(item => item !== tag)
-            let data = {
-                merchantId: this.userInfo.merchantId,
-                noticeMobile: JSON.stringify(noticeMobile.filter(item => item !== tag))
-            }
-            order_base_post(data).then(res =>{
-                this.$message.success()
-                this.getMobileEmail()
-            })
+            // let data = {
+            //     merchantId: this.userInfo.merchantId,
+            //     noticeMobile: JSON.stringify(noticeMobile.filter(item => item !== tag))
+            // }
+            // order_base_post(data).then(res =>{
+            //     this.$message.success()
+            //     this.getMobileEmail()
+            // })
 
         },
         // 移除单个邮箱
         removeEmailTag(tag){
             const { noticeEmail } = this.propertyPrarms
             this.propertyPrarms.noticeEmail = noticeEmail.filter(item => item !== tag)
-            let data = {
-                merchantId: this.userInfo.merchantId,
-                noticeEmail: JSON.stringify(noticeEmail.filter(item => item !== tag))
-            }
-            order_base_post(data).then(res =>{
-                this.$message.success()
-                this.getMobileEmail()
-            })
+            // let data = {
+            //     merchantId: this.userInfo.merchantId,
+            //     noticeEmail: JSON.stringify(noticeEmail.filter(item => item !== tag))
+            // }
+            // order_base_post(data).then(res =>{
+            //     this.$message.success()
+            //     this.getMobileEmail()
+            // })
         },
         saveBusinessBtn() {
             if (this.$permissionIntercept(this.$route.name)) return;
@@ -494,6 +589,27 @@ export default {
                 this.langOption = []
                 this.language = ''
             })
+        },
+        saveOrderNotifyFail () {
+            if (this.$permissionIntercept(this.$route.name)) return;
+
+            const { notifyFailOrderEnable, notifyFailOrderMethod, propertyPrarms:{ noticeVoice, noticeMobile, noticeEmail } } = this
+
+            let data = {
+                merchantId: this.userInfo.merchantId,
+                noticeEnable: notifyFailOrderEnable ? 1 : 0,
+                noticeType: notifyFailOrderMethod,
+                noticeCallPhone: JSON.stringify(noticeVoice.filter(item => !!item)),
+                noticeMobile: JSON.stringify(noticeMobile.filter(item => !!item)),
+                noticeEmail: JSON.stringify(noticeEmail.filter(item => !!item)),
+            }
+            order_base_post(data).then(res =>{
+                this.$message.success()
+                this.getMobileEmail()
+            })
+        },
+        notifyFailOrderChange() {
+            console.log(this.notifyFailOrderEnable)
         },
         onEnd(val) {
             if (val.newIndex === val.oldIndex) {
