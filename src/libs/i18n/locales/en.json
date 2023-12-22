@@ -816,7 +816,7 @@
   "phoneRepeat": "Duplicate Phone Number",
   "phoneNumber": "Phone",
   "emailRepeat": "Duplicate Email",
-  "orderNoticeFail": "Order Notification Device Failed",
+  "orderNoticeFail": "Order Notification",
   "orderNotice": "Order Notification",
   "noticeFailedTip": "If the store's pad device isn't functioning or offline, or if it can't print the ticket for any reason, the system will quickly send you the order details using the phone number and email you specified in the Backoffice settings.",
   "addVoicePhone": "Add voice call",
