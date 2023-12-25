@@ -135,7 +135,10 @@ module.exports = {
   outputDir: 'dist',
   assetsDir: 'static_' + version,
   css: {
-    extract: true,
+    // extract: true,
+    extract: {
+      ignoreOrder: true
+    },
     loaderOptions: {
       sass: {
         sassOptions: {
