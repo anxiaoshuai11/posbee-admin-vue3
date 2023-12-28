@@ -3,7 +3,7 @@
   "version": "6.4.0",
   "private": true,
   "scripts": {
-    "serve": "vue-cli-service serve",
+    "serve": "vue-cli-service serve --mode pre",
     "build:dev": "vue-cli-service build --mode dev --report",
     "build:test": "vue-cli-service build --mode test",
     "build:pre": "vue-cli-service build --mode pre",
