@@ -5,7 +5,7 @@ export default [
         component: () => import('@/views/product/home/index.vue'),
         meta: {
             resource: 'product',
-            contentClass: 'bg-FAFAFA',
+            contentClass: 'bg-f5f5f5',
 
         }
     },
@@ -15,7 +15,7 @@ export default [
         component: () => import('@/views/product/recommend/index.vue'),
         meta: {
             resource: 'product-recommend',
-            contentClass: 'bg-FAFAFA'
+            contentClass: 'bg-f5f5f5'
         }
     },
     {
@@ -24,7 +24,7 @@ export default [
         component: () => import('@/views/product/list/index.vue'),
         meta: {
             resource: 'product-list',
-            contentClass: 'bg-FAFAFA'
+            contentClass: 'bg-f5f5f5'
         }
     },
     {
@@ -33,7 +33,7 @@ export default [
         component: () => import('@/views/product/sales/index.vue'),
         meta: {
             resource: 'product-sales',
-            contentClass: 'bg-FAFAFA'
+            contentClass: 'bg-f5f5f5'
         }
     }
 ]

@@ -1,16 +1,15 @@
 <template>
   <div class="navWrp">
     <!-- <div class="line"></div> 这个是干啥用的 -->
-    <div class="contentWrp">
+    <div class="contentWrp d-flex" :class="{'flex-column': direction === 'column', 'flex-row': direction === 'row'}">
       <div v-for="(obj, index) in menusArr" :key="index">
         <div
           v-if="!obj.children"
-          class="d-flex align-items-center"
+          class="d-flex"
+          :class="{'align-items-center':direction === 'column'}"
           @click="changeMenuFun(obj)"
         >
-          <div class="itemWrp" :class="obj.active ? 'item-active' : ''">
-            {{ obj.label }}
-          </div>
+          <div class="itemWrp" :class="obj.active ? 'item-active' : ''">{{ obj.label }}</div>
           <div v-if="obj.children" class="ml-8">
             <svg
               width="24"
@@ -94,6 +93,11 @@ export default {
       type: [String, Number],
       default: 100,
     },
+    // row | column
+    direction: {
+      type: String,
+      default: "column"
+    }
   },
   data() {
     return {
@@ -321,17 +325,53 @@ export default {
     .item-active {
       color: #695aff;
       font-weight: bold;
-      &::before {
-        content: "";
-        display: block;
-        width: 2px;
-        height: 52px;
-        background-color: #695aff;
-        position: absolute;
-        top: 0;
-        left: -22px;
+    }
+
+
+    &.flex-column {
+      .item-active {
+        &::before {
+          content: "";
+          display: block;
+          width: 2px;
+          height: 52px;
+          background-color: #695aff;
+          position: absolute;
+          top: 0;
+          left: -22px;
+        }
+      }
+    }
+    &.flex-row {
+      justify-content: flex-start;
+      border-left: 0 none;
+      overflow-x: auto;
+      gap: 20px;
+      > div {
+        min-width: 60px;
+        display: flex;
+        > div {
+          display: flex;
+          > div {
+            display: flex;
+            align-items: center;
+          }
+        }
+      }
+      .item-active {
+        &::before {
+          content: "";
+          display: block;
+          width: 100%;
+          height: 2px;
+          background-color: #695aff;
+          position: absolute;
+          bottom: 0;
+          left: 0;
+        }
       }
     }
   }
+  
 }
 </style>
