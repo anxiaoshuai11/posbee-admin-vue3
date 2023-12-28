@@ -5,28 +5,29 @@
  *@param:
  */
 export function formatAMPM(timestamp, format='MM/dd/yyyy hh:mm AM/PM') {
-  const date = new Date(timestamp)
-  const year = date.getFullYear()
-  const month = (date.getMonth() + 1).toString().padStart(2, '0')
-  const day = date.getDate().toString().padStart(2, '0')
-  let hours = date.getHours()
-  const ampm = hours >= 12 ? 'pm' : 'am'
-  hours %= 12
-  hours = hours || '00'
-  const minutes = date.getMinutes().toString().padStart(2, '0')
-  const seconds = date.getSeconds().toString().padStart(2, '0')
+    let date = new Date(timestamp);
+    let year = date.getFullYear();
+    let month = (date.getMonth() + 1).toString().padStart(2, '0');
+    let day = date.getDate().toString().padStart(2, '0');
+    let hours = date.getHours();
+    let ampm = hours >= 12 ? 'pm' : 'am';
+    hours = hours % 12;
+    hours = hours ? hours : '12';
+    let minutes = date.getMinutes().toString().padStart(2, '0');
+    let seconds = date.getSeconds().toString().padStart(2, '0');
 
-  const formattedDate = format
-    .replace('yyyy', year)
-    .replace('MM', month)
-    .replace('dd', day)
-    .replace('hh', hours.toString().padStart(2, '0'))
-    .replace('mm', minutes)
-    .replace('ss', seconds)
-    .replace('am/pm', ampm)
-    .replace('AM/PM', String(ampm).toLocaleUpperCase())
+    let formattedDate = format
+        .replace('yyyy', year)
+        .replace('yy', year.toString().substring(2))
+        .replace('MM', month)
+        .replace('dd', day)
+        .replace('hh', hours.toString().padStart(2, '0'))
+        .replace('mm', minutes)
+        .replace('ss', seconds)
+        .replace('am/pm', ampm)
+        .replace('AM/PM', String(ampm).toLocaleUpperCase());
 
-  return formattedDate
+    return formattedDate;
 }
 
 /**
