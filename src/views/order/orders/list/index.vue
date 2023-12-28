@@ -7,7 +7,7 @@
             </div>
         </div>
         <div class="default-card mt-1">
-            <b-form class="px-40 pt-20">
+            <b-form class="px-40 px-xs-20 pt-20">
                 <b-row>
                     <b-col cols="12" md="4">
                         <!--订单号-->
