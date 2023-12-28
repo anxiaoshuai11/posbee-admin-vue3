@@ -95,11 +95,11 @@
             <div class="d-flex mt-2 color999 ">
                 <div class="mr-40">
                     <div class="mb-8">{{ $t('homeImg') }}</div>
-                    <PUpload :limit="1" :fileList.sync="homeFileList" cropper />
+                    <PUpload :limit="1" :fileList.sync="homeFileList" :cropperOptions="cropperOptions" cropper />
                 </div>
                 <div>
                     <div class="mb-8">{{ $t('orderImg') }}</div>
-                    <PUpload :limit="1" :fileList.sync="orderFileList" cropper />
+                    <PUpload :limit="1" :fileList.sync="orderFileList" :cropperOptions="cropperOptions" cropper />
                 </div>
             </div>
             <div class="color999 mt-2">{{ $t('supportImgFormat') }}</div>
@@ -267,7 +267,10 @@ export default {
             ],
             // notifyFailVoiceEnable: false,
             notifyFailOrderEnable: false,
-            notifyFailOrderMethod: 0
+            notifyFailOrderMethod: 0,
+            cropperOptions: {
+                fixedNumber: [1, 0.53],
+            }
         }
     },
     computed: {
