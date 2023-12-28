@@ -253,20 +253,32 @@ export default {
             &>.headerWrp {
                 display: flex;
                 flex-direction: row !important;
-                justify-content: flex-start !important;
+                justify-content: space-between !important;
                 align-items: center;
-                // position: static;
-                background-color: #f5f5f5;
-                
                 margin-bottom: 1rem;
                 &>.title {
                     width: auto;
+                    max-width: 160px;
+                }
+                &>.subnavWrp {
+                    flex: 1;
+                    overflow-x: auto;
                 }
                 &>.subnavColumn {
                     display: none;
                 }
                 &>.subnavRow {
                     display: flex;
+                }
+                &>::before {
+                    content: '';
+                    background-color: #f5f5f5;
+                    position: absolute;
+                    top: -5rem;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    z-index: -1;
                 }
             }
             &>.menusWrp {

@@ -1,41 +1,41 @@
 <template>
-    <el-dialog :title="dialogTitle" :visible.sync="visible" width="60%">
+    <!-- <el-dialog :title="dialogTitle" :visible.sync="visible" width="60%"> -->
+    <Modal v-model="visible" :title="dialogTitle" @cancel="visible = false">
         <div class="d-flex justify-content-start align-content-center flex-wrap">
-            <div style="width:59rem;height:600px">
+            <div style="width:59rem;height:500px">
                 <GmapMap id="editMap" :center="center" :zoom="zoom">
                     <GmapMarker :position="center"></GmapMarker>
                     <GmapCircle :center="center" :radius="editRadius" :options="editCircleOptions"
                         @radius_changed="circleChange"></GmapCircle>
                 </GmapMap>
             </div>
-            <div class="ml-8 p-lg-20 p-md-24 p-sm-20 p-xs-20">
+            <div class="ml-8 p-lg-20 p-md-24 p-sm-20 p-xs-12">
                 <validation-observer ref="deliveryForm" #default="{ invalid }">
-                    <LineTitle :title="$t('deliverArea')" class="mt-2"></LineTitle>
+                    <LineTitle :title="$t('deliverArea')" class="mt-1"></LineTitle>
                     <validation-provider #default="{ errors }" :name="$t('deliverArea')" vid="deliveryRange"
                         rules="required|postivedigits">
                         <!-- 配送范围 -->
-                        <b-input-group append="miles" class="input-group-merge w-220 mt-2">
+                        <b-input-group append="miles" class="input-group-merge w-220 mt-1">
                             <b-form-input type="text" v-model="formdata.deliveryRange" id="deliveryRange"
                                 @blur="handleRangeChange" onkeyup="value = value.replace(/[^\d.]/g, '')" />
                         </b-input-group>
                         <small class="text-danger w-220" style="display: inline-block;">{{ errors[0] }}</small>
                     </validation-provider>
-                    <LineTitle :title="$t('deliveryFee')" class="mt-2"></LineTitle>
+                    <LineTitle :title="$t('deliveryFee')" class="mt-1"></LineTitle>
                     <validation-provider #default="{ errors }" :name="$t('deliveryFee')" vid="deliveryFee"
                         rules="required|postiveinteger">
                         <!-- 配送费 -->
-                        <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
+                        <b-input-group prepend="$" class="input-group-merge w-220 mt-1">
                             <b-form-input type="number" v-model="formdata.deliveryFee" id="deliveryFee"
                                 onkeyup="value = (/^\d{1,5}$/).test(value) ? value : value.slice(0,5)" />
                         </b-input-group>
                         <small class="text-danger w-220" style="display: inline-block;">{{ errors[0] }}</small>
                     </validation-provider>
-
-                    <LineTitle :title="$t('deliveryTime')" class="mt-2"></LineTitle>
+                    <LineTitle :title="$t('deliveryTime')" class="mt-1"></LineTitle>
                     <validation-provider #default="{ errors }" :name="$t('deliveryTime')" vid="deliveryTime"
                         rules="required|positive|integer">
                         <!-- 配送时长 -->
-                        <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-2">
+                        <b-input-group :append="$t('minutes')" class="input-group-merge w-220 mt-1">
                             <b-form-input type="text" v-model="formdata.deliveryTime" id="deliveryTime"
                                 onkeyup="value = value.replace(/[^\d.]/g, '')" />
                         </b-input-group>
@@ -48,7 +48,8 @@
             <el-button @click="visible = false">{{ $t('cancel') }}</el-button>
             <el-button type="primary" @click="singleSaveBtn">{{ $t('confirmBtn') }}</el-button>
         </span>
-    </el-dialog>
+    </Modal>
+    <!-- </el-dialog> -->
 </template>
 <script>
 import { mapState } from 'vuex'

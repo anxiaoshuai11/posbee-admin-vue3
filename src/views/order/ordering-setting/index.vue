@@ -1,8 +1,8 @@
 <template>
     <div>
         <div class="w-100">
-                <SubTitle :title="$t('orderSet')"></SubTitle>
-            </div>
+            <SubTitle :title="$t('orderSet')"></SubTitle>
+        </div>
         <div class="default-card mt-1">
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex"></Tab>
         </div>

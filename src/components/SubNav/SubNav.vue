@@ -295,7 +295,6 @@ export default {
   justify-content: flex-start;
 
   .contentWrp {
-    min-width: 164px;
     height: fit-content;
     padding-left: 20px;
     box-sizing: border-box;
@@ -329,6 +328,7 @@ export default {
 
 
     &.flex-column {
+      min-width: 164px;
       .item-active {
         &::before {
           content: "";
@@ -345,10 +345,9 @@ export default {
     &.flex-row {
       justify-content: flex-start;
       border-left: 0 none;
-      overflow-x: auto;
       gap: 20px;
       > div {
-        min-width: 60px;
+        min-width: 80px;
         display: flex;
         > div {
           display: flex;
