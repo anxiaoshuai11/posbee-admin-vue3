@@ -75,6 +75,17 @@
                         </validation-provider>
                     </b-col>
 
+                    <!-- Field: merchantID -->
+                    <b-col cols="12" md="6" lg="4"><validation-provider #default="{ errors }" :name="$t('merID')"
+                            vid="address" rules="required">
+                            <b-form-group :label="$t('merID')" label-for="address">
+                                <b-form-input id="address" v-model="form.mid" readonly @click="handleFocus"
+                                    :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('merID')" />
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </b-form-group>
+                        </validation-provider>
+                    </b-col>
+
                 </b-row>
 
                 <!-- Header: Personal Info -->
@@ -194,7 +205,8 @@ export default {
                 timeZone: '',
                 state: '',
                 floor: '',
-                saleCode: ''
+                saleCode: '',
+                mid: ''
             },
             //生日的短信文案
             birContent: '',
@@ -240,7 +252,8 @@ export default {
                     merchantName: res.merchantName || '',
                     timeZone: res.timeZone || '',
                     floor: res.floor || '',
-                    state: res.state || ''
+                    state: res.state || '',
+                    mid: res.mid
                 }
                 if(res.businessTimeType) this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
                 if (this.form.businessTime.length) {

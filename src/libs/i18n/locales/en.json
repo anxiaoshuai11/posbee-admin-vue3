@@ -265,6 +265,7 @@
   "merchantInformation": "Location Information",
   "merchant": "Location",
   "merName": "Location Name",
+  "merID": "Location ID",
   "contactMobile": "Store Phone Number",
   "address": "Address",
   "timezone": "Timezone",

@@ -264,6 +264,7 @@
     "merchantInformation": "门店信息",
     "merchant": "门店",
     "merName": "门店名称",
+    "merID": "门店 ID",
     "contactMobile": "店铺电话",
     "address": "地址",
     "timezone": "时区",
