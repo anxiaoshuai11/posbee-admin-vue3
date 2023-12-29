@@ -8,7 +8,7 @@
             </b-form-checkbox>
         </div>
         <div class="color999 mt-1 mb-2">{{ $t('quickNoteTip') }}</div>
-        <b-form-tags v-show="fastNoteEnable" v-model="fastNoteOption" class="mb-2 w-560" :tag-validator="validator" @tag-state="onTagState"
+        <b-form-tags v-show="fastNoteEnable" v-model="fastNoteOption" class="mb-2 w-560 w-xl-560" :tag-validator="validator" @tag-state="onTagState"
             :placeholder="$t('enterBackspace')">
         </b-form-tags>
 

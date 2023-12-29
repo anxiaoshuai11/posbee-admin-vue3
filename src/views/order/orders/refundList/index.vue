@@ -6,7 +6,7 @@
         <div class="defalut-card mt-1">
 
             <!-- search -->
-            <b-form class="px-40 pt-20">
+            <b-form class="px-40 px-xs-20 pt-20">
                 <b-row>
                     <b-col cols="12" md="3">
                         <!--退款单号、订单号-->

@@ -20,13 +20,13 @@
             </validation-provider>
             <LineTitle :title="$t('deliverArea')" class="mt-2"></LineTitle>
             <div class="d-flex justify-content-start align-content-center flex-wrap">
-                <div class="w-560 mt-2">
+                <div class="w-560 w-xl-560 mt-2">
                     <GmapMap id="map" :center="center" :zoom="zoom">
                         <GmapMarker :position="center"></GmapMarker>
                         <GmapCircle :center="center" :radius="radius" :options="circleOptions"></GmapCircle>
                     </GmapMap>
                 </div>
-                <div class="mt-2 ml-8 rangewrap p-lg-20 p-md-24 p-sm-20 p-xs-20">
+                <div class="mt-2 ml-8 rangewrap p-lg-20 p-md-24 p-sm-20 p-xs-20 ml-xs-0">
                     <div class="d-sm-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center">
                             <div class="color333 font-weight-bolder">{{ $t('deliverArea') }}({{ deliveryOptionDTOList.length

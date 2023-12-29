@@ -3,7 +3,7 @@
         <!-- 线上点餐设置 -->
         <div class="default-card p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('onlineOrderSwitchSetting')"></LineTitle>
-            <b-table :items="tableList" :fields="fields" outlined responsive="lg" class="mt-2 w-560">
+            <b-table :items="tableList" :fields="fields" outlined responsive="lg" class="mt-2 w-560 w-xl-560">
                 <template v-slot:cell(name)="data">{{ $t('orderFun') }}</template>
                 <template v-slot:cell()="data">
                     <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
@@ -135,7 +135,7 @@
             <b-form-group class="color999 mt-1" :label="$t('noticeFailedTip')">
                 <b-form-tags no-outer-focus class="pt-1">
                     <template v-slot="{ removeTag }">
-                        <span class="d-inline-block mr-2" style="min-width:70px">{{ $t('voicePhone') }}</span>
+                        <span class="d-inline-block mr-1" style="min-width:70px">{{ $t('voicePhone') }}</span>
                         <b-button variant="outline-primary" @click="addOrderNoticeFail(0, 1)"><feather-icon icon="PlusIcon" size="16"
                                 class="mr-1" />{{ $t('addMobile') }}</b-button>
                         <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeVoice.length >= 1"
@@ -153,7 +153,7 @@
             <b-form-group class="color999 mt-1">
                 <b-form-tags no-outer-focus class="pt-1">
                     <template v-slot="{ removeTag }">
-                        <span class="d-inline-block mr-2" style="min-width:70px">{{ $t('SMS') }}</span>
+                        <span class="d-inline-block mr-1" style="min-width:70px">{{ $t('SMS') }}</span>
                         <b-button variant="outline-primary" @click="addOrderNoticeFail(1, 1)"><feather-icon icon="PlusIcon" size="16"
                                 class="mr-1" />{{ $t('addMobile') }}</b-button>
                         <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeMobile.length >= 1"
@@ -171,7 +171,7 @@
             <b-form-group class="color999 mt-1">
                 <b-form-tags no-outer-focus class="pt-1">
                     <template v-slot="{ removeTag }">
-                        <span class="d-inline-block mr-2" style="min-width:70px">{{ $t('email') }}</span>
+                        <span class="d-inline-block mr-1" style="min-width:70px">{{ $t('email') }}</span>
                         <b-button variant="outline-primary" @click="addOrderNoticeFail(2, 1)"><feather-icon icon="PlusIcon" size="16"
                                 class="mr-1" />{{ $t('addEmail') }}</b-button>
                         <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeEmail.length >= 1"

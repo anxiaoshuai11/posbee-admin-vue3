@@ -67,6 +67,18 @@ export default {
 </style>
 
 <style scoped>
+@media screen and (max-width: 576px) {
+  .content {
+    min-height: calc(100% - 4.5rem);
+    max-height: calc(100% - 4.5rem);
+    overflow-x: hidden;
+    top: 4.45rem;
+    padding: 1rem 1rem 0 !important;
+    -webkit-overflow-scrolling: auto !important;
+    overflow-y: auto;
+  }
+}
+@media screen and (min-width: 576px) {
   .content {
     min-height: calc(100% - 4.5rem);
     max-height: calc(100% - 4.5rem);
@@ -76,5 +88,6 @@ export default {
     -webkit-overflow-scrolling: auto !important;
     overflow-y: auto;
   }
+}
 </style>
 l

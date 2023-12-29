@@ -1,11 +1,12 @@
 <template>
     <div class="subMenu px-0 d-flex flex-column">
         <div class="contentWrp">         
-            <div class="headerWrp flex-column">
+            <div class="headerWrp">
                 <div class="title">
                     {{ title }}
                 </div>
-                <SubNav v-if="isSwitch ? modal === 'list' : true" :menus="menus" class="subnavWrp"></SubNav>
+                <SubNav v-if="isSwitch ? modal === 'list' : true" :menus="menus" direction="column" class="subnavWrp subnavColumn"></SubNav>
+                <SubNav v-if="isSwitch ? modal === 'list' : true" :menus="menus" direction="row" class="subnavWrp subnavRow"></SubNav>
             </div>
             <div class="menusWrp w-100 flex-fill" v-if="isSwitch ? modal === 'list' : true">
                 <div class="modeWrp" :class="[isSwitch?'modeWrp-pr':'']">
@@ -241,6 +242,68 @@ export default {
 
             &--btn {
                 margin-bottom: 10px;
+            }
+        }
+    }
+}
+@media screen and (max-width: 576px) {
+    .subMenu {
+        &>.contentWrp {
+            flex-direction: column !important;
+            &>.headerWrp {
+                display: flex;
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                align-items: center;
+                margin-bottom: 1rem;
+                &>.title {
+                    width: auto;
+                    max-width: 160px;
+                }
+                &>.subnavWrp {
+                    flex: 1;
+                    overflow-x: auto;
+                }
+                &>.subnavColumn {
+                    display: none;
+                }
+                &>.subnavRow {
+                    display: flex;
+                }
+                &>::before {
+                    content: '';
+                    background-color: #f5f5f5;
+                    position: absolute;
+                    top: -5rem;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    z-index: -1;
+                }
+            }
+            &>.menusWrp {
+
+            }
+        }
+    }
+}
+@media screen and (min-width: 576px) {
+    .subMenu {
+        &>.contentWrp {
+            flex-direction: row !important;
+            &>.headerWrp {
+                display: flex;
+                flex-direction: column !important;
+
+                &>.subnavColumn {
+                    display: flex;
+                }
+                &>.subnavRow {
+                    display: none;
+                }
+            }
+            &>.menusWrp {
+
             }
         }
     }
