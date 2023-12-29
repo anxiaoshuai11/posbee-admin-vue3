@@ -3,26 +3,26 @@
 </template>
 
 <script>
-import { BTab, BTabs, BCard, BAlert, BLink } from 'bootstrap-vue'
-import { ref, onUnmounted } from '@vue/composition-api'
-import router from '@/router'
-import store from '@/store'
-import userStoreModule from '../userStoreModule'
-import UserEditTabAccount from './UserEditTabAccount.vue'
+// import { BTab, BTabs, BCard, BAlert, BLink } from 'bootstrap-vue'
+// import { ref, onUnmounted } from '@vue/composition-api'
+// import router from '@/router'
+// import store from '@/store'
+// import userStoreModule from '../userStoreModule'
+// import UserEditTabAccount from './UserEditTabAccount.vue'
 import UserEditTabInformation from './UserEditTabInformation.vue'
-import UserEditTabSocial from './UserEditTabSocial.vue'
+// import UserEditTabSocial from './UserEditTabSocial.vue'
 
 export default {
   components: {
-    BTab,
-    BTabs,
-    BCard,
-    BAlert,
-    BLink,
+    // BTab,
+    // BTabs,
+    // BCard,
+    // BAlert,
+    // BLink,
 
-    UserEditTabAccount,
+    // UserEditTabAccount,
     UserEditTabInformation,
-    UserEditTabSocial,
+    // UserEditTabSocial,
   },
   // setup() {
   //   const userData = ref(null)

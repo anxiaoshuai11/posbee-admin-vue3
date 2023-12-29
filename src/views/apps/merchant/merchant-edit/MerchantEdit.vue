@@ -79,7 +79,7 @@
                     <b-col cols="12" md="6" lg="4"><validation-provider #default="{ errors }" :name="$t('merID')"
                             vid="address" rules="required">
                             <b-form-group :label="$t('merID')" label-for="address">
-                                <b-form-input id="address" v-model="form.mid" readonly @click="handleFocus"
+                                <b-form-input id="address" v-model="form.mid" readonly
                                     :class="errors.length > 0 ? 'is-invalid' : null" :placeholder="$t('merID')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
