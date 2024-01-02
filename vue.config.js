@@ -24,16 +24,18 @@ let externals = {
 let cdn = {
   "version": new Date().getTime(),
   "js": [
-    "https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.min.js",
-    "https://cdn.jsdelivr.net/npm/vue-router@3.2.0/dist/vue-router.min.js",
-    "https://cdn.jsdelivr.net/npm/vuex@3.6.0/dist/vuex.min.js",
-    "https://cdn.jsdelivr.net/npm/vue-i18n@8.22.2/dist/vue-i18n.min.js",
-    "https://cdn.jsdelivr.net/npm/axios@0.21.1/dist/axios.min.js",
-    "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/index.min.js",
-    "https://sdk.amazonaws.com/js/aws-sdk-2.1413.0.min.js"
+    "https://cdnjs.cloudflare.com/ajax/libs/vue/2.6.12/vue.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/vue-router/3.2.0/vue-router.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/vuex/3.6.0/vuex.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/vue-i18n/8.22.2/vue-i18n.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/element-ui/2.15.13/index.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/aws-sdk/2.1413.0/aws-sdk.min.js"
   ],
   "css": [
-    "https://cdn.jsdelivr.net/npm/element-ui@2.15.13/lib/theme-chalk/index.css"
+    "https://cdnjs.cloudflare.com/ajax/libs/element-ui/2.15.13/theme-chalk/index.min.css",
+    // "https://cdnjs.cloudflare.com/ajax/libs/element-ui/2.15.13/theme-chalk/fonts/element-icons.ttf",
+    // "https://cdnjs.cloudflare.com/ajax/libs/element-ui/2.15.13/theme-chalk/fonts/element-icons.woff"
   ],
   "prefetch": []
 }
@@ -62,8 +64,8 @@ if (ENV === "production") {
 
 console.log("ENV: " + ENV)
 
-externals["bn.js"] = "BN"
-cdn.js.push("https://cdn.jsdelivr.net/npm/bn.js@4.10.0/lib/bn.min.js");
+// externals["bn.js"] = "BN"
+// cdn.js.push("https://cdn.jsdelivr.net/npm/bn.js@4.10.0/lib/bn.min.js");
 
 // externals.lodash = {
 //   commonjs: 'lodash',
@@ -73,11 +75,11 @@ cdn.js.push("https://cdn.jsdelivr.net/npm/bn.js@4.10.0/lib/bn.min.js");
 // cdn.prefetch.push("https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js")
 
 externals.xlsx = "XLSX"
-cdn.prefetch.push("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js")
+cdn.prefetch.push("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js")
 
 externals.quill = "_Quill"
-cdn.prefetch.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/quill.min.js")
-cdn.prefetch.push("https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.min.css")
+cdn.prefetch.push("https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.min.js")
+cdn.prefetch.push("https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.snow.min.css")
 
 // externals["vue-feather-icons"] = "icons"
 // cdn.js.push("https://cdn.jsdelivr.net/npm/vue-feather-icons@5.1.0/dist/vue-feather-icons.min.js")
