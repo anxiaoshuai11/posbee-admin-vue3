@@ -34,8 +34,8 @@ let cdn = {
   ],
   "css": [
     "https://cdnjs.cloudflare.com/ajax/libs/element-ui/2.15.13/theme-chalk/index.min.css",
-    "https://cdnjs.cloudflare.com/ajax/libs/element-ui/2.15.13/theme-chalk/fonts/element-icons.ttf",
-    "https://cdnjs.cloudflare.com/ajax/libs/element-ui/2.15.13/theme-chalk/fonts/element-icons.woff"
+    // "https://cdnjs.cloudflare.com/ajax/libs/element-ui/2.15.13/theme-chalk/fonts/element-icons.ttf",
+    // "https://cdnjs.cloudflare.com/ajax/libs/element-ui/2.15.13/theme-chalk/fonts/element-icons.woff"
   ],
   "prefetch": []
 }
