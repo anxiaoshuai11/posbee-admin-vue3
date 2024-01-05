@@ -18,7 +18,11 @@ import {
   DropdownItem,
   Popover,
   Cascader,
-  Checkbox
+  Checkbox,
+  Loading,
+  Collapse,
+  CollapseItem,
+  Switch
 } from 'element-ui'
 import langEN from 'element-ui/lib/locale/lang/en' // 引入英文语言包
 import localezhhans from 'element-ui/lib/locale/lang/zh-CN' // 引入中文语言包
@@ -43,9 +47,13 @@ Vue.component(Upload.name, Upload)
 Vue.component(Table.name, Table)
 Vue.component(TableColumn.name, TableColumn)
 Vue.component(Cascader.name, Cascader)
+Vue.component(Collapse.name, Collapse)
+Vue.component(CollapseItem.name, CollapseItem)
+Vue.component(Switch.name, Switch)
 
 Vue.use(Dropdown);
 Vue.use(DropdownMenu);
 Vue.use(DropdownItem);
 Vue.use(Popover);
 Vue.use(Checkbox)
+Vue.use(Loading)

@@ -77,3 +77,29 @@ export function updateBirthdayContent(data) {
     data
   })
 }
+
+// 用户上传菜单图片
+export function uploadMenuImage(data) {
+    return request({
+        url: 'merchant/ocr/create',
+        method: 'post',
+        data,
+    })
+}
+
+// 用户获取菜单图片
+export function getMenuImage(data) {
+    return request({
+        url: 'merchant/ocr/list',
+        method: 'post',
+        data,
+    })
+}
+
+// 用户删除菜单图片
+export function deleteMenuImage(id) {
+    return request({
+        url: `merchant/ocr/remove/${id}`,
+        method: 'delete',
+    })
+}

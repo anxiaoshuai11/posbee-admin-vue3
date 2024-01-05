@@ -1202,6 +1202,7 @@
     "checkPriceTips":"有指定时间价格未填写，请检查",
     "enterMealPriceTips":"餐品中有部分餐品没有填写价格，请输入餐品价格",
     "part":"份",
+    "menuIdentify": "菜单识别",
     "voicePhone": "语音电话",
     "voicePhoneRepeat": "语音电话重复",
     "notifyFailEveryOneOrder": "每一单都提醒",
@@ -1348,7 +1349,8 @@
         "confirmReceive": "确认要接单？",
         "refundSuccessTip": "预计3-5个工作日，退款金额将返回到客户帐上",
         "refundOrderRecord": "可以查看点餐订单申请了退款的记录",
-        "foodAnalysis1": "餐品支持根据条件筛选，列表查看餐品的销售情况分析"
+        "foodAnalysis1": "餐品支持根据条件筛选，列表查看餐品的销售情况分析",
+        "menuIdentify": "支持对菜单照片进行OCR识别"
     },
     "position": {
         "takeNum": "排队取号消息",

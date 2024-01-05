@@ -546,3 +546,12 @@ export function mealSingle_update(data) {
         data
     })
 }
+
+//批量导入餐品/meal/create/batch
+export function batch_import_meal(data) {
+    return request({
+        url: `meal/create/batch`,
+        method: 'post',
+        data
+    })
+}
