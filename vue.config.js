@@ -101,7 +101,7 @@ cdn.prefetch.push("https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.snow
 // webpackPlugins.push(new webpack.ProvidePlugin({}));
 // webpackPlugins.push(new webpack.IgnorePlugin({
 //   checkResource(resource) {
-    
+
 //     return true | false;
 //   },
 // }));
@@ -218,12 +218,12 @@ module.exports = {
         include: 'initial'
       }
     ]);
-    
+
     config.optimization.splitChunks({
       // include all types of chunks
       chunks: 'all',
     });
-    
+
     config.module
       .rule('vue')
       .use('vue-loader')
@@ -244,6 +244,10 @@ module.exports = {
         }
         return options
       })
+      config.plugin("html").tap(args => {
+          args[0].cdn = cdn;
+          return args;
+      });
     config.module
       .rule('xlsx')
       .test(/\.(xlsx|xls)$/)
