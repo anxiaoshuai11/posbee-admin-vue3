@@ -20,7 +20,7 @@
                 >
                     导出Excel
                 </el-button>
-                <span class="export-tip">导出次数：{{ exportNumber }}次</span>
+                <span class="export-tip">使用次数：{{ exportNumber }}次</span>
             </div>
         </div>
         <el-collapse
