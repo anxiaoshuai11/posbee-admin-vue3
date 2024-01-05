@@ -21,7 +21,12 @@ export const productOptions = [
         label: 'menuManageList',
         remark: 'template.menuListManage',
         name: 'product-list'
-      }
+      },
+      {
+        label:'menuIdentify',
+        remark: 'template.menuIdentify',
+        name: 'product-identify',
+      },
     ]
   },
   {

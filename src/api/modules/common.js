@@ -26,3 +26,28 @@ export function getDict(params) {
     params,
   })
 }
+
+// 菜单识别
+export function getOCRResult(data) {
+    return request({
+        url: 'common/orc',
+        method: 'post',
+        data,
+    })
+}
+
+// 新增导出excel次数
+export function addExportNumber() {
+    return request({
+        url: 'common/ocr/num/increment',
+        method: 'get'
+    })
+}
+
+// 查询已导出excel次数
+export function getExportNumber() {
+    return request({
+        url: 'common/ocr/num/get',
+        method: 'get'
+    })
+}

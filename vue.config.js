@@ -243,13 +243,16 @@ module.exports = {
           'b-embed': 'src',
         }
         return options
-      });
-    
-    config.plugin("html").tap(args => {
-      args[0].cdn = cdn;
-      return args;
-    });
-    
+      })
+    config.module
+      .rule('xlsx')
+      .test(/\.(xlsx|xls)$/)
+      .use('file-loader')
+      .loader('file-loader')
+      .options({
+        name: '[name].[ext]',
+      })
+      .end();
   },
   transpileDependencies: ['vue-echarts', 'resize-detector'],
 }

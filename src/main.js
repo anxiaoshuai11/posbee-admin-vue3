@@ -57,6 +57,7 @@ Vue.prototype.selectDictLabel = selectDictLabel
 Vue.prototype.formatBy100 = formatBy100
 Vue.prototype.except100 = except100
 Vue.prototype.$permissionIntercept = permissionIntercept
+Vue.prototype.$confirm = MessageBox.confirm
 
 // BSV Plugin Registration
 Vue.use(ToastPlugin)
@@ -68,6 +69,7 @@ Vue.use(VueCompositionAPI)
 Vue.use(Print)
 
 import * as VueGoogleMaps from 'vue2-google-maps'
+import { MessageBox } from 'element-ui'
 Vue.use(VueGoogleMaps,{
   load:{
     key:'AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro',

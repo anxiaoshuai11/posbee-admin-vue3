@@ -28,6 +28,15 @@ export default [
         }
     },
     {
+        path: '/product/identify',
+        name: 'product-identify',
+        component: () => import('@/views/product/identify/index.vue'),
+        meta: {
+            resource: 'product-identify',
+            contentClass: 'bg-FAFAFA'
+        }
+    },
+    {
         path: '/product/sales',
         name: 'product-sales',
         component: () => import('@/views/product/sales/index.vue'),
