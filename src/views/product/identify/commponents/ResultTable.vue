@@ -13,13 +13,13 @@
                 >
                     导入餐品
                 </el-button>
-                <el-button
-                    v-show="menus.length"
-                    :loading="exportLoading"
-                    @click="exportExcel"
-                >
-                    导出Excel
-                </el-button>
+<!--                <el-button-->
+<!--                    v-show="menus.length"-->
+<!--                    :loading="exportLoading"-->
+<!--                    @click="exportExcel"-->
+<!--                >-->
+<!--                    导出Excel-->
+<!--                </el-button>-->
                 <span class="export-tip">使用次数：{{ exportNumber }}次</span>
             </div>
         </div>
@@ -256,6 +256,10 @@ export default {
                 meals,
             };
             batch_import_meal(data).then((res) => {
+                //增加导出次数
+                addExportNumber().then(res=>{
+                    this.exportNumber+=1
+                })
                 this.$message.success("餐品导入成功！");
             });
         },

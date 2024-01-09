@@ -61,6 +61,7 @@
                     :remove-img="removeImg"
                     :view-img="viewImg"
                     @addImageList="(image) => this.imgUrlList.push(image)"
+                    @setImageId="(id) => setImageId(id)"
                 />
                 <div v-if="imgUrlList.length > 0" class="button flex-row">
                     <b-button
@@ -154,6 +155,14 @@ export default {
             this.maskInfo = {
                 visible: false,
             };
+        },
+        setImageId(id) {
+            this.imgUrlList=this.imgUrlList.map((img)=>{
+                if(img.id===null){
+                    img.id=id
+                }
+                return img
+            })
         },
         getImageList() {
             const currentDate = new Date(); // 获取当前时间

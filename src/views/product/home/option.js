@@ -22,11 +22,11 @@ export const productOptions = [
         remark: 'template.menuListManage',
         name: 'product-list'
       },
-      {
-        label:'menuIdentify',
-        remark: 'template.menuIdentify',
-        name: 'product-identify',
-      },
+      // {
+      //   label:'menuIdentify',
+      //   remark: 'template.menuIdentify',
+      //   name: 'product-identify',
+      // },
     ]
   },
   {

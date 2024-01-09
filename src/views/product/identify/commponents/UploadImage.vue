@@ -24,6 +24,7 @@
                         <i class="el-icon-view"></i>
                     </span>
                     <span
+                        v-if="file.id"
                         class="el-upload-list__item-delete"
                         @click="removeImg(file)"
                     >
@@ -56,6 +57,7 @@ export default {
             this.$emit('addImageList',{
                 name: file.name,
                 url: URL.createObjectURL(file),
+                id: null
             })
             return true;
         },
@@ -67,6 +69,7 @@ export default {
                     image: res.Location
                 }
                 uploadMenuImage(data).then(res=>{
+                    this.$emit('setImageId',res.id)
                     console.log(res)
                 }).catch(error=>{
                     console.log(error)
