@@ -16,11 +16,15 @@ export function positiveIntegerFractionalPart(event, val) {
         event.stopPropagation();
     }
 
-    // 只允许一个小数点且小数点后不超过两位
+    // 只允许一个小数点且小数点后不超过两位,, 且如果光标在小数点后再阻止事件传播
+    let decimalIndex  = val.indexOf(".") // 小数点的位置
+    let selectionStart = event.srcElement.selectionStart // 光标起始位置
+    let selectionEnd = event.srcElement.selectionEnd // 光标结束位置
+
     if (key === "." && val.includes(".")) {
         event.preventDefault();
         event.stopPropagation();
-    } else if (/\.\d{2}$/.test(val) && key !== "Backspace" && key !== "Delete") {
+    } else if (/\.\d{2}$/.test(val) && key !== "Backspace" && key !== "Delete" && key !== "ArrowLeft" && key !== "ArrowRight" && ((selectionStart > decimalIndex) && (selectionStart == val.length))) {
         event.preventDefault();
         event.stopPropagation();
     }

@@ -19,7 +19,7 @@
                         <b-form-input v-if="item.priceStrategyType === 2" disabled v-model="item.priceRange"
                             placeholder="" />
                         <b-input-group v-else prepend="$" append="" class="input-group-merge">
-                            <b-form-input type="number" v-model="item.basePrice"
+                            <b-form-input v-model="item.basePrice"
                                 @keydown="(event) => keyDownFun(event, item.basePrice)" placeholder="" />
                         </b-input-group>
                     </template>
