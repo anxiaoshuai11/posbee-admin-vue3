@@ -9,8 +9,9 @@
         <b-row v-if="priceStrategyType === 1" class="px-40 mx-0">
             <b-col lg="7" md="7" sm="12">
                 <validation-provider #default="{ errors }" :name="$t('cost')" rules="required">
+                    <!-- -->
                     <b-input-group prepend="$" append="" class="input-group-merge">
-                        <b-form-input type="number" @keydown="(event) => keyDownFun(event, basePrice)" v-model="basePrice"
+                        <b-form-input ref="inputRef" @keydown="(event) => keyDownFun(event, basePrice)" v-model="basePrice"
                             @mousewheel.native.prevent @DOMMouseScroll.native.prevent />
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
@@ -27,7 +28,7 @@
                     </template>
                     <template #cell(price)="{ item, index }">
                         <b-input-group prepend="$" append="" class="input-group-merge">
-                            <b-form-input type="number" @keydown="(event) => keyDownFun(event, item.price)"
+                            <b-form-input @keydown="(event) => keyDownFun(event, item.price)"
                                 v-model="item.price" :placeholder="$t('enterPrice')" @mousewheel.native.prevent
                                 @DOMMouseScroll.native.prevent />
                         </b-input-group>
@@ -50,7 +51,7 @@
                 <div class="mr-20 ws-noWrp">{{ $t('basePrice') }}</div>
                 <validation-provider #default="{ errors }" :name="$t('cost')" rules="required">
                     <b-input-group prepend="$" append="" class="input-group-merge">
-                        <b-form-input type="number" @keydown="(event) => keyDownFun(event, basePrice)" v-model="basePrice"
+                        <b-form-input @keydown="(event) => keyDownFun(event, basePrice)" v-model="basePrice"
                             placeholder="" @mousewheel.native.prevent @DOMMouseScroll.native.prevent />
                     </b-input-group>
                     <small class="text-danger">{{ errors[0] }}</small>
@@ -98,9 +99,9 @@
                     <span v-if="!item.isTaxExempt && item.type === 1">({{ formatBy100(item.taxRate) }}%)</span>
                     <!--按就餐方式区分-->
                     <span v-if="!item.isTaxExempt && item.type === 2">
-                            ({{ $t('dine') }}：{{ formatBy100(item.dineInRate) }}%， 
-                            {{ $t('pickupAndCar') }}：{{ formatBy100(item.pickupRate) }}%，
-                            {{ $t('delivery') }}：{{ formatBy100(item.deliveryRate) }}%)
+                        ({{ $t('dine') }}：{{ formatBy100(item.dineInRate) }}%，
+                        {{ $t('pickupAndCar') }}：{{ formatBy100(item.pickupRate) }}%，
+                        {{ $t('delivery') }}：{{ formatBy100(item.deliveryRate) }}%)
                     </span>
                 </b-form-checkbox>
             </div>

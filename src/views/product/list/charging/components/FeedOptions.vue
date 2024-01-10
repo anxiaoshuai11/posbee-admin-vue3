@@ -33,7 +33,6 @@
                             class="input-group-merge"
                         >
                             <b-form-input
-                                type="number"
                                 v-model="item.price"
                                 @keydown="(event)  => priceKeyDownFun(event, item.price)"
                                 :placeholder="$t('cost')"/>

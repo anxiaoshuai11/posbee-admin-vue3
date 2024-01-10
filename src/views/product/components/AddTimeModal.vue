@@ -30,7 +30,7 @@
                         }">
                             <template v-slot:endAfter="{ data }" v-if="showPrice">
                                 <b-input-group prepend="$" append="" class="input-group-merge w-120 ml-20">
-                                    <b-form-input type="number" class="h-40" v-model="data.price"
+                                    <b-form-input class="h-40" v-model="data.price"
                                         @keydown="(event) => priceKeyDownFun(event, data.price)"
                                         :placeholder="$t('cost')" />
                                 </b-input-group>

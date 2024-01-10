@@ -53,7 +53,13 @@ export const languageFun = {
                     value: val
                 }
                 langue_cell_create(data).then(res => {
-                    this.getList();// 新建后需刷新更新id
+                    // this.getList();// 新建后需刷新更新id  局部赋值
+                    let obj = {
+                        ...item,
+                        [`${header.id}_id`]: res
+                    }
+                    Object.assign(item, obj)
+
                 })
             }
         },

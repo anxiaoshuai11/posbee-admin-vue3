@@ -17,7 +17,7 @@
                         <span>{{$t('updatePriceTogether')}}</span>
                     </b-form-radio>
                     <b-input-group prepend="$" class="input-group-merge w-160 ml-20">
-                        <b-form-input type="number" @keydown="priceKeyDowFun" v-model="unifyPrice"/>
+                        <b-form-input @keydown="priceKeyDowFun" v-model="unifyPrice"/>
                     </b-input-group>
                 </div>
                 <div class="d-flex align-items-center mt-40">

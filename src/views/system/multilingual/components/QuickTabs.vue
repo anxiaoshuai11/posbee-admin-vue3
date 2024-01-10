@@ -48,7 +48,7 @@
                         <td v-if="header.name !== $t('defalutContent')">
                             <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]" rules="max:50">
                                 <b-form-input v-model="item[header.id]" class="widthandBreak"
-                                    @blur="onKeyup(item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
+                                    @blur="onKeyup(item, item.keyId, header.id, item[`${header.id}_id`], item[header.id], invalid)">
                                 </b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
@@ -158,7 +158,7 @@ export default {
             })
             return b
         },
-        onKeyup(rowId, colId, cellId, val, invalid) {
+        onKeyup(item, rowId, colId, cellId, val, invalid) {
             if (invalid) {
                 return
             }
@@ -183,7 +183,12 @@ export default {
                     value: val
                 }
                 langue_cell_create(data).then(res => {
-                    this.getList();
+                    let obj = {
+                        ...item,
+                        [`${colId}_id`]: res.data
+                    }
+                    Object.assign(item, obj)
+                    console.log('Object.assign====', item, res);
                 })
             }
 
