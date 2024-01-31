@@ -102,42 +102,37 @@
         },
         watch: {
             schemeDetail(newVal) {
-                //编辑回填
-                const {extendJson} = newVal
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    extendJson
-                })
-                if(extendJson?.receiptImageObj) {
-                    this.receiptImageObj = extendJson.receiptImageObj
-                    if(this.receiptImageObj.imageUrl) {
-                        this.fileList = [{name: '', url: this.receiptImageObj.imageUrl}]
-                    }
-                }else if(newVal.type === 2) {
+                if(!newVal.ticketConfig) {
+                    return
+                }
+                const {ticketConfig} = newVal
+                if(ticketConfig.footer) {
+                    const {footer} = ticketConfig
                     this.receiptImageObj = {
-                        checked: false,
-                        instructions: null,
-                        imageUrl: null
+                        checked: footer.ticketImage,
+                        instructions: footer.imageInstructions,
+                        imageUrl: footer.imageUrl
                     }
-                }
-                if(extendJson?.printed) {
-                    this.printed = extendJson.printed
-                }else if(newVal.type === 2) {
-                    this.printed = {
-                        printerTime: true,
-                        printerName: false,
-                        orderType: true
+                    if(footer.imageUrl) {
+                        this.fileList = [{name: '', url: footer.imageUrl}]
                     }
-                }
-                if(extendJson?.bottomTextObj) {
-                    this.bottomTextObj = extendJson.bottomTextObj
-                }else if(newVal.type === 2) {
                     this.bottomTextObj = {
-                        checked: false,
-                        instructions: null
+                        checked: footer.bottomText,
+                        instructions: footer.bottomTextInstructions
                     }
-                }
-                if(extendJson?.bottomBlank) {
-                    this.bottomBlank = extendJson.bottomBlank
+                    let orderType = false
+                    if(newVal.type === 2 && footer.orderType) {
+                        orderType = footer.orderType
+                    }
+                    this.printed = {
+                        //打印时间
+                        printerTime: footer.printerTime,
+                        //打印机名称
+                        printerName: footer.printerName,
+                        //就餐方式
+                        orderType
+                    }
+                    this.bottomBlank = this.blankOptions.find(item => item.value === footer.bottomBlank)
                 }
                 //判断是否需要折叠
                 const {receiptImageObj, bottomTextObj, printed} = this
@@ -163,34 +158,20 @@
                 this.receiptImageObj.imageUrl = newVal.length ? newVal[0].url : ''
             },
             receiptImageObj: {
-                handler(newVal, oldVal) {
+                handler(newVal) {
                     this.$bus.$emit('updateTicketConfig', 'footer', {
                         ticketImage: newVal.checked,
                         imageUrl: newVal.imageUrl,
                         imageInstructions: newVal.instructions
                     })
-                    this.$nextTick(() => {
-                        let extendJson = this.submitParams?.extendJson || {}
-                        extendJson.receiptImageObj = newVal
-                        this.$store.commit('printer/SUBMIT_PARAMS', {
-                            extendJson
-                        })
-                    })
                 },
                 deep: true
             },
             bottomTextObj: {
-                handler(newVal, oldVal) {
+                handler(newVal) {
                     this.$bus.$emit('updateTicketConfig', 'footer', {
                         bottomText: newVal.checked,
                         bottomTextInstructions:  newVal.instructions
-                    })
-                    this.$nextTick(() => {
-                        let extendJson = this.submitParams?.extendJson || {}
-                        extendJson.bottomTextObj = newVal
-                        this.$store.commit('printer/SUBMIT_PARAMS', {
-                            extendJson
-                        })
                     })
                 },
                 deep: true
@@ -217,11 +198,6 @@
                 deep: true
             },
             bottomBlank(newVal) {
-                let extendJson = this.submitParams?.extendJson || {}
-                extendJson.bottomBlank = newVal
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    extendJson
-                })
                 this.$bus.$emit('updateTicketConfig', 'footer', {
                     bottomBlank: newVal.value
                 })

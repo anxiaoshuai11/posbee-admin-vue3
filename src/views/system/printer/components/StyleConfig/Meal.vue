@@ -65,29 +65,33 @@
         },
         watch: {
             schemeDetail(newVal) {
-                const {extendJson} = newVal
-                //数据回填
-                if(extendJson?.mealChecked) {
-                    this.mealChecked = extendJson.mealChecked
-                }else {
+                if(!newVal.ticketConfig) {
                     //没有数据时使用默认值
                     if(newVal.type === 1) {
                         this.mealChecked = this.defaultMeal
                     }else if(newVal.type === 2) {
                         this.mealChecked = ['quantity', 'mealName']
                     }
+                    return
                 }
+                const {ticketConfig} = newVal
+                if(ticketConfig.meal) {
+                    let check = []
+                    for (let key in ticketConfig.meal) {
+                        let bool = ticketConfig.meal[key]
+                        if(bool && typeof bool === 'boolean' && key !== 'showPart') {
+                            check.push(key)
+                        }
+                    }
+                    this.mealChecked = check
+                }
+
                 if(!this.mealChecked.length) {
                     this.defaultVisible = false
                     this.contraction = false
                 }
             },
             mealChecked(newVal) {
-                let extendJson = this.submitParams?.extendJson || {}
-                extendJson.mealChecked = newVal
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    extendJson
-                })
                 let obj = {}
                 this.defaultMeal.map(key => {
                     obj[key] = newVal.includes(key)

@@ -42,19 +42,7 @@
         },
         watch: {
             schemeDetail(newVal) {
-                const {extendJson} = newVal
-                if(extendJson?.userChecked) {
-                    //编辑回填
-                    this.userChecked = extendJson.userChecked
-                    //如果选中的联系信息为空，则默认收起
-                    if(extendJson.userChecked?.length === 0) {
-                        this.defaultVisible = false
-                        this.contraction = false
-                    }else {
-                        this.defaultVisible = true
-                        this.contraction = true
-                    }
-                }else {
+                if(!newVal.ticketConfig) {
                     //初始化
                     if(newVal.type === 1) {
                         //前台
@@ -63,22 +51,35 @@
                         //后厨
                         this.userChecked = []
                     }
+                    return
+                }
+                const {ticketConfig} = newVal
+                if(ticketConfig.user) {
+                    let check = []
+                    for (let key in ticketConfig.user) {
+                        let bool = ticketConfig.user[key]
+                        if(typeof bool === 'boolean' && bool && key !== 'showPart') {
+                            check.push(key)
+                        }
+                    }
+                    this.userChecked = check
+                }
+                if(this.userChecked ?.length === 0) {
+                    this.defaultVisible = false
+                    this.contraction = false
+                }else {
+                    this.defaultVisible = true
+                    this.contraction = true
                 }
             },
             userChecked(newVal) {
-                let extendJson = this.submitParams?.extendJson || {}
-                extendJson.userChecked = newVal
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    extendJson
-                })
                 let obj = {}
                 this.defaultUser.map(key => {
                     obj[key] = newVal.includes(key)
                 })
-                this.$bus.$emit('updateTicketConfig', 'user', obj)
-
                 this.$bus.$emit('updateTicketConfig', 'user', {
-                    showPart: newVal.length !== 0
+                    showPart: newVal.length !== 0,
+                    ...obj
                 })
             }
         },

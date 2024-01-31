@@ -100,3 +100,7 @@ export function except100(value, dig = 10) {
     return parseFloat((value / 100).toFixed(dig))
 }
 
+export function reversedString(string) {
+    // 使用split、reverse和join方法来翻转字符串
+    return string.split('').reverse().join('');
+}

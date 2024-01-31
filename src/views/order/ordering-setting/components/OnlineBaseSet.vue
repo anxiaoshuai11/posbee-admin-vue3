@@ -1,15 +1,46 @@
 <template>
     <div>
-        <!-- 线上点餐设置 -->
+        <!-- 线上点餐开关设置 -->
         <div class="default-card p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('onlineOrderSwitchSetting')"></LineTitle>
+            <div class="mt-2 d-flex">
+              <div class="d-flex align-items-center">{{ $t('onlineOrderSwitch') }}</div>
+              <b-form-checkbox
+                  v-model="merchantOnlineOrdering"
+                  class="ml-12"
+                  switch
+                  :disabled="onlineOrderingLoading"
+                  @change="updateOnlineOrdering"
+              >
+              </b-form-checkbox>
+            </div>
+            <div class="color999 mt-2">{{ $t('onlineorder.openTipText') }}</div>
+        </div>
+        <!-- 线上点餐支持业务 -->
+        <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
+            <LineTitle :title="$t('onlineOrderSupportBusiness')"></LineTitle>
             <b-table :items="tableList" :fields="fields" outlined responsive="lg" class="mt-2 w-560 w-xl-560">
-                <template v-slot:cell(name)="data">{{ $t('orderFun') }}</template>
+                <template v-slot:cell(name)="data">{{ $t('supportBusiness') }}</template>
                 <template v-slot:cell()="data">
-                    <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
+                  <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
                 </template>
             </b-table>
             <b-button class="w-94 mt-2" variant="primary" @click="saveLangSwitchBtn">{{ $t('save') }}</b-button>
+        </div>
+        <!-- 线上营业状态 -->
+        <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
+            <LineTitle :title="$t('onlineBusinessState')"></LineTitle>
+            <div class="d-flex align-items-center mt-12">
+                <div class="business-state">{{ businessStatusText }}</div>
+                <b-img class="ml-8" :src="businessStatusIcon" alt=""></b-img>
+                <b-badge class="ml-8" v-if="isBusinessTimeText" variant="warning">
+                    {{ recoverBusinessTimeText }} {{ $t('recoverBusiness') }}
+                </b-badge>
+            </div>
+            <div v-if="businessStatus" class="mt-12">
+                <b-button variant="outline-primary" @click="$refs.BusinessStateSwitchModal.open()">{{ $t('stopBusines') }}</b-button>
+            </div>
+            <b-button v-else class="mt-2" variant="primary" @click="updateBusinessState()">{{ $t('recoverBusiness') }}</b-button>
         </div>
         <!-- 多语言 -->
         <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
@@ -122,7 +153,7 @@
                 </b-form-checkbox>
             </div>
             <!-- <b-form-group class="mt-16">
-                <b-form-radio-group v-model="propertyPrarms.autoAccept" stacked 
+                <b-form-radio-group v-model="propertyPrarms.autoAccept" stacked
                     :options="notifyFailOptions">
                 </b-form-radio-group>
             </b-form-group> -->
@@ -190,7 +221,15 @@
             <b-button class="w-94 mt-2" variant="primary" @click="saveOrderNotifyFail">{{ $t('save') }}</b-button>
         </div>
         <NoticeFailModal ref="OrderNoticeFail" :tableType="tableType" :tableColumns="tableColumns" @confirm="orderNotifyFailTagChange"></NoticeFailModal>
-
+        <!-- 暂停营业弹框 -->
+        <BusinessStateSwitchModal
+            ref="BusinessStateSwitchModal"
+            :title="$t('switchoverBusinessState')"
+            :business-time="businessTime"
+            :business-time-type="limitTmeType.type"
+            @confirm="updateBusinessState"
+        >
+        </BusinessStateSwitchModal>
     </div>
 </template>
 
@@ -208,9 +247,13 @@ import {
     order_base_get,
     order_base_post
 } from '@/api/modules/order'
+import { update_merchant_function } from '@/api/modules/merchant'
 import { merchant_business } from '@/api/modules/wait'
 import { language_online_list } from '@/api/modules/language'
 import NoticeFailModal from './NoticeFailModal.vue'
+import BusinessStateSwitchModal from "./BusinessStateSwitchModal.vue"
+import dayjs from "@/utils/dayjs";
+import { getFunctionSwitch } from '@/api/modules/permission'
 // import { Draggable } from '@fullcalendar/interaction'
 
 export default {
@@ -221,6 +264,7 @@ export default {
         OrderNotes,
         draggable,
         NoticeFailModal,
+        BusinessStateSwitchModal
         // Draggable
     },
     mixins: [businessHours],
@@ -270,11 +314,55 @@ export default {
             notifyFailOrderMethod: 0,
             cropperOptions: {
                 fixedNumber: [1, 0.53],
-            }
+            },
+            // 线上点餐开关
+            merchantOnlineOrdering: 1,
+            // 控制线上点餐开关的 loading 状态
+            onlineOrderingLoading: false,
+            // 暂停营业类型 0:恢复营业 1:永久暂停 2:暂停半小时 3:暂停一天
+            pauseBusinessType: 0,
+            // 每天营业时间
+            dayAvailableTimeVO:[],
+            // 每周营业时间
+            weekAvailableTimeVO:[],
+            // 恢复营业时间
+            recoverBusinessTime:0,
         }
     },
     computed: {
         ...mapState('user', ['userInfo']),
+        // 营业状态文本
+        businessStatusText() {
+            return this.pauseBusinessType === 0 ? this.$t('normalBusiness') : this.$t('stopBusines')
+        },
+        // 营业状态图标
+        businessStatusIcon() {
+            const icon = this.pauseBusinessType === 0 ? 'icon-business-open' : 'icon-business-closed'
+            return require(`@/assets/image/svg/${icon}.svg`)
+        },
+        // 营业状态
+        businessStatus() {
+            return this.pauseBusinessType === 0
+        },
+        // 是否显示距离多久恢复营业时间
+        isBusinessTimeText() {
+            return this.pauseBusinessType === 2 || this.pauseBusinessType === 3
+        },
+        // 营业时间列表
+        businessTime() {
+            return this.limitTmeType.type === 'day' ? this.dayAvailableTimeVO : this.weekAvailableTimeVO
+        },
+        //  恢复营业时间文本
+        recoverBusinessTimeText() {
+            const time = dayjs.unix(this.recoverBusinessTime / 1000)
+            if (this.pauseBusinessType === 2) {
+                return time.format('hh:mm A')
+            }
+            if (this.pauseBusinessType === 3) {
+                return time.format('M/D h:mm A')
+            }
+            return ''
+      }
     },
     watch: {
         langOption() {
@@ -289,6 +377,7 @@ export default {
         this.getDefaultLangue()
     },
     mounted() {
+        this.getFunctionSwitch()
         this.getOnlineBaseSet()
         this.getMobileEmail()
     },
@@ -299,7 +388,7 @@ export default {
                 merchantId: this.userInfo.merchantId
             }
             online_setting_get(params).then(res => {
-                let { deliveryEnable, driveThruPickupEnable, pickupEnable, orderAheadEnable, langSwitchEnable, langOption, homePageImg, orderPageImg } = res.onlineOrderBaseSettingVO
+                let { deliveryEnable, driveThruPickupEnable, pickupEnable, orderAheadEnable, langSwitchEnable, langOption, homePageImg, orderPageImg, pauseBusinessType, recoverBusinessTime } = res.onlineOrderBaseSettingVO
                 let { dayAvailableTimeVO, weekAvailableTimeVO, availableType } = res.businessTimeSettingVO
                 this.tableList[0].deliveryEnable = deliveryEnable === 1
                 this.tableList[0].pickupEnable = pickupEnable === 1
@@ -308,9 +397,12 @@ export default {
                 this.langSwitchEnable = langSwitchEnable === 1
                 this.homeFileList = homePageImg ?  [{ url: homePageImg }] : []
                 this.orderFileList = orderPageImg ? [{ url: orderPageImg }] : []
-
+                this.pauseBusinessType = pauseBusinessType
                 //按天或按周
                 this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === availableType)
+                this.dayAvailableTimeVO = dayAvailableTimeVO
+                this.weekAvailableTimeVO = weekAvailableTimeVO
+                this.recoverBusinessTime = recoverBusinessTime
                 //按天
                 if (availableType === 1) {
                     this.setDayAvailableTimeVO(dayAvailableTimeVO)
@@ -398,6 +490,15 @@ export default {
             this.$refs.OrderNoticeFail.visible = true
             this.$refs.OrderNoticeFail.getTableList()
         },
+        // 获取功能开关
+        async getFunctionSwitch() {
+          try {
+            const res = await getFunctionSwitch(this.userInfo.merchantId)
+            this.merchantOnlineOrdering = res.merchantOnlineOrdering === 1
+          } catch (e) {
+            console.log(e)
+          }
+        },
         orderNotifyFailTagChange(tags) {
             console.log(JSON.stringify(tags))
             const { tableType } = this
@@ -411,7 +512,7 @@ export default {
                     break
                 case 2:
                     noticeEmail.splice(0, noticeEmail.length, ...tags)
-                    break 
+                    break
             }
         },
         // 移除单个语音电话标签
@@ -628,14 +729,50 @@ export default {
                 }
             })
         },
-
-
+        // 修改线上点餐开关
+        async updateOnlineOrdering(check) {
+            try {
+                const data = {
+                  merchantId: this.userInfo.merchantId,
+                  // 网络点餐是否开启 0 否 1 开启
+                  merchantOnlineOrdering: this.merchantOnlineOrdering ? 1 : 0
+                }
+                // 开启loading
+                this.onlineOrderingLoading = true
+                await update_merchant_function(data)
+                this.getFunctionSwitch()
+                this.$message.success()
+            } catch (e) {
+                this.$message.error()
+            } finally {
+                // 关闭loading
+                this.onlineOrderingLoading = false
+            }
+        },
+        //  修改线上营业状态
+        async updateBusinessState(evnt = {}) {
+            try {
+                const { pauseBusinessType = 0, recoverBusinessTime = null } = evnt
+                const data = {
+                  merchantId: this.userInfo.merchantId,
+                  // 暂停营业类型 1:永久暂停 2:暂停半小时 3:暂停一天
+                  pauseBusinessType,
+                  // 恢复营业时间
+                  recoverBusinessTime
+                }
+                await order_online_base_post(data)
+                this.getOnlineBaseSet()
+                this.$message.success()
+            } catch (e) {
+                this.$message.error()
+            }
+        }
     }
 }
 
 </script>
-  
-  
+
+
 <style lang="scss" scoped>
 .avatar-uploader {
     width: 144px;
@@ -683,5 +820,9 @@ export default {
 
     }
 }
+.business-state {
+  font-size: 18px;
+  font-weight: bold;
+}
+
 </style>
-  

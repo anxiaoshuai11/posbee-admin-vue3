@@ -60,6 +60,13 @@
                 </svg>
                 <div class="canvas--userInfo" :class="activeFun(user)" v-if="user.showPart"
                      @click="selectPartFun('user')">
+                    <div class="canvas--userInfo-text" v-show="user.mealPickupTime" :style="setFontSize(user.size_1_0)">
+                        <span v-if="defaultLangId === zh_hans_id">顾客取餐时间</span>
+                        <span v-else>Customer PickUp Time</span>
+                    </div>
+                    <div class="canvas--userInfo-text bold-text" v-show="user.mealPickupTime" :style="setFontSize(user.size_2_0)">
+                        12/8/24 7:58 PM
+                    </div>
                     <div class="canvas--userInfo-text" v-show="user.userName" :style="setFontSize(user.size_1_0)">
                         Chance Smith
                     </div>
@@ -104,7 +111,7 @@
                         </div>
                         <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$15.50</div>
                     </div>
-                    <div class="canvas--mealInfo-note" :style="setFontSize(meal.size_1_0)" v-show="meal.note">Note：no spice</div>
+
                     <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
                          viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
@@ -116,19 +123,33 @@
                                 <div class="mealName">
                                     <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])" >{{item.mealName}}</div>
                                 </div>
-                                <div class="modifier" :style="setFontSize(meal.size_1_0)">
-                                    <span v-for="(item, index) in mealSpecification" :key="index">{{item.specName + ' '}}</span>
-                                </div>
-                                <div class="modifier">
-                                    <span :style="setFontSize(meal.size_1_0)">+1* </span>
-                                    <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName + ' '}}</span>
-                                    <span> $0.50</span>
-                                </div>
-                                <div class="modifier">
-                                    <span :style="setFontSize(meal.size_1_0)">+2* </span>
-                                    <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName + ' '}}</span>
-                                    <span> $1.00</span>
-                                </div>
+                                <Draggable
+                                    v-model="ticketConfig.meal.sortList"
+                                    group="mealDrag"
+                                    animation="300"
+                                    dragClass="sortable-chosen"
+                                    ghostClass="ghostClass"
+                                    chosenClass="chosenClass"
+                                    @start=""
+                                    @end=""
+                                >
+                                    <span v-for="name in ticketConfig.meal.sortList" :key="name">
+                                        <div v-show="name === 'note' && meal.note" class="canvas--mealInfo-note bold-text" :class="activeFun({type: 'meal.note'})" @click.stop="selectPartFun('meal.note')" :style="setFontSize(meal.note_size)">Note：no spice</div>
+                                        <div v-show="name === 'modifier'" class="modifier" :style="setFontSize(meal.size_1_0)">
+                                            <span v-for="(item, index) in mealSpecification" :key="index">{{item.specName + ' '}}</span>
+                                        </div>
+                                        <div v-show="name === 'modifier'" class="modifier">
+                                            <span :style="setFontSize(meal.size_1_0)">+1* </span>
+                                            <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName + ' '}}</span>
+                                            <span> $0.50</span>
+                                        </div>
+                                        <div v-show="name === 'modifier'" class="modifier">
+                                            <span :style="setFontSize(meal.size_1_0)">+2* </span>
+                                            <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{item.specName + ' '}}</span>
+                                            <span> $1.00</span>
+                                        </div>
+                                    </span>
+                                </Draggable>
                             </div>
                         </div>
                         <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$16.50</div>
@@ -310,8 +331,12 @@
     import {mapState} from 'vuex'
     import {foregroundTicket} from '@/dictionary/template/foregroundTicket'
     import {ticketLogic} from '@/mixins/printer/ticketLogic'
+    import Draggable from 'vuedraggable'
 
     export default {
+        components: {
+            Draggable
+        },
         filters: {
             formatAMPM
         },
@@ -323,7 +348,7 @@
                 //当前选中的模块
                 curPart: null,
                 //小票的配置
-                ticketConfig: JSON.parse(JSON.stringify(foregroundTicket)),
+                ticketConfig: foregroundTicket(),
                 //小票需要现实的语言
                 ticketLanguage: [],
             }
@@ -424,6 +449,7 @@
                 font-weight: bold;
                 margin: 8px 0;
                 font-family: DIN-Bold;
+                text-align: center;
             }
 
             &-text {
@@ -512,6 +538,7 @@
             }
 
             &-note {
+                border: 2px solid #fafafa;
                 font-size: 16px;
             }
         }
@@ -596,6 +623,12 @@
                 margin-top: 12px;
                 border: 2px solid #fafafa;
             }
+        }
+        .bold-text{
+            font-weight: bold;
+        }
+        .sortable-chosen{
+            color: #695aff;
         }
     }
 

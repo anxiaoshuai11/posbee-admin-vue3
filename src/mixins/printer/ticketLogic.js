@@ -4,6 +4,7 @@
 *@description: 小票的逻辑
 *@param:
 */
+
 export const ticketLogic = {
     data() {
         return {
@@ -109,7 +110,7 @@ export const ticketLogic = {
         //全局挂载修改小票配置的方法
         this.$bus.$on('updateTicketConfig', (type, config) => {
             for (let key in config) {
-                this.ticketConfig[type][key] = config[key]
+                this.$set(this.ticketConfig[type], key, config[key])
             }
         })
         //挂载修改语言的方法
@@ -121,14 +122,10 @@ export const ticketLogic = {
     },
     methods: {
         setFontSize(val) {
-            let size = Number(val).toFixed(2)
-            return `font-size: ${size}px;`
+            return `font-size: ${Number(val).toFixed(2)}px;`
         },
         activeFun(val) {
-            if (val.type === this.curPart?.type) {
-                return 'part-active'
-            }
-            return ''
+            return val.type === this.curPart?.type ? 'part-active' : ''
         },
         updateTicketLanguage(val) {
             if(!val.length) {
@@ -220,12 +217,25 @@ export const ticketLogic = {
             this.sliderValue = this.curPart[`slider_${val.id}`]
         },
         selectPartFun(type) {
+            //选中餐品中的单品备注
             const {language} = this
+            if(type === 'meal.note') {
+                if(language?.code === 'all') {
+                    this.ticketConfig.meal.default_note_size = this.ticketConfig.meal.note_size
+                    this.sliderBase = this.sliderValue = this.ticketConfig.meal[`slider_note_0`]
+                }
+                this.curPart = {
+                    ...this.ticketConfig.meal,
+                    type
+                }
+                return
+            }
+
             //需要处理多语言的模块
             let langKeyList = ['order', 'meal', 'expense', 'footer', 'pay']
             this.curPart = this.ticketConfig[type]
             this.sliderBase = this.curPart[`slider_${language.id}`]
-            // this.sliderValue =  this.curPart[`slider_${language.id}`]
+            this.sliderValue =  this.curPart[`slider_${language.id}`]
             if(!langKeyList.includes(type)) {
                return
             }
@@ -239,6 +249,9 @@ export const ticketLogic = {
                         this.ticketConfig[type][`default_size_2_${item.id}`] = this.curPart[`size_2_${item.id}`]
                     }
                 })
+                if(this.curPart.note_size) {
+                    this.ticketConfig.meal.default_note_size = this.curPart.note_size
+                }
             }else {
                 if(this.curPart.size_1_0) {
                     this.ticketConfig[type][`default_size_1_${language.id}`] = this.curPart[`size_1_${language.id}`]
@@ -253,9 +266,13 @@ export const ticketLogic = {
             if (!curPart) {
                 return
             }
+            let changeVal = Number(((Number(val - this.sliderBase) / 100) + 1).toFixed(2))
+            if(curPart.type === 'meal.note') {
+               this.changeMealNoteSizeFun(val, changeVal)
+                return
+            }
             //需要处理多语言的模块
             let langKeyList = ['merchant', 'order', 'meal', 'expense', 'footer', 'pay']
-            let changeVal = Number(((Number(val - this.sliderBase) / 100) + 1).toFixed(2))
             //积分抵现部分diy===en
             if(curPart.type === 'expense' && ['diy', 'en'].includes(language.code)) {
                 this.enDiyLanguageList.map(item => {
@@ -272,12 +289,18 @@ export const ticketLogic = {
                 if(curPart.size_2_0) {
                     this.ticketConfig[curPart.type].size_2_0 = curPart.default_size_2_0 * changeVal
                 }
+                if(curPart.note_size) {
+                    this.ticketConfig.meal.note_size = curPart.default_note_size * changeVal
+                }
                 if(!langKeyList.includes(curPart.type)) {
                     return
                 }
                 this.selectLanguageList.map(item => {
                     this.ticketConfig[curPart.type][`size_1_${item.id}`] = curPart[`default_size_1_${item.id}`] * changeVal
                     this.ticketConfig[curPart.type][`size_2_${item.id}`] = curPart[`default_size_2_${item.id}`] * changeVal
+                    if(curPart.note_size) {
+                        this.ticketConfig.meal.note_size = curPart.default_note_size * changeVal
+                    }
                 })
             }else {
                 if(!langKeyList.includes(curPart.type)) {
@@ -311,5 +334,11 @@ export const ticketLogic = {
                 }
             }
         },
+        changeMealNoteSizeFun(val, changeVal) {
+            if(this.language?.code === 'all') {
+                this.ticketConfig.meal.slider_note_0 = val
+                this.ticketConfig.meal.note_size =  this.curPart.default_note_size * changeVal
+            }
+        }
     }
 }

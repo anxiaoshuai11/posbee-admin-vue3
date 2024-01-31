@@ -29,29 +29,29 @@ export const waitPreOptions = [
         }
       },
       {
-        label: 'smsInfoSet',
+        label: 'waitSmsSet',
         remark: 'template.waitSmsSetManager',
         name: 'wait-list',
         params: {
           tabIndex: 2
         }
       },
-      {
-        label: 'manualTransmission',
-        remark: 'template.sendMsgManager',
-        name: 'wait-list',
-        params: {
-          tabIndex: 3
-        }
-      },
-      {
-        label: 'populationSize',
-        remark: 'template.waitPeopleManage',
-        name: 'wait-list',
-        params: {
-          tabIndex: 4
-        }
-      },
+      // {
+      //   label: 'manualTransmission',
+      //   remark: 'template.sendMsgManager',
+      //   name: 'wait-list',
+      //   params: {
+      //     tabIndex: 3
+      //   }
+      // },
+      // {
+      //   label: 'populationSize',
+      //   remark: 'template.waitPeopleManage',
+      //   name: 'wait-list',
+      //   params: {
+      //     tabIndex: 4
+      //   }
+      // },
     ]
   },
   {
@@ -78,7 +78,7 @@ export const waitPreOptions = [
         }
       },
       {
-        label: 'smsInfoSet',
+        label: 'preSmsSet',
         remark: 'template.preMsgManage',
         name: 'pre-list',
         params: {

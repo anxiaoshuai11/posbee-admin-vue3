@@ -1,85 +1,100 @@
-.bg-f5f5f5{
+.bg-f5f5f5 {
   background-color: #f5f5f5;
 }
-.bg-FAFAFA{
+
+.bg-FAFAFA {
   background-color: #FAFAFA;
 }
 
 
 
 /*颜色*/
-.color333{
+.color333 {
   color: #333333;
 }
-.color999{
+
+.color999 {
   color: #999999;
 }
-.color695AFF{
+
+.color695AFF {
   color: #695AFF;
 }
-.color000{
+
+.color000 {
   color: #000000;
 }
-.color666{
+
+.color666 {
   color: #666666;
 }
-.colorFF3A3A{
+
+.colorFF3A3A {
   color: #FF3A3A;
 }
-.colorFFFFFF{
+
+.colorFFFFFF {
   color: #FFFFFF;
 }
 
 /*background-color*/
-.bgF5F5FA{
+.bgF5F5FA {
   background-color: #F5F5FA;
 }
-.bgFAFAFF{
+
+.bgFAFAFF {
   background-color: #FAFAFF;
 }
-.bg-ffffff{
+
+.bg-ffffff {
   background-color: #ffffff;
 }
-.bg-695AFF{
+
+.bg-695AFF {
   background-color: #695AFF !important;
 }
+
 .bg-695AFF:hover {
   background-color: #695AFF !important;
   color: #FFFFFF !important;
 }
+
 //线
-.line{
+.line {
   width: 100%;
   height: 1px;
   background-color: #E6E6E6;
 }
+
 //设置全局table头的字体颜色
-[role="columnheader"]{
+[role="columnheader"] {
   color: #999999 !important;
+  text-transform: none !important;
 }
+
 //设置全局table中checkbox的宽度
-[aria-label="Check"]{
+[aria-label="Check"] {
   width: 36px;
 }
 
 //flex-row布局
-.flex-row{
+.flex-row {
   display: flex;
   flex-direction: row;
 }
 
 //flex-column布局
-.flex-column{
+.flex-column {
   display: flex;
   flex-direction: column;
 }
 
-.font-700{
+.font-700 {
   font-weight: 700;
 }
 
 //当表格数据为空时
-.empty-table{
+.empty-table {
   width: 100%;
   height: 120px;
   display: flex;
@@ -88,15 +103,16 @@
   align-items: center;
   font-size: 16px;
 }
+
 /*关闭按钮*/
-.cancel-btn{
+.cancel-btn {
   background-color: #ffffff;
   border: 1px solid #E6E6E6 !important;
   color: #000000;
 }
 
 /*导出按钮*/
-.export-btn{
+.export-btn {
   width: 80px;
   padding: 12px 16px;
   background-color: #31C989;
@@ -105,48 +121,51 @@
 }
 
 .export-btn:hover {
-  background: #31C989 ;
+  background: #31C989;
   color: #FFFFFF;
 }
 
 //默认输入框的边框
-.border-e6e6e6{
+.border-e6e6e6 {
   border: 1px solid #E6E6E6;
   border-radius: 0.357rem;
   display: inline-block;
 }
 
 //不换行(主要是给table用)
-.ws-noWrp{
+.ws-noWrp {
   white-space: nowrap;
 }
 
 //超出换行
-.word-break{
+.word-break {
   word-break: break-word;
 }
 
 //分割线
-.line{
+.line {
   width: 100%;
   height: 1px;
   background-color: #E6E6E6;
 }
+
 //popover-icon
-.popover-icon{
+.popover-icon {
   width: 1.4rem;
   height: 1.4rem;
   cursor: pointer;
   background-image: url("../../assets/image/svg/help-circle.svg");
   background-size: 1.4rem 1.4rem;
   background-repeat: no-repeat;
-  img{
+
+  img {
     width: 1.4rem;
     height: 1.4rem;
     margin: 0;
   }
 }
-.border-btn{
+
+.border-btn {
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -156,12 +175,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  &:hover{
+
+  &:hover {
     transform: scale(1.1);
   }
 }
 
-.default-card{
+.default-card {
   width: 100%;
   background-color: #FFFFFF;
 }

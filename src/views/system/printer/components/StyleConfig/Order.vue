@@ -118,49 +118,60 @@
         },
         watch: {
             schemeDetail(newVal) {
-                const {extendJson} = newVal
-                //数据回填
-                if(extendJson?.orderChecked) {
-                    this.orderChecked = extendJson.orderChecked
-                }else {
+                if(!newVal.ticketConfig) {
                     //没有数据时使用默认值
                     if(newVal.type === 1) {
                         this.orderChecked = this.defaultOrder
-                    }else {
-                        this.orderChecked =  ['orderNote']
-                    }
-                }
-                if(extendJson?.priceChecked) {
-                    this.priceChecked = extendJson.priceChecked
-                }else {
-                    //没有数据时使用默认值
-                    if(newVal.type === 1) {
                         this.priceChecked = this.defaultPrice
-                    }else {
-                        this.priceChecked = []
-                    }
-                }
-                if(extendJson?.barCodeChecked) {
-                    this.barCodeChecked = extendJson.barCodeChecked
-                }else {
-                    //没有数据时使用默认值
-                    if(newVal.type === 1) {
                         this.barCodeChecked = this.defaultBarCode
                     }else {
+                        this.orderChecked =  ['orderNote']
+                        this.priceChecked = []
                         this.barCodeChecked = []
                     }
+                    return
                 }
+                const {ticketConfig} = newVal
+                if(ticketConfig.pay || ticketConfig.note) {
+                    let orderDetail = []
+                    this.orderOptions.map(item => {
+                        if(item.value === 'orderNote' && ticketConfig.note.orderNote) {
+                            orderDetail.push(item.value)
+                        }
+                        let bool = ticketConfig.pay[item.value]
+                        if(typeof bool === 'boolean' && bool && item.value !== 'showPart') {
+                            orderDetail.push(item.value)
+                        }
+                    })
+
+
+                    this.orderChecked = orderDetail
+                    let codeDetail = []
+                    this.barCodeOptions.map(item => {
+                        let bool = ticketConfig.pay[item.value]
+                        if(typeof bool === 'boolean' && bool && item.value === 'barCode') {
+                            codeDetail.push(item.value)
+                        }
+                    })
+                    this.barCodeChecked = codeDetail
+                }
+                if(ticketConfig.expense) {
+                    let check = []
+                    for (let key in ticketConfig.expense) {
+                        let bool = ticketConfig.expense[key]
+                        if(typeof bool === 'boolean' && bool && key !== 'showPart') {
+                            check.push(key)
+                        }
+                    }
+                    this.priceChecked = check
+                }
+
                 if(!this.orderChecked.length && !this.priceChecked.length && !this.barCodeChecked.length) {
                     this.contraction = false
                     this.defaultVisible = false
                 }
             },
             orderChecked(newVal) {
-                let extendJson = this.submitParams?.extendJson || {}
-                extendJson.orderChecked = newVal
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    extendJson
-                })
                 //是否显示其他订单信息
                 let obj = {}
                 this.defaultOrder.map(key => {
@@ -175,11 +186,6 @@
                 })
             },
             priceChecked(newVal) {
-                let extendJson = this.submitParams?.extendJson || {}
-                extendJson.priceChecked = newVal
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    extendJson
-                })
                 //是否显示其他订单信息
                 let obj = {}
                 this.defaultPrice.map(key => {
@@ -191,11 +197,6 @@
                 })
             },
             barCodeChecked(newVal) {
-                let extendJson = this.submitParams?.extendJson || {}
-                extendJson.barCodeChecked = newVal
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    extendJson
-                })
                 let obj = {}
                 this.defaultBarCode.map(key => {
                     obj[key] = newVal.includes(key)

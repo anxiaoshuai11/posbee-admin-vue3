@@ -20,9 +20,9 @@
 <script>
 import ReservationList from './list/index.vue';
 import BaseSetting from "./base-setting/index.vue"
-import {domainNameList} from '@/dictionary/domain'
+import { domainNameList } from '@/dictionary/domain'
 import SMS from "./SMS/index.vue"
-import {mapState} from 'vuex'
+import { mapState } from 'vuex'
 export default {
     components: {
         ReservationList,
@@ -34,7 +34,7 @@ export default {
             tabArr: [
                 { text: this.$t('reservationList') },
                 { text: this.$t('baseSetting') },
-                { text: this.$t('smsInfoSet') },
+                { text: this.$t('preSmsSet') },
             ],
             activeIndex: 0
         };
@@ -47,7 +47,7 @@ export default {
     },
     methods: {
         copyFun() {
-            if(this.$permissionIntercept(this.$route.name)) return
+            if (this.$permissionIntercept(this.$route.name)) return
             let base = 'https://reserve.fronttab.com'
             // if(process.env.NODE_ENV !== 'production') {
             //     let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
@@ -63,7 +63,7 @@ export default {
                 }
             }
             const url = `${base}/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
-            this.$copyText(url).then(()  => {
+            this.$copyText(url).then(() => {
                 //复制预约网址成功！
                 this.$message.success(this.$t('copyReservationUrlSuccess'))
             }).catch(err => {

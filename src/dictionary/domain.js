@@ -2,18 +2,18 @@
 export const domainNameList = [
     {
         env: 'development',
-        origin: 'http://18.217.185.54'
+        origin: 'https://dev.zbs.fronttab.com'
     },
     {
         env: 'dev',
-        origin: 'http://18.217.185.54'
+        origin: 'https://dev.zbs.fronttab.com'
     },
     {
         env: 'test',
-        origin: 'http://18.191.101.133'
+        origin: 'https://test.zbs.fronttab.com'
     },
     {
         env: 'pre',
-        origin: 'http://18.223.78.110'
+        origin: 'https://pre.zbs.fronttab.com'
     }
 ]
