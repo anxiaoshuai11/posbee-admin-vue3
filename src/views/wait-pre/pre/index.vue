@@ -56,12 +56,13 @@ export default {
             //     }
             // }
             if (process.env.NODE_ENV !== 'production') {
-                let env = process.env.NODE_ENV === "development" ? "pre" : process.env.NODE_ENV
-                let obj = domainNameList.find(item => item.env === env)
+                // let env = process.env.NODE_ENV === "development" ? "pre" : process.env.NODE_ENV
+                let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
                 if (obj) {
                     base = obj.origin
                 }
             }
+            console.log('base=====', base, process.env.NODE_ENV, domainNameList);
             const url = `${base}/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
             this.$copyText(url).then(() => {
                 //复制预约网址成功！

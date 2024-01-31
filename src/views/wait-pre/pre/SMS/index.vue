@@ -31,7 +31,7 @@
             <b-button class="w-94 mt-40" variant="primary" @click="remindSaveBtn">{{$t('save')}}</b-button>
         </div>
         <!--预约时间已到，给顾客发消息-->
-        <SmsTemplate id="onTime" smsId="arrivalPoint" class="mt-12 smsPrePos" :showSwitch="false" :defaultSwitch="false" :defaultHTML="SMSsetting.tableReadyEnSms" :title="$t('reservationReadyReminder')" :defaultVariable="['merchant_name', 'customer_name']" @saveBtn="ontimeSave">
+        <SmsTemplate id="onTime" smsId="arrivalPoint" class="mt-12 smsPrePos" :showSwitch="false" :defaultSwitch="false" :defaultHTML="SMSsetting.tableReadyEnSms" :title="$t('template.reservationReadyReminder')" :defaultVariable="['merchant_name', 'customer_name']" @saveBtn="ontimeSave">
         </SmsTemplate>
         <!--修改预约内容提示-->
         <SmsTemplate id="editAuto" smsId="editAuto" class="mt-12 smsPrePos" :defaultSwitch="editAutoSwitch" :defaultHTML="SMSsetting.changeEneSms" :title="$t('template.reservationModification')" :defaultVariable="['merchant_name', 'customer_name','reservation_time', 'merchant_address', 'customer_num']" @saveBtn="(val) => saveBtn(val, 'editAuto')" @switchChange="(val) => switchChangeFun(val, 'editAuto')">
