@@ -172,6 +172,15 @@ export function wait_sms_noshow(merchantId) {
   })
 }
 
+//到号时提醒客户就餐
+export function wait_sms_content_update(data) {
+  return request({
+    url: `wait/sms/content/update`,
+    method: 'POST',
+    data,
+  })
+}
+
 // 过号短信文案/wait/sms/noshow/content
 export function wait_sms_noshow_content(data) {
   return request({

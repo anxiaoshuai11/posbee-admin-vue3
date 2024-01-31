@@ -43,9 +43,9 @@
                 <b-col lg="6" md="12" sm="12">
                     <b-table outlined striped hover class="mt-16 ws-noWrp" :items="taxTable" :fields="tableColumns">
                         <template #cell(taxRate)="data">
-                            <div v-if="actionPopup.taxType === 1">{{ formatBy100(data.item.taxRate) }}%
-                            </div>
-                            <div v-if="actionPopup.taxType === 2">
+                            <!-- <div v-if="actionPopup.taxType === 1">{{ formatBy100(data.item.taxRate) }}%
+                            </div> -->
+                            <div>
                                 {{ $t('dine') }} {{ formatBy100(data.item.dineInRate) }} %,
                                 {{ $t('pickupAndCar') }}{{ formatBy100(data.item.pickupRate) }} %,
                                 {{ $t('delivery') }}{{ formatBy100(data.item.deliveryRate) }} %

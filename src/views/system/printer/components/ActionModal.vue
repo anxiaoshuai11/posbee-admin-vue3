@@ -67,7 +67,7 @@
                             })
                         }
                     }else {
-                        ticket = params.type === 1 ? JSON.parse(JSON.stringify(foregroundTicket)) : JSON.parse(JSON.stringify(kitchenTicket))
+                        ticket = params.type === 1 ? foregroundTicket() : kitchenTicket()
                         for (let key in ticket) {
                             params.languageIds.map(langId => {
                                 //往配置中插入对应语言的slider初始值

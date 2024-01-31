@@ -1,6 +1,6 @@
 {
-  "name": "vuexy-vuejs-react-html-laravel-admin-dashboard-template",
-  "version": "6.4.0",
+  "name": "posbee-h5-admin",
+  "version": "2.1.1",
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve --mode development",
@@ -44,6 +44,7 @@
     "portal-vue": "2.1.7",
     "postcss-rtl": "1.7.3",
     "prismjs": "^1.29.0",
+    "snowflake-id": "^1.1.0",
     "sortablejs": "^1.10.1",
     "swiper": "5.4.5",
     "uuid": "8.3.2",

@@ -103,3 +103,12 @@ export function deleteMenuImage(id) {
         method: 'delete',
     })
 }
+
+// 修改商家功能开关
+export function update_merchant_function(data) {
+    return request({
+        url:'merchant/function',
+        method:'post',
+        data
+    })
+}

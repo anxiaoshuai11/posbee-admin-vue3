@@ -16,7 +16,6 @@
         <BaseSetting v-show="activeIndex === 1"></BaseSetting>
         <SMS v-show="activeIndex === 2"></SMS>
         <SendMsg v-show="activeIndex === 3"></SendMsg>
-        <PeopleScale v-show="activeIndex === 4"></PeopleScale>
     </div>
 </template>
 <script>
@@ -24,25 +23,22 @@ import WaitList from "./list/index.vue"
 import BaseSetting from "./base-setting/index.vue"
 import SMS from "./SMS/index.vue"
 import SendMsg from "./send-msg/index.vue"
-import PeopleScale from "./people/index.vue"
-import {mapState} from 'vuex'
-import {domainNameList} from '@/dictionary/domain'
+import { mapState } from 'vuex'
+import { domainNameList } from '@/dictionary/domain'
 export default {
     components: {
         WaitList,
         BaseSetting,
         SMS,
         SendMsg,
-        PeopleScale
     },
     data() {
         return {
             tabArr: [
                 { text: this.$t('waitList') },
                 { text: this.$t('baseSetting') },
-                { text: this.$t('smsInfoSet') },
-                { text: this.$t('manualTransmission') },
-                { text: this.$t('populationSize') },
+                { text: this.$t('waitSmsSet') },
+                // { text: this.$t('manualTransmission') },
             ],
             activeIndex: 0
         };

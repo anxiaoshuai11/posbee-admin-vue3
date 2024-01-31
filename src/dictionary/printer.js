@@ -80,6 +80,8 @@ export const userOptions = [
     {label: i18n.t('contactPeople'), value: 'userName'},
     {label: i18n.t('shippingAddress'), value: 'address'},
     {label: i18n.t('contactMobile'), value: 'mobile'},
+    //顾客取餐时间
+    {label: i18n.t('customerPickupTime'), value: 'mealPickupTime'},
 ]
 //餐品信息
 export const mealOptions = [

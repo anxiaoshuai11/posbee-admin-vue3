@@ -4,11 +4,12 @@
             <b-form @submit.prevent="onSubmit">
                 <b-row>
                     <b-col cols="12" md="4">
-                        <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile"
-                            :rules="`${ customerInfo ? 'required|mobileLimit:user' : 'required|mobileLimit'}`">
+                        <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" mode="lazy"
+                        :rules="`${ customerInfo ? 'required|mobileLimit:user' : customerInfo === '' ? 'required|mobileLimit' : 'required'}`">
+                        <!-- :rules="`${ customerInfo ? 'required|mobileLimit:user' : 'required|mobileLimit'}`" -->
                             <b-form-group :label="$t('customerMobile')">
                                 <b-form-input v-model="mobile" type="number" id="mobile"
-                                    :placeholder="$t('placeholder.enterCustomerPhone')" @blur="onFocus"></b-form-input>
+                                    :placeholder="$t('placeholder.enterCustomerPhone')" @blur="onFocus" @change="onFocus"></b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </b-form-group>
                         </validation-provider>
@@ -104,7 +105,7 @@ export default {
     methods: {
         // 失焦 获取客户积分
         onFocus() {
-            if (!this.mobile) {
+            if (!this.mobile || this.mobile.length < 10) {
                 return
             }
             let params = {
@@ -170,15 +171,17 @@ export default {
         },
         userMobliLimit() {
             this.$extend('mobileLimit', {
-                params: ['target'],
-                validate: (val, { target }) => {
+                params: ['target'], // 接收的参数
+                validate: (val, { target }) => { // args
+                    console.log('target', target);
                     if(target){
                         return true
                     }else{
                         return false
                     }
                 },
-                message: this.$t('customer404')
+                isLazy: true,
+                message: this.$t('customer404'),
             })
         },
         handleChange() {

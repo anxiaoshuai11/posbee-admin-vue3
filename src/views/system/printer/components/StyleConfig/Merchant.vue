@@ -109,59 +109,49 @@
         },
         watch: {
             otherChecked(newVal) {
-                let extendJson = this.submitParams?.extendJson || {}
-                extendJson.otherChecked = newVal
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    extendJson
-                })
-                this.$bus.$emit('updateTicketConfig', 'order', {
-                    showPart: newVal.length !== 0
-                })
                 let obj = {}
                 this.merchantOtherChecked.map(key => {
                     obj[key] = newVal.includes(key)
                 })
-                this.$bus.$emit('updateTicketConfig', 'order', obj)
-            },
-            storeInfo(newVal) {
-                let extendJson = this.submitParams?.extendJson || {}
-                extendJson.storeInfo = newVal
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    extendJson
-                })
-            },
-            topBlank(newVal) {
-                let extendJson = this.submitParams?.extendJson || {}
-                extendJson.topBlank = newVal
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    extendJson
+                this.$bus.$emit('updateTicketConfig', 'order', {
+                    showPart: newVal.length !== 0,
+                    ...obj
                 })
             },
             schemeDetail(newVal) {
-                const {extendJson} = newVal
                 //数据回填
-                if(extendJson?.storeInfo) {
-                    this.storeInfo = extendJson.storeInfo
-                }else {
+                if(!newVal.ticketConfig) {
                     //没有数据时使用默认数据
                     if(newVal.type === 1) {
                         this.storeInfo = this.merchantChecked
-                    }else if(newVal.type === 2) {
-                        this.storeInfo = []
-                    }
-                }
-                if(extendJson?.otherChecked) {
-                    this.otherChecked = extendJson.otherChecked
-                }else {
-                    //没有数据时使用默认数据
-                    if(newVal.type === 1) {
                         this.otherChecked = this.merchantOtherChecked
                     }else if(newVal.type === 2) {
+                        this.storeInfo = []
                         this.otherChecked = ['orderSort', 'orderType','ticketNum', 'createTime']
                     }
+                    return
                 }
-                if(extendJson?.topBlank) {
-                    this.topBlank = extendJson.topBlank
+                const {ticketConfig} = newVal
+                if(ticketConfig.merchant) {
+                    this.topBlank = this.blankOptions.find(item => item.value === ticketConfig.merchant.topBlank)
+                    let check = []
+                    for (let key in ticketConfig.merchant) {
+                        let bool = ticketConfig.merchant[key]
+                        if(bool && typeof bool === 'boolean' && key !== 'showPart') {
+                            check.push(key)
+                        }
+                    }
+                    this.storeInfo = check
+                }
+                if(ticketConfig.order) {
+                    let check = []
+                    for (let key in ticketConfig.order) {
+                        let bool = ticketConfig.order[key]
+                        if(typeof bool === 'boolean' && bool && key !== 'showPart') {
+                            check.push(key)
+                        }
+                    }
+                    this.otherChecked = check
                 }
                 //全部不勾选默认折叠
                 if(!this.storeInfo.length && !this.otherChecked?.length) {

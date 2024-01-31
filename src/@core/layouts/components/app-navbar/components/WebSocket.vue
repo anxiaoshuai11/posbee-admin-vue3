@@ -38,15 +38,15 @@ export default {
                 this.ws = new WebSocket(wssUrl)
                 this.ws.onopen = () => {
                     console.log('websocket连接成功', wssUrl)
-                    getContactList({
-                        merchantId: this.$store.state.user.userInfo.merchantId,
-                        pageNum: 1,
-                        pageSize: 100,
-                        search: '',
-                    }).then((res) => {
-                        const contacts = res.records || []
-                        this.$store.commit('im/UPDATE_CONTACTS', contacts)
-                    })
+                    // getContactList({
+                    //     merchantId: this.$store.state.user.userInfo.merchantId,
+                    //     pageNum: 1,
+                    //     pageSize: 100,
+                    //     search: '',
+                    // }).then((res) => {
+                    //     const contacts = res.records || []
+                    //     this.$store.commit('im/UPDATE_CONTACTS', contacts)
+                    // })
 
                     // getUnreadCnt({
                     //   merchantId: this.$store.state.user.userInfo.merchantId,
@@ -65,15 +65,15 @@ export default {
                     if (this.$route.name === 'apps-chat') {
                         this.$store.commit('im/SET_NEW_MESSAGE', JSON.parse(res.data))
                     } else {
-                        getContactList({
-                            merchantId: this.$store.state.user.userInfo.merchantId,
-                            pageNum: 1,
-                            pageSize: 1000,
-                            search: '',
-                        }).then((obj) => {
-                            const contacts = obj.records || []
-                            this.$store.commit('im/UPDATE_CONTACTS', contacts)
-                        })
+                        // getContactList({
+                        //     merchantId: this.$store.state.user.userInfo.merchantId,
+                        //     pageNum: 1,
+                        //     pageSize: 1000,
+                        //     search: '',
+                        // }).then((obj) => {
+                        //     const contacts = obj.records || []
+                        //     this.$store.commit('im/UPDATE_CONTACTS', contacts)
+                        // })
                         // getUnreadCnt({
                         //   merchantId: this.$store.state.user.userInfo.merchantId,
                         // }).then((res) => {
@@ -81,7 +81,6 @@ export default {
                         // })
                     }
                     let obj = JSON.parse(res.data)
-                    console.log('obj===', obj);
                     if(typeof obj === 'number') {
                        return
                     }

@@ -6,6 +6,8 @@ import {
     order_test_print
 } from '@/api/modules/printer'
 import $store from '@/store/index'
+import {foregroundTicket} from '@/dictionary/template/foregroundTicket'
+import {kitchenTicket} from '@/dictionary/template/kitchenTicket'
 
 export default {
     namespaced: true,
@@ -74,6 +76,23 @@ export default {
                 }
                 if(res.ticketConfig) {
                     res.ticketConfig = JSON.parse(res.ticketConfig)
+
+                    //判断当前的方案中是否有缺失的字段，有缺就进行补充
+                    let defaultOptions = null
+                    if(res?.type === 1) {
+                        defaultOptions = foregroundTicket()
+                    }else if(res?.type === 2) {
+                        defaultOptions = kitchenTicket()
+                    }
+
+                    for(let type in defaultOptions) {
+                        let curOption = defaultOptions[type]
+                        for(let key in curOption) {
+                            if(!res.ticketConfig[type].hasOwnProperty(key)) {
+                                res.ticketConfig[type][key] = curOption[key]
+                            }
+                        }
+                    }
                 }
                 if(res.languageIds) {
                     res.languageIds = JSON.parse(res.languageIds)
