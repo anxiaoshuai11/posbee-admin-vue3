@@ -106,6 +106,8 @@ export function foregroundTicket() {
            boxFee: true,
            //配送费
            deliveryFee: true,
+           //刷卡价&现金价
+           cardCashPrice: true,
            size_1_0: 16,
            size_2_0: 20,
 

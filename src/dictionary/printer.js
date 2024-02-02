@@ -111,6 +111,7 @@ export const priceOptions = [
     {label: i18n.t('package'), value: 'boxFee'},
     {label: i18n.t('deliveryFee'), value: 'deliveryFee'},
     {label: i18n.t('total'), value: 'subTotal'},
+    {label: i18n.t('cardCashPrice'), value: 'cardCashPrice'},
 ]
 //订单条形码
 export const barCodeOptions = [

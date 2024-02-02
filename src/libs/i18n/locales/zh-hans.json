@@ -1453,5 +1453,6 @@
     "stopbusines": {
         "halfHour": "暂停营业，半小时恢复",
         "nextDay": "暂停营业，第二天恢复"
-    }
+    },
+    "cardCashPrice": "刷卡价&现金价"
 }

@@ -72,7 +72,8 @@
                 }
                 localStorage.setItem('posbee_lang', localeObj.locale)
                 this.$i18n.locale = localeObj.locale
-                this.$router.go(0)
+                // this.$router.go(0)
+                window.location.reload()
             }
         }
     }

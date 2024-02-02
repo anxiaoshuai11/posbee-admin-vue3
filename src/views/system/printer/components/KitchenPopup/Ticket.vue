@@ -250,8 +250,27 @@
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_2_0)">$72.38</div>
                     </div>
+                    <div v-if="expense.cardCashPrice">============================================</div>
+                    <div class="card-cash-price" v-if="expense.cardCashPrice">
+                        <div class="itemWrp">
+                            <div>
+                                <span v-if="defaultLangId === zh_hans_id" :style="setFontSize(expense[`size_2_${zh_hans_id}`])">刷卡价</span>
+                                <span v-else :style="setFontSize(expense[`size_2_${expense_diy_id}`])">Card Price</span>
+                            </div>
+                            <div class="bold-text" :style="setFontSize(expense.size_2_0)">$42.20</div>
+                        </div>
+                        <div>/</div>
+                        <div class="itemWrp">
+                            <div>
+                                <span v-if="defaultLangId === zh_hans_id" :style="setFontSize(expense[`size_2_${zh_hans_id}`])">现金价</span>
+                                <span v-else :style="setFontSize(expense[`size_2_${expense_diy_id}`])">Cash Price</span>
+                            </div>
+                            <div class="bold-text" :style="setFontSize(expense.size_2_0)">$42.20</div>
+                        </div>
+                    </div>
                 </div>
-                <svg v-if="expense.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
+                <div v-if="expense.showPart && expense.cardCashPrice">===================================================</div>
+                <svg v-if="expense.showPart && !expense.cardCashPrice" xmlns="http://www.w3.org/2000/svg" width="100%" height="2"
                      viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4"/>
                 </svg>
@@ -273,8 +292,8 @@
                         <div v-if="defaultLangId === zh_hans_id">支付方式</div>
                         <div v-else>Payment Method</div>
                         <div class="text-right">
-                            <span v-if="defaultLangId === zh_hans_id">信用卡支付</span>
-                            <span v-else>CardPointe</span>
+                            <span v-if="defaultLangId === zh_hans_id">网络支付</span>
+                            <span v-else>Online Payment</span>
                         </div>
                     </div>
                     <svg v-if="pay.barCode" class="bar-code" xmlns="http://www.w3.org/2000/svg" width="380" height="74"
@@ -586,6 +605,17 @@
                 margin-top: 8px;
                 font-size: 20px;
                 font-weight: bold;
+            }
+            .card-cash-price{
+                width: 100%;
+                display: flex;
+                align-items: center;
+                .itemWrp{
+                    width: 50%;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                }
             }
         }
 
