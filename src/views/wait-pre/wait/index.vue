@@ -61,7 +61,7 @@ export default {
             // }
             if (process.env.NODE_ENV !== 'production') {
                 // let env = process.env.NODE_ENV === "development" ? "pre" : process.env.NODE_ENV
-                let obj = domainNameList.find(item => item.env === env)
+                let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
                 if (obj) {
                     base = obj.origin
                 }

@@ -1452,5 +1452,6 @@
   "stopbusines": {
     "halfHour": "Suspended, resumed in half an hour",
     "nextDay": "Suspended, resumed the next day"
-  }
+  },
+  "cardCashPrice": "Card Price & Cash Price"
 }

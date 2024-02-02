@@ -18,11 +18,14 @@
     export default {
         data() {
             return {
-                menuOptions: [...orderOption],
+                // menuOptions: [...orderOption],
             };
         },
         computed: {
             ...mapState("user", ["merchantDetail"]),
+            menuOptions(){
+                return [...orderOption]
+            }
         },
         methods: {
             clickItemFun(item) {

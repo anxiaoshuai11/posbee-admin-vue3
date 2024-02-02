@@ -101,6 +101,7 @@ export function kitchenTicket () {
             boxFee: false,
             //配送费
             deliveryFee: false,
+            cardCashPrice: false,
             size_1_0: 16,
             size_2_0: 20,
 

@@ -2,27 +2,27 @@
     <div class="preList">
         <b-form class="preList--searchWrp">
             <b-row>
-                <b-col cols="6" md="3">
+                <b-col cols="12" sm="12" md="5" lg="2" xl="3">
                     <!--客户信息-->
                     <b-form-group :label="$t('customerInfo')" label-for="input-default">
                         <b-form-input v-model="keyword" :placeholder="$t('placeholder.nameMobileAndOrder')" />
                     </b-form-group>
                 </b-col>
-                <b-col cols="6" md="2">
+                <b-col cols="12" sm="12" md="3" lg="2" xl="2">
                     <!--订单状态-->
                     <b-form-group :label="$t('orderStatus')" label-for="input-default">
                         <v-select v-model="orderStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="orderStatusOption" :clearable="false" />
                     </b-form-group>
                 </b-col>
-                <b-col cols="6" md="2">
+                <b-col cols="12" sm="12" md="3" lg="2" xl="2">
                     <!--来源渠道-->
                     <b-form-group :label="$t('source')" label-for="input-default">
                         <v-select v-model="source" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="sourceOption" :clearable="false" />
                     </b-form-group>
                 </b-col>
-                <b-col cols="6" md="3" class="d-flex align-items-center flex-wrap">
-                    <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none" @change="mobileDateChange">
-                    </MobileDatePicker>
+                <b-col cols="12" sm="12" md="5" lg="2" xl="2" class="picker-container">
+                    <!-- <MobileDatePicker ref="MobileDatePicker" class="lg-dis-none md-dis-none sm-dis-none" @change="mobileDateChange">
+                    </MobileDatePicker> -->
                     <!--预约时间-->
                     <b-form-group :label="$t('reservationTime')" label-for="input-default" class="xs-dis-none">
                         <!--开始日期 /结束日期 -->
@@ -30,7 +30,7 @@
                         </el-date-picker>
                     </b-form-group>
                 </b-col>
-                <b-col cols="4" md="2">
+                <b-col cols="12" sm="12" md="4" lg="4" xl="2">
                     <div class="d-flex justify-content-end pt-24 ml-lg-4 ml-md-1 ml-sm-0">
                         <!--查询-->
                         <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
@@ -265,8 +265,12 @@ export default {
         }
     }
 }
+.picker-container {
+    display: flex;
+    flex-grow: 1; /* 让 el-date-picker 撑满父元素的宽度 */
+}
 ::v-deep .el-date-editor {
-    width: 340px;
+    width: 100% !important;
 }
 .resetBtn {
     margin-left: 20px;

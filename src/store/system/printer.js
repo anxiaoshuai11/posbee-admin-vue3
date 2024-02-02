@@ -89,7 +89,7 @@ export default {
                         let curOption = defaultOptions[type]
                         for(let key in curOption) {
                             if(!res.ticketConfig[type].hasOwnProperty(key)) {
-                                res.ticketConfig[type][key] = curOption[key]
+                                res.ticketConfig[type][key] = false
                             }
                         }
                     }

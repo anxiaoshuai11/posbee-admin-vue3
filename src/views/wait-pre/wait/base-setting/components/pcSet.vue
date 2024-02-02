@@ -1,45 +1,45 @@
 <template>
     <div>
-        <div class="header mt-2 d-flex mb-20 pl-20">
+        <div class="header mt-2 d-flex mb-20 pl-20 scroll">
             <!--人数规模名称-->
-            <div class="w-lg-120">{{ $t("namePopulationSize") }}</div>
+            <div class="w-120 shrink">{{ $t("namePopulationSize") }}</div>
             <!--规模前缀-->
-            <div class="w-lg-120 ml-lg-48 ml-md-32">{{ $t("scalePrefix") }}</div>
+            <div class="w-120 ml-48 shrink">{{ $t("scalePrefix") }}</div>
             <!--人数范围-->
-            <div class="w-lg-280 ml-lg-48 ml-md-32">{{ $t("numberRange") }}</div>
+            <div class="w-300 ml-48 shrink">{{ $t("numberRange") }}</div>
             <!--短信提醒-->
-            <div class="w-lg-120 ml-lg-48">{{ $t('smsReminder') }}</div>
+            <div class="w-120 ml-48 shrink">{{ $t('smsReminder') }}</div>
         </div>
         <validation-observer ref="partyForm" #default="{ invalid }">
-            <div class="setWrp" v-for="(item, index) in peopleArr" :key="index">
-                <div class="scale pt-16 pr-28 pb-16 pl-20 bgF5F5FA">
+            <div class="setWrp scroll bgF5F5FA" v-for="(item, index) in peopleArr" :key="index">
+                <div class="scale pt-16 pr-28 pb-16 pl-20">
                     <div class="d-flex">
                         <!--人数规模名称-->
-                        <div>
+                        <div class="shrink">
                             <validation-provider #default="{ errors }" :name="$t('namePopulationSize')" rules="max:10">
                                 <!--人数规模名称-->
-                                <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.tableName" :placeholder="$t('namePopulationSize')" />
+                                <b-form-input type="text" class="w-120" v-model="item.tableName" :placeholder="$t('namePopulationSize')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </div>
                         <!--规模前缀-->
-                        <div class="ml-lg-48 ml-md-32">
+                        <div class="ml-48 shrink">
                             <validation-provider #default="{ errors }" :name="$t('scalePrefix')" rules="max:10">
                                 <!--规模前缀-->
-                                <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.serialName" :placeholder="$t('scalePrefix')" />
+                                <b-form-input type="text" class="w-120" v-model="item.serialName" :placeholder="$t('scalePrefix')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </div>
                         <!--人数范围-->
-                        <div class="d-flex align-items-center ml-lg-48 ml-md-32">
+                        <div class="d-flex align-items-center ml-48 shrink">
                             <!--人数范围-->
-                            <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.minNum" :placeholder="$t('numberRange')" min="0" />
+                            <b-form-input type="number" class="w-120 font13" v-model="item.minNum" :placeholder="$t('numberRange')" min="0" />
                             <span class="pl-16 pr-16">—</span>
                             <!--人数范围-->
-                            <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.maxNum" :placeholder="$t('numberRange')" min="0" />
+                            <b-form-input type="number" class="w-120 font13" v-model="item.maxNum" :placeholder="$t('numberRange')" min="0" />
                         </div>
                         <!-- 短信提醒 -->
-                        <div class="d-flex align-items-center ml-lg-48 ml-md-32">
+                        <div class="d-flex align-items-center ml-48 pl-20 shrink">
                             <b-form-checkbox v-model="item.residueTableEnable" name="check-button" switch inline>
                             </b-form-checkbox>
                             <!--当前面等待的剩余桌数为-->
@@ -53,14 +53,14 @@
                                 </AppendInput>
                             </b-input-group> -->
 
-                            <div class="d-flex align-items-center mt-xs-12">
+                            <div class="d-flex align-items-center shrink">
                                 <!--开始发送餐桌准备就绪提醒短信-->
                                 <div class="mr-20 color333">{{ $t('tableLeftReminder') }}</div>
 
                             </div>
                         </div>
                         <!--删除-->
-                        <b-button class="p-0 ml-40" variant="flat-danger" @click="deleteScaleFun(index)">{{ $t("delete")
+                        <b-button class="p-0 ml-40 shrink" variant="flat-danger" @click="deleteScaleFun(index)">{{ $t("delete")
                         }}</b-button>
                     </div>
                 </div>
@@ -218,6 +218,12 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.scroll {
+    white-space: nowrap; /* 防止文本换行 */
+    overflow-x: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
 .header {
     width: 100%;
 
@@ -231,6 +237,13 @@ export default {
     /*max-width: 44.14rem;*/
     display: inline-block;
     border-radius: 0.28rem;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+.shrink {
+    flex-shrink: 0;
 }
 
 .setWrp ~ .setWrp {
