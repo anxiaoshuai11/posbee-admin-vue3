@@ -47,9 +47,7 @@
             <div class="default-card p-40 w-full mt-16">
                 <div class="flex-row align-items-end">
                     <div class="timeTitle">{{ this.$t('paySituation') }}
-                        ({{
-                            formatAMPM(datePicker[0], 'yyyy-MM-dd hh:mm AM/PM')
-                        }}-{{ formatAMPM(datePicker[1], 'yyyy-MM-dd hh:mm AM/PM') }})
+                        ({{datePicker[0] ? noZoneFormatAMPM(datePicker[0], 'yyyy-MM-dd hh:mm AM/PM') : $t('startDate') }}-{{ datePicker[1] ? noZoneformatAMPM(datePicker[1], 'yyyy-MM-dd hh:mm AM/PM') : $t('endDate') }})
                     </div>
                     <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
                 </div>
@@ -112,7 +110,7 @@
 
 <script>
 import { shortcuts, reportOption } from '../../option'
-import { formatAMPM, timeCount } from '@/utils/time'
+import { formatAMPM, timeCount, getDateTimeZone, noZoneFormatAMPM } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
@@ -193,6 +191,7 @@ export default {
     },
     methods: {
         formatAMPM,
+        noZoneFormatAMPM,
         getNowMouth() {
             const nowMonth = new Date().getMonth() // 当前月
             const nowYear = new Date().getFullYear() // 当前年
@@ -237,7 +236,7 @@ export default {
             }
             report_pay(data)
                 .then((res) => {
-                    this.getBeforeTime([formatAMPM(this.datePicker[0], 'yyyy-MM-dd'), formatAMPM(this.datePicker[1], 'yyyy-MM-dd')])
+                    this.getBeforeTime([noZoneFormatAMPM(this.datePicker[0], 'yyyy-MM-dd'), noZoneFormatAMPM(this.datePicker[1], 'yyyy-MM-dd')])
                     this.resultData = res.payTypeByDayReport
                     this.resultData.payTypeInfoReportVOList=this.resultData.payTypeInfoReportVOList.map((item)=>({
                         ...item,
@@ -268,7 +267,7 @@ export default {
             let unixDe = date_e.getTime() - 24 * 60 * 60 * 1000
             for (let j = unixDb; j <= unixDe;) {
                 j = j + 24 * 60 * 60 * 1000
-                arr.push(formatAMPM(new Date(parseInt(j)), 'yyyy-MM-dd'))
+                arr.push(noZoneFormatAMPM(new Date(parseInt(j)).getTime(), 'yyyy-MM-dd'))
             }
             this.xAxisData = [...arr]
         }
@@ -283,13 +282,13 @@ export default {
         ...mapState('user', ['merchantDetail']),
         startTime() {
             if (this.$refs.shortcutDatePicker.dateValue?.length) {
-                return this.$refs.shortcutDatePicker.dateValue[0]?.getTime()
+                return Date.getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[0]?.getTime())
             }
             return null
         },
         endTime() {
             if (this.$refs.shortcutDatePicker.dateValue?.length) {
-                return this.$refs.shortcutDatePicker.dateValue[1]?.getTime()
+                return Date.getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[1]?.getTime())
             }
             return null
         },

@@ -37,7 +37,7 @@ export default {
             if (!this.ws) {
                 this.ws = new WebSocket(wssUrl)
                 this.ws.onopen = () => {
-                    console.log('websocket连接成功', wssUrl)
+                    console.log('websocket连接成功')
                     // getContactList({
                     //     merchantId: this.$store.state.user.userInfo.merchantId,
                     //     pageNum: 1,

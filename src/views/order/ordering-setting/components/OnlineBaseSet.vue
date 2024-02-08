@@ -253,6 +253,7 @@ import { language_online_list } from '@/api/modules/language'
 import NoticeFailModal from './NoticeFailModal.vue'
 import BusinessStateSwitchModal from "./BusinessStateSwitchModal.vue"
 import dayjs from "@/utils/dayjs";
+import { formatAMPM } from '@/utils/time'
 import { getFunctionSwitch } from '@/api/modules/permission'
 // import { Draggable } from '@fullcalendar/interaction'
 
@@ -354,12 +355,11 @@ export default {
         },
         //  恢复营业时间文本
         recoverBusinessTimeText() {
-            const time = dayjs.unix(this.recoverBusinessTime / 1000)
             if (this.pauseBusinessType === 2) {
-                return time.format('hh:mm A')
+                return formatAMPM(this.recoverBusinessTime, 'hh:mm AM/PM')
             }
             if (this.pauseBusinessType === 3) {
-                return time.format('M/D h:mm A')
+                return formatAMPM(this.recoverBusinessTime, 'MM/dd hh:mm AM/PM')
             }
             return ''
       }

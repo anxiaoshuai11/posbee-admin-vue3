@@ -45,7 +45,11 @@
                     <MenuTab :options="tapOptions" @change="getSelectArr" style="position:sticky;top:0px;"/>
                 </div>
                 <div class="w-full bg-ffffff pt-40 pb-20 w-100 pl-24">
-                    <div class="timeTitle">{{formatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM')}}-{{formatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM')}}</div>
+                    <div class="timeTitle">
+                        <span>{{datePicker[0] ? noZoneFormatAMPM(datePicker[0],'yyyy/MM/dd hh:mm AM/PM') : $t('startDate')}}</span>
+                        <span>-</span>
+                        <span>{{datePicker[1] ? noZoneFormatAMPM(datePicker[1],'yyyy/MM/dd hh:mm AM/PM') : $t('endDate')}}</span>
+                    </div>
                     <div class="d-flex flex-column" style="max-width:560px;">
                         <OverView id="overview" ref="overview" :key="'overview'+random" v-if="showTab('overview')" :end-time="endTime"
                                   :start-time="startTime" :order-type="mealtype" />
@@ -81,7 +85,7 @@
 <script>
 import { shortcuts, reportOption, tapOptions } from '../../option'
 import MenuTab from '../../components/MenuTab.vue'
-import { formatAMPM, timeCount } from '@/utils/time'
+import { formatAMPM, timeCount, getDateTimeZone, noZoneFormatAMPM } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
@@ -97,6 +101,7 @@ import TasteLibrary from './components/TasteLibrary.vue'
 import SaleClass from './components/SaleClass.vue'
 import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue'
 import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue'
+
 export default {
     components: { ShortcutDatePicker, MealSaleTop, MenuTab, OverView, PayMethod, EatWay, CardType, Integral, Tax, Meal, TasteLibrary, SaleClass },
     mixins: [orderAllStatus],
@@ -127,6 +132,7 @@ export default {
     },
     methods: {
         formatAMPM,
+        noZoneFormatAMPM,
         // 我这里监听的是侧边的滚动条
         handleScroll: (e) => {
             // 滚动时，距离顶部的距离
@@ -181,13 +187,13 @@ export default {
         ...mapState('user', ['merchantDetail']),
         startTime() {
             if (this.$refs.shortcutDatePicker.dateValue?.length) {
-                return this.$refs.shortcutDatePicker.dateValue[0]?.getTime()
+                return getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[0]?.getTime())
             }
             return null
         },
         endTime() {
             if (this.$refs.shortcutDatePicker.dateValue?.length) {
-                return this.$refs.shortcutDatePicker.dateValue[1]?.getTime()
+                return getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[1]?.getTime())
             }
             return null
         },

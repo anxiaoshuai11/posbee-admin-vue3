@@ -60,7 +60,7 @@ import {
     get_reservation_detail,
     update_reservation
 } from '@/api/modules/pre'
-import { timeStamp } from '@/utils/time'
+import { timeStamp, setDateTimeZone } from '@/utils/time'
 export default {
     components: {
         flatPickr,
@@ -82,7 +82,7 @@ export default {
             //当前的来源渠道
             curSource: {},
             form: {
-                reservationTime: Date.now(),
+                reservationTime: Date.timeZoneNow(),
                 customerName: '',
                 customerNum: '',
                 mobile: '',
@@ -95,7 +95,7 @@ export default {
                 // dateFormat: 'U',//data变成时间戳
                 altFormat: 'Y-m-d h:i K',	//选择时显示的时间
                 dateFormat: 'Y-m-d h:i K',
-                defaultDate: Date.now(),
+                defaultDate: setDateTimeZone(Date.now()),
                 disable: [{ from: '2020-01-25', to: '2020-01-30' }],
                 static: true,
                 // allowInput: true,
@@ -119,7 +119,9 @@ export default {
                 for (let key in res) {
                     if (key === 'tableName') {
                         this.form[key] = this.setPreTable(res[key])
-                    } else {
+                    } else if(key === 'reservationTime') {
+                        this.form[key] = Date.setDateTimeZone(res[key])
+                    }else {
                         this.form[key] = res[key] || ''
                     }
                 }
@@ -144,7 +146,7 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 customerNum: form.customerNum,
                 remark: form.remark,
-                reservationTime: typeof form.reservationTime === 'number' ? form.reservationTime : timeStamp(form.reservationTime),
+                reservationTime: typeof form.reservationTime === 'number' ? Date.getDateTimeZone(form.reservationTime) : Date.getDateTimeZone(timeStamp(form.reservationTime)),
             }
             if (this.actionType === 'add') {
                 params.openSmsPush = 1

@@ -16,7 +16,7 @@
       <!-- First Row -->
       <b-row>
         <b-col cols="12" xl="9" lg="12">
-          <user-view-user-info-card :user-data="userData" />
+          <user-view-user-info-card :user-data="userData" :timeZone="timeZone"/>
         </b-col>
         <!-- <b-col
           cols="12"
@@ -71,7 +71,10 @@ export default {
     InvoiceList,
   },
   data() {
-    return { userData: null }
+    return {
+        userData: null,
+        timeZone: null
+    }
   },
   computed: {
     ...mapState('user', ['visitToken', 'userInfo']),
@@ -87,6 +90,7 @@ export default {
         merchantId = this.$route.query.id
       }
       getMerchantDetail({ merchantId}).then((res) => {
+          this.timeZone = res.timeZone
           this.userData = res
           // this.$store.commit('user/SET_MERCHANT_DETAIL', res)
         }

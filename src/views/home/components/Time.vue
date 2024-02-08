@@ -25,7 +25,7 @@
 </template>
 
 <script>
-import { getweekday, dateFormate } from '@/utils/time'
+import { getweekday, dateFormate, getDateTimeZone, setDateTimeZone } from '@/utils/time'
 import { mapState } from 'vuex'
 import Excel2json from '../../excel2json/index.vue'
 
@@ -61,14 +61,14 @@ export default {
     },
     mounted() {
         let date = new Date()
-        this.timeObj.day = dateFormate(date, 'yyyy-MM-dd')
+        this.timeObj.day = dateFormate(Date.now(), 'yyyy-MM-dd')
         this.timeObj.week = getweekday(date)
 
         clearInterval(this.timeInterval)
         this.timeInterval = setInterval(() => {
-            this.timeObj.hours = dateFormate(new Date(), 'hh')
-            this.timeObj.min = dateFormate(new Date(), 'mm')
-            this.timeObj.seconds = dateFormate(new Date(), 'ss')
+            this.timeObj.hours = dateFormate(Date.now(), 'hh')
+            this.timeObj.min = dateFormate(Date.now(), 'mm')
+            this.timeObj.seconds = dateFormate(Date.now(), 'ss')
         }, 1000)
     },
     methods: {
@@ -81,10 +81,10 @@ export default {
             this.num++
 
             if (this.num == 1) {
-                this.timer = new Date().getTime() / 1000
+                this.timer = getDateTimeZone(new Date().getTime() / 1000)
             }
             if (this.num == 6) {
-                this.timer1 = new Date().getTime() / 1000
+                this.timer1 = getDateTimeZone(new Date().getTime() / 1000)
                 if (this.timer1 - this.timer <= 3) {
                     this.num = 0
                     this.$refs.Excel2json.visible = true

@@ -67,9 +67,9 @@ export default {
       if(isToday(timestr)) {
         return formatAMPM(date, 'hh:mm AM/PM')
       }else if(new Date().getFullYear() === new Date(date).getFullYear()) {
-        return formatAMPM(new Date(date), 'MM/dd')
+        return formatAMPM(date, 'MM/dd')
       }else {
-        return formatAMPM(new Date(date), 'MM/dd/yyyy')
+        return formatAMPM(date, 'MM/dd/yyyy')
       }
       // const { timeZone } = this.$store.state.user
       // return new Intl.DateTimeFormat('en-US', {

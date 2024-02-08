@@ -68,7 +68,7 @@
                             {{ userData.concatMobile }}
                         </td>
                     </tr>
-             
+
                     <tr>
                         <th class="pb-50 w-120">
                             <feather-icon icon="MapPinIcon" class="mr-75" />
@@ -79,7 +79,7 @@
                             {{ userData.state }}
                         </td>
                     </tr>
-               
+
                     <tr>
                         <th class="pb-50 w-120">
                             <feather-icon icon="MapPinIcon" class="mr-75" />
@@ -90,7 +90,7 @@
                             {{ userData.address }}
                         </td>
                     </tr>
-              
+
 
                     <!--营业时间-->
                     <tr>
@@ -134,6 +134,10 @@ export default {
             type: Object,
             required: true,
         },
+        timeZone: {
+            type: [String, Number],
+            default: null
+        }
     },
     mixins: [businessText],
     computed: {
@@ -143,7 +147,7 @@ export default {
     setup() {
         // const { resolveUserRoleVariant } = useUsersList()
         let curLocale = localStorage.getItem('posbee_lang')
-       
+
         return {
             avatarText,
             // resolveUserRoleVariant,
@@ -155,11 +159,12 @@ export default {
         userData: {
             handler(newVal) {
                 if (newVal) {
+                    this.curTimeZone = this.timeZone
                     this.businessTimeList = this.showBusinessTextFun(newVal)
                 }
             },
             immediate: true
-        }
+        },
     },
     mounted() {
         parseURLParams(location.href).then(obj => {

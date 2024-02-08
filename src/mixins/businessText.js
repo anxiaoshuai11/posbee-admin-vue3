@@ -25,7 +25,10 @@ export const businessText = {
             //星期日
             {dayNum: 7, label: this.$t('Sunday')},
         ]
-        return {}
+        return {
+            //临时的时区
+            curTimeZone: null
+        }
     },
     methods: {
         showBusinessTextFun(val) {
@@ -43,11 +46,11 @@ export const businessText = {
             let timeList = []
             let business = ''
             businessTime.map((obj, index) => {
-                let time = formatAMPM(new Date(obj.startTime), 'hh:mm:ss am/pm')
+                let time = formatAMPM(obj.startTime, 'hh:mm:ss am/pm', this.curTimeZone)
                 if (index === businessTime.length - 1) {
-                    business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm:ss am/pm')}`
+                    business = `${business} ${time} - ${formatAMPM(obj.endTime, 'hh:mm:ss am/pm', this.curTimeZone)}`
                 } else {
-                    business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm:ss am/pm')} /`
+                    business = `${business} ${time} - ${formatAMPM(obj.endTime, 'hh:mm:ss am/pm',this.curTimeZone)} /`
                 }
             })
             this.weekArr.map(item => {
@@ -62,12 +65,13 @@ export const businessText = {
         setWeekText(businessTimeList) {
             let timeList = []
             let business = ''
+
             for (let key in businessTimeList) {
                 let week = this.weekArr.find(obj => obj.dayNum === Number(key))
                 let business = ``
 
                 //不营业
-                if (businessTimeList[key][0].status === 0) {
+                if (businessTimeList[key][0]?.status === 0) {
                     business = business + this.$t('outBusiness')
                     timeList.push({
                         weekLabel: week.label,
@@ -76,11 +80,11 @@ export const businessText = {
                 } else {
                     //正常营业
                     businessTimeList[key].map((obj, index) => {
-                        let time = formatAMPM(new Date(obj.startTime), 'hh:mm:ss am/pm')
+                        let time = formatAMPM(obj.startTime, 'hh:mm:ss am/pm', this.curTimeZone)
                         if (index === businessTimeList[key].length - 1) {
-                            business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm:ss am/pm')}`
+                            business = `${business} ${time} - ${formatAMPM(obj.endTime, 'hh:mm:ss am/pm', this.curTimeZone)}`
                         } else {
-                            business = `${business} ${time} - ${formatAMPM(new Date(obj.endTime), 'hh:mm:ss am/pm')}/`
+                            business = `${business} ${time} - ${formatAMPM(obj.endTime, 'hh:mm:ss am/pm', this.curTimeZone)}/`
                         }
                     })
                     timeList.push({

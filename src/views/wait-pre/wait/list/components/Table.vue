@@ -231,8 +231,8 @@ export default {
         },
         setCreatTime(item) {
             return {
-                hhss: formatAMPM(new Date(item.createTime), 'hh:mm:ss am/pm'),
-                year: dateFormate(new Date(item.createTime), 'yyyy-MM-dd'),
+                hhss: formatAMPM(item.createTime, 'hh:mm:ss am/pm'),
+                year: formatAMPM(item.createTime, 'yyyy-MM-dd'),
             }
         },
         startTimeReduceFun(item) {

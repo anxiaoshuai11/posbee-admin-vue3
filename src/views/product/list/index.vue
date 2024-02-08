@@ -157,7 +157,7 @@ import ImportExportPopup from '../components/ImportExportPopup/index'
 import { publish_updates_detail } from '@/api/modules/product'
 import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue'
 import { formatAMPM } from '@/utils/time'
-import { mapState } from 'vuex'
+import { mapState, mapActions } from 'vuex'
 
 export default {
     components: {
@@ -182,11 +182,11 @@ export default {
                 { text: this.$t('charge') }
             ],
             activeIndex: 0,
-            publiceTime: ''
         }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
+        ...mapState("recommend", ['publiceTime']),
     },
     created() {
         this.activeIndex = this.$route.params?.tabIndex
@@ -199,6 +199,7 @@ export default {
         this.$bus.$off('updatePublishTime')
     },
     methods: {
+        ...mapActions('recommend', ['getPubilceTime']),
         // 进出口
         ImportExport() {
             if (this.$permissionIntercept(this.$route.name)) return;
@@ -250,14 +251,6 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true
-            })
-        },
-        //获取发布更新时间
-        getPubilceTime() {
-            publish_updates_detail(this.merchantDetail.merchantId).then(res => {
-                if (res.publishTime) {
-                    this.publiceTime = formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM')
-                }
             })
         }
     }

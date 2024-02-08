@@ -1255,6 +1255,11 @@
     "smsReminder": "短信提醒",
     "restaurantAddress": "餐厅地址",
     "onlineReservationTimeLimit": "线上预约开放时段",
+    "cardCashPrice": "刷卡价&现金价",
+    "confirmPublishNow": "确认立即发布？",
+    "publishNowTips": "立即发布会取消【{xxx}】的定时发布任务，立即更新店铺菜单",
+    "publishNow": "立即发布",
+    "publishFailed": "发布失败，请稍后重试",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",

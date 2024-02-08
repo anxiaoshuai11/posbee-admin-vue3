@@ -119,10 +119,10 @@
         </div>
     </div>
 </template>
-  
+
 <script>
 import vSelect from 'vue-select'
-import { timeStamp, format24AMPM } from '@/utils/time'
+import { timeStamp, format24AMPM,formatAMPM, noZoneFormatAMPM } from '@/utils/time'
 import { mapState } from 'vuex'
 import {
     point_setting_post,
@@ -169,9 +169,9 @@ export default {
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
                 expireType: this.expireType ? Number(this.expireType) : 1,
-                expireTime: timeStamp(expireTime),
+                expireTime: Date.getDateTimeZone(timeStamp(expireTime)),
             }
-            
+
             point_setting_post(data).then(res => {
                 this.$message.success()
                 this.getSetting()
@@ -192,7 +192,7 @@ export default {
                 this.earnNum = res.earnNum ? res.earnNum / 100 : res.earnNum
                 this.redeemNum = res.redeemNum
                 this.expireType = JSON.stringify(res.expireType)
-                this.expireTime = res.expireTime == null ? '' : format24AMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss')
+                this.expireTime = res.expireTime == null ? '' : formatAMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss')
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1
 
             })
@@ -254,10 +254,9 @@ export default {
 }
 
 </script>
-  
+
 <style lang="scss" scoped>
 .base {
     width: 100%;
 }
 </style>
-  

@@ -5,7 +5,7 @@
  *@param:
  */
 
-import {dateFormate} from '@/utils/time'
+import {dateFormate, getDateTimeZone, setDateTimeZone} from '@/utils/time'
 
 export const businessHours = {
     data() {
@@ -14,6 +14,8 @@ export const businessHours = {
             daySetTimeArr: [],
             //按周设置
             weekSetTimeArr: [],
+            //临时的时区
+            curTimeZone: null
         }
     },
     created() {
@@ -104,8 +106,8 @@ export const businessHours = {
                 return
             }
             this.daySetTimeArr = dayAvailableTimeVO?.map(item => {
-                let startTime = dateFormate(new Date(item.startTime), 'hh:mm')
-                let endTime = dateFormate(new Date(item.endTime), 'hh:mm')
+                let startTime = dateFormate(item.startTime, 'hh:mm', this.curTimeZone)
+                let endTime = dateFormate(item.endTime, 'hh:mm', this.curTimeZone)
 
                 return {
                     ...item,
@@ -119,6 +121,7 @@ export const businessHours = {
             if (!weekAvailableTimeVO) {
                 return
             }
+
             let weekSetTimeArr = [
                 {title: this.$t('Monday'), i18Title: 'Monday', dateOfWeek: 'Mon', dayNum: 1, status: false, timeArr: []},
                 {title: this.$t('Tuesday'), i18Title: 'Tuesday', dateOfWeek: 'Tue', dayNum: 2, status: false, timeArr: []},
@@ -136,8 +139,9 @@ export const businessHours = {
                 }
                 //时间的数组
                 week.timeArr = weekAvailableTimeVO[week.dayNum]?.map(obj => {
-                    let startTime = dateFormate(new Date(obj.startTime), 'hh:mm')
-                    let endTime = dateFormate(new Date(obj.endTime), 'hh:mm')
+                    let startTime = dateFormate(obj.startTime, 'hh:mm', this.curTimeZone)
+                    let endTime = dateFormate(obj.endTime, 'hh:mm', this.curTimeZone)
+
                     return {
                         ...obj,
                         startTime,
@@ -155,8 +159,8 @@ export const businessHours = {
             const {daySetTimeArr} = this
             let today = dateFormate(new Date(), 'yyyy/MM/dd')
             return daySetTimeArr.map(item => {
-                let startTime = new Date(`${today} ${item.startTime}`).getTime()
-                let endTime = new Date(`${today} ${item.endTime}`).getTime()
+                let startTime = getDateTimeZone(new Date(`${today} ${item.startTime}`).getTime(), this.curTimeZone)
+                let endTime = getDateTimeZone(new Date(`${today} ${item.endTime}`).getTime(), this.curTimeZone)
                 return {
                     ...item,
                     dateOfWeek: 'day',
@@ -174,8 +178,8 @@ export const businessHours = {
 
             weekSetTimeArr.map(obj => {
                 obj.timeArr.map(item => {
-                    let startTime = new Date(`${today} ${item.startTime}`).getTime()
-                    let endTime = new Date(`${today} ${item.endTime}`).getTime()
+                    let startTime = getDateTimeZone(new Date(`${today} ${item.startTime}`).getTime(), this.curTimeZone)
+                    let endTime = getDateTimeZone(new Date(`${today} ${item.endTime}`).getTime(), this.curTimeZone)
 
                     businessTimeList.push({
                         ...item,

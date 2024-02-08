@@ -55,7 +55,7 @@
 
 <script>
 import { shortcuts, reportOption } from '../../option'
-import { formatAMPM, timeCount } from '@/utils/time'
+import { formatAMPM, timeCount, getDateTimeZone } from '@/utils/time'
 import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
@@ -128,13 +128,13 @@ export default {
         ...mapState('user', ['merchantDetail']),
         startTime() {
             if (this.$refs.shortcutDatePicker.dateValue?.length) {
-                return this.$refs.shortcutDatePicker.dateValue[0]?.getTime()
+                return Date.getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[0]?.getTime())
             }
             return null
         },
         endTime() {
             if (this.$refs.shortcutDatePicker.dateValue?.length) {
-                return this.$refs.shortcutDatePicker.dateValue[1]?.getTime()
+                return Date.getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[1]?.getTime())
             }
             return null
         },

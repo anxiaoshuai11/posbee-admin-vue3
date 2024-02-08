@@ -48,8 +48,11 @@
         </div>
         <div class="default-card min-h-420 mt-16 p-40">
             <div>
-                <span class="table-title"
-                >{{ formatAMPM(datePicker[0], 'yyyy/MM/dd') }}-{{ formatAMPM(datePicker[1], 'yyyy/MM/dd') }}</span>
+                <span class="table-title">
+                    <span>{{ datePicker[0] ? noZoneFormatAMPM(datePicker[0], 'yyyy/MM/dd') : $t('startDate') }}</span>
+                    <span>-</span>
+                    <span>{{ datePicker[1] ? noZoneFormatAMPM(datePicker[1], 'yyyy/MM/dd') : $t('endDate')}}</span>
+                </span>
                 <span class="table-title px-12">{{ this.$t('orderingSituation') }}</span>
                 <span>({{ this.$t('orderTimeStatistics') }})</span>
             </div>
@@ -99,7 +102,7 @@ import { orderAllStatus } from '@/mixins/orderStatus'
 import { mapState } from 'vuex'
 import { export_report_sale_chart, report_sale_chart } from '@/api/modules/report'
 import { exportFileFun } from '@/utils/export'
-import { formatAMPM, timeCount } from '@/utils/time'
+import { formatAMPM, timeCount, noZoneFormatAMPM } from '@/utils/time'
 import ColumnAndLine from './components/ColumnAndLine.vue'
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue'
 import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue'
@@ -157,6 +160,7 @@ export default {
     },
     methods: {
         formatAMPM,
+        noZoneFormatAMPM,
         getNowMouth() {
             const nowMonth = new Date().getMonth() // 当前月
             const nowYear = new Date().getFullYear() // 当前年
@@ -197,7 +201,7 @@ export default {
                         time: formatAMPM(item.orderDay, 'yyyy-MM-dd'),
                         totalAmount: (item.totalAmount/100).toFixed(2)
                     }))
-                    this.getBeforeTime([formatAMPM(this.datePicker[0], 'yyyy-MM-dd'), formatAMPM(this.datePicker[1], 'yyyy-MM-dd')])
+                    this.getBeforeTime([noZoneFormatAMPM(this.datePicker[0], 'yyyy-MM-dd'), noZoneFormatAMPM(this.datePicker[1], 'yyyy-MM-dd')])
                     this.random = Math.random()
                 })
             report_sale_chart({ ...data,pageVO: this.pagination })
@@ -246,7 +250,7 @@ export default {
             let unixDe = date_e.getTime() - 24 * 60 * 60 * 1000
             for (let j = unixDb; j <= unixDe;) {
                 j = j + 24 * 60 * 60 * 1000
-                arr.push(formatAMPM(new Date(parseInt(j)), 'yyyy-MM-dd'))
+                arr.push(noZoneFormatAMPM(new Date(parseInt(j)).getTime(), 'yyyy-MM-dd'))
             }
             this.xAxisData = [...arr]
         },
@@ -255,13 +259,13 @@ export default {
         ...mapState('user', ['merchantDetail']),
         startTime() {
             if (this.$refs.shortcutDatePicker.dateValue?.length) {
-                return this.$refs.shortcutDatePicker.dateValue[0]?.getTime()
+                return Date.getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[0]?.getTime())
             }
             return null
         },
         endTime() {
             if (this.$refs.shortcutDatePicker.dateValue?.length) {
-                return this.$refs.shortcutDatePicker.dateValue[1]?.getTime()
+                return Date.getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[1]?.getTime())
             }
             return null
         },

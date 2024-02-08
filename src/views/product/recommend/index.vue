@@ -94,7 +94,7 @@ import MealActionPopup from "../list/meal/components/MealActionPopup";
 import ChargingActionPopup from "../list/charging/components/ChargingActionPopup.vue";
 import CopyMealModal from "../components/CopyMealModal";
 import TaxPopup from "@/views/pay/tax-others/components/TaxPopup.vue";
-import { mapState, mapGetters } from "vuex";
+import { mapState, mapGetters, mapActions } from "vuex";
 import {
     meal_list_recommend_menu,
     meal_menu_ass_create_update,
@@ -145,7 +145,6 @@ export default {
             curGroupObj: {},
             // 判断是否有二级分组的一个标识
             flag: false,
-            publiceTime: ''
         };
     },
     computed: {
@@ -154,8 +153,9 @@ export default {
             "curFirstGroup",
             "curSecondGroup",
             "curTertiaryGroup",
+            'publiceTime'
         ]),
-        ...mapGetters("recommend", ["curTableGroup"]),
+        ...mapGetters("recommend", ["curTableGroup"])
     },
     watch: {
         sortVisible(newVal) {
@@ -257,6 +257,7 @@ export default {
         this.$bus.$off('updatePublishTime')
     },
     methods: {
+        ...mapActions('recommend', ['getPubilceTime']),
         setSortTableFun() {
             if (this.checkAllMenu) {
                 this.sortTable = [...this.curGroupObj.mealList];
@@ -457,14 +458,6 @@ export default {
                         showSubmitLoading(false);
                     });
             }
-        },
-        //获取发布更新时间
-        getPubilceTime() {
-            publish_updates_detail(this.merchantDetail.merchantId).then(res => {
-                if (res.publishTime) {
-                    this.publiceTime = formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM')
-                }
-            })
         }
     },
 };

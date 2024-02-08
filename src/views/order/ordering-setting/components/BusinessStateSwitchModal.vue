@@ -24,6 +24,7 @@
 </template>
 <script>
 import dayjs from '@/utils/dayjs'
+import {formatAMPM} from '@/utils/time'
 
 export default {
     name: 'BusinessStateSwitchModal',
@@ -55,11 +56,11 @@ export default {
     computed: {
         // 格式化明天的营业时间
         tomorrowBusinessTimeText() {
-           return this.tomorrowBusinessTime.format('M/D h:mm A')
+           return formatAMPM(this.tomorrowBusinessTime.$d.getTime(),'MM/dd hh:mm AM/PM')
         },
         // 格式化半个小时后的营业时间
         halfHourBusinessTimeText() {
-            return this.halfHourBusinessTime.format('hh:mm A')
+            return formatAMPM(this.halfHourBusinessTime.$d.getTime(), 'hh:mm AM/PM')
         },
     },
     methods: {
