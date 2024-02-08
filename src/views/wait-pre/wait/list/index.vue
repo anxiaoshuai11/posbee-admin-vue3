@@ -26,7 +26,7 @@
                     <!--提交时间-->
                     <b-form-group :label="$t('creatTime')" label-for="input-default" class="xs-dis-none">
                         <!--开始日期 / 结束日期-->
-                        <el-date-picker v-model="datePicker" type="daterange" align="right" :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')" format="yyyy-MM-dd" :default-time="['00:00:00', '23:59:59']">
+                        <el-date-picker v-model="datePicker" :picker-options="pickerOptions" type="daterange" align="right" :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')" format="yyyy-MM-dd" :default-time="['00:00:00', '23:59:59']">
                         </el-date-picker>
                     </b-form-group>
                 </b-col>
@@ -60,6 +60,7 @@
 <script>
 import Table from './components/Table'
 import TableSet from '@/components/TableSet/TableSet'
+import { setDateTimeZone, getDateTimeZone } from '@/utils/time'
 import vSelect from 'vue-select'
 import {
     get_wait_list,
@@ -74,6 +75,13 @@ export default {
         vSelect,
     },
     data() {
+        this.pickerOptions = {
+            cellClassName: (val) => {
+                if(val.getDay() === new Date().getDay()) {
+                    // return "picker-dayWrp"
+                }
+            }
+        }
         return {
             datePicker: [],
             totalRows: 0,
@@ -138,13 +146,13 @@ export default {
         },
         startTime() {
             if (this.datePicker?.length) {
-                return this.datePicker[0]?.getTime()
+                return getDateTimeZone(this.datePicker[0]?.getTime())
             }
             return ''
         },
         endTime() {
             if (this.datePicker?.length) {
-                return this.datePicker[1]?.getTime()
+                return getDateTimeZone(this.datePicker[1]?.getTime())
             }
             return ''
         }
@@ -265,7 +273,17 @@ export default {
 }
 
 </script>
+<style lang="scss">
+    /*.picker-dayWrp{
+        div > span {
+            color: #606266 !important;
+            font-weight: normal !important;
+        }
+    }
+    ::v-deep {
 
+    }*/
+</style>
 <style lang="scss" scoped>
 @import '@core/scss/vue/libs/vue-select.scss';
 
@@ -311,5 +329,7 @@ export default {
     .col-waitTime {
         min-width: 14rem;
     }
+
 }
+
 </style>

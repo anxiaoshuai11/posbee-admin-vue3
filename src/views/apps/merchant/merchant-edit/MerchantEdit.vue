@@ -223,7 +223,7 @@ export default {
     },
     computed: {
         ...mapState('merchant', ['birthdayContent']),
-        ...mapState('user', ['visitToken', 'userInfo']),
+        ...mapState('user', ['visitToken', 'userInfo', 'merchantDetail']),
         settingsIconChange() {
             return this.settingVisible ? 'ChevronDownIcon' : 'ChevronUpIcon'
         },
@@ -255,6 +255,7 @@ export default {
                     state: res.state || '',
                     mid: res.mid
                 }
+                this.curTimeZone = Number(res.timeZone)
                 if(res.businessTimeType) this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
                 if (this.form.businessTime.length) {
                     this.setDayAvailableTimeVO(JSON.parse(res.businessTime))
@@ -320,6 +321,7 @@ export default {
                     return
                 }
                 const { limitTmeType } = this
+                this.curTimeZone = Number(this.form.timeZone)
                 if (limitTmeType.type === 'day') {
                     this.dayBusiness()
                 } else if (limitTmeType.type === 'week') {
@@ -367,6 +369,9 @@ export default {
         },
         updateCurMerchant(params) {
             updateMerchant(params).then(res => {
+                if(params.updateBusinessInfoDTO.merchantId === this.merchantDetail?.merchantId) {
+                    this.$store.commit('user/UPDATE_TIMEZONE', Number(params.timeZone))
+                }
                 this.$message.success()
                 //静默登录不需要回到列表页面
                 if (this.visitToken) {

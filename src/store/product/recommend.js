@@ -4,6 +4,9 @@
  *@description: 菜单(推荐)
  *@param:
  */
+ import { publish_updates_detail } from "@/api/modules/product";
+ import $store from '../index.js'
+ import { formatAMPM } from '@/utils/time'
 export default {
     namespaced: true,
     state: {
@@ -13,6 +16,8 @@ export default {
         curSecondGroup: {},
         //当前选中的三级分组
         curTertiaryGroup: {},
+        // 菜单发布时间
+        publiceTime: ''
     },
     getters: {
         curTableGroup(state) {
@@ -26,6 +31,9 @@ export default {
         }
     },
     mutations: {
+        SET_PUBLISH_TIME(state, publiceTime) {
+            state.publiceTime = publiceTime
+        },
         SET_CUR_FIRST_GROUP(state, curFirstGroup) {
             state.curFirstGroup = curFirstGroup
         },
@@ -41,6 +49,23 @@ export default {
             commit('SET_CUR_FIRST_GROUP', {})
             commit('SET_CUR_SECOND_GROUP', {})
             commit('SET_CUR_TERTIARY_GROUP', {})
+        },
+        //获取发布更新时间
+        getPubilceTime({state, commit}) {
+            return new Promise(async(resolve, reject) => {
+                const res = await publish_updates_detail($store.state.user.merchantDetail.merchantId)
+                if(res){
+                    if(res.publishTime){
+                        commit('SET_PUBLISH_TIME', formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM'))
+                    }else{
+                        commit('SET_PUBLISH_TIME', '')
+                    }
+                    resolve()
+                }else{
+                    reject()
+                }
+            })
         }
+        
     }
 }

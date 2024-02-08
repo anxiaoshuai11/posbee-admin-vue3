@@ -118,7 +118,7 @@
             >
               {{ $t("cancelReceive") }}
             </b-dropdown-item>
-            <!-- 退款 item.payStatus === 2  || item.payStatus === 3 || item.payStatus === 4-->  
+            <!-- 退款 item.payStatus === 2  || item.payStatus === 3 || item.payStatus === 4-->
             <b-dropdown-item
               v-if="(item.orderStatus !== 1 && [2,3,4].includes(item.payStatus)) || (item.payStatus === 6 && item.refundAmount !== item.totalAmount)"
               @click="refundBtn(item)"
@@ -143,7 +143,7 @@
     />
 
     <div class="position-absolute d-flex align-items-center px-2 right-0 top-0" style="border-top:1px solid #ebe9f1;background-color: #f3f2f7;height:38.5px;">
-      <TableSet :headerType="4" :defaultColumns="defaultColumns" 
+      <TableSet :headerType="4" :defaultColumns="defaultColumns"
       @change="(val) => tableColumns = val">
       </TableSet>
     </div>
@@ -248,8 +248,8 @@ export default {
   methods: {
     setCreatTime(item) {
       return {
-        hhss: formatAMPM(new Date(item.createTime), "hh:mm:ss am/pm"),
-        year: dateFormate(new Date(item.createTime), "yyyy-MM-dd"),
+        hhss: formatAMPM(new Date(item.createTime).getTime(), "hh:mm:ss am/pm"),
+        year: dateFormate(new Date(item.createTime).getTime(), "yyyy-MM-dd"),
       };
     },
     // 详情

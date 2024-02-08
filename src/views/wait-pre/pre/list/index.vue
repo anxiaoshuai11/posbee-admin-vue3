@@ -64,6 +64,7 @@ import Table from './components/Table'
 import TableSet from '@/components/TableSet/TableSet'
 import { mapState } from 'vuex'
 import { get_pre_list } from '@/api/modules/pre'
+import {getDateTimeZone} from '@/utils/time'
 
 export default {
     components: {
@@ -133,13 +134,13 @@ export default {
         },
         startTime() {
             if (this.datePicker?.length) {
-                return this.datePicker[0]?.getTime()
+                return getDateTimeZone(this.datePicker[0]?.getTime())
             }
             return ''
         },
         endTime() {
             if (this.datePicker?.length) {
-                return this.datePicker[1]?.getTime()
+                return getDateTimeZone(this.datePicker[1]?.getTime())
             }
             return ''
         }

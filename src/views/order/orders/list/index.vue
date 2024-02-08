@@ -61,7 +61,7 @@
                             <!--开始日期 / 结束日期-->
                             <el-date-picker v-model="datePicker" type="datetimerange" align="right" class="w-100"
                                 :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
-                                format="yyyy-MM-dd hh:mm:ss A" :default-time="['12:00:00', '08:00:00']">
+                                format="yyyy-MM-dd hh:mm:ss A" :default-time="['00:00:00', '23:59:59']">
                             </el-date-picker>
                         </b-form-group>
                     </b-col>
@@ -121,9 +121,9 @@ export default {
             //     { status: '1', title: '在线点餐', active: false },
             //     { status: '2', title: '门店POS点餐', active: false },
             // ],
-            
+
             tableData: [],
-            
+
             totalRows: 0,
             activeIndex: 0,
             // 订单状态
@@ -150,13 +150,13 @@ export default {
         ...mapState('user', ['userInfo']),
         startTime() {
             if (this.datePicker?.length) {
-                return this.datePicker[0]?.getTime()
+                return Date.getDateTimeZone(this.datePicker[0]?.getTime())
             }
             return null
         },
         endTime() {
             if (this.datePicker?.length) {
-                return this.datePicker[1]?.getTime()
+                return Date.getDateTimeZone(this.datePicker[1]?.getTime())
             }
             return null
         },
@@ -225,6 +225,7 @@ export default {
                 }
 
             }
+            this.tableData = []
             order_list(params).then(res => {
                 if (res.list) {
                     this.tableData = res.list

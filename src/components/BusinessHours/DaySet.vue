@@ -66,7 +66,7 @@
 
 <script>
 import TimePicker from '@/components/TimePicker/TimePicker'
-import { dateFormate } from '@/utils/time'
+import { dateFormate, getDateTimeZone } from '@/utils/time'
 
 export default {
     components: {

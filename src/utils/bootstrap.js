@@ -50,6 +50,14 @@ import {
 import flatPickr from 'vue-flatpickr-component'
 // import 'flatpickr/dist/flatpickr.css'; // 引入他的css样式
 
+// 中英文切换
+const Zh = require("flatpickr/dist/l10n/zh.js").default.zh;
+const curLocale = localStorage.getItem('posbee_lang')
+if (curLocale && curLocale !== 'en') {
+  flatpickr.localize(Zh);
+}
+
+
 import Ripple from 'vue-ripple-directive'
 import VuePerfectScrollbar from 'vue-perfect-scrollbar'
 import VueSlider from 'vue-slider-component'

@@ -181,7 +181,8 @@ import UserListAddNew from './UserListAddNew.vue'
 import { mapState } from 'vuex'
 import { exportFileFun } from '@/utils/export'
 import { tableCheck } from '@/mixins/tableCheck'
-import { formatAMPM } from '@/utils/time'
+import { formatAMPM,getDateTimeZone} from '@/utils/time'
+
 export default {
     components: {
         UsersListFilters,
@@ -276,25 +277,25 @@ export default {
         },
         firstActStart() {
             if (this.firstdatePicker?.length) {
-                return this.firstdatePicker[0]?.getTime()
+                return getDateTimeZone(this.firstdatePicker[0]?.getTime())
             }
             return ''
         },
         firstActEnd() {
             if (this.firstdatePicker?.length) {
-                return this.firstdatePicker[1]?.getTime()
+                return getDateTimeZone(this.firstdatePicker[1]?.getTime())
             }
             return ''
         },
         lastActStart() {
             if (this.lastdatePicker?.length) {
-                return this.lastdatePicker[0]?.getTime()
+                return getDateTimeZone(this.lastdatePicker[0]?.getTime())
             }
             return ''
         },
         lastActEnd() {
             if (this.lastdatePicker?.length) {
-                return this.lastdatePicker[1]?.getTime()
+                return getDateTimeZone(this.lastdatePicker[1]?.getTime())
             }
             return ''
         },

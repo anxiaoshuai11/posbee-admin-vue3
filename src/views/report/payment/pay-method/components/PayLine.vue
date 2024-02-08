@@ -35,7 +35,6 @@ export default {
                         }
                     },
                     formatter: (params) => {
-                        console.log(params)
                         return `${params.name} ${params.seriesName}<br />${this.$t('payAmount')}: $${params.value}<br />${this.$t('orderQuantity')}: ${params.data.num}`
                     }
                 },

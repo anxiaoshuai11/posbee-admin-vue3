@@ -17,7 +17,7 @@
 </template>
 
 <script>
-
+import {getDateTimeZone} from '@/utils/time'
 export default {
     props: {
         datePicker: Array,
@@ -34,6 +34,7 @@ export default {
     },
     watch: {
         shortcutValue(newVal){
+            console.log("=newVal===", newVal)
             if(this.dateWatch){
                 this.shortcutWatch=false
                 this.dateValue=newVal.time
@@ -56,14 +57,13 @@ export default {
                 let isDiy=true
                 if(newVal){
                     this.shortcuts.forEach((item)=>{
-                        if(item.time.length>0 && item.time[0].getTime()-newVal[0].getTime()===0 && item.time[1].getTime()-newVal[1].getTime()===999){
+                        if(item.time.length>0 && item.time[0].getTime() - newVal[0].getTime()===0 && item.time[1].getTime() - newVal[1].getTime()===999){
                             this.shortcutValue={ label: item.label }
                             isDiy=false
                         }
                     })
                 }
                 if(isDiy) this.shortcutValue={ label: this.$t('diy') }
-                this.dateValue=newVal
                 this.$emit("update:date-picker",newVal)
                 // 联动时防止进行二次更新
                 setTimeout(()=>{

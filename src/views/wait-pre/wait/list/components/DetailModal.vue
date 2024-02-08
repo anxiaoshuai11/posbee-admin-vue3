@@ -182,8 +182,8 @@ export default {
                 return '—'
             }
             return {
-                hhss: formatAMPM(new Date(time), 'hh:mm:ss am/pm'),
-                year: dateFormate(new Date(time), 'yyyy-MM-dd'),
+                hhss: formatAMPM(new Date(time).getTime(), 'hh:mm:ss am/pm'),
+                year: dateFormate(new Date(time).getTime(), 'yyyy-MM-dd'),
             }
         },
         startTimeReduceFun(item) {
