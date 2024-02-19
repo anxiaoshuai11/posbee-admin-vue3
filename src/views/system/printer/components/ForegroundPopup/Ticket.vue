@@ -350,6 +350,7 @@
     import {mapState} from 'vuex'
     import {foregroundTicket} from '@/dictionary/template/foregroundTicket'
     import {ticketLogic} from '@/mixins/printer/ticketLogic'
+    import {kitchenTicket} from '@/dictionary/template/kitchenTicket'
     import Draggable from 'vuedraggable'
 
     export default {
@@ -398,9 +399,19 @@
         watch: {
             schemeDetail(newVal) {
                 if(newVal.ticketConfig) {
-                    this.ticketConfig = JSON.parse(JSON.stringify(newVal.ticketConfig))
+                    let config = JSON.parse(JSON.stringify(newVal.ticketConfig))
+                    //处理存量数据，sortList为boolean的时候
+                    let foreground = foregroundTicket()
+                    if(!config.meal.hasOwnProperty('sortList') || (config.meal.hasOwnProperty('sortList') && typeof config.meal.sortList === 'boolean')) {
+                        config.meal.sortList = foreground.meal.sortList
+                    }
+                    if(!config.meal.hasOwnProperty('note_size') || (config.meal.hasOwnProperty('note_size') && typeof config.meal.note_size === 'boolean')) {
+                        config.meal.note_size = foreground.meal.note_size
+                    }
+                    this.ticketConfig = config
                     this.setLangSizeFun()
                 }
+
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     ticketConfig: this.ticketConfig
                 })

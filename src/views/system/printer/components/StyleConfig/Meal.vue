@@ -79,7 +79,7 @@
                     let check = []
                     for (let key in ticketConfig.meal) {
                         let bool = ticketConfig.meal[key]
-                        if(bool && typeof bool === 'boolean' && key !== 'showPart') {
+                        if(bool && typeof bool === 'boolean' && key !== 'showPart' && key !== 'sortList') {
                             check.push(key)
                         }
                     }
