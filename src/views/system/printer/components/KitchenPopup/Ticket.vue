@@ -345,6 +345,7 @@
 <script>
     import {formatAMPM} from '@/utils/time'
     import {mapState} from 'vuex'
+    import {foregroundTicket} from '@/dictionary/template/foregroundTicket'
     import {kitchenTicket} from '@/dictionary/template/kitchenTicket'
     import {ticketLogic} from '@/mixins/printer/ticketLogic'
     import Draggable from 'vuedraggable'
@@ -412,7 +413,16 @@
         watch: {
             schemeDetail(newVal) {
                 if (newVal.ticketConfig) {
-                    this.ticketConfig = JSON.parse(JSON.stringify(newVal.ticketConfig))
+                    let config = JSON.parse(JSON.stringify(newVal.ticketConfig))
+                    //处理存量数据，sortList为boolean的时候
+                    let kitchen = kitchenTicket()
+                    if(!config.meal.hasOwnProperty('sortList') || (config.meal.hasOwnProperty('sortList') && typeof config.meal.sortList === 'boolean')) {
+                        config.meal.sortList = kitchen.meal.sortList
+                    }
+                    if(!config.meal.hasOwnProperty('note_size') || (config.meal.hasOwnProperty('note_size') && typeof config.meal.note_size === 'boolean')) {
+                        config.meal.note_size = kitchen.meal.note_size
+                    }
+                    this.ticketConfig = config
                     this.setLangSizeFun()
                 }
                 this.$store.commit('printer/SUBMIT_PARAMS', {
