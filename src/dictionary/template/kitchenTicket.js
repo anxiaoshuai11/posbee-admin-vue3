@@ -58,7 +58,7 @@ export function kitchenTicket () {
             quantity: true,
             mealName: true,
             mealPrice: false,
-            note: false,
+            note: true,
             partingLine: false,
             sortList: ['note', 'modifier'],
             size_1_0: 16,

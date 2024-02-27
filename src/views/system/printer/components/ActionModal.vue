@@ -47,8 +47,9 @@
             }
         },
         methods: {
-            submitFun() {
+            submitFun({showSubmitLoading}) {
                 this.$refs['BaseSetting'].validate((params) => {
+                    showSubmitLoading(true)
                     let ticket = null
                     //在ticketConfig中添加选中语言的默认字号
                     if(params.type === 3) {
@@ -97,6 +98,7 @@
 
                     printing_create(params).then(res => {
                         this.$bus.$emit('productPrintingList')
+                        showSubmitLoading(false)
                         this.$message.success()
                         this.visible = false
                         this.$store.commit('printer/DEFAULT_ACTIVE_INDEX', 1)
@@ -105,6 +107,8 @@
                             id: res,
                             type: params.type
                         })
+                    }).catch(() => {
+                        showSubmitLoading(false)
                     })
                 })
             }
