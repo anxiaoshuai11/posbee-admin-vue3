@@ -70,7 +70,7 @@
                     if(newVal.type === 1) {
                         this.mealChecked = this.defaultMeal
                     }else if(newVal.type === 2) {
-                        this.mealChecked = ['quantity', 'mealName']
+                        this.mealChecked = ['quantity', 'mealName', 'note']
                     }
                     return
                 }
