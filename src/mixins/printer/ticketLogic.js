@@ -8,7 +8,6 @@
 export const ticketLogic = {
     data() {
         return {
-            //默认语言
             defaultLangId: null,
             defaultLangCode: null,
             //记录当前字号的中心点

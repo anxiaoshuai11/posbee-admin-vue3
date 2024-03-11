@@ -167,7 +167,7 @@
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkPswSuccessFun" @onError="checkPswErrorFun"></PswAuthModal>
         <!-- 编辑税 -->
         <!-- <TaxPopup ref="taxPopup" :taxType.sync="taxType" :verifyCode="verifyCode" ></TaxPopup> -->
-        <TaxPopup></TaxPopup>
+        <TaxPopup ref="taxPopup"></TaxPopup>
         <!-- 编辑小费 -->
         <TipModal ref="tipModal" @confirm="tipModalConfirm"></TipModal>
         <!-- 编辑打包费 -->
@@ -252,10 +252,13 @@ export default {
         },
         //获取页面数据
         getSetting(newVal) {
-            let { packFeeVO, taxVO, tipVO, transactionFeeName } = newVal ? newVal : this.list
+            const { packFeeVO, taxVO, tipVO, transactionFeeName } = newVal ? newVal : this.list
             this.name = transactionFeeName
 
-            this.taxTable = taxVO?.taxListMap[taxVO.taxType]
+            this.taxTable = taxVO?.taxListMap[taxVO.taxType].map(it =>{
+                it.taxName = it.isDiy ? it.taxName : this.$t(it.nameKey)
+                return it
+            })
             this.taxType = taxVO.taxType
             this.$store.commit('taxList/SET_ACTION_POPUP', {
                 taxType: taxVO.taxType
@@ -332,7 +335,8 @@ export default {
             this.$refs.PswAuthModal.visible = true
         },
         //编辑税 - 密码验证
-        checkPswSuccessFun(res) {
+        async checkPswSuccessFun(res) {
+            await this.$refs.taxPopup.getTax()
             if (this.merchantDetail.state === 'OH') {
                 this.$store.commit('taxList/SET_ACTION_POPUP', {
                     taxType: '2'

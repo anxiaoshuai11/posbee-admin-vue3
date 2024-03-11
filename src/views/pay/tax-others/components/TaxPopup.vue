@@ -1,6 +1,6 @@
 <template>
-    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" @cancel="cancelFun" :isShowCloseImg="true"
-        @confirm="submitBtn" pSideBarType="closeSave">
+    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" pSideBarType="closeSave" :isShowCloseImg="true" @cancel="cancelFun" 
+        @confirm="submitBtn">
         <div class="wrapper default-card">
             <div class="contentWrp">
                 <validation-observer class="formWrp" ref="formWrp" tag="form">
@@ -18,12 +18,23 @@
                                         <template #cell(index)="data">{{ data.index + 1 }}</template>
                                         <!-- 名称 -->
                                         <template #cell(taxName)="{ item }">
-                                            <div v-if="!item.isDiy">{{ item.taxName }}</div>
+                                            <div v-if="!item.isDiy" style="min-width: 50px;">{{ item.taxName }}</div>
                                             <validation-provider v-else #default="{ errors }" :name="$t('taxName')"
                                                 :vid="item.taxName" rules="required|max:50">
                                                 <b-input-group>
                                                     <b-form-input id="taxName" v-model="item.taxName"
                                                         :placeholder="$t('taxName')" />
+                                                </b-input-group>
+                                                <small class="text-danger">{{ errors[0] }}</small>
+                                            </validation-provider>
+                                        </template>
+                                        <!-- 显示名称 -->
+                                        <template #cell(displayName)="{ item }">
+                                            <validation-provider #default="{ errors }" :name="$t('taxDisplayName')"
+                                                :vid="item.displayName" rules="max:30">
+                                                <b-input-group>
+                                                    <b-form-input id="displayName" v-model="item.displayName"
+                                                        :placeholder="$t('enterPlease')" />
                                                 </b-input-group>
                                                 <small class="text-danger">{{ errors[0] }}</small>
                                             </validation-provider>
@@ -63,9 +74,10 @@
                                         </template>
                                         <!-- 操作 -->
                                         <template #cell(actions)="data">
-                                            <b-form-checkbox v-if="data.item.isTaxExempt" v-model="data.item.taxEnable"
+                                            <!-- 除了消费税， 其余都可隐藏 -->
+                                            <b-form-checkbox v-if="data.item.taxName !== $t('salesTax') && !data.item.isDiy" v-model="data.item.taxEnable"
                                                 :value="1" :unchecked-value="0" name="check-button" switch inline
-                                                @change="feeTaxSwtichBtn(2, data.item.taxEnable)">
+                                                @change="feeTaxSwtichBtn(data.index, data.item)">
                                             </b-form-checkbox>
                                             <img v-if="data.item.isDiy" src="../../../../assets/image/common/delete_d.svg"
                                                 @click="deleteGroup(data.index, data.item.taxId)" />
@@ -124,6 +136,7 @@ export default {
         this.taxTableColumns2 = [
             { key: 'index', label: '#' },
             { key: 'taxName', label: this.$t('taxName') },
+            { key: 'displayName', label: this.$t('taxDisplayName') },
             { key: 'dineInRate', label: this.$t('dine') },
             { key: 'deliveryRate', label: this.$t('delivery') },
             { key: 'pickupRate', label: this.$t('pickupAndCar') },
@@ -168,7 +181,6 @@ export default {
                 this.type = newVal.taxType
                 this.authCode = newVal.verifyCode
 
-                console.log('2222', this.merchantDetail);
             }
         },
     },
@@ -184,6 +196,7 @@ export default {
                     el.dineInRate = el.dineInRate === null ? '' : this.formatBy100(el.dineInRate)
                     el.pickupRate = el.pickupRate === null ? '' : this.formatBy100(el.pickupRate)
                     el.deliveryRate = el.deliveryRate === null ? '' : this.formatBy100(el.deliveryRate)
+                    el.taxName = el.isDiy ? el.taxName : this.$t(el.nameKey)
                     return el
                 })
 
@@ -223,24 +236,32 @@ export default {
         handleChange(val){
             this.roundingCardActive = val
         },
-        //免税开关
-        feeTaxSwtichBtn(index, val) {
-            if (val == '0') {
+        //税开关
+        feeTaxSwtichBtn(index, item) {
+            if (item.taxEnable == '0') { // 关闭时需要提示
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     title: this.$t('confirmTitle'),
-                    content: this.$t('template.taxSwitchToolTip'),
+                    content: this.langReplace(this.$t('template.taxSwitchToolTipNew'), [this.$t(`${item.nameKey}`), this.$t(`${item.nameKey}`), this.$t(`${item.nameKey}`)] ),
                     confirmCallback: () => {
                         this.$bus.$emit('confirmModal', { visible: false })
-                        this.noTaxEnable = val
+                        // 确定关闭 改变这条数据的值
+                        this.taxList2.splice(index, 1, {...item, taxEnable: item.taxEnable})
+                        if(item.isTaxExempt){
+                            this.noTaxEnable = item.taxEnable
+                        }
                     },
                     cancelCallback: () => {
-                        this.noTaxEnable = 1
-                        this.taxList2.at(-1).taxEnable = 1
+                        this.taxList2.splice(index, 1, {...item, taxEnable: 1})
+                        if(item.isTaxExempt){
+                            this.noTaxEnable = 1
+                        }
                     }
                 })
             } else {
-                this.noTaxEnable = val
+                if(item.isTaxExempt){
+                    this.noTaxEnable = item.taxEnable
+                }
             }
         },
         checkPswSuccessFun(val) {

@@ -42,9 +42,9 @@
                     </validation-observer>
                 </b-col>
             </b-row>
-            <b-button class="px-40" variant="outline-primary" @click="addNewFun">
-                {{ $t('addOption') }}
-            </b-button>
+<!--            <b-button class="px-40" variant="outline-primary" @click="addNewFun">-->
+<!--                {{ $t('addOption') }}-->
+<!--            </b-button>-->
         </div>
     </Modal>
 </template>

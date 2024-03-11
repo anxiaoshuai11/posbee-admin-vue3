@@ -5,7 +5,7 @@
                 <th v-for="(header, index) in  tableColumns" :key="index" class="color999">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="table-middle align-middle">{{ header.name }}</div>
-                        <div v-if="header.name !== $t('defalutContent')">
+                        <div v-if="![$t('defalutContent'), $t('tableKitchenName')].includes(header.name)">
                             <el-dropdown trigger="click">
                                 <span class="el-dropdown-link">
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
@@ -30,25 +30,30 @@
                  -->
                 <b-tr v-for="(item, index) in  tableData" :key="item.keyId">
                     <template v-for="(header, index) in  tableColumns">
-                        <td v-if="header.name !== $t('defalutContent')">
+                        <td v-if="![$t('defalutContent'), $t('tableKitchenName')].includes(header.name)">
                             <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
                                 rules="max:100">
                                 <b-form-input v-model="item[header.id]" class="widthandBreak"
-                                    @blur="onKeyup(item, header, invalid, 3)">
+                                    @blur="onKeyup(item, header, invalid, item.type)">
                                 </b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </td>
+                        <td v-else-if="header.key === 'kitchenName'">
+                            <div class="d-flex widthandBreak" v-if="item.type === 10">
+                                <div>{{ item.kitchenName }}</div>
+                            </div>
+                        </td>
                         <td v-else>
-                            <div class="d-flex widthandBreak">
+                            <div class="d-flex widthandBreak" v-if="item.type === 3">
                                 <div>{{ item.name }}</div>
                                 <el-popover width="250"
-                                    v-if="spancellNum(tableData)[item.name] && spancellNum(tableData)[item.name] > 1"
-                                    placement="top" trigger="hover">
+                                            v-if="spancellNum(tableData)[item.name] && spancellNum(tableData)[item.name] > 1"
+                                            placement="top" trigger="hover">
                                     <h6> {{ langReplace($t('showRelated'), String(spanCellPath(item.paths).length)) }}
                                     </h6>
                                     <div v-for="(el, index) in spanCellPath(item.paths)" :key="index"
-                                        :data-id="curUpdateKey" class="text-primary mb-1">{{ el }}</div>
+                                         :data-id="curUpdateKey" class="text-primary mb-1">{{ el }}</div>
                                     <div slot="reference" class="popover-icon ml-8"></div>
                                 </el-popover>
                             </div>
@@ -95,7 +100,10 @@ export default {
     watch: {
         list(res) {
             this.showTable = false
-            this.tableColumns = [{ name: this.$t('defalutContent'), key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            this.tableColumns = [
+                { name: this.$t('defalutContent'), key: 'menuNamme' },
+                { name: this.$t('tableKitchenName'), key: 'kitchenName' },
+            ].concat(JSON.parse(JSON.stringify(res)));
             setTimeout(() => {
                 this.showTable = true
             }, 100);
@@ -103,6 +111,7 @@ export default {
     },
     mounted() {
         this.getTableColumn()
+
         this.$bus.$on('queryList', this.getList)
     },
     beforeDestroy() {
@@ -115,7 +124,8 @@ export default {
                 condition: {
                     merchantId: this.userInfo.merchantId,
                     name: this.queryParams?.mealname || '',
-                    menuId: this.queryParams?.menuId?.id || ''
+                    menuId: this.queryParams?.menuId?.id || '',
+                    kitchenName: this.queryParams?.kitchenName || ''
                 },
                 ...this.pageVO
             }
@@ -134,6 +144,9 @@ export default {
                         obj.name = item.name; // 餐品名称
                         obj.keyId = item.id  // 餐品id
                         obj.paths = item.paths // 关联的菜单分组
+                        //3为餐品名称，10为厨房名称
+                        obj.type = item.type
+                        obj.kitchenName = item.kitchenName
                         item.languageList.forEach(a => {
                             obj[String(a.languageId)] = a.value;
                             obj[String(`${a.languageId}_id`)] = a.id;
