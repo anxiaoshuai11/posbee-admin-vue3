@@ -24,7 +24,7 @@
                 <!--厨房名称-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2">
                     <b-form-group :label="$t('tableKitchenName')">
-                        <b-form-input v-model="form.kitchenName" :placeholder="$t('placeholder.inputKitchenName')" />
+                        <b-form-input v-model="form.kitchenName" :placeholder="$t('inputKitchenName')" />
                     </b-form-group>
                 </b-col>
                 <!--菜单名称 下拉框-->
