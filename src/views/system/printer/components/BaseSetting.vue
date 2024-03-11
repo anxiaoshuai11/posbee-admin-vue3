@@ -148,67 +148,77 @@
             <small class="text-danger">{{ errors[0] }}</small>
         </validation-provider>
 
-        <b-row class="mt-40">
-            <b-col lg="4" md="6" sm="6" class="d-flex align-items-center" v-if="schemeType && schemeType.value === 1">
+        <b-row>
+            <div class="d-flex align-items-center mr-28 mt-32" v-if="schemeType && schemeType.value === 1">
                 <div>{{$t('printOrderOnline')}}</div>
                 <div id="online-print-order-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox
-                    class="ml-20"
-                    checked="true"
-                    name="online-order"
-                    switch
-                    inline
-                    v-model="orderOnlinePrinter"
-                    @change="orderOnlinePrinterChange"
+                        class="ml-20"
+                        checked="true"
+                        name="online-order"
+                        switch
+                        inline
+                        v-model="orderOnlinePrinter"
+                        @change="orderOnlinePrinterChange"
                 >
                 </b-form-checkbox>
                 <b-popover
-                    target="online-print-order-tip"
-                    triggers="hover"
-                    placement="top"
+                        target="online-print-order-tip"
+                        triggers="hover"
+                        placement="top"
                 >
                     <div>{{ $t('openOnlinePrinteTips') }}</div>
                 </b-popover>
-            </b-col>
-            <b-col lg="4" md="6" sm="6" class="d-flex align-items-center">
+            </div>
+            <div class="d-flex align-items-center mr-28 mt-32">
                 <div>{{$t('pictureMode')}}</div>
                 <div id="print-image-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox
-                    class="ml-20"
-                    checked="true"
-                    name="print-image"
-                    switch
-                    inline
-                    v-model="pictureMode"
-                    @change="pictureModeChange"
+                        class="ml-20"
+                        checked="true"
+                        name="print-image"
+                        switch
+                        inline
+                        v-model="pictureMode"
+                        @change="pictureModeChange"
                 >
                 </b-form-checkbox>
                 <b-popover
-                    target="print-image-tip"
-                    triggers="hover"
-                    placement="top"
+                        target="print-image-tip"
+                        triggers="hover"
+                        placement="top"
                 >
                     <div>{{ $t('selectImgTips') }}</div>
                 </b-popover>
-            </b-col>
-            <b-col lg="4" md="4" sm="12" class="d-flex align-items-center" v-if="schemeType && schemeType.value === 2">
+            </div>
+            <div class="d-flex align-items-center mr-28 mt-32" v-if="schemeType && schemeType.value === 2">
                 <div>{{$t('singlePrinter')}}</div>
                 <div id="single-print-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox
+                        class="ml-20"
+                        v-model="singlePrint"
+                        switch
+                        inline
+                >
+                </b-form-checkbox>
+                <b-popover
+                        target="single-print-tip"
+                        triggers="hover"
+                        placement="top"
+                >
+                    <div>{{ $t('singlePrintTips') }}</div>
+                </b-popover>
+            </div>
+            <div class="d-flex align-items-center mr-28 mt-32" v-if="singlePrint && schemeType.value === 2">
+                <div>{{$t('onePortion')}}</div>
+                <b-form-checkbox
                     class="ml-20"
-                    v-model="singlePrint"
+                    v-model="onePortion"
                     switch
                     inline
                 >
                 </b-form-checkbox>
-                <b-popover
-                    target="single-print-tip"
-                    triggers="hover"
-                    placement="top"
-                >
-                    <div>{{ $t('singlePrintTips') }}</div>
-                </b-popover>
-            </b-col>
+            </div>
         </b-row>
         <!--<b-row class="mt-40">
             <b-col>
@@ -319,7 +329,8 @@
                 //单品打印
                 singlePrint: false,
                 printSizeOptions: [],
-                diningStyleDisabled: false
+                diningStyleDisabled: false,
+                onePortion: false
             }
         },
         computed:  {
@@ -376,6 +387,9 @@
                 this.orderOnlinePrinter = newVal.extendJson.orderOnlinePrinter
                 this.pictureMode = newVal.extendJson.pictureMode
                 this.singlePrint = newVal.extendJson.singlePrint
+                if(newVal.extendJson.hasOwnProperty('onePortion')) {
+                    this.onePortion = newVal.extendJson.onePortion
+                }
                 this.diningStyleDisabled =  this.orderOnlinePrinter
             },
             language(newVal) {
@@ -411,6 +425,8 @@
                     extendJson.orderOnlinePrinter = this.orderOnlinePrinter
                     extendJson.pictureMode = this.pictureMode
                     extendJson.singlePrint = this.singlePrint
+                    extendJson.onePortion = this.onePortion
+
                     if(!this.isEdit) {
                         //新建的时候提交默认值
                         if(extendJson.type === 1) {

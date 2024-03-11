@@ -365,11 +365,8 @@
             return {
                 language: null,
                 sliderValue: 50,
-                //当前选中的模块
                 curPart: null,
-                //小票的配置
                 ticketConfig: foregroundTicket(),
-                //小票需要现实的语言
                 ticketLanguage: [],
             }
         },
