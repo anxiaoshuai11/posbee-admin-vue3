@@ -47,7 +47,7 @@
             <div class="default-card p-40 w-full mt-16">
                 <div class="flex-row align-items-end">
                     <div class="timeTitle">{{ this.$t('paySituation') }}
-                        ({{datePicker[0] ? noZoneFormatAMPM(datePicker[0], 'yyyy-MM-dd hh:mm AM/PM') : $t('startDate') }}-{{ datePicker[1] ? noZoneformatAMPM(datePicker[1], 'yyyy-MM-dd hh:mm AM/PM') : $t('endDate') }})
+                        ({{datePicker[0] ? noZoneFormatAMPM(datePicker[0], 'yyyy-MM-dd hh:mm AM/PM') : $t('startDate') }}-{{ datePicker[1] ? noZoneFormatAMPM(datePicker[1], 'yyyy-MM-dd hh:mm AM/PM') : $t('endDate') }})
                     </div>
                     <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
                 </div>
