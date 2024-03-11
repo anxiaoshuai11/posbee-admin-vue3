@@ -1324,7 +1324,7 @@
   "setUpNow": "Set now",
   "lunchHourPrice": "Price(Lunch Hour)",
   "dinnerPrice": "Price(Dinner Hour)",
-  "saleTime": "Sales time",
+  "saleTime": "Sales time:",
   "startFrom": "{xxx}+",
   "allClass": "All Groups",
   "hasSelectedNum": "Selected",
@@ -1427,10 +1427,6 @@
   "printFailureNotification": "Order printing failed notification",
   "orderNotificationMethodsSendOnFailure": "If an order fails to print a ticket within 5 minutes (due to device offline, etc.), the system promptly send you the order details via the phone number and email address you specified in the Backoffice settings.",
   "notificationMethods": "Notification method",
-  "flavorAdditionOptions": "Modifier options",
-  "whetherToChoose": "Required？",
-  "requiredNum": "Required Quantity",
-  "multipleChoices": "Support multiple selections",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
@@ -1625,9 +1621,16 @@
     "merchantCancellation": "Merchant Cancellation",
     "prepareDate": "Select date"
   },
-  "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
-  "recoverbusiness": { "tipText": "Need to resume business manually" },
-  "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
+  "onlineorder": {
+    "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
+  },
+  "recoverbusiness": {
+    "tipText": "Need to resume business manually"
+  },
+  "stopbusines": {
+    "halfHour": "Suspended, resumed in half an hour",
+    "nextDay": "Suspended, resumed the next day"
+  },
   "coupon": {
     "not_empty": "Coupon code cannot be empty.",
     "is_exist": "Coupon code cannot be repeated.",
@@ -1636,6 +1639,10 @@
     "out_of_time": "The discount code is not within the available time period.",
     "not_available": "The discount code is not available."
   },
-  "newOrderNotification": { "title": "New order notification" },
-  "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" }
+  "newOrderNotification": {
+    "title": "New order notification"
+  },
+  "input": {
+    "placeholder": ""
+  }
 }
