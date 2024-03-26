@@ -176,5 +176,8 @@
           max-width: 1200px !important;
         }
       }*/
+    .text {
+        word-wrap:break-word;
+    }
 
 </style>

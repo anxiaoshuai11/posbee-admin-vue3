@@ -100,10 +100,9 @@ export const orderOptions = [
 ]
 //价格信息
 export const priceOptions = [
-    {label: i18n.t('creditForPoint'), value: 'discountAmount'},
-    // {label: '优惠券', value: 6},
-    // {label: '折扣', value: 7},
     {label: i18n.t('subtotal'), value: 'smallTotal'},
+    {label: i18n.t('creditForPoint'), value: 'discountAmount'},
+    {label: i18n.t('couponText'), value: 'couponDiscountPrice'},
     {label: i18n.t('tax'), value: 'tax'},
     {label: i18n.t('tip'), value: 'tip'},
     {label: i18n.t('displayNamePopover'), value: 'transactionFee'},

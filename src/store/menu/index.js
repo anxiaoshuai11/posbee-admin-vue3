@@ -26,6 +26,13 @@ export default {
                 route: 'product',
             },
             {
+                // 优惠券
+                title: 'couponText',
+                icon: require('../../assets/image/menus/coupon.svg'),
+                activeIcon: require('../../assets/image/menus/coupon-active.svg'),
+                route: 'coupon'
+            },
+            {
                 //订单
                 title: 'order',
                 icon: require('../../assets/image/menus/order.svg'),

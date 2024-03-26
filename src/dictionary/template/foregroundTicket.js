@@ -92,6 +92,7 @@ export function foregroundTicket() {
            showPart: true,
            //积分低现
            discountAmount: true,
+           couponDiscountPrice: true,
            //小计
            smallTotal: true,
            //总计
