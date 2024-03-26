@@ -87,6 +87,7 @@ export function kitchenTicket () {
             showPart: false,
             //积分低现
             discountAmount: false,
+            couponDiscountPrice: false,
             //小计
             smallTotal: false,
             //总计

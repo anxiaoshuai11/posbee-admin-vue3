@@ -131,18 +131,23 @@
                     <b-col cols="12" lg="4" md="4" sm="12"></b-col>
                     <b-col cols="12" lg="8" md="8" sm="12">
                         <b-table-simple class="group-table" responsive="lg" borderless>
-                            <b-tr v-if="formData.discountAmount">
-                                <b-td class="text-right">{{ this.$t('creditForPoint') }}</b-td>
-                                <b-td>-{{ '$' + except100(formData.discountAmount) }}</b-td>
-                            </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
                                 <b-td>${{ smallAmount(formData) }}</b-td>
                             </b-tr>
+                            <b-tr v-if="formData.discountAmount">
+                                <b-td class="text-right">{{ this.$t('creditForPoint') }}</b-td>
+                                <b-td>-{{ '$' + except100(formData.discountAmount) }}</b-td>
+                            </b-tr>
+                            <b-tr v-if="formData.couponDiscountPrice">
+                                <b-td class="text-right">{{ this.$t('couponText') }}</b-td>
+                                <b-td>-{{ '$' + except100(formData.couponDiscountPrice) }}</b-td>
+                            </b-tr>
+
                             <template>
                                 <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0">
                                     <b-tr v-for="(tax, index) in formData.taxFeeVOList" :key="index">
-                                        <b-td class="text-right">{{ tax.taxName }} ({{ formatBy100(tax.rate) }}%)</b-td>
+                                        <b-td class="text-right">{{ tax.displayName ? tax.displayName : tax.isDiy ? tax.taxName : $t(tax.nameKey) }} ({{ formatBy100(tax.rate) }}%)</b-td>
                                         <b-td>{{ '$' + except100(tax.taxFee) }}</b-td>
                                     </b-tr>
                                 </template>
@@ -253,10 +258,10 @@ export default {
     },
     methods:{
         smallAmount(formData){
-            let price = (formData.mealAmount + formData.modifierAmount) - formData.discountAmount
+            let price = (formData.mealAmount + formData.modifierAmount)
             return  this.except100(price)
         },
-        // 单品总价 单餐品+总加料项 
+        // 单品总价 单餐品+总加料项
         unitTotal(meal){
             let unitMaterPrice;
             if(meal.orderModifierInfoVOList.length){

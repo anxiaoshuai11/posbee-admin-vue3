@@ -114,7 +114,7 @@ cdn.prefetch.push("https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.snow
 // );
 webpackPlugins.push(new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/));
 
-if (ENV !== "development") {
+if (ENV === "production") {
   webpackPlugins.push(
     new OptimizeCssAssetsPlugin({
       assetNameRegExp: /\.css$/g,
@@ -192,7 +192,7 @@ module.exports = {
     },
     optimization: {
       usedExports: true,
-      minimize: ENV === 'production' || ENV === 'test',
+      minimize: ENV === 'production',
       minimizer: [new TerserPlugin({
         minify: TerserPlugin.uglifyJsMinify,
         parallel: true

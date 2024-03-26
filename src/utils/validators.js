@@ -46,3 +46,20 @@ export function positiveInteger(event) {
     }
 }
 
+//只能输入数字和小数,小数后两位
+export function priceLimit(value) {
+	if((/^\d+\.\d{3,}$/).test(value)) {
+		value = value.slice(0, -1)
+	}
+	return String(value).replace(/[^\d.]/g, '')
+}
+
+//20位字母与数字的组合
+export function codeLimit(value) {
+    // 如果value的长度超过20，截断它
+    if (value.length > 20) {
+      value = value.slice(0, 20);
+    }
+    // 移除所有非字母数字字符
+    return value.replace(/[^a-zA-Z0-9]/g, '');
+  }

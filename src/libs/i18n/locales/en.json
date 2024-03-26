@@ -897,7 +897,7 @@
   "detailAddress": "Detailed Address",
   "save": "Save",
   "confirmBtn": "OK",
-  "enterPureDigit": "Optional, enter numbers only.",
+  "enterPureDigit": "Optional, input letters and numbers.",
   "groupImg": "IMenu Category Image",
   "delete": "Delete",
   "groupName": "Category Name",
@@ -1233,7 +1233,7 @@
   "salesTax": "Sales Tax",
   "wineTax": "Wine Tax",
   "alcoholTax": "Alcohol Tax",
-  "environmentaltax": "Environmental Tax",
+  "environmentalTax": "Environmental Tax",
   "taxExempt": "Tax-exempt",
   "deleteTaxToolTipNew": "After deleting this tax, if it is used in the menu, category or item, the configuration in the tax option will be removed. Please be careful.",
   "positiveIntegersOnly": "【{xx}】Positive integers only",
@@ -1324,7 +1324,7 @@
   "setUpNow": "Set now",
   "lunchHourPrice": "Price(Lunch Hour)",
   "dinnerPrice": "Price(Dinner Hour)",
-  "saleTime": "Sales time:",
+  "saleTime": "Sales time：",
   "startFrom": "{xxx}+",
   "allClass": "All Groups",
   "hasSelectedNum": "Selected",
@@ -1417,7 +1417,7 @@
   "minConsumption": "Discount limit",
   "noRequirement": "No minimum requirements",
   "priceReaches": "Minimum purchase amount",
-  "activityHint": "This discount can be combined with the following promotions. Please ensure cost control when configuring.\"",
+  "activityHint": "This discount can be combined with the following promotions. Please ensure cost control when configuring.",
   "alwayValid": "Permanently valid",
   "flavorToppingRequirement": "Taste and topping options must be greater than or equal to the mandatory selection count, or single/multiple choices should be supported.",
   "multiSelectEnabled": "Taste and topping options must be greater than or equal to the required selection quantity",
@@ -1427,6 +1427,16 @@
   "printFailureNotification": "Order printing failed notification",
   "orderNotificationMethodsSendOnFailure": "If an order fails to print a ticket within 5 minutes (due to device offline, etc.), the system promptly send you the order details via the phone number and email address you specified in the Backoffice settings.",
   "notificationMethods": "Notification method",
+  "flavorAdditionOptions": "Modifier options",
+  "whetherToChoose": "Required？",
+  "requiredNum": "Required Quantity",
+  "multipleChoices": "Support multiple selections",
+  "addDescription": "Add description",
+  "till": "To",
+  "lunchHourInventory": "Inventory(Lunch Hour)",
+  "discountAmount": "Discount Amount",
+  "startTimeAfterEndTime": "End time must be greater than start time.",
+  "menuNameRequire": "Menu Name is required",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
@@ -1637,12 +1647,14 @@
     "lose_effectiveness": "Coupon code is invalid, please check.",
     "no_reach_min_amount": "The order does not meet the minimum purchase requirement for the coupon.",
     "out_of_time": "The discount code is not within the available time period.",
-    "not_available": "The discount code is not available."
+    "not_available": "The discount code is not available.",
+    "not_exist": "Invalid coupon code, please check and try again."
   },
   "newOrderNotification": {
     "title": "New order notification"
   },
   "input": {
-    "placeholder": ""
+    "voicePhoneNumber": "Phone Number",
+    "phoneNumber": "Phone Number"
   }
 }

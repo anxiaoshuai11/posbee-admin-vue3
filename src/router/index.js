@@ -22,6 +22,7 @@ import product from './routes/product'
 import order from './routes/order'
 import pay from './routes/pay'
 import report from './routes/report'
+import coupon from './routes/coupon'
 Vue.use(VueRouter)
 
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password']
@@ -45,6 +46,7 @@ const routes = [
   ...customer,
   ...product,
   ...report,
+  ...coupon,
   {
     path: '*',
     redirect: 'error-404',
