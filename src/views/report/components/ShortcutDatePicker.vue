@@ -34,7 +34,6 @@ export default {
     },
     watch: {
         shortcutValue(newVal){
-            console.log("=newVal===", newVal)
             if(this.dateWatch){
                 this.shortcutWatch=false
                 this.dateValue=newVal.time

@@ -33,6 +33,7 @@
                             class="input-group-merge"
                         >
                             <b-form-input
+                                type="number"
                                 v-model="item.price"
                                 @keydown="(event)  => priceKeyDownFun(event, item.price)"
                                 :placeholder="$t('cost')"/>
@@ -99,7 +100,7 @@
                             id: item.id || null,
                             isDelete: 0,
                             merchantId: this.merchantDetail.merchantId,
-                            price: parseInt(Number(item.price) * 100),
+                            price: parseInt(Number(item.price) * 10000000 / 100000),
                             materialId: this.actionPopup?.id || null,
                             name: item.name,
                             key: item.key,
