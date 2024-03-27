@@ -108,7 +108,6 @@ export default {
     watch: {
         weekTime: {
             handler(newVal) {
-                console.log("=newVal===",newVal)
                 this.$emit('input', newVal)
             },
             deep: true
