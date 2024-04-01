@@ -1,5 +1,5 @@
 <template>
-    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" pSideBarType="closeSave" :isShowCloseImg="true" @cancel="cancelFun" 
+    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" pSideBarType="closeSave" :isShowCloseImg="true" @cancel="cancelFun"
         @confirm="submitBtn">
         <div class="wrapper default-card">
             <div class="contentWrp">
@@ -291,6 +291,9 @@ export default {
                     el.dineInRate = this.except100(el.dineInRate)
                     el.pickupRate = this.except100(el.pickupRate)
                     el.deliveryRate = this.except100(el.deliveryRate)
+                    if (el.isDiy === 0) {
+                        el.taxName = null
+                    }
                     return el
                 })
                 let data = {
@@ -335,8 +338,8 @@ export default {
 }
 
 </script>
- 
- 
+
+
 <style lang="scss" scoped>
 .menuGroup {
     padding-top: 2.85rem;
