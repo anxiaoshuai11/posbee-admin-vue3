@@ -1658,5 +1658,6 @@
   "input": {
     "voicePhoneNumber": "请输入语音电话",
     "phoneNumber": "请输入电话"
-  }
+  },
+  "scaleCannotEmpty": "规模前缀不能为空"
 }

@@ -1,5 +1,4 @@
 <template>
-    <!-- <el-dialog :title="dialogTitle" :visible.sync="visible" width="60%"> -->
     <Modal v-model="visible" :title="dialogTitle" @cancel="visible = false">
         <div class="d-flex justify-content-start align-content-center flex-wrap">
             <div style="width:59rem;height:500px">
@@ -23,11 +22,11 @@
                     </validation-provider>
                     <LineTitle :title="$t('deliveryFee')" class="mt-1"></LineTitle>
                     <validation-provider #default="{ errors }" :name="$t('deliveryFee')" vid="deliveryFee"
-                        rules="required|postiveinteger">
+                        rules="required">
                         <!-- 配送费 -->
                         <b-input-group prepend="$" class="input-group-merge w-220 mt-1">
-                            <b-form-input type="number" v-model="formdata.deliveryFee" id="deliveryFee"
-                                onkeyup="value = (/^\d{1,5}$/).test(value) ? value : value.slice(0,5)" />
+                            <b-form-input type="text" v-model="formdata.deliveryFee" id="deliveryFee"
+                                            @input="deliveryFeeChangeFun"/>
                         </b-input-group>
                         <small class="text-danger w-220" style="display: inline-block;">{{ errors[0] }}</small>
                     </validation-provider>
@@ -49,11 +48,11 @@
             <el-button type="primary" @click="singleSaveBtn">{{ $t('confirmBtn') }}</el-button>
         </span>
     </Modal>
-    <!-- </el-dialog> -->
 </template>
 <script>
 import { mapState } from 'vuex'
 import { gmapApi } from 'vue2-google-maps'
+import { validatorNum } from '@/utils/validators'
 export default {
     props: {
         center:{
@@ -116,26 +115,11 @@ export default {
     },
 
     methods: {
-        // handleKeydown(e) {
-        //     let num = this.formdata.deliveryFee
-        //     const reg = /^\d{1,6}(\.\d{1,2})?$/
-        //     const key = e.key
-        //     if (!reg.test(num) && key != 'Backspace') {
-        //         e.preventDefault();
-        //         e.stopPropagation();
-        //     } else {
-
-        //     }
-        // },
         circleChange(val) {
             this.formdata.deliveryRange = val / 1609.344  // 米转英里
         },
         handleRangeChange(val) {
             this.editRadius = Number(val.target.value * 1609.344)  // mile 转 米
-        },
-        //编辑地图初始化
-        singleMap(val) {
-
         },
         resetForm() {
             this.formdata.deliveryRange = ''
@@ -165,15 +149,15 @@ export default {
                         ...this.formdata,
                         merchantId: this.userInfo.merchantId
                     }
-
+                    data.deliveryFee = data.deliveryFee * 1
                     this.$emit('editRange', data, this.itemIndex)
                     this.visible = false
                 }
             })
-
+        },
+        deliveryFeeChangeFun(val) {
+            validatorNum(this.formdata, 'deliveryFee')
         }
-
-
     }
 }
 

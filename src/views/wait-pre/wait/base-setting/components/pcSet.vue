@@ -17,7 +17,6 @@
                         <!--人数规模名称-->
                         <div class="shrink">
                             <validation-provider #default="{ errors }" :name="$t('namePopulationSize')" rules="max:10">
-                                <!--人数规模名称-->
                                 <b-form-input type="text" class="w-120" v-model="item.tableName"
                                               :placeholder="$t('namePopulationSize')"/>
                                 <small class="text-danger">{{ errors[0] }}</small>
@@ -26,7 +25,6 @@
                         <!--规模前缀-->
                         <div class="ml-48 shrink">
                             <validation-provider #default="{ errors }" :name="$t('scalePrefix')" rules="max:10">
-                                <!--规模前缀-->
                                 <b-form-input type="text" class="w-120" v-model="item.serialName"
                                               :placeholder="$t('scalePrefix')"/>
                                 <small class="text-danger">{{ errors[0] }}</small>
@@ -34,11 +32,9 @@
                         </div>
                         <!--人数范围-->
                         <div class="d-flex align-items-center ml-48 shrink">
-                            <!--人数范围-->
                             <b-form-input type="number" class="w-120 font13" v-model="item.minNum"
                                           :placeholder="$t('numberRange')" min="0"/>
                             <span class="pl-16 pr-16">—</span>
-                            <!--人数范围-->
                             <b-form-input type="number" class="w-120 font13" v-model="item.maxNum"
                                           :placeholder="$t('numberRange')" min="0"/>
                         </div>
@@ -64,7 +60,6 @@
 
                             </div>
                         </div>
-                        <!--删除-->
                         <b-button class="p-0 ml-40 shrink" variant="flat-danger" @click="deleteScaleFun(index)">{{
                             $t("delete")
                             }}
@@ -157,8 +152,14 @@
                         msg: "",
                     };
                     error.check = this.peopleArr.every((item) => {
+                        item.tableName = item.tableName.trim()
+                        item.serialName = item.serialName.trim()
                         if (item.tableName === null || item.tableName === "") {
                             error.msg = this.langReplace(this.$t('cannotEmpty'), this.$t("namePopulationSize"))
+                            return false;
+                        }
+                        if (item.serialName === null || item.serialName === "") {
+                            error.msg = this.$t('scaleCannotEmpty')
                             return false;
                         }
                         if (item.minNum === null || item.minNum === "") {
