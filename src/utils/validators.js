@@ -8,9 +8,10 @@
 export function positiveIntegerFractionalPart(event, val) {
     // 获取用户按下的键码
     const key = event.key;
+    let keyList = ["Backspace", "Delete", "ArrowLeft", "ArrowRight"]
 
     // 允许数字、小数点、退格、删除和箭头键
-    if (!/^[0-9.]$/.test(key) && key !== "Backspace" && key !== "Delete" && key !== "ArrowLeft" && key !== "ArrowRight") {
+    if (!/^[0-9.]$/.test(key) && !keyList.includes(key)) {
         // 阻止默认事件和传播
         event.preventDefault();
         event.stopPropagation();
@@ -20,11 +21,10 @@ export function positiveIntegerFractionalPart(event, val) {
     let decimalIndex = val.indexOf(".") // 小数点的位置
     let selectionStart = event.srcElement.selectionStart // 光标起始位置
     let selectionEnd = event.srcElement.selectionEnd // 光标结束位置
-
     if (key === "." && val.includes(".")) {
         event.preventDefault();
         event.stopPropagation();
-    } else if (/\.\d{2}$/.test(val) && key !== "Backspace" && key !== "Delete" && key !== "ArrowLeft" && key !== "ArrowRight" && ((selectionStart > decimalIndex) && (selectionStart == val.length))) {
+    } else if (/\.\d{2}$/.test(val) && !keyList.includes(key) && ((selectionStart > decimalIndex) && (selectionStart == val.length))) {
         event.preventDefault();
         event.stopPropagation();
     }
@@ -63,4 +63,25 @@ export function codeLimit(value) {
     }
     // 移除所有非字母数字字符
     return value.replace(/[^a-zA-Z0-9]/g, '');
+}
+/**
+ *@author: Lanny
+ *@date: 2024-03-15 17:26:22
+ *@description: 限制input只能输入整正整数和小数后两位（一般试用于价格）
+ *@param: item:对象；
+ *@param: key：item的属性
+ */
+export function validatorNum(item, key) {
+    setTimeout(() => {
+        let value = item[key].trim();
+        // 只允许输入数字和小数点，并且保留两位小数
+        value = value.replace(/[^\d.]/g, ''); // 过滤非数字和小数点的字符
+        value = value.replace(/^\./g, ''); // 如果小数点在第一位，则去除
+        value = value.replace(/\.{2,}/g, '.'); // 限制只能输入一个小数点
+        value = value.replace('.', '$#$').replace(/\./g, '').replace('$#$', '.'); // 防止多个小数点
+        value = value.replace(/^(\-)*(\d+)\.(\d\d).*$/, '$1$2.$3'); // 限制只能输入两位小数
+        // 更新输入框对应的数组元素属性值
+        item[key] = value;
+    }, 0);
+
 }

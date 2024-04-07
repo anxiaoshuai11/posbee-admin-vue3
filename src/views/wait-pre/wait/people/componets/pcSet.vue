@@ -121,10 +121,7 @@ export default {
                     msg: "",
                 };
                 error.check = this.peopleArr.every((item) => {
-                    if (
-                        item.minNum === null ||
-                        item.minNum === ""
-                    ) {
+                    if (item.minNum === null || item.minNum === "") {
                         error.msg = this.langReplace(this.$t('peopleRangeErrorText1'), item.tableName)
                         return false;
                     }
