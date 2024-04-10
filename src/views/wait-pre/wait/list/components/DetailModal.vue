@@ -129,20 +129,11 @@ export default {
         return {
             visible: false,
             detail: {},
-            //订单状态
-            orderStatusOption: [
-                { label: this.$t('allStates'), value: "" },
-                { label: this.$t('havaApplied'), value: "1" },
-                { label: this.$t('seated'), value: "6" },
-                { label: this.$t('missd'), value: "9" },
-                { label: this.$t('merchantCanceled'), value: "2" },
-                { label: this.$t('custormerCanceled'), value: "3" },
-            ],
         }
     },
     computed: {
         ...mapState('user', ['userInfo', 'merchantList']),
-        ...mapState('wait', ['sourceOption']),
+        ...mapState('wait', ['sourceOption', 'orderStatusOption']),
         ...mapGetters('user', ['merchantName']),
         orderStatus() {
             const { detail, orderStatusOption } = this
