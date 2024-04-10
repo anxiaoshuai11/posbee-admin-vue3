@@ -350,8 +350,6 @@ export default {
             cropperOptions: {
                 fixedNumber: [1, 0.53],
             },
-            // 默认开启
-            defaultTrue: true,
             // 线上点餐开关
             merchantOnlineOrdering: 1,
             // 控制线上点餐开关的 loading 状态

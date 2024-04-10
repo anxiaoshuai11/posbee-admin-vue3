@@ -4,8 +4,7 @@
             <b-col lg="11" md="12" sm="12" class="mx-auto">
                 <b-row class="mt-40">
                     <b-col cols="12" lg="4" md="4">
-                        <v-select v-model="limitTmeType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="title"
-                            :options="limitTimeTypeOption" :clearable="false" />
+                        <v-select v-model="limitTmeType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="title" :options="limitTimeTypeOption" :clearable="false" />
                     </b-col>
                 </b-row>
                 <b-row v-show="limitTmeType.type === 'day'" class="mb-40">
@@ -16,8 +15,7 @@
                         }">
                             <template v-slot:endAfter="{ data }" v-if="showPrice">
                                 <b-input-group prepend="$" append="" class="input-group-merge w-120 ml-20">
-                                    <b-form-input type="number" class="h-40" v-model="data.price"
-                                        :placeholder="$t('cost')" />
+                                    <b-form-input type="number" class="h-40" v-model="data.price" :placeholder="$t('cost')" />
                                 </b-input-group>
                             </template>
                         </DaySet>
@@ -30,9 +28,7 @@
                         }">
                             <template v-slot:endAfter="{ data }" v-if="showPrice">
                                 <b-input-group prepend="$" append="" class="input-group-merge w-120 ml-20">
-                                    <b-form-input class="h-40" v-model="data.price"
-                                        @keydown="(event) => priceKeyDownFun(event, data.price)"
-                                        :placeholder="$t('cost')" />
+                                    <b-form-input class="h-40" v-model="data.price" @keydown="(event) => priceKeyDownFun(event, data.price)" :placeholder="$t('cost')" />
                                 </b-input-group>
                             </template>
                         </WeekSet>

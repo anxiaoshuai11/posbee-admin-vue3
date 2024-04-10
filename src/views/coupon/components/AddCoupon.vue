@@ -326,7 +326,7 @@ export default {
             if (couponId) {
                 this.couponId = couponId
                 coupon_detail({ couponId: couponId }).then((res) => {
-                    
+
                     Object.assign(this.$data, res);
                     this.isForever = res.isForever === 1;
                     this.pointsShareEnable = res.pointsShareEnable === 1;
@@ -367,12 +367,12 @@ export default {
         submitFun() {
             this.$refs.couponForm.validate().then((success) => {
                 if (!success) {
-                    return; 
+                    return;
                 }
-                
+
                 const sT = timeStamp([moment(this.startDate).format("YYYY-MM-DD"), moment(this.startTime).format("HH:mm:ss")].join(' '))
                 const eT = this.isForever ? "" : timeStamp([moment(this.endDate).format("YYYY-MM-DD"), moment(this.endTime).format("HH:mm:ss")].join(' '))
-                
+
                 if(!moment(eT).isAfter(sT) && !this.isForever){
                   this.$message.error(this.$t('startTimeAfterEndTime'))
                   return

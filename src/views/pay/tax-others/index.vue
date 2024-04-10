@@ -11,49 +11,36 @@
                     </div>
                     <div class="d-flex align-items-center mt-xs-12 ml-16 ml-xs-0">
                         <validation-provider #default="{ errors }" :name="$t('taxName')" rules="required|max:50">
-                            <b-input-group class="input-group-merge mr-16 ">
+                            <b-input-group class="input-group-merge mr-16">
                                 <b-form-input type="text" v-model="name" placeholder="Other Fee" />
                             </b-input-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
                     </div>
                 </div>
-                <b-button class="w-94 mt-xs-12" :disabled="invalid" variant="primary" @click="taxNameSave">{{ $t('save')
-                }}</b-button>
+                <b-button class="w-94 mt-xs-12" :disabled="invalid" variant="primary" @click="taxNameSave">
+                    {{ $t('save') }}
+                </b-button>
             </validation-observer>
         </div>
         <!-- 税 -->
         <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
-                <b-col lg="6" md="12" sm="12">
+                <b-col lg="12" md="12" sm="12">
                     <div class="d-flex algin-items-center justify-content-between">
                         <div class="d-flex">
                             <LineTitle :title="$t('tax')"></LineTitle>
                         </div>
                         <div>
-                            <img src="@/assets/image/common/set-primary.svg" alt="">
-                            <b-button variant="flat-primary" class="p-0" style="margin-left: 0.5rem;" @click="taxEditBtn">{{
-                                $t('editTax')
-                            }}</b-button>
+                            <img src="@/assets/image/common/set-primary.svg" alt="" />
+                            <b-button variant="flat-primary" class="p-0" style="margin-left: 0.5rem" @click="taxEditBtn">
+                                {{ $t('editTax') }}
+                            </b-button>
                         </div>
                     </div>
                 </b-col>
             </b-row>
-            <b-row>
-                <b-col lg="6" md="12" sm="12">
-                    <b-table outlined striped hover class="mt-16 ws-noWrp" :items="taxTable" :fields="tableColumns">
-                        <template #cell(taxRate)="data">
-                            <!-- <div v-if="actionPopup.taxType === 1">{{ formatBy100(data.item.taxRate) }}%
-                            </div> -->
-                            <div>
-                                {{ $t('dine') }} {{ formatBy100(data.item.dineInRate) }} %,
-                                {{ $t('pickupAndCar') }}{{ formatBy100(data.item.pickupRate) }} %,
-                                {{ $t('delivery') }}{{ formatBy100(data.item.deliveryRate) }} %
-                            </div>
-                        </template>
-                    </b-table>
-                </b-col>
-            </b-row>
+            <TaxTable :tax-table="taxTable" :action-popup="actionPopup"></TaxTable>
         </div>
         <!-- 小费 -->
         <div class="default-card p-40 p-xs-28 mt-1">
@@ -62,15 +49,13 @@
                     <div class="d-flex algin-items-center justify-content-between">
                         <div class="d-flex">
                             <LineTitle :title="$t('tip')"></LineTitle>
-                            <b-form-checkbox class="ml-2" v-model="tipEnable" name="check-button" switch inline
-                                @change="(val) => waitSwitchChange('tip', val)">
-                            </b-form-checkbox>
+                            <b-form-checkbox class="ml-2" v-model="tipEnable" name="check-button" switch inline @change="(val) => waitSwitchChange('tip', val)"></b-form-checkbox>
                         </div>
                         <div>
-                            <img src="@/assets/image/common/set-primary.svg" alt="">
-                            <b-button variant="flat-primary" class="p-0" style="margin-left: 0.5rem;" @click="toTipModal">{{
-                                $t('editTip')
-                            }}</b-button>
+                            <img src="@/assets/image/common/set-primary.svg" alt="" />
+                            <b-button variant="flat-primary" class="p-0" style="margin-left: 0.5rem" @click="toTipModal">
+                                {{ $t('editTip') }}
+                            </b-button>
                         </div>
                     </div>
                 </b-col>
@@ -97,18 +82,21 @@
                             <div v-else>{{ item.options }}%</div>
                         </template>
                         <template #cell(dineInRate)="{ item }">
-                            <div v-if="item.dineInTip" class="text-center"><img src="../../../assets/image/svg/yes.svg">
+                            <div v-if="item.dineInTip" class="text-center">
+                                <img src="../../../assets/image/svg/yes.svg" />
                             </div>
                             <div v-else class="text-center">—</div>
                         </template>
                         <template #cell(pickupRate)="{ item }">
-                            <div v-if="item.pickupTip" class="text-center"><img src="../../../assets/image/svg/yes.svg"
-                                    alt=""></div>
+                            <div v-if="item.pickupTip" class="text-center">
+                                <img src="../../../assets/image/svg/yes.svg" alt="" />
+                            </div>
                             <div v-else class="text-center">—</div>
                         </template>
                         <template #cell(deliveryRate)="{ item }">
-                            <div v-if="item.deliveryTip" class="text-center"><img src="../../../assets/image/svg/yes.svg"
-                                    alt=""></div>
+                            <div v-if="item.deliveryTip" class="text-center">
+                                <img src="../../../assets/image/svg/yes.svg" alt="" />
+                            </div>
                             <div v-else class="text-center">—</div>
                         </template>
                     </b-table>
@@ -122,16 +110,13 @@
                     <div class="d-flex algin-items-center justify-content-between">
                         <div class="d-flex">
                             <LineTitle :title="$t('package')"></LineTitle>
-                            <b-form-checkbox class="ml-2" v-model="packFeeEnable" name="check-button" switch inline
-                                @change="(val) => waitSwitchChange('pack', val)">
-                            </b-form-checkbox>
+                            <b-form-checkbox class="ml-2" v-model="packFeeEnable" name="check-button" switch inline @change="(val) => waitSwitchChange('pack', val)"></b-form-checkbox>
                         </div>
                         <div>
-                            <img src="@/assets/image/common/set-primary.svg" alt="">
-                            <b-button variant="flat-primary" class="p-0" style="margin-left: 0.5rem;"
-                                @click="toEditPacking">{{
-                                    $t('editPackage')
-                                }}</b-button>
+                            <img src="@/assets/image/common/set-primary.svg" alt="" />
+                            <b-button variant="flat-primary" class="p-0" style="margin-left: 0.5rem" @click="toEditPacking">
+                                {{ $t('editPackage') }}
+                            </b-button>
                         </div>
                     </div>
                 </b-col>
@@ -175,39 +160,32 @@
     </div>
 </template>
 <script>
-import {
-    payment_transaction_name,
-    payment_packfee,
-    payment_tip,
-    payment_tax
-} from '@/api/modules/pay'
+import { payment_transaction_name, payment_packfee, payment_tip, payment_tax } from '@/api/modules/pay'
 import { mapState, mapActions } from 'vuex'
 import md5 from 'js-md5'
-import TaxPopup from "./components/TaxPopup.vue"
-import TipModal from "./components/TipModal.vue"
-import PackingModal from "./components/PackingModal.vue"
+import TaxPopup from './components/TaxPopup.vue'
+import TipModal from './components/TipModal.vue'
+import PackingModal from './components/PackingModal.vue'
+import TaxTable from '@/views/pay/tax-others/components/TaxTable.vue'
+
 export default {
     components: {
         TaxPopup,
         TipModal,
-        PackingModal
+        PackingModal,
+        TaxTable,
     },
     data() {
-        this.tableColumns = [
-            { key: 'taxName', label: this.$t('taxName') },
-            { key: 'taxRate', label: this.$t('taxRate') },
-            { key: 'actions', label: '' }
-        ]
         this.tipTableColumns = [
             { key: 'options', label: this.$t('tipOP') },
             { key: 'dineInRate', label: this.$t('dine') },
             { key: 'pickupRate', label: this.$t('pickupAndCar') },
-            { key: 'deliveryRate', label: this.$t('delivery') }
+            { key: 'deliveryRate', label: this.$t('delivery') },
         ]
         this.packTableColumns = [
             { key: 'type', label: this.$t('packageType') },
             { key: 'packfee', label: this.$t('package') },
-            { key: 'packFeeType', label: this.$t('caluWay') }
+            { key: 'packFeeType', label: this.$t('caluWay') },
         ]
         return {
             packageData: null,
@@ -219,11 +197,11 @@ export default {
             name: 'Other Fee',
             taxTable: [],
             tipTable: [{ id: 1, options: '' }],
-            packTable: [{ id: 1, type: '', packfee: "", packFeeType: "" }],
+            packTable: [{ id: 1, type: '', packfee: '', packFeeType: '' }],
             packFeeEnable: true,
             tipEnable: true,
             packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('afterDiscount')],
-        };
+        }
     },
     computed: {
         ...mapState('user', ['userInfo', 'merchantDetail']),
@@ -233,11 +211,11 @@ export default {
     watch: {
         list(newVal) {
             this.getSetting(newVal)
-        }
+        },
     },
     mounted() {
         this.getList({ merchantId: this.userInfo.merchantId })
-        this.$bus.$on('getList', params => {
+        this.$bus.$on('getList', (params) => {
             this.getList({ merchantId: this.userInfo.merchantId })
         })
     },
@@ -255,54 +233,60 @@ export default {
             const { packFeeVO, taxVO, tipVO, transactionFeeName } = newVal ? newVal : this.list
             this.name = transactionFeeName
 
-            this.taxTable = taxVO?.taxListMap[taxVO.taxType].map(it =>{
+            this.taxTable = taxVO?.taxListMap[taxVO.taxType].map(it => {
                 it.taxName = it.isDiy ? it.taxName : this.$t(it.nameKey)
                 return it
             })
+            // 不显示关闭的税
+            .filter(item=>item.taxEnable!==0)
             this.taxType = taxVO.taxType
             this.$store.commit('taxList/SET_ACTION_POPUP', {
-                taxType: taxVO.taxType
+                taxType: taxVO.taxType,
             })
 
             if (tipVO) {
                 this.tipEnable = tipVO.tipEnable === 1
-                let arr1 = [], arr2 = [], arr3 = []
+                let arr1 = [],
+                    arr2 = [],
+                    arr3 = []
                 let a = JSON.parse(tipVO.dineInOption)
                 let b = JSON.parse(tipVO.pickupOption)
                 let c = JSON.parse(tipVO.deliveryOption)
                 for (const key in a) {
                     let obj = {
                         options: key,
-                        dineInTip: a[key]
+                        dineInTip: a[key],
                     }
                     arr1.push(obj)
                 }
                 for (const key in b) {
                     let obj = {
                         options: key,
-                        pickupTip: b[key]
+                        pickupTip: b[key],
                     }
                     arr2.push(obj)
                 }
                 for (const key in c) {
                     let obj = {
                         options: key,
-                        deliveryTip: c[key]
+                        deliveryTip: c[key],
                     }
                     arr3.push(obj)
                 }
                 let aa = arr1.concat(arr2, arr3)
-                let temp = aa.map((item, index, aa) => {
-                    const i = aa.find(_item => item.options === _item.options)
-                    if (i !== item) {
-                        let vv = Object.assign(i, item)
-                        return undefined
-                    } else {
-                        let cc = Object.assign(i, item)
-                        return cc
-                    }
-                }).filter(item => item !== undefined)
-                this.tipTable = temp.map(el => {
+                let temp = aa
+                    .map((item, index, aa) => {
+                        const i = aa.find((_item) => item.options === _item.options)
+                        if (i !== item) {
+                            let vv = Object.assign(i, item)
+                            return undefined
+                        } else {
+                            let cc = Object.assign(i, item)
+                            return cc
+                        }
+                    })
+                    .filter((item) => item !== undefined)
+                this.tipTable = temp.map((el) => {
                     el.options = el.options.split('_')[0]
                     if (el.options.includes('noTip')) {
                         el.options = this.$t('noTip')
@@ -318,16 +302,18 @@ export default {
             this.packTable[0].type = packFeeVO.packFeeType
             this.packTable[0].packFeeType = packFeeVO.packFeeType
 
-            this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + this.except100(packFeeVO.packFeeCents) : this.formatBy100(packFeeVO.packFeePercent) + '%'
-
+            this.packTable[0].packfee =
+                packFeeVO.packFeeType === 1
+                    ? '$' + this.except100(packFeeVO.packFeeCents)
+                    : this.formatBy100(packFeeVO.packFeePercent) + '%'
         },
         // 税名称 - 保存
         taxNameSave() {
             let data = {
                 merchantId: this.userInfo.merchantId,
-                name: this.name
+                name: this.name,
             }
-            payment_transaction_name(data).then(res => {
+            payment_transaction_name(data).then((res) => {
                 this.$message.success()
             })
         },
@@ -339,14 +325,14 @@ export default {
             await this.$refs.taxPopup.getTax()
             if (this.merchantDetail.state === 'OH') {
                 this.$store.commit('taxList/SET_ACTION_POPUP', {
-                    taxType: '2'
+                    taxType: '2',
                 })
                 this.taxType = '2'
             }
             this.$store.commit('taxList/SET_ACTION_POPUP', {
                 visible: true,
                 verifyCode: res,
-                taxType: this.taxType
+                taxType: this.taxType,
             })
         },
         checkPswErrorFun(error) {
@@ -359,22 +345,25 @@ export default {
             switch (type) {
                 case 'tip':
                     data.tipEnable = val ? 1 : 0
-                    payment_tip(data).then(res => {
-                        this.$message.success()
-                    }).catch(err => {
-                        this.tipEnable = !val
-                    })
-                    break;
+                    payment_tip(data)
+                        .then((res) => {
+                            this.$message.success()
+                        })
+                        .catch((err) => {
+                            this.tipEnable = !val
+                        })
+                    break
                 case 'pack':
                     data.packFeeEnable = val ? 1 : 0
-                    payment_packfee(data).then(res => {
-                        this.$message.success()
-                    }).catch(err => {
-                        this.packFeeEnable = !val
-                    })
-                    break;
+                    payment_packfee(data)
+                        .then((res) => {
+                            this.$message.success()
+                        })
+                        .catch((err) => {
+                            this.packFeeEnable = !val
+                        })
+                    break
                 default:
-
             }
         },
         //小费
@@ -382,10 +371,10 @@ export default {
             let data = {
                 ...val,
                 tipEnable: this.tipEnable ? 1 : 0,
-                merchantId: this.userInfo.merchantId
+                merchantId: this.userInfo.merchantId,
             }
             showSubmitLoading(true)
-            payment_tip(data).then(res => {
+            payment_tip(data).then((res) => {
                 this.$message.success()
                 this.getList({ merchantId: this.userInfo.merchantId })
                 showSubmitLoading(false)
@@ -400,9 +389,9 @@ export default {
             let obj = {
                 type: val.type,
                 merchantId: this.userInfo.merchantId,
-                packFeeEnable: this.packFeeEnable ? 1 : 0
+                packFeeEnable: this.packFeeEnable ? 1 : 0,
             }
-            let data;
+            let data
             if (val.type === 1) {
                 data = {
                     ...obj,
@@ -411,24 +400,20 @@ export default {
             } else {
                 data = {
                     ...obj,
-                    packFeePercent: val.packFeePercent
+                    packFeePercent: val.packFeePercent,
                 }
             }
 
             showSubmitLoading(true)
-            payment_packfee(data).then(res => {
+            payment_packfee(data).then((res) => {
                 this.$message.success()
                 hideModal()
                 showSubmitLoading(false)
                 this.getList({ merchantId: this.userInfo.merchantId })
             })
         },
-
-    }
-
+    },
 }
-
-
 </script>
 
 <style lang="scss" scoped>

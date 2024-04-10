@@ -136,7 +136,7 @@
                                 <b-td>${{ smallAmount(formData) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.discountAmount">
-                                <b-td class="text-right">{{ this.$t('creditForPoint') }}</b-td>
+                                <b-td class="text-right">{{ this.$t('discountAmount') }}</b-td>
                                 <b-td>-{{ '$' + except100(formData.discountAmount) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.couponDiscountPrice">

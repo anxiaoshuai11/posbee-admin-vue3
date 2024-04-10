@@ -30,8 +30,7 @@
                 <!--菜单名称 下拉框-->
                 <b-col cols="12" lg="3" md="4" v-show="meunTabIndex === 2">
                     <b-form-group :label="$t('menu')">
-                        <v-select :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" v-model="form.menuId" label="name"
-                            :options="menuOptions" class="w-100" :placeholder="$t('placeholder.selectmenu')" />
+                        <v-select :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" v-model="form.menuId" label="name" :options="menuOptions" class="w-100" :placeholder="$t('placeholder.selectmenu')" />
                     </b-form-group>
                 </b-col>
                 <!--餐品描述-->

@@ -104,3 +104,44 @@ export function reversedString(string) {
     // 使用split、reverse和join方法来翻转字符串
     return string.split('').reverse().join('');
 }
+export function checkChange(parentChecks, childChecks) {
+    let checked = false
+    let indeterminate = false
+    if (childChecks.length) {
+        //半选中状态
+        if (childChecks.some((id) => parentChecks.includes(id))) {
+            checked = false
+            indeterminate = true
+        }
+        //全部选中
+        if (childChecks.every((id) => parentChecks.includes(id))) {
+            checked = true
+            indeterminate = false
+        }
+    }
+    return { checked, indeterminate }
+}
+
+/**
+ * 找到数组中的最小值和最大值（基于指定键）
+ * @param array - 需要查找的数组
+ * @param key - 要基于哪个键进行查找(必传)
+ * @returns {{max: (*|null), min: (*|null)}}
+ */
+export function findMinMaxByKey(array, key) {
+    if (array.length === 1) {
+        return array[0];
+    }
+    if (!key) {
+        throw new Error('key is required')
+    }
+    return array.reduce((acc, cur) => {
+        if (!acc.max || cur[key] > acc.max[key]) {
+            acc.max = cur
+        }
+        if (!acc.min || cur[key] < acc.min[key]) {
+            acc.min = cur
+        }
+        return acc
+    }, { max: null, min: null })
+}

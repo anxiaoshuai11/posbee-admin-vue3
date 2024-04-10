@@ -68,7 +68,7 @@ export function meal_menu_ass_create_update(data) {
 //  导入检查
 export function import_check(data) {
     return request({
-        url: `menu/import/check`,
+        url: `menu/import/check/new`,
         method: 'post',
         data
     })
@@ -77,7 +77,7 @@ export function import_check(data) {
 //导入菜单/menu/import
 export function menu_import(data) {
     return request({
-        url: `menu/import`,
+        url: `menu/import/new`,
         method: 'post',
         data
     })
@@ -182,7 +182,7 @@ export function menu_update(data) {
 //导出菜单[批量处理-导出导入]/menu/product/menu/export/{merchantId}
 export function menu_product_export(merchantId) {
     return request({
-        url: `menu/export/${merchantId}`,
+        url: `menu/export/new/${merchantId}`,
         method: 'get',
         responseType: 'blob'
     })
@@ -219,12 +219,38 @@ export function menu_batch_update_channel(data) {
 //导入菜单分组/menu/child/import
 export function menu_child_import(data) {
     return request({
-        url: `menu/child/import`,
+        url: `menu/child/import/new`,
         method: 'post',
         data
     })
 }
 
+// 获取其他菜单中菜单分组列表 /menu/others/list
+export function menu_others_list(data) {
+    return request({
+        url: 'menu/others/list',
+        method: 'post',
+        data
+    })
+}
+
+/**
+ * 获取其他菜单中菜单及菜单分组列表[v3.1.0.5]
+ * @param {object} data
+ * @param {boolean} [data.isContainDel] 是否包含已删除未发布数据（线上存在数据）
+ * @param {string} [data.mealName] 餐品名称
+ * @param {number} [data.menuType] 菜单类别 1 店内菜单 2 店内菜单LH 3线上菜单 4线上LH
+ * @param {number} data.merchantId 商家id
+ * @param {string} [data.name] 菜单分组名称
+ * @returns {Promise<T>}
+ */
+export function menu_others_menu_all_list(data) {
+    return request({
+        url: 'menu/others/menu/all/list',
+        method: 'post',
+        data,
+    })
+}
 
 /*====================餐品===========================*/
 
@@ -336,7 +362,7 @@ export function meal_move(data) {
 //导入餐品/meal/import
 export function meal_import(data) {
     return request({
-        url: `meal/import`,
+        url: `meal/import/new`,
         method: 'post',
         data
     })
@@ -364,6 +390,15 @@ export function meal_image_import_list(data) {
 export function meal_image_import_batch(data) {
     return request({
         url: `meal/image/import/batch`,
+        method: 'post',
+        data
+    })
+}
+
+// 根据餐品名称查询餐品列表
+export function meal_others_change_list(data) {
+    return request({
+        url: `meal/others/change/list`,
         method: 'post',
         data
     })
@@ -441,6 +476,14 @@ export function material_import_update(data) {
         data
     })
 }
+// 根据选项名称查询选项列表 [打印设置][选择口味加料库] material/options/printing/list
+export function material_options_printing_list(data) {
+    return request({
+        url: 'material/options/printing/list',
+        method: 'post',
+        data
+    })
+}
 
 /*====================发布更新===========================*/
 
@@ -464,7 +507,7 @@ export function publish_updates_detail(merchantId) {
 //导入口味加料库/material/import
 export function material_import(data) {
     return request({
-        url: `material/import`,
+        url: `material/import/new`,
         method: 'post',
         data
     })
@@ -555,3 +598,223 @@ export function batch_import_meal(data) {
         data
     })
 }
+
+
+/*====================店内菜单管理===========================*/
+//获取其他菜单中菜单分组列表(包含餐品、分组搜索) [店内菜单管理][v3.1.2]
+//新建菜单[v3.1.2]
+export function menu_create(data) {
+    return request({
+        url: `menu/create`,
+        method: 'post',
+        data
+    })
+}
+//编辑菜单[v3.1.2]
+export function menu_others_update(data) {
+    return request({
+        url: `menu/others/update`,
+        method: 'put',
+        data
+    })
+}
+//移除菜单分组 [店内菜单管理][线上菜单管理][3.1.2]
+export function menu_others_remove(data) {
+    return request({
+        url: `menu/others/remove`,
+        method: 'delete',
+        data
+    })
+}
+//分页查询餐品列表 [店内菜单管理][v3.1.2]
+export function meal_others_page(data) {
+    return request({
+        url: `meal/others/page`,
+        method: 'post',
+        data
+    })
+}
+//批量删除餐品 [店内菜单管理][v3.1.2]
+export function meal_others_remove(data) {
+    return request({
+        url: `meal/others/remove`,
+        method: 'delete',
+        data
+    })
+}
+//批量修改餐品价格 [店内菜单管理][v3.1.2]
+export function meal_others_batch_update_price(data) {
+    return request({
+        url: `meal/others/batch/update/price`,
+        method: 'put',
+        data
+    })
+}
+//移动餐品 [店内菜单管理][v3.1.2]
+export function meal_others_move(data) {
+    return request({
+        url: `meal/others/move`,
+        method: 'post',
+        data
+    })
+}
+//排序菜单分组 [店内菜单管理][v3.1.2]
+export function menu_others_sort(data) {
+    return request({
+        url: `menu/others/sort`,
+        method: 'post',
+        data
+    })
+}
+//餐品菜单关联排序 [店内菜单管理][v3.1.2]
+export function meal_others_sort(data) {
+    return request({
+        url: `meal/others/sort`,
+        method: 'post',
+        data
+    })
+}
+//批量修改口味加料库 [店内菜单管理][v3.1.2]
+export function material_batch_update(data) {
+    return request({
+        url: `material/batch/update`,
+        method: 'put',
+        data
+    })
+}
+//修改菜单设置 [LUNCH HOUR][v3.1.2]
+export function meal_setting_update(data) {
+    return request({
+        url: `menu/setting/update`,
+        method: 'put',
+        data
+    })
+}
+//批量添加餐品ids [LUNCH HOUR][v3.1.2]
+export function meal_to_menu_batch(data) {
+    return request({
+        url: `meal/to/menu/batch`,
+        method: 'post',
+        data
+    })
+}
+//开关餐品对应渠道 [线上菜单管理][v3.1.2]
+export function meal_channel_enable(data) {
+    return request({
+        url: `meal/channel/enable`,
+        method: 'post',
+        data
+    })
+}
+//获取LH菜单的餐品详情 [LUNCH HOUR][v3.1.2]
+export function meal_others_lh_detail(data) {
+    return request({
+        url: `meal/others/lh/detail`,
+        method: 'post',
+        data
+    })
+}
+//修改LH菜单的餐品 [LUNCH HOUR][v3.1.2]
+export function meal_others_lh_update(data) {
+    return request({
+        url: `meal/others/lh/update`,
+        method: 'put',
+        data
+    })
+}
+//批量上下架 [线上菜单管理][v3.1.2]
+export function meal_channel_update_batch(data) {
+    return request({
+        url: `meal/channel/update/batch`,
+        method: 'post',
+        data
+    })
+}
+//获取菜单设置详情 [LUNCH HOUR][v3.1.2]
+export function menu_setting_detail(data) {
+    return request({
+        url: `menu/setting/detail`,
+        method: 'post',
+        data
+    })
+}
+//获取餐品复制的名称 [复制餐品][v3.1.2]
+export function meal_copy_name(id) {
+    return request({
+        url: `meal/copy/name/${id}`,
+        method: 'get',
+    })
+}
+//获取未设置税的餐品数量 [店内菜单管理][v3.1.2]
+export function meal_notax_count(params) {
+    return request({
+        url: `meal/notax/count`,
+        method: 'get',
+        params
+    })
+}
+//获取其他菜单中所有选中的餐品 [选择餐品][v3.1.2]
+export function meal_others_changed(data) {
+    return request({
+        url: `meal/others/changed`,
+        method: 'post',
+        data
+    })
+}
+//修改其他菜单中的对应价格 [LUNCH HOUR][v3.1.2]
+export function meal_others_price_update(data) {
+    return request({
+        url: `meal/others/price/update`,
+        method: 'put',
+        data
+    })
+}
+//获取其他菜单中菜单分组详情 [店内菜单管理][v3.1.2]
+export function menu_others_detail(data) {
+    return request({
+        url: `menu/others/detail`,
+        method: 'post',
+        data
+    })
+}
+//批量添加推荐餐品 [线上菜单管理][v3.1.2]
+export function meal_recommend_add_batch(data) {
+    return request({
+        url: `meal/recommend/add/batch`,
+        method: 'post',
+        data
+    })
+}
+//获取菜单列表
+export function menu_list(data) {
+    return request({
+        url: `menu/others/menu/list`,
+        method: 'post',
+        data
+    })
+}
+//菜单分组Tab重命名
+export function menu_name_update(data) {
+    return request({
+        url: `menu/name/update`,
+        method: 'put',
+        data
+    })
+}
+//推荐分组餐品批量删除
+export function meal_recommend_remove_batch(data) {
+    return request({
+        url: `meal/recommend/remove/batch`,
+        method: 'delete',
+        data
+    })
+}
+//获取其他菜单中菜单及菜单分组列表[v3.1.0.5]
+export function menu_group_all_list(data) {
+    return request({
+        url: `menu/others/menu/all/list`,
+        method: 'post',
+        data
+    })
+}
+

@@ -18,6 +18,7 @@ import AppCollapseItem from '@/components/AppCollapse/AppCollapseItem.vue'
 import SortTableModal from '@/components/SortTableModal/SortTableModal.vue'
 import Tab from '@/components/Tab/Tab.vue'
 import TableSet from '@/components/TableSet/TableSet.vue'
+import TableSetMeal from '@/components/TableSetMeal/TableSetMeal.vue'
 import PTable from '@/components/PTable/PTable.vue'
 import PSidebar from '@/components/PSidebar/PSidebar.vue'
 import PUpload from '@/components/PUpload/PUpload.vue'
@@ -53,6 +54,7 @@ Vue.component('AppCollapseItem', AppCollapseItem)
 Vue.component('SortTableModal', SortTableModal)
 Vue.component('Tab', Tab)
 Vue.component('TableSet', TableSet)
+Vue.component('TableSetMeal', TableSetMeal)
 Vue.component('PTable', PTable)
 Vue.component('PSidebar', PSidebar)
 Vue.component('PUpload', PUpload)
@@ -66,4 +68,4 @@ Vue.component('PlusIcon', PlusIcon)
 Vue.component('XIcon', XIcon)
 Vue.component('v-select', vSelect)
 Vue.component('NavCard', NavCard)
-Vue.component('MaskMenu',MaskMenu)
+Vue.component('MaskMenu', MaskMenu)

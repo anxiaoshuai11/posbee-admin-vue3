@@ -36,6 +36,7 @@ export const sortTable = {
                                     sort
                                 }
                             })
+                            this.$emit('sortList', this.sortList)
                         })
                     },
                     handle: ".cursor-pointer"

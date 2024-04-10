@@ -4,6 +4,7 @@
         :visible.sync="visible"
         :title="sliderTitle"
         @confirm="submitFun"
+        @containerClick="clickSidebarElementFun"
     >
         <b-row class="d-flex justify-content-center mt-12">
             <b-col lg="10" md="10" sm="12">
@@ -60,7 +61,7 @@
                 tabArr: [
                     { text: this.$t('baseConfigure')},
                     { text: this.$t('styleCongigure')},
-                    { text: this.$t('dosingSelection')}
+                    // { text: this.$t('dosingSelection')}
                 ],
             }
         },
@@ -92,6 +93,8 @@
                     params.languageIds = JSON.stringify(params.languageIds)
                     params.extendJson = JSON.stringify(params.extendJson)
                     params.ticketConfig = JSON.stringify(params.ticketConfig)
+                    // 关联id置空
+                    params.assPrintingDTO = null
                     printing_update(params).then(res => {
                         this.$bus.$emit('productPrintingList')
                         this.visible = false
@@ -99,6 +102,9 @@
                     })
                 })
             },
+            clickSidebarElementFun() {
+                this.$refs['Ticket']?.clickContainerElement()
+            }
         }
     }
 

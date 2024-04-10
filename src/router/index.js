@@ -22,6 +22,7 @@ import product from './routes/product'
 import order from './routes/order'
 import pay from './routes/pay'
 import report from './routes/report'
+import printer from './routes/printer'
 import coupon from './routes/coupon'
 Vue.use(VueRouter)
 
@@ -46,6 +47,7 @@ const routes = [
   ...customer,
   ...product,
   ...report,
+  ...printer,
   ...coupon,
   {
     path: '*',

@@ -97,6 +97,15 @@ export function payment_packfee(data) {
     })
 }
 
+// 修改税相关联信息 menu/all/tax/update
+export function menu_all_tax_update(data) {
+    return request({
+        url: 'menu/all/tax/update',
+        method: 'put',
+        data
+    })
+}
+
 
 //==============================================================退款设置
 

@@ -368,7 +368,7 @@ export default {
             this.updateCurMerchant(params)
         },
         updateCurMerchant(params) {
-            updateMerchant(params).then(res => {
+            updateMerchant(params).then(async res => {
                 if(params.updateBusinessInfoDTO.merchantId === this.merchantDetail?.merchantId) {
                     this.$store.commit('user/UPDATE_TIMEZONE', Number(params.timeZone))
                 }
@@ -378,6 +378,10 @@ export default {
                     this.$router.go(-1)
                 } else {
                     //非静默登录
+                    const detail = await getMerchantDetail({ merchantId: this.$router.currentRoute.params.id })
+                    if(detail) {
+                        this.$store.commit('user/SET_MERCHANT_DETAIL', detail)
+                    }
                     getMerchantList().then(list => {
                         this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
                         this.$router.replace({ name: 'apps-merchant-list' })

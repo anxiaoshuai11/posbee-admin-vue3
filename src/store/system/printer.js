@@ -8,6 +8,7 @@ import {
 import $store from '@/store/index'
 import {foregroundTicket} from '@/dictionary/template/foregroundTicket'
 import {kitchenTicket} from '@/dictionary/template/kitchenTicket'
+import {tagTicket} from '@/dictionary/template/tagTicket'
 
 export default {
     namespaced: true,
@@ -83,12 +84,16 @@ export default {
                         defaultOptions = foregroundTicket()
                     }else if(res?.type === 2) {
                         defaultOptions = kitchenTicket()
+                    }else if(res?.type === 3) {
+                        defaultOptions = tagTicket()
                     }
 
                     for(let type in defaultOptions) {
                         let curOption = defaultOptions[type]
                         for(let key in curOption) {
-                            if(!res.ticketConfig[type].hasOwnProperty(key)) {
+                            if(type === 'other') {
+                                res.ticketConfig[type][key] = defaultOptions[type][key]
+                            }else if(!res.ticketConfig[type].hasOwnProperty(key)) {
                                 res.ticketConfig[type][key] = false
                             }
                         }

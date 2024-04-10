@@ -63,18 +63,18 @@ export const systemOption = [
             },
         ]
     },
-    {
-        menus: {
-            id: 3,
-            type: 'print',
-            label: 'print'
-        },
-        list: [
-            {
-                label: 'print',
-                remark: 'template.supportPrint',
-                name: 'printer'
-            }
-        ]
-    },
+    // {
+    //     menus: {
+    //         id: 3,
+    //         type: 'print',
+    //         label: 'print'
+    //     },
+    //     list: [
+    //         {
+    //             label: 'print',
+    //             remark: 'template.supportPrint',
+    //             name: 'printer'
+    //         }
+    //     ]
+    // },
 ]

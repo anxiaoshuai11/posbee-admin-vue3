@@ -1,0 +1,420 @@
+<template>
+    <section>
+        <div class="w-100 meal-group-title d-flex justify-content-between align-items-center">
+            <span>{{ selectedMenuName }}<span v-show="mealList.length">({{ mealTotal }})</span></span>
+            <div class="d-flex" style="gap: 12px">
+                <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="batchDelete">
+                    {{ $t("delete") }}
+                </b-button>
+                <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="clickEdit">
+                    {{ $t("updatePrice") }}
+                </b-button>
+                <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="$refs.addChargingModal.visible = true">
+                    {{ $t("setModifier") }}
+                </b-button>
+                <!-- <b-button variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="$refs.selectMealModal.visible = true">
+                    {{ $t("selectMeal") }}
+                </b-button> -->
+                <b-button variant="outline-primary" class="btn-icon resetBtn ws-noWrp cancel-btn">
+                    <TableSetMeal :headerType="7" :defaultColumns="defaultColumns" size="16" @change="tableHeaderChange">
+                    </TableSetMeal>
+                </b-button>
+                <b-button variant="outline-primary" class="btn-icon resetBtn ws-noWrp cancel-btn custom-button" @click="$refs.mealSortModal.visible = true">
+                    <svg width="16" height="16" viewBox="0 0 40 40" fill="none" stroke="#000000" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M25.5 34V6L30.5 10.322" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M15.5 6V34L10.5 29.678" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </b-button>
+            </div>
+        </div>
+        <div class="table-container">
+            <b-table class="my-table" :items="mealList" responsive="lg" :fields="tableColumns" :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" show-empty primary-key="id" no-sort-reset no-local-sorting hover :empty-text="$t('tableNoData')">
+                <template v-slot:head(check)>
+                    <el-tooltip class="item" v-model="showTooltip" :content="`${langReplace($t('selectMealNum'), String(allTableChceked.length))}`" placement="top" :manual="true">
+                        <b-form-checkbox v-model=" isCheckAll" @change="checkAllChange"></b-form-checkbox>
+                    </el-tooltip>
+                </template>
+                <template #cell(check)="{ item }">
+                    <b-form-checkbox v-model="tableChecked" :value="item.mealId"></b-form-checkbox>
+                </template>
+                <!-- <template #cell(specification)="{ item }">
+                    <div>{{ setSpecification(item.mealSpecificationList) }}</div>
+                </template> -->
+                <template #cell(image)="{ item }">
+                    <img class="picture" :src="item.image" alt="" />
+                </template>
+                <template #cell(price)="{ item }">
+                    <div>{{ setPrice(item.mealSpecificationList) }}</div>
+                </template>
+                <template #cell(inventory)="{ item }">
+                    <div :class="setInventory(item.mealSpecificationList) === $t('outOfStock') && 'red-text'">{{ setInventory(item.mealSpecificationList) }}</div>
+                </template>
+                <template #cell(tax)="{ item }">
+                    <div :class="!item.taxNames && 'red-text'">{{ setTax(item.taxNames) }}</div>
+                </template>
+
+                <template #cell(actions)="{ item }">
+                    <div style="width: 230px;">
+                        <b-button variant="flat-primary" class="p-0" @click="editFun(item)">{{ $t("edit") }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="copyFun(item)">{{ $t("copy") }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteSingle(item)">{{ $t("delete") }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="moveFun(item)">{{ $t("move") }}</b-button>
+                    </div>
+                </template>
+            </b-table>
+        </div>
+        <Pagination :tableData="mealList" :totalRows="mealTotal" @pagination="paginationFun" />
+        <!--移动分组-->
+        <MoveMealModal ref="moveMealModal" :meals="meals"></MoveMealModal>
+        <!--修改价格-->
+        <ChangePriceModal ref="changePriceModal" />
+        <!--设置口味加料-->
+        <AddChargingModal ref="addChargingModal" />
+        <!--餐品排序-->
+        <MealSortModal ref="mealSortModal" @updateTableData="updateTableData" />
+        <!--选择餐品-->
+        <SelectMealModal ref="selectMealModal" :propsMenuType="1" />
+    </section>
+</template>
+
+<script>
+import { meal_others_remove } from "@/api/modules/product";
+import { tableCheck } from "@/mixins/tableCheck";
+import SelectMealModal from "@/views/product/components/SelectMealModal.vue";
+import MoveMealModal from '@/views/product/components/MoveMealModal'
+import MealSortModal from "@/views/product/components/MealSortModal.vue";
+import AddChargingModal from "@/views/product/store/meal/components/AddChargingModal.vue";
+import ChangePriceModal from "@/views/product/store/meal/components/ChangePriceModal.vue";
+import Pagination from "@/views/product/components/Pagination/index.vue";
+import { mapState } from 'vuex'
+
+export default {
+    components: {
+        SelectMealModal,
+        MoveMealModal,
+        ChangePriceModal,
+        AddChargingModal,
+        MealSortModal,
+        Pagination
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        ...mapState('menuList', ['menuType', 'activeGroupId']),
+        ...mapState('mealList', ['mealList', 'mealTotal', 'selectedMenuName', 'mealIds', 'deleteType', 'mealKeyword']),
+    },
+    mixins: [tableCheck],
+    data() {
+        return {
+            showTooltip: false,
+            meals: [],
+            sortBy: "createTime",
+            //默认降序
+            sortDesc: true,
+            allTableChceked: [],//所有页面选中餐品id
+            tableChecked: [], // 当前页面选中餐品id
+            currentListId: [],//当前页加载的餐品id
+            isCheckAll: false, // 用于存储全选复选框选中状态
+            // pagination: {
+            //     pageNum: 1,
+            //     pageSize: 10,
+            // },
+            tableColumns: [
+                { key: "check", label: "" },
+                { key: "image", label: this.$t("image"), i18Label: 'image', active: true },
+                { key: "name", label: this.$t("mealName"), i18Label: 'mealName', sortable: true, active: true },
+                // { key: "specification", label: this.$t("specification"), i18Label: 'specification', active: true },
+                { key: "price", label: this.$t("cost"), i18Label: 'cost', active: true },
+                { key: "inventory", label: this.$t("inventory"), i18Label: 'inventory', active: true },
+                { key: "tax", label: this.$t("tax"), i18Label: 'tax', active: true },
+                { key: "actions", label: this.$t("actions"), i18Label: 'actions', },
+            ]
+        };
+    },
+    watch: {
+        mealList: {
+            handler(newVal) {
+                this.currentListId = newVal.map(item => item.mealId)
+                this.tableChecked = this.allTableChceked.filter(mealId => this.currentListId.includes(mealId));
+            },
+            immediate: true
+        },
+        activeGroupId: {
+            handler(newVal) { //切换分组时，所有选中数据清零
+                this.allTableChceked = []
+                this.currentListId = []
+                this.tableChecked = [];
+            },
+        },
+        allTableChceked(newVal) {
+            this.$store.commit('mealList/SET_MEAL_IDS', newVal)
+        },
+        // 监听 tableChecked 的变化
+        tableChecked(newVal) {
+            if (newVal.length) {
+                this.showTooltip = true
+                this.debounceFun(() => {
+                    this.showTooltip = false
+                }, 2000)()
+                this.$store.commit('mealList/SET_DELETE_TYPE', 2)
+            } else {
+                this.showTooltip = false
+                this.$store.commit('mealList/SET_DELETE_TYPE', 1)
+            }
+            this.allTableChceked = this.allTableChceked.filter(mealId => !this.currentListId.includes(mealId));//从所有页面选中餐品中删除当前页加载的餐品id
+            this.allTableChceked = this.allTableChceked.concat(newVal);//把当前页选中的餐品加入所有页面选中餐品
+            this.isCheckAll = this.mealList.length && this.mealList.every(item => this.allTableChceked.includes(item.mealId));// 如果所有行都选中了，则全选复选框也选中
+
+            let selectedMeals = []
+            newVal.forEach(id => {
+                // 在 mealList 中查找与当前 ID 对应的餐品对象
+                const selectedMeal = this.mealList.find(meal => meal.mealId === id)
+                // 如果找到了匹配的餐品对象，则将其添加到选中的餐品数组中
+                if (selectedMeal) {
+                    selectedMeals.push(selectedMeal);
+                }
+            });
+            this.$store.commit('mealList/SET_SELECTED_MEALS', selectedMeals)
+        },
+        sortDesc(newVal) {
+            this.$store.commit('mealList/SET_SEARCH_PARAMS', {
+                orders: [
+                    { column: "name", asc: !newVal }
+                ],
+            })
+            this.$store.dispatch('mealList/getMealList')
+        }
+    },
+    mounted() {
+        this.defaultColumns = this.tableColumns
+    },
+
+    methods: {
+        // 全选复选框的选中事件
+        checkAllChange(checked) {
+            // 设置所有行复选框的状态为与全选复选框相同
+            this.tableChecked = checked ? this.mealList.map(item => item.mealId) : [];
+        },
+        //翻页
+        paginationFun(pagination) {
+            this.$store.commit('mealList/SET_SEARCH_PARAMS', { pagination })
+            this.$store.dispatch('mealList/getMealList')
+        },
+        //单个删除
+        deleteSingle(item) {
+            this.$store.commit('mealList/SET_MEAL_IDS', [item.mealId])
+            this.$store.commit('mealList/SET_DELETE_TYPE', 1)
+            this.deleteFun()
+        },
+        //批量删除
+        batchDelete() {
+            this.$store.commit('mealList/SET_DELETE_TYPE', 2)
+            this.deleteFun()
+        },
+        //删除
+        deleteFun() {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            let content = ''
+            if (this.deleteType === 1) { //单个删除
+                content = this.$t("confirm.delete")
+            } else if (this.deleteType === 2) { //批量删除
+                content = this.$t("confirmDelSelectMeal")
+            }
+            this.$bus.$emit("confirmModal", {
+                visible: true,
+                content: content,
+                confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                    showSubmitLoading(true);
+                    meal_others_remove({
+                        mealIds: this.mealIds,
+                        menuType: this.menuType,
+                        menuId: this.activeGroupId,
+                        merchantId: this.merchantDetail.merchantId,
+                    }).then((res) => {
+                        this.$store.dispatch('menuList/getGroupsList')
+                        this.$store.dispatch('mealList/getMealList')
+                        this.$store.dispatch('mealList/getMealNotaxCount')
+                        this.$message.success();
+                        showSubmitLoading(false);
+                        hideModal();
+                        this.$store.commit('mealList/SET_DELETE_TYPE', 1) //单个/批量删除类型清空
+                    });
+                },
+                cancelCallback: () => { }
+            });
+        },
+        //点击批量修改价格按钮
+        clickEdit() {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$refs.changePriceModal.visible = true
+        },
+        //编辑
+        editFun(item) {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$store.commit('mealList/SET_ACTION_POPUP', {
+                visible: true,
+                id: item.mealId,
+                copy: false
+            })
+        },
+        //复制
+        copyFun(item) {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$store.commit('mealList/SET_ACTION_POPUP', {
+                visible: true,
+                id: item.mealId,
+                copy: true
+            })
+        },
+        //移动
+        moveFun(item) {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.meals = [item]
+            this.$refs.moveMealModal.visible = true
+        },
+        //规格名称
+        setSpecification(list) {
+            let specification = '--'
+            if (list.length > 1) {
+                specification = list[0]?.name + '~' + list[list.length - 1]?.name
+            } else if (list.length === 1) {
+                specification = list[0]?.name
+            }
+            return specification
+        },
+        //价格
+        setPrice(list) {
+            if (!list.length) {
+                return '--'
+            }
+            let price = ''
+            // 初始化最低价和最高价
+            let minPrice = list[0].price;
+            let maxPrice = list[0].price;
+            // 遍历数组更新最低价和最高价
+            list.forEach(item => {
+                if (item.price < minPrice) {
+                    minPrice = item.price;
+                }
+                if (item.price > maxPrice) {
+                    maxPrice = item.price;
+                }
+            });
+            if (minPrice === maxPrice) {
+                price = `$${Number(minPrice) / 100}`
+            } else {
+                price = `$${this.langReplace(this.$t('priceStartingFrom'), [Number(minPrice) / 100])}`
+            }
+            return price
+        },
+        //库存
+        setInventory(list) {
+            if (list.length === 1) {
+                if (list[0].repertoryType === 2) {
+                    return list[0].repertoryNum
+                } else {
+                    switch (list[0].repertoryType) {
+                        case 1:
+                            return this.$t('unLimit')
+                            break;
+                        case 3:
+                            return this.$t('outOfStock')
+                            break;
+                    }
+                }
+            } else if (list.length > 1) {
+                const repertoryType = list[0].repertoryType;
+                const repertoryNum = list[0].repertoryNum;
+                const hasDiffrent = list.some(item => item.repertoryType !== repertoryType || item.repertoryNum !== repertoryNum)
+                if (hasDiffrent) {
+                    return '--'
+                } else {
+                    switch (repertoryType) {
+                        case 1:
+                            return this.$t('unLimit')
+                            break;
+                        case 2:
+                            return repertoryNum
+                            break;
+                        case 3:
+                            return this.$t('outOfStock')
+                            break;
+                    }
+                }
+            } else {
+                return '--'
+            }
+
+        },
+        //税
+        setTax(taxNames) {
+            const names = taxNames.map(item => this.$t(item.nameKey))
+            return names.join(',') || this.$t('notSet')
+        },
+        //表头改变了
+        tableHeaderChange(val) {
+            // this.tableColumns = val.filter(it => it.key !== 'check')
+            this.tableColumns = val
+        },
+
+    },
+};
+</script>
+
+<style lang="scss" scoped>
+.meal {
+    width: calc(100% - 240px);
+    margin: 0 24px 0 40px;
+
+    &-group-title {
+        width: 100%;
+        height: 60px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    &-empty-area {
+        width: 220px;
+        height: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        .content-box {
+            height: fit-content;
+            text-align: center;
+        }
+    }
+}
+.picture {
+    height: 25px;
+}
+.table-container {
+    max-height: 490px; /* 设置最大高度 */
+    overflow-y: auto; /* 垂直滚动 */
+}
+.red-text {
+    color: red;
+}
+::v-deep .my-table {
+    /* 表头固定样式 */
+    thead {
+        position: sticky !important;
+        top: 0 !important;
+        // z-index: 100 !important;
+    }
+
+    .table td {
+        word-wrap: break-word;
+        min-width: 60px;
+        max-width: 200px;
+    }
+    thead tr th {
+        border-top: none !important;
+    }
+    tbody {
+        // height: 380px !important; /* 根据需要调整高度 */
+        // overflow-y: auto;
+    }
+}
+</style>

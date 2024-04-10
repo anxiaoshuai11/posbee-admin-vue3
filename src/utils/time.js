@@ -6,7 +6,7 @@ import $store from '@/store/index'
  *@param:
  */
 export function formatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM', zone) {
-    if(!timestamp) {
+    if (!timestamp) {
         return
     }
     let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime()
@@ -41,7 +41,7 @@ export function formatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM', zone) {
  *@param:
  */
 export function noZoneFormatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
-    if(!timestamp) {
+    if (!timestamp) {
         return
     }
     let date = new Date(timestamp)
@@ -76,7 +76,7 @@ export function noZoneFormatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
  *@param:
  */
 export function format24AMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
-    if(!timestamp) {
+    if (!timestamp) {
         return
     }
     const date = typeof timestamp === 'number' ? new Date(setDateTimeZone(timestamp)) : new Date(timestamp)
@@ -135,7 +135,7 @@ export function timeStamp(val) {
  *@description: 格式化时间戳 yyyy-MM-dd hh:mm:ss
  *@param:
  */
-export function dateFormate(timestamp, formate,zone) {
+export function dateFormate(timestamp, formate, zone) {
     let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime()
     let date = new Date(setDateTimeZone(stamp, zone))
     const dic = {
@@ -292,8 +292,37 @@ window.Date.timeZoneNow = function () {
 *@param:
 */
 window.TimeZoneDate = function (val, zone) {
-    if(typeof val === "object") {
+    if (typeof val === "object") {
         return new Date(setDateTimeZone(val.getTime(), zone))
     }
     return new Date(setDateTimeZone(Date.now(), zone))
+}
+/**
+ *@author: Jarvan
+ *@date: 2023-03-16 11:08:49
+ *@description: 时间格式化：12h制
+ *@param:
+ */
+export function formatAMPM2(timestamp, format = 'hh:mm AM/PM', zone) {
+    if (!timestamp) {
+        return
+    }
+    let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime()
+    let date = new Date(setDateTimeZone(stamp, zone))
+
+    let hours = date.getHours();
+    let ampm = hours >= 12 ? 'pm' : 'am';
+    hours = hours % 12;
+    hours = hours ? hours : '12';
+    let minutes = date.getMinutes().toString().padStart(2, '0');
+    let seconds = date.getSeconds().toString().padStart(2, '0');
+
+    let formattedDate = format
+        .replace('hh', hours.toString().padStart(2, '0'))
+        .replace('mm', minutes)
+        .replace('ss', seconds)
+        .replace('am/pm', ampm)
+        .replace('AM/PM', String(ampm).toLocaleUpperCase());
+
+    return formattedDate;
 }

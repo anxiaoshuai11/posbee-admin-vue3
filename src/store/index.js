@@ -22,6 +22,7 @@ import pay from './pay'
 import system from './system'
 import printer from './system/printer'
 import order from './order/order'
+import coupon from './coupon/coupon'
 // import statement from './statement'
 import taxList from './pay/taxList'
 import report from './report'
@@ -51,6 +52,7 @@ export default $wrapStore({
         system,
         printer,
         order,
+        coupon,
         // statement,
         taxList,
         report,

@@ -1,8 +1,7 @@
 <template>
     <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun" :router="actionPopup.router" @confirm="submitFun">
         <div class="wrapper mt-40 d-flex mt-md-20 px-md-28">
-            <SubNav ref="subNav" :menus="menusNav" :thresholdValue="150" :scrollContainerId="scrollContainerId"
-                :positionId="positionId">
+            <SubNav ref="subNav" :menus="menusNav" :thresholdValue="150" :scrollContainerId="scrollContainerId" :positionId="positionId">
             </SubNav>
             <div class="w-100 position-relative">
                 <div class="contentWrp" :id="scrollContainerId">
@@ -20,8 +19,7 @@
                         <div class="default-card px-40 pb-40" :class="posClass">
                             <div class=" d-flex align-items-center ">
                                 <div class="mr-20">{{ $t('sort') }}</div>
-                                <b-form-input style="width: 160px" type="number" onkeyup="value = value.replace(/[^\d]/g, '')" 
-                                    v-model="showSort">
+                                <b-form-input style="width: 160px" type="number" onkeyup="value = value.replace(/[^\d]/g, '')" v-model="showSort">
                                 </b-form-input>
                                 <!-- @keydown="sortKeySortFun" -->
                             </div>
@@ -98,7 +96,7 @@ export default {
                         }
                         this.detailData = res
                         this.showSort = res.showSort
-                        if(newVal.copy){
+                        if (newVal.copy) {
                             res.extendList = []
                             res.printerNums = []
                             res.mealSpecificationList = res.mealSpecificationList.map(item => {
@@ -117,7 +115,7 @@ export default {
         })
     },
     methods: {
-        submitFun({showSubmitLoading}) {
+        submitFun({ showSubmitLoading }) {
             this.$refs.mealForm.validate().then(success => {
                 let errObj = this.$refs.mealForm.errors
                 let valiArrSId = [{ key: this.$t('mealName'), value: "mealBaseInfo" }, { key: this.$t('cost'), value: "mealPriceTax" }]
@@ -128,7 +126,7 @@ export default {
                     }
                 })
                 valiArrSId.map(item => {
-                    if(errScrollId[0] === item.key){
+                    if (errScrollId[0] === item.key) {
                         this.positionId = item.value
                         let containerEle = document.getElementById(this.scrollContainerId)
                         let ele = document.getElementById(item.value)
@@ -151,22 +149,22 @@ export default {
 
                 //口味加料库
                 let materilalAddList = []
-                if(actionPopup.copy){
+                if (actionPopup.copy) {
                     materilalAddList = this.$refs.Charging.materialAssList?.map(item => {
-                    return {
-                        //关联id
-                        assId: null,
-                        //是否删除
-                        isDelete: item.isDelete || 0,
-                        //添加的口味加料库id
-                        materialId: item.id,
-                        //排序
-                        sort: item.sort
-                    }
-                })
-                }else {            
+                        return {
+                            //关联id
+                            assId: null,
+                            //是否删除
+                            isDelete: item.isDelete || 0,
+                            //添加的口味加料库id
+                            materialId: item.id,
+                            //排序
+                            sort: item.sort
+                        }
+                    })
+                } else {
                     materilalAddList = this.$refs.Charging.materialAssList?.map(item => {
-                    return {
+                        return {
                             //关联id
                             assId: item.assId || null,
                             //是否删除
@@ -211,13 +209,13 @@ export default {
                     if (this.detailData.barCode === setForm.barCode) {
                         delete params.barCode
                     }
-                    this.mealUpdateFun(params, {showSubmitLoading})
+                    this.mealUpdateFun(params, { showSubmitLoading })
                 } else {
-                    this.mealCreatFun(params, {showSubmitLoading})
+                    this.mealCreatFun(params, { showSubmitLoading })
                 }
             })
         },
-        mealCreatFun(params, {showSubmitLoading}) {
+        mealCreatFun(params, { showSubmitLoading }) {
             meal_create(params).then(res => {
                 //刷新推荐菜单的餐品列表
                 this.$bus.$emit('updateRecommendMenuList')
@@ -229,7 +227,7 @@ export default {
                 showSubmitLoading(false)
             })
         },
-        mealUpdateFun(params, {showSubmitLoading}) {
+        mealUpdateFun(params, { showSubmitLoading }) {
             meal_update({
                 id: this.actionPopup.id,
                 ...params,

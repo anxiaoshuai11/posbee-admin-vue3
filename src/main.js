@@ -11,9 +11,6 @@ import App from './App.vue'
 // element的全局主题
 import './assets/scss/element/variables.scss'
 
-// 引入toast提示
-import './utils/message'
-
 // Global Components
 import './global-components'
 
@@ -38,6 +35,9 @@ import './utils/form'
 
 // 全局引入element
 import './utils/element'
+
+// 引入toast提示
+import './utils/message'
 
 // 全局引入自定义组件
 import './utils/components'
@@ -70,11 +70,11 @@ Vue.use(Print)
 
 import * as VueGoogleMaps from 'vue2-google-maps'
 import { MessageBox } from 'element-ui'
-Vue.use(VueGoogleMaps,{
-  load:{
-    key:'AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro',
+Vue.use(VueGoogleMaps, {
+  load: {
+    key: 'AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro',
     libraries: "places",
-    region:"US",
+    region: "US",
     language: "en"
   }
 })

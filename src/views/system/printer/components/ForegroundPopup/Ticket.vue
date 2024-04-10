@@ -1,5 +1,5 @@
 <template>
-    <div class="ticket">
+    <div class="ticket" @click.stop>
         <v-select
             v-model="language"
             :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -10,7 +10,7 @@
             @input="langSelectFun"
         />
         <div class="ticket--slider mt-32">
-            <vue-slider v-model="sliderValue" :min="0" @change="sliderChangeFun" :max="100" direction="ltr"/>
+            <vue-slider v-model="sliderValue" :min="1" @change="sliderChangeFun" :max="100" direction="ltr"/>
         </div>
         <div class="ticket-instructions">{{ $t('textAdjustmentTips') }}</div>
         <vue-perfect-scrollbar
@@ -185,12 +185,12 @@
                     </div>
                     <div class="canvas--expense--item" v-show="expense.discountAmount">
                         <div v-if="defaultLangCode === 'zh_hans'">
-                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">积分抵现 </span>
-                            <span v-if="english || diy " :style="setFontSize(expense[`size_1_${expense_diy_id}`])">Redeem Points </span>
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">优惠金额 </span>
+                            <span v-if="english || diy " :style="setFontSize(expense[`size_1_${expense_diy_id}`])">Discount Amount </span>
                         </div>
                         <div v-else>
-                            <span v-if="english || diy " :style="setFontSize(expense[`size_1_${expense_diy_id}`])">Redeem Points </span>
-                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">积分抵现</span>
+                            <span v-if="english || diy " :style="setFontSize(expense[`size_1_${expense_diy_id}`])">Discount Amount </span>
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">优惠金额</span>
                         </div>
                         <div class="text-right" :style="setFontSize(expense.size_1_0)">-$2.00</div>
                     </div>
@@ -409,6 +409,7 @@
             schemeDetail(newVal) {
                 if(newVal.ticketConfig) {
                     let config = JSON.parse(JSON.stringify(newVal.ticketConfig))
+
                     //处理存量数据，sortList为boolean的时候
                     let foreground = foregroundTicket()
                     if(!config.meal.hasOwnProperty('sortList') || (config.meal.hasOwnProperty('sortList') && typeof config.meal.sortList === 'boolean')) {
@@ -417,6 +418,7 @@
                     if(!config.meal.hasOwnProperty('note_size') || (config.meal.hasOwnProperty('note_size') && typeof config.meal.note_size === 'boolean')) {
                         config.meal.note_size = foreground.meal.note_size
                     }
+
                     this.ticketConfig = config
                     this.setLangSizeFun()
                 }

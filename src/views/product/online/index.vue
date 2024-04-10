@@ -1,0 +1,418 @@
+<template>
+    <div class="w-100">
+        <div class="w-100 mb-12 d-flex justify-content-between">
+            <div class="d-flex" style="gap: 36px; height: 48px">
+                <SubTitle :title="$t('onlineMenuManage')"></SubTitle>
+            </div>
+            <div class="d-flex" style="gap: 16px; height: 40px" v-if="tabList.length">
+                <b-button variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="$refs.MenuPreviewModal.visible = true">
+                    {{ $t("menuPreview") }}
+                </b-button>
+                <b-input-group style="width: 200px" class="input-group-merge">
+                    <b-input-group-prepend is-text>
+                        <feather-icon icon="SearchIcon" size="16" style="color: #9a9a9a" />
+                    </b-input-group-prepend>
+                    <b-form-input style="height: 40px" v-model="mealKeyword" :placeholder="$t('mealSearch')" @keyup.enter="searchMeal" />
+                </b-input-group>
+                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" class="ml-20" @click.stop="releaseFun">
+                    <div>{{ $t('publishUpdate') }} <span>{{ publiceTime }}</span></div>
+                </b-button>
+            </div>
+        </div>
+        <!-- 存在菜单 -->
+        <div v-if="tabList.length">
+            <div class="default-card menus-box">
+                <MenusList @updateActiveTab="updateActiveTab"></MenusList>
+                <div class="menu-action">
+                    <feather-icon icon="ListIcon" class="cursor-pointer sort" size="20" @click="$refs.menuSortModal.visible = true" style="color: #4f4f4f" />
+                </div>
+            </div>
+            <div class="default-card lunch-hour-empty-area" v-if="noGroups">
+                <div class="content-box">
+                    <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path opacity="0.6" d="M25 44H75L89 58H11L25 44Z" fill="#8C929A" />
+                        <path d="M24 21C24 18.7909 25.7909 17 28 17H74C76.2091 17 78 18.7909 78 21V64C78 66.2091 76.2091 68 74 68H28C25.7909 68 24 66.2091 24 64V21Z" fill="white" />
+                        <path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M30 28C30 26.8954 30.8954 26 32 26H70C71.1046 26 72 26.8954 72 28V40C72 41.1046 71.1046 42 70 42H32C30.8954 42 30 41.1046 30 40V28ZM30 47.5C30 46.6716 30.6716 46 31.5 46H70.5C71.3284 46 72 46.6716 72 47.5C72 48.3284 71.3284 49 70.5 49H31.5C30.6716 49 30 48.3284 30 47.5ZM31.5 54C30.6716 54 30 54.6716 30 55.5C30 56.3284 30.6716 57 31.5 57H50.5C51.3284 57 52 56.3284 52 55.5C52 54.6716 51.3284 54 50.5 54H31.5Z" fill="#DCE1E7" />
+                        <path d="M11 58H28.9914C29.8844 58 30.6691 58.592 30.9144 59.4506L32.0856 63.5494C32.3309 64.408 33.1156 65 34.0086 65H65.9914C66.8844 65 67.6691 64.408 67.9144 63.5494L69.0856 59.4506C69.3309 58.592 70.1156 58 71.0086 58H89V80C89 82.2091 87.2091 84 85 84H15C12.7909 84 11 82.2091 11 80V58Z" fill="#DBE1EB" />
+                    </svg>
+                    <div>{{ $t("menuEmpty") }}</div>
+                    <b-button variant="primary" class="w-100 mt-16" @click="openSetLunchHour">
+                        <feather-icon icon="PlusIcon" size="16" />
+                        {{ $t("createdCategory") }}
+                    </b-button>
+                </div>
+            </div>
+            <div class="default-card mt-12" v-else>
+                <div class="d-flex">
+                    <GroupsList :active-group="activeGroupId" @updateActiveGroup="updateActiveGroup" />
+                    <!--默认菜单-->
+                    <MenuMeals @addMeal="addMealFun" />
+                    <!--LunchHour-->
+                    <!-- <LunchHour v-if="tabIndex === 1" /> -->
+                </div>
+            </div>
+        </div>
+        <!-- 引导创建菜单 -->
+        <div class="default-card lunch-hour-empty-area" v-else>
+            <div class="content-box">
+                <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path opacity="0.6" d="M25 44H75L89 58H11L25 44Z" fill="#8C929A" />
+                    <path d="M24 21C24 18.7909 25.7909 17 28 17H74C76.2091 17 78 18.7909 78 21V64C78 66.2091 76.2091 68 74 68H28C25.7909 68 24 66.2091 24 64V21Z" fill="white" />
+                    <path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M30 28C30 26.8954 30.8954 26 32 26H70C71.1046 26 72 26.8954 72 28V40C72 41.1046 71.1046 42 70 42H32C30.8954 42 30 41.1046 30 40V28ZM30 47.5C30 46.6716 30.6716 46 31.5 46H70.5C71.3284 46 72 46.6716 72 47.5C72 48.3284 71.3284 49 70.5 49H31.5C30.6716 49 30 48.3284 30 47.5ZM31.5 54C30.6716 54 30 54.6716 30 55.5C30 56.3284 30.6716 57 31.5 57H50.5C51.3284 57 52 56.3284 52 55.5C52 54.6716 51.3284 54 50.5 54H31.5Z" fill="#DCE1E7" />
+                    <path d="M11 58H28.9914C29.8844 58 30.6691 58.592 30.9144 59.4506L32.0856 63.5494C32.3309 64.408 33.1156 65 34.0086 65H65.9914C66.8844 65 67.6691 64.408 67.9144 63.5494L69.0856 59.4506C69.3309 58.592 70.1156 58 71.0086 58H89V80C89 82.2091 87.2091 84 85 84H15C12.7909 84 11 82.2091 11 80V58Z" fill="#DBE1EB" />
+                </svg>
+                <div>{{ $t("onlineMenuEmpty") }}</div>
+                <div class="d-flex mt-16">
+                    <span>{{ $t("jumpTo") }}</span>
+                    <span class="jump" @click="goRouter">{{ $t("menuManage") }}</span>
+                    <span>{{ $t("toAddMenu") }}</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!--新建菜单-->
+        <AddMenu ref="addMenu" />
+        <!--新建分组-->
+        <AddGroup ref="addGroup" @confirm="createGroup" />
+        <!-- 菜单排序 -->
+        <MenuSortModal ref="menuSortModal" />
+        <!--导入导出-->
+        <ImportExportPopup ref="ImportExportPopup"></ImportExportPopup>
+        <!-- 发布更新 -->
+        <EffectiveDate ref="effectiveDate"></EffectiveDate>
+        <!-- 菜单预览 -->
+        <MenuPreviewModal ref="MenuPreviewModal" />
+    </div>
+</template>
+
+<script>
+import { menu_create } from '@/api/modules/product.js'
+import EffectiveDate from "@/views/product/components/EffectiveDate.vue";
+import AddMenu from "@/views/product/components/AddMenu.vue";
+import AddGroup from "@/views/product/components/AddGroup.vue";
+import MenuSortModal from "@/views/product/components/MenuSortModal.vue";
+import MenusList from "@/views/product/components/MenusList.vue";
+import GroupsList from "@/views/product/components/GroupsList.vue";
+import MenuMeals from "./meal/index.vue";
+import ImportExportPopup from "@/views/product/components/ImportExportPopup/index.vue";
+import LunchHour from "./lunchHour/index.vue";
+import SetLunchHourModal from "@/views/product/components/SetLunchHourModal.vue";
+import MenuPreviewModal from "@/views/product/components/MenuPreviewModal.vue";
+
+import { langReplace } from "@/utils/tools";
+import { formatAMPM, noZoneFormatAMPM } from '@/utils/time'
+import { mapState } from 'vuex'
+
+export default {
+    components: {
+        AddMenu,
+        AddGroup,
+        MenuSortModal,
+        SetLunchHourModal,
+        ImportExportPopup,
+        MenuMeals,
+        GroupsList,
+        MenusList,
+        LunchHour,
+        EffectiveDate,
+        MenuPreviewModal,
+    },
+    data() {
+        return {
+            mealKeyword: '',//餐品搜索关键字
+            showTaxTips: false,
+            formaSaleTime: '',
+        };
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        ...mapState('menuList', ['groupsList', 'tabList', 'menuType', 'menuSetDetail', 'publiceTime', 'showSearch', 'activeGroupId', 'activeMenuId']),
+        ...mapState('mealList', ['mealKeyword', 'mealList', 'searchParams', 'mealKeyword']),
+        noGroups() {
+            return this.groupsList.length === 0 && this.mealKeyword === '' && !this.showSearch
+        }
+    },
+    watch: {
+        activeMenuId: {
+            handler(newVal, oldVal) {
+                if (!newVal) return
+                this.$store.dispatch('menuList/getMenuDetail')
+                this.$store.dispatch('menuList/getGroupsList')
+                this.$store.commit('mealList/SET_SEARCH_PARAMS', {
+                    menuType: this.menuType,
+                    pagination: {
+                        pageSize: 25,
+                        pageNum: 1,
+                    },
+                    orders: [
+                        { column: "createTime", asc: false }
+                    ],
+                })
+                this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null)
+            },
+        },
+        menuSetDetail: {
+            handler(newVal) {
+                this.formatWeek(newVal.businessTimeSettingVO?.weekAvailableTimeVO)
+            },
+            immediate: true
+        }
+    },
+    created() {
+        this.$store.commit('mealList/SET_SEARCH_PARAMS', { mealName: '' })//清空搜索
+        this.$store.commit('mealList/SET_MEAL_KEYWORD', '')
+        this.$store.commit('menuList/SET_MENU_TYPE', 3)
+        this.$store.commit('mealList/SET_SEARCH_PARAMS', { menuType: 3 })
+        this.$store.commit('mealList/SET_DELETE_TYPE', 1)
+        this.$store.dispatch('menuList/getMenuTabList')
+        // .then((res) => {
+        //     this.$store.commit('menuList/SET_ACTIVE_MENU_ID', res[0].id)
+        // })
+    },
+    mounted() {
+        this.$store.dispatch('menuList/getPubilceTime')
+    },
+    methods: {
+        langReplace,
+        //餐品搜索
+        searchMeal() {
+            this.$store.commit('mealList/SET_MEAL_KEYWORD', this.mealKeyword)
+            this.$store.commit('mealList/SET_SEARCH_PARAMS', { mealName: this.mealKeyword })
+            this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null)
+            this.$store.dispatch('menuList/getGroupsList')
+        },
+        //新建菜单
+        addNewMenu() {
+            this.$store.commit('menuList/SET_EDIT_MENU_ID', null)
+            this.$refs.addMenu.visible = true
+        },
+        //新建餐品
+        addMealFun() {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$store.commit("mealList/SET_ACTION_POPUP", {
+                visible: true,
+            });
+        },
+        //发布更新
+        releaseFun() {
+            this.$refs.effectiveDate.visible = true
+            // this.showTaxTips = true;
+            // setInterval(() => {
+            //     this.showTaxTips = false;
+            // }, 5000);
+        },
+        //导入导出
+        ImportExport() {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$refs.ImportExportPopup.visible = true;
+        },
+        //切换菜单
+        updateActiveTab(menu) {
+            if (this.activeMenuId === menu.id) return
+            this.$store.commit('menuList/SET_ACTIVE_MENU_ID', menu.id)
+        },
+        //切换分组，联动餐品列表
+        updateActiveGroup(group) {
+            if (!group) {
+                this.$store.commit('mealList/SET_MEAL_LIST', [])
+                this.$store.commit('mealList/SET_SELECTED_MENU_NAME', '')
+                return
+            }
+            if (this.activeGroupId === group?.menuId) return
+            //分组名称
+            this.$store.commit('mealList/SET_SELECTED_MENU_NAME', group?.name)
+            //分组名称
+            this.$store.commit('menuList/SET_ACTIVE_GROUP_NAME', group?.name)
+            //分组id
+            this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', group?.menuId)
+            //分组类型（是否推荐分组）
+            this.$store.commit('menuList/SET_GROUP_TYPE', group?.groupType)
+
+            //保存查询参数修改
+            this.$store.commit('mealList/SET_SEARCH_PARAMS', {
+                menuId: group?.menuId,
+                pagination: {
+                    pageSize: 25,
+                    pageNum: 1,
+                },
+                orders: [
+                    { column: "createTime", asc: false }
+                ],
+            })
+            this.$store.dispatch('mealList/getMealList')
+        },
+        //添加分组
+        createGroup(obj) {
+            const params = {
+                merchantId: this.merchantDetail.merchantId,
+                menuType: this.menuType,//1店内菜单 2店内菜单LH 3线上菜单 4线上LH
+                name: obj.name,
+                description: obj.description,
+                level: 1,
+                pid: this.activeMenuId
+            }
+            menu_create(params).then(() => {
+                this.$message.success()
+                this.$store.dispatch('menuList/getGroupsList')
+                this.$refs.addGroup.cancel()
+            }).catch((error) => {
+                console.log(error.msg);
+                this.$refs.addGroup.cancel()
+            })
+        },
+        //打开添加分组
+        openAddGroup() {
+            this.$refs.addGroup.visible = true
+        },
+        //打开选择餐品
+        openSelMeal() {
+            this.$refs.selectMealModal.visible = true
+        },
+        //可售时间格式化
+        formatWeek(weekVO) {
+            let weekDayList = []
+            for (const key in weekVO) {
+                if (weekVO[key][0]?.status) {
+                    weekDayList.push(weekVO[key][0])
+                }
+            }
+            let groupedData = this.groupByTime(weekDayList)
+            let arr = [];
+            for (const dates of groupedData) {
+                const textList = dates.map((item) => {
+                    return this.$t(item.dateOfWeek.toLowerCase())
+                }).join('、')
+                const daysCount = dates.length;
+                if (daysCount) {
+                    const startTimeText = noZoneFormatAMPM(dates[0].startTime, 'hh:mmAM/PM')
+                    const endTimeText = noZoneFormatAMPM(dates[0].endTime, 'hh:mmAM/PM')
+                    if (daysCount === 7) {
+                        arr.push(`${this.$t('everyDay')} ${startTimeText} ~ ${endTimeText}`)
+                    } else {
+                        arr.push(`${textList} ${startTimeText}~${endTimeText}`)
+                    }
+                }
+            }
+            this.formaSaleTime = arr.join('; ')
+        },
+        //将数组按时间归类
+        groupByTime(objects) {
+            return objects.reduce((groups, obj) => {
+                const startTime = obj.startTime;
+                const endTime = obj.endTime;
+                const index1 = groups.findIndex(group => group[0].startTime === startTime);
+                const index2 = groups.findIndex(group => group[0].endTime === endTime);
+                if (index1 !== -1 && index2 !== -1) {
+                    groups[index1].push(obj);
+                } else {
+                    groups.push([obj]);
+                }
+                return groups;
+            }, []);
+        },
+        //只判断小时分钟数是否相同
+        sameHourMinute(timestamp1, timestamp2) {
+            const date1 = new Date(timestamp1);
+            const date2 = new Date(timestamp2);
+
+            // 获取小时和分钟
+            const hours1 = date1.getHours();
+            const minutes1 = date1.getMinutes();
+
+            const hours2 = date2.getHours();
+            const minutes2 = date2.getMinutes();
+
+            // 判断小时和分钟是否相同
+            const isSameHourAndMinute = hours1 === hours2 && minutes1 === minutes2;
+            return isSameHourAndMinute
+        },
+        //跳转菜单管理且打开新建菜单
+        goRouter() {
+            this.$router.push({
+                path: "/product/store",
+                query: {
+                    addMenu: true
+                }
+            })
+        }
+    },
+};
+</script>
+
+<style scoped lang="scss">
+.alert-icon {
+    margin-right: 14px;
+
+    circle {
+        stroke: none;
+    }
+}
+.menus-box {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 5px 25px rgba(34, 41, 47, 0.1);
+    .menu-action {
+        padding: 0 20px;
+        // width: 100px;
+        height: 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 1px solid #e6e6e6;
+    }
+    .sort {
+        color: #4f4f4f;
+    }
+}
+.selling-time {
+    width: fit-content;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: auto 36px;
+}
+
+/* 过渡效果的 CSS */
+.tax-fade-enter-active,
+.tax-fade-leave-active {
+    transition: 0.4s;
+}
+.tax-fade-enter,
+.tax-fade-leave-to {
+    transform: scale(0);
+}
+.tax-fade-enter-to,
+.tax-fade-leave {
+    transform: scale(100%);
+}
+
+.lunch-hour-empty-area {
+    height: calc(100vh - 290px);
+    margin: 12px auto 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .content-box {
+        // width: 220px;
+        text-align: center;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        .import-btn {
+            margin-left: 16px;
+            color: #7367f0 !important;
+            border-color: #7367f0 !important;
+            background-color: #fff !important;
+        }
+        .jump {
+            padding: 0 5px;
+            color: #de44b2;
+            cursor: pointer;
+        }
+    }
+}
+</style>

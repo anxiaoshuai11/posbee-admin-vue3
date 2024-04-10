@@ -83,7 +83,7 @@ export default {
         }
     },
     mounted() {
-        // this.getChannelList()
+        this.getChannelList()
     },
     methods: {
         resetData() {

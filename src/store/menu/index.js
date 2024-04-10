@@ -67,6 +67,13 @@ export default {
                 activeIcon: require('../../assets/image/menus/report-active.svg'),
                 route: 'report',
             },
+            {
+                //打印机
+                title:'print',
+                icon: require('../../assets/image/menus/parint.svg'),
+                activeIcon: require('../../assets/image/menus/parint-active.svg'),
+                route: 'printer',
+            },
             // {
             //     //反馈 =>隐藏
             //     title: 'feedback',
