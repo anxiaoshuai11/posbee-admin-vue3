@@ -8,8 +8,7 @@
                         </PDragUpload>
                         <div class="mt-40">
                             <span class="color999">{{ $t('accordTempleteImport') }}</span>
-                            <a
-                                href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/Menu_template.xlsx">{{
+                            <a href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/3.0/Menu_template.xlsx">{{
                                     $t('downExcelTemplete') }}</a>
                         </div>
                         <b-button class="px-40 mt-90" variant="primary" :disabled="nextDisabled" @click="importAndGo">
@@ -20,23 +19,21 @@
                 <section v-show="step === 2">
                     <div class="d-flex flex-column align-items-center mt-10vh">
                         <div>
-                            <div class="text-success font-weight-bolder font-medium-5 mb-40"
-                                v-show="importStatus === 'success'">{{ $t('importSuccess') }}
+                            <div class="text-success font-weight-bolder font-medium-5 mb-40" v-show="importStatus === 'success'">{{ $t('importSuccess') }}
                             </div>
-                            <div class="text-danger font-weight-bolder font-medium-5 mb-40"
-                                v-show="importStatus === 'error'">{{ $t('importFailed') }}
+                            <div class="text-danger font-weight-bolder font-medium-5 mb-40" v-show="importStatus === 'error'">{{ $t('importFailed') }}
                             </div>
                             <div class="font-medium-2 font-weight-bolder">{{ $t('fileName') }}{{ fileName }}</div>
                             <div class="d-flex align-items-center my-40">
                                 <span class="mr-24">{{ $t('importWay') }}:</span>
                                 <b-form-group class="m-0">
-                                    <b-form-radio-group v-model="importType" :options="modeOptions" @change="typeChangeFun"
-                                        :disabled="importStatus === 'success'" />
+                                    <b-form-radio-group v-model="importType" :options="modeOptions" @change="typeChangeFun" :disabled="importStatus === 'success'" />
                                 </b-form-group>
                             </div>
                             <div class="color999">
                                 <div>{{ $t('filterSameToolTip') }}</div>
                                 <div class="mt-20">{{ $t('updateSameToolTip') }}</div>
+                                <div class="mt-20">{{ $t('completeReplaceToolTip') }}</div>
                             </div>
                             <div class="text-danger mt-40">{{ $t('updateMealOrMoifider') }}</div>
                         </div>
@@ -51,8 +48,7 @@
                         <div class="mt-120" v-show="importStatus">
                             <b-button class="cancel-btn px-32" variant="outline-primary" @click="goBackFun">{{ $t('back') }}
                             </b-button>
-                            <b-button v-if="importStatus === 'error'" class="px-32 ml-40" variant="primary"
-                                @click="retryFun">{{ $t('retry') }}
+                            <b-button v-if="importStatus === 'error'" class="px-32 ml-40" variant="primary" @click="retryFun">{{ $t('retry') }}
                             </b-button>
                         </div>
                     </div>
@@ -61,21 +57,21 @@
         </b-row>
         <TypeModal ref="TypeModal" @confirm="importFun" @cancel="closeTypeModalFun">
         </TypeModal>
+        <ReplaceModal ref="ReplaceModal" @confirm="importFun" @cancel="closeReplaceModalFun">
+        </ReplaceModal>
         <!--口味加料库冲突-->
-        <ChargingConflictModal ref="ChargingConflictModal" :conflictTable.sync="conflictTable"
-            @conflictChange="chargingConflictChange" @cancel="chargingCancelFun"></ChargingConflictModal>
+        <ChargingConflictModal ref="ChargingConflictModal" :conflictTable.sync="conflictTable" @conflictChange="chargingConflictChange" @cancel="chargingCancelFun"></ChargingConflictModal>
         <!--餐品冲突-->
-        <MealConflictModal ref="MealConflictModal" :conflictTable.sync="conflictTable" @conflictChange="mealConflictChange"
-            @cancel="mealCancelFun">
+        <MealConflictModal ref="MealConflictModal" :conflictTable.sync="conflictTable" @conflictChange="mealConflictChange" @cancel="mealCancelFun">
         </MealConflictModal>
         <!-- 文件检查 -->
-        <FileChecking ref="fileChecked" :checkXlsUrl.sync="xlsUrl" :importFailed.sync="importFailedNums"
-            :failedData.sync="failedTable" @continue="handleContinue" @handleReset="resetUpload" @iKnow="handleReset">
+        <FileChecking ref="fileChecked" :checkXlsUrl.sync="xlsUrl" :importFailed.sync="importFailedNums" :failedData.sync="failedTable" @continue="handleContinue" @handleReset="resetUpload" @iKnow="handleReset">
         </FileChecking>
     </div>
 </template>
 
 <script>
+import ReplaceModal from '../ReplaceModal'
 import TypeModal from '../TypeModal'
 import ChargingConflictModal from './ChargingConflictModal'
 import MealConflictModal from './MealConflictModal'
@@ -94,6 +90,7 @@ import {
 export default {
     components: {
         TypeModal,
+        ReplaceModal,
         ChargingConflictModal,
         MealConflictModal,
         FileChecking
@@ -102,6 +99,7 @@ export default {
         this.modeOptions = [
             { text: i18n.t('filterSameName'), value: 1 },
             { text: i18n.t('updateSameName'), value: 2 },
+            { text: i18n.t('completeReplace'), value: 3 },
         ]
         return {
             fileList: [],
@@ -159,15 +157,16 @@ export default {
                 this.xlsUrl = res?.Location || ''
             })
         },
+        //
         importFun() {
             if (this.importType === 2) {
                 this.$refs.TypeModal.visible = false
             }
+            if (this.importType === 3) {
+                this.$refs.ReplaceModal.visible = false
+            }
             this.progressNum()
-            // this.$refs.fileUpload.commonUpload((val) => {
-            //     this.xlsUrl = val[0].url
             this.materialImport()
-            // })
         },
         progressNum() {
             clearInterval(this.progressInter)
@@ -180,7 +179,7 @@ export default {
                 }
             }, 150)
         },
-        //导入口味加料库
+        //导入口味加料库->分组
         materialImport() {
             material_import(this.importParams).then(res => {
                 const { conflictList, importCheckVO } = res
@@ -194,25 +193,6 @@ export default {
                     clearInterval(this.progressInter)
                     this.conflictTable = conflictList || []
                     this.$refs.ChargingConflictModal.visible = true
-                } else {
-                    this.mealImport()
-                }
-            }).catch(err => {
-                this.importStatus = 'error'
-            })
-        },
-        //导入餐品
-        mealImport() {
-            meal_import(this.importParams).then(res => {
-                const { conflictList, importCheckVO } = res
-                // 是否有不合法数据
-                if (Object.keys(importCheckVO.reasonMap).length) {
-                    this.failedTable.push(importCheckVO)
-                }
-                if (conflictList.length) {
-                    clearInterval(this.progressInter)
-                    this.conflictTable = conflictList || []
-                    this.$refs.MealConflictModal.visible = true
                 } else {
                     this.menuImport()
                 }
@@ -233,51 +213,88 @@ export default {
                 this.importStatus = 'error'
             })
         },
-        //导入菜单分组
+        //导入菜单分组->餐品
         menuChildImport() {
             menu_child_import(this.importParams).then(res => {
                 const { importCheckVO } = res
+                this.failedTable = []
                 if (Object.keys(importCheckVO.reasonMap).length) {
                     this.failedTable.push(importCheckVO)
                 }
-                if (this.failedTable.length) {
-                    this.step = 1
-                    this.importFailedNums = true
-                    this.$refs.fileChecked.visible = true
+                this.mealImport()
+            }).catch(err => {
+                this.importStatus = 'error'
+            })
+        },
+        //导入餐品
+        mealImport() {
+            meal_import(this.importParams).then(res => {
+                const { conflictList, importCheckVO } = res
+                // 是否有不合法数据
+                if (Object.keys(importCheckVO.reasonMap).length) {
+                    this.failedTable.push(importCheckVO)
                 }
-                this.importProgress = 100
-                setTimeout(() => {
-                    this.importStatus = 'success'
-                }, 1000)
+                if (conflictList.length) {
+                    clearInterval(this.progressInter)
+                    this.conflictTable = conflictList || []
+                    this.$refs.MealConflictModal.visible = true
+                } else {
+                    // this.menuImport()
+                    if (this.failedTable.length) {
+                        this.step = 1
+                        this.importFailedNums = true
+                        this.$refs.fileChecked.visible = true
+                    }
+                    this.importProgress = 100
+                    setTimeout(() => {
+                        this.importStatus = 'success'
+                        this.$store.dispatch('menuList/getMenuTabList')
+                    }, 1000)
+                }
             }).catch(err => {
                 this.importStatus = 'error'
             })
         },
         // 重置文件
-        handleReset(){
+        handleReset() {
             Object.assign(this.$data, this.$options.data())
         },
         typeChangeFun(val) {
             if (val === 2) {
                 this.$refs.TypeModal.visible = true
             }
+            if (val === 3) {
+                this.$refs.ReplaceModal.visible = true
+            }
         },
         closeTypeModalFun() {
             this.importType = 1
             this.$refs.TypeModal.visible = false
+        },
+        closeReplaceModalFun() {
+            this.importType = 1
+            this.$refs.ReplaceModal.visible = false
         },
         chargingConflictChange(val) {
             if (val.length) {
                 return
             }
             this.progressNum()
-            this.mealImport()
+            this.menuImport()
             this.$refs.ChargingConflictModal.visible = false
         },
         mealConflictChange(val) {
             this.progressNum()
-            this.menuImport()
             this.$refs.MealConflictModal.visible = false
+            if (this.failedTable.length) {
+                this.step = 1
+                this.importFailedNums = true
+                this.$refs.fileChecked.visible = true
+            }
+            this.importProgress = 100
+            setTimeout(() => {
+                this.importStatus = 'success'
+            }, 1000)
         },
         //返回
         goBackFun() {
@@ -291,13 +308,21 @@ export default {
         //跳过口味加料库
         chargingCancelFun() {
             this.progressNum()
-            this.mealImport()
+            this.menuImport()
             this.$refs.ChargingConflictModal.visible = false
         },
         //跳过餐品
         mealCancelFun() {
             this.progressNum()
-            this.menuImport()
+            if (this.failedTable.length) {
+                this.step = 1
+                this.importFailedNums = true
+                this.$refs.fileChecked.visible = true
+            }
+            this.importProgress = 100
+            setTimeout(() => {
+                this.importStatus = 'success'
+            }, 1000)
             this.$refs.MealConflictModal.visible = false
         }
     }

@@ -47,6 +47,11 @@
         type: [String, Number],
         default: 0
       },
+      // 默认每页显示条目个数
+      pageSize:{
+        type: [String, Number],
+        default: 10
+      }
     },
     components: {
       vSelect
@@ -96,6 +101,17 @@
         if(obj) {
           this.pagination.pageSize =  obj.value
         }
+      },
+    },
+    created() {
+      // 如果传入的每页个数与默认值不一致就将默认值替换为传入的值
+      if (this.pagination.pageSize !== this.pageSize) {
+        // 找到与传入值相同的选项
+        const foundItem = this.pageOptions.find(item=>item.value === this.pageSize)
+
+        // 赋值替换
+        this.curPageSize = foundItem.text
+        this.pagination.pageSize = foundItem.value
       }
     },
     mounted() {

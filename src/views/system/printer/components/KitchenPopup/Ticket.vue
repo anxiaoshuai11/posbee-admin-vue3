@@ -10,7 +10,7 @@
                 @input="langSelectFun"
         />
         <div class="ticket--slider mt-32">
-            <vue-slider v-model="sliderValue" :min="0" @change="sliderChangeFun" :max="100" direction="ltr"/>
+            <vue-slider v-model="sliderValue" :min="1" @change="sliderChangeFun" :max="100" direction="ltr"/>
         </div>
         <div class="ticket-instructions">{{ $t('textAdjustmentTips') }}</div>
         <vue-perfect-scrollbar

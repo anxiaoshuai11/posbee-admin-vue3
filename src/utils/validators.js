@@ -1,10 +1,10 @@
 /**
- *@author: Jarvan
- *@date: 2023-06-08 09:15:22
- *@description: 限制input只能输入整正整数和小数后两位（一般试用于价格）
- *@param: event对象；输入的值,与@keydown=""一起使用
- *@param: val为输入框的值
- */
+*@author: Jarvan
+*@date: 2023-06-08 09:15:22
+*@description: 限制input只能输入整正整数和小数后两位（一般试用于价格）
+*@param: event对象；输入的值,与@keydown=""一起使用
+*@param: val为输入框的值
+*/
 export function positiveIntegerFractionalPart(event, val) {
     // 获取用户按下的键码
     const key = event.key;
@@ -16,7 +16,6 @@ export function positiveIntegerFractionalPart(event, val) {
         event.preventDefault();
         event.stopPropagation();
     }
-
     // 只允许一个小数点且小数点后不超过两位,, 且如果光标在小数点后再阻止事件传播
     let decimalIndex = val.indexOf(".") // 小数点的位置
     let selectionStart = event.srcElement.selectionStart // 光标起始位置

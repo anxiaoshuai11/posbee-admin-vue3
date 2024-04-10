@@ -1,5 +1,5 @@
 <template>
-    <div id="sidebarWrp" class="sidebarWrp" :class="toggleClass">
+    <div id="sidebarWrp" class="sidebarWrp" :class="toggleClass"  @click="$emit('containerClick')">
         <b-row class="d-flex justify-content-center"
             style="background-color: #ffffff;box-shadow: 0px -1px 0px 0px rgba(0, 0, 0, 0.10) inset;">
             <!-- lg="10" md="10" sm="12" -->

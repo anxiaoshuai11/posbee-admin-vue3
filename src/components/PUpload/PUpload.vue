@@ -40,6 +40,7 @@
                 <img :src="previewUrl" alt="" style="max-width:100%">
             </div>
         </Modal>
+        <slot name="description"></slot>
     </div>
 </template>
 

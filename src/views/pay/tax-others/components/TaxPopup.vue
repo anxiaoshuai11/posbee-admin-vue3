@@ -1,6 +1,5 @@
 <template>
-    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" pSideBarType="closeSave" :isShowCloseImg="true" @cancel="cancelFun"
-        @confirm="submitBtn">
+    <PSidebar :visible.sync="actionPopup.visible" :title="$t('tax')" pSideBarType="closeSave" :isShowCloseImg="true" @cancel="cancelFun" @confirm="submitBtn">
         <div class="wrapper default-card">
             <div class="contentWrp">
                 <validation-observer class="formWrp" ref="formWrp" tag="form">
@@ -12,62 +11,51 @@
                                 <!-- 方式二(按渠道设置) -->
                                 <validation-observer ref="modalTable02" #default="{ invalid }">
 
-                                    <b-table class="w-100 border-e6e6e6" responsive="lg" :empty-text="$t('tableNoData')"
-                                        :items="taxList2" :fields="taxTableColumns2">
+                                    <b-table class="w-100 border-e6e6e6" responsive="lg" :empty-text="$t('tableNoData')" :items="taxList2" :fields="taxTableColumns2">
                                         <!-- 索引 -->
                                         <template #cell(index)="data">{{ data.index + 1 }}</template>
                                         <!-- 名称 -->
                                         <template #cell(taxName)="{ item }">
                                             <div v-if="!item.isDiy" style="min-width: 50px;">{{ item.taxName }}</div>
-                                            <validation-provider v-else #default="{ errors }" :name="$t('taxName')"
-                                                :vid="item.taxName" rules="required|max:50">
+                                            <validation-provider v-else #default="{ errors }" :name="$t('taxName')" :vid="item.taxName" rules="required|max:50">
                                                 <b-input-group>
-                                                    <b-form-input id="taxName" v-model="item.taxName"
-                                                        :placeholder="$t('taxName')" />
+                                                    <b-form-input id="taxName" v-model="item.taxName" :placeholder="$t('taxName')" />
                                                 </b-input-group>
                                                 <small class="text-danger">{{ errors[0] }}</small>
                                             </validation-provider>
                                         </template>
                                         <!-- 显示名称 -->
                                         <template #cell(displayName)="{ item }">
-                                            <validation-provider #default="{ errors }" :name="$t('taxDisplayName')"
-                                                :vid="item.displayName" rules="max:30">
+                                            <validation-provider #default="{ errors }" :name="$t('taxDisplayName')" :vid="item.displayName" rules="max:30">
                                                 <b-input-group>
-                                                    <b-form-input id="displayName" v-model="item.displayName"
-                                                        :placeholder="$t('enterPlease')" />
+                                                    <b-form-input id="displayName" v-model="item.displayName" :placeholder="$t('enterPlease')" />
                                                 </b-input-group>
                                                 <small class="text-danger">{{ errors[0] }}</small>
                                             </validation-provider>
                                         </template>
                                         <!-- 堂食 -->
                                         <template #cell(dineInRate)="{ item }">
-                                            <validation-provider #default="{ errors }" :name="$t('taxRate')"
-                                                :vid="String(item.dineInRate)" rules="required|threedigits">
+                                            <validation-provider #default="{ errors }" :name="$t('taxRate')" :vid="String(item.dineInRate)" rules="required|threedigits">
                                                 <b-input-group append="%" class="input-group-merge">
-                                                    <b-form-input id="dineInRate" type="number" step="0.0001"
-                                                        :disabled="item.isTaxExempt === 1" v-model="item.dineInRate" />
+                                                    <b-form-input id="dineInRate" type="number" step="0.0001" :disabled="item.isTaxExempt === 1" v-model="item.dineInRate" />
                                                 </b-input-group>
                                                 <small class="text-danger">{{ errors[0] }}</small>
                                             </validation-provider>
                                         </template>
                                         <!-- 外卖 -->
                                         <template #cell(deliveryRate)="{ item }">
-                                            <validation-provider #default="{ errors }" :name="$t('taxRate')"
-                                                :vid="String(item.deliveryRate)" rules="required|threedigits">
+                                            <validation-provider #default="{ errors }" :name="$t('taxRate')" :vid="String(item.deliveryRate)" rules="required|threedigits">
                                                 <b-input-group append="%" class="input-group-merge">
-                                                    <b-form-input id="deliveryRate" v-model="item.deliveryRate"
-                                                        :disabled="item.isTaxExempt === 1" step="0.0001" />
+                                                    <b-form-input id="deliveryRate" v-model="item.deliveryRate" :disabled="item.isTaxExempt === 1" step="0.0001" />
                                                 </b-input-group>
                                                 <small class="text-danger">{{ errors[0] }}</small>
                                             </validation-provider>
                                         </template>
                                         <!-- 自提 -->
                                         <template #cell(pickupRate)="{ item }">
-                                            <validation-provider #default="{ errors }" :name="$t('taxRate')"
-                                                :vid="String(item.pickupRate)" rules="required|threedigits">
+                                            <validation-provider #default="{ errors }" :name="$t('taxRate')" :vid="String(item.pickupRate)" rules="required|threedigits">
                                                 <b-input-group append="%" class="input-group-merge">
-                                                    <b-form-input id="pickupRate" type="number" step="0.0001"
-                                                        :disabled="item.isTaxExempt === 1" v-model="item.pickupRate" />
+                                                    <b-form-input id="pickupRate" type="number" step="0.0001" :disabled="item.isTaxExempt === 1" v-model="item.pickupRate" />
                                                 </b-input-group>
                                                 <small class="text-danger">{{ errors[0] }}</small>
                                             </validation-provider>
@@ -75,12 +63,9 @@
                                         <!-- 操作 -->
                                         <template #cell(actions)="data">
                                             <!-- 除了消费税， 其余都可隐藏 -->
-                                            <b-form-checkbox v-if="data.item.taxName !== $t('salesTax') && !data.item.isDiy" v-model="data.item.taxEnable"
-                                                :value="1" :unchecked-value="0" name="check-button" switch inline
-                                                @change="feeTaxSwtichBtn(data.index, data.item)">
+                                            <b-form-checkbox v-if="data.item.taxName !== $t('salesTax') && !data.item.isDiy" v-model="data.item.taxEnable" :value="1" :unchecked-value="0" name="check-button" switch inline @change="feeTaxSwtichBtn(data.index, data.item)">
                                             </b-form-checkbox>
-                                            <img v-if="data.item.isDiy" src="../../../../assets/image/common/delete_d.svg"
-                                                @click="deleteGroup(data.index, data.item.taxId)" />
+                                            <img v-if="data.item.isDiy" src="../../../../assets/image/common/delete_d.svg" @click="deleteGroup(data.index, data.item.taxId)" />
                                         </template>
                                     </b-table>
                                 </validation-observer>
@@ -92,8 +77,7 @@
                     <div class="mt-12 menuGroup px-90 px-xs-0 px-sm-20 px-md-20">
                         <LineTitle :title="$t('caluWay')"></LineTitle>
                         <div class="d-flex mt-28">
-                            <b-form-radio v-for="item in modeOptions" v-model="taxCalculateType" class="mr-20"
-                                :value="item.value" :key="item.value">
+                            <b-form-radio v-for="item in modeOptions" v-model="taxCalculateType" class="mr-20" :value="item.value" :key="item.value">
                                 {{ item.text }}
                             </b-form-radio>
                         </div>
@@ -105,16 +89,14 @@
                         <div class="font-small-4 my-16">{{ langReplace($t('taxChoiceRuleTips'), merchantDetail.state) }}</div>
 
                         <b-row class="mt-20">
-                            <b-col cols="6" xl="3" lg="4" md="6" sm="6" xs="12" v-for="(item, index) in roundingModeOptions"
-                                :key="index" @click="handleChange(item.value)">
-                                <div class="roundingCard mt-1" header-text-variant="white"
-                                        :class="roundingCardActive == item.value ? 'roundingCardActive' : ''">
-                                        <div class="card--title">{{ item.text }}</div>
-                                        <div class="card-text">{{ item.a }}</div>
-                                        <div class="card-text">{{ item.b }}</div>
-                                        <div class="card-text">{{ item.c }}</div>
-                                        <div v-if="roundingCardActive == item.value" class="img-icon"><img class="cicon" src="../../../../assets/image/common/comfirm_icon.png" alt=""></div>
-                                    </div>
+                            <b-col cols="6" xl="3" lg="4" md="6" sm="6" xs="12" v-for="(item, index) in roundingModeOptions" :key="index" @click="handleChange(item.value)">
+                                <div class="roundingCard mt-1" header-text-variant="white" :class="roundingCardActive == item.value ? 'roundingCardActive' : ''">
+                                    <div class="card--title">{{ item.text }}</div>
+                                    <div class="card-text">{{ item.a }}</div>
+                                    <div class="card-text">{{ item.b }}</div>
+                                    <div class="card-text">{{ item.c }}</div>
+                                    <div v-if="roundingCardActive == item.value" class="img-icon"><img class="cicon" src="../../../../assets/image/common/comfirm_icon.png" alt=""></div>
+                                </div>
                             </b-col>
                         </b-row>
                     </div>
@@ -199,7 +181,6 @@ export default {
                     el.taxName = el.isDiy ? el.taxName : this.$t(el.nameKey)
                     return el
                 })
-
                 this.taxCalculateType = res.calculateType
                 this.roundingCardActive = res.roundingType
             })
@@ -233,7 +214,7 @@ export default {
             })
         },
         //取整方式
-        handleChange(val){
+        handleChange(val) {
             this.roundingCardActive = val
         },
         //税开关
@@ -242,24 +223,24 @@ export default {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     title: this.$t('confirmTitle'),
-                    content: this.langReplace(this.$t('template.taxSwitchToolTipNew'), [this.$t(`${item.nameKey}`), this.$t(`${item.nameKey}`), this.$t(`${item.nameKey}`)] ),
+                    content: this.langReplace(this.$t('template.taxSwitchToolTipNew'), [this.$t(`${item.nameKey}`), this.$t(`${item.nameKey}`), this.$t(`${item.nameKey}`)]),
                     confirmCallback: () => {
                         this.$bus.$emit('confirmModal', { visible: false })
                         // 确定关闭 改变这条数据的值
-                        this.taxList2.splice(index, 1, {...item, taxEnable: item.taxEnable})
-                        if(item.isTaxExempt){
+                        this.taxList2.splice(index, 1, { ...item, taxEnable: item.taxEnable })
+                        if (item.isTaxExempt) {
                             this.noTaxEnable = item.taxEnable
                         }
                     },
                     cancelCallback: () => {
-                        this.taxList2.splice(index, 1, {...item, taxEnable: 1})
-                        if(item.isTaxExempt){
+                        this.taxList2.splice(index, 1, { ...item, taxEnable: 1 })
+                        if (item.isTaxExempt) {
                             this.noTaxEnable = 1
                         }
                     }
                 })
             } else {
-                if(item.isTaxExempt){
+                if (item.isTaxExempt) {
                     this.noTaxEnable = item.taxEnable
                 }
             }
@@ -351,13 +332,13 @@ export default {
 
     height: 150px;
     background-color: #fff !important;
-    border: 1px solid #CCC;
+    border: 1px solid #ccc;
     border-radius: 0.5rem;
     color: #666;
     font-size: 16px;
     white-space: nowrap;
     position: relative;
-    .img-icon{
+    .img-icon {
         position: absolute;
         top: 7px;
         right: 7px;
@@ -368,7 +349,7 @@ export default {
         display: flex;
         align-items: center;
         justify-content: center;
-        .cicon{
+        .cicon {
             width: 10px;
             height: 8px;
         }
@@ -387,9 +368,9 @@ export default {
 }
 
 .roundingCardActive {
-    border: 1px solid #695AFF;
-    border-radius: .25rem;
-    color: #695AFF !important;
+    border: 1px solid #695aff;
+    border-radius: 0.25rem;
+    color: #695aff !important;
 }
 
 .wrapper {

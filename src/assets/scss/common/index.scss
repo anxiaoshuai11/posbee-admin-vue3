@@ -192,3 +192,43 @@
   word-wrap: break-word;
   word-break: break-all;
 }
+
+/*必填项前加红色星号*/
+.form-group-required .col-form-label {
+  margin-left: 12px;
+}
+
+.form-group-required .col-form-label:before {
+  color: red;
+  content: "*";
+  position: absolute;
+  margin-left: -12px;
+}
+
+/*必填项label前加红色星号*/
+.label-required::before {
+  color: red;
+  content: "*";
+  position: absolute;
+  margin-left: -12px;
+}
+
+.custom-modal-body {
+  padding: 0;
+}
+
+.custom-table-thead {
+  background-color: white !important;
+  font-size: 14px !important;
+  padding-left: 0 !important;
+  padding-right: 16px !important;
+}
+
+.custom-table-td {
+  padding-left: 0 !important;
+  padding-right: 16px !important;
+}
+
+.custom-sidebar {
+  width: 750px;
+}

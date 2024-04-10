@@ -44,5 +44,32 @@ export default [
             resource: 'product-sales',
             contentClass: 'bg-f5f5f5'
         }
+    },
+    {
+        path:'/product/charging',
+        name:'product-charging',
+        component:()=>import('@/views/product/charging/index.vue'),
+        meta:{
+            resource:'product-charging',
+            contentClass:'bg-f5f5f5'
+        }
+    },
+    {
+        path: '/product/store',
+        name: 'product-store',
+        component: () => import('@/views/product/store/index.vue'),
+        meta: {
+            resource: 'product-store',
+            contentClass: 'bg-f5f5f5'
+        }
+    },
+    {
+        path: '/product/online',
+        name: 'product-online',
+        component: () => import('@/views/product/online/index.vue'),
+        meta: {
+            resource: 'product-online',
+            contentClass: 'bg-f5f5f5'
+        }
     }
 ]

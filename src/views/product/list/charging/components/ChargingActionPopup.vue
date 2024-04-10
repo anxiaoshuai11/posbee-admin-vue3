@@ -1,5 +1,5 @@
 <template>
-    <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun" @confirm="submitFun" router="">
+    <PSidebar v-loading="loading" :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun" @confirm="submitFun" router="">
         <div class="wrapper mt-40 d-flex mt-md-20 px-md-28">
             <SubNav ref="subNav" :menus="menusNav" :thresholdValue="150" :scrollContainerId="scrollContainerId"
                 :positionId="positionId">
@@ -8,21 +8,28 @@
                 <div class="contentWrp" :id="scrollContainerId">
                     <validation-observer class="formWrp" ref="chargingForm" tag="form">
                         <!--基础信息-->
+                      <div class="default-card p-28">
+                        <div class="color333 font-weight-bolder font-medium-4 mb-2">{{$t('baseInfo')}}</div>
+                        <!--口味加料名称-->
                         <BaseSetting :class="posClass" id="chargingBase" ref="BaseSetting" :initData="chargingDetail">
                         </BaseSetting>
-                        <!--口味加料库选项-->
-                        <FeedOptions :class="posClass" id="chargingOp" ref="FeedOptions" :initData="chargingDetail">
-                        </FeedOptions>
                         <!--选项设置-->
                         <OptionSetting :class="posClass" id="chargingSet" ref="OptionSetting" :initData="chargingDetail">
                         </OptionSetting>
+                        <!--口味加料库选项-->
+                        <FeedOptions :class="posClass" id="chargingOp" ref="FeedOptions" :initData="chargingDetail">
+                        </FeedOptions>
+                      </div>
+                      <div class="default-card p-28 mt-16">
+                        <div class="color333 font-weight-bolder font-medium-4 mb-2">{{$t('relatedItems')}}</div>
                         <!--关联餐品-->
                         <AssociatedMeal :class="posClass" id="chargingAssociated" ref="AssociatedMeal"
                             :initData="chargingDetail"></AssociatedMeal>
+                      </div>
                         <!--点餐渠道-->
-                        <Channel :class="posClass" id="chargingChannel" ref="Channel" :initData="chargingDetail"></Channel>
+                        <Channel :class="posClass" v-show="false" id="chargingChannel" ref="Channel" :initData="chargingDetail"></Channel>
                         <!--打印相关-->
-                        <Print :class="posClass" id="chargingPrint" ref="Print" :initData="chargingDetail"></Print>
+                        <Print :class="posClass" v-show="false" id="chargingPrint" ref="Print" :initData="chargingDetail"></Print>
                     </validation-observer>
                 </div>
                 <!-- <div class="footerWrp">
@@ -46,9 +53,10 @@ import AssociatedMeal from './AssociatedMeal'
 import Print from './Print'
 import { mapState } from 'vuex'
 import {
-    material_create,
-    material_detail,
-    material_update
+  material_create,
+  material_detail,
+  material_update, menu_channel,
+  menu_others_list
 } from '@/api/modules/product'
 
 export default {
@@ -71,6 +79,8 @@ export default {
 
             //编辑
             chargingDetail: {},
+            channelIds: [],
+            loading: false
         }
     },
     computed: {
@@ -84,8 +94,8 @@ export default {
         actionPopup: {
             handler(newVal) {
                 if (newVal.visible) {
-                    let arr = ['BaseSetting', 'FeedOptions', 'OptionSetting', 'AssociatedMeal', 'Channel', 'Print']
-
+                    // let arr = ['BaseSetting', 'FeedOptions', 'OptionSetting', 'AssociatedMeal', 'Channel', 'Print']
+                    let arr = ['BaseSetting', 'AssociatedMeal']
                     this.$nextTick(() => {
                         this.$refs.subNav?.toPageTopFun()
                         this.$refs.chargingForm.reset()
@@ -93,7 +103,7 @@ export default {
                             this.$refs[item].resetData()
                         })
                     })
-
+                    this.getChannelList()
                     //编辑
                     if (newVal.id) {
                         this.materialDetailFun(newVal.id)
@@ -113,9 +123,34 @@ export default {
     methods: {
         //查询详情
         materialDetailFun(id) {
+            this.loading = true
             material_detail(id).then(res => {
                 this.chargingDetail = res
-            })
+                if (this.actionPopup.copy) {
+                  this.chargingDetail.name = this.processString(this.chargingDetail.name)
+                }
+            }).finally(()=>this.loading = false)
+        },
+        processString(input) {
+          // 使用正则表达式查找 'copy' 后面跟着的数字（如果存在）
+          let match = input.match(/copy(\d+)?$/);
+          console.log(match)
+          if (match) {
+            let numberAfterCopy = match[1]; // 获取匹配的数字部分
+
+            if (numberAfterCopy) {
+              // 如果找到了数字，则加1并拼接
+              return input.replace(/\d+$/, function(match) {
+                return Number(match) + 1;
+              });
+            } else {
+              // 如果没有找到数字，则直接在末尾添加 '2'
+              return input + '1';
+            }
+          } else {
+            // 如果没有找到 'copy'，则返回原字符串（或者您可以决定返回其他内容）
+            return input + 'copy1'
+          }
         },
         submitFun({ showSubmitLoading }) {
             this.$refs.chargingForm.validate().then(success => {
@@ -127,19 +162,41 @@ export default {
                 let optionList = this.$refs.FeedOptions.optionList
                 let optionForm = this.$refs.OptionSetting.optionForm
                 let mealList = this.$refs.AssociatedMeal.mealList
-                let channelIds = this.$refs.Channel.channelIds
+                let channelIds = this.chargingDetail.channelList ? this.handleChannelId(this.chargingDetail.channelList) : this.channelIds
                 let optionArr = this.$refs.Print.optionArr
-
+                // 关联的餐品规格
+                let specificationIds = this.handlespecificationIds(this.$refs.AssociatedMeal.mealList)
+                /**
+                 * TODO 后续需要删除关于LH的逻辑
+                 * 现在先注释掉
+                 */
+                // let mealLhList = this.$refs.AssociatedMeal.mealLhList
                 let assMaterialDTO = {}
+
+                // 没有开启支持单个多选 并且 选项小于最小选择数量 提示用户开启支持单个多选或增加选项
+                if (!Boolean(optionForm.multipleEnable) && optionForm.minNum > optionList.length) {
+                  this.$message.error(this.$t('flavorToppingRequirement'))
+                  showSubmitLoading(false)
+                  return;
+                }
+
+                if (optionForm.minNum >= 1 && optionList.length === 0) {
+                  this.$message.error(this.$t('multiSelectEnabled'))
+                  showSubmitLoading(false)
+                  return;
+                }
+
                 if (this.actionPopup.copy) {
                     assMaterialDTO = {
                         //勾选的渠道ids
                         channelIds,
                         //关联的餐品添加修改列表
-                        mealList: mealList.map(item => {
-                            delete item.assId
-                            return item
-                        }),
+                        // mealList,
+                        specificationIds,
+                        // mealLhList: mealLhList.map(item=>{
+                        //   delete item.assId
+                        //   return item
+                        // }),
                         //选项列表(价格为分)
                         optionList: optionList.map((item, index) => {
                             delete item.id
@@ -152,7 +209,10 @@ export default {
                         //勾选的渠道ids
                         channelIds,
                         //关联的餐品添加修改列表
-                        mealList,
+                        // mealList,
+                        specificationIds,
+                        // 关联的lunch菜单
+                        // mealLhList,
                         //选项列表(价格为分)
                         optionList: optionList.map((item,index)=>({
                             ...item,
@@ -167,6 +227,7 @@ export default {
                     ...optionForm,
                     merchantId: this.merchantDetail.merchantId,
                 }
+                console.log(params)
                 if (this.actionPopup.id && !this.actionPopup.copy) {
                     this.materialUpdateFun(params, { showSubmitLoading })
                 }else {
@@ -176,6 +237,11 @@ export default {
         },
         //新建
         createChargingFun(params, { showSubmitLoading }) {
+            // 创建口味加料时要移除关联id
+            // params.assMaterialDTO.mealList = params.assMaterialDTO.mealList.map(item => {
+            //     delete item.assId
+            //     return item
+            // })
             material_create(params).then(res => {
                 showSubmitLoading(false)
                 //更新列表
@@ -208,6 +274,31 @@ export default {
                 visible: false
             })
             this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true)
+        },
+        // 获取点餐渠道
+        getChannelList() {
+          menu_channel(this.merchantDetail.merchantId).then(res => {
+            const [{ id }] = res
+            const handleIds = res.flatMap(item => item.list?.map(option => option.id))
+            this.channelIds = [id, ...handleIds]
+          })
+        },
+        // 处理编辑的点餐渠道数据
+        handleChannelId(array) {
+          const [{ changeChannelOrderingId }] = array
+          const Ids = array.flatMap(item => item.child?.map(option => option.changeChannelOrderingId))
+
+          return [changeChannelOrderingId, ...Ids]
+        },
+        // 处理关联的餐品规格id
+        handlespecificationIds(arr) {
+            const idList = arr.reduce((acc,current)=>{
+                current.mealSpecificationList.forEach(item => {
+                    acc.push(item.id)
+                })
+                return acc
+            },[])
+            return idList
         }
     }
 }

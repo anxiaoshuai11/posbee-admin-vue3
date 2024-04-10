@@ -53,7 +53,7 @@
                     let ticket = null
                     //在ticketConfig中添加选中语言的默认字号
                     if(params.type === 3) {
-                        ticket = JSON.parse(JSON.stringify(tagTicket))
+                        ticket = JSON.parse(JSON.stringify(tagTicket()))
                         for (let key in ticket) {
                             //往配置中插入对应语言的slider初始值
                             params.languageIds.map(langId => {

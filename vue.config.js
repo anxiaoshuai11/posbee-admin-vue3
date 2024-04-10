@@ -62,18 +62,6 @@ if (ENV === "production") {
   devtool = "eval-cheap-module-source-map"
 }
 
-console.log("ENV: " + ENV)
-
-// externals["bn.js"] = "BN"
-// cdn.js.push("https://cdn.jsdelivr.net/npm/bn.js@4.10.0/lib/bn.min.js");
-
-// externals.lodash = {
-//   commonjs: 'lodash',
-//   amd: 'lodash',
-//   root: '_',
-// };
-// cdn.prefetch.push("https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js")
-
 externals.xlsx = "XLSX"
 cdn.prefetch.push("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js")
 
@@ -81,38 +69,8 @@ externals.quill = "_Quill"
 cdn.prefetch.push("https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.min.js")
 cdn.prefetch.push("https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.snow.min.css")
 
-// externals["vue-feather-icons"] = "icons"
-// cdn.js.push("https://cdn.jsdelivr.net/npm/vue-feather-icons@5.1.0/dist/vue-feather-icons.min.js")
 
-// externals.echarts = "echarts"
-// cdn.prefetch.push("https://cdn.jsdelivr.net/npm/echarts@4.8.0/dist/echarts.min.js")
-
-// externals["vue-tour"] = "VueTour"
-// cdn.js.push("https://cdn.jsdelivr.net/npm/vue-tour@1.5.0/dist/vue-tour.common.min.js")
-// cdn.js.push("https://cdn.jsdelivr.net/npm/vue-tour@1.5.0/dist/vue-tour.min.css")
-
-// externals["sweetalert2"] = "Swal"
-// externals["vue-sweetalert2"] = "VueSweetalert2"
-// cdn.js.push("https://cdn.jsdelivr.net/npm/sweetalert2@10.16.11/dist/sweetalert2.all.min.js")
-// cdn.js.push("https://cdn.jsdelivr.net/npm/sweetalert2@10.16.11/dist/sweetalert2.min.css")
-// cdn.js.push("https://cdn.jsdelivr.net/npm/vue-sweetalert2@4.1.1/dist/index.min.js")
-
-
-// webpackPlugins.push(new webpack.ProvidePlugin({}));
-// webpackPlugins.push(new webpack.IgnorePlugin({
-//   checkResource(resource) {
-
-//     return true | false;
-//   },
-// }));
-
-// webpackPlugins.push(
-//   new webpack.IgnorePlugin({
-//     resourceRegExp: /\/icons\//,
-//     contextRegExp: /bootstrap-vue/,
-//   })
-// );
-webpackPlugins.push(new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/));
+/*webpackPlugins.push(new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/));
 
 if (ENV === "production") {
   webpackPlugins.push(
@@ -125,7 +83,7 @@ if (ENV === "production") {
       canPrint: true
     })
   );
-}
+}*/
 
 
 module.exports = {
@@ -173,7 +131,7 @@ module.exports = {
         '@pages': path.resolve(__dirname, 'src/views'),
       }
     },
-    plugins: webpackPlugins,
+    // plugins: webpackPlugins,
     devServer: {
       // 0.0.0.0配置，可以让loaclhost与本机ip地址都能访问项目
       host: '0.0.0.0',

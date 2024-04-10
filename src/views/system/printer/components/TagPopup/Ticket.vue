@@ -1,5 +1,5 @@
 <template>
-    <div class="ticket">
+    <div class="ticket" @click.stop>
         <v-select
                 v-model="language"
                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -10,7 +10,7 @@
                 @input="langSelectFun"
         />
         <div class="ticket--slider mt-32">
-            <vue-slider v-model="sliderValue" :min="0" @change="sliderChangeFun" :max="100" direction="ltr"/>
+            <vue-slider v-model="sliderValue" :min="1" @change="sliderChangeFun" :max="100" direction="ltr"/>
         </div>
         <div class="ticket-instructions">{{ $t('textAdjustmentTips') }}</div>
         <vue-perfect-scrollbar
@@ -78,9 +78,10 @@
                 language: null,
                 sliderValue: 50,
                 curPart: null,
-                ticketConfig: JSON.parse(JSON.stringify(tagTicket)),
+                ticketConfig: JSON.parse(JSON.stringify(tagTicket())),
                 ticketLanguage: [],
-                defaultLangId: null
+                defaultLangId: null,
+                oldSliderVal: 50,
             }
         },
         computed: {
@@ -176,28 +177,32 @@
                 return ''
             },
             selectPartFun(type) {
-                const {language} = this
                 this.curPart = this.ticketConfig[type]
-                this.sliderValue =  this.curPart[`slider_${language.id}`]
+                this.oldSliderVal = this.sliderValue =  this.curPart[`slider_${this.language?.id}`]
 
-                if(type !== 'meal') {
+                this.setDefaultSizeFun(type, this.curPart)
+            },
+            setDefaultSizeFun(type, curPart) {
+                if(type === 'other') {
                     return
                 }
+                const {language} = this
+                curPart = curPart || this.curPart
                 if(language?.code === 'all') {
                     this.ticketLanguage.map(item => {
-                        if(this.curPart.size_1_0) {
-                            this.ticketConfig[type][`default_size_1_${item.id}`] = this.curPart[`size_1_${item.id}`]
+                        if(curPart.size_1_0 && curPart[`size_1_${item.id}`]) {
+                            this.ticketConfig[type][`default_size_1_${item.id}`] = curPart[`size_1_${item.id}`]
                         }
-                        if(this.curPart.size_2_0) {
-                            this.ticketConfig[type][`default_size_2_${item.id}`] = this.curPart[`size_2_${item.id}`]
+                        if(curPart.size_2_0 && curPart[`size_1_${item.id}`]) {
+                            this.ticketConfig[type][`default_size_2_${item.id}`] = curPart[`size_2_${item.id}`]
                         }
                     })
                 }else {
-                    if(this.curPart.size_1_0) {
-                        this.ticketConfig[type][`default_size_1_${language.id}`] = this.curPart[`size_1_${language.id}`]
+                    if(curPart.size_1_0 && curPart[`size_1_${language.id}`]) {
+                        this.ticketConfig[type][`default_size_1_${language.id}`] = curPart[`size_1_${language.id}`]
                     }
-                    if(this.curPart.size_2_0) {
-                        this.ticketConfig[type][`default_size_2_${language.id}`] = this.curPart[`size_2_${language.id}`]
+                    if(curPart.size_2_0 && curPart[`size_2_${language.id}`]) {
+                        this.ticketConfig[type][`default_size_2_${language.id}`] = curPart[`size_2_${language.id}`]
                     }
                 }
             },
@@ -206,16 +211,23 @@
                 return `font-size: ${size}px;`
             },
             sliderChangeFun(val) {
-                const {curPart} = this
-                if (!curPart) {
-                    return
+                let changeVal = ((Number(val) - Number(this.oldSliderVal)) / 100 + 1).toFixed(2)
+                if (this.curPart) {
+                    this.ticketConfig[this.curPart.type][`slider_${this.language?.id}`] = val
+                    this.partSizeChange(val, changeVal)
+                }else {
+                    this.ticketConfig.other.slider_all = val
+                    for (let type in this.ticketConfig) {
+                        if(type !== 'other') {
+                            this.partSizeChange(val, changeVal, this.ticketConfig[type])
+                        }
+                    }
                 }
+            },
+            partSizeChange(val, changeVal, curPart) {
                 const {language} = this
-                //需要处理多语言的模块
+                curPart = curPart || this.curPart
                 let langKeyList = ['meal', 'order']
-                let changeVal = Number(((Number(val - 50) / 100) + 1).toFixed(2))
-                this.ticketConfig[curPart.type][`slider_${language.id}`] = val
-
                 if (language?.code === 'all') {
                     if(curPart.size_1_0) {
                         this.ticketConfig[curPart.type].size_1_0 = curPart.default_size_1_0 * changeVal
@@ -276,12 +288,24 @@
                 }
             },
             langSelectFun(val) {
-                if(!this.curPart) {
-                    return
+                if(this.curPart) {
+                    this.selectPartFun(this.curPart.type)
+                    this.sliderValue = this.curPart[`slider_${val.id}`]
+                    this.setDefaultSizeFun(this.curPart.type, this.curPart)
+                }else {
+                    for (let type in this.ticketConfig) {
+                        if(type !== 'other') {
+                            this.setDefaultSizeFun(type, this.ticketConfig[type])
+                        }
+                    }
                 }
-                //切换语言时初始化配置（重置多语言的_defalut相关字段的值）
-                this.selectPartFun(this.curPart.type)
-                this.sliderValue = this.curPart[`slider_${val.id}`]
+            },
+            clickContainerElement() {
+                this.curPart = null
+                this.oldSliderVal = this.sliderValue = this.ticketConfig.other.slider_all
+                for (let type in this.ticketConfig) {
+                    this.setDefaultSizeFun(type, this.ticketConfig[type])
+                }
             },
         }
     }

@@ -27,11 +27,24 @@ export function printing_remove(data) {
     })
 }
 
+// TODO: 老的复制接口已废弃，请使用新的复制接口
 //复制已有商家打印方案[打印机-打印方案列表]/printing/copy/{id}
 export function printing_copy(id) {
     return request({
         url: `printing/copy/${id}`,
         method: 'post',
+    })
+}
+
+// 复制已有商家打印方案 [复制打印方案][v3.1.2] [新]
+export function printing_copy_new({id,merchantId}) {
+    return request({
+        url: 'printing/copy/new',
+        method: 'post',
+        data: {
+            id,
+            merchantId
+        }
     })
 }
 
@@ -94,3 +107,11 @@ export function order_test_print(params) {
     })
 }
 
+// 查找包含口味加料库选项名称的口味加料库及选项[打印设置][选择口味加料库] material/printing/list
+export function material_printing_list(data) {
+    return request({
+        url: 'material/printing/list',
+        method: 'post',
+        data
+    })
+}

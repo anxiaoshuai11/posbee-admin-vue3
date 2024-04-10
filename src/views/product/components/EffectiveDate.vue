@@ -1,111 +1,91 @@
 <template>
-  <Modal
-    v-model="visible"
-    :title="$t('selectEffectiveDate')"
-    size="md"
-    :confirmText="$t('confirmBtn')"
-    @confirm="updateFun"
-    @cancel="visible = false"
-  >
-    <b-row class="my-40">
-      <b-col lg="9" md="10" sm="12" class="mx-auto">
-        <div class="mb-20">{{$t('effectiveDate')}}</div>
-        <v-select
-          v-model="effect"
-          :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-          label="label"
-          :options="options"
-          :clearable="false"
-          class="w-200"
-        />
-        <flat-pickr
-          v-show="effect.value === 2"
-          v-model="effectDate"
-          class="form-control mt-20 w-200"
-          :placeholder="$t('selectTime')"
-          :config="pickrOption"
-        />
-        <div class="mt-20 color999">{{$t('publishTips')}}</div>
-      </b-col>
-    </b-row>
-    <PublishDateNow ref="PublishDate" @comfirmUpdateNow="comfirmUpdateNow" @cancelModal="cancelModal"></PublishDateNow>
-  </Modal>
+    <Modal v-model="visible" :title="$t('selectEffectiveDate')" size="md" :confirmText="$t('confirmBtn')" @confirm="updateFun" @cancel="visible = false">
+        <b-row class="my-40">
+            <b-col lg="9" md="10" sm="12" class="mx-auto">
+                <div class="mb-20">{{$t('effectiveDate')}}</div>
+                <v-select v-model="effect" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="options" :clearable="false" class="w-200" />
+                <flat-pickr v-show="effect.value === 2" v-model="effectDate" class="form-control mt-20 w-200" :placeholder="$t('selectTime')" :config="pickrOption" />
+                <div class="mt-20 color999">{{$t('publishTips')}}</div>
+            </b-col>
+        </b-row>
+        <PublishDateNow ref="PublishDate" @comfirmUpdateNow="comfirmUpdateNow" @cancelModal="cancelModal"></PublishDateNow>
+    </Modal>
 </template>
 
 <script>
-  import {mapState} from 'vuex'
-  import {publish_updates} from '@/api/modules/product'
-  import PublishDateNow from "./ConfirmEffectiveDateNow.vue"
+import { mapState } from 'vuex'
+import { publish_updates } from '@/api/modules/product'
+import PublishDateNow from "./ConfirmEffectiveDateNow.vue"
 
-  export default {
-    components:{
-      PublishDateNow
+export default {
+    components: {
+        PublishDateNow
     },
     data() {
-      this.options = [
-        {label: this.$t('ASAP'), value: 1},
-        {label: this.$t('customDate'), value: 2},
-      ]
-      const today = new TimeZoneDate();
-      const threeMonthsLater = new Date(today.getFullYear(), today.getMonth() + 3, today.getDate(), today.getHours(), today.getMinutes(), today.getSeconds())
-      this.pickrOption = {
-        enableTime: true,
-        dateFormat: 'm/d/Y h:i K',
-        allowInput: true,
-        defaultDate: Date.timeZoneNow(),
-        minDate: Date.timeZoneNow(),
-        //最大时间为当前时间 + 3个月
-        maxDate: threeMonthsLater
-      }
-      return{
-        visible: false,
-        effect: {label: this.$t('ASAP'), value: 1},
-        effectDate: Date.timeZoneNow()
-      }
+        this.options = [
+            { label: this.$t('ASAP'), value: 1 },
+            { label: this.$t('customDate'), value: 2 },
+        ]
+        const today = new TimeZoneDate();
+        const threeMonthsLater = new Date(today.getFullYear(), today.getMonth() + 3, today.getDate(), today.getHours(), today.getMinutes(), today.getSeconds())
+        this.pickrOption = {
+            enableTime: true,
+            dateFormat: 'm/d/Y h:i K',
+            allowInput: true,
+            defaultDate: Date.timeZoneNow(),
+            minDate: Date.timeZoneNow(),
+            //最大时间为当前时间 + 3个月
+            maxDate: threeMonthsLater
+        }
+        return {
+            visible: false,
+            effect: { label: this.$t('ASAP'), value: 1 },
+            effectDate: Date.timeZoneNow()
+        }
     },
     computed: {
-      ...mapState('user', ['merchantDetail']),
-      ...mapState("recommend", ['publiceTime']),
+        ...mapState('user', ['merchantDetail']),
+        ...mapState("menuList", ['publiceTime']),
     },
     methods: {
-      updateFun({hideModal,showSubmitLoading}) {
-        if(this.effect.value === 1 && this.publiceTime !== ''){
-          this.$refs.PublishDate.visible = true
-          return
+        updateFun({ hideModal, showSubmitLoading }) {
+            if (this.effect.value === 1 && this.publiceTime !== '') {
+                this.$refs.PublishDate.visible = true
+                return
+            }
+            publish_updates({
+                merchantId: this.merchantDetail.merchantId,
+                publishTime: Date.getDateTimeZone(new Date(this.effectDate).getTime()),
+                //发布类型 1:立即发布 2:定时发布
+                type: this.effect.value
+            }).then(res => {
+                hideModal()
+                showSubmitLoading(false)
+                this.$message.success()
+                this.$store.dispatch('menuList/getPubilceTime')
+            })
+        },
+        cancelModal() {
+            this.$refs.PublishDate.visible = false
+        },
+        comfirmUpdateNow() {
+            publish_updates({
+                merchantId: this.merchantDetail.merchantId,
+                publishTime: new Date(Date.now()).getTime(),
+                //发布类型 1:立即发布 2:定时发布
+                type: 1
+            }).then(res => {
+                this.$refs.PublishDate.visible = false
+                this.visible = false
+                this.$message.success()
+                this.$store.dispatch('menuList/getPubilceTime')
+            }).catch(err => {
+                // 
+                this.$message.error(this.$t('publishFailed'))
+            })
         }
-        publish_updates({
-          merchantId: this.merchantDetail.merchantId,
-          publishTime: Date.getDateTimeZone(new Date(this.effectDate).getTime()),
-          //发布类型 1:立即发布 2:定时发布
-          type: this.effect.value
-        }).then(res => {
-          hideModal()
-          showSubmitLoading(false)
-          this.$message.success()
-          this.$bus.$emit('updatePublishTime')
-        })
-      },
-      cancelModal(){
-        this.$refs.PublishDate.visible = false
-      },
-      comfirmUpdateNow(){
-        publish_updates({
-          merchantId: this.merchantDetail.merchantId,
-          publishTime: new Date(Date.now()).getTime(),
-          //发布类型 1:立即发布 2:定时发布
-          type: 1
-        }).then(res => {
-          this.$refs.PublishDate.visible = false
-          this.visible = false
-          this.$message.success()
-          this.$bus.$emit('updatePublishTime')
-        }).catch(err =>{
-          // 
-          this.$message.error(this.$t('publishFailed'))
-        })
-      }
     }
-  }
+}
 
 </script>
 

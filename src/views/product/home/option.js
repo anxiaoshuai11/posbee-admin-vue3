@@ -13,15 +13,32 @@ export const productOptions = [
     },
     list: [
       {
-        label: 'menuRecommend',
-        remark: 'template.oneStopMenuManage',
-        name: 'product-recommend'
+        label: 'storeMenuManage',
+        remark: 'template.storeMenuManage',
+        name: 'product-store',
+        menuType: 1
       },
       {
-        label: 'menuManageList',
-        remark: 'template.menuListManage',
-        name: 'product-list'
+        label: 'onlineMenuManage',
+        remark: 'template.onlineMenuManage',
+        name: 'product-online',
+        menuType: 3
       },
+      // {
+      //   label: 'menuRecommend',
+      //   remark: 'template.oneStopMenuManage',
+      //   name: 'product-recommend'
+      // },
+      {
+        label: 'charge',
+        remark: 'manageFlavorsAdditions',
+        name: 'product-charging'
+      },
+      // {
+      //   label: 'menuManageList',
+      //   remark: 'template.menuListManage',
+      //   name: 'product-list'
+      // },
       // {
       //   label:'menuIdentify',
       //   remark: 'template.menuIdentify',
@@ -36,34 +53,34 @@ export const productOptions = [
       label: 'batchActions'
     },
     list: [
-      {
-        label: 'priceChange',
-        remark: 'template.batchPriceManage',
-        popupRef: 'EditPricePopup'
-      },
-      {
-        label: 'importAndExport',
-        remark: 'template.batchExportMeal',
-        popupRef: 'ImportExportPopup'
-      },
-      {
-        label: 'taxChannge',
-        remark: 'template.batchChangeTax',
-        name: 'product-list',
-        //传参
-        params: {
-          tabIndex: 2
-        }
-      },
-      {
-        label: 'changeMealDes',
-        remark: 'template.batchChangeDes',
-        name: 'product-list',
-        //传参
-        params: {
-          tabIndex: 2
-        }
-      }
+      // {
+      //   label: 'priceChange',
+      //   remark: 'template.batchPriceManage',
+      //   popupRef: 'EditPricePopup'
+      // },
+      // {
+      //   label: 'importAndExport',
+      //   remark: 'template.batchExportMeal',
+      //   popupRef: 'ImportExportPopup'
+      // },
+      // {
+      //   label: 'taxChannge',
+      //   remark: 'template.batchChangeTax',
+      //   name: 'product-list',
+      //   //传参
+      //   params: {
+      //     tabIndex: 2
+      //   }
+      // },
+      // {
+      //   label: 'changeMealDes',
+      //   remark: 'template.batchChangeDes',
+      //   name: 'product-list',
+      //   //传参
+      //   params: {
+      //     tabIndex: 2
+      //   }
+      // }
     ]
   },
   {

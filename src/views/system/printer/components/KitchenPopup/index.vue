@@ -64,8 +64,8 @@
                 tabArr: [
                     { text: this.$t('baseConfigure')},
                     { text: this.$t('styleCongigure')},
-                    { text: this.$t('mealSelection')},
-                    { text: this.$t('dosingSelection')}
+                    // { text: this.$t('mealSelection')},
+                    // { text: this.$t('dosingSelection')}
                 ],
             }
         },
@@ -98,6 +98,8 @@
                         params.languageIds = JSON.stringify(params.languageIds)
                         params.extendJson = JSON.stringify(params.extendJson)
                         params.ticketConfig = JSON.stringify(params.ticketConfig)
+                        // 关联id置空
+                        params.assPrintingDTO = null
                         printing_update(params).then(res => {
                             this.$bus.$emit('productPrintingList')
                             this.visible = false

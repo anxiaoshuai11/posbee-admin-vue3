@@ -3,11 +3,9 @@
         <div class="w-100 d-flex justify-content-between">
             <SubTitle :title="$t('menuManageList')"></SubTitle>
             <div>
-                <b-button size="md" variant="primary"
-                    @click="ImportExport">{{ $t('importAndExport') }}
+                <b-button size="md" variant="primary" @click="ImportExport">{{ $t('importAndExport') }}
                 </b-button>
-                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" class="ml-20"
-                    @click.stop="releaseFun">
+                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" class="ml-20" @click.stop="releaseFun">
                     <div>{{ $t('publishUpdate') }} <span>{{ publiceTime }}</span></div>
                 </b-button>
             </div>
@@ -16,25 +14,19 @@
             <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" class="mt-1">
                 <template slot="right" v-if="activeIndex === 0">
                     <div class="flex-row justify-content-end flex-nowrap">
-                        <b-button @click="$refs.Menu.sortVisible = true" class="resetBtn cancel-btn py-0 h-32 d-lg-flex d-none align-items-center text-nowrap"
-                            variant="outline-primary">
+                        <b-button @click="$refs.Menu.sortVisible = true" class="resetBtn cancel-btn py-0 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">
                             {{ $t('sortManager') }}
                         </b-button>
-                        <b-button @click="deleteFun('Menu')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap"
-                            variant="outline-primary">
+                        <b-button @click="deleteFun('Menu')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">
                             {{ $t('delete') }}
                         </b-button>
-                        <b-button @click="addNewMenuFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center"
-                            variant="primary">
+                        <b-button @click="addNewMenuFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center" variant="primary">
                             <feather-icon icon="PlusIcon" size="18" />
                             <span>{{ $t('addNew') }}</span>
                         </b-button>
                         <b-dropdown right no-caret variant="outline-primary" size="sm" class="d-lg-none py-0 h-32 ml-8">
                             <template v-slot:button-content>
-                                <feather-icon
-                                    icon="ChevronDownIcon"
-                                    size="16"
-                                />
+                                <feather-icon icon="ChevronDownIcon" size="16" />
                             </template>
                             <b-dropdown-item @click="$refs.Menu.sortVisible = true">{{ $t('sortManager') }}</b-dropdown-item>
                             <b-dropdown-divider></b-dropdown-divider>
@@ -44,23 +36,17 @@
                 </template>
                 <template slot="right" v-if="activeIndex === 1">
                     <div class="flex-row justify-content-end flex-nowrap">
-                        <b-button @click="updateChannelFun('Group')" class="resetBtn cancel-btn py-0 h-32 d-lg-flex d-none align-items-center text-nowrap"
-                            variant="outline-primary">{{ $t('updateOrdering') }}
+                        <b-button @click="updateChannelFun('Group')" class="resetBtn cancel-btn py-0 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">{{ $t('updateOrdering') }}
                         </b-button>
-                        <b-button @click="deleteFun('Group')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap"
-                            variant="outline-primary">{{ $t('delete') }}
+                        <b-button @click="deleteFun('Group')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">{{ $t('delete') }}
                         </b-button>
-                        <b-button @click="addMenuGroupFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center d-lg-flex d-none"
-                            variant="primary">
+                        <b-button @click="addMenuGroupFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center d-lg-flex d-none" variant="primary">
                             <feather-icon icon="PlusIcon" size="18" />
                             <span>{{ $t('addNewMenuGroup') }}</span>
                         </b-button>
                         <b-dropdown right no-caret variant="outline-primary" size="sm" class="d-lg-none py-0 h-32 ml-8">
                             <template v-slot:button-content>
-                                <feather-icon
-                                    icon="ChevronDownIcon"
-                                    size="16"
-                                />
+                                <feather-icon icon="ChevronDownIcon" size="16" />
                             </template>
                             <b-dropdown-item @click="updateChannelFun('Group')">{{ $t('updateOrdering') }}</b-dropdown-item>
                             <b-dropdown-divider></b-dropdown-divider>
@@ -70,27 +56,20 @@
                 </template>
                 <template slot="right" v-if="activeIndex === 2">
                     <div class="flex-row justify-content-end flex-nowrap">
-                        <b-button @click="editTaxFun('Meal')" class="resetBtn cancel-btn py-0 h-32 d-lg-flex d-none align-items-center text-nowrap"
-                            variant="outline-primary">
+                        <b-button @click="editTaxFun('Meal')" class="resetBtn cancel-btn py-0 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">
                             {{ $t('taxChannge') }}
                         </b-button>
-                        <b-button @click="editDescriptionFun('Meal')" class="resetBtn cancel-btn py-0 h-32 ml-20 d-lg-flex d-none align-items-center text-nowrap"
-                            variant="outline-primary">
+                        <b-button @click="editDescriptionFun('Meal')" class="resetBtn cancel-btn py-0 h-32 ml-20 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">
                             {{ $t('updateDes') }}
                         </b-button>
-                        <b-button @click="deleteFun('Meal')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap"
-                            variant="outline-primary">{{ $t('delete') }}
+                        <b-button @click="deleteFun('Meal')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">{{ $t('delete') }}
                         </b-button>
-                        <b-button @click="addMealFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center d-lg-flex d-none"
-                            variant="primary">
+                        <b-button @click="addMealFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center d-lg-flex d-none" variant="primary">
                             <span>{{ $t('addNewMeal') }}</span>
                         </b-button>
                         <b-dropdown right no-caret variant="outline-primary" size="sm" class="d-lg-none py-0 h-32 ml-8">
                             <template v-slot:button-content>
-                                <feather-icon
-                                    icon="ChevronDownIcon"
-                                    size="16"
-                                />
+                                <feather-icon icon="ChevronDownIcon" size="16" />
                             </template>
                             <b-dropdown-item @click="editTaxFun('Meal')">{{ $t('taxChannge') }}</b-dropdown-item>
                             <b-dropdown-item @click="editDescriptionFun('Meal')">{{ $t('updateDes') }}</b-dropdown-item>
@@ -101,20 +80,15 @@
                 </template>
                 <template slot="right" v-if="activeIndex === 3">
                     <div class="flex-row justify-content-end flex-nowrap">
-                        <b-button @click="deleteFun('Charging')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap"
-                            variant="outline-primary">{{ $t('delete') }}
+                        <b-button @click="deleteFun('Charging')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">{{ $t('delete') }}
                         </b-button>
-                        <b-button @click="addChargingFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center d-lg-flex d-none"
-                            variant="primary">
+                        <b-button @click="addChargingFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center d-lg-flex d-none" variant="primary">
                             <feather-icon icon="PlusIcon" size="18" />
                             <span>{{ $t('addModifier') }}</span>
                         </b-button>
                         <b-dropdown right no-caret variant="outline-primary" size="sm" class="d-lg-none py-0 h-32 ml-8">
                             <template v-slot:button-content>
-                                <feather-icon
-                                    icon="ChevronDownIcon"
-                                    size="16"
-                                />
+                                <feather-icon icon="ChevronDownIcon" size="16" />
                             </template>
                             <b-dropdown-item @click="deleteFun('Charging')">{{ $t('delete') }}</b-dropdown-item>
                         </b-dropdown>
@@ -191,13 +165,13 @@ export default {
     created() {
         this.activeIndex = this.$route.params?.tabIndex
     },
-    mounted() {
-        this.getPubilceTime()
-        this.$bus.$on('updatePublishTime', this.getPubilceTime)
-    },
-    beforeDestroy() {
-        this.$bus.$off('updatePublishTime')
-    },
+    // mounted() {
+    //     this.getPubilceTime()
+    //     this.$bus.$on('updatePublishTime', this.getPubilceTime)
+    // },
+    // beforeDestroy() {
+    //     this.$bus.$off('updatePublishTime')
+    // },
     methods: {
         ...mapActions('recommend', ['getPubilceTime']),
         // 进出口

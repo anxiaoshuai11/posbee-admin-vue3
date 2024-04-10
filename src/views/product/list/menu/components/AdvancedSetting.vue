@@ -4,36 +4,29 @@
         <div class="line"></div>
         <div class="px-40">
             <LineTitle :title="$t('saleClass')" class="mt-40 mb-20 menuPopupPos" id="menuSales"></LineTitle>
-            <v-select class="mt-24 w-280" v-model="salesClassId" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                label="name" :clearable="false" :options="salesclassOptions" :placeholder="$t('selectScale')"
-                @input="salesChangeFun" />
+            <v-select class="mt-24 w-280" v-model="salesClassId" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="name" :clearable="false" :options="salesclassOptions" :placeholder="$t('selectScale')" @input="salesChangeFun" />
             <LineTitle :title="$t('sellTime')" class="mt-40 mb-20 menuPopupPos" id="menuSalesTime"></LineTitle>
             <div class="d-flex mt-28">
-                <b-form-radio v-for="item in timeOptions" v-model="salesTimeType" class="mr-20" name="menu-time"
-                    :value="item.value" :key="item.value" @change="saleTimeChange">
+                <b-form-radio v-for="item in timeOptions" v-model="salesTimeType" class="mr-20" name="menu-time" :value="item.value" :key="item.value" @change="saleTimeChange">
                     {{ item.text }}
                 </b-form-radio>
             </div>
             <b-row class="m-0 p-0" v-if="salesTimeType === 2 && timeTable.length">
                 <b-col lg="6" md="10" sm="12" class="p-0">
-                    <TimeTable :showPrice="false" v-show="timeTable.length" :tableData="timeTable" @edit="editTimeFun"
-                        @delete="deleteTimeFun"></TimeTable>
+                    <TimeTable :showPrice="false" v-show="timeTable.length" :tableData="timeTable" @edit="editTimeFun" @delete="deleteTimeFun"></TimeTable>
                 </b-col>
             </b-row>
             <LineTitle :title="$t('printerRelated')" class="mt-40 mb-20 menuPopupPos" id="menuPrint"></LineTitle>
             <div class="font-medium-1 my-32">{{ $t('hideMoidiferPrice') }}</div>
-            <b-form-radio class="mt-20" v-for="item in hidePrintOptions" v-model="materialPriceHideEnable"
-                name="menu-print-indep" :value="item.value" :key="item.value">
+            <b-form-radio class="mt-20" v-for="item in hidePrintOptions" v-model="materialPriceHideEnable" name="menu-print-indep" :value="item.value" :key="item.value">
                 {{ item.text }}
             </b-form-radio>
             <div class="font-medium-1 my-32">{{ $t('printerReceipts') }}</div>
-            <b-form-checkbox class="mt-20" v-for="item in kitchenCheckBox" v-model="printerNums" :value="item.id"
-                @change="kitchenCheckChange">
+            <b-form-checkbox class="mt-20" v-for="item in kitchenCheckBox" v-model="printerNums" :value="item.id" @change="kitchenCheckChange">
                 {{ item.name }}
             </b-form-checkbox>
         </div>
-        <AddTimeModal ref="AddTimeModal" :showPrice="false" :availableType.sync="availableType" :modalTitle="modalTitle"
-            @cancel="timeModalCancelFun" :timeTable.sync="timeTable"></AddTimeModal>
+        <AddTimeModal ref="AddTimeModal" :showPrice="false" :availableType.sync="availableType" :modalTitle="modalTitle" @cancel="timeModalCancelFun" :timeTable.sync="timeTable"></AddTimeModal>
         <ActionsModal ref="ActionsModal" @onSuccess="getSalesClass"></ActionsModal>
     </div>
 </template>
@@ -128,7 +121,7 @@ export default {
         initData(newVal) {
             if (newVal.salesTime) {
 
-                let obj =  JSON.parse(newVal.salesTime) instanceof Object ? JSON.parse(newVal.salesTime) : {}
+                let obj = JSON.parse(newVal.salesTime) instanceof Object ? JSON.parse(newVal.salesTime) : {}
                 this.availableType = obj.availableType
 
                 this.timeTable = obj.list
@@ -193,7 +186,7 @@ export default {
                     })
                     this.kitchenCheckBox = res
                     resolve(res)
-                }).catch(err =>{
+                }).catch(err => {
                     reject(err)
                 })
             })

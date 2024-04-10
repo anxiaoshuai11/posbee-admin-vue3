@@ -61,7 +61,7 @@
                         this[name] = this.$options.data()[name]
                     })
                 }
-            }
+            },
         },
         methods: {
             closePopup() {
@@ -76,7 +76,7 @@
                 this.exportLoading = true
 
                 menu_product_export(merchantId).then(response => {
-                    exportFileFun(response, 'Menu_export.xlsx')
+                    exportFileFun(response, `Menu_export_${this.merchantDetail.merchantName}.xlsx`)
                     this.exportLoading = false
                 }).catch(err => {
                     this.exportLoading = false

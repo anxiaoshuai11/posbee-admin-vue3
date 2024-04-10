@@ -13,7 +13,7 @@
 </template>
 
 <script>
-
+import * as XLSX from 'xlsx/dist/xlsx.full.min.js';
 export default {
     data() {
         return {
@@ -68,7 +68,7 @@ export default {
                     for (var i = 0; i < length; i++) {
                         binary += String.fromCharCode(bytes[i]);
                     }
-                    var XLSX = require('xlsx')
+                    // var XLSX = require('xlsx')
                     if (rABS) {
                         wb = XLSX.read(btoa(fixdata(binary)), {
                             //手动转化
@@ -86,8 +86,8 @@ export default {
                     let zh_json = {}
                     let en_json = {}
                     outdata.forEach((item, index) => {
-                        zh_json[String(item.A).trim()] = item.B?.trim()  // A列为key  B列为中文
-                        en_json[String(item.A).trim()] = item.C?.trim()  // A列为key  C列为英文
+                        zh_json[String(item.A).trim()] = item.B ? item.B.trim() : "" // A列为key  B列为中文
+                        en_json[String(item.A).trim()] = item.C ? item.C.trim() : ""  // A列为key  C列为英文
                     })
 
 
@@ -105,7 +105,7 @@ export default {
                         let find = false
                         if(zh_json[name]){
                             find = true
-                                               
+
                             if(!zh_json[name][name_key]){
                                 zh_json[name][name_key] = JSON.parse(JSON.stringify(json_child[key]))
                             }
@@ -117,7 +117,7 @@ export default {
                             zh_json[name] = {}
                             zh_json[name][name_key] = JSON.parse(JSON.stringify(json_child[key]))
                         }
-                        
+
                     }
                     console.log('中文====',JSON.stringify(zh_json));
 
@@ -135,7 +135,7 @@ export default {
                         let find = false
                         if(en_json[name]){
                             find = true
-                                               
+
                             if(!en_json[name][name_key]){
                                 en_json[name][name_key] = JSON.parse(JSON.stringify(json_child2[key]))
                             }
@@ -147,7 +147,7 @@ export default {
                             en_json[name] = {}
                             en_json[name][name_key] = JSON.parse(JSON.stringify(json_child2[key]))
                         }
-                        
+
                     }
 
                     console.log('英文======',JSON.stringify(en_json));
