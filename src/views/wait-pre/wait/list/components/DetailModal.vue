@@ -132,7 +132,7 @@ export default {
             //订单状态
             orderStatusOption: [
                 { label: this.$t('allStates'), value: "" },
-                { label: this.$t('hasReserved'), value: "1" },
+                { label: this.$t('havaApplied'), value: "1" },
                 { label: this.$t('seated'), value: "6" },
                 { label: this.$t('missd'), value: "9" },
                 { label: this.$t('merchantCanceled'), value: "2" },
