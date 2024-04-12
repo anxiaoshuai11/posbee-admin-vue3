@@ -144,7 +144,7 @@
                 if (hourStr.length === 1) {
                     this.hour = `0${this.hour}`
                 }
-                if (hourStr.length === 0 || Number(this.hour) > 12) {
+                if (hourStr.length === 0 || Number(this.hour) > 12 ||Number(this.hour) === 0) {
                     this.hour = `12`
                 }
                 if (minuteStr.length === 1) {
