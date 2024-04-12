@@ -237,6 +237,7 @@ export default {
                 // 递归处理子菜单列表
                 if (newItem.childMenuList && newItem.childMenuList.length > 0) {
                     newItem.childMenuList = this.recursionList(newItem.childMenuList)
+                    newItem.check = newItem.childMenuList.filter(val=>val.check).length ===  newItem.childMenuList.length
                 }
                 return newItem
             })
@@ -278,8 +279,10 @@ export default {
         },
         // 移除餐品分组列表
         removeMealGroupingList(id) {
+            // 深拷贝分组列表，避免影响到原数据
+            const mealGroupingList = JSON.parse(JSON.stringify(this.mealGroupingList))
             // 删除一级并一同删除二级
-            this.mealGroupingList = this.mealGroupingList
+            this.mealGroupingList = mealGroupingList
                 .map((item) => {
                     // 删除一级并一同删除二级
                     item.childMenuList = item.childMenuList
