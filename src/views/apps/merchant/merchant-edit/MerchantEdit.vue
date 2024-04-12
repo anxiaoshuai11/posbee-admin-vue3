@@ -257,10 +257,10 @@ export default {
                 }
                 this.curTimeZone = Number(res.timeZone)
                 if(res.businessTimeType) this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType === res.businessTimeType)
-                if (this.form.businessTime.length) {
+                if (res.businessTimeType == 1 &&this.form.businessTime.length) {
                     this.setDayAvailableTimeVO(JSON.parse(res.businessTime))
                 }
-                if (res.businessTimeList.hasOwnProperty('1')) {
+                if (res.businessTimeType == 2 &&res.businessTimeList.hasOwnProperty('1')) {
                     this.setWeekAvailableTimeVO(res.businessTimeList)
                 }
             })
