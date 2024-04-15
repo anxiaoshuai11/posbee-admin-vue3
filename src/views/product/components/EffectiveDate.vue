@@ -53,6 +53,9 @@ export default {
                 this.$refs.PublishDate.visible = true
                 return
             }
+            if (this.effect.value === 1 && this.publiceTime === '') {
+                this.effectDate = Date.now()
+            }
             publish_updates({
                 merchantId: this.merchantDetail.merchantId,
                 publishTime: Date.getDateTimeZone(new Date(this.effectDate).getTime()),
