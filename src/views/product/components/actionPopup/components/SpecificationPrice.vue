@@ -97,16 +97,12 @@ export default {
             sizeList: [
                 { name: 'Small', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 } },
             ],
-            deleteList: []
         }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         mealSpecificationList() {
-            return [
-                ...this.deleteList,
-                ...this.sizeList
-            ]
+            return this.sizeList
         },
     },
     created() {
@@ -127,7 +123,8 @@ export default {
         },
         sizeList: {
             handler(newVal) {
-                newVal.forEach(item => {
+                newVal.forEach((item, index) => {
+                    item.sort = index + 1
                     // 检查每个元素的 repertoryTypeObj 是否存在，并更新 repertoryType
                     if (item.repertoryTypeObj && item.repertoryTypeObj.value) {
                         item.repertoryType = item.repertoryTypeObj.value;
@@ -150,18 +147,11 @@ export default {
         //添加规格
         addSpecFun() {
             this.sizeList.push(
-                { name: '', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 } },
+                { name: '', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 }, materialList: [], sort: this.sizeList.length + 1 },
             )
         },
         //删除规格
         deleteSpecFun(val, index) {
-            if (val.id) {
-                this.deleteList.push({
-                    ...val,
-                    isDelete: 1
-                })
-
-            }
             this.sizeList.splice(index, 1)
         },
         handleInput(item, key) {

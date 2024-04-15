@@ -138,15 +138,15 @@ export default {
                 let { menuId, ...baseForm } = this.$refs.BaseSetting.baseForm
 
                 //规格售价+口味加料
-                const useMaterialAssList = this.$refs.Charging.useMaterialAssList
+                let mealSpecificationList = this.$refs.Charging.useMaterialAssList
                 const switchSpec = this.$refs.Charging.switchSpec ? 1 : 0
                 if (!switchSpec) {
-                    useMaterialAssList.map((item) => {
-                        item.materialList = useMaterialAssList[0].materialList
+                    mealSpecificationList.map((item) => {
+                        item.materialList = mealSpecificationList[0].materialList
                     })
                 }
                 if (actionPopup.copy) {
-                    useMaterialAssList.map((item) => {
+                    mealSpecificationList.map((item) => {
                         item.materialList.map((mater) => {
                             mater.assId = null
                         })
@@ -161,7 +161,7 @@ export default {
                     assMealDTO: {
                         channelIds,
                         materilalAddList: [],
-                        mealSpecificationList: useMaterialAssList,
+                        mealSpecificationList,
                         menuId,
                         //menuPId,
                     },
@@ -223,7 +223,7 @@ export default {
         },
         getSizeForm(sizeForm) {
             //规格售价
-            const sizeList = JSON.parse(JSON.stringify(sizeForm)).filter(item => !item.isDelete)
+            const sizeList = JSON.parse(JSON.stringify(sizeForm))
             this.specificationList = sizeList.map(obj => {
                 if (obj.price) obj.price *= 100
                 if (!obj.materialList) obj.materialList = []

@@ -5,13 +5,13 @@
             <div class="color333 font-weight-bolder font-medium-4">
                 {{$t('modifier')}}
             </div>
-            <div class="color333 font-weight-bolder font-medium-1" v-show="specificationList.length > 1">
+            <div class="color333 font-weight-bolder font-medium-1" v-show="useMaterialAssList.length > 1">
                 {{$t('chargingContactSpecification')}}
                 <b-form-checkbox class="ml-8" v-model="switchSpec" name="check-button" switch inline />
             </div>
         </div>
         <div class="size-tabs" v-show="switchSpec">
-            <div class="tab" :class="{active:tabIndex === index}" v-for="(item,index) in specificationList" :key="index" @click="tabIndex = index">
+            <div class="tab" :class="{active:tabIndex === index}" v-for="(item,index) in useMaterialAssList" :key="index" @click="tabIndex = index">
                 {{item.name}}
             </div>
         </div>
@@ -30,7 +30,7 @@
         <b-button class="px-40" variant="outline-primary" @click="openAddChargin">
             {{ $t('addModifierGroup') }}
         </b-button>
-        <AddChargingModal ref="AddChargingModal" :sortList.sync="currentList" :deleteList.sync="deleteList" @addMaterial="addMaterial"></AddChargingModal>
+        <AddChargingModal ref="AddChargingModal" :sortList.sync="currentList" @addMaterial="addMaterial"></AddChargingModal>
     </div>
 </template>
 
@@ -70,8 +70,6 @@ export default {
             sortList: [],
             //当前表格数据
             currentList: [],
-            //保存“删除”的默认数据
-            deleteList: [],
             tableColumns: [
                 { key: 'sort', label: '' },
                 { key: 'name', label: i18n.t('chargeName') },
@@ -89,43 +87,46 @@ export default {
             this.initMealSpecificationList = mealSpecificationList
             this.switchSpec = specificationMaterialEnable ? true : false
         },
-        specificationList(newVal) {
-            const list = JSON.parse(JSON.stringify(newVal))
-
-            this.useMaterialAssList = list.map((spec) => {
-                spec.materialList = spec.materialList.map((item, index) => {
-                    let optionListText = item.optionList?.map(obj => {
-                        return `${obj.name}($${Number(obj.price) / 100})`
-                    }).join('、')
-                    return {
-                        ...item,
-                        optionListText,
-                        optionSetting: this.setOptionSetting(item),
-                        name: item.materialName,
-                        id: item.materialId,
-                        materialId: item.materialId,
-                        sort: index + 1
-                    }
+        specificationList: {
+            handler(newVal) {
+                const list = JSON.parse(JSON.stringify(newVal))
+                if (!list.length) {
+                    this.useMaterialAssList = []
+                    this.sortList = []
+                    return
+                }
+                this.useMaterialAssList = list.map((spec) => {
+                    spec.materialList = spec.materialList.map((item, index) => {
+                        let optionListText = item.optionList?.map(obj => {
+                            return `${obj.name}($${Number(obj.price) / 100})`
+                        }).join('、')
+                        return {
+                            ...item,
+                            optionListText,
+                            optionSetting: this.setOptionSetting(item),
+                            name: item.materialName,
+                            id: item.materialId,
+                            materialId: item.materialId,
+                            sort: index + 1
+                        }
+                    })
+                    return spec
                 })
-                return spec
-            })
-            this.sortList = this.useMaterialAssList[0].materialList
+                this.sortList = this.useMaterialAssList[0].materialList
+            },
+            deep: true
         },
         useMaterialAssList(newVal) {
 
         },
         tabIndex: {//规格tab切换
             handler(newVal) {
-                this.sortList = this.useMaterialAssList[newVal].materialList.filter(item => !item.isDelete)
-                this.deleteList = this.useMaterialAssList[newVal].materialList.filter(item => item.isDelete)
+                this.sortList = this.useMaterialAssList[newVal].materialList
             }
         },
         sortList: {//添加和假删的口味加料
             handler(newVal) {
-                this.useMaterialAssList[this.tabIndex].materialList = [
-                    ...newVal,
-                    // ...this.deleteList
-                ]
+                if (newVal.length) this.useMaterialAssList[this.tabIndex].materialList = newVal
             }
         },
         switchSpec: {//添加和假删的口味加料
@@ -149,16 +150,6 @@ export default {
             Object.assign(this.$data, this.$options.data())
         },
         deleteFun(val, index) {
-            //如果有assId，表示是服务器下发，需要修改isDelete
-            if (val.assId) {
-                //判断数组中是否已经存在
-                if (!this.deleteList.some(item => item.materialId === val.materialId)) {
-                    this.deleteList.push({
-                        ...val,
-                        isDelete: 1
-                    })
-                }
-            }
             this.sortList.splice(index, 1)
             this.sortList.map((item, index) => item.sort = index + 1)
         },
@@ -169,8 +160,6 @@ export default {
 
         //添加口味加料库
         addMaterial(selectedList) {
-            this.deleteList = [] //清空被删除数组
-
             selectedList.map((newObj) => { newObj.optionSetting = this.setOptionSetting(newObj) })
             //下发多规格：initMealSpecificationList；
             //当前规格：useMaterialAssList[tabIndex]
@@ -182,7 +171,6 @@ export default {
             if (SpecId) {
                 let targetSpec = []
                 let targetMater = []
-                let delObjlist = []
                 targetSpec = this.initMealSpecificationList.find(item => item.id === SpecId);
                 targetMater = targetSpec.materialList
 
@@ -193,18 +181,7 @@ export default {
                         }
                     })
                 })
-                delObjlist = targetMater.filter(item => !selectedList.some(newObj => item.materialId === newObj.materialId))
-                //获取被删除的口味
-                delObjlist.map(delObj => {
-                    this.deleteList.push({
-                        ...delObj,
-                        isDelete: 1
-                    })
-                })
             }
-
-
-
             this.sortList = selectedList
             this.sortList.map((item, index) => item.sort = index + 1)
         },
