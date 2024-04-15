@@ -257,7 +257,11 @@ export const ticketLogic = {
         sliderChangeFun(val) {
             const {curPart, language} = this
             let changeVal = ((Number(val) - Number(this.oldSliderVal)) / 100 + 1).toFixed(2)
-            if (this.curPart) {
+            if (curPart) {
+                if(curPart.type === 'meal.note') {
+                    this.partSizeChange(val, changeVal)
+                    return
+                }
                 //积分抵现部分diy===en
                 if(curPart.type === 'expense' && ['diy', 'en'].includes(language.code)) {
                     this.enDiyLanguageList.map(item => {
