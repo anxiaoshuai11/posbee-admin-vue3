@@ -11,10 +11,8 @@
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(header,5)">{{ $t('inputDefaultLang')
-                                    }}</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(header,5)">{{ $t('empty')
-                                    }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleReset(header,5)">{{ $t('inputDefaultLang') }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(header,5)">{{ $t('empty') }}</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>

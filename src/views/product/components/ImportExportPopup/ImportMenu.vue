@@ -8,7 +8,7 @@
                         </PDragUpload>
                         <div class="mt-40">
                             <span class="color999">{{ $t('accordTempleteImport') }}</span>
-                            <a href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/3.0/Menu_template.xlsx">{{
+                            <a href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/v3.1.10/Menu_template.xlsx">{{
                                     $t('downExcelTemplete') }}</a>
                         </div>
                         <b-button class="px-40 mt-90" variant="primary" :disabled="nextDisabled" @click="importAndGo">

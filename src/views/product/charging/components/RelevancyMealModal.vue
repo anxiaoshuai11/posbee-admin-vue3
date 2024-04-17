@@ -290,9 +290,10 @@ export default {
             const newMeal = []
             meal.forEach((item) => {
                 item.mealSpecificationList.forEach((spec) => {
+                    let price = spec.name ? Number(spec.price) / 100 + '/' + spec.name : Number(spec.price) / 100
                     newMeal.push({
                         ...spec,
-                        price: Number(spec.price) / 100 + '/' + spec.name,
+                        price,
                         mealId: item.mealId,
                         menuId: item.menuId,
                         name: item.name,
