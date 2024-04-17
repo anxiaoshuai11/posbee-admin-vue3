@@ -7,13 +7,13 @@
         <b-row class="mx-0" style="padding-left: 26px">
             <b-col lg="12" md="12" sm="12">
                 <b-table ref="dragTable" class="w-100 mt-20 mb-0" :items="sizeList" responsive="lg" :borderless="true" :fields="priceColumns" show-empty primary-key="id" :empty-text="$t('tableNoData')">
-                    <template #cell(sort)="{ item }">
+                    <template #cell(sort)="{ item }" v-if="sizeList.length > 1">
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-12" />
                     </template>
-                    <template v-slot:head(name)="data">
+                    <template v-slot:head(name)="data" v-if="sizeList.length > 1">
                         <span class="star">{{ data.label }}</span>
                     </template>
-                    <template #cell(name)="{ item,index }">
+                    <template #cell(name)="{ item,index }" v-if="sizeList.length > 1">
                         <validation-provider #default="{ errors,invalid }" :name="$t('mealStrate')+index" :rules="{ required: true }">
                             <b-form-input maxlength=" 50" v-model="item.name" :placeholder="$t('sizePlaceholder')" />
                             <span v-if="invalid && errors[0]" class="danger-text">{{langReplace($t('cannotEmpty'), $t('mealStrate'))}}</span>
@@ -73,27 +73,22 @@ export default {
             { text: i18n.t('variantsPrice'), value: 2 },
             { text: i18n.t('timePrice'), value: 3 }
         ]
-
+        this.defaultColumns = [
+            { key: 'sort', label: '', thClass: 'custom-table-thead', tdClass: 'p-0' },
+            { key: 'name', label: i18n.t('mealStrate'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
+            { key: 'price', label: i18n.t('cost'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
+            { key: 'repertoryType', label: i18n.t('inventory'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
+            { key: 'repertoryNum', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
+            { key: 'actions', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
+        ]
         return {
-            //实际列表
             tableColumns: [],
-            priceColumns: [
-                //选项标题
-                { key: 'sort', label: '', thClass: 'custom-table-thead', tdClass: 'p-0' },
-                { key: 'name', label: i18n.t('mealStrate'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
-                { key: 'price', label: i18n.t('cost'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
-                { key: 'repertoryType', label: i18n.t('inventory'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
-                { key: 'repertoryNum', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
-                //操作
-                { key: 'actions', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
-            ],
-            //库存选项
+            priceColumns: [...this.defaultColumns],
             repertoryOptions: [
                 { label: i18n.t('haveAndNolimit'), value: 1 },
                 { label: i18n.t('haveAndLimit'), value: 2 },
                 { label: i18n.t('outOfStock'), value: 3 }
             ],
-            //规格数组
             sizeList: [
                 { name: 'Small', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 } },
             ],
@@ -130,6 +125,13 @@ export default {
                         item.repertoryType = item.repertoryTypeObj.value;
                     }
                 });
+                if(newVal.length === 1) {
+                    this.priceColumns = this.defaultColumns.filter(item => {
+                        return !['sort', 'name'].includes(item.key)
+                    })
+                }else {
+                    this.priceColumns = [...this.defaultColumns]
+                }
             },
             deep: true
         },

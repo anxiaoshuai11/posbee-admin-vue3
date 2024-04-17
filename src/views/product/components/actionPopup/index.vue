@@ -115,8 +115,8 @@ export default {
                 let errScrollId = []
                 Object.keys(errObj).forEach(key => {
                     if (errObj[key].length) {
-                        if (/\d$/.test(key)) { // 使用正则表达式检查字符串是否以数字结尾  
-                            key = key.slice(0, -1); // 如果是，则删除最后一位  
+                        if (/\d$/.test(key)) { // 使用正则表达式检查字符串是否以数字结尾
+                            key = key.slice(0, -1); // 如果是，则删除最后一位
                         }
                         errScrollId.push(key)
                     }
@@ -151,6 +151,10 @@ export default {
                             mater.assId = null
                         })
                     })
+                }
+
+                if(mealSpecificationList.length === 1) {
+                    mealSpecificationList[0].name = ""
                 }
 
                 //点餐渠道
@@ -189,7 +193,7 @@ export default {
             meal_create(params).then(res => {
                 this.$store.dispatch('menuList/getGroupsList')
                 this.$store.dispatch('mealList/getMealList')
-                this.$store.dispatch('mealList/getMealNotaxCount')//获取未设置税的餐品数量 
+                this.$store.dispatch('mealList/getMealNotaxCount')//获取未设置税的餐品数量
                 showSubmitLoading(false)
                 this.$message.success()
                 this.cancelFun()
