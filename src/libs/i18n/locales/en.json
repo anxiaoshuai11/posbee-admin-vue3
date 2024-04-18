@@ -258,6 +258,7 @@
   "add": "Add",
   "customerContacts": "Customer Information",
   "startConversation": "Start Conversation",
+  "contacts": "",
   "enterYourMessage": "Enter your message",
   "upload": "Upload",
   "merchantInformation": "Location Information",
@@ -1356,6 +1357,7 @@
   "onlineShowSettings": "Display settings（Online）",
   "onlineShowSetting1": "Display non-selling times online（Unable to order）",
   "onlineShowSetting2": "Prefix Name(Displayed in Online Orders and Receipt Printing)",
+  "use": "",
   "start": "Starts with",
   "end": "Ends with",
   "mealEmpty": "No items",
@@ -1453,6 +1455,12 @@
   "chargingContactSpecification": "Customize modifier groups based on different sizes.",
   "scaleCannotEmpty": "Party Tag cannot be empty",
   "confirmDelMenu": "Confirm to delete this menu?",
+  "marketing": "",
+  "setShopMaxout": "",
+  "groupSending": "",
+  "SendSMSNotifications": "",
+  "scanOrderOnline": "Scan to order online",
+  "codeDownload": "QR code download",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
@@ -1496,7 +1504,8 @@
     "receiptdes": "Please enter receipt description",
     "copyWritingContent": "Please enter content",
     "mealNameSearch": "Item Name",
-    "selectGroup": "Please select a Category"
+    "selectGroup": "Please select a Category",
+    "itemNamePosKitchenNameSearch": ""
   },
   "confirm": {
     "signIn": "Confirm Check-In",
@@ -1673,6 +1682,5 @@
   "input": {
     "voicePhoneNumber": "Phone Number",
     "phoneNumber": "Phone Number"
-  },
-  "scaleCannotEmpty": "Party Tag cannot be empty"
+  }
 }
