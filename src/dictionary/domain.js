@@ -15,9 +15,5 @@ export const domainNameList = [
     {
         env: 'pre',
         origin: 'https://pre.zbs.fronttab.com'
-    },
-    {
-        env: 'production',
-        origin: 'https://prod.zbs.fronttab.com'
     }
 ]
