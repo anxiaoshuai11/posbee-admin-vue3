@@ -1,0 +1,114 @@
+<template>
+    <el-dialog :title="$t('scanOrderOnline')" center :show-close="false" :visible.sync="visible" width="350px">
+        <div class="content-box">
+            <div id="qrcode" class="code"></div>
+            <div id="qrcode-download" class="code-download"></div>
+        </div>
+        <div class="footer">
+            <el-button @click="downLoadQR">{{$t('codeDownload')}}</el-button>
+        </div>
+    </el-dialog>
+</template>
+
+<script>
+import QRCode from "qrcodejs2";
+import { mapState } from "vuex";
+import { domainNameList } from '@/dictionary/domain'
+export default {
+    props: {
+        url: {
+            type: String,
+            default: ''
+        }
+    },
+    data() {
+        return {
+            visible: false,
+            url: '',
+            qrcode: null
+        }
+    },
+    computed: {
+        ...mapState("user", ["merchantDetail"]),
+    },
+    watch: {
+        visible: {
+            handler(newVal) {
+                if (newVal) {
+                    this.$nextTick(() => {
+                        this.getCode()
+                    })
+                }
+            }
+        }
+    },
+    mounted() {
+        console.log("process.env.NODE_ENV", process.env.NODE_ENV);
+        console.log("domainNameList", domainNameList);
+        let base = 'www.fronteats.com'
+        if (process.env.NODE_ENV !== 'production') {
+            let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
+            if (obj) {
+                base = obj.origin
+            }
+        }
+        this.url = `${base}/product/pos/home/home?mid=${this.merchantDetail.mid}`;
+    },
+    methods: {
+        getCode() {
+            console.log("url", this.url);
+            if (this.qrcode) return
+            this.qrcode = new QRCode(document.getElementById('qrcode'), {
+                text: this.url,
+                width: 200,
+                height: 200,
+                colorDark: '#000000',
+                colorLight: '#ffffff'
+            });
+            new QRCode(document.getElementById('qrcode-download'), {
+                text: this.url,
+                width: 400,
+                height: 400,
+                colorDark: '#000000',
+                colorLight: '#ffffff'
+            });
+        },
+        downLoadQR() {
+            const qrcode = document.getElementById('qrcode-download')
+            const canvas = qrcode.querySelector('canvas')
+            const imgUrl = canvas.toDataURL('image/jpeg', 1.0)
+            const a = document.createElement('a')
+            a.href = imgUrl
+            a.download = `${this.merchantDetail.merchantName}(Online).png`
+            a.click()
+            this.visible = false
+        }
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+.content-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    .code {
+        width: 200px;
+        height: 200px;
+    }
+    .code-download {
+        position: fixed;
+        top: -500px;
+    }
+    .text {
+        margin-top: 30px;
+    }
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+}
+</style>

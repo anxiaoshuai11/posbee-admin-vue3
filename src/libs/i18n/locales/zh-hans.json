@@ -1455,6 +1455,12 @@
     "chargingContactSpecification": "根据规格设置不同的口味加料组",
     "scaleCannotEmpty": "规模前缀不能为空",
     "confirmDelMenu": "确认要将该菜单删除？",
+    "marketing": "营销",
+    "setShopMaxout": "设置店铺满减",
+    "groupSending": "短信群发",
+    "SendSMSNotifications": "批量发送短信通知",
+    "scanOrderOnline": "扫码线上点餐",
+    "codeDownload": "二维码下载",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
