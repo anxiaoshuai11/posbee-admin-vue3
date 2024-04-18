@@ -43,10 +43,12 @@ export default {
         }
     },
     mounted() {
-        let base = 'https://prod.zbs.fronttab.com'
-        let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
-        if (obj) {
-            base = obj.origin
+        let base = 'https://www.fronteats.com'
+        if (process.env.NODE_ENV !== 'production') {
+            let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
+            if (obj) {
+                base = obj.origin
+            }
         }
         this.url = `${base}/product/pos/home/home?mid=${this.merchantDetail.mid}`;
     },
