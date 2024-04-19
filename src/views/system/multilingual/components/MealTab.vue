@@ -5,16 +5,14 @@
                 <th v-for="(header, index) in  tableColumns" :key="index" class="color999">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="table-middle align-middle">{{ header.name }}</div>
-                        <div v-if="![$t('defalutContent'), $t('tableKitchenName')].includes(header.name)">
+                        <div v-if="!defaultTableColumns.includes(header.name)">
                             <el-dropdown trigger="click">
                                 <span class="el-dropdown-link">
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(header,3)">{{ $t('inputDefaultLang')
-                                    }}</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(header,3)">{{ $t('empty')
-                                    }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleReset(header,3)">{{ $t('inputDefaultLang') }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(header,3)">{{ $t('empty') }}</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>
@@ -30,7 +28,7 @@
                  -->
                 <b-tr v-for="(item, index) in  tableData" :key="item.keyId">
                     <template v-for="(header, index) in  tableColumns">
-                        <td v-if="![$t('defalutContent'), $t('tableKitchenName')].includes(header.name)">
+                        <td v-if="!defaultTableColumns.includes(header.name)">
                             <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
                                 rules="max:100">
                                 <b-form-input v-model="item[header.id]" class="widthandBreak"
@@ -96,6 +94,9 @@ export default {
     computed: {
         ...mapState('user', ['userInfo']),
         ...mapState('system', ['list', 'queryParams']),
+        defaultTableColumns() {
+            return [this.$t('defalutContent'), this.$t('tableKitchenName')]
+        }
     },
     watch: {
         list(res) {

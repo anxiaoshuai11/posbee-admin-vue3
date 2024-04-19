@@ -5,16 +5,14 @@
                 <th v-for="(header, index) in  tableColumns" :key="index" class="color999">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="table-middle align-middle">{{ header.name }}</div>
-                        <div v-if="header.name !== $t('defalutContent')">
+                        <div v-if="!defaultTableColumns.includes(header.name)">
                             <el-dropdown trigger="click">
                                 <span class="el-dropdown-link">
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(header,6)">{{ $t('inputDefaultLang')
-                                    }}</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(header,6)">{{ $t('empty')
-                                    }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleReset(header,6)">{{ $t('inputDefaultLang') }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(header,6)">{{ $t('empty') }}</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>
@@ -25,20 +23,26 @@
                 <template v-for="item in  tableData">
                     <template>
                         <tr>
-                            <template v-for="(header, index) in  tableColumns">
-                                <td v-if="header.name !== $t('defalutContent')">
+                            <template v-for="(header) in  tableColumns">
+                                <td v-if="!defaultTableColumns.includes(header.name)">
                                     <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
                                         rules="max:100">
                                         <b-form-input v-model="item[header.id]" :id="item[header.id]" class="widthandBreak"
-                                            @blur="onKeyup(item, header, invalid, item.optionName ? 7 : 6)">
+                                            @blur="onKeyup(item, header, invalid, item.type)">
                                         </b-form-input>
                                         <small class="text-danger">{{ errors[0] }}</small>
                                     </validation-provider>
                                 </td>
+                                <td v-else-if="header.key === 'kitchenName'" class="d-flex widthandBreak">
+                                    <div v-if="[11, 12].includes(item.type)">{{ item.kitchenName }}</div>
+                                </td>
                                 <td v-else>
                                     <div class="d-flex widthandBreak">
-                                        <span :class="spanClassFun(item)">{{ item.optionName ? item.optionName : item.name }}</span>
-                                        <el-popover width="200" v-if="item.paths.length !== 0" placement="top"
+                                        <span :class="spanClassFun(item)">
+                                            <span v-if="item.type === 6">{{ item.name }}</span>
+                                            <span v-if="item.type === 7">{{ item.optionName }}</span>
+                                        </span>
+                                        <el-popover width="200" v-if="item.paths.length !== 0 && [6,7].includes(item.type)" placement="top"
                                             trigger="hover">
                                             <h6 class="pt-1">{{ langReplace($t('showRelatedMeal'),
                                                 String(item.paths.length)) }}</h6>
@@ -83,7 +87,10 @@ export default {
     watch: {
         list(res) {
             this.showTable = false
-            this.tableColumns = [{ name: this.$t('defalutContent'), key: 'menuNamme' }].concat(JSON.parse(JSON.stringify(res)));
+            this.tableColumns = [
+                { name: this.$t('defalutContent'), key: 'menuNamme' },
+                { name: this.$t('tableKitchenName'), key: 'kitchenName' },
+            ].concat(JSON.parse(JSON.stringify(res)));
             setTimeout(() => {
                 this.showTable = true
             }, 100);
@@ -92,6 +99,9 @@ export default {
     computed: {
         ...mapState('user', ['userInfo']),
         ...mapState('system', ['list', 'queryParams']),
+        defaultTableColumns() {
+            return [this.$t('defalutContent'), this.$t('tableKitchenName')]
+        }
     },
     mounted() {
         this.getTableColumn()
@@ -115,6 +125,7 @@ export default {
                     this.totalRows = res.total
                     let h_group = this.grouded(this.tableColumns, 'id')
                     let tableList = []
+
                     res.list.forEach(item =>{
                         let obj = {}
                         for (let key in h_group) {
@@ -123,14 +134,15 @@ export default {
                         obj.name = item.name // 口味加料库
                         obj.optionName = item.optionName // 口味加料选项
                         obj.keyId = item.optionId ? item.optionId : item.id
-                        obj.paths = item.paths 
+                        obj.paths = item.paths
+                        obj.kitchenName = item.kitchenName
+                        obj.type = item.type
                         item.languageList.forEach(a =>{
                             obj[String(a.languageId)] = a.value;
                             obj[String(`${a.languageId}_id`)] = a.id
                         })
                         tableList.push(obj)
                     })
-
                     this.tableData = tableList
 
                 }
