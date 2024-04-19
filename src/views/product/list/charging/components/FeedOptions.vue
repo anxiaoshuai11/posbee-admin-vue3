@@ -16,6 +16,12 @@
                     hover
                     :empty-text="$t('tableNoData')"
                 >
+                    <template v-slot:head(kitchenName)>
+                        <div class="d-flex" style="min-width: 10rem;">
+                            <span class="mr-1">{{ $t('tableKitchenName') }}</span>
+                            <div id="kitchen-name-tip" class="popover-icon position-relative"></div>
+                        </div>
+                    </template>
                     <template #cell(sort)="{ item }">
                         <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
                     </template>
@@ -30,6 +36,17 @@
                         />
                         <small class="text-danger">{{ errors[0] }}</small>
                       </validation-provider>
+                    </template>
+                    <template #cell(kitchenName)="{ item }">
+                        <validation-provider #default="{ errors }">
+                            <b-form-input
+                                    v-model="item.kitchenName"
+                                    maxlength="100"
+                                    @change="(val) => updateOptionName(val, item.key)"
+                                    :placeholder="$t('inputKitchenName')"
+                            />
+                            <small class="text-danger">{{ errors[0] }}</small>
+                        </validation-provider>
                     </template>
                     <template #cell(price)="{ item }">
                         <b-input-group prepend="$" append="" class="input-group-merge">
@@ -51,6 +68,13 @@
                 </b-table>
             </b-col>
         </b-row>
+        <b-popover
+            target="kitchen-name-tip"
+            triggers="hover"
+            placement="top"
+        >
+            <div>{{$t('kitchenDisplayName')}}</div>
+        </b-popover>
         <b-button class="px-40" variant="outline-primary" @click="addNewFun">
             {{ $t('addOption') }}
         </b-button>
@@ -76,6 +100,7 @@ export default {
         this.tableColumns = [
             { key: 'sort', label: '' },
             { key: 'name', label: i18n.t('option') },
+            { key: 'kitchenName', label: i18n.t('tableKitchenName') },
             { key: 'price', label: i18n.t('cost') },
             { key: 'actions', label: i18n.t('actions') },
         ]
@@ -99,6 +124,7 @@ export default {
                         price: parseInt(Number(item.price) * 100),
                         materialId: this.actionPopup?.id || null,
                         name: item.name,
+                        kitchenName: item.kitchenName || "",
                         key: item.key,
                         sort,
                     }

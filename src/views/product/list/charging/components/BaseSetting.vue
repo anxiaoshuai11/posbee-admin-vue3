@@ -11,23 +11,16 @@
                 </b-form-group>
             </b-col>
         </b-row>
-        <!--        <b-row>-->
-        <!--            <b-col lg="4" md="6" sm="12">-->
-        <!--                <b-form-group :label="$t('posName')">-->
-        <!--                    <b-form-input v-model="baseForm.posName" maxlength="100" :placeholder="$t('displayPOSName')"/>-->
-        <!--                </b-form-group>-->
-        <!--            </b-col>-->
-        <!--        </b-row>-->
-        <!--        <b-row>-->
-        <!--            <b-col lg="12" md="12" sm="12">-->
-        <!--                <b-form-group :label="$t('posBtnColor')">-->
-        <!--                    <el-color-picker-->
-        <!--                        v-model="baseForm.posButtonColor"-->
-        <!--                        popper-class="colorPicker">-->
-        <!--                    </el-color-picker>-->
-        <!--                </b-form-group>-->
-        <!--            </b-col>-->
-        <!--        </b-row>-->
+        <b-row>
+            <b-col lg="4" md="6" sm="12">
+                <b-form-group class="form-group-required" :label="$t('kitchenName')">
+                    <validation-provider #default="{ errors }" :name="$t('kitchenName')">
+                        <b-form-input v-model="baseForm.kitchenName" maxlength="100" :placeholder="$t('kitchenDisplayName')" />
+                        <small class="text-danger">{{ errors[0] }}</small>
+                    </validation-provider>
+                </b-form-group>
+            </b-col>
+        </b-row>
     </div>
 </template>
 
@@ -37,16 +30,14 @@ export default {
     props: {
         initData: {
             type: Object,
-            default: () => {
-            }
+            default: () => {}
         }
     },
     data() {
         return {
             baseForm: {
                 name: '',
-                posButtonColor: '#695AFF',
-                posName: ''
+                kitchenName: null
             },
         }
     },
