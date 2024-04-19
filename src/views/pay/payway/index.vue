@@ -2,30 +2,68 @@
     <div class="default-card p-40 p-xs-28">
         <LineTitle :title="$t('onlinePayWay')"></LineTitle>
         <ul class="mt-1">
-            <b-media v-for="(item, index) in channelList" :key="index" tag="li" class="email-media-list-item" vertical-align="center">
-                <template v-slot:aside>
-                    <b-form-checkbox v-model="item.enable" :value="1" :unchecked-value="0"
-                        :disabled="item.paymentChannelId === 2 && item.onlineTransactionFeeEnable !== 1" />
-                </template>
+            <div v-for="(item, index) in channelList" :key="index" class="email-media-list-item">
+                <b-media tag="li" vertical-align="center">
+                    <template v-slot:aside>
+                        <b-form-checkbox v-model="item.enable" :value="1" :unchecked-value="0"
+                            :disabled="item.paymentChannelId === 2 && item.onlineTransactionFeeEnable !== 1" />
+                    </template>
 
-                <div v-if="item.paymentChannelId === 1">
-                    <h5 class="mt-0 mb-1">{{ item.payChannelName }}</h5>
-                    <p class="mb-0 color999">
-                       {{$t('template.payInStoreContent')}}
-                    </p>
-                </div>
-                <div class="d-flex justify-content-between align-items-center" :class="{ 'mt-24' : item.onlineTransactionFeeEnable ? 'mt-24' : ''}" v-if="item.paymentChannelId === 2">
-                    <div>
+                    <div v-if="item.paymentChannelId === 1">
                         <h5 class="mt-0 mb-1">{{ item.payChannelName }}</h5>
-                        <p class="mb-0 colorFF3A3A" v-if="item.onlineTransactionFeeEnable !== 1">
-                           {{ $t('template.payInCardConent') }}
+                        <p class="mb-0 color999">
+                        {{$t('template.payInStoreContent')}}
                         </p>
                     </div>
-                    <div @click="visible = true" style="cursor: pointer;">
-                        <i class="el-icon-service color695AFF"></i>
+                    <div class="d-flex justify-content-between align-items-center" :class="{ 'mt-24' : item.onlineTransactionFeeEnable ? 'mt-24' : ''}" v-if="item.paymentChannelId === 2">
+                        <div>
+                            <h5 class="mt-0 mb-1">{{ item.payChannelName }}</h5>
+                            <p class="mb-0 colorFF3A3A" v-if="item.onlineTransactionFeeEnable !== 1">
+                            {{ $t('template.payInCardConent') }}
+                            </p>
+                        </div>
+                        <div @click="visible = true" style="cursor: pointer;">
+                            <i class="el-icon-service color695AFF"></i>
+                        </div>
                     </div>
+                </b-media>
+                <div v-if="item.enable" class="d-flex align-items-center selected-box">
+                        <span>{{$t('usageScenarioSelection')}}</span>
+                        <div class="channel-box">
+                            <span class="mr-8">{{$t('pickup')}}</span>
+                            <el-switch
+                                v-model="item.pickupEnable"
+                                active-color="#13ce66"
+                                inactive-color="#ff4949"
+                                :active-value="1"
+                                :inactive-value="0"
+                            >
+                            </el-switch>
+                        </div>
+                        <div class="channel-box">
+                            <span class="mr-8">{{$t('carPickUp')}}</span>
+                            <el-switch
+                                v-model="item.driveThruEnable"
+                                active-color="#13ce66"
+                                inactive-color="#ff4949"
+                                :active-value="1"
+                                :inactive-value="0"
+                            >
+                            </el-switch>
+                        </div>
+                        <div class="channel-box">
+                            <span class="mr-8">{{$t('delivery')}}</span>
+                            <el-switch
+                                v-model="item.deliveryEnable"
+                                active-color="#13ce66"
+                                inactive-color="#ff4949"
+                                :active-value="1"
+                                :inactive-value="0"
+                            >
+                            </el-switch>
+                        </div>
                 </div>
-            </b-media>
+            </div>
 
         </ul>
         <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
@@ -62,8 +100,28 @@ export default {
             cardPointSwitchDisabled: true,
             visible: false,
             channelList: [
-                { enable: 0, extent: null, merchantId: null, payChannelName: this.$t('storePay'), paymentChannelId: 1, type: 1 },
-                { enable: 0, extent: null, merchantId: null, payChannelName: this.$t('cardPoint'), paymentChannelId: 2, type: 1 }
+                { 
+                    enable: 0, 
+                    extent: null, 
+                    merchantId: null, 
+                    payChannelName: this.$t('storePay'), 
+                    paymentChannelId: 1, 
+                    type: 1,
+                    pickupEnable: 0,
+                    driveThruEnable: 0,
+                    deliveryEnable: 0 
+                },
+                { 
+                    enable: 0, 
+                    extent: null, 
+                    merchantId: null, 
+                    payChannelName: this.$t('cardPoint'), 
+                    paymentChannelId: 2, 
+                    type: 1,
+                    pickupEnable: 0,
+                    driveThruEnable: 0,
+                    deliveryEnable: 0  
+                }
             ],
             serviceMobile: ''
 
@@ -110,7 +168,6 @@ export default {
     padding: 20px;
     width: 100%;
     max-width: 56rem;
-    height: 7.62rem;
     &:nth-child(2){
         border-top: none;
     }
@@ -126,6 +183,15 @@ ul {
 
 .el-icon-service {
     font-size: 2rem;
+}
+.selected-box {
+    margin-left: 38px;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #f7f7f7;
+    .channel-box {
+        margin-left: 50px;
+    }
 }
 </style>
   
