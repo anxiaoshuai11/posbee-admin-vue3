@@ -153,7 +153,7 @@ export default {
                     })
                 }
 
-                if(mealSpecificationList.length === 1) {
+                if (mealSpecificationList.length === 1) {
                     mealSpecificationList[0].name = ""
                 }
 
@@ -230,7 +230,6 @@ export default {
             const sizeList = JSON.parse(JSON.stringify(sizeForm))
             this.specificationList = sizeList.map(obj => {
                 if (obj.price) obj.price *= 100
-                if (!obj.materialList) obj.materialList = []
                 const { repertoryTypeObj, ...rest } = obj; // 使用解构赋值来排除属性
                 return rest; // 返回剩余的属性组成的对象
             });

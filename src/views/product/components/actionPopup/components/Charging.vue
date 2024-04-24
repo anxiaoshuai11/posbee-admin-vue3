@@ -88,14 +88,19 @@ export default {
             this.switchSpec = specificationMaterialEnable ? true : false
         },
         specificationList: {
-            handler(newVal) {
-                const list = JSON.parse(JSON.stringify(newVal))
+            handler(newVal) {//对比新数组和useMaterialAssList，如果元素的fid相同，将useMaterialAssList中的materialList给新数组的对象
+                let list = JSON.parse(JSON.stringify(newVal))
                 if (!list.length) {
                     this.useMaterialAssList = []
                     this.sortList = []
                     return
                 }
-                this.useMaterialAssList = list.map((spec) => {
+                list.forEach((spec) => {
+                    this.useMaterialAssList.map((item) => {
+                        if (spec.fid === item.fid) spec.materialList = item.materialList
+                    })
+                })
+                this.useMaterialAssList = list.map(spec => {
                     spec.materialList = spec.materialList.map((item, index) => {
                         let optionListText = item.optionList?.map(obj => {
                             return `${obj.name}($${Number(obj.price) / 100})`
@@ -104,7 +109,7 @@ export default {
                             ...item,
                             optionListText,
                             optionSetting: this.setOptionSetting(item),
-                            name: item.materialName,
+                            name: item.materialName || item.name,
                             id: item.materialId,
                             materialId: item.materialId,
                             sort: index + 1
@@ -112,7 +117,7 @@ export default {
                     })
                     return spec
                 })
-                this.sortList = this.useMaterialAssList[0].materialList
+                this.sortList = this.useMaterialAssList[this.tabIndex].materialList
             },
             deep: true
         },
@@ -126,7 +131,7 @@ export default {
         },
         sortList: {//添加和假删的口味加料
             handler(newVal) {
-                if (newVal.length) this.useMaterialAssList[this.tabIndex].materialList = newVal
+                this.useMaterialAssList[this.tabIndex].materialList = newVal
             }
         },
         switchSpec: {//添加和假删的口味加料
