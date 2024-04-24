@@ -55,6 +55,14 @@ export function report_sale_point(data) {
     })
 }
 
+export function report_sale_coupon(data) {
+    return request({
+        url: 'report/sale/coupon',
+        method: 'post',
+        data,
+    })
+}
+
 //获取税-报表 /report/sale/tax
 export function report_sale_tax(data) {
     return request({
