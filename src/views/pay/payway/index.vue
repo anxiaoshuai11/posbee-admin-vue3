@@ -34,7 +34,6 @@
                             <el-switch
                                 v-model="item.pickupEnable"
                                 active-color="#13ce66"
-                                inactive-color="#ff4949"
                                 :active-value="1"
                                 :inactive-value="0"
                             >
@@ -45,7 +44,6 @@
                             <el-switch
                                 v-model="item.driveThruEnable"
                                 active-color="#13ce66"
-                                inactive-color="#ff4949"
                                 :active-value="1"
                                 :inactive-value="0"
                             >
@@ -56,7 +54,6 @@
                             <el-switch
                                 v-model="item.deliveryEnable"
                                 active-color="#13ce66"
-                                inactive-color="#ff4949"
                                 :active-value="1"
                                 :inactive-value="0"
                             >
