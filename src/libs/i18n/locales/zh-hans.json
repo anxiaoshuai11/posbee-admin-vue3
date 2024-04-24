@@ -1710,5 +1710,10 @@
     "input": {
         "voicePhoneNumber": "请输入语音电话",
         "phoneNumber": "请输入电话"
-    }
+    },
+    "printingMethod": "打印方式",
+    "printOrderCombined": "整单打印（餐品合并显示）",
+    "printOrderPreLine": "整单打印（餐品一份一行）",
+    "printIndividualDishOrder": "单品打印（一菜一单）",
+    "printIndividualItemOrder": "单品打印（一份一单）"
 }

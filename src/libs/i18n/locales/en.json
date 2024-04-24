@@ -1710,5 +1710,10 @@
   "input": {
     "voicePhoneNumber": "Phone Number",
     "phoneNumber": "Phone Number"
-  }
+  },
+  "printingMethod": "Printing method",
+  "printOrderCombined": "Print entire order (items combined)",
+  "printOrderPreLine": "Print entire order (one item per line)",
+  "printIndividualDishOrder": "Print individual items (one dish per order)",
+  "printIndividualItemOrder": " Print individual items (one item per order)"
 }
