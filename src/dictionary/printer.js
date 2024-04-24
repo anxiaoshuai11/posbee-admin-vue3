@@ -147,4 +147,14 @@ export const kitchenPageSizeOptions = [
 export const tagPageSizeOptions = [
     {label: "2 1/4'' X 1 1/4''"}
 ]
+export function printMethodOptionFun () {
+    return  [
+        {label: i18n.t('printOrderCombined'), value: 1},
+        {label: i18n.t('printOrderPreLine'), value: 2},
+        //原来的只开单品打印
+        {label: i18n.t('printIndividualDishOrder'), value: 3},
+        //原来的一菜一单
+        {label: i18n.t('printIndividualItemOrder'), value: 4},
+    ]
+}
 
