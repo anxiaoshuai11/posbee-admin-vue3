@@ -3,6 +3,7 @@
         style="background-color: #ffffff"
         :visible.sync="visible"
         :title="sliderTitle"
+        :confirm-button-text="confirmButtonText"
         @confirm="submitFun"
     >
         <b-row class="d-flex justify-content-center mt-12">
@@ -67,12 +68,16 @@
                     // { text: this.$t('mealSelection')},
                     // { text: this.$t('dosingSelection')}
                 ],
+                isCreate: false
             }
         },
         computed: {
             ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail', 'defaultActiveIndex']),
             sliderTitle() {
                 return this.schemeDetail?.name || ''
+            },
+            confirmButtonText() {
+                return this.isCreate ? this.$t('saveAndSetPrintRange') : this.$t('save')
             }
         },
         watch: {
@@ -81,6 +86,7 @@
                     return
                 }
                 this.activeIndex = this.defaultActiveIndex
+                this.isCreate = !!this.defaultActiveIndex
                 if(this.schemeId) {
                     this.$store.dispatch('printer/printingDetail').then(() => {
                         this.$refs['BaseSetting'].resetData()
@@ -104,6 +110,7 @@
                             this.$bus.$emit('productPrintingList')
                             this.visible = false
                             this.$message.success()
+                            this.$emit('confirm', this.isCreate, this.schemeDetail)
                         })
                     })
                 })

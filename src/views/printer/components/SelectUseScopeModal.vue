@@ -1,6 +1,6 @@
 <template>
     <Modal v-model="visible" :title="$t('setPrintRange')" @confirm="confirm" @cancel="visible = false">
-        <h2 class="mt-12">{{ item.name }}</h2>
+        <h2 class="mt-12">{{ printDets.name }}</h2>
         <Tabs :tabs="tabList" :active-index.sync="active"></Tabs>
         <!-- 餐品 -->
         <template v-if="active === 0">
@@ -179,8 +179,8 @@ export default {
             this.$emit('confirm', assPrintingDTO)
             this.visible = false
         },
-        open(item) {
-            this.item = item
+        open(printDets, isSelectAll) {
+            this.printDets = printDets
 
             // 重置数据
             this.mealGroupingList = []
@@ -191,8 +191,16 @@ export default {
             //打开弹框
             this.visible = true
 
+            this.initData(printDets, isSelectAll)
+        },
+        // 初始化数据 主要处理异步任务
+        async initData(printDets, isSelectAll) {
             // 获取打印详情
-            this.getPrintingDetail(item.id)
+            await this.getPrintingDetail(printDets.id)
+
+            if (isSelectAll) {
+                this.selectAllGroups()
+            }
         },
         // 获取打印详情
         async getPrintingDetail(id) {
@@ -219,11 +227,32 @@ export default {
                 this.loading = false
             }
         },
+        // 全选所有分组
+        selectAllGroups() {
+            this.getMealGroupingData().then(() => {
+                // 处理数据为全选格式
+                this.mealGroupingList = this.meaGrouping.map(item => {
+                    const newItem = {...item}
+                    newItem.childMenuList = newItem.childMenuList.flatMap(val => {
+                        const newVal = {...val, id: val.menuId}
+                        const childMenuList = newVal.childMenuList.map(child => ({...child, isShow: false, id: child.menuId}))
+                        newVal.isShow = true
+                        delete newVal.childMenuList
+                        return [newVal, ...childMenuList]
+                    })
+                    return newItem
+                })
+                this.activeName = this.mealGroupingList[0]?.id
+            })
+            this.getFlavorGroupingData().then(() => {
+                this.flavorGroupingList = this.flavorGrouping
+            })
+        },
         // 修改打印机适用范围
         updatePrint(assPrintingDTO) {
             const data = {
                 assPrintingDTO,
-                id: this.item.id,
+                id: this.printDets.id,
                 merchantId: this.merchantDetail.merchantId,
             }
             return new Promise((resolve, reject) => {
@@ -278,7 +307,7 @@ export default {
             // 打开口味加料分组弹框
             this.$refs.selectTasteGroupingModal.open()
 
-            // 获取餐品分组数据
+            // 获取口味加料分组数据
             this.getFlavorGroupingData()
         },
         // 打开添加口味加料选项弹框
@@ -289,7 +318,6 @@ export default {
         mealGroupConfirm(mealGroupingList) {
             // 修改分组列表
             this.mealGroupingList = mealGroupingList
-            console.log("🚀 ~ mealGroupConfirm ~ this.mealGroupingList:", this.mealGroupingList)
             // 将选中的tab设置为第一个
             this.activeName = this.filterMealGroupList[0]?.id
         },
