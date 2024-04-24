@@ -187,7 +187,6 @@ export default {
             })
             this.groupOption = []
             this.setGroupOption(res)
-            console.log("this.groupOption", this.groupOption);
         },
         //添加分组
         createGroup(obj) {
