@@ -97,7 +97,9 @@ export default {
             visible: false,
             tableData: [],
             tableChecked: [],
-            keyword: ''
+            keyword: '',
+            selectedList: [],
+            unchangedList: []
         }
     },
     computed: {
@@ -127,7 +129,7 @@ export default {
                 this.visible = false
                 return
             }
-            await this.searchFun()
+            await this.getListAjax()
             this.tableChecked = this.sortList.map(item => {
                 return item.id
             })
@@ -140,13 +142,8 @@ export default {
             })
         },
         tableChecked(newVal, oldVal) {
-            if (!newVal.length) {
-                this.selectedList = []
-                return
-            }
             this.selectedList = newVal.map((id) => {
                 const obj = this.tableData.find((item) => item.id === id)
-                obj.materialId = obj.id
                 return obj
             })
 
@@ -154,11 +151,10 @@ export default {
     },
     methods: {
         submitFun() {
-            console.log("this.selectedList", this.selectedList);
-            this.$emit('addMaterial', this.selectedList)
+            this.$emit('addMaterial', this.unchangedList.concat(this.selectedList))
             this.visible = false
         },
-        searchFun() {
+        getListAjax() {
             return new Promise((resolve, reject) => {
                 material_all({
                     merchantId: this.merchantDetail.merchantId,
@@ -169,6 +165,7 @@ export default {
                             option.price = Number(option.price)
                             return `${option.name}($${option.price / 100})`
                         }).join('、')
+                        item.materialId = item.id
                         return item
                     })
                     resolve()
@@ -176,6 +173,14 @@ export default {
                     reject(err)
                 })
             })
+        },
+        async searchFun() {
+            await this.getListAjax()
+            this.unchangedList = this.sortList.filter(item => !this.tableData.some(obj => item.id === obj.id));
+            setTimeout(() => {
+                this.tableChecked = this.sortList.filter(item => this.tableData.some(obj => item.id === obj.id)).map(obj => obj.id);
+            }, 300);
+
         },
         //点击行时选择
         handleSelectRow(items) {

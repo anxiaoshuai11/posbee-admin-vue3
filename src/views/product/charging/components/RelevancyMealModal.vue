@@ -210,7 +210,7 @@ export default {
                 }
                 const res = await meal_others_change_list(data)
                 // 保存一份原始的接口数据，用于确认事件中筛选出选中的规格
-                if (this.menuId === null) {
+                if (this.menuId === null && this.searchText === '') {
                     this.originMealList = res
                 }
                 // 对餐品列表进行处理，需要按照规格进行显示
