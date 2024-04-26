@@ -122,6 +122,18 @@ export function checkChange(parentChecks, childChecks) {
     return { checked, indeterminate }
 }
 
+//随机生成字符串
+export function getRandomKey(num) {
+	let captcha = '';
+	const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+	const charLength = chars.length;
+
+	for (let i = 0; i < num; i++) {
+	  captcha += chars.charAt(Math.floor(Math.random() * charLength));
+	}
+	return captcha
+}
+
 /**
  * 找到数组中的最小值和最大值（基于指定键）
  * @param array - 需要查找的数组

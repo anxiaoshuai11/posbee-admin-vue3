@@ -1109,6 +1109,8 @@
   "incoSuccessAndlogin": "Registration successful, please log in.",
   "viewDetails": "View Details",
   "editRemark": "Edit Notes",
+  "addPayinfo": "Add payment method",
+  "editPayinfo":"Edit payment method",
   "pointRemarks": "After turning off the loyalty points function, customers will not be able to see the entrance of the points function in the “Me” interface. The points acquiring, redeeming, and other related functions will be hidden and cannot be used.",
   "peopleRangeErrorText1": "The minimum value of the population range for [{xx}] cannot be empty.",
   "peopleRangeErrorText2": "There are negative values in the population range for [{xx}].",
