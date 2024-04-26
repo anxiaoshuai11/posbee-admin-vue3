@@ -437,14 +437,16 @@ export default {
         tableDataChange(list, changeItem) {
             // 找到改变项在选中列表中的索引
             const index = this.menuList.findIndex(item => item.id === changeItem.id)
-
+            
+            const newMenuList = [...this.menuList]
             // 找到相同的餐品就删除
             if (index !== -1) {
-                this.menuList.splice(index, 1)
+                newMenuList.splice(index, 1)
             } else {
                 // 没有找到相同的餐品,那么就添加
-                this.menuList.push(changeItem)
+                newMenuList.push(changeItem)
             }
+            this.menuList = newMenuList
 
             // 更新分组状态
             this.updateGroups(this.filterMeals, changeItem)
