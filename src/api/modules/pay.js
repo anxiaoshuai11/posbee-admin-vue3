@@ -21,6 +21,14 @@ export function payment_channel_Enable(data) {
     })
 }
 
+export function get_payment_list(params) {
+	return request({
+		url: 'payment/setting/settle/payment',
+		method: 'GET',
+		params
+	})
+}
+
 // =============================================================税&其他费用
 
 // 获取 税&其他费用 相关设置

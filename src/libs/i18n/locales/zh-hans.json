@@ -1475,6 +1475,8 @@
     "quantitySent": "已发送数量",
     "membershipScope": "会员范围",
     "failNum": "失败数量",
+    "addPayinfo": "添加支付方式",
+    "editPayinfo": "管理支付方式",
     "submit": "提交",
     "messageNum": "条短信",
     "sendMsgCtrl": "短信群发管理",
