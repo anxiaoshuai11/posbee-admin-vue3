@@ -407,7 +407,7 @@ export default {
     .table td {
         word-wrap: break-word;
         min-width: 60px;
-        max-width: 200px;
+        max-width: 240px;
     }
     thead tr th {
         border-top: none !important;
