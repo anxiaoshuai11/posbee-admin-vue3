@@ -6,6 +6,10 @@
                 <v-select v-model="effect" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="options" :clearable="false" class="w-200" />
                 <flat-pickr v-show="effect.value === 2" v-model="effectDate" class="form-control mt-20 w-200" :placeholder="$t('selectTime')" :config="pickrOption" />
                 <div class="mt-20 color999">{{$t('publishTips')}}</div>
+                <div class="d-flex align-item-center mt-20" v-if="$route.name === 'product-store'">
+                    <b-form-checkbox v-model="syncOnlineOrderEnable" />
+                    <span>{{$t('publishToOnline')}}</span>
+                </div>
             </b-col>
         </b-row>
         <PublishDateNow ref="PublishDate" @comfirmUpdateNow="comfirmUpdateNow" @cancelModal="cancelModal"></PublishDateNow>
@@ -40,12 +44,20 @@ export default {
         return {
             visible: false,
             effect: { label: this.$t('ASAP'), value: 1 },
-            effectDate: Date.timeZoneNow()
+            effectDate: Date.timeZoneNow(),
+            syncOnlineOrderEnable: true
         }
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState("menuList", ['publiceTime']),
+    },
+    watch: {
+        visible: {
+            handler(newVal) {
+                // if (newVal) this.syncOnlineOrderEnable = true
+            }
+        }
     },
     methods: {
         updateFun({ hideModal, showSubmitLoading }) {
@@ -56,12 +68,14 @@ export default {
             if (this.effect.value === 1 && this.publiceTime === '') {
                 this.effectDate = Date.now()
             }
-            publish_updates({
+            const params = {
                 merchantId: this.merchantDetail.merchantId,
                 publishTime: Date.getDateTimeZone(new Date(this.effectDate).getTime()),
                 //发布类型 1:立即发布 2:定时发布
-                type: this.effect.value
-            }).then(res => {
+                type: this.effect.value,
+            }
+            if (this.$route.name === 'product-store') params.syncOnlineOrderEnable = this.syncOnlineOrderEnable ? 1 : 0 //是否发布至OnlineOrder
+            publish_updates(params).then(res => {
                 hideModal()
                 showSubmitLoading(false)
                 this.$message.success()
@@ -72,12 +86,14 @@ export default {
             this.$refs.PublishDate.visible = false
         },
         comfirmUpdateNow() {
-            publish_updates({
+            const params = {
                 merchantId: this.merchantDetail.merchantId,
                 publishTime: new Date(Date.now()).getTime(),
                 //发布类型 1:立即发布 2:定时发布
-                type: 1
-            }).then(res => {
+                type: 1,
+            }
+            if (this.$route.name === 'product-store') params.syncOnlineOrderEnable = this.syncOnlineOrderEnable ? 1 : 0 //是否发布至OnlineOrder
+            publish_updates(params).then(res => {
                 this.$refs.PublishDate.visible = false
                 this.visible = false
                 this.$message.success()

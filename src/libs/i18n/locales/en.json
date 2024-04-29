@@ -1480,7 +1480,7 @@
   "submit": "Submit",
   "messageNum": "Text Messages",
   "sendMsgCtrl": "Bulk SMS Management",
-  "sendMsgContent": "Will resend this message to [xxx]. Confirm sending?",
+  "sendMsgContent": "Will resend this message to [{xxx}]. Confirm sending?",
   "failedPart": "Resend Failed",
   "printingMethod": "Printing method",
   "printOrderCombined": "Print entire order (items combined)",
@@ -1489,8 +1489,21 @@
   "printIndividualItemOrder": "Print individual items (one item per order)",
   "failedPartSend": "Retry Failed Sends",
   "saveAndSetPrintRange": "Save and Set Print Range",
-  "sendDate": "",
-  "totalObj": "",
+  "sendDate": "Send Date",
+  "totalObj": "{xxx} Items",
+  "sendTimeWarn": "Please enter the scheduled send time.",
+  "contentWarn": "Please enter SMS content.",
+  "couponOrderTip": "Number of orders with coupons (including cancellations and refunds)",
+  "couponNumTip": "Total coupon usage",
+  "discountAmountTip": "Total discount amount from coupon usage (including cancellations and refunds)",
+  "underLineOrder": "",
+  "havePoint": "With Points",
+  "noPoint": "No points",
+  "publishToOnline": "Publish to Online",
+  "SendImmediately": "Send immediately",
+  "TimedTransmission": "Timed transmission",
+  "addPayinfo": "Add payment method",
+  "editPayinfo": "Manage Payment Methods",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
@@ -1712,10 +1725,5 @@
   "input": {
     "voicePhoneNumber": "Phone Number",
     "phoneNumber": "Phone Number"
-  },
-  "printingMethod": "Printing method",
-  "printOrderCombined": "Print entire order (items combined)",
-  "printOrderPreLine": "Print entire order (one item per line)",
-  "printIndividualDishOrder": "Print individual items (one dish per order)",
-  "printIndividualItemOrder": " Print individual items (one item per order)"
+  }
 }

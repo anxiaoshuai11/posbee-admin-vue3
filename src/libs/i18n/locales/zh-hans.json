@@ -1491,6 +1491,19 @@
     "saveAndSetPrintRange": "保存并设置打印范围",
     "sendDate": "发送日期",
     "totalObj": "总共{xxx}个项目",
+    "sendTimeWarn": "请输入定时时间",
+    "contentWarn": "请输入短信内容",
+    "couponOrderTip": "使用优惠券的订单数量（含取消、退款订单）",
+    "couponNumTip": "当前优惠券使用总量",
+    "discountAmountTip": "使用优惠券的减免金额合计（含取消、退款订单）",
+    "underLineOrder": "线下点餐",
+    "havePoint": "有积分",
+    "noPoint": "无积分",
+    "publishToOnline": "发布 至Online Order",
+    "SendImmediately": "立即发送",
+    "TimedTransmission": "定时发送",
+    "addPayinfo": "添加支付方式",
+    "editPayinfo": "管理支付方式",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -1712,10 +1725,5 @@
     "input": {
         "voicePhoneNumber": "请输入语音电话",
         "phoneNumber": "请输入电话"
-    },
-    "printingMethod": "打印方式",
-    "printOrderCombined": "整单打印（餐品合并显示）",
-    "printOrderPreLine": "整单打印（餐品一份一行）",
-    "printIndividualDishOrder": "单品打印（一菜一单）",
-    "printIndividualItemOrder": "单品打印（一份一单）"
+    }
 }

@@ -65,8 +65,6 @@
                     <GroupsList :active-group="activeGroupId" @updateActiveGroup="updateActiveGroup" />
                     <!--默认菜单-->
                     <MenuMeals @addMeal="addMealFun" />
-                    <!--LunchHour-->
-                    <!-- <LunchHour v-if="tabIndex === 1" /> -->
                 </div>
             </div>
         </div>
@@ -124,7 +122,6 @@ import MenuMeals from "@/views/product/store/meal/index.vue";
 import { langReplace } from "@/utils/tools";
 import { formatAMPM, noZoneFormatAMPM } from '@/utils/time'
 import ImportExportPopup from "@/views/product/components/ImportExportPopup/index.vue";
-import LunchHour from "@/views/product/store/lunchHour/index.vue";
 import SelectMealModal from "@/views/product/components/SelectMealModal.vue";
 import { mapState } from 'vuex'
 
@@ -139,7 +136,6 @@ export default {
         MenuMeals,
         GroupsList,
         MenusList,
-        LunchHour,
         MealActionPopup
     },
     data() {
@@ -177,7 +173,7 @@ export default {
     },
     watch: {
         activeMenuId: {
-            handler(newVal, oldVal) {
+            handler(newVal) {
                 if (!newVal) return
                 this.$store.dispatch('menuList/getGroupsList')
                 this.$store.commit('mealList/SET_SEARCH_PARAMS', {

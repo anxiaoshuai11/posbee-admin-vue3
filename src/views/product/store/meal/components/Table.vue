@@ -9,6 +9,9 @@
                 <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="clickEdit">
                     {{ $t("updatePrice") }}
                 </b-button>
+                <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="clickUpdateDes">
+                    {{ $t("updateDes") }}
+                </b-button>
                 <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="$refs.addChargingModal.visible = true">
                     {{ $t("setModifier") }}
                 </b-button>
@@ -65,9 +68,11 @@
         </div>
         <Pagination :tableData="mealList" :totalRows="mealTotal" @pagination="paginationFun" />
         <!--移动分组-->
-        <MoveMealModal ref="moveMealModal" :meals="meals"></MoveMealModal>
+        <MoveMealModal ref="moveMealModal" :meals="meals" />
         <!--修改价格-->
         <ChangePriceModal ref="changePriceModal" />
+        <!--修改描述-->
+        <UpdateDesModal ref="updateDesModal" />
         <!--设置口味加料-->
         <AddChargingModal ref="addChargingModal" />
         <!--餐品排序-->
@@ -84,7 +89,8 @@ import SelectMealModal from "@/views/product/components/SelectMealModal.vue";
 import MoveMealModal from '@/views/product/components/MoveMealModal'
 import MealSortModal from "@/views/product/components/MealSortModal.vue";
 import AddChargingModal from "@/views/product/store/meal/components/AddChargingModal.vue";
-import ChangePriceModal from "@/views/product/store/meal/components/ChangePriceModal.vue";
+import ChangePriceModal from "@/views/product/components/ChangePriceModal.vue";
+import UpdateDesModal from "@/views/product/components/UpdateDesModal.vue";
 import Pagination from "@/views/product/components/Pagination/index.vue";
 import { mapState } from 'vuex'
 
@@ -93,6 +99,7 @@ export default {
         SelectMealModal,
         MoveMealModal,
         ChangePriceModal,
+        UpdateDesModal,
         AddChargingModal,
         MealSortModal,
         Pagination
@@ -114,10 +121,6 @@ export default {
             tableChecked: [], // 当前页面选中餐品id
             currentListId: [],//当前页加载的餐品id
             isCheckAll: false, // 用于存储全选复选框选中状态
-            // pagination: {
-            //     pageNum: 1,
-            //     pageSize: 10,
-            // },
             tableColumns: [
                 { key: "check", label: "" },
                 { key: "image", label: this.$t("image"), i18Label: 'image', active: true },
@@ -246,6 +249,11 @@ export default {
         clickEdit() {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$refs.changePriceModal.visible = true
+        },
+        //点击修改描述按钮
+        clickUpdateDes() {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$refs.updateDesModal.visible = true
         },
         //编辑
         editFun(item) {
