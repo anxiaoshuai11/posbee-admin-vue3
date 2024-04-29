@@ -15,7 +15,7 @@
                 </el-option>
             </el-select>
         </el-form-item>
-        <div class="timeClass" v-if="sendState == 2"> 
+        <div class="timeClass" v-if="sendState == 2">
             <el-form-item :label="$t('specificTime')" prop="startDate">
                   <el-date-picker popper-class="hideTime" :picker-options="pickerOption" v-model="form.startDate" type="date"
                          :placeholder="$t('position.prepareDate')" @change="changeDate">
@@ -70,7 +70,7 @@ export default {
             }else {
                 callback()
             }
-        
+
         }
         return {
             sendList: [
@@ -102,7 +102,7 @@ export default {
                 }
             },
             timePickerOption: {
-                selectableRange: '00:00:00-23:59:59' 
+                selectableRange: '00:00:00-23:59:59'
             }
         }
     },
@@ -113,7 +113,7 @@ export default {
     methods: {
         async getUrl() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            let base = 'www.fronteats.com'
+            let base = 'https://www.fronteats.com'
             if (process.env.NODE_ENV !== 'production') {
                 let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
                 if (obj) {
@@ -195,10 +195,10 @@ export default {
     display: flex;
     .timeFormItem {
         .el-form-item__content {
-            margin-left: 20px !important 
+            margin-left: 20px !important
        }
     }
 }
-    
+
 
 </style>

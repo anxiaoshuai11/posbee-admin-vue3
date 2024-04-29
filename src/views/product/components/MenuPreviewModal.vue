@@ -38,7 +38,7 @@ export default {
     },
     methods: {
         getCode() {
-            let base = 'www.fronteats.com'
+            let base = 'https://www.fronteats.com'
             if (process.env.NODE_ENV !== 'production') {
                 let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
                 if (obj) {
