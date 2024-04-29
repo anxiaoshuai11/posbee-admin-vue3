@@ -1504,6 +1504,7 @@
   "TimedTransmission": "Timed transmission",
   "addPayinfo": "Add payment method",
   "editPayinfo": "Manage Payment Methods",
+  "saveAndPublish": "Save and publish",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",

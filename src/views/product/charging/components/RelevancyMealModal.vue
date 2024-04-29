@@ -116,10 +116,15 @@ export default {
             // 创建map保存选中的餐品规格与餐品id
             const menuMap = new Map()
             this.menuList.forEach((item) => {
-                menuMap.set(item.id)
-                menuMap.set(item.mealId)
+                if (menuMap.has(item.mealId)) {
+                    const value = menuMap.get(item.mealId)
+                    value.push(item.id)
+                    menuMap.get(item.mealId, value)
+                } else {
+                    menuMap.set(item.mealId, [item.id])
+                }
             })
-            // 筛选出没有选中的餐品
+            // 筛选出选中的餐品
             const newList = this.originMealList
                 .filter((item) => menuMap.has(item.mealId))
                 .map((item) => {
@@ -128,9 +133,10 @@ export default {
                      * 将选中的餐品规格设置为true，没有选中则为false
                      * 将没有选中的口味加料移除
                      */
+                    const ids = menuMap.get(item.mealId)
                     item.mealSpecificationList = item.mealSpecificationList
                         .map((spec) => {
-                            if (menuMap.has(spec.id)) {
+                            if (ids.includes(spec.id)) {
                                 spec.check = true
                             } else {
                                 spec.check = false

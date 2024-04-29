@@ -1,5 +1,5 @@
 <template>
-    <PSidebar v-loading="loading" :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun" @confirm="submitFun" router="">
+    <PSidebar v-loading="loading" :visible.sync="actionPopup.visible" :title="popupTitle" :confirmButtonText="$t('saveAndPublish')" @cancel="cancelFun" @confirm="submitFun" router="">
         <div class="wrapper mt-40 d-flex mt-md-20 px-md-28">
             <SubNav ref="subNav" :menus="menusNav" :thresholdValue="150" :scrollContainerId="scrollContainerId"
                 :positionId="positionId">
@@ -165,12 +165,7 @@ export default {
                 let channelIds = this.chargingDetail.channelList ? this.handleChannelId(this.chargingDetail.channelList) : this.channelIds
                 let optionArr = this.$refs.Print.optionArr
                 // 关联的餐品规格
-                let specificationIds = this.handlespecificationIds(this.$refs.AssociatedMeal.mealList)
-                /**
-                 * TODO 后续需要删除关于LH的逻辑
-                 * 现在先注释掉
-                 */
-                // let mealLhList = this.$refs.AssociatedMeal.mealLhList
+                let specificationIds = this.handlespecificationIds(mealList)
                 let assMaterialDTO = {}
 
                 // 没有开启支持单个多选 并且 选项小于最小选择数量 提示用户开启支持单个多选或增加选项
@@ -190,13 +185,8 @@ export default {
                     assMaterialDTO = {
                         //勾选的渠道ids
                         channelIds,
-                        //关联的餐品添加修改列表
-                        // mealList,
+                        // 关联的餐品规格
                         specificationIds,
-                        // mealLhList: mealLhList.map(item=>{
-                        //   delete item.assId
-                        //   return item
-                        // }),
                         //选项列表(价格为分)
                         optionList: optionList.map((item, index) => {
                             delete item.id
@@ -208,11 +198,8 @@ export default {
                     assMaterialDTO = {
                         //勾选的渠道ids
                         channelIds,
-                        //关联的餐品添加修改列表
-                        // mealList,
+                        // 关联的餐品规格
                         specificationIds,
-                        // 关联的lunch菜单
-                        // mealLhList,
                         //选项列表(价格为分)
                         optionList: optionList.map((item,index)=>({
                             ...item,
@@ -227,7 +214,6 @@ export default {
                     ...optionForm,
                     merchantId: this.merchantDetail.merchantId,
                 }
-                console.log(params)
                 if (this.actionPopup.id && !this.actionPopup.copy) {
                     this.materialUpdateFun(params, { showSubmitLoading })
                 }else {
@@ -237,11 +223,6 @@ export default {
         },
         //新建
         createChargingFun(params, { showSubmitLoading }) {
-            // 创建口味加料时要移除关联id
-            // params.assMaterialDTO.mealList = params.assMaterialDTO.mealList.map(item => {
-            //     delete item.assId
-            //     return item
-            // })
             material_create(params).then(res => {
                 showSubmitLoading(false)
                 //更新列表
