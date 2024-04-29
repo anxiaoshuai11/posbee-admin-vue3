@@ -20,7 +20,7 @@
                         <b-col xl="2" lg="3" md="6">
                             <!--点餐渠道-->
                             <b-form-group :label="$t('orderWay')" label-for="input-default">
-                                <el-select v-model="orderWay" multiple>
+                                <el-select v-model="orderWay" multiple @change="changeOrderWay">
                                     <el-option v-for="item in orderWayList" :key="item.id" :label="$t(item.label)"
                                         :value="item.id">
                                     </el-option>
@@ -29,8 +29,8 @@
                         </b-col>
                         <b-col xl="2" lg="3" md="6">
                             <!--就餐方式-->
-                            <b-form-group :label="$t('eatWay')" label-for="input-default">
-                                <el-select v-model="mealType" multiple>
+                            <b-form-group :label="$t('eatWay')" label-for="input-default" >
+                                <el-select v-model="mealType" multiple @change="changemealType">
                                     <el-option v-for="item in mealTypeOPtions" :key="item.value" :label="$t(item.label)"
                                         :value="item.value">
                                     </el-option>
@@ -154,12 +154,6 @@ export default {
         }
     },
     watch: {
-        orderWay: {
-            handler(newval, oldval) {
-                const diff = newval.filter(item => !oldval.includes(item))
-                console.log('asd', diff)
-            }
-        }
     },
     // 组件挂载后添加监听事件
     mounted() {
@@ -219,6 +213,14 @@ export default {
             export_report_overview(params).then(response => {
                 exportFileFun(response, `${this.$t('salesReport')}.xlsx`)
             })
+        },
+        //点餐渠道改变
+        changeOrderWay(val) {
+            this.orderWay = val[val.length-1] == 0 ? [0] : this.orderWay.filter(item=>item!=0)
+        },
+         //就餐方式改变
+         changemealType(val) {
+            this.mealType = val[val.length-1] == 0 ? [''] : this.mealType.filter(item=>item!=0)
         }
     },
     computed: {
