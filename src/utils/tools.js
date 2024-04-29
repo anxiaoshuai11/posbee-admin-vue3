@@ -133,7 +133,6 @@ export function getRandomKey(num) {
 	}
 	return captcha
 }
-
 /**
  * 找到数组中的最小值和最大值（基于指定键）
  * @param array - 需要查找的数组

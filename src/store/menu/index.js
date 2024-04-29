@@ -25,12 +25,19 @@ export default {
                 activeIcon: require('../../assets/image/menus/menu-active.svg'),
                 route: 'product',
             },
+            // {
+            //     // 优惠券
+            //     title: 'couponText',
+            //     icon: require('../../assets/image/menus/coupon.svg'),
+            //     activeIcon: require('../../assets/image/menus/coupon-active.svg'),
+            //     route: 'coupon'
+            // },
             {
-                // 优惠券
-                title: 'couponText',
-                icon: require('../../assets/image/menus/coupon.svg'),
-                activeIcon: require('../../assets/image/menus/coupon-active.svg'),
-                route: 'coupon'
+                // 营销
+                title: 'marketing',
+                icon: require('../../assets/image/menus/marketing.svg'),
+                activeIcon: require('../../assets/image/menus/marketing-active.svg'),
+                route: 'marketing'
             },
             {
                 //订单

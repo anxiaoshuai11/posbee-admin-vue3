@@ -4,12 +4,7 @@
             <el-image :src="require('@/assets/images/phone/phoneHeader.png')"></el-image>
         </div>
         <div class="message-content">
-            <div class="time">
-                <div>短信</div>
-                
-            </div>
             <div class="message-content-value" v-if="messageBody" v-html="messageBody">
-               
             </div>
         </div>
         <div class="message-footer">

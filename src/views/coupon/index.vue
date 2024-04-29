@@ -1,7 +1,13 @@
 <template>
     <div class="flex-grow-1 flex-column justify-content-between">
         <div class="d-flex justify-content-between align-items-center">
-            <h2 class="title">{{ $t("couponText") }}</h2>
+            <div class="cursor-pointer" @click="goBackFun">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 10L15 20L25 30" stroke="#333333" stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+                <h2 class="title">{{ $t("couponText") }}</h2>
+             </div>
             <b-button
                 variant="primary"
                 v-if="couponList.length > 0"
@@ -9,6 +15,7 @@
                 >{{ $t("addCoupon") }}</b-button
             >
         </div>
+        
         <div
             class="default-card pb-20 mt-1 flex-grow-1 d-flex flex-column justify-content-between"
         >
@@ -280,6 +287,9 @@ export default {
         couponDetail(id) {
             this.$refs.AddCoupon.open(id);
         },
+        goBackFun() {
+            this.$router.go(-1)
+        },
         discountAmoutText(val) {
             let str = "";
             let text = "";
@@ -400,10 +410,15 @@ export default {
 };
 </script>
 <style scoped lang="scss">
-.title {
+.cursor-pointer {
+    display: flex;
+    .title {
     font-weight: bold;
+    margin-top: 5px;
     font-size: 24px;
+    }
 }
+
 .icon-active{
     width: 32px;
     height: 24px;

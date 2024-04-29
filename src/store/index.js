@@ -28,7 +28,7 @@ import taxList from './pay/taxList'
 import report from './report'
 import StoreHelper from '../utils/storeHelper'
 import {$wrapStore} from '../utils/storeHelper'
-
+import message from './message/index'
 Vue.use(Vuex)
 Vue.use(StoreHelper)
 
@@ -56,6 +56,7 @@ export default $wrapStore({
         // statement,
         taxList,
         report,
+        message,
         'app-ecommerce': ecommerceStoreModule,
     },
     strict: process.env.DEV,
