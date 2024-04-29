@@ -47,8 +47,6 @@
                     <GroupsList :active-group="activeGroupId" @updateActiveGroup="updateActiveGroup" />
                     <!--默认菜单-->
                     <MenuMeals @addMeal="addMealFun" />
-                    <!--LunchHour-->
-                    <!-- <LunchHour v-if="tabIndex === 1" /> -->
                 </div>
             </div>
         </div>
@@ -96,7 +94,6 @@ import MenusList from "@/views/product/components/MenusList.vue";
 import GroupsList from "@/views/product/components/GroupsList.vue";
 import MenuMeals from "./meal/index.vue";
 import ImportExportPopup from "@/views/product/components/ImportExportPopup/index.vue";
-import LunchHour from "./lunchHour/index.vue";
 import SetLunchHourModal from "@/views/product/components/SetLunchHourModal.vue";
 import MenuPreviewModal from "@/views/product/components/MenuPreviewModal.vue";
 
@@ -114,7 +111,6 @@ export default {
         MenuMeals,
         GroupsList,
         MenusList,
-        LunchHour,
         EffectiveDate,
         MenuPreviewModal,
     },

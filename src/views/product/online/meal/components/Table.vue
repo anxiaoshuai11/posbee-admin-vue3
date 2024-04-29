@@ -12,6 +12,9 @@
                 <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="openUpDown(0)">
                     {{ $t("delisting") }}
                 </b-button>
+                <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="clickUpdateDes">
+                    {{ $t("updateDes") }}
+                </b-button>
                 <!-- <b-button variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="$refs.selectMealModal.visible = true">
                     {{ $t("selectMeal") }}
                 </b-button> -->
@@ -68,6 +71,8 @@
         <MoveMealModal ref="moveMealModal" :meals="meals"></MoveMealModal>
         <!--修改价格-->
         <ChangePriceModal ref="changePriceModal" />
+        <!--修改描述-->
+        <UpdateDesModal ref="updateDesModal" />
         <!--设置口味加料-->
         <AddChargingModal ref="addChargingModal" />
         <!--餐品排序-->
@@ -87,7 +92,8 @@ import MoveMealModal from '@/views/product/components/MoveMealModal'
 import MealSortModal from "@/views/product/components/MealSortModal.vue";
 import UpDownModal from "./UpDownModal.vue";
 import AddChargingModal from "./AddChargingModal.vue";
-import ChangePriceModal from "./ChangePriceModal.vue";
+import ChangePriceModal from "@/views/product/components/ChangePriceModal";
+import UpdateDesModal from "@/views/product/components/UpdateDesModal.vue";
 import Pagination from "@/views/product/components/Pagination/index.vue";
 import { mapState } from 'vuex'
 
@@ -96,6 +102,7 @@ export default {
         SelectMealModal,
         MoveMealModal,
         ChangePriceModal,
+        UpdateDesModal,
         AddChargingModal,
         MealSortModal,
         UpDownModal,
@@ -222,6 +229,11 @@ export default {
         openUpDown(val) {
             this.upDownType = val
             this.$refs.upDownModal.visible = true
+        },
+        //点击修改描述按钮
+        clickUpdateDes() {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$refs.updateDesModal.visible = true
         },
         // 全选复选框的选中事件
         checkAllChange(checked) {

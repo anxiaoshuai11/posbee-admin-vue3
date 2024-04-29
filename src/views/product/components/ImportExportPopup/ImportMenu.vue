@@ -248,6 +248,7 @@ export default {
                     this.importProgress = 100
                     setTimeout(() => {
                         this.importStatus = 'success'
+                        this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null)
                         this.$store.dispatch('menuList/getMenuTabList')
                     }, 1000)
                 }
@@ -294,6 +295,8 @@ export default {
             this.importProgress = 100
             setTimeout(() => {
                 this.importStatus = 'success'
+                this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null)
+                this.$store.dispatch('menuList/getMenuTabList')
             }, 1000)
         },
         //返回
