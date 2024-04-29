@@ -24,6 +24,7 @@ import pay from './routes/pay'
 import report from './routes/report'
 import printer from './routes/printer'
 import coupon from './routes/coupon'
+import marketing from './routes/marketing'
 Vue.use(VueRouter)
 
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password']
@@ -40,6 +41,8 @@ const routes = [
   ...waitPre,
   //订单
   ...order,
+  //营销
+  ...marketing,
   // 支付
   ...pay,
   // 系统管理
