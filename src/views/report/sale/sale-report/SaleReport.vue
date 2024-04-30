@@ -30,8 +30,8 @@
                         <b-col xl="2" lg="3" md="6">
                             <!--就餐方式-->
                             <b-form-group :label="$t('eatWay')" label-for="input-default" >
-                                <el-select v-model="mealType" multiple @change="changemealType">
-                                    <el-option v-for="item in mealTypeOPtions" :key="item.value" :label="$t(item.label)"
+                                <el-select v-model="mealSelect" multiple @change="changemealType">
+                                    <el-option v-for="item in mealTypeList" :key="item.value" :label="$t(item.label)"
                                         :value="item.value">
                                     </el-option>
                                 </el-select>
@@ -68,21 +68,21 @@
                     </div>
                     <div class="d-flex flex-column" style="max-width:560px;">
                         <OverView id="overview" ref="overview" :key="'overview' + random" v-if="showTab('overview')"
-                            :end-time="endTime" :start-time="startTime" :order-type="mealtype" />
+                            :end-time="endTime" :start-time="startTime" :order-type="mealSelect" :order-channel="orderWay"/>
                         <EatWay id="eatWay" ref="eatWay" :key="'eatWay' + random" v-if="showTab('eatWay')"
-                            :end-time="endTime" :start-time="startTime" :order-type="mealtype" />
+                            :end-time="endTime" :start-time="startTime" :order-type="mealSelect" :order-channel="orderWay"/>
                         <PayMethod id="paymentMethods" ref="paymentMethods" :key="'paymentMethods' + random"
                             v-if="showTab('paymentMethods')" :end-time="endTime" :start-time="startTime"
-                            :order-type="mealtype" />
+                            :order-type="mealSelect" :order-channel="orderWay"/>
 
 
                         <Integral id="integral" ref="integral" :key="'integral' + random" v-if="showTab('integral')"
-                            :end-time="endTime" :start-time="startTime" :order-type="mealtype" />
+                            :end-time="endTime" :start-time="startTime" :order-type="mealSelect" :order-channel="orderWay"/>
                         <Coupon id="couponText" ref="couponText" :key="'couponText' + random"
                             v-if="showTab('couponText')" :end-time="endTime" :start-time="startTime"
-                            :order-type="mealtype" />
+                            :order-type="mealSelect" :order-channel="orderWay"/>
                         <Tax id="tax" ref="tax" :key="'tax' + random" v-if="showTab('tax')" :end-time="endTime"
-                            :start-time="startTime" :order-type="mealtype" />
+                            :start-time="startTime" :order-type="mealSelect" :order-channel="orderWay"/>
                         <div class="pt-16" v-if="showTab('meal') || showTab('charge') || showTab('saleClass')">
                             <div>
                                 <span class="table-title">{{ this.$t('menuAbout') }}</span>
@@ -90,12 +90,12 @@
                             </div>
                         </div>
                         <Meal id="meal" ref="meal" :key="'meal' + random" v-if="showTab('meal')" :end-time="endTime"
-                            :start-time="startTime" :order-type="mealtype" />
+                            :start-time="startTime" :order-type="mealSelect" :order-channel="orderWay"/>
                         <TasteLibrary id="charge" ref="charge" :key="'charge' + random" v-if="showTab('charge')"
-                            :end-time="endTime" :start-time="startTime" :order-type="mealtype" />
+                            :end-time="endTime" :start-time="startTime" :order-type="mealSelect" :order-channel="orderWay"/>
                         <SaleClass id="saleClass" ref="saleClass" :key="'saleClass' + random"
                             v-if="showTab('saleClass')" :end-time="endTime" :start-time="startTime"
-                            :order-type="mealtype" />
+                            :order-type="mealSelect" :order-channel="orderWay"/>
                     </div>
                 </div>
             </div>
@@ -143,14 +143,21 @@ export default {
             scrollContainerId: 'overviewContainer',
             random: 0,
             orderWayList: [
-                { id: 0, label: 'all', name: 'all', disabled: false },
+                { id: '', label: 'all', name: 'all', disabled: false },
                 { id: 1, label: 'onlineOrder', name: 'onlineOrder', disabled: false },
                 { id: 2, label: 'underLineOrder', name: 'underLineOrder', disabled: false },
             ],
-            orderWay: [],
+            //就餐方式 orderType
+            mealTypeList: [
+                { label: this.$t('all'), value: '' },
+                { label: this.$t('dine'), value: '1' },  // 堂食
+                { label: this.$t('delivery'), value: '2' }, // 自营外卖
+                { label: this.$t('pickup'), value: '3' }, // 门店自提
+                { label: this.$t('carPickUp'), value: '4' }, // 车道自提
+            ],
+            orderWay: [''],
             // 就餐方式
-            mealType: [],
-
+            mealSelect: ['']
         }
     },
     watch: {
@@ -189,9 +196,9 @@ export default {
                 this.$refs.overview.getSaleOverview()
                 this.$refs.eatWay.getSaleOrderType()
                 this.$refs.paymentMethods.getSalePay()
-                this.$refs.cardType.getSaleCard()
                 this.$refs.integral.getSalePoint()
                 this.$refs.tax.getSaleTax()
+                this.$refs.couponText.getCouponList()
                 this.$refs.meal.getSaleMeal()
                 this.$refs.charge.getSaleTasteLibrary()
                 this.$refs.saleClass.getSaleClass()
@@ -200,15 +207,17 @@ export default {
         resetSearchBtn() {
             this.$refs.shortcutDatePicker.setShortcutValue(this.shortcuts[0])
             this.$refs.shortcutDatePicker.setDataValue(timeCount(0, 1))
-            this.mealType = [0]
+            this.mealSelect = ['']
+            this.orderWay = ['']
             this.random = Math.random()
         },
         exportOverview() {
             const params = {
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.mealtype,
+                orderType: this.mealSelect && this.mealSelect.length ?this.mealSelect.join(','):'',
                 merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.orderWay && this.orderWay.length ? this.orderWay.join(','):''
             }
             export_report_overview(params).then(response => {
                 exportFileFun(response, `${this.$t('salesReport')}.xlsx`)
@@ -216,11 +225,11 @@ export default {
         },
         //点餐渠道改变
         changeOrderWay(val) {
-            this.orderWay = val[val.length-1] == 0 ? [0] : this.orderWay.filter(item=>item!=0)
+            this.orderWay = val[val.length-1] == 0 ? [''] : this.orderWay.filter(item=>item!=0)
         },
          //就餐方式改变
          changemealType(val) {
-            this.mealType = val[val.length-1] == 0 ? [''] : this.mealType.filter(item=>item!=0)
+            this.mealSelect = val[val.length-1] == 0 ? [''] : this.mealSelect.filter(item=>item!=0)
         }
     },
     computed: {

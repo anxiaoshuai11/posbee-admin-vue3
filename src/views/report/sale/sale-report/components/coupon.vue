@@ -22,11 +22,18 @@
                 </b-tr>
             </b-thead>
             <b-tbody>
-                <b-tr v-for="(item,key) in tableList" :key="key">
+                <b-tr v-for="(item,key) in tableData" :key="key">
                     <b-td>{{ item.name }}</b-td>
                     <b-td >{{item.orderNum}}</b-td>
                     <b-td >{{item.usageTotal}}</b-td>
                     <b-td >{{item.discountAmount.toFixed(2)}}</b-td>
+                </b-tr>
+            </b-tbody>
+            <b-tbody v-show="tableData.length===0">
+                <b-tr>
+                    <b-td colspan="4">
+                        <div class="empty-table">{{$t('noMoreData')}}</div>
+                    </b-td>
                 </b-tr>
             </b-tbody>
         </b-table-simple>
@@ -43,7 +50,8 @@ export default {
     props: {
         startTime: Number,
         endTime: Number,
-        orderType: String,
+        orderType: Array,
+        orderChannel: Array
     },
     data() {
         return {
@@ -75,20 +83,22 @@ export default {
         ...mapState('user', ['merchantDetail']),
     },
     methods: {
-        getSalePoint(){
+        getCouponList(){
+            console.log('测试数据',this.orderType,this.orderChannel)
             const data={
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.orderType,
+                orderType: this.orderType && this.orderType.length?this.orderType.join(','):'',
                 merchantId: this.merchantDetail.merchantId,
+                orderChannel:this.orderChannel && this.orderChannel.length?this.orderChannel.join(','):''
             }
-            // report_sale_coupon(data).then((res)=>{
-            //     this.tableData=res
-            // })
+            report_sale_coupon(data).then((res)=>{
+                this.tableData=res
+            })
         }
     },
     created() {
-        this.getSalePoint()
+         this.getCouponList()
     }
 }
 </script>
