@@ -98,7 +98,7 @@ export default {
             },
             pickerOption: {
                 disabledDate:function(val) {
-                    return val.getTime() < Date.now() - 8.64e7
+                    return val.getTime() < Date.timeZoneNow() - 8.64e7
                 }
             },
             timePickerOption: {
@@ -171,7 +171,7 @@ export default {
         //日期改变时判断时间范围
         changeDate() {
             const nowTime = noZoneDateFormate(Date.timeZoneNow(), 'hh:mm:ss')
-            this.timePickerOption.selectableRange = noZoneDateFormate(this.form.startDate, 'yyyy-MM-dd')==noZoneDateFormate(new Date(),'yyyy-MM-dd') ? `${nowTime}-23:59:59`:'00:00:00-23:59:59'
+            this.timePickerOption.selectableRange = noZoneDateFormate(this.form.startDate, 'yyyy-MM-dd')==noZoneDateFormate(Date.timeZoneNow(),'yyyy-MM-dd') ? `${nowTime}-23:59:59`:'00:00:00-23:59:59'
         }
 
     }
