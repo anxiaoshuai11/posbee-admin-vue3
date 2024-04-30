@@ -90,7 +90,7 @@ export default {
                 { label: i18n.t('outOfStock'), value: 3 }
             ],
             sizeList: [
-                { name: 'Small', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 } },
+                { name: 'Small', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 }, fid: Math.random() * new Date().getTime(), materialList: [], sort: 1 },
             ],
         }
     },
@@ -112,6 +112,7 @@ export default {
                 //选中的库存
                 item.repertoryTypeObj = this.repertoryOptions.find(i => i.value === item.repertoryType) || null
                 if (item.price) item.price /= 100
+                item.fid = Math.random() * new Date().getTime()//生成唯一标识符
                 return item
             });
             this.sizeList = JSON.parse(JSON.stringify(list))
@@ -125,11 +126,11 @@ export default {
                         item.repertoryType = item.repertoryTypeObj.value;
                     }
                 });
-                if(newVal.length === 1) {
+                if (newVal.length === 1) {
                     this.priceColumns = this.defaultColumns.filter(item => {
                         return !['sort', 'name'].includes(item.key)
                     })
-                }else {
+                } else {
                     this.priceColumns = [...this.defaultColumns]
                 }
             },
@@ -149,7 +150,7 @@ export default {
         //添加规格
         addSpecFun() {
             this.sizeList.push(
-                { name: '', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 }, materialList: [], sort: this.sizeList.length + 1 },
+                { name: '', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 }, fid: Math.random() * new Date().getTime(), materialList: [], sort: this.sizeList.length + 1 },
             )
         },
         //删除规格

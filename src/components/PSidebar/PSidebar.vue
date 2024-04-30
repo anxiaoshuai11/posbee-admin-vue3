@@ -13,7 +13,7 @@
                             <div class="d-flex">
                                 <slot name="customBtn"></slot>
                                 <SubmitButton style="min-width: 6.42rem;" class="mr-20" :loading="submitLoading"
-                                    :text="$t('save')" @click="$emit('confirm', { showSubmitLoading })" />
+                                    :text="confirmButtonText" @click="$emit('confirm', { showSubmitLoading })" />
                                 <b-button class="ws-noWrp w-90 font-weight-bolder" variant="outline-danger"
                                     @click="cancelBtn">{{ $t('closeBtn') }}
                                 </b-button>
@@ -66,6 +66,13 @@ export default {
         pSideBarType: {
             type: String,
             default: 'default'
+        },
+        // 保存按钮文字
+        confirmButtonText: {
+            type: String,
+            default: function () {
+                return this.$t('save')
+            }
         }
     },
     data() {

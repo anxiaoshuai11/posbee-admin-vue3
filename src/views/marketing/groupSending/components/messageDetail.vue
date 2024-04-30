@@ -1,0 +1,124 @@
+<template>
+    <div class="msgDetail">
+        <div class="msg">
+            <div class="header">{{ $t('SMSContent') }}</div>
+            <div class="body" v-html="msgDetail.contentHtml"></div>
+        </div>
+        <div class="msgItem">
+            <el-descriptions class="margin-top" :column="2" size="medium" border>
+                <el-descriptions-item>
+                    <template slot="label">
+                        {{ $t('fontNum') }}
+                    </template>
+                        {{ msgDetail.content.length }} / {{ Math.floor((msgDetail.content.length + 24) / 160) + 1 }}
+                </el-descriptions-item>
+                <el-descriptions-item>
+                    <template slot="label">
+                        {{ $t('sumbitPeople') }}
+                    </template>
+                        {{msgDetail.accountName}}
+                </el-descriptions-item>
+                <el-descriptions-item>
+                    <template slot="label">
+                        {{ $t('creatTime') }}
+                    </template>
+                        {{ formatTime(msgDetail.createTime) }}
+                </el-descriptions-item>
+                <el-descriptions-item>
+                    <template slot="label">
+                        {{ $t('sendState') }}
+                    </template>
+                    <div :class="{ 'faild': msgDetail.status==3 }">{{ msgDetail.status ==1?$t('notSend'):msgDetail.status==2 ? $t('sendSuccess')
+                    : $t('sendFail') }}</div>
+                </el-descriptions-item>
+                <el-descriptions-item>
+                    <template slot="label">
+                        {{ $t('sendTime') }}
+                    </template>
+                    {{ formatTime(msgDetail.sendTime) }}
+                </el-descriptions-item>
+                <el-descriptions-item>
+                    <template slot="label">
+                        {{ $t('quantitySent') }}
+                    </template>
+                        {{ msgDetail.successNum }}
+                </el-descriptions-item>
+                <el-descriptions-item>
+                    <template slot="label">
+                        {{ $t('membershipScope') }}
+                    </template>
+                       {{msgDetail.sendType == 1 ? $t('all') : msgDetail.sendType==2?$t('havePoint'): $t('noPoint')}}({{ msgDetail.sendNum }}{{ $t('peopleunit') }})
+                </el-descriptions-item>
+                <!-- <el-descriptions-item>
+                    <template slot="label">
+                        {{ $t('failNum') }}
+                    </template>
+                    <div class="failItem">
+                        <span>ces1</span>
+                        <el-popconfirm :title="$t('是否进行失败补发')">
+                            <el-button type="text"  slot="reference">{{$t('failedPart')}}</el-button>
+                        </el-popconfirm>
+                        
+                    </div>
+                </el-descriptions-item> -->
+            </el-descriptions>
+        </div>
+    </div>
+</template>
+<script>
+import {mapState} from 'vuex'
+import {formatAMPM} from '@/utils/time'
+import {get_member_ship_Scope} from '@/api/modules/message'
+export default {
+    computed: {
+        ...mapState('message', ['msgDetail']),
+        ...mapState('user',['userInfo']),
+    },
+    data() {
+        return {
+            total: 0,
+            formatTime: formatAMPM
+        }
+    },
+    created(){
+        // this.getTotal()
+    },
+    methods: {
+        // getTotal() {
+        //     get_member_ship_Scope({
+        //             merchantId: this.userInfo.merchantId,
+        //             type: this.msgDetail.sendType
+        //         }).then(res=>{
+        //            this.total = res
+        //         })
+        // }
+    }
+}
+</script>
+<style lang="scss" scoped>
+.msgDetail {
+    .msg {
+        line-height: 30px;
+
+        .header {
+            color: #6c6c6c;
+        }
+
+        .body {
+            color: #000000;
+        }
+    }
+
+    .msgItem {
+        .failItem {
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+    .faild {
+        color: red;
+    }
+}
+</style>

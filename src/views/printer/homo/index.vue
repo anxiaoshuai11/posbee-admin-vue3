@@ -77,9 +77,9 @@
         <!--前台打印方案-->
         <ForegroundPopup ref="ForegroundPopup"></ForegroundPopup>
         <!--后厨打印方案-->
-        <KitchenPopup ref="KitchenPopup"></KitchenPopup>
+        <KitchenPopup ref="KitchenPopup" @confirm="openPrintRangeDialogIfNeeded"></KitchenPopup>
         <!--标签打印方案-->
-        <TagPopup ref="TagPopup"></TagPopup>
+        <TagPopup ref="TagPopup" @confirm="openPrintRangeDialogIfNeeded"></TagPopup>
         <!--使用范围-->
         <SelectUseScopeModal ref="SelectUseScopeModal"></SelectUseScopeModal>
     </div>
@@ -243,9 +243,17 @@ export default {
             this.$store.commit('printer/DEFAULT_ACTIVE_INDEX', 0)
             this.openPopup(val)
         },
-        openSelectUseScopeModal(item) {
-            this.$refs.SelectUseScopeModal.open(item)
+        openSelectUseScopeModal(item, isSelectAll) {
+            this.$refs.SelectUseScopeModal.open(item, isSelectAll)
         },
+        // 根据是否是创建打开打印范围弹框
+        openPrintRangeDialogIfNeeded(isCreate, printDets) {
+            if (!isCreate) return
+            // 避免打开弹框过快导致页面闪一下白块
+            setTimeout(()=>{
+                this.openSelectUseScopeModal(printDets, true)
+            },1000)
+        }
     },
 }
 </script>

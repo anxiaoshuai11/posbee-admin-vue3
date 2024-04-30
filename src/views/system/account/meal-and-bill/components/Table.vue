@@ -4,12 +4,12 @@
       <div class="d-flex justify-content-between">
         <!--账单记录-->
         <LineTitle :title="$t('billingRecord')"></LineTitle>
-        <b-button
+        <!-- <b-button
           variant="primary"
           size="sm"
           @click="$bus.$emit('underDevelopment')">
           {{$t('billingEmailSetup')}}
-        </b-button>
+        </b-button> -->
       </div>
       <b-row class="mt-20 d-flex flex-wrap">
         <b-col lg="4" md="4" sm="12">
@@ -58,7 +58,7 @@
           <!--重置-->
           <b-button
             class="resetBtn flex-fill cancel-btn ml-20"
-            variant="outline-primary" @click>{{$t('reset')}}
+            variant="outline-primary">{{$t('reset')}}
           </b-button>
         </b-col>
       </b-row>

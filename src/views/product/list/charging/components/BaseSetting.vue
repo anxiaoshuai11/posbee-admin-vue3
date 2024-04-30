@@ -13,7 +13,7 @@
         </b-row>
         <b-row>
             <b-col lg="4" md="6" sm="12">
-                <b-form-group class="form-group-required" :label="$t('kitchenName')">
+                <b-form-group :label="$t('kitchenName')">
                     <validation-provider #default="{ errors }" :name="$t('kitchenName')">
                         <b-form-input v-model="baseForm.kitchenName" maxlength="100" :placeholder="$t('kitchenDisplayName')" />
                         <small class="text-danger">{{ errors[0] }}</small>

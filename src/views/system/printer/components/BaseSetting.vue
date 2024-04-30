@@ -191,7 +191,7 @@
                     <div>{{ $t('selectImgTips') }}</div>
                 </b-popover>
             </div>
-            <div class="d-flex align-items-center mr-28 mt-32" v-if="schemeType && schemeType.value === 2">
+            <!--<div class="d-flex align-items-center mr-28 mt-32" v-if="schemeType && schemeType.value === 2">
                 <div>{{$t('singlePrinter')}}</div>
                 <div id="single-print-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox
@@ -218,59 +218,21 @@
                     inline
                 >
                 </b-form-checkbox>
+            </div>-->
+        </b-row>
+        <b-row v-if="schemeType && schemeType.value === 2">
+            <div class="d-flex align-items-center pt-20">
+                <span class="mr-20">{{$t('printingMethod')}}</span>
+                <v-select
+                        style="background-color: #ffffff;width: 360px;"
+                        v-model="printMethodObj"
+                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                        label="label"
+                        :options="printMethodOption"
+                        :clearable="false"
+                />
             </div>
         </b-row>
-        <!--<b-row class="mt-40">
-            <b-col>
-                <div class="font-weight-bolder">{{$t('involvedReceipts')}}</div>
-                <validation-provider
-                    #default="{ errors }"
-                    :name="$t('smallTicket')"
-                    rules="selectRequired"
-                >
-                    <template  v-if="schemeType && schemeType.value === 1">
-                        <div class="d-flex align-items-center mt-20">
-                        <div class="r_wrapper mr-40" v-for="item in receiptOptions" :key="item.value">
-                            <b-form-checkbox-group  v-model="receiptIds">
-                                <b-form-checkbox :value="item.value">
-                                    <span>{{item.label}}</span>
-                                </b-form-checkbox>
-                            </b-form-checkbox-group>
-                            <div class="d-flex align-items-center mt-20">
-                                <span class="mr-20 ws-noWrp">{{$t('signatureUnderlined')}}</span>
-                                <b-form-checkbox
-                                        v-model="item.switched"
-                                        name="print-image"
-                                        switch
-                                        inline
-                                ></b-form-checkbox>
-                            </div>
-                        </div>
-                    </div>
-                    </template>
-                    <template v-if="schemeType && schemeType.value === 2">
-                        <b-form-checkbox
-                                class="mt-20"
-                                v-for="item in receiptOptions"
-                                :key="item.value"
-                                v-model="receiptIds"
-                                :value="item.value"
-                        >{{item.label}}
-                        </b-form-checkbox>
-                    </template>
-                    <template  v-if="schemeType && schemeType.value === 3">
-                        <b-form-checkbox
-                                class="mt-20"
-                                v-for="item in receiptOptions"
-                                v-model="receiptIds"
-                                :value="item.value"
-                        >{{item.label}}
-                        </b-form-checkbox>
-                    </template>
-                    <small class="text-danger">{{ errors[0] }}</small>
-                </validation-provider>
-            </b-col>
-        </b-row>-->
     </validation-observer>
 </template>
 
@@ -286,7 +248,8 @@
         copiesOption,
         foregroundPageSizeOptions,
         kitchenPageSizeOptions,
-        tagPageSizeOptions
+        tagPageSizeOptions,
+        printMethodOptionFun
     } from '@/dictionary/printer'
     import {
         forReceiptImageOptions,
@@ -308,6 +271,7 @@
             this.diningStyleOption = diningStyleOption
             this.cueToneOption = cueToneOption
             this.copiesOption = copiesOption
+            this.printMethodOption = printMethodOptionFun()
             return {
                 //方案名称
                 schemeName: null,
@@ -327,10 +291,11 @@
                 //图片模式
                 pictureMode: true,
                 //单品打印
-                singlePrint: false,
+                // singlePrint: false,
                 printSizeOptions: [],
                 diningStyleDisabled: false,
-                onePortion: false
+                // onePortion: false,
+                printMethodObj: this.printMethodOption[0]
             }
         },
         computed:  {
@@ -386,10 +351,17 @@
                 }
                 this.orderOnlinePrinter = newVal.extendJson.orderOnlinePrinter
                 this.pictureMode = newVal.extendJson.pictureMode
-                this.singlePrint = newVal.extendJson.singlePrint
-                if(newVal.extendJson.hasOwnProperty('onePortion')) {
-                    this.onePortion = newVal.extendJson.onePortion
+
+                if(newVal.extendJson.hasOwnProperty("printMethod")) {
+                    this.printMethodObj = this.printMethodOption.find(item => item.value === newVal.extendJson.printMethod)
+                }else {
+                    if(newVal.extendJson?.onePortion) {
+                        this.printMethodObj = this.printMethodOption.find(item => item.value === 4)
+                    }else if(newVal.extendJson?.singlePrint) {
+                        this.printMethodObj = this.printMethodOption.find(item => item.value === 3)
+                    }
                 }
+
                 this.diningStyleDisabled =  this.orderOnlinePrinter
             },
             language(newVal) {
@@ -419,13 +391,11 @@
                     extendJson.cueTone = this.cueTone
                     extendJson.copies = this.copies
                     extendJson.printSize = this.printSize
-                    extendJson.receiptOptions = this.receiptOptions
-                    // extendJson.receiptIds = this.receiptIds
+                    extendJson.receiptOptions = []
                     extendJson.type = this.schemeType?.value
                     extendJson.orderOnlinePrinter = this.orderOnlinePrinter
                     extendJson.pictureMode = this.pictureMode
-                    extendJson.singlePrint = this.singlePrint
-                    extendJson.onePortion = this.onePortion
+                    extendJson.printMethod = this.printMethodObj?.value || 1
 
                     if(!this.isEdit) {
                         //新建的时候提交默认值
@@ -452,13 +422,11 @@
                         id: this.schemeDetail.id,
                         //就餐方式ids
                         dingStyleIds,
-                        //扩展json
                         extendJson,
                         languageIds,
                         merchantId: this.merchantDetail.merchantId,
                         name: this.schemeName,
                         type: this.schemeType?.value,
-                        //网口，usb，蓝牙
                         printerType: null,
                         printerIp: this.schemeDetail.printerIp
                     }

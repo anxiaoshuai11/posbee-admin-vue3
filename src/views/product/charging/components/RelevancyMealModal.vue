@@ -116,10 +116,15 @@ export default {
             // 创建map保存选中的餐品规格与餐品id
             const menuMap = new Map()
             this.menuList.forEach((item) => {
-                menuMap.set(item.id)
-                menuMap.set(item.mealId)
+                if (menuMap.has(item.mealId)) {
+                    const value = menuMap.get(item.mealId)
+                    value.push(item.id)
+                    menuMap.get(item.mealId, value)
+                } else {
+                    menuMap.set(item.mealId, [item.id])
+                }
             })
-            // 筛选出没有选中的餐品
+            // 筛选出选中的餐品
             const newList = this.originMealList
                 .filter((item) => menuMap.has(item.mealId))
                 .map((item) => {
@@ -128,9 +133,10 @@ export default {
                      * 将选中的餐品规格设置为true，没有选中则为false
                      * 将没有选中的口味加料移除
                      */
+                    const ids = menuMap.get(item.mealId)
                     item.mealSpecificationList = item.mealSpecificationList
                         .map((spec) => {
-                            if (menuMap.has(spec.id)) {
+                            if (ids.includes(spec.id)) {
                                 spec.check = true
                             } else {
                                 spec.check = false
@@ -210,7 +216,7 @@ export default {
                 }
                 const res = await meal_others_change_list(data)
                 // 保存一份原始的接口数据，用于确认事件中筛选出选中的规格
-                if (this.menuId === null) {
+                if (this.menuId === null && this.searchText === '') {
                     this.originMealList = res
                 }
                 // 对餐品列表进行处理，需要按照规格进行显示
@@ -437,14 +443,16 @@ export default {
         tableDataChange(list, changeItem) {
             // 找到改变项在选中列表中的索引
             const index = this.menuList.findIndex(item => item.id === changeItem.id)
-
+            
+            const newMenuList = [...this.menuList]
             // 找到相同的餐品就删除
             if (index !== -1) {
-                this.menuList.splice(index, 1)
+                newMenuList.splice(index, 1)
             } else {
                 // 没有找到相同的餐品,那么就添加
-                this.menuList.push(changeItem)
+                newMenuList.push(changeItem)
             }
+            this.menuList = newMenuList
 
             // 更新分组状态
             this.updateGroups(this.filterMeals, changeItem)

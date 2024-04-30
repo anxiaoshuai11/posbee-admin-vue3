@@ -33,7 +33,7 @@ export default {
     },
     data() {
         return {
-            offsetX: []
+            offsetX: [],//位置偏移量
         };
     },
     mounted() {

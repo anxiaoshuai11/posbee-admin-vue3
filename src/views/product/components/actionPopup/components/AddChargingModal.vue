@@ -24,7 +24,7 @@
             </b-row>
             <b-row class="mx-40">
                 <b-col lg="12" md="12" sm="12" class="p-0">
-                    <b-table :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id" no-sort-reset hover sticky-header="48vh" :empty-text="$t('tableNoData')" selectable @row-selected="handleSelectRow" ref="selectableTable">
+                    <b-table :items="tableData" responsive="lg" :fields="tableColumns" show-empty primary-key="id" no-sort-reset hover sticky-header="48vh" :empty-text="$t('tableNoData')" selectable ref="selectableTable">
                         <template v-slot:head(check)="{ item }">
                             <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
                         </template>
@@ -56,7 +56,7 @@
                             </b-popover>
                         </template>
                         <template #cell(check)="{ item, rowSelected, index }">
-                            <b-form-checkbox-group v-model="tableChecked" @change="handleCheckChange(index, item)">
+                            <b-form-checkbox-group v-model="tableChecked">
                                 <b-form-checkbox :value="item.id"></b-form-checkbox>
                             </b-form-checkbox-group>
                         </template>
@@ -95,9 +95,11 @@ export default {
         ]
         return {
             visible: false,
-            tableData: [],
-            tableChecked: [],
-            keyword: ''
+            keyword: '',
+            tableData: [],//当前列表
+            initData: [],//初始列表
+            tableChecked: [],//当前选中
+            historyChecked: [],//历史选中
         }
     },
     computed: {
@@ -107,11 +109,10 @@ export default {
         isCheckAll: {
             get() {
                 const { tableData, tableChecked } = this
-                return tableData.length && tableChecked.length === tableData?.length
+                return tableData.length && tableData.every(obj => tableChecked.includes(obj.id));
             },
             set(val) {
                 if (val) {
-                    this.$refs.selectableTable.selectAllRows()
                     this.tableChecked = this.tableData.map(item => {
                         return item.id
                     })
@@ -127,38 +128,35 @@ export default {
                 this.visible = false
                 return
             }
-            await this.searchFun()
-            this.tableChecked = this.sortList.map(item => {
+            await this.getListAjax()
+            this.historyChecked = this.tableChecked = this.sortList.map(item => {
                 return item.id
             })
-            this.$nextTick(() => {
-                this.tableData.map((item, index) => {
-                    if (this.tableChecked.some(id => id === item.id)) {
-                        this.$refs.selectableTable.selectRow(index)
+        },
+        tableChecked: {
+            handler(newVal) {
+                //delList是当前没选中的
+                const delList = this.tableData.filter(item => !newVal.includes(item.id)).map(item => item.id)
+                //添加时，对比历史记录，没记录的就添加
+                newVal.map(id => {
+                    if (!this.historyChecked.includes(id)) {
+                        this.historyChecked.push(id)
                     }
                 })
-            })
-        },
-        tableChecked(newVal, oldVal) {
-            if (!newVal.length) {
-                this.selectedList = []
-                return
-            }
-            this.selectedList = newVal.map((id) => {
-                const obj = this.tableData.find((item) => item.id === id)
-                obj.materialId = obj.id
-                return obj
-            })
-
-        },
+                //删除时，对比历史记录，有记录的就过滤掉
+                this.historyChecked = this.historyChecked.filter(id => !delList.includes(id));
+            },
+        }
     },
     methods: {
         submitFun() {
-            console.log("this.selectedList", this.selectedList);
-            this.$emit('addMaterial', this.selectedList)
+            const selectedList = this.initData.filter(item => {
+                return this.historyChecked.includes(item.id)
+            })
+            this.$emit('addMaterial', selectedList)
             this.visible = false
         },
-        searchFun() {
+        getListAjax() {
             return new Promise((resolve, reject) => {
                 material_all({
                     merchantId: this.merchantDetail.merchantId,
@@ -169,36 +167,34 @@ export default {
                             option.price = Number(option.price)
                             return `${option.name}($${option.price / 100})`
                         }).join('、')
+                        item.materialId = item.id
                         return item
                     })
+                    // 保存一份原始的接口数据，用于确认事件中筛选出选中的口味
+                    if (!this.initData.length && this.keyword === '') {
+                        this.initData = this.tableData
+                    }
+                    this.tableChecked = this.historyChecked.filter(id => this.tableData.some(item => item.id === id))
                     resolve()
                 }).catch(err => {
                     reject(err)
                 })
             })
         },
-        //点击行时选择
-        handleSelectRow(items) {
-            this.tableChecked = items.map(item => item.id)
+        async searchFun() {
+            await this.getListAjax()
         },
+
         //全选
         checkAllChange(val) {
             if (val) {
-                this.$refs.selectableTable.selectAllRows()
+                // this.$refs.selectableTable.selectAllRows()
             } else {
                 //取消全选的时候清除tableChecked
-                this.$refs.selectableTable.clearSelected()
+                // this.$refs.selectableTable.clearSelected()
                 this.tableChecked = []
             }
         },
-        // 点击checked 时 改变rowSelected状态
-        handleCheckChange(index, val) {
-            if (this.tableChecked.includes(val.id)) {
-                this.$refs.selectableTable.selectRow(index)
-            } else {
-                this.$refs.selectableTable.unselectRow(index)
-            }
-        }
     }
 }
 
