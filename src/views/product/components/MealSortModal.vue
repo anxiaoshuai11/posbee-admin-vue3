@@ -65,10 +65,8 @@ export default {
                 { key: "sortNum", label: this.$t("sort"), thStyle: { width: "120px" } },
             ],
             orders: [
-                {
-                    asc: true,
-                    column: "sort",
-                },
+                { column: "sort", asc: true },
+                { column: "id", asc: true },
             ],
             pagination: {
                 pageSize: 25,
@@ -169,7 +167,6 @@ export default {
                 },
                 handle: ".cursor-pointer"
             });
-
         },
         //提交保存
         submitFun() {
@@ -186,6 +183,16 @@ export default {
                 sorts
             }
             meal_others_sort(params).then(() => {
+                this.$store.commit('mealList/SET_SEARCH_PARAMS', {
+                    pagination: {
+                        pageSize: 25,
+                        pageNum: 1,
+                    },
+                    orders: [
+                        { column: "sort", asc: true },
+                        { column: "id", asc: true },
+                    ],
+                })
                 this.$store.dispatch('mealList/getMealList')
                 this.visible = false
                 this.$message.success()
