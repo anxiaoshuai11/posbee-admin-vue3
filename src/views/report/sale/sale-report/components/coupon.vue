@@ -3,7 +3,7 @@
         <div class="py-16">
             <div>
                 <span class="table-title">{{ this.$t('couponText') }}</span>
-                <span class="table-tip ml-8"></span>
+                <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
             </div>
         </div>
         <b-table-simple bordered borderless striped hover fixed>
