@@ -17,7 +17,7 @@
                         <TextPopoverTips :label="this.$t('amount')" value="CouponTotalAmount" text-tips="couponNumTip" />
                     </b-th>
                     <b-th>
-                        <TextPopoverTips :label="this.$t('discountAmount')" value="couponDiscountAmount" text-tips="discountAmountTipgetSaleCard" />
+                        <TextPopoverTips :label="this.$t('discountAmount')" value="couponDiscountAmount" text-tips="discountAmountTip" />
                     </b-th>
                 </b-tr>
             </b-thead>

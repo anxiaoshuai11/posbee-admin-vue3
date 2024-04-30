@@ -1494,7 +1494,7 @@
   "couponOrderTip": "Number of orders with coupons (including cancellations and refunds)",
   "couponNumTip": "Total coupon usage",
   "discountAmountTip": "Total discount amount from coupon usage (including cancellations and refunds)",
-  "underLineOrder": "",
+  "underLineOrder": "POS+Kiosk",
   "havePoint": "With Points",
   "noPoint": "No points",
   "publishToOnline": "Publish to Online",
