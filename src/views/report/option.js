@@ -119,12 +119,12 @@ export const tapOptions = [
         label: 'integral',
         tip: 'orderTimeStatistics'
     },
-    {
-        id: 13,
-        type: 'item',
-        label: 'couponText',
-        tip: 'orderTimeStatistics'
-    },
+    // {
+    //     id: 13,
+    //     type: 'item',
+    //     label: 'couponText',
+    //     tip: 'orderTimeStatistics'
+    // },
     {
         id: 8,
         type: 'item',
