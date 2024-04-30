@@ -26,7 +26,13 @@
                     <b-td>{{ item.name }}</b-td>
                     <b-td >{{item.orderNum}}</b-td>
                     <b-td >{{item.usageTotal}}</b-td>
-                    <b-td >{{item.discountAmount.toFixed(2)}}</b-td>
+                    <b-td >{{item.discountAmount==0?0:(item.discountAmount/100).toFixed(2)}}</b-td>
+                </b-tr>
+                <b-tr v-if="tableData.length>0">
+                    <b-td>{{ this.$t('couponTotal') }}</b-td>
+                    <b-td >{{totalObj.orderNum}}</b-td>
+                    <b-td >{{totalObj.usageTotal}}</b-td>
+                    <b-td >{{totalObj.discountAmount==0?0:(totalObj.discountAmount/100).toFixed(2)}}</b-td>
                 </b-tr>
             </b-tbody>
             <b-tbody v-show="tableData.length===0">
@@ -71,12 +77,17 @@ export default {
                 }
             ],
             tableList: [
-                {name:'优惠券名称', orderNum: 10,usageTotal:5,discountAmount :15},
+              {name:'优惠券名称', orderNum: 10,usageTotal:5,discountAmount :15},
                 {name:'优惠券名称2', orderNum: 10,usageTotal:5,discountAmount :15},
                 {name:'优惠券名称3', orderNum: 10,usageTotal:5,discountAmount :15},
                 {name:'优惠券名称4', orderNum: 10,usageTotal:5,discountAmount :15},
                 {name:'优惠券名称5', orderNum: 10,usageTotal:5,discountAmount :15},
-            ]
+            ],
+            totalObj: {
+                orderNum: 0,
+                usageTotal: 0,
+                discountAmount: 0
+            }
         }
     },
     computed: {
@@ -84,7 +95,6 @@ export default {
     },
     methods: {
         getCouponList(){
-            console.log('测试数据',this.orderType,this.orderChannel)
             const data={
                 startTime: this.startTime,
                 endTime: this.endTime,
@@ -92,8 +102,18 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel:this.orderChannel && this.orderChannel.length?this.orderChannel.join(','):''
             }
+            this.totalObj={
+                orderNum: 0,
+                usageTotal: 0,
+                discountAmount: 0
+            }
             report_sale_coupon(data).then((res)=>{
                 this.tableData=res
+                this.tableData.map((item)=>{
+                    this.totalObj.orderNum+=item.orderNum
+                    this.totalObj.usageTotal+=item.usageTotal
+                    this.totalObj.discountAmount+=item.discountAmount
+                })
             })
         }
     },
