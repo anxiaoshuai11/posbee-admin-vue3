@@ -59,7 +59,8 @@ export default {
     props: {
         startTime: Number,
         endTime: Number,
-        orderType: String,
+        orderType: Array,
+        orderChannel: Array
     },
     components: {TextPopoverTips},
     mixins: [orderAllStatus],
@@ -78,8 +79,9 @@ export default {
             const data={
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.orderType,
+                orderType: this.orderType && this.orderType.length?this.orderType.join(','):'',
                 merchantId: this.merchantDetail.merchantId,
+                orderChannel:this.orderChannel && this.orderChannel.length?this.orderChannel.join(','):''
             }
             report_sale_order_type(data).then((res)=>{
                 this.tableData=res.map((item)=>({
@@ -87,7 +89,8 @@ export default {
                     mealType: this.mealtype(item.orderType),
                     totalAmount: (item.totalAmount/100).toFixed(2),
                     avgAmount: (item.avgAmount/100).toFixed(2),
-                    maxAmount: (item.maxAmount/100).toFixed(2)
+                    maxAmount: (item.maxAmount/100).toFixed(2),
+                    orderChannel:this.orderChannel.join(',')
                 }))
             })
         },
@@ -97,7 +100,7 @@ export default {
         },
     },
     created() {
-        this.getSaleOrderType()
+       this.getSaleOrderType()
     }
 }
 </script>

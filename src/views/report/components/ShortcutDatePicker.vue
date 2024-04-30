@@ -1,18 +1,19 @@
 <template>
     <div class="flex-row justify-content-between align-items-center">
         <!--开始日期 / 结束日期-->
+        <v-select v-model="shortcutValue" label="label" class="w-136 flex-shrink-0 flex-grow-0  mr-sm-12 mr-md-12 mr-lg-24" :options="options" :clearable="false" />
         <el-date-picker
             v-model="dateValue"
             type="datetimerange"
             align="right"
             ref="datePicker"
-            class="flex-fill mr-24 mr-sm-12 mr-md-12 mr-lg-24"
+            class="flex-fill "
             :start-placeholder="$t('startDate')"
             :end-placeholder="$t('endDate')"
             format="yyyy-MM-dd hh:mm:ss A"
             :default-time="['00:00:00', '23:59:59']"
         />
-        <v-select v-model="shortcutValue" label="label" class="w-136 flex-shrink-0 flex-grow-0" :options="options" :clearable="false" />
+        
     </div>
 </template>
 

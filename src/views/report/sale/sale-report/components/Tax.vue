@@ -33,7 +33,8 @@ export default {
     props: {
         startTime: Number,
         endTime: Number,
-        orderType: String,
+        orderType: Array,
+        orderChannel: Array
     },
     data() {
         return {
@@ -59,11 +60,13 @@ export default {
     },
     methods: {
         getSaleTax(){
+            console.log('ceasdsadasdsad',this.orderChannel)
             const data={
                 startTime: this.startTime,
                 endTime: this.endTime,
-                orderType: this.orderType,
+                orderType: this.orderType && this.orderType.length?this.orderType.join(','):'',
                 merchantId: this.merchantDetail.merchantId,
+                orderChannel:this.orderChannel && this.orderChannel.length?this.orderChannel.join(','):''
             }
             report_sale_tax(data).then((res)=>{
                 this.tableData=res

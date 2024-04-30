@@ -1432,6 +1432,8 @@
     "flavorAdditionOptions": "口味加料选项",
     "whetherToChoose": "是否必选",
     "requiredNum": "必选数量",
+    "PaidInAmount": "实收金额",
+    "couponTotal": "合计",
     "multipleChoices": "支持多选",
     "addDescription": "添加描述",
     "till": "结束时间",
