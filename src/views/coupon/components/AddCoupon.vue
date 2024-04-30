@@ -264,11 +264,18 @@
 import { getDict } from "@/api/modules/common";
 import { coupon_code, coupon_detail } from "@/api/modules/coupon.js";
 import { mapState } from "vuex";
-import { timeStamp } from "@/utils/time.js";
+import { timeStamp, getDateTimeZone, setDateTimeZone } from "@/utils/time.js";
 import { priceLimit, codeLimit } from "@/utils/validators";
+import { formatAMPM } from "@/utils/time";
 import moment from 'moment';
 export default {
     name: "AddCoupon",
+    props:{
+        timezoneOptions:{
+            type: Object,
+            default: () => {}
+        }
+    },
     data() {
         return {
             visible: false,
@@ -277,8 +284,8 @@ export default {
                 { text: this.$t("fixedAmount"), value: 1 },
                 { text: this.$t("percentage"), value: 2 },
             ],
-            startDate: new Date(),
-            startTime: new Date(),
+            startDate: "",
+            startTime: "",
             endDate: "",
             endTime: "",
             pickerOptions: {
@@ -293,7 +300,6 @@ export default {
             discountPercent: "",
             isForever: false,
             pointsShareEnable: true,
-            timezoneOptions: [],
             couponId: null
         };
     },
@@ -306,6 +312,12 @@ export default {
             );
             return obj?.abbreviation;
         },
+        timezoneNumber() {
+            let obj = this.timezoneOptions.find(
+                (it) => it.value == this.merchantDetail.timeZone
+            );
+            return obj?.value;
+        },
         showLang() {
             return localStorage.getItem("posbee_lang") === "zh-hans";
         },
@@ -316,11 +328,12 @@ export default {
     methods: {
         open(couponId) {
             this.visible = true;
-            getDict({ code: "TIME_ZONE" }).then((res) => {
-               this.timezoneOptions = res.codeValue;
-            });
             if (!couponId) {
                 this.couponId = null
+                // 默认商户时区 开始日期
+                this.startDate = Date.timeZoneNow()
+                // 默认商户时区 开始时间
+                this.startTime = Date.timeZoneNow()
                 this.getCouponCode();
             }
             if (couponId) {
@@ -330,8 +343,10 @@ export default {
                     Object.assign(this.$data, res);
                     this.isForever = res.isForever === 1;
                     this.pointsShareEnable = res.pointsShareEnable === 1;
-                    this.startDate = res.startTime;
-                    this.endDate = res.endTime;
+                    this.startDate = formatAMPM(res.startTime);
+                    this.endDate = formatAMPM(res.endTime);
+                    this.startTime = formatAMPM(res.startTime);
+                    this.endTime = formatAMPM(res.endTime);
                     this.discountPercent = this.formatBy100(res.discountPercent);
                     this.discountAmount = this.except100(res.discountAmount);
                     this.minAmount = this.except100(res.minAmount);
@@ -360,7 +375,7 @@ export default {
             this.discountPercent = "";
             this.isForever = false;
             this.pointsShareEnable = true;
-            this.timezoneOptions = [];
+            // this.timezoneOptions = [];
 
             this.$store.commit("coupon/SETCOUPONID", "");
         },
@@ -369,11 +384,15 @@ export default {
                 if (!success) {
                     return;
                 }
-
+                
+                // 转为时间戳
                 const sT = timeStamp([moment(this.startDate).format("YYYY-MM-DD"), moment(this.startTime).format("HH:mm:ss")].join(' '))
                 const eT = this.isForever ? "" : timeStamp([moment(this.endDate).format("YYYY-MM-DD"), moment(this.endTime).format("HH:mm:ss")].join(' '))
+                // 将时间戳转为商户时区的时间
+                let STimeZone  = getDateTimeZone(sT, this.timezoneNumber)
+                let ETimeZone  = getDateTimeZone(eT, this.timezoneNumber)
 
-                if(!moment(eT).isAfter(sT) && !this.isForever){
+                if(!moment(ETimeZone).isAfter(STimeZone) && !this.isForever){
                   this.$message.error(this.$t('startTimeAfterEndTime'))
                   return
                 }
@@ -392,8 +411,8 @@ export default {
                     minAmount: this.formatBy100(Number(this.minAmount)),
                     pointsShareEnable: this.pointsShareEnable ? 1 : 0,
                     repertoryNum: this.repertoryNum,
-                    startTime: sT,
-                    endTime: eT,
+                    startTime: STimeZone,
+                    endTime: ETimeZone,
                     isForever: this.isForever ? 1 : 0,
                 };
                 this.$emit("confirm", data);
