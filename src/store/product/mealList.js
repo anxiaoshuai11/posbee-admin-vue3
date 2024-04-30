@@ -53,7 +53,8 @@ export default {
             menuId: null,
             menuType: 1,
             orders: [
-                { column: "createTime", asc: false }
+                { column: "sort", asc: true },
+                { column: "id", asc: true },
             ],
             pagination: {
                 pageSize: 25,

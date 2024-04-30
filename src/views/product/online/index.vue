@@ -142,7 +142,8 @@ export default {
                         pageNum: 1,
                     },
                     orders: [
-                        { column: "createTime", asc: false }
+                        { column: "sort", asc: true },
+                        { column: "id", asc: true },
                     ],
                 })
                 this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null)
@@ -233,7 +234,8 @@ export default {
                     pageNum: 1,
                 },
                 orders: [
-                    { column: "createTime", asc: false }
+                    { column: "sort", asc: true },
+                    { column: "id", asc: true },
                 ],
             })
             this.$store.dispatch('mealList/getMealList')
