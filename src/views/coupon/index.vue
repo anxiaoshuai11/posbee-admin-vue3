@@ -147,12 +147,12 @@
             </div>
         </div>
         <!-- 添加优惠券 -->
-        <AddCoupon ref="AddCoupon" @confirm="addCouponSubmit"></AddCoupon>
+        <AddCoupon ref="AddCoupon" :timezoneOptions="timezoneOptions" @confirm="addCouponSubmit"></AddCoupon>
     </div>
 </template>
 <script>
 import AddCoupon from "@/views/coupon/components/AddCoupon.vue";
-import { formatAMPM, noZoneFormatAMPM } from "@/utils/time";
+import { formatAMPM } from "@/utils/time";
 import {
     coupon_list,
     add_coupon,
@@ -161,6 +161,7 @@ import {
 } from "@/api/modules/coupon.js";
 import { mapState } from "vuex";
 import moment from "moment";
+import { getDict } from "@/api/modules/common";
 
 export default {
     name: "coupon",
@@ -185,7 +186,8 @@ export default {
                 pageSize: 10,
             },
             orderBy: 'create_time desc',
-            unactive: true
+            unactive: true,
+            timezoneOptions:[]
         };
     },
     computed: {
@@ -215,6 +217,9 @@ export default {
     },
     mounted(){
         this.getCouponList()
+        getDict({ code: "TIME_ZONE" }).then((res) => {
+            this.timezoneOptions = res.codeValue;
+        });
     },
     methods: {
         paginationFun(val) {
@@ -336,11 +341,11 @@ export default {
         // 处理生效时间
         handleLifeTime(item) {
             if (item.isForever === 1) {
-                return noZoneFormatAMPM(item.startTime);
+                return formatAMPM(item.startTime);
             } else {
-                return `${noZoneFormatAMPM(item.startTime)}  ${this.$t(
+                return `${formatAMPM(item.startTime)}  ${this.$t(
                     "to"
-                )}  ${noZoneFormatAMPM(item.endTime)}`;
+                )}  ${formatAMPM(item.endTime)}`;
             }
         },
         // 复制优惠代码
