@@ -190,7 +190,7 @@ export default {
                         //选项列表(价格为分)
                         optionList: optionList.map((item, index) => {
                             delete item.id
-                            item.printerNums = JSON.stringify(optionArr[index]?.printerNums || 0)
+                            item.printerNums = JSON.stringify(optionArr[index]?.printerNums || [])
                             return item
                         })
                     }
