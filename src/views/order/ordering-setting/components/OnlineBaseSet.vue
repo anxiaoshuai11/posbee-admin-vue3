@@ -87,9 +87,6 @@
 
             </div>
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
-
-
-
         </div>
         <!-- 线上营业时间 -->
         <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
@@ -721,10 +718,10 @@ export default {
             let langArr = []
             let langObj = {}
             if (this.langSwitchEnable && this.langOption.length !== 0) {
-                this.langOption.map(item => {
+                this.langOption.map((item, index) => {
                     let obj = {
                         id: item.id,
-                        sort: item.sort
+                        sort: index + 1
                     }
                     langArr.push(obj)
                 })
