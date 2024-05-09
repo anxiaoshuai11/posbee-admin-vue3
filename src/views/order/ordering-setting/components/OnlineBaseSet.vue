@@ -4,15 +4,9 @@
         <div class="default-card p-40 p-sm-32 p-xs-28">
             <LineTitle :title="$t('onlineOrderSwitchSetting')"></LineTitle>
             <div class="mt-2 d-flex">
-              <div class="d-flex align-items-center">{{ $t('onlineOrderSwitch') }}</div>
-              <b-form-checkbox
-                  v-model="merchantOnlineOrdering"
-                  class="ml-12"
-                  switch
-                  :disabled="onlineOrderingLoading"
-                  @change="updateOnlineOrdering"
-              >
-              </b-form-checkbox>
+                <div class="d-flex align-items-center">{{ $t('onlineOrderSwitch') }}</div>
+                <b-form-checkbox v-model="merchantOnlineOrdering" class="ml-12" switch :disabled="onlineOrderingLoading" @change="updateOnlineOrdering">
+                </b-form-checkbox>
             </div>
             <div class="color999 mt-2">{{ $t('onlineorder.openTipText') }}</div>
         </div>
@@ -22,7 +16,7 @@
             <b-table :items="tableList" :fields="fields" outlined responsive="lg" class="mt-2 w-560 w-xl-560">
                 <template v-slot:cell(name)="data">{{ $t('supportBusiness') }}</template>
                 <template v-slot:cell()="data">
-                  <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
+                    <b-form-checkbox v-model="data.value" @change="toggleDetails(data)"></b-form-checkbox>
                 </template>
             </b-table>
             <b-button class="w-94 mt-2" variant="primary" @click="saveLangSwitchBtn">{{ $t('save') }}</b-button>
@@ -55,8 +49,7 @@
             <div class="d-flex align-items-center mt-2">
                 <div class="color333 mr-1">{{ langSwitchEnable ? $t('selectedLang') : $t('defaultLang') }}</div>
                 <b-form-group class="w-160 mt-1">
-                    <v-select style="min-width: 13rem" v-model="language" label="name" :options="langueOptions"
-                        :clearable="true" v-show="!langSwitchEnable" :placeholder="$t('selectLangPlease')"></v-select>
+                    <v-select style="min-width: 13rem" v-model="language" label="name" :options="langueOptions" :clearable="true" v-show="!langSwitchEnable" :placeholder="$t('selectLangPlease')"></v-select>
 
                     <b-form-tags style="min-width: 14rem" no-outer-focus v-show="langSwitchEnable">
                         <template v-slot="{ tags }">
@@ -64,8 +57,7 @@
                                 <template v-slot:button-content>
                                     {{ languageContent }}
                                 </template>
-                                <b-dropdown-item v-for="option in langueOptions" :key="option.id" tag="li"
-                                    @click="onOptionClick(option)">
+                                <b-dropdown-item v-for="option in langueOptions" :key="option.id" tag="li" @click="onOptionClick(option)">
                                     {{ option.name }}
                                 </b-dropdown-item>
 
@@ -77,8 +69,7 @@
             <!-- 展示标签 -->
             <div class="d-flex align-items-center mt-2" v-if="langSwitchEnable && langOption.length">
                 <div class="color333 mr-1">{{ $t('hasSelected') }}</div>
-                <draggable dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass" @start="" @end="onEnd"
-                    v-model="langOption">
+                <draggable dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass" @start="" @end="onEnd" v-model="langOption">
                     <el-tag v-for="(tag, index) in langOption" :key="index" closable class="mx-8" @close="deleteTags(tag)">
                         <span v-if="index === 0">{{ tag.name }}({{ $t('default') }})</span>
                         <span v-else>{{ tag.name }}</span>
@@ -93,8 +84,7 @@
             <LineTitle :title="$t('onlineBussinessHours')"></LineTitle>
             <b-row class="mt-2">
                 <b-col cols="12" lg="2" md="4">
-                    <v-select v-model="limitTmeType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="title"
-                        :options="limitTimeTypeOption" :clearable="false" />
+                    <v-select v-model="limitTmeType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="title" :options="limitTimeTypeOption" :clearable="false" />
                 </b-col>
             </b-row>
             <b-row>
@@ -143,46 +133,46 @@
                 <b-form-checkbox v-model="notifyFailVoiceEnable" switch inline>
                 </b-form-checkbox>
             </div> -->
-<!--            <div class="mt-2 d-flex color333 flex-start">-->
-<!--                <span class="mr-1">{{ $t('orderNotice') }}</span>-->
-<!--                <b-form-checkbox v-model="notifyFailOrderEnable" switch inline @change="notifyFailOrderChange">-->
-<!--                </b-form-checkbox>-->
-<!--            </div>-->
+            <!--            <div class="mt-2 d-flex color333 flex-start">-->
+            <!--                <span class="mr-1">{{ $t('orderNotice') }}</span>-->
+            <!--                <b-form-checkbox v-model="notifyFailOrderEnable" switch inline @change="notifyFailOrderChange">-->
+            <!--                </b-form-checkbox>-->
+            <!--            </div>-->
             <!--      新订单通知      -->
             <div class="border py-16 px-20 mt-16">
-              <div class="d-flex align-items-center justify-content-between">
                 <div class="d-flex align-items-center justify-content-between">
-                  <span class="mr-1">{{ $t('newOrderNotification.title') }}</span>
-                  <b-form-checkbox v-model="notifyFailOrderEnable" switch @change="notifyFailOrderChange">
-                  </b-form-checkbox>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="mr-1">{{ $t('newOrderNotification.title') }}</span>
+                        <b-form-checkbox v-model="notifyFailOrderEnable" switch @change="notifyFailOrderChange">
+                        </b-form-checkbox>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <b-form-checkbox v-model="newOrderCallPhoneEnable" class="mr-40">{{ $t('voicePhone') }}</b-form-checkbox>
+                        <b-form-checkbox v-model="newOrderSmsEnable" class="mr-40">{{ $t('SMS') }}</b-form-checkbox>
+                        <b-form-checkbox v-model="newOrderEmailEnable" class="mr-20">{{ $t('email') }}</b-form-checkbox>
+                    </div>
                 </div>
-                <div class="d-flex align-items-center">
-                  <b-form-checkbox v-model="newOrderCallPhoneEnable" class="mr-40">{{ $t('voicePhone') }}</b-form-checkbox>
-                  <b-form-checkbox v-model="newOrderSmsEnable" class="mr-40">{{ $t('SMS') }}</b-form-checkbox>
-                  <b-form-checkbox v-model="newOrderEmailEnable" class="mr-20">{{ $t('email') }}</b-form-checkbox>
+                <div class="mt-16 color999">
+                    {{$t('newOrderCustomerPreparationReminder')}}
                 </div>
-              </div>
-              <div class="mt-16 color999">
-                {{$t('newOrderCustomerPreparationReminder')}}
-              </div>
             </div>
             <!--      打印失败通知      -->
             <div class="border py-16 px-20 mt-16">
-              <div class="d-flex align-items-center justify-content-between">
                 <div class="d-flex align-items-center justify-content-between">
-                  <span class="mr-1">{{$t('printFailureNotification')}}</span>
-                  <b-form-checkbox v-model="defaultTrue" disabled switch>
-                  </b-form-checkbox>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="mr-1">{{$t('printFailureNotification')}}</span>
+                        <b-form-checkbox v-model="defaultTrue" disabled switch>
+                        </b-form-checkbox>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <b-form-checkbox v-model="defaultTrue" disabled class="mr-40">{{ $t('voicePhone') }}</b-form-checkbox>
+                        <b-form-checkbox v-model="defaultTrue" disabled class="mr-40">{{ $t('SMS') }}</b-form-checkbox>
+                        <b-form-checkbox v-model="defaultTrue" disabled class="mr-20">{{ $t('email') }}</b-form-checkbox>
+                    </div>
                 </div>
-                <div class="d-flex align-items-center">
-                  <b-form-checkbox v-model="defaultTrue"  disabled class="mr-40">{{ $t('voicePhone') }}</b-form-checkbox>
-                  <b-form-checkbox v-model="defaultTrue"  disabled class="mr-40">{{ $t('SMS') }}</b-form-checkbox>
-                  <b-form-checkbox v-model="defaultTrue"  disabled class="mr-20">{{ $t('email') }}</b-form-checkbox>
+                <div class="mt-16 color999">
+                    {{$t('orderNotificationMethodsSendOnFailure')}}
                 </div>
-              </div>
-              <div class="mt-16 color999">
-                {{$t('orderNotificationMethodsSendOnFailure')}}
-              </div>
             </div>
             <!-- <b-form-group class="mt-16">
                 <b-form-radio-group v-model="propertyPrarms.autoAccept" stacked
@@ -190,55 +180,49 @@
                 </b-form-radio-group>
             </b-form-group> -->
             <div class="border py-16 px-20 mt-16">
-              <div class="color999">{{$t('notificationMethods')}}</div>
-              <b-form-tags no-outer-focus class="pt-1 order-contact-container">
-                <template v-slot="{ removeTag }">
-                  <span class="d-inline-block mr-1" style="min-width:70px">{{ $t('voicePhone') }}</span>
-                  <b-button variant="outline-primary" @click="openAddNotModal(0, 1)"><feather-icon icon="PlusIcon" size="16"
-                                                                                                      class="mr-1" />{{ $t('addMobile') }}</b-button>
-                  <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeVoice.length >= 1"
-                            @click="addOrderNoticeFail(0, 2)">{{ $t('edit') }}</b-button>
-                  <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeVoice">
-                    <li v-for="(tag, index) in propertyPrarms.noticeVoice" :key="index" class="list-inline-item">
-                      <el-tag :key="index" closable @close="removeVoiceTag(tag)" :disable-transitions="false">
-                        {{ tag.mobile }}
-                      </el-tag>
-                    </li>
-                  </ul>
-                </template>
-              </b-form-tags>
-              <b-form-tags no-outer-focus class="pt-1 order-contact-container">
-                <template v-slot="{ removeTag }">
-                  <span class="d-inline-block mr-1" style="min-width:70px">{{ $t('SMS') }}</span>
-                  <b-button variant="outline-primary" @click="openAddNotModal(1, 1)"><feather-icon icon="PlusIcon" size="16"
-                                                                                                      class="mr-1" />{{ $t('addMobile') }}</b-button>
-                  <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeMobile.length >= 1"
-                            @click="addOrderNoticeFail(1, 2)">{{ $t('edit') }}</b-button>
-                  <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeMobile">
-                    <li v-for="(tag, index) in propertyPrarms.noticeMobile" :key="index" class="list-inline-item">
-                      <el-tag :key="index" closable @close="removePhoneTag(tag)" :disable-transitions="false">
-                        {{ tag.mobile }}
-                      </el-tag>
-                    </li>
-                  </ul>
-                </template>
-              </b-form-tags>
-              <b-form-tags no-outer-focus class="pt-1 order-contact-container">
-                <template v-slot="{ removeTag }">
-                  <span class="d-inline-block mr-1" style="min-width:70px">{{ $t('email') }}</span>
-                  <b-button variant="outline-primary" @click="openAddNotModal(2, 1)"><feather-icon icon="PlusIcon" size="16"
-                                                                                                      class="mr-1" />{{ $t('addEmail') }}</b-button>
-                  <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeEmail.length >= 1"
-                            @click="addOrderNoticeFail(2, 2)">{{ $t('edit') }}</b-button>
-                  <ul class="list-inline d-block mt-1">
-                    <li v-for="(tag, index) in propertyPrarms.noticeEmail" :key="index" class="list-inline-item">
-                      <el-tag :key="index" @close="removeEmailTag(tag)" closable :disable-transitions="false">
-                        {{ tag.email }}
-                      </el-tag>
-                    </li>
-                  </ul>
-                </template>
-              </b-form-tags>
+                <div class="color999">{{$t('notificationMethods')}}</div>
+                <b-form-tags no-outer-focus class="pt-1 order-contact-container">
+                    <template v-slot="{ removeTag }">
+                        <span class="d-inline-block mr-1" style="min-width:70px">{{ $t('voicePhone') }}</span>
+                        <b-button variant="outline-primary" @click="openAddNotModal(0, 1)"><feather-icon icon="PlusIcon" size="16" class="mr-1" />{{ $t('addMobile') }}</b-button>
+                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeVoice.length >= 1" @click="addOrderNoticeFail(0, 2)">{{ $t('edit') }}</b-button>
+                        <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeVoice">
+                            <li v-for="(tag, index) in propertyPrarms.noticeVoice" :key="index" class="list-inline-item">
+                                <el-tag :key="index" closable @close="removeVoiceTag(tag)" :disable-transitions="false">
+                                    {{ tag.mobile }}
+                                </el-tag>
+                            </li>
+                        </ul>
+                    </template>
+                </b-form-tags>
+                <b-form-tags no-outer-focus class="pt-1 order-contact-container">
+                    <template v-slot="{ removeTag }">
+                        <span class="d-inline-block mr-1" style="min-width:70px">{{ $t('SMS') }}</span>
+                        <b-button variant="outline-primary" @click="openAddNotModal(1, 1)"><feather-icon icon="PlusIcon" size="16" class="mr-1" />{{ $t('addMobile') }}</b-button>
+                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeMobile.length >= 1" @click="addOrderNoticeFail(1, 2)">{{ $t('edit') }}</b-button>
+                        <ul class="list-inline d-block mt-1" v-if="propertyPrarms.noticeMobile">
+                            <li v-for="(tag, index) in propertyPrarms.noticeMobile" :key="index" class="list-inline-item">
+                                <el-tag :key="index" closable @close="removePhoneTag(tag)" :disable-transitions="false">
+                                    {{ tag.mobile }}
+                                </el-tag>
+                            </li>
+                        </ul>
+                    </template>
+                </b-form-tags>
+                <b-form-tags no-outer-focus class="pt-1 order-contact-container">
+                    <template v-slot="{ removeTag }">
+                        <span class="d-inline-block mr-1" style="min-width:70px">{{ $t('email') }}</span>
+                        <b-button variant="outline-primary" @click="openAddNotModal(2, 1)"><feather-icon icon="PlusIcon" size="16" class="mr-1" />{{ $t('addEmail') }}</b-button>
+                        <b-button variant="outline-primary" class="ml-1" v-if="propertyPrarms.noticeEmail.length >= 1" @click="addOrderNoticeFail(2, 2)">{{ $t('edit') }}</b-button>
+                        <ul class="list-inline d-block mt-1">
+                            <li v-for="(tag, index) in propertyPrarms.noticeEmail" :key="index" class="list-inline-item">
+                                <el-tag :key="index" @close="removeEmailTag(tag)" closable :disable-transitions="false">
+                                    {{ tag.email }}
+                                </el-tag>
+                            </li>
+                        </ul>
+                    </template>
+                </b-form-tags>
             </div>
 
             <b-button class="w-94 mt-2" variant="primary" @click="saveOrderNotifyFail">{{ $t('save') }}</b-button>
@@ -246,13 +230,7 @@
         <NoticeFailModal ref="OrderNoticeFail" :tableType="tableType" :tableColumns="tableColumns" @confirm="orderNotifyFailTagChange"></NoticeFailModal>
         <AddContactNotificationModal ref="AddContactNotificationModal" @confirm="addOrderNotice"></AddContactNotificationModal>
         <!-- 暂停营业弹框 -->
-        <BusinessStateSwitchModal
-            ref="BusinessStateSwitchModal"
-            :title="$t('switchoverBusinessState')"
-            :business-time="businessTime"
-            :business-time-type="limitTmeType.type"
-            @confirm="updateBusinessState"
-        >
+        <BusinessStateSwitchModal ref="BusinessStateSwitchModal" :title="$t('switchoverBusinessState')" :business-time="businessTime" :business-time-type="limitTmeType.type" @confirm="updateBusinessState">
         </BusinessStateSwitchModal>
     </div>
 </template>
@@ -284,7 +262,7 @@ import AddContactNotificationModal from "@/views/order/ordering-setting/componen
 
 export default {
     components: {
-      AddContactNotificationModal,
+        AddContactNotificationModal,
         vSelect,
         DaySet,
         WeekSet,
@@ -347,7 +325,7 @@ export default {
             cropperOptions: {
                 fixedNumber: [1, 0.53],
             },
-             // 默认开启
+            // 默认开启
             defaultTrue: true,
             // 线上点餐开关
             merchantOnlineOrdering: 1,
@@ -356,11 +334,11 @@ export default {
             // 暂停营业类型 0:恢复营业 1:永久暂停 2:暂停半小时 3:暂停一天
             pauseBusinessType: 0,
             // 每天营业时间
-            dayAvailableTimeVO:[],
+            dayAvailableTimeVO: [],
             // 每周营业时间
-            weekAvailableTimeVO:[],
+            weekAvailableTimeVO: [],
             // 恢复营业时间
-            recoverBusinessTime:0,
+            recoverBusinessTime: 0,
         }
     },
     computed: {
@@ -395,7 +373,7 @@ export default {
                 return formatAMPM(this.recoverBusinessTime, 'MM/dd hh:mm AM/PM')
             }
             return ''
-      }
+        }
     },
     watch: {
         langOption() {
@@ -428,7 +406,7 @@ export default {
                 this.tableList[0].curbsideEnable = driveThruPickupEnable === 1
                 this.orderAheadEnable = orderAheadEnable === 1
                 this.langSwitchEnable = langSwitchEnable === 1
-                this.homeFileList = homePageImg ?  [{ url: homePageImg }] : []
+                this.homeFileList = homePageImg ? [{ url: homePageImg }] : []
                 this.orderFileList = orderPageImg ? [{ url: orderPageImg }] : []
                 this.pauseBusinessType = pauseBusinessType
                 //按天或按周
@@ -451,17 +429,26 @@ export default {
                     for (let i = 0; i < this.langueOptions.length; i++) {
                         for (let j = 0; j < langArray.length; j++) {
                             if (this.langueOptions[i].id === langArray[j].id) {
-                                abc.push({
-                                    id: langArray[j].id,
-                                    name: this.langueOptions[i].name,
-                                    sort: langArray[j].sort
-                                })
+                                if (langArray[j].isDefault) {
+                                    abc.unshift({
+                                        id: langArray[j].id,
+                                        name: this.langueOptions[i].name,
+                                        sort: langArray[j].sort
+                                    })
+                                } else {
+                                    abc.push({
+                                        id: langArray[j].id,
+                                        name: this.langueOptions[i].name,
+                                        sort: langArray[j].sort
+                                    })
+                                }
+
                             }
                         }
                     }
-                    abc.sort((a, b) => {
-                        return a.sort - b.sort
-                    })
+                    // abc.sort((a, b) => {
+                    //     return a.sort - b.sort
+                    // })
                     this.langOption = abc
                 }
 
@@ -491,19 +478,19 @@ export default {
 
                 that.notifyFailOrderEnable = !!res.noticeEnable
 
-              // 订单通知语音电话是否开启
-              that.newOrderCallPhoneEnable = Boolean(res.newOrderCallPhoneEnable)
-              // 订单通知邮箱是否开启
-              that.newOrderEmailEnable = Boolean(res.newOrderEmailEnable)
-              // 订单通知SMS是否开启
-              that.newOrderSmsEnable = Boolean(res.newOrderSmsEnable)
+                // 订单通知语音电话是否开启
+                that.newOrderCallPhoneEnable = Boolean(res.newOrderCallPhoneEnable)
+                // 订单通知邮箱是否开启
+                that.newOrderEmailEnable = Boolean(res.newOrderEmailEnable)
+                // 订单通知SMS是否开启
+                that.newOrderSmsEnable = Boolean(res.newOrderSmsEnable)
             }).catch(err => { })
         },
         //添加订单通知失败
         addOrderNoticeFail(type, op) {
             if (this.$permissionIntercept(this.$route.name)) return;
 
-            const { propertyPrarms:{ noticeVoice, noticeMobile, noticeEmail } } = this
+            const { propertyPrarms: { noticeVoice, noticeMobile, noticeEmail } } = this
             this.tableType = type
 
             switch (type) {
@@ -535,24 +522,24 @@ export default {
         },
         // 获取功能开关
         async getFunctionSwitch() {
-          try {
-            const res = await getFunctionSwitch(this.userInfo.merchantId)
-            this.merchantOnlineOrdering = res.merchantOnlineOrdering === 1
-          } catch (e) {
-            console.log(e)
-          }
+            try {
+                const res = await getFunctionSwitch(this.userInfo.merchantId)
+                this.merchantOnlineOrdering = res.merchantOnlineOrdering === 1
+            } catch (e) {
+                console.log(e)
+            }
         },
-        addOrderNotice({type,data}) {
+        addOrderNotice({ type, data }) {
             switch (type) {
-              case 0:
-                this.propertyPrarms.noticeVoice.push(data)
-                break
-              case 1:
-                this.propertyPrarms.noticeMobile.push(data)
-                break
-              case 2:
-                this.propertyPrarms.noticeEmail.push(data)
-                break
+                case 0:
+                    this.propertyPrarms.noticeVoice.push(data)
+                    break
+                case 1:
+                    this.propertyPrarms.noticeMobile.push(data)
+                    break
+                case 2:
+                    this.propertyPrarms.noticeEmail.push(data)
+                    break
             }
         },
         orderNotifyFailTagChange(tags) {
@@ -572,7 +559,7 @@ export default {
             }
         },
         // 移除单个语音电话标签
-        removeVoiceTag(tag){
+        removeVoiceTag(tag) {
             const { noticeVoice } = this.propertyPrarms
             this.propertyPrarms.noticeVoice = noticeVoice.filter(item => item !== tag)
             // let data = {
@@ -585,7 +572,7 @@ export default {
             // })
         },
         // 移除单个电话标签
-        removePhoneTag(tag){
+        removePhoneTag(tag) {
             const { noticeMobile } = this.propertyPrarms
             this.propertyPrarms.noticeMobile = noticeMobile.filter(item => item !== tag)
             // let data = {
@@ -599,7 +586,7 @@ export default {
 
         },
         // 移除单个邮箱
-        removeEmailTag(tag){
+        removeEmailTag(tag) {
             const { noticeEmail } = this.propertyPrarms
             this.propertyPrarms.noticeEmail = noticeEmail.filter(item => item !== tag)
             // let data = {
@@ -659,7 +646,14 @@ export default {
         //获取默认语言
         getDefaultLangue() {
             language_online_list(this.userInfo.merchantId).then(res => {
-                this.langueOptions = res
+                let data = res
+                const targetIndex = data.findIndex(obj => obj.code === 'en')
+                if (targetIndex !== -1) {//如果有英文
+                    const targetObj = data.find(obj => obj.code === 'en')
+                    data.splice(targetIndex, 1)
+                    data.unshift(targetObj)
+                }
+                this.langueOptions = data
             })
 
         },
@@ -750,14 +744,14 @@ export default {
                 this.language = ''
             })
         },
-        saveOrderNotifyFail () {
+        saveOrderNotifyFail() {
             if (this.$permissionIntercept(this.$route.name)) return;
 
             const { notifyFailOrderEnable,
-              propertyPrarms: { noticeVoice, noticeMobile, noticeEmail },
-              newOrderCallPhoneEnable,
-              newOrderEmailEnable,
-              newOrderSmsEnable, } = this
+                propertyPrarms: { noticeVoice, noticeMobile, noticeEmail },
+                newOrderCallPhoneEnable,
+                newOrderEmailEnable,
+                newOrderSmsEnable, } = this
 
             let data = {
                 merchantId: this.userInfo.merchantId,
@@ -769,7 +763,7 @@ export default {
                 newOrderEmailEnable: Number(newOrderEmailEnable),
                 newOrderSmsEnable: Number(newOrderSmsEnable),
             }
-            order_base_post(data).then(res =>{
+            order_base_post(data).then(res => {
                 this.$message.success()
                 this.getMobileEmail()
             })
@@ -795,9 +789,9 @@ export default {
         async updateOnlineOrdering(check) {
             try {
                 const data = {
-                  merchantId: this.userInfo.merchantId,
-                  // 网络点餐是否开启 0 否 1 开启
-                  merchantOnlineOrdering: this.merchantOnlineOrdering ? 1 : 0
+                    merchantId: this.userInfo.merchantId,
+                    // 网络点餐是否开启 0 否 1 开启
+                    merchantOnlineOrdering: this.merchantOnlineOrdering ? 1 : 0
                 }
                 // 开启loading
                 this.onlineOrderingLoading = true
@@ -816,11 +810,11 @@ export default {
             try {
                 const { pauseBusinessType = 0, recoverBusinessTime = null } = evnt
                 const data = {
-                  merchantId: this.userInfo.merchantId,
-                  // 暂停营业类型 1:永久暂停 2:暂停半小时 3:暂停一天
-                  pauseBusinessType,
-                  // 恢复营业时间
-                  recoverBusinessTime
+                    merchantId: this.userInfo.merchantId,
+                    // 暂停营业类型 1:永久暂停 2:暂停半小时 3:暂停一天
+                    pauseBusinessType,
+                    // 恢复营业时间
+                    recoverBusinessTime
                 }
                 await order_online_base_post(data)
                 this.getOnlineBaseSet()
@@ -879,21 +873,20 @@ export default {
 
     input::placeholder {
         font-size: 12px;
-
     }
 }
 .business-state {
-  font-size: 18px;
-  font-weight: bold;
+    font-size: 18px;
+    font-weight: bold;
 }
 
 .order-contact-container {
-  padding: 0;
-  border: none;
-  border-bottom: 1px solid #DCdee0;
-  border-radius: 0;
-  &:last-child {
+    padding: 0;
     border: none;
-  }
+    border-bottom: 1px solid #dcdee0;
+    border-radius: 0;
+    &:last-child {
+        border: none;
+    }
 }
 </style>
