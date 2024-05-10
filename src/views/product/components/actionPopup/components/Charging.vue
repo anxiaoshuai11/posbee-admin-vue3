@@ -187,7 +187,9 @@ export default {
                     })
                 })
             }
-            this.sortList = selectedList
+            const unchangedList = this.sortList.filter(oldObj => selectedList.some(newObj => oldObj.materialId === newObj.materialId));
+            const newList = selectedList.filter(newObj => !this.sortList.some(oldObj => oldObj.materialId === newObj.materialId));
+            this.sortList = unchangedList.concat(newList)
             this.sortList.map((item, index) => item.sort = index + 1)
         },
         //初始化排序方法
