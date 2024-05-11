@@ -74,7 +74,9 @@
                         <PayMethod id="paymentMethods" ref="paymentMethods" :key="'paymentMethods' + random"
                             v-if="showTab('paymentMethods')" :end-time="endTime" :start-time="startTime"
                             :order-type="mealSelect" :order-channel="orderWay"/>
-
+                        <CardType id="cardType" ref="cardType" :key="'cardType' + random"
+                            v-if="showTab('cardType')" :end-time="endTime" :start-time="startTime"
+                            :order-type="mealSelect" :order-channel="orderWay"/>
 
                         <Integral id="integral" ref="integral" :key="'integral' + random" v-if="showTab('integral')"
                             :end-time="endTime" :start-time="startTime" :order-type="mealSelect" :order-channel="orderWay"/>
