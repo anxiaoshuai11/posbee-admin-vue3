@@ -26,8 +26,8 @@
                     item[header.id]: 输入框内容
                     invalid: 是否合法
                  -->
-                <b-tr v-for="(item, index) in  tableData" :key="item.keyId">
-                    <template v-for="(header, index) in  tableColumns">
+                <b-tr v-for="(item, tIndex) in  tableData" :key="item.keyId + tIndex">
+                    <template v-for="header in  tableColumns">
                         <td v-if="!defaultTableColumns.includes(header.name)">
                             <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
                                 rules="max:100">
