@@ -1508,6 +1508,8 @@
     "peopleunit": "人",
     "notSend": "未发送",
     "sendTimeError": "发送时间要大于当前时间",
+    "couponD": "优惠券",
+    "dAmount": "优惠金额",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
