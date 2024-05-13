@@ -198,6 +198,7 @@ export default {
                 this.$refs.overview.getSaleOverview()
                 this.$refs.eatWay.getSaleOrderType()
                 this.$refs.paymentMethods.getSalePay()
+                this.$refs.cardType.getSaleCard()
                 this.$refs.integral.getSalePoint()
                 this.$refs.tax.getSaleTax()
                 this.$refs.couponText.getCouponList()
