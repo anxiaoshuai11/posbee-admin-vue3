@@ -80,8 +80,8 @@
 
                         <Integral id="integral" ref="integral" :key="'integral' + random" v-if="showTab('integral')"
                             :end-time="endTime" :start-time="startTime" :order-type="mealSelect" :order-channel="orderWay"/>
-                        <Coupon id="couponText" ref="couponText" :key="'couponText' + random"
-                            v-if="showTab('couponText')" :end-time="endTime" :start-time="startTime"
+                        <Coupon id="couponD" ref="couponD" :key="'couponD' + random"
+                            v-if="showTab('couponD')" :end-time="endTime" :start-time="startTime"
                             :order-type="mealSelect" :order-channel="orderWay"/>
                         <Tax id="tax" ref="tax" :key="'tax' + random" v-if="showTab('tax')" :end-time="endTime"
                             :start-time="startTime" :order-type="mealSelect" :order-channel="orderWay"/>
@@ -134,7 +134,7 @@ export default {
             showMask: false,
             menuOptions: [...reportOption],
             tapOptions: [...tapOptions],
-            
+
             datePicker: timeCount(0, 1),
             showTableArr: [],
             shortcuts: shortcuts.map((item => ({
@@ -201,7 +201,7 @@ export default {
                 this.$refs.cardType.getSaleCard()
                 this.$refs.integral.getSalePoint()
                 this.$refs.tax.getSaleTax()
-                this.$refs.couponText.getCouponList()
+                this.$refs.couponD.getCouponList()
                 this.$refs.meal.getSaleMeal()
                 this.$refs.charge.getSaleTasteLibrary()
                 this.$refs.saleClass.getSaleClass()
