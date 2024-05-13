@@ -1,5 +1,5 @@
 <template>
-    <div class="ticket">
+    <div class="ticket" @click.stop>
         <v-select
                 v-model="language"
                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"

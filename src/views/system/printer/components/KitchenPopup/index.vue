@@ -5,6 +5,7 @@
         :title="sliderTitle"
         :confirm-button-text="confirmButtonText"
         @confirm="submitFun"
+        @containerClick="clickSidebarElementFun"
     >
         <b-row class="d-flex justify-content-center mt-12">
             <b-col lg="10" md="10" sm="12">
@@ -114,6 +115,9 @@
                         })
                     })
                 })
+            },
+            clickSidebarElementFun() {
+                this.$refs['Ticket']?.clickContainerElement()
             }
         }
     }
