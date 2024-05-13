@@ -2,7 +2,7 @@
     <div>
         <div class="py-16">
             <div>
-                <span class="table-title">{{ this.$t('couponText') }}</span>
+                <span class="table-title">{{ this.$t('couponD') }}</span>
                 <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
             </div>
         </div>
@@ -17,7 +17,7 @@
                         <TextPopoverTips :label="this.$t('amount')" value="CouponTotalAmount" text-tips="couponNumTip" />
                     </b-th>
                     <b-th>
-                        <TextPopoverTips :label="this.$t('discountAmount')" value="couponDiscountAmount" text-tips="discountAmountTip" />
+                        <TextPopoverTips :label="this.$t('dAmount')" value="couponDiscountAmount" text-tips="discountAmountTip" />
                     </b-th>
                 </b-tr>
             </b-thead>

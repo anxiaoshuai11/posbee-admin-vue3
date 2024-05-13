@@ -1508,6 +1508,8 @@
   "peopleunit": "",
   "notSend": "not Send",
   "sendTimeError": "The send time must be later than the current time.",
+  "couponD": "Coupon",
+  "dAmount": "Amount",
   "placeholder": {
     "nameAndMobile": "Customer's name or phone number",
     "startAndEndTime": "Please select start time ~ end time",
