@@ -294,7 +294,7 @@ export default {
             return null
         },
         mealtype() {
-            let obj = this.mealTypeOPtions.find(item => item.label === this.mealType.label)
+            let obj = this.newMealTypeOPtions.find(item => item.label === this.mealType.label)
             return obj?.value || ''
         },
     },

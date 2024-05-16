@@ -211,7 +211,7 @@ export default {
     computed: {
         ...mapState('report', ['mealDetail']),
         mealType() {
-            let obj = this.mealTypeOPtions.find(item => item.value === this.mealDetail.orderType)
+            let obj = this.newMealTypeOPtions.find(item => item.value === this.mealDetail.orderType)
             return obj?.label || ''
         },
     },

@@ -180,14 +180,14 @@
                                     </span>
                                 </div>
                                 <div>
-                                    • {{ this.$t('manualRefund') }}
+                                    • {{ this.$t('orderReceivedRefund') }}
                                     <span style="color: red">-${{Number(this.tableData.manualRefundAmount/100).toFixed(2)}}</span>
                                     <span v-show="this.tableData.manualProcessAmount>0" class="color666" style="font-size: 12px">
                                         ({{this.$t('refundProcessing')}}${{Number(this.tableData.manualProcessAmount/100).toFixed(2)}})
                                     </span>
                                 </div>
                                 <div>
-                                    • {{ this.$t('cancelReceive') }}
+                                    • {{ this.$t('missedOrdersRefund') }}
                                     <span style="color: red">-${{Number(this.tableData.cancelAmount/100).toFixed(2)}}</span>
                                     <span v-show="this.tableData.cancelProcessAmount>0" class="color666" style="font-size: 12px">
                                         ({{this.$t('refundProcessing')}}${{Number(this.tableData.cancelProcessAmount/100).toFixed(2)}})
@@ -201,7 +201,7 @@
                     <b-td class="w-48 col-one">
                     </b-td>
                     <b-td class="col-two">
-                        <TextPopoverTips :label="this.$t('cancelReceive')" value="cancelReceive" text-tips="cancelOrderUnpaidAmountTips" />
+                        <TextPopoverTips :label="this.$t('orderCancelled')" value="cancelReceive" text-tips="cancelOrderUnpaidAmountTips" />
                     </b-td>
                     <b-td >{{this.tableData.cancelOrderUnpaidAmountNum}}</b-td>
                     <b-td style="text-align: right">
