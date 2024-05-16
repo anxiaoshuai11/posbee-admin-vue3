@@ -46,6 +46,14 @@ export const orderAllStatus = {
                 { label: this.$t('pickup'), value: '3' }, // 门店自提
                 { label: this.$t('carPickUp'), value: '4' }, // 车道自提
             ],
+             //新的就餐方式 orderType
+            newMealTypeOPtions: [
+                { label: this.$t('all'), value: '' },
+                { label: this.$t('dine'), value: '7' },  // 堂食
+                { label: this.$t('delivery'), value: '2' }, // 自营外卖
+                { label: this.$t('pickup'), value: '3' }, // 门店自提
+                { label: this.$t('carPickUp'), value: '4' }, // 车道自提
+            ],
             //退款状态
             refundOPtions: [
                 { label: this.$t('rebates'), value: '1' },

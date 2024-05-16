@@ -95,7 +95,7 @@ export default {
             })
         },
         mealtype (value) {
-            let obj = this.mealTypeOPtions.find(item => item.value === String(value))
+            let obj = this.newMealTypeOPtions.find(item => item.value === String(value))
             return obj?.label || ''
         },
     },

@@ -145,10 +145,11 @@ export default {
             scrollContainerId: 'overviewContainer',
             random: 0,
             orderWayList: [
-                { id: '', label: 'all', name: 'all', disabled: false },
-                { id: 1, label: 'onlineOrder', name: 'onlineOrder', disabled: false },
-                { id: 2, label: 'underLineOrder', name: 'underLineOrder', disabled: false },
-            ],
+                { id: '', label: this.$t('all'), name: this.$t('all'), disabled: false },
+                { id: 1, label: this.$t('onlineOrder'), name: this.$t('onlineOrder'), disabled: false },
+                { id: 2, label: 'pos', name: 'pos', disabled: false },
+                { id: 3, label: 'Kiosk', name: 'Kiosk', disabled: false },
+            ], 
             //就餐方式 orderType
             mealTypeList: [
                 { label: this.$t('all'), value: '' },
@@ -181,7 +182,7 @@ export default {
             // 当滚动距离大于屏幕十分之一
             document.getElementById('menuTab').style.top = scrollTop === 0 ? '288px' : scrollTop < 210 ? `${288 - scrollTop}px` : '90px'
         },
-        getSelectArr(arr) {
+        getSelectArr(arr) {  
             this.showTableArr = arr
         },
         showTab(label) {
