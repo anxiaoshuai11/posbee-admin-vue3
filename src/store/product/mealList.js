@@ -61,6 +61,29 @@ export default {
                 pageNum: 1,
             },
         },
+        // 颜色码
+        colorList: [
+            '#DA704C',
+            '#F8A73D',
+            '#9EE068',
+            '#45CB66',
+            '#2CD3FB',
+            '#3D92E4',
+            '#F88ECF',
+            '#908002',
+            '#F4622D',
+            '#BF755C',
+            '#BA4BB4',
+            '#F362BA',
+            '#EE100B',
+            '#2AA0C5',
+            '#7C5BFF',
+            '#403DE4',
+            '#002A81',
+            '#4A26DB',
+            '#005F18',
+            '#8240B2'
+        ]
     },
     getters: {},
     mutations: {

@@ -55,7 +55,7 @@
               rules="required"
             >
               <div class="block">
-                <el-color-picker v-model="tagColor"></el-color-picker>
+                <el-color-picker v-model="tagColor" :predefine="colorList"></el-color-picker>
               </div>
               <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -98,6 +98,7 @@
     },
     computed: {
       ...mapState('user', ['userInfo']),
+      ...mapState('mealList', ['colorList']),
       appendVal() {
         return `${this.name.length}/40`
       },

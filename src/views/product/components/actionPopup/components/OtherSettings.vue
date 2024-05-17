@@ -19,7 +19,7 @@
             </b-col>
             <b-col lg="6" md="6" sm="12">
                 <b-form-group :label="$t('posBtnColor')">
-                    <el-color-picker v-model="setForm.posButtonColor" popper-class="colorPicker"></el-color-picker>
+                    <el-color-picker v-model="setForm.posButtonColor" popper-class="colorPicker" :predefine="colorList"></el-color-picker>
                 </b-form-group>
             </b-col>
         </b-row>
@@ -31,7 +31,7 @@
             </b-col>
             <b-col lg="6" md="6" sm="12">
                 <b-form-group :label="$t('kdsBtnColor')">
-                    <el-color-picker v-model="setForm.kdsColor" popper-class="colorPicker"></el-color-picker>
+                    <el-color-picker v-model="setForm.kdsColor" popper-class="colorPicker" :predefine="colorList"></el-color-picker>
                 </b-form-group>
             </b-col>
         </b-row>
@@ -133,7 +133,7 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('mealList', ['actionPopup'])
+        ...mapState('mealList', ['actionPopup', 'colorList'])
     },
     watch: {
         salesClass(newVal) {
