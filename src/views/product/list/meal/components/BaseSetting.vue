@@ -22,7 +22,7 @@
         <b-row>
             <b-col lg="12" md="12" sm="12">
                 <b-form-group :label="$t('posBtnColor')">
-                    <el-color-picker v-model="baseForm.posButtonColor" popper-class="colorPicker"></el-color-picker>
+                    <el-color-picker v-model="baseForm.posButtonColor" popper-class="colorPicker" :predefine="colorList"></el-color-picker>
                 </b-form-group>
             </b-col>
         </b-row>
@@ -36,7 +36,7 @@
         <b-row>
             <b-col lg="12" md="12" sm="12">
                 <b-form-group :label="$t('KDSColor')">
-                    <el-color-picker v-model="baseForm.kdsColor" popper-class="colorPicker"></el-color-picker>
+                    <el-color-picker v-model="baseForm.kdsColor" popper-class="colorPicker" :predefine="colorList"></el-color-picker>
                 </b-form-group>
             </b-col>
         </b-row>
@@ -88,6 +88,9 @@ export default {
                 full: true
             }
         }
+    },
+    computed: {
+      ...mapState('mealList', ['colorList']),
     },
     watch: {
         fileList(newVal) {
