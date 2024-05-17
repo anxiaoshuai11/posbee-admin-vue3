@@ -154,6 +154,7 @@ export default {
     },
     methods: {
         setCreatTime(terminalCreatedAt) {
+            if (!terminalCreatedAt) return '-'
             const hhss = formatAMPM(new Date(terminalCreatedAt).getTime(), "hh:mm:ss am/pm")
             const year = dateFormate(new Date(terminalCreatedAt).getTime(), "yyyy-MM-dd")
             return `${year} ${hhss}`
