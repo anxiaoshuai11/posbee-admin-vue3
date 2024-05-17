@@ -394,7 +394,7 @@ export default {
     thead {
         position: sticky !important;
         top: 0 !important;
-        // z-index: 100 !important;
+        z-index: 100 !important;
     }
     .table td {
         // white-space: nowrap; /* 禁止换行 */

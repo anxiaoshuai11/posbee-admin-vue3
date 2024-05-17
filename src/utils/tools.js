@@ -124,14 +124,14 @@ export function checkChange(parentChecks, childChecks) {
 
 //随机生成字符串
 export function getRandomKey(num) {
-	let captcha = '';
-	const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-	const charLength = chars.length;
+    let captcha = '';
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const charLength = chars.length;
 
-	for (let i = 0; i < num; i++) {
-	  captcha += chars.charAt(Math.floor(Math.random() * charLength));
-	}
-	return captcha
+    for (let i = 0; i < num; i++) {
+        captcha += chars.charAt(Math.floor(Math.random() * charLength));
+    }
+    return captcha
 }
 /**
  * 找到数组中的最小值和最大值（基于指定键）
