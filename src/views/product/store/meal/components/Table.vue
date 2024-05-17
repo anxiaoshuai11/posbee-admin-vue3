@@ -409,7 +409,7 @@ export default {
     thead {
         position: sticky !important;
         top: 0 !important;
-        // z-index: 100 !important;
+        z-index: 100 !important;
     }
 
     .table td {

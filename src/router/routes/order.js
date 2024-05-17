@@ -30,6 +30,15 @@ export default [
         },
     },
     {
+        path: '/order-offline-list',
+        name: 'order-offline-list',
+        component: () => import('@/views/order/orders/offlineList/index.vue'),
+        meta: {
+            action: 'read',
+            contentClass: 'bg-f5f5f5',
+        },
+    },
+    {
         path: '/order-refund-list',
         name: 'order-refund-list',
         component: () => import('@/views/order/orders/refundList/index.vue'),

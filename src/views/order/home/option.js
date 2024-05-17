@@ -19,6 +19,11 @@ export const orderOption = [
         urlBtn: 'onlineOrderURL'
       },
       {
+        label: 'posOrderingOrders',
+        remark: 'template.posOrderRecord',
+        name: 'order-offline-list'
+      },
+      {
         label: 'refundList',
         remark: 'template.refundOrderRecord',
         name: 'order-refund-list'
@@ -37,8 +42,8 @@ export const orderOption = [
         remark: 'template.orderBaseSet',
         name: 'order-base-setting',
         indexID: 0,
-        params:{
-          tabIndex:0
+        params: {
+          tabIndex: 0
         }
       },
       {
@@ -46,8 +51,8 @@ export const orderOption = [
         remark: 'template.onlineOrderSet',
         name: 'order-base-setting',
         indexID: 1,
-        params:{
-          tabIndex:1
+        params: {
+          tabIndex: 1
         }
       },
       {
@@ -55,8 +60,8 @@ export const orderOption = [
         remark: 'template.takeoutSet',
         name: 'order-base-setting',
         indexID: 2,
-        params:{
-          tabIndex:2
+        params: {
+          tabIndex: 2
         }
       }
     ]

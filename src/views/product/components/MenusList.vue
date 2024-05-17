@@ -122,6 +122,7 @@ export default {
     .tab-item {
         display: flex;
         min-width: 100px;
+        max-width: 318px;
         height: 40px;
         text-align: center;
         align-items: center;
@@ -129,6 +130,9 @@ export default {
         cursor: pointer;
         .tab-name {
             flex: 1;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
         }
     }
 }

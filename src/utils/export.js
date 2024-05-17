@@ -6,7 +6,7 @@
  *       fileName 文件名
  */
 export function exportFileFun(response, fileName) {
-    let blob = new Blob([response], {type: "application/vnd.ms-excel;charset=utf-8"})
+    let blob = new Blob([response], { type: "application/vnd.ms-excel;charset=utf-8" })
     let url = window.URL.createObjectURL(blob)
     let downloadElement = document.createElement('a');
 

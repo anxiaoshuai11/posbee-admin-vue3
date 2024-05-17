@@ -99,6 +99,57 @@ export function order_list_detail(params) {
     })
 }
 
+
+
+//获取线下订单列表
+export function offline_order_list(data) {
+    return request({
+        url: `offline/order/list`,
+        method: 'post',
+        data,
+    })
+}
+
+//获取线下订单分单列表
+export function offline_order_split_list(params) {
+    return request({
+        url: `offline/order/split/list`,
+        method: 'get',
+        params,
+    })
+}
+
+//【成员管理】成员列表(服务生)
+export function account_employee_list(params) {
+    return request({
+        url: `merchant/account/employee/list`,
+        method: 'get',
+        params,
+    })
+}
+
+//导出线下订单列表
+export function offline_order_export(data) {
+    return request({
+        url: `offline/order/export`,
+        method: 'post',
+        data,
+        responseType: 'blob'
+    })
+}
+
+//根据店铺id和订单id获取订单详情，查分单详情，多传customerId
+export function offline_order_detail(params) {
+    return request({
+        url: 'offline/order/detail',
+        method: 'get',
+        params,
+    })
+}
+
+
+
+
 //获取订单基础设置
 export function order_base_get(params) {
     return request({
