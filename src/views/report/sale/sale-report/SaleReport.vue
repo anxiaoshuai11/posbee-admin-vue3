@@ -147,7 +147,7 @@ export default {
             orderWayList: [
                 { id: '', label: this.$t('all'), name: this.$t('all'), disabled: false },
                 { id: 1, label: this.$t('onlineOrder'), name: this.$t('onlineOrder'), disabled: false },
-                { id: 2, label: 'pos', name: 'pos', disabled: false },
+                { id: 2, label: 'POS', name: 'POS', disabled: false },
                 { id: 3, label: 'Kiosk', name: 'Kiosk', disabled: false },
             ], 
             //就餐方式 orderType
