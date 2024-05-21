@@ -29,25 +29,34 @@ export function getDict(params) {
 
 // 菜单识别
 export function getOCRResult(data) {
-    return request({
-        url: 'common/orc',
-        method: 'post',
-        data,
-    })
+  return request({
+    url: 'common/orc',
+    method: 'post',
+    data,
+  })
 }
 
 // 新增导出excel次数
 export function addExportNumber() {
-    return request({
-        url: 'common/ocr/num/increment',
-        method: 'get'
-    })
+  return request({
+    url: 'common/ocr/num/increment',
+    method: 'get'
+  })
 }
 
 // 查询已导出excel次数
 export function getExportNumber() {
-    return request({
-        url: 'common/ocr/num/get',
-        method: 'get'
-    })
+  return request({
+    url: 'common/ocr/num/get',
+    method: 'get'
+  })
+}
+
+// 获取短链接
+export function getGenerateShortLink(params) {
+  return request({
+    url: 'common/generate/short/url',
+    method: 'get',
+    params
+  })
 }

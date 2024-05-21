@@ -18,6 +18,7 @@
     </div>
 </template>
 <script>
+import { getGenerateShortLink } from '@/api/modules/common'
 import ReservationList from './list/index.vue';
 import BaseSetting from "./base-setting/index.vue"
 import { domainNameList } from '@/dictionary/domain'
@@ -46,7 +47,7 @@ export default {
         this.activeIndex = this.$route.params?.tabIndex
     },
     methods: {
-        copyFun() {
+        async copyFun() {
             if (this.$permissionIntercept(this.$route.name)) return
             let base = 'https://reserve.fronttab.com'
             // if(process.env.NODE_ENV !== 'production') {
@@ -64,12 +65,18 @@ export default {
             }
             console.log('base=====', base, process.env.NODE_ENV, domainNameList);
             const url = `${base}/pbee/pages/reservation?mid=${this.merchantDetail.mid}`
-            this.$copyText(url).then(() => {
-                //复制预约网址成功！
-                this.$message.success(this.$t('copyReservationUrlSuccess'))
-            }).catch(err => {
-                this.$message.error('copyReservationUrlError')
-            })
+            const params = {
+                code: null,
+                url,
+            }
+            const shortLink = await getGenerateShortLink(params)
+            this.$copyText(shortLink)
+                .then(() => {
+                    //复制预约网址成功！
+                    this.$message.success(this.$t('copyReservationUrlSuccess'))
+                }).catch(err => {
+                    this.$message.error('copyReservationUrlError')
+                })
         }
     }
 }
