@@ -19,6 +19,7 @@
     </div>
 </template>
 <script>
+import { getGenerateShortLink } from '@/api/modules/common'
 import WaitList from "./list/index.vue"
 import BaseSetting from "./base-setting/index.vue"
 import SMS from "./SMS/index.vue"
@@ -50,7 +51,7 @@ export default {
         this.activeIndex = this.$route.params?.tabIndex
     },
     methods: {
-        copyFun() {
+        async copyFun() {
             if (this.$permissionIntercept(this.$route.name)) return
             let base = 'https://wait.fronttab.com'
             // if(process.env.NODE_ENV !== 'production') {
@@ -67,13 +68,19 @@ export default {
                 }
             }
             const url = `${base}/#/wait/mid-${this.merchantDetail.mid}`
-            this.$copyText(url).then(res => {
-                //复制预约网址成功！
-                this.$message.success(this.$t('copyWaitUrlSuccess'))
-            }).catch(() => {
-                //复制预约网址失败，请重试！
-                this.$message.error(this.$t('copyWaitUrlError'))
-            })
+            const params = {
+                code: null,
+                url,
+            }
+            const shortLink = await getGenerateShortLink(params)
+            this.$copyText(shortLink)
+                .then(res => {
+                    //复制预约网址成功！
+                    this.$message.success(this.$t('copyWaitUrlSuccess'))
+                }).catch(() => {
+                    //复制预约网址失败，请重试！
+                    this.$message.error(this.$t('copyWaitUrlError'))
+                })
         }
     }
 }
