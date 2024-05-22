@@ -2,3 +2,15 @@ dist
 dev/assets/vendor
 node_modules
 src/node_modules
+**/*.md
+**/*.svg
+**/*.html
+**/*.ejs
+**/*.png
+**/*.eot
+**/*.woff
+**/*.ttf
+**/*.gif
+**/*.jpg
+**/*.jpeg
+package.json
