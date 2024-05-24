@@ -37,7 +37,7 @@ export default {
                     }
                 },
                 legend: {
-                    data: [this.$t('orderQuantity'), this.$t('orderAmount'), this.$t('saleQuantity')]
+                    data: [this.$t('orderAmount'), this.$t('saleQuantity')]
                 },
                 xAxis: [
                     {
