@@ -20,8 +20,8 @@ export default {
         ECharts,
     },
     props: {
-        data: Array,
-        xAxisData: Array
+        data: [Object,Array],
+        xAxisData:  [Object,Array]
     },
     data() {
         return {
@@ -39,7 +39,7 @@ export default {
                     }
                 },
                 legend: {
-                    data: [this.$t('storePay'), this.$t('CardPoint'), this.$t('payAmount')]
+                    data: []
                 },
                 xAxis: [
                     {
@@ -67,51 +67,46 @@ export default {
                     }
                 ],
                 series: [
-                    {
-                        name: this.$t('storePay'),
-                        type: 'line',
-                        data: this.arrangeData()
-                            .map((item) => ({
-                                ...item,
-                                value: item.payStoreAmount,
-                                num: item.payStoreNum
-                            }))
-                    },
-                    {
-                        name: this.$t('CardPoint'),
-                        type: 'line',
-                        data: this.arrangeData()
-                            .map((item) => ({
-                                ...item,
-                                value: item.cardPointAmount,
-                                num: item.cardPointNum
-                            }))
-                    }
                 ]
             }
         }
     },
+    mounted() {
+        if( this.data && this.data.payMethodByDayReports){
+            this.data.payMethodByDayReports.map(item => {
+            this.option.legend.data.push(item.payMethodName)
+            this.option.series.push({
+                name: item.payMethodName,
+                type: 'line',
+                data: this.arrangeData(item.payMethodName)
+            })
+        })
+        }
+    
+    },
     methods: {
-        arrangeData() {
+        arrangeData(name) {
             const arr = this.xAxisData.map((day) => ({
                 time: day,
-                cardPointAmount: 0,
-                payStoreAmount: 0,
-                cardPointNum: 0,
-                payStoreNum: 0
+                value: 0,
+                num: 0
             }))
             arr.map((item) => {
-                this.data.forEach((item2) => {
+                this.data.payTypeInfoReportVOList.forEach((item2) => {
                     if (formatAMPM(item2.createTime, 'yyyy-MM-dd') === item.time) {
-                        item.cardPointAmount = item2.cardPointeAmount
-                        item.payStoreAmount = item2.payStoreAmount
-                        item.cardPointNum = item2.cardPointeNum
-                        item.payStoreNum = item2.payStoreNum
+                        item2.posPayTypeInfoReportListVO.map(item3=>{
+                          
+                            if(item3.payMethodName === name){
+                                item.value = item3.amount?(item3.amount/100).toFixed(2):0,
+                                item.num = item3.num
+                            }
+                        })
+                        
                     }
                 })
             })
             return arr
-        }
+        },
     },
 }
 </script>

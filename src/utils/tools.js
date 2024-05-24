@@ -156,3 +156,31 @@ export function findMinMaxByKey(array, key) {
         return acc
     }, { max: null, min: null })
 }
+
+/**
+ * 深拷贝（可用大多数类型的数据，包括数组、对象、日期、正则表达式等）
+ * @param obj - 拷贝对象
+ * @param hash - 使用递归和WeakMap实现
+ * @returns {{max: (*|null), min: (*|null)}}
+ * Finor huang
+ * 2023-05-23 16:22:08
+ */
+export function deepClone(obj, hash = new WeakMap()) {
+    if (obj === null) return null; // 如果是null或者undefined我就不进行拷贝操作
+    if (obj instanceof Date) return new Date(obj);
+    if (obj instanceof RegExp) return new RegExp(obj);
+    // 可能是对象或者普通的值，如果是函数的话就不需要深拷贝
+    if (typeof obj !== "object") return obj;
+    // 是对象的话就要进行深拷贝
+    if (hash.has(obj)) return hash.get(obj); // 查哈希表，防止循环拷贝
+    let cloneObj = new obj.constructor();
+    // 找到的是所属类原型上的constructor，而原型上的 constructor 指向的是类本身
+    hash.set(obj, cloneObj);
+    for (let key in obj) {
+      if (obj.hasOwnProperty(key)) {
+        // 实现一个递归拷贝
+        cloneObj[key] = deepClone(obj[key], hash);
+      }
+    }
+    return cloneObj;
+  }

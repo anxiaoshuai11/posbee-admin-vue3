@@ -57,7 +57,7 @@ export default {
                 .map((item) => ({
                     ...item,
                     value: item.totalAmount,
-                    name: item.payType === 1 ? this.$t('storePay') : this.$t('CardPoint')
+                    name: item.payChannelName
                 }))
         }
     },
