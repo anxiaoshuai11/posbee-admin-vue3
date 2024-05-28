@@ -1,6 +1,6 @@
 import {getVisitTimeList, batchSend, get_account_detail} from '@/api/modules/user'
 import {getCustomerList} from '@/api/modules/customer'
-
+import {get_pin_value,get_role_list} from '@/api/modules/employee'
 export default {
     namespaced: true,
     state: {
@@ -25,7 +25,13 @@ export default {
             failedData:[]
         },
         // 保存当前路由
-        preRoute:''
+        preRoute:'',
+        //编辑选中员工
+        selectUser: {},
+        //获取pin值
+        pinValue: 4,
+        roleList: []
+
     },
     getters: {
         merchantName(state) {
@@ -76,6 +82,15 @@ export default {
         SET_SWITCH_PERMISSION(state, switchPermission) {
             state.switchPermission = Object.assign(state.switchPermission, switchPermission)
         },
+        SET_SELECT_USER(state,selectUser) {
+            state.selectUser = selectUser
+        },
+        SET_PIN_VALUE(state,pinValue) {
+            state.pinValue = pinValue
+        },
+        SET_ROLE_LIST(state,roleList) {
+            state.roleList = roleList
+        }
     },
     actions: {
         __resetStoreState({commit}) {
@@ -139,6 +154,28 @@ export default {
                     resolve()
                 }, () => {
                     reject()
+                })
+            })
+        },
+        //获取pin值
+        getPinValue({state,commit}) {
+            return new Promise(async (resolve,reject)=>{
+                get_pin_value({
+                    merchantId: state.userInfo.merchantId
+                }).then(res=>{
+                    commit('SET_PIN_VALUE',res.pinCodeLength)
+                    resolve(res)
+                })
+            })
+         
+        },
+        getRoleList({state,commit}) {
+            return new Promise(async(resolve,reject)=>{
+                get_role_list({
+                    merchantId: state.userInfo.merchantId
+                }).then(res => {
+                    commit('SET_ROLE_LIST',res)
+                    resolve(res)
                 })
             })
         }

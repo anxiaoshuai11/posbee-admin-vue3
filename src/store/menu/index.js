@@ -53,12 +53,19 @@ export default {
                 activeIcon: require('../../assets/image/menus/pay-tax-active.svg'),
                 route: 'pay',
             },
+            // {
+            //     //merchant
+            //     title: 'merchant',
+            //     route: 'apps-merchant-list',
+            //     icon: require('../../assets/image/menus/merchant.svg'),
+            //     activeIcon: require('../../assets/image/menus/merchant-active.svg'),
+            // },
             {
-                //merchant
-                title: 'merchant',
-                route: 'apps-merchant-list',
-                icon: require('../../assets/image/menus/merchant.svg'),
-                activeIcon: require('../../assets/image/menus/merchant-active.svg'),
+                //organization
+                title: 'organization',
+                route: 'organization',
+                icon: require('../../assets/image/menus/organization.svg'),
+                activeIcon: require('../../assets/image/menus/organization-active.svg'),
             },
             {
                 //客户

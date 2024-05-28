@@ -25,6 +25,7 @@ import report from './routes/report'
 import printer from './routes/printer'
 import coupon from './routes/coupon'
 import marketing from './routes/marketing'
+import organization from './routes/organization'
 Vue.use(VueRouter)
 
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password']
@@ -52,6 +53,7 @@ const routes = [
   ...report,
   ...printer,
   ...coupon,
+  ...organization,
   {
     path: '*',
     redirect: 'error-404',
