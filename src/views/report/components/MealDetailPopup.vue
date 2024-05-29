@@ -50,7 +50,7 @@
               <TextPopoverTips :label="data.label" value="unitPrice" text-tips="unitPriceTips" />
             </template>
             <template #cell(menuGroupName)="{ item }">
-              {{ item.menuGroupName.replaceAll(',', '/') }}
+              {{ item.menuGroupName?item.menuGroupName.replaceAll(',', '/'):'' }}
             </template>
             <template #cell(unitPrice)="{ item }"> ${{ Number(item.unitPrice / 100).toFixed(2) }} </template>
             <template v-slot:head(quantity)="data">
