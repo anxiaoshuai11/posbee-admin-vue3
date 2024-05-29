@@ -1602,6 +1602,7 @@
     "confirmCancel": "",
     "originalEmail": "Original Email",
     "editEmail": "Update Email",
+    "newMailbox": "New Email",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
