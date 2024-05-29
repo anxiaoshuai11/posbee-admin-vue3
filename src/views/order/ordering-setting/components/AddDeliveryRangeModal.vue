@@ -119,7 +119,7 @@ export default {
             this.formdata.deliveryRange = val / 1609.344  // 米转英里
         },
         handleRangeChange(val) {
-            this.editRadius = Number(val.target.value * 1609.344)  // mile 转 米
+            this.editRadius = Number(val.target.value * 1609.344).toFixed(2) // mile 转 米
         },
         resetForm() {
             this.formdata.deliveryRange = ''
