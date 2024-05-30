@@ -25,7 +25,7 @@
 </template>
 
 <script>
-import { getweekday, dateFormate, getDateTimeZone, setDateTimeZone } from '@/utils/time'
+import { getweekday, noZoneDateFormate, getDateTimeZone, setDateTimeZone } from '@/utils/time'
 import { mapState } from 'vuex'
 import Excel2json from '../../excel2json/index.vue'
 
@@ -60,15 +60,13 @@ export default {
         ...mapState('user', ['userInfo'])
     },
     mounted() {
-        let date = new Date()
-        this.timeObj.day = dateFormate(Date.now(), 'yyyy-MM-dd')
-        this.timeObj.week = getweekday(date)
-
         clearInterval(this.timeInterval)
         this.timeInterval = setInterval(() => {
-            this.timeObj.hours = dateFormate(Date.now(), 'hh')
-            this.timeObj.min = dateFormate(Date.now(), 'mm')
-            this.timeObj.seconds = dateFormate(Date.now(), 'ss')
+            this.timeObj.day = noZoneDateFormate(TimeZoneDate(), 'yyyy-MM-dd')
+            this.timeObj.hours = noZoneDateFormate(TimeZoneDate(), 'hh')
+            this.timeObj.min = noZoneDateFormate(TimeZoneDate(), 'mm')
+            this.timeObj.seconds = noZoneDateFormate(TimeZoneDate(), 'ss')
+            this.timeObj.week = getweekday(TimeZoneDate())
         }, 1000)
     },
     methods: {
