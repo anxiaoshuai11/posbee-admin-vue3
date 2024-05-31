@@ -1603,6 +1603,8 @@
     "originalEmail": "原邮箱",
     "editEmail": "修改邮箱",
     "newMailbox": "新邮箱",
+    "printerStatus": "打印机关联状态",
+    "duplicate": "复制",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
