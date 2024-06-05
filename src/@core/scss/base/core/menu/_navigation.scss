@@ -114,6 +114,7 @@
 
     &.navigation-main {
       overflow-x: hidden;
+      // overflow-y: scroll;
       padding-bottom: .75rem;
       > li:first-child {
         margin-top: 0.5rem;
@@ -204,5 +205,11 @@
 @include media-breakpoint-up(md) {
   .drag-target {
     z-index: 0;
+  }
+}
+
+@include media-breakpoint-down(xs) {
+  ul.navigation-main {
+    overflow-y: scroll;
   }
 }

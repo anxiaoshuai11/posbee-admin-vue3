@@ -2,12 +2,11 @@
   <div>
     <MaskMenu :options="menuOptions" />
     <div class="w-full">
-      <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
+      <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
         <SubTitle :title="$t('paymentMethods')" back-router="report"></SubTitle>
         <el-button type="success" @click="exportPayMethod">{{ $t('export') }}</el-button>
       </div>
       <div class="line"></div>
-      <!-- <FilterSearch class="default-card" :datePicker.sync="dataPicker" :shortcuts="shortcuts" ></FilterSearch> -->
       <FilterSearch ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
       <div class="default-card p-40 w-full mt-16">
         <div class="flex-row align-items-end">
@@ -18,12 +17,12 @@
           </div>
           <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
         </div>
-        <b-row>
-          <b-col>
+        <el-row>
+          <el-col :sm="24" :md="12">
             <PayPie :key="random" :data="chartData" />
-          </b-col>
-          <b-col class="flex-row align-items-center">
-            <b-table bordered borderless fixed striped hover :items="this.chartData" :fields="tableColumns" :tbody-tr-class="rowClass">
+          </el-col>
+          <el-col :sm="24" :md="12" class="flex-row align-items-center">
+            <b-table bordered borderless responsive striped hover :items="this.chartData" :fields="tableColumns" :tbody-tr-class="rowClass">
               <template #cell(payChannelName)="{ item }">
                 {{ item.payChannelName }}
               </template>
@@ -32,17 +31,17 @@
               </template>
               <template #cell(totalAmount)="{ item }"> ${{ item.totalAmount }} </template>
             </b-table>
-          </b-col>
-        </b-row>
+          </el-col>
+        </el-row>
         <div class="timeTitle">{{ this.$t('dailyDisplay') }}</div>
         <PayLine :key="random" :data="resultData" :x-axis-data="xAxisData" />
-        <div class="flex-row pb-16">
+        <div class="flex-box">
           <div>
             <span>{{ this.$t('total') }}</span>
             <span class="color695AFF pl-8">${{ totals.toFixed(2) }}</span>
           </div>
 
-          <div class="px-20" v-for="item in dayTableColumns">
+          <div v-for="(item, i) in dayTableColumns" :key="i">
             <span>{{ item.label }}</span>
             <span class="color695AFF pl-8">${{ item.total.toFixed(2) }}</span>
           </div>
@@ -52,6 +51,7 @@
           <el-table-column
             :label="this.$t('dayTime')"
             sortable
+            min-width="120"
             :sort-method="
               (a, b) => {
                 return a.createTime - b.createTime;
@@ -64,8 +64,10 @@
           </el-table-column>
           <el-table-column
             v-for="(item, index) in dayTableColumns"
+            :key="index"
             :label="item.label"
             sortable
+            min-width="130"
             :sort-method="
               (a, b) => {
                 const targetA = a[item.label] || 0;
@@ -302,5 +304,22 @@ export default {
   font-weight: 400;
   line-height: normal;
   color: #666;
+}
+.flex-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+@media screen and (max-width: 576px) {
+  .p-40 {
+    padding: 20px;
+  }
+  .timeTitle {
+    font-size: 16px;
+  }
+  .table-tip {
+    font-size: 12px;
+  }
 }
 </style>

@@ -1,9 +1,9 @@
 <template>
-  <PSidebar :visible="this.mealDetail.visible" :title="$t('mealOrderDetail')" @cancel="cancelFun">
+  <PSidebar :visible="this.mealDetail.visible" pSideBarType="close" :title="$t('mealOrderDetail')" @cancel="cancelFun">
     <div class="wrapper">
       <div class="line"></div>
       <div class="pt-20 px-16">
-        <div class="flex-row align-items-center justify-content-between">
+        <div class="flex-row align-items-center justify-content-between" style="flex-wrap: wrap; gap: 10px">
           <div class="flex-column">
             <div class="mealName">
               {{ resultData.mealName }}
@@ -38,45 +38,44 @@
             <span class="color695AFF pl-8">{{ this.resultData.totalSaleNum }}</span>
           </div>
         </div>
-        <div class="tableBody">
-          <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
-            <template v-slot:cell(index)="data">
-              {{ data.index + 1 }}
-            </template>
-            <template #cell(createTime)="{ item }">
-              {{ formatAMPM(item.createTime, 'yyyy/MM/dd hh:mm AM/PM') }}
-            </template>
-            <template v-slot:head(unitPrice)="data">
-              <TextPopoverTips :label="data.label" value="unitPrice" text-tips="unitPriceTips" />
-            </template>
-            <template #cell(menuGroupName)="{ item }">
-              {{ item.menuGroupName ? item.menuGroupName.replaceAll(',', '/') : '' }}
-            </template>
-            <template #cell(unitPrice)="{ item }"> ${{ Number(item.unitPrice / 100).toFixed(2) }} </template>
-            <template v-slot:head(quantity)="data">
-              <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="mealOrderQuantityTips" />
-            </template>
-            <template #cell(mealAmount)="{ item }"> ${{ Number(item.mealAmount / 100).toFixed(2) }} </template>l
-            <template #cell(modifierAmount)="{ item }"> ${{ Number(item.modifierAmount / 100).toFixed(2) }} </template>
-            <template v-slot:head(totalAmount)="data">
-              <TextPopoverTips :label="data.label" value="totalAmount" text-tips="mealSaleAmountTips" />
-            </template>
-            <template #cell(totalAmount)="{ item }"> ${{ Number(item.totalAmount / 100).toFixed(2) }} </template>
-            <template v-slot:empty>
-              <div class="empty-table">{{ $t('noMoreData') }}</div>
-            </template>
-          </b-table>
-        </div>
+        <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
+          <template v-slot:cell(index)="data">
+            {{ data.index + 1 }}
+          </template>
+          <template #cell(createTime)="{ item }">
+            {{ formatAMPM(item.createTime, 'yyyy/MM/dd hh:mm AM/PM') }}
+          </template>
+          <template v-slot:head(unitPrice)="data">
+            <TextPopoverTips :label="data.label" value="unitPrice" text-tips="unitPriceTips" />
+          </template>
+          <template #cell(menuGroupName)="{ item }">
+            {{ item.menuGroupName ? item.menuGroupName.replaceAll(',', '/') : '' }}
+          </template>
+          <template #cell(unitPrice)="{ item }"> ${{ Number(item.unitPrice / 100).toFixed(2) }} </template>
+          <template v-slot:head(quantity)="data">
+            <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="mealOrderQuantityTips" />
+          </template>
+          <template #cell(mealAmount)="{ item }"> ${{ Number(item.mealAmount / 100).toFixed(2) }} </template>l
+          <template #cell(modifierAmount)="{ item }"> ${{ Number(item.modifierAmount / 100).toFixed(2) }} </template>
+          <template v-slot:head(totalAmount)="data">
+            <TextPopoverTips :label="data.label" value="totalAmount" text-tips="mealSaleAmountTips" />
+          </template>
+          <template #cell(totalAmount)="{ item }"> ${{ Number(item.totalAmount / 100).toFixed(2) }} </template>
+          <template v-slot:empty>
+            <div class="empty-table">{{ $t('noMoreData') }}</div>
+          </template>
+        </b-table>
         <div class="table-paganations">
           <span class="demonstration">{{ langReplace($t('totalRowsText'), String(total)) }}</span>
           <el-pagination
             @size-change="paginationFun"
             @current-change="getMealInfo"
-            :page-sizes="[10, 25, 50, 100]"
+            :pager-count="5"
+            :page-sizes="[5, 10, 25, 50, 100]"
             :current-page.sync="pagination.pageNum"
             :page-size.sync="pagination.pageSize"
             background
-            layout="  prev, pager, next,sizes"
+            layout="prev, pager, next,sizes"
             :total="total"
           >
           </el-pagination>
@@ -228,22 +227,23 @@ export default {
 <style lang="scss" scoped>
 .wrapper {
   width: 100%;
-  height: 100%;
+  // height: 100%;
   padding: 0 8vw;
+  padding-bottom: 5vh;
   box-sizing: border-box;
   background-color: #ffffff;
 
-  .tableBody {
-    height: 550px;
-    overflow-x: hidden;
-    overflow-y: scroll;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  // .tableBody {
+  //   height: 550px;
+  //   overflow-x: hidden;
+  //   overflow-y: scroll;
+  //   -ms-overflow-style: none;
+  //   scrollbar-width: none;
 
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
+  //   &::-webkit-scrollbar {
+  //     display: none;
+  //   }
+  // }
 
   .mealName {
     font-size: 16px;
@@ -287,6 +287,28 @@ export default {
 
   ::v-deep .el-pagination.is-background .btn-next {
     border-radius: 40%;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .wrapper {
+    padding: 0 !important;
+    padding-bottom: 150px !important;
+  }
+  .table-paganations {
+    padding: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 10px;
+    .demonstration {
+      font-size: 13px;
+    }
+    ::v-deep .el-pagination__sizes {
+      display: flex !important;
+      margin-top: 10px;
+      justify-content: center;
+    }
   }
 }
 </style>

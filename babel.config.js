@@ -1,8 +1,15 @@
 module.exports = {
-  presets: [
-    '@vue/cli-plugin-babel/preset',
-  ],
+  presets: ['@vue/cli-plugin-babel/preset'],
   plugins: [
-    "@babel/plugin-syntax-dynamic-import"
-  ],
-}
+    '@babel/plugin-syntax-dynamic-import',
+    [
+      'import',
+      {
+        libraryName: 'vant',
+        libraryDirectory: 'es',
+        style: true
+      },
+      'vant'
+    ]
+  ]
+};
