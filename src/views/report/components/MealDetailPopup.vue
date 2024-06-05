@@ -50,7 +50,7 @@
               <TextPopoverTips :label="data.label" value="unitPrice" text-tips="unitPriceTips" />
             </template>
             <template #cell(menuGroupName)="{ item }">
-              {{ item.menuGroupName?item.menuGroupName.replaceAll(',', '/'):'' }}
+              {{ item.menuGroupName ? item.menuGroupName.replaceAll(',', '/') : '' }}
             </template>
             <template #cell(unitPrice)="{ item }"> ${{ Number(item.unitPrice / 100).toFixed(2) }} </template>
             <template v-slot:head(quantity)="data">
@@ -68,13 +68,19 @@
           </b-table>
         </div>
         <div class="table-paganations">
-                <span class="demonstration">{{langReplace($t('totalRowsText'), String(total))}}</span>
-                <el-pagination  @size-change="paginationFun" @current-change="getMealInfo"
-                     :page-sizes="[10, 25, 50, 100]" :current-page.sync="pagination.pageNum"
-                    :page-size.sync="pagination.pageSize"  background
-                    layout="  prev, pager, next,sizes" :total="total">
-                </el-pagination>
-            </div>
+          <span class="demonstration">{{ langReplace($t('totalRowsText'), String(total)) }}</span>
+          <el-pagination
+            @size-change="paginationFun"
+            @current-change="getMealInfo"
+            :page-sizes="[10, 25, 50, 100]"
+            :current-page.sync="pagination.pageNum"
+            :page-size.sync="pagination.pageSize"
+            background
+            layout="  prev, pager, next,sizes"
+            :total="total"
+          >
+          </el-pagination>
+        </div>
       </div>
     </div>
   </PSidebar>
@@ -162,7 +168,7 @@ export default {
     },
     getMealInfo(mealId) {
       const params = {
-        mealId:this.mealDetail.mealId,
+        mealId: this.mealDetail.mealId,
         startTime: this.mealDetail.startTime,
         endTime: this.mealDetail.endTime,
         orderType: this.mealDetail.orderType ? this.mealDetail.orderType : '',
@@ -176,9 +182,9 @@ export default {
       });
     },
     paginationFun(val, a) {
-            this.pagination.pageNum = 1
-            this.getMealInfo()
-        },
+      this.pagination.pageNum = 1;
+      this.getMealInfo();
+    },
     exportMealInfo() {
       const params = {
         startTime: this.mealDetail.startTime,
@@ -202,10 +208,10 @@ export default {
       if (!newVal) {
         return;
       }
-      this.pagination= {
+      this.pagination = {
         pageNum: 1,
         pageSize: 10
-      }
+      };
       this.getMealInfo(newVal);
     }
   },
@@ -228,16 +234,16 @@ export default {
   background-color: #ffffff;
 
   .tableBody {
-        height: 550px;
-        overflow-x: hidden;
-        overflow-y: scroll;
-        -ms-overflow-style: none;
-        scrollbar-width: none;
+    height: 550px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 
-        &::-webkit-scrollbar {
-            display: none;
-        }
+    &::-webkit-scrollbar {
+      display: none;
     }
+  }
 
   .mealName {
     font-size: 16px;
@@ -262,25 +268,25 @@ export default {
   }
 }
 
-.table-paganations{
-    display: flex;
-    justify-content: space-between;
-    padding: 0 30px;
-    margin-top: 10px;
-    .demonstration {
-        color: #999999
-    }
+.table-paganations {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+  margin-top: 10px;
+  .demonstration {
+    color: #999999;
+  }
 
-    ::v-deep  .el-pager li {
-        border-radius: 50%;
-    }
+  ::v-deep .el-pager li {
+    border-radius: 50%;
+  }
 
-    ::v-deep .el-pagination.is-background .btn-prev{
-        border-radius: 40%;
-    }
+  ::v-deep .el-pagination.is-background .btn-prev {
+    border-radius: 40%;
+  }
 
-    ::v-deep .el-pagination.is-background .btn-next {
-        border-radius: 40%;
-    }
+  ::v-deep .el-pagination.is-background .btn-next {
+    border-radius: 40%;
+  }
 }
 </style>
