@@ -1,7 +1,7 @@
-import Vue from 'vue'
-import VueRouter from 'vue-router'
-import store from '@/store'
-import i18n from '@/libs/i18n'
+import Vue from 'vue';
+import VueRouter from 'vue-router';
+import store from '@/store';
+import i18n from '@/libs/i18n';
 
 // Routes
 // import { canNavigate } from '@/libs/acl/routeProtection'
@@ -10,25 +10,25 @@ import i18n from '@/libs/i18n'
 //   getUserData,
 //   getHomeRouteForLoggedInUser,
 // } from '@/auth/utils'
-import apps from './routes/apps'
-import dashboard from './routes/dashboard'
-import pages from './routes/pages'
-import formsTable from './routes/forms-tables'
-import waitPre from './routes/wait-pre'
-import home from './routes/home'
-import system from './routes/system'
-import customer from './routes/customer'
-import product from './routes/product'
-import order from './routes/order'
-import pay from './routes/pay'
-import report from './routes/report'
-import printer from './routes/printer'
-import coupon from './routes/coupon'
-import marketing from './routes/marketing'
-import organization from './routes/organization'
-Vue.use(VueRouter)
+import apps from './routes/apps';
+import dashboard from './routes/dashboard';
+import pages from './routes/pages';
+import formsTable from './routes/forms-tables';
+import waitPre from './routes/wait-pre';
+import home from './routes/home';
+import system from './routes/system';
+import customer from './routes/customer';
+import product from './routes/product';
+import order from './routes/order';
+import pay from './routes/pay';
+import report from './routes/report';
+import printer from './routes/printer';
+import coupon from './routes/coupon';
+import marketing from './routes/marketing';
+import organization from './routes/organization';
+Vue.use(VueRouter);
 
-const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password']
+const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password'];
 
 const routes = [
   { path: '/', redirect: { name: 'home' } },
@@ -56,48 +56,47 @@ const routes = [
   ...organization,
   {
     path: '*',
-    redirect: 'error-404',
-  },
-]
-
+    redirect: 'error-404'
+  }
+];
 
 const router = new VueRouter({
   mode: 'hash',
   base: './',
   scrollBehavior() {
-    return { x: 0, y: 0 }
+    return { x: 0, y: 0 };
   },
-  routes: routes,
-})
+  routes: routes
+});
 
 router.beforeEach((to, _, next) => {
-  const { user } = store.state
+  const { user } = store.state;
 
   if (noAuthRoute.includes(to.name)) {
-    next()
+    next();
   } else if (user.userInfo) {
     // 没有token，没有visitToken，并且不在登录页面，则回到登录页面
     if (!user.userInfo.token && !user.visitToken && to.name !== 'auth-login') {
-      next({ name: 'auth-login' })
+      next({ name: 'auth-login' });
     }
     if (!user.userInfo.merchantId && to.name !== 'apps-merchant-add') {
-      next({ name: 'apps-merchant-add' })
+      next({ name: 'apps-merchant-add' });
     } else {
-      next()
+      next();
     }
   } else {
-    next({ name: 'auth-login' })
+    next({ name: 'auth-login' });
   }
-})
+});
 
 // ? For splash screen
 // Remove afterEach hook if you are not using splash screen
 router.afterEach(() => {
   // Remove initial loading
-  const appLoading = document.getElementById('loading-bg')
+  const appLoading = document.getElementById('loading-bg');
   if (appLoading) {
-    appLoading.style.display = 'none'
+    appLoading.style.display = 'none';
   }
-})
+});
 
-export default router
+export default router;
