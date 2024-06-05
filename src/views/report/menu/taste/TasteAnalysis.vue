@@ -2,7 +2,7 @@
   <div>
     <MaskMenu :options="menuOptions" />
     <div class="w-full">
-      <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
+      <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
         <SubTitle :title="$t('analysisTaste')" back-router="report"></SubTitle>
         <el-button type="success" @click="exportTasteAnalysis">{{ $t('export') }}</el-button>
       </div>
@@ -22,7 +22,7 @@
         <b-table
           bordered
           borderless
-          fixed
+          responsive
           striped
           hover
           :items="tableData"
@@ -67,13 +67,20 @@
           </template>
         </b-table>
         <div class="table-paganations">
-                    <span class="demonstration">{{ langReplace($t('totalRowsText'), String(total)) }}</span>
-                    <el-pagination @size-change="paginationFun" @current-change="getTasteList"
-                        :page-sizes="[10, 25, 50, 100]" :current-page.sync="pagination.pageNum"
-                        :page-size.sync="pagination.pageSize" background layout="  prev, pager, next,sizes"
-                        :total="total">
-                    </el-pagination>
-                </div>
+          <span class="demonstration">{{ langReplace($t('totalRowsText'), String(total)) }}</span>
+          <el-pagination
+            @size-change="paginationFun"
+            @current-change="getTasteList"
+            :pager-count="5"
+            :page-sizes="[10, 25, 50, 100]"
+            :current-page.sync="pagination.pageNum"
+            :page-size.sync="pagination.pageSize"
+            background
+            layout="  prev, pager, next,sizes"
+            :total="total"
+          >
+          </el-pagination>
+        </div>
       </div>
       <TasteDetailPopup />
     </div>
@@ -228,9 +235,9 @@ export default {
       });
     },
     paginationFun(val, a) {
-            this.pagination.pageNum = 1
-            this.getTasteList()
-        },
+      this.pagination.pageNum = 1;
+      this.getTasteList();
+    },
     openDetail(item) {
       this.$store.commit('report/SET_TASTE_DETAIL', {
         visible: true,
@@ -291,24 +298,47 @@ export default {
   color: #666;
 }
 
-.table-paganations{
-    display: flex;
-    justify-content: space-between;
-    padding: 0 30px;
+.table-paganations {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+  .demonstration {
+    color: #999999;
+  }
+
+  ::v-deep .el-pager li {
+    border-radius: 50%;
+  }
+
+  ::v-deep .el-pagination.is-background .btn-prev {
+    border-radius: 40%;
+  }
+
+  ::v-deep .el-pagination.is-background .btn-next {
+    border-radius: 40%;
+  }
+}
+@media screen and (max-width: 576px) {
+  .p-40 {
+    padding: 20px;
+  }
+  .table-title {
+    font-size: 16px;
+  }
+  .table-paganations {
+    padding: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 10px;
     .demonstration {
-        color: #999999
+      font-size: 13px;
     }
-
-    ::v-deep  .el-pager li {
-        border-radius: 50%;
+    ::v-deep .el-pagination__sizes {
+      display: flex !important;
+      margin-top: 10px;
+      justify-content: center;
     }
-
-    ::v-deep .el-pagination.is-background .btn-prev{
-        border-radius: 40%;
-    }
-
-    ::v-deep .el-pagination.is-background .btn-next {
-        border-radius: 40%;
-    }
+  }
 }
 </style>

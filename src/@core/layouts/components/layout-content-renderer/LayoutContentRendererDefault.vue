@@ -1,30 +1,21 @@
 <template>
   <div
     class="app-content content d-flex flex-column overflow-y-scroll"
-    :class="[{'show-overlay': $store.state.app.shallShowOverlay}, $route.meta.contentClass]"
+    :class="[{ 'show-overlay': $store.state.app.shallShowOverlay }, { 'no-padding': $route.path.includes('/report/') }, $route.meta.contentClass]"
   >
     <div class="content-overlay" />
     <div class="header-navbar-shadow" />
-    <div
-      class="content-wrapper d-flex flex-column flex-fill"
-      :class="contentWidth === 'boxed' ? 'container p-0' : null"
-    >
+    <div class="content-wrapper d-flex flex-column flex-fill" :class="contentWidth === 'boxed' ? 'container p-0' : null">
       <slot name="breadcrumb">
         <app-breadcrumb />
       </slot>
       <div class="content-body d-flex flex-column flex-fill">
-        <transition
-          :name="routerTransition"
-          mode="out-in"
-        >
+        <transition :name="routerTransition" mode="out-in">
           <slot />
         </transition>
       </div>
     </div>
-    <footer
-      class="footer footer-light"
-      :class="[footerTypeClass]"
-    >
+    <footer class="footer footer-light" :class="[footerTypeClass]">
       <slot name="footer">
         <app-footer />
       </slot>
@@ -33,10 +24,10 @@
 </template>
 
 <script>
-import AppBreadcrumb from '@core/layouts/components/AppBreadcrumb.vue'
-import AppFooter from '@core/layouts/components/AppFooter.vue'
-import useAppConfig from '@core/app-config/useAppConfig'
-import useVerticalLayout from '@core/layouts/layout-vertical/useVerticalLayout'
+import AppBreadcrumb from '@core/layouts/components/AppBreadcrumb.vue';
+import AppFooter from '@core/layouts/components/AppFooter.vue';
+import useAppConfig from '@core/app-config/useAppConfig';
+import useVerticalLayout from '@core/layouts/layout-vertical/useVerticalLayout';
 
 export default {
   components: {
@@ -44,18 +35,20 @@ export default {
     AppFooter
   },
   setup() {
-    const { routerTransition, contentWidth, navbarType, footerType } = useAppConfig()
-    const { footerTypeClass } = useVerticalLayout(navbarType, footerType)
+    const { routerTransition, contentWidth, navbarType, footerType } = useAppConfig();
+    const { footerTypeClass } = useVerticalLayout(navbarType, footerType);
 
     return {
-      routerTransition, contentWidth, footerTypeClass
-    }
-  },
-}
+      routerTransition,
+      contentWidth,
+      footerTypeClass
+    };
+  }
+};
 </script>
 
 <style lang="scss">
-@import "~@core/scss/base/themes/bordered-layout.scss";
+@import '~@core/scss/base/themes/bordered-layout.scss';
 .footer {
   position: static !important;
   bottom: 0;
@@ -76,6 +69,9 @@ export default {
     padding: 1rem 1rem 0 !important;
     -webkit-overflow-scrolling: auto !important;
     overflow-y: auto;
+  }
+  .no-padding {
+    padding: 0 !important;
   }
 }
 @media screen and (min-width: 576px) {

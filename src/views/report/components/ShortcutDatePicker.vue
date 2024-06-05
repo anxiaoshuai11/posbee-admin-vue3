@@ -1,5 +1,5 @@
 <template>
-  <div class="flex-row justify-content-between align-items-center ">
+  <div class="flex-row justify-content-between align-items-center">
     <!--开始日期 / 结束日期-->
     <v-select v-model="shortcutValue" label="label" class="w-136 flex-shrink-0 flex-grow-0 mr-sm-12 mr-md-12 mr-lg-24" :options="options" :clearable="false" />
     <el-date-picker
@@ -40,20 +40,24 @@ export default {
     };
   },
   watch: {
+    datePicker: {
+      handler(newVal) {
+        this.dateValue = newVal;
+      }
+    },
     shortcutValue: {
       handler(newVal) {
-        console.log('222',newVal)
         if (this.dateWatch) {
           this.shortcutWatch = false;
-       
+
           if (newVal && newVal.value === 'diy') {
             //确保值更新后在聚焦
             setTimeout(() => {
               this.$refs.datePicker.focus();
             }, 500);
-          }else {
+          } else {
             this.dateValue = newVal.time;
-          this.$emit('update:date-picker', newVal.time);
+            this.$emit('update:date-picker', newVal.time);
           }
           // 联动时防止进行二次更新
           setTimeout(() => {
@@ -69,7 +73,10 @@ export default {
         let isDiy = true;
         if (newVal) {
           this.shortcuts.forEach(item => {
-            if (item.time.length > 0 && item.time[0].getTime() - newVal[0].getTime() === 0 && item.time[1].getTime() - newVal[1].getTime() === 999) {
+            if (item.time.toString() == newVal.toString()) {
+              this.shortcutValue = item;
+              isDiy = false;
+            } else if (item.time.length > 0 && item.time[0].getTime() - newVal[0].getTime() === 0 && item.time[1].getTime() - newVal[1].getTime() === 999) {
               this.shortcutValue = { label: item.label };
               isDiy = false;
             }
@@ -95,9 +102,8 @@ export default {
 };
 </script>
 
-<style  lang="scss">
- .el-picker-panel .el-picker-panel__footer .el-picker-panel__link-btn.el-button--text {
-      display: none
-  }
-  
+<style lang="scss">
+.el-picker-panel .el-picker-panel__footer .el-picker-panel__link-btn.el-button--text {
+  display: none;
+}
 </style>

@@ -2,19 +2,22 @@
   <div>
     <MaskMenu :options="menuOptions" />
     <div class="w-full">
-      <div class="default-card p-md-40 p-lg-20 w-full flex-row align-content-center justify-content-between">
+      <div class="default-card w-full flex-row align-content-center justify-content-between export-header" @touchmove.prevent>
         <SubTitle :title="$t('salesReport')" back-rou ter="report"></SubTitle>
         <el-button type="success" @click="exportOverview">{{ $t('export') }}</el-button>
       </div>
-      <div class="line"></div>
       <div class="default-card">
-        <FilterSearch ref="filterSearch" :key="'filterSearch' + random" typeName="SaleReport" :searchParams="searchParams" @search="updateTableData" @reset="resetSearchBtn" />
+        <FilterSearch ref="filterSearch" :key="'filterSearch' + random" typeName="SaleReport" :searchParams="searchParams" @search="updateTableData" @reset="resetSearchBtn">
+          <template #selection>
+            <MenuTabMobile @change="getSelectArr" />
+          </template>
+        </FilterSearch>
       </div>
       <div class="w-full mt-16 flex-row">
-        <div id="menuTab" style="width: 238px">
+        <div id="menuTab" style="width: 238px" v-if="pc">
           <MenuTab :options="tapOptions" @change="getSelectArr" style="position: sticky; top: 0px" />
         </div>
-        <div class="w-full bg-ffffff pt-40 pb-20 w-100 pl-24">
+        <div class="w-full bg-ffffff pt-40 pb-20 w-100 pl-24 pr-24">
           <div class="timeTitle">
             <span>{{ searchParams.datePicker[0] ? noZoneFormatAMPM(searchParams.datePicker[0], 'yyyy/MM/dd hh:mm AM/PM') : $t('startDate') }}</span>
             <span>-</span>
@@ -138,8 +141,9 @@
 <script>
 import { shortcuts, reportOption, tapOptions } from '../../option';
 import MenuTab from '../../components/MenuTab.vue';
+import MenuTabMobile from '../../components/MenuTabMobile.vue';
 import { formatAMPM, timeCount, getDateTimeZone, noZoneFormatAMPM } from '@/utils/time';
-import { mapState } from 'vuex';
+import { mapState, mapGetters } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { export_report_overview } from '@/api/modules/report';
 import OverView from './components/OverView.vue';
@@ -155,7 +159,7 @@ import SaleClass from './components/SaleClass.vue';
 import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue';
 import FilterSearch from '@/views/report/components/FilterSearch';
 export default {
-  components: { FilterSearch, MealSaleTop, MenuTab, OverView, PayMethod, EatWay, CardType, Integral, Coupon, Tax, Meal, TasteLibrary, SaleClass },
+  components: { FilterSearch, MealSaleTop, MenuTab, MenuTabMobile, OverView, PayMethod, EatWay, CardType, Integral, Coupon, Tax, Meal, TasteLibrary, SaleClass },
   data() {
     return {
       showMask: false,
@@ -178,20 +182,31 @@ export default {
     };
   },
   computed: {
+    ...mapGetters('app', ['currentBreakPoint']),
     ...mapState('user', ['merchantDetail']),
     startTime() {
       return getDateTimeZone(this.searchParams.datePicker[0]);
     },
     endTime() {
       return getDateTimeZone(this.searchParams.datePicker[1]);
+    },
+    mobile() {
+      return this.currentBreakPoint == 'xs';
+    },
+    pc() {
+      return this.currentBreakPoint == 'sm' || this.currentBreakPoint == 'xl' || this.currentBreakPoint == 'lg' || this.currentBreakPoint == 'md';
     }
   },
   // 组件挂载后添加监听事件
   mounted() {
-    window.addEventListener('scroll', this.handleScroll, true);
+    if (this.pc) {
+      window.addEventListener('scroll', this.handleScroll, true);
+    }
   },
   beforeDestroy() {
-    window.removeEventListener('scroll', this.handleScroll, true);
+    if (this.pc) {
+      window.removeEventListener('scroll', this.handleScroll, true);
+    }
   },
   methods: {
     formatAMPM,
@@ -283,6 +298,12 @@ export default {
 
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .timeTitle {
+    font-size: 14px;
   }
 }
 </style>

@@ -6,7 +6,7 @@
       </div>
       <el-button @click="goRouter">{{ this.$t('seeMore') }}</el-button>
     </div>
-    <b-table bordered borderless responsive fixed striped hover :items="tableData" :fields="tableColumns" show-empty>
+    <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
       <template v-slot:cell(index)="data">
         {{ data.index + 1 }}
       </template>
@@ -20,8 +20,8 @@
         <TextPopoverTips :label="data.label" value="mealSaleAmount" text-tips="mealSaleAmountTips" />
       </template>
       <template v-slot:cell(name)="{ item }">
-        <div class="flex-row align-items-center">
-          {{ item.name }}
+        <div style="min-width: 100px">
+          <span>{{ item.name }}</span>
           <b-img v-if="item.isDel !== 1" :id="`meal-${item.mealId}`" src="@/assets/image/report/tips.svg" />
           <b-popover :target="`meal-${item.mealId}`" triggers="hover" placement="top">
             <div>
@@ -143,5 +143,11 @@ export default {
   font-style: normal;
   font-weight: 700;
   line-height: normal;
+}
+
+@media screen and (max-width: 576px) {
+  .table-title {
+    font-size: 16px;
+  }
 }
 </style>
