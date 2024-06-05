@@ -18,7 +18,6 @@
       </div>
     </div>
     <div class="default-card pb-20 mt-1 flex-grow-1 d-flex flex-column justify-content-between">
-      <!--            <Search v-model="searchForm" @search="productPrintingList"></Search>-->
       <b-table
         class="mt-20 ws-noWrp"
         v-loading="loading"
@@ -56,6 +55,12 @@
             <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun(item.id)">
               {{ $t('delete') }}
             </b-button>
+            <b-button variant="flat-primary" class="p-0 ml-24" @click="associatedPrinterFun(item)" v-if="!item.printerIp">
+              {{ $t('associatePrinter') }}
+            </b-button>
+            <b-button variant="flat-primary" class="p-0 ml-24" @click="disassociatePrintFun(item)" v-if="item.printerIp">
+              {{ $t('disassociate') }}
+            </b-button>
           </div>
         </template>
       </b-table>
@@ -71,6 +76,7 @@
     <TagPopup ref="TagPopup" @confirm="openPrintRangeDialogIfNeeded"></TagPopup>
     <!--使用范围-->
     <SelectUseScopeModal ref="SelectUseScopeModal"></SelectUseScopeModal>
+    <AssociatedPrinterModal ref="AssociatedPrinterModal" :id="schemeId"></AssociatedPrinterModal>
   </div>
 </template>
 <script>
@@ -81,12 +87,21 @@ import KitchenPopup from '@/views/system/printer/components/KitchenPopup/index.v
 import ForegroundPopup from '@/views/system/printer/components/ForegroundPopup/index.vue';
 import { diningStyleOption, typeOption } from '@/dictionary/printer';
 import { mapState } from 'vuex';
-import { printing_copy_new, printing_list, printing_remove } from '@/api/modules/printer';
+import { printing_copy_new, printing_list, printing_remove, printing_unbind } from '@/api/modules/printer';
 import SelectUseScopeModal from '@/views/printer/components/SelectUseScopeModal.vue';
+import AssociatedPrinterModal from '../components/AssociatedPrinterModal.vue';
 
 export default {
   name: 'printer',
-  components: { SelectUseScopeModal, ForegroundPopup, KitchenPopup, Search, TagPopup, ActionModal },
+  components: {
+    SelectUseScopeModal,
+    ForegroundPopup,
+    KitchenPopup,
+    Search,
+    TagPopup,
+    ActionModal,
+    AssociatedPrinterModal
+  },
   data() {
     this.tableColumns = [
       { key: 'name', label: this.$t('printPlanName'), sortable: true },
@@ -104,7 +119,8 @@ export default {
       totalRows: 0,
       sortBy: 'name',
       sortDesc: true,
-      loading: false
+      loading: false,
+      schemeId: null
     };
   },
   computed: {
@@ -245,6 +261,24 @@ export default {
       setTimeout(() => {
         this.openSelectUseScopeModal(printDets, true);
       }, 1000);
+    },
+    associatedPrinterFun(item) {
+      this.schemeId = item.id;
+      this.$refs['AssociatedPrinterModal'].visible = true;
+    },
+    disassociatePrintFun(item) {
+      this.$bus.$emit('confirmModal', {
+        visible: true,
+        content: this.$t('unbindPrinter'),
+        confirmCallback: ({ hideModal, showSubmitLoading }) => {
+          showSubmitLoading(true);
+          printing_unbind(item.id).then(_ => {
+            this.productPrintingList();
+            showSubmitLoading(false);
+            hideModal();
+          });
+        }
+      });
     }
   }
 };
@@ -253,6 +287,7 @@ export default {
 .add-printer-btn {
   min-width: fit-content;
 }
+
 .search {
   border-top-right-radius: 0px; /* 右上角圆角半径 */
   border-bottom-right-radius: 0px; /* 右下角圆角半径 */
@@ -261,6 +296,7 @@ export default {
     border-bottom-left-radius: 0px; /* 左下角圆角半径 */
   }
 }
+
 .title {
   font-weight: bold;
   font-size: 24px;
