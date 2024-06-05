@@ -211,16 +211,16 @@ export default {
       return result.length === 1;
     },
     updateTableData() {
-      this.$refs.overview.getSaleOverview();
-      this.$refs.eatWay.getSaleOrderType();
-      this.$refs.paymentMethods.getSalePay();
-      this.$refs.cardType.getSaleCard();
-      this.$refs.integral.getSalePoint();
-      this.$refs.tax.getSaleTax();
-      this.$refs.couponD.getCouponList();
-      this.$refs.meal.getSaleMeal();
-      this.$refs.charge.getSaleTasteLibrary();
-      this.$refs.saleClass.getSaleClass();
+      this.$refs.overview && this.$refs.overview.getSaleOverview();
+      this.$refs.eatWay && this.$refs.eatWay.getSaleOrderType();
+      this.$refs.paymentMethods && this.$refs.paymentMethods.getSalePay();
+      this.$refs.cardType && this.$refs.cardType.getSaleCard();
+      this.$refs.integral && this.$refs.integral.getSalePoint();
+      this.$refs.tax && this.$refs.tax.getSaleTax();
+      this.$refs.couponD && this.$refs.couponD.getCouponList();
+      this.$refs.meal && this.$refs.meal.getSaleMeal();
+      this.$refs.charge && this.$refs.charge.getSaleTasteLibrary();
+      this.$refs.saleClass && this.$refs.saleClass.getSaleClass();
     },
     resetSearchBtn() {
       this.searchParams = {
