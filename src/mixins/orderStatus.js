@@ -6,67 +6,68 @@
  */
 
 export const orderAllStatus = {
-    data() {
-        return {
-            //订单状态
-            orderStatusOPtions: [
-                { label: this.$t('allStates'), value: '' },     // 全部
-                { label: this.$t('pendingOrder'), value: '1' }, // 待接单
-                { label: this.$t('receiveOrder'), value: '2' }, // 已接单
-                { label: this.$t('bebooked'), value: '3' },     // 已预定
-                { label: this.$t('inProduct'), value: '4' },    // 制作中
-                { label: this.$t('waitMeal'), value: '5' },     // 待取餐
-                { label: this.$t('delivered'), value: '6' },    // 已取餐
-                { label: this.$t('closed'), value: '7' },       // 已关闭
-                { label: this.$t('completed'), value: '8' },    // 已完成
-                { label: this.$t('cancelled'), value: '9' },    // 已取消
-                { label: this.$t('inhand'), value: '10' },    // 处理中
-            ],
-            //支付方式
-            payTypeOption: [
-                { label: this.$t('all'), value: '' },
-                { label: this.$t('money'), value: '1' },
-                { label: this.$t('CardPoint'), value: '2' },
-            ],
-            //支付状态
-            payStatusOptions: [
-                { label: this.$t('allStates'), value: '' },
-                { label: this.$t('unpaid'), value: '1' },
-                { label: this.$t('paid'), value: '2' },
-                { label: this.$t('refunding'), value: '3' },
-                { label: this.$t('rebates'), value: '4' },
-                { label: this.$t('fullRefund'), value: '5' },
-                { label: this.$t('refundFailed'), value: '6' },
-            ],
-            //就餐方式 orderType
-            mealTypeOPtions: [
-                { label: this.$t('all'), value: '' },
-                { label: this.$t('dine'), value: '1' },  // 堂食
-                { label: this.$t('delivery'), value: '2' }, // 自营外卖
-                { label: this.$t('pickup'), value: '3' }, // 门店自提
-                { label: this.$t('carPickUp'), value: '4' }, // 车道自提
-            ],
-             //新的就餐方式 orderType
-            newMealTypeOPtions: [
-                { label: this.$t('all'), value: '' },
-                { label: this.$t('dine'), value: '7' },  // 堂食
-                { label: this.$t('delivery'), value: '2' }, // 自营外卖
-                { label: this.$t('pickup'), value: '3' }, // 门店自提
-                { label: this.$t('carPickUp'), value: '4' }, // 车道自提
-            ],
-            //退款状态
-            refundOPtions: [
-                { label: this.$t('rebates'), value: '1' },
-                { label: this.$t('fullRefund'), value: '2' },
-                { label: this.$t('refundFailed'), value: '3' },
-            ],
-            // 点餐渠道
-            orderChanelOptions:[
-                { label: this.$t('onlineOrder'), value: '1' }, // 在线点餐
-                { label: this.$t('delivery'), value: '2' }, // 自营外卖
-                { label: this.$t('pickup'), value: '3' },  // 门店自提
-                { label: this.$t('carPickUp'), value: '4' },  // 车道自提
-            ]
-        };
-    },
-}
+  data() {
+    return {
+      //订单状态
+      orderStatusOPtions: [
+        { label: this.$t('allStates'), value: '' }, // 全部
+        { label: this.$t('pendingOrder'), value: '1' }, // 待接单
+        { label: this.$t('receiveOrder'), value: '2' }, // 已接单
+        { label: this.$t('bebooked'), value: '3' }, // 已预定
+        { label: this.$t('inProduct'), value: '4' }, // 制作中
+        { label: this.$t('waitMeal'), value: '5' }, // 待取餐
+        { label: this.$t('delivered'), value: '6' }, // 已取餐
+        { label: this.$t('closed'), value: '7' }, // 已关闭
+        { label: this.$t('completed'), value: '8' }, // 已完成
+        { label: this.$t('cancelled'), value: '9' }, // 已取消
+        { label: this.$t('inhand'), value: '10' } // 处理中
+      ],
+      //支付方式
+      payTypeOption: [
+        { label: this.$t('all'), value: '' },
+        { label: this.$t('money'), value: '1' },
+        { label: this.$t('CardPoint'), value: '2' },
+        { label: 'Apple Pay', value: '6' }
+      ],
+      //支付状态
+      payStatusOptions: [
+        { label: this.$t('allStates'), value: '' },
+        { label: this.$t('unpaid'), value: '1' },
+        { label: this.$t('paid'), value: '2' },
+        { label: this.$t('refunding'), value: '3' },
+        { label: this.$t('rebates'), value: '4' },
+        { label: this.$t('fullRefund'), value: '5' },
+        { label: this.$t('refundFailed'), value: '6' }
+      ],
+      //就餐方式 orderType
+      mealTypeOPtions: [
+        { label: this.$t('all'), value: '' },
+        { label: this.$t('dine'), value: '1' }, // 堂食
+        { label: this.$t('delivery'), value: '2' }, // 自营外卖
+        { label: this.$t('pickup'), value: '3' }, // 门店自提
+        { label: this.$t('carPickUp'), value: '4' } // 车道自提
+      ],
+      //新的就餐方式 orderType
+      newMealTypeOPtions: [
+        { label: this.$t('all'), value: '' },
+        { label: this.$t('dine'), value: '7' }, // 堂食
+        { label: this.$t('delivery'), value: '2' }, // 自营外卖
+        { label: this.$t('pickup'), value: '3' }, // 门店自提
+        { label: this.$t('carPickUp'), value: '4' } // 车道自提
+      ],
+      //退款状态
+      refundOPtions: [
+        { label: this.$t('rebates'), value: '1' },
+        { label: this.$t('fullRefund'), value: '2' },
+        { label: this.$t('refundFailed'), value: '3' }
+      ],
+      // 点餐渠道
+      orderChanelOptions: [
+        { label: this.$t('onlineOrder'), value: '1' }, // 在线点餐
+        { label: this.$t('delivery'), value: '2' }, // 自营外卖
+        { label: this.$t('pickup'), value: '3' }, // 门店自提
+        { label: this.$t('carPickUp'), value: '4' } // 车道自提
+      ]
+    };
+  }
+};
