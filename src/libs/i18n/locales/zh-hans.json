@@ -26,6 +26,7 @@
     "customerInfo": "客户信息",
     "orderStatus": "订单状态",
     "allStates": "所有状态",
+    "typeError":"格式错误",
     "userCancel": "客户取消",
     "buinessCancel": "商家取消",
     "haveDelete": "已删除",
