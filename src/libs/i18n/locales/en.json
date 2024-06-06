@@ -29,6 +29,7 @@
     "userCancel": "Customer Canceled",
     "buinessCancel": "Merchant Canceled",
     "haveDelete": "Deleted",
+    "typeError": " Is Error",
     "completed": "Completed",
     "stale": "Expired",
     "arrivalState": "Arrival Status",
