@@ -268,7 +268,7 @@ export default {
       rules: {
         cardTipPercent: [
           { required: true, message: this.$t('required'), trigger: 'blur' },
-          { pattern: /^(([0-9]+)|([0-9]+\.[0-9]{0,2}))$/, message: this.$t('exceedWarning'), trigger: 'blur' },
+          { pattern: /^[0-9]*[1-9][0-9]*$/, message: this.$t('positiveInteger'), trigger: 'blur' },
           { validator: overNumber, trigger: 'blur' }
         ],
         gratuityNumber: [
@@ -278,7 +278,7 @@ export default {
         ],
         gratuityPercent: [
           { required: true, message: this.$t('required'), trigger: 'blur' },
-          { pattern: /^(([0-9]+)|([0-9]+\.[0-9]{0,2}))$/, message: this.$t('exceedWarning'), trigger: 'blur' },
+          { pattern: /^[0-9]*[1-9][0-9]*$/, message: this.$t('positiveInteger'), trigger: 'blur' },
           { validator: overNumber, trigger: 'blur' }
         ]
       },
