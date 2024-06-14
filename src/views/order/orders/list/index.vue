@@ -80,21 +80,11 @@
                     </b-col>
                 </b-row>
             </b-form>
-
             <div class="orderList mt-20">
-                <!-- <div class="d-flex justify-content-end algin-items-center mr-2 mb-1 orderList--header"> -->
-                    <!-- <b-tabs>
-                    <b-tab :title-item-class="['w-lg-120', 'w-md-112', 'w-sm-90']" :title="item.title" :active="item.active"
-                        v-for="(item, index) in statusTabs" :key="index" @click="changeTableTab(index)">
-                    </b-tab> 本期不需要
-                </b-tabs> -->
-                    <!-- <TableSet :headerType="4" :defaultColumns="defaultColumns" @change="(val) => tableColumns = val">
-                    </TableSet> -->
-
-                <!-- </div> -->
                 <AllistTable :tableData.sync="tableData" :totalRows="totalRows"></AllistTable>
             </div>
         </div>
+
     </div>
 </template>
 
@@ -116,12 +106,6 @@ export default {
     mixins: [orderAllStatus],
     data() {
         return {
-            // statusTabs: [ 本期不需要
-            //     { status: '', title: '全部记录', active: true },
-            //     { status: '1', title: '在线点餐', active: false },
-            //     { status: '2', title: '门店POS点餐', active: false },
-            // ],
-
             tableData: [],
 
             totalRows: 0,

@@ -1,5 +1,5 @@
 <template>
-    <b-modal :id="id" v-model="visible" :no-close-on-backdrop="noCloseOnBackdrop" centered :size="size" :modal-class="modalClass" :body-class="bodyClass">
+    <b-modal :id="id" v-model="visible" :no-close-on-backdrop="noCloseOnBackdrop" centered :size="size" :modal-class="modalClass" :body-class="modalBodyClass">
         <template v-slot:modal-header>
             <div class="d-flex w-100 justify-content-between align-items-center">
                 <div class="font-weight-bolder color333">
@@ -83,6 +83,10 @@ export default {
             type: String,
             default: ''
         },
+        paddingZero: {
+            type: Boolean,
+            default: false
+        }
     },
     data() {
         return {
@@ -108,6 +112,9 @@ export default {
                 return true
             }
             return false
+        },
+        modalBodyClass() {
+            return this.paddingZero ? 'p-0' : this.bodyClass
         }
     },
     watch: {
