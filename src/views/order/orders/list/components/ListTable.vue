@@ -15,21 +15,15 @@
       no-local-sorting
     >
       <template v-slot:head(check)>
-        <b-form-checkbox
-          v-model="isCheckAll"
-          @change="checkAllChange"
-        ></b-form-checkbox>
+        <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
       </template>
       <template v-slot:head(actions)>
-        <div class="d-flex justify-content-between algin-items-center" style="min-width: 10rem;">
+        <div class="d-flex justify-content-between algin-items-center" style="min-width: 10rem">
           <span class="mr-1">{{ $t('actions') }}</span>
         </div>
       </template>
       <template #cell(check)="{ item }">
-        <b-form-checkbox
-          v-model="tableChecked"
-          :value="item.orderId"
-        ></b-form-checkbox>
+        <b-form-checkbox v-model="tableChecked" :value="item.orderId"></b-form-checkbox>
       </template>
       <template #cell(createTime)="{ item }">
         <div class="ws-noWrp">
@@ -37,17 +31,13 @@
           <div class="color999">{{ setCreatTime(item).year }}</div>
         </div>
       </template>
-      <template #cell(orderSort)="{ item }"> #{{ item.orderSort }} </template>
-      <template #cell(totalAmount)="{ item }">
-        ${{ except100(item.totalAmount) }}
-      </template>
+      <template #cell(orderSort)="{ item }"> #{{ item.orderSort }}</template>
+      <template #cell(totalAmount)="{ item }"> ${{ except100(item.totalAmount) }} </template>
       <template #cell(userInfo)="data">
         <div>
-          {{ data.item.accountUsername ? data.item.accountUsername : "--" }}
+          {{ data.item.accountUsername ? data.item.accountUsername : '--' }}
         </div>
-        <div class="color999" v-if="data.item.accountMobile">
-          +{{ data.item.accountMobile }}
-        </div>
+        <div class="color999" v-if="data.item.accountMobile">+{{ data.item.accountMobile }}</div>
       </template>
       <template #cell(orderWay)="data">
         <div>
@@ -57,9 +47,7 @@
       <template #cell(orderStatus)="data">
         <div v-if="data.item.refundStatus == '3'">
           {{ selectDictLabel(refundOPtions, data.item.refundStatus) }}
-          <small class="text-danger md-ellipsis" v-if="data.item.refundResptext"
-            >({{ data.item.refundResptext }})</small
-          >
+          <small class="text-danger md-ellipsis" v-if="data.item.refundResptext">({{ data.item.refundResptext }}) </small>
         </div>
         <div v-else>
           <div>
@@ -85,102 +73,63 @@
       <template #cell(actions)="{ item }">
         <div class="ws-noWrp">
           <!-- 详情 -->
-          <b-button
-            variant="flat-primary"
-            class="p-0 mr-1"
-            @click="detailBtn(item)"
-            >{{ $t("details") }}</b-button
-          >
+          <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }} </b-button>
           <!-- 更多 -->
-          <b-dropdown
-            variant="flat-primary"
-            id="dropdown-1"
-            :text="$t('more')"
-            v-if="
-              item.orderStatus === 1 ||
-              item.payStatus === 2 ||
-              item.payStatus === 3 ||
-              item.payStatus === 4 ||
-              item.refundStatus == 3
-            "
-          >
+          <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="[1, 3, 4, 5, 6].includes(item.orderStatus) || [2, 3, 4].includes(item.payStatus) || item.refundStatus == 3">
             <!-- 接单 -->
-            <b-dropdown-item
-              v-if="item.orderStatus === 1"
-              @click="receiveOrderBtn(item.orderId)"
-            >
-              {{ $t("received") }}
-            </b-dropdown-item>
-            <!-- 取消接单 -->
-            <b-dropdown-item
-              v-if="item.orderStatus === 1"
-              @click="cancelOrderBtn(item.orderId)"
-            >
-              {{ $t("cancelReceive") }}
+            <b-dropdown-item v-if="item.orderStatus === 1" @click="receiveOrderBtn(item.orderId)">
+              {{ $t('received') }}
             </b-dropdown-item>
             <!-- 退款 item.payStatus === 2  || item.payStatus === 3 || item.payStatus === 4-->
-            <b-dropdown-item
-              v-if="(item.orderStatus !== 1 && [2,3,4].includes(item.payStatus)) || (item.payStatus === 6 && item.refundAmount !== item.totalAmount)"
-              @click="refundBtn(item)"
-            >
-              {{ $t("refunded") }}
+            <b-dropdown-item v-if="(item.orderStatus !== 1 && [2, 3, 4].includes(item.payStatus)) || (item.payStatus === 6 && item.refundAmount !== item.totalAmount)" @click="refundBtn(item)">
+              {{ $t('refunded') }}
             </b-dropdown-item>
             <!-- 退款重试 -> 退款失败才会显示 -->
-            <b-dropdown-item
-              v-if="item.refundStatus == 3"
-              @click="refundRetry(item)"
-            >
-              {{ $t("refundRetry") }}
+            <b-dropdown-item v-if="item.refundStatus == 3" @click="refundRetry(item)">
+              {{ $t('refundRetry') }}
+            </b-dropdown-item>
+            <!-- 取消接单 -->
+            <b-dropdown-item v-if="[1, 3, 4, 5, 6].includes(item.orderStatus)" @click="cancelOrderBtn(item)">
+              {{ $t('cancelReceive') }}
             </b-dropdown-item>
           </b-dropdown>
         </div>
       </template>
     </b-table>
-    <Pagination
-      :tableData="tableData"
-      :totalRows="totalRows"
-      @pagination="paginationFun"
-    />
+    <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
-    <div class="position-absolute d-flex align-items-center px-2 right-0 top-0" style="border-top:1px solid #ebe9f1;background-color: #f3f2f7;height:38.5px;">
-      <TableSet :headerType="4" :defaultColumns="defaultColumns"
-      @change="(val) => tableColumns = val">
-      </TableSet>
+    <div class="position-absolute d-flex align-items-center px-2 right-0 top-0" style="border-top: 1px solid #ebe9f1; background-color: #f3f2f7; height: 38.5px">
+      <TableSet :headerType="4" :defaultColumns="defaultColumns" @change="val => (tableColumns = val)"> </TableSet>
     </div>
 
     <!-- 详情弹层 -->
     <DetailModal ref="detailModal" :formData="list"></DetailModal>
     <!-- 退款 和 详情 -->
-    <RefundModal
-      ref="refundModal"
-      :formData="list"
-      :refundtype.sync="refundtype"
-      :orderId.sync="orderId"
-    ></RefundModal>
+    <RefundModal ref="refundModal" :formData="list" :refundtype.sync="refundtype" :orderId.sync="orderId"></RefundModal>
 
     <!-- 退款提示语 -->
     <showTipCallBack></showTipCallBack>
+    <CancelOrderModal ref="CancelOrderModal"></CancelOrderModal>
   </div>
 </template>
 
 <script>
-import {
-  order_status_update,
-  order_list_detail,
-  order_retry_batch,
-} from "@/api/modules/order";
-import DetailModal from "./DetailModal.vue";
-import RefundModal from "../../refundList/components/RefundAndDetailModal.vue";
-import showTipCallBack from "../../refundList/components/RefundToolTip.vue";
-import { mapState } from "vuex";
-import { tableCheck } from "@/mixins/tableCheck";
-import { formatAMPM, dateFormate } from "@/utils/time";
-import { orderAllStatus } from "@/mixins/orderStatus";
+import { order_status_update, order_list_detail, order_retry_batch } from '@/api/modules/order';
+import DetailModal from './DetailModal.vue';
+import RefundModal from '../../refundList/components/RefundAndDetailModal.vue';
+import showTipCallBack from '../../refundList/components/RefundToolTip.vue';
+import { mapState } from 'vuex';
+import { tableCheck } from '@/mixins/tableCheck';
+import { formatAMPM, dateFormate } from '@/utils/time';
+import { orderAllStatus } from '@/mixins/orderStatus';
+import CancelOrderModal from './CancelOrderModal.vue';
+
 export default {
   components: {
     DetailModal,
     RefundModal,
     showTipCallBack,
+    CancelOrderModal
   },
   props: {
     // tableColumns: {
@@ -189,19 +138,25 @@ export default {
     // },
     tableData: {
       type: Array,
-      default: () => [],
+      default: () => []
     },
     totalRows: {
       type: [Number, String],
-      default: 0,
-    },
+      default: 0
+    }
   },
   mixins: [orderAllStatus, tableCheck],
   data() {
     return {
       tableColumns: [
         { key: 'check', label: '', i18Label: '' },
-        { key: 'createTime', label: this.$t('timeofOrder'), i18Label: 'timeofOrder', sortable: true, active: true },
+        {
+          key: 'createTime',
+          label: this.$t('timeofOrder'),
+          i18Label: 'timeofOrder',
+          sortable: true,
+          active: true
+        },
         { key: 'orderSort', label: this.$t('number'), i18Label: 'number', sortable: true, active: true },
         { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: false },
         { key: 'userInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
@@ -212,44 +167,44 @@ export default {
         { key: 'orderStatus', label: this.$t('orderStatus'), i18Label: 'orderStatus', active: true },
         { key: 'payType', label: this.$t('paymentMethods'), i18Label: 'paymentMethods', active: true },
         { key: 'note', label: this.$t('remark'), i18Label: 'remark', active: false },
-        { key: 'actions', label: this.$t('actions'), i18Label: 'actions' },
+        { key: 'actions', label: this.$t('actions'), i18Label: 'actions' }
       ],
       defaultColumns: [],
       isShowDialog: false,
       tableChecked: [],
       pagination: {
         pageSize: 10,
-        pageNum: 1,
+        pageNum: 1
       },
       list: {},
       refundtype: null,
-      orderId: "",
+      orderId: '',
       refundCallBackInfo: {},
-      orderID: "",
+      orderID: '',
       //排序类型
-      sortBy: "createTime",
+      sortBy: 'createTime',
       //默认降序
-      sortDesc: true,
+      sortDesc: true
     };
   },
   computed: {
-    ...mapState("user", ["userInfo"]),
+    ...mapState('user', ['userInfo'])
   },
   watch: {
     sortDesc(newVal) {
       let orderby = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`;
-      this.$bus.$emit("updateOrderList", undefined, orderby);
-    },
+      this.$bus.$emit('updateOrderList', undefined, orderby);
+    }
   },
   mounted() {
-    this.defaultColumns =  this.tableColumns
-    this.$store.commit("order/SET_infoData_POPUP", { visible: false });
+    this.defaultColumns = this.tableColumns;
+    this.$store.commit('order/SET_infoData_POPUP', { visible: false });
   },
   methods: {
     setCreatTime(item) {
       return {
-        hhss: formatAMPM(new Date(item.createTime).getTime(), "hh:mm:ss am/pm"),
-        year: dateFormate(new Date(item.createTime).getTime(), "yyyy-MM-dd"),
+        hhss: formatAMPM(new Date(item.createTime).getTime(), 'hh:mm:ss am/pm'),
+        year: dateFormate(new Date(item.createTime).getTime(), 'yyyy-MM-dd')
       };
     },
     // 详情
@@ -266,45 +221,50 @@ export default {
       let data = {
         merchantId: this.userInfo.merchantId,
         orderId: val,
-        status: 2,
+        status: 2
       };
-      this.$bus.$emit("confirmModal", {
+      this.$bus.$emit('confirmModal', {
         visible: true,
         // 是否确认接单
-        content: this.$t("template.confirmReceive"),
+        content: this.$t('template.confirmReceive'),
         confirmCallback: ({ hideModal, showSubmitLoading }) => {
           showSubmitLoading(true);
-          order_status_update(data).then((res) => {
+          order_status_update(data).then(res => {
             showSubmitLoading(false);
             this.$message.success();
-            this.$bus.$emit('updateOrderList')
+            this.$bus.$emit('updateOrderList');
             hideModal();
           });
-        },
+        }
       });
     },
     //取消订单
     cancelOrderBtn(val) {
-      if (this.$permissionIntercept(this.$route.name)) return;
-      let data = {
-        merchantId: this.userInfo.merchantId,
-        orderId: val,
-        status: 9,
-      };
-      this.$bus.$emit("confirmModal", {
-        visible: true,
-        // 是否取消订单
-        content: this.$t("template.confirmCancelOrder"),
-        confirmCallback: ({ hideModal, showSubmitLoading }) => {
-          showSubmitLoading(true);
-          order_status_update(data).then((res) => {
-            showSubmitLoading(false);
-            this.$message.success();
-            this.$bus.$emit('updateOrderList')
-            hideModal();
-          });
-        },
-      });
+      if (val.orderStatus === 1) {
+        if (this.$permissionIntercept(this.$route.name)) return;
+        let data = {
+          merchantId: this.userInfo.merchantId,
+          orderId: val.orderId,
+          status: 9
+        };
+        this.$bus.$emit('confirmModal', {
+          visible: true,
+          // 是否取消订单
+          content: this.$t('template.confirmCancelOrder'),
+          confirmCallback: ({ hideModal, showSubmitLoading }) => {
+            showSubmitLoading(true);
+            order_status_update(data).then(_ => {
+              showSubmitLoading(false);
+              this.$message.success();
+              this.$bus.$emit('updateOrderList');
+              hideModal();
+            });
+          }
+        });
+      } else {
+        this.$refs.CancelOrderModal.visible = true;
+        this.$refs.CancelOrderModal.orderId = val.orderId;
+      }
     },
     //退款
     refundBtn(item) {
@@ -319,27 +279,27 @@ export default {
       if (this.$permissionIntercept(this.$route.name)) return;
       let data = {
         merchantId: this.userInfo.merchantId,
-        orderId: val.orderId,
+        orderId: val.orderId
       };
       order_retry_batch(data)
-        .then((res) => {
-          this.$store.commit("order/SET_infoData_POPUP", {
+        .then(res => {
+          this.$store.commit('order/SET_infoData_POPUP', {
             visible: true,
-            info: res[0],
+            info: res[0]
           });
         })
-        .catch((err) => {
-          this.$store.commit("order/SET_infoData_POPUP", {
+        .catch(err => {
+          this.$store.commit('order/SET_infoData_POPUP', {
             visible: false,
-            info: {},
+            info: {}
           });
         });
     },
     paginationFun(val) {
       this.pagination = val;
-      this.$bus.$emit("updateOrderList", val);
-    },
-  },
+      this.$bus.$emit('updateOrderList', val);
+    }
+  }
 };
 </script>
 

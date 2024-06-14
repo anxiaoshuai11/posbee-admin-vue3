@@ -1,59 +1,58 @@
 <template>
-    <Modal v-model="visible" :title="$t('orderDetail')" :confirmText="$t('confirmBtn')" @confirm="onCancel"
-        @cancel="visible = false">
-
-        <Details v-if="formData" :isDetailModal="true" :formData.sync="formData" :colsMd="4"></Details>
-
-    </Modal>
+  <Modal v-model="visible" :title="$t('orderDetail')" :confirmText="$t('confirmBtn')" @confirm="onCancel" @cancel="visible = false">
+    <Details v-if="formData" :isDetailModal="true" :formData.sync="formData" :colsMd="4" :cancelDetail="cancelDetail"></Details>
+  </Modal>
 </template>
 <script>
-import {
-    order_list_detail
-} from '@/api/modules/order'
-import { orderAllStatus } from '@/mixins/orderStatus'
-import { mapState } from 'vuex'
-import { formatAMPM } from '@/utils/time'
+import { order_list_detail, order_cancel_reason_detail } from '@/api/modules/order';
+import { orderAllStatus } from '@/mixins/orderStatus';
+import { mapState } from 'vuex';
+import { formatAMPM } from '@/utils/time';
 
-import Details from '../../components/Details'
+import Details from '../../components/Details';
+
 export default {
-    components:{
-        Details
-    },
-    mixins: [orderAllStatus],
-    data() {
-        return {
-            visible: false,
-            formData: {},
-        };
-    },
-    computed: {
-        ...mapState('user', ['userInfo']),
-    },
-    filters: {
-        formatAMPM
-    },
-    methods: {
-        getForm(val) {
-           
-            let data = {
-                merchantId: this.userInfo.merchantId,
-                orderId: val.orderId
-            }
-            order_list_detail(data).then(res => {
-                if (res) {
-                    this.formData = res
-                }
-
-            }).catch(err => { })
-        },
-        onCancel(){
-            this.formData = {}
-            this.visible = false
+  components: {
+    Details
+  },
+  mixins: [orderAllStatus],
+  data() {
+    return {
+      visible: false,
+      formData: {},
+      cancelDetail: {}
+    };
+  },
+  computed: {
+    ...mapState('user', ['userInfo'])
+  },
+  filters: {
+    formatAMPM
+  },
+  methods: {
+    getForm(val) {
+      let data = {
+        merchantId: this.userInfo.merchantId,
+        orderId: val.orderId
+      };
+      order_list_detail(data).then(res => {
+        this.formData = res;
+        if (res.orderStatus === 9) {
+          this.orderCancelReasonDetail(res.orderId);
         }
+      });
+    },
+    orderCancelReasonDetail(orderId) {
+      order_cancel_reason_detail(orderId).then(res => {
+        this.cancelDetail = res;
+      });
+    },
+    onCancel() {
+      this.formData = {};
+      this.visible = false;
     }
-}
-
-
+  }
+};
 </script>
 <style lang="scss" scoped>
 // .aaa {
