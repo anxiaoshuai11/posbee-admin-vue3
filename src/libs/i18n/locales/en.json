@@ -1629,6 +1629,7 @@
     "reasonRequired": "The reason is required.",
     "reasonCancellation": "Reason for Cancellation",
     "platformCancellation": "Platform Cancellation",
+    "sketchMap": "Diagram",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
