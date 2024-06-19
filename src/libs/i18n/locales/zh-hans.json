@@ -1629,6 +1629,7 @@
     "reasonRequired": "原因是必须的",
     "reasonCancellation": "取消原因",
     "platformCancellation": "平台取消",
+    "sketchMap": "示意图",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
