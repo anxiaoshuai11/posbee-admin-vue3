@@ -58,8 +58,8 @@
               }
             "
           >
-            <template slot-scope="scope">
-              {{ formatAMPM(scope.row.createTime, 'yyyy-MM-dd') }}
+            <template slot-scope="{ row }">
+              {{ noZoneFormatAMPM(row.createTime, 'yyyy-MM-dd') }}
             </template>
           </el-table-column>
           <el-table-column
@@ -242,9 +242,10 @@ export default {
       let str_b = value[0].split('-');
       let str_e = value[1].split('-');
       let date_b = new Date();
-      date_b.setUTCFullYear(str_b[0], str_b[1] - 1, str_b[2]);
+      date_b.setFullYear(str_b[0], str_b[1] - 1, str_b[2]);
       let date_e = new Date();
-      date_e.setUTCFullYear(str_e[0], str_e[1] - 1, str_e[2]);
+      date_e.setFullYear(str_e[0], str_e[1] - 1, str_e[2]);
+
       let unixDb = date_b.getTime() - 24 * 60 * 60 * 1000;
       let unixDe = date_e.getTime() - 24 * 60 * 60 * 1000;
       for (let j = unixDb; j <= unixDe; ) {
