@@ -36,7 +36,7 @@
           <template #cell(repertoryNum)="{ item }">
             <b-form-input v-if="isLimitInventory(item.repertoryTypeObj)" type="number" @keydown="event => keyDownFun2(event)" v-model="item.repertoryNum" :placeholder="$t('quantityInStock')" />
           </template>
-          <template #cell(actions)="{ item, index }">
+          <template #cell(actions)="{ item, index }" v-if="sizeList.length > 1">
             <feather-icon icon="Trash2Icon" size="16" @click="deleteSpecFun(item, index)" />
           </template>
         </b-table>
