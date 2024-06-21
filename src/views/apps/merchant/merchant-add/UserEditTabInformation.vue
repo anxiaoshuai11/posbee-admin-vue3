@@ -245,9 +245,13 @@ export default {
         this.debounceFun(() => {
           const { limitTmeType } = this;
           if (limitTmeType.type === 'day') {
-            this.dayBusiness();
+            this.$refs['DaySet'].checkFrom().then(_ => {
+              this.dayBusiness();
+            });
           } else if (limitTmeType.type === 'week') {
-            this.weekBusiness();
+            this.$refs['WeekSet'].checkFrom().then(_ => {
+              this.weekBusiness();
+            });
           }
         }, 300)();
       });

@@ -317,9 +317,13 @@ export default {
         const { limitTmeType } = this;
         this.curTimeZone = Number(this.form.timeZone);
         if (limitTmeType.type === 'day') {
-          this.dayBusiness();
+          this.$refs['DaySet'].checkFrom().then(_ => {
+            this.dayBusiness();
+          });
         } else if (limitTmeType.type === 'week') {
-          this.weekBusiness();
+          this.$refs['WeekSet'].checkFrom().then(_ => {
+            this.weekBusiness();
+          });
         }
       });
     },
@@ -333,7 +337,6 @@ export default {
         updateBusinessInfoDTO: {
           availableType: limitTmeType.availableType,
           merchantId: this.$router.currentRoute.params.id,
-          // reservationInterval: ''
           type: 1,
           updateBusinessTime: {
             businessTimeList
@@ -420,46 +423,6 @@ export default {
       });
     }
   }
-  // setup() {
-  //   const userDataInfo = ref({
-  //     dob: null,
-  //     mobile: '+6595895857',
-  //     website: 'https://rowboat.com/insititious/Angelo',
-  //     language: 'French',
-  //     gender: 'female',
-  //     contactOptions: ['Email', 'Message'],
-  //     addressLine1: 'A-65, Belvedere Streets',
-  //     addressLine2: '',
-  //     postcode: '',
-  //     city: 'New York',
-  //     state: '',
-  //     country: '',
-  //   })
-
-  //   const languageOptions = [
-  //     'English',
-  //     'Spanish',
-  //     'French',
-  //     'Russian',
-  //     'German',
-  //     'Arabic',
-  //     'Sanskrit',
-  //   ]
-
-  //   const genderOptions = [
-  //     { text: 'Male', value: 'male' },
-  //     { text: 'Female', value: 'female' },
-  //   ]
-
-  //   const contactOptionsOptions = ['Email', 'Message', 'Phone']
-
-  //   return {
-  //     userDataInfo,
-  //     languageOptions,
-  //     genderOptions,
-  //     contactOptionsOptions,
-  //   }
-  // },
 };
 </script>
 
