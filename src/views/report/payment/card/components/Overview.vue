@@ -14,16 +14,8 @@
             <span style="color: #333; padding-left: 8px; font-weight: 700">${{ this.data.totalAmount }}</span>
           </div>
           <div style="padding-left: 20px">
-            <span>{{ this.$t('sumOrderQuantity') }}</span>
+            <span>{{ this.$t('payNumber') }}</span>
             <span style="color: #333; padding-left: 8px; font-weight: 700">{{ this.data.totalNum }}</span>
-          </div>
-          <div style="padding-left: 20px">
-            <span>{{ this.$t('refundTotal') }}</span>
-            <span style="color: #333; padding-left: 8px; font-weight: 700">${{ this.data.refundAmount }}</span>
-          </div>
-          <div style="padding-left: 20px">
-            <span>{{ this.$t('refundOrderQuantity') }}</span>
-            <span style="color: #333; padding-left: 8px; font-weight: 700">{{ this.data.refundNum }}</span>
           </div>
         </div>
         <table style="border: 1px solid #ebe9f1; width: 800px; border-collapse: collapse">
@@ -60,7 +52,7 @@
                   color: #333;
                 "
               >
-                {{ this.$t('amount') }}
+                {{ this.$t('payNumber') }}
               </th>
               <th
                 style="
@@ -90,19 +82,19 @@
               </td>
               <td style="text-align: right; padding: 0.72rem 2rem; vertical-align: middle">${{ item.totalAmount }}</td>
             </tr>
-            <tr style="background-color: #fafafc; font-size: 22px">
-              <td style="text-align: left; padding: 0.72rem 2rem; vertical-align: middle">
+            <!-- <tr style="background-color: #fafafc; font-size: 22px"> -->
+            <!-- <td style="text-align: left; padding: 0.72rem 2rem; vertical-align: middle">
                 <div style="padding-left: 20px">{{ refundedText }}</div>
-              </td>
-              <td style="text-align: center; padding: 0.72rem 2rem; vertical-align: middle">
+              </td> -->
+            <!-- <td style="text-align: center; padding: 0.72rem 2rem; vertical-align: middle">
                 {{ item.refundNum }}
                 <div v-if="item.processNum > 0" style="color: red">{{ processing }}{{ item.processNum }}</div>
               </td>
               <td style="text-align: right; padding: 0.72rem 2rem; vertical-align: middle">
                 ${{ item.refundAmount }}
                 <div v-if="item.processAmount > 0" style="color: red">({{ processing }}${{ item.processAmount }})</div>
-              </td>
-            </tr>
+              </td> -->
+            <!-- </tr> -->
           </tbody>
         </table>
       </div>
@@ -118,16 +110,8 @@
         <span class="color695AFF pl-8">${{ this.data.totalAmount }}</span>
       </div>
       <div>
-        <span>{{ this.$t('sumOrderQuantity') }}</span>
+        <span>{{ this.$t('payNumber') }}</span>
         <span class="color695AFF pl-8">{{ this.data.totalNum }}</span>
-      </div>
-      <div>
-        <span>{{ this.$t('refundTotal') }}</span>
-        <span class="color695AFF pl-8">${{ this.data.refundAmount }}</span>
-      </div>
-      <div>
-        <span>{{ this.$t('refundOrderQuantity') }}</span>
-        <span class="color695AFF pl-8">{{ this.data.refundNum }}</span>
       </div>
     </div>
     <b-table-simple bordered borderless striped hover>
@@ -135,7 +119,7 @@
         <b-tr>
           <b-th class="w-1_3">{{ this.$t('cardType') }}</b-th>
           <b-th class="w-1_3">
-            <TextPopoverTips :label="$t('amount')" value="cardAmount" text-tips="cardAmountTips" />
+            <TextPopoverTips :label="$t('payNumber')" value="cardAmount" text-tips="cardAmountTips" />
           </b-th>
           <b-th class="w-1_3">
             {{ this.$t('price') }}
@@ -148,7 +132,7 @@
           <b-td>{{ item.orderNum }}</b-td>
           <b-td>${{ item.totalAmount }}</b-td>
         </b-tr>
-        <b-tr>
+        <!-- <b-tr>
           <b-td>
             <div class="pl-20">{{ refundedText }}</div>
           </b-td>
@@ -160,7 +144,7 @@
             ${{ item.refundAmount }}
             <div v-if="item.processAmount > 0" style="color: red">({{ processing }}${{ item.processAmount }})</div>
           </b-td>
-        </b-tr>
+        </b-tr> -->
       </b-tbody>
       <b-tbody v-show="chartData.length === 0">
         <b-tr>

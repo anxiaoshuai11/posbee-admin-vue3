@@ -9,7 +9,7 @@ import Print from 'vue-print-nb';
 import App from './App.vue';
 // element的全局主题
 import './assets/scss/element/variables.scss';
-
+import 'element-ui/lib/theme-chalk/display.css';
 // Global Components
 import './global-components';
 

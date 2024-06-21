@@ -181,7 +181,8 @@ export default {
         { label: this.$t('dine'), value: '1' }, // 堂食
         { label: this.$t('delivery'), value: '2' }, // 自营外卖
         { label: this.$t('pickup'), value: '3' }, // 门店自提
-        { label: this.$t('carPickUp'), value: '4' } // 车道自提
+        { label: this.$t('carPickUp'), value: '4' }, // 车道自提
+        { label: this.$t('walkIn'), value: '5' } //来取
       ],
       // 点餐渠道
       orderWayList: [
