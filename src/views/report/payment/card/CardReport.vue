@@ -90,7 +90,8 @@ export default {
           value: item.value,
           time: item.getTime()
         })),
-        mealType: ['']
+        mealType: [''],
+        orderWay: ['']
       },
       searchRandom: 0,
       totalText: this.$t('total'),
@@ -161,7 +162,8 @@ export default {
         startTime: this.startTime,
         endTime: this.endTime,
         orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
-        merchantId: this.merchantDetail.merchantId
+        merchantId: this.merchantDetail.merchantId,
+        orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
       };
       export_report_card_type(params).then(response => {
         exportFileFun(response, `${this.$t('cardReport')}.xlsx`);
@@ -172,7 +174,8 @@ export default {
         startTime: this.startTime,
         endTime: this.endTime,
         orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
-        merchantId: this.merchantDetail.merchantId
+        merchantId: this.merchantDetail.merchantId,
+        orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
       };
       export_report_customer_card(params).then(response => {
         exportFileFun(response, `${this.$t('customerCardReport')}.xlsx`);
@@ -183,7 +186,8 @@ export default {
         startTime: this.startTime,
         endTime: this.endTime,
         orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
-        merchantId: this.merchantDetail.merchantId
+        merchantId: this.merchantDetail.merchantId,
+        orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
       };
       if (this.activeIndex === 0) {
         report_card(data).then(res => {
@@ -220,6 +224,7 @@ export default {
           endTime: this.endTime,
           orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
           merchantId: this.merchantDetail.merchantId,
+          orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
           email: this.email
         };
         send_report_card_email(data).then(res => {

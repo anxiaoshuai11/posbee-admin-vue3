@@ -45,7 +45,7 @@ export default {
         },
         {
           key: 'orderNum',
-          label: this.$t('orderQuantity')
+          label: this.$t('payNumber')
         },
         {
           key: 'orderAmount',
