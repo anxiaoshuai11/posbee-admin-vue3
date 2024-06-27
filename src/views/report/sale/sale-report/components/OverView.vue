@@ -116,6 +116,14 @@
         <b-tr v-if="showFee === true">
           <b-td class="w-48 col-one"></b-td>
           <b-td class="col-two">
+            <TextPopoverTips class="pl-20" :label="this.$t('gratuity')" value="tipGPrice" text-tips="gratuityTips" />
+          </b-td>
+          <b-td>{{ this.tableData.tipGPriceNum }}</b-td>
+          <b-td style="text-align: right">${{ Number(this.tableData.tipGPrice / 100).toFixed(2) }}</b-td>
+        </b-tr>
+        <b-tr v-if="showFee === true">
+          <b-td class="w-48 col-one"></b-td>
+          <b-td class="col-two">
             <TextPopoverTips class="pl-20" :label="this.$t('package')" value="packFee" text-tips="packFeeTips" />
           </b-td>
           <b-td>{{ this.tableData.boxFeeNum }}</b-td>
@@ -247,7 +255,8 @@
           <b-td class="col-two">
             <TextPopoverTips :label="this.$t('PaidInAmount')" value="AmountCollected" text-tips="AmountCollectedTips" />
           </b-td>
-          <b-td>{{ this.tableData.netSalesNum }}</b-td>
+          <b-td></b-td>
+          <!-- <b-td>{{ this.tableData.netSalesNum }}</b-td> -->
           <b-td style="text-align: right">${{ Number(this.tableData.netSalesFee / 100).toFixed(2) }}</b-td>
         </b-tr>
       </b-tbody>
