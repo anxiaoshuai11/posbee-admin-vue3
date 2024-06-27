@@ -149,7 +149,7 @@
             <el-form-item style="margin: 0 10px" label="" prop="gratuityPercent">
               <el-input :disabled="!ruleForm.gratuityEnable" style="width: 200px" v-model="ruleForm.gratuityPercent"></el-input>
             </el-form-item>
-            <div>%Gratuity.</div>
+            <div>% {{ $t('gratuity') }}</div>
             <b-button :disabled="!ruleForm.gratuityEnable" variant="primary" @click="validGratuity">{{ $t('saveChanges') }}</b-button>
           </div>
         </div>
