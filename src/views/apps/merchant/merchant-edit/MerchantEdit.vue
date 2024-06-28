@@ -99,6 +99,18 @@
             <WeekSet ref="WeekSet" v-model="weekSetTimeArr" v-if="limitTmeType.type === 'week'"></WeekSet>
           </b-col>
         </b-row>
+        <!-- 门店公告 -->
+        <div class="d-flex mt-1">
+          <feather-icon icon="Volume1Icon" size="22" />
+          <h4 class="mb-0 ml-50">
+            {{ $t('storeAnnouncement') }}
+          </h4>
+        </div>
+        <b-row>
+          <b-col sm="12" md="12" lg="">
+            <el-input type="textarea" class="mt-2" v-model="form.announcement" maxlength="1000" :rows="5" :placeholder="$t('storeAnnouncement')" show-word-limit> </el-input>
+          </b-col>
+        </b-row>
         <!--高级设置-->
         <!--  <div class="d-flex align-items-center mt-2" @click="moreSettingsFun">
                     <feather-icon class="more-settings" icon="SettingsIcon" size="19" />
@@ -247,6 +259,7 @@ export default {
           timeZone: res.timeZone || '',
           floor: res.floor || '',
           state: res.state || '',
+          announcement: res.announcement || '',
           mid: res.mid
         };
         this.curTimeZone = Number(res.timeZone);
