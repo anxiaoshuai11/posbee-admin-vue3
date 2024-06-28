@@ -1,9 +1,9 @@
 /**
-*@author: Jarvan
-*@date: 2023-04-20 14:16:22
-*@description: 菜单管理home页配置
-*@param:
-*/
+ *@author: Jarvan
+ *@date: 2023-04-20 14:16:22
+ *@description: 菜单管理home页配置
+ *@param:
+ */
 export const productOptions = [
   {
     menus: {
@@ -33,7 +33,8 @@ export const productOptions = [
         label: 'charge',
         remark: 'manageFlavorsAdditions',
         name: 'product-charging'
-      },
+      }
+
       // {
       //   label: 'menuManageList',
       //   remark: 'template.menuListManage',
@@ -94,7 +95,12 @@ export const productOptions = [
         label: 'saleClass',
         remark: 'template.saleClassManage',
         name: 'product-sales'
+      },
+      {
+        label: 'specialDemand',
+        remark: 'demandRemark',
+        name: 'special-demand'
       }
     ]
   }
-]
+];
