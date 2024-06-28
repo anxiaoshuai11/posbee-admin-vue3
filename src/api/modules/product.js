@@ -512,6 +512,15 @@ export function material_import(data) {
   });
 }
 
+//带入特殊请求
+export function demand_import(data) {
+  return request({
+    url: `material/special_remarks/import`,
+    method: 'post',
+    data
+  });
+}
+
 /*====================价格===========================*/
 
 //查找商家下某一规格的餐品列表[批量操作-价格修改]/meal/list/price/type
