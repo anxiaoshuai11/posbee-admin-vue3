@@ -16,16 +16,14 @@
             </div>
         </div>
         <b-row>
-            <b-col xl="8" lg="10" md="12" sm="12">
-                <b-table ref="dragTable1" class="border-e6e6e6 w-100" :items="sortList" responsive :fields="tableColumns" show-empty primary-key="sort" no-sort-reset hover :empty-text="$t('tableNoData')">
-                    <template #cell(sort)="{item}">
-                        <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
-                    </template>
-                    <template #cell(actions)="{item, index}">
-                        <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="deleteFun(item, index)">{{ $t('delete') }}</b-button>
-                    </template>
-                </b-table>
-            </b-col>
+            <b-table ref="dragTable1" class="border-e6e6e6 w-100" :items="sortList" responsive :fields="tableColumns" show-empty primary-key="sort" no-sort-reset hover :empty-text="$t('tableNoData')">
+                <template #cell(sort)="{item}">
+                    <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
+                </template>
+                <template #cell(actions)="{item, index}">
+                    <b-button variant="flat-primary" class="p-0 ws-noWrp" @click="deleteFun(item, index)">{{ $t('delete') }}</b-button>
+                </template>
+            </b-table>
         </b-row>
         <b-button class="px-40" variant="outline-primary" @click="openAddChargin">
             {{ $t('addModifierGroup') }}

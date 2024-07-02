@@ -1,7 +1,7 @@
 <template>
   <div class="filter-search" :class="selectionShow || showContent ? 'fixedIt' : ''">
     <!-- pc -->
-    <el-form inline label-position="top" label-width="140px" v-show="pc">
+    <el-form inline label-position="top" label-width="140px" class="pc-filter">
       <el-form-item :label="$t('dayTime')" class="formItemNone">
         <ShortcutDatePicker ref="shortcutDatePicker" :shortValue.sync="searchParams.shortValue" :date-picker.sync="searchParams.datePicker" :shortcuts="searchParams.shortcuts" />
       </el-form-item>
@@ -33,7 +33,7 @@
     </el-form>
 
     <!-- mobile -->
-    <div v-show="mobile">
+    <div class="mobile-filter">
       <div class="filter-collapse">
         <div
           :style="selectionShow ? 'color: #695AFF' : ''"
@@ -60,8 +60,8 @@
         </div>
       </div>
       <!-- 弹窗  -->
-
       <div v-show="selectionShow || showContent">
+        <!-- 条件筛选 -->
         <div class="filter-open" v-show="selectionShow">
           <el-form label-position="left" label-width="140px">
             <!-- 移动端时间组件 -->
@@ -79,6 +79,7 @@
             </el-form-item>
           </el-form>
         </div>
+        <!-- 显示内容 -->
         <div class="filter-open" style="padding: 0" v-show="showContent">
           <slot name="selection"></slot>
         </div>
@@ -129,49 +130,6 @@ export default {
     ShortcutDatePicker,
     ShortcutDatePoickerMobile,
     SelectMobile
-  },
-  watch: {
-    // selectionShow: {
-    //   handler(newVal)  {
-    //     if (newVal == true) {
-    //       document.addEventListener(
-    //         'touchmove',
-    //         function (e) {
-    //           e.preventDefault();
-    //         },
-    //         { passive: false } // 参数 passive 用来明确告诉浏览器：事件处理程序调用 preventDefault 来阻止默认滑动行为。
-    //       );
-    //     } else {
-    //       document.removeEventListener('touchmove',
-    //         function (e) {
-    //           e.preventDefault();
-    //         },
-    //         { passive: true }
-    //       )
-    //     }
-    //   }
-    // },
-    // showContent: {
-    //   handler(newVal)  {
-    //     if (newVal == true) {
-    //       document.removeEventListener('touchmove',
-    //         function (e) {
-    //           e.preventDefault();
-    //         },
-    //         { passive: true }
-    //       )
-    //     }
-    //   }
-    // }
-  },
-  computed: {
-    ...mapGetters('app', ['currentBreakPoint']),
-    mobile() {
-      return this.currentBreakPoint == 'xs';
-    },
-    pc() {
-      return this.currentBreakPoint == 'sm' || this.currentBreakPoint == 'md' || this.currentBreakPoint == 'lg' || this.currentBreakPoint == 'xl';
-    }
   },
   data() {
     return {
@@ -233,7 +191,16 @@ export default {
 .search-box {
   margin-top: 37px;
 }
+.mobile-filter {
+  display: none;
+}
 @media screen and (max-width: 576px) {
+  .pc-filter {
+    display: none;
+  }
+  .mobile-filter {
+    display: block;
+  }
   .filter-search {
     padding: 1.6667rem 0;
   }

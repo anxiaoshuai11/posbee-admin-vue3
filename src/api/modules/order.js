@@ -276,3 +276,39 @@ export function order_cancel_reason_detail(orderId) {
     method: 'post'
   });
 }
+
+// 获取三方平台设置列表
+export function getMerchantThirdPartyChannel(params) {
+  return request({
+    url: `third/channel/info`,
+    method: 'GET',
+    params
+  });
+}
+
+// 三方外卖平台设置~开关店
+export function thirdSetting(data) {
+  return request({
+    url: `third/store/status`,
+    method: 'PUT',
+    data
+  });
+}
+
+// 更新菜单
+export function pushMeal(params) {
+  return request({
+    url: `third/meal/push`,
+    method: 'GET',
+    params
+  });
+}
+
+// 标记退款
+export function markRefund(data) {
+  return request({
+    url: `third/order/refund`,
+    method: 'PUT',
+    data
+  });
+}

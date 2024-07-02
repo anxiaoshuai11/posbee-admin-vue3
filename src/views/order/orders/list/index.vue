@@ -1,270 +1,301 @@
 <template>
-    <div class="w-100">
-        <div class="w-100 d-flex justify-content-between">
-            <SubTitle :title="$t('onlineOrderList')"></SubTitle>
-            <div>
-                <b-button size="md" variant="primary" @click="handleExport">{{ $t('export') }}</b-button>
-            </div>
-        </div>
-        <div class="default-card mt-1">
-            <b-form class="px-40 px-xs-20 pt-20">
-                <b-row>
-                    <b-col cols="12" md="4">
-                        <!--订单号-->
-                        <b-form-group :label="$t('orderNumber')" label-for="input-default">
-                            <b-form-input v-model="orderSn" :placeholder="$t('placeholder.enterOrderNumber')" />
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="4">
-                        <!--客户信息-->
-                        <b-form-group :label="$t('customerInfo')" label-for="input-default">
-                            <b-form-input v-model="keyword" :placeholder="$t('placeholder.nameMobileAndOrder')" />
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="4">
-                        <!--订单状态-->
-                        <b-form-group :label="$t('orderStatus')" label-for="input-default">
-                            <v-select v-model="orderStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                                label="label" :options="orderStatusOPtions" :clearable="false" />
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="4">
-                        <!--就餐方式-->
-                        <b-form-group :label="$t('eatWay')" label-for="input-default">
-                            <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-                                :options="mealTypeOPtions" :clearable="false" />
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="4">
-                        <!--支付状态-->
-                        <b-form-group :label="$t('paymentStatus')" label-for="input-default">
-                            <v-select v-model="payStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-                                :options="payStatusOptions" :clearable="false" />
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="4">
-                        <!--支付方式-->
-                        <b-form-group :label="$t('paymentMethods')" label-for="input-default">
-                            <v-select v-model="payType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-                                :options="payTypeOption" :clearable="false" />
-                        </b-form-group>
-                    </b-col>
-                </b-row>
-
-                <b-row>
-                    <b-col cols="12" md="4" sm="12" class="d-flex align-items-center flex-wrap">
-                        <MobileDatePicker ref="MobileDatePicker" class="d-none"
-                            @change="mobileDateChange">
-                        </MobileDatePicker>
-                        <!--提交时间-->
-                        <b-form-group :label="$t('timeofOrder')" label-for="input-default" class="xs-dis-none w-100">
-                            <!--开始日期 / 结束日期-->
-                            <el-date-picker v-model="datePicker" type="datetimerange" align="right" class="w-100"
-                                :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')"
-                                format="yyyy-MM-dd hh:mm:ss A" :default-time="['00:00:00', '23:59:59']">
-                            </el-date-picker>
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="4" sm="12">
-                        <div class="d-flex pt-24">
-                            <!--查询-->
-                            <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94"
-                                @click="queryList">
-                                {{ $t('query') }}
-                            </b-button>
-                            <!--重置-->
-                            <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{
-                                $t('reset') }}
-                            </b-button>
-                        </div>
-                    </b-col>
-                </b-row>
-            </b-form>
-            <div class="orderList mt-20">
-                <AllistTable :tableData.sync="tableData" :totalRows="totalRows"></AllistTable>
-            </div>
-        </div>
-
+  <div class="w-100">
+    <div class="w-100 d-flex justify-content-between">
+      <SubTitle :title="$t('onlineOrderList')"></SubTitle>
+      <div>
+        <b-button size="md" variant="primary" @click="handleExport">{{ $t('export') }}</b-button>
+      </div>
     </div>
+    <div class="default-card mt-1">
+      <b-form class="px-40 px-xs-20 pt-20">
+        <b-row>
+          <b-col cols="12" md="3">
+            <!--订单号-->
+            <b-form-group :label="$t('orderNumber')" label-for="input-default">
+              <b-form-input v-model="orderSn" :placeholder="$t('placeholder.enterOrderNumber')" />
+            </b-form-group>
+          </b-col>
+          <b-col cols="12" md="3">
+            <!--客户信息-->
+            <b-form-group :label="$t('customerInfo')" label-for="input-default">
+              <b-form-input v-model="keyword" :placeholder="$t('placeholder.nameMobileAndOrder')" />
+            </b-form-group>
+          </b-col>
+          <b-col cols="12" md="3">
+            <!--订单状态-->
+            <b-form-group :label="$t('orderStatus')" label-for="input-default">
+              <v-select v-model="orderStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="orderStatusOPtions" :clearable="false" />
+            </b-form-group>
+          </b-col>
+          <b-col cols="12" md="3">
+            <!--就餐方式-->
+            <b-form-group :label="$t('eatWay')" label-for="input-default">
+              <v-select v-model="mealType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="mealTypeOPtions" :clearable="false" />
+            </b-form-group>
+          </b-col>
+          <b-col cols="12" md="3">
+            <!--支付状态-->
+            <b-form-group :label="$t('paymentStatus')" label-for="input-default">
+              <v-select v-model="payStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="payStatusOptions" :clearable="false" />
+            </b-form-group>
+          </b-col>
+          <b-col cols="12" md="3">
+            <!--支付方式-->
+            <b-form-group :label="$t('paymentMethods')" label-for="input-default">
+              <v-select v-model="payType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="payTypeOption" :clearable="false" />
+            </b-form-group>
+          </b-col>
+          <b-col cols="12" md="3" sm="12" class="d-flex align-items-center flex-wrap">
+            <MobileDatePicker ref="MobileDatePicker" class="d-none" @change="mobileDateChange"> </MobileDatePicker>
+            <!--提交时间-->
+            <b-form-group :label="$t('timeofOrder')" label-for="input-default" class="xs-dis-none w-100">
+              <!--开始日期 / 结束日期-->
+              <el-date-picker
+                v-model="datePicker"
+                type="datetimerange"
+                align="right"
+                class="w-100"
+                :start-placeholder="$t('startDate')"
+                :end-placeholder="$t('endDate')"
+                format="yyyy-MM-dd hh:mm:ss A"
+                :default-time="['00:00:00', '23:59:59']"
+              >
+              </el-date-picker>
+            </b-form-group>
+          </b-col>
+          <b-col cols="12" md="3">
+            <!--收货地址-->
+            <b-form-group :label="$t('shippingAddress')" label-for="input-default">
+              <b-form-input v-model="address" :placeholder="stringJoint($t('pleaseEnter'), $t('shippingAddress'))" />
+            </b-form-group>
+          </b-col>
+        </b-row>
+        <b-row>
+          <!-- 点餐渠道 -->
+          <b-col cols="12" md="3" sm="12">
+            <b-form-group :label="$t('orderWay')" label-for="input-default">
+              <el-select class="mb-16 w-full" v-model="payWay" multiple collapse-tags :placeholder="$t('selectPlease')" @change="changePayWay">
+                <el-option v-for="item in payWayOptions" :key="item.value" :label="item.label" :value="item.value" @change="changeMealType"> </el-option>
+              </el-select>
+            </b-form-group>
+          </b-col>
+          <b-col cols="12" md="3" sm="12">
+            <div class="d-flex pt-24">
+              <!--查询-->
+              <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
+                {{ $t('query') }}
+              </b-button>
+              <!--重置-->
+              <b-button class="resetBtn w-94 cancel-btn" @click="resetSearchBtn" variant="outline-primary">{{ $t('reset') }} </b-button>
+            </div>
+          </b-col>
+        </b-row>
+      </b-form>
+
+      <div class="orderList mt-20">
+        <!-- <div class="d-flex justify-content-end algin-items-center mr-2 mb-1 orderList--header"> -->
+        <!-- <b-tabs>
+                    <b-tab :title-item-class="['w-lg-120', 'w-md-112', 'w-sm-90']" :title="item.title" :active="item.active"
+                        v-for="(item, index) in statusTabs" :key="index" @click="changeTableTab(index)">
+                    </b-tab> 本期不需要
+                </b-tabs> -->
+        <!-- <TableSet :headerType="4" :defaultColumns="defaultColumns" @change="(val) => tableColumns = val">
+                    </TableSet> -->
+
+        <!-- </div> -->
+        <AllistTable :tableData.sync="tableData" :totalRows="totalRows"></AllistTable>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script>
-import {
-    order_list,
-    export_order_list
-} from '@/api/modules/order'
-import AllistTable from './components/ListTable.vue'
-import TableSet from '@/components/TableSet/TableSet'
-import { mapState } from 'vuex'
-import { exportFileFun } from '@/utils/export'
-import { orderAllStatus } from '@/mixins/orderStatus'
+import { order_list, export_order_list } from '@/api/modules/order';
+import AllistTable from './components/ListTable.vue';
+import TableSet from '@/components/TableSet/TableSet';
+import { mapState } from 'vuex';
+import { exportFileFun } from '@/utils/export';
+import { orderAllStatus } from '@/mixins/orderStatus';
 export default {
-    components: {
-        AllistTable,
-        TableSet
-    },
-    mixins: [orderAllStatus],
-    data() {
-        return {
-            tableData: [],
+  components: {
+    AllistTable,
+    TableSet
+  },
+  mixins: [orderAllStatus],
+  data() {
+    return {
+      // statusTabs: [ 本期不需要
+      //     { status: '', title: '全部记录', active: true },
+      //     { status: '1', title: '在线点餐', active: false },
+      //     { status: '2', title: '门店POS点餐', active: false },
+      // ],
+      // 在线点餐订单-筛选点餐渠道
+      payWayOptions: [
+        { label: this.$t('all'), value: '' },
+        { label: this.$t('onlineOrder'), value: '1' } // 在线点餐
+      ],
+      tableData: [],
 
-            totalRows: 0,
-            activeIndex: 0,
-            // 订单状态
-            orderStatus: { label: this.$t('allStates') },
-            // 支付方式
-            payType: { label: this.$t('paymentMethods') },
-            // 支付状态
-            payStatus: { label: this.$t('allStates') },
-            // 就餐方式
-            mealType: { label: this.$t('eatWay') },
-            datePicker: [],
-            pagination: {
-                pageSize: 10,
-                pageNum: 1,
-            },
-            // 搜索
-            orderSn: '',
-            keyword: '',
-            status: '',
-            orderBy: 'createTime desc'
-        };
+      totalRows: 0,
+      activeIndex: 0,
+      // 订单状态
+      orderStatus: { label: this.$t('allStates') },
+      // 支付方式
+      payType: { label: this.$t('all'), value: '' },
+      // 支付状态
+      payStatus: { label: this.$t('allStates'), value: '' },
+      // 就餐方式
+      mealType: { label: this.$t('all'), value: '' },
+      payWay: [''],
+      datePicker: [],
+      pagination: {
+        pageSize: 10,
+        pageNum: 1
+      },
+      // 搜索
+      orderSn: '',
+      address: '',
+      keyword: '',
+      status: '',
+      orderBy: 'createTime desc'
+    };
+  },
+  computed: {
+    ...mapState('user', ['userInfo']),
+    startTime() {
+      if (this.datePicker?.length) {
+        return Date.getDateTimeZone(this.datePicker[0]?.getTime());
+      }
+      return null;
     },
-    computed: {
-        ...mapState('user', ['userInfo']),
-        startTime() {
-            if (this.datePicker?.length) {
-                return Date.getDateTimeZone(this.datePicker[0]?.getTime())
-            }
-            return null
-        },
-        endTime() {
-            if (this.datePicker?.length) {
-                return Date.getDateTimeZone(this.datePicker[1]?.getTime())
-            }
-            return null
-        },
-        orderstatus() {
-            let obj = this.orderStatusOPtions.find(item => item.label === this.orderStatus.label)
-            return obj?.value || ''
-        },
-        mealtype() {
-            let obj = this.mealTypeOPtions.find(item => item.label === this.mealType.label)
-            return obj?.value || ''
-        },
-        paystatus() {
-            let obj = this.payStatusOptions.find(item => item.label === this.payStatus.label)
-            return obj?.value || ''
-        },
-        paytype() {
-            let obj = this.payTypeOption.find(item => item.label === this.payType.label)
-            return obj?.value || ''
-        }
+    endTime() {
+      if (this.datePicker?.length) {
+        return Date.getDateTimeZone(this.datePicker[1]?.getTime());
+      }
+      return null;
     },
-    mounted() {
-        let routerMobile = this.$route.params?.mobile
-        this.keyword = routerMobile
-        this.$bus.$on('updateOrderList', (pagination, orderby) => {
-            if (pagination) {
-                this.pagination = pagination
-            }
-            if (orderby) {
-                this.orderBy = orderby
-            }
-            this.getOrderList()
-        });
-        this.getOrderList()
+    orderstatus() {
+      let obj = this.orderStatusOPtions.find(item => item.label === this.orderStatus.label);
+      return obj?.value || '';
     },
-    beforeDestroy() {
-        this.$bus.$off('updateOrderList')
+    mealtype() {
+      let obj = this.mealTypeOPtions.find(item => item.label === this.mealType.label);
+      return obj?.value || '';
     },
-    methods: {
-        mobileDateChange(val) {
-            if (val.hasOwnProperty('beginDate') || val.hasOwnProperty('endDate')) {
-                this.datePicker = [
-                    val.beginDate,
-                    val.endDate
-                ]
-            }
-        },
-        //查询
-        queryList() {
-            this.getOrderList()
-        },
-        //获取列表
-        getOrderList() {
-            let params = {
-                endTime: this.endTime,
-                orderSn: this.orderSn,
-                keyword: this.keyword,
-                orderStatus: this.orderstatus,
-                orderType: this.mealtype,
-                merchantId: this.userInfo.merchantId,
-                payStatus: this.paystatus,
-                payType: this.paytype,
-                startTime: this.startTime,
-                orderBy: this.orderBy,
-                pageVO: {
-                    ...this.pagination
-                }
-
-            }
-            this.tableData = []
-            order_list(params).then(res => {
-                if (res.list) {
-                    this.tableData = res.list
-                    this.totalRows = res.total || 0
-                }
-            })
-        },
-        //重置
-        resetSearchBtn() {
-            this.$refs['MobileDatePicker'].clearDate()
-            this.orderStatus = { label: this.$t('allStates') }
-            this.mealType = { label: this.$t('eatWay') }
-            this.payStatus = { label: this.$t('allStates') }
-            this.payType = { label: this.$t('paymentMethods') }
-            this.keyword = ''
-            this.orderSn = ''
-            this.datePicker = []
-        },
-        handleExport() {
-            if (this.$permissionIntercept(this.$route.name)) return;
-            let params = {
-                endTime: this.endTime,
-                keyword: this.keyword,
-                merchantId: this.userInfo.merchantId,
-                orderStatus: this.orderstatus,
-                orderType: this.mealtype,
-                payStatus: this.paystatus,
-                payType: this.paytype,
-                startTime: this.startTime,
-                pageVO: {
-                    ...this.pagination
-                }
-            }
-            export_order_list(params).then(response => {
-                exportFileFun(response, 'Order.xlsx')
-            })
-        }
-
+    paystatus() {
+      let obj = this.payStatusOptions.find(item => item.label === this.payStatus.label);
+      return obj?.value || '';
+    },
+    paytype() {
+      let obj = this.payTypeOption.find(item => item.label === this.payType.label);
+      return obj?.value || '';
     }
-}
-
+  },
+  mounted() {
+    let routerMobile = this.$route.params?.mobile;
+    this.keyword = routerMobile;
+    this.$bus.$on('updateOrderList', (pagination, orderby) => {
+      if (pagination) {
+        this.pagination = pagination;
+      }
+      if (orderby) {
+        this.orderBy = orderby;
+      }
+      this.getOrderList();
+    });
+    this.getOrderList();
+  },
+  beforeDestroy() {
+    this.$bus.$off('updateOrderList');
+  },
+  methods: {
+    changePayWay(val) {
+      this.payWay = val[val.length - 1] ? this.payWay.filter(item => item) : [''];
+    },
+    mobileDateChange(val) {
+      if (val.hasOwnProperty('beginDate') || val.hasOwnProperty('endDate')) {
+        this.datePicker = [val.beginDate, val.endDate];
+      }
+    },
+    //查询
+    queryList() {
+      this.getOrderList();
+    },
+    //获取列表
+    getOrderList() {
+      let params = {
+        endTime: this.endTime,
+        orderSn: this.orderSn,
+        address: this.address,
+        keyword: this.keyword,
+        orderStatus: this.orderstatus,
+        orderType: this.mealtype,
+        merchantId: this.userInfo.merchantId,
+        payStatus: this.paystatus,
+        payType: this.paytype,
+        startTime: this.startTime,
+        orderBy: this.orderBy,
+        orderChannel: this.payWay.join(','),
+        pageVO: {
+          ...this.pagination
+        }
+      };
+      this.tableData = [];
+      order_list(params).then(res => {
+        if (res.list) {
+          this.tableData = res.list;
+          this.totalRows = res.total || 0;
+        }
+      });
+    },
+    //重置
+    resetSearchBtn() {
+      this.$refs['MobileDatePicker'].clearDate();
+      this.orderStatus = { label: this.$t('allStates') };
+      this.mealType = { label: this.$t('all'), value: '' };
+      this.payStatus = { label: this.$t('allStates'), value: '' };
+      this.payType = { label: this.$t('all'), value: '' };
+      this.keyword = '';
+      this.orderSn = '';
+      this.payWay = [''];
+      this.address = '';
+      this.datePicker = [];
+    },
+    handleExport() {
+      if (this.$permissionIntercept(this.$route.name)) return;
+      let params = {
+        endTime: this.endTime,
+        keyword: this.keyword,
+        merchantId: this.userInfo.merchantId,
+        orderStatus: this.orderstatus,
+        orderType: this.mealtype,
+        payStatus: this.paystatus,
+        payType: this.paytype,
+        startTime: this.startTime,
+        pageVO: {
+          ...this.pagination
+        }
+      };
+      export_order_list(params).then(response => {
+        exportFileFun(response, 'Order.xlsx');
+      });
+    }
+  }
+};
 </script>
 <style lang="scss" scoped>
 .resetBtn {
-    margin-left: 20px;
+  margin-left: 20px;
 }
 
 .orderList {
-    width: 100%;
-    background-color: #fff;
+  width: 100%;
+  background-color: #fff;
 
-    &--header {
-        width: 100%;
-        padding: 0 24px;
-        box-sizing: border-box;
-    }
+  &--header {
+    width: 100%;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
 }
 </style>

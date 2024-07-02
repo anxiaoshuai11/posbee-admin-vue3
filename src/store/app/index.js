@@ -1,4 +1,4 @@
-import { $themeBreakpoints } from '@themeConfig'
+import { $themeBreakpoints } from '@themeConfig';
 
 export default {
   namespaced: true,
@@ -6,27 +6,28 @@ export default {
     windowWidth: 0,
     windowHeight: 0,
     shallShowOverlay: false,
+    third: [8, 9, 10]
   },
   getters: {
     currentBreakPoint: state => {
-      const { windowWidth } = state
-      if (windowWidth >= $themeBreakpoints.xl) return 'xl'
-      if (windowWidth >= $themeBreakpoints.lg) return 'lg'
-      if (windowWidth >= $themeBreakpoints.md) return 'md'
-      if (windowWidth >= $themeBreakpoints.sm) return 'sm'
-      return 'xs'
-    },
+      const { windowWidth } = state;
+      if (windowWidth >= $themeBreakpoints.xl) return 'xl';
+      if (windowWidth >= $themeBreakpoints.lg) return 'lg';
+      if (windowWidth >= $themeBreakpoints.md) return 'md';
+      if (windowWidth >= $themeBreakpoints.sm) return 'sm';
+      return 'xs';
+    }
   },
   mutations: {
     UPDATE_WINDOW_WIDTH(state, val) {
-      state.windowWidth = val
+      state.windowWidth = val;
     },
     UPDATE_WINDOW_HEIGHT(state, val) {
-      state.windowHeight = val
+      state.windowHeight = val;
     },
     TOGGLE_OVERLAY(state, val) {
-      state.shallShowOverlay = val !== undefined ? val : !state.shallShowOverlay
-    },
+      state.shallShowOverlay = val !== undefined ? val : !state.shallShowOverlay;
+    }
   },
-  actions: {},
-}
+  actions: {}
+};

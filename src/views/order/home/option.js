@@ -63,6 +63,15 @@ export const orderOption = [
         params: {
           tabIndex: 2
         }
+      },
+      {
+        label: 'thirdTakeAwaySetting',
+        remark: 'template.thirdtakeawaySet',
+        name: 'order-base-setting',
+        indexID: 3,
+        params:{
+          tabIndex:3
+        }
       }
     ]
   },

@@ -21,8 +21,12 @@
         <!-- <b-button variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="$refs.selectMealModal.visible = true">
                     {{ $t("selectMeal") }}
                 </b-button> -->
+        <b-button variant="primary" @click="addMealFun" v-if="groupsList.length">
+          <feather-icon icon="PlusIcon" size="16" />
+          {{ $t('addNewMeal') }}
+        </b-button>
         <b-button variant="outline-primary" class="btn-icon resetBtn ws-noWrp cancel-btn">
-          <TableSetMeal :headerType="7" :defaultColumns="defaultColumns" size="16" @change="tableHeaderChange"></TableSetMeal>
+          <TableSetMeal :headerType="7" :defaultColumns="defaultColumns" size="16" @change="tableHeaderChange"> </TableSetMeal>
         </b-button>
         <b-button variant="outline-primary" class="btn-icon resetBtn ws-noWrp cancel-btn custom-button" @click="$refs.mealSortModal.visible = true">
           <svg width="16" height="16" viewBox="0 0 40 40" fill="none" stroke="#000000" xmlns="http://www.w3.org/2000/svg">
@@ -63,6 +67,9 @@
         </template>
         <template #cell(price)="{ item }">
           <div>{{ setPrice(item.mealSpecificationList) }}</div>
+        </template>
+        <template #cell(pluId)="{ item }">
+          <div @click="copyMethods(item.pluId)">{{ item.pluId }}</div>
         </template>
         <template #cell(inventory)="{ item }">
           <div :class="setInventory(item.mealSpecificationList) === $t('outOfStock') && 'red-text'">
@@ -129,7 +136,7 @@ export default {
   },
   computed: {
     ...mapState('user', ['merchantDetail']),
-    ...mapState('menuList', ['menuType', 'activeGroupId']),
+    ...mapState('menuList', ['groupsList', 'menuType', 'activeGroupId']),
     ...mapState('mealList', ['mealList', 'mealTotal', 'selectedMenuName', 'mealIds', 'deleteType', 'mealKeyword'])
   },
   mixins: [tableCheck],
@@ -150,7 +157,7 @@ export default {
         { key: 'name', label: this.$t('mealName'), i18Label: 'mealName', sortable: true, active: true },
         // { key: "specification", label: this.$t("specification"), i18Label: 'specification', active: true },
         { key: 'price', label: this.$t('cost'), i18Label: 'cost', active: true },
-        { key: 'inventory', label: this.$t('inventory'), i18Label: 'inventory', active: true },
+        { key: 'pluId', label: 'PLU', i18Label: 'PLU', active: true },
         { key: 'tax', label: this.$t('tax'), i18Label: 'tax', active: true },
         { key: 'actions', label: this.$t('actions'), i18Label: 'actions' }
       ]
@@ -214,6 +221,13 @@ export default {
   },
 
   methods: {
+    //新建餐品
+    addMealFun() {
+      if (this.$permissionIntercept(this.$route.name)) return;
+      this.$store.commit('mealList/SET_ACTION_POPUP', {
+        visible: true
+      });
+    },
     // 全选复选框的选中事件
     checkAllChange(checked) {
       // 设置所有行复选框的状态为与全选复选框相同
@@ -383,8 +397,18 @@ export default {
     },
     //表头改变了
     tableHeaderChange(val) {
+      console.log('val-------', val);
       // this.tableColumns = val.filter(it => it.key !== 'check')
       this.tableColumns = val;
+    },
+    copyMethods(url) {
+      this.$copyText(url)
+        .then(() => {
+          this.$message.success(this.$t('copySuccess'));
+        })
+        .catch(err => {
+          this.$message.error(this.$t('copyFailed'));
+        });
     }
   }
 };

@@ -68,6 +68,12 @@ export const orderAllStatus = {
         { label: this.$t('delivery'), value: '2' }, // 自营外卖
         { label: this.$t('pickup'), value: '3' }, // 门店自提
         { label: this.$t('carPickUp'), value: '4' } // 车道自提
+      ],
+      // 渠道
+      channelOptions: [
+        { label: this.$t('all'), value: '' },
+        { label: this.$t('onlineOrder'), value: '0' },
+        { label: this.$t('underLineOrder'), value: '1' }
       ]
     };
   }

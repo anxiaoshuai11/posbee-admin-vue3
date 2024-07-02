@@ -27,11 +27,10 @@
       </template>
       <template #cell(createTime)="{ item }">
         <div class="ws-noWrp">
-          <div class="color333">{{ setCreatTime(item).hhss }}</div>
-          <div class="color999">{{ setCreatTime(item).year }}</div>
+          <div class="color333">{{ setCreatTime(item) }}</div>
         </div>
       </template>
-      <template #cell(orderSort)="{ item }"> #{{ item.orderSort }}</template>
+      <template #cell(orderSort)="{ item }"> #{{ item.orderSort }} </template>
       <template #cell(totalAmount)="{ item }"> ${{ except100(item.totalAmount) }} </template>
       <template #cell(userInfo)="data">
         <div>
@@ -41,13 +40,13 @@
       </template>
       <template #cell(orderWay)="data">
         <div>
-          {{ selectDictLabel(orderChanelOptions, data.item.orderChannel) }}
+          {{ data.item.thirdChannelName ? data.item.thirdChannelName : selectDictLabel(orderChanelOptions, data.item.orderChannel) }}
         </div>
       </template>
       <template #cell(orderStatus)="data">
         <div v-if="data.item.refundStatus == '3'">
           {{ selectDictLabel(refundOPtions, data.item.refundStatus) }}
-          <small class="text-danger md-ellipsis" v-if="data.item.refundResptext">({{ data.item.refundResptext }}) </small>
+          <small class="text-danger md-ellipsis" v-if="data.item.refundResptext">({{ data.item.refundResptext }})</small>
         </div>
         <div v-else>
           <div>
@@ -66,14 +65,14 @@
       </template>
       <template #cell(payType)="data">
         <div v-if="data.item.payStatus != 1">
-          {{ selectDictLabel(payTypeOption, data.item.payType) }}
+          {{ data.item.thirdChannelName ? data.item.thirdChannelName : selectDictLabel(payTypeOption, data.item.payType) }}
         </div>
         <div v-else>----</div>
       </template>
       <template #cell(actions)="{ item }">
         <div class="ws-noWrp">
           <!-- 详情 -->
-          <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }} </b-button>
+          <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }}</b-button>
           <!-- 更多 -->
           <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="[1, 3, 4, 5, 6].includes(item.orderStatus) || [2, 3, 4].includes(item.payStatus) || item.refundStatus == 3">
             <!-- 接单 -->
@@ -81,8 +80,22 @@
               {{ $t('received') }}
             </b-dropdown-item>
             <!-- 退款 item.payStatus === 2  || item.payStatus === 3 || item.payStatus === 4-->
-            <b-dropdown-item v-if="(item.orderStatus !== 1 && [2, 3, 4].includes(item.payStatus)) || (item.payStatus === 6 && item.refundAmount !== item.totalAmount)" @click="refundBtn(item)">
+            <b-dropdown-item
+              v-if="
+                (!item.thirdChannelName && item.orderStatus !== 1 && [2, 3, 4].includes(item.payStatus)) || (!item.thirdChannelName && item.payStatus === 6 && item.refundAmount !== item.totalAmount)
+              "
+              @click="refundBtn(item)"
+            >
               {{ $t('refunded') }}
+            </b-dropdown-item>
+            <!-- 退款 item.payStatus === 2  || item.payStatus === 3 || item.payStatus === 4-->
+            <b-dropdown-item
+              v-if="
+                (item.thirdChannelName && item.orderStatus !== 1 && [2, 3, 4].includes(item.payStatus)) || (item.thirdChannelName && item.payStatus === 6 && item.refundAmount !== item.totalAmount)
+              "
+              @click="markRefundFun(item)"
+            >
+              {{ $t('markRefund') }}
             </b-dropdown-item>
             <!-- 退款重试 -> 退款失败才会显示 -->
             <b-dropdown-item v-if="item.refundStatus == 3" @click="refundRetry(item)">
@@ -109,12 +122,23 @@
 
     <!-- 退款提示语 -->
     <showTipCallBack></showTipCallBack>
+
+    <!-- 标记退款 -->
+    <Modal v-model="markRefundShow" :title="$t('markOrderRefund')" :confirmText="$t('sure')" @confirm="submitRefund" @cancel="markRefundShow = false">
+      <div class="color999">{{ $t('markOrderRefundTips') }}</div>
+      <div class="order-refund-box">
+        <el-input type="number" v-model="refundAmount" @input="priceInputFun" :placeholder="stringJoint($t('pleaseEnter'), $t('refundPrice'))"></el-input>
+        <div style="margin-top: 20px">
+          {{ $t('upToReturn') }}： <span class="colorFF3A3A">${{ canRefundAmount }}</span>
+        </div>
+      </div>
+    </Modal>
     <CancelOrderModal ref="CancelOrderModal"></CancelOrderModal>
   </div>
 </template>
 
 <script>
-import { order_status_update, order_list_detail, order_retry_batch } from '@/api/modules/order';
+import { order_status_update, order_list_detail, order_retry_batch, order_refund_info, markRefund } from '@/api/modules/order';
 import DetailModal from './DetailModal.vue';
 import RefundModal from '../../refundList/components/RefundAndDetailModal.vue';
 import showTipCallBack from '../../refundList/components/RefundToolTip.vue';
@@ -123,6 +147,7 @@ import { tableCheck } from '@/mixins/tableCheck';
 import { formatAMPM, dateFormate } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import CancelOrderModal from './CancelOrderModal.vue';
+import { priceLimit } from '@/utils/validators';
 
 export default {
   components: {
@@ -150,15 +175,10 @@ export default {
     return {
       tableColumns: [
         { key: 'check', label: '', i18Label: '' },
-        {
-          key: 'createTime',
-          label: this.$t('timeofOrder'),
-          i18Label: 'timeofOrder',
-          sortable: true,
-          active: true
-        },
+        { key: 'createTime', label: this.$t('timeofOrder'), i18Label: 'timeofOrder', sortable: true, active: true },
         { key: 'orderSort', label: this.$t('number'), i18Label: 'number', sortable: true, active: true },
         { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: false },
+        { key: 'channelOrderId', label: this.$t('channelNumber'), i18Label: 'channelNumber', active: true },
         { key: 'userInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
         { key: 'mealName', label: this.$t('mealName'), i18Label: 'mealName', active: false },
         { key: 'totalAmount', label: this.$t('total'), i18Label: 'total', sortable: true, active: true },
@@ -184,7 +204,12 @@ export default {
       //排序类型
       sortBy: 'createTime',
       //默认降序
-      sortDesc: true
+      sortDesc: true,
+      markRefundShow: false,
+      refundAmount: '',
+      canRefundAmount: '',
+      currentItem: {},
+      save: false
     };
   },
   computed: {
@@ -202,10 +227,7 @@ export default {
   },
   methods: {
     setCreatTime(item) {
-      return {
-        hhss: formatAMPM(new Date(item.createTime).getTime(), 'hh:mm:ss am/pm'),
-        year: dateFormate(new Date(item.createTime).getTime(), 'yyyy-MM-dd')
-      };
+      return formatAMPM(new Date(item.createTime).getTime());
     },
     // 详情
     detailBtn(item) {
@@ -298,6 +320,48 @@ export default {
     paginationFun(val) {
       this.pagination = val;
       this.$bus.$emit('updateOrderList', val);
+    },
+    markRefundFun(item) {
+      this.currentItem = item;
+      order_refund_info({ orderId: item.orderId }).then(res => {
+        if (res) {
+          this.refunInfo = res;
+          this.canRefundAmount = res.balanceAmount === null ? this.except100(item.totalAmount) : this.except100(res.balanceAmount);
+          this.refundAmount = this.canRefundAmount;
+          this.markRefundShow = true;
+        }
+      });
+    },
+    priceInputFun(value) {
+      this.$nextTick(() => {
+        //只能输入数字和小数
+        this.refundAmount = priceLimit(value);
+        if (this.except100(value) > this.except100(this.canRefundAmount)) {
+          this.refundAmount = this.canRefundAmount;
+        }
+      });
+    },
+    submitRefund() {
+      if (!Number(this.refundAmount)) {
+        this.$message.error(this.stringJoint(this.$t('pleaseEnter'), this.$t('markRefund'), this.$t('price')));
+        return;
+      }
+      // 防连点
+      if (!this.save) {
+        this.save = true;
+        const params = {
+          merchantId: this.userInfo.merchantId,
+          orderId: this.currentItem.orderId,
+          refundAmount: this.formatBy100(this.refundAmount),
+          refundChannel: this.currentItem.orderChannel
+        };
+        markRefund(params).then(res => {
+          this.$message.success(this.$t('refundSuccess'));
+          this.markRefundShow = false;
+          this.$bus.$emit('updateOrderList');
+          this.save = false;
+        });
+      }
     }
   }
 };
@@ -309,5 +373,9 @@ export default {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.order-refund-box {
+  padding: 30px;
+  text-align: center;
 }
 </style>

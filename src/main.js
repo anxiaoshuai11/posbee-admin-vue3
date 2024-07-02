@@ -7,6 +7,7 @@ import router from './router';
 import store from './store';
 import Print from 'vue-print-nb';
 import App from './App.vue';
+
 // element的全局主题
 import './assets/scss/element/variables.scss';
 import 'element-ui/lib/theme-chalk/display.css';
@@ -49,7 +50,7 @@ import './assets/font/index.css';
 // 全局引入自定义指令
 import './directive/index';
 
-import { langReplace, debounceFun, throttleFun, selectDictLabel, formatBy100, except100, deepClone } from './utils/tools';
+import { langReplace, debounceFun, throttleFun, selectDictLabel, formatBy100, except100, deepClone, stringJoint } from './utils/tools';
 import { permissionIntercept } from './utils/permission';
 
 Vue.prototype.langReplace = langReplace;
@@ -61,6 +62,7 @@ Vue.prototype.formatBy100 = formatBy100;
 Vue.prototype.except100 = except100;
 Vue.prototype.$permissionIntercept = permissionIntercept;
 Vue.prototype.$confirm = MessageBox.confirm;
+Vue.prototype.stringJoint = stringJoint;
 
 // BSV Plugin Registration
 Vue.use(ToastPlugin);

@@ -24,7 +24,8 @@ export const typeOption = [
 export const diningStyleOption = [
   { label: i18n.t('delivery'), value: 2 },
   { label: i18n.t('pickup'), value: 3 },
-  { label: i18n.t('carPickUp'), value: 4 }
+  { label: i18n.t('carPickUp'), value: 4 },
+  { label: i18n.t('dine'), value: 1 }
 ];
 //提示音
 export const cueToneOption = [
@@ -106,6 +107,7 @@ export const priceOptions = [
   { label: i18n.t('displayNamePopover'), value: 'transactionFee' },
   { label: i18n.t('convFee'), value: 'convFee' },
   { label: i18n.t('package'), value: 'boxFee' },
+  { label: i18n.t('serviceCharge'), value: 'serviceFee' },
   { label: i18n.t('deliveryFee'), value: 'deliveryFee' },
   { label: i18n.t('total'), value: 'subTotal' },
   { label: i18n.t('cardCashPrice'), value: 'cardCashPrice' }
@@ -143,7 +145,7 @@ export function printMethodOptionFun() {
     { label: i18n.t('printOrderPreLine'), value: 2 },
     //原来的只开单品打印
     { label: i18n.t('printIndividualDishOrder'), value: 3 },
-    //原来的一菜一单（单品打印一份一单）
+    //原来的一菜一单
     { label: i18n.t('printIndividualItemOrder'), value: 4 }
   ];
 }
