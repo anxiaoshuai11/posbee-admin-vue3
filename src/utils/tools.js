@@ -13,6 +13,12 @@ export function langReplace(text, variable) {
   }
 }
 
+// 多语言字符串拼接
+// 一般用于输入框：‘请输入’ 与 labelName ‘xxx’ 拼接
+export function stringJoint(text1 = '', text2 = '', text3 = '') {
+  return text1 + text2 + text3;
+}
+
 /**
  *@author: Jarvan
  *@date: 2023-05-04 16:22:19

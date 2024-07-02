@@ -83,6 +83,20 @@
         </b-form-group>
       </b-col>
     </b-row>
+    <!-- <b-row>
+            <b-col lg="6" md="6" sm="12">
+                <b-form-group :label="$t('allergen')">
+                    <el-select class="mb-16 w-full" v-model="setForm.demoVal" multiple :placeholder="$t('selectPlease')">
+                        <el-option
+                        v-for="item in channelArr"
+                        :key="item.id"
+                        :label="item.name"
+                        :value="item.id">
+                        </el-option>
+                    </el-select>
+                </b-form-group>
+            </b-col>
+        </b-row> -->
     <b-row>
       <b-col lg="6" md="6" sm="12">
         <b-form-group :label="$t('shortKeyForWaiter')">
@@ -145,6 +159,10 @@ export default {
       showPopover: false,
       salesClass: null,
       oldSalesClass: null,
+      channelArr: [
+        { id: 1, name: '过敏原1' },
+        { id: 2, name: '过敏原2' }
+      ],
       setForm: {
         posButtonColor: '#695AFF',
         kdsColor: '#695AFF',
@@ -314,5 +332,9 @@ export default {
     color: #ffffff;
     background-color: #cccccc !important;
   }
+}
+
+::v-deep .custom-radio {
+  margin-top: 20px;
 }
 </style>

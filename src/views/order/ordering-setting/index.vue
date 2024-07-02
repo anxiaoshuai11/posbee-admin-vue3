@@ -13,17 +13,21 @@
         <OnlineSet v-show="activeIndex === 1"></OnlineSet>
         <!-- 外卖设置 -->
         <SelfTakeaway v-show="activeIndex === 2"></SelfTakeaway>
+        <!-- 三方外卖平台设置 -->
+        <ThirdTakeawy v-show="activeIndex === 3"></ThirdTakeawy>
     </div>
 </template>
 <script>
 import OrderBaseSet from "./components/OrderBaseSet.vue";
 import OnlineSet from "./components/OnlineSet.vue"
 import SelfTakeaway from "./components/SelfTakeaway"
+import ThirdTakeawy from "./components/ThirdTakeawy"
 export default {
     components: {
         OrderBaseSet,
         OnlineSet,
-        SelfTakeaway
+        SelfTakeaway,
+        ThirdTakeawy
     },
     data() {
         return {
@@ -31,6 +35,7 @@ export default {
                 { text: this.$t('baseSetting') },
                 { text: this.$t('onlineOrderSet') },
                 { text: this.$t('takeWaySetting') },
+                { text: this.$t('thirdTakeAwaySetting') }
             ],
             activeIndex: 0
         };

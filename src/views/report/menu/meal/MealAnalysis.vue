@@ -289,6 +289,11 @@ export default {
   line-height: normal;
 }
 
+.flex-box {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .table-tip {
   font-size: 14px;
   font-style: normal;

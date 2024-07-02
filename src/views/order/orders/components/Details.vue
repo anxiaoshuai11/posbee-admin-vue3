@@ -8,6 +8,11 @@
             <div class="mt-half">{{ formData.orderSn }}</div>
           </b-form-group>
         </b-col>
+        <b-col cols="12" v-if="formData.thirdChannelName">
+          <b-form-group :label="$t('channelNumber')" :label-cols-md="colsMd">
+            <div class="mt-half">{{ formData.channelOrderId }}</div>
+          </b-form-group>
+        </b-col>
         <b-col cols="12">
           <b-form-group :label="$t('number')" :label-cols-md="colsMd">
             <div class="mt-half"># {{ formData.orderSort }}</div>
@@ -15,13 +20,16 @@
         </b-col>
         <b-col cols="12">
           <b-form-group :label="$t('customerInfo')" :label-cols-md="colsMd">
-            <div class="mt-half" v-if="formData.userId">{{ formData.accountUsername }}(+1 {{ formData.accountMobile }})</div>
+            <div class="mt-half" v-if="formData.userId">
+              {{ formData.accountUsername }}
+              <span v-if="formData.accountMobile">(+1 {{ formData.accountMobile }})</span>
+            </div>
             <div v-else class="mt-half">----</div>
           </b-form-group>
         </b-col>
         <b-col cols="12">
           <b-form-group :label="$t('orderWay')" :label-cols-md="colsMd">
-            <div class="mt-half">{{ selectDictLabel(orderChanelOptions, formData.orderChannel) }}</div>
+            <div class="mt-half">{{ formData.thirdChannelName ? formData.thirdChannelName : selectDictLabel(orderChanelOptions, formData.orderChannel) }}</div>
           </b-form-group>
         </b-col>
         <b-col cols="12">
@@ -31,7 +39,7 @@
         </b-col>
         <b-col cols="12">
           <b-form-group :label="$t('orderStatus')" :label-cols-md="colsMd">
-            <div class="mt-half">{{ setOrderStatus(orderStatusOPtions, formData.orderStatus) }}</div>
+            <div class="mt-half">{{ selectDictLabel(orderStatusOPtions, formData.orderStatus) }}</div>
           </b-form-group>
         </b-col>
         <b-col cols="12" v-if="formData.orderStatus === 9 && cancelDetail.reason">
@@ -64,14 +72,27 @@
         </b-col>
         <b-col cols="12" v-if="formData.orderType === 3 || formData.orderType === 4">
           <b-form-group :label="$t('cancatInfo')" :label-cols-md="colsMd">
-            <div class="mt-half" v-if="formData.username || formData.mobile">{{ formData.username }}(+1 {{ formData.mobile }})</div>
+            <div class="mt-half" v-if="formData.username || formData.mobile">
+              {{ formData.username }}
+              <span v-if="formData.mobile">(+1 {{ formData.mobile }})</span>
+            </div>
             <div class="mt-half" v-else>----</div>
           </b-form-group>
         </b-col>
         <b-col cols="12" v-if="formData.orderType === 2">
           <b-form-group :label="$t('harvestInfo')" :label-cols-md="colsMd">
-            <div class="mt-half">{{ formData.address }}</div>
-            <div class="mt-half" v-if="formData.username || formData.mobile">{{ formData.username }}(+1 {{ formData.mobile }})</div>
+            <div v-if="!formData.thirdChannelName">
+              <div class="mt-half">{{ formData.address }}</div>
+              <div class="mt-half" v-if="formData.username || formData.mobile">
+                {{ formData.username }}
+                <span v-if="formData.mobile">(+1 {{ formData.mobile }})</span>
+              </div>
+            </div>
+            <div v-else>
+              <div class="mt-half">{{ formData.username ? formData.username : '-' }}</div>
+              <div class="mt-half">{{ formData.mobile ? (formData.mobile[0] == '(' ? formData.mobile.slice(1, -1) : `+1 ${formData.mobile}`) : '-' }}</div>
+              <div class="mt-half">{{ formData.address ? formData.address : '-' }}</div>
+            </div>
           </b-form-group>
         </b-col>
         <b-col cols="12" v-if="formData.orderType === 2">
@@ -93,7 +114,7 @@
         </b-col>
         <b-col cols="12">
           <b-form-group :label="$t('paymentMethods')" :label-cols-md="colsMd">
-            <div class="mt-half" v-if="formData.payStatus != 1">{{ selectDictLabel(payTypeOption, formData.payType) }}</div>
+            <div class="mt-half" v-if="formData.payStatus != 1">{{ formData.thirdChannelName ? formData.thirdChannelName : selectDictLabel(payTypeOption, formData.payType) }}</div>
             <div v-else class="mt-half">----</div>
           </b-form-group>
         </b-col>
@@ -106,28 +127,34 @@
     </b-form>
 
     <LineTitle :title="$t('mealDetails')"></LineTitle>
-    <b-media class="my-1 p-16" v-for="(meal, index) in formData.orderMealInfoVOList" :key="index" style="border: 1px solid #ccc">
-      <template v-slot:aside>
-        <b-img width="72" :src="meal.image"></b-img>
-      </template>
-      <div class="d-flex justify-content-between">
-        <div>
-          <h5 class="mt-0">{{ meal.mealName }}</h5>
-          <span class="mb-0 color999" v-if="meal.mealSpecification">{{ meal.mealSpecification.name }}</span>
-          <p v-for="(itemVOList, index) in meal.orderModifierInfoVOList" :key="index" class="mb-0 color999">
-            +{{ itemVOList.modifierName }} ({{ itemVOList.quantity / meal.quantity }}{{ $t('part') }}) {{ '$' + except100(itemVOList.totalAmount / meal.quantity) }}
-          </p>
-        </div>
-        <div class="aaa">
-          <div class="mr-3 font-medium-2">{{ 'x ' + meal.quantity }}</div>
-          <div class="bbb">
-            <small v-if="meal.taxFee === 0" class="text-muted"> tax exempt</small>
-            <div class="ml-2 font-medium-1">{{ '$' + unitTotal(meal) }}</div>
+
+    <el-table :data="formData.orderMealInfoVOList" class="mt-20" row-key="id" border :show-header="false" default-expand-all :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
+      <el-table-column>
+        <template slot-scope="{ row }">
+          <div class="flex-box">
+            <img v-show="row.image" :src="row.image" alt="" />
+            <div>
+              <h5 class="mt-0" style="word-break: keep-all">{{ row.mealName }}</h5>
+              <span class="mb-0 color999" v-if="row.mealSpecification">{{ row.mealSpecification.name }}</span>
+              <p v-for="(itemVOList, index) in row.orderModifierInfoVOList" :key="index" class="mb-0 color999">
+                +{{ itemVOList.modifierName }} ({{ itemVOList.quantity / row.quantity }}{{ $t('part') }}) {{ '$' + except100(itemVOList.totalAmount / row.quantity) }}
+              </p>
+              <div v-show="row.note" class="color999 mt-1 word-break">{{ $t('remark') }}: {{ row.note }}</div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="color999 mt-1 word-break">{{ meal.note }}</div>
-    </b-media>
+        </template>
+      </el-table-column>
+      <el-table-column>
+        <template slot-scope="{ row }"> x {{ row.quantity }} </template>
+      </el-table-column>
+      <el-table-column align="right">
+        <template slot-scope="{ row }">
+          <small v-if="row.taxFee === 0" class="text-muted"> tax exempt</small>
+          <div class="ml-2 font-medium-1">{{ '$' + unitTotal(row) }}</div>
+        </template>
+      </el-table-column>
+    </el-table>
+
     <div class="notes" v-if="formData.note">{{ $t('remark') }}: {{ formData.note }}</div>
     <div class="line mt-1"></div>
     <div class="mt-1">
@@ -150,9 +177,9 @@
               </b-tr>
 
               <template>
-                <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0">
+                <template v-if="formData.taxFeeVOList && formData.taxFeeVOList.length > 0 && !formData.thirdChannelName">
                   <b-tr v-for="(tax, index) in formData.taxFeeVOList" :key="index">
-                    <b-td class="text-right">{{ tax.displayName ? tax.displayName : tax.isDiy ? tax.taxName : $t(tax.nameKey) }} ({{ formatBy100(tax.rate) }}%) </b-td>
+                    <b-td class="text-right">{{ tax.displayName ? tax.displayName : tax.isDiy ? tax.taxName : $t(tax.nameKey) }} ({{ formatBy100(tax.rate) }}%)</b-td>
                     <b-td>{{ '$' + except100(tax.taxFee) }}</b-td>
                   </b-tr>
                 </template>
@@ -161,11 +188,15 @@
                   <b-td>{{ '$' + except100(formData.taxFee) }}</b-td>
                 </template>
               </template>
-              <b-tr>
+              <b-tr v-if="(formData.thirdChannelName && formData.tip > 0) || !formData.thirdChannelName">
                 <b-td class="text-right">{{ this.$t('tip') }}</b-td>
                 <b-td>{{ '$' + except100(formData.tip) }}</b-td>
               </b-tr>
-              <b-tr>
+              <b-tr v-if="!formData.thirdChannelName && formData.serviceFee > 0">
+                <b-td class="text-right">{{ this.$t('serviceCharge') }}</b-td>
+                <b-td>{{ '$' + except100(formData.serviceFee) }}</b-td>
+              </b-tr>
+              <b-tr v-if="(formData.thirdChannelName && formData.boxFee > 0) || !formData.thirdChannelName">
                 <b-td class="text-right">{{ this.$t('package') }}</b-td>
                 <b-td>{{ '$' + except100(formData.boxFee) }}</b-td>
               </b-tr>
@@ -173,11 +204,11 @@
                 <b-td class="text-right">{{ this.$t('deliveryFee') }}</b-td>
                 <b-td>{{ '$' + except100(formData.deliveryFee) }}</b-td>
               </b-tr>
-              <b-tr v-if="formData.convFee">
+              <b-tr v-if="(formData.thirdChannelName && formData.convFee > 0) || !formData.thirdChannelName">
                 <b-td class="text-right">{{ this.$t('convFee') }}</b-td>
                 <b-td>{{ '$' + except100(formData.convFee) }}</b-td>
               </b-tr>
-              <b-tr>
+              <b-tr v-if="!formData.thirdChannelName && formData.transactionFee > 0">
                 <b-td class="text-right">{{ this.$t('displayNamePopover') }}</b-td>
                 <b-td>{{ '$' + except100(formData.transactionFee) }}</b-td>
               </b-tr>
@@ -195,7 +226,7 @@
       <LineTitle :title="$t('refundDetails')"></LineTitle>
       <b-form @submit.prevent class="mt-1" v-for="(refundVo, index) in formData.orderRefundVO" :key="index">
         <b-row>
-          <b-col cols="12">
+          <b-col cols="12" v-show="!formData.thirdChannelName">
             <b-form-group :label="$t('refundList')" :label-cols-md="colsMd">
               <div class="mt-half">{{ formData.orderSn }}</div>
             </b-form-group>
@@ -210,17 +241,17 @@
               <div class="mt-half">${{ except100(refundVo.refundAmount) }}</div>
             </b-form-group>
           </b-col>
-          <b-col cols="12">
+          <b-col cols="12" v-show="!formData.thirdChannelName">
             <b-form-group :label="$t('refundStatus')" :label-cols-md="colsMd">
               <div class="mt-half">{{ selectDictLabel(refundOPtions, refundVo.refundStatus) }}</div>
             </b-form-group>
           </b-col>
-          <b-col cols="12">
+          <b-col cols="12" v-show="!formData.thirdChannelName">
             <b-form-group :label="$t('refundWay')" :label-cols-md="colsMd">
               <div class="mt-half">{{ selectDictLabel(payTypeOption, refundVo.refundType) }}</div>
             </b-form-group>
           </b-col>
-          <b-col cols="12">
+          <b-col cols="12" v-show="!formData.thirdChannelName">
             <b-form-group :label="$t('refundReason')" :label-cols-md="colsMd">
               <div class="mt-half">{{ refundVo.refundReason }}</div>
             </b-form-group>
@@ -238,6 +269,7 @@
 <script>
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { formatAMPM } from '@/utils/time';
+import { mapState } from 'vuex';
 
 export default {
   props: {
@@ -283,44 +315,32 @@ export default {
     },
     sum(arr) {
       return eval(arr.join('+'));
-    },
-    setOrderStatus(orderStatusOPtions, orderStatus) {
-      if (orderStatus === 9) {
-        if (this.cancelDetail?.type === 1) {
-          return this.$t('buinessCancel');
-        } else if (this.cancelDetail?.type === 2) {
-          return this.$t('platformCancellation');
-        } else {
-          return '';
-        }
-      } else {
-        return this.selectDictLabel(orderStatusOPtions, orderStatus);
-      }
     }
   }
 };
 </script>
 
 <style lang="scss" scoped>
-.aaa {
+.flex-box {
   display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.bbb {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  img {
+    width: 5rem;
+    height: 5rem;
+    margin-right: 2rem;
+  }
 }
 
 .text-right {
   width: 44rem;
   text-align: right;
+  width: 44rem;
+  text-align: right;
 }
 
 .word-break {
+  width: 100%;
+  word-wrap: break-word;
+  word-break: break-all;
   width: 100%;
   word-wrap: break-word;
   word-break: break-all;
@@ -331,22 +351,31 @@ export default {
   overflow-y: scroll;
   overflow-x: hidden;
   padding: 0 1rem;
+  height: 70vh;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding: 0 1rem;
 }
 
 .form-control {
+  border: none !important;
   border: none !important;
 }
 
 .input-group-text {
   border: none !important;
   padding: 0.438rem 0.5rem 0.438rem 1rem !important;
+  border: none !important;
+  padding: 0.438rem 0.5rem 0.438rem 1rem !important;
 }
 
 ::v-deep .col-form-label {
   color: #999999 !important;
+  color: #999999 !important;
 }
 
 #payForm ::v-deep .col-form-label {
+  text-align: right !important;
   text-align: right !important;
 }
 </style>

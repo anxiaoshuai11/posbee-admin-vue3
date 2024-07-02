@@ -21,12 +21,12 @@
         </b-form-radio>
       </b-form-radio-group>
       <TimeTable :showPrice="false" v-if="salesTimeType === 2 && timeTable.length" :tableData="timeTable" @edit="editTimeFun" @delete="deleteTimeFun"></TimeTable>
+      <!-- 点餐渠道改版 -->
       <div class="option-title">{{ $t('orderWay') }}</div>
-      <b-form-checkbox-group v-model="selectedChannels">
-        <b-form-checkbox class="mr-40 mb-16" v-for="(item, index) in channelArr" :key="item.id" :value="item.id" inline :disabled="index === 0 ? true : false">
-          {{ item.name }}
-        </b-form-checkbox>
-      </b-form-checkbox-group>
+      <el-select class="mb-16 w-full orderWaySelect" v-model="selectedChannels" multiple :placeholder="$t('selectPlease')">
+        <el-option :disabled="item.id == 5" v-for="item in channelArr" :key="item.id" :label="item.name" :value="item.id"> </el-option>
+      </el-select>
+      <div v-show="hasOnline" class="option-title">{{ $t('onlineOrderSupportBusiness') }}</div>
       <div class="order-way" v-show="hasOnline">
         <b-form-checkbox-group v-model="selectedWays">
           <b-form-checkbox class="mr-40" v-for="item in onlineWays" :key="item.id" :value="item.id">
@@ -75,8 +75,7 @@ export default {
       ],
       //服务端返回的渠道数据
       channelArr: [],
-      selectedChannels: [5, 6, 1],
-
+      selectedChannels: [],
       onlineWays: [],
       selectedWays: [2, 3, 4]
     };
@@ -116,6 +115,9 @@ export default {
       menu_channel(this.merchantDetail.merchantId).then(res => {
         this.channelArr = res;
         this.onlineWays = this.channelArr[2].list;
+        if (!this.editMenuId) {
+          this.selectedChannels = [5, 6, 1];
+        }
       });
     },
     //菜单详情
@@ -132,24 +134,24 @@ export default {
         this.selectedChannels = list1.map(item => item.changeChannelOrderingId);
 
         const list2 = channelList[2].child.filter(item => item.isChange);
-        console.log('list2', list2);
         this.selectedWays = list2.map(item => item.changeChannelOrderingId);
       });
     },
     //提交
-    confirm() {
+    confirm({ hideModal, showSubmitLoading }) {
       this.$refs.form.validate().then(success => {
         if (!success) return;
+        showSubmitLoading(true);
         if (this.editMenuId) {
           //判断是新建还是编辑
-          this.editMenu();
+          this.editMenu(showSubmitLoading);
         } else {
-          this.createMenu();
+          this.createMenu(showSubmitLoading);
         }
       });
     },
     //创建菜单
-    createMenu() {
+    createMenu(showSubmitLoading) {
       const salesTime = {
         availableType: this.availableType,
         list: this.timeTable
@@ -174,10 +176,13 @@ export default {
         })
         .catch(error => {
           console.log(error.msg);
+        })
+        .finally(() => {
+          showSubmitLoading(false);
         });
     },
     //编辑菜单
-    editMenu() {
+    editMenu(showSubmitLoading) {
       const salesTime = {
         availableType: this.availableType,
         list: this.timeTable
@@ -199,10 +204,14 @@ export default {
         .then(res => {
           this.$message.success();
           this.$store.dispatch('menuList/getMenuTabList');
+          this.$store.dispatch('mealList/getMealList');
           this.visible = false;
         })
         .catch(error => {
           console.log(error.msg);
+        })
+        .finally(() => {
+          showSubmitLoading(false);
         });
     },
     //打开选择指定售卖时间
@@ -254,5 +263,10 @@ export default {
 .order-way {
   padding: 10px 15px;
   background-color: #6a59fc2f;
+}
+.orderWaySelect {
+  ::v-deep .el-tag:nth-of-type(1) .el-tag__close {
+    display: none;
+  }
 }
 </style>

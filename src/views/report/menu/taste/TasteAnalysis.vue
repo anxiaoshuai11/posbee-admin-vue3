@@ -268,10 +268,6 @@ export default {
     endTime() {
       return getDateTimeZone(this.searchParams.datePicker[1]);
     },
-    mealtype() {
-      let obj = this.newMealTypeOPtions.find(item => item.label === this.mealType.label);
-      return obj?.value || '';
-    },
     optionName() {
       return this.searchParams.normalInputList.filter(item => item.key == 'optionName')[0]?.value;
     },
@@ -288,6 +284,11 @@ export default {
   font-style: normal;
   font-weight: 700;
   line-height: normal;
+}
+
+.flex-box {
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .table-tip {

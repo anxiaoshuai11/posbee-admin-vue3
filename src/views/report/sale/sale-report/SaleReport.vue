@@ -190,9 +190,6 @@ export default {
     endTime() {
       return getDateTimeZone(this.searchParams.datePicker[1]);
     },
-    mobile() {
-      return this.currentBreakPoint == 'xs';
-    },
     pc() {
       return this.currentBreakPoint == 'sm' || this.currentBreakPoint == 'xl' || this.currentBreakPoint == 'lg' || this.currentBreakPoint == 'md';
     }

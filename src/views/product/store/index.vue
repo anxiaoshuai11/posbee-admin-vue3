@@ -27,11 +27,11 @@
                     " @click="ImportExport">
                     {{ $t("importAndExport") }}
                 </b-button>
-                <b-button variant="primary" @click="addMealFun" v-if="groupsList.length">
+                <!-- <b-button variant="primary" @click="addMealFun" v-if="groupsList.length">
                     <feather-icon icon="PlusIcon" size="16" />
                     {{ $t("addNewMeal") }}
-                </b-button>
-                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" class="ml-20" @click.stop="releaseFun">
+                </b-button> -->
+                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" @click.stop="releaseFun">
                     <div>{{ $t('publishUpdate') }} <span>{{ publiceTime }}</span></div>
                 </b-button>
             </div>

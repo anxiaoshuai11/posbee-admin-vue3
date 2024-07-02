@@ -261,6 +261,11 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.flex-box {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .table-title {
   font-size: 20px;
   font-style: normal;

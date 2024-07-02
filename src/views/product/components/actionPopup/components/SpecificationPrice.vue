@@ -7,7 +7,7 @@
     <b-row class="mx-0" style="padding-left: 26px">
       <b-col lg="12" md="12" sm="12">
         <b-table ref="dragTable" class="w-100 mt-20 mb-0" :items="sizeList" responsive="lg" :borderless="true" :fields="priceColumns" show-empty primary-key="id" :empty-text="$t('tableNoData')">
-          <template #cell(sort)="{ item }" v-if="sizeList.length > 1">
+          <template #cell(sort)="{}" v-if="sizeList.length > 1">
             <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-12" />
           </template>
           <template v-slot:head(name)="data" v-if="sizeList.length > 1">
@@ -35,6 +35,7 @@
           </template>
           <template #cell(repertoryNum)="{ item }">
             <b-form-input v-if="isLimitInventory(item.repertoryTypeObj)" type="number" @keydown="event => keyDownFun2(event)" v-model="item.repertoryNum" :placeholder="$t('quantityInStock')" />
+            <span class="color999 cp" @click="copyIt(item.pluId)" v-if="thirdPluChannels && sizeList.length > 1">PLU: {{ item.pluId || '-' }}</span>
           </template>
           <template #cell(actions)="{ item, index }" v-if="sizeList.length > 1">
             <feather-icon icon="Trash2Icon" size="16" @click="deleteSpecFun(item, index)" />
@@ -92,6 +93,7 @@ export default {
   },
   computed: {
     ...mapState('user', ['merchantDetail']),
+    ...mapState('menuList', ['thirdPluChannels']),
     mealSpecificationList() {
       return this.sizeList;
     }
@@ -198,6 +200,17 @@ export default {
     //判断是否限库存
     isLimitInventory(obj) {
       return obj?.value === this.repertoryOptions[1].value;
+    },
+    copyIt(link) {
+      if (link) {
+        this.$copyText(link)
+          .then(() => {
+            this.$message.success(this.$t('copySuccess'));
+          })
+          .catch(err => {
+            this.$message.error(this.$t('copyFailed'));
+          });
+      }
     }
   }
 };
@@ -237,5 +250,9 @@ export default {
   // right: 0;
   color: red;
   font-size: 12px;
+}
+
+.cp {
+  cursor: pointer;
 }
 </style>

@@ -65,7 +65,9 @@
             <div class="canvas--mealInfo--meal--info">
               <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0)">2</div>
               <div class="part" v-show="meal.mealName">
-                <div class="mealName" v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])">{{ item.mealName }}</div>
+                <div class="mealName">
+                  <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])">{{ item.mealName }}</div>
+                </div>
               </div>
             </div>
             <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$14.50</div>
@@ -77,18 +79,17 @@
             <div class="canvas--mealInfo--meal--info">
               <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0)">2</div>
               <div class="part" v-show="meal.mealName">
-                <div class="mealName" v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])">{{ item.mealName }}</div>
+                <div class="mealName">
+                  <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])">{{ item.mealName }}</div>
+                </div>
+                <div class="modifier">
+                  <span :style="setFontSize(meal.size_1_0)">+1* </span>
+                  <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{ item.specName + ' ' }}</span>
+                  <span> $0.50</span>
+                </div>
               </div>
             </div>
             <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$15.50</div>
-          </div>
-          <div class="modifier-wrapper">
-            <div class="quantity" v-show="meal.quantity"></div>
-            <div class="modifier">
-              <span :style="setFontSize(meal.size_1_0)">+1* </span>
-              <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{ item.specName + ' ' }}</span>
-            </div>
-            <div :style="setFontSize(meal.size_1_0)">$0.50</div>
           </div>
 
           <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
@@ -98,43 +99,39 @@
             <div class="canvas--mealInfo--meal--info">
               <div class="quantity" v-show="meal.quantity" :style="setFontSize(meal.size_2_0)">2</div>
               <div class="part" v-show="meal.mealName">
-                <div class="mealName" v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])">{{ item.mealName }}</div>
+                <div class="mealName">
+                  <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_2_${item.id}`])">{{ item.mealName }}</div>
+                </div>
+                <Draggable v-model="ticketConfig.meal.sortList" group="mealDrag" animation="300" dragClass="sortable-chosen" ghostClass="ghostClass" chosenClass="chosenClass" @start="" @end="">
+                  <span v-for="name in ticketConfig.meal.sortList" :key="name">
+                    <div
+                      v-show="name === 'note' && meal.note"
+                      class="canvas--mealInfo-note bold-text"
+                      :class="activeFun({ type: 'meal.note' })"
+                      @click.stop="selectPartFun('meal.note')"
+                      :style="setFontSize(meal.note_size)"
+                    >
+                      Note：no spice
+                    </div>
+                    <div v-show="name === 'modifier'" class="modifier" :style="setFontSize(meal.size_1_0)">
+                      <span v-for="(item, index) in mealSpecification" :key="index">{{ item.specName + ' ' }}</span>
+                    </div>
+                    <div v-show="name === 'modifier'" class="modifier">
+                      <span :style="setFontSize(meal.size_1_0)">+1* </span>
+                      <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{ item.specName + ' ' }}</span>
+                      <span> $0.50</span>
+                    </div>
+                    <div v-show="name === 'modifier'" class="modifier">
+                      <span :style="setFontSize(meal.size_1_0)">+2* </span>
+                      <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{ item.specName + ' ' }}</span>
+                      <span> $1.00</span>
+                    </div>
+                  </span>
+                </Draggable>
               </div>
             </div>
             <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0)">$16.50</div>
           </div>
-          <Draggable v-model="ticketConfig.meal.sortList" group="mealDrag" animation="300" dragClass="sortable-chosen" ghostClass="ghostClass" chosenClass="chosenClass" @start="" @end="">
-            <div v-for="name in ticketConfig.meal.sortList" :key="name">
-              <div class="modifier-wrapper meal-note" v-show="name === 'note' && meal.note">
-                <div class="quantity" v-show="meal.quantity"></div>
-                <div class="canvas--mealInfo-note bold-text" :class="activeFun({ type: 'meal.note' })" @click.stop="selectPartFun('meal.note')" :style="setFontSize(meal.note_size)">
-                  Note：no spice
-                </div>
-              </div>
-              <div class="modifier-wrapper" v-show="name === 'modifier'">
-                <div class="quantity" v-show="meal.quantity"></div>
-                <div class="modifier" :style="setFontSize(meal.size_1_0)">
-                  <span v-for="(item, index) in mealSpecification" :key="index">{{ item.specName + ' ' }}</span>
-                </div>
-              </div>
-              <div class="modifier-wrapper" v-show="name === 'modifier'">
-                <div class="quantity" v-show="meal.quantity"></div>
-                <div class="modifier">
-                  <span :style="setFontSize(meal.size_1_0)">+1* </span>
-                  <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{ item.specName + ' ' }}</span>
-                </div>
-                <div v-show="meal.mealPrice" :style="setFontSize(meal.size_1_0)">$0.50</div>
-              </div>
-              <div class="modifier-wrapper" v-show="name === 'modifier'">
-                <div class="quantity" v-show="meal.quantity"></div>
-                <div class="modifier">
-                  <span :style="setFontSize(meal.size_1_0)">+2* </span>
-                  <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{ item.specName + ' ' }}</span>
-                </div>
-                <div v-show="meal.mealPrice" :style="setFontSize(meal.size_1_0)">$1.00</div>
-              </div>
-            </div>
-          </Draggable>
         </div>
         <svg v-if="meal.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
           <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
@@ -201,6 +198,17 @@
             <div v-else>
               <span v-if="english || diy" :style="setFontSize(expense[`size_1_${expense_diy_id}`])">Packaging Fee </span>
               <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">打包费</span>
+            </div>
+            <div class="text-right" :style="setFontSize(expense.size_1_0)">$1.00</div>
+          </div>
+          <div class="canvas--expense--item" v-show="expense.serviceFee">
+            <div v-if="defaultLangCode === 'zh_hans'">
+              <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">服务费 </span>
+              <span v-if="english || diy" :style="setFontSize(expense[`size_1_${expense_diy_id}`])">Service Charge </span>
+            </div>
+            <div v-else>
+              <span v-if="english || diy" :style="setFontSize(expense[`size_1_${expense_diy_id}`])">Service Charge </span>
+              <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`])">服务费</span>
             </div>
             <div class="text-right" :style="setFontSize(expense.size_1_0)">$1.00</div>
           </div>
@@ -512,9 +520,6 @@ export default {
   &--mealInfo {
     width: 100%;
     border: 2px solid #fafafa;
-    .quantity {
-      width: 36px;
-    }
 
     &--meal {
       font-size: 20px;
@@ -523,9 +528,21 @@ export default {
       &--info {
         width: 70%;
         display: flex;
+
+        .quantity {
+          width: 36px;
+        }
+
         .part {
           .mealName {
             min-height: 28px;
+          }
+
+          .modifier {
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+            color: #999999;
           }
         }
       }
@@ -534,20 +551,6 @@ export default {
         width: 30%;
         text-align: right;
       }
-    }
-    .modifier-wrapper {
-      width: 100%;
-      display: flex;
-      color: #999999;
-      .modifier {
-        width: 100%;
-        box-sizing: border-box;
-        font-size: 16px;
-        color: #999999;
-      }
-    }
-    .meal-note {
-      color: #333333;
     }
 
     &-note {
