@@ -1,5 +1,5 @@
 <template>
-  <div class="flex-grow-1 flex-column justify-content-between">
+  <div class="flex-column justify-content-between">
     <div class="d-flex justify-content-between align-items-center">
       <div class="cursor-pointer" @click="goBackFun">
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -26,7 +26,7 @@
             <el-button type="text" @click="edit(scope.row)">{{ scope.row.status == 2 ? $t('view') : $t('edit') }}</el-button>
             <el-button type="text" v-if="scope.row.status == 0" @click="sendMsg(scope.row)">{{ $t('SMS') }}</el-button>
             <el-button type="text" v-if="scope.row.status == 1 && scope.row.level != 1" @click="resignation(scope.row)">{{ $t('handleResignation') }}</el-button>
-            <el-button type="text" v-if="scope.row.status == 2" @click="delAction(scope.row)">{{ $t('delMsg') }}</el-button>
+            <el-button type="text" v-if="scope.row.status == 2 || scope.row.status == 0" @click="delAction(scope.row)">{{ $t('delMsg') }}</el-button>
             <el-button type="text" v-if="scope.row.status == 2" @click="sendMsg(scope.row)">{{ $t('reinvite') }}</el-button>
           </template>
         </el-table-column>
