@@ -73,36 +73,6 @@
                 </validation-provider>
               </div>
             </div>
-            <!--          最低购买要求-->
-            <div class="mt-20">
-              <div class="title">{{ $t('minConsumption') }}</div>
-              <b-form-group v-slot="{ ariaDescribedby }">
-                <b-form-radio-group v-model="purchaseType" :aria-describedby="ariaDescribedby" name="radios-stacked" stacked @change="minAmountChange">
-                  <b-form-radio value="1">{{ $t('noRequirement') }}</b-form-radio>
-                  <validation-provider #default="{ errors }" :name="$t('minConsumption')" :rules="{ required: purchaseType == 2 }">
-                    <div class="mt-12 d-flex align-items-center">
-                      <b-form-radio value="2"></b-form-radio>
-                      <div class="text-nowrap">
-                        {{ $t('priceReaches') }}
-                      </div>
-                      <b-input-group prepend="$" class="w-120 mx-8">
-                        <b-form-input v-model="minAmount" @input="minAmountInputFun"></b-form-input>
-                      </b-input-group>
-                      <div class="text-nowrap" v-if="showLang">时可以使用</div>
-                    </div>
-                    <small class="text-danger">{{ errors[0] }}</small>
-                  </validation-provider>
-                </b-form-radio-group>
-              </b-form-group>
-            </div>
-            <!--          同享规则-->
-            <div class="mt-20">
-              <div class="title">{{ $t('sharingRule') }}</div>
-              <div class="color999 mb-12">
-                {{ $t('activityHint') }}
-              </div>
-              <b-form-checkbox v-model="pointsShareEnable">{{ $t('equalPoints') }}</b-form-checkbox>
-            </div>
           </div>
           <div class="default-card p-28 mt-16">
             <div class="title">{{ $t('effectiveTime') }}</div>
@@ -110,7 +80,6 @@
               <validation-provider #default="{ errors }" :name="$t('startDate')" rules="required">
                 <div class="mr-40">
                   <div>{{ $t('startDate') }}</div>
-
                   <el-date-picker v-model="startDate" type="date" :placeholder="$t('position.prepareDate')"></el-date-picker>
                 </div>
                 <small class="text-danger">{{ errors[0] }}</small>
@@ -137,9 +106,63 @@
               </div>
             </div>
           </div>
+          <div class="default-card p-28 mt-16">
+            <!--最低购买要求-->
+            <div class="mt-20">
+              <div class="title">{{ $t('minConsumption') }}</div>
+              <b-form-group v-slot="{ ariaDescribedby }">
+                <b-form-radio-group v-model="purchaseType" :aria-describedby="ariaDescribedby" name="radios-stacked" stacked @change="minAmountChange">
+                  <b-form-radio value="1">{{ $t('noRequirement') }}</b-form-radio>
+                  <validation-provider #default="{ errors }" :name="$t('minConsumption')" :rules="{ required: purchaseType == 2 }">
+                    <div class="mt-12 d-flex align-items-center">
+                      <b-form-radio value="2"></b-form-radio>
+                      <div class="text-nowrap">
+                        {{ $t('priceReaches') }}
+                      </div>
+                      <b-input-group prepend="$" class="w-120 mx-8">
+                        <b-form-input v-model="minAmount" @input="minAmountInputFun"></b-form-input>
+                      </b-input-group>
+                      <div class="text-nowrap" v-if="showLang">时可以使用</div>
+                    </div>
+                    <small class="text-danger">{{ errors[0] }}</small>
+                  </validation-provider>
+                </b-form-radio-group>
+              </b-form-group>
+            </div>
+            <div class="mt-20 d-flex justify-content-start">
+              <!--适用人群-->
+              <div class="w-280 mr-40">
+                <div class="d-flex align-items-center title">
+                  <div>{{ $t('forTheCrowd') }}</div>
+                  <div id="popover" class="popover-icon ml-8"></div>
+                </div>
+                <v-select v-model="forTheCrowd" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="forTheCrowdOption" :clearable="false" />
+              </div>
+              <!--限制使用次数-->
+              <div class="w-280" v-show="forTheCrowd.value === 1">
+                <div class="title">{{ $t('limitUsageNum') }}</div>
+                <validation-provider #default="{ errors }" :name="$t('limitUsageNum')" rules="postiveinteger|between:1,999999">
+                  <b-form-input v-model="userLimitNum" :placeholder="$t('placeholder.notFilledNotLimit')"></b-form-input>
+                  <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
+              </div>
+            </div>
+            <!--同享规则-->
+            <div class="mt-20">
+              <div class="title">{{ $t('sharingRule') }}</div>
+              <div class="color999 mb-12">
+                {{ $t('activityHint') }}
+              </div>
+              <b-form-checkbox v-model="pointsShareEnable">{{ $t('equalPoints') }}</b-form-checkbox>
+            </div>
+          </div>
         </div>
       </div>
     </validation-observer>
+    <b-popover target="popover" triggers="hover" placement="top">
+      <!--新会员描述-->
+      <span>{{ $t('placeholder.newMemberDes') }}</span>
+    </b-popover>
   </PSidebar>
 </template>
 <script>
@@ -182,7 +205,13 @@ export default {
       discountPercent: '',
       isForever: false,
       pointsShareEnable: true,
-      couponId: null
+      couponId: null,
+      userLimitNum: '',
+      forTheCrowd: { value: 1, label: this.$t('allMembers') },
+      forTheCrowdOption: [
+        { value: 1, label: this.$t('allMembers') },
+        { value: 2, label: this.$t('newMembers') }
+      ]
     };
   },
   computed: {
@@ -227,6 +256,8 @@ export default {
           this.discountPercent = this.formatBy100(res.discountPercent);
           this.discountAmount = this.except100(res.discountAmount);
           this.minAmount = this.except100(res.minAmount);
+          this.forTheCrowd = this.forTheCrowdOption.find(item => item.value === res.userType);
+          this.userLimitNum = res.userLimitNum || '';
         });
       }
     },
@@ -251,7 +282,8 @@ export default {
       this.isForever = false;
       this.pointsShareEnable = true;
       // this.timezoneOptions = [];
-
+      this.forTheCrowd = { value: 1, label: this.$t('allMembers') };
+      this.userLimitNum = '';
       this.$store.commit('coupon/SETCOUPONID', '');
     },
     submitFun() {
@@ -283,7 +315,9 @@ export default {
           repertoryNum: this.repertoryNum,
           startTime: STimeZone,
           endTime: this.isForever ? null : ETimeZone,
-          isForever: this.isForever ? 1 : 0
+          isForever: this.isForever ? 1 : 0,
+          userType: this.forTheCrowd.value,
+          userLimitNum: this.userLimitNum
         };
         this.$emit('confirm', data);
       });
