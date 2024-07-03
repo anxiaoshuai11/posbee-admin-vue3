@@ -1649,21 +1649,20 @@
     "noDemand": "No special notes yet~",
     "createRightNow": "Add Now",
     "addDemand": "Add special requests",
-    "groupRequird": "Required, group name",
     "demandName": "Special request name",
     "demandPlaceholder": "Group name/Special request name",
     "demandDeleteConfirm": "Confirm deletion of this special request group?",
     "demandNameRequird": "Required, special request name",
     "demandNotRepeat": "Name must be unique",
-    "editDemand": "Edit special requests",
     "onlyNewMemberUse": "For New Members' First Order Only",
+    "groupRequird": "Required, group name",
+    "editDemand": "Edit special requests",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
         "enterOrderNumber": "Please enter your order number",
         "inputEmail": "Please enter an email address",
         "tagOption": "Label Options",
-        "demandName": "Please enter the special requests name",
         "deviceInputRequired": "Required. Device name used for the device. Example: Cashier Desk",
         "enterEmail": "Please enter the email address",
         "enterDeviceCodeMobile": "Please enter the phone number",
@@ -1708,7 +1707,8 @@
         "brandIntroduce": "Please enter the brand introduction",
         "merchantName": "Please enter the store name",
         "notFilledNotLimit": "Not specified means unlimited usage",
-        "newMemberDes": "New members: Users who have registered on the platform but have not placed their first order"
+        "newMemberDes": "New members: Users who have registered on the platform but have not placed their first order",
+        "demandName": "Please enter the special requests name"
     },
     "confirm": {
         "signIn": "Confirm Check-In",

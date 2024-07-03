@@ -1651,11 +1651,11 @@
     "addDemand": "新建特殊要求",
     "demandName": "特殊要求名称",
     "demandPlaceholder": "分组名称/特殊要求名称",
-    "groupRequird": "必填，分组名称",
     "demandDeleteConfirm": "确认要删除该特殊要求分组？",
     "demandNameRequird": "必填，特殊要求名称",
     "demandNotRepeat": "特殊要求名称不允许重复",
     "onlyNewMemberUse": "仅限新会员首次下单使用",
+    "groupRequird": "必填，分组名称",
     "editDemand": "编辑特殊要求",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
@@ -1663,7 +1663,6 @@
         "enterOrderNumber": "请输入订单号",
         "inputEmail": "请输入邮箱",
         "tagOption": "标签选项",
-        "demandName": "请输入特殊要求名称",
         "deviceInputRequired": "必填，设备名称用于设备。例：收银台专用",
         "enterEmail": "输入接收设备码的邮箱地址",
         "enterDeviceCodeMobile": "输入接收设备码的手机号码",
@@ -1708,7 +1707,8 @@
         "brandIntroduce": "请输入品牌介绍",
         "merchantName": "请输入门店名称",
         "notFilledNotLimit": "未填写则不限制使用次数",
-        "newMemberDes": "新会员：在平台上注册后，尚未进行第一次订单的用户"
+        "newMemberDes": "新会员：在平台上注册后，尚未进行第一次订单的用户",
+        "demandName": "请输入特殊要求名称"
     },
     "confirm": {
         "signIn": "是否确认签到？",
