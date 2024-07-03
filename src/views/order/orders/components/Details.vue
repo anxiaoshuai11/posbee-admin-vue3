@@ -74,7 +74,7 @@
           <b-form-group :label="$t('cancatInfo')" :label-cols-md="colsMd">
             <div class="mt-half" v-if="formData.username || formData.mobile">
               {{ formData.username }}
-              <span v-if="formData.mobile">(+1 {{ formData.mobile }})</span>
+              <span v-if="formData.mobile">({{ formData.mobile ? (formData.mobile[0] == '(' ? formData.mobile.slice(1, -1) : `+1 ${formData.mobile}`) : '-' }})</span>
             </div>
             <div class="mt-half" v-else>----</div>
           </b-form-group>
