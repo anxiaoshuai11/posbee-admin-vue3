@@ -10,26 +10,25 @@
                     <template slot="label">
                         {{ $t('fontNum') }}
                     </template>
-                        {{ msgDetail.content.length }} / {{ Math.floor((msgDetail.content.length + 24) / 160) + 1 }}
+                    {{ msgDetail.content.length }} / {{ Math.floor((msgDetail.content.length + 24) / 160) + 1 }}
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">
                         {{ $t('sumbitPeople') }}
                     </template>
-                        {{msgDetail.accountName}}
+                    {{ msgDetail.accountName }}
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">
                         {{ $t('creatTime') }}
                     </template>
-                        {{ formatTime(msgDetail.createTime) }}
+                    {{ formatTime(msgDetail.createTime) }}
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">
                         {{ $t('sendState') }}
                     </template>
-                    <div :class="{ 'faild': msgDetail.status==3 }">{{ msgDetail.status ==1?$t('notSend'):msgDetail.status==2 ? $t('sendSuccess')
-                    : $t('sendFail') }}</div>
+                    <div :class="{ faild: msgDetail.status == 3 }">{{ msgDetail.status == 1 ? $t('notSend') : msgDetail.status == 2 ? $t('sendSuccess') : $t('sendFail') }}</div>
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">
@@ -41,13 +40,13 @@
                     <template slot="label">
                         {{ $t('quantitySent') }}
                     </template>
-                        {{ msgDetail.successNum }}
+                    {{ msgDetail.successNum }}
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">
                         {{ $t('membershipScope') }}
                     </template>
-                       {{msgDetail.sendType == 1 ? $t('all') : msgDetail.sendType==2?$t('havePoint'): $t('noPoint')}}({{ msgDetail.sendNum }}{{ $t('peopleunit') }})
+                    {{ msgDetail.sendType == 1 ? $t('all') : msgDetail.sendType == 2 ? $t('havePoint') : $t('noPoint') }}({{ msgDetail.sendNum }}{{ $t('peopleunit') }})
                 </el-descriptions-item>
                 <!-- <el-descriptions-item>
                     <template slot="label">
@@ -66,21 +65,21 @@
     </div>
 </template>
 <script>
-import {mapState} from 'vuex'
-import {formatAMPM} from '@/utils/time'
-import {get_member_ship_Scope} from '@/api/modules/message'
+import { mapState } from 'vuex';
+import { formatAMPM } from '@/utils/time';
+import { get_member_ship_Scope } from '@/api/modules/message';
 export default {
     computed: {
         ...mapState('message', ['msgDetail']),
-        ...mapState('user',['userInfo']),
+        ...mapState('user', ['userInfo'])
     },
     data() {
         return {
             total: 0,
             formatTime: formatAMPM
-        }
+        };
     },
-    created(){
+    created() {
         // this.getTotal()
     },
     methods: {
@@ -93,7 +92,7 @@ export default {
         //         })
         // }
     }
-}
+};
 </script>
 <style lang="scss" scoped>
 .msgDetail {
@@ -111,7 +110,6 @@ export default {
 
     .msgItem {
         .failItem {
-
             display: flex;
             justify-content: space-between;
             align-items: center;

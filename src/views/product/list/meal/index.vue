@@ -8,28 +8,35 @@
             </b-col>
             <b-col lg="2" md="6" sm="12">
                 <b-form-group :label="$t('priceOptions')" label-for="input-default" class="m-0">
-                    <v-select v-model="strategy" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-                        :options="strategyOption" :clearable="false" />
+                    <v-select v-model="strategy" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="strategyOption" :clearable="false" />
                 </b-form-group>
             </b-col>
             <b-col lg="2" md="6" sm="12">
                 <b-form-group :label="$t('inventory')" label-for="input-default" class="m-0">
-                    <v-select v-model="inventory" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label"
-                        :options="inventoryOption" :clearable="false" />
+                    <v-select v-model="inventory" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="inventoryOption" :clearable="false" />
                 </b-form-group>
             </b-col>
             <b-col lg="2" md="6" sm="12" class="d-flex pt-2">
-                <b-button  variant="primary" class="w-94 ws-noWrp" @click="searchFun">{{ $t('query') }}
-                </b-button>
-                <b-button variant="outline-primary" class="resetBtn cancel-btn w-94  ml-20 ws-noWrp" @click="resetFun">{{ $t('reset')}}
-                </b-button>
+                <b-button variant="primary" class="w-94 ws-noWrp" @click="searchFun">{{ $t('query') }}</b-button>
+                <b-button variant="outline-primary" class="resetBtn cancel-btn w-94 ml-20 ws-noWrp" @click="resetFun">{{ $t('reset') }}</b-button>
             </b-col>
         </b-row>
 
         <div class="position-relative mt-40">
-            <b-table class="ws-noWrp" :items="tableData" :responsive="true" :fields="tableColumns" show-empty
-                primary-key="id" no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" hover no-local-sorting
-                :empty-text="$t('tableNoData')">
+            <b-table
+                class="ws-noWrp"
+                :items="tableData"
+                :responsive="true"
+                :fields="tableColumns"
+                show-empty
+                primary-key="id"
+                no-sort-reset
+                :sort-by.sync="sortBy"
+                :sort-desc.sync="sortDesc"
+                hover
+                no-local-sorting
+                :empty-text="$t('tableNoData')"
+            >
                 <template v-slot:head(check)>
                     <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
                 </template>
@@ -42,7 +49,7 @@
                     </div>
                 </template>
                 <template v-slot:head(actions)>
-                    <div class="d-flex justify-content-between algin-items-center" style="min-width: 10rem;">
+                    <div class="d-flex justify-content-between algin-items-center" style="min-width: 10rem">
                         <span>{{ $t('actions') }}</span>
                     </div>
                 </template>
@@ -57,8 +64,7 @@
                     </b-link>
                 </template>
                 <template #cell(name)="{ item }">
-                    <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap"
-                        style="min-width:6rem">
+                    <b-link @click="editFun(item)" :to="{}" class="font-weight-bold d-block text-nowrap" style="min-width: 6rem">
                         {{ item.name }}
                     </b-link>
                 </template>
@@ -71,21 +77,16 @@
                 <template #cell(actions)="{ item }">
                     <div class="ws-noWrp">
                         <b-button variant="flat-primary" class="p-0" @click="usageFun(item)">{{ $t('usage') }}</b-button>
-                        <b-button variant="flat-primary" class="p-0 ml-24" @click="copyFun(item)">{{ $t('copy')
-                        }}</b-button>
-                        <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{ $t('edit')
-                        }}</b-button>
-                        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">{{ $t('delete')
-                        }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="copyFun(item)">{{ $t('copy') }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="editFun(item)">{{ $t('edit') }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.id])">{{ $t('delete') }}</b-button>
                     </div>
                 </template>
             </b-table>
             <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
 
-            <div class="position-absolute d-flex align-items-center px-2 right-0 top-0"
-                style="border-top:1px solid #ebe9f1;background-color: #f3f2f7;height:38.5px;">
-                <TableSet size="18" :defaultColumns="defaultColumns" :headerType="3" @change="(val) => tableColumns = val">
-                </TableSet>
+            <div class="position-absolute d-flex align-items-center px-2 right-0 top-0" style="border-top: 1px solid #ebe9f1; background-color: #f3f2f7; height: 38.5px">
+                <TableSet size="18" :defaultColumns="defaultColumns" :headerType="3" @change="(val) => (tableColumns = val)"></TableSet>
             </div>
         </div>
 
@@ -99,16 +100,13 @@
 </template>
 
 <script>
-import EditTaxModal from './components/EditTaxModal'
-import EditDescriptionModal from './components/EditDescriptionModal'
-import { formatAMPM } from '@/utils/time'
-import { tableCheck } from '@/mixins/tableCheck'
-import UsageModal from '../../components/UsageModal'
-import { mapState } from 'vuex'
-import {
-    meal_page,
-    meal_remove,
-} from '@/api/modules/product'
+import EditTaxModal from './components/EditTaxModal';
+import EditDescriptionModal from './components/EditDescriptionModal';
+import { formatAMPM } from '@/utils/time';
+import { tableCheck } from '@/mixins/tableCheck';
+import UsageModal from '../../components/UsageModal';
+import { mapState } from 'vuex';
+import { meal_page, meal_remove } from '@/api/modules/product';
 
 export default {
     components: {
@@ -125,14 +123,14 @@ export default {
             { label: this.$t('allOptions'), value: 0 },
             { label: this.$t('singlePrice'), value: 1 },
             { label: this.$t('variantsPrice'), value: 2 },
-            { label: this.$t('timePrice'), value: 3 },
-        ]
+            { label: this.$t('timePrice'), value: 3 }
+        ];
         this.inventoryOption = [
             { label: this.$t('allOptions'), value: 0 },
             { label: this.$t('haveAndNolimit'), value: 1 },
             { label: this.$t('haveAndLimit'), value: 2 },
-            { label: this.$t('outOfStock'), value: 3 },
-        ]
+            { label: this.$t('outOfStock'), value: 3 }
+        ];
         return {
             tableColumns: [
                 { key: 'check', label: '' },
@@ -143,7 +141,7 @@ export default {
                 { key: 'usableSaleNum', label: this.$t('todayCanUse'), i18Label: 'todayCanUse', active: true },
                 { key: 'shortcutKey', label: this.$t('shortcutKey'), i18Label: 'shortcutKey', active: true },
                 { key: 'createTime', label: this.$t('createdTime'), i18Label: 'createdTime', sortable: true, active: true },
-                { key: 'actions', label: this.$t('actions'), i18Label: 'actions' },
+                { key: 'actions', label: this.$t('actions'), i18Label: 'actions' }
             ],
             keyword: '',
             tableData: [],
@@ -164,7 +162,7 @@ export default {
                 pageSize: 10
             },
             curItem: {}
-        }
+        };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
@@ -172,30 +170,30 @@ export default {
             return {
                 asc: !this.sortDesc,
                 column: this.sortBy
-            }
+            };
         }
     },
     watch: {
         orders(newVal) {
-            this.getMealPage()
+            this.getMealPage();
         }
     },
     created() {
-        this.getMealPage()
-        this.$bus.$on('getMealPage', this.getMealPage)
+        this.getMealPage();
+        this.$bus.$on('getMealPage', this.getMealPage);
     },
     mounted() {
-        this.defaultColumns = this.tableColumns
+        this.defaultColumns = this.tableColumns;
     },
     beforeDestroy() {
-        this.$bus.$off('getMealPage')
+        this.$bus.$off('getMealPage');
     },
     methods: {
-        showTipsPopover(){
-            this.$root.$emit('bv::show::popover', 'sale-num-tip')
+        showTipsPopover() {
+            this.$root.$emit('bv::show::popover', 'sale-num-tip');
         },
-        hideTipsPopover(){
-            this.$root.$emit('bv::hide::popover', 'sale-num-tip')
+        hideTipsPopover() {
+            this.$root.$emit('bv::hide::popover', 'sale-num-tip');
         },
         getMealPage() {
             meal_page({
@@ -211,36 +209,37 @@ export default {
                 orders: [this.orders],
                 ...this.pagination,
                 searchCount: true
-            }).then(res => {
-                this.totalRows = res.total
-                this.tableData = (res.list || []).map(item => {
+            }).then((res) => {
+                this.totalRows = res.total;
+                this.tableData = (res.list || []).map((item) => {
                     if (item.repertoryType === 1) {
-                        item.usableSaleNum = item.repertoryNum = this.$t('unLimit')
+                        item.usableSaleNum = item.repertoryNum = this.$t('unLimit');
                     } else if (item.repertoryType === 3) {
-                        item.usableSaleNum = item.repertoryNum = this.$t('outOfStock')
+                        item.usableSaleNum = item.repertoryNum = this.$t('outOfStock');
                     }
                     //单规格
                     if (item.priceStrategyType === 1) {
-                        item.priceRange = `$${Number(item.basePrice) / 100}`
-                    } else { // 多规格
-                        item.priceRange = `$${Number(item.minPrice) / 100} - $${(item.maxPrice) / 100}`
+                        item.priceRange = `$${Number(item.basePrice) / 100}`;
+                    } else {
+                        // 多规格
+                        item.priceRange = `$${Number(item.minPrice) / 100} - $${item.maxPrice / 100}`;
                     }
-                    return item
-                })
-            })
+                    return item;
+                });
+            });
         },
         resetFun() {
-            this.keyword = ''
-            this.strategy = { label: this.$t('allOptions'), value: 0 }
-            this.inventory = { label: this.$t('allOptions'), value: 0 }
+            this.keyword = '';
+            this.strategy = { label: this.$t('allOptions'), value: 0 };
+            this.inventory = { label: this.$t('allOptions'), value: 0 };
         },
         paginationFun(val) {
-            this.pagination = val
-            this.getMealPage()
+            this.pagination = val;
+            this.getMealPage();
         },
         searchFun() {
-            this.pagination.pageNum = 1
-            this.getMealPage()
+            this.pagination.pageNum = 1;
+            this.getMealPage();
         },
         editFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
@@ -248,7 +247,7 @@ export default {
                 visible: true,
                 id: item.id,
                 copy: false
-            })
+            });
         },
         copyFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
@@ -256,48 +255,50 @@ export default {
                 visible: true,
                 id: item.id,
                 copy: true
-            })
+            });
         },
         usageFun(item) {
-            this.curItem = item
-            this.$refs.UsageModal.visible = true
+            this.curItem = item;
+            this.$refs.UsageModal.visible = true;
         },
         deleteFun(ids) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            ids = ids || this.tableChecked
+            ids = ids || this.tableChecked;
             this.checkEmptyMsg(ids, () => {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     content: this.$t('confirmDelSelectMeal'),
                     confirmCallback: ({ hideModal, showSubmitLoading }) => {
-                        showSubmitLoading(true)
+                        showSubmitLoading(true);
                         meal_remove({
                             ids,
                             merchantId: this.merchantDetail.merchantId
-                        }).then(res => {
-                            this.getMealPage()
-                            this.$message.success()
-                            this.tableChecked = []
-                            hideModal()
-                            showSubmitLoading(false)
-                        }).catch(err => {
-                            showSubmitLoading(false)
                         })
+                            .then((res) => {
+                                this.getMealPage();
+                                this.$message.success();
+                                this.tableChecked = [];
+                                hideModal();
+                                showSubmitLoading(false);
+                            })
+                            .catch((err) => {
+                                showSubmitLoading(false);
+                            });
                     }
-                })
-            })
+                });
+            });
         },
         //批量修改税
         editTaxFun() {
             this.checkEmptyMsg(this.tableChecked, () => {
-                this.$refs.EditTaxModal.visible = true
-            })
+                this.$refs.EditTaxModal.visible = true;
+            });
         },
         //批量修改描述
         editDescriptionFun() {
             this.checkEmptyMsg(this.tableChecked, () => {
-                this.$refs.EditDescriptionModal.visible = true
-            })
+                this.$refs.EditDescriptionModal.visible = true;
+            });
         },
         checkEmptyMsg(arr = [], callback) {
             if (!arr.length) {
@@ -305,14 +306,13 @@ export default {
                     title: this.$t('selectedItems'),
                     icon: 'none',
                     variant: 'secondary'
-                })
-                return
+                });
+                return;
             }
-            callback && callback()
+            callback && callback();
         }
     }
-}
-
+};
 </script>
 
 <style></style>

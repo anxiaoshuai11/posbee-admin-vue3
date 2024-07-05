@@ -1,10 +1,5 @@
 <template>
-    <PSidebar
-        class="p-sidebar"
-        :visible.sync="visible"
-        :title="$t('priceChange')"
-        @cancel="cancelFun"
-    >
+    <PSidebar class="p-sidebar" :visible.sync="visible" :title="$t('priceChange')" @cancel="cancelFun">
         <b-row class="d-flex justify-content-center">
             <b-col lg="10" md="10" sm="12" class="pt-40">
                 <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex" removePaddingX></Tab>
@@ -18,36 +13,31 @@
 </template>
 
 <script>
-    import MealPriceTab from './MealPriceTab'
-    import MenuPriceTab from './MenuPriceTab'
+import MealPriceTab from './MealPriceTab';
+import MenuPriceTab from './MenuPriceTab';
 
-    export default {
-        components: {
-            MealPriceTab,
-            MenuPriceTab
-        },
-        data() {
-            return {
-                visible: false,
-                activeIndex: 0,
-                tabArr: [
-                    {text: this.$t('changeBySingle')},
-                    {text: this.$t('changeByMeal')},
-                    {text: this.$t('changeByMenu')},
-                ]
-            }
-        },
-        methods: {
-            cancelFun() {
-                this.visible = false
-            }
+export default {
+    components: {
+        MealPriceTab,
+        MenuPriceTab
+    },
+    data() {
+        return {
+            visible: false,
+            activeIndex: 0,
+            tabArr: [{ text: this.$t('changeBySingle') }, { text: this.$t('changeByMeal') }, { text: this.$t('changeByMenu') }]
+        };
+    },
+    methods: {
+        cancelFun() {
+            this.visible = false;
         }
     }
-
+};
 </script>
 
 <style lang="scss" scoped>
-    .p-sidebar {
-        background-color: #ffffff;
-    }
+.p-sidebar {
+    background-color: #ffffff;
+}
 </style>

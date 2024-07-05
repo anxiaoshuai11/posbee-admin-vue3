@@ -11,8 +11,7 @@
                             </b-input-group>
                             <div class="d-flex align-items-center ml-12">
                                 <PlusIcon @click="addBtn(rowIndex)"></PlusIcon>
-                                <XIcon v-if="sortList.length > 1" class="ml-12" @click="deleteBtn(rowIndex, item.id)">
-                                </XIcon>
+                                <XIcon v-if="sortList.length > 1" class="ml-12" @click="deleteBtn(rowIndex, item.id)"></XIcon>
                             </div>
                         </div>
                         <div>
@@ -25,9 +24,9 @@
     </Modal>
 </template>
 <script>
-import { mapState } from 'vuex'
-import { quick_online_post } from '@/api/modules/pay'
-import draggable from 'vuedraggable'
+import { mapState } from 'vuex';
+import { quick_online_post } from '@/api/modules/pay';
+import draggable from 'vuedraggable';
 export default {
     components: {
         draggable
@@ -36,43 +35,42 @@ export default {
         this.tableColumns = [
             { key: 'sort', label: '' },
             { key: 'name', label: this.$t('refundReason') },
-            { key: 'actions', label: '' },
-        ]
+            { key: 'actions', label: '' }
+        ];
         return {
             visible: false,
             sortList: [
                 {
                     sort: 0,
-                    name: '',
+                    name: ''
                 }
             ],
             deleteSortList: []
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['userInfo'])
     },
     methods: {
         addBtn(rowIndex) {
             this.sortList.splice(rowIndex + 1, 0, {
                 sort: this.sortList.length,
                 name: ''
-            })
+            });
         },
         deleteBtn(index) {
-            let arr = this.sortList.splice(index, 1)
+            let arr = this.sortList.splice(index, 1);
             if (arr[0].id) {
-                this.deleteSortList.push(...arr)
+                this.deleteSortList.push(...arr);
             }
         },
         saveReasonBtn({ showSubmitLoading }) {
-
-            this.$refs.addForm.validate().then(success => {
+            this.$refs.addForm.validate().then((success) => {
                 if (!success) {
-                    return
+                    return;
                 }
-                let arr = this.sortList.filter(item => item.name)
-            
+                let arr = this.sortList.filter((item) => item.name);
+
                 let delVal = this.deleteSortList.map((v, i) => {
                     let obj = {
                         merchantId: this.userInfo.merchantId,
@@ -81,38 +79,33 @@ export default {
                         tabId: v.id,
                         type: 2,
                         isDelete: 1
-                    }
-                    return obj
-                })
-                this.$emit('saveBtn', arr, delVal, { showSubmitLoading })
-            })
+                    };
+                    return obj;
+                });
+                this.$emit('saveBtn', arr, delVal, { showSubmitLoading });
+            });
         },
         getRefund() {
             let data = {
                 merchantId: this.userInfo.merchantId,
                 type: 2
-            }
-            quick_online_post(data).then(res => {
+            };
+            quick_online_post(data).then((res) => {
                 if (res.length !== 0) {
-                    this.sortList = res
+                    this.sortList = res;
                 }
-
-            })
+            });
         },
 
         //
         onEnd() {
             this.sortList = this.sortList.map((item, index) => {
-                item.sort = index
-                return item
-            })
+                item.sort = index;
+                return item;
+            });
         }
-
-
     }
-}
-
-
+};
 </script>
 
 <style lang="scss" scoped>

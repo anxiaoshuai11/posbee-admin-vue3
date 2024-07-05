@@ -19,21 +19,21 @@ export default {
         menu: {
             type: Object,
             default: () => {
-                return {}
+                return {};
             }
         }
     },
     data() {
         return {
             visible: false,
-            obj: {},
+            obj: {}
         };
     },
     watch: {
         menu: {
             handler(newVal) {
                 if (newVal) {
-                    this.obj = newVal
+                    this.obj = newVal;
                 }
             },
             deep: true
@@ -41,15 +41,15 @@ export default {
     },
     methods: {
         confirm() {
-            this.$emit('confirm', this.obj)
+            this.$emit('confirm', this.obj);
         },
         cancel() {
-            this.reset()
-            this.visible = false
+            this.reset();
+            this.visible = false;
         },
         reset() {
-            this.obj = {}
-        },
+            this.obj = {};
+        }
     }
 };
 </script>

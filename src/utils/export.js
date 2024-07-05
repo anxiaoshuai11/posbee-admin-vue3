@@ -6,12 +6,12 @@
  *       fileName 文件名
  */
 export function exportFileFun(response, fileName) {
-    let blob = new Blob([response], { type: "application/vnd.ms-excel;charset=utf-8" })
-    let url = window.URL.createObjectURL(blob)
+    let blob = new Blob([response], { type: 'application/vnd.ms-excel;charset=utf-8' });
+    let url = window.URL.createObjectURL(blob);
     let downloadElement = document.createElement('a');
 
     downloadElement.href = url;
-    downloadElement.download = fileName
+    downloadElement.download = fileName;
     document.body.appendChild(downloadElement);
     //点击下载
     downloadElement.click();

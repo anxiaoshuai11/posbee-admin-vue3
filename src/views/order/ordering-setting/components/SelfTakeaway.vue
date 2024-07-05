@@ -5,8 +5,7 @@
             <validation-provider #default="{ errors }" name="minOrderAmount" rules="">
                 <!-- 起送价 -->
                 <b-input-group prepend="$" class="input-group-merge w-220 mt-2">
-                    <b-form-input type="text" v-model="minOrderAmount" onkeyup="value = value.replace(/[^\d.]/g, '')"
-                        @keydown="(e) => handleInput(e)" @focus="unPriceFormat" @blur="priceFormat" />
+                    <b-form-input type="text" v-model="minOrderAmount" onkeyup="value = value.replace(/[^\d.]/g, '')" @keydown="(e) => handleInput(e)" @focus="unPriceFormat" @blur="priceFormat" />
                 </b-input-group>
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -14,7 +13,7 @@
             <validation-provider #default="{ errors }" name="maxDeliveryRange" rules="">
                 <!-- 配送范围最大距离 -->
                 <b-input-group append="miles" class="input-group-merge w-220 mt-2">
-                    <b-form-input type="text" v-model="maxDeliveryRange" onkeyup="value = value.replace(/[^\d.]/g, '')"  @keydown="(e) => handleKeydown(e)" />
+                    <b-form-input type="text" v-model="maxDeliveryRange" onkeyup="value = value.replace(/[^\d.]/g, '')" @keydown="(e) => handleKeydown(e)" />
                 </b-input-group>
                 <small class="text-danger">{{ errors[0] }}</small>
             </validation-provider>
@@ -29,46 +28,34 @@
                 <div class="mt-2 ml-8 rangewrap p-lg-20 p-md-24 p-sm-20 p-xs-20 ml-xs-0">
                     <div class="d-sm-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center">
-                            <div class="color333 font-weight-bolder">{{ $t('deliverArea') }}({{ deliveryOptionDTOList.length
-                            }})</div>
+                            <div class="color333 font-weight-bolder">{{ $t('deliverArea') }}({{ deliveryOptionDTOList.length }})</div>
                         </div>
                         <div class="mt-xs-12 ml-16 ml-xs-0">
-                            <b-button class="w-120 mt-xs-12" @click="addModalOpen" variant="primary">{{ $t('add')
-                            }}</b-button>
+                            <b-button class="w-120 mt-xs-12" @click="addModalOpen" variant="primary">{{ $t('add') }}</b-button>
                         </div>
                     </div>
                     <div class="mt-1">
                         <!-- 配送范围 -->
                         <div v-for="(item, index) in deliveryOptionDTOList" :key="index">
-                            <ScopeItem :item="item" :index="index" @editBtn="editScopeItem" @deleteBtn="deleteSopeItem">
-                            </ScopeItem>
+                            <ScopeItem :item="item" :index="index" @editBtn="editScopeItem" @deleteBtn="deleteSopeItem"></ScopeItem>
                         </div>
                     </div>
                 </div>
             </div>
-            <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save')
-            }}</b-button>
+            <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
         </validation-observer>
         <!-- dialog -->
-        <AddRangeModal ref="AddRangeModal" :isEdit="isEdit" @addNewRange="addNewRange" @editRange="editRange" :list="list"
-            :itemIndex="itemIndex" :center.sync="center">
-        </AddRangeModal>
-
+        <AddRangeModal ref="AddRangeModal" :isEdit="isEdit" @addNewRange="addNewRange" @editRange="editRange" :list="list" :itemIndex="itemIndex" :center.sync="center"></AddRangeModal>
     </div>
 </template>
 <script>
-import {
-    delivery_post,
-    delivery_get,
-    update_single_delivery_option,
-    delete_delivery_option
-} from '@/api/modules/order'
-import { mapState } from 'vuex'
-import { gmapApi } from 'vue2-google-maps'
-import ScopeItem from "./ScopeItem.vue"
-import { positiveIntegerFractionalPart } from '@/utils/validators'
+import { delivery_post, delivery_get, update_single_delivery_option, delete_delivery_option } from '@/api/modules/order';
+import { mapState } from 'vuex';
+import { gmapApi } from 'vue2-google-maps';
+import ScopeItem from './ScopeItem.vue';
+import { positiveIntegerFractionalPart } from '@/utils/validators';
 
-import AddRangeModal from './AddDeliveryRangeModal.vue'
+import AddRangeModal from './AddDeliveryRangeModal.vue';
 
 export default {
     components: {
@@ -94,151 +81,145 @@ export default {
                 strokeOpactiy: 0.9,
                 strokeWeight: 2,
                 fillColor: '#25b2ee',
-                fillOpactiy: 0.2,
-
+                fillOpactiy: 0.2
             },
             isEdit: false,
             list: {},
             itemIndex: ''
-
-        }
+        };
     },
     computed: {
         ...mapState('user', ['userInfo', 'merchantDetail']),
-        google: gmapApi,
+        google: gmapApi
     },
     created() {
-        this.getDeliver()
+        this.getDeliver();
     },
     mounted() {
         setTimeout(() => {
-            this.initMap()
-        }, 1500)
-
+            this.initMap();
+        }, 1500);
     },
     methods: {
         handleInput(e) {
-            positiveIntegerFractionalPart(e, this.minOrderAmount)
+            positiveIntegerFractionalPart(e, this.minOrderAmount);
 
             setTimeout(() => {
-                const reg = /^\d{1,6}(\.\d{1,2})?$/
+                const reg = /^\d{1,6}(\.\d{1,2})?$/;
 
-                let price = this.minOrderAmount + ''
+                let price = this.minOrderAmount + '';
                 if (!reg.test(price)) {
                     this.minOrderAmount = this.minOrderAmount.slice(0, 6);
                 }
-            }, 0)
-
+            }, 0);
         },
-        handleKeydown(e){
-            positiveIntegerFractionalPart(e, this.maxDeliveryRange)
+        handleKeydown(e) {
+            positiveIntegerFractionalPart(e, this.maxDeliveryRange);
 
             setTimeout(() => {
-                const reg = /^\d{1,5}(\.\d{1,2})?$/
+                const reg = /^\d{1,5}(\.\d{1,2})?$/;
 
-                let area = this.maxDeliveryRange + ''
+                let area = this.maxDeliveryRange + '';
                 if (!reg.test(area)) {
                     this.maxDeliveryRange = this.maxDeliveryRange.slice(0, 5);
                 }
-            }, 0)
+            }, 0);
         },
         unPriceFormat() {
-            let str = String(this.minOrderAmount)
+            let str = String(this.minOrderAmount);
             if (str.includes(',')) {
-                this.minOrderAmount = str.replace(/,/g, '')
+                this.minOrderAmount = str.replace(/,/g, '');
             }
         },
         priceFormat() {
-            let num1 = '', num2 = ''
-            let val = String(this.minOrderAmount)
+            let num1 = '',
+                num2 = '';
+            let val = String(this.minOrderAmount);
 
             if (val && val.includes('.')) {
-                num1 = val.split('.')[0]
-                num2 = '.' + val.split('.')[1]
+                num1 = val.split('.')[0];
+                num2 = '.' + val.split('.')[1];
             } else if (val) {
-                num1 = val
-                num2 = ''
+                num1 = val;
+                num2 = '';
             }
-            num1 = num1.replace(/(?=\B(\d{3})+$)/g, ',')
-            this.minOrderAmount = num1 + num2
+            num1 = num1.replace(/(?=\B(\d{3})+$)/g, ',');
+            this.minOrderAmount = num1 + num2;
         },
 
         //地图初始化
         initMap() {
-            let { address } = this.merchantDetail
-          
-            let geocoder = new this.google.maps.Geocoder()
+            let { address } = this.merchantDetail;
+
+            let geocoder = new this.google.maps.Geocoder();
             geocoder.geocode({ address }).then((response, status) => {
                 if (response) {
                     this.center = {
                         lat: response.results[0].geometry.location.lat(),
                         lng: response.results[0].geometry.location.lng()
-                    }
-                    this.$emit('update:cneter', this.center)
+                    };
+                    this.$emit('update:cneter', this.center);
                     this.$nextTick(() => {
-                        this.radius = this.maxDeliveryRange ? this.formatBy100(this.maxDeliveryRange) : 1000
-                    })
+                        this.radius = this.maxDeliveryRange ? this.formatBy100(this.maxDeliveryRange) : 1000;
+                    });
                 }
-            })
-
-
-
+            });
         },
 
         //获取数据
         getDeliver() {
             let params = {
                 merchantId: this.userInfo.merchantId
-            }
-            delivery_get(params).then(res => {
-                this.maxDeliveryRange = res.maxDelivery
-                this.minOrderAmount = Number(res.minOrderAmount) / 100
-                this.deliveryOptionDTOList = res.deliveryOptionVOList
-                this.deliveryOptionDTOList.map(item => {
-                    item.deliveryFee = item.deliveryFee / 100
-                })
-            })
+            };
+            delivery_get(params).then((res) => {
+                this.maxDeliveryRange = res.maxDelivery;
+                this.minOrderAmount = Number(res.minOrderAmount) / 100;
+                this.deliveryOptionDTOList = res.deliveryOptionVOList;
+                this.deliveryOptionDTOList.map((item) => {
+                    item.deliveryFee = item.deliveryFee / 100;
+                });
+            });
         },
         //保存
         saveIntervalBtn() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            let price = String(this.minOrderAmount).includes(',') ? this.minOrderAmount.replace(/,/g, '') : this.minOrderAmount
-            let rangeOptions = JSON.parse(JSON.stringify(this.deliveryOptionDTOList))
-            rangeOptions.map(item => {
-                item.deliveryFee = item.deliveryFee * 100
-            })
+            let price = String(this.minOrderAmount).includes(',') ? this.minOrderAmount.replace(/,/g, '') : this.minOrderAmount;
+            let rangeOptions = JSON.parse(JSON.stringify(this.deliveryOptionDTOList));
+            rangeOptions.map((item) => {
+                item.deliveryFee = item.deliveryFee * 100;
+            });
             let data = {
                 merchantId: this.userInfo.merchantId,
                 maxDeliveryRange: Number(this.maxDeliveryRange),
                 deliveryOptionDTOList: rangeOptions,
                 minOrderAmount: Number(price) * 100
-            }
-            delivery_post(data).then(res => {
-                this.$message.success()
-            })
+            };
+            delivery_post(data).then((res) => {
+                this.$message.success();
+            });
         },
         // 打开modal
         addModalOpen() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.isEdit = false
+            this.isEdit = false;
             this.$refs.AddRangeModal.visible = true;
-            this.$refs.AddRangeModal.resetForm()
+            this.$refs.AddRangeModal.resetForm();
         },
         addNewRange(data) {
-            this.deliveryOptionDTOList.push(data)
+            this.deliveryOptionDTOList.push(data);
         },
         editRange(data, index) {
-         
-            if (data.optionId) { // update
+            if (data.optionId) {
+                // update
                 let params = {
                     ...data,
                     deliveryFee: data.deliveryFee * 100
-                }
-                update_single_delivery_option(params).then(res => {
-                    this.$message.success()
-                })
+                };
+                update_single_delivery_option(params).then((res) => {
+                    this.$message.success();
+                });
             }
-            this.$set(this.deliveryOptionDTOList, index, data)
+            this.$set(this.deliveryOptionDTOList, index, data);
         },
 
         //删除单个外卖范围
@@ -246,33 +227,27 @@ export default {
             let data = {
                 merchantId: this.userInfo.merchantId,
                 optionId: val.optionId
-            }
+            };
             if (val.optionId) {
-                delete_delivery_option(data).then(res => {
-                    this.$message.success()
-                })
+                delete_delivery_option(data).then((res) => {
+                    this.$message.success();
+                });
             }
             this.deliveryOptionDTOList.map((item, i) => {
                 if (i === index) {
-                    this.deliveryOptionDTOList.splice(index, 1)
+                    this.deliveryOptionDTOList.splice(index, 1);
                 }
-            })
-
+            });
         },
         //编辑单个外卖范围
         editScopeItem(val, index) {
-            this.list = val
-            this.itemIndex = index
-            this.isEdit = true
+            this.list = val;
+            this.itemIndex = index;
+            this.isEdit = true;
             this.$refs.AddRangeModal.visible = true;
-            
-        },
-
-
-
-    },
-
-}
+        }
+    }
+};
 </script>
 
 <style lang="scss" scoped>
@@ -287,8 +262,6 @@ export default {
     width: 100%;
     height: 350px;
 }
-
-
 
 .custom-map-control-button {
     background-color: #fff;

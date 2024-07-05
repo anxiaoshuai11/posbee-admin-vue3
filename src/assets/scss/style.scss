@@ -5,13 +5,10 @@ NOTE:
 PLACE HERE YOUR OWN SCSS CODES AND IF NEEDED, OVERRIDE THE STYLES FROM THE OTHER STYLESHEETS.
 WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BETTER LIKE THIS.  */
 
-
-
-@import "./common/index";
+@import './common/index';
 @import './common/vant';
-@import "./media/common";
-@import "./media/screen-lg";
-@import "./media/screen-md";
-@import "./media/screen-sm";
-@import "./media/screen-xs";
-
+@import './media/common';
+@import './media/screen-lg';
+@import './media/screen-md';
+@import './media/screen-sm';
+@import './media/screen-xs';

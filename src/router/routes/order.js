@@ -5,7 +5,7 @@ export default [
         component: () => import('@/views/order/home/index.vue'),
         meta: {
             action: 'read',
-            contentClass: 'bg-f5f5f5',
+            contentClass: 'bg-f5f5f5'
             // breadcrumb: [
             //   {
             //     text: 'order',
@@ -26,8 +26,8 @@ export default [
         component: () => import('@/views/order/orders/list/index.vue'),
         meta: {
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-        },
+            contentClass: 'bg-f5f5f5'
+        }
     },
     {
         path: '/order-offline-list',
@@ -35,8 +35,8 @@ export default [
         component: () => import('@/views/order/orders/offlineList/index.vue'),
         meta: {
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-        },
+            contentClass: 'bg-f5f5f5'
+        }
     },
     {
         path: '/order-refund-list',
@@ -44,8 +44,8 @@ export default [
         component: () => import('@/views/order/orders/refundList/index.vue'),
         meta: {
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-        },
+            contentClass: 'bg-f5f5f5'
+        }
     },
     /**
      *@author: Kristine
@@ -59,7 +59,7 @@ export default [
         component: () => import('@/views/order/ordering-setting/index.vue'),
         meta: {
             action: 'read',
-            contentClass: 'bg-f5f5f5',
+            contentClass: 'bg-f5f5f5'
         }
     }
-]
+];

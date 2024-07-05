@@ -1,36 +1,33 @@
 <template>
-  <div>
-    <Merchant></Merchant>
-    <Table></Table>
-  </div>
+    <div>
+        <Merchant></Merchant>
+        <Table></Table>
+    </div>
 </template>
 
 <script>
-  import Merchant from './components/Merchant'
-  import Table from './components/Table'
+import Merchant from './components/Merchant';
+import Table from './components/Table';
 
-  export default {
+export default {
     components: {
-      Merchant,
-      Table
+        Merchant,
+        Table
     },
     mounted() {
-      this.$bus.$on('underDevelopment', () => {
-        this.$message.show({
-          title: 'Info',
-          //敬请期待
-          text: this.$t('lookForward'),
-          variant: 'info'
-        })
-      })
+        this.$bus.$on('underDevelopment', () => {
+            this.$message.show({
+                title: 'Info',
+                //敬请期待
+                text: this.$t('lookForward'),
+                variant: 'info'
+            });
+        });
     },
     beforeDestroy() {
-      this.$bus.$off('underDevelopment')
-    },
-  }
-
+        this.$bus.$off('underDevelopment');
+    }
+};
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

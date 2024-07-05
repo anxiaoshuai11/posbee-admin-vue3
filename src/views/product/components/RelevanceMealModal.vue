@@ -1,12 +1,5 @@
 <template>
-    <Modal
-        v-model="visible"
-        :title="modalTitle"
-        size="lg"
-        :confirm-text="$t('confirmBtn')"
-        @confirm="submitFun"
-        @cancel="visible = false"
-    >
+    <Modal v-model="visible" :title="modalTitle" size="lg" :confirm-text="$t('confirmBtn')" @confirm="submitFun" @cancel="visible = false">
         <div>
             <b-input-group class="input-group-merge px-20 pb-20">
                 <b-input-group-prepend is-text class="cursor-pointer">
@@ -24,36 +17,36 @@
     </Modal>
 </template>
 <script>
-import draggable from 'vuedraggable'
-import { mapState } from 'vuex'
-import { meal_all } from '@/api/modules/product'
+import draggable from 'vuedraggable';
+import { mapState } from 'vuex';
+import { meal_all } from '@/api/modules/product';
 
 export default {
     name: 'RelevanceMealModal',
     components: {
-        draggable,
+        draggable
     },
     props: {
         //弹窗标题
         modalTitle: {
             type: String,
-            default: '',
+            default: ''
         },
         //默认选中的数组
         defaultSelected: {
             type: Array,
-            default: () => [],
+            default: () => []
         },
         //已有的餐品数组
         defaultMealArr: {
             type: Array,
-            default: () => [],
+            default: () => []
         },
         //是否显示排序
         showSort: {
             type: Boolean,
-            default: true,
-        },
+            default: true
+        }
     },
     data() {
         return {
@@ -65,28 +58,28 @@ export default {
             //保存删除的数组
             deleteList: [],
             //当前取消勾选的数组
-            delData: [],
-        }
+            delData: []
+        };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail'])
     },
     watch: {
         visible(newVal) {
             if (newVal) {
             } else {
-                this.deleteList = []
-                this.delData = []
-                this.selectedArr = []
+                this.deleteList = [];
+                this.delData = [];
+                this.selectedArr = [];
                 for (let key in this.$data) {
                     if (key !== 'visible') {
-                        this[key] = this.$options.data()[key]
+                        this[key] = this.$options.data()[key];
                     }
                 }
             }
-        },
-    },
-}
+        }
+    }
+};
 </script>
 <style scoped lang="scss">
 .meal_container {

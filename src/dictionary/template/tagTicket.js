@@ -1,9 +1,8 @@
-
 export function tagTicket() {
     return {
         other: {
             font: 'default',
-            slider_all: 50,
+            slider_all: 50
         },
         merchant: {
             type: 'merchant',
@@ -34,7 +33,7 @@ export function tagTicket() {
             mealNote: true,
             size_1_0: 14,
             default_size_1_0: 14,
-            slider_0: 50,
+            slider_0: 50
         }
-    }
+    };
 }

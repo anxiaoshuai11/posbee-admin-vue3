@@ -4,9 +4,7 @@
         <div class="default-card p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <div class="d-flex color333 flex-start">
                 <LineTitle :title="$t('pointSwitch')"></LineTitle>
-                <b-form-checkbox class="ml-1" v-model="pointsEnable" name="check-button" switch inline
-                    @change="pointsSwitchChange(1, pointsEnable)">
-                </b-form-checkbox>
+                <b-form-checkbox class="ml-1" v-model="pointsEnable" name="check-button" switch inline @change="pointsSwitchChange(1, pointsEnable)"></b-form-checkbox>
             </div>
             <div class="mt-2 font-small-2 color999">{{ $t('pointRemarks') }}</div>
         </div>
@@ -33,24 +31,20 @@
                     <validation-provider #default="{ errors }" :name="$t('dayTime')" rules="required|positive|integer">
                         <b-input-group :append="$t('hours')" class="input-group-merge w-112 mt-2">
                             <!--时长-->
-                            <b-form-input type="number" v-model="obtainTime" :placeholder="$t('duration')"
-                            onkeyup="value = value.replace(/[^\d]/g,'')" />
+                            <b-form-input type="number" v-model="obtainTime" :placeholder="$t('duration')" onkeyup="value = value.replace(/[^\d]/g,'')" />
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
                 </div>
                 <!--保存-->
-                <b-button class="w-94 mt-4" :disabled="invalid && obtainType === '2'" variant="primary" @click="saveIntervalBtn">{{ $t('save')
-                }}</b-button>
+                <b-button class="w-94 mt-4" :disabled="invalid && obtainType === '2'" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
             </validation-observer>
         </div>
         <!--积分下单抵现-->
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-32 p-xs-28">
             <div class="d-flex color333 flex-start">
                 <LineTitle :title="$t('creditForOrderCash')"></LineTitle>
-                <b-form-checkbox class="ml-1" v-model="redeemEnable" name="check-button" switch inline
-                    @change="pointsSwitchChange(2, redeemEnable)">
-                </b-form-checkbox>
+                <b-form-checkbox class="ml-1" v-model="redeemEnable" name="check-button" switch inline @change="pointsSwitchChange(2, redeemEnable)"></b-form-checkbox>
             </div>
             <div class="mt-2 font-small-2 color999">{{ $t('creditSwitchTip') }}</div>
         </div>
@@ -64,26 +58,24 @@
                         <b-input-group prepend="$" class="input-group-merge w-220">
                             <b-form-input type="number" v-model="earnNum" :placeholder="$t('placeholder.howMoneyGet')" />
                         </b-input-group>
-                        <div class="mx-2"> = {{ $t('onePoints') }} </div>
+                        <div class="mx-2">= {{ $t('onePoints') }}</div>
                     </div>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
-                <div class="color999 mt-2 font-small-2">{{ $t('pointCoinRuleTip') }}
-                </div>
+                <div class="color999 mt-2 font-small-2">{{ $t('pointCoinRuleTip') }}</div>
                 <validation-provider #default="{ errors }" name="redeemNum" rules="onedigits|positive">
                     <div class="d-flex align-items-center mt-2">
                         <div class="color333 mr-1">{{ $t('orderCredit') }}</div>
                         <b-input-group :append="$t('integral')" class="input-group-merge w-220">
                             <b-form-input type="number" v-model="redeemNum" :placeholder="$t('placeholder.howMoneyCut')" />
                         </b-input-group>
-                        <div class="mx-2"> = $1 </div>
+                        <div class="mx-2">= $1</div>
                     </div>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
                 <div class="color999 mt-2 font-small-2">{{ $t('pointCreditTip') }}</div>
                 <!--保存-->
-                <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save')
-                }}</b-button>
+                <b-button class="w-94 mt-2" :disabled="invalid" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
             </validation-observer>
         </div>
         <!--积分过期规则-->
@@ -97,9 +89,14 @@
             <div v-show="expireType === '2'">
                 <validation-provider #default="{ errors }" :name="$t('dayTime')" rules="required">
                     <b-form-group>
-                        <el-date-picker v-model="expireTime" type="date" format="MM/dd [11:59PM]"
-                        value-format="yyyy-MM-dd" :picker-options="{ disabledDate: selectYear }" :default-value="new Date()" >
-                        </el-date-picker>
+                        <el-date-picker
+                            v-model="expireTime"
+                            type="date"
+                            format="MM/dd [11:59PM]"
+                            value-format="yyyy-MM-dd"
+                            :picker-options="{ disabledDate: selectYear }"
+                            :default-value="new Date()"
+                        ></el-date-picker>
                     </b-form-group>
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
@@ -111,9 +108,7 @@
         <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <div class="d-flex color333 flex-start">
                 <LineTitle :title="$t('refundAutoCheck')"></LineTitle>
-                <b-form-checkbox class="ml-1" v-model="orderRefundDeductEnable" switch inline
-                    @change="pointsSwitchChange(3, orderRefundDeductEnable)">
-                </b-form-checkbox>
+                <b-form-checkbox class="ml-1" v-model="orderRefundDeductEnable" switch inline @change="pointsSwitchChange(3, orderRefundDeductEnable)"></b-form-checkbox>
             </div>
             <div class="mt-2 font-small-2 color999">{{ $t('closedAutoSwitch') }}</div>
         </div>
@@ -121,18 +116,15 @@
 </template>
 
 <script>
-import vSelect from 'vue-select'
-import { timeStamp, format24AMPM,formatAMPM, noZoneFormatAMPM } from '@/utils/time'
-import { mapState } from 'vuex'
-import {
-    point_setting_post,
-    point_setting_get
-} from '@/api/modules/customer'
-import { businessHours } from '@/mixins/businessHours'
+import vSelect from 'vue-select';
+import { timeStamp, format24AMPM, formatAMPM, noZoneFormatAMPM } from '@/utils/time';
+import { mapState } from 'vuex';
+import { point_setting_post, point_setting_get } from '@/api/modules/customer';
+import { businessHours } from '@/mixins/businessHours';
 
 export default {
     components: {
-        vSelect,
+        vSelect
     },
     mixins: [businessHours],
     data() {
@@ -140,7 +132,7 @@ export default {
             waitSwitch: false,
             pointsEnable: false,
             orderObtainEnable: false,
-            obtainType: "1",
+            obtainType: '1',
             obtainTime: '',
             earnNum: '',
             redeemNum: null,
@@ -149,18 +141,18 @@ export default {
             //默认开启  退款自动扣除积分
             orderRefundDeductEnable: true,
             redeemEnable: true
-        }
+        };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['userInfo'])
     },
     created() {
-        this.getSetting()
+        this.getSetting();
     },
     methods: {
         // 保存
         saveIntervalBtn() {
-            let expireTime = this.expireTime + ' 23:59:59'
+            let expireTime = this.expireTime + ' 23:59:59';
             let data = {
                 merchantId: this.userInfo.merchantId,
                 orderObtainEnable: this.orderObtainEnable ? 1 : 0,
@@ -169,90 +161,96 @@ export default {
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
                 redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
                 expireType: this.expireType ? Number(this.expireType) : 1,
-                expireTime: Date.getDateTimeZone(timeStamp(expireTime)),
-            }
+                expireTime: Date.getDateTimeZone(timeStamp(expireTime))
+            };
 
-            point_setting_post(data).then(res => {
-                this.$message.success()
-                this.getSetting()
-            })
-
+            point_setting_post(data).then((res) => {
+                this.$message.success();
+                this.getSetting();
+            });
         },
         //获取页面配置
         getSetting() {
             let params = {
                 merchantId: this.userInfo.merchantId
-            }
-            point_setting_get(params).then(res => {
-                this.pointsEnable = res.pointsEnable === 1
-                this.orderObtainEnable = res.orderObtainEnable === 1
-                this.obtainType = JSON.stringify(res.obtainType)
-                this.obtainTime = res.obtainTime
-                this.redeemEnable = res.redeemEnable === 1
-                this.earnNum = res.earnNum ? res.earnNum / 100 : res.earnNum
-                this.redeemNum = res.redeemNum
-                this.expireType = JSON.stringify(res.expireType)
-                this.expireTime = res.expireTime == null ? '' : formatAMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss')
-                this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1
-
-            })
-
+            };
+            point_setting_get(params).then((res) => {
+                this.pointsEnable = res.pointsEnable === 1;
+                this.orderObtainEnable = res.orderObtainEnable === 1;
+                this.obtainType = JSON.stringify(res.obtainType);
+                this.obtainTime = res.obtainTime;
+                this.redeemEnable = res.redeemEnable === 1;
+                this.earnNum = res.earnNum ? res.earnNum / 100 : res.earnNum;
+                this.redeemNum = res.redeemNum;
+                this.expireType = JSON.stringify(res.expireType);
+                this.expireTime = res.expireTime == null ? '' : formatAMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss');
+                this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1;
+            });
         },
         //开关设置
         pointsSwitchChange(type, val) {
             let base = {
                 merchantId: this.userInfo.merchantId,
                 earnNum: this.earnNum ? Number(this.earnNum) * 100 : '',
-                redeemNum: this.redeemNum ? Number(this.redeemNum) : '',
-            }
+                redeemNum: this.redeemNum ? Number(this.redeemNum) : ''
+            };
             let params;
-            if (type === 1) { //  积分功能开关
+            if (type === 1) {
+                //  积分功能开关
                 params = {
                     ...base,
                     pointsEnable: val ? 1 : 0
-                }
-                point_setting_post(params).then(res => {
-                    this.$message.success()
-                }, (err) => {
-                    this.pointsEnable = !val
-                })
-            } else if (type === 2) { //积分下单抵现
+                };
+                point_setting_post(params).then(
+                    (res) => {
+                        this.$message.success();
+                    },
+                    (err) => {
+                        this.pointsEnable = !val;
+                    }
+                );
+            } else if (type === 2) {
+                //积分下单抵现
                 params = {
                     ...base,
                     redeemEnable: val ? 1 : 0
-                }
-                point_setting_post(params).then(res => {
-                    this.$message.success()
-                }, (err) => {
-                    this.redeemEnable = !val
-                })
-            } else if (type === 3) { // 退款自动扣除积分
+                };
+                point_setting_post(params).then(
+                    (res) => {
+                        this.$message.success();
+                    },
+                    (err) => {
+                        this.redeemEnable = !val;
+                    }
+                );
+            } else if (type === 3) {
+                // 退款自动扣除积分
                 params = {
                     ...base,
                     orderRefundDeductEnable: val ? 1 : 0
-                }
-                point_setting_post(params).then(res => {
-                    this.$message.success()
-                }, (err) => {
-                    this.orderRefundDeductEnable = !val
-                })
+                };
+                point_setting_post(params).then(
+                    (res) => {
+                        this.$message.success();
+                    },
+                    (err) => {
+                        this.orderRefundDeductEnable = !val;
+                    }
+                );
             }
-
         },
         selectYear(time) {
-            let month = time.getMonth() + 1
-            let day = time.getDate()
+            let month = time.getMonth() + 1;
+            let day = time.getDate();
             if (month == 2) {
                 if (day == 29) {
-                    return true
+                    return true;
                 }
             }
-            return false
+            return false;
         }
-
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

@@ -4,7 +4,7 @@
             <feather-icon icon="SettingsIcon" :size="size" />
         </template>
         <div style="width: 300px">
-            <div class="d-flex justify-content-center font-weight-bolder pt-8 pb-8">{{$t('tableHeaderSet')}}</div>
+            <div class="d-flex justify-content-center font-weight-bolder pt-8 pb-8">{{ $t('tableHeaderSet') }}</div>
             <!--分割线-->
             <b-dropdown-divider />
             <div class="mt-16 mb-16 pl-2 pr-2">
@@ -22,9 +22,9 @@
                 <div class="item pl-2 pr-2 pt-8 pb-8 d-flex justify-content-between" @click="checkedFun(item)" v-for="(item, index) in filterColumns" :key="index">
                     <div class="d-flex align-items-center">
                         <feather-icon icon="ListIcon" size="24" />
-                        <span class="align-middle ml-50 font-weight-normal">{{item.label}}</span>
+                        <span class="align-middle ml-50 font-weight-normal">{{ item.label }}</span>
                     </div>
-                    <img v-show="item.active" class="item-checked" src="../../assets/image/wait-pre/icon-checked.svg" alt="">
+                    <img v-show="item.active" class="item-checked" src="../../assets/image/wait-pre/icon-checked.svg" alt="" />
                 </div>
             </draggable>
         </div>
@@ -32,12 +32,9 @@
 </template>
 
 <script>
-import draggable from 'vuedraggable'
-import {
-    get_table_header,
-    update_table_header
-} from '@/api/modules/tableSet'
-import { mapState } from 'vuex'
+import draggable from 'vuedraggable';
+import { get_table_header, update_table_header } from '@/api/modules/tableSet';
+import { mapState } from 'vuex';
 
 export default {
     components: {
@@ -63,40 +60,40 @@ export default {
         }
     },
     data() {
-        this.actionObj = null
-        this.checkObj = null
+        this.actionObj = null;
+        this.checkObj = null;
         return {
             //去除'操作'列表之后的数组
             columnsArr: [],
             filterColumns: [],
             search: '',
             isDrag: false
-        }
+        };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         actions() {
-            return this.defaultColumns.some(item => item.key === 'actions')
+            return this.defaultColumns.some((item) => item.key === 'actions');
         }
     },
     watch: {
         defaultColumns: {
             handler(newVal) {
                 //需要过滤的数组
-                this.filterArrFun(newVal).then(result => {
-                    result = result.map(item => {
-                        item.label = this.$t(item.i18Label)
-                        return item
-                    })
-                    this.columnsArr = JSON.parse(JSON.stringify(result))
-                    this.filterColumns = JSON.parse(JSON.stringify(result))
+                this.filterArrFun(newVal).then((result) => {
+                    result = result.map((item) => {
+                        item.label = this.$t(item.i18Label);
+                        return item;
+                    });
+                    this.columnsArr = JSON.parse(JSON.stringify(result));
+                    this.filterColumns = JSON.parse(JSON.stringify(result));
                     if (!this.headerType) {
-                        return
+                        return;
                     }
-                    this.getTableHeaderFun()
-                })
+                    this.getTableHeaderFun();
+                });
             },
-            deep: true,
+            deep: true
             // immediate: true
         }
     },
@@ -107,125 +104,123 @@ export default {
                 type: this.headerType
             }).then((res) => {
                 if (res) {
-                    let columns = JSON.parse(res).map(item => {
-                        item.label = this.$t(item.i18Label)
-                        return item
-                    })
-                    // 此处应当遍历附加，不能覆盖
-                    this.columnsArr.forEach(it => {
-                        let col = columns.find(on => on.key === it.key)
-                        it.active = col ? col.active : false
+                    let columns = JSON.parse(res).map((item) => {
+                        item.label = this.$t(item.i18Label);
+                        return item;
                     });
-                    this.filterColumns.forEach(it => {
-                        let col = columns.find(on => on.key === it.key)
-                        it.active = col ? col.active : false
+                    // 此处应当遍历附加，不能覆盖
+                    this.columnsArr.forEach((it) => {
+                        let col = columns.find((on) => on.key === it.key);
+                        it.active = col ? col.active : false;
+                    });
+                    this.filterColumns.forEach((it) => {
+                        let col = columns.find((on) => on.key === it.key);
+                        it.active = col ? col.active : false;
                     });
                     // this.columnsArr = JSON.parse(JSON.stringify(columns))
                     // this.filterColumns = JSON.parse(JSON.stringify(columns))
                     this.$nextTick(() => {
-                        let newArr = columns.filter(item => item.active)
+                        let newArr = columns.filter((item) => item.active);
                         //还原数组
-                        this.restoreArrayFun(newArr).then(result => {
-                            this.$emit('change', result)
-                        })
-                    })
+                        this.restoreArrayFun(newArr).then((result) => {
+                            this.$emit('change', result);
+                        });
+                    });
                 } else {
-                    this.updateTableHeader()
+                    this.updateTableHeader();
                 }
-            })
+            });
         },
         updateTableHeader() {
             update_table_header({
                 htmlJson: JSON.stringify(this.columnsArr),
                 merchantId: this.merchantDetail.merchantId,
                 type: this.headerType
-            }).then(() => {
-            })
+            }).then(() => {});
         },
         searchFun() {
             if (!this.search.trim()) {
-                this.filterColumns = JSON.parse(JSON.stringify(this.columnsArr))
-                return
+                this.filterColumns = JSON.parse(JSON.stringify(this.columnsArr));
+                return;
             }
-            this.filterColumns = JSON.parse(JSON.stringify(this.columnsArr)).filter(item => item.label.includes(this.search))
+            this.filterColumns = JSON.parse(JSON.stringify(this.columnsArr)).filter((item) => item.label.includes(this.search));
         },
         checkedFun(row) {
-            this.filterColumns = this.filterColumns.map(item => {
+            this.filterColumns = this.filterColumns.map((item) => {
                 if (row.key === item.key) {
-                    item.active = !item.active
+                    item.active = !item.active;
                 }
-                return item
-            })
-            this.columnsArr = this.columnsArr.map(item => {
+                return item;
+            });
+            this.columnsArr = this.columnsArr.map((item) => {
                 if (row.key === item.key) {
-                    item.active = !item.active
+                    item.active = !item.active;
                 }
-                return item
-            })
-            let arr = this.columnsArr.filter(item => item.active)
-            this.updateTableHeader()
+                return item;
+            });
+            let arr = this.columnsArr.filter((item) => item.active);
+            this.updateTableHeader();
 
             //判断原来传进来的数组中是否含有actions/check
-            this.restoreArrayFun(arr).then(result => {
-                this.$emit('change', result)
-            })
+            this.restoreArrayFun(arr).then((result) => {
+                this.$emit('change', result);
+            });
             // this.$emit('update:defaultColumns', arr)
         },
-        onStart() {
-
-        },
+        onStart() {},
         onEnd(val) {
-            let temp = this.columnsArr[val.oldIndex]
-            let arr = this.columnsArr.filter((item, index) => index !== val.oldIndex)
-            arr.splice(val.newIndex, 0, temp)
-            this.columnsArr = arr
+            let temp = this.columnsArr[val.oldIndex];
+            let arr = this.columnsArr.filter((item, index) => index !== val.oldIndex);
+            arr.splice(val.newIndex, 0, temp);
+            this.columnsArr = arr;
 
             //还原数组
-            this.restoreArrayFun(arr).then(result => {
-                this.$emit('change', result)
-                this.updateTableHeader()
-            })
+            this.restoreArrayFun(arr).then((result) => {
+                this.$emit('change', result);
+                this.updateTableHeader();
+            });
         },
         //还原数组
         restoreArrayFun(val) {
             return new Promise((resolve, reject) => {
-                this.filterArrFun(val).then(result => {
+                this.filterArrFun(val).then((result) => {
                     if (this.needFilter && this.needFilter.length) {
-                        this.needFilter.forEach(key => {
+                        this.needFilter.forEach((key) => {
                             //多选
                             if (key === 'check' && this.checkObj) {
-                                result.unshift(this.checkObj)
+                                result.unshift(this.checkObj);
                             } else if (key === 'actions' && this.actionObj) {
-                                result.push(this.actionObj)
+                                result.push(this.actionObj);
                             }
-                        })
+                        });
                     }
 
-                    resolve(result)
-                })
-            })
+                    resolve(result);
+                });
+            });
         },
         //过滤数组
         filterArrFun(val) {
-            let checkIndex = val.findIndex(it => it === 'check' || it.key === 'check')
-            let actionIndex = val.findIndex(it => it === 'actions' || it.key === 'actions')
+            let checkIndex = val.findIndex((it) => it === 'check' || it.key === 'check');
+            let actionIndex = val.findIndex((it) => it === 'actions' || it.key === 'actions');
 
             if (checkIndex >= 0) {
-                this.checkObj = Object.assign({}, val[checkIndex])
+                this.checkObj = Object.assign({}, val[checkIndex]);
             }
             if (actionIndex >= 0) {
-                this.actionObj = Object.assign({}, val[actionIndex])
+                this.actionObj = Object.assign({}, val[actionIndex]);
             }
-            return new Promise(resolve => {
-                let needs = val.filter ? val.filter((item, index) => {
-                    return !this.needFilter.some(key => key === (item.key || item))
-                }) : val
-                resolve(needs)
-            })
+            return new Promise((resolve) => {
+                let needs = val.filter
+                    ? val.filter((item, index) => {
+                          return !this.needFilter.some((key) => key === (item.key || item));
+                      })
+                    : val;
+                resolve(needs);
+            });
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

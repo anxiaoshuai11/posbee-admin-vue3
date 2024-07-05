@@ -1,11 +1,11 @@
-import request from '../index'
+import request from '../index';
 // 获取短链
 export function getshortUrl(params) {
     return request({
-      url: 'common/generate/short/url',
-      method: 'get',
-      params,
-    })
+        url: 'common/generate/short/url',
+        method: 'get',
+        params
+    });
 }
 
 //获取群发短信列表
@@ -13,16 +13,16 @@ export function get_msg_list(params) {
     return request({
         url: `sms/batch/list`,
         method: 'get',
-        params,
-    })
+        params
+    });
 }
 
 //获取群发短信详情
 export function get_msg_detail(taskId) {
     return request({
-        url:`sms/batch/detail/${taskId}`,
-        method: 'get',
-    })
+        url: `sms/batch/detail/${taskId}`,
+        method: 'get'
+    });
 }
 
 //新增短信群发
@@ -31,7 +31,7 @@ export function add_msg(data) {
         url: 'sms/create/batch/task',
         method: 'post',
         data
-    })
+    });
 }
 
 //获取会员范围
@@ -40,15 +40,15 @@ export function get_member_ship_Scope(params) {
         url: 'user/member/type/num',
         method: 'get',
         params
-    })
+    });
 }
 
 //再次发送
 export function send_again(taskId) {
     return request({
         url: `sms/batch/resend/${taskId}`,
-        method: 'post',
-    })
+        method: 'post'
+    });
 }
 
 //失败补发
@@ -57,5 +57,5 @@ export function fail_send(data) {
         url: '',
         method: '',
         data
-    })
+    });
 }

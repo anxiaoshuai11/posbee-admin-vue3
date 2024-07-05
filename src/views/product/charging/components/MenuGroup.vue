@@ -1,10 +1,6 @@
 <template>
     <div class="groups">
-        <div
-            :class="{ active: active === null }"
-            class="groups-menu w-100 cursor-pointer d-flex align-items-center"
-            @click="onClick(null)"
-        >
+        <div :class="{ active: active === null }" class="groups-menu w-100 cursor-pointer d-flex align-items-center" @click="onClick(null)">
             <span class="mr-8" style="font-weight: bold">{{ $t('allCategories') }}</span>
             <div v-html="selectNum(selectedMealTotal, total)"></div>
         </div>
@@ -17,22 +13,18 @@
                         </el-tooltip>
                         <span v-html="selectNum(item.count, item.mealNum)"></span>
                     </div>
-                    <i class="el-icon-caret-top icon" :class="{rotate180: item.show}" @click="toggleShow(item)"></i>
+                    <i class="el-icon-caret-top icon" :class="{ rotate180: item.show }" @click="toggleShow(item)"></i>
                 </div>
                 <div v-show="item.show">
                     <div v-for="group in item.childMenuList" :key="group.menuId">
-                        <div
-                            class="w-100 cursor-pointer groups-item d-flex justify-content-between"
-                            :class="{ active: active === group.menuId }"
-                            @click.stop="levelOneClick(group)"
-                        >
+                        <div class="w-100 cursor-pointer groups-item d-flex justify-content-between" :class="{ active: active === group.menuId }" @click.stop="levelOneClick(group)">
                             <div class="d-flex align-items-center">
                                 <el-tooltip class="item" effect="light" :content="group.name" placement="top">
                                     <span class="mr-8 text-omit">{{ group.name }}</span>
                                 </el-tooltip>
                                 <span v-html="selectNum(group.count, group.mealNum)"></span>
                             </div>
-                            <i v-if="hasChildren(group)" class="el-icon-caret-top icon" :class="{rotate180: group.show}" @click.stop="toggleShow(group)"></i>
+                            <i v-if="hasChildren(group)" class="el-icon-caret-top icon" :class="{ rotate180: group.show }" @click.stop="toggleShow(group)"></i>
                         </div>
                         <div v-show="group.show">
                             <div
@@ -61,61 +53,61 @@ export default {
     props: {
         list: {
             type: Array,
-            default: () => [],
+            default: () => []
         },
         selectedList: {
             type: Array,
-            default: () => [],
-        },
+            default: () => []
+        }
     },
     data() {
         return {
             active: null,
-            menuList: this.list,
-        }
+            menuList: this.list
+        };
     },
     computed: {
         total() {
             return this.list.reduce((acc, current) => {
-                return acc + current.mealNum
-            }, 0)
+                return acc + current.mealNum;
+            }, 0);
         },
         selectedMealTotal() {
-            return this.selectedList.length
-        },
+            return this.selectedList.length;
+        }
     },
     watch: {
         selectedList: {
             handler(newVal) {
-                this.menuList = this.countList(this.list)
+                this.menuList = this.countList(this.list);
             },
-            immediate: true,
+            immediate: true
         }
     },
     methods: {
         onClick(id) {
-            this.active = id
-            this.$emit('click', id)
+            this.active = id;
+            this.$emit('click', id);
         },
         // 重置active选中
         resetActive() {
-            this.active = null
+            this.active = null;
         },
         levelOneClick(group) {
-            if (group.childMenuList.length > 0) return
-            this.onClick(group.menuId)
+            if (group.childMenuList.length > 0) return;
+            this.onClick(group.menuId);
         },
         toggleShow(item) {
-            item.show = !item.show
+            item.show = !item.show;
         },
         selectNum(selectedCount, total) {
             if (selectedCount === 0) {
-                return `<span>(${total})</span>`
+                return `<span>(${total})</span>`;
             }
-            return `<span>(<span style="color: #8157e9;">${selectedCount}</span>/${total})</span>`
+            return `<span>(<span style="color: #8157e9;">${selectedCount}</span>/${total})</span>`;
         },
         countSelectedItems(countItem) {
-            return this.selectedList.filter((item) => item.menuId === countItem.menuId).length
+            return this.selectedList.filter((item) => item.menuId === countItem.menuId).length;
         },
         countList(list) {
             if (list == null) {
@@ -136,20 +128,20 @@ export default {
         // 计算列表中所有菜单项的总数量
         countTotal(list) {
             return list.reduce((acc, current) => {
-                return acc + current.count
-            }, 0)
+                return acc + current.count;
+            }, 0);
         },
 
         // 计算特定菜单ID在选中列表中的数量
         countNum(menuId) {
-            return this.selectedList.filter((item) => item.menuId === menuId).length
+            return this.selectedList.filter((item) => item.menuId === menuId).length;
         },
         // 判断是否有子级
         hasChildren(value) {
-            return value?.childMenuList && value.childMenuList.length > 0
-        },
-    },
-}
+            return value?.childMenuList && value.childMenuList.length > 0;
+        }
+    }
+};
 </script>
 
 <style scoped lang="scss">

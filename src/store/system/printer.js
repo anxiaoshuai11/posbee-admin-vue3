@@ -1,14 +1,9 @@
-import {language_list} from '@/api/modules/language'
-import {
-    printing_detail,
-
-    language_detail_map_key,
-    order_test_print
-} from '@/api/modules/printer'
-import $store from '@/store/index'
-import {foregroundTicket} from '@/dictionary/template/foregroundTicket'
-import {kitchenTicket} from '@/dictionary/template/kitchenTicket'
-import {tagTicket} from '@/dictionary/template/tagTicket'
+import { language_list } from '@/api/modules/language';
+import { printing_detail, language_detail_map_key, order_test_print } from '@/api/modules/printer';
+import $store from '@/store/index';
+import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
+import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
+import { tagTicket } from '@/dictionary/template/tagTicket';
 
 export default {
     namespaced: true,
@@ -26,87 +21,85 @@ export default {
         //小票的就餐方式多语言
         orderTypeLanguage: {}
     },
-    getters: {
-
-    },
+    getters: {},
     mutations: {
         LANGUAGE_LIST(state, languageList) {
-            state.languageList = languageList
+            state.languageList = languageList;
         },
         SUBMIT_PARAMS(state, submitParams) {
-            let list = Object.keys(submitParams)
-            if(list.length === 0) {
-                state.submitParams = {}
-            }else {
+            let list = Object.keys(submitParams);
+            if (list.length === 0) {
+                state.submitParams = {};
+            } else {
                 for (let key in submitParams) {
-                    state.submitParams[key] = submitParams[key]
+                    state.submitParams[key] = submitParams[key];
                 }
             }
         },
         SCHEME_DETAIL(state, schemeDetail) {
-            state.schemeDetail = schemeDetail
+            state.schemeDetail = schemeDetail;
         },
         SCHEME_ID(state, schemeId) {
-            state.schemeId = schemeId
+            state.schemeId = schemeId;
         },
         DEFAULT_ACTIVE_INDEX(state, defaultActiveIndex) {
-            state.defaultActiveIndex = defaultActiveIndex
+            state.defaultActiveIndex = defaultActiveIndex;
         },
         ORDER_TYPE_LANGUAGE(state, orderTypeLanguage) {
-            state.orderTypeLanguage = orderTypeLanguage
+            state.orderTypeLanguage = orderTypeLanguage;
         }
     },
     actions: {
         //获取全部语言
-        getLanguageList({commit}) {
-           return new Promise((resolve, reject) => {
-               const {merchantDetail} = $store.state.user
-               language_list(merchantDetail.merchantId).then((data) => {
-                   commit('LANGUAGE_LIST', data)
-                   resolve(data)
-               })
-           })
+        getLanguageList({ commit }) {
+            return new Promise((resolve, reject) => {
+                const { merchantDetail } = $store.state.user;
+                language_list(merchantDetail.merchantId).then((data) => {
+                    commit('LANGUAGE_LIST', data);
+                    resolve(data);
+                });
+            });
         },
-        printingDetail({state, commit}) {
-            printing_detail(state.schemeId).then(res => {
-                if(res.extendJson) {
-                    res.extendJson = JSON.parse(res.extendJson)
+        printingDetail({ state, commit }) {
+            printing_detail(state.schemeId).then((res) => {
+                if (res.extendJson) {
+                    res.extendJson = JSON.parse(res.extendJson);
                 }
-                if(res.dingStyleIds) {
-                    res.dingStyleIds = JSON.parse(res.dingStyleIds)
+                if (res.dingStyleIds) {
+                    res.dingStyleIds = JSON.parse(res.dingStyleIds);
                 }
-                if(res.ticketConfig) {
-                    res.ticketConfig = JSON.parse(res.ticketConfig)
+                if (res.ticketConfig) {
+                    res.ticketConfig = JSON.parse(res.ticketConfig);
 
                     //判断当前的方案中是否有缺失的字段，有缺就进行补充
-                    let defaultOptions = null
-                    if(res?.type === 1) {
-                        defaultOptions = foregroundTicket()
-                    }else if(res?.type === 2) {
-                        defaultOptions = kitchenTicket()
-                    }else if(res?.type === 3) {
-                        defaultOptions = tagTicket()
+                    let defaultOptions = null;
+                    if (res?.type === 1) {
+                        defaultOptions = foregroundTicket();
+                    } else if (res?.type === 2) {
+                        defaultOptions = kitchenTicket();
+                    } else if (res?.type === 3) {
+                        defaultOptions = tagTicket();
                     }
 
-                    for(let type in defaultOptions) {
-                        let curOption = defaultOptions[type]
-                        for(let key in curOption) {
-                            if(type === 'other') {
-                                res.ticketConfig[type][key] = defaultOptions[type][key]
-                            }else if(!res.ticketConfig[type].hasOwnProperty(key)) {
-                                res.ticketConfig[type][key] = false
+                    for (let type in defaultOptions) {
+                        let curOption = defaultOptions[type];
+                        for (let key in curOption) {
+                            if (type === 'other') {
+                                res.ticketConfig[type][key] = defaultOptions[type][key];
+                            } else if (!res.ticketConfig[type].hasOwnProperty(key)) {
+                                res.ticketConfig[type][key] = false;
                             }
                         }
                     }
                 }
-                if(res.languageIds) {
-                    res.languageIds = JSON.parse(res.languageIds)
+                if (res.languageIds) {
+                    res.languageIds = JSON.parse(res.languageIds);
                 }
-                commit('SCHEME_DETAIL', res)
-            })
+                commit('SCHEME_DETAIL', res);
+            });
         },
         //获取商家的配置的多语言信息
-        languageDetailMapKey({commit}, keyId=2) {
+        languageDetailMapKey({ commit }, keyId = 2) {
             return new Promise((resolve, reject) => {
                 let params = {
                     //需要配置多语言的字段id
@@ -114,22 +107,24 @@ export default {
                     //字段类型 1:菜单 2:菜单分组 3:餐品名称 4:餐品描述 5:餐品规格 6:口味加料库 7:口味加料库-选项 8:就餐方式 9:快速备注
                     keyType: 8,
                     merchantId: $store.state.user.merchantDetail.merchantId
-                }
-                language_detail_map_key(params).then(res => {
-                    commit('ORDER_TYPE_LANGUAGE', res)
-                    resolve(res)
-                })
-            })
+                };
+                language_detail_map_key(params).then((res) => {
+                    commit('ORDER_TYPE_LANGUAGE', res);
+                    resolve(res);
+                });
+            });
         },
         //测试单打印结果查询
         testPrintResult() {
             return new Promise((resolve, reject) => {
-                order_test_print({orderId: 0}).then(res => {
-                    resolve(res)
-                }).catch(err => {
-                    reject(err)
-                })
-            })
+                order_test_print({ orderId: 0 })
+                    .then((res) => {
+                        resolve(res);
+                    })
+                    .catch((err) => {
+                        reject(err);
+                    });
+            });
         }
     }
-}
+};

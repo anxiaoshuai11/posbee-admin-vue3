@@ -12,13 +12,13 @@ export default {
             visible: false,
             //要滚动到的节点
             scrollNode: ''
-        },
+        }
     },
     getters: {},
     mutations: {
         SET_ACTION_POPUP(state, actionPopup) {
-            state.actionPopup = actionPopup
-        },
+            state.actionPopup = actionPopup;
+        }
     },
-    actions: {},
-}
+    actions: {}
+};

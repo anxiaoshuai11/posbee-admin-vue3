@@ -52,15 +52,11 @@
 </template>
 
 <script>
-import flatPickr from 'vue-flatpickr-component'
-import CheckBtn from '@/components/CheckBtn/CheckBtn'
-import { mapState } from 'vuex'
-import {
-    add_new_pre,
-    get_reservation_detail,
-    update_reservation
-} from '@/api/modules/pre'
-import { timeStamp, setDateTimeZone } from '@/utils/time'
+import flatPickr from 'vue-flatpickr-component';
+import CheckBtn from '@/components/CheckBtn/CheckBtn';
+import { mapState } from 'vuex';
+import { add_new_pre, get_reservation_detail, update_reservation } from '@/api/modules/pre';
+import { timeStamp, setDateTimeZone } from '@/utils/time';
 export default {
     components: {
         flatPickr,
@@ -93,40 +89,40 @@ export default {
             pickerConfig: {
                 enableTime: true,
                 // dateFormat: 'U',//data变成时间戳
-                altFormat: 'Y-m-d h:i K',	//选择时显示的时间
+                altFormat: 'Y-m-d h:i K', //选择时显示的时间
                 dateFormat: 'Y-m-d h:i K',
                 defaultDate: setDateTimeZone(Date.now()),
                 disable: [{ from: '2020-01-25', to: '2020-01-30' }],
-                static: true,
+                static: true
                 // allowInput: true,
                 // altInput: true
             }
-        }
+        };
     },
     computed: {
         ...mapState('user', ['userInfo']),
         ...mapState('pre', ['sourceOption']),
         modalTitle() {
-            return this.actionType === 'add' ? this.$t('newReservation') : this.$t('editReservation')
+            return this.actionType === 'add' ? this.$t('newReservation') : this.$t('editReservation');
         }
     },
     watch: {
         rid(newVal) {
             if (this.actionType === 'add') {
-                return
+                return;
             }
             get_reservation_detail({ rId: newVal }).then((res) => {
                 for (let key in res) {
                     if (key === 'tableName') {
-                        this.form[key] = this.setPreTable(res[key])
-                    } else if(key === 'reservationTime') {
-                        this.form[key] = Date.setDateTimeZone(res[key])
-                    }else {
-                        this.form[key] = res[key] || ''
+                        this.form[key] = this.setPreTable(res[key]);
+                    } else if (key === 'reservationTime') {
+                        this.form[key] = Date.setDateTimeZone(res[key]);
+                    } else {
+                        this.form[key] = res[key] || '';
                     }
                 }
-                this.curSource = this.sourceOption.find(item => item.value == res.joinType)
-            })
+                this.curSource = this.sourceOption.find((item) => item.value == res.joinType);
+            });
         }
     },
     methods: {
@@ -140,41 +136,41 @@ export default {
         //   })
         // },
         confirmFun() {
-            const { form } = this
+            const { form } = this;
             let params = {
                 mobile: form.mobile,
                 merchantId: this.userInfo.merchantId,
                 customerNum: form.customerNum,
                 remark: form.remark,
-                reservationTime: typeof form.reservationTime === 'number' ? Date.getDateTimeZone(form.reservationTime) : Date.getDateTimeZone(timeStamp(form.reservationTime)),
-            }
+                reservationTime: typeof form.reservationTime === 'number' ? Date.getDateTimeZone(form.reservationTime) : Date.getDateTimeZone(timeStamp(form.reservationTime))
+            };
             if (this.actionType === 'add') {
-                params.openSmsPush = 1
-                params.username = form.customerName
-                this.addNewPreFun(params)
+                params.openSmsPush = 1;
+                params.username = form.customerName;
+                this.addNewPreFun(params);
             } else {
-                params.customerName = form.customerName
-                params.rid = this.rid
-                this.editPreFun(params)
+                params.customerName = form.customerName;
+                params.rid = this.rid;
+                this.editPreFun(params);
             }
         },
         addNewPreFun(params) {
             add_new_pre(params).then(() => {
-                this.visible = false
+                this.visible = false;
                 let pagination = {
                     pageSize: 20,
                     pageNum: 1
-                }
-                this.$bus.$emit('updatePreList', pagination)
-                this.$message.success()
-            })
+                };
+                this.$bus.$emit('updatePreList', pagination);
+                this.$message.success();
+            });
         },
         editPreFun(params) {
             update_reservation(params).then(() => {
-                this.visible = false
-                this.$message.success()
-                this.$bus.$emit('updatePreList')
-            })
+                this.visible = false;
+                this.$message.success();
+                this.$bus.$emit('updatePreList');
+            });
         },
         setPreTable(tables) {
             try {
@@ -189,7 +185,7 @@ export default {
                     return parsedTables;
                 } else {
                     // 对于空数组或空字符串，返回 "--"
-                    return "";
+                    return '';
                 }
             } catch (error) {
                 // 如果解析失败，说明 tables 本身就是普通字符串，直接返回
@@ -197,13 +193,12 @@ export default {
                     return tables;
                 } else {
                     // 对于空字符串，返回 "--"
-                    return "";
+                    return '';
                 }
             }
-        },
+        }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

@@ -1,152 +1,152 @@
 //前台打印模板
 import i18n from '@/libs/i18n';
 export function foregroundTicket() {
-  return {
-    other: {
-      font: 'default',
-      showMealPrice0: true,
-      slider_all: 50
-    },
-    merchant: {
-      type: 'merchant',
-      //是否显示门店信息
-      showPart: true,
-      logo: true,
-      name: true,
-      address: true,
-      mobile: true,
-      size_1_0: 16,
-      size_2_0: 28,
-      default_size_1_0: 16,
-      default_size_2_0: 28,
-      slider_0: 50,
-      topBlank: 0
-    },
-    order: {
-      type: 'order',
-      showPart: true,
-      orderSort: true,
-      ticketNum: true,
-      orderType: true,
-      channel: true,
-      createTime: true,
+    return {
+        other: {
+            font: 'default',
+            showMealPrice0: true,
+            slider_all: 50
+        },
+        merchant: {
+            type: 'merchant',
+            //是否显示门店信息
+            showPart: true,
+            logo: true,
+            name: true,
+            address: true,
+            mobile: true,
+            size_1_0: 16,
+            size_2_0: 28,
+            default_size_1_0: 16,
+            default_size_2_0: 28,
+            slider_0: 50,
+            topBlank: 0
+        },
+        order: {
+            type: 'order',
+            showPart: true,
+            orderSort: true,
+            ticketNum: true,
+            orderType: true,
+            channel: true,
+            createTime: true,
 
-      size_1_0: 16,
-      size_2_0: 28,
+            size_1_0: 16,
+            size_2_0: 28,
 
-      default_size_1_0: 16,
-      default_size_2_0: 28,
+            default_size_1_0: 16,
+            default_size_2_0: 28,
 
-      slider_0: 50
-    },
-    user: {
-      type: 'user',
-      showPart: true,
-      userName: true,
-      address: true,
-      mobile: true,
-      mealPickupTime: true,
+            slider_0: 50
+        },
+        user: {
+            type: 'user',
+            showPart: true,
+            userName: true,
+            address: true,
+            mobile: true,
+            mealPickupTime: true,
 
-      size_1_0: 20,
-      default_size_1_0: 20,
-      size_2_0: 24,
-      default_size_2_0: 24,
-      slider_0: 50
-    },
-    meal: {
-      type: 'meal',
-      showPart: true,
-      quantity: true,
-      mealName: true,
-      mealPrice: true,
-      note: true,
-      partingLine: true,
-      sortList: ['note', 'modifier'],
+            size_1_0: 20,
+            default_size_1_0: 20,
+            size_2_0: 24,
+            default_size_2_0: 24,
+            slider_0: 50
+        },
+        meal: {
+            type: 'meal',
+            showPart: true,
+            quantity: true,
+            mealName: true,
+            mealPrice: true,
+            note: true,
+            partingLine: true,
+            sortList: ['note', 'modifier'],
 
-      size_1_0: 16,
-      size_2_0: 20,
-      note_size: 16,
-      default_note_size: 16,
+            size_1_0: 16,
+            size_2_0: 20,
+            note_size: 16,
+            default_note_size: 16,
 
-      default_size_1_0: 16,
-      default_size_2_0: 20,
+            default_size_1_0: 16,
+            default_size_2_0: 20,
 
-      slider_0: 50,
-      slider_note_0: 50
-    },
-    note: {
-      type: 'note',
-      orderNote: true,
-      size_1_0: 20,
-      default_size_1_0: 20,
-      slider_0: 50
-    },
-    expense: {
-      type: 'expense',
-      showPart: true,
-      discountAmount: true,
-      couponDiscountPrice: true,
-      smallTotal: true,
-      subTotal: true,
-      tax: true,
-      tip: true,
-      transactionFee: true,
-      convFee: true,
-      boxFee: true,
-      serviceFee: true,
-      deliveryFee: true,
-      cardCashPrice: true,
-      size_1_0: 16,
-      size_2_0: 20,
+            slider_0: 50,
+            slider_note_0: 50
+        },
+        note: {
+            type: 'note',
+            orderNote: true,
+            size_1_0: 20,
+            default_size_1_0: 20,
+            slider_0: 50
+        },
+        expense: {
+            type: 'expense',
+            showPart: true,
+            discountAmount: true,
+            couponDiscountPrice: true,
+            smallTotal: true,
+            subTotal: true,
+            tax: true,
+            tip: true,
+            transactionFee: true,
+            convFee: true,
+            boxFee: true,
+            serviceFee: true,
+            deliveryFee: true,
+            cardCashPrice: true,
+            size_1_0: 16,
+            size_2_0: 20,
 
-      default_size_1_0: 16,
-      default_size_2_0: 20,
+            default_size_1_0: 16,
+            default_size_2_0: 20,
 
-      slider_0: 50
-    },
-    pay: {
-      type: 'pay',
-      showPart: true,
-      orderSn: true,
-      payStatus: true,
-      payType: true,
-      barCode: true,
+            slider_0: 50
+        },
+        pay: {
+            type: 'pay',
+            showPart: true,
+            orderSn: true,
+            payStatus: true,
+            payType: true,
+            barCode: true,
 
-      size_1_0: 16,
-      default_size_1_0: 16,
-      slider_0: 50
-    },
-    footer: {
-      type: 'footer',
-      ticketImage: true,
-      imageInstructions: null,
-      imageUrl: null,
-      bottomText: true,
-      bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
+            size_1_0: 16,
+            default_size_1_0: 16,
+            slider_0: 50
+        },
+        footer: {
+            type: 'footer',
+            ticketImage: true,
+            imageInstructions: null,
+            imageUrl: null,
+            bottomText: true,
+            bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
 
-      printerTime: true,
-      printerName: true,
+            printerTime: true,
+            printerName: true,
 
-      size_1_0: 16,
-      size_2_0: 20,
-      default_size_1_0: 16,
-      default_size_2_0: 20,
+            size_1_0: 16,
+            size_2_0: 20,
+            default_size_1_0: 16,
+            default_size_2_0: 20,
 
-      bottomBlank: 0,
-      slider_0: 50
-    }
-  };
+            bottomBlank: 0,
+            slider_0: 50
+        }
+    };
 }
 export const forReceiptImageOptions = {
-  checked: true,
-  instructions: null,
-  imageUrl: null
+    checked: true,
+    instructions: null,
+    imageUrl: null
 };
 export const forBottomTextOptions = {
-  checked: true,
-  instructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.'
+    checked: true,
+    instructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.'
 };
 export const forPrintedOptions = {
-  printerTime: true,
-  printerName: true
+    printerTime: true,
+    printerName: true
 };

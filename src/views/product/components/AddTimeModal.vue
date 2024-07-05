@@ -9,10 +9,14 @@
                 </b-row>
                 <b-row v-show="limitTmeType.type === 'day'" class="mb-40">
                     <b-col sm="12" md="12" lg="12">
-                        <DaySet ref="DaySet" v-model="daySetTimeArr" :options="{
-                            titleWrp: true,
-                            timePickerClass: showPrice ? 'w-lg-160 w-md-160 w-sm-200' : ''
-                        }">
+                        <DaySet
+                            ref="DaySet"
+                            v-model="daySetTimeArr"
+                            :options="{
+                                titleWrp: true,
+                                timePickerClass: showPrice ? 'w-lg-160 w-md-160 w-sm-200' : ''
+                            }"
+                        >
                             <template v-slot:endAfter="{ data }" v-if="showPrice">
                                 <b-input-group prepend="$" append="" class="input-group-merge w-120 ml-20">
                                     <b-form-input type="number" class="h-40" v-model="data.price" :placeholder="$t('cost')" />
@@ -23,9 +27,13 @@
                 </b-row>
                 <b-row v-show="limitTmeType.type === 'week'" class="mb-40">
                     <b-col sm="12" md="12" lg="12">
-                        <WeekSet ref="WeekSet" v-model="weekSetTimeArr" :options="{
-                            timePickerClass: showPrice ? 'w-lg-160 w-md-160 w-sm-200' : ''
-                        }">
+                        <WeekSet
+                            ref="WeekSet"
+                            v-model="weekSetTimeArr"
+                            :options="{
+                                timePickerClass: showPrice ? 'w-lg-160 w-md-160 w-sm-200' : ''
+                            }"
+                        >
                             <template v-slot:endAfter="{ data }" v-if="showPrice">
                                 <b-input-group prepend="$" append="" class="input-group-merge w-120 ml-20">
                                     <b-form-input class="h-40" v-model="data.price" @keydown="(event) => priceKeyDownFun(event, data.price)" :placeholder="$t('cost')" />
@@ -40,10 +48,10 @@
 </template>
 
 <script>
-import DaySet from '@/components/BusinessHours/DaySet'
-import WeekSet from '@/components/BusinessHours/WeekSet'
-import { businessHours } from '@/mixins/businessHours'
-import { positiveIntegerFractionalPart } from '@/utils/validators'
+import DaySet from '@/components/BusinessHours/DaySet';
+import WeekSet from '@/components/BusinessHours/WeekSet';
+import { businessHours } from '@/mixins/businessHours';
+import { positiveIntegerFractionalPart } from '@/utils/validators';
 
 export default {
     components: {
@@ -75,102 +83,96 @@ export default {
             //按天设置
             { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
             //按周设置
-            { type: 'week', title: this.$t('weeklySetting'), availableType: 2, active: false },
-        ]
+            { type: 'week', title: this.$t('weeklySetting'), availableType: 2, active: false }
+        ];
         return {
             visible: false,
-            limitTmeType: this.limitTimeTypeOption[0],
-        }
+            limitTmeType: this.limitTimeTypeOption[0]
+        };
     },
     watch: {
         visible(newVal) {
             if (!newVal) {
-                return
+                return;
             }
             if (!this.timeTable.length) {
-                this.initTimeFun()
-                return
+                this.initTimeFun();
+                return;
             }
             //按天
             if (this.availableType === 1) {
-                this.setDayAvailableTimeVO(this.timeTable)
+                this.setDayAvailableTimeVO(this.timeTable);
             }
             //按周
             if (this.availableType === 2) {
-                let weekAvailableTimeVO = {}
+                let weekAvailableTimeVO = {};
                 //将数组转为指定的二维数组
                 for (let i = 1; i <= 7; i++) {
-                    weekAvailableTimeVO[i] = this.timeTable.filter(item => i === item.dayNum)
+                    weekAvailableTimeVO[i] = this.timeTable.filter((item) => i === item.dayNum);
                 }
-                this.setWeekAvailableTimeVO(weekAvailableTimeVO)
+                this.setWeekAvailableTimeVO(weekAvailableTimeVO);
             }
-            this.limitTmeType = this.limitTimeTypeOption.find(item => item.availableType == this.availableType)
+            this.limitTmeType = this.limitTimeTypeOption.find((item) => item.availableType == this.availableType);
         }
     },
     methods: {
         saveFun() {
             if (this.limitTmeType.type === 'day') {
-                this.$refs['DaySet'].checkFrom().then(res => {
-
-                    this.checkPrice(this.getDayBusiness()).then(success => {
+                this.$refs['DaySet'].checkFrom().then((res) => {
+                    this.checkPrice(this.getDayBusiness()).then((success) => {
                         if (!success) {
-                            return
+                            return;
                         }
-                        this.visible = false
-                        this.$emit('update:timeTable', this.getDayBusiness())
-                    })
-                })
-
+                        this.visible = false;
+                        this.$emit('update:timeTable', this.getDayBusiness());
+                    });
+                });
             } else if (this.limitTmeType.type === 'week') {
-
-                this.$refs['WeekSet'].checkFrom().then(res => {
-
-
-                    this.checkPrice(this.getWeekBusiness()).then(success => {
+                this.$refs['WeekSet'].checkFrom().then((res) => {
+                    this.checkPrice(this.getWeekBusiness()).then((success) => {
                         if (!success) {
-                            return
+                            return;
                         }
-                        this.visible = false
-                        this.$emit('update:timeTable', this.getWeekBusiness())
-                    })
-                })
+                        this.visible = false;
+                        this.$emit('update:timeTable', this.getWeekBusiness());
+                    });
+                });
             }
-            this.$emit('update:availableType', this.limitTmeType.availableType)
+            this.$emit('update:availableType', this.limitTmeType.availableType);
         },
         checkPrice(value) {
             return new Promise((resolve, reject) => {
                 let error = {
                     check: true,
                     msg: ''
-                }
+                };
                 if (this.showPrice) {
-                    error.check = value.every(item => {
+                    error.check = value.every((item) => {
                         if (!item.price) {
-                            error.msg = this.$t('checkPriceTips')
-                            return false
+                            error.msg = this.$t('checkPriceTips');
+                            return false;
                         }
-                        return true
-                    })
+                        return true;
+                    });
                 }
 
                 if (error.check) {
-                    resolve(error)
+                    resolve(error);
                 } else {
-                    reject(error)
-                    this.$message.error(error.msg)
+                    reject(error);
+                    this.$message.error(error.msg);
                 }
-            })
+            });
         },
         cancelBtnFun() {
-            this.$emit('cancel')
-            this.visible = false
+            this.$emit('cancel');
+            this.visible = false;
         },
         priceKeyDownFun(event, val) {
-            positiveIntegerFractionalPart(event, val)
+            positiveIntegerFractionalPart(event, val);
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

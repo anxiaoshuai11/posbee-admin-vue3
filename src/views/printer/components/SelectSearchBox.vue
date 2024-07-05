@@ -3,21 +3,9 @@
         <b-input-group-prepend is-text>
             <feather-icon icon="SearchIcon" size="20" style="color: #9a9a9a" />
         </b-input-group-prepend>
-        <b-form-input
-            :value="value"
-            :placeholder="placeholder"
-            @input="$emit('input', $event)"
-            @keydown.enter="onEnterKeydown"
-            class="custom-input"
-        />
+        <b-form-input :value="value" :placeholder="placeholder" @input="$emit('input', $event)" @keydown.enter="onEnterKeydown" class="custom-input" />
         <b-input-group-append v-if="showClearIcon && searchText" is-text>
-            <feather-icon
-                icon="XCircleIcon"
-                size="20"
-                class="cursor-pointer"
-                @click="clearSearchText"
-                style="color: #9a9a9a"
-            />
+            <feather-icon icon="XCircleIcon" size="20" class="cursor-pointer" @click="clearSearchText" style="color: #9a9a9a" />
         </b-input-group-append>
     </b-input-group>
 </template>
@@ -28,31 +16,31 @@ export default {
         value: {
             type: String,
             required: true,
-            default: '',
+            default: ''
         },
         placeholder: { type: String, required: true },
-        showClearIcon: { type: Boolean, default: true },
+        showClearIcon: { type: Boolean, default: true }
     },
     data() {
         return {
-            internalSearchText: this.value,
-        }
+            internalSearchText: this.value
+        };
     },
     watch: {
         internalSearchText(newVal, oldVal) {
-            this.$emit('input', newVal)
-        },
+            this.$emit('input', newVal);
+        }
     },
     methods: {
         onEnterKeydown() {
-            this.$emit('keydownEnter')
+            this.$emit('keydownEnter');
         },
         clearSearchText() {
-            this.$emit('clear')
-            this.internalSearchText = ''
-        },
-    },
-}
+            this.$emit('clear');
+            this.internalSearchText = '';
+        }
+    }
+};
 </script>
 <style scoped lang="scss">
 .meal-search-input {
@@ -69,11 +57,11 @@ export default {
     }
 
     .input-group-prepend > .input-group-text {
-      border: none;
+        border: none;
     }
 
     .input-group-append > .input-group-text {
-      border: none;
+        border: none;
     }
 }
 </style>

@@ -6,10 +6,8 @@
                 <transition name="tax-fade">
                     <div v-show="mealNotaxCount" class="tax-tips">
                         <feather-icon class="alert-icon" icon="AlertCircleIcon" size="20" fill="#ff9f43" stroke="#FFFFFF" />
-                        {{ langReplace($t("noSetTaxTip"), [mealNotaxCount]) }}
-                        <span class="cursor-pointer color695AFF" @click="routerJump">{{
-                            $t("setUpNow")
-                        }}</span>
+                        {{ langReplace($t('noSetTaxTip'), [mealNotaxCount]) }}
+                        <span class="cursor-pointer color695AFF" @click="routerJump">{{ $t('setUpNow') }}</span>
                     </div>
                 </transition>
             </div>
@@ -20,19 +18,18 @@
                     </b-input-group-prepend>
                     <b-form-input style="height: 40px" v-model="mealKeyword" :placeholder="$t('mealSearch')" @keyup.enter="searchMeal" />
                 </b-input-group>
-                <b-button variant="outline-primary" style="
-                        border: 1px solid #e6e6e6 !important;
-                        color: #000000;
-                        background-color: #ffffff;
-                    " @click="ImportExport">
-                    {{ $t("importAndExport") }}
+                <b-button variant="outline-primary" style="border: 1px solid #e6e6e6 !important; color: #000000; background-color: #ffffff" @click="ImportExport">
+                    {{ $t('importAndExport') }}
                 </b-button>
                 <!-- <b-button variant="primary" @click="addMealFun" v-if="groupsList.length">
                     <feather-icon icon="PlusIcon" size="16" />
                     {{ $t("addNewMeal") }}
                 </b-button> -->
                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" @click.stop="releaseFun">
-                    <div>{{ $t('publishUpdate') }} <span>{{ publiceTime }}</span></div>
+                    <div>
+                        {{ $t('publishUpdate') }}
+                        <span>{{ publiceTime }}</span>
+                    </div>
                 </b-button>
             </div>
         </div>
@@ -50,13 +47,22 @@
                     <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path opacity="0.6" d="M25 44H75L89 58H11L25 44Z" fill="#8C929A" />
                         <path d="M24 21C24 18.7909 25.7909 17 28 17H74C76.2091 17 78 18.7909 78 21V64C78 66.2091 76.2091 68 74 68H28C25.7909 68 24 66.2091 24 64V21Z" fill="white" />
-                        <path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M30 28C30 26.8954 30.8954 26 32 26H70C71.1046 26 72 26.8954 72 28V40C72 41.1046 71.1046 42 70 42H32C30.8954 42 30 41.1046 30 40V28ZM30 47.5C30 46.6716 30.6716 46 31.5 46H70.5C71.3284 46 72 46.6716 72 47.5C72 48.3284 71.3284 49 70.5 49H31.5C30.6716 49 30 48.3284 30 47.5ZM31.5 54C30.6716 54 30 54.6716 30 55.5C30 56.3284 30.6716 57 31.5 57H50.5C51.3284 57 52 56.3284 52 55.5C52 54.6716 51.3284 54 50.5 54H31.5Z" fill="#DCE1E7" />
-                        <path d="M11 58H28.9914C29.8844 58 30.6691 58.592 30.9144 59.4506L32.0856 63.5494C32.3309 64.408 33.1156 65 34.0086 65H65.9914C66.8844 65 67.6691 64.408 67.9144 63.5494L69.0856 59.4506C69.3309 58.592 70.1156 58 71.0086 58H89V80C89 82.2091 87.2091 84 85 84H15C12.7909 84 11 82.2091 11 80V58Z" fill="#DBE1EB" />
+                        <path
+                            opacity="0.6"
+                            fill-rule="evenodd"
+                            clip-rule="evenodd"
+                            d="M30 28C30 26.8954 30.8954 26 32 26H70C71.1046 26 72 26.8954 72 28V40C72 41.1046 71.1046 42 70 42H32C30.8954 42 30 41.1046 30 40V28ZM30 47.5C30 46.6716 30.6716 46 31.5 46H70.5C71.3284 46 72 46.6716 72 47.5C72 48.3284 71.3284 49 70.5 49H31.5C30.6716 49 30 48.3284 30 47.5ZM31.5 54C30.6716 54 30 54.6716 30 55.5C30 56.3284 30.6716 57 31.5 57H50.5C51.3284 57 52 56.3284 52 55.5C52 54.6716 51.3284 54 50.5 54H31.5Z"
+                            fill="#DCE1E7"
+                        />
+                        <path
+                            d="M11 58H28.9914C29.8844 58 30.6691 58.592 30.9144 59.4506L32.0856 63.5494C32.3309 64.408 33.1156 65 34.0086 65H65.9914C66.8844 65 67.6691 64.408 67.9144 63.5494L69.0856 59.4506C69.3309 58.592 70.1156 58 71.0086 58H89V80C89 82.2091 87.2091 84 85 84H15C12.7909 84 11 82.2091 11 80V58Z"
+                            fill="#DBE1EB"
+                        />
                     </svg>
-                    <div>{{ $t("menuEmpty") }}</div>
+                    <div>{{ $t('menuEmpty') }}</div>
                     <b-button variant="primary" class="w-100 mt-16" @click="openAddGroup">
                         <feather-icon icon="PlusIcon" size="16" />
-                        {{ $t("createdCategory") }}
+                        {{ $t('createdCategory') }}
                     </b-button>
                 </div>
             </div>
@@ -74,21 +80,29 @@
                 <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path opacity="0.6" d="M25 44H75L89 58H11L25 44Z" fill="#8C929A" />
                     <path d="M24 21C24 18.7909 25.7909 17 28 17H74C76.2091 17 78 18.7909 78 21V64C78 66.2091 76.2091 68 74 68H28C25.7909 68 24 66.2091 24 64V21Z" fill="white" />
-                    <path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M30 28C30 26.8954 30.8954 26 32 26H70C71.1046 26 72 26.8954 72 28V40C72 41.1046 71.1046 42 70 42H32C30.8954 42 30 41.1046 30 40V28ZM30 47.5C30 46.6716 30.6716 46 31.5 46H70.5C71.3284 46 72 46.6716 72 47.5C72 48.3284 71.3284 49 70.5 49H31.5C30.6716 49 30 48.3284 30 47.5ZM31.5 54C30.6716 54 30 54.6716 30 55.5C30 56.3284 30.6716 57 31.5 57H50.5C51.3284 57 52 56.3284 52 55.5C52 54.6716 51.3284 54 50.5 54H31.5Z" fill="#DCE1E7" />
-                    <path d="M11 58H28.9914C29.8844 58 30.6691 58.592 30.9144 59.4506L32.0856 63.5494C32.3309 64.408 33.1156 65 34.0086 65H65.9914C66.8844 65 67.6691 64.408 67.9144 63.5494L69.0856 59.4506C69.3309 58.592 70.1156 58 71.0086 58H89V80C89 82.2091 87.2091 84 85 84H15C12.7909 84 11 82.2091 11 80V58Z" fill="#DBE1EB" />
+                    <path
+                        opacity="0.6"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M30 28C30 26.8954 30.8954 26 32 26H70C71.1046 26 72 26.8954 72 28V40C72 41.1046 71.1046 42 70 42H32C30.8954 42 30 41.1046 30 40V28ZM30 47.5C30 46.6716 30.6716 46 31.5 46H70.5C71.3284 46 72 46.6716 72 47.5C72 48.3284 71.3284 49 70.5 49H31.5C30.6716 49 30 48.3284 30 47.5ZM31.5 54C30.6716 54 30 54.6716 30 55.5C30 56.3284 30.6716 57 31.5 57H50.5C51.3284 57 52 56.3284 52 55.5C52 54.6716 51.3284 54 50.5 54H31.5Z"
+                        fill="#DCE1E7"
+                    />
+                    <path
+                        d="M11 58H28.9914C29.8844 58 30.6691 58.592 30.9144 59.4506L32.0856 63.5494C32.3309 64.408 33.1156 65 34.0086 65H65.9914C66.8844 65 67.6691 64.408 67.9144 63.5494L69.0856 59.4506C69.3309 58.592 70.1156 58 71.0086 58H89V80C89 82.2091 87.2091 84 85 84H15C12.7909 84 11 82.2091 11 80V58Z"
+                        fill="#DBE1EB"
+                    />
                 </svg>
-                <div>{{ $t("createFirstMenu") }}</div>
+                <div>{{ $t('createFirstMenu') }}</div>
                 <div class="d-flex mt-16">
-                    <b-button variant="primary" class="w-80 " @click="addNewMenu">
+                    <b-button variant="primary" class="w-80" @click="addNewMenu">
                         <feather-icon icon="PlusIcon" size="16" />
-                        {{ $t("addNew") }}
+                        {{ $t('addNew') }}
                     </b-button>
                     <b-button class="w-80 ml-16 import-btn" @click="ImportExport">
                         <feather-icon icon="PlusIcon" size="16" />
-                        {{ $t("importMenu") }}
+                        {{ $t('importMenu') }}
                     </b-button>
                 </div>
-
             </div>
         </div>
 
@@ -110,20 +124,20 @@
 </template>
 
 <script>
-import { menu_create } from '@/api/modules/product.js'
-import EffectiveDate from "@/views/product/components/EffectiveDate.vue";
-import AddMenu from "@/views/product/components/AddMenu.vue";
-import AddGroup from "@/views/product/components/AddGroup.vue";
-import MenuSortModal from "@/views/product/components/MenuSortModal.vue";
-import MealActionPopup from "@/views/product/components/actionPopup/index.vue";
-import MenusList from "@/views/product/components/MenusList.vue";
-import GroupsList from "@/views/product/components/GroupsList.vue";
-import MenuMeals from "@/views/product/store/meal/index.vue";
-import { langReplace } from "@/utils/tools";
-import { formatAMPM, noZoneFormatAMPM } from '@/utils/time'
-import ImportExportPopup from "@/views/product/components/ImportExportPopup/index.vue";
-import SelectMealModal from "@/views/product/components/SelectMealModal.vue";
-import { mapState } from 'vuex'
+import { menu_create } from '@/api/modules/product.js';
+import EffectiveDate from '@/views/product/components/EffectiveDate.vue';
+import AddMenu from '@/views/product/components/AddMenu.vue';
+import AddGroup from '@/views/product/components/AddGroup.vue';
+import MenuSortModal from '@/views/product/components/MenuSortModal.vue';
+import MealActionPopup from '@/views/product/components/actionPopup/index.vue';
+import MenusList from '@/views/product/components/MenusList.vue';
+import GroupsList from '@/views/product/components/GroupsList.vue';
+import MenuMeals from '@/views/product/store/meal/index.vue';
+import { langReplace } from '@/utils/tools';
+import { formatAMPM, noZoneFormatAMPM } from '@/utils/time';
+import ImportExportPopup from '@/views/product/components/ImportExportPopup/index.vue';
+import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
+import { mapState } from 'vuex';
 
 export default {
     components: {
@@ -140,7 +154,7 @@ export default {
     },
     data() {
         return {
-            mealKeyword: '',//餐品搜索关键字
+            mealKeyword: '', //餐品搜索关键字
             showTaxTips: false,
             formaSaleTime: ''
         };
@@ -150,49 +164,49 @@ export default {
         ...mapState('menuList', ['groupsList', 'tabList', 'menuType', 'showSearch', 'menuSetDetail', 'publiceTime', 'activeGroupId', 'activeMenuId', 'listLoading']),
         ...mapState('mealList', ['mealList', 'searchParams', 'mealNotaxCount']),
         noGroups() {
-            return this.groupsList.length === 0 && this.mealKeyword === '' && !this.showSearch
+            return this.groupsList.length === 0 && this.mealKeyword === '' && !this.showSearch;
         }
     },
     created() {
-        this.$store.commit('mealList/SET_SEARCH_PARAMS', { mealName: '' })
-        this.$store.commit('mealList/SET_MEAL_KEYWORD', '')
-        this.$store.commit('mealList/SET_DELETE_TYPE', 1)
-        this.$store.commit('menuList/SET_MENU_TYPE', 1)
-        this.$store.commit('mealList/SET_SEARCH_PARAMS', { menuType: 1 })
-        this.$store.dispatch('menuList/getMenuTabList')
+        this.$store.commit('mealList/SET_SEARCH_PARAMS', { mealName: '' });
+        this.$store.commit('mealList/SET_MEAL_KEYWORD', '');
+        this.$store.commit('mealList/SET_DELETE_TYPE', 1);
+        this.$store.commit('menuList/SET_MENU_TYPE', 1);
+        this.$store.commit('mealList/SET_SEARCH_PARAMS', { menuType: 1 });
+        this.$store.dispatch('menuList/getMenuTabList');
         // .then((res) => {
         //     this.$store.commit('menuList/SET_ACTIVE_MENU_ID', res[0].id)
         // })
     },
     mounted() {
-        this.$store.dispatch('mealList/getMealNotaxCount')//获取未设置税的餐品数量
-        this.$store.dispatch('menuList/getPubilceTime')
+        this.$store.dispatch('mealList/getMealNotaxCount'); //获取未设置税的餐品数量
+        this.$store.dispatch('menuList/getPubilceTime');
         if (this.$route.query.addMenu) {
-            this.$refs.addMenu.visible = true
+            this.$refs.addMenu.visible = true;
         }
     },
     watch: {
         activeMenuId: {
             handler(newVal) {
-                if (!newVal) return
-                this.$store.dispatch('menuList/getGroupsList')
+                if (!newVal) return;
+                this.$store.dispatch('menuList/getGroupsList');
                 this.$store.commit('mealList/SET_SEARCH_PARAMS', {
                     menuType: this.menuType,
                     pagination: {
                         pageSize: 25,
-                        pageNum: 1,
+                        pageNum: 1
                     },
                     orders: [
-                        { column: "sort", asc: true },
-                        { column: "id", asc: true },
-                    ],
-                })
-                this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null)
-            },
+                        { column: 'sort', asc: true },
+                        { column: 'id', asc: true }
+                    ]
+                });
+                this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null);
+            }
         },
         menuSetDetail: {
             handler(newVal) {
-                this.formatWeek(newVal.businessTimeSettingVO?.weekAvailableTimeVO)
+                this.formatWeek(newVal.businessTimeSettingVO?.weekAvailableTimeVO);
             },
             immediate: true
         }
@@ -202,26 +216,26 @@ export default {
 
         //餐品搜索
         searchMeal() {
-            this.$store.commit('mealList/SET_MEAL_KEYWORD', this.mealKeyword)
-            this.$store.commit('mealList/SET_SEARCH_PARAMS', { mealName: this.mealKeyword })
-            this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null)
-            this.$store.dispatch('menuList/getGroupsList')
+            this.$store.commit('mealList/SET_MEAL_KEYWORD', this.mealKeyword);
+            this.$store.commit('mealList/SET_SEARCH_PARAMS', { mealName: this.mealKeyword });
+            this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null);
+            this.$store.dispatch('menuList/getGroupsList');
         },
         //新建菜单
         addNewMenu() {
-            this.$store.commit('menuList/SET_EDIT_MENU_ID', null)
-            this.$refs.addMenu.visible = true
+            this.$store.commit('menuList/SET_EDIT_MENU_ID', null);
+            this.$refs.addMenu.visible = true;
         },
         //新建餐品
         addMealFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.$store.commit("mealList/SET_ACTION_POPUP", {
-                visible: true,
+            this.$store.commit('mealList/SET_ACTION_POPUP', {
+                visible: true
             });
         },
         //发布更新
         releaseFun() {
-            this.$refs.effectiveDate.visible = true
+            this.$refs.effectiveDate.visible = true;
             // this.showTaxTips = true;
             // setInterval(() => {
             //     this.showTaxTips = false;
@@ -234,61 +248,63 @@ export default {
         },
         //切换菜单
         updateActiveTab(menu) {
-            if (this.activeMenuId === menu.id) return
-            this.$store.commit('menuList/SET_ACTIVE_MENU_ID', menu.id)
+            if (this.activeMenuId === menu.id) return;
+            this.$store.commit('menuList/SET_ACTIVE_MENU_ID', menu.id);
         },
         //切换分组
         updateActiveGroup(group) {
             if (!group) {
-                this.$store.commit('mealList/SET_MEAL_LIST', [])
-                this.$store.commit('mealList/SET_SELECTED_MENU_NAME', '')
-                return
+                this.$store.commit('mealList/SET_MEAL_LIST', []);
+                this.$store.commit('mealList/SET_SELECTED_MENU_NAME', '');
+                return;
             }
-            if (this.activeGroupId === group?.menuId) return
+            if (this.activeGroupId === group?.menuId) return;
             //分组名称
-            this.$store.commit('mealList/SET_SELECTED_MENU_NAME', group?.name)
+            this.$store.commit('mealList/SET_SELECTED_MENU_NAME', group?.name);
             //分组名称
-            this.$store.commit('menuList/SET_ACTIVE_GROUP_NAME', group?.name)
+            this.$store.commit('menuList/SET_ACTIVE_GROUP_NAME', group?.name);
             //分组ID
-            this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', group?.menuId)
+            this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', group?.menuId);
             //分组类型（是否推荐分组）
-            this.$store.commit('menuList/SET_GROUP_TYPE', group?.groupType)
+            this.$store.commit('menuList/SET_GROUP_TYPE', group?.groupType);
             //保存查询参数修改
             this.$store.commit('mealList/SET_SEARCH_PARAMS', {
                 menuId: group?.menuId,
                 pagination: {
                     pageSize: 25,
-                    pageNum: 1,
+                    pageNum: 1
                 },
                 orders: [
-                    { column: "sort", asc: true },
-                    { column: "id", asc: true },
-                ],
-            })
-            this.$store.dispatch('mealList/getMealList')
+                    { column: 'sort', asc: true },
+                    { column: 'id', asc: true }
+                ]
+            });
+            this.$store.dispatch('mealList/getMealList');
         },
         //添加分组
         createGroup(obj) {
             const params = {
                 merchantId: this.merchantDetail.merchantId,
-                menuType: this.menuType,//1店内菜单 2店内菜单LH 3线上菜单 4线上LH
+                menuType: this.menuType, //1店内菜单 2店内菜单LH 3线上菜单 4线上LH
                 name: obj.name,
                 description: obj.description,
                 level: 1,
                 pid: this.activeMenuId
-            }
-            menu_create(params).then(() => {
-                this.$message.success()
-                this.$store.dispatch('menuList/getGroupsList')
-                this.$refs.addGroup.cancel()
-            }).catch((error) => {
-                console.log(error.msg);
-                this.$refs.addGroup.cancel()
-            })
+            };
+            menu_create(params)
+                .then(() => {
+                    this.$message.success();
+                    this.$store.dispatch('menuList/getGroupsList');
+                    this.$refs.addGroup.cancel();
+                })
+                .catch((error) => {
+                    console.log(error.msg);
+                    this.$refs.addGroup.cancel();
+                });
         },
         //打开添加分组
         openAddGroup() {
-            this.$refs.addGroup.visible = true
+            this.$refs.addGroup.visible = true;
         },
         routerJump() {
             this.$router.push({
@@ -296,42 +312,44 @@ export default {
                 params: {
                     tabIndex: 1
                 }
-            })
+            });
         },
         //可售时间格式化
         formatWeek(weekVO) {
-            let weekDayList = []
+            let weekDayList = [];
             for (const key in weekVO) {
                 if (weekVO[key][0]?.status) {
-                    weekDayList.push(weekVO[key][0])
+                    weekDayList.push(weekVO[key][0]);
                 }
             }
-            let groupedData = this.groupByTime(weekDayList)
+            let groupedData = this.groupByTime(weekDayList);
             let arr = [];
             for (const dates of groupedData) {
-                const textList = dates.map((item) => {
-                    return this.$t(item.dateOfWeek.toLowerCase())
-                }).join('、')
+                const textList = dates
+                    .map((item) => {
+                        return this.$t(item.dateOfWeek.toLowerCase());
+                    })
+                    .join('、');
                 const daysCount = dates.length;
                 if (daysCount) {
-                    const startTimeText = noZoneFormatAMPM(dates[0].startTime, 'hh:mmAM/PM')
-                    const endTimeText = noZoneFormatAMPM(dates[0].endTime, 'hh:mmAM/PM')
+                    const startTimeText = noZoneFormatAMPM(dates[0].startTime, 'hh:mmAM/PM');
+                    const endTimeText = noZoneFormatAMPM(dates[0].endTime, 'hh:mmAM/PM');
                     if (daysCount === 7) {
-                        arr.push(`${this.$t('everyDay')} ${startTimeText} ~ ${endTimeText}`)
+                        arr.push(`${this.$t('everyDay')} ${startTimeText} ~ ${endTimeText}`);
                     } else {
-                        arr.push(`${textList} ${startTimeText}~${endTimeText}`)
+                        arr.push(`${textList} ${startTimeText}~${endTimeText}`);
                     }
                 }
             }
-            this.formaSaleTime = arr.join('; ')
+            this.formaSaleTime = arr.join('; ');
         },
         //将数组按时间归类
         groupByTime(objects) {
             return objects.reduce((groups, obj) => {
                 const startTime = obj.startTime;
                 const endTime = obj.endTime;
-                const index1 = groups.findIndex(group => group[0].startTime === startTime);
-                const index2 = groups.findIndex(group => group[0].endTime === endTime);
+                const index1 = groups.findIndex((group) => group[0].startTime === startTime);
+                const index2 = groups.findIndex((group) => group[0].endTime === endTime);
                 if (index1 !== -1 && index2 !== -1) {
                     groups[index1].push(obj);
                 } else {
@@ -354,9 +372,9 @@ export default {
 
             // 判断小时和分钟是否相同
             const isSameHourAndMinute = hours1 === hours2 && minutes1 === minutes2;
-            return isSameHourAndMinute
+            return isSameHourAndMinute;
         }
-    },
+    }
 };
 </script>
 

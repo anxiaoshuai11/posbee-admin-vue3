@@ -4,8 +4,7 @@
             <el-image :src="require('@/assets/images/phone/phoneHeader.png')"></el-image>
         </div>
         <div class="message-content">
-            <div class="message-content-value" v-if="messageBody" v-html="messageBody">
-            </div>
+            <div class="message-content-value" v-if="messageBody" v-html="messageBody"></div>
         </div>
         <div class="message-footer">
             <el-image :src="require('@/assets/images/phone/phoneFooter.png')"></el-image>
@@ -13,29 +12,27 @@
     </div>
 </template>
 <script>
-import { mapState } from 'vuex'
+import { mapState } from 'vuex';
 export default {
     computed: {
         ...mapState('message', ['info']),
         messageBody() {
-            return this.info.content && this.info.content.length ? this.remarkHtml(this.info.content + " Reply 'STOP' to opt-out.") : null
+            return this.info.content && this.info.content.length ? this.remarkHtml(this.info.content + " Reply 'STOP' to opt-out.") : null;
         }
     },
     data() {
-        return {}
+        return {};
     },
-    mounted() {
-
-    },
+    mounted() {},
     methods: {
         remarkHtml(value) {
             if (value) {
-                return value.replace(/\n|\r\n/g, '<br>').replace(/ /g, ' ')
+                return value.replace(/\n|\r\n/g, '<br>').replace(/ /g, ' ');
             }
-            return
+            return;
         }
     }
-}
+};
 </script>
 <style lang="scss" scoped>
 .message {
@@ -43,7 +40,8 @@ export default {
     flex-direction: column;
     height: 100%;
 
-    &-header {}
+    &-header {
+    }
 
     &-content {
         flex: 1;

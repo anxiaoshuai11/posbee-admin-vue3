@@ -1,7 +1,7 @@
 <template>
     <!--基础信息-->
     <div class="default-card p-40" id="menuBaseInfo">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('baseInfo')}}</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{ $t('baseInfo') }}</div>
         <b-row>
             <b-col lg="4" md="6" sm="12">
                 <b-form-group :label="$t('menuName')">
@@ -22,8 +22,7 @@
         <b-row>
             <b-col lg="12" md="12" sm="12">
                 <b-form-group :label="$t('posBtnColor')">
-                    <el-color-picker v-model="baseForm.posButtonColor" popper-class="colorPicker" :predefine="colorList">
-                    </el-color-picker>
+                    <el-color-picker v-model="baseForm.posButtonColor" popper-class="colorPicker" :predefine="colorList"></el-color-picker>
                 </b-form-group>
             </b-col>
         </b-row>
@@ -46,13 +45,11 @@
 </template>
 
 <script>
-
 export default {
     props: {
         initData: {
             type: Object,
-            default: () => {
-            }
+            default: () => {}
         }
     },
     data() {
@@ -65,32 +62,33 @@ export default {
                 posName: ''
             },
             fileList: []
-        }
+        };
     },
     computed: {
-      ...mapState('mealList', ['colorList']),
+        ...mapState('mealList', ['colorList'])
     },
     watch: {
         fileList(newVal) {
-            this.baseForm.image = newVal[0]?.url || ''
+            this.baseForm.image = newVal[0]?.url || '';
         },
         initData(newVal) {
-            this.baseForm = JSON.parse(JSON.stringify(newVal))
+            this.baseForm = JSON.parse(JSON.stringify(newVal));
             if (newVal.image) {
-                this.fileList = [{
-                    name: '',
-                    url: newVal.image
-                }]
+                this.fileList = [
+                    {
+                        name: '',
+                        url: newVal.image
+                    }
+                ];
             }
         }
     },
     methods: {
         resetData() {
-            Object.assign(this.$data, this.$options.data())
+            Object.assign(this.$data, this.$options.data());
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

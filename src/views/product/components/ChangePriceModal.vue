@@ -4,7 +4,7 @@
             <b-col lg="8" md="10" sm="12">
                 <div class="d-flex align-items-center">
                     <b-form-radio v-model="priceType" name="some-radios" :value="2">
-                        <span>{{$t('byFixedAmount')}}</span>
+                        <span>{{ $t('byFixedAmount') }}</span>
                     </b-form-radio>
                     <b-input-group prepend="$" class="input-group-merge w-160 ml-20">
                         <b-form-input type="number" v-model="fixedPrice" />
@@ -13,7 +13,7 @@
                 <div class="input-tips">{{ $t('mealPriceTooltip') }}</div>
                 <div class="d-flex align-items-center mt-20">
                     <b-form-radio v-model="priceType" name="some-radios" :value="3">
-                        <span>{{$t('byPercent')}}</span>
+                        <span>{{ $t('byPercent') }}</span>
                     </b-form-radio>
                     <b-input-group append="%" class="input-group-merge w-160 ml-20">
                         <b-form-input type="number" v-model="percentage" />
@@ -22,7 +22,7 @@
                 <div class="input-tips">{{ $t('mealPriceByPercent') }}</div>
                 <div class="d-flex align-items-center mt-20">
                     <b-form-radio v-model="priceType" name="some-radios" :value="1">
-                        <span>{{$t('setFixedPrice')}}</span>
+                        <span>{{ $t('setFixedPrice') }}</span>
                     </b-form-radio>
                     <b-input-group prepend="$" class="input-group-merge w-160 ml-20">
                         <b-form-input type="number" @keydown="priceKeyDowFun" v-model="unifyPrice" />
@@ -35,11 +35,9 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
-import { positiveIntegerFractionalPart } from '@/utils/validators'
-import {
-    meal_others_batch_update_price
-} from '@/api/modules/product'
+import { mapState } from 'vuex';
+import { positiveIntegerFractionalPart } from '@/utils/validators';
+import { meal_others_batch_update_price } from '@/api/modules/product';
 
 export default {
     props: {
@@ -52,7 +50,7 @@ export default {
         allMealTable: {
             type: Array,
             default: () => []
-        },
+        }
     },
     data() {
         return {
@@ -64,79 +62,73 @@ export default {
             //按百分比增减
             percentage: '',
             priceType: 1
-        }
+        };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('mealList', ['mealIds']),
-        ...mapState('menuList', ['menuType']),
-
+        ...mapState('menuList', ['menuType'])
     },
     watch: {
         visible(newVal) {
             if (newVal) {
-                this.priceType = newVal > 0 ? 2 : 1
+                this.priceType = newVal > 0 ? 2 : 1;
             }
             if (!newVal) {
-                this.unifyPrice = ''
-                this.fixedPrice = ''
-                this.percentage = ''
+                this.unifyPrice = '';
+                this.fixedPrice = '';
+                this.percentage = '';
             }
         }
     },
     methods: {
         submitFun() {
-            const {
-                priceType,
-                unifyPrice,
-                fixedPrice,
-                percentage
-            } = this
+            const { priceType, unifyPrice, fixedPrice, percentage } = this;
 
-            let error = false
-            let price = ''
+            let error = false;
+            let price = '';
             //金额是否小于0
-            let priceZero = false
+            let priceZero = false;
 
             if (priceType === 1) {
                 if (!unifyPrice) {
-                    error = true
+                    error = true;
                 }
-                price = Number(unifyPrice) * 100
+                price = Number(unifyPrice) * 100;
             } else if (priceType === 2) {
                 if (!fixedPrice) {
-                    error = true
+                    error = true;
                 }
-                price = Number(fixedPrice) * 100
+                price = Number(fixedPrice) * 100;
             } else if (priceType === 3) {
                 if (!percentage) {
-                    error = true
+                    error = true;
                 }
-                price = Number(percentage) / 100
+                price = Number(percentage) / 100;
             }
             if (error) {
                 this.$message.show({
                     title: this.$t('enterNumber'),
                     icon: 'none',
                     variant: 'secondary'
-                })
-                return
+                });
+                return;
             }
             //input输入的是负数,则需要弹出确认弹窗
             if (price < 0) {
-                this.mealIds.map(item => {
+                this.mealIds.map((item) => {
                     //按固定金额加减
                     if (priceType === 2) {
                         if (Number(item.minPrice) - Math.abs(price) < 0) {
-                            priceZero = true
+                            priceZero = true;
                         }
                     } else if (priceType === 3) {
                         //按百分比增减
                         if (Number(item.minPrice) * (1 - Math.abs(price)) < 0) {
-                            priceZero = true
+                            priceZero = true;
                         }
                     }
-                })
+                });
             }
             let params = {
                 mealIds: this.mealIds,
@@ -144,12 +136,12 @@ export default {
                 menuType: this.menuType,
                 price,
                 priceType
-            }
+            };
             //价格小于0
             if (priceZero) {
-                this.priceZeroCConfirmFun(params)
+                this.priceZeroCConfirmFun(params);
             } else {
-                this.priceConfirmFun(params)
+                this.priceConfirmFun(params);
             }
         },
         //价格低于0时的确认弹窗
@@ -158,36 +150,35 @@ export default {
                 visible: true,
                 content: this.$t('priceTips'),
                 confirmCallback: ({ hideModal, showSubmitLoading }) => {
-                    showSubmitLoading(true)
-                    this.mealBatchUpdatePrice(params, { hideModal, showSubmitLoading })
+                    showSubmitLoading(true);
+                    this.mealBatchUpdatePrice(params, { hideModal, showSubmitLoading });
                 }
-            })
+            });
         },
         priceConfirmFun(params) {
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 content: this.$t('updatePriceSureAgain'),
                 confirmCallback: ({ hideModal, showSubmitLoading }) => {
-                    showSubmitLoading(true)
-                    this.mealBatchUpdatePrice(params, { hideModal, showSubmitLoading })
+                    showSubmitLoading(true);
+                    this.mealBatchUpdatePrice(params, { hideModal, showSubmitLoading });
                 }
-            })
+            });
         },
         mealBatchUpdatePrice(params, { hideModal, showSubmitLoading }) {
-            meal_others_batch_update_price(params).then(res => {
-                this.$store.dispatch('mealList/getMealList')
-                hideModal()
-                showSubmitLoading(false)
-                this.visible = false
-                this.$message.success()
-            })
+            meal_others_batch_update_price(params).then((res) => {
+                this.$store.dispatch('mealList/getMealList');
+                hideModal();
+                showSubmitLoading(false);
+                this.visible = false;
+                this.$message.success();
+            });
         },
         priceKeyDowFun(event) {
-            positiveIntegerFractionalPart(event, this.unifyPrice)
+            positiveIntegerFractionalPart(event, this.unifyPrice);
         }
     }
-}
-
+};
 </script>
 
 <style scoped lang="scss">

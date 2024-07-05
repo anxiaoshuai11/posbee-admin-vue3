@@ -5,74 +5,74 @@
  *@param:
  */
 export const orderOption = [
-  {
-    menus: {
-      id: 1,
-      type: 'order',
-      label: 'ordering'
+    {
+        menus: {
+            id: 1,
+            type: 'order',
+            label: 'ordering'
+        },
+        list: [
+            {
+                label: 'onlineOrderList',
+                remark: 'template.orderRecord',
+                name: 'order-list',
+                urlBtn: 'onlineOrderURL'
+            },
+            {
+                label: 'posOrderingOrders',
+                remark: 'template.posOrderRecord',
+                name: 'order-offline-list'
+            },
+            {
+                label: 'refundList',
+                remark: 'template.refundOrderRecord',
+                name: 'order-refund-list'
+            }
+        ]
     },
-    list: [
-      {
-        label: 'onlineOrderList',
-        remark: 'template.orderRecord',
-        name: 'order-list',
-        urlBtn: 'onlineOrderURL'
-      },
-      {
-        label: 'posOrderingOrders',
-        remark: 'template.posOrderRecord',
-        name: 'order-offline-list'
-      },
-      {
-        label: 'refundList',
-        remark: 'template.refundOrderRecord',
-        name: 'order-refund-list'
-      },
-    ]
-  },
-  {
-    menus: {
-      id: 2,
-      type: 'setting',
-      label: 'orderSet'
-    },
-    list: [
-      {
-        label: 'baseSetting',
-        remark: 'template.orderBaseSet',
-        name: 'order-base-setting',
-        indexID: 0,
-        params: {
-          tabIndex: 0
-        }
-      },
-      {
-        label: 'onlineOrderSet',
-        remark: 'template.onlineOrderSet',
-        name: 'order-base-setting',
-        indexID: 1,
-        params: {
-          tabIndex: 1
-        }
-      },
-      {
-        label: 'takeWaySetting',
-        remark: 'template.takeoutSet',
-        name: 'order-base-setting',
-        indexID: 2,
-        params: {
-          tabIndex: 2
-        }
-      },
-      {
-        label: 'thirdTakeAwaySetting',
-        remark: 'template.thirdtakeawaySet',
-        name: 'order-base-setting',
-        indexID: 3,
-        params:{
-          tabIndex:3
-        }
-      }
-    ]
-  },
-]
+    {
+        menus: {
+            id: 2,
+            type: 'setting',
+            label: 'orderSet'
+        },
+        list: [
+            {
+                label: 'baseSetting',
+                remark: 'template.orderBaseSet',
+                name: 'order-base-setting',
+                indexID: 0,
+                params: {
+                    tabIndex: 0
+                }
+            },
+            {
+                label: 'onlineOrderSet',
+                remark: 'template.onlineOrderSet',
+                name: 'order-base-setting',
+                indexID: 1,
+                params: {
+                    tabIndex: 1
+                }
+            },
+            {
+                label: 'takeWaySetting',
+                remark: 'template.takeoutSet',
+                name: 'order-base-setting',
+                indexID: 2,
+                params: {
+                    tabIndex: 2
+                }
+            },
+            {
+                label: 'thirdTakeAwaySetting',
+                remark: 'template.thirdtakeawaySet',
+                name: 'order-base-setting',
+                indexID: 3,
+                params: {
+                    tabIndex: 3
+                }
+            }
+        ]
+    }
+];

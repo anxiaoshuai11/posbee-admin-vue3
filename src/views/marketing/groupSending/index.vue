@@ -8,38 +8,35 @@
         <div class="default-card marketHeader d-flex justify-content-between">
             <div>
                 <span class="sendfont">{{ $t('sendDate') }}</span>
-                <el-date-picker style="width: 50%;" v-model="sendTime" type="daterange" range-separator="-"
-                    :start-placeholder="$t('startTime')" :end-placeholder="$t('endTime')" :default-time="['00:00:00', '23:59:59']">
-                </el-date-picker>
-                <el-button class="px-24 ml-12" type="primary" @click="search">{{ $t('query') }} </el-button>
-                <el-button class="resetBtn cancel-btn ml-16 px-24" @click="resetSearchBtn">{{
-                    $t('reset') }}</el-button>
+                <el-date-picker
+                    style="width: 50%"
+                    v-model="sendTime"
+                    type="daterange"
+                    range-separator="-"
+                    :start-placeholder="$t('startTime')"
+                    :end-placeholder="$t('endTime')"
+                    :default-time="['00:00:00', '23:59:59']"
+                ></el-date-picker>
+                <el-button class="px-24 ml-12" type="primary" @click="search">{{ $t('query') }}</el-button>
+                <el-button class="resetBtn cancel-btn ml-16 px-24" @click="resetSearchBtn">{{ $t('reset') }}</el-button>
             </div>
-            <el-button class="px-24 ml-12" type="primary" size="small" @click="addMsg">{{ $t('groupSending') }}
-            </el-button>
+            <el-button class="px-24 ml-12" type="primary" size="small" @click="addMsg">{{ $t('groupSending') }}</el-button>
         </div>
         <div v-loading="loading" class="default-card marketBody">
-            <el-table ref="filterTable" :data="tableData.list" style="width: 100%;height: 530px;overflow: auto;"
-                :header-cell-style="{ background: '#f3f2f7' }" @sort-change="sortChange">
+            <el-table ref="filterTable" :data="tableData.list" style="width: 100%; height: 530px; overflow: auto" :header-cell-style="{ background: '#f3f2f7' }" @sort-change="sortChange">
                 <el-table-column type="selection" width="55"></el-table-column>
                 <el-table-column :label="$t('SMSContent')" min-width="300">
                     <template #default="scoped">
-                        <span :title="scoped.row.content" class="msgContentSpan"> {{ scoped.row.content }}</span>
-
+                        <span :title="scoped.row.content" class="msgContentSpan">{{ scoped.row.content }}</span>
                     </template>
                 </el-table-column>
                 <el-table-column :label="$t('sendState')" width="120">
                     <template slot-scope="scope">
-                        <div :class="{ 'faild': scope.row.status==3 }">{{ scope.row.status ==1?$t('notSend'):scope.row.status==2 ? $t('sendSuccess')
-                    : $t('sendFail') }}</div>
+                        <div :class="{ faild: scope.row.status == 3 }">{{ scope.row.status == 1 ? $t('notSend') : scope.row.status == 2 ? $t('sendSuccess') : $t('sendFail') }}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="sendTime" :formatter="fordata" :label="$t('sendTime')" sortable="custom"
-                    width="200" column-key="sendTime">
-
-                </el-table-column>
-                <el-table-column prop="sendNum" align="center" :label="$t('sendNum')" width="120">
-                </el-table-column>
+                <el-table-column prop="sendTime" :formatter="fordata" :label="$t('sendTime')" sortable="custom" width="200" column-key="sendTime"></el-table-column>
+                <el-table-column prop="sendNum" align="center" :label="$t('sendNum')" width="120"></el-table-column>
                 <el-table-column :label="$t('actions')" width="200">
                     <template slot-scope="scope">
                         <el-button type="text" @click="showDetail(scope.row)">{{ $t('details') }}</el-button>
@@ -49,10 +46,16 @@
             </el-table>
             <div class="marketFooter">
                 <div>{{ langReplace($t('totalObj'), [tableData.total]) }}</div>
-                <el-pagination background layout=" prev, pager, next,sizes" :total="tableData.total"
-                    :page-sizes="[10, 25, 50, 100]" :current-page.sync="searchParam.pageNum"
-                    :page-size.sync="searchParam.pageSize" @current-change="search"
-                    @size-change="search"></el-pagination>
+                <el-pagination
+                    background
+                    layout=" prev, pager, next,sizes"
+                    :total="tableData.total"
+                    :page-sizes="[10, 25, 50, 100]"
+                    :current-page.sync="searchParam.pageNum"
+                    :page-size.sync="searchParam.pageSize"
+                    @current-change="search"
+                    @size-change="search"
+                ></el-pagination>
             </div>
         </div>
         <el-dialog :title="$t('SMSdetail')" :visible.sync="dialogVisible" width="40%">
@@ -62,18 +65,25 @@
                 <el-button type="primary" @click="dialogVisible = false">{{ $t('confirmBtn') }}</el-button>
             </span>
         </el-dialog>
-        <el-drawer title="sendAdd" size="100%" :with-header="false" :visible.sync="drawer" direction="btt"
-            @close="closeDrawer">
+        <el-drawer title="sendAdd" size="100%" :with-header="false" :visible.sync="drawer" direction="btt" @close="closeDrawer">
             <SendAdd :drawer.sync="drawer" :key="sendKey" />
         </el-drawer>
         <el-dialog :title="$t('sendAgain')" :visible.sync="sendAgainDialog" width="40%">
             <div class="sendAgainContent">
-                <div class="sendAgainContent-header">{{ langReplace($t('sendMsgContent'), [itemObj.sendType == 1 ?
-                    $t('all')+'('+sendTypeList[0].memberNum+$t('peopleunit')+')' : itemObj.sendType == 2 ? $t('havePoint')+'('+sendTypeList[1].memberNum+$t('peopleunit')+')': $t('noPoint')+'('+sendTypeList[2].memberNum+$t('peopleunit')+')']) }}</div>
+                <div class="sendAgainContent-header">
+                    {{
+                        langReplace($t('sendMsgContent'), [
+                            itemObj.sendType == 1
+                                ? $t('all') + '(' + sendTypeList[0].memberNum + $t('peopleunit') + ')'
+                                : itemObj.sendType == 2
+                                ? $t('havePoint') + '(' + sendTypeList[1].memberNum + $t('peopleunit') + ')'
+                                : $t('noPoint') + '(' + sendTypeList[2].memberNum + $t('peopleunit') + ')'
+                        ])
+                    }}
+                </div>
                 <div class="sendAgainContent-body">
                     <div class="msgTitle">{{ $t('SMSContent') }}:</div>
-                    <div class="msgContent" v-html="itemObj.contentHtml">
-                    </div>
+                    <div class="msgContent" v-html="itemObj.contentHtml"></div>
                 </div>
             </div>
             <span slot="footer" class="dialog-footer">
@@ -84,11 +94,11 @@
     </div>
 </template>
 <script>
-import SendAdd from './components/sendAdd.vue'
-import MessageDetail from './components/messageDetail.vue'
-import { formatAMPM,getDateTimeZone } from '@/utils/time'
-import { getRandomKey } from '@/utils/tools'
-import { mapState } from 'vuex'
+import SendAdd from './components/sendAdd.vue';
+import MessageDetail from './components/messageDetail.vue';
+import { formatAMPM, getDateTimeZone } from '@/utils/time';
+import { getRandomKey } from '@/utils/tools';
+import { mapState } from 'vuex';
 export default {
     components: {
         SendAdd,
@@ -115,24 +125,24 @@ export default {
                 { id: 1, label: this.$t('all'), name: this.$t('all'), memberNum: 0 },
                 { id: 2, label: this.$t('havePoint'), name: this.$t('havePoint'), memberNum: 0 },
                 { id: 3, label: this.$t('noPoint'), name: this.$t('noPoint'), memberNum: 0 }
-            ],
-        }
+            ]
+        };
     },
     computed: {
         ...mapState('message', ['list']),
         ...mapState('user', ['userInfo']),
         tableData() {
-            return this.list
+            return this.list;
         },
         sendTime: {
             get() {
-                return [this.searchParam.startTime, this.searchParam.endTime]
+                return [this.searchParam.startTime, this.searchParam.endTime];
             },
             set(val) {
-                const startTime = val && val.length ? val[0].getTime() : ''
-                const endTime = val && val.length ? val[1].getTime() : ''
-                this.searchParam.startTime = startTime
-                this.searchParam.endTime = endTime
+                const startTime = val && val.length ? val[0].getTime() : '';
+                const endTime = val && val.length ? val[1].getTime() : '';
+                this.searchParam.startTime = startTime;
+                this.searchParam.endTime = endTime;
                 // [this.searchParam.startTime, this.searchParam.endTime] = val
             }
         }
@@ -141,33 +151,33 @@ export default {
         drawer: {
             handler(val) {
                 if (!val) {
-                    this.search()
+                    this.search();
                 }
             }
         }
     },
     mounted() {
-        this.search()
+        this.search();
     },
     methods: {
         resetSearchBtn() {
-            this.sendTime = []
-            this.search()
+            this.sendTime = [];
+            this.search();
         },
         filterHandler(value, row, column) {
             const property = column['property'];
             return row[property] === value;
         },
         async showDetail(item) {
-            this.itemObj = item
-            await this.$store.dispatch('message/getDetail', item.taskId)
-         
-            this.dialogVisible = true
+            this.itemObj = item;
+            await this.$store.dispatch('message/getDetail', item.taskId);
+
+            this.dialogVisible = true;
         },
         async sendAgains(item) {
-            this.itemObj = item
-            await this.getMemberNum()
-            this.sendAgainDialog = true
+            this.itemObj = item;
+            await this.getMemberNum();
+            this.sendAgainDialog = true;
         },
         //获取会员范围人数
         async getMemberNum() {
@@ -175,37 +185,37 @@ export default {
                 return this.$store.dispatch('message/getMemberShipScope', {
                     merchantId: this.userInfo.merchantId,
                     type: item
-                })
-            })
-            Promise.all(type).then(res => {
-                this.sendTypeList[0].memberNum = res[0]
-                this.sendTypeList[1].memberNum = res[1]
-                this.sendTypeList[2].memberNum = res[2]
-            })
+                });
+            });
+            Promise.all(type).then((res) => {
+                this.sendTypeList[0].memberNum = res[0];
+                this.sendTypeList[1].memberNum = res[1];
+                this.sendTypeList[2].memberNum = res[2];
+            });
         },
         addMsg() {
-            this.sendKey = getRandomKey(5)
-            this.drawer = true
+            this.sendKey = getRandomKey(5);
+            this.drawer = true;
         },
         async search() {
-            this.loading = true
+            this.loading = true;
             const param = {
-                startTime: this.searchParam.startTime ?getDateTimeZone(this.searchParam.startTime):null,
-                endTime:this.searchParam.endTime? getDateTimeZone(this.searchParam.endTime):null,
+                startTime: this.searchParam.startTime ? getDateTimeZone(this.searchParam.startTime) : null,
+                endTime: this.searchParam.endTime ? getDateTimeZone(this.searchParam.endTime) : null,
                 pageSize: this.searchParam.pageSize,
                 pageNum: this.searchParam.pageNum,
                 merchantId: this.userInfo.merchantId,
                 orderBy: this.searchParam.orderBy
-            }
-            await this.$store.dispatch('message/getList', param)
-            this.loading = false
+            };
+            await this.$store.dispatch('message/getList', param);
+            this.loading = false;
         },
         async confirmSend() {
-            await this.$store.dispatch('message/sendAgain', this.itemObj.taskId)
-            this.$message.success()
-            this.sendAgainDialog = false
-            this.dialogVisible = false
-            this.search()
+            await this.$store.dispatch('message/sendAgain', this.itemObj.taskId);
+            this.$message.success();
+            this.sendAgainDialog = false;
+            this.dialogVisible = false;
+            this.search();
         },
         closeDrawer() {
             //初始化form
@@ -215,18 +225,18 @@ export default {
                 sendType: 1, //会员范围
                 startDate: null, //定时日期
                 startTime: null //定时时间
-            })
+            });
         },
         //格式化时间
         fordata(row) {
-            return formatAMPM(row.sendTime)
+            return formatAMPM(row.sendTime);
         },
         sortChange(val) {
-            this.searchParam.orderBy = val.order == 'ascending' ? 'send_time asc' : 'send_time desc'
-            this.search()
+            this.searchParam.orderBy = val.order == 'ascending' ? 'send_time asc' : 'send_time desc';
+            this.search();
         }
     }
-}
+};
 </script>
 <style lang="scss" scoped>
 .market {
@@ -244,8 +254,6 @@ export default {
         .btns {
             margin-left: 10px;
         }
-
-
     }
 
     .marketBody {
@@ -274,8 +282,6 @@ export default {
         justify-content: space-between;
         padding: 15px 20px;
     }
-
-
 }
 
 .sendAgainContent {
@@ -288,7 +294,8 @@ export default {
     &-body {
         margin-top: 30px;
 
-        .msgTitle {}
+        .msgTitle {
+        }
 
         .msgContent {
             font-size: 16px;
@@ -297,7 +304,6 @@ export default {
             word-wrap: break-word;
         }
     }
-
 }
 
 ::v-deep .el-dialog {

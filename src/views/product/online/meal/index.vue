@@ -6,31 +6,29 @@
 </template>
 
 <script>
-import Table from "./components/Table.vue";
-import RecommendTable from "./components/RecommendTable.vue";
-import { mapState } from 'vuex'
+import Table from './components/Table.vue';
+import RecommendTable from './components/RecommendTable.vue';
+import { mapState } from 'vuex';
 
 export default {
     components: {
         Table,
-        RecommendTable,
+        RecommendTable
     },
     computed: {
         ...mapState('mealList', ['mealList']),
         ...mapState('menuList', ['groupType']),
         showRecommend() {
-            return this.groupType === 2
+            return this.groupType === 2;
         }
     },
     data() {
         return {};
     },
     created() {
-        this.$store.commit('mealList/SET_DELETE_TYPE', 1)
+        this.$store.commit('mealList/SET_DELETE_TYPE', 1);
     },
-    methods: {
-    }
-
+    methods: {}
 };
 </script>
 

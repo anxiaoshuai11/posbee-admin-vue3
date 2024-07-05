@@ -8,17 +8,14 @@
         </b-row>
         <b-row class="m-0 p-0">
             <b-col class="p-0 m-0">
-                <b-form-checkbox class="mt-20" v-for="(item, index) in taxListMap" v-model="taxIds"
-                    :value="item.taxId" :key="index" @change="taxChangeFun">
-                    <span>{{ item.taxName }} </span>
+                <b-form-checkbox class="mt-20" v-for="(item, index) in taxListMap" v-model="taxIds" :value="item.taxId" :key="index" @change="taxChangeFun">
+                    <span>{{ item.taxName }}</span>
                     <!--统一税-->
-                    <span v-if="!item.isTaxExempt && item.type === 1">({{ formatBy100(item.taxRate)
-                    }}%)</span>
+                    <span v-if="!item.isTaxExempt && item.type === 1">({{ formatBy100(item.taxRate) }}%)</span>
                     <!--按就餐方式区分-->
                     <span v-if="!item.isTaxExempt && item.type === 2">
-                        ({{ $t('dine') }}: {{ formatBy100(item.dineInRate) }}%，
-                        {{ $t('pickupAndCar')}}：{{ formatBy100(item.pickupRate)}}%，
-                        {{$t('delivery') }} : {{ formatBy100(item.deliveryRate) }}%)
+                        ({{ $t('dine') }}: {{ formatBy100(item.dineInRate) }}%， {{ $t('pickupAndCar') }}：{{ formatBy100(item.pickupRate) }}%， {{ $t('delivery') }} :
+                        {{ formatBy100(item.deliveryRate) }}%)
                     </span>
                 </b-form-checkbox>
             </b-col>
@@ -28,15 +25,14 @@
 </template>
 
 <script>
-import { paymant_setting_tax } from '@/api/modules/product'
-import { mapState } from 'vuex'
+import { paymant_setting_tax } from '@/api/modules/product';
+import { mapState } from 'vuex';
 
 export default {
     props: {
         initData: {
             type: Object,
-            default: () => {
-            }
+            default: () => {}
         }
     },
     data() {
@@ -45,53 +41,53 @@ export default {
             taxIds: [],
             taxListMap: [],
             taxType: ''
-        }
+        };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('taxList', ['actionPopup']),
         //免税的id
         isTaxExemptId() {
-            let obj = this.taxListMap.find(item => item.isTaxExempt === 1)
-            return obj ? obj.taxId : null
+            let obj = this.taxListMap.find((item) => item.isTaxExempt === 1);
+            return obj ? obj.taxId : null;
         }
     },
     watch: {
         initData(newVal) {
-            let checkedArr = newVal.taxList.filter(item => item.isChange)
-            this.taxIds = checkedArr.map(item => item.taxId)
+            let checkedArr = newVal.taxList.filter((item) => item.isChange);
+            this.taxIds = checkedArr.map((item) => item.taxId);
         },
         'actionPopup.visible'(newVal) {
             if (!newVal) {
-                this.getTaxListFun()
+                this.getTaxListFun();
             }
-        },
+        }
     },
     mounted() {
-        this.getTaxListFun()
+        this.getTaxListFun();
     },
     methods: {
         resetData() {
-            Object.assign(this.$data, this.$options.data())
-            this.getTaxListFun()
+            Object.assign(this.$data, this.$options.data());
+            this.getTaxListFun();
         },
         getTaxListFun() {
             paymant_setting_tax({
                 merchantId: this.merchantDetail.merchantId
-            }).then(res => {
-                this.taxType = res.taxType
-                this.taxListMap = res.taxListMap[res.taxType] || []
-            })
+            }).then((res) => {
+                this.taxType = res.taxType;
+                this.taxListMap = res.taxListMap[res.taxType] || [];
+            });
         },
         taxChangeFun(val) {
             if (val[val.length - 1] === this.isTaxExemptId) {
-                this.taxIds = [this.isTaxExemptId]
+                this.taxIds = [this.isTaxExemptId];
             } else {
-                this.taxIds = val.filter(item => item !== this.isTaxExemptId)
+                this.taxIds = val.filter((item) => item !== this.isTaxExemptId);
             }
         },
         manageTaxFun() {
-            this.$refs.PswAuthModal.visible = true
+            this.$refs.PswAuthModal.visible = true;
         },
         checkSuccessFun(val) {
             if (val) {
@@ -99,15 +95,14 @@ export default {
                     visible: true,
                     verifyCode: val,
                     taxType: this.taxType
-                })
+                });
             }
         },
         checkPswErrorFun(error) {
-            this.$refs.PswAuthModal.visible = false
-        },
+            this.$refs.PswAuthModal.visible = false;
+        }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

@@ -18,11 +18,7 @@
                     @mouseleave="active = -1"
                 >
                     <span class="text-truncate">{{ item.name }}</span>
-                    <b-img
-                        src="@assets/image/common/icon-close-violet.svg"
-                        v-show="active === index"
-                        @click.stop="removeGroup(item.id)"
-                    ></b-img>
+                    <b-img src="@assets/image/common/icon-close-violet.svg" v-show="active === index" @click.stop="removeGroup(item.id)"></b-img>
                 </div>
             </div>
             <div v-else class="empty p-12">{{ emptyText }}</div>
@@ -36,43 +32,43 @@ export default {
         // 标题
         title: {
             type: String,
-            default: '',
+            default: ''
         },
         // 按钮文字
         buttonText: {
             type: String,
-            default: '',
+            default: ''
         },
         // 空状态文字
         emptyText: {
             type: String,
-            default: '',
+            default: ''
         },
         // 展示列表
         groups: {
             type: Array,
-            default: () => [],
+            default: () => []
         },
         // 是否显示加载状态
         loading: {
             type: Boolean,
-            default: false,
-        },
+            default: false
+        }
     },
     data() {
         return {
-            active: -1,
-        }
+            active: -1
+        };
     },
     methods: {
         addGroup() {
-            this.$emit('addGroup')
+            this.$emit('addGroup');
         },
         removeGroup(id) {
-            this.$emit('removeGroup', id)
-        },
-    },
-}
+            this.$emit('removeGroup', id);
+        }
+    }
+};
 </script>
 <style scoped lang="scss">
 .grouping-container {

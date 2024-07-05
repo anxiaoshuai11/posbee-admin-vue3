@@ -98,7 +98,7 @@ export default {
 <style lang="scss">
 @import '@core/scss/vue/libs/vue-select.scss';
 </style>
-`
+`;
 
 export const codeVueSize = `
 <template>
@@ -167,7 +167,7 @@ export default {
 <style lang="scss">
 @import '@core/scss/vue/libs/vue-select.scss';
 </style>
-`
+`;
 
 export const codeVueMultipleSize = `
 <template>
@@ -235,7 +235,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeVueMultiBasic = `
 <template>
@@ -266,7 +266,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeVueMultiIcon = `
 <template>
@@ -325,7 +325,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeMultiPush = `
 <template>
@@ -350,7 +350,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeVueSelectionLimit = `
 <template>
@@ -397,7 +397,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeVueDir = `
 <template>
@@ -469,4 +469,4 @@ export default {
   },
 }
 </script>
-`
+`;

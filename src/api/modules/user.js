@@ -1,89 +1,89 @@
-import request from '../index'
+import request from '../index';
 
 // 密码登录
 export function pwdLogin(data) {
-  return request({
-    url: 'merchant/account/login',
-    method: 'post',
-    data,
-  })
+    return request({
+        url: 'merchant/account/login',
+        method: 'post',
+        data
+    });
 }
 
 // 验证码登录
 export function validateCodeLogin(data) {
-  return request({
-    url: 'merchant/account/sms/login',
-    method: 'post',
-    data,
-  })
+    return request({
+        url: 'merchant/account/sms/login',
+        method: 'post',
+        data
+    });
 }
 
 // 用户注册
 export function userRegister(data) {
-  return request({
-    url: 'merchant/account/reg',
-    method: 'post',
-    data,
-  })
+    return request({
+        url: 'merchant/account/reg',
+        method: 'post',
+        data
+    });
 }
 
 // 重置密码
 export function resetPwd(data) {
-  return request({
-    url: 'merchant/account/reset',
-    method: 'post',
-    data,
-  })
+    return request({
+        url: 'merchant/account/reset',
+        method: 'post',
+        data
+    });
 }
 
 // 发送登录验证码
 export function sendLoginValidateCode(params) {
-  return request({
-    url: 'merchant/account/sms/log/send',
-    method: 'get',
-    params,
-  })
+    return request({
+        url: 'merchant/account/sms/log/send',
+        method: 'get',
+        params
+    });
 }
 
 // 发送注册验证码
 export function sendRegisterValidateCode(params) {
-  return request({
-    url: 'merchant/account/sms/reg/send',
-    method: 'get',
-    params,
-  })
+    return request({
+        url: 'merchant/account/sms/reg/send',
+        method: 'get',
+        params
+    });
 }
 // 发送重置密码验证码
 export function sendResetPwdValidateCode(params) {
-  return request({
-    url: 'merchant/account/send/reset',
-    method: 'get',
-    params,
-  })
+    return request({
+        url: 'merchant/account/send/reset',
+        method: 'get',
+        params
+    });
 }
 
 // 获取visitTimes、GET /user/checkin/detail
 export function getVisitTimeList(params) {
-  return request({
-    url: 'user/checkin/detail',
-    method: 'get',
-    params,
-  })
+    return request({
+        url: 'user/checkin/detail',
+        method: 'get',
+        params
+    });
 }
 
 // 批量发送短信POST /sms/send/batch
 export function batchSend(data) {
-  return request({
-    url: 'sms/send/batch',
-    method: 'post',
-    data,
-  })
+    return request({
+        url: 'sms/send/batch',
+        method: 'post',
+        data
+    });
 }
 
 //获取当前的账号信息/merchant/account/detail
 export function get_account_detail() {
-  return request({
-    url: 'merchant/account/detail',
-    method: 'post',
-  })
+    return request({
+        url: 'merchant/account/detail',
+        method: 'post'
+    });
 }

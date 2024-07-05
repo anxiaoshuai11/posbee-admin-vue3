@@ -2,22 +2,35 @@
     <div class="period">
         <feather-icon v-if="showDelete" class="period-delete-icon cursor-pointer" icon="MinusCircleIcon" size="20" fill="#BD3124" @click="$emit('deleteFun')" />
         <div class="period-weeks">
-            <div v-for="(week,index) in weeks" :key="index">
-                <div :class="foundObject(week) && 'period-active-week'" class="period-week cursor-pointer" @click="$emit('updateWeek',week)">
-                    {{week.label}}
+            <div v-for="(week, index) in weeks" :key="index">
+                <div :class="foundObject(week) && 'period-active-week'" class="period-week cursor-pointer" @click="$emit('updateWeek', week)">
+                    {{ week.label }}
                 </div>
             </div>
         </div>
         <div class="period-time">
-            <el-time-picker v-model="startTime" :placeholder="$t('from')" style="width: 160px" format="hh:mm A" :picker-options="{selectableRange: this.startRange,format:'hh:mm A'}" @change="updateTime" />
+            <el-time-picker
+                v-model="startTime"
+                :placeholder="$t('from')"
+                style="width: 160px"
+                format="hh:mm A"
+                :picker-options="{ selectableRange: this.startRange, format: 'hh:mm A' }"
+                @change="updateTime"
+            />
             <span>-</span>
-            <el-time-picker v-model="endTime" :placeholder="$t('till')" style="width: 160px" format="hh:mm A" :picker-options="{selectableRange: this.endRange,format:'hh:mm A'}" @change="updateTime" />
+            <el-time-picker
+                v-model="endTime"
+                :placeholder="$t('till')"
+                style="width: 160px"
+                format="hh:mm A"
+                :picker-options="{ selectableRange: this.endRange, format: 'hh:mm A' }"
+                @change="updateTime"
+            />
         </div>
     </div>
 </template>
 
 <script>
-
 export default {
     props: {
         index: Number,
@@ -67,7 +80,7 @@ export default {
             ],
             startRange: '00:00:00-23:59:59',
             endRange: '00:00:00-23:59:59'
-        }
+        };
     },
     watch: {
         startTime(newVal) {
@@ -91,12 +104,12 @@ export default {
     },
     methods: {
         updateTime() {
-            let startTime = this.setMinute(this.startTime)
-            let endTime = this.setMinute(this.endTime)
-            this.$emit('updateTime', [startTime, endTime], this.index)
+            let startTime = this.setMinute(this.startTime);
+            let endTime = this.setMinute(this.endTime);
+            this.$emit('updateTime', [startTime, endTime], this.index);
         },
         foundObject(week) {
-            return this.date.some(obj => obj.dateOfWeek === week.dateOfWeek && obj.status)
+            return this.date.some((obj) => obj.dateOfWeek === week.dateOfWeek && obj.status);
         },
         //格式化时间 HH:mm:ss
         formatTime(GMTTime) {
@@ -116,11 +129,10 @@ export default {
 
             // 获取截至到分钟的时间戳
             const timestamp = dateObj.getTime();
-            return timestamp
-        },
-
+            return timestamp;
+        }
     }
-}
+};
 </script>
 
 <style lang="scss">

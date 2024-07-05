@@ -3,35 +3,35 @@
         <div class="dropdown-box" :style="`left:${offsetX}px;`">
             <div class="item" @click.stop="$emit('edit')" v-if="menuType === 1">
                 <feather-icon icon="Edit3Icon" size="16" />
-                <span class="icon-text">{{$t('edit')}}</span>
+                <span class="icon-text">{{ $t('edit') }}</span>
             </div>
             <div class="item" @click.stop="$emit('delete')">
                 <feather-icon icon="Trash2Icon" size="16" />
-                <span class="icon-text">{{$t('delete')}}</span>
+                <span class="icon-text">{{ $t('delete') }}</span>
             </div>
         </div>
     </div>
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState } from 'vuex';
 export default {
     props: {
         //偏移量
         offsetX: {
             type: Number,
             default: 282 //x,y
-        },
+        }
     },
     computed: {
-        ...mapState('menuList', ['menuType']),
+        ...mapState('menuList', ['menuType'])
     },
     data() {
         return {
             visible: false
-        }
-    },
-}
+        };
+    }
+};
 </script>
 
 <style lang="scss" scoped>

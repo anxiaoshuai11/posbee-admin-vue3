@@ -2,7 +2,7 @@
     <div class="mt-2 px-2">
         <b-table-simple v-if="showTable" :responsive="tableData.length >= 1">
             <b-thead>
-                <th v-for="(header, index) in  tableColumns" :key="index" class="color999">
+                <th v-for="(header, index) in tableColumns" :key="index" class="color999">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="table-middle align-middle">{{ header.name }}</div>
                         <div v-if="!defaultTableColumns.includes(header.name)">
@@ -11,8 +11,8 @@
                                     <feather-icon icon="MoreVerticalIcon" size="16" class="text-body align-middle mr-25" />
                                 </span>
                                 <el-dropdown-menu slot="dropdown">
-                                    <el-dropdown-item @click.native="handleReset(header,6)">{{ $t('inputDefaultLang') }}</el-dropdown-item>
-                                    <el-dropdown-item @click.native="handleEmpty(header,6)">{{ $t('empty') }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleReset(header, 6)">{{ $t('inputDefaultLang') }}</el-dropdown-item>
+                                    <el-dropdown-item @click.native="handleEmpty(header, 6)">{{ $t('empty') }}</el-dropdown-item>
                                 </el-dropdown-menu>
                             </el-dropdown>
                         </div>
@@ -20,16 +20,13 @@
                 </th>
             </b-thead>
             <b-tbody>
-                <template v-for="item in  tableData">
+                <template v-for="item in tableData">
                     <template>
                         <tr>
-                            <template v-for="(header) in  tableColumns">
+                            <template v-for="header in tableColumns">
                                 <td v-if="!defaultTableColumns.includes(header.name)">
-                                    <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]"
-                                        rules="max:100">
-                                        <b-form-input v-model="item[header.id]" :id="item[header.id]" class="widthandBreak"
-                                            @blur="onKeyup(item, header, invalid, item.type)">
-                                        </b-form-input>
+                                    <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]" rules="max:100">
+                                        <b-form-input v-model="item[header.id]" :id="item[header.id]" class="widthandBreak" @blur="onKeyup(item, header, invalid, item.type)"></b-form-input>
                                         <small class="text-danger">{{ errors[0] }}</small>
                                     </validation-provider>
                                 </td>
@@ -42,13 +39,10 @@
                                             <span v-if="item.type === 6">{{ item.name }}</span>
                                             <span v-if="item.type === 7">{{ item.optionName }}</span>
                                         </span>
-                                        <el-popover width="200" v-if="item.paths.length !== 0 && [6,7].includes(item.type)" placement="top"
-                                            trigger="hover">
-                                            <h6 class="pt-1">{{ langReplace($t('showRelatedMeal'),
-                                                String(item.paths.length)) }}</h6>
+                                        <el-popover width="200" v-if="item.paths.length !== 0 && [6, 7].includes(item.type)" placement="top" trigger="hover">
+                                            <h6 class="pt-1">{{ langReplace($t('showRelatedMeal'), String(item.paths.length)) }}</h6>
 
-                                            <div v-for="(el, index) in item.paths" :key="index" :data-id="curUpdateKey"
-                                                class="text-primary mb-1">{{ el[0] }}</div>
+                                            <div v-for="(el, index) in item.paths" :key="index" :data-id="curUpdateKey" class="text-primary mb-1">{{ el[0] }}</div>
                                             <div slot="reference" class="popover-icon ml-8"></div>
                                         </el-popover>
                                     </div>
@@ -65,10 +59,10 @@
 
 <script>
 import {
-    language_charge_list, // 口味加料库
-} from '@/api/modules/language'
-import { mapState } from 'vuex'
-import {languageFun} from '@/mixins/multilangue/language'
+    language_charge_list // 口味加料库
+} from '@/api/modules/language';
+import { mapState } from 'vuex';
+import { languageFun } from '@/mixins/multilangue/language';
 export default {
     mixins: [languageFun],
     data() {
@@ -81,34 +75,34 @@ export default {
                 pageSize: 10
             },
             curUpdateKey: '',
-            showTable: true,
+            showTable: true
         };
     },
     watch: {
         list(res) {
-            this.showTable = false
+            this.showTable = false;
             this.tableColumns = [
                 { name: this.$t('defalutContent'), key: 'menuNamme' },
-                { name: this.$t('tableKitchenName'), key: 'kitchenName' },
+                { name: this.$t('tableKitchenName'), key: 'kitchenName' }
             ].concat(JSON.parse(JSON.stringify(res)));
             setTimeout(() => {
-                this.showTable = true
+                this.showTable = true;
             }, 100);
-        },
+        }
     },
     computed: {
         ...mapState('user', ['userInfo']),
         ...mapState('system', ['list', 'queryParams']),
         defaultTableColumns() {
-            return [this.$t('defalutContent'), this.$t('tableKitchenName')]
+            return [this.$t('defalutContent'), this.$t('tableKitchenName')];
         }
     },
     mounted() {
-        this.getTableColumn()
-        this.$bus.$on('queryList', this.getList)
+        this.getTableColumn();
+        this.$bus.$on('queryList', this.getList);
     },
     beforeDestroy() {
-        this.$bus.$off('queryList')
+        this.$bus.$off('queryList');
     },
     methods: {
         //列表
@@ -119,49 +113,48 @@ export default {
                     name: this.queryParams?.chargename || ''
                 },
                 ...this.pageVO
-            }
-            language_charge_list(data).then(res => {
-                if (res) {
-                    this.totalRows = res.total
-                    let h_group = this.grouded(this.tableColumns, 'id')
-                    let tableList = []
+            };
+            language_charge_list(data)
+                .then((res) => {
+                    if (res) {
+                        this.totalRows = res.total;
+                        let h_group = this.grouded(this.tableColumns, 'id');
+                        let tableList = [];
 
-                    res.list.forEach(item =>{
-                        let obj = {}
-                        for (let key in h_group) {
-                            obj[key] = ''
-                        }
-                        obj.name = item.name // 口味加料库
-                        obj.optionName = item.optionName // 口味加料选项
-                        obj.keyId = item.optionId ? item.optionId : item.id
-                        obj.paths = item.paths
-                        obj.kitchenName = item.kitchenName
-                        obj.type = item.type
-                        item.languageList.forEach(a =>{
-                            obj[String(a.languageId)] = a.value;
-                            obj[String(`${a.languageId}_id`)] = a.id
-                        })
-                        tableList.push(obj)
-                    })
-                    this.tableData = tableList
-
-                }
-            }).catch(err => {
-                this.tableData = []
-            })
+                        res.list.forEach((item) => {
+                            let obj = {};
+                            for (let key in h_group) {
+                                obj[key] = '';
+                            }
+                            obj.name = item.name; // 口味加料库
+                            obj.optionName = item.optionName; // 口味加料选项
+                            obj.keyId = item.optionId ? item.optionId : item.id;
+                            obj.paths = item.paths;
+                            obj.kitchenName = item.kitchenName;
+                            obj.type = item.type;
+                            item.languageList.forEach((a) => {
+                                obj[String(a.languageId)] = a.value;
+                                obj[String(`${a.languageId}_id`)] = a.id;
+                            });
+                            tableList.push(obj);
+                        });
+                        this.tableData = tableList;
+                    }
+                })
+                .catch((err) => {
+                    this.tableData = [];
+                });
         },
         paginationFun(val) {
-            this.pageVO = val
+            this.pageVO = val;
             this.getList(this.queryParams);
             this.curUpdateKey = val.pageNum;
         },
         spanClassFun(item) {
-            return item.optionName ? 'pl-40' : ''
+            return item.optionName ? 'pl-40' : '';
         }
     }
-}
-
-
+};
 </script>
 
 <style lang="scss" scoped>

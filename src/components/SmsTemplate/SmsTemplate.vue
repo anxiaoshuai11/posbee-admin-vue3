@@ -2,22 +2,20 @@
     <div class="default-card" :class="cardClass">
         <div class="d-flex align-items-center mb-20" v-if="title">
             <LineTitle class="mr-20" :title="title"></LineTitle>
-            <b-form-checkbox v-show="showSwitch" v-model="switchChecked" v-permiss="$route.name" name="check-button" switch inline @change="switchChange">
-            </b-form-checkbox>
+            <b-form-checkbox v-show="showSwitch" v-model="switchChecked" v-permiss="$route.name" name="check-button" switch inline @change="switchChange"></b-form-checkbox>
         </div>
         <!--插槽-->
         <slot name="top"></slot>
-        <SmsEditor :defaultHTML="defaultHTML" @change="editorChangeFun" :variable="variableArr" :previewRemark="previewRemark">
-        </SmsEditor>
+        <SmsEditor :defaultHTML="defaultHTML" @change="editorChangeFun" :variable="variableArr" :previewRemark="previewRemark"></SmsEditor>
         <!--保存-->
         <b-button v-show="showSaveBtn" class="w-94 mt-32" variant="primary" @click="saveFun">
-            {{$t('save')}}
+            {{ $t('save') }}
         </b-button>
     </div>
 </template>
 
 <script>
-import SmsEditor from '@/components/SmsEditor/SmsEditor'
+import SmsEditor from '@/components/SmsEditor/SmsEditor';
 export default {
     components: {
         SmsEditor
@@ -100,67 +98,63 @@ export default {
             //餐厅地址
             { key: 'merchant_address', text: this.$t('restaurantAddress'), value: 'xxx' },
             //门店电话
-            { key: 'merchant_phone', text: this.$t('storePhone'), value: 'xxxxxxx' },
-
-        ]
+            { key: 'merchant_phone', text: this.$t('storePhone'), value: 'xxxxxxx' }
+        ];
         return {
             switchChecked: false,
             SMS: {},
             variableArr: []
-        }
+        };
     },
     computed: {
         cardClass() {
             if (this.noPadding) {
-                return ''
+                return '';
             }
             if (!this.showSaveBtn) {
-                return 'pl-40 pr-40 pl-xs-28 pr-xs-28'
+                return 'pl-40 pr-40 pl-xs-28 pr-xs-28';
             }
-            return 'p-40 p-xs-28'
-        },
+            return 'p-40 p-xs-28';
+        }
     },
     watch: {
         defaultVariable: {
             handler(newVal) {
-                this.variableArr = newVal?.map(item => {
-                    let obj = this.allVariable.find(obj => item === obj.key)
-                    return obj
-                })
+                this.variableArr = newVal?.map((item) => {
+                    let obj = this.allVariable.find((obj) => item === obj.key);
+                    return obj;
+                });
             },
             immediate: true
         },
         defaultSwitch: {
             handler(newVal) {
-                this.switchChecked = newVal
+                this.switchChecked = newVal;
             },
             immediate: true
         },
         SMS: {
             handler(newVal) {
-                this.$emit('change', newVal)
+                this.$emit('change', newVal);
             },
-            deep: true,
+            deep: true
         }
     },
     methods: {
         saveFun() {
-            if (this.$permissionIntercept(this.$route.name)) return
-            const { smsId, switchChecked } = this
-            this.$emit('saveBtn', { smsId, switchChecked, ...this.SMS })
+            if (this.$permissionIntercept(this.$route.name)) return;
+            const { smsId, switchChecked } = this;
+            this.$emit('saveBtn', { smsId, switchChecked, ...this.SMS });
         },
         editorChangeFun(val) {
-            this.SMS = val
+            this.SMS = val;
         },
         switchChange(val) {
-            if (this.$permissionIntercept(this.$route.name)) return
-            this.$emit('switchChange', { smsId: this.smsId, switch: val })
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$emit('switchChange', { smsId: this.smsId, switch: val });
         }
     }
-}
-
+};
 </script>
 
-<style>
-
-</style>
+<style></style>

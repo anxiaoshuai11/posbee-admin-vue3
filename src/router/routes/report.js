@@ -6,8 +6,8 @@ export default [
         meta: {
             resource: 'HOME',
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-        },
+            contentClass: 'bg-f5f5f5'
+        }
     },
     {
         path: '/report/sales-report',
@@ -15,7 +15,7 @@ export default [
         component: () => import('@/views/report/sale/sale-report/SaleReport.vue'),
         meta: {
             resource: 'product-recommend',
-            contentClass: 'bg-FAFAFA',
+            contentClass: 'bg-FAFAFA'
         }
     },
     {
@@ -24,7 +24,7 @@ export default [
         component: () => import('@/views/report/sale/sale-chart/SaleChart.vue'),
         meta: {
             resource: 'product-recommend',
-            contentClass: 'bg-FAFAFA',
+            contentClass: 'bg-FAFAFA'
         }
     },
     {
@@ -33,7 +33,7 @@ export default [
         component: () => import('@/views/report/menu/menu-leader/MenuLeader.vue'),
         meta: {
             resource: 'product-recommend',
-            contentClass: 'bg-FAFAFA',
+            contentClass: 'bg-FAFAFA'
         }
     },
     {
@@ -42,7 +42,7 @@ export default [
         component: () => import('@/views/report/menu/meal/MealAnalysis.vue'),
         meta: {
             resource: 'product-recommend',
-            contentClass: 'bg-FAFAFA',
+            contentClass: 'bg-FAFAFA'
         }
     },
     {
@@ -51,7 +51,7 @@ export default [
         component: () => import('@/views/report/menu/taste/TasteAnalysis.vue'),
         meta: {
             resource: 'product-recommend',
-            contentClass: 'bg-FAFAFA',
+            contentClass: 'bg-FAFAFA'
         }
     },
     {
@@ -60,7 +60,7 @@ export default [
         component: () => import('@/views/report/menu/sale-class/SaleClass.vue'),
         meta: {
             resource: 'product-recommend',
-            contentClass: 'bg-FAFAFA',
+            contentClass: 'bg-FAFAFA'
         }
     },
     {
@@ -69,7 +69,7 @@ export default [
         component: () => import('@/views/report/payment/pay-method/PayMethod.vue'),
         meta: {
             resource: 'product-recommend',
-            contentClass: 'bg-FAFAFA',
+            contentClass: 'bg-FAFAFA'
         }
     },
     {
@@ -78,7 +78,7 @@ export default [
         component: () => import('@/views/report/payment/card/CardReport.vue'),
         meta: {
             resource: 'product-recommend',
-            contentClass: 'bg-FAFAFA',
+            contentClass: 'bg-FAFAFA'
         }
     }
-]
+];

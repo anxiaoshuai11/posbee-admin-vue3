@@ -62,7 +62,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeCustom = `
 <template>
@@ -110,7 +110,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSize = `
 <template>
@@ -209,7 +209,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeStates = `
 <template>
@@ -258,7 +258,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeBasic = `
 <template>
@@ -311,7 +311,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codemultipleChoice = `
 <template>
@@ -379,7 +379,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeChangeNames = `
 <template>
@@ -414,7 +414,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeInlineStacked = `
 <template>
@@ -488,7 +488,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeIndeterminate = `
 <template>
@@ -543,4 +543,4 @@ export default {
   },
 }
 </script>
-`
+`;

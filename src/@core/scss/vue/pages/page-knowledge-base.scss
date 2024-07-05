@@ -2,22 +2,22 @@
 
 //list group circle active and focus
 .list-group-circle {
-  .list-group-item-action {
-    &:focus,
-    &:active {
-      background-color: transparent;
+    .list-group-item-action {
+        &:focus,
+        &:active {
+            background-color: transparent;
+        }
     }
-  }
 }
 
 //list group circle active and focus
 .question-content {
-  ul {
-    li {
-      a {
-        color: inherit;
-      }
-      margin-bottom: 1rem;
+    ul {
+        li {
+            a {
+                color: inherit;
+            }
+            margin-bottom: 1rem;
+        }
     }
-  }
 }

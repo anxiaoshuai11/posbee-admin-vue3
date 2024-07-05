@@ -10,9 +10,9 @@
     </div>
 </template>
 <script>
-import OnlineBaseSet from "./OnlineBaseSet.vue"
-import TabButton from '@/components/TabButtonBorder/TabButtonBorder.vue'
-import SMSSetting from "./SMS.vue"
+import OnlineBaseSet from './OnlineBaseSet.vue';
+import TabButton from '@/components/TabButtonBorder/TabButtonBorder.vue';
+import SMSSetting from './SMS.vue';
 export default {
     components: {
         OnlineBaseSet,
@@ -21,17 +21,14 @@ export default {
     },
     data() {
         return {
-            tabArr: [
-                { title: this.$t('baseSetting') },
-                { title: this.$t('onlineSMSSetting') },
-            ],
+            tabArr: [{ title: this.$t('baseSetting') }, { title: this.$t('onlineSMSSetting') }],
             tabIndex: 0
         };
     },
     methods: {
         changeTab(val) {
-            this.tabIndex = val
-        },
+            this.tabIndex = val;
+        }
     }
-}
+};
 </script>

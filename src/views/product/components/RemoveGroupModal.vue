@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="visible" :title="$t('remove')" :cancel-text="$t('cancel')" :confirm-text="$t('confirmBtn')" size="md" @confirm="$emit('confirm',{name,description})" @cancel="visible=false">
+    <Modal v-model="visible" :title="$t('remove')" :cancel-text="$t('cancel')" :confirm-text="$t('confirmBtn')" size="md" @confirm="$emit('confirm', { name, description })" @cancel="visible = false">
         <span>{{ langReplace($t('sureRemoveGroup'), menuName) }}</span>
     </Modal>
 </template>
@@ -14,8 +14,8 @@ export default {
     },
     data() {
         return {
-            visible: false,
+            visible: false
         };
-    },
+    }
 };
 </script>

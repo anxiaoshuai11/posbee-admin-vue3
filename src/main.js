@@ -76,12 +76,12 @@ Vue.use(Print);
 import * as VueGoogleMaps from 'vue2-google-maps';
 import { MessageBox } from 'element-ui';
 Vue.use(VueGoogleMaps, {
-  load: {
-    key: 'AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro',
-    libraries: 'places',
-    region: 'US',
-    language: 'en'
-  }
+    load: {
+        key: 'AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro',
+        libraries: 'places',
+        region: 'US',
+        language: 'en'
+    }
 });
 
 // Feather font icon - For form-wizard
@@ -97,11 +97,11 @@ require('@/assets/scss/style.scss');
 Vue.config.productionTip = false;
 // 安装全局事件总线
 new Vue({
-  router,
-  store,
-  i18n,
-  beforeCreate() {
-    Vue.prototype.$bus = this;
-  },
-  render: h => h(App)
+    router,
+    store,
+    i18n,
+    beforeCreate() {
+        Vue.prototype.$bus = this;
+    },
+    render: (h) => h(App)
 }).$mount('#app');

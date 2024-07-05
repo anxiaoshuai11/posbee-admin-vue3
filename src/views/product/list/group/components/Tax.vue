@@ -1,58 +1,61 @@
 <template>
     <div class="default-card mt-12 py-40" id="mealPriceTax">
-        <b-row class="px-40 mx-0  mb-28">
+        <b-row class="px-40 mx-0 mb-28">
             <b-col lg="8" md="8" sm="12" class="p-0">
                 <div class="color333 font-weight-bolder font-medium-4">{{ $t('tax') }}</div>
             </b-col>
-            <b-col  lg="4" md="4" sm="12" class="d-flex justify-content-end">
+            <b-col lg="4" md="4" sm="12" class="d-flex justify-content-end">
                 <b-button variant="outline-primary" @click="manageTaxFun">{{ $t('taxManager') }}</b-button>
             </b-col>
         </b-row>
-      
+
         <div class="px-40">{{ $t('inheritPraentTAX') }}</div>
         <div class="px-40 mt-20">
-            <b-form-radio v-for="item in inheritOptions" class="mb-20" v-model="taxForm.taxExtengEnable"
-                name="inherit-radios" :value="item.value" :key="item.value" @change="taxRadioChange">
+            <b-form-radio v-for="item in inheritOptions" class="mb-20" v-model="taxForm.taxExtengEnable" name="inherit-radios" :value="item.value" :key="item.value" @change="taxRadioChange">
                 <span>{{ item.text }}</span>
             </b-form-radio>
         </div>
         <div class="px-40 ml-40 d-flex flex-wrap bgFAFAFF pt-24 pb-8 pl-20 tax-extend">
-            <b-form-checkbox class="mr-28 mb-16" v-for="(item, index) in taxListMap" v-model="taxForm.taxIds"
-                :value="item.taxId" :key="index" @change="taxChangeFun" :disabled="taxForm.taxExtengEnable === 1">
-                <span>{{ item.taxName }} </span>
+            <b-form-checkbox
+                class="mr-28 mb-16"
+                v-for="(item, index) in taxListMap"
+                v-model="taxForm.taxIds"
+                :value="item.taxId"
+                :key="index"
+                @change="taxChangeFun"
+                :disabled="taxForm.taxExtengEnable === 1"
+            >
+                <span>{{ item.taxName }}</span>
                 <!--统一税-->
                 <span v-if="!item.isTaxExempt && item.type === 1">({{ formatBy100(item.taxRate) }}%)</span>
                 <!--按就餐方式区分-->
                 <span v-if="!item.isTaxExempt && item.type === 2">
-                    ( {{ $t('dine') }}: {{ formatBy100(item.dineInRate) }}%， {{ $t('pickupAndCar') }}:
-                    {{ formatBy100(item.pickupRate) }}%， {{ $t('delivery') }} :
+                    ( {{ $t('dine') }}: {{ formatBy100(item.dineInRate) }}%， {{ $t('pickupAndCar') }}: {{ formatBy100(item.pickupRate) }}%， {{ $t('delivery') }} :
                     {{ formatBy100(item.deliveryRate) }}%)
                 </span>
             </b-form-checkbox>
         </div>
         <PswAuthModal ref="PswAuthModal" @onSuccess="checkSuccessFun"></PswAuthModal>
-
     </div>
 </template>
 
 <script>
-import { paymant_setting_tax } from '@/api/modules/product'
-import { mapState } from 'vuex'
-import i18n from '@/libs/i18n'
-
+import { paymant_setting_tax } from '@/api/modules/product';
+import { mapState } from 'vuex';
+import i18n from '@/libs/i18n';
 
 export default {
     props: {
         initData: {
             type: Object,
-            default: () => { }
+            default: () => {}
         }
     },
     data() {
         this.inheritOptions = [
             { text: i18n.t('yes'), value: 1 },
-            { text: i18n.t('configuration'), value: 0 },
-        ]
+            { text: i18n.t('configuration'), value: 0 }
+        ];
         return {
             taxForm: {
                 //继承父级税收设置
@@ -63,62 +66,62 @@ export default {
             taxListMap: [],
             taxType: '',
             curIdS: []
-        }
+        };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('taxList', ['actionPopup']),
         //免税的id
         isTaxExemptId() {
-            let obj = this.taxListMap.find(item => item.isTaxExempt === 1)
-            return obj ? obj.taxId : null
+            let obj = this.taxListMap.find((item) => item.isTaxExempt === 1);
+            return obj ? obj.taxId : null;
         }
     },
     watch: {
         initData(newVal) {
             if (!newVal.name) {
-                return
+                return;
             }
-            this.taxForm.taxExtengEnable = newVal.taxExtengEnable
-            let list = newVal.taxList?.filter(item => item.isChange)
-            this.taxForm.taxIds = list.map(item => {
-                return item.taxId
-            })
-            this.curIdS = JSON.parse(JSON.stringify(this.taxForm.taxIds))
+            this.taxForm.taxExtengEnable = newVal.taxExtengEnable;
+            let list = newVal.taxList?.filter((item) => item.isChange);
+            this.taxForm.taxIds = list.map((item) => {
+                return item.taxId;
+            });
+            this.curIdS = JSON.parse(JSON.stringify(this.taxForm.taxIds));
         },
         'actionPopup.visible'(newVal) {
             if (!newVal) {
-                this.taxListMapFun()
+                this.taxListMapFun();
             }
-        },
+        }
     },
     methods: {
         resetData() {
-            Object.assign(this.$data, this.$options.data())
-            this.taxListMapFun()
+            Object.assign(this.$data, this.$options.data());
+            this.taxListMapFun();
         },
         taxListMapFun() {
             paymant_setting_tax({
                 merchantId: this.merchantDetail.merchantId
-            }).then(res => {
-                this.taxType = res.taxType
-                this.taxListMap = res.taxListMap[res.taxType] || []
-            })
+            }).then((res) => {
+                this.taxType = res.taxType;
+                this.taxListMap = res.taxListMap[res.taxType] || [];
+            });
         },
         taxChangeFun(val) {
             if (val[val.length - 1] === this.isTaxExemptId) {
-                this.taxForm.taxIds = [this.isTaxExemptId]
+                this.taxForm.taxIds = [this.isTaxExemptId];
             } else {
-                this.taxForm.taxIds = val.filter(item => item !== this.isTaxExemptId)
+                this.taxForm.taxIds = val.filter((item) => item !== this.isTaxExemptId);
             }
         },
-        taxRadioChange(val){
-            if(val === 1){
-                this.$set(this.taxForm, 'taxIds', this.curIdS)
+        taxRadioChange(val) {
+            if (val === 1) {
+                this.$set(this.taxForm, 'taxIds', this.curIdS);
             }
         },
         manageTaxFun() {
-            this.$refs.PswAuthModal.visible = true
+            this.$refs.PswAuthModal.visible = true;
         },
         checkSuccessFun(val) {
             if (val) {
@@ -126,12 +129,11 @@ export default {
                     visible: true,
                     verifyCode: val,
                     taxType: this.taxType
-                })
+                });
             }
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

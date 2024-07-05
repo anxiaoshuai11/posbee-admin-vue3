@@ -1,108 +1,108 @@
 <template>
-  <div class="filter-search" :class="selectionShow || showContent ? 'fixedIt' : ''">
-    <!-- pc -->
-    <el-form inline label-position="top" label-width="140px" class="pc-filter">
-      <el-form-item :label="$t('dayTime')" class="formItemNone">
-        <ShortcutDatePicker ref="shortcutDatePicker" :shortValue.sync="searchParams.shortValue" :date-picker.sync="searchParams.datePicker" :shortcuts="searchParams.shortcuts" />
-      </el-form-item>
-      <template v-for="(item, idx) in searchParams.normalInputList">
-        <el-form-item :label="$t(item.label)" :key="idx" class="formItemNone">
-          <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
-        </el-form-item>
-      </template>
-      <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
-        <el-select class="mb-16 w-full" v-model="searchParams.orderWay" multiple collapse-tags @change="changeOrderWay">
-          <el-option v-for="item in orderWayList" :key="item.id" :label="item.label" :value="item.id"> </el-option>
-        </el-select>
-      </el-form-item>
-      <el-form-item :label="$t('eatWay')" class="formItemNone">
-        <el-select class="mb-16 w-full" v-model="searchParams.mealType" multiple collapse-tags @change="changeMealType">
-          <el-option v-for="item in mealTypeOPtions" :key="item.value" :label="item.label" :value="item.value"> </el-option>
-        </el-select>
-      </el-form-item>
-      <el-form-item class="search-box">
-        <!--查询-->
-        <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-24" @click="$emit('search')">
-          {{ $t('query') }}
-        </b-button>
-        <!--重置-->
-        <b-button class="resetBtn cancel-btn ml-16 px-24" @click="$emit('reset')" variant="outline-primary">
-          {{ $t('reset') }}
-        </b-button>
-      </el-form-item>
-    </el-form>
-
-    <!-- mobile -->
-    <div class="mobile-filter">
-      <div class="filter-collapse">
-        <div
-          :style="selectionShow ? 'color: #695AFF' : ''"
-          @click="
-            selectionShow = !selectionShow;
-            showContent = false;
-          "
-        >
-          {{ $t('filterMobile') }}
-          <van-icon v-show="!selectionShow" name="arrow-up" color="#B9B9C3" />
-          <van-icon v-show="selectionShow" name="arrow-down" color="#B9B9C3" />
-        </div>
-        <div
-          v-if="$slots.selection"
-          :style="showContent ? 'color: #695AFF' : ''"
-          @click="
-            showContent = !showContent;
-            selectionShow = false;
-          "
-        >
-          {{ $t('showContentMobile') }}
-          <van-icon v-show="!showContent" name="arrow-up" color="#B9B9C3" />
-          <van-icon v-show="showContent" name="arrow-down" color="#B9B9C3" />
-        </div>
-      </div>
-      <!-- 弹窗  -->
-      <div v-show="selectionShow || showContent">
-        <!-- 条件筛选 -->
-        <div class="filter-open" v-show="selectionShow">
-          <el-form label-position="left" label-width="140px">
-            <!-- 移动端时间组件 -->
-            <ShortcutDatePoickerMobile ref="pickerMobile" :date-picker.sync="searchParams.datePicker" :shortcuts="searchParams.shortcuts" @updateTime="updateDatePicker" />
+    <div class="filter-search" :class="selectionShow || showContent ? 'fixedIt' : ''">
+        <!-- pc -->
+        <el-form inline label-position="top" label-width="140px" class="pc-filter">
+            <el-form-item :label="$t('dayTime')" class="formItemNone">
+                <ShortcutDatePicker ref="shortcutDatePicker" :shortValue.sync="searchParams.shortValue" :date-picker.sync="searchParams.datePicker" :shortcuts="searchParams.shortcuts" />
+            </el-form-item>
             <template v-for="(item, idx) in searchParams.normalInputList">
-              <el-form-item :label="$t(item.label)" :key="idx" class="formItemNone">
-                <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
-              </el-form-item>
+                <el-form-item :label="$t(item.label)" :key="idx" class="formItemNone">
+                    <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
+                </el-form-item>
             </template>
             <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
-              <SelectMobile v-model="searchParams.orderWay" multiple :list="orderWayList" />
+                <el-select class="mb-16 w-full" v-model="searchParams.orderWay" multiple collapse-tags @change="changeOrderWay">
+                    <el-option v-for="item in orderWayList" :key="item.id" :label="item.label" :value="item.id"></el-option>
+                </el-select>
             </el-form-item>
-            <el-form-item :label="$t('eatWay')" class="mt-12">
-              <SelectMobile v-model="searchParams.mealType" multiple :list="mealTypeOPtions" valueKey="value" />
+            <el-form-item :label="$t('eatWay')" class="formItemNone">
+                <el-select class="mb-16 w-full" v-model="searchParams.mealType" multiple collapse-tags @change="changeMealType">
+                    <el-option v-for="item in mealTypeOPtions" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                </el-select>
             </el-form-item>
-          </el-form>
+            <el-form-item class="search-box">
+                <!--查询-->
+                <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-24" @click="$emit('search')">
+                    {{ $t('query') }}
+                </b-button>
+                <!--重置-->
+                <b-button class="resetBtn cancel-btn ml-16 px-24" @click="$emit('reset')" variant="outline-primary">
+                    {{ $t('reset') }}
+                </b-button>
+            </el-form-item>
+        </el-form>
+
+        <!-- mobile -->
+        <div class="mobile-filter">
+            <div class="filter-collapse">
+                <div
+                    :style="selectionShow ? 'color: #695AFF' : ''"
+                    @click="
+                        selectionShow = !selectionShow;
+                        showContent = false;
+                    "
+                >
+                    {{ $t('filterMobile') }}
+                    <van-icon v-show="!selectionShow" name="arrow-up" color="#B9B9C3" />
+                    <van-icon v-show="selectionShow" name="arrow-down" color="#B9B9C3" />
+                </div>
+                <div
+                    v-if="$slots.selection"
+                    :style="showContent ? 'color: #695AFF' : ''"
+                    @click="
+                        showContent = !showContent;
+                        selectionShow = false;
+                    "
+                >
+                    {{ $t('showContentMobile') }}
+                    <van-icon v-show="!showContent" name="arrow-up" color="#B9B9C3" />
+                    <van-icon v-show="showContent" name="arrow-down" color="#B9B9C3" />
+                </div>
+            </div>
+            <!-- 弹窗  -->
+            <div v-show="selectionShow || showContent">
+                <!-- 条件筛选 -->
+                <div class="filter-open" v-show="selectionShow">
+                    <el-form label-position="left" label-width="140px">
+                        <!-- 移动端时间组件 -->
+                        <ShortcutDatePoickerMobile ref="pickerMobile" :date-picker.sync="searchParams.datePicker" :shortcuts="searchParams.shortcuts" @updateTime="updateDatePicker" />
+                        <template v-for="(item, idx) in searchParams.normalInputList">
+                            <el-form-item :label="$t(item.label)" :key="idx" class="formItemNone">
+                                <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
+                            </el-form-item>
+                        </template>
+                        <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
+                            <SelectMobile v-model="searchParams.orderWay" multiple :list="orderWayList" />
+                        </el-form-item>
+                        <el-form-item :label="$t('eatWay')" class="mt-12">
+                            <SelectMobile v-model="searchParams.mealType" multiple :list="mealTypeOPtions" valueKey="value" />
+                        </el-form-item>
+                    </el-form>
+                </div>
+                <!-- 显示内容 -->
+                <div class="filter-open" style="padding: 0" v-show="showContent">
+                    <slot name="selection"></slot>
+                </div>
+                <div class="footer-btn">
+                    <div @click="$emit('reset')" class="btns">{{ $t('reset') }}</div>
+                    <div
+                        style="background-color: #695aff"
+                        @click="
+                            $refs.pickerMobile.updateTime();
+                            $emit('search');
+                            selectionShow = false;
+                            showContent = false;
+                        "
+                        class="btns"
+                    >
+                        {{ $t('query') }}
+                    </div>
+                </div>
+            </div>
         </div>
-        <!-- 显示内容 -->
-        <div class="filter-open" style="padding: 0" v-show="showContent">
-          <slot name="selection"></slot>
-        </div>
-        <div class="footer-btn">
-          <div @click="$emit('reset')" class="btns">{{ $t('reset') }}</div>
-          <div
-            style="background-color: #695aff"
-            @click="
-              $refs.pickerMobile.updateTime();
-              $emit('search');
-              selectionShow = false;
-              showContent = false;
-            "
-            class="btns"
-          >
-            {{ $t('query') }}
-          </div>
-        </div>
-      </div>
+        <!-- mask -->
+        <div class="mask" v-show="selectionShow || showContent" @click="closeDialog"></div>
     </div>
-    <!-- mask -->
-    <div class="mask" v-show="selectionShow || showContent" @click="closeDialog"></div>
-  </div>
 </template>
 <script>
 import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue';
@@ -110,7 +110,7 @@ import ShortcutDatePoickerMobile from './ShortcutDatePoickerMobile.vue';
 import SelectMobile from '@/components/SelectMobile/SelectMobile.vue';
 import { mapGetters } from 'vuex';
 export default {
-  /*
+    /*
         searchParams : {
              shortValue : 0  //时间左侧索引，
              shortcuts: []//时间左侧select内容
@@ -120,136 +120,136 @@ export default {
              normalInputList： [] //输入框列表
         }
         */
-  props: {
-    searchParams: {
-      type: Object,
-      default: {}
+    props: {
+        searchParams: {
+            type: Object,
+            default: {}
+        }
+    },
+    components: {
+        ShortcutDatePicker,
+        ShortcutDatePoickerMobile,
+        SelectMobile
+    },
+    data() {
+        return {
+            //就餐方式 orderType
+            mealTypeOPtions: [
+                { label: this.$t('all'), value: '' },
+                { label: this.$t('dine'), value: '1' }, // 堂食
+                { label: this.$t('delivery'), value: '2' }, // 自营外卖
+                { label: this.$t('pickup'), value: '3' }, // 门店自提
+                { label: this.$t('carPickUp'), value: '4' }, // 车道自提
+                { label: this.$t('walkIn'), value: '5' } //来取
+            ],
+            // 点餐渠道
+            orderWayList: [
+                { id: '', label: this.$t('all'), name: this.$t('all'), disabled: false },
+                { id: 1, label: this.$t('onlineOrder'), name: this.$t('onlineOrder'), disabled: false },
+                { id: 2, label: 'POS', name: 'POS', disabled: false },
+                { id: 3, label: 'Kiosk', name: 'Kiosk', disabled: false }
+            ],
+            selectionShow: false,
+            showContent: false
+        };
+    },
+    methods: {
+        changeMealType(val) {
+            this.searchParams.mealType = val[val.length - 1] ? this.searchParams.mealType.filter((item) => item) : [''];
+        },
+        changeOrderWay(val) {
+            this.searchParams.orderWay = val[val.length - 1] ? this.searchParams.orderWay.filter((item) => item) : [''];
+        },
+        updateDatePicker(time) {
+            this.searchParams.datePicker = time;
+        },
+        closeDialog() {
+            this.selectionShow = false;
+            this.showContent = false;
+        }
     }
-  },
-  components: {
-    ShortcutDatePicker,
-    ShortcutDatePoickerMobile,
-    SelectMobile
-  },
-  data() {
-    return {
-      //就餐方式 orderType
-      mealTypeOPtions: [
-        { label: this.$t('all'), value: '' },
-        { label: this.$t('dine'), value: '1' }, // 堂食
-        { label: this.$t('delivery'), value: '2' }, // 自营外卖
-        { label: this.$t('pickup'), value: '3' }, // 门店自提
-        { label: this.$t('carPickUp'), value: '4' }, // 车道自提
-        { label: this.$t('walkIn'), value: '5' } //来取
-      ],
-      // 点餐渠道
-      orderWayList: [
-        { id: '', label: this.$t('all'), name: this.$t('all'), disabled: false },
-        { id: 1, label: this.$t('onlineOrder'), name: this.$t('onlineOrder'), disabled: false },
-        { id: 2, label: 'POS', name: 'POS', disabled: false },
-        { id: 3, label: 'Kiosk', name: 'Kiosk', disabled: false }
-      ],
-      selectionShow: false,
-      showContent: false
-    };
-  },
-  methods: {
-    changeMealType(val) {
-      this.searchParams.mealType = val[val.length - 1] ? this.searchParams.mealType.filter(item => item) : [''];
-    },
-    changeOrderWay(val) {
-      this.searchParams.orderWay = val[val.length - 1] ? this.searchParams.orderWay.filter(item => item) : [''];
-    },
-    updateDatePicker(time) {
-      this.searchParams.datePicker = time;
-    },
-    closeDialog() {
-      this.selectionShow = false;
-      this.showContent = false;
-    }
-  }
 };
 </script>
 <style scoped lang="scss">
 .filter-search {
-  padding: 0 40px;
+    padding: 0 40px;
 }
 .poper-scrollbar-show {
-  .el-scrollbar {
-    > .el-scrollbar_bar.is-vertical {
-      display: block !important;
+    .el-scrollbar {
+        > .el-scrollbar_bar.is-vertical {
+            display: block !important;
+        }
     }
-  }
 }
 .formItemNone {
-  margin-bottom: 0 !important;
-  ::v-deep .el-form-item__label {
-    padding: 0 !important;
     margin-bottom: 0 !important;
-  }
+    ::v-deep .el-form-item__label {
+        padding: 0 !important;
+        margin-bottom: 0 !important;
+    }
 }
 .search-box {
-  margin-top: 37px;
+    margin-top: 37px;
 }
 .mobile-filter {
-  display: none;
+    display: none;
 }
 @media screen and (max-width: 576px) {
-  .pc-filter {
-    display: none;
-  }
-  .mobile-filter {
-    display: block;
-  }
-  .filter-search {
-    padding: 1.6667rem 0;
-  }
-  .fixedIt {
-    position: fixed;
-    width: 100%;
-    background: #fff;
-    z-index: 10;
-  }
-  .formItemNone {
-    margin-right: 0 !important;
-  }
-  .selectOption {
-    height: 50px !important;
-    line-height: 50px !important;
-  }
-  .search-box {
-    margin: 0;
-    display: flex;
-    justify-content: center;
-  }
-  .filter-collapse {
-    display: flex;
-    justify-content: space-between;
-    padding: 0 1.25rem;
-  }
-  .filter-open {
-    margin-top: 2.0833rem;
-    padding: 0 1.25rem;
-  }
-  .footer-btn {
-    display: flex;
-    align-items: flex-end;
-    .btns {
-      width: 50%;
-      height: 48px;
-      background-color: #333333;
-      color: #fff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    .pc-filter {
+        display: none;
     }
-  }
-  .mask {
-    width: 100%;
-    height: 100%;
-    position: fixed;
-    background: rgba($color: #000000, $alpha: 0.5);
-    z-index: 10;
-  }
+    .mobile-filter {
+        display: block;
+    }
+    .filter-search {
+        padding: 1.6667rem 0;
+    }
+    .fixedIt {
+        position: fixed;
+        width: 100%;
+        background: #fff;
+        z-index: 10;
+    }
+    .formItemNone {
+        margin-right: 0 !important;
+    }
+    .selectOption {
+        height: 50px !important;
+        line-height: 50px !important;
+    }
+    .search-box {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+    }
+    .filter-collapse {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 1.25rem;
+    }
+    .filter-open {
+        margin-top: 2.0833rem;
+        padding: 0 1.25rem;
+    }
+    .footer-btn {
+        display: flex;
+        align-items: flex-end;
+        .btns {
+            width: 50%;
+            height: 48px;
+            background-color: #333333;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+    .mask {
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        background: rgba($color: #000000, $alpha: 0.5);
+        z-index: 10;
+    }
 }
 </style>

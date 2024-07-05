@@ -3,7 +3,7 @@
         <div>
             <transition name="group-fade" @after-leave="showSearch = true">
                 <div class="w-100 group-title d-flex justify-content-between" v-if="showGroup">
-                    {{ $t("group") }}({{ groups.length }})
+                    {{ $t('group') }}({{ groups.length }})
                     <div class="group-icons d-flex align-items-center">
                         <feather-icon icon="SearchIcon" size="20" class="cursor-pointer" style="color: #4f4f4f" @click="showGroup = false" />
                         <feather-icon icon="ListIcon" class="cursor-pointer" size="20" @click="$refs.groupSortModal.visible = true" style="color: #4f4f4f" />
@@ -26,38 +26,62 @@
             <div v-show="searchGroupName" class="search-results">{{ $t('searchResults') }}</div>
             <div class="scroll">
                 <div v-for="group in groups" :key="group.menuId">
-                    <div :class="activeGroupId === group.menuId && 'active-group-item'" class="w-100 cursor-pointer" :style="{ pointerEvents: group.childMenuList.length === 0 ? 'auto' : 'none' }" @click="$emit('updateActiveGroup', group)">
+                    <div
+                        :class="activeGroupId === group.menuId && 'active-group-item'"
+                        class="w-100 cursor-pointer"
+                        :style="{ pointerEvents: group.childMenuList.length === 0 ? 'auto' : 'none' }"
+                        @click="$emit('updateActiveGroup', group)"
+                    >
                         <div class="group-item d-flex justify-content-between">
                             <div class="d-flex align-items-center" style="gap: 12px">
-                                <div v-show="group.childMenuList.length" style="pointerEvents:auto" class="triangle" :class="group.expand && 'triangle-expand'" @click.stop="group.expand = !group.expand" />
+                                <div
+                                    v-show="group.childMenuList.length"
+                                    style="pointerevents: auto"
+                                    class="triangle"
+                                    :class="group.expand && 'triangle-expand'"
+                                    @click.stop="group.expand = !group.expand"
+                                />
                                 <div v-show="!group.childMenuList.length" style="width: 10px" />
                                 {{ group.name }} ({{ group.mealNum }})
                             </div>
-                            <MoreIconDropdown v-if="group.groupType === 2" :style="{pointerEvents:'auto'}" @rename="renameGroup(group)" :showEditIcon="false" :showAddIcon="false" :showDelIcon="false" />
-                            <MoreIconDropdown v-else :style="{pointerEvents:'auto'}" @edit="fristEditGroup(group)" @add="openSecondAddGroup(group.name,group.level,group.menuId)" @delete="deleteGroup(group.menuId,group.name)" :showRenameIcon="false" :showAddIcon="menuType === 1 || menuType === 3" />
+                            <MoreIconDropdown
+                                v-if="group.groupType === 2"
+                                :style="{ pointerEvents: 'auto' }"
+                                @rename="renameGroup(group)"
+                                :showEditIcon="false"
+                                :showAddIcon="false"
+                                :showDelIcon="false"
+                            />
+                            <MoreIconDropdown
+                                v-else
+                                :style="{ pointerEvents: 'auto' }"
+                                @edit="fristEditGroup(group)"
+                                @add="openSecondAddGroup(group.name, group.level, group.menuId)"
+                                @delete="deleteGroup(group.menuId, group.name)"
+                                :showRenameIcon="false"
+                                :showAddIcon="menuType === 1 || menuType === 3"
+                            />
                         </div>
                     </div>
                     <div v-show="group.expand" v-for="child in group.childMenuList" :key="child.menuId">
-                        <div :class="
-                            activeGroupId === child.menuId && 'active-group-item'
-                        " class="w-100 cursor-pointer" @click="$emit('updateActiveGroup', child)">
-                            <div class="group-child-item d-flex justify-content-between" :style="{
-                                backgroundColor:
-                                activeGroupId === child.menuId
-                                        ? 'transparent'
-                                        : '#FAFAFA',
-                            }">
+                        <div :class="activeGroupId === child.menuId && 'active-group-item'" class="w-100 cursor-pointer" @click="$emit('updateActiveGroup', child)">
+                            <div
+                                class="group-child-item d-flex justify-content-between"
+                                :style="{
+                                    backgroundColor: activeGroupId === child.menuId ? 'transparent' : '#FAFAFA'
+                                }"
+                            >
                                 {{ child.name }}({{ child.mealNum }})
-                                <MoreIconDropdown @edit="secondEditGroup(group.name,child)" @delete="deleteGroup(child.menuId,child.name)" :showRenameIcon="false" :showAddIcon="false" />
+                                <MoreIconDropdown @edit="secondEditGroup(group.name, child)" @delete="deleteGroup(child.menuId, child.name)" :showRenameIcon="false" :showAddIcon="false" />
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <b-button v-show="!searchGroupName" variant="outline-primary" class="addBtn" @click="openFirstAddGroup(1,activeMenuId)">
+        <b-button v-show="!searchGroupName" variant="outline-primary" class="addBtn" @click="openFirstAddGroup(1, activeMenuId)">
             <feather-icon icon="PlusIcon" size="16" style="color: #7367f0" />
-            {{ $t("addGroup") }}
+            {{ $t('addGroup') }}
         </b-button>
         <!-- 新建/编辑分组 -->
         <AddGroup ref="addGroup" :title="popTitle" :groupTitle="groupTitle" :desTitle="desTitle" :isChild="isChild" :groupInfo="groupInfo" @confirm="submit" />
@@ -71,14 +95,14 @@
 </template>
 
 <script>
-import { menu_create, menu_others_update, menu_others_remove, menu_others_detail } from '@/api/modules/product.js'
-import MoreIconDropdown from "@/views/product/components/MoreIconDropdown.vue";
-import AddGroup from "@/views/product/components/AddGroup.vue";
-import GroupSortModal from "@/views/product/components/GroupSortModal.vue";
-import RemoveGroupModal from "@/views/product/components/RemoveGroupModal.vue";
-import RenameModal from "@/views/product/components/RenameModal.vue";
-import cloneDeep from "lodash/cloneDeep";
-import { mapState } from 'vuex'
+import { menu_create, menu_others_update, menu_others_remove, menu_others_detail } from '@/api/modules/product.js';
+import MoreIconDropdown from '@/views/product/components/MoreIconDropdown.vue';
+import AddGroup from '@/views/product/components/AddGroup.vue';
+import GroupSortModal from '@/views/product/components/GroupSortModal.vue';
+import RemoveGroupModal from '@/views/product/components/RemoveGroupModal.vue';
+import RenameModal from '@/views/product/components/RenameModal.vue';
+import cloneDeep from 'lodash/cloneDeep';
+import { mapState } from 'vuex';
 export default {
     components: {
         GroupSortModal,
@@ -90,7 +114,7 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('menuList', ['groupsList', 'menuType', 'activeGroupId', 'activeMenuId']),
-        ...mapState('mealList', ['mealKeyword']),
+        ...mapState('mealList', ['mealKeyword'])
     },
     data() {
         return {
@@ -108,189 +132,195 @@ export default {
             popTitle: this.$t('createdCategory'),
             groupTitle: this.$t('groupName'),
             desTitle: this.$t('groupDes'),
-            isChild: false,
+            isChild: false
         };
     },
     watch: {
         showSearch: {
             handler(newVal) {
-                this.$store.commit('menuList/SET_SHOW_SEARCH', newVal)
+                this.$store.commit('menuList/SET_SHOW_SEARCH', newVal);
             }
         },
         searchGroupName: {
             handler(newVal) {
-                this.$store.commit('menuList/SET_SEARCH_GROUP_NAME', newVal)
-                this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null)
-                this.$store.dispatch('menuList/getGroupsList')
+                this.$store.commit('menuList/SET_SEARCH_GROUP_NAME', newVal);
+                this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null);
+                this.$store.dispatch('menuList/getGroupsList');
             }
         },
         groupsList: {
             handler(newVal) {
                 const list = cloneDeep(newVal);
-                this.groups = this.addProps(list, 1) || []
+                this.groups = this.addProps(list, 1) || [];
                 if (this.activeGroupId === null) {
-                    const hasChild = this.groups[0]?.childMenuList.length > 0
-                    const group = hasChild ? this.groups[0].childMenuList[0] : this.groups[0]
-                    this.$emit('updateActiveGroup', group)
+                    const hasChild = this.groups[0]?.childMenuList.length > 0;
+                    const group = hasChild ? this.groups[0].childMenuList[0] : this.groups[0];
+                    this.$emit('updateActiveGroup', group);
                 } else {
-                    const group = this.getMenuItem(this.groups)
-                    this.$emit('updateActiveGroup', group)
+                    const group = this.getMenuItem(this.groups);
+                    this.$emit('updateActiveGroup', group);
                 }
-                this.totalMenus = 0
-                this.countMenus(list)
+                this.totalMenus = 0;
+                this.countMenus(list);
             },
             deep: true,
             immediate: true
-        },
+        }
     },
     beforeDestroy() {
-        this.$store.commit('menuList/SET_GROUPS_LIST', [])
+        this.$store.commit('menuList/SET_GROUPS_LIST', []);
     },
     methods: {
         submit(form, type) {
             if (type === 1) {
-                this.createGroup(form)
+                this.createGroup(form);
             } else if (type === 2) {
-                this.editGroup(form)
+                this.editGroup(form);
             }
         },
         //添加分组
         createGroup(obj) {
             const params = {
                 merchantId: this.merchantDetail.merchantId,
-                menuType: this.menuType,//1店内菜单 2店内菜单LH 3线上菜单 4线上LH
+                menuType: this.menuType, //1店内菜单 2店内菜单LH 3线上菜单 4线上LH
                 name: obj.name,
                 description: obj.description,
                 level: this.level,
                 pid: this.pid
-            }
-            menu_create(params).then(() => {
-                this.$message.success()
-                this.$store.dispatch('menuList/getGroupsList')
-                this.$refs.addGroup.cancel()
-            }).catch((error) => {
-                console.log(error.msg);
-                this.$refs.addGroup.cancel()
-            })
+            };
+            menu_create(params)
+                .then(() => {
+                    this.$message.success();
+                    this.$store.dispatch('menuList/getGroupsList');
+                    this.$refs.addGroup.cancel();
+                })
+                .catch((error) => {
+                    console.log(error.msg);
+                    this.$refs.addGroup.cancel();
+                });
         },
         //编辑分组
         editGroup(obj) {
-            if (obj.name === '') return
+            if (obj.name === '') return;
             const params = {
                 merchantId: this.merchantDetail.merchantId,
-                menuType: this.menuType,//1店内菜单 2店内菜单LH 3线上菜单 4线上LH
+                menuType: this.menuType, //1店内菜单 2店内菜单LH 3线上菜单 4线上LH
                 menuId: this.menuId,
                 name: obj.name,
                 description: obj.description,
-                level: this.level,
-            }
-            menu_others_update(params).then(() => {
-                this.$message.success()
-                this.$store.dispatch('menuList/getGroupsList')
-                this.$refs.addGroup.cancel()
-                this.$refs.renameModal.visible = false
-            }).catch((error) => {
-                console.log(error.msg);
-                this.$refs.addGroup.cancel()
-                this.$refs.renameModal.visible = false
-            })
+                level: this.level
+            };
+            menu_others_update(params)
+                .then(() => {
+                    this.$message.success();
+                    this.$store.dispatch('menuList/getGroupsList');
+                    this.$refs.addGroup.cancel();
+                    this.$refs.renameModal.visible = false;
+                })
+                .catch((error) => {
+                    console.log(error.msg);
+                    this.$refs.addGroup.cancel();
+                    this.$refs.renameModal.visible = false;
+                });
         },
         //移除菜单（分组）
         async removeMenu() {
             const params = {
                 merchantId: this.merchantDetail.merchantId,
-                menuType: this.menuType,//1店内菜单 2店内菜单LH 3线上菜单 4线上LH
+                menuType: this.menuType, //1店内菜单 2店内菜单LH 3线上菜单 4线上LH
                 menuId: this.menuId
-            }
-            menu_others_remove(params).then(() => {
-                if (this.menuId === this.activeGroupId) this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null)
-                this.$message.success()
-                this.$store.dispatch('menuList/getGroupsList')
-                this.$refs.removeGroupModal.visible = false
-            }).catch((error) => {
-                console.log(error.msg);
-                this.$refs.removeGroupModal.visible = false
-            })
+            };
+            menu_others_remove(params)
+                .then(() => {
+                    if (this.menuId === this.activeGroupId) this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null);
+                    this.$message.success();
+                    this.$store.dispatch('menuList/getGroupsList');
+                    this.$refs.removeGroupModal.visible = false;
+                })
+                .catch((error) => {
+                    console.log(error.msg);
+                    this.$refs.removeGroupModal.visible = false;
+                });
         },
         //获取单个菜单详情
         async groupDetail() {
             const params = {
                 menuId: this.menuId,
                 menuType: this.menuType,
-                merchantId: this.merchantDetail.merchantId,
-            }
-            const { name, description, menuId } = await menu_others_detail(params)
-            this.groupInfo = { name, description, menuId }
+                merchantId: this.merchantDetail.merchantId
+            };
+            const { name, description, menuId } = await menu_others_detail(params);
+            this.groupInfo = { name, description, menuId };
         },
         //打开添加一级分组框
         openFirstAddGroup(level, pid) {
-            this.groupInfo = {}
-            this.level = level
-            this.pid = pid
-            this.popTitle = this.$t('createdCategory')
-            this.groupTitle = this.$t('groupName')
-            this.desTitle = this.$t('groupDes')
-            this.isChild = false
-            this.$refs.addGroup.visible = true
+            this.groupInfo = {};
+            this.level = level;
+            this.pid = pid;
+            this.popTitle = this.$t('createdCategory');
+            this.groupTitle = this.$t('groupName');
+            this.desTitle = this.$t('groupDes');
+            this.isChild = false;
+            this.$refs.addGroup.visible = true;
         },
         //打开添加二级分组框
         openSecondAddGroup(name, level, pid) {
-            this.groupInfo = {}
-            this.level = level + 1
-            this.pid = pid
-            this.popTitle = this.$t('addChildGroup')
-            this.groupTitle = this.$t('groupChildName')
-            this.desTitle = this.$t('groupChildDes')
-            this.isChild = true
-            this.$refs.addGroup.visible = true
-            this.$store.commit('menuList/SET_PARENT_GROUP_NAME', name)
+            this.groupInfo = {};
+            this.level = level + 1;
+            this.pid = pid;
+            this.popTitle = this.$t('addChildGroup');
+            this.groupTitle = this.$t('groupChildName');
+            this.desTitle = this.$t('groupChildDes');
+            this.isChild = true;
+            this.$refs.addGroup.visible = true;
+            this.$store.commit('menuList/SET_PARENT_GROUP_NAME', name);
         },
         //打开一级编辑分组框
         fristEditGroup(group) {
-            this.popTitle = this.$t('editCategory')
-            this.groupTitle = this.$t('groupName')
-            this.desTitle = this.$t('groupDes')
-            this.isChild = false
-            this.openAddGroup(group)
+            this.popTitle = this.$t('editCategory');
+            this.groupTitle = this.$t('groupName');
+            this.desTitle = this.$t('groupDes');
+            this.isChild = false;
+            this.openAddGroup(group);
         },
         //打开二级编辑分组框
         secondEditGroup(parentName, group) {
-            this.popTitle = this.$t('editCategory')
-            this.groupTitle = this.$t('groupChildName')
-            this.desTitle = this.$t('groupChildDes')
-            this.isChild = true
-            this.$store.commit('menuList/SET_PARENT_GROUP_NAME', parentName)
-            this.openAddGroup(group)
+            this.popTitle = this.$t('editCategory');
+            this.groupTitle = this.$t('groupChildName');
+            this.desTitle = this.$t('groupChildDes');
+            this.isChild = true;
+            this.$store.commit('menuList/SET_PARENT_GROUP_NAME', parentName);
+            this.openAddGroup(group);
         },
         //打开分组框
         openAddGroup(group) {
-            this.menuId = group.menuId
-            this.groupDetail()
-            this.$refs.addGroup.visible = true
+            this.menuId = group.menuId;
+            this.groupDetail();
+            this.$refs.addGroup.visible = true;
         },
         //重命名
         renameGroup(group) {
-            this.menuId = group.menuId
-            this.groupDetail()
-            this.$refs.renameModal.visible = true
+            this.menuId = group.menuId;
+            this.groupDetail();
+            this.$refs.renameModal.visible = true;
         },
         //打开确认删除分组框
         deleteGroup(menuId, menuName) {
-            this.menuId = menuId
-            this.menuName = menuName
-            this.$refs.removeGroupModal.visible = true
+            this.menuId = menuId;
+            this.menuName = menuName;
+            this.$refs.removeGroupModal.visible = true;
         },
         //关闭搜索
         closeSearch() {
-            this.searchGroupName = ''
+            this.searchGroupName = '';
             setTimeout(() => {
-                this.showSearch = false
+                this.showSearch = false;
             }, 500);
         },
         // 添加 expand 和 level 属性
         addProps(data, level) {
             if (!data) return;
-            data.forEach(item => {
+            data.forEach((item) => {
                 item.expand = true; // 默认展开
                 item.level = level; // 设置当前级别
                 // 如果有子菜单，递归调用 addProps 添加属性
@@ -298,7 +328,7 @@ export default {
                     this.addProps(item.childMenuList, level + 1);
                 }
             });
-            return data
+            return data;
         },
         // 定义一个递归函数来统计菜单数量
         countMenus(menuArray) {
@@ -334,7 +364,7 @@ export default {
 
             return result; // 返回结果
         }
-    },
+    }
 };
 </script>
 

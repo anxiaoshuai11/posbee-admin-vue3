@@ -11,7 +11,8 @@
                         <b-thead>
                             <b-tr class="ws-noWrp">
                                 <b-th v-for="(header, index) in tableColumns" :key="index">
-                                    {{ header.label }}</b-th>
+                                    {{ header.label }}
+                                </b-th>
                             </b-tr>
                         </b-thead>
                         <b-tbody>
@@ -29,26 +30,25 @@
             <b-col lg="12" md="12" sm="12">
                 <section class="check-table" ref="failedtable">
                     <div class="check-title mb-1 font-medium-3 font-weight-bolder">{{ $t('importComplete') }}</div>
-                    <div class="check-title mb-1 colorFF3A3A">{{ langReplace($t('importFailNums'), [resultTable.length]) }}
-                    </div>
+                    <div class="check-title mb-1 colorFF3A3A">{{ langReplace($t('importFailNums'), [resultTable.length]) }}</div>
                     <b-table-simple class="group-table" responsive="lg" bordered>
                         <b-thead>
                             <b-tr class="ws-noWrp text-center">
                                 <b-th v-for="(header, index) in tableColumns" :key="index">
-                                    {{ header.label }}</b-th>
+                                    {{ header.label }}
+                                </b-th>
                             </b-tr>
                         </b-thead>
                         <b-tbody>
                             <tr v-for="(item, index) in resultTable" :key="index">
                                 <td>{{ item.sheetName }}</td>
                                 <td>{{ item.rowIndex }}</td>
-                                <td> {{ $t('failedReason') }} {{ rowReasonFun(item.reason) }}</td>
+                                <td>{{ $t('failedReason') }} {{ rowReasonFun(item.reason) }}</td>
                             </tr>
                         </b-tbody>
                     </b-table-simple>
                 </section>
             </b-col>
-
         </b-row>
         <div slot="footer" v-show="step !== 1">
             <b-button v-if="importFailed" variant="outline-primary" @click="handleClose">{{ $t('iKnow') }}</b-button>
@@ -56,16 +56,16 @@
                 <b-button variant="outline-primary" @click="ignoreAndGo">{{ $t('ignoreAndContinue') }}</b-button>
                 <b-button class="position-relative ml-1" target="continue-upload-img" variant="primary">
                     <span>{{ $t('changeAndReanew') }}</span>
-                    <input type="file" id="inputFile" class="file-input cursor-pointer" accept=".xlsx,.xls" @input="onReset">
+                    <input type="file" id="inputFile" class="file-input cursor-pointer" accept=".xlsx,.xls" @input="onReset" />
                 </b-button>
             </div>
         </div>
     </Modal>
 </template>
 <script>
-import { import_check } from '@/api/modules/product'
-import { mapState } from 'vuex'
-import i18n from '@/libs/i18n'
+import { import_check } from '@/api/modules/product';
+import { mapState } from 'vuex';
+import i18n from '@/libs/i18n';
 export default {
     props: {
         checkXlsUrl: {
@@ -85,8 +85,8 @@ export default {
         this.tableColumns = [
             { key: 'name', label: i18n.t('sheetName') },
             { key: 'row', label: i18n.t('rowIndex') },
-            { key: 'reson', label: i18n.t('failReason') },
-        ]
+            { key: 'reson', label: i18n.t('failReason') }
+        ];
         return {
             visible: false,
             step: 1,
@@ -97,19 +97,19 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         modalTitle() {
-            return this.importFailed ? this.$t('importFailResult') : this.$t('importChecked')
+            return this.importFailed ? this.$t('importFailResult') : this.$t('importChecked');
         }
     },
     watch: {
         checkXlsUrl(newVal) {
             if (newVal) {
-                this.checking()
+                this.checking();
             }
         },
         importFailed(newVal) {
             if (newVal) {
-                this.step = 3
-                this.resultTable = this.dataFormat(this.failedData)
+                this.step = 3;
+                this.resultTable = this.dataFormat(this.failedData);
             }
         }
     },
@@ -118,41 +118,40 @@ export default {
             let data = {
                 merchantId: this.merchantDetail.merchantId,
                 xlsUrl: this.checkXlsUrl
-            }
-            import_check(data).then(res => {
+            };
+            import_check(data).then((res) => {
                 if (res.length) {
-                    this.tableData = this.dataFormat(res)
-                    this.step = 2
+                    this.tableData = this.dataFormat(res);
+                    this.step = 2;
                 } else {
-                    this.visible = false
-                    this.$emit('continue')
-                    this.step = 1
-                    Object.assign(this.$data, this.$options.data())
+                    this.visible = false;
+                    this.$emit('continue');
+                    this.step = 1;
+                    Object.assign(this.$data, this.$options.data());
                 }
-
-            })
+            });
         },
         dataFormat(arr) {
-            let data = []
-            arr.forEach(item => {
+            let data = [];
+            arr.forEach((item) => {
                 for (let key in item.reasonMap) {
-                    let obj = {}
-                    obj.sheetName = item.sheetName
-                    obj.rowIndex = key
-                    obj.reason = item.reasonMap[key]
-                    data.push(obj)
+                    let obj = {};
+                    obj.sheetName = item.sheetName;
+                    obj.rowIndex = key;
+                    obj.reason = item.reasonMap[key];
+                    data.push(obj);
                 }
-            })
-            return data
+            });
+            return data;
         },
         rowReasonFun(arr) {
             if (arr.length > 1) {
                 let arrText = arr.map((el, index) => {
-                    return index + 1 + '.' + el + ' '
-                })
-                return arrText.join('')
+                    return index + 1 + '.' + el + ' ';
+                });
+                return arrText.join('');
             } else {
-                return arr.join('')
+                return arr.join('');
             }
         },
         ignoreAndGo() {
@@ -160,27 +159,26 @@ export default {
                 visible: true,
                 content: this.$t('ignoreTips'),
                 confirmCallback: ({ hideModal }) => {
-                    hideModal()
-                    this.visible = false
-                    this.$emit('continue')
-                    this.step = 1
-                },
-            })
+                    hideModal();
+                    this.visible = false;
+                    this.$emit('continue');
+                    this.step = 1;
+                }
+            });
         },
         onReset(e) {
-            this.step = 1
-            this.$emit('handleReset', e.target.files)
-            document.getElementById('inputFile').value = ''
+            this.step = 1;
+            this.$emit('handleReset', e.target.files);
+            document.getElementById('inputFile').value = '';
         },
         handleClose() {
-            this.visible = false
-            this.step = 1
-            Object.assign(this.$data, this.$options.data())
-            this.$emit('iKnow')
+            this.visible = false;
+            this.step = 1;
+            Object.assign(this.$data, this.$options.data());
+            this.$emit('iKnow');
         }
     }
-}
-
+};
 </script>
 <style lang="scss" scoped>
 .check-modal {
@@ -225,4 +223,5 @@ export default {
     right: 0;
     bottom: 0;
     opacity: 0;
-}</style>
+}
+</style>

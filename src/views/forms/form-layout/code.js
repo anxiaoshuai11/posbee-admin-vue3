@@ -192,7 +192,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeHelper = `
 <template>
@@ -331,7 +331,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeHorizontal = `
 <template>
@@ -447,7 +447,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeHorizontalIcon = `
 <template>
@@ -585,7 +585,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeMultipleColumn = `
 <template>
@@ -719,7 +719,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeVertical = `
 <template>
@@ -837,7 +837,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeVerticalIcon = `
 <template>
@@ -977,4 +977,4 @@ export default {
   },
 }
 </script>
-`
+`;

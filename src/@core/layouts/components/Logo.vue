@@ -95,13 +95,13 @@
   </svg> -->
 </template>
 <script>
-import { BImg } from 'bootstrap-vue'
+import { BImg } from 'bootstrap-vue';
 
 export default {
     components: {
-        BImg,
-    },
-}
+        BImg
+    }
+};
 </script>
 
 <style></style>

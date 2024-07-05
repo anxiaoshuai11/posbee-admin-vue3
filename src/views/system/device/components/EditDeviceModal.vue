@@ -1,198 +1,174 @@
 <template>
-  <!--编辑设备-->
-  <Modal
-    v-model="visible"
-    :title="$t('editingEquipment')"
-    size="lg"
-    :confirm-text="$t('save')"
-    @confirm="submitFun"
-    @cancel="visible = false"
-  >
-    <validation-observer ref="deviceRules" tag="form">
-      <b-row class="d-flex justify-content-center mt-20">
-        <b-col :lg="curItem.isBind === 0 ? 9 : 6" md="12" sm="12">
-          <b-col :lg="curItem.isBind === 0 ? 7 : 12" md="12" sm="12" class="p-0">
-            <!--设备信息-->
-            <div class="color333 font-weight-bolder mb-20">{{ $t('deviceInfo') }}</div>
-            <!--设备名称-->
-            <b-form-group :label="$t('deviceName')">
-              <AppendInput
-                v-model="deviceForm.deviceName"
-                type="text"
-                rules="required"
-                :validation-provider-name="$t('deviceName')"
-                :placeholder="$t('placeholder.deviceInputRequired')"
-                is-form
-                :class-arr="['w-100']"
-                :append-val="appendVal"
-              />
-            </b-form-group>
-            <!--设备类型-->
-            <b-form-group :label="$t('product')">
-              <v-select
-                v-model="deviceForm.deviceType"
-                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                label="label"
-                :options="productTypeOption"
-                :clearable="false"
-                disabled
-              />
-            </b-form-group>
-            <!--备注-->
-            <b-form-group :label="$t('remark')">
-              <b-form-textarea
-                id="textarea-default"
-                v-model="deviceForm.remark"
-                :placeholder="$t('remark')"
-                rows="3"
-              />
-            </b-form-group>
-          </b-col>
-          <!--设备码-->
-          <DeviceCode v-if="curItem.isBind === 0" class="mt-32" :deviceCode="curItem.deviceCode"></DeviceCode>
-        </b-col>
-      </b-row>
-    </validation-observer>
-    <b-row v-if="curItem.isBind === 0" class="d-flex justify-content-center mt-32 mb-40">
-      <b-col lg="9" md="12" sm="12">
-        <!--下载POS App-->
-        <DownloadApp :deviceType="deviceForm.deviceType"></DownloadApp>
-      </b-col>
-    </b-row>
-    <SendDeviceCode
-      v-if="curItem.isBind === 0"
-      :deviceType="deviceForm.deviceType"
-      :deviceInfo="curItem">
-    </SendDeviceCode>
-  </Modal>
+    <!--编辑设备-->
+    <Modal v-model="visible" :title="$t('editingEquipment')" size="lg" :confirm-text="$t('save')" @confirm="submitFun" @cancel="visible = false">
+        <validation-observer ref="deviceRules" tag="form">
+            <b-row class="d-flex justify-content-center mt-20">
+                <b-col :lg="curItem.isBind === 0 ? 9 : 6" md="12" sm="12">
+                    <b-col :lg="curItem.isBind === 0 ? 7 : 12" md="12" sm="12" class="p-0">
+                        <!--设备信息-->
+                        <div class="color333 font-weight-bolder mb-20">{{ $t('deviceInfo') }}</div>
+                        <!--设备名称-->
+                        <b-form-group :label="$t('deviceName')">
+                            <AppendInput
+                                v-model="deviceForm.deviceName"
+                                type="text"
+                                rules="required"
+                                :validation-provider-name="$t('deviceName')"
+                                :placeholder="$t('placeholder.deviceInputRequired')"
+                                is-form
+                                :class-arr="['w-100']"
+                                :append-val="appendVal"
+                            />
+                        </b-form-group>
+                        <!--设备类型-->
+                        <b-form-group :label="$t('product')">
+                            <v-select v-model="deviceForm.deviceType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="productTypeOption" :clearable="false" disabled />
+                        </b-form-group>
+                        <!--备注-->
+                        <b-form-group :label="$t('remark')">
+                            <b-form-textarea id="textarea-default" v-model="deviceForm.remark" :placeholder="$t('remark')" rows="3" />
+                        </b-form-group>
+                    </b-col>
+                    <!--设备码-->
+                    <DeviceCode v-if="curItem.isBind === 0" class="mt-32" :deviceCode="curItem.deviceCode"></DeviceCode>
+                </b-col>
+            </b-row>
+        </validation-observer>
+        <b-row v-if="curItem.isBind === 0" class="d-flex justify-content-center mt-32 mb-40">
+            <b-col lg="9" md="12" sm="12">
+                <!--下载POS App-->
+                <DownloadApp :deviceType="deviceForm.deviceType"></DownloadApp>
+            </b-col>
+        </b-row>
+        <SendDeviceCode v-if="curItem.isBind === 0" :deviceType="deviceForm.deviceType" :deviceInfo="curItem"></SendDeviceCode>
+    </Modal>
 </template>
 
 <script>
-import vSelect from 'vue-select'
-import SendDeviceCode from './SendDeviceCode'
-import DownloadApp from './DownloadApp'
-import DeviceCode from './DeviceCode'
-import { mapState } from 'vuex'
-import { update_device } from '@/api/modules/setting'
+import vSelect from 'vue-select';
+import SendDeviceCode from './SendDeviceCode';
+import DownloadApp from './DownloadApp';
+import DeviceCode from './DeviceCode';
+import { mapState } from 'vuex';
+import { update_device } from '@/api/modules/setting';
 
 export default {
-  components: {
-    vSelect,
-    SendDeviceCode,
-    DownloadApp,
-    DeviceCode
-  },
-  props: {
-    // 产品
-    productTypeOption: {
-      type: Array,
-      default: () => [],
+    components: {
+        vSelect,
+        SendDeviceCode,
+        DownloadApp,
+        DeviceCode
     },
-  },
-  data() {
-    return {
-      visible: false,
-      deviceForm: {
-        deviceName: '',
-        deviceType: {},
-        remark: '',
-      },
-      merchantDeviceId: '',
-      curItem: {},
+    props: {
+        // 产品
+        productTypeOption: {
+            type: Array,
+            default: () => []
+        }
+    },
+    data() {
+        return {
+            visible: false,
+            deviceForm: {
+                deviceName: '',
+                deviceType: {},
+                remark: ''
+            },
+            merchantDeviceId: '',
+            curItem: {}
+        };
+    },
+    computed: {
+        ...mapState('user', ['userInfo']),
+        appendVal() {
+            const { deviceName } = this.deviceForm;
+            return `${deviceName?.length}/30`;
+        }
+        // bRowClass() {
+        //   return this.curItem.isBind === 1 ? 'd-flex justify-content-center' : ''
+        // }
+    },
+    watch: {
+        'deviceForm.deviceName': function (newVal) {
+            if (newVal.length > 30) {
+                this.$nextTick(() => {
+                    this.deviceForm.deviceName = newVal.substring(0, 30);
+                });
+            }
+        },
+        productTypeOption: {
+            handler(newVal) {
+                this.deviceForm.deviceType = newVal[0];
+            },
+            immediate: true
+        }
+    },
+    mounted() {
+        // 编辑
+        this.$bus.$on('editDeviceModal', (row) => {
+            this.curItem = row;
+            this.merchantDeviceId = row.merchantDeviceId;
+            this.deviceForm.deviceName = row.deviceName;
+            this.deviceForm.remark = row.remark;
+            this.deviceForm.deviceType = this.productTypeOption.find((obj) => obj.value === row.deviceType);
+
+            this.visible = true;
+        });
+    },
+    beforeDestroy() {
+        this.$bus.$off('editDeviceModal');
+    },
+    methods: {
+        submitFun() {
+            this.$refs.deviceRules.validate().then((success) => {
+                if (!success) {
+                    return;
+                }
+                const { deviceForm } = this;
+                const params = {
+                    deviceName: deviceForm.deviceName,
+                    merchantDeviceId: this.merchantDeviceId,
+                    merchantId: this.userInfo.merchantId,
+                    remark: deviceForm.remark
+                };
+                update_device(params).then(() => {
+                    this.visible = false;
+                    this.$bus.$emit('updateDeviceList');
+                    this.$message.success();
+                });
+            });
+        }
     }
-  },
-  computed: {
-    ...mapState('user', ['userInfo']),
-    appendVal() {
-      const { deviceName } = this.deviceForm
-      return `${deviceName?.length}/30`
-    },
-    // bRowClass() {
-    //   return this.curItem.isBind === 1 ? 'd-flex justify-content-center' : ''
-    // }
-  },
-  watch: {
-    'deviceForm.deviceName': function (newVal) {
-      if (newVal.length > 30) {
-        this.$nextTick(() => {
-          this.deviceForm.deviceName = newVal.substring(0, 30)
-        })
-      }
-    },
-    productTypeOption: {
-      handler(newVal) {
-        this.deviceForm.deviceType = newVal[0]
-      },
-      immediate: true,
-    },
-  },
-  mounted() {
-    // 编辑
-    this.$bus.$on('editDeviceModal', row => {
-      this.curItem = row
-      this.merchantDeviceId = row.merchantDeviceId
-      this.deviceForm.deviceName = row.deviceName
-      this.deviceForm.remark = row.remark
-      this.deviceForm.deviceType = this.productTypeOption.find(obj => obj.value === row.deviceType)
-
-      this.visible = true
-    })
-  },
-  beforeDestroy() {
-    this.$bus.$off('editDeviceModal')
-  },
-  methods: {
-    submitFun() {
-      this.$refs.deviceRules.validate().then(success => {
-        if (!success) {
-          return
-        }
-        const { deviceForm } = this
-        const params = {
-          deviceName: deviceForm.deviceName,
-          merchantDeviceId: this.merchantDeviceId,
-          merchantId: this.userInfo.merchantId,
-          remark: deviceForm.remark,
-        }
-        update_device(params).then(() => {
-          this.visible = false
-          this.$bus.$emit('updateDeviceList')
-          this.$message.success()
-        })
-      })
-    },
-  },
-}
-
+};
 </script>
 
 <style lang="scss" scoped>
-  @import '@core/scss/vue/libs/vue-select.scss';
-  .codeWrp{
+@import '@core/scss/vue/libs/vue-select.scss';
+.codeWrp {
     padding: 1.28rem 3.42rem;
-    background-color: #FAFBFF;
+    background-color: #fafbff;
     font-size: 2.28rem;
-    color: #8A30FF;
+    color: #8a30ff;
     letter-spacing: 1.5rem;
     font-weight: bolder;
-  }
-  .qrcodeWrp{
-    background-color: #FAFBFF;
+}
+.qrcodeWrp {
+    background-color: #fafbff;
     border-radius: 0.28rem;
     display: flex;
-    .code{
-      width: 8rem;
-      height: 8rem;
-      background-color: #E6E6E6;
+    .code {
+        width: 8rem;
+        height: 8rem;
+        background-color: #e6e6e6;
     }
-  }
-  .deviceWrp{
-    background-color: #FAFBFF;
+}
+.deviceWrp {
+    background-color: #fafbff;
     border-radius: 0.28rem;
-  }
-  .remark{
-    div{
-      line-height: 2rem;
+}
+.remark {
+    div {
+        line-height: 2rem;
     }
-  }
+}
 </style>

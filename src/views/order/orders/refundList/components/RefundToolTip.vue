@@ -11,7 +11,7 @@
     </Modal>
 </template>
 <script>
-import { mapState } from 'vuex'
+import { mapState } from 'vuex';
 export default {
     data() {
         return {
@@ -27,26 +27,24 @@ export default {
         ...mapState('order', ['infoData']),
         show: {
             get() {
-                return this.infoData.visible
+                return this.infoData.visible;
             },
             set(newVal) {
-                this.showTipCallBack = this.infoData.info
-                this.$store.commit('order/SET_infoData_POPUP', { visible: newVal })
+                this.showTipCallBack = this.infoData.info;
+                this.$store.commit('order/SET_infoData_POPUP', { visible: newVal });
             }
         }
     },
     methods: {
         closeModal() {
-            this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} })
+            this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} });
         }
     }
-}
-
-
+};
 </script>
 <style lang="scss" scoped>
 .mt-half {
-    margin-top: 0.5rem
+    margin-top: 0.5rem;
 }
 
 .form-control {

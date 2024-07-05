@@ -1,9 +1,9 @@
 /**
-*@author: Kristine
-*@date: 2023-06-29
-*@description: excel-to-json i18n
-*@param:
-*/
+ *@author: Kristine
+ *@date: 2023-06-29
+ *@description: excel-to-json i18n
+ *@param:
+ */
 
 export default [
     {
@@ -20,6 +20,5 @@ export default [
                 }
             ]
         }
-    },
-
-]
+    }
+];

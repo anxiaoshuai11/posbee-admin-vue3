@@ -1,12 +1,8 @@
 <template>
     <div class="cardList">
-        <div
-            v-for="(item, index) in menus"
-            :key="index"
-            @click="goRouter(item)"
-        >
+        <div v-for="(item, index) in menus" :key="index" @click="goRouter(item)">
             <div class="cardItem cursor-pointer">
-                <img :src="require(`/src/assets/image/menus-card/${item.icon}.svg`)">
+                <img :src="require(`/src/assets/image/menus-card/${item.icon}.svg`)" />
                 <span class="cardText">{{ $t(`${item.label}`) }}</span>
             </div>
         </div>
@@ -19,25 +15,25 @@ export default {
         menus: {
             type: Array,
             default: () => []
-        },
+        }
     },
     data() {
         return {
             isClick: false
-        }
+        };
     },
     methods: {
         goRouter(obj) {
             if (obj.name) {
                 this.$router.push({
-                    ...obj,
-                })
+                    ...obj
+                });
             } else if (obj.popupRef) {
-                this.$refs[obj.popupRef].visible = true
+                this.$refs[obj.popupRef].visible = true;
             }
         }
-    },
-}
+    }
+};
 </script>
 
 <style scoped lang="scss">

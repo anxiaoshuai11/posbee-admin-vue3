@@ -90,7 +90,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeMultiple = `
 <template>
@@ -225,7 +225,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeType = `
 <template>
@@ -539,7 +539,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codePlaceholder = `
 <template>
@@ -643,7 +643,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codePlaceholderArgument = `
 <template>
@@ -757,7 +757,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeLocale = `
 <template>
@@ -841,7 +841,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeExtended = `
 <template>
@@ -986,4 +986,4 @@ export default {
   },
 }
 </script>
-`
+`;

@@ -20,4 +20,4 @@ export const domainNameList = [
         env: 'production',
         origin: 'https://prod.zbs.fronttab.com'
     }
-]
+];

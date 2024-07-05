@@ -1,18 +1,14 @@
 <template>
     <Modal v-model="visible" :title="$t('orderDetail')" :confirmText="$t('confirmBtn')" @confirm="onCancel" @cancel="onCancel">
-
         <Details v-if="Object.keys(orderInfo).length" :itemInfos="itemInfos" :orderInfo="orderInfo" :subTotalInfo="subTotalInfo" :colsMd="4"></Details>
-
     </Modal>
 </template>
 <script>
-import {
-    offline_order_detail
-} from '@/api/modules/order'
-import { orderAllStatus } from '@/mixins/offlineOrderStatus'
-import { mapState } from 'vuex'
+import { offline_order_detail } from '@/api/modules/order';
+import { orderAllStatus } from '@/mixins/offlineOrderStatus';
+import { mapState } from 'vuex';
 
-import Details from './Details'
+import Details from './Details';
 export default {
     components: {
         Details
@@ -23,11 +19,11 @@ export default {
             visible: false,
             itemInfos: {},
             orderInfo: {},
-            subTotalInfo: {},
+            subTotalInfo: {}
         };
     },
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['userInfo'])
     },
     methods: {
         getForm(item) {
@@ -35,25 +31,25 @@ export default {
                 customerId: item.customerId || '',
                 orderId: item.orderId,
                 shopId: this.userInfo.merchantId
-            }
-            offline_order_detail(data).then(res => {
-                if (res) {
-                    this.itemInfos = res.itemInfos
-                    this.orderInfo = res.orderInfo
-                    this.subTotalInfo = res.subTotalInfo
-                }
-            }).catch(err => { })
+            };
+            offline_order_detail(data)
+                .then((res) => {
+                    if (res) {
+                        this.itemInfos = res.itemInfos;
+                        this.orderInfo = res.orderInfo;
+                        this.subTotalInfo = res.subTotalInfo;
+                    }
+                })
+                .catch((err) => {});
         },
         onCancel() {
-            this.itemInfos = {}
-            this.orderInfo = {}
-            this.subTotalInfo = {}
-            this.visible = false
+            this.itemInfos = {};
+            this.orderInfo = {};
+            this.subTotalInfo = {};
+            this.visible = false;
         }
     }
-}
-
-
+};
 </script>
 <style lang="scss" scoped>
 // .aaa {

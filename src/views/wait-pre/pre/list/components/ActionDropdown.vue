@@ -1,29 +1,28 @@
 <template>
     <div class="ws-noWrp">
         <!--详情-->
-        <b-button variant="flat-primary" class="p-0" v-if="!showMoreBtn" @click="handleClick({type: 'detail', text: '详情'})">{{$t('details')}}</b-button>
+        <b-button variant="flat-primary" class="p-0" v-if="!showMoreBtn" @click="handleClick({ type: 'detail', text: '详情' })">{{ $t('details') }}</b-button>
         <!--入座-->
-        <b-button variant="flat-primary" class="p-0" v-if="showMoreBtn" @click="handleClick({type: 'seat', text: '入座'})">{{$t('seat')}}</b-button>
+        <b-button variant="flat-primary" class="p-0" v-if="showMoreBtn" @click="handleClick({ type: 'seat', text: '入座' })">{{ $t('seat') }}</b-button>
         <b-dropdown variant="link" no-caret :right="$store.state.appConfig.isRTL" v-if="showMoreBtn">
             <template #button-content>
                 <!--更多-->
-                <b-button variant="flat-primary" class="p-0">{{$t('more')}}</b-button>
+                <b-button variant="flat-primary" class="p-0">{{ $t('more') }}</b-button>
             </template>
             <b-dropdown-item @click="handleClick(btn)" v-for="(btn, index) in otherBtn" :key="index">
                 <!--<feather-icon icon="FileTextIcon"/>-->
-                <span class="align-middle ml-50">{{btn.text}}</span>
+                <span class="align-middle ml-50">{{ btn.text }}</span>
             </b-dropdown-item>
         </b-dropdown>
     </div>
 </template>
 
 <script>
-
 export default {
     props: {
         item: {
             type: Object,
-            default: () => { }
+            default: () => {}
         }
     },
     data() {
@@ -54,7 +53,7 @@ export default {
                 //删除
                 { type: 'delete', text: this.$t('delete') },
                 //已逾期
-                { type: 'missd', text: this.$t('missd') },
+                { type: 'missd', text: this.$t('missd') }
             ],
             statusBtn: {
                 //已预约
@@ -74,16 +73,16 @@ export default {
                 //准备入座
                 // 8: ['detail', 'editPre', 'remark'],
                 //已逾期
-                9: ['detail', 'editPre', 'remark', 'cancel'],
+                9: ['detail', 'editPre', 'remark', 'cancel']
             }
-        }
+        };
     },
     computed: {
         otherBtn() {
-            const { statusBtn } = this
-            let curBtnArr = statusBtn[this.item.status]
-            return this.allBtn.filter(btn => {
-                if (curBtnArr.some(type => type === btn.type)) {
+            const { statusBtn } = this;
+            let curBtnArr = statusBtn[this.item.status];
+            return this.allBtn.filter((btn) => {
+                if (curBtnArr.some((type) => type === btn.type)) {
                     //如果第一个按钮显示了入座，更多中就不显示
                     // if (this.showMoreBtn && btn.type === 'seat') {
                     //     return false
@@ -91,27 +90,26 @@ export default {
                     // if (!this.showMoreBtn && btn.type === 'detail') {
                     //     return false
                     // }
-                    return true
+                    return true;
                 }
-                return false
-            })
+                return false;
+            });
         },
         showMoreBtn() {
-            const { item } = this
-            let showMore = [1, 9]
-            return showMore.some(status => item.status == status)
+            const { item } = this;
+            let showMore = [1, 9];
+            return showMore.some((status) => item.status == status);
         }
     },
     methods: {
         handleClick(btn) {
             if (btn.type !== 'detail') {
-                if (this.$permissionIntercept(this.$route.name)) return
+                if (this.$permissionIntercept(this.$route.name)) return;
             }
-            this.$emit('action', btn, { ...this.item })
+            this.$emit('action', btn, { ...this.item });
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss">

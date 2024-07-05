@@ -1,30 +1,30 @@
 // 优惠券
-import request from "../index";
+import request from '../index';
 
 // 优惠券列表
 export function coupon_list(params) {
     return request({
-        url: "coupon/list",
-        method: "get",
-        params,
+        url: 'coupon/list',
+        method: 'get',
+        params
     });
 }
 
 // 新增优惠券
 export function add_coupon(data) {
     return request({
-        url: "coupon",
-        method: "post",
-        data,
+        url: 'coupon',
+        method: 'post',
+        data
     });
 }
 
 // 生成券码
 export function coupon_code(params) {
     return request({
-        url: "coupon/code",
-        method: "get",
-        params,
+        url: 'coupon/code',
+        method: 'get',
+        params
     });
 }
 
@@ -32,7 +32,7 @@ export function coupon_code(params) {
 export function del_coupon(couponId) {
     return request({
         url: `coupon/del/${couponId}`,
-        method: "post",
+        method: 'post'
     });
 }
 
@@ -40,7 +40,7 @@ export function del_coupon(couponId) {
 export function update_coupon(data) {
     return request({
         url: 'coupon/status',
-        method: "post",
+        method: 'post',
         data
     });
 }
@@ -48,8 +48,8 @@ export function update_coupon(data) {
 // 优惠券详情
 export function coupon_detail(params) {
     return request({
-        url: "coupon/info",
-        method: "get",
-        params,
+        url: 'coupon/info',
+        method: 'get',
+        params
     });
 }

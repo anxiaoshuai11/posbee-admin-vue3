@@ -2,16 +2,15 @@
     <Modal v-model="visible" :title="$t('meal')" size="lg" :cancelText="$t('jumped')" :confirmText="$t('confirmBtn')" modal-class="same-modal" @confirm="submitFun" @cancel="$emit('cancel')">
         <b-row class="d-flex justify-content-center mb-40">
             <b-col lg="11" md="12" sm="12">
-                <div class="my-20">{{$t('updateSameMealByYou')}}</div>
+                <div class="my-20">{{ $t('updateSameMealByYou') }}</div>
                 <div class="table-header d-flex align-items-center">
-                    <div class="px-20 ws-noWrp" v-for="(column, index) in tableColumns" :key="index" :style="`width:${column.width}`">{{column.label}}
-                    </div>
+                    <div class="px-20 ws-noWrp" v-for="(column, index) in tableColumns" :key="index" :style="`width:${column.width}`">{{ column.label }}</div>
                 </div>
-                <vue-perfect-scrollbar :settings="{maxScrollbarLength: 150}" class="scrollWrp">
+                <vue-perfect-scrollbar :settings="{ maxScrollbarLength: 150 }" class="scrollWrp">
                     <div class="table-content mt-20" v-for="(table, cIndex) in conflictTable" :key="cIndex">
                         <div class="same-item">
                             <div class="px-20" v-for="(column, tIndex) in tableColumns" :key="tIndex" :style="`width:${column.width}`">
-                                {{table[column.key]}}
+                                {{ table[column.key] }}
                             </div>
                         </div>
                         <div class="px-20 my-12">
@@ -21,17 +20,15 @@
                         </div>
                         <div class="conflict-item" v-for="(item, liIndex) in table.conflictList" :key="liIndex">
                             <div class="px-20" v-for="(column, columnI) in tableColumns" :key="columnI" :style="`width:${column.width}`">
-                                <span v-if="showDefaultColumnFun(column)">{{item[column.key]}}</span>
+                                <span v-if="showDefaultColumnFun(column)">{{ item[column.key] }}</span>
                                 <!--税-->
                                 <div class="d-flex" v-if="column.key === 'taxNames'">
-                                    <span>{{item[column.key] === 'YES' ? $t('extendParent') : item[column.key]}}</span>
-                                    <div v-if="item.taxDetails" :id="`meal-conflict-tip-${item.id}-${liIndex}`" class="popover-icon ml-8">
-                                    </div>
+                                    <span>{{ item[column.key] === 'YES' ? $t('extendParent') : item[column.key] }}</span>
+                                    <div v-if="item.taxDetails" :id="`meal-conflict-tip-${item.id}-${liIndex}`" class="popover-icon ml-8"></div>
                                 </div>
-                                <b-form-radio v-if="column.key === 'actions'" v-model="table.checkedConflictId" :name="`conf_${table.rowIndex}`" :value="item.id">
-                                </b-form-radio>
+                                <b-form-radio v-if="column.key === 'actions'" v-model="table.checkedConflictId" :name="`conf_${table.rowIndex}`" :value="item.id"></b-form-radio>
                                 <b-popover v-if="item.taxDetails" :target="`meal-conflict-tip-${item.id}-${liIndex}`" triggers="hover" placement="top">
-                                    <span style="white-space: pre-wrap">{{item.taxDetails}}</span>
+                                    <span style="white-space: pre-wrap">{{ item.taxDetails }}</span>
                                 </b-popover>
                             </div>
                         </div>
@@ -43,8 +40,8 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
-import { meal_import_update } from '@/api/modules/product'
+import { mapState } from 'vuex';
+import { meal_import_update } from '@/api/modules/product';
 
 export default {
     props: {
@@ -63,62 +60,63 @@ export default {
             { key: 'materialDes', label: this.$t('charge'), width: '220px' },
             { key: 'channelOrderingNames', label: this.$t('orderWay'), width: '202px' },
             { key: 'actions', label: this.$t('actions'), width: '80px' }
-        ]
+        ];
         return {
             visible: false
-        }
+        };
     },
     computed: {
         ...mapState('user', ['merchantDetail'])
     },
     methods: {
         submitFun({ showSubmitLoading }) {
-            showSubmitLoading(true)
-            let list = []
+            showSubmitLoading(true);
+            let list = [];
             //保存当前勾选冲突加料库对应的父rowIndex
-            let fatherRowIndex = []
+            let fatherRowIndex = [];
 
-            this.conflictTable.map(table => {
-                let obj = table.conflictList.find(item => table.checkedConflictId === item.id)
+            this.conflictTable.map((table) => {
+                let obj = table.conflictList.find((item) => table.checkedConflictId === item.id);
                 if (obj) {
-                    fatherRowIndex.push(table.rowIndex)
+                    fatherRowIndex.push(table.rowIndex);
                     list.push({
                         ...table,
                         ids: [obj.id]
-                    })
+                    });
                 }
-            })
+            });
             if (!list.length) {
-                return
+                return;
             }
             meal_import_update({
                 list,
                 merchantId: this.merchantDetail.merchantId
-            }).then(res => {
-                showSubmitLoading(false)
-                this.$message.success()
-
-                //过滤掉已经操作过的
-                let newConflictArr = this.conflictTable.filter(item => {
-                    return !fatherRowIndex.includes(item.rowIndex)
-                })
-
-                this.$emit('update:conflictTable', newConflictArr)
-                //没有处理的数据
-                if (!newConflictArr.length) {
-                    //更新处理的进度条
-                    this.$emit('conflictChange', newConflictArr)
-                }
-            }).catch(err => {
-                showSubmitLoading(false)
             })
+                .then((res) => {
+                    showSubmitLoading(false);
+                    this.$message.success();
+
+                    //过滤掉已经操作过的
+                    let newConflictArr = this.conflictTable.filter((item) => {
+                        return !fatherRowIndex.includes(item.rowIndex);
+                    });
+
+                    this.$emit('update:conflictTable', newConflictArr);
+                    //没有处理的数据
+                    if (!newConflictArr.length) {
+                        //更新处理的进度条
+                        this.$emit('conflictChange', newConflictArr);
+                    }
+                })
+                .catch((err) => {
+                    showSubmitLoading(false);
+                });
         },
         showDefaultColumnFun(column) {
-            return !['rowIndex', 'taxNames'].some(key => key === column.key)
+            return !['rowIndex', 'taxNames'].some((key) => key === column.key);
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss">

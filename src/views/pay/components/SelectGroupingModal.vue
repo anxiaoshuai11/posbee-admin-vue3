@@ -11,14 +11,14 @@
                     :key="item.menuId"
                     :groupedItems="item"
                     @change="changeCheckList(arguments, index)"
-                    @click="item = $event "
+                    @click="item = $event"
                 ></MultiLevelCategoryGrid>
             </div>
         </div>
     </Modal>
 </template>
 <script>
-import MultiLevelCategoryGrid from '@/views/product/charging/components/MultiLevelCategoryGrid.vue'
+import MultiLevelCategoryGrid from '@/views/product/charging/components/MultiLevelCategoryGrid.vue';
 
 export default {
     name: 'SelectGroupingModal',
@@ -26,24 +26,24 @@ export default {
     props: {
         title: {
             type: String,
-            default: '',
+            default: ''
         },
         tableData: {
             type: Array,
-            default: () => [],
+            default: () => []
         },
         groupingData: {
             type: Array,
-            default: () => [],
+            default: () => []
         },
         loading: {
             type: Boolean,
-            default: false,
+            default: false
         },
         text: {
             type: String,
-            default: '',
-        },
+            default: ''
+        }
     },
     data() {
         return {
@@ -51,51 +51,51 @@ export default {
             // 是否全选
             isCheckAll: false,
             // 表格数据
-            newTableData: [],
-        }
+            newTableData: []
+        };
     },
     watch: {
         newTableData: {
             handler(newValue, oldValue) {
                 // 更新全选状态
-                this.isCheckAll = newValue.every((item) => item.check)
+                this.isCheckAll = newValue.every((item) => item.check);
             },
-            deep: true,
+            deep: true
         },
         groupingData: {
             handler(newValue) {
                 this.newTableData = newValue.map((item) => {
-                    const newItem = { ...item }
+                    const newItem = { ...item };
                     if (newItem.childMenuList && newItem.childMenuList.length > 0) {
                         newItem.childMenuList = newItem.childMenuList.map((value) => ({
                             ...value,
                             check: this.isCheck(value.menuId),
-                            id: value.menuId,
-                        }))
+                            id: value.menuId
+                        }));
                     }
 
-                    const { check, ind } = this.isCheckAllChild(item)
+                    const { check, ind } = this.isCheckAllChild(item);
 
-                    newItem.check = this.isCheck(newItem.id) || check
-                    newItem.ind = ind
-                    return newItem
-                })
+                    newItem.check = this.isCheck(newItem.id) || check;
+                    newItem.ind = ind;
+                    return newItem;
+                });
             },
-            deep: true,
-        },
+            deep: true
+        }
     },
     methods: {
         // 打开模态框
         open() {
-            this.visible = true
+            this.visible = true;
         },
         // 确认操作
         confirm() {
-            this.handleShowList()
+            this.handleShowList();
             // 扁平化子级并筛选出勾选的分组
-            const list = this.flattenMenuArray(this.newTableData).filter((item) => item.check)
-            this.$emit('confirm', list)
-            this.visible = false
+            const list = this.flattenMenuArray(this.newTableData).filter((item) => item.check);
+            this.$emit('confirm', list);
+            this.visible = false;
         },
         // 全选或取消全选
         checkAllChange(check) {
@@ -104,70 +104,70 @@ export default {
                     item.childMenuList = item.childMenuList.map((value) => ({
                         ...value,
                         check,
-                        ind: false,
-                    }))
+                        ind: false
+                    }));
                 }
-                item.check = check
-            })
+                item.check = check;
+            });
         },
         isCheck(id) {
-            return this.tableData.some((value) => value.id === id)
+            return this.tableData.some((value) => value.id === id);
         },
         // 判断是否全选子级
         isCheckAllChild(obj) {
-            let check = false
-            let ind = false
-            const childLength = obj.childMenuList?.length
+            let check = false;
+            let ind = false;
+            const childLength = obj.childMenuList?.length;
             if (childLength === undefined) {
-                return { check, ind }
+                return { check, ind };
             }
 
-            const childIds = obj.childMenuList.map((item) => item.menuId)
+            const childIds = obj.childMenuList.map((item) => item.menuId);
 
             if (childLength === 0) {
-                return { check, ind }
+                return { check, ind };
             }
 
             // 筛选出选中的子级数量
-            const checkNum = this.tableData.filter((item) => childIds.includes(item.id)).length
+            const checkNum = this.tableData.filter((item) => childIds.includes(item.id)).length;
 
-            check = checkNum === childLength
-            ind = !check && checkNum > 0 && checkNum < childLength
+            check = checkNum === childLength;
+            ind = !check && checkNum > 0 && checkNum < childLength;
 
-            return { check, ind }
+            return { check, ind };
         },
         // 扁平化数组
         flattenMenuArray(menuArray) {
-            let flatArray = []
+            let flatArray = [];
 
             function flatten(menuItem) {
-                flatArray.push(menuItem)
+                flatArray.push(menuItem);
                 if (menuItem.childMenuList) {
-                    menuItem.childMenuList.forEach(flatten)
+                    menuItem.childMenuList.forEach(flatten);
                 }
             }
 
-            menuArray.forEach(flatten)
-            return flatArray
+            menuArray.forEach(flatten);
+            return flatArray;
         },
         changeCheckList([check, item], index) {
-            this.newTableData.splice(index, 1, item)
+            this.newTableData.splice(index, 1, item);
         },
         // 处理分组显示
         handleShowList() {
             this.newTableData = this.newTableData.map((item) => {
                 // 如果勾选一级需要隐藏二级
-                let newItem = { ...item }
+                let newItem = { ...item };
                 if (newItem.hasOwnProperty('childMenuList')) {
-                    newItem.childMenuList = newItem.childMenuList.map((val) => ({ ...val, isShow: !newItem.check }))
+                    newItem.childMenuList = newItem.childMenuList.map((val) => ({ ...val, isShow: !newItem.check }));
                 }
-                newItem.isShow = newItem.check
+                newItem.isShow = newItem.check;
 
-                return newItem
-            })
-        },
-    },
-}
+                return newItem;
+            });
+        }
+    }
+};
 </script>
 <style scoped lang="scss">
 .tab-box {

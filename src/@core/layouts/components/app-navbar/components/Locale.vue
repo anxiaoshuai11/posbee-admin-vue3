@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import { BNavItemDropdown, BDropdownItem } from 'bootstrap-vue'
+import { BNavItemDropdown, BDropdownItem } from 'bootstrap-vue';
 
 export default {
     components: {
@@ -22,8 +22,8 @@ export default {
     // ! Need to move this computed property to comp function once we get to Vue 3
     computed: {
         currentLocale() {
-            return this.locales.find(l => l.locale === this.$i18n.locale)
-        },
+            return this.locales.find((l) => l.locale === this.$i18n.locale);
+        }
     },
     setup() {
         /* eslint-disable global-require */
@@ -31,35 +31,33 @@ export default {
             {
                 locale: 'en',
                 img: require('@/assets/image/lang/en.png'),
-                name: 'English',
+                name: 'English'
             },
             {
                 locale: 'zh-hans',
                 img: require('@/assets/image/lang/china.png'),
-                name: '简体中文',
-            },
-        ]
+                name: '简体中文'
+            }
+        ];
         /* eslint-disable global-require */
 
         return {
-            locales,
-        }
+            locales
+        };
     },
     methods: {
         changeI18Fun(localeObj) {
-            let curLocale = localStorage.getItem('posbee_lang')
+            let curLocale = localStorage.getItem('posbee_lang');
             if (curLocale === localeObj.locale) {
-                return
+                return;
             }
-            localStorage.setItem('posbee_lang', localeObj.locale)
-            this.$i18n.locale = localeObj.locale
+            localStorage.setItem('posbee_lang', localeObj.locale);
+            this.$i18n.locale = localeObj.locale;
             // this.$router.go(0)
-            window.location.reload()
+            window.location.reload();
         }
     }
-}
+};
 </script>
 
-<style>
-
-</style>
+<style></style>

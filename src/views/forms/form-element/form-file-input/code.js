@@ -49,7 +49,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeDragDrop = `
 <template>
@@ -72,7 +72,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeFormatter = `
 <template>
@@ -103,7 +103,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeLimiting = `
 <template>
@@ -149,7 +149,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeMultiple = `
 <template>
@@ -171,7 +171,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSize = `
 <template>
@@ -220,7 +220,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeContextualState = `
 <template>
@@ -247,7 +247,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeClearing = `
 <template>
@@ -296,7 +296,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeDirectory = `
 <template>
@@ -321,7 +321,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSlot = `
 <template>
@@ -355,4 +355,4 @@ export default {
   },
 }
 </script>
-`
+`;

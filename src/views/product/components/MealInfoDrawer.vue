@@ -3,12 +3,12 @@
         <div class="box">
             <!-- Header -->
             <div class="custom-sidebar-header">
-                <div class="d-flex" style="gap:16px">
+                <div class="d-flex" style="gap: 16px">
                     <img v-if="detailData.image" class="picture" :src="detailData.image" alt="" />
                     <div v-else class="picture"></div>
                     <div class="flex-column justify-content-between font-medium-2 font-700">
-                        <span>{{detailData.name}}</span>
-                        <span class="color695AFF">{{setPrice(detailData.mealSpecificationLhList)}}</span>
+                        <span>{{ detailData.name }}</span>
+                        <span class="color695AFF">{{ setPrice(detailData.mealSpecificationLhList) }}</span>
                     </div>
                 </div>
                 <feather-icon style="align-self: flex-start" class="cursor-pointer" icon="XIcon" size="24" storke="#000000" @click="visible = false" />
@@ -22,25 +22,25 @@
 
         <div class="custom-sidebar-footer">
             <b-button variant="outline-primary" class="resetBtn ws-noWrp cancel-btn" @click="visible = false">
-                {{ $t("cancel") }}
+                {{ $t('cancel') }}
             </b-button>
             <b-button variant="primary" class="long-btn" @click="submitFun">
-                {{ $t("save") }}
+                {{ $t('save') }}
             </b-button>
         </div>
     </el-drawer>
 </template>
 
 <script>
-import { meal_others_lh_detail, meal_others_lh_update } from "@/api/modules/product";
-import SpecificationPrice from "./SpecificationPrice.vue";
-import Charging from "./Charging.vue";
-import { mapState } from 'vuex'
+import { meal_others_lh_detail, meal_others_lh_update } from '@/api/modules/product';
+import SpecificationPrice from './SpecificationPrice.vue';
+import Charging from './Charging.vue';
+import { mapState } from 'vuex';
 
 export default {
     components: {
         Charging,
-        SpecificationPrice,
+        SpecificationPrice
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
@@ -57,7 +57,7 @@ export default {
         visible: {
             handler(newVal) {
                 if (newVal) {
-                    this.getLHMealDetail()
+                    this.getLHMealDetail();
                 }
             }
         }
@@ -68,18 +68,18 @@ export default {
             const params = {
                 mealId: this.mealId,
                 menuType: this.menuType,
-                merchantId: this.merchantDetail.merchantId,
-            }
+                merchantId: this.merchantDetail.merchantId
+            };
             meal_others_lh_detail(params).then((res) => {
-                this.detailData = res
-            })
+                this.detailData = res;
+            });
         },
         //保存
         submitFun() {
             let hasError = false;
             //规格售价
-            let sizeList = JSON.parse(JSON.stringify(this.$refs.SpecificationPrice.sizeList))
-            let mealSpecificationLhList = sizeList.map(obj => {
+            let sizeList = JSON.parse(JSON.stringify(this.$refs.SpecificationPrice.sizeList));
+            let mealSpecificationLhList = sizeList.map((obj) => {
                 if (obj.priceLh === '') {
                     if (!hasError) {
                         // 如果尚未提示过，触发一次提示
@@ -87,38 +87,38 @@ export default {
                     }
                     return; // 终止当前迭代
                 }
-                obj.priceLh = obj.priceLh * 100
+                obj.priceLh = obj.priceLh * 100;
                 return obj;
             });
             if (hasError) {
                 return;
             }
             //口味加料库
-            let materialAssLhList = this.$refs.Charging.materialAssLhList
+            let materialAssLhList = this.$refs.Charging.materialAssLhList;
             const params = {
                 mealId: this.mealId,
                 menuType: this.menuType,
                 merchantId: this.merchantDetail.merchantId,
                 materialAssLhList,
                 mealSpecificationLhList
-            }
+            };
             meal_others_lh_update(params).then((res) => {
                 this.$message.success();
-                this.visible = false
-                this.$store.dispatch('mealList/getMealList')
-            })
+                this.visible = false;
+                this.$store.dispatch('mealList/getMealList');
+            });
         },
         //价格
         setPrice(list) {
             if (!list?.length) {
-                return '--'
+                return '--';
             }
-            let price = ''
+            let price = '';
             // 初始化最低价和最高价
             let minPrice = list[0].priceLh;
             let maxPrice = list[0].priceLh;
             // 遍历数组更新最低价和最高价
-            list.forEach(item => {
+            list.forEach((item) => {
                 if (item.priceLh < minPrice) {
                     minPrice = item.priceLh;
                 }
@@ -127,12 +127,12 @@ export default {
                 }
             });
             if (minPrice === maxPrice) {
-                price = `$${Number(minPrice)}`
+                price = `$${Number(minPrice)}`;
             } else {
-                price = `$${Number(minPrice)}起`
+                price = `$${Number(minPrice)}起`;
             }
-            return price
-        },
+            return price;
+        }
     }
 };
 </script>

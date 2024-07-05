@@ -1,250 +1,248 @@
 .bg-f5f5f5 {
-  background-color: #f5f5f5;
+    background-color: #f5f5f5;
 }
 
 .bg-FAFAFA {
-  background-color: #FAFAFA;
+    background-color: #fafafa;
 }
-
-
 
 /*颜色*/
 .color333 {
-  color: #333333;
+    color: #333333;
 }
 
 .color999 {
-  color: #999999;
+    color: #999999;
 }
 
 .color695AFF {
-  color: #695AFF;
+    color: #695aff;
 }
 
 .color000 {
-  color: #000000;
+    color: #000000;
 }
 
 .color666 {
-  color: #666666;
+    color: #666666;
 }
 
 .colorFF3A3A {
-  color: #FF3A3A;
+    color: #ff3a3a;
 }
 
 .colorFFFFFF {
-  color: #FFFFFF;
+    color: #ffffff;
 }
 
 /*background-color*/
 .bgF5F5FA {
-  background-color: #F5F5FA;
+    background-color: #f5f5fa;
 }
 
 .bgFAFAFF {
-  background-color: #FAFAFF;
+    background-color: #fafaff;
 }
 
 .bg-ffffff {
-  background-color: #ffffff;
+    background-color: #ffffff;
 }
 
 .bg-695AFF {
-  background-color: #695AFF !important;
+    background-color: #695aff !important;
 }
 
 .bg-695AFF:hover {
-  background-color: #695AFF !important;
-  color: #FFFFFF !important;
+    background-color: #695aff !important;
+    color: #ffffff !important;
 }
 
 //线
 .line {
-  width: 100%;
-  height: 1px;
-  background-color: #E6E6E6;
+    width: 100%;
+    height: 1px;
+    background-color: #e6e6e6;
 }
 
 //设置全局table头的字体颜色
-[role="columnheader"] {
-  color: #999999 !important;
-  text-transform: none !important;
+[role='columnheader'] {
+    color: #999999 !important;
+    text-transform: none !important;
 }
 
 //设置全局table中checkbox的宽度
-[aria-label="Check"] {
-  width: 36px;
+[aria-label='Check'] {
+    width: 36px;
 }
 
 //flex-row布局
 .flex-row {
-  display: flex;
-  flex-direction: row;
+    display: flex;
+    flex-direction: row;
 }
 
 //flex-column布局
 .flex-column {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 .font-700 {
-  font-weight: 700;
+    font-weight: 700;
 }
 
 //当表格数据为空时
 .empty-table {
-  width: 100%;
-  height: 120px;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  font-size: 16px;
+    width: 100%;
+    height: 120px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
 }
 
 /*关闭按钮*/
 .cancel-btn {
-  background-color: #ffffff;
-  border: 1px solid #E6E6E6 !important;
-  color: #000000;
+    background-color: #ffffff;
+    border: 1px solid #e6e6e6 !important;
+    color: #000000;
 }
 
 /*导出按钮*/
 .export-btn {
-  width: 80px;
-  padding: 12px 16px;
-  background-color: #31C989;
-  border: 1px solid #E6E6E6 !important;
-  color: #FFFFFF;
+    width: 80px;
+    padding: 12px 16px;
+    background-color: #31c989;
+    border: 1px solid #e6e6e6 !important;
+    color: #ffffff;
 }
 
 .export-btn:hover {
-  background: #31C989;
-  color: #FFFFFF;
+    background: #31c989;
+    color: #ffffff;
 }
 
 //默认输入框的边框
 .border-e6e6e6 {
-  border: 1px solid #E6E6E6;
-  border-radius: 0.357rem;
-  display: inline-block;
+    border: 1px solid #e6e6e6;
+    border-radius: 0.357rem;
+    display: inline-block;
 }
 
 //不换行(主要是给table用)
 .ws-noWrp {
-  white-space: nowrap;
+    white-space: nowrap;
 }
 
 //超出换行
 .word-break {
-  word-break: break-word;
+    word-break: break-word;
 }
 
 //分割线
 .line {
-  width: 100%;
-  height: 1px;
-  background-color: #E6E6E6;
+    width: 100%;
+    height: 1px;
+    background-color: #e6e6e6;
 }
 
 //popover-icon
 .popover-icon {
-  width: 1.4rem;
-  height: 1.4rem;
-  cursor: pointer;
-  background-image: url("../../assets/image/svg/help-circle.svg");
-  background-size: 1.4rem 1.4rem;
-  background-repeat: no-repeat;
-
-  img {
     width: 1.4rem;
     height: 1.4rem;
-    margin: 0;
-  }
+    cursor: pointer;
+    background-image: url('../../assets/image/svg/help-circle.svg');
+    background-size: 1.4rem 1.4rem;
+    background-repeat: no-repeat;
+
+    img {
+        width: 1.4rem;
+        height: 1.4rem;
+        margin: 0;
+    }
 }
 
 .border-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 2px solid #E6E6E6;
-  background-color: #ffffff;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #e6e6e6;
+    background-color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-  &:hover {
-    transform: scale(1.1);
-  }
+    &:hover {
+        transform: scale(1.1);
+    }
 }
 
 .default-card {
-  width: 100%;
-  background-color: #FFFFFF;
+    width: 100%;
+    background-color: #ffffff;
 }
 
 // 多语言列表
 .widthandBreak {
-  min-width: 22rem;
-  word-wrap: break-word;
-  word-break: break-all;
+    min-width: 22rem;
+    word-wrap: break-word;
+    word-break: break-all;
 }
 
 /*必填项前加红色星号*/
 .form-group-required .col-form-label {
-  margin-left: 12px;
+    margin-left: 12px;
 }
 
 .form-group-required .col-form-label:before {
-  color: red;
-  content: "*";
-  position: absolute;
-  margin-left: -12px;
+    color: red;
+    content: '*';
+    position: absolute;
+    margin-left: -12px;
 }
 
 /*必填项label前加红色星号*/
 .label-required::before {
-  color: red;
-  content: "*";
-  position: absolute;
-  margin-left: -12px;
+    color: red;
+    content: '*';
+    position: absolute;
+    margin-left: -12px;
 }
 
 .custom-modal-body {
-  padding: 0;
+    padding: 0;
 }
 
 .custom-table-thead {
-  background-color: white !important;
-  font-size: 14px !important;
-  padding-left: 0 !important;
-  padding-right: 16px !important;
+    background-color: white !important;
+    font-size: 14px !important;
+    padding-left: 0 !important;
+    padding-right: 16px !important;
 }
 
 .custom-table-td {
-  padding-left: 0 !important;
-  padding-right: 16px !important;
+    padding-left: 0 !important;
+    padding-right: 16px !important;
 }
 
 .custom-sidebar {
-  width: 750px;
+    width: 750px;
 }
 
-.export-header{
-  align-items: center;
-  padding: .625rem .8333rem;
-  border-bottom: 1px solid #E6E6E6;
+.export-header {
+    align-items: center;
+    padding: 0.625rem 0.8333rem;
+    border-bottom: 1px solid #e6e6e6;
 }
 
-.flex-bt{
-  display: flex;
-  justify-content: space-between;
+.flex-bt {
+    display: flex;
+    justify-content: space-between;
 }
 
-.desc-font{
-  color: #8C8C8C;
-  font-size: 0.85rem;
+.desc-font {
+    color: #8c8c8c;
+    font-size: 0.85rem;
 }

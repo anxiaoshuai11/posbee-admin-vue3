@@ -186,6 +186,6 @@ export default {
   transition: .35s height;
 }
 </style>
-`
+`;
 
-export const codeInfo = 'default'
+export const codeInfo = 'default';

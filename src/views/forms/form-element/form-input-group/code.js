@@ -69,7 +69,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeBasic = `
 <template>
@@ -153,7 +153,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeButton = `
 <template>
@@ -206,7 +206,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeCheckboxRadio = `
 <template>
@@ -302,7 +302,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeDropdown = `
 <template>
@@ -391,7 +391,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSize = `
 <template>
@@ -432,7 +432,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeMerged = `
 <template>
@@ -527,4 +527,4 @@ export default {
   },
 }
 </script>
-`
+`;

@@ -26,32 +26,42 @@
                     <!--预约时间-->
                     <b-form-group :label="$t('reservationTime')" label-for="input-default" class="xs-dis-none">
                         <!--开始日期 /结束日期 -->
-                        <el-date-picker v-model="datePicker" type="daterange" align="right" :start-placeholder="$t('startDate')" :end-placeholder="$t('endDate')" format="yyyy-MM-dd" :default-time="['00:00:00', '23:59:59']">
-                        </el-date-picker>
+                        <el-date-picker
+                            v-model="datePicker"
+                            type="daterange"
+                            align="right"
+                            :start-placeholder="$t('startDate')"
+                            :end-placeholder="$t('endDate')"
+                            format="yyyy-MM-dd"
+                            :default-time="['00:00:00', '23:59:59']"
+                        ></el-date-picker>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" sm="12" md="4" lg="4" xl="2">
                     <div class="d-flex justify-content-end pt-24 ml-lg-4 ml-md-1 ml-sm-0">
                         <!--查询-->
                         <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
-                            {{$t('query')}}
+                            {{ $t('query') }}
                         </b-button>
                         <!--重置-->
-                        <b-button class="resetBtn w-94 cancel-btn" variant="outline-primary" @click="resetSearchBtn"> {{$t('reset')}}
-                        </b-button>
+                        <b-button class="resetBtn w-94 cancel-btn" variant="outline-primary" @click="resetSearchBtn">{{ $t('reset') }}</b-button>
                     </div>
                 </b-col>
             </b-row>
-            <b-row>
-
-            </b-row>
+            <b-row></b-row>
         </b-form>
         <!--table容器-->
         <div class="preList--tableCard mt-1">
             <div class="preList--tableCard--header">
                 <b-tabs>
-                    <b-tab :title-item-class="['w-lg-112','w-sm-98', 'w-sm-90']" :title="item.title" :active="item.active" @click="changeTableTab(index)" v-for="(item, index) in statusTabs" :key="index">
-                    </b-tab>
+                    <b-tab
+                        :title-item-class="['w-lg-112', 'w-sm-98', 'w-sm-90']"
+                        :title="item.title"
+                        :active="item.active"
+                        @click="changeTableTab(index)"
+                        v-for="(item, index) in statusTabs"
+                        :key="index"
+                    ></b-tab>
                 </b-tabs>
             </div>
             <Table :tableData="tableData" :totalRows="totalRows"></Table>
@@ -60,16 +70,16 @@
 </template>
 
 <script>
-import Table from './components/Table'
-import TableSet from '@/components/TableSet/TableSet'
-import { mapState } from 'vuex'
-import { get_pre_list } from '@/api/modules/pre'
-import {getDateTimeZone} from '@/utils/time'
+import Table from './components/Table';
+import TableSet from '@/components/TableSet/TableSet';
+import { mapState } from 'vuex';
+import { get_pre_list } from '@/api/modules/pre';
+import { getDateTimeZone } from '@/utils/time';
 
 export default {
     components: {
         Table,
-        TableSet,
+        TableSet
     },
     data() {
         return {
@@ -87,24 +97,24 @@ export default {
                 //已过号
                 { status: '9', title: this.$t('missd'), active: false },
                 //已取消
-                { status: '2,3', title: this.$t('cancelled'), active: false },
+                { status: '2,3', title: this.$t('cancelled'), active: false }
             ],
             //渠道
             sourceOption: [
-                { label: this.$t('allSource'), value: "" },
-                { label: "H5", value: "1" },
-                { label: "KIOSK", value: "2" },
-                { label: "PAD", value: "3" },
-                { label: "Google", value: "4" },
-                { label: "Apple Maps", value: "5" },
+                { label: this.$t('allSource'), value: '' },
+                { label: 'H5', value: '1' },
+                { label: 'KIOSK', value: '2' },
+                { label: 'PAD', value: '3' },
+                { label: 'Google', value: '4' },
+                { label: 'Apple Maps', value: '5' }
             ],
             //订单状态
             orderStatusOption: [
-                { label: this.$t('allStates'), value: "" },
-                { label: this.$t('hasReserved'), value: "1" },
-                { label: this.$t('seated'), value: "6" },
-                { label: this.$t('missd'), value: "9" },
-                { label: this.$t('cancelled'), value: "2,3" },
+                { label: this.$t('allStates'), value: '' },
+                { label: this.$t('hasReserved'), value: '1' },
+                { label: this.$t('seated'), value: '6' },
+                { label: this.$t('missd'), value: '9' },
+                { label: this.$t('cancelled'), value: '2,3' }
             ],
 
             tableData: [],
@@ -116,77 +126,74 @@ export default {
             //列表的排序
             orderby: 4,
             totalRows: 0
-        }
+        };
     },
     computed: {
         ...mapState('user', ['userInfo']),
         joinType() {
-            let obj = this.sourceOption.find(item => item.label === this.source.label)
-            return obj ? obj.value : ''
+            let obj = this.sourceOption.find((item) => item.label === this.source.label);
+            return obj ? obj.value : '';
         },
         status() {
-            let obj = this.orderStatusOption.find(item => item.label === this.orderStatus.label)
-            return obj?.value || ''
+            let obj = this.orderStatusOption.find((item) => item.label === this.orderStatus.label);
+            return obj?.value || '';
         },
         tabsStatus() {
-            let obj = this.statusTabs.find(item => item.active)
-            return obj?.status || '1,2,3,4,,5,6,7,8'
+            let obj = this.statusTabs.find((item) => item.active);
+            return obj?.status || '1,2,3,4,,5,6,7,8';
         },
         startTime() {
             if (this.datePicker?.length) {
-                return getDateTimeZone(this.datePicker[0]?.getTime())
+                return getDateTimeZone(this.datePicker[0]?.getTime());
             }
-            return ''
+            return '';
         },
         endTime() {
             if (this.datePicker?.length) {
-                return getDateTimeZone(this.datePicker[1]?.getTime())
+                return getDateTimeZone(this.datePicker[1]?.getTime());
             }
-            return ''
+            return '';
         }
     },
     mounted() {
-        this.getOption()
-        this.getPreList()
+        this.getOption();
+        this.getPreList();
         //全局定义更新等位列表的方法
         this.$bus.$on('updatePreList', (pagination, sort) => {
             if (pagination) {
-                this.pagination = pagination
+                this.pagination = pagination;
             }
             if (sort) {
-                this.orderby = sort
+                this.orderby = sort;
             }
-            this.getPreList(this.status)
+            this.getPreList(this.status);
         });
     },
     beforeDestroy() {
-        this.$bus.$off('updatePreList')
+        this.$bus.$off('updatePreList');
     },
     methods: {
         mobileDateChange(val) {
             if (val.hasOwnProperty('beginDate') || val.hasOwnProperty('endDate')) {
-                this.datePicker = [
-                    val.beginDate,
-                    val.endDate
-                ]
+                this.datePicker = [val.beginDate, val.endDate];
             }
         },
         changeTableTab(index) {
             this.statusTabs = this.statusTabs.map((item, i) => {
-                item.active = false
+                item.active = false;
                 if (index === i) {
-                    item.active = true
-                    this.pagination.pageNum = 1
-                    this.getPreList(item.status)
+                    item.active = true;
+                    this.pagination.pageNum = 1;
+                    this.getPreList(item.status);
                 }
-                return item
-            })
+                return item;
+            });
         },
         getOption() {
             //保存订单状态
-            this.$store.commit('pre/SET_ORDER_STATUS_OPTION', this.orderStatusOption)
+            this.$store.commit('pre/SET_ORDER_STATUS_OPTION', this.orderStatusOption);
             //保存来源渠道
-            this.$store.commit('pre/SET_SOURCE_OPTION', this.sourceOption)
+            this.$store.commit('pre/SET_SOURCE_OPTION', this.sourceOption);
         },
 
         getPreList(status) {
@@ -202,40 +209,39 @@ export default {
                 pageVO: {
                     ...this.pagination
                 }
-            }
-            get_pre_list(params).then(res => {
-                const { reservationVOList } = res
+            };
+            get_pre_list(params).then((res) => {
+                const { reservationVOList } = res;
                 if (reservationVOList) {
-                    this.tableData = reservationVOList.list
-                    this.totalRows = reservationVOList.total || 0
+                    this.tableData = reservationVOList.list;
+                    this.totalRows = reservationVOList.total || 0;
                 }
-            })
+            });
         },
         queryList() {
             //查询状态的tabs是否包含其中,实现联动
-            let obj = this.statusTabs.some(item => item.status === this.status)
+            let obj = this.statusTabs.some((item) => item.status === this.status);
             if (obj) {
-                this.statusTabs = this.statusTabs.map(item => {
-                    item.active = item.status === this.status
-                    return item
-                })
+                this.statusTabs = this.statusTabs.map((item) => {
+                    item.active = item.status === this.status;
+                    return item;
+                });
             } else {
                 this.statusTabs = this.statusTabs.map((item, index) => {
-                    item.active = index === 0
-                    return item
-                })
+                    item.active = index === 0;
+                    return item;
+                });
             }
-            this.getPreList()
+            this.getPreList();
         },
         resetSearchBtn() {
-            this.orderStatus = { label: this.$t('allStates'), value: '' }
-            this.source = { label: this.$t('allSource'), value: '' }
-            this.datePicker = []
-            this.keyword = ''
+            this.orderStatus = { label: this.$t('allStates'), value: '' };
+            this.source = { label: this.$t('allSource'), value: '' };
+            this.datePicker = [];
+            this.keyword = '';
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

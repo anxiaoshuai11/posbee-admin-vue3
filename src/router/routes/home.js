@@ -6,7 +6,7 @@ export default [
         meta: {
             resource: 'HOME',
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-        },
-    },
-]
+            contentClass: 'bg-f5f5f5'
+        }
+    }
+];

@@ -1,33 +1,14 @@
 <template>
     <div class="upload-region">
-        <el-upload
-            action="#"
-            list-type="picture-card"
-            :multiple="true"
-            :file-list="imgUrlList"
-            :before-upload="beforeUpload"
-            :http-request="HttpRequestFun"
-        >
+        <el-upload action="#" list-type="picture-card" :multiple="true" :file-list="imgUrlList" :before-upload="beforeUpload" :http-request="HttpRequestFun">
             <i slot="default" class="el-icon-plus"></i>
             <div slot="file" slot-scope="{ file }">
-                <img
-                    :class="currentImgUrl === file.url && 'active'"
-                    class="el-upload-list__item-thumbnail"
-                    :src="file.url"
-                    alt=""
-                />
+                <img :class="currentImgUrl === file.url && 'active'" class="el-upload-list__item-thumbnail" :src="file.url" alt="" />
                 <span class="el-upload-list__item-actions">
-                    <span
-                        class="el-upload-list__item-delete"
-                        @click="viewImg(file)"
-                    >
+                    <span class="el-upload-list__item-delete" @click="viewImg(file)">
                         <i class="el-icon-view"></i>
                     </span>
-                    <span
-                        v-if="file.id"
-                        class="el-upload-list__item-delete"
-                        @click="removeImg(file)"
-                    >
+                    <span v-if="file.id" class="el-upload-list__item-delete" @click="removeImg(file)">
                         <i class="el-icon-delete"></i>
                     </span>
                 </span>
@@ -37,46 +18,49 @@
 </template>
 
 <script>
-
-import { mapState } from 'vuex'
-import { uploadMenuImage } from '@/api/modules/merchant'
-import { common_upload } from '@/api/modules/upload'
+import { mapState } from 'vuex';
+import { uploadMenuImage } from '@/api/modules/merchant';
+import { common_upload } from '@/api/modules/upload';
 
 export default {
     props: {
         imgUrlList: Array,
         currentImgUrl: String,
         viewImg: Function,
-        removeImg: Function,
+        removeImg: Function
     },
     computed: {
-        ...mapState("user", ["userInfo"]),
+        ...mapState('user', ['userInfo'])
     },
     methods: {
         beforeUpload(file) {
-            this.$emit('addImageList',{
+            this.$emit('addImageList', {
                 name: file.name,
                 url: URL.createObjectURL(file),
                 id: null
-            })
+            });
             return true;
         },
         HttpRequestFun(val) {
-            const {file} = val
-            common_upload(file, 'menu-Image').then(res => {
-                const data = {
-                    merchantId: this.userInfo.merchantId,
-                    image: res.Location
-                }
-                uploadMenuImage(data).then(res=>{
-                    this.$emit('setImageId',res.id)
-                    console.log(res)
-                }).catch(error=>{
-                    console.log(error)
+            const { file } = val;
+            common_upload(file, 'menu-Image')
+                .then((res) => {
+                    const data = {
+                        merchantId: this.userInfo.merchantId,
+                        image: res.Location
+                    };
+                    uploadMenuImage(data)
+                        .then((res) => {
+                            this.$emit('setImageId', res.id);
+                            console.log(res);
+                        })
+                        .catch((error) => {
+                            console.log(error);
+                        });
                 })
-            }).catch(err => {
-                this.$message.error('图片上传失败')
-            })
+                .catch((err) => {
+                    this.$message.error('图片上传失败');
+                });
         }
     }
 };

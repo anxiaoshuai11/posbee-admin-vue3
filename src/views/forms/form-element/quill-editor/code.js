@@ -32,7 +32,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeSnow = `
 <template>
@@ -76,7 +76,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeCustom = `
 <template>
   <div>
@@ -163,4 +163,4 @@ export default {
   },
 }
 </script>
-`
+`;

@@ -1,62 +1,65 @@
 <template>
     <div>
         <!--餐桌准备需要更多时间，发送该消息-->
-        <SmsTemplate id="moreTime" class="mt-12 waitMsgPosition" smsId="moreTime" :defaultSwitch="false" :defaultHTML="SMSsetting.moreTimeEnSms" :showSwitch="false" :title="$t('template.moreTime')" :defaultVariable="['merchant_name', 'customer_name', 'people_num']" @saveBtn="(val) => saveBtn(val, 'moreTime')">
-        </SmsTemplate>
+        <SmsTemplate
+            id="moreTime"
+            class="mt-12 waitMsgPosition"
+            smsId="moreTime"
+            :defaultSwitch="false"
+            :defaultHTML="SMSsetting.moreTimeEnSms"
+            :showSwitch="false"
+            :title="$t('template.moreTime')"
+            :defaultVariable="['merchant_name', 'customer_name', 'people_num']"
+            @saveBtn="(val) => saveBtn(val, 'moreTime')"
+        ></SmsTemplate>
     </div>
 </template>
 
 <script>
-
-import { mapState } from 'vuex'
-import {
-    wait_sms_notice,
-    wait_sms_more_time
-} from '@/api/modules/wait'
-import { pagePosition } from '@/mixins/pagePosition'
+import { mapState } from 'vuex';
+import { wait_sms_notice, wait_sms_more_time } from '@/api/modules/wait';
+import { pagePosition } from '@/mixins/pagePosition';
 
 export default {
-    components: {
-    },
+    components: {},
     mixins: [pagePosition],
     data() {
         return {
             //保存html
-            SMSsetting: {},
-        }
+            SMSsetting: {}
+        };
     },
     computed: {
         ...mapState('user', ['userInfo'])
     },
     mounted() {
-        this.getWaitNotice()
+        this.getWaitNotice();
     },
     methods: {
         getWaitNotice() {
             wait_sms_notice({
                 merchantId: this.userInfo.merchantId
             }).then((res) => {
-                this.SMSsetting = res || {}
-            })
+                this.SMSsetting = res || {};
+            });
         },
         saveBtn(val, type) {
             if (!val.submitText.trim()) {
-                return
+                return;
             }
             let params = {
                 merchantId: this.userInfo.merchantId,
-                text: val.submitText || '',
+                text: val.submitText || ''
                 // htmlText: val.editorHTML
-            }
+            };
             if (type === 'moreTime') {
                 wait_sms_more_time(params).then(() => {
-                    this.$message.success()
-                })
+                    this.$message.success();
+                });
             }
-        },
+        }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

@@ -17,10 +17,10 @@
 </template>
 
 <script>
-import PayWay from './payway/index.vue'
-import TaxOthers from './tax-others/index.vue'
-import RefundSetting from './refund-setting/index.vue'
-import Tabs from "@/views/pay/components/Tabs.vue";
+import PayWay from './payway/index.vue';
+import TaxOthers from './tax-others/index.vue';
+import RefundSetting from './refund-setting/index.vue';
+import Tabs from '@/views/pay/components/Tabs.vue';
 export default {
     components: {
         PayWay,
@@ -30,28 +30,23 @@ export default {
     },
     data() {
         return {
-            tabArr: [
-                { text: this.$t('paymentMethods') },
-                { text: this.$t('taxAndother') },
-                { text: this.$t('refundSet') },
-            ],
-            activeIndex: 0,
-        }
+            tabArr: [{ text: this.$t('paymentMethods') }, { text: this.$t('taxAndother') }, { text: this.$t('refundSet') }],
+            activeIndex: 0
+        };
     },
     created() {
         this.$nextTick(() => {
             if (this.$route.params?.tabIndex !== undefined) {
-                this.activeIndex = this.$route.params?.tabIndex
+                this.activeIndex = this.$route.params?.tabIndex;
             }
-        })
-
-    },
-}
+        });
+    }
+};
 </script>
 
 <style lang="scss" scoped>
 .title {
-  font-weight: bold;
-  font-size: 24px;
+    font-weight: bold;
+    font-size: 24px;
 }
 </style>

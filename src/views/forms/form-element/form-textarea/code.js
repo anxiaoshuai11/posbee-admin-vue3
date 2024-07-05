@@ -40,7 +40,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeDebounce = `
 <template>
@@ -67,7 +67,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeDefault = `
 <template>
@@ -92,7 +92,7 @@ export default {
 }
 </script>
 
-`
+`;
 
 export const codeDisableResize = `
 <template>
@@ -115,7 +115,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeFloatingLabel = `
 <template>
@@ -138,7 +138,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeFormatter = `
 <template>
@@ -195,7 +195,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeRows = `
 <template>
@@ -215,7 +215,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeReadonly = `
 <template>
@@ -240,7 +240,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeSize = `
 <template>
@@ -306,7 +306,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeStates = `
 <template>
@@ -333,7 +333,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeCounter = `
 <template>
@@ -361,4 +361,4 @@ export default {
   }),
 }
 </script>
-`
+`;
