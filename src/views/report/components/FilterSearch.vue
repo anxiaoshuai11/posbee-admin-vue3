@@ -12,7 +12,7 @@
             </template>
             <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
                 <el-select class="mb-16 w-full" v-model="searchParams.orderWay" multiple collapse-tags @change="changeOrderWay">
-                    <el-option v-for="item in orderWayList" :key="item.id" :label="item.label" :value="item.id"></el-option>
+                    <el-option v-for="item in orderWayList" :key="item.value" :label="item.label" :value="item.value"></el-option>
                 </el-select>
             </el-form-item>
             <el-form-item :label="$t('eatWay')" class="formItemNone">
@@ -72,7 +72,7 @@
                             </el-form-item>
                         </template>
                         <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
-                            <SelectMobile v-model="searchParams.orderWay" multiple :list="orderWayList" />
+                            <SelectMobile v-model="searchParams.orderWay" multiple :list="orderWayList" valueKey="value" />
                         </el-form-item>
                         <el-form-item :label="$t('eatWay')" class="mt-12">
                             <SelectMobile v-model="searchParams.mealType" multiple :list="mealTypeOPtions" valueKey="value" />
@@ -108,7 +108,8 @@
 import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue';
 import ShortcutDatePoickerMobile from './ShortcutDatePoickerMobile.vue';
 import SelectMobile from '@/components/SelectMobile/SelectMobile.vue';
-import { mapGetters } from 'vuex';
+import { mapState } from 'vuex';
+import { getFilterMethods } from '@/api/modules/order';
 export default {
     /*
         searchParams : {
@@ -131,6 +132,18 @@ export default {
         ShortcutDatePoickerMobile,
         SelectMobile
     },
+    computed: {
+        ...mapState('user', ['userInfo'])
+    },
+    created() {
+        getFilterMethods({
+            merchantId: this.userInfo.merchantId,
+            needOrderChannelConfig: true,
+            orderChannelType: 3
+        }).then((data) => {
+            this.orderWayList = [{ label: this.$t('all'), value: '' }, ...data?.find((it) => it.selectType == 'orderChannel')?.paramList];
+        });
+    },
     data() {
         return {
             //就餐方式 orderType
@@ -143,12 +156,7 @@ export default {
                 { label: this.$t('walkIn'), value: '5' } //来取
             ],
             // 点餐渠道
-            orderWayList: [
-                { id: '', label: this.$t('all'), name: this.$t('all'), disabled: false },
-                { id: 1, label: this.$t('onlineOrder'), name: this.$t('onlineOrder'), disabled: false },
-                { id: 2, label: 'POS', name: 'POS', disabled: false },
-                { id: 3, label: 'Kiosk', name: 'Kiosk', disabled: false }
-            ],
+            orderWayList: [{ id: '', label: this.$t('all') }],
             selectionShow: false,
             showContent: false
         };

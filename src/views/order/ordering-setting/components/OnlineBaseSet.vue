@@ -549,10 +549,12 @@ export default {
             this.$refs.AddContactNotificationModal.open(type);
         },
         // 获取功能开关
-        async getFunctionSwitch() {
+        getFunctionSwitch() {
             try {
-                const res = await getFunctionSwitch(this.userInfo.merchantId);
-                this.merchantOnlineOrdering = res.merchantOnlineOrdering === 1;
+                getFunctionSwitch(this.userInfo.merchantId).then((res) => {
+                    this.merchantOnlineOrdering = res.merchantOnlineOrdering === 1;
+                    this.$emit('getFunSwitch', JSON.stringify(res));
+                });
             } catch (e) {
                 console.log(e);
             }

@@ -28,7 +28,9 @@
                     <b-col cols="12" md="3">
                         <!--退款方式-->
                         <b-form-group :label="$t('refundWay')" label-for="input-default">
-                            <v-select v-model="refundType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="payTypeOption" :clearable="false" />
+                            <el-select class="mb-16 w-full" v-model="refundType" :placeholder="$t('selectPlease')">
+                                <el-option v-for="item in payTypeOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                            </el-select>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="3">
@@ -126,7 +128,7 @@
                         <div>{{ selectDictLabel(refundOPtions, item.refundStatus) }}</div>
                     </template>
                     <template #cell(refundType)="{ item }">
-                        <div>{{ selectDictLabel(payTypeOption, item.refundType) }}</div>
+                        <div>{{ item.platformName ? item.platformName : selectDictLabel(payTypeOption, item.refundType) }}</div>
                     </template>
                     <template #cell(refundAmount)="{ item }">
                         <div class="ws-noWrp">$ {{ item.refundAmount / 100 }}</div>
@@ -148,17 +150,22 @@
             </div>
 
             <!-- 退款详情 -->
-            <Modal v-model="visible" :title="$t('refundDetails')" :confirmText="$t('confirmBtn')" @confirm="visible = false" @cancel="visible = false">
+            <Modal v-model="visible" :title="$t('refundDetails')" :confirmText="$t('confirmBtn')">
                 <LineTitle :title="$t('refundOrderDetail')"></LineTitle>
                 <b-form @submit.prevent class="mt-1">
                     <el-row style="margin-bottom: 20px">
                         <b-col cols="12">
                             <b-form-group :label="$t('refundPrice')" label-cols-md="2">
                                 <div class="flex-box">
-                                    <div class="mt-half" v-show="!refundCheck">${{ refundInfo.refundAmount / 100 }}</div>
-                                    <!-- <img v-show="!refundCheck" src="@/assets/image/common/icon_edit.png" @click="refundCheck = true" alt="">
-                  <el-input style="width: 200px;margin-right: 20px;" v-show="refundCheck" v-model="refundAmount" :placeholder="stringJoint($t('pleaseEnter'), $t('refundPrice'))" @input="priceInputFun" ></el-input>
-                  <b-button variant="primary" v-show="refundCheck" @click="refundCheck = false">{{ $t('sure') }}</b-button> -->
+                                    <div class="mt-half" v-show="!refundCheck">${{ refundAmount ? refundAmount : refundInfo.refundAmount / 100 }}</div>
+                                    <!-- <el-input
+                                        style="width: 200px; margin-right: 20px"
+                                        v-show="refundCheck"
+                                        v-model="refundAmount"
+                                        :placeholder="stringJoint($t('pleaseEnter'), $t('refundPrice'))"
+                                        @input="priceInputFun"
+                                    ></el-input>
+                                    <img v-if="refundInfo.platformName" src="@/assets/image/common/icon_edit.png" @click="refundCheck = !refundCheck" alt="" /> -->
                                 </div>
                             </b-form-group>
                         </b-col>
@@ -174,7 +181,7 @@
                         </b-col>
                         <b-col cols="12">
                             <b-form-group :label="$t('refundWay')" label-cols-md="2">
-                                <div class="mt-half">{{ selectDictLabel(payTypeOption, refundInfo.refundType) }}</div>
+                                <div class="mt-half">{{ refundInfo.platformName ? refundInfo.platformName : selectDictLabel(payTypeOption, refundInfo.refundType) }}</div>
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
@@ -230,6 +237,16 @@
                         </b-col>
                     </el-row>
                 </b-form>
+
+                <template slot="footer">
+                    <div class="footer-btns">
+                        <!-- <b-button v-show="refundInfo.platformName" variant="outline-primary" @click="editOrCancleRefundOrder('repeal')">{{ $t('repealRefund') }}</b-button> -->
+                        <div style="flex: 1; display: flex; justify-content: flex-end">
+                            <b-button class="resetBtn ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="visible = false">{{ $t('cancel') }}</b-button>
+                            <!-- <b-button v-if="refundInfo.platformName && refundInfo.refundStatus != 4" variant="primary" @click="editOrCancleRefundOrder('save')">{{ $t('save') }}</b-button> -->
+                        </div>
+                    </div>
+                </template>
             </Modal>
 
             <!-- 退款提示语 -->
@@ -238,7 +255,7 @@
     </div>
 </template>
 <script>
-import { refund_list, refund_retry, order_refund_info, refund_points } from '@/api/modules/order';
+import { refund_list, refund_retry, order_refund_info, refund_points, getFilterMethods, editOrCancleRefund } from '@/api/modules/order';
 import { mapState } from 'vuex';
 import { formatAMPM } from '@/utils/time';
 import vSelect from 'vue-select';
@@ -266,7 +283,7 @@ export default {
             keyword: '',
             refundSn: '',
             refundStatus: { label: this.$t('allStates'), value: '' },
-            refundType: { label: this.$t('all'), value: '' },
+            refundType: '',
             refundReason: '',
             tableChecked: [],
             refundId: '',
@@ -292,7 +309,8 @@ export default {
                 { label: this.$t('allStates'), value: '' },
                 { label: this.$t('rebates'), value: '1' },
                 { label: this.$t('fullRefund'), value: '2' },
-                { label: this.$t('refundFailed'), value: '3' }
+                { label: this.$t('refundFailed'), value: '3' },
+                { label: this.$t('canceled'), value: '4' }
             ],
             pagination: {
                 pageSize: 10,
@@ -308,6 +326,15 @@ export default {
             refundAmount: '',
             canRefundAmount: ''
         };
+    },
+    created() {
+        getFilterMethods({
+            merchantId: this.userInfo.merchantId,
+            needOrderChannelConfig: true,
+            orderChannelType: 1
+        }).then((data) => {
+            this.payTypeOptions = [{ label: this.$t('all'), value: '' }, ...data?.find((it) => it.selectType == 'payType')?.paramList];
+        });
     },
     computed: {
         ...mapState('user', ['userInfo']),
@@ -339,10 +366,6 @@ export default {
         refundstatus() {
             let obj = this.refundStatusOPtions.find((item) => item.label === this.refundStatus.label);
             return obj?.value || '';
-        },
-        refundtype() {
-            let obj = this.payTypeOption.find((item) => item.label === this.refundType.label);
-            return obj?.value || '';
         }
     },
     watch: {
@@ -364,7 +387,7 @@ export default {
                 keyword: this.keyword,
                 refundSn: this.refundSn,
                 refundStatus: this.refundstatus,
-                refundType: this.refundtype,
+                refundType: this.refundType,
                 refundReason: this.refundReason,
                 createEndTime: this.endTime,
                 createStartTime: this.startTime,
@@ -389,7 +412,7 @@ export default {
         resetSearchBtn() {
             this.keyword = '';
             this.refundStatus = { label: this.$t('allStates'), value: '' };
-            this.refundType = { label: this.$t('all'), value: '' };
+            this.refundType = '';
             this.refundReason = '';
             this.refundSn = '';
             this.datePicker = [];
@@ -402,6 +425,7 @@ export default {
         },
         handleDetail(val) {
             this.refundInfo = val;
+            this.refundCheck = false;
             refund_points({ refundId: val.refundId }).then((res) => {
                 let data = res.map((item) => {
                     item.points = String(item.points).includes('-') ? Number(String(item.points).split('-')[1]) : item.points;
@@ -412,7 +436,7 @@ export default {
             this.visible = true;
             order_refund_info({ orderId: val.orderId }).then((res) => {
                 this.canRefundAmount = this.except100(res.balanceAmount) + this.except100(val.refundAmount);
-                this.refundAmount = this.canRefundAmount;
+                this.refundAmount = this.except100(val.refundAmount);
             });
         },
 
@@ -459,6 +483,17 @@ export default {
                     this.refundAmount = this.canRefundAmount;
                 }
             });
+        },
+        editOrCancleRefundOrder(type) {
+            const params = {
+                refundId: this.refundInfo.refundId,
+                status: type == 'repeal' ? 4 : this.refundInfo.refundStatus,
+                amount: type == 'repeal' ? this.refundInfo.refundAmount : this.formatBy100(this.refundAmount)
+            };
+            editOrCancleRefund(params).then((res) => {
+                this.$message.success();
+                this.visible = false;
+            });
         }
     }
 };
@@ -472,6 +507,7 @@ export default {
 .flex-box {
     display: flex;
     align-items: flex-end;
+    align-items: center;
     img {
         cursor: pointer;
         width: 25px;
@@ -501,5 +537,11 @@ export default {
 
 .mt-half {
     margin-top: 0.5rem;
+}
+
+.footer-btns {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
 }
 </style>

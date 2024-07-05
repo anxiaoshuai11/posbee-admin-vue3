@@ -42,10 +42,12 @@
                     <b-col cols="12" md="3">
                         <!--支付方式-->
                         <b-form-group :label="$t('paymentMethods')" label-for="input-default">
-                            <v-select v-model="payType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="payTypeOption" :clearable="false" />
+                            <el-select class="mb-16 w-full" v-model="payType" :placeholder="$t('selectPlease')">
+                                <el-option v-for="item in payTypeOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                            </el-select>
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="3" sm="12" class="d-flex align-items-center flex-wrap">
+                    <b-col cols="12" md="3" sm="12">
                         <MobileDatePicker ref="MobileDatePicker" class="d-none" @change="mobileDateChange"></MobileDatePicker>
                         <!--提交时间-->
                         <b-form-group :label="$t('timeofOrder')" label-for="input-default" class="xs-dis-none w-100">
@@ -109,7 +111,7 @@
 </template>
 
 <script>
-import { order_list, export_order_list } from '@/api/modules/order';
+import { order_list, export_order_list, getFilterMethods } from '@/api/modules/order';
 import AllistTable from './components/ListTable.vue';
 import TableSet from '@/components/TableSet/TableSet';
 import { mapState } from 'vuex';
@@ -129,18 +131,15 @@ export default {
             //     { status: '2', title: '门店POS点餐', active: false },
             // ],
             // 在线点餐订单-筛选点餐渠道
-            payWayOptions: [
-                { label: this.$t('all'), value: '' },
-                { label: this.$t('onlineOrder'), value: '1' } // 在线点餐
-            ],
+            payWayOptions: [],
+            payTypeOptions: [],
             tableData: [],
-
             totalRows: 0,
             activeIndex: 0,
             // 订单状态
             orderStatus: { label: this.$t('allStates') },
             // 支付方式
-            payType: { label: this.$t('all'), value: '' },
+            payType: '',
             // 支付状态
             payStatus: { label: this.$t('allStates'), value: '' },
             // 就餐方式
@@ -184,11 +183,17 @@ export default {
         paystatus() {
             let obj = this.payStatusOptions.find((item) => item.label === this.payStatus.label);
             return obj?.value || '';
-        },
-        paytype() {
-            let obj = this.payTypeOption.find((item) => item.label === this.payType.label);
-            return obj?.value || '';
         }
+    },
+    created() {
+        getFilterMethods({
+            merchantId: this.userInfo.merchantId,
+            needOrderChannelConfig: true,
+            orderChannelType: 1
+        }).then((data) => {
+            this.payTypeOptions = [{ label: this.$t('all'), value: '' }, ...data?.find((it) => it.selectType == 'payType')?.paramList];
+            this.payWayOptions = [{ label: this.$t('all'), value: '' }, ...data?.find((it) => it.selectType == 'orderChannel')?.paramList];
+        });
     },
     mounted() {
         let routerMobile = this.$route.params?.mobile;
@@ -231,7 +236,7 @@ export default {
                 orderType: this.mealtype,
                 merchantId: this.userInfo.merchantId,
                 payStatus: this.paystatus,
-                payType: this.paytype,
+                payType: this.payType,
                 startTime: this.startTime,
                 orderBy: this.orderBy,
                 orderChannel: this.payWay.join(','),
@@ -253,7 +258,7 @@ export default {
             this.orderStatus = { label: this.$t('allStates') };
             this.mealType = { label: this.$t('all'), value: '' };
             this.payStatus = { label: this.$t('allStates'), value: '' };
-            this.payType = { label: this.$t('all'), value: '' };
+            this.payType = '';
             this.keyword = '';
             this.orderSn = '';
             this.payWay = [''];
@@ -269,7 +274,7 @@ export default {
                 orderStatus: this.orderstatus,
                 orderType: this.mealtype,
                 payStatus: this.paystatus,
-                payType: this.paytype,
+                payType: this.payType,
                 startTime: this.startTime,
                 pageVO: {
                     ...this.pagination

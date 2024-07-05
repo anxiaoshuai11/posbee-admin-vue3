@@ -4,7 +4,7 @@
             <TabButton :tabData.sync="tabArr" :activeIndex.sync="tabIndex" class="mt-2 mx-2" @change="changeTab" />
         </div>
         <!-- 线上点餐 基础设置 -->
-        <OnlineBaseSet v-show="tabIndex === 0"></OnlineBaseSet>
+        <OnlineBaseSet @getFunSwitch="(data) => $emit('getFunSwitch', data)" v-show="tabIndex === 0"></OnlineBaseSet>
         <!-- 线上点餐 SMS设置 -->
         <SMSSetting v-show="tabIndex === 1"></SMSSetting>
     </div>
