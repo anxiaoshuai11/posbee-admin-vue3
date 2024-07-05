@@ -6,7 +6,7 @@
             <!-- 分类列表 -->
             <div class="d-flex">
                 <!-- <OptionList :list="groups" :checkedItems="menuList" :is-count="isCount" @click="optionClick" @change="optionChange"></OptionList> -->
-                <MenuGroup ref="menuGroup" :list="groups" :selectedList="menuList" @click="optionClick"></MenuGroup>
+                <MenuGroup ref="menuGroup" :type="type" :list="groups" :selectedList="menuList" @click="optionClick"></MenuGroup>
                 <!-- 餐品列表 -->
                 <SelectableMealGrid
                     ref="SelectableMealGrid"
@@ -65,7 +65,6 @@ export default {
                 return [
                     { key: 'check', label: '' },
                     { key: 'name', label: this.$t('mealName') },
-                    // { key: 'specification', label: this.$t('specification') },
                     { key: 'price', label: this.$t('cost') },
                     { key: 'paths', label: this.$t('menuOrGroupMembership') }
                 ];
@@ -74,6 +73,20 @@ export default {
         isCount: {
             type: Boolean,
             default: false
+        },
+        type: {
+            type: String,
+            defaut: ''
+        }
+    },
+    created() {
+        if (this.type == 'specification') {
+            this.tableColumns = [
+                { key: 'check', label: '' },
+                { key: 'name', label: this.$t('mealName') },
+                { key: 'specification', label: this.$t('specification') },
+                { key: 'paths', label: this.$t('menuOrGroupMembership') }
+            ];
         }
     },
     data() {
@@ -180,7 +193,6 @@ export default {
                     isContainDel: this.isContainDel
                 };
                 const res = await meal_others_change_list(data);
-
                 this.meals = this.handleMeal(res);
                 return res;
             } catch (error) {
@@ -223,8 +235,35 @@ export default {
                 this.menuList = list;
             }
         },
+        // 根据规格拆分
+        dealMealForSpec(meal) {
+            let meals = [];
+            // 处理规格拆分
+            meal.map((item) => {
+                // 多规格取多规格对应的项
+                if (item.mealSpecificationList && item.mealSpecificationList.length > 1) {
+                    item.mealSpecificationList?.map((spec, index) => {
+                        meals.push({ ...item, specification: spec.name, id: spec.id });
+                    });
+                } else {
+                    // 单规格取第一个
+                    meals.push({ ...item, id: item.mealSpecificationList[0].id });
+                }
+            });
+            return meals;
+        },
         // 处理菜单列表选中
         handleMeal(meal) {
+            if (this.type == 'specification') {
+                let meals = this.dealMealForSpec(meal);
+                return meals.map((item) => {
+                    return {
+                        ...item,
+                        check: true,
+                        paths: item.paths[0]?.join('/') ?? ''
+                    };
+                });
+            }
             return meal.map((item) => {
                 // 处理价格和规格
                 const { price, specification } = this.handlePriceAndSpecification(item, this.priceKey);

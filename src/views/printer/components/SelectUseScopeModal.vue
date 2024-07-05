@@ -23,6 +23,7 @@
             </GroupingDisplay>
             <!-- 餐品列表 -->
             <GroupingDisplay
+                :type="'specification'"
                 :title="$t('otherPrintableMealItems')"
                 :button-text="`+ ${$t('addMealItem')}`"
                 :empty-text="$t('noMealItems')"
@@ -69,7 +70,7 @@
             @confirm="flavorGroupingList = $event"
         ></SelectGroupingModal>
         <!-- 选择餐品弹框 -->
-        <SelectMealModal ref="selectMealModal" :is-count="true" :is-contain-del="true" @confirm="mealList = $event"></SelectMealModal>
+        <SelectMealModal ref="selectMealModal" :is-count="true" :is-contain-del="true" :type="'specification'" @confirm="mealList = $event"></SelectMealModal>
         <!-- 选择口味加料项 -->
         <FlavorSelectionModal ref="flavorSelectionModal" :is-count="true" @confirm="flavorList = $event"></FlavorSelectionModal>
     </Modal>
@@ -140,7 +141,9 @@ export default {
                 // 选中的菜单分组ids
                 menuIds,
                 // 选中的餐品ids
-                mealIds: this.mealList.map((item) => item.mealId),
+                mealIds: [...new Set(this.mealList.map((item) => item.mealId))],
+                // 选中的餐品规格ids
+                specificationIds: this.mealList.map((item) => item.id),
                 // 选中的口味加料库ids
                 materialIds: this.flavorGroupingList.map((item) => item.id),
                 // 选中的口味加料库选项ids
@@ -183,6 +186,21 @@ export default {
                 this.selectAllGroups();
             }
         },
+        // 根据规格拆分
+        dealMealForSpec(meal) {
+            let meals = [];
+            // 处理规格拆分
+            meal.map((item) => {
+                if (item.mealSpecificationList && item.mealSpecificationList.length > 1) {
+                    item.mealSpecificationList?.map((spec, index) => {
+                        meals.push({ ...item, specification: spec.name, specId: spec.id });
+                    });
+                } else {
+                    meals.push({ ...item, specId: item.mealSpecificationList[0].id });
+                }
+            });
+            return meals;
+        },
         // 获取打印详情
         async getPrintingDetail(id) {
             try {
@@ -191,12 +209,18 @@ export default {
 
                 // 发送请求
                 const res = await printing_detail(id);
-                const { changedMenuIds, changedMealIds, changedMaterialIds, changedMaterialOptionsIds } = res;
+                const { changedMenuIds, changedSpecificationIds, changedMaterialIds, changedMaterialOptionsIds } = res;
                 this.printerDetail = res;
 
                 // 进行赋值
                 this.mealGroupingList = changedMenuIds;
-                this.mealList = changedMealIds.map((item) => ({ ...item, id: item.mealId }));
+                this.mealList = changedSpecificationIds.map(({ mealId, mealSpecificationId, mealName, name, menuId }) => ({
+                    mealId,
+                    menuId,
+                    id: mealSpecificationId,
+                    name: mealName,
+                    specification: name
+                }));
                 this.flavorGroupingList = changedMaterialIds;
                 this.flavorList = changedMaterialOptionsIds;
 
