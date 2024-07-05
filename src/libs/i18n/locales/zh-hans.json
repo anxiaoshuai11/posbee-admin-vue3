@@ -640,7 +640,7 @@
     "removeBlackTip": "确认要将客户解除黑名单？解除后客户将可以正常使用客户相关功能。",
     "lookOrder": "查看订单",
     "userDetail": "客户详情",
-    "customerEnterPlaceholder": "请输入客户的姓名、电话号码，具体格式：\n1、电话号码填写在\"()\"中，如：Lucy(+122554545454)\n2、不同的客户之间使用 \",\" 隔开，如：Lucy(22554545454)，Lili(1666666666)",
+    "customerEnterPlaceholder": "请输入客户的姓名、电话号码，具体格式：\n1、电话号码填写在\"()\"中，如：Lucy(2255454544)\n2、不同的客户之间使用 \",\" 隔开，如：Lucy(2255454545)，Lili(1666666666)",
     "relatedOrder": "关联订单",
     "actionsType": "操作类型",
     "dayTime": "时间",
