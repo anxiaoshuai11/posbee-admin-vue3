@@ -108,8 +108,8 @@ export default {
         async getUrl() {
             if (this.$permissionIntercept(this.$route.name)) return;
             let base = 'https://www.fronteats.com';
-            if (process.env.NODE_ENV !== 'production') {
-                let obj = domainNameList.find((item) => item.env === process.env.NODE_ENV);
+            if (process.env.VUE_APP_BASE_ENV !== 'production') {
+                let obj = domainNameList.find((item) => item.env === process.env.VUE_APP_BASE_ENV);
                 if (obj) {
                     base = obj.origin;
                 }
