@@ -2,7 +2,7 @@
     <section>
         <div class="w-100 lunch-hour-title d-flex justify-content-between align-items-center">
             <span>
-                {{ selectedMenuName }}
+                <span class="groupName">{{ selectedMenuName }}</span>
                 <span v-show="mealList.length">({{ mealTotal }})</span>
             </span>
             <b-button variant="outline-primary" class="resetBtn cancel-btn h-32 align-items-center text-nowrap" @click="$refs.selectMealModal.visible = true" v-if="mealList.length">
@@ -260,6 +260,14 @@ export default {
         font-size: 18px;
         font-weight: bold;
     }
+}
+.groupName {
+    display: inline-block;
+    max-width: 318px;
+    line-height: 16px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
 }
 .picture {
     height: 25px;
