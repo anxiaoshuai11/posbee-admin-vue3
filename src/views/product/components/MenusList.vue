@@ -1,10 +1,10 @@
 <template>
     <div class="box" id="scrollableDiv">
         <div class="tabs">
-            <div v-for="(item) in tabList" :key="item.id">
-                <div :class="activeMenuId === item.id && 'active-font'" class="tab-item" @click="$emit('updateActiveTab',item)">
+            <div v-for="item in tabList" :key="item.id">
+                <div :class="activeMenuId === item.id && 'active-font'" class="tab-item" @click="$emit('updateActiveTab', item)">
                     <span class="tab-name">{{ item.name }}</span>
-                    <feather-icon icon="MoreVerticalIcon" size="20" style="color: #4f4f4f" @click.stop="(event)=>showMore(event,item)" />
+                    <feather-icon icon="MoreVerticalIcon" size="20" style="color: #4f4f4f" @click.stop="(event) => showMore(event, item)" />
                     <!-- <MoreIconDropdown @edit="openRename(tab)" @delete="deleteMenu(tab)" :showRenameIcon="false" :showAddIcon="false" /> -->
                 </div>
                 <div :class="activeMenuId === item.id && 'active-show'"></div>
@@ -16,11 +16,11 @@
 </template>
 
 <script>
-import { menu_others_remove } from '@/api/modules/product.js'
-import AddMenu from "@/views/product/components/AddMenu.vue";
-import MoreDropdown from "@/views/product/components/MoreDropdown.vue";
-import MoreIconDropdown from "@/views/product/components/MoreIconDropdown.vue";
-import { mapState } from 'vuex'
+import { menu_others_remove } from '@/api/modules/product.js';
+import AddMenu from '@/views/product/components/AddMenu.vue';
+import MoreDropdown from '@/views/product/components/MoreDropdown.vue';
+import MoreIconDropdown from '@/views/product/components/MoreIconDropdown.vue';
+import { mapState } from 'vuex';
 export default {
     components: {
         AddMenu,
@@ -29,11 +29,11 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('menuList', ['tabList', 'menuType', 'editMenuId', 'activeMenuId']),
+        ...mapState('menuList', ['tabList', 'menuType', 'editMenuId', 'activeMenuId'])
     },
     data() {
         return {
-            offsetX: [],//位置偏移量
+            offsetX: [] //位置偏移量
         };
     },
     mounted() {
@@ -43,14 +43,14 @@ export default {
         });
     },
     beforeDestroy() {
-        this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null)
-        this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null)
+        this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null);
+        this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null);
         const scrollableDiv = document.getElementById('scrollableDiv');
         scrollableDiv.removeEventListener('wheel', this.handleScroll);
     },
     methods: {
         deleteMenu() {
-            this.$bus.$emit("confirmModal", {
+            this.$bus.$emit('confirmModal', {
                 visible: true,
                 modalType: 'default',
                 title: this.$t('delConfirm'),
@@ -59,28 +59,30 @@ export default {
                     showSubmitLoading(true);
                     const params = {
                         merchantId: this.merchantDetail.merchantId,
-                        menuType: this.menuType,//1店内菜单 2店内菜单LH 3线上菜单 4线上LH
+                        menuType: this.menuType, //1店内菜单 2店内菜单LH 3线上菜单 4线上LH
                         menuId: this.editMenuId
-                    }
-                    menu_others_remove(params).then((res) => {
-                        if (this.activeMenuId === this.editMenuId) this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null)
-                        this.$store.dispatch('menuList/getMenuTabList')
-                        this.$message.success();
-                        this.$refs.MoreDropdown.visible = false
-                        showSubmitLoading(false);
-                        hideModal();
-                    }).catch((error) => {
-                        showSubmitLoading(false);
-                        hideModal();
-                        this.$refs.MoreDropdown.visible = false
-                    });
+                    };
+                    menu_others_remove(params)
+                        .then((res) => {
+                            if (this.activeMenuId === this.editMenuId) this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null);
+                            this.$store.dispatch('menuList/getMenuTabList');
+                            this.$message.success();
+                            this.$refs.MoreDropdown.visible = false;
+                            showSubmitLoading(false);
+                            hideModal();
+                        })
+                        .catch((error) => {
+                            showSubmitLoading(false);
+                            hideModal();
+                            this.$refs.MoreDropdown.visible = false;
+                        });
                 }
             });
         },
         //打开重命名弹窗
         openEdit() {
-            this.$refs.addMenu.visible = true
-            this.$refs.MoreDropdown.visible = false
+            this.$refs.addMenu.visible = true;
+            this.$refs.MoreDropdown.visible = false;
         },
         //响应滚轮横向滚动
         handleScroll(event) {
@@ -95,10 +97,10 @@ export default {
             }
         },
         showMore(event, menu) {
-            this.$store.commit('menuList/SET_EDIT_MENU_ID', menu.id)
+            this.$store.commit('menuList/SET_EDIT_MENU_ID', menu.id);
             const mouseX = event.clientX - 100; // 获取鼠标水平位置
-            this.offsetX = mouseX
-            this.$refs.MoreDropdown.visible = true
+            this.offsetX = mouseX;
+            this.$refs.MoreDropdown.visible = true;
         }
     }
 };

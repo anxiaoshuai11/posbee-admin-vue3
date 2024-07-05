@@ -1,74 +1,73 @@
 <template>
-  <div>
-    <MaskMenu :options="menuOptions" />
-    <div class="w-full">
-      <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
-        <SubTitle :title="$t('salesChart')" back-router="report"></SubTitle>
-        <el-button type="success" @click="exportSaleChart">{{ $t('export') }}</el-button>
-      </div>
-    </div>
-    <div class="line"></div>
+    <div>
+        <MaskMenu :options="menuOptions" />
+        <div class="w-full">
+            <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
+                <SubTitle :title="$t('salesChart')" back-router="report"></SubTitle>
+                <el-button type="success" @click="exportSaleChart">{{ $t('export') }}</el-button>
+            </div>
+        </div>
+        <div class="line"></div>
 
-    <FilterSearch class="default-card" ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
-    <div class="default-card min-h-420 mt-16 p-40">
-      <div>
-        <span class="table-title">
-          <span>{{ searchParams.datePicker[0] ? noZoneFormatAMPM(searchParams.datePicker[0], 'yyyy/MM/dd') : $t('startDate') }}</span>
-          <span>-</span>
-          <span>{{ searchParams.datePicker[1] ? noZoneFormatAMPM(searchParams.datePicker[1], 'yyyy/MM/dd') : $t('endDate') }}</span>
-        </span>
-        <span class="table-title px-12">{{ this.$t('orderingSituation') }}</span>
-        <span>({{ this.$t('orderTimeStatistics') }})</span>
-      </div>
-      <ColumnAndLine :key="this.random" :data="this.chartData" :x-axis-data="this.xAxisData" />
-      <div class="table-title">{{ this.$t('saleList') }}</div>
-      <div class="flex-row py-12">
-        <div>
-          <span>{{ this.$t('sumOrderAmount') }}</span>
-          <span class="color695AFF pl-8">${{ Number(this.resultData.totalAmount / 100).toFixed(2) }}</span>
+        <FilterSearch class="default-card" ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
+        <div class="default-card min-h-420 mt-16 p-40">
+            <div>
+                <span class="table-title">
+                    <span>{{ searchParams.datePicker[0] ? noZoneFormatAMPM(searchParams.datePicker[0], 'yyyy/MM/dd') : $t('startDate') }}</span>
+                    <span>-</span>
+                    <span>{{ searchParams.datePicker[1] ? noZoneFormatAMPM(searchParams.datePicker[1], 'yyyy/MM/dd') : $t('endDate') }}</span>
+                </span>
+                <span class="table-title px-12">{{ this.$t('orderingSituation') }}</span>
+                <span>({{ this.$t('orderTimeStatistics') }})</span>
+            </div>
+            <ColumnAndLine :key="this.random" :data="this.chartData" :x-axis-data="this.xAxisData" />
+            <div class="table-title">{{ this.$t('saleList') }}</div>
+            <div class="flex-row py-12">
+                <div>
+                    <span>{{ this.$t('sumOrderAmount') }}</span>
+                    <span class="color695AFF pl-8">${{ Number(this.resultData.totalAmount / 100).toFixed(2) }}</span>
+                </div>
+                <div class="px-20">
+                    <span>{{ this.$t('sumOrderQuantity') }}</span>
+                    <span class="color695AFF pl-8">{{ this.resultData.totalOrderNum }}</span>
+                </div>
+                <div>
+                    <span>{{ this.$t('sumSaleQuantity') }}</span>
+                    <span class="color695AFF pl-8">{{ this.resultData.totalSaleNum }}</span>
+                </div>
+            </div>
+            <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
+                <template v-slot:head(orderNum)="data">
+                    <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="chartOrderAmountTips" />
+                </template>
+                <template v-slot:head(saleNum)="data">
+                    <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="chartSaleQuantityTips" />
+                </template>
+                <template v-slot:head(totalAmount)="data">
+                    <TextPopoverTips :label="data.label" value="orderAmount" text-tips="orderAmountTips" />
+                </template>
+                <template #cell(totalAmount)="{ item }">${{ item.totalAmount }}</template>
+                <template v-slot:empty>
+                    <div class="empty-table">{{ $t('noMoreData') }}</div>
+                </template>
+            </b-table>
+            <!-- <Pagination :tableData="tableData" :totalRows="total" @pagination="paginationFun" /> -->
+            <div class="table-paganations">
+                <span class="demonstration">{{ langReplace($t('totalRowsText'), String(total)) }}</span>
+                <el-pagination
+                    @size-change="paginationFun"
+                    @current-change="getSaleChart"
+                    :pager-count="5"
+                    :page-sizes="[10, 25, 50, 100]"
+                    :current-page.sync="pagination.pageNum"
+                    :page-size.sync="pagination.pageSize"
+                    background
+                    layout="  prev, pager, next,sizes"
+                    :total="total"
+                ></el-pagination>
+            </div>
         </div>
-        <div class="px-20">
-          <span>{{ this.$t('sumOrderQuantity') }}</span>
-          <span class="color695AFF pl-8">{{ this.resultData.totalOrderNum }}</span>
-        </div>
-        <div>
-          <span>{{ this.$t('sumSaleQuantity') }}</span>
-          <span class="color695AFF pl-8">{{ this.resultData.totalSaleNum }}</span>
-        </div>
-      </div>
-      <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
-        <template v-slot:head(orderNum)="data">
-          <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="chartOrderAmountTips" />
-        </template>
-        <template v-slot:head(saleNum)="data">
-          <TextPopoverTips :label="data.label" value="saleQuantity" text-tips="chartSaleQuantityTips" />
-        </template>
-        <template v-slot:head(totalAmount)="data">
-          <TextPopoverTips :label="data.label" value="orderAmount" text-tips="orderAmountTips" />
-        </template>
-        <template #cell(totalAmount)="{ item }"> ${{ item.totalAmount }} </template>
-        <template v-slot:empty>
-          <div class="empty-table">{{ $t('noMoreData') }}</div>
-        </template>
-      </b-table>
-      <!-- <Pagination :tableData="tableData" :totalRows="total" @pagination="paginationFun" /> -->
-      <div class="table-paganations">
-        <span class="demonstration">{{ langReplace($t('totalRowsText'), String(total)) }}</span>
-        <el-pagination
-          @size-change="paginationFun"
-          @current-change="getSaleChart"
-          :pager-count="5"
-          :page-sizes="[10, 25, 50, 100]"
-          :current-page.sync="pagination.pageNum"
-          :page-size.sync="pagination.pageSize"
-          background
-          layout="  prev, pager, next,sizes"
-          :total="total"
-        >
-        </el-pagination>
-      </div>
     </div>
-  </div>
 </template>
 
 <script>
@@ -82,239 +81,239 @@ import ColumnAndLine from './components/ColumnAndLine.vue';
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
 import FilterSearch from '@/views/report/components/FilterSearch.vue';
 export default {
-  components: {
-    TextPopoverTips,
-    ColumnAndLine,
-    FilterSearch
-  },
-  mixins: [orderAllStatus],
-  data() {
-    return {
-      showMask: false,
-      menuOptions: [...reportOption],
-      resultData: {},
-      tableColumns: [
-        {
-          key: 'time',
-          label: this.$t('dayTime')
+    components: {
+        TextPopoverTips,
+        ColumnAndLine,
+        FilterSearch
+    },
+    mixins: [orderAllStatus],
+    data() {
+        return {
+            showMask: false,
+            menuOptions: [...reportOption],
+            resultData: {},
+            tableColumns: [
+                {
+                    key: 'time',
+                    label: this.$t('dayTime')
+                },
+                {
+                    key: 'orderNum',
+                    label: this.$t('orderQuantity')
+                },
+                {
+                    key: 'saleNum',
+                    label: this.$t('saleQuantity')
+                },
+                {
+                    key: 'totalAmount',
+                    label: this.$t('orderAmount')
+                }
+            ],
+            // 就餐方式
+            mealType: { label: this.$t('all') },
+            orderBy: '',
+            pagination: {
+                pageNum: 1,
+                pageSize: 10
+            },
+            total: 0,
+            tableData: [],
+            xAxisData: [],
+            random: 0,
+            chartData: [],
+            searchParams: {
+                datePicker: timeCount(0, 1),
+                shortcuts: shortcuts
+                    .filter((item) => item.text === 'mouth' || item.text === 'lastMouth' || item.text === 'diy')
+                    .map((item) => ({
+                        label: `${this.$t(item.text)}`,
+                        value: item.value,
+                        time: item.getTime()
+                    })),
+                orderWay: [''],
+                mealType: ['']
+            },
+            searchRandom: 0
+        };
+    },
+    methods: {
+        formatAMPM,
+        noZoneFormatAMPM,
+        getNowMouth() {
+            const nowMonth = new Date().getMonth(); // 当前月
+            const nowYear = new Date().getFullYear(); // 当前年
+            const start = new Date(nowYear, nowMonth, 1);
+            const end = new Date(nowYear, nowMonth + 1, 0);
+            end.setHours(23, 59, 59, 999);
+            return [start, end];
         },
-        {
-          key: 'orderNum',
-          label: this.$t('orderQuantity')
+        exportSaleChart() {
+            const params = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
+                merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
+            };
+            export_report_sale_chart(params).then((response) => {
+                exportFileFun(response, `${this.$t('salesChart')}.xlsx`);
+            });
         },
-        {
-          key: 'saleNum',
-          label: this.$t('saleQuantity')
+        paginationFun(val, a) {
+            this.pagination.pageNum = 1;
+            this.getSaleChart();
         },
-        {
-          key: 'totalAmount',
-          label: this.$t('orderAmount')
+        getSaleChart() {
+            const data = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
+                merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
+            };
+            // 不分页获取全部数据渲染图表
+            report_sale_chart(data).then((res) => {
+                this.chartData = res.saleChartInfoVOList?.list.map((item) => ({
+                    ...item,
+                    time: formatAMPM(item.orderDay, 'yyyy-MM-dd'),
+                    totalAmount: (item.totalAmount / 100).toFixed(2)
+                }));
+                this.getBeforeTime([noZoneFormatAMPM(this.searchParams.datePicker[0], 'yyyy-MM-dd'), noZoneFormatAMPM(this.searchParams.datePicker[1], 'yyyy-MM-dd')]);
+                this.random = Math.random();
+            });
+            report_sale_chart({ ...data, pageVO: this.pagination }).then((res) => {
+                this.resultData = res;
+                this.getTableData();
+                this.total = res.saleChartInfoVOList.total;
+            });
+        },
+        searchBtnFun() {
+            //当清空时间选择框后，点击搜索赋予选择框初始时间
+            this.getSaleChart();
+        },
+        resetSearchBtn() {
+            this.searchParams = {
+                datePicker: timeCount(0, 1),
+                shortcuts: shortcuts
+                    .filter((item) => item.text === 'mouth' || item.text === 'lastMouth' || item.text === 'diy')
+                    .map((item) => ({
+                        label: `${this.$t(item.text)}`,
+                        value: item.value,
+                        time: item.getTime()
+                    })),
+                orderWay: [''],
+                mealType: ['']
+            };
+            this.searchRandom = Math.random();
+            this.mealType = { label: this.$t('all') };
+            this.pagination = {
+                pageNum: 1,
+                pageSize: 10
+            };
+            this.getSaleChart();
+        },
+        getTableData() {
+            this.tableData = this.resultData.saleChartInfoVOList?.list.map((item) => ({
+                ...item,
+                time: formatAMPM(item.orderDay, 'yyyy-MM-dd'),
+                totalAmount: (item.totalAmount / 100).toFixed(2)
+            }));
+        },
+        // value为日期数组，例 ["2022-12-13","2022-12-20"]
+        getBeforeTime(value) {
+            let arr = [];
+            let str_b = value[0].split('-');
+            let str_e = value[1].split('-');
+            let date_b = new Date();
+            date_b.setFullYear(str_b[0], str_b[1] - 1, str_b[2]);
+            let date_e = new Date();
+            date_e.setFullYear(str_e[0], str_e[1] - 1, str_e[2]);
+            let unixDb = date_b.getTime() - 24 * 60 * 60 * 1000;
+            let unixDe = date_e.getTime() - 24 * 60 * 60 * 1000;
+            for (let j = unixDb; j <= unixDe; ) {
+                j = j + 24 * 60 * 60 * 1000;
+                arr.push(noZoneFormatAMPM(new Date(parseInt(j)).getTime(), 'yyyy-MM-dd'));
+            }
+            this.xAxisData = [...arr];
         }
-      ],
-      // 就餐方式
-      mealType: { label: this.$t('all') },
-      orderBy: '',
-      pagination: {
-        pageNum: 1,
-        pageSize: 10
-      },
-      total: 0,
-      tableData: [],
-      xAxisData: [],
-      random: 0,
-      chartData: [],
-      searchParams: {
-        datePicker: timeCount(0, 1),
-        shortcuts: shortcuts
-          .filter(item => item.text === 'mouth' || item.text === 'lastMouth' || item.text === 'diy')
-          .map(item => ({
-            label: `${this.$t(item.text)}`,
-            value: item.value,
-            time: item.getTime()
-          })),
-        orderWay: [''],
-        mealType: ['']
-      },
-      searchRandom: 0
-    };
-  },
-  methods: {
-    formatAMPM,
-    noZoneFormatAMPM,
-    getNowMouth() {
-      const nowMonth = new Date().getMonth(); // 当前月
-      const nowYear = new Date().getFullYear(); // 当前年
-      const start = new Date(nowYear, nowMonth, 1);
-      const end = new Date(nowYear, nowMonth + 1, 0);
-      end.setHours(23, 59, 59, 999);
-      return [start, end];
     },
-    exportSaleChart() {
-      const params = {
-        startTime: this.startTime,
-        endTime: this.endTime,
-        orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
-        merchantId: this.merchantDetail.merchantId,
-        orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
-      };
-      export_report_sale_chart(params).then(response => {
-        exportFileFun(response, `${this.$t('salesChart')}.xlsx`);
-      });
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        startTime() {
+            return getDateTimeZone(this.searchParams.datePicker[0]);
+        },
+        endTime() {
+            return getDateTimeZone(this.searchParams.datePicker[1]);
+        },
+        mealtype() {
+            let obj = this.newMealTypeOPtions.find((item) => item.label === this.mealType.label);
+            return obj?.value || '';
+        }
     },
-    paginationFun(val, a) {
-      this.pagination.pageNum = 1;
-      this.getSaleChart();
-    },
-    getSaleChart() {
-      const data = {
-        startTime: this.startTime,
-        endTime: this.endTime,
-        orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
-        merchantId: this.merchantDetail.merchantId,
-        orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
-      };
-      // 不分页获取全部数据渲染图表
-      report_sale_chart(data).then(res => {
-        this.chartData = res.saleChartInfoVOList?.list.map(item => ({
-          ...item,
-          time: formatAMPM(item.orderDay, 'yyyy-MM-dd'),
-          totalAmount: (item.totalAmount / 100).toFixed(2)
-        }));
-        this.getBeforeTime([noZoneFormatAMPM(this.searchParams.datePicker[0], 'yyyy-MM-dd'), noZoneFormatAMPM(this.searchParams.datePicker[1], 'yyyy-MM-dd')]);
-        this.random = Math.random();
-      });
-      report_sale_chart({ ...data, pageVO: this.pagination }).then(res => {
-        this.resultData = res;
-        this.getTableData();
-        this.total = res.saleChartInfoVOList.total;
-      });
-    },
-    searchBtnFun() {
-      //当清空时间选择框后，点击搜索赋予选择框初始时间
-      this.getSaleChart();
-    },
-    resetSearchBtn() {
-      this.searchParams = {
-        datePicker: timeCount(0, 1),
-        shortcuts: shortcuts
-          .filter(item => item.text === 'mouth' || item.text === 'lastMouth' || item.text === 'diy')
-          .map(item => ({
-            label: `${this.$t(item.text)}`,
-            value: item.value,
-            time: item.getTime()
-          })),
-        orderWay: [''],
-        mealType: ['']
-      };
-      this.searchRandom = Math.random();
-      this.mealType = { label: this.$t('all') };
-      this.pagination = {
-        pageNum: 1,
-        pageSize: 10
-      };
-      this.getSaleChart();
-    },
-    getTableData() {
-      this.tableData = this.resultData.saleChartInfoVOList?.list.map(item => ({
-        ...item,
-        time: formatAMPM(item.orderDay, 'yyyy-MM-dd'),
-        totalAmount: (item.totalAmount / 100).toFixed(2)
-      }));
-    },
-    // value为日期数组，例 ["2022-12-13","2022-12-20"]
-    getBeforeTime(value) {
-      let arr = [];
-      let str_b = value[0].split('-');
-      let str_e = value[1].split('-');
-      let date_b = new Date();
-      date_b.setFullYear(str_b[0], str_b[1] - 1, str_b[2]);
-      let date_e = new Date();
-      date_e.setFullYear(str_e[0], str_e[1] - 1, str_e[2]);
-      let unixDb = date_b.getTime() - 24 * 60 * 60 * 1000;
-      let unixDe = date_e.getTime() - 24 * 60 * 60 * 1000;
-      for (let j = unixDb; j <= unixDe; ) {
-        j = j + 24 * 60 * 60 * 1000;
-        arr.push(noZoneFormatAMPM(new Date(parseInt(j)).getTime(), 'yyyy-MM-dd'));
-      }
-      this.xAxisData = [...arr];
+    created() {
+        this.$nextTick(() => {
+            this.getSaleChart();
+        });
     }
-  },
-  computed: {
-    ...mapState('user', ['merchantDetail']),
-    startTime() {
-      return getDateTimeZone(this.searchParams.datePicker[0]);
-    },
-    endTime() {
-      return getDateTimeZone(this.searchParams.datePicker[1]);
-    },
-    mealtype() {
-      let obj = this.newMealTypeOPtions.find(item => item.label === this.mealType.label);
-      return obj?.value || '';
-    }
-  },
-  created() {
-    this.$nextTick(() => {
-      this.getSaleChart();
-    });
-  }
 };
 </script>
 
 <style scoped lang="scss">
 .flex-box {
-  display: flex;
-  flex-wrap: wrap;
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .table-title {
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: normal;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
 }
 
 .table-paganations {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 30px;
-  .demonstration {
-    color: #999999;
-  }
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+    .demonstration {
+        color: #999999;
+    }
 
-  ::v-deep .el-pager li {
-    border-radius: 50%;
-  }
+    ::v-deep .el-pager li {
+        border-radius: 50%;
+    }
 
-  ::v-deep .el-pagination.is-background .btn-prev {
-    border-radius: 40%;
-  }
+    ::v-deep .el-pagination.is-background .btn-prev {
+        border-radius: 40%;
+    }
 
-  ::v-deep .el-pagination.is-background .btn-next {
-    border-radius: 40%;
-  }
+    ::v-deep .el-pagination.is-background .btn-next {
+        border-radius: 40%;
+    }
 }
 
 @media screen and (max-width: 576px) {
-  .p-40 {
-    padding: 20px;
-  }
-  .table-title {
-    font-size: 16px;
-  }
-  .table-paganations {
-    padding: 0;
-    align-items: center;
-    flex-wrap: wrap;
-    flex-direction: column;
-    gap: 10px;
-    .demonstration {
-      font-size: 13px;
+    .p-40 {
+        padding: 20px;
     }
-    ::v-deep .el-pagination__sizes {
-      display: flex !important;
-      margin-top: 10px;
-      justify-content: center;
+    .table-title {
+        font-size: 16px;
     }
-  }
+    .table-paganations {
+        padding: 0;
+        align-items: center;
+        flex-wrap: wrap;
+        flex-direction: column;
+        gap: 10px;
+        .demonstration {
+            font-size: 13px;
+        }
+        ::v-deep .el-pagination__sizes {
+            display: flex !important;
+            margin-top: 10px;
+            justify-content: center;
+        }
+    }
 }
 </style>

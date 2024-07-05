@@ -19,21 +19,21 @@ export default {
         tab: {
             type: Object,
             default: () => {
-                return {}
+                return {};
             }
         }
     },
     data() {
         return {
             visible: false,
-            obj: {},
+            obj: {}
         };
     },
     watch: {
         tab: {
             handler(newVal) {
                 if (newVal) {
-                    this.obj = JSON.parse(JSON.stringify(newVal))
+                    this.obj = JSON.parse(JSON.stringify(newVal));
                 }
             },
             deep: true
@@ -41,16 +41,16 @@ export default {
     },
     methods: {
         confirm() {
-            if (this.obj.name === '') return
-            this.$emit('confirm', this.obj)
+            if (this.obj.name === '') return;
+            this.$emit('confirm', this.obj);
         },
         cancel() {
-            this.reset()
-            this.visible = false
+            this.reset();
+            this.visible = false;
         },
         reset() {
-            this.obj = {}
-        },
+            this.obj = {};
+        }
     }
 };
 </script>

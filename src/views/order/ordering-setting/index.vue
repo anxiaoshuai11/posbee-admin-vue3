@@ -18,10 +18,10 @@
     </div>
 </template>
 <script>
-import OrderBaseSet from "./components/OrderBaseSet.vue";
-import OnlineSet from "./components/OnlineSet.vue"
-import SelfTakeaway from "./components/SelfTakeaway"
-import ThirdTakeawy from "./components/ThirdTakeawy"
+import OrderBaseSet from './components/OrderBaseSet.vue';
+import OnlineSet from './components/OnlineSet.vue';
+import SelfTakeaway from './components/SelfTakeaway';
+import ThirdTakeawy from './components/ThirdTakeawy';
 export default {
     components: {
         OrderBaseSet,
@@ -31,19 +31,12 @@ export default {
     },
     data() {
         return {
-            tabArr: [
-                { text: this.$t('baseSetting') },
-                { text: this.$t('onlineOrderSet') },
-                { text: this.$t('takeWaySetting') },
-                { text: this.$t('thirdTakeAwaySetting') }
-            ],
+            tabArr: [{ text: this.$t('baseSetting') }, { text: this.$t('onlineOrderSet') }, { text: this.$t('takeWaySetting') }, { text: this.$t('thirdTakeAwaySetting') }],
             activeIndex: 0
         };
     },
-    created(){
-        this.activeIndex = this.$route.params?.tabIndex
+    created() {
+        this.activeIndex = this.$route.params?.tabIndex;
     }
-}
-
-
+};
 </script>

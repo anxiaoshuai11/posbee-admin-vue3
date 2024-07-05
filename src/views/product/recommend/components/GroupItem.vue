@@ -8,29 +8,27 @@
                             <svg class="icon" :class="contraction ? '' : 'contraction'" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M10 14L4 6L16 6L10 14Z" :fill="iconColor" />
                             </svg>
-                            <span class="font-weight-bolder ml-8">{{curItem.menuName}}</span>
+                            <span class="font-weight-bolder ml-8">{{ curItem.menuName }}</span>
                         </div>
-                        <Dropdown offset="20px" right @edit="editFun" @delete="deleteFun" :fillColor="iconColor">
-                        </Dropdown>
+                        <Dropdown offset="20px" right @edit="editFun" @delete="deleteFun" :fillColor="iconColor"></Dropdown>
                     </div>
                 </template>
-                <div class="group mt-16 pl-28 cursor-pointer user-select-none" :class="itemClass(group)" v-for="(group, index) in curItem.childs" @click="$emit('change', group)" :key="index">{{group.menuName}}
+                <div class="group mt-16 pl-28 cursor-pointer user-select-none" :class="itemClass(group)" v-for="(group, index) in curItem.childs" @click="$emit('change', group)" :key="index">
+                    {{ group.menuName }}
                 </div>
             </AppCollapseItem>
         </AppCollapse>
         <b-button size="md" class="w-100 mt-24 mb-40 d-flex align-items-center justify-content-center" variant="outline-primary" @click="$emit('addGroupBtn', curItem)">
             <feather-icon icon="PlusIcon" size="18" />
-            <span class="ml-12">{{$t('addGroup')}}</span>
+            <span class="ml-12">{{ $t('addGroup') }}</span>
         </b-button>
     </div>
 </template>
 
 <script>
-import Dropdown from './Dropdown'
-import { mapState } from 'vuex'
-import {
-    menu_remove
-} from '@/api/modules/product'
+import Dropdown from './Dropdown';
+import { mapState } from 'vuex';
+import { menu_remove } from '@/api/modules/product';
 
 export default {
     components: {
@@ -39,61 +37,60 @@ export default {
     props: {
         curItem: {
             type: Object,
-            default: () => { }
+            default: () => {}
         }
     },
     data() {
         return {
             //是否收缩
             contraction: true
-        }
+        };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         iconColor() {
-            return this.curItem.highlight ? '#695AFF' : '#333333'
-        },
+            return this.curItem.highlight ? '#695AFF' : '#333333';
+        }
     },
     methods: {
         visibleChange(val) {
-            this.contraction = val
+            this.contraction = val;
         },
         itemClass(group) {
-            return group.highlight ? 'highlight' : (group.active ? 'item-active' : '')
+            return group.highlight ? 'highlight' : group.active ? 'item-active' : '';
         },
         deleteFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            const { curItem, merchantDetail } = this
+            const { curItem, merchantDetail } = this;
 
             this.$bus.$emit('confirmModal', {
                 visible: true,
                 // `确认要移除 {${curItem.menuName}} 菜单？`
                 content: this.langReplace(this.$t('confirmRemoveMenu'), curItem.menuName),
                 confirmCallback: ({ hideModal, showSubmitLoading }) => {
-                    showSubmitLoading(true)
+                    showSubmitLoading(true);
                     menu_remove({
                         ids: [curItem.menuId],
                         merchantId: merchantDetail.merchantId
-                    }).then(res => {
-                        this.$bus.$emit('menuListFirst')
-                        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', {})
-                        this.$message.success()
-                        showSubmitLoading(false)
-                        hideModal()
-                    })
+                    }).then((res) => {
+                        this.$bus.$emit('menuListFirst');
+                        this.$store.commit('recommend/SET_CUR_FIRST_GROUP', {});
+                        this.$message.success();
+                        showSubmitLoading(false);
+                        hideModal();
+                    });
                 }
-            })
+            });
         },
         editFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('menuList/SET_ACTION_POPUP', {
                 visible: true,
                 menuId: this.curItem.menuId
-            })
+            });
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

@@ -6,15 +6,7 @@
         </div>
         <vue-perfect-scrollbar id="group-body">
             <div class="tag-box">
-                <el-tag
-                    class="mr-1 mb-1"
-                    style="color: #4f4f4f"
-                    v-for="item in list"
-                    :key="item.id"
-                    closable
-                    effect="plain"
-                    @close="removeItem(item)"
-                >
+                <el-tag class="mr-1 mb-1" style="color: #4f4f4f" v-for="item in list" :key="item.id" closable effect="plain" @close="removeItem(item)">
                     {{ item.name }}
                 </el-tag>
             </div>
@@ -27,24 +19,28 @@ export default {
     props: {
         list: {
             type: Array,
-            default: () => [],
-        },
+            default: () => []
+        }
     },
     methods: {
         removeItem(del) {
             this.$emit(
                 'update:list',
                 this.list.filter((item) => item.id !== del.id)
-            )
-            this.$emit('change', this.list.filter((item) => item.id !== del.id), del)
+            );
+            this.$emit(
+                'change',
+                this.list.filter((item) => item.id !== del.id),
+                del
+            );
         },
         empty() {
-            this.$emit('update:list', [])
-            this.$emit('change', [])
-            this.$emit('empty',[])
-        },
-    },
-}
+            this.$emit('update:list', []);
+            this.$emit('change', []);
+            this.$emit('empty', []);
+        }
+    }
+};
 </script>
 <style scoped lang="scss">
 .select-area {

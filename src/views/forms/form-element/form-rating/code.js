@@ -40,7 +40,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeBorderLess = `
 <template>
@@ -103,7 +103,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeClearButton = `
 <template>
@@ -131,7 +131,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeDisabled = `
 <template>
@@ -159,7 +159,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeIcon = `
 <template>
@@ -200,7 +200,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeInline = `
 <template>
@@ -228,7 +228,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeInputGroup = `
 <template>
@@ -278,7 +278,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeInternationalization = `
 <template>
@@ -321,7 +321,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeNumber = `
 <template>
@@ -373,7 +373,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeShowValue = `
 <template>
@@ -417,7 +417,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeSize = `
 <template>
@@ -466,7 +466,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeVariant = `
 <template>
@@ -562,4 +562,4 @@ export default {
   },
 }
 </script>
-`
+`;

@@ -13,7 +13,7 @@ export default {
     mutations: {
         SETCOUPONID(state, couponId) {
             state.couponId = couponId;
-        },
+        }
     },
-    actions: {},
+    actions: {}
 };

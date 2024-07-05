@@ -1,45 +1,38 @@
 <template>
-  <b-card-code title="Bubble Editor">
-    <b-card-text>Bubble is a simple tooltip based theme.</b-card-text>
+    <b-card-code title="Bubble Editor">
+        <b-card-text>Bubble is a simple tooltip based theme.</b-card-text>
 
-    <quill-editor
-      v-model="content"
-      :options="editorOption"
-    />
+        <quill-editor v-model="content" :options="editorOption" />
 
-    <template #code>
-      {{ codeBubble }}
-    </template>
-  </b-card-code>
+        <template #code>
+            {{ codeBubble }}
+        </template>
+    </b-card-code>
 </template>
 
 <script>
-import { BCardText } from 'bootstrap-vue'
-import BCardCode from '@core/components/b-card-code/BCardCode.vue'
-import { quillEditor } from 'vue-quill-editor'
-import { codeBubble } from './code'
+import { BCardText } from 'bootstrap-vue';
+import BCardCode from '@core/components/b-card-code/BCardCode.vue';
+import { quillEditor } from 'vue-quill-editor';
+import { codeBubble } from './code';
 
 export default {
-  components: {
-    quillEditor,
-    BCardCode,
-    BCardText,
-  },
-  data() {
-    return {
-      codeBubble,
-      editorOption: {
-        theme: 'bubble',
-        syntax: false,
-        modules: {
-          toolbar: [
-            ['bold', 'italic'],
-            [{ header: [1, 2, 3, 4, 5, 6, false] }],
-            ['link', 'image'],
-          ],
-        },
-      },
-      content: `<h1 class="ql-align-center">Quill Rich Text Editor</h1>
+    components: {
+        quillEditor,
+        BCardCode,
+        BCardText
+    },
+    data() {
+        return {
+            codeBubble,
+            editorOption: {
+                theme: 'bubble',
+                syntax: false,
+                modules: {
+                    toolbar: [['bold', 'italic'], [{ header: [1, 2, 3, 4, 5, 6, false] }], ['link', 'image']]
+                }
+            },
+            content: `<h1 class="ql-align-center">Quill Rich Text Editor</h1>
                     <p class="card-text"><br /></p>
                     <p class="card-text">
                       Quill is a free, <a href="https://github.com/quilljs/quill/">open source</a> WYSIWYG editor built
@@ -67,8 +60,8 @@ var quill = new Quill('#editor', {
     },
     theme: 'bubble'
 });
-// Open your browser's developer console to try out the API!</pre>`,
+// Open your browser's developer console to try out the API!</pre>`
+        };
     }
-  },
-}
+};
 </script>

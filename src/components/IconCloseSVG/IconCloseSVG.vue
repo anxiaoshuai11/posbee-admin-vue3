@@ -1,41 +1,46 @@
 <template>
-  <svg :width="size" :height="size" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M9.35 8.65C9.55 8.85 9.55 9.15 9.35 9.35C9.25 9.45 9.15 9.5 9 9.5C8.85 9.5 8.75 9.45 8.65 9.35L6 6.7L3.35 9.35C3.25 9.45 3.15 9.5 3 9.5C2.85 9.5 2.75 9.45 2.65 9.35C2.45 9.15 2.45 8.85 2.65 8.65L5.3 6L2.65 3.35C2.45 3.15 2.45 2.85 2.65 2.65C2.85 2.45 3.15 2.45 3.35 2.65L6 5.3L8.65 2.65C8.85 2.45 9.15 2.45 9.35 2.65C9.55 2.85 9.55 3.15 9.35 3.35L6.7 6L9.35 8.65Z" :fill="fill"/>
-    <mask id="mask0_620_4673" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="8" height="8">
-      <path d="M9.35 8.65C9.55 8.85 9.55 9.15 9.35 9.35C9.25 9.45 9.15 9.5 9 9.5C8.85 9.5 8.75 9.45 8.65 9.35L6 6.7L3.35 9.35C3.25 9.45 3.15 9.5 3 9.5C2.85 9.5 2.75 9.45 2.65 9.35C2.45 9.15 2.45 8.85 2.65 8.65L5.3 6L2.65 3.35C2.45 3.15 2.45 2.85 2.65 2.65C2.85 2.45 3.15 2.45 3.35 2.65L6 5.3L8.65 2.65C8.85 2.45 9.15 2.45 9.35 2.65C9.55 2.85 9.55 3.15 9.35 3.35L6.7 6L9.35 8.65Z" fill="white"/>
-    </mask>
-    <g mask="url(#mask0_620_4673)">
-      <rect :width="size" :height="size" :fill="fill"/>
-    </g>
-  </svg>
+    <svg :width="size" :height="size" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+            d="M9.35 8.65C9.55 8.85 9.55 9.15 9.35 9.35C9.25 9.45 9.15 9.5 9 9.5C8.85 9.5 8.75 9.45 8.65 9.35L6 6.7L3.35 9.35C3.25 9.45 3.15 9.5 3 9.5C2.85 9.5 2.75 9.45 2.65 9.35C2.45 9.15 2.45 8.85 2.65 8.65L5.3 6L2.65 3.35C2.45 3.15 2.45 2.85 2.65 2.65C2.85 2.45 3.15 2.45 3.35 2.65L6 5.3L8.65 2.65C8.85 2.45 9.15 2.45 9.35 2.65C9.55 2.85 9.55 3.15 9.35 3.35L6.7 6L9.35 8.65Z"
+            :fill="fill"
+        />
+        <mask id="mask0_620_4673" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="8" height="8">
+            <path
+                d="M9.35 8.65C9.55 8.85 9.55 9.15 9.35 9.35C9.25 9.45 9.15 9.5 9 9.5C8.85 9.5 8.75 9.45 8.65 9.35L6 6.7L3.35 9.35C3.25 9.45 3.15 9.5 3 9.5C2.85 9.5 2.75 9.45 2.65 9.35C2.45 9.15 2.45 8.85 2.65 8.65L5.3 6L2.65 3.35C2.45 3.15 2.45 2.85 2.65 2.65C2.85 2.45 3.15 2.45 3.35 2.65L6 5.3L8.65 2.65C8.85 2.45 9.15 2.45 9.35 2.65C9.55 2.85 9.55 3.15 9.35 3.35L6.7 6L9.35 8.65Z"
+                fill="white"
+            />
+        </mask>
+        <g mask="url(#mask0_620_4673)">
+            <rect :width="size" :height="size" :fill="fill" />
+        </g>
+    </svg>
 </template>
 
 <script>
-  /*关闭的图标*/
-  export default {
+/*关闭的图标*/
+export default {
     props: {
-      fill: {
-        type: String,
-        default: '#FF3A3A'
-      },
-      size: {
-        type: [String, Number],
-        default: '12'
-      },
-      deleteBtn: {
-        type: Function,
-        default: () => {}
-      }
-    },
-  }
-
+        fill: {
+            type: String,
+            default: '#FF3A3A'
+        },
+        size: {
+            type: [String, Number],
+            default: '12'
+        },
+        deleteBtn: {
+            type: Function,
+            default: () => {}
+        }
+    }
+};
 </script>
 
 <style lang="scss" scoped>
-  svg{
+svg {
     cursor: pointer;
-    &:hover{
-      transform: scale(1.3);
+    &:hover {
+        transform: scale(1.3);
     }
-  }
+}
 </style>

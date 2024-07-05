@@ -30,23 +30,23 @@ $vt-font-family: inherit;
 @import 'vue-toastification/src/scss/animations/fade';
 
 .#{$vt-namespace}__toast {
-  padding: 1rem;
-  box-shadow: $box-shadow;
-  border-radius: $card-border-radius;
+    padding: 1rem;
+    box-shadow: $box-shadow;
+    border-radius: $card-border-radius;
 }
 
 @media only screen and (max-width: 600px) {
-  .Vue-Toastification__container {
-    .Vue-Toastification__toast {
-      width: 90%;
-      margin: 0 auto;
+    .Vue-Toastification__container {
+        .Vue-Toastification__toast {
+            width: 90%;
+            margin: 0 auto;
+        }
     }
-  }
 }
 
 // ------------Dark Layout -----------//
 .dark-layout {
-  .#{$vt-namespace}__toast {
-    background-color: $theme-dark-card-bg;
-  }
+    .#{$vt-namespace}__toast {
+        background-color: $theme-dark-card-bg;
+    }
 }

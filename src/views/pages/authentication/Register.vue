@@ -3,7 +3,7 @@
         <b-row class="auth-inner m-0">
             <!-- Brand logo-->
             <b-link class="brand-logo">
-                <vuexy-logo/>
+                <vuexy-logo />
 
                 <!-- <h2 class="brand-text text-primary ml-1">Front</h2> -->
             </b-link>
@@ -11,10 +11,8 @@
 
             <!-- Left Text-->
             <b-col lg="8" class="d-none d-lg-flex align-items-center p-5">
-                <div
-                        class="w-100 d-lg-flex align-items-center justify-content-center px-5"
-                >
-                    <b-img fluid :src="imgUrl" alt="Register V2"/>
+                <div class="w-100 d-lg-flex align-items-center justify-content-center px-5">
+                    <b-img fluid :src="imgUrl" alt="Register V2" />
                 </div>
             </b-col>
             <!-- /Left Text-->
@@ -23,47 +21,31 @@
             <b-col lg="4" class="d-flex align-items-center auth-bg px-2 p-lg-5">
                 <b-col sm="8" md="6" lg="12" class="px-xl-2 mx-auto">
                     <!--Adventure starts here-->
-                    <b-card-title class="mb-1"> {{$t('adventureStartsHere')}} 🚀</b-card-title>
+                    <b-card-title class="mb-1">{{ $t('adventureStartsHere') }} 🚀</b-card-title>
                     <!--Make your app management easy and fun-->
-                    <b-card-text class="mb-2">{{$t('makeManagementEasyFun')}}</b-card-text>
+                    <b-card-text class="mb-2">{{ $t('makeManagementEasyFun') }}</b-card-text>
 
                     <!-- form -->
                     <validation-observer ref="registerForm" #default="{ invalid }">
                         <b-form class="auth-register-form mt-2" @submit.prevent="register">
                             <!-- username -->
                             <b-form-group :label="$t('userName')" label-for="register-username">
-                                <validation-provider
-                                        #default="{ errors }"
-                                        :name="$t('userName')"
-                                        vid="username"
-                                        rules="required"
-                                >
-                                    <b-form-input
-                                            id="register-username"
-                                            v-model="username"
-                                            name="register-username"
-                                            :state="errors.length > 0 ? false : null"
-                                            :placeholder="$t('userName')"
-                                    />
+                                <validation-provider #default="{ errors }" :name="$t('userName')" vid="username" rules="required">
+                                    <b-form-input id="register-username" v-model="username" name="register-username" :state="errors.length > 0 ? false : null" :placeholder="$t('userName')" />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
                             </b-form-group>
 
                             <!-- email -->
                             <b-form-group :label="$t('mobile')" label-for="register-mobile">
-                                <validation-provider
-                                        #default="{ errors }"
-                                        :name="$t('mobile')"
-                                        vid="mobile"
-                                        rules="required"
-                                >
+                                <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" rules="required">
                                     <b-form-input
-                                            id="register-mobile"
-                                            v-model="mobile"
-                                            name="register-mobile"
-                                            :state="errors.length > 0 ? false : null"
-                                            :placeholder="$t('mobile')"
-                                            onkeyup="value = value.replace(/[^\d]/g, '')"
+                                        id="register-mobile"
+                                        v-model="mobile"
+                                        name="register-mobile"
+                                        :state="errors.length > 0 ? false : null"
+                                        :placeholder="$t('mobile')"
+                                        onkeyup="value = value.replace(/[^\d]/g, '')"
                                     />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
@@ -72,32 +54,20 @@
                             <b-form-group>
                                 <div class="d-flex justify-content-between">
                                     <!--Verification Code-->
-                                    <label for="register-validate-code">{{$t('verificationCode')}}</label>
+                                    <label for="register-validate-code">{{ $t('verificationCode') }}</label>
                                 </div>
-                                <validation-provider
-                                        #default="{ errors }"
-                                        :name="$t('verificationCode')"
-                                        vid="validateCode"
-                                        rules="required"
-                                >
-                                    <b-input-group
-                                            class="input-group-merge"
-                                            :class="errors.length > 0 ? 'is-invalid' : null"
-                                    >
+                                <validation-provider #default="{ errors }" :name="$t('verificationCode')" vid="validateCode" rules="required">
+                                    <b-input-group class="input-group-merge" :class="errors.length > 0 ? 'is-invalid' : null">
                                         <b-form-input
-                                                id="register-validate-code"
-                                                v-model="validateCode"
-                                                :state="errors.length > 0 ? false : null"
-                                                class="form-control-merge"
-                                                name="register-validate-code"
-                                                :placeholder="$t('verificationCode')"
+                                            id="register-validate-code"
+                                            v-model="validateCode"
+                                            :state="errors.length > 0 ? false : null"
+                                            class="form-control-merge"
+                                            name="register-validate-code"
+                                            :placeholder="$t('verificationCode')"
                                         />
                                         <b-input-group-append>
-                                            <b-button
-                                                    variant="primary"
-                                                    :disabled="sendFlag"
-                                                    @click="sendValidateCode"
-                                            >
+                                            <b-button variant="primary" :disabled="sendFlag" @click="sendValidateCode">
                                                 {{ sendText }}
                                             </b-button>
                                         </b-input-group-append>
@@ -108,31 +78,19 @@
 
                             <!-- password -->
                             <b-form-group label-for="register-password" :label="$t('password')">
-                                <validation-provider
-                                        #default="{ errors }"
-                                        :name="$t('password')"
-                                        vid="password"
-                                        rules="required"
-                                >
-                                    <b-input-group
-                                            class="input-group-merge"
-                                            :class="errors.length > 0 ? 'is-invalid' : null"
-                                    >
+                                <validation-provider #default="{ errors }" :name="$t('password')" vid="password" rules="required">
+                                    <b-input-group class="input-group-merge" :class="errors.length > 0 ? 'is-invalid' : null">
                                         <b-form-input
-                                                id="register-password"
-                                                v-model="password"
-                                                class="form-control-merge"
-                                                :type="passwordFieldType"
-                                                :state="errors.length > 0 ? false : null"
-                                                name="register-password"
-                                                placeholder="············"
+                                            id="register-password"
+                                            v-model="password"
+                                            class="form-control-merge"
+                                            :type="passwordFieldType"
+                                            :state="errors.length > 0 ? false : null"
+                                            name="register-password"
+                                            placeholder="············"
                                         />
                                         <b-input-group-append is-text>
-                                            <feather-icon
-                                                    :icon="passwordToggleIcon"
-                                                    class="cursor-pointer"
-                                                    @click="togglePasswordVisibility"
-                                            />
+                                            <feather-icon :icon="passwordToggleIcon" class="cursor-pointer" @click="togglePasswordVisibility" />
                                         </b-input-group-append>
                                     </b-input-group>
                                     <small class="text-danger">{{ errors[0] }}</small>
@@ -151,23 +109,18 @@
                             </b-form-group> -->
 
                             <!--Register-->
-                            <b-button
-                                    variant="primary"
-                                    block
-                                    type="submit"
-                                    :disabled="invalid"
-                            >
-                                {{$t('register')}}
+                            <b-button variant="primary" block type="submit" :disabled="invalid">
+                                {{ $t('register') }}
                             </b-button>
                         </b-form>
                     </validation-observer>
 
                     <p class="text-center mt-2">
                         <!--Already have an account?-->
-                        <span>{{$t('alreadyHaveAccount')}}</span>
+                        <span>{{ $t('alreadyHaveAccount') }}</span>
                         <b-link :to="{ name: 'auth-login' }">
                             <!--Sign in instead-->
-                            <span>&nbsp;{{$t('signInstead')}}</span>
+                            <span>&nbsp;{{ $t('signInstead') }}</span>
                         </b-link>
                     </p>
 
@@ -198,142 +151,128 @@
 </template>
 
 <script>
-    import {sendRegisterValidateCode, userRegister} from '@/api/modules/user'
-    import md5 from 'js-md5'
-    /* eslint-disable global-require */
-    import {ValidationProvider, ValidationObserver} from 'vee-validate'
-    import VuexyLogo from '@core/layouts/components/Logo.vue'
-    import {
+import { sendRegisterValidateCode, userRegister } from '@/api/modules/user';
+import md5 from 'js-md5';
+/* eslint-disable global-require */
+import { ValidationProvider, ValidationObserver } from 'vee-validate';
+import VuexyLogo from '@core/layouts/components/Logo.vue';
+import { BRow, BCol, BLink, BButton, BForm, BFormCheckbox, BFormGroup, BFormInput, BInputGroup, BInputGroupAppend, BImg, BCardTitle, BCardText } from 'bootstrap-vue';
+import { required, email } from '@validations';
+import { togglePasswordVisibility } from '@core/mixins/ui/forms';
+import store from '@/store/index';
+import useJwt from '@/auth/jwt/useJwt';
+import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
+
+export default {
+    components: {
+        VuexyLogo,
         BRow,
+        BImg,
         BCol,
         BLink,
         BButton,
         BForm,
+        BCardText,
+        BCardTitle,
         BFormCheckbox,
         BFormGroup,
         BFormInput,
         BInputGroup,
         BInputGroupAppend,
-        BImg,
-        BCardTitle,
-        BCardText,
-    } from 'bootstrap-vue'
-    import {required, email} from '@validations'
-    import {togglePasswordVisibility} from '@core/mixins/ui/forms'
-    import store from '@/store/index'
-    import useJwt from '@/auth/jwt/useJwt'
-    import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
-
-    export default {
-        components: {
-            VuexyLogo,
-            BRow,
-            BImg,
-            BCol,
-            BLink,
-            BButton,
-            BForm,
-            BCardText,
-            BCardTitle,
-            BFormCheckbox,
-            BFormGroup,
-            BFormInput,
-            BInputGroup,
-            BInputGroupAppend,
-            // validations
-            ValidationProvider,
-            ValidationObserver,
-            ToastificationContent,
+        // validations
+        ValidationProvider,
+        ValidationObserver,
+        ToastificationContent
+    },
+    mixins: [togglePasswordVisibility],
+    data() {
+        return {
+            status: '',
+            username: '',
+            password: '',
+            sideImg: require('@/assets/images/pages/register-v2.svg'),
+            required,
+            sendText: this.$t('send'),
+            mobile: '',
+            validateCode: '',
+            countdown: 60
+        };
+    },
+    computed: {
+        sendFlag() {
+            return !(this.countdown === 60 && this.mobile.length > 0);
         },
-        mixins: [togglePasswordVisibility],
-        data() {
-            return {
-                status: '',
-                username: '',
-                password: '',
-                sideImg: require('@/assets/images/pages/register-v2.svg'),
-                required,
-                sendText: this.$t('send'),
-                mobile: '',
-                validateCode: '',
-                countdown: 60,
+        passwordToggleIcon() {
+            return this.passwordFieldType === 'password' ? 'EyeIcon' : 'EyeOffIcon';
+        },
+        imgUrl() {
+            if (store.state.appConfig.layout.skin === 'dark') {
+                // eslint-disable-next-line vue/no-side-effects-in-computed-properties
+                this.sideImg = require('@/assets/images/pages/register-v2-dark.svg');
+                return this.sideImg;
+            }
+            return this.sideImg;
+        }
+    },
+    methods: {
+        startCountdown() {
+            this.countdown--;
+            this.sendText = `${this.$t('send')}(${this.countdown})`;
+            if (this.countdown > 0) {
+                setTimeout(() => {
+                    this.startCountdown();
+                }, 1000);
+            } else {
+                this.countdown = 60;
+                this.sendText = this.$t('send');
             }
         },
-        computed: {
-            sendFlag() {
-                return !(this.countdown === 60 && this.mobile.length > 0)
-            },
-            passwordToggleIcon() {
-                return this.passwordFieldType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
-            },
-            imgUrl() {
-                if (store.state.appConfig.layout.skin === 'dark') {
-                    // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-                    this.sideImg = require('@/assets/images/pages/register-v2-dark.svg')
-                    return this.sideImg
-                }
-                return this.sideImg
-            },
+        sendValidateCode() {
+            sendRegisterValidateCode({
+                mobile: this.mobile
+            }).then((res) => {
+                this.startCountdown();
+            });
         },
-        methods: {
-            startCountdown() {
-                this.countdown--
-                this.sendText = `${this.$t('send')}(${this.countdown})`
-                if (this.countdown > 0) {
-                    setTimeout(() => {
-                        this.startCountdown()
-                    }, 1000)
-                } else {
-                    this.countdown = 60
-                    this.sendText = this.$t('send')
+        register() {
+            this.$refs.registerForm.validate().then((success) => {
+                if (success) {
+                    userRegister({
+                        mobile: this.mobile,
+                        password: md5(this.password + process.env.VUE_APP_PSW_KEY),
+                        username: this.username,
+                        ver: this.validateCode
+                    }).then((res) => {
+                        this.$message.success(this.$t('incoSuccessAndlogin'));
+                        this.$router.replace('/');
+                    });
+                    // useJwt
+                    //   .register({
+                    //     username: this.username,
+                    //     email: this.userEmail,
+                    //     password: this.password,
+                    //   })
+                    //   .then((response) => {
+                    //     useJwt.setToken(response.data.accessToken)
+                    //     useJwt.setRefreshToken(response.data.refreshToken)
+                    //     localStorage.setItem(
+                    //       'userData',
+                    //       JSON.stringify(response.data.userData)
+                    //     )
+                    //     this.$ability.update(response.data.userData.ability)
+                    //     this.$router.push('/')
+                    //   })
+                    //   .catch((error) => {
+                    //     this.$refs.registerForm.setErrors(error.response.data.error)
+                    //   })
                 }
-            },
-            sendValidateCode() {
-                sendRegisterValidateCode({
-                    mobile: this.mobile,
-                }).then((res) => {
-                    this.startCountdown()
-                })
-            },
-            register() {
-                this.$refs.registerForm.validate().then((success) => {
-                    if (success) {
-                        userRegister({
-                            mobile: this.mobile,
-                            password: md5(this.password + process.env.VUE_APP_PSW_KEY),
-                            username: this.username,
-                            ver: this.validateCode,
-                        }).then((res) => {
-                            this.$message.success(this.$t('incoSuccessAndlogin'))
-                            this.$router.replace('/')
-                        })
-                        // useJwt
-                        //   .register({
-                        //     username: this.username,
-                        //     email: this.userEmail,
-                        //     password: this.password,
-                        //   })
-                        //   .then((response) => {
-                        //     useJwt.setToken(response.data.accessToken)
-                        //     useJwt.setRefreshToken(response.data.refreshToken)
-                        //     localStorage.setItem(
-                        //       'userData',
-                        //       JSON.stringify(response.data.userData)
-                        //     )
-                        //     this.$ability.update(response.data.userData.ability)
-                        //     this.$router.push('/')
-                        //   })
-                        //   .catch((error) => {
-                        //     this.$refs.registerForm.setErrors(error.response.data.error)
-                        //   })
-                    }
-                })
-            },
-        },
+            });
+        }
     }
-    /* eslint-disable global-require */
+};
+/* eslint-disable global-require */
 </script>
 
 <style lang="scss">
-    @import '@core/scss/vue/pages/page-auth.scss';
+@import '@core/scss/vue/pages/page-auth.scss';
 </style>

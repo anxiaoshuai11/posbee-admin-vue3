@@ -1,15 +1,11 @@
 <template>
     <div class="border-btn" @click="$emit('click')">
-        <feather-icon size="20" icon="XIcon"/>
+        <feather-icon size="20" icon="XIcon" />
     </div>
 </template>
 
 <script>
-
-    export default {}
-
+export default {};
 </script>
 
-<style>
-
-</style>
+<style></style>

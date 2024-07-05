@@ -127,7 +127,7 @@ export default {
   },
 }
 </script>
-`
+`;
 export const codeBasic = `
 <template>
   <div>
@@ -153,7 +153,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeCustom = `
 <template>
@@ -230,7 +230,7 @@ export default {
   },
 }
 </script>
-`
+`;
 export const codeDetecting = `
 <template>
   <div>
@@ -281,7 +281,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeNativeInput = `
 <template>
@@ -360,7 +360,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeRemoval = `
 <template>
   <div>
@@ -395,7 +395,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeSeparators = `
 <template>
   <div>
@@ -425,7 +425,7 @@ export default {
 }
 </script>
 
-`
+`;
 
 export const codeStyling = `
 <template>
@@ -457,7 +457,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeValidation = `
 <template>
   <div>
@@ -520,4 +520,4 @@ export default {
   },
 }
 </script>
-`
+`;

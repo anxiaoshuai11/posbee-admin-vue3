@@ -20,7 +20,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeButtonOnly = `
 <template>
   <div>
@@ -54,7 +54,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeInternationalization = `
 <template>
   <b-row>
@@ -160,7 +160,7 @@ export default {
   },
 }
 </script>
-`
+`;
 export const codeOptional = `
 <template>
   <div>
@@ -185,7 +185,7 @@ export default {
   },
 }
 </script>
-`
+`;
 export const codePlaceholder = `
 <template>
   <div>
@@ -209,7 +209,7 @@ export default {
   },
 }
 </script>
-`
+`;
 export const codeSecond = `
 <template>
   <div>
@@ -238,7 +238,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeSize = `
 <template>
@@ -271,7 +271,7 @@ export default {
   },
 }
 </script>
-`
+`;
 export const codeState = `
 <template>
   <div>
@@ -342,7 +342,7 @@ export default {
   },
 }
 </script>
-`
+`;
 export const codeValidation = `
 <template>
   <div>
@@ -372,4 +372,4 @@ export default {
   },
 }
 </script>
-`
+`;

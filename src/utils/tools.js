@@ -1,22 +1,22 @@
 //多语言替换{xxx}，例如：确认取消{customer_name}的预约？
 export function langReplace(text, variable) {
-  if (typeof variable === 'string') {
-    return text.replace(/{[^>]+?}/, variable);
-  }
-  //如果是数组则要替换多个
-  if (variable instanceof Array) {
-    let str = text;
-    variable.map(item => {
-      str = str.replace(/{[^>]+?}/, item);
-    });
-    return str;
-  }
+    if (typeof variable === 'string') {
+        return text.replace(/{[^>]+?}/, variable);
+    }
+    //如果是数组则要替换多个
+    if (variable instanceof Array) {
+        let str = text;
+        variable.map((item) => {
+            str = str.replace(/{[^>]+?}/, item);
+        });
+        return str;
+    }
 }
 
 // 多语言字符串拼接
 // 一般用于输入框：‘请输入’ 与 labelName ‘xxx’ 拼接
 export function stringJoint(text1 = '', text2 = '', text3 = '') {
-  return text1 + text2 + text3;
+    return text1 + text2 + text3;
 }
 
 /**
@@ -28,23 +28,23 @@ export function stringJoint(text1 = '', text2 = '', text3 = '') {
 var timer;
 
 export function debounceFun(fn, delay) {
-  var delay = delay || 500;
-  // 闭包
-  return function () {
-    // 考虑作用域，上下文环境，apply需要用到this对象
-    var th = this;
-    // 接收的参数用 ES6 中的 rest 参数统一存储到变量 args 中。arguments就是传入的参数数组,而且个数可以不确定的传回给fn（不确定函数到底有多少个参数，用arguments来接收）
-    var args = arguments;
-    // 判断还在定时，说明当前正在一个计时过程中，并且又触发了相同事件。所以要取消当前的计时，重新开始计时
-    if (timer) {
-      clearTimeout(timer);
-    }
-    timer = setTimeout(function () {
-      timer = null;
-      // 执行方法
-      fn.apply(th, args);
-    }, delay);
-  };
+    var delay = delay || 500;
+    // 闭包
+    return function () {
+        // 考虑作用域，上下文环境，apply需要用到this对象
+        var th = this;
+        // 接收的参数用 ES6 中的 rest 参数统一存储到变量 args 中。arguments就是传入的参数数组,而且个数可以不确定的传回给fn（不确定函数到底有多少个参数，用arguments来接收）
+        var args = arguments;
+        // 判断还在定时，说明当前正在一个计时过程中，并且又触发了相同事件。所以要取消当前的计时，重新开始计时
+        if (timer) {
+            clearTimeout(timer);
+        }
+        timer = setTimeout(function () {
+            timer = null;
+            // 执行方法
+            fn.apply(th, args);
+        }, delay);
+    };
 }
 
 /**
@@ -57,86 +57,86 @@ var timer = null;
 var startTime = Date.now();
 
 export function throttleFun(func, delay = 1000) {
-  return function () {
-    // 结束时间
-    var curTime = Date.now();
-    // 间隔时间 = 延迟的时间 - （结束时间戳 - 开始时间戳）
-    var interval = delay - (curTime - startTime);
-    var th = this;
-    var args = arguments;
-    clearTimeout(timer);
-    if (interval <= 0) {
-      // 证明可以触发了
-      func.apply(th, args);
-      // 重新计算开始时间
-      startTime = Date.now();
-    } else {
-      // 继续等待
-      timer = setTimeout(func, interval);
-    }
-  };
+    return function () {
+        // 结束时间
+        var curTime = Date.now();
+        // 间隔时间 = 延迟的时间 - （结束时间戳 - 开始时间戳）
+        var interval = delay - (curTime - startTime);
+        var th = this;
+        var args = arguments;
+        clearTimeout(timer);
+        if (interval <= 0) {
+            // 证明可以触发了
+            func.apply(th, args);
+            // 重新计算开始时间
+            startTime = Date.now();
+        } else {
+            // 继续等待
+            timer = setTimeout(func, interval);
+        }
+    };
 }
 
 // 字典回显
 export function selectDictLabel(datas, val) {
-  if (val == null) {
-    return '';
-  }
-  let actions = [];
-  Object.keys(datas).some(key => {
-    if (datas[key].value == '' + val) {
-      actions.push(datas[key].label);
-      return true;
+    if (val == null) {
+        return '';
     }
-  });
-  if (actions.length === 0) {
-    actions.push(val);
-  }
-  return actions.join('');
+    let actions = [];
+    Object.keys(datas).some((key) => {
+        if (datas[key].value == '' + val) {
+            actions.push(datas[key].label);
+            return true;
+        }
+    });
+    if (actions.length === 0) {
+        actions.push(val);
+    }
+    return actions.join('');
 }
 
 // 金额转化 分
 export function formatBy100(value, dig = 10) {
-  return parseFloat((value * 100).toFixed(dig));
+    return parseFloat((value * 100).toFixed(dig));
 }
 
 // 金额转化 分
 export function except100(value, dig = 10) {
-  return parseFloat((value / 100).toFixed(dig));
+    return parseFloat((value / 100).toFixed(dig));
 }
 
 export function reversedString(string) {
-  // 使用split、reverse和join方法来翻转字符串
-  return string.split('').reverse().join('');
+    // 使用split、reverse和join方法来翻转字符串
+    return string.split('').reverse().join('');
 }
 export function checkChange(parentChecks, childChecks) {
-  let checked = false;
-  let indeterminate = false;
-  if (childChecks.length) {
-    //半选中状态
-    if (childChecks.some(id => parentChecks.includes(id))) {
-      checked = false;
-      indeterminate = true;
+    let checked = false;
+    let indeterminate = false;
+    if (childChecks.length) {
+        //半选中状态
+        if (childChecks.some((id) => parentChecks.includes(id))) {
+            checked = false;
+            indeterminate = true;
+        }
+        //全部选中
+        if (childChecks.every((id) => parentChecks.includes(id))) {
+            checked = true;
+            indeterminate = false;
+        }
     }
-    //全部选中
-    if (childChecks.every(id => parentChecks.includes(id))) {
-      checked = true;
-      indeterminate = false;
-    }
-  }
-  return { checked, indeterminate };
+    return { checked, indeterminate };
 }
 
 //随机生成字符串
 export function getRandomKey(num) {
-  let captcha = '';
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  const charLength = chars.length;
+    let captcha = '';
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const charLength = chars.length;
 
-  for (let i = 0; i < num; i++) {
-    captcha += chars.charAt(Math.floor(Math.random() * charLength));
-  }
-  return captcha;
+    for (let i = 0; i < num; i++) {
+        captcha += chars.charAt(Math.floor(Math.random() * charLength));
+    }
+    return captcha;
 }
 /**
  * 找到数组中的最小值和最大值（基于指定键）
@@ -145,24 +145,24 @@ export function getRandomKey(num) {
  * @returns {{max: (*|null), min: (*|null)}}
  */
 export function findMinMaxByKey(array, key) {
-  if (array.length === 1) {
-    return array[0];
-  }
-  if (!key) {
-    throw new Error('key is required');
-  }
-  return array.reduce(
-    (acc, cur) => {
-      if (!acc.max || cur[key] > acc.max[key]) {
-        acc.max = cur;
-      }
-      if (!acc.min || cur[key] < acc.min[key]) {
-        acc.min = cur;
-      }
-      return acc;
-    },
-    { max: null, min: null }
-  );
+    if (array.length === 1) {
+        return array[0];
+    }
+    if (!key) {
+        throw new Error('key is required');
+    }
+    return array.reduce(
+        (acc, cur) => {
+            if (!acc.max || cur[key] > acc.max[key]) {
+                acc.max = cur;
+            }
+            if (!acc.min || cur[key] < acc.min[key]) {
+                acc.min = cur;
+            }
+            return acc;
+        },
+        { max: null, min: null }
+    );
 }
 
 /**
@@ -174,21 +174,21 @@ export function findMinMaxByKey(array, key) {
  * 2023-05-23 16:22:08
  */
 export function deepClone(obj, hash = new WeakMap()) {
-  if (obj === null) return null; // 如果是null或者undefined我就不进行拷贝操作
-  if (obj instanceof Date) return new Date(obj);
-  if (obj instanceof RegExp) return new RegExp(obj);
-  // 可能是对象或者普通的值，如果是函数的话就不需要深拷贝
-  if (typeof obj !== 'object') return obj;
-  // 是对象的话就要进行深拷贝
-  if (hash.has(obj)) return hash.get(obj); // 查哈希表，防止循环拷贝
-  let cloneObj = new obj.constructor();
-  // 找到的是所属类原型上的constructor，而原型上的 constructor 指向的是类本身
-  hash.set(obj, cloneObj);
-  for (let key in obj) {
-    if (obj.hasOwnProperty(key)) {
-      // 实现一个递归拷贝
-      cloneObj[key] = deepClone(obj[key], hash);
+    if (obj === null) return null; // 如果是null或者undefined我就不进行拷贝操作
+    if (obj instanceof Date) return new Date(obj);
+    if (obj instanceof RegExp) return new RegExp(obj);
+    // 可能是对象或者普通的值，如果是函数的话就不需要深拷贝
+    if (typeof obj !== 'object') return obj;
+    // 是对象的话就要进行深拷贝
+    if (hash.has(obj)) return hash.get(obj); // 查哈希表，防止循环拷贝
+    let cloneObj = new obj.constructor();
+    // 找到的是所属类原型上的constructor，而原型上的 constructor 指向的是类本身
+    hash.set(obj, cloneObj);
+    for (let key in obj) {
+        if (obj.hasOwnProperty(key)) {
+            // 实现一个递归拷贝
+            cloneObj[key] = deepClone(obj[key], hash);
+        }
     }
-  }
-  return cloneObj;
+    return cloneObj;
 }

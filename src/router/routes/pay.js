@@ -22,7 +22,6 @@ export default [
         meta: {
             action: 'read',
             contentClass: 'bg-f5f5f5'
-        },
-    },
-
-]
+        }
+    }
+];

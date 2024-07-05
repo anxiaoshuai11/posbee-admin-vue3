@@ -3,10 +3,12 @@
         <div class="w-100 d-flex justify-content-between">
             <SubTitle :title="$t('menuManageList')"></SubTitle>
             <div>
-                <b-button size="md" variant="primary" @click="ImportExport">{{ $t('importAndExport') }}
-                </b-button>
+                <b-button size="md" variant="primary" @click="ImportExport">{{ $t('importAndExport') }}</b-button>
                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" class="ml-20" @click.stop="releaseFun">
-                    <div>{{ $t('publishUpdate') }} <span>{{ publiceTime }}</span></div>
+                    <div>
+                        {{ $t('publishUpdate') }}
+                        <span>{{ publiceTime }}</span>
+                    </div>
                 </b-button>
             </div>
         </div>
@@ -36,9 +38,11 @@
                 </template>
                 <template slot="right" v-if="activeIndex === 1">
                     <div class="flex-row justify-content-end flex-nowrap">
-                        <b-button @click="updateChannelFun('Group')" class="resetBtn cancel-btn py-0 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">{{ $t('updateOrdering') }}
+                        <b-button @click="updateChannelFun('Group')" class="resetBtn cancel-btn py-0 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">
+                            {{ $t('updateOrdering') }}
                         </b-button>
-                        <b-button @click="deleteFun('Group')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">{{ $t('delete') }}
+                        <b-button @click="deleteFun('Group')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">
+                            {{ $t('delete') }}
                         </b-button>
                         <b-button @click="addMenuGroupFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center d-lg-flex d-none" variant="primary">
                             <feather-icon icon="PlusIcon" size="18" />
@@ -62,7 +66,8 @@
                         <b-button @click="editDescriptionFun('Meal')" class="resetBtn cancel-btn py-0 h-32 ml-20 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">
                             {{ $t('updateDes') }}
                         </b-button>
-                        <b-button @click="deleteFun('Meal')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">{{ $t('delete') }}
+                        <b-button @click="deleteFun('Meal')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">
+                            {{ $t('delete') }}
                         </b-button>
                         <b-button @click="addMealFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center d-lg-flex d-none" variant="primary">
                             <span>{{ $t('addNewMeal') }}</span>
@@ -80,7 +85,8 @@
                 </template>
                 <template slot="right" v-if="activeIndex === 3">
                     <div class="flex-row justify-content-end flex-nowrap">
-                        <b-button @click="deleteFun('Charging')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">{{ $t('delete') }}
+                        <b-button @click="deleteFun('Charging')" class="resetBtn cancel-btn ws-noWrp py-0 ml-20 h-32 d-lg-flex d-none align-items-center text-nowrap" variant="outline-primary">
+                            {{ $t('delete') }}
                         </b-button>
                         <b-button @click="addChargingFun" class="resetBtn ws-noWrp ml-20 h-32 py-0 d-flex align-items-center d-lg-flex d-none" variant="primary">
                             <feather-icon icon="PlusIcon" size="18" />
@@ -118,20 +124,20 @@
 </template>
 
 <script>
-import Menu from './menu/index'
-import Group from './group/index'
-import Meal from './meal/index'
-import Charging from './charging/index'
-import MenuActionPopup from './menu/components/MenuActionPopup'
-import MealActionPopup from './meal/components/MealActionPopup'
-import GroupActionPopup from './group/components/GroupActionPopup'
-import ChargingActionPopup from './charging/components/ChargingActionPopup'
-import EffectiveDate from '../components/EffectiveDate'
-import ImportExportPopup from '../components/ImportExportPopup/index'
-import { publish_updates_detail } from '@/api/modules/product'
-import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue'
-import { formatAMPM } from '@/utils/time'
-import { mapState, mapActions } from 'vuex'
+import Menu from './menu/index';
+import Group from './group/index';
+import Meal from './meal/index';
+import Charging from './charging/index';
+import MenuActionPopup from './menu/components/MenuActionPopup';
+import MealActionPopup from './meal/components/MealActionPopup';
+import GroupActionPopup from './group/components/GroupActionPopup';
+import ChargingActionPopup from './charging/components/ChargingActionPopup';
+import EffectiveDate from '../components/EffectiveDate';
+import ImportExportPopup from '../components/ImportExportPopup/index';
+import { publish_updates_detail } from '@/api/modules/product';
+import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue';
+import { formatAMPM } from '@/utils/time';
+import { mapState, mapActions } from 'vuex';
 
 export default {
     components: {
@@ -149,21 +155,16 @@ export default {
     },
     data() {
         return {
-            tabArr: [
-                { text: this.$t('menu') },
-                { text: this.$t('menugroup') },
-                { text: this.$t('meal') },
-                { text: this.$t('charge') }
-            ],
-            activeIndex: 0,
-        }
+            tabArr: [{ text: this.$t('menu') }, { text: this.$t('menugroup') }, { text: this.$t('meal') }, { text: this.$t('charge') }],
+            activeIndex: 0
+        };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState("recommend", ['publiceTime']),
+        ...mapState('recommend', ['publiceTime'])
     },
     created() {
-        this.activeIndex = this.$route.params?.tabIndex
+        this.activeIndex = this.$route.params?.tabIndex;
     },
     // mounted() {
     //     this.getPubilceTime()
@@ -177,59 +178,58 @@ export default {
         // 进出口
         ImportExport() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.$refs.ImportExportPopup.visible = true
+            this.$refs.ImportExportPopup.visible = true;
         },
         // 发布
         releaseFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.$refs.EffectiveDate.visible = true
+            this.$refs.EffectiveDate.visible = true;
         },
-        // 删除 
+        // 删除
         deleteFun(refName) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.$refs[refName].deleteFun()
+            this.$refs[refName].deleteFun();
         },
         updateChannelFun(refName) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.$refs[refName].updateChannelFun()
+            this.$refs[refName].updateChannelFun();
         },
         editTaxFun(refName) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.$refs[refName].editTaxFun()
+            this.$refs[refName].editTaxFun();
         },
         editDescriptionFun(refName) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.$refs[refName].editDescriptionFun()
+            this.$refs[refName].editDescriptionFun();
         },
         //新建菜单
         addNewMenuFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('menuList/SET_ACTION_POPUP', {
                 visible: true
-            })
+            });
         },
         //新建菜单分组
         addMenuGroupFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('groupList/SET_ACTION_POPUP', {
                 visible: true
-            })
+            });
         },
         addChargingFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('chargingList/SET_ACTION_POPUP', {
                 visible: true
-            })
+            });
         },
         addMealFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true
-            })
+            });
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

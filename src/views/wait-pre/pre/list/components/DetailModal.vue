@@ -5,46 +5,44 @@
             <div class="detail--header--item">
                 <!--预约人-->
                 <div class="attribute">
-                    <span>{{$t('reservationMan')}}：</span>
-                    <span class="fontBold">{{curItem.customerName}}</span>
+                    <span>{{ $t('reservationMan') }}：</span>
+                    <span class="fontBold">{{ curItem.customerName }}</span>
                     <!-- <div>{{merchantName}}</div> -->
                 </div>
                 <!--预约桌台-->
                 <div class="attribute">
-                    <span>{{$t('preTable')}}：</span>
-                    <span class="fontBold">{{setPreTable(curItem.tableName)}}</span>
+                    <span>{{ $t('preTable') }}：</span>
+                    <span class="fontBold">{{ setPreTable(curItem.tableName) }}</span>
                 </div>
                 <!--预约电话-->
                 <div class="attribute">
-                    <span>{{$t('prePhone')}}：</span>
-                    <span class="fontBold">{{curItem.mobile}}</span>
+                    <span>{{ $t('prePhone') }}：</span>
+                    <span class="fontBold">{{ curItem.mobile }}</span>
                 </div>
                 <!--预约人数-->
                 <div class="attribute">
-                    <span>{{$t('numberOfGuests')}}：</span>
-                    <span class="fontBold">{{curItem.customerNum}}</span>
+                    <span>{{ $t('numberOfGuests') }}：</span>
+                    <span class="fontBold">{{ curItem.customerNum }}</span>
                 </div>
                 <!--用餐时间-->
                 <div class="attribute">
-                    <span>{{$t('mealStart')}}：</span>
-                    <span class="fontBold" style="margin-right: 10px;">{{setTime(curItem.reservationTime).hhss}}</span>
-                    <span class="fontBold">{{setTime(curItem.reservationTime).year}}</span>
+                    <span>{{ $t('mealStart') }}：</span>
+                    <span class="fontBold" style="margin-right: 10px">{{ setTime(curItem.reservationTime).hhss }}</span>
+                    <span class="fontBold">{{ setTime(curItem.reservationTime).year }}</span>
                 </div>
-
             </div>
-
         </div>
         <!--备注-->
         <div class="attribute">
-            <span>{{$t('remark')}}：</span>
-            <span class="fontBold">{{curItem.remark}}</span>
+            <span>{{ $t('remark') }}：</span>
+            <span class="fontBold">{{ curItem.remark }}</span>
         </div>
         <div class="detail--contentWrp mb-40">
             <div class="detail--contentWrp--content">
                 <div class="itemWrp">
                     <!--订单状态-->
-                    <div class="itemWrp-title">{{$t('orderStatus')}}</div>
-                    <div class="itemWrp-text">{{orderStatus}}</div>
+                    <div class="itemWrp-title">{{ $t('orderStatus') }}</div>
+                    <div class="itemWrp-text">{{ orderStatus }}</div>
                 </div>
                 <!--订单单号-->
                 <!-- <div class="itemWrp">
@@ -53,34 +51,34 @@
                 </div> -->
                 <div class="itemWrp" v-if="curItem.status === 2 || curItem.status === 3">
                     <!--到店时间-->
-                    <div class="itemWrp-title">{{$t('cancellationTime')}}</div>
+                    <div class="itemWrp-title">{{ $t('cancellationTime') }}</div>
                     <div class="itemWrp-text flex-column">
-                        <div class="color333">{{setTime(curItem.cancelTime).hhss}}</div>
-                        <div class="color999">{{setTime(curItem.cancelTime).year}}</div>
+                        <div class="color333">{{ setTime(curItem.cancelTime).hhss }}</div>
+                        <div class="color999">{{ setTime(curItem.cancelTime).year }}</div>
                     </div>
                     <div class="itemWrp-text" v-if="!curItem.cancelTime">—</div>
                 </div>
                 <div class="itemWrp" v-if="curItem.status === 6">
                     <!--到店时间-->
-                    <div class="itemWrp-title">{{$t('seatingTime')}}</div>
+                    <div class="itemWrp-title">{{ $t('seatingTime') }}</div>
                     <div class="itemWrp-text flex-column">
-                        <div class="color333">{{setTime(curItem.seatTime).hhss}}</div>
-                        <div class="color999">{{setTime(curItem.seatTime).year}}</div>
+                        <div class="color333">{{ setTime(curItem.seatTime).hhss }}</div>
+                        <div class="color999">{{ setTime(curItem.seatTime).year }}</div>
                     </div>
                     <div class="itemWrp-text" v-if="!curItem.seatTime">—</div>
                 </div>
                 <div class="itemWrp">
                     <!--提交时间-->
-                    <div class="itemWrp-title">{{$t('creatTime')}}</div>
+                    <div class="itemWrp-title">{{ $t('creatTime') }}</div>
                     <div class="itemWrp-text flex-column">
-                        <div class="color333">{{setTime(curItem.createTime).hhss}}</div>
-                        <div class="color999">{{setTime(curItem.createTime).year}}</div>
+                        <div class="color333">{{ setTime(curItem.createTime).hhss }}</div>
+                        <div class="color999">{{ setTime(curItem.createTime).year }}</div>
                     </div>
                 </div>
                 <div class="itemWrp">
                     <!--来源渠道-->
-                    <div class="itemWrp-title">{{$t('source')}}</div>
-                    <div class="itemWrp-text">{{source}}</div>
+                    <div class="itemWrp-title">{{ $t('source') }}</div>
+                    <div class="itemWrp-text">{{ source }}</div>
                 </div>
                 <!--到店方式-->
                 <!-- <div class="itemWrp">
@@ -94,9 +92,9 @@
                 </div> -->
                 <div class="itemWrp">
                     <!--订单类型-->
-                    <div class="itemWrp-title">{{$t('orderType')}}</div>
+                    <div class="itemWrp-title">{{ $t('orderType') }}</div>
                     <!--预约订单-->
-                    <div class="itemWrp-text">{{$t('reservationOrder')}}</div>
+                    <div class="itemWrp-text">{{ $t('reservationOrder') }}</div>
                 </div>
                 <!--签到时间-->
                 <!-- <div class="itemWrp">
@@ -137,9 +135,9 @@
 </template>
 
 <script>
-import { get_reservation_detail } from '@/api/modules/pre'
-import { mapState, mapGetters } from 'vuex'
-import { formatAMPM, dateFormate, formatSeconds } from '@/utils/time'
+import { get_reservation_detail } from '@/api/modules/pre';
+import { mapState, mapGetters } from 'vuex';
+import { formatAMPM, dateFormate, formatSeconds } from '@/utils/time';
 export default {
     props: {
         rid: {
@@ -154,68 +152,68 @@ export default {
             //部分到达
             { label: this.$t('partArrive'), value: 4 },
             //全部到达
-            { label: this.$t('allArrive'), value: 5 },
-        ]
+            { label: this.$t('allArrive'), value: 5 }
+        ];
         return {
             visible: false,
             curItem: {},
             //订单状态
             orderStatusOption: [
-                { label: this.$t('allStates'), value: "" },
-                { label: this.$t('hasReserved'), value: "1" },
-                { label: this.$t('seated'), value: "6" },
-                { label: this.$t('missd'), value: "9" },
-                { label: this.$t('merchantCanceled'), value: "2" },
-                { label: this.$t('custormerCanceled'), value: "3" },
-            ],
-        }
+                { label: this.$t('allStates'), value: '' },
+                { label: this.$t('hasReserved'), value: '1' },
+                { label: this.$t('seated'), value: '6' },
+                { label: this.$t('missd'), value: '9' },
+                { label: this.$t('merchantCanceled'), value: '2' },
+                { label: this.$t('custormerCanceled'), value: '3' }
+            ]
+        };
     },
     computed: {
         ...mapGetters('user', ['merchantName']),
         ...mapState('pre', ['sourceOption']),
         orderStatus() {
-            const { curItem, orderStatusOption } = this
+            const { curItem, orderStatusOption } = this;
             // let obj = orderStatusOption.find(item => item.value == curItem.status)
             // return obj ? obj.label : ''
-            let obj
+            let obj;
             this.orderStatusOption?.map((i) => {
-                i.value.split(',').find(val => {
+                i.value.split(',').find((val) => {
                     if (curItem.status == val) {
-                        obj = i
+                        obj = i;
                     }
-                })
-            })
-            return obj ? obj.label : '-'
+                });
+            });
+            return obj ? obj.label : '-';
         },
         source() {
-            const { curItem, sourceOption } = this
-            let obj = sourceOption.find(item => item.value == curItem.joinType)
-            return obj ? obj.label : ''
+            const { curItem, sourceOption } = this;
+            let obj = sourceOption.find((item) => item.value == curItem.joinType);
+            return obj ? obj.label : '';
         },
         arrivalState() {
-            const { curItem, arrivalStateOption } = this
-            let obj = arrivalStateOption.find(item => item.value == curItem.status)
-            return obj ? obj.label : '—'
+            const { curItem, arrivalStateOption } = this;
+            let obj = arrivalStateOption.find((item) => item.value == curItem.status);
+            return obj ? obj.label : '—';
         }
     },
     watch: {
         visible(newVal) {
             if (newVal && this.rid) {
                 get_reservation_detail({ rId: this.rid }).then((res) => {
-                    this.curItem = res
-                })
+                    this.curItem = res;
+                });
             }
         }
     },
     methods: {
         setTime(time) {
             if (!time) {
-                return '—'
+                return '—';
             }
             return {
                 hhss: formatAMPM(new Date(time).getTime(), 'hh:mm:ss AM/PM'),
-                year: dateFormate(new Date(time).getTime(), 'yyyy-MM-dd'),
-            }
+                year: dateFormate(new Date(time).getTime(), 'yyyy-MM-dd')
+            };
         },
         setPreTable(tables) {
             try {
@@ -230,7 +228,7 @@ export default {
                     return parsedTables;
                 } else {
                     // 对于空数组或空字符串，返回 "--"
-                    return "--";
+                    return '--';
                 }
             } catch (error) {
                 // 如果解析失败，说明 tables 本身就是普通字符串，直接返回
@@ -238,13 +236,12 @@ export default {
                     return tables;
                 } else {
                     // 对于空字符串，返回 "--"
-                    return "--";
+                    return '--';
                 }
             }
-        },
+        }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

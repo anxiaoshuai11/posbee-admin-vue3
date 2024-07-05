@@ -1,20 +1,10 @@
 <template>
     <PSidebar :visible.sync="actionPopup.visible" :title="popupTitle" @cancel="cancelFun" @confirm="submitFun">
         <div class="wrapper mt-40 d-flex mt-md-20 px-md-28">
-            <SubNav
-                ref="subNav"
-                :menus="menusNav"
-                :thresholdValue="150"
-                :scrollContainerId="scrollContainerId"
-                :positionId="positionId">
-            </SubNav>
+            <SubNav ref="subNav" :menus="menusNav" :thresholdValue="150" :scrollContainerId="scrollContainerId" :positionId="positionId"></SubNav>
             <div class="w-100 position-relative">
                 <div class="contentWrp" :id="scrollContainerId">
-                    <validation-observer
-                        class="formWrp"
-                        ref="menuForm"
-                        tag="form"
-                    >
+                    <validation-observer class="formWrp" ref="menuForm" tag="form">
                         <!--基础信息-->
                         <BaseSetting :class="posClass" ref="BaseSetting" :initData="groupDetail"></BaseSetting>
                         <!--菜单分组-->
@@ -32,191 +22,190 @@
     </PSidebar>
 </template>
 <script>
-    import {navOptions} from './nav'
-    import BaseSetting from './BaseSetting'
-    import Tax from './Tax'
-    import Channel from '../../../components/Channel'
-    import Group from './Group'
-    import AdvancedSetting from './AdvancedSetting'
-    import {pagePosition} from '@/mixins/pagePosition'
-    import {mapState} from 'vuex'
-    import {
-        menu_creat,
-        menu_detail,
-        menu_update
-    } from '@/api/modules/product'
+import { navOptions } from './nav';
+import BaseSetting from './BaseSetting';
+import Tax from './Tax';
+import Channel from '../../../components/Channel';
+import Group from './Group';
+import AdvancedSetting from './AdvancedSetting';
+import { pagePosition } from '@/mixins/pagePosition';
+import { mapState } from 'vuex';
+import { menu_creat, menu_detail, menu_update } from '@/api/modules/product';
 
-    export default {
-        components: {
-            BaseSetting,
-            Tax,
-            Group,
-            Channel,
-            AdvancedSetting,
-        },
-        mixins: [pagePosition],
-        data() {
-            this.menusNav = [...navOptions]
-            return {
-                scrollContainerId: 'menuPopupContainer',
-                posClass: 'menuPopupPos',
-                positionId: '',
-                sortNum: '',
-                //编辑
-                groupDetail: {}
+export default {
+    components: {
+        BaseSetting,
+        Tax,
+        Group,
+        Channel,
+        AdvancedSetting
+    },
+    mixins: [pagePosition],
+    data() {
+        this.menusNav = [...navOptions];
+        return {
+            scrollContainerId: 'menuPopupContainer',
+            posClass: 'menuPopupPos',
+            positionId: '',
+            sortNum: '',
+            //编辑
+            groupDetail: {}
+        };
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        ...mapState('menuList', ['actionPopup']),
+        popupTitle() {
+            return this.actionPopup.menuId ? this.$t('editMenu') : this.$t('addNew');
+        }
+    },
+    watch: {
+        'actionPopup.visible'(newVal) {
+            if (newVal) {
+                let arr = ['BaseSetting', 'Group', 'Tax', 'Channel', 'AdvancedSetting'];
+                this.$nextTick(() => {
+                    this.$refs.subNav?.toPageTopFun();
+                    this.$refs.menuForm.reset();
+                    arr.map((item) => {
+                        this.$refs[item].resetData();
+                    });
+                });
             }
         },
-        computed: {
-            ...mapState('user', ['merchantDetail']),
-            ...mapState('menuList', ['actionPopup']),
-            popupTitle() {
-                return this.actionPopup.menuId ? this.$t('editMenu') : this.$t('addNew')
+        'actionPopup.menuId'(newVal) {
+            if (!newVal) {
+                return;
             }
-        },
-        watch: {
-            'actionPopup.visible'(newVal) {
-                if (newVal) {
-                    let arr = ['BaseSetting', 'Group', 'Tax', 'Channel', 'AdvancedSetting']
-                    this.$nextTick(() =>{
-                        this.$refs.subNav?.toPageTopFun()
-                        this.$refs.menuForm.reset()
-                        arr.map(item => {
-                            this.$refs[item].resetData()
-                        })
-                    })
+            this.getMenuDetailFun(newVal);
+        }
+    },
+    created() {
+        this.$store.commit('menuList/SET_ACTION_POPUP', {
+            visible: false
+        });
+    },
+    methods: {
+        //获取菜单详情
+        getMenuDetailFun(menuId) {
+            menu_detail(menuId).then((res) => {
+                if (res.printerNums) {
+                    res.printerNums = JSON.parse(res.printerNums);
                 }
-            },
-            'actionPopup.menuId'(newVal) {
-                if (!newVal) {
-                    return
-                }
-                this.getMenuDetailFun(newVal)
-            }
+                this.groupDetail = res;
+            });
         },
-        created() {
+        submitFun({ showSubmitLoading }) {
+            this.$refs.menuForm.validate().then((success) => {
+                if (!success) {
+                    return;
+                }
+                showSubmitLoading(true);
+
+                let baseForm = this.$refs.BaseSetting.baseForm;
+                let childMenuList = this.$refs.Group.childMenuList;
+                let taxIds = this.$refs.Tax.taxIds;
+                let channelIds = this.$refs.Channel.channelIds;
+                let setForm = this.$refs.AdvancedSetting.setForm;
+
+                let params = {
+                    assMealMenu: {
+                        //勾选的渠道ids
+                        channelIds,
+                        //添加的菜单分组
+                        childMenuList,
+                        //税ids
+                        taxIds,
+                        mealOfMenuList: [],
+                        removeMealAssIds: []
+                    },
+                    ...baseForm,
+                    //继承隐藏口味加料库选项的价格
+                    materialPriceHideExtendEnable: 0,
+                    merchantId: this.merchantDetail.merchantId,
+                    //继承选择打印机设置
+                    // printerExtendEnable: '',
+                    //打印机编号集,数组
+                    ...setForm
+                };
+                if (this.actionPopup.menuId) {
+                    this.updateMenuFun(params, { showSubmitLoading });
+                } else {
+                    this.creatMenuFun(params, { showSubmitLoading });
+                }
+            });
+        },
+        //新建菜单
+        creatMenuFun(params, { showSubmitLoading }) {
+            menu_creat({
+                ...params,
+                //父级id，新建的时候是0
+                pid: 0,
+                //级别，默认0
+                level: 0
+            })
+                .then((res) => {
+                    this.ajaxSuccess({ showSubmitLoading });
+                })
+                .catch((err) => {
+                    showSubmitLoading(false);
+                });
+        },
+        updateMenuFun(params, { showSubmitLoading }) {
+            menu_update({
+                ...params,
+                id: this.actionPopup.menuId,
+                level: 0
+            })
+                .then((res) => {
+                    this.ajaxSuccess({ showSubmitLoading });
+                })
+                .catch((err) => {
+                    showSubmitLoading(false);
+                });
+        },
+        ajaxSuccess({ showSubmitLoading }) {
+            //刷新推荐页面的菜单列表
+            this.$bus.$emit('menuListFirst');
+            //刷新菜单列表
+            this.$bus.$emit('menuTableList');
+            this.$message.success();
+            this.cancelFun();
+
+            showSubmitLoading(false);
+        },
+        cancelFun() {
             this.$store.commit('menuList/SET_ACTION_POPUP', {
                 visible: false
-            })
-        },
-        methods: {
-            //获取菜单详情
-            getMenuDetailFun(menuId) {
-                menu_detail(menuId).then(res => {
-                    if(res.printerNums) {
-                        res.printerNums = JSON.parse(res.printerNums)
-                    }
-                    this.groupDetail = res
-                })
-            },
-            submitFun({showSubmitLoading}) {
-                this.$refs.menuForm.validate().then((success) => {
-                    if (!success) {
-                        return
-                    }
-                    showSubmitLoading(true)
-
-                    let baseForm = this.$refs.BaseSetting.baseForm
-                    let childMenuList = this.$refs.Group.childMenuList
-                    let taxIds = this.$refs.Tax.taxIds
-                    let channelIds = this.$refs.Channel.channelIds
-                    let setForm = this.$refs.AdvancedSetting.setForm
-
-                    let params = {
-                        assMealMenu: {
-                            //勾选的渠道ids
-                            channelIds,
-                            //添加的菜单分组
-                            childMenuList,
-                            //税ids
-                            taxIds,
-                            mealOfMenuList: [],
-                            removeMealAssIds: []
-                        },
-                        ...baseForm,
-                        //继承隐藏口味加料库选项的价格
-                        materialPriceHideExtendEnable: 0,
-                        merchantId: this.merchantDetail.merchantId,
-                        //继承选择打印机设置
-                        // printerExtendEnable: '',
-                        //打印机编号集,数组
-                        ...setForm,
-                    }
-                    if (this.actionPopup.menuId) {
-                        this.updateMenuFun(params, {showSubmitLoading})
-                    } else {
-                        this.creatMenuFun(params, {showSubmitLoading})
-                    }
-                })
-            },
-            //新建菜单
-            creatMenuFun(params,{showSubmitLoading}) {
-                menu_creat({
-                    ...params,
-                    //父级id，新建的时候是0
-                    pid: 0,
-                    //级别，默认0
-                    level: 0,
-                }).then(res => {
-                    this.ajaxSuccess({showSubmitLoading})
-                }).catch(err => {
-                    showSubmitLoading(false)
-                })
-            },
-            updateMenuFun(params, {showSubmitLoading}) {
-                menu_update({
-                    ...params,
-                    id: this.actionPopup.menuId,
-                    level: 0
-                }).then(res => {
-                    this.ajaxSuccess({showSubmitLoading})
-                }).catch(err => {
-                    showSubmitLoading(false)
-                })
-            },
-            ajaxSuccess({showSubmitLoading}) {
-                //刷新推荐页面的菜单列表
-                this.$bus.$emit('menuListFirst')
-                //刷新菜单列表
-                this.$bus.$emit('menuTableList')
-                this.$message.success()
-                this.cancelFun()
-
-                showSubmitLoading(false)
-            },
-            cancelFun() {
-                this.$store.commit('menuList/SET_ACTION_POPUP', {
-                    visible: false
-                })
-            }
+            });
         }
     }
-
+};
 </script>
 
 <style lang="scss" scoped>
-    .wrapper {
-        width: 100%;
-        height: 100vh;
-        padding: 0 8vw;
-        box-sizing: border-box;
-        background-color: #fafafa;
+.wrapper {
+    width: 100%;
+    height: 100vh;
+    padding: 0 8vw;
+    box-sizing: border-box;
+    background-color: #fafafa;
 
-        .contentWrp {
-            height: calc(100vh - 116px);
-            margin-left: 60px;
-            overflow-x: hidden;
-            overflow-y: scroll;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+    .contentWrp {
+        height: calc(100vh - 116px);
+        margin-left: 60px;
+        overflow-x: hidden;
+        overflow-y: scroll;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
 
-            &::-webkit-scrollbar {
-                display: none;
-            }
-        }
-
-        .formWrp {
-            width: 100%;
-            // padding-bottom: 98px;
+        &::-webkit-scrollbar {
+            display: none;
         }
     }
+
+    .formWrp {
+        width: 100%;
+        // padding-bottom: 98px;
+    }
+}
 </style>

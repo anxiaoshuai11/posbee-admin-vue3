@@ -14,6 +14,6 @@ export function getMarketing() {
             name: 'groupSending',
             path: '/marketing/groupSending'
         }
-    ]
-    return list
+    ];
+    return list;
 }

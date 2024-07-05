@@ -5,84 +5,84 @@
  *@param:
  */
 export const customerOption = [
-  {
-    menus: {
-      id: 1,
-      type: 'manage',
-      label: 'customerManagement'
+    {
+        menus: {
+            id: 1,
+            type: 'manage',
+            label: 'customerManagement'
+        },
+        list: [
+            {
+                label: 'customerList',
+                remark: 'template.managerCust',
+                name: 'apps-users-list'
+            },
+            {
+                label: 'blackList',
+                remark: 'template.blackManager',
+                name: 'blacklist'
+            }
+        ]
     },
-    list: [
-      {
-        label: 'customerList',
-        remark: 'template.managerCust',
-        name: "apps-users-list"
-      },
-      {
-        label: 'blackList',
-        remark: 'template.blackManager',
-        name:"blacklist"
-      }
-    ]
-  },
-  {
-    menus: {
-      id: 2,
-      type: 'tag',
-      label: 'customerTags'
+    {
+        menus: {
+            id: 2,
+            type: 'tag',
+            label: 'customerTags'
+        },
+        list: [
+            {
+                label: 'customerTags',
+                remark: 'template.customerTagManager',
+                name: 'customer-tags'
+            }
+        ]
     },
-    list: [
-      {
-        label: 'customerTags',
-        remark: 'template.customerTagManager',
-        name:"customer-tags"
-      }
-    ]
-  },
-  {
-    menus: {
-      id: 3,
-      type: 'integral',
-      label: 'integrateSystem'
+    {
+        menus: {
+            id: 3,
+            type: 'integral',
+            label: 'integrateSystem'
+        },
+        list: [
+            {
+                label: 'integrateDetail',
+                remark: 'template.pointManager',
+                name: 'integral-detail',
+                params: {
+                    tabIndex: 0
+                }
+            },
+            {
+                label: 'ruleSetting',
+                remark: 'template.pointSetManager',
+                name: 'integral-detail',
+                params: {
+                    tabIndex: 1
+                }
+            },
+            {
+                label: 'pointAddAndReduce',
+                remark: 'template.pointA&R',
+                name: 'integral-detail',
+                params: {
+                    tabIndex: 2
+                }
+            }
+        ]
     },
-    list: [
-      {
-        label: 'integrateDetail',
-        remark: 'template.pointManager',
-        name:"integral-detail",
-        params: {
-          tabIndex: 0
-        }
-      },
-      {
-        label: 'ruleSetting',
-        remark: 'template.pointSetManager',
-        name:"integral-detail",
-        params: {
-          tabIndex: 1
-        }
-      },
-      {
-        label: 'pointAddAndReduce',
-        remark: 'template.pointA&R',
-        name:"integral-detail",
-        params: {
-          tabIndex: 2
-        }
-      },
-    ]
-  },
-  {
-    menus: {
-      id: 4,
-      type: 'SMS',
-      label: 'smsRecord'
-    },
-    list: [
-      {
-        label: 'smsRecord',
-        remark: 'template.SMSManager',
-        name: 'apps-chat'
-      }
-    ]
-  }
-]
+    {
+        menus: {
+            id: 4,
+            type: 'SMS',
+            label: 'smsRecord'
+        },
+        list: [
+            {
+                label: 'smsRecord',
+                remark: 'template.SMSManager',
+                name: 'apps-chat'
+            }
+        ]
+    }
+];

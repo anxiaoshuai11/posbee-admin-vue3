@@ -256,5 +256,5 @@ export default {
   },
 }
 </script> 
-`
-export const codeDefault = ''
+`;
+export const codeDefault = '';

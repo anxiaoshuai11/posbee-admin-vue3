@@ -5,8 +5,7 @@
             <b-col cols="12" xl="12" class="d-flex justify-content-between flex-column">
                 <!-- User Avatar & Action Buttons -->
                 <div class="d-flex justify-content-start">
-                    <b-avatar :src="userData.logo" :text="avatarText(userData.merchantName)" :variant="`light-primary`"
-                        size="104px" rounded />
+                    <b-avatar :src="userData.logo" :text="avatarText(userData.merchantName)" :variant="`light-primary`" size="104px" rounded />
                     <div class="d-flex flex-column ml-1">
                         <div class="mb-1">
                             <h4 class="mb-0">
@@ -16,10 +15,13 @@
                         </div>
                         <div class="d-flex flex-wrap">
                             <!--Edit-->
-                            <b-button :to="{
-                                name: 'apps-merchant-edit',
-                                params: { id: userData.merchantId },
-                            }" variant="primary">
+                            <b-button
+                                :to="{
+                                    name: 'apps-merchant-edit',
+                                    params: { id: userData.merchantId }
+                                }"
+                                variant="primary"
+                            >
                                 {{ $t('edit') }}
                             </b-button>
                         </div>
@@ -91,7 +93,6 @@
                         </td>
                     </tr>
 
-
                     <!--营业时间-->
                     <tr>
                         <th class="pb-50 w-120">
@@ -101,8 +102,7 @@
                         </th>
                         <td class="pb-50">
                             <div class="mt-40">
-                                <div class="mt-16 color999" v-for="(item, index) in businessTimeList" :key="index">
-                                    {{ item.weekLabel }}:{{ item.business }}</div>
+                                <div class="mt-16 color999" v-for="(item, index) in businessTimeList" :key="index">{{ item.weekLabel }}:{{ item.business }}</div>
                             </div>
                         </td>
                     </tr>
@@ -113,11 +113,11 @@
 </template>
 
 <script>
-import { BCard, BButton, BAvatar, BRow, BCol, BBadge } from 'bootstrap-vue'
-import { avatarText } from '@core/utils/filter'
-import { mapState, mapActions } from 'vuex'
-import { parseURLParams } from '@/utils/URL'
-import { businessText } from '@/mixins/businessText'
+import { BCard, BButton, BAvatar, BRow, BCol, BBadge } from 'bootstrap-vue';
+import { avatarText } from '@core/utils/filter';
+import { mapState, mapActions } from 'vuex';
+import { parseURLParams } from '@/utils/URL';
+import { businessText } from '@/mixins/businessText';
 // import useUsersList from '../users-list/useUsersList'
 
 export default {
@@ -127,12 +127,12 @@ export default {
         BRow,
         BCol,
         BBadge,
-        BAvatar,
+        BAvatar
     },
     props: {
         userData: {
             type: Object,
-            required: true,
+            required: true
         },
         timeZone: {
             type: [String, Number],
@@ -142,44 +142,44 @@ export default {
     mixins: [businessText],
     computed: {
         ...mapState('user', ['userInfo']),
-        ...mapState('merchant', ['birthdayContent']),
+        ...mapState('merchant', ['birthdayContent'])
     },
     setup() {
         // const { resolveUserRoleVariant } = useUsersList()
-        let curLocale = localStorage.getItem('posbee_lang')
+        let curLocale = localStorage.getItem('posbee_lang');
 
         return {
             avatarText,
             // resolveUserRoleVariant,
             businessTimeList: [],
             curLocale
-        }
+        };
     },
     watch: {
         userData: {
             handler(newVal) {
                 if (newVal) {
-                    this.curTimeZone = this.timeZone
-                    this.businessTimeList = this.showBusinessTextFun(newVal)
+                    this.curTimeZone = this.timeZone;
+                    this.businessTimeList = this.showBusinessTextFun(newVal);
                 }
             },
             immediate: true
-        },
+        }
     },
     mounted() {
-        parseURLParams(location.href).then(obj => {
+        parseURLParams(location.href).then((obj) => {
             if (obj?.id) {
-                let merchantId = obj.id
-                this.getBirthdayContent(merchantId)
+                let merchantId = obj.id;
+                this.getBirthdayContent(merchantId);
             } else {
-                this.getBirthdayContent(this.userInfo.merchantId)
+                this.getBirthdayContent(this.userInfo.merchantId);
             }
-        })
+        });
     },
     methods: {
-        ...mapActions('merchant', ['getBirthdayContent']),
+        ...mapActions('merchant', ['getBirthdayContent'])
     }
-}
+};
 </script>
 
 <style></style>

@@ -1,25 +1,25 @@
-import router from '@/router'
-import { isObject } from '@core/utils/utils'
-import { computed } from '@vue/composition-api'
+import router from '@/router';
+import { isObject } from '@core/utils/utils';
+import { computed } from '@vue/composition-api';
 
 /**
  * Return which component to render based on it's data/context
  * @param {Object} item nav menu item
  */
 export const resolveVerticalNavMenuItemComponent = (item) => {
-  if (item.header) return 'vertical-nav-menu-header'
-  if (item.children) return 'vertical-nav-menu-group'
-  return 'vertical-nav-menu-link'
-}
+    if (item.header) return 'vertical-nav-menu-header';
+    if (item.children) return 'vertical-nav-menu-group';
+    return 'vertical-nav-menu-link';
+};
 
 /**
  * Return which component to render based on it's data/context
  * @param {Object} item nav menu item
  */
 export const resolveHorizontalNavMenuItemComponent = (item) => {
-  if (item.children) return 'horizontal-nav-menu-group'
-  return 'horizontal-nav-menu-link'
-}
+    if (item.children) return 'horizontal-nav-menu-group';
+    return 'horizontal-nav-menu-link';
+};
 
 /**
  * Return route name for navigation link
@@ -28,12 +28,12 @@ export const resolveHorizontalNavMenuItemComponent = (item) => {
  * @param {Object, String} link navigation link object/string
  */
 export const resolveNavDataRouteName = (link) => {
-  if (isObject(link.route)) {
-    const { route } = router.resolve(link.route)
-    return route.name
-  }
-  return link.route
-}
+    if (isObject(link.route)) {
+        const { route } = router.resolve(link.route);
+        return route.name;
+    }
+    return link.route;
+};
 
 /**
  * Check if nav-link is active
@@ -41,38 +41,35 @@ export const resolveNavDataRouteName = (link) => {
  * 检查当前页面匹配的左侧菜单按钮
  */
 export const isNavLinkActive = (link) => {
-  // Matched routes array of current route
-  const matchedRoutes = router.currentRoute.matched
+    // Matched routes array of current route
+    const matchedRoutes = router.currentRoute.matched;
 
-  // Check if provided route matches route's matched route
-  const resolveRoutedName = resolveNavDataRouteName(link)
+    // Check if provided route matches route's matched route
+    const resolveRoutedName = resolveNavDataRouteName(link);
 
-  if (!resolveRoutedName) return false
+    if (!resolveRoutedName) return false;
 
-  return matchedRoutes.some((route) =>
-      route.name === resolveRoutedName ||
-      route.meta.navActiveLink === resolveRoutedName
-  )
-}
+    return matchedRoutes.some((route) => route.name === resolveRoutedName || route.meta.navActiveLink === resolveRoutedName);
+};
 
 /**
  * Check if nav group is
  * @param {Array} children Group children
  */
 export const isNavGroupActive = (children) => {
-  // Matched routes array of current route
-  const matchedRoutes = router.currentRoute.matched
+    // Matched routes array of current route
+    const matchedRoutes = router.currentRoute.matched;
 
-  return children.some((child) => {
-    // If child have children => It's group => Go deeper(recursive)
-    if (child.children) {
-      return isNavGroupActive(child.children)
-    }
+    return children.some((child) => {
+        // If child have children => It's group => Go deeper(recursive)
+        if (child.children) {
+            return isNavGroupActive(child.children);
+        }
 
-    // else it's link => Check for matched Route
-    return isNavLinkActive(child, matchedRoutes)
-  })
-}
+        // else it's link => Check for matched Route
+        return isNavLinkActive(child, matchedRoutes);
+    });
+};
 
 /**
  * Return b-link props to use

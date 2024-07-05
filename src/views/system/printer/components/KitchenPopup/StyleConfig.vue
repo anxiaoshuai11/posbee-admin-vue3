@@ -1,8 +1,5 @@
 <template>
-    <vue-perfect-scrollbar
-        :settings="{maxScrollbarLength: 150}"
-        style="height: 72vh"
-    >
+    <vue-perfect-scrollbar :settings="{ maxScrollbarLength: 150 }" style="height: 72vh">
         <b-row class="m-0">
             <b-col lg="12" md="10" sm="12">
                 <b-row>
@@ -31,38 +28,35 @@
 </template>
 
 <script>
-    import Merchant from '../StyleConfig/Merchant'
-    import Contact from '../StyleConfig/Contact'
-    import Meal from '../StyleConfig/Meal'
-    import Order from '../StyleConfig/Order'
-    import Footer from '../StyleConfig/Footer'
-    import {fontOption} from '@/dictionary/printer'
+import Merchant from '../StyleConfig/Merchant';
+import Contact from '../StyleConfig/Contact';
+import Meal from '../StyleConfig/Meal';
+import Order from '../StyleConfig/Order';
+import Footer from '../StyleConfig/Footer';
+import { fontOption } from '@/dictionary/printer';
 
-    export default {
-        components: {
-            Merchant,
-            Contact,
-            Meal,
-            Order,
-            Footer
-        },
-        data() {
-            this.fontOption = fontOption
-            return {
-                font: this.fontOption[0],
-            }
-        },
-        methods: {
-            fontChangeFun(val) {
-                this.$bus.$emit('updateTicketConfig', 'other', {
-                    font: val.value
-                })
-            }
+export default {
+    components: {
+        Merchant,
+        Contact,
+        Meal,
+        Order,
+        Footer
+    },
+    data() {
+        this.fontOption = fontOption;
+        return {
+            font: this.fontOption[0]
+        };
+    },
+    methods: {
+        fontChangeFun(val) {
+            this.$bus.$emit('updateTicketConfig', 'other', {
+                font: val.value
+            });
         }
     }
-
+};
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

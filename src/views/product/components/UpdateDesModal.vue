@@ -9,11 +9,8 @@
 </template>
 
 <script>
-import {
-    meal_all,
-    meal_barch_update_des
-} from '@/api/modules/product'
-import { mapState } from 'vuex'
+import { meal_all, meal_barch_update_des } from '@/api/modules/product';
+import { mapState } from 'vuex';
 
 export default {
     props: {
@@ -26,7 +23,7 @@ export default {
         return {
             visible: false,
             description: ''
-        }
+        };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
@@ -35,27 +32,26 @@ export default {
     watch: {
         visible(newVal) {
             if (!newVal) {
-                Object.assign(this.$data, this.$options.data())
-                return
+                Object.assign(this.$data, this.$options.data());
+                return;
             }
         }
     },
     methods: {
         submitFun({ showSubmitLoading }) {
-            showSubmitLoading(true)
+            showSubmitLoading(true);
             meal_barch_update_des({
                 description: this.description,
                 mealIds: this.mealIds,
                 merchantId: this.merchantDetail.merchantId
-            }).then(res => {
-                this.$message.success()
-                this.visible = false
-                showSubmitLoading(false)
-            })
+            }).then((res) => {
+                this.$message.success();
+                this.visible = false;
+                showSubmitLoading(false);
+            });
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

@@ -15,8 +15,8 @@ export default [
         meta: {
             resource: 'ACCOUNT',
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-        },
+            contentClass: 'bg-f5f5f5'
+        }
     },
     {
         path: '/device',
@@ -25,8 +25,8 @@ export default [
         meta: {
             resource: 'device',
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-        },
+            contentClass: 'bg-f5f5f5'
+        }
     },
     {
         path: '/multilingual',
@@ -35,9 +35,9 @@ export default [
         meta: {
             resource: 'multilingual',
             action: 'read',
-            contentClass: 'bg-f5f5f5',
+            contentClass: 'bg-f5f5f5'
         }
-    },
+    }
     // {
     //     path: '/printer',
     //     name: 'printer',
@@ -48,4 +48,4 @@ export default [
     //         contentClass: 'bg-f5f5f5',
     //     }
     // }
-]
+];

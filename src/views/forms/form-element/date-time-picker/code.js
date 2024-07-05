@@ -132,5 +132,5 @@ export default {
 <style lang="scss">
 @import '@core/scss/vue/libs/vue-flatpicker.scss';
 </style>
-`
-export const code = 'default'
+`;
+export const code = 'default';

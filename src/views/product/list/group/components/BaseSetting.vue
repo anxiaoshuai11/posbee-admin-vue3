@@ -1,7 +1,7 @@
 <template>
     <!--基础信息-->
     <div class="default-card p-40">
-        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{$t('baseInfo')}}</div>
+        <div class="color333 font-weight-bolder font-medium-4 mb-40">{{ $t('baseInfo') }}</div>
         <b-row>
             <b-col lg="4" md="6" sm="12">
                 <b-form-group :label="$t('menugroupName')">
@@ -45,13 +45,11 @@
 </template>
 
 <script>
-
 export default {
     props: {
         initData: {
             type: Object,
-            default: () => {
-            }
+            default: () => {}
         }
     },
     data() {
@@ -64,34 +62,35 @@ export default {
                 posName: ''
             },
             fileList: []
-        }
+        };
     },
     computed: {
-      ...mapState('mealList', ['colorList']),
+        ...mapState('mealList', ['colorList'])
     },
     watch: {
         fileList(newVal) {
-            this.baseForm.image = newVal[0]?.url || ''
+            this.baseForm.image = newVal[0]?.url || '';
         },
         initData(newVal) {
             for (let key in this.baseForm) {
-                this.baseForm[key] = newVal[key]
+                this.baseForm[key] = newVal[key];
             }
             if (newVal.image) {
-                this.fileList = [{
-                    name: '',
-                    url: newVal.image
-                }]
+                this.fileList = [
+                    {
+                        name: '',
+                        url: newVal.image
+                    }
+                ];
             }
         }
     },
     methods: {
         resetData() {
-            Object.assign(this.$data, this.$options.data())
+            Object.assign(this.$data, this.$options.data());
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

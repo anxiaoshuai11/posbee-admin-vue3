@@ -1,22 +1,30 @@
 <template>
-  <div>
-    <MaskMenu :options="menuOptions" />
-    <div class="w-full">
-      <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
-        <SubTitle :title="$t('menuLeaderboard')" back-router="report"></SubTitle>
-        <el-button type="success" @click="exportMenuRank">{{ $t('export') }}</el-button>
-      </div>
-      <div class="line"></div>
-      <FilterSearch class="default-card" ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="updateTableData" @reset="resetSearchBtn" />
-      <div class="default-card p-40 w-full mt-16" v-if="isMounted">
-        <MealSaleTop :key="'meal' + random" ref="meal" :end-time="endTime" :start-time="startTime" :order-type="searchParams.mealType" :order-channel="searchParams.orderWay" />
-        <TasteSaleTop :key="'taste' + random" ref="taste" :end-time="endTime" :start-time="startTime" :order-type="searchParams.mealType" :order-channel="searchParams.orderWay" />
-        <SaleClassTop :key="'saleClass' + random" ref="saleClass" :end-time="endTime" :start-time="startTime" :order-type="searchParams.mealType" :order-channel="searchParams.orderWay" />
-      </div>
-      <MealDetailPopup />
-      <TasteDetailPopup />
+    <div>
+        <MaskMenu :options="menuOptions" />
+        <div class="w-full">
+            <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
+                <SubTitle :title="$t('menuLeaderboard')" back-router="report"></SubTitle>
+                <el-button type="success" @click="exportMenuRank">{{ $t('export') }}</el-button>
+            </div>
+            <div class="line"></div>
+            <FilterSearch
+                class="default-card"
+                ref="filterSearch"
+                :key="'filterSearch' + searchRandom"
+                typeName="SaleReport"
+                :searchParams="searchParams"
+                @search="updateTableData"
+                @reset="resetSearchBtn"
+            />
+            <div class="default-card p-40 w-full mt-16" v-if="isMounted">
+                <MealSaleTop :key="'meal' + random" ref="meal" :end-time="endTime" :start-time="startTime" :order-type="searchParams.mealType" :order-channel="searchParams.orderWay" />
+                <TasteSaleTop :key="'taste' + random" ref="taste" :end-time="endTime" :start-time="startTime" :order-type="searchParams.mealType" :order-channel="searchParams.orderWay" />
+                <SaleClassTop :key="'saleClass' + random" ref="saleClass" :end-time="endTime" :start-time="startTime" :order-type="searchParams.mealType" :order-channel="searchParams.orderWay" />
+            </div>
+            <MealDetailPopup />
+            <TasteDetailPopup />
+        </div>
     </div>
-  </div>
 </template>
 
 <script>
@@ -35,104 +43,104 @@ import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.
 import ShortcutDatePicker from '@/views/report/components/ShortcutDatePicker.vue';
 import FilterSearch from '@/views/report/components/FilterSearch.vue';
 export default {
-  components: { FilterSearch, ShortcutDatePicker, TasteDetailPopup, MealDetailPopup, CardType, SaleClassTop, TasteSaleTop, MealSaleTop },
-  mixins: [orderAllStatus],
-  data() {
-    return {
-      showMask: false,
-      menuOptions: [...reportOption],
-      // 就餐方式
-      random: 0,
-      isMounted: false,
-      searchParams: {
-        datePicker: timeCount(0, 1),
-        shortcuts: shortcuts.map(item => ({
-          label: `${this.$t(item.text)}`,
-          value: item.value,
-          time: item.getTime()
-        })),
-        orderWay: [''],
-        mealType: ['']
-      },
-      searchRandom: 0
-    };
-  },
-  methods: {
-    formatAMPM,
-    resetSearchBtn() {
-      this.searchParams = {
-        datePicker: timeCount(0, 1),
-        shortcuts: shortcuts.map(item => ({
-          label: `${this.$t(item.text)}`,
-          value: item.value,
-          time: item.getTime()
-        })),
-        orderWay: [''],
-        mealType: ['']
-      };
-      this.searchRandom = Math.random();
-      this.random = Math.random();
+    components: { FilterSearch, ShortcutDatePicker, TasteDetailPopup, MealDetailPopup, CardType, SaleClassTop, TasteSaleTop, MealSaleTop },
+    mixins: [orderAllStatus],
+    data() {
+        return {
+            showMask: false,
+            menuOptions: [...reportOption],
+            // 就餐方式
+            random: 0,
+            isMounted: false,
+            searchParams: {
+                datePicker: timeCount(0, 1),
+                shortcuts: shortcuts.map((item) => ({
+                    label: `${this.$t(item.text)}`,
+                    value: item.value,
+                    time: item.getTime()
+                })),
+                orderWay: [''],
+                mealType: ['']
+            },
+            searchRandom: 0
+        };
     },
-    updateTableData() {
-      this.$refs.meal.getSaleMeal();
-      this.$refs.taste.getSaleTasteLibrary();
-      this.$refs.saleClass.getSaleClass();
+    methods: {
+        formatAMPM,
+        resetSearchBtn() {
+            this.searchParams = {
+                datePicker: timeCount(0, 1),
+                shortcuts: shortcuts.map((item) => ({
+                    label: `${this.$t(item.text)}`,
+                    value: item.value,
+                    time: item.getTime()
+                })),
+                orderWay: [''],
+                mealType: ['']
+            };
+            this.searchRandom = Math.random();
+            this.random = Math.random();
+        },
+        updateTableData() {
+            this.$refs.meal.getSaleMeal();
+            this.$refs.taste.getSaleTasteLibrary();
+            this.$refs.saleClass.getSaleClass();
+        },
+        exportMenuRank() {
+            const params = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
+                merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
+            };
+            export_report_menu_rank(params).then((response) => {
+                exportFileFun(response, `${this.$t('menuLeaderboard')}.xlsx`);
+            });
+        }
     },
-    exportMenuRank() {
-      const params = {
-        startTime: this.startTime,
-        endTime: this.endTime,
-        orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
-        merchantId: this.merchantDetail.merchantId,
-        orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
-      };
-      export_report_menu_rank(params).then(response => {
-        exportFileFun(response, `${this.$t('menuLeaderboard')}.xlsx`);
-      });
+    created() {
+        this.$nextTick(() => {
+            this.isMounted = true;
+        });
+    },
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        startTime() {
+            if (this.$refs.shortcutDatePicker.dateValue?.length) {
+                return Date.getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[0]?.getTime());
+            }
+            return null;
+        },
+        startTime() {
+            return getDateTimeZone(this.searchParams.datePicker[0]);
+        },
+        endTime() {
+            return getDateTimeZone(this.searchParams.datePicker[1]);
+        }
     }
-  },
-  created() {
-    this.$nextTick(() => {
-      this.isMounted = true;
-    });
-  },
-  computed: {
-    ...mapState('user', ['merchantDetail']),
-    startTime() {
-      if (this.$refs.shortcutDatePicker.dateValue?.length) {
-        return Date.getDateTimeZone(this.$refs.shortcutDatePicker.dateValue[0]?.getTime());
-      }
-      return null;
-    },
-    startTime() {
-      return getDateTimeZone(this.searchParams.datePicker[0]);
-    },
-    endTime() {
-      return getDateTimeZone(this.searchParams.datePicker[1]);
-    }
-  }
 };
 </script>
 
 <style scoped lang="scss">
 .table-title {
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: normal;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
 }
 
 .table-tip {
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  color: #666;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: #666;
 }
 
 @media screen and (max-width: 576px) {
-  .p-40 {
-    padding: 20px;
-  }
+    .p-40 {
+        padding: 20px;
+    }
 }
 </style>

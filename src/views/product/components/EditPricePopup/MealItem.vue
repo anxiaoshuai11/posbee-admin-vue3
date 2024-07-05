@@ -1,29 +1,26 @@
 <template>
     <div class="meal-item min-h-60 d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center py-20">
-            <b-form-checkbox class="mr-12" :checked="checked" :value="meal.mealId" @change="checkChangeFun">
-            </b-form-checkbox>
-            <img style="width: 50px" class="mr-20" v-if="meal.image" :src="meal.image" alt="">
+            <b-form-checkbox class="mr-12" :checked="checked" :value="meal.mealId" @change="checkChangeFun"></b-form-checkbox>
+            <img style="width: 50px" class="mr-20" v-if="meal.image" :src="meal.image" alt="" />
             <span>{{ meal.name }}</span>
         </div>
         <div v-if="!canEdit" class="price-header d-flex align-items-center" @click="handleEditPrice">{{ priceText }}</div>
-        <div class="price-header d-flex align-items-center" v-if="canEdit && meal.priceStrategyType !== 2"
-            style="margin-right: 10px;">
+        <div class="price-header d-flex align-items-center" v-if="canEdit && meal.priceStrategyType !== 2" style="margin-right: 10px">
             <b-input-group prepend="$" class="input-group-merge">
-                <b-form-input ref="inputs" type="number" v-model="price" @blur="handleSavePrice(meal.mealId)"
-                    @mousewheel.native.prevent @DOMMouseScroll.native.prevent />
+                <b-form-input ref="inputs" type="number" v-model="price" @blur="handleSavePrice(meal.mealId)" @mousewheel.native.prevent @DOMMouseScroll.native.prevent />
             </b-input-group>
         </div>
     </div>
 </template>
 
 <script>
-import { mealSingle_update } from '@/api/modules/product.js'
+import { mealSingle_update } from '@/api/modules/product.js';
 export default {
     props: {
         meal: {
             type: Object,
-            default: () => { }
+            default: () => {}
         },
         tableChecked: {
             type: Array,
@@ -35,20 +32,20 @@ export default {
             checked: null,
             price: '',
             canEdit: false
-        }
+        };
     },
     watch: {
         tableChecked: {
             handler(newVal) {
                 if (!newVal.length) {
-                    this.checked = null
-                    return
+                    this.checked = null;
+                    return;
                 }
                 //取消了勾选
                 if (!newVal.includes(this.meal.mealId)) {
-                    this.checked = null
+                    this.checked = null;
                 } else if (newVal.includes(this.meal.mealId) && !this.checked) {
-                    this.checked = this.meal.mealId
+                    this.checked = this.meal.mealId;
                 }
             },
             immediate: true
@@ -56,11 +53,11 @@ export default {
     },
     computed: {
         priceText() {
-            const { meal } = this
+            const { meal } = this;
             if (meal.priceStrategyType === 2) {
-                return `$${Number(meal.minPrice) / 100} - $${Number(meal.maxPrice) / 100}`
+                return `$${Number(meal.minPrice) / 100} - $${Number(meal.maxPrice) / 100}`;
             } else {
-                return meal.basePrice && `$${Number(meal.basePrice) / 100}`
+                return meal.basePrice && `$${Number(meal.basePrice) / 100}`;
             }
         }
     },
@@ -69,33 +66,32 @@ export default {
             this.$emit('checked', {
                 mealId: this.meal.mealId,
                 checked: typeof val === 'number'
-            })
+            });
         },
         // 点击编辑
         handleEditPrice() {
-            if(this.meal.priceStrategyType !== 1){
-                return
+            if (this.meal.priceStrategyType !== 1) {
+                return;
             }
-            this.canEdit = true
+            this.canEdit = true;
             this.$nextTick(() => {
-                this.$refs.inputs.focus()
+                this.$refs.inputs.focus();
             });
         },
         handleSavePrice(id) {
-            if(!this.price){
-                this.canEdit = false
-                return
+            if (!this.price) {
+                this.canEdit = false;
+                return;
             }
-            let data = { basePrice: this.formatBy100(this.price), id } 
-            mealSingle_update(data).then(res => {
-                this.canEdit = false
-                this.$message.success()
-                this.$bus.$emit('mealListPriceType')
-            })
+            let data = { basePrice: this.formatBy100(this.price), id };
+            mealSingle_update(data).then((res) => {
+                this.canEdit = false;
+                this.$message.success();
+                this.$bus.$emit('mealListPriceType');
+            });
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>
@@ -104,7 +100,7 @@ export default {
 }
 
 .meal-item {
-    background-color: #F5F5FA;
+    background-color: #f5f5fa;
     padding-left: 80px;
 }
 </style>

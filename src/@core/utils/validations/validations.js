@@ -1,123 +1,132 @@
-import { extend, localize } from 'vee-validate'
+import { extend, localize } from 'vee-validate';
 import {
-  required as rule_required,
-  email as rule_email,
-  min as rule_min,
-  max as rule_max,
-  confirmed as rule_confirmed,
-  regex as rule_regex,
-  between as rule_between,
-  alpha as rule_alpha,
-  integer as rule_integer,
-  digits as rule_digits,
-  alpha_dash as rule_alpha_dash,
-  alpha_num as rule_alpha_num,
-  length as rule_length,
-} from 'vee-validate/dist/rules'
-import ar from 'vee-validate/dist/locale/ar.json'
-import en from 'vee-validate/dist/locale/en.json'
-import i18n from '@/libs/i18n'
+    required as rule_required,
+    email as rule_email,
+    min as rule_min,
+    max as rule_max,
+    confirmed as rule_confirmed,
+    regex as rule_regex,
+    between as rule_between,
+    alpha as rule_alpha,
+    integer as rule_integer,
+    digits as rule_digits,
+    alpha_dash as rule_alpha_dash,
+    alpha_num as rule_alpha_num,
+    length as rule_length
+} from 'vee-validate/dist/rules';
+import ar from 'vee-validate/dist/locale/ar.json';
+import en from 'vee-validate/dist/locale/en.json';
+import i18n from '@/libs/i18n';
 
 // eslint-disable-next-line object-curly-newline
-import { validatorPositive, validatorUrlValidator, validatorPassword, validatorCreditCard, validatorPostiveDigits, validatorPostiveInteger, validatorThreeDigits, validatorOneDigits } from './validators'
+import {
+    validatorPositive,
+    validatorUrlValidator,
+    validatorPassword,
+    validatorCreditCard,
+    validatorPostiveDigits,
+    validatorPostiveInteger,
+    validatorThreeDigits,
+    validatorOneDigits
+} from './validators';
 
 // ////////////////////////////////////////////////////////
 // General
 // ////////////////////////////////////////////////////////
 
-export const required = extend('required', rule_required)
+export const required = extend('required', rule_required);
 
-export const email = extend('email', rule_email)
+export const email = extend('email', rule_email);
 
-export const min = extend('min', rule_min)
+export const min = extend('min', rule_min);
 
-export const max = extend('max', rule_max)
+export const max = extend('max', rule_max);
 
-export const confirmed = extend('confirmed', rule_confirmed)
+export const confirmed = extend('confirmed', rule_confirmed);
 
-export const regex = extend('regex', rule_regex)
+export const regex = extend('regex', rule_regex);
 
-export const between = extend('between', rule_between)
+export const between = extend('between', rule_between);
 
-export const alpha = extend('alpha', rule_alpha)
+export const alpha = extend('alpha', rule_alpha);
 
-export const integer = extend('integer', rule_integer)
+export const integer = extend('integer', rule_integer);
 
-export const digits = extend('digits', rule_digits)
+export const digits = extend('digits', rule_digits);
 
-export const alphaDash = extend('alpha-dash', rule_alpha_dash)
+export const alphaDash = extend('alpha-dash', rule_alpha_dash);
 
-export const alphaNum = extend('alpha-num', rule_alpha_num)
+export const alphaNum = extend('alpha-num', rule_alpha_num);
 
-export const length = extend('length', rule_length)
+export const length = extend('length', rule_length);
 
 export const positive = extend('positive', {
-  validate: validatorPositive,
-  message: i18n.t("validatorPositive"),
-})
+    validate: validatorPositive,
+    message: i18n.t('validatorPositive')
+});
 
 export const credit = extend('credit-card', {
-  validate: validatorCreditCard,
-  message: i18n.t('validatorCreditCard'),
-})
+    validate: validatorCreditCard,
+    message: i18n.t('validatorCreditCard')
+});
 
 export const password = extend('password', {
-  validate: validatorPassword,
-  message: 'Your {_field_} must contain at least one uppercase, one lowercase, one special character and one digit',
-})
+    validate: validatorPassword,
+    message: 'Your {_field_} must contain at least one uppercase, one lowercase, one special character and one digit'
+});
 
 export const url = extend('url', {
-  validate: validatorUrlValidator,
-  message: i18n.t('validatorUrlValidator'),
-})
+    validate: validatorUrlValidator,
+    message: i18n.t('validatorUrlValidator')
+});
 
 export const postivedigits = extend('postivedigits', {
-  validate: validatorPostiveDigits,
-  message: i18n.t('validatorPostiveDigits'),
-})
+    validate: validatorPostiveDigits,
+    message: i18n.t('validatorPostiveDigits')
+});
 
 export const postiveinteger = extend('postiveinteger', {
-  validate: validatorPostiveInteger,
-  message: i18n.t('validatorPostiveInteger'),
-})
+    validate: validatorPostiveInteger,
+    message: i18n.t('validatorPostiveInteger')
+});
 
 export const threedigits = extend('threedigits', {
-  validate: validatorThreeDigits,
-  message: i18n.t('threedigitsTips'),
-})
+    validate: validatorThreeDigits,
+    message: i18n.t('threedigitsTips')
+});
 
 export const onedigits = extend('onedigits', {
-  validate: validatorOneDigits,
-  message: i18n.t('validatorOneDigits'),
-})
+    validate: validatorOneDigits,
+    message: i18n.t('validatorOneDigits')
+});
 
 // Install English and Arabic localizations.
 localize({
-  en: {
-    messages: en.messages,
-    names: {
-      email: 'Email',
-      password: 'Password',
+    en: {
+        messages: en.messages,
+        names: {
+            email: 'Email',
+            password: 'Password'
+        },
+        fields: {
+            password: {
+                min: '{_field_} is too short, you want to get hacked?'
+            }
+        }
     },
-    fields: {
-      password: {
-        min: '{_field_} is too short, you want to get hacked?',
-      },
-    },
-  },
-  ar: {
-    messages: ar.messages,
-    names: {
-      email: 'البريد الإلكتروني',
-      password: 'كلمة السر',
-    },
-    fields: {
-      password: {
-        min: 'كلمة السر قصيرة جداً سيتم اختراقك',
-      },
-    },
-  },
-})
+    ar: {
+        messages: ar.messages,
+        names: {
+            email: 'البريد الإلكتروني',
+            password: 'كلمة السر'
+        },
+        fields: {
+            password: {
+                min: 'كلمة السر قصيرة جداً سيتم اختراقك'
+            }
+        }
+    }
+});
 // ////////////////////////////////////////////////////////
 // NOTE:
 // Quasar validation for reference only

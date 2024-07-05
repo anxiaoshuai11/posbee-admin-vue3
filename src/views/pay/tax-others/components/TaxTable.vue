@@ -2,17 +2,7 @@
     <div>
         <b-row>
             <b-col lg="12" md="12" sm="12">
-                <b-table
-                    style="width: 100%"
-                    responsive
-                    outlined
-                    striped
-                    hover
-                    :fixed="true"
-                    class="mt-16 ws-noWrp"
-                    :items="taxTable"
-                    :fields="tableColumns"
-                >
+                <b-table style="width: 100%" responsive outlined striped hover :fixed="true" class="mt-16 ws-noWrp" :items="taxTable" :fields="tableColumns">
                     <template #cell(dineInRate)="{ item }">
                         <div>{{ formatBy100(item.dineInRate) }} %</div>
                     </template>
@@ -24,7 +14,7 @@
                     </template>
                     <template #cell(actions)="{ item }">
                         <b-button variant="flat-primary" class="p-0" @click="openMode(item)">
-                          {{ $t('applicableRange') }}
+                            {{ $t('applicableRange') }}
                         </b-button>
                     </template>
                 </b-table>
@@ -35,7 +25,7 @@
     </div>
 </template>
 <script>
-import SelectSuitableScopeModal from '@/views/pay/tax-others/components/SelectSuitableScopeModal.vue'
+import SelectSuitableScopeModal from '@/views/pay/tax-others/components/SelectSuitableScopeModal.vue';
 
 export default {
     name: 'TaxTable',
@@ -43,12 +33,12 @@ export default {
     props: {
         actionPopup: {
             type: Object,
-            default: () => {},
+            default: () => {}
         },
         taxTable: {
             type: Array,
-            default: () => {},
-        },
+            default: () => {}
+        }
     },
     data() {
         this.tableColumns = [
@@ -56,35 +46,28 @@ export default {
             { key: 'dineInRate', label: this.$t('dine') },
             { key: 'pickupRate', label: this.$t('pickupAndCar') },
             { key: 'deliveryRate', label: this.$t('delivery') },
-            { key: 'actions', label: this.$t('actions') },
-        ]
-        return {}
+            { key: 'actions', label: this.$t('actions') }
+        ];
+        return {};
     },
     methods: {
         openMode(data) {
-            this.$refs.SelectSuitableScopeModal.open(data)
+            this.$refs.SelectSuitableScopeModal.open(data);
         },
         // 拼接选择的范围数组，返回一个由名称组成的数组
         extractNames(data) {
-            const {
-                detailMaterialOfTaxVOList,
-                detailMaterialOptionsOfTaxVOList,
-                detailMealOfTaxVOList,
-                detailMenuOfTaxVOList,
-            } = data.detailAllAssOfTax
+            const { detailMaterialOfTaxVOList, detailMaterialOptionsOfTaxVOList, detailMealOfTaxVOList, detailMenuOfTaxVOList } = data.detailAllAssOfTax;
 
             let list = [
                 { name: this.$t('mealGroup'), num: detailMenuOfTaxVOList.length },
                 { name: this.$t('meal'), num: detailMealOfTaxVOList.length },
                 { name: this.$t('charge'), num: detailMaterialOfTaxVOList.length },
-                { name: this.$t('flavorToppings'), num: detailMaterialOptionsOfTaxVOList.length },
-            ]
+                { name: this.$t('flavorToppings'), num: detailMaterialOptionsOfTaxVOList.length }
+            ];
 
-            return list.flatMap(({ name, num }) => (num > 0 ? `${name}(${num})` : []))
-        },
-    },
-}
+            return list.flatMap(({ name, num }) => (num > 0 ? `${name}(${num})` : []));
+        }
+    }
+};
 </script>
-<style scoped lang="scss">
-
-</style>
+<style scoped lang="scss"></style>

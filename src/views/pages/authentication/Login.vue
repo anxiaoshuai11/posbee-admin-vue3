@@ -20,9 +20,7 @@
             <b-col lg="4" class="d-flex align-items-center auth-bg px-2 p-lg-5">
                 <b-col sm="8" md="6" lg="12" class="px-xl-2 mx-auto">
                     <!--Welcome to Posbee!-->
-                    <b-card-title class="mb-1 font-weight-bold" title-tag="h2">
-                        {{ $t('welcomePosbee') }} 👋
-                    </b-card-title>
+                    <b-card-title class="mb-1 font-weight-bold" title-tag="h2">{{ $t('welcomePosbee') }} 👋</b-card-title>
                     <b-card-text class="mb-2">
                         {{ $t('signInAccountAdventure') }}
                     </b-card-text>
@@ -47,11 +45,15 @@
                         <b-form class="auth-login-form mt-2" @submit.prevent="login">
                             <!-- Mobile -->
                             <b-form-group :label="$t('mobile')" label-for="login-mobile">
-                                <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile"
-                                    rules="required">
-                                    <b-form-input id="login-mobile" v-model="mobile"
-                                        :state="errors.length > 0 ? false : null" name="login-mobile"
-                                        :placeholder="$t('mobile')" onkeyup="value = value.replace(/[^\d]/g, '')" />
+                                <validation-provider #default="{ errors }" :name="$t('mobile')" vid="mobile" rules="required">
+                                    <b-form-input
+                                        id="login-mobile"
+                                        v-model="mobile"
+                                        :state="errors.length > 0 ? false : null"
+                                        name="login-mobile"
+                                        :placeholder="$t('mobile')"
+                                        onkeyup="value = value.replace(/[^\d]/g, '')"
+                                    />
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </validation-provider>
                             </b-form-group>
@@ -61,21 +63,23 @@
                                 <div class="d-flex justify-content-between">
                                     <label for="login-password">{{ $t('password') }}</label>
                                     <!-- <b-link :to="{ name: 'auth-forgot-password' }"> -->
-                                    <small style="color: #7367f0; cursor: pointer" @click="goForget">{{ $t('forgotPassword')
-                                    }}</small>
+                                    <small style="color: #7367f0; cursor: pointer" @click="goForget">{{ $t('forgotPassword') }}</small>
                                     <!-- </b-link> -->
                                 </div>
-                                <validation-provider #default="{ errors }" :name="$t('password')" vid="password"
-                                    rules="required">
-                                    <b-input-group class="input-group-merge"
-                                        :class="errors.length > 0 ? 'is-invalid' : null">
-                                        <b-form-input id="login-password" v-model="password"
-                                            :state="errors.length > 0 ? false : null" class="form-control-merge"
-                                            :type="passwordFieldType" name="login-password" :placeholder="$t('password')"
-                                            autocomplete="off" />
+                                <validation-provider #default="{ errors }" :name="$t('password')" vid="password" rules="required">
+                                    <b-input-group class="input-group-merge" :class="errors.length > 0 ? 'is-invalid' : null">
+                                        <b-form-input
+                                            id="login-password"
+                                            v-model="password"
+                                            :state="errors.length > 0 ? false : null"
+                                            class="form-control-merge"
+                                            :type="passwordFieldType"
+                                            name="login-password"
+                                            :placeholder="$t('password')"
+                                            autocomplete="off"
+                                        />
                                         <b-input-group-append is-text>
-                                            <feather-icon class="cursor-pointer" :icon="passwordToggleIcon"
-                                                @click="togglePasswordVisibility" />
+                                            <feather-icon class="cursor-pointer" :icon="passwordToggleIcon" @click="togglePasswordVisibility" />
                                         </b-input-group-append>
                                     </b-input-group>
                                     <small class="text-danger">{{ errors[0] }}</small>
@@ -87,13 +91,16 @@
                                 <div class="d-flex justify-content-between">
                                     <label for="login-validate-code">{{ $t('verificationCode') }}</label>
                                 </div>
-                                <validation-provider #default="{ errors }" :name="$t('verificationCode')" vid="validateCode"
-                                    rules="required">
-                                    <b-input-group class="input-group-merge"
-                                        :class="errors.length > 0 ? 'is-invalid' : null">
-                                        <b-form-input id="login-validate-code" v-model="validateCode"
-                                            :state="errors.length > 0 ? false : null" class="form-control-merge"
-                                            name="login-validate-code" :placeholder="$t('verificationCode')" />
+                                <validation-provider #default="{ errors }" :name="$t('verificationCode')" vid="validateCode" rules="required">
+                                    <b-input-group class="input-group-merge" :class="errors.length > 0 ? 'is-invalid' : null">
+                                        <b-form-input
+                                            id="login-validate-code"
+                                            v-model="validateCode"
+                                            :state="errors.length > 0 ? false : null"
+                                            class="form-control-merge"
+                                            name="login-validate-code"
+                                            :placeholder="$t('verificationCode')"
+                                        />
                                         <b-input-group-append>
                                             <b-button variant="primary" :disabled="sendFlag" @click="sendValidateCode">
                                                 {{ sendText }}
@@ -172,33 +179,24 @@
 </template>
 
 <script>
-import {
-    pwdLogin,
-    validateCodeLogin,
-    sendLoginValidateCode,
-} from '@/api/modules/user'
-import { getLastMerchant, getMerchantList } from '@/api/modules/merchant'
+import { pwdLogin, validateCodeLogin, sendLoginValidateCode } from '@/api/modules/user';
+import { getLastMerchant, getMerchantList } from '@/api/modules/merchant';
 /* eslint-disable global-require */
-import { ValidationProvider, ValidationObserver } from 'vee-validate'
-import VuexyLogo from '@core/layouts/components/Logo.vue'
-import {
-    BCardText,
-    BCardTitle,
-    BNav,
-    VBTooltip,
-} from 'bootstrap-vue'
-import useJwt from '@/auth/jwt/useJwt'
-import { required, email } from '@validations'
-import { togglePasswordVisibility } from '@core/mixins/ui/forms'
-import store from '@/store/index'
-import { getHomeRouteForLoggedInUser } from '@/auth/utils'
-import md5 from 'js-md5'
-import Locale from '@core/layouts/components/app-navbar/components/Locale.vue'
-import ToastificationContent from '@core/components/toastification/ToastificationContent.vue'
+import { ValidationProvider, ValidationObserver } from 'vee-validate';
+import VuexyLogo from '@core/layouts/components/Logo.vue';
+import { BCardText, BCardTitle, BNav, VBTooltip } from 'bootstrap-vue';
+import useJwt from '@/auth/jwt/useJwt';
+import { required, email } from '@validations';
+import { togglePasswordVisibility } from '@core/mixins/ui/forms';
+import store from '@/store/index';
+import { getHomeRouteForLoggedInUser } from '@/auth/utils';
+import md5 from 'js-md5';
+import Locale from '@core/layouts/components/app-navbar/components/Locale.vue';
+import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
 
 export default {
     directives: {
-        'b-tooltip': VBTooltip,
+        'b-tooltip': VBTooltip
     },
     components: {
         BCardText,
@@ -223,98 +221,98 @@ export default {
             // validation rules
             required,
             email,
-            countdown: 60,
-        }
+            countdown: 60
+        };
     },
     computed: {
         sendFlag() {
-            return !(this.countdown === 60 && this.mobile.length > 0)
+            return !(this.countdown === 60 && this.mobile.length > 0);
         },
         passwordToggleIcon() {
-            return this.passwordFieldType === 'password' ? 'EyeIcon' : 'EyeOffIcon'
+            return this.passwordFieldType === 'password' ? 'EyeIcon' : 'EyeOffIcon';
         },
         imgUrl() {
             if (store.state.appConfig.layout.skin === 'dark') {
                 // eslint-disable-next-line vue/no-side-effects-in-computed-properties
-                this.sideImg = require('@/assets/images/pages/login-v2-dark.svg')
-                return this.sideImg
+                this.sideImg = require('@/assets/images/pages/login-v2-dark.svg');
+                return this.sideImg;
             }
-            return this.sideImg
-        },
+            return this.sideImg;
+        }
     },
     mounted() {
-        this.mobile = localStorage.getItem('posbee_login_mobile') || ''
+        this.mobile = localStorage.getItem('posbee_login_mobile') || '';
         if (this.mobile) {
-            this.status = true
+            this.status = true;
         }
     },
     methods: {
         goForget() {
-            this.$router.push({ name: 'auth-forgot-password' })
+            this.$router.push({ name: 'auth-forgot-password' });
         },
         startCountdown() {
-            this.countdown--
-            this.sendText = `${this.$t('send')}(${this.countdown})`
+            this.countdown--;
+            this.sendText = `${this.$t('send')}(${this.countdown})`;
             if (this.countdown > 0) {
                 setTimeout(() => {
-                    this.startCountdown()
-                }, 1000)
+                    this.startCountdown();
+                }, 1000);
             } else {
-                this.countdown = 60
-                this.sendText = `${this.$t('send')}`
+                this.countdown = 60;
+                this.sendText = `${this.$t('send')}`;
             }
         },
         sendValidateCode() {
             sendLoginValidateCode({
-                mobile: this.mobile,
-            }).then(res => {
-                this.startCountdown()
-            })
+                mobile: this.mobile
+            }).then((res) => {
+                this.startCountdown();
+            });
         },
         login() {
-            this.$refs.loginForm.validate().then(success => {
+            this.$refs.loginForm.validate().then((success) => {
                 if (success) {
                     if (this.signType == 'pwd') {
                         pwdLogin({
                             mobile: this.mobile,
-                            password: md5(this.password + process.env.VUE_APP_PSW_KEY),
+                            password: md5(this.password + process.env.VUE_APP_PSW_KEY)
                         })
-                            .then(async userData => {
-                                this.$store.commit('user/UPDATE_USERINFO', userData)
-                                const merchantList = await getMerchantList()
-                                this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList)
+                            .then(async (userData) => {
+                                this.$store.commit('user/UPDATE_USERINFO', userData);
+                                const merchantList = await getMerchantList();
+                                this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList);
                                 // const lastMerchant = await getLastMerchant()
-                               
-                              let curr = store.state.user.preRoute
-                                if(!curr){
-                                    this.$router.replace('/')
-                                }else{
-                                    this.$router.push({path: curr, replace: true})
+
+                                let curr = store.state.user.preRoute;
+                                if (!curr) {
+                                    this.$router.replace('/');
+                                } else {
+                                    this.$router.push({ path: curr, replace: true });
                                 }
                             })
-                            .catch(err => {
-                                this.$refs.loginForm.setErrors(`${err}`)
-                            })
+                            .catch((err) => {
+                                this.$refs.loginForm.setErrors(`${err}`);
+                            });
                     } else if (this.signType == 'validateCode') {
                         validateCodeLogin({
                             mobile: this.mobile,
-                            ver: this.validateCode,
+                            ver: this.validateCode
                         })
-                            .then(async userData => {
-                                this.$store.commit('user/UPDATE_USERINFO', userData)
-                                const merchantList = await getMerchantList()
-                                this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList)
-                                this.$router.replace('/')
+                            .then(async (userData) => {
+                                this.$store.commit('user/UPDATE_USERINFO', userData);
+                                const merchantList = await getMerchantList();
+                                this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList);
+                                this.$router.replace('/');
                             })
-                            .catch(err => {
-                                this.$refs.loginForm.setErrors(`${err}`)
-                            })
+                            .catch((err) => {
+                                this.$refs.loginForm.setErrors(`${err}`);
+                            });
                     }
 
                     if (this.status) {
-                        localStorage.setItem('posbee_login_mobile', this.mobile)
+                        localStorage.setItem('posbee_login_mobile', this.mobile);
                     } else {
-                        localStorage.removeItem('posbee_login_mobile')
+                        localStorage.removeItem('posbee_login_mobile');
                     }
                     // useJwt
                     //   .login({
@@ -355,10 +353,10 @@ export default {
                     //     this.$refs.loginForm.setErrors(error.response.data.error)
                     //   })
                 }
-            })
-        },
-    },
-}
+            });
+        }
+    }
+};
 </script>
 
 <style lang="scss">

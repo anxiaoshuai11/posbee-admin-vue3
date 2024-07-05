@@ -2,11 +2,11 @@
     <div>
         <div class="header mt-2 d-flex mb-20 pl-20 scroll">
             <!--人数规模名称-->
-            <div class="w-120 shrink">{{ $t("namePopulationSize") }}</div>
+            <div class="w-120 shrink">{{ $t('namePopulationSize') }}</div>
             <!--规模前缀-->
-            <div class="w-120 ml-48 shrink">{{ $t("scalePrefix") }}</div>
+            <div class="w-120 ml-48 shrink">{{ $t('scalePrefix') }}</div>
             <!--人数范围-->
-            <div class="w-310 ml-48 shrink">{{ $t("numberRange") }}</div>
+            <div class="w-310 ml-48 shrink">{{ $t('numberRange') }}</div>
             <!--状态-->
             <div class="w-90 ml-48 shrink">{{ $t('status') }}</div>
             <!--短信提醒-->
@@ -38,18 +38,16 @@
                         </div>
                         <!--状态-->
                         <div class="d-flex align-items-center ml-48 pl-20 shrink">
-                            <b-form-checkbox v-model="item.showEnable" name="check-button" switch inline>
-                            </b-form-checkbox>
+                            <b-form-checkbox v-model="item.showEnable" name="check-button" switch inline></b-form-checkbox>
                         </div>
                         <!-- 短信提醒 -->
                         <div class="d-flex align-items-center ml-48 pl-20 shrink">
-                            <b-form-checkbox v-model="item.residueTableEnable" name="check-button" switch inline>
-                            </b-form-checkbox>
+                            <b-form-checkbox v-model="item.residueTableEnable" name="check-button" switch inline></b-form-checkbox>
                             <!--当前面等待的剩余桌数为-->
-                            <div class="color333">{{ $t('sendSmsReminder')}}</div>
+                            <div class="color333">{{ $t('sendSmsReminder') }}</div>
                             <!--桌-->
                             <b-input-group class="tableNum-input ml-16 mr-16">
-                                <b-form-input :class="{redBorder:item.isFail}" type="number" v-model="item.residueTableNum" />
+                                <b-form-input :class="{ redBorder: item.isFail }" type="number" v-model="item.residueTableNum" />
                             </b-input-group>
                             <!-- <b-input-group class="tableNum-input ml-16 mr-16">
                                 <AppendInput type="text" v-model="item.residueTableNum" :validationProviderName="$t('positiveIntegersOnly')" rules="required" isForm :classArr="['w-48']" :maxLength="3">
@@ -59,74 +57,67 @@
                             <div class="d-flex align-items-center shrink">
                                 <!--开始发送餐桌准备就绪提醒短信-->
                                 <div class="mr-20 color333">{{ $t('tableLeftReminder') }}</div>
-
                             </div>
                         </div>
-                        <b-button class="p-0 ml-40 shrink" variant="flat-danger" @click="deleteScaleFun(index)">{{
-                            $t("delete")
-                            }}
-                        </b-button>
+                        <b-button class="p-0 ml-40 shrink" variant="flat-danger" @click="deleteScaleFun(index)">{{ $t('delete') }}</b-button>
                     </div>
                 </div>
             </div>
         </validation-observer>
         <div class="mt-20">
             <!--新增规模-->
-            <b-button class="p-0" variant="flat-primary" @click="addScaleFun">+ {{ $t("newScale") }}</b-button>
+            <b-button class="p-0" variant="flat-primary" @click="addScaleFun">+ {{ $t('newScale') }}</b-button>
         </div>
         <div class="mt-40">
             <!--保存-->
-            <b-button class="w-94" variant="primary" @click="saveBtn">{{
-                $t("save")
-                }}
-            </b-button>
+            <b-button class="w-94" variant="primary" @click="saveBtn">{{ $t('save') }}</b-button>
         </div>
     </div>
 </template>
 
 <script>
-import { wait_setting_party } from "@/api/modules/wait";
-import { mapState } from "vuex";
-import error from "@/views/pages/miscellaneous/Error.vue";
+import { wait_setting_party } from '@/api/modules/wait';
+import { mapState } from 'vuex';
+import error from '@/views/pages/miscellaneous/Error.vue';
 
 export default {
     props: {
         peopleSet: {
             type: Array,
-            default: () => [],
-        },
+            default: () => []
+        }
     },
     data() {
         return {
-            peopleArr: [],
+            peopleArr: []
         };
     },
     computed: {
-        ...mapState("user", ["userInfo"]),
+        ...mapState('user', ['userInfo'])
     },
     watch: {
         peopleSet: {
             handler(newVal) {
                 this.peopleArr = JSON.parse(JSON.stringify(newVal));
-                this.peopleArr.map(item => {
-                    item.residueTableEnable = item.residueTableEnable ? true : false
-                    item.showEnable = item.showEnable ? true : false
-                    item.isFail = false
-                })
+                this.peopleArr.map((item) => {
+                    item.residueTableEnable = item.residueTableEnable ? true : false;
+                    item.showEnable = item.showEnable ? true : false;
+                    item.isFail = false;
+                });
             },
             immediate: true,
             deep: true
-        },
+        }
     },
     methods: {
         addScaleFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
             const { peopleArr } = this;
             let obj = {
-                tableName: "",
-                serialName: "",
-                minNum: "",
-                maxNum: "",
+                tableName: '',
+                serialName: '',
+                minNum: '',
+                maxNum: '',
                 residueTableEnable: false,
                 showEnable: true,
                 residueTableNum: 0,
@@ -134,57 +125,57 @@ export default {
             };
             if (this.peopleArr.length > 0) {
                 let lastObj = this.peopleArr[peopleArr.length - 1];
-                obj.minNum = Number(lastObj.maxNum) ? Number(lastObj.maxNum) + 1 : "";
+                obj.minNum = Number(lastObj.maxNum) ? Number(lastObj.maxNum) + 1 : '';
             }
             this.peopleArr.push(obj);
         },
         deleteScaleFun(index) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.$bus.$emit("confirmModal", {
+            this.$bus.$emit('confirmModal', {
                 visible: true,
-                content: this.$t("confirm.deleteNumberRange"),
+                content: this.$t('confirm.deleteNumberRange'),
                 confirmCallback: ({ hideModal }) => {
                     this.peopleArr = this.peopleArr.filter((item, i) => index !== i);
                     hideModal();
-                },
+                }
             });
         },
         checkFrom() {
             return new Promise((resolve, reject) => {
                 let error = {
                     check: true,
-                    msg: "",
+                    msg: ''
                 };
                 error.check = this.peopleArr.every((item) => {
-                    item.tableName = item.tableName.trim()
-                    item.serialName = item.serialName.trim()
-                    if (item.tableName === null || item.tableName === "") {
-                        error.msg = this.langReplace(this.$t('cannotEmpty'), this.$t("namePopulationSize"))
+                    item.tableName = item.tableName.trim();
+                    item.serialName = item.serialName.trim();
+                    if (item.tableName === null || item.tableName === '') {
+                        error.msg = this.langReplace(this.$t('cannotEmpty'), this.$t('namePopulationSize'));
                         return false;
                     }
-                    if (item.serialName === null || item.serialName === "") {
-                        error.msg = this.$t('scaleCannotEmpty')
+                    if (item.serialName === null || item.serialName === '') {
+                        error.msg = this.$t('scaleCannotEmpty');
                         return false;
                     }
-                    if (item.minNum === null || item.minNum === "") {
-                        error.msg = this.langReplace(this.$t('cannotEmpty'), this.$t("numberRange"))
+                    if (item.minNum === null || item.minNum === '') {
+                        error.msg = this.langReplace(this.$t('cannotEmpty'), this.$t('numberRange'));
                         return false;
                     }
                     if (item.maxNum < 0 || item.minNum < 0) {
-                        error.msg = this.langReplace(this.$t('peopleRangeErrorText2'), item.tableName)
+                        error.msg = this.langReplace(this.$t('peopleRangeErrorText2'), item.tableName);
                         return false;
                     }
                     if (item.maxNum && Number(item.maxNum) < Number(item.minNum)) {
-                        error.msg = this.langReplace(this.$t('peopleRangeErrorText3'), item.tableName)
+                        error.msg = this.langReplace(this.$t('peopleRangeErrorText3'), item.tableName);
                         return false;
                     }
                     const regex = /^[1-9]\d*$/;
                     if (!regex.test(item.residueTableNum)) {
-                        item.isFail = true
-                        error.msg = this.langReplace(this.$t('positiveIntegersOnly'), this.$t("tables"))
+                        item.isFail = true;
+                        error.msg = this.langReplace(this.$t('positiveIntegersOnly'), this.$t('tables'));
                         return false;
                     } else {
-                        item.isFail = false
+                        item.isFail = false;
                     }
                     return true;
                 });
@@ -200,17 +191,17 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$refs.partyForm.validate().then((success) => {
                 if (!success) {
-                    return
+                    return;
                 }
-                const peopleArr = JSON.parse(JSON.stringify(this.peopleArr))
-                peopleArr.map(item => {
-                    item.residueTableEnable = item.residueTableEnable ? 1 : 0
-                    item.showEnable = item.showEnable ? 1 : 0
-                    delete item.isFail
-                })
+                const peopleArr = JSON.parse(JSON.stringify(this.peopleArr));
+                peopleArr.map((item) => {
+                    item.residueTableEnable = item.residueTableEnable ? 1 : 0;
+                    item.showEnable = item.showEnable ? 1 : 0;
+                    delete item.isFail;
+                });
                 let params = {
                     merchantId: this.userInfo.merchantId,
-                    partyTypeList: [...peopleArr],
+                    partyTypeList: [...peopleArr]
                 };
                 this.checkFrom()
                     .then((res) => {
@@ -219,12 +210,11 @@ export default {
                         });
                     })
                     .catch((error) => {
-                        console.log("人数范围校验失败", error);
+                        console.log('人数范围校验失败', error);
                     });
-            })
-
-        },
-    },
+            });
+        }
+    }
 };
 </script>
 

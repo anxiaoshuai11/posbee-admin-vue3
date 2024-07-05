@@ -1,4 +1,4 @@
-import $store from '@/store/index'
+import $store from '@/store/index';
 /**
  *@author: Jarvan
  *@date: 2023-03-16 11:08:49
@@ -7,10 +7,10 @@ import $store from '@/store/index'
  */
 export function formatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM', zone) {
     if (!timestamp) {
-        return
+        return;
     }
-    let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime()
-    let date = new Date(setDateTimeZone(stamp, zone))
+    let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime();
+    let date = new Date(setDateTimeZone(stamp, zone));
     let year = date.getFullYear();
     let month = (date.getMonth() + 1).toString().padStart(2, '0');
     let day = date.getDate().toString().padStart(2, '0');
@@ -42,9 +42,9 @@ export function formatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM', zone) {
  */
 export function noZoneFormatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
     if (!timestamp) {
-        return
+        return;
     }
-    let date = new Date(timestamp)
+    let date = new Date(timestamp);
     let year = date.getFullYear();
     let month = (date.getMonth() + 1).toString().padStart(2, '0');
     let day = date.getDate().toString().padStart(2, '0');
@@ -77,17 +77,17 @@ export function noZoneFormatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
  */
 export function format24AMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
     if (!timestamp) {
-        return
+        return;
     }
-    const date = typeof timestamp === 'number' ? new Date(setDateTimeZone(timestamp)) : new Date(timestamp)
-    const year = date.getFullYear()
-    const month = (date.getMonth() + 1).toString().padStart(2, '0')
-    const day = date.getDate().toString().padStart(2, '0')
-    let hours = date.getHours()
-    const ampm = hours >= 12 ? 'pm' : 'am'
-    hours = hours || '00'
-    const minutes = date.getMinutes().toString().padStart(2, '0')
-    const seconds = date.getSeconds().toString().padStart(2, '0')
+    const date = typeof timestamp === 'number' ? new Date(setDateTimeZone(timestamp)) : new Date(timestamp);
+    const year = date.getFullYear();
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, '0');
+    let hours = date.getHours();
+    const ampm = hours >= 12 ? 'pm' : 'am';
+    hours = hours || '00';
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    const seconds = date.getSeconds().toString().padStart(2, '0');
 
     const formattedDate = format
         .replace('yyyy', year)
@@ -97,9 +97,9 @@ export function format24AMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM') {
         .replace('mm', minutes)
         .replace('ss', seconds)
         .replace('am/pm', ampm)
-        .replace('AM/PM', String(ampm).toLocaleUpperCase())
+        .replace('AM/PM', String(ampm).toLocaleUpperCase());
 
-    return formattedDate
+    return formattedDate;
 }
 
 /**
@@ -113,10 +113,10 @@ export function timeCount(beforeDay, afterDay) {
     const start = new Date(Date.timeZoneNow());
     start.setTime(start.getTime() - 3600 * 1000 * 24 * (afterDay - 1));
     end.setTime(end.getTime() - 3600 * 1000 * 24 * beforeDay);
-    start.setHours(0, 0, 0, 0)
-    end.setHours(23, 59, 59, 999)
+    start.setHours(0, 0, 0, 0);
+    end.setHours(23, 59, 59, 999);
 
-    return [start, end]
+    return [start, end];
 }
 
 /**
@@ -126,7 +126,7 @@ export function timeCount(beforeDay, afterDay) {
  *@param:
  */
 export function timeStamp(val) {
-    return new Date(String(val).replace(/-/g, '/')).getTime()
+    return new Date(String(val).replace(/-/g, '/')).getTime();
 }
 
 /**
@@ -136,8 +136,8 @@ export function timeStamp(val) {
  *@param:
  */
 export function dateFormate(timestamp, formate, zone) {
-    let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime()
-    let date = new Date(setDateTimeZone(stamp, zone))
+    let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime();
+    let date = new Date(setDateTimeZone(stamp, zone));
     const dic = {
         'M+': date.getMonth() + 1, // 月份
         'd+': date.getDate(), // 日
@@ -145,15 +145,15 @@ export function dateFormate(timestamp, formate, zone) {
         'm+': date.getMinutes(), // 分
         's+': date.getSeconds(), // 秒
         'q+': Math.floor((date.getMonth() + 3) / 3), // 季度
-        S: date.getMilliseconds(), // 毫秒
-    }
+        S: date.getMilliseconds() // 毫秒
+    };
     if (/(y+)/.test(formate)) {
-        formate = formate.replace(RegExp.$1, (`${date.getFullYear()}`).substr(4 - RegExp.$1.length))
+        formate = formate.replace(RegExp.$1, `${date.getFullYear()}`.substr(4 - RegExp.$1.length));
     }
     for (const k in dic) {
-        if (new RegExp(`(${k})`).test(formate)) formate = formate.replace(RegExp.$1, (RegExp.$1.length == 1) ? (dic[k]) : ((`00${dic[k]}`).substr((`${dic[k]}`).length)))
+        if (new RegExp(`(${k})`).test(formate)) formate = formate.replace(RegExp.$1, RegExp.$1.length == 1 ? dic[k] : `00${dic[k]}`.substr(`${dic[k]}`.length));
     }
-    return formate
+    return formate;
 }
 /**
  *@author: Jarvan
@@ -162,7 +162,7 @@ export function dateFormate(timestamp, formate, zone) {
  *@param:
  */
 export function noZoneDateFormate(timestamp, formate) {
-    let date = new Date(timestamp)
+    let date = new Date(timestamp);
     const dic = {
         'M+': date.getMonth() + 1, // 月份
         'd+': date.getDate(), // 日
@@ -170,15 +170,15 @@ export function noZoneDateFormate(timestamp, formate) {
         'm+': date.getMinutes(), // 分
         's+': date.getSeconds(), // 秒
         'q+': Math.floor((date.getMonth() + 3) / 3), // 季度
-        S: date.getMilliseconds(), // 毫秒
-    }
+        S: date.getMilliseconds() // 毫秒
+    };
     if (/(y+)/.test(formate)) {
-        formate = formate.replace(RegExp.$1, (`${date.getFullYear()}`).substr(4 - RegExp.$1.length))
+        formate = formate.replace(RegExp.$1, `${date.getFullYear()}`.substr(4 - RegExp.$1.length));
     }
     for (const k in dic) {
-        if (new RegExp(`(${k})`).test(formate)) formate = formate.replace(RegExp.$1, (RegExp.$1.length == 1) ? (dic[k]) : ((`00${dic[k]}`).substr((`${dic[k]}`).length)))
+        if (new RegExp(`(${k})`).test(formate)) formate = formate.replace(RegExp.$1, RegExp.$1.length == 1 ? dic[k] : `00${dic[k]}`.substr(`${dic[k]}`.length));
     }
-    return formate
+    return formate;
 }
 
 /**
@@ -188,10 +188,10 @@ export function noZoneDateFormate(timestamp, formate) {
  *@param:
  */
 export function getweekday(date) {
-    const weekArray = new Array('日', '一', '二', '三', '四', '五', '六')
+    const weekArray = new Array('日', '一', '二', '三', '四', '五', '六');
     // 注意此处必须是先new一个Date
-    const week = weekArray[new Date(date).getDay()]
-    return week
+    const week = weekArray[new Date(date).getDay()];
+    return week;
 }
 
 /**
@@ -200,37 +200,37 @@ export function getweekday(date) {
  * @return string result 格式化后的字符串
  */
 export function formatSeconds(value) {
-    let theTime = parseInt(value)// 需要转换的时间秒
-    let theTime1 = 0// 分
-    let theTime2 = 0// 小时
-    let theTime3 = 0// 天
+    let theTime = parseInt(value); // 需要转换的时间秒
+    let theTime1 = 0; // 分
+    let theTime2 = 0; // 小时
+    let theTime3 = 0; // 天
     if (theTime > 60) {
-        theTime1 = parseInt(theTime / 60)
-        theTime = parseInt(theTime % 60)
+        theTime1 = parseInt(theTime / 60);
+        theTime = parseInt(theTime % 60);
         if (theTime1 > 60) {
-            theTime2 = parseInt(theTime1 / 60)
-            theTime1 = parseInt(theTime1 % 60)
+            theTime2 = parseInt(theTime1 / 60);
+            theTime1 = parseInt(theTime1 % 60);
             if (theTime2 > 24) {
                 // 大于24小时
-                theTime3 = parseInt(theTime2 / 24)
-                theTime2 = parseInt(theTime2 % 24)
+                theTime3 = parseInt(theTime2 / 24);
+                theTime2 = parseInt(theTime2 % 24);
             }
         }
     }
-    let result = ''
+    let result = '';
     if (theTime > 0) {
-        result = `${parseInt(theTime)}秒`
+        result = `${parseInt(theTime)}秒`;
     }
     if (theTime1 > 0) {
-        result = `${parseInt(theTime1)}分${result}`
+        result = `${parseInt(theTime1)}分${result}`;
     }
     if (theTime2 > 0) {
-        result = `${parseInt(theTime2)}时${result}`
+        result = `${parseInt(theTime2)}时${result}`;
     }
     if (theTime3 > 0) {
-        result = `${parseInt(theTime3)}天${result}`
+        result = `${parseInt(theTime3)}天${result}`;
     }
-    return result
+    return result;
 }
 
 /**
@@ -240,63 +240,59 @@ export function formatSeconds(value) {
  *@param:
  */
 export function isToday(timestamp) {
-    const today = new Date()
-    const date = typeof timestamp === 'number' ? new Date(setDateTimeZone(timestamp)) : new Date(timestamp)
-    return (
-        date.getDate() === today.getDate()
-        && date.getMonth() === today.getMonth()
-        && date.getFullYear() === today.getFullYear()
-    )
+    const today = new Date();
+    const date = typeof timestamp === 'number' ? new Date(setDateTimeZone(timestamp)) : new Date(timestamp);
+    return date.getDate() === today.getDate() && date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear();
 }
 
 /**
-*@author: Jarvan
-*@date: 2024-02-04 17:32:19
-*@description: 将时间戳转为商户时区的时间提交给服务端
-*@param:
-*/
+ *@author: Jarvan
+ *@date: 2024-02-04 17:32:19
+ *@description: 将时间戳转为商户时区的时间提交给服务端
+ *@param:
+ */
 export function getDateTimeZone(stamp, zone) {
-    let timeZone = zone ? zone : Number($store.state.user.timeZone)
-    let nowDate = new Date()
-    const timezoneOffset = (-(nowDate.getTimezoneOffset() / 60) - (timeZone)) * 60 * 60 * 1000
+    let timeZone = zone ? zone : Number($store.state.user.timeZone);
+    let nowDate = new Date();
+    const timezoneOffset = (-(nowDate.getTimezoneOffset() / 60) - timeZone) * 60 * 60 * 1000;
 
-    return Number(stamp) + Number(timezoneOffset)
+    return Number(stamp) + Number(timezoneOffset);
 }
-window.Date.getDateTimeZone = getDateTimeZone
+window.Date.getDateTimeZone = getDateTimeZone;
 /**
-*@author: Jarvan
-*@date: 2024-02-04 17:32:44
-*@description: 将服务端的时间/当前时间戳转为商户所在时区
-*@param:
-*/
+ *@author: Jarvan
+ *@date: 2024-02-04 17:32:44
+ *@description: 将服务端的时间/当前时间戳转为商户所在时区
+ *@param:
+ */
 export function setDateTimeZone(stamp, zone) {
-    let timeZone = zone ? zone : Number($store.state.user.timeZone)
-    let nowDate = new Date()
-    const timezoneOffset = (-(nowDate.getTimezoneOffset() / 60) - (timeZone)) * 60 * 60 * 1000
-    return Number(stamp) - Number(timezoneOffset)
+    let timeZone = zone ? zone : Number($store.state.user.timeZone);
+    let nowDate = new Date();
+    const timezoneOffset = (-(nowDate.getTimezoneOffset() / 60) - timeZone) * 60 * 60 * 1000;
+    return Number(stamp) - Number(timezoneOffset);
 }
-window.Date.setDateTimeZone = setDateTimeZone
+window.Date.setDateTimeZone = setDateTimeZone;
 /**
-*@author: Jarvan
-*@date: 2024-02-05 14:08:59
-*@description: 获取商户当前时区的时间
-*@param:
-*/
+ *@author: Jarvan
+ *@date: 2024-02-05 14:08:59
+ *@description: 获取商户当前时区的时间
+ *@param:
+ */
 window.Date.timeZoneNow = function () {
-    return setDateTimeZone(Date.now())
-}
+    return setDateTimeZone(Date.now());
+};
 /**
-*@author: Jarvan
-*@date: 2024-02-05 14:20:08
-*@description: 获取商户当前时区的时间
-*@param:
-*/
+ *@author: Jarvan
+ *@date: 2024-02-05 14:20:08
+ *@description: 获取商户当前时区的时间
+ *@param:
+ */
 window.TimeZoneDate = function (val, zone) {
-    if (typeof val === "object") {
-        return new Date(setDateTimeZone(val.getTime(), zone))
+    if (typeof val === 'object') {
+        return new Date(setDateTimeZone(val.getTime(), zone));
     }
-    return new Date(setDateTimeZone(Date.now(), zone))
-}
+    return new Date(setDateTimeZone(Date.now(), zone));
+};
 /**
  *@author: Jarvan
  *@date: 2023-03-16 11:08:49
@@ -305,10 +301,10 @@ window.TimeZoneDate = function (val, zone) {
  */
 export function formatAMPM2(timestamp, format = 'hh:mm AM/PM', zone) {
     if (!timestamp) {
-        return
+        return;
     }
-    let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime()
-    let date = new Date(setDateTimeZone(stamp, zone))
+    let stamp = typeof timestamp === 'number' ? timestamp : timestamp.getTime();
+    let date = new Date(setDateTimeZone(stamp, zone));
 
     let hours = date.getHours();
     let ampm = hours >= 12 ? 'pm' : 'am';
@@ -317,12 +313,7 @@ export function formatAMPM2(timestamp, format = 'hh:mm AM/PM', zone) {
     let minutes = date.getMinutes().toString().padStart(2, '0');
     let seconds = date.getSeconds().toString().padStart(2, '0');
 
-    let formattedDate = format
-        .replace('hh', hours.toString().padStart(2, '0'))
-        .replace('mm', minutes)
-        .replace('ss', seconds)
-        .replace('am/pm', ampm)
-        .replace('AM/PM', String(ampm).toLocaleUpperCase());
+    let formattedDate = format.replace('hh', hours.toString().padStart(2, '0')).replace('mm', minutes).replace('ss', seconds).replace('am/pm', ampm).replace('AM/PM', String(ampm).toLocaleUpperCase());
 
     return formattedDate;
 }

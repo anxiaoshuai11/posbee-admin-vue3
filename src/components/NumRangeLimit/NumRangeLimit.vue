@@ -7,14 +7,12 @@
         </div>
         <div class="d-flex align-items-center mt-20">
             <!--最少可选-->
-            <b-form-input type="number" class="w-lg-136 w-md-112" v-model="form.minNum"
-                :placeholder="minPlaceholder || $t('leastOptional')" onkeyup="value = value.replace(/[^\d]/g, '')" />
-            <div class="ml-12 mr-12" style="color: #D9D9D9">—</div>
+            <b-form-input type="number" class="w-lg-136 w-md-112" v-model="form.minNum" :placeholder="minPlaceholder || $t('leastOptional')" onkeyup="value = value.replace(/[^\d]/g, '')" />
+            <div class="ml-12 mr-12" style="color: #d9d9d9">—</div>
             <!--选项数量限制-->
             <validation-provider #default="{ errors }" :name="$t('optionNumberLimit')" rules="maxLimit|minMaxLimit">
                 <!--最多可选-->
-                <b-form-input type="number" class="w-lg-136 w-md-112" v-model="form.maxNum"
-                    :placeholder="maxPlaceholder || $t('mostOptional')" onkeyup="value = value.replace(/[^\d]/g, '')" />
+                <b-form-input type="number" class="w-lg-136 w-md-112" v-model="form.maxNum" :placeholder="maxPlaceholder || $t('mostOptional')" onkeyup="value = value.replace(/[^\d]/g, '')" />
                 <small class="text-danger">{{ minMaxLimitValidate(errors) }}</small>
             </validation-provider>
         </div>
@@ -26,7 +24,6 @@
 </template>
 
 <script>
-
 export default {
     props: {
         minPlaceholder: {
@@ -40,7 +37,7 @@ export default {
         text: {
             type: String,
             default: function () {
-                return this.$t('optionNumberLimit')
+                return this.$t('optionNumberLimit');
             }
         },
         target: {
@@ -49,12 +46,12 @@ export default {
         },
         value: {
             type: Object,
-            default: () => { }
+            default: () => {}
         },
         //校验的错误提示
         ruleErrorMsg: {
             type: Object,
-            default: () => { }
+            default: () => {}
         }
     },
     data() {
@@ -64,46 +61,45 @@ export default {
                 minNum: '',
                 maxNum: ''
             }
-        }
+        };
     },
     watch: {
         value: {
             handler(newVal) {
-                this.form = newVal
+                this.form = newVal;
             },
             immediate: true
         },
         form(newVal) {
-            this.$emit('input', newVal)
+            this.$emit('input', newVal);
         }
     },
     created() {
-        const { ruleErrorMsg } = this
+        const { ruleErrorMsg } = this;
 
         this.$extend('maxLimit', {
             validate: (val) => {
-                return String(val) >= '0'
+                return String(val) >= '0';
             },
             //最大值不能为0  ===>  修改 最大值可以为0
             message: ruleErrorMsg?.maxLimit || this.$t('maxConnot0')
-        })
+        });
         this.$extend('minMaxLimit', {
             validate: (val) => {
-                const { form } = this
-                return Number(val) >= Number(form.minNum)
+                const { form } = this;
+                return Number(val) >= Number(form.minNum);
             },
             //最多可选数量不能小于最少可选数量
             message: ruleErrorMsg?.minMaxLimit || this.$t('waitConfigLimitMsg')
-        })
+        });
     },
     methods: {
         minMaxLimitValidate(errors) {
-            this.minMaxLimitError = errors[0]
-            return ''
+            this.minMaxLimitError = errors[0];
+            return '';
         }
     }
-}
-
+};
 </script>
 
 <style></style>

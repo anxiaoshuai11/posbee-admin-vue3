@@ -1,85 +1,64 @@
 <template>
-  <b-card-code title="Custom Toolbar">
-    <b-card-text>You have freedom to create your own custom toolbar</b-card-text>
+    <b-card-code title="Custom Toolbar">
+        <b-card-text>You have freedom to create your own custom toolbar</b-card-text>
 
-    <quill-editor
-      v-model="content"
-      :options="editorOption"
-    >
-      <div
-        id="toolbar"
-        slot="toolbar"
-      >
-        <!-- Add a bold button -->
-        <button class="ql-bold">
-          Bold
-        </button>
-        <button class="ql-italic">
-          Italic
-        </button>
+        <quill-editor v-model="content" :options="editorOption">
+            <div id="toolbar" slot="toolbar">
+                <!-- Add a bold button -->
+                <button class="ql-bold">Bold</button>
+                <button class="ql-italic">Italic</button>
 
-        <!-- Add font size dropdown -->
-        <select class="ql-size">
-          <option value="small" />
-          <!-- Note a missing, thus falsy value, is used to reset to default -->
-          <option selected />
-          <option value="large" />
-          <option value="huge" />
-        </select>
+                <!-- Add font size dropdown -->
+                <select class="ql-size">
+                    <option value="small" />
+                    <!-- Note a missing, thus falsy value, is used to reset to default -->
+                    <option selected />
+                    <option value="large" />
+                    <option value="huge" />
+                </select>
 
-        <select class="ql-font">
-          <option selected="selected" />
-          <option value="serif" />
-          <option value="monospace" />
-        </select>
+                <select class="ql-font">
+                    <option selected="selected" />
+                    <option value="serif" />
+                    <option value="monospace" />
+                </select>
 
-        <!-- Add subscript and superscript buttons -->
-        <button
-          class="ql-script"
-          value="sub"
-        />
-        <button
-          class="ql-script"
-          value="super"
-        />
+                <!-- Add subscript and superscript buttons -->
+                <button class="ql-script" value="sub" />
+                <button class="ql-script" value="super" />
 
-        <!-- You can also add your own -->
-        <button
-          class="w-auto btn btn-primary"
-          @click="customButtonClick"
-        >
-          Click here
-        </button>
-      </div>
-    </quill-editor>
+                <!-- You can also add your own -->
+                <button class="w-auto btn btn-primary" @click="customButtonClick">Click here</button>
+            </div>
+        </quill-editor>
 
-    <template #code>
-      {{ codeCustom }}
-    </template>
-  </b-card-code>
+        <template #code>
+            {{ codeCustom }}
+        </template>
+    </b-card-code>
 </template>
 
 <script>
-import { BCardText } from 'bootstrap-vue'
-import BCardCode from '@core/components/b-card-code/BCardCode.vue'
-import { quillEditor } from 'vue-quill-editor'
-import { codeCustom } from './code'
+import { BCardText } from 'bootstrap-vue';
+import BCardCode from '@core/components/b-card-code/BCardCode.vue';
+import { quillEditor } from 'vue-quill-editor';
+import { codeCustom } from './code';
 
 export default {
-  components: {
-    quillEditor,
-    BCardCode,
-    BCardText,
-  },
-  data() {
-    return {
-      codeCustom,
-      editorOption: {
-        modules: {
-          toolbar: '#toolbar',
-        },
-      },
-      content: `<h1 class="ql-align-center">Quill Rich Text Editor</h1>
+    components: {
+        quillEditor,
+        BCardCode,
+        BCardText
+    },
+    data() {
+        return {
+            codeCustom,
+            editorOption: {
+                modules: {
+                    toolbar: '#toolbar'
+                }
+            },
+            content: `<h1 class="ql-align-center">Quill Rich Text Editor</h1>
                     <p class="card-text"><br /></p>
                     <p class="card-text">
                       Quill is a free, <a href="https://github.com/quilljs/quill/">open source</a> WYSIWYG editor built
@@ -107,14 +86,14 @@ var quill = new Quill('#editor', {
     },
     theme: 'snow'
 });
-// Open your browser's developer console to try out the API!</pre>`,
-    }
-  },
-  methods: {
-    customButtonClick() {
-      // eslint-disable-next-line
-      alert('Button clicked!')
+// Open your browser's developer console to try out the API!</pre>`
+        };
     },
-  },
-}
+    methods: {
+        customButtonClick() {
+            // eslint-disable-next-line
+            alert('Button clicked!');
+        }
+    }
+};
 </script>

@@ -53,7 +53,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeColor = `
 <template>
@@ -123,7 +123,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeCustom = `
 <template>
@@ -177,7 +177,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSize = `
 <template>
@@ -261,7 +261,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeStates = `
 <template>
@@ -310,7 +310,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeInlineStack = `
 <template>
@@ -360,7 +360,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeArray = `
 <template>
@@ -403,7 +403,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeFieldNames = `
 <template>
@@ -444,4 +444,4 @@ export default {
   },
 }
 </script>
-`
+`;

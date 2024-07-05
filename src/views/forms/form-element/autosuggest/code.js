@@ -48,7 +48,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSlot = `
 <template>
@@ -121,7 +121,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSection = `
 <template>
@@ -222,7 +222,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeAjax = `
 <template>
@@ -358,4 +358,4 @@ pre{
   border-radius: .5rem;
 }
 </style>
-`
+`;

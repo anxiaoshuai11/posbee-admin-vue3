@@ -1,23 +1,29 @@
 <template>
     <div class="pt-20">
         <b-form-group :label="$t('menugroup')" label-for="input-default" class="px-40 m-0">
-            <b-row class="m-0 ">
+            <b-row class="m-0">
                 <b-col lg="3" md="6" sm="12" class="p-0">
                     <b-form-input v-model="kewords" :placeholder="$t('placeholder.inputmenugroupName')" />
                 </b-col>
                 <b-col lg="9" md="6" sm="12" class="pl-40">
-                    <b-button @click="searchFun" v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary"
-                        class="w-94">{{ $t('query') }}
-                    </b-button>
-                    <b-button @click="kewords = ''" class="resetBtn w-94 cancel-btn ml-20"
-                        variant="outline-primary">{{ $t('reset') }}
-                    </b-button>
+                    <b-button @click="searchFun" v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94">{{ $t('query') }}</b-button>
+                    <b-button @click="kewords = ''" class="resetBtn w-94 cancel-btn ml-20" variant="outline-primary">{{ $t('reset') }}</b-button>
                 </b-col>
             </b-row>
         </b-form-group>
-        <b-table-simple class="mt-40 group-table" :items="tableData" responsive="lg" show-empty primary-key="childMenuId"
-            no-sort-reset :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" hover borderless
-            :empty-text="$t('tableNoData')">
+        <b-table-simple
+            class="mt-40 group-table"
+            :items="tableData"
+            responsive="lg"
+            show-empty
+            primary-key="childMenuId"
+            no-sort-reset
+            :sort-by.sync="sortBy"
+            :sort-desc.sync="sortDesc"
+            hover
+            borderless
+            :empty-text="$t('tableNoData')"
+        >
             <b-thead>
                 <b-tr>
                     <b-th aria-label="Check" style="width: 50px">
@@ -51,28 +57,23 @@
                     <b-th>
                         <div class="ws-noWrp">
                             <b-button variant="flat-primary" class="p-0" @click="editFun(item)">{{ $t('edit') }}</b-button>
-                            <b-button variant="flat-primary" class="p-0 ml-24"
-                                @click="deleteFun([item.childMenuId])">{{ $t('delete') }}</b-button>
+                            <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteFun([item.childMenuId])">{{ $t('delete') }}</b-button>
                         </div>
                     </b-th>
                 </b-tr>
             </b-tbody>
         </b-table-simple>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
-        <EditChannelModal ref="EditChannelModal" :tableList="checkedTable">
-        </EditChannelModal>
+        <EditChannelModal ref="EditChannelModal" :tableList="checkedTable"></EditChannelModal>
     </div>
 </template>
 
 <script>
-import {
-    menu_child_list,
-    menu_remove
-} from '@/api/modules/product'
-import { mapState } from 'vuex'
-import { formatAMPM } from '@/utils/time'
-import { tableCheck } from '@/mixins/tableCheck'
-import EditChannelModal from './components/EditChannelModal'
+import { menu_child_list, menu_remove } from '@/api/modules/product';
+import { mapState } from 'vuex';
+import { formatAMPM } from '@/utils/time';
+import { tableCheck } from '@/mixins/tableCheck';
+import EditChannelModal from './components/EditChannelModal';
 
 export default {
     components: {
@@ -95,8 +96,8 @@ export default {
                 pageNum: 1,
                 pageSize: 10
             },
-            selectUpdateChannel:[]
-        }
+            selectUpdateChannel: []
+        };
     },
     filters: {
         formatAMPM
@@ -104,29 +105,29 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail'])
     },
-    watch:{
-        tableChecked(newVal){
-            if(!newVal.length){
-                this.selectUpdateChannel = []
-                return
+    watch: {
+        tableChecked(newVal) {
+            if (!newVal.length) {
+                this.selectUpdateChannel = [];
+                return;
             }
-            let ids = this.selectUpdateChannel.map(item => item.childMenuId)
-            newVal.map(id => {
-                if(!ids.includes(id)){
-                    this.selectUpdateChannel = this.selectUpdateChannel.concat(this.tableData.find(item => item.childMenuId === id))
+            let ids = this.selectUpdateChannel.map((item) => item.childMenuId);
+            newVal.map((id) => {
+                if (!ids.includes(id)) {
+                    this.selectUpdateChannel = this.selectUpdateChannel.concat(this.tableData.find((item) => item.childMenuId === id));
                 }
-            })
-            this.selectUpdateChannel = this.selectUpdateChannel.filter(item => newVal.some(y => y === item.childMenuId))
+            });
+            this.selectUpdateChannel = this.selectUpdateChannel.filter((item) => newVal.some((y) => y === item.childMenuId));
         }
     },
     created() {
-        this.$bus.$on('getMenuChildList', this.getMenuChildList)
+        this.$bus.$on('getMenuChildList', this.getMenuChildList);
     },
     mounted() {
-        this.getMenuChildList()
+        this.getMenuChildList();
     },
     beforeDestroy() {
-        this.$bus.$off('getMenuChildList')
+        this.$bus.$off('getMenuChildList');
     },
     methods: {
         //获取列表
@@ -134,30 +135,30 @@ export default {
             menu_child_list({
                 condition: {
                     merchantId: this.merchantDetail.merchantId,
-                    name: this.kewords,
+                    name: this.kewords
                 },
                 orders: [],
                 ...this.pagination,
                 searchCount: true
-            }).then(res => {
-                this.totalRows = res.total
-                this.tableData = res.list || []
-            })
+            }).then((res) => {
+                this.totalRows = res.total;
+                this.tableData = res.list || [];
+            });
         },
         searchFun() {
-            this.pagination.pageNum = 1
-            this.getMenuChildList()
+            this.pagination.pageNum = 1;
+            this.getMenuChildList();
         },
         paginationFun(val) {
-            this.pagination = val
-            this.getMenuChildList()
+            this.pagination = val;
+            this.getMenuChildList();
         },
         editFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('groupList/SET_ACTION_POPUP', {
                 visible: true,
                 menuId: item.childMenuId
-            })
+            });
         },
         checkEmptyMsg(arr = [], callback) {
             if (!arr.length) {
@@ -165,49 +166,48 @@ export default {
                     title: this.$t('selectedItems'),
                     icon: 'none',
                     variant: 'secondary'
-                })
-                return
+                });
+                return;
             }
-            callback && callback()
+            callback && callback();
         },
         deleteFun(ids) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            ids = ids || this.tableChecked
+            ids = ids || this.tableChecked;
             this.checkEmptyMsg(ids, () => {
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     content: this.$t('confirmDelExistGroup'),
                     confirmCallback: ({ hideModal, showSubmitLoading }) => {
-                        showSubmitLoading(true)
+                        showSubmitLoading(true);
                         menu_remove({
                             ids,
                             merchantId: this.merchantDetail.merchantId
-                        }).then(res => {
-                            this.getMenuChildList()
-                            this.$message.success()
-                            showSubmitLoading(false)
-                            hideModal()
-                        })
+                        }).then((res) => {
+                            this.getMenuChildList();
+                            this.$message.success();
+                            showSubmitLoading(false);
+                            hideModal();
+                        });
                     }
-                })
-            })
+                });
+            });
         },
         //修改点餐渠道
         updateChannelFun() {
             this.checkEmptyMsg(this.tableChecked, () => {
-                this.checkedTable = this.selectUpdateChannel
-                this.$refs.EditChannelModal.visible = true
-            })
+                this.checkedTable = this.selectUpdateChannel;
+                this.$refs.EditChannelModal.visible = true;
+            });
         },
         showMenuNameFun(item) {
-            return [0, 1].some(level => level === item.childMenuLevel)
+            return [0, 1].some((level) => level === item.childMenuLevel);
         },
         spanClassFun(childMenuLevel) {
-            return childMenuLevel === 3 ? 'pl-40' : ''
+            return childMenuLevel === 3 ? 'pl-40' : '';
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss"></style>

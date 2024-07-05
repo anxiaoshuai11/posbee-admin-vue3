@@ -1,24 +1,19 @@
-import Vue from 'vue'
-import i18n from '@/libs/i18n'
-import {
-  ValidationObserver,
-  ValidationProvider,
-  extend,
-  localize,
-} from 'vee-validate'
+import Vue from 'vue';
+import i18n from '@/libs/i18n';
+import { ValidationObserver, ValidationProvider, extend, localize } from 'vee-validate';
 // import { required, email } from '@validations'
-import zh from 'vee-validate/dist/locale/zh_CN.json'
-import {required, email, integer, min_value,} from 'vee-validate/dist/rules' // 按需引入已有的规则// 设置语言为中文，默认为英文
+import zh from 'vee-validate/dist/locale/zh_CN.json';
+import { required, email, integer, min_value } from 'vee-validate/dist/rules'; // 按需引入已有的规则// 设置语言为中文，默认为英文
 
-Vue.component('validation-provider', ValidationProvider)
-Vue.component('validation-observer', ValidationObserver)
+Vue.component('validation-provider', ValidationProvider);
+Vue.component('validation-observer', ValidationObserver);
 
 // 自定义校验规则
-Vue.prototype.$extend = extend
+Vue.prototype.$extend = extend;
 
-const curLocale = localStorage.getItem('posbee_lang')
+const curLocale = localStorage.getItem('posbee_lang');
 if (curLocale === 'zh-hans') {
-  localize('zh', zh)
+    localize('zh', zh);
 }
 
 // 单个校验 可以只使用就可以完成 ValidationProvider
@@ -29,15 +24,15 @@ if (curLocale === 'zh-hans') {
 // 添加内置规则
 
 // input必填校验
-extend("inputRequired", {
-  ...required,
-  message: i18n.t('writePlease') + "{_field_}",
-})
-//select必选校验
-extend("selectRequired", {
+extend('inputRequired', {
     ...required,
-    message: i18n.t('selectPlease') + "{_field_}",
-})
+    message: i18n.t('writePlease') + '{_field_}'
+});
+//select必选校验
+extend('selectRequired', {
+    ...required,
+    message: i18n.t('selectPlease') + '{_field_}'
+});
 
 // 手机号校验
 // extend('phone', {

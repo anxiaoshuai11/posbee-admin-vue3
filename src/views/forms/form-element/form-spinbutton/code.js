@@ -41,7 +41,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeDisabledReadonly = `
 <template>
   <b-row>
@@ -88,7 +88,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeInline = `
 <template>
   <div>
@@ -116,7 +116,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeLocale = `
 <template>
   <div>
@@ -165,7 +165,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeMinMax = `
 <template>
@@ -192,7 +192,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeSize = `
 <template>
   <div>
@@ -232,7 +232,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeVertical = `
 <template>
@@ -258,7 +258,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeWrap = `
 <template>
   <div>
@@ -282,7 +282,7 @@ export default {
   },
 }
 </script>
-`
+`;
 export const codeWidth = `
 <template>
   <div>
@@ -329,7 +329,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeValidation = `
 <template>
@@ -354,7 +354,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeStep = `
 <template>
   <div>
@@ -379,7 +379,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 export const codeFormater = `
 <template>
   <div>
@@ -419,7 +419,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSlots = `
 <template>
@@ -487,4 +487,4 @@ export default {
   },
 }
 </script>
-`
+`;

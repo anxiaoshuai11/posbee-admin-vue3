@@ -1,13 +1,9 @@
 <template>
     <div class="list-container">
-        <div
-            :class="active === null && 'active-group-item'"
-            class="groups-item w-100 cursor-pointer d-flex align-items-center justify-content-between"
-            @click="onClick"
-        >
+        <div :class="active === null && 'active-group-item'" class="groups-item w-100 cursor-pointer d-flex align-items-center justify-content-between" @click="onClick">
             <div style="font-weight: bold">
                 {{ $t('allCategories') }}
-                <span>({{totalText}})</span>
+                <span>({{ totalText }})</span>
             </div>
         </div>
         <vue-perfect-scrollbar id="group-body">
@@ -20,11 +16,7 @@
             >
                 <div class="d-flex align-items-center">
                     <div @click.stop>
-                        <b-form-checkbox
-                            :checked="item.check"
-                            :indeterminate="item.indeterminate"
-                            @change="(val) => onChange(val, item)"
-                        />
+                        <b-form-checkbox :checked="item.check" :indeterminate="item.indeterminate" @change="(val) => onChange(val, item)" />
                     </div>
                     <div class="groups-name">
                         {{ item.name }}
@@ -41,65 +33,65 @@ export default {
     props: {
         list: {
             type: Array,
-            default: () => [],
+            default: () => []
         },
         checkedItems: {
             type: Array,
-            default: () => [],
+            default: () => []
         },
         isCount: {
             type: Boolean,
-            default: false,
-        },
+            default: false
+        }
     },
     data() {
         return {
             active: null,
-            countList: [],
-        }
+            countList: []
+        };
     },
     computed: {
         // 餐品总数
         total() {
-            return this.countList.reduce((acc,current)=>acc + current.num,0)
+            return this.countList.reduce((acc, current) => acc + current.num, 0);
         },
         // 已选择的餐品总数
         checkTotal() {
-            return this.countList.reduce((acc,current)=>acc + current.checkNum,0)
+            return this.countList.reduce((acc, current) => acc + current.checkNum, 0);
         },
         // 显示的选择数量文本
         totalText() {
-            if (this.checkTotal>0) {
-                return `${this.checkTotal}/${this.total}`
+            if (this.checkTotal > 0) {
+                return `${this.checkTotal}/${this.total}`;
             }
-            return this.total
+            return this.total;
         }
     },
     watch: {
         checkedItems: {
             handler(newVal) {
-                if (!this.isCount) return
+                if (!this.isCount) return;
                 this.countList = this.list.map((item) => {
-                    item.checkNum = newVal.filter((val) => val.materialId === item.id).length
-                    return item
-                })
-            },
-        },
+                    item.checkNum = newVal.filter((val) => val.materialId === item.id).length;
+                    return item;
+                });
+            }
+        }
     },
     methods: {
         onClick(item) {
-            this.active = item.id ?? null
-            this.$emit('click', this.active)
+            this.active = item.id ?? null;
+            this.$emit('click', this.active);
         },
         onChange(val, item) {
-            this.$emit('change', val, item)
+            this.$emit('change', val, item);
         },
         handleNum(val, index) {
-            const item = this.isCount ? this.countList[index] : val
-            return this.isCount ? `${item.checkNum}/${item.num}` : item.num
-        },
-    },
-}
+            const item = this.isCount ? this.countList[index] : val;
+            return this.isCount ? `${item.checkNum}/${item.num}` : item.num;
+        }
+    }
+};
 </script>
 <style scoped lang="scss">
 #group-body {

@@ -27,10 +27,10 @@
                 <!-- <div class="ml-12 mr-8 mb-8">{{desTitle}}</div>
                 <b-form-textarea v-model="form.description" :placeholder="desTitle" rows="3" maxlength="800" /> -->
 
-                <div class="cursor-pointer" @click="showDescription = !showDescription" style="color: #696AFF;padding-bottom: 16px">
+                <div class="cursor-pointer" @click="showDescription = !showDescription" style="color: #696aff; padding-bottom: 16px">
                     <feather-icon icon="Edit3Icon" size="16" />
-                    <span class="ml-12 mr-8">{{desTitle}}</span>
-                    <feather-icon icon="ChevronDownIcon" class="down-icon" size="16" :style="{ transform: `rotate(${showDescription?-180:0}deg)` }" />
+                    <span class="ml-12 mr-8">{{ desTitle }}</span>
+                    <feather-icon icon="ChevronDownIcon" class="down-icon" size="16" :style="{ transform: `rotate(${showDescription ? -180 : 0}deg)` }" />
                 </div>
                 <transition name="des-fade">
                     <b-form-textarea v-if="showDescription" v-model="form.description" :placeholder="desTitle" rows="3" maxlength="800" />
@@ -41,32 +41,37 @@
 </template>
 
 <script>
-import i18n from '@/libs/i18n'
-import { mapState } from 'vuex'
+import i18n from '@/libs/i18n';
+import { mapState } from 'vuex';
 export default {
     props: {
-        title: {//弹窗名
+        title: {
+            //弹窗名
             type: String,
             default: i18n.t('createdCategory')
         },
-        groupTitle: {//分组标题
+        groupTitle: {
+            //分组标题
             type: String,
             default: i18n.t('groupName')
         },
-        desTitle: {//描述标题
+        desTitle: {
+            //描述标题
             type: String,
             default: i18n.t('groupDes')
         },
-        isChild: {//是否添加子菜单
+        isChild: {
+            //是否添加子菜单
             type: Boolean,
             default: false
         },
-        groupInfo: {//分组对象
+        groupInfo: {
+            //分组对象
             type: Object,
             default: () => {
-                return {}
+                return {};
             }
-        },
+        }
     },
     data() {
         return {
@@ -77,19 +82,19 @@ export default {
             form: {
                 TabId: null,
                 name: '',
-                description: '',
-            },
+                description: ''
+            }
         };
     },
     computed: {
-        ...mapState('menuList', ['groupsList', 'tabList', 'parentGroupName']),
+        ...mapState('menuList', ['groupsList', 'tabList', 'parentGroupName'])
     },
     watch: {
         groupInfo: {
             handler(newVal) {
-                this.form = newVal
-            },
-        },
+                this.form = newVal;
+            }
+        }
         // selectedMenu: {
         //     handler(newVal) {
         //         if (newVal?.menuId) {
@@ -110,19 +115,20 @@ export default {
             Object.assign(this.$data, this.$options.data());
         },
         confirm() {
-            this.$refs.form.validate().then(success => {
-                if (!success) return
-                if (this.groupInfo.menuId) {//判断是新建还是编辑
-                    this.$emit('confirm', this.form, 2)
+            this.$refs.form.validate().then((success) => {
+                if (!success) return;
+                if (this.groupInfo.menuId) {
+                    //判断是新建还是编辑
+                    this.$emit('confirm', this.form, 2);
                 } else {
-                    this.$emit('confirm', this.form, 1)
+                    this.$emit('confirm', this.form, 1);
                 }
-            })
+            });
         },
         cancel() {
-            this.resetData()
-            this.visible = false
-        },
+            this.resetData();
+            this.visible = false;
+        }
     }
 };
 </script>

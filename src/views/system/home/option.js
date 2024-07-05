@@ -27,7 +27,7 @@ export const systemOption = [
                 params: {
                     tabIndex: 1
                 }
-            },
+            }
         ]
     },
     {
@@ -41,7 +41,7 @@ export const systemOption = [
                 label: 'deviceSetting',
                 remark: 'template.deceivedManager',
                 name: 'device'
-            },
+            }
         ]
     },
     {
@@ -60,9 +60,9 @@ export const systemOption = [
                 label: 'importAndExport',
                 remark: 'template.multiImportTip',
                 popupRef: 'ImportPopup'
-            },
+            }
         ]
-    },
+    }
     // {
     //     menus: {
     //         id: 3,
@@ -77,4 +77,4 @@ export const systemOption = [
     //         }
     //     ]
     // },
-]
+];

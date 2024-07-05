@@ -49,7 +49,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeColor = `
 <template>
@@ -158,7 +158,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeIcon = `
 <template>
@@ -311,7 +311,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeGroupArray = `
 <template>
@@ -357,4 +357,4 @@ export default {
   },
 }
 </script>
-`
+`;

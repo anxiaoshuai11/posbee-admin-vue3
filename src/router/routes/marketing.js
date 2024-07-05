@@ -6,7 +6,7 @@ export default [
         meta: {
             resource: 'marketing',
             action: 'read',
-            contentClass: 'bg-f5f5f5',
+            contentClass: 'bg-f5f5f5'
         }
     },
     {
@@ -14,7 +14,7 @@ export default [
         name: 'coupon',
         component: () => import('@/views/coupon/index.vue'),
         meta: {
-            resource: 'coupon',
+            resource: 'coupon'
         }
     },
     {
@@ -22,8 +22,7 @@ export default [
         name: 'coupon',
         component: () => import('@/views/marketing/groupSending/index.vue'),
         meta: {
-            resource: 'groupSending',
+            resource: 'groupSending'
         }
-    },
-    
-]
+    }
+];

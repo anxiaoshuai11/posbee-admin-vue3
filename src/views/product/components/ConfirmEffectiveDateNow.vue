@@ -7,24 +7,20 @@
         </b-row>
     </Modal>
 </template>
-  
-  <script>
-import { mapState } from 'vuex'
+
+<script>
+import { mapState } from 'vuex';
 
 export default {
     data() {
         return {
             visible: false
-        }
+        };
     },
     computed: {
-        ...mapState("menuList", ['publiceTime']),
+        ...mapState('menuList', ['publiceTime'])
     }
-}
+};
+</script>
 
-  </script>
-  
-  <style>
-  
-  </style>
-  
+<style></style>

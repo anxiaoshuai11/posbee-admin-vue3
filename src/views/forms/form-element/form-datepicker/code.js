@@ -23,7 +23,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeButtonOnly = `
 <template>
@@ -86,7 +86,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeDisableDate = `
 <template>
@@ -122,7 +122,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeInternationalization = `
 <template>
@@ -253,7 +253,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeOptional = `
 <template>
@@ -278,7 +278,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codePlaceholder = `
 <template>
@@ -302,7 +302,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeMinMax = `
 <template>
@@ -343,7 +343,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSize = `
 <template>
@@ -381,7 +381,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeState = `
 <template>
@@ -450,7 +450,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeString = `
 <template>
@@ -483,7 +483,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeValidation = `
 <template>
@@ -511,7 +511,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeVariant = `
 <template>
@@ -578,7 +578,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeFullWith = `
 <template>
@@ -606,4 +606,4 @@ export default {
   }),
 }
 </script>
-`
+`;

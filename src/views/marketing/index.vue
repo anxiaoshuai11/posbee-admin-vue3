@@ -8,7 +8,11 @@
             </div>
             <div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" class="iconfill">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.2997 18.2423C9.69931 18.5859 10.3472 18.5859 10.7468 18.2423L16.7003 13.1223C17.0999 12.7786 17.0999 12.2214 16.7003 11.8777L10.7468 6.75775C10.3472 6.41408 9.69931 6.41408 9.2997 6.75775C8.9001 7.10141 8.9001 7.65859 9.2997 8.00225L14.5296 12.5L9.2997 16.9977C8.9001 17.3414 8.9001 17.8986 9.2997 18.2423Z" />
+                    <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M9.2997 18.2423C9.69931 18.5859 10.3472 18.5859 10.7468 18.2423L16.7003 13.1223C17.0999 12.7786 17.0999 12.2214 16.7003 11.8777L10.7468 6.75775C10.3472 6.41408 9.69931 6.41408 9.2997 6.75775C8.9001 7.10141 8.9001 7.65859 9.2997 8.00225L14.5296 12.5L9.2997 16.9977C8.9001 17.3414 8.9001 17.8986 9.2997 18.2423Z"
+                    />
                 </svg>
             </div>
         </div>
@@ -16,32 +20,26 @@
 </template>
 
 <script>
-
-import {getMarketing} from "./option"
+import { getMarketing } from './option';
 export default {
-    components: {
-    },
+    components: {},
     data() {
-        return {
-         
-        }
+        return {};
     },
     computed: {
         menuList() {
-            return getMarketing()
+            return getMarketing();
         }
     },
-    mounted() {
-       
-    },
+    mounted() {},
     methods: {
         clickItemFun(item) {
             this.$router.push({
-                    path: item.path
-                })
+                path: item.path
+            });
         }
-    },
-}
+    }
+};
 </script>
 
 <style lang="scss" scoped>

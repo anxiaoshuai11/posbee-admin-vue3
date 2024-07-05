@@ -1,15 +1,15 @@
 export const navOptions = [
-  {
-    id: 1,
-    type: 'chargingBase',
-    label: 'baseInfo'
-  },
-  {
-    id: 2,
-    type: 'chargingAssociated',
-    label: 'relatedItems'
-  },
-]
+    {
+        id: 1,
+        type: 'chargingBase',
+        label: 'baseInfo'
+    },
+    {
+        id: 2,
+        type: 'chargingAssociated',
+        label: 'relatedItems'
+    }
+];
 //[
 //   {
 //     id: 1,

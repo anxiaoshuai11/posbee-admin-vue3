@@ -13,21 +13,28 @@
             </div>
         </div>
         <b-card no-body class="mb-0 mt-1">
-            <b-table ref="refUserListTable" class="position-relative" :items="merchantList" responsive
-                :fields="tableColumns" primary-key="id" show-empty :empty-text="$t('tableNoData')">
+            <b-table ref="refUserListTable" class="position-relative" :items="merchantList" responsive :fields="tableColumns" primary-key="id" show-empty :empty-text="$t('tableNoData')">
                 <!-- Column: User -->
                 <template #cell(merchantName)="data">
                     <b-media vertical-align="center" style="align-items: center">
                         <template #aside>
-                            <b-avatar size="32" :src="data.item.avatar" :variant="`light-primary`" :to="{
-                                name: 'apps-merchant-view',
-                                params: { id: data.item.merchantId },
-                            }" />
+                            <b-avatar
+                                size="32"
+                                :src="data.item.avatar"
+                                :variant="`light-primary`"
+                                :to="{
+                                    name: 'apps-merchant-view',
+                                    params: { id: data.item.merchantId }
+                                }"
+                            />
                         </template>
-                        <b-link :to="{
-                            name: 'apps-merchant-view',
-                            query: { id: data.item.merchantId },
-                        }" class="font-weight-bold d-block text-nowrap">
+                        <b-link
+                            :to="{
+                                name: 'apps-merchant-view',
+                                query: { id: data.item.merchantId }
+                            }"
+                            class="font-weight-bold d-block text-nowrap"
+                        >
                             {{ data.item.merchantName }}
                         </b-link>
                     </b-media>
@@ -39,17 +46,13 @@
                     <div style="width: 50px">{{ item.level }}</div>
                 </template>
 
-                <template #cell(address)="{ item }">
-                    {{ item.address }} {{ item.floor }}
-                </template>
+                <template #cell(address)="{ item }">{{ item.address }} {{ item.floor }}</template>
 
                 <!-- Column: Status -->
                 <template #cell(status)="data">
-                    <b-badge v-if="data.item.status == '1'" pill :variant="`light-primary`" class="text-capitalize">
-                        Active
-                    </b-badge>
+                    <b-badge v-if="data.item.status == '1'" pill :variant="`light-primary`" class="text-capitalize">Active</b-badge>
                     <!--Inactive-->
-                    <b-badge v-else pill class="text-capitalize"> {{ $t('inactive') }} </b-badge>
+                    <b-badge v-else pill class="text-capitalize">{{ $t('inactive') }}</b-badge>
                 </template>
 
                 <!-- Column: Actions -->
@@ -59,19 +62,23 @@
                             <feather-icon icon="MoreVerticalIcon" size="16" class="align-middle text-body" />
                         </template>
                         <!---->
-                        <b-dropdown-item :to="{
-                            name: 'apps-merchant-view',
-                            query: { id: data.item.merchantId },
-                        }">
+                        <b-dropdown-item
+                            :to="{
+                                name: 'apps-merchant-view',
+                                query: { id: data.item.merchantId }
+                            }"
+                        >
                             <feather-icon icon="FileTextIcon" />
                             <!--Details-->
                             <span class="align-middle ml-50">{{ $t('details') }}</span>
                         </b-dropdown-item>
 
-                        <b-dropdown-item :to="{
-                            name: 'apps-merchant-edit',
-                            params: { id: data.item.merchantId },
-                        }">
+                        <b-dropdown-item
+                            :to="{
+                                name: 'apps-merchant-edit',
+                                params: { id: data.item.merchantId }
+                            }"
+                        >
                             <feather-icon icon="EditIcon" />
                             <!--Edit-->
                             <span class="align-middle ml-50">{{ $t('edit') }}</span>
@@ -89,16 +96,16 @@
 </template>
 
 <script>
-import UsersListFilters from './UsersListFilters.vue'
-import useUsersList from './useUsersList'
-import userStoreModule from '../userStoreModule'
-import UserListAddNew from './UserListAddNew.vue'
-import { getMerchantList } from '@/api/modules/merchant'
+import UsersListFilters from './UsersListFilters.vue';
+import useUsersList from './useUsersList';
+import userStoreModule from '../userStoreModule';
+import UserListAddNew from './UserListAddNew.vue';
+import { getMerchantList } from '@/api/modules/merchant';
 
 export default {
     components: {
         UsersListFilters,
-        UserListAddNew,
+        UserListAddNew
     },
     data() {
         return {
@@ -122,25 +129,25 @@ export default {
                 //   label: this.$t('status'),
                 // },
                 //actions
-                { key: 'actions', label: this.$t('actions') },
-            ],
-        }
+                { key: 'actions', label: this.$t('actions') }
+            ]
+        };
     },
     computed: {
         merchantList() {
-            return this.$store.state.user.merchantList
-        },
+            return this.$store.state.user.merchantList;
+        }
     },
     mounted() {
-        this.getMerchant()
+        this.getMerchant();
     },
     methods: {
         getMerchant() {
-            getMerchantList().then(list => {
-                this.$store.commit('user/UPDATE_MERCHANT_LIST', list)
-            })
+            getMerchantList().then((list) => {
+                this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
+            });
         }
-    },
+    }
     // setup() {
     //   const USER_APP_STORE_MODULE_NAME = 'app-user'
 
@@ -239,7 +246,7 @@ export default {
     //     statusFilter,
     //   }
     // },
-}
+};
 </script>
 
 <style lang="scss" scoped>

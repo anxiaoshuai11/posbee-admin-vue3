@@ -25,7 +25,6 @@
 </template>
 
 <script>
-
 export default {
     props: {
         initData: {
@@ -38,21 +37,20 @@ export default {
             baseForm: {
                 name: '',
                 kitchenName: null
-            },
-        }
+            }
+        };
     },
     watch: {
         initData(newVal) {
-            this.baseForm = JSON.parse(JSON.stringify(newVal))
+            this.baseForm = JSON.parse(JSON.stringify(newVal));
         }
     },
     methods: {
         resetData() {
-            Object.assign(this.$data, this.$options.data())
+            Object.assign(this.$data, this.$options.data());
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

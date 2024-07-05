@@ -46,7 +46,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeBasic = `
 <template>
@@ -163,7 +163,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeDatalist = `
 <template>
@@ -197,7 +197,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeDebounce = `
 <template>
@@ -228,7 +228,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSize = `
 <template>
@@ -289,7 +289,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeStates = `
 <template>
@@ -347,7 +347,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeFormatter = `
 <template>
@@ -408,7 +408,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeValidateTooltips = `
 <template>
@@ -523,7 +523,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeFloatingLabelIcon = `
 <template>
@@ -562,7 +562,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeHorizontalSize = `
 <template>
@@ -622,4 +622,4 @@ export default {
   },
 }
 </script>
-`
+`;

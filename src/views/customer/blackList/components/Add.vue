@@ -14,8 +14,7 @@
                     <b-col cols="12" class="mt-2">
                         <validation-provider #default="{ errors }" :name="$t('remark')" rules="required|max:500">
                             <b-form-group :label="$t('remark')">
-                                <b-form-textarea class="mt-2" v-model="paramsList.remark" size="sm"
-                                    :placeholder="$t('placeholder.enterBlackReason')"></b-form-textarea>
+                                <b-form-textarea class="mt-2" v-model="paramsList.remark" size="sm" :placeholder="$t('placeholder.enterBlackReason')"></b-form-textarea>
                             </b-form-group>
                             <small class="text-danger">{{ errors[0] }}</small>
                         </validation-provider>
@@ -24,7 +23,6 @@
                         <div class="colorFF3A3A mt-2 mb-2">{{ $t('template.pushBlackListTip') }}</div>
                     </b-col>
                 </b-row>
-
             </b-form>
         </validation-observer>
     </Modal>
@@ -42,21 +40,17 @@ export default {
     },
     methods: {
         confirm({ hideModal, showSubmitLoading }) {
-            this.$refs.addNewRules.validate().then(success => {
+            this.$refs.addNewRules.validate().then((success) => {
                 if (!success) {
-                    return
+                    return;
                 }
-                this.$emit('confirm', { hideModal, showSubmitLoading }, this.paramsList)
-            })
-
+                this.$emit('confirm', { hideModal, showSubmitLoading }, this.paramsList);
+            });
         },
-        cancel(){
-            this.isAddModal = false
-            this.paramsList = {}
+        cancel() {
+            this.isAddModal = false;
+            this.paramsList = {};
         }
     }
-}
-
-
-
+};
 </script>

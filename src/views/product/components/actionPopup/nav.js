@@ -24,4 +24,4 @@ export const navOptions = [
         type: 'OtherSettings',
         label: 'otherSettings'
     }
-]
+];

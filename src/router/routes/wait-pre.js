@@ -23,8 +23,8 @@ export default [
         meta: {
             // resource: 'wait-list',
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-        },
+            contentClass: 'bg-f5f5f5'
+        }
     },
     /**
      *@author: Jarvan
@@ -39,7 +39,7 @@ export default [
         meta: {
             // resource: 'pre-list',
             action: 'read',
-            contentClass: 'bg-f5f5f5',
+            contentClass: 'bg-f5f5f5'
         }
-    },
-]
+    }
+];

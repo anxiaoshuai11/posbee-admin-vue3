@@ -5,7 +5,7 @@ export default [
         component: () => import('@/views/customer/home/index.vue'),
         meta: {
             action: 'read',
-            contentClass: 'bg-f5f5f5',
+            contentClass: 'bg-f5f5f5'
         }
     },
     {
@@ -22,15 +22,15 @@ export default [
         component: () => import('@/views/apps/user/users-view/UsersView.vue'),
         meta: {
             // pageTitle: 'customer',
-        },
+        }
     },
     {
         path: '/apps/users/group',
         name: 'apps-users-group',
         component: () => import('@/views/apps/user/group-message/index.vue'),
         meta: {
-            pageTitle: 'customer',
-        },
+            pageTitle: 'customer'
+        }
     },
     {
         path: '/tag',
@@ -39,8 +39,8 @@ export default [
         meta: {
             resource: 'TAG',
             action: 'read',
-            contentClass: 'bg-f5f5f5',
-        },
+            contentClass: 'bg-f5f5f5'
+        }
     },
     /**
      *@author: Kristine
@@ -53,7 +53,7 @@ export default [
         name: 'blacklist',
         component: () => import('@/views/customer/blackList/index.vue'),
         meta: {
-            contentClass: 'bg-f5f5f5',
+            contentClass: 'bg-f5f5f5'
         }
     },
     /**
@@ -67,7 +67,7 @@ export default [
         name: 'integral-detail',
         component: () => import('@/views/customer/integral/index.vue'),
         meta: {
-            contentClass: 'bg-f5f5f5',
+            contentClass: 'bg-f5f5f5'
         }
     }
-]
+];

@@ -4,20 +4,15 @@
         <!-- 快速备注 -->
         <div class="mt-2 d-flex color333 flex-start">
             <span class="mr-1">{{ $t('quickNotes') }}</span>
-            <b-form-checkbox v-model="fastNoteEnable" :value="1" :unchecked-value="0" switch inline>
-            </b-form-checkbox>
+            <b-form-checkbox v-model="fastNoteEnable" :value="1" :unchecked-value="0" switch inline></b-form-checkbox>
         </div>
         <div class="color999 mt-1 mb-2">{{ $t('quickNoteTip') }}</div>
-        <b-form-tags v-show="fastNoteEnable" v-model="fastNoteOption" class="mb-2 w-560 w-xl-560" :tag-validator="validator" @tag-state="onTagState"
-            :placeholder="$t('enterBackspace')">
-        </b-form-tags>
-
+        <b-form-tags v-show="fastNoteEnable" v-model="fastNoteOption" class="mb-2 w-560 w-xl-560" :tag-validator="validator" @tag-state="onTagState" :placeholder="$t('enterBackspace')"></b-form-tags>
 
         <!-- 单品备注 -->
         <div class="mt-2 d-flex color333 flex-start">
             <span class="mr-1">{{ $t('itemNotes') }}</span>
-            <b-form-checkbox v-model="itemNoteEnable" :value="1" :unchecked-value="0" switch inline>
-            </b-form-checkbox>
+            <b-form-checkbox v-model="itemNoteEnable" :value="1" :unchecked-value="0" switch inline></b-form-checkbox>
         </div>
         <div class="color999 mt-1">{{ $t('singleNotes') }}</div>
         <b-button class="w-94 mt-2" variant="primary" @click="saveNoteBtn" :disabled="isDisabled">{{ $t('save') }}</b-button>
@@ -25,11 +20,8 @@
 </template>
 
 <script>
-import {
-    order_online_base_post,
-    online_setting_get
-} from '@/api/modules/order'
-import { mapState } from 'vuex'
+import { order_online_base_post, online_setting_get } from '@/api/modules/order';
+import { mapState } from 'vuex';
 export default {
     data() {
         return {
@@ -37,57 +29,56 @@ export default {
             fastNoteOption: [],
             itemNoteEnable: 0,
             fastNoteOptionVOList: [],
-            isDisabled:false
-
+            isDisabled: false
         };
     },
 
     computed: {
-        ...mapState('user', ['userInfo']),
+        ...mapState('user', ['userInfo'])
     },
     created() {
-        this.getNotes()
+        this.getNotes();
     },
     methods: {
         getNotes() {
             let params = {
                 merchantId: this.userInfo.merchantId
-            }
-            online_setting_get(params).then(res => {
-                let { fastNoteEnable, itemNoteEnable, fastNoteOptionVOList } = res.onlineOrderBaseSettingVO
-                this.fastNoteEnable = fastNoteEnable
-                this.itemNoteEnable = itemNoteEnable
-                this.fastNoteOptionVOList = fastNoteOptionVOList
-                this.fastNoteOption = this.fastNoteOptionVOList.map(item => item.name)
-            })
+            };
+            online_setting_get(params).then((res) => {
+                let { fastNoteEnable, itemNoteEnable, fastNoteOptionVOList } = res.onlineOrderBaseSettingVO;
+                this.fastNoteEnable = fastNoteEnable;
+                this.itemNoteEnable = itemNoteEnable;
+                this.fastNoteOptionVOList = fastNoteOptionVOList;
+                this.fastNoteOption = this.fastNoteOptionVOList.map((item) => item.name);
+            });
         },
         onTagState(valid, invalid, duplicate) {
-            if(duplicate.length || invalid.length) {
-                this.isDisabled = true
-            }else{
-                this.isDisabled = false
+            if (duplicate.length || invalid.length) {
+                this.isDisabled = true;
+            } else {
+                this.isDisabled = false;
             }
         },
-        validator(tag){
-            return tag.length < 50
+        validator(tag) {
+            return tag.length < 50;
         },
         saveNoteBtn() {
             if (this.$permissionIntercept(this.$route.name)) return;
-            let arr1 = this.fastNoteOption
-            let arr2 = this.fastNoteOptionVOList
-            let tags = this.trans(arr1, arr2)
+            let arr1 = this.fastNoteOption;
+            let arr2 = this.fastNoteOptionVOList;
+            let tags = this.trans(arr1, arr2);
             let params = {
                 merchantId: this.userInfo.merchantId,
                 fastNoteEnable: this.fastNoteEnable,
                 itemNoteEnable: this.itemNoteEnable,
                 updateQuickTabsDTOList: tags
-            }
+            };
             order_online_base_post({
                 ...params
-            }).then(res => {
-                this.$message.success()
-                this.getNotes()
-            })
+            }).then((res) => {
+                this.$message.success();
+                this.getNotes();
+            });
         },
         trans(arr1, arr2) {
             // 转化 把字符串tag 转为tag对象，并区分新增和已有的
@@ -109,7 +100,7 @@ export default {
                 }
                 if (!find) {
                     arr3.push({
-                        tabId: "",
+                        tabId: '',
                         name: arr1[i],
                         merchantId: this.userInfo.merchantId,
                         type: 1,
@@ -118,26 +109,25 @@ export default {
                     });
                 }
             }
-           let del = this.ddd(arr3, arr2)
-           let arr4 = del.concat(arr3)
+            let del = this.ddd(arr3, arr2);
+            let arr4 = del.concat(arr3);
             return arr4;
         },
         ddd(arr1, arr2) {
             // 把已有的并删除的tag 保存下来，并取isDelete 为 1
-           let cc = arr2.filter(item =>{
-                let arrlist = arr1.map(it => it.name)
-                return !arrlist.includes(item.name)
-            })
-            if(cc.length){
-                cc.map(item =>{
-                    item.isDelete = 1
-                    item.tabId = item.id
-                    return item
-                })
+            let cc = arr2.filter((item) => {
+                let arrlist = arr1.map((it) => it.name);
+                return !arrlist.includes(item.name);
+            });
+            if (cc.length) {
+                cc.map((item) => {
+                    item.isDelete = 1;
+                    item.tabId = item.id;
+                    return item;
+                });
             }
-            return cc
+            return cc;
         }
     }
-
-}
+};
 </script>

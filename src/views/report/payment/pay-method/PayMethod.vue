@@ -1,89 +1,89 @@
 <template>
-  <div>
-    <MaskMenu :options="menuOptions" />
-    <div class="w-full">
-      <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
-        <SubTitle :title="$t('paymentMethods')" back-router="report"></SubTitle>
-        <el-button type="success" @click="exportPayMethod">{{ $t('export') }}</el-button>
-      </div>
-      <div class="line"></div>
-      <FilterSearch ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
-      <div class="default-card p-40 w-full mt-16">
-        <div class="flex-row align-items-end">
-          <div class="timeTitle">
-            {{ this.$t('paySituation') }} ({{ searchParams.datePicker[0] ? noZoneFormatAMPM(searchParams.datePicker[0], 'yyyy-MM-dd hh:mm AM/PM') : $t('startDate') }}-{{
-              searchParams.datePicker[1] ? noZoneFormatAMPM(searchParams.datePicker[1], 'yyyy-MM-dd hh:mm AM/PM') : $t('endDate')
-            }})
-          </div>
-          <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
-        </div>
-        <el-row>
-          <el-col :sm="24" :md="12">
-            <PayPie :key="random" :data="chartData" />
-          </el-col>
-          <el-col :sm="24" :md="12" class="flex-row align-items-center">
-            <b-table bordered borderless responsive striped hover :items="this.chartData" :fields="tableColumns" :tbody-tr-class="rowClass">
-              <template #cell(payChannelName)="{ item }">
-                {{ item.payChannelName }}
-              </template>
-              <template #cell(payNum)="{ item }">
-                {{ item.orderNum }}
-              </template>
-              <template #cell(totalAmount)="{ item }"> ${{ item.totalAmount }} </template>
-            </b-table>
-          </el-col>
-        </el-row>
-        <div class="timeTitle">{{ this.$t('dailyDisplay') }}</div>
-        <PayLine :key="random" :data="resultData" :x-axis-data="xAxisData" />
-        <div class="flex-box">
-          <div>
-            <span>{{ this.$t('total') }}</span>
-            <span class="color695AFF pl-8">${{ totals.toFixed(2) }}</span>
-          </div>
+    <div>
+        <MaskMenu :options="menuOptions" />
+        <div class="w-full">
+            <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
+                <SubTitle :title="$t('paymentMethods')" back-router="report"></SubTitle>
+                <el-button type="success" @click="exportPayMethod">{{ $t('export') }}</el-button>
+            </div>
+            <div class="line"></div>
+            <FilterSearch ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
+            <div class="default-card p-40 w-full mt-16">
+                <div class="flex-row align-items-end">
+                    <div class="timeTitle">
+                        {{ this.$t('paySituation') }} ({{ searchParams.datePicker[0] ? noZoneFormatAMPM(searchParams.datePicker[0], 'yyyy-MM-dd hh:mm AM/PM') : $t('startDate') }}-{{
+                            searchParams.datePicker[1] ? noZoneFormatAMPM(searchParams.datePicker[1], 'yyyy-MM-dd hh:mm AM/PM') : $t('endDate')
+                        }})
+                    </div>
+                    <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
+                </div>
+                <el-row>
+                    <el-col :sm="24" :md="12">
+                        <PayPie :key="random" :data="chartData" />
+                    </el-col>
+                    <el-col :sm="24" :md="12" class="flex-row align-items-center">
+                        <b-table bordered borderless responsive striped hover :items="this.chartData" :fields="tableColumns" :tbody-tr-class="rowClass">
+                            <template #cell(payChannelName)="{ item }">
+                                {{ item.payChannelName }}
+                            </template>
+                            <template #cell(payNum)="{ item }">
+                                {{ item.orderNum }}
+                            </template>
+                            <template #cell(totalAmount)="{ item }">${{ item.totalAmount }}</template>
+                        </b-table>
+                    </el-col>
+                </el-row>
+                <div class="timeTitle">{{ this.$t('dailyDisplay') }}</div>
+                <PayLine :key="random" :data="resultData" :x-axis-data="xAxisData" />
+                <div class="flex-box">
+                    <div>
+                        <span>{{ this.$t('total') }}</span>
+                        <span class="color695AFF pl-8">${{ totals.toFixed(2) }}</span>
+                    </div>
 
-          <div v-for="(item, i) in dayTableColumns" :key="i">
-            <span>{{ item.label }}</span>
-            <span class="color695AFF pl-8">${{ item.total.toFixed(2) }}</span>
-          </div>
+                    <div v-for="(item, i) in dayTableColumns" :key="i">
+                        <span>{{ item.label }}</span>
+                        <span class="color695AFF pl-8">${{ item.total.toFixed(2) }}</span>
+                    </div>
+                </div>
+                <el-table :data="resultData.payTypeInfoReportVOList" style="width: 100%" :header-cell-style="{ background: '#f3f2f7', color: '#606266' }">
+                    <el-table-column type="index"></el-table-column>
+                    <el-table-column
+                        :label="this.$t('dayTime')"
+                        sortable
+                        min-width="120"
+                        :sort-method="
+                            (a, b) => {
+                                return a.createTime - b.createTime;
+                            }
+                        "
+                    >
+                        <template slot-scope="{ row }">
+                            {{ noZoneFormatAMPM(row.createTime, 'yyyy-MM-dd') }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column
+                        v-for="(item, index) in dayTableColumns"
+                        :key="index"
+                        :label="item.label"
+                        sortable
+                        min-width="130"
+                        :sort-method="
+                            (a, b) => {
+                                const targetA = a[item.label] || 0;
+                                const targetB = b[item.label] || 0;
+                                return targetA - targetB;
+                            }
+                        "
+                    >
+                        <template slot-scope="scope">
+                            {{ scope.row[item.label] || 0 }}
+                        </template>
+                    </el-table-column>
+                </el-table>
+            </div>
         </div>
-        <el-table :data="resultData.payTypeInfoReportVOList" style="width: 100%" :header-cell-style="{ background: '#f3f2f7', color: '#606266' }">
-          <el-table-column type="index"></el-table-column>
-          <el-table-column
-            :label="this.$t('dayTime')"
-            sortable
-            min-width="120"
-            :sort-method="
-              (a, b) => {
-                return a.createTime - b.createTime;
-              }
-            "
-          >
-            <template slot-scope="{ row }">
-              {{ noZoneFormatAMPM(row.createTime, 'yyyy-MM-dd') }}
-            </template>
-          </el-table-column>
-          <el-table-column
-            v-for="(item, index) in dayTableColumns"
-            :key="index"
-            :label="item.label"
-            sortable
-            min-width="130"
-            :sort-method="
-              (a, b) => {
-                const targetA = a[item.label] || 0;
-                const targetB = b[item.label] || 0;
-                return targetA - targetB;
-              }
-            "
-          >
-            <template slot-scope="scope">
-              {{ scope.row[item.label] || 0 }}
-            </template>
-          </el-table-column>
-        </el-table>
-      </div>
     </div>
-  </div>
 </template>
 
 <script>
@@ -99,228 +99,228 @@ import PayLine from '@/views/report/payment/pay-method/components/PayLine.vue';
 import FilterSearch from '../../components/FilterSearch.vue';
 
 export default {
-  components: {
-    TextPopoverTips,
-    PayPie,
-    PayLine,
-    FilterSearch
-  },
-  data() {
-    return {
-      showMask: false,
-      menuOptions: [...reportOption],
-      // 就餐方式
-      shortcuts: shortcuts.map(item => ({
-        label: `${this.$t(item.text)}`,
-        value: item.value,
-        time: item.getTime()
-      })),
-      totalText: this.$t('total'),
-      storePayText: this.$t('storePay'),
-      cardPointText: this.$t('CardPoint'),
-      chartData: [],
-      resultData: {},
-      tableColumns: [
-        {
-          key: 'payChannelName',
-          label: this.$t('payType')
+    components: {
+        TextPopoverTips,
+        PayPie,
+        PayLine,
+        FilterSearch
+    },
+    data() {
+        return {
+            showMask: false,
+            menuOptions: [...reportOption],
+            // 就餐方式
+            shortcuts: shortcuts.map((item) => ({
+                label: `${this.$t(item.text)}`,
+                value: item.value,
+                time: item.getTime()
+            })),
+            totalText: this.$t('total'),
+            storePayText: this.$t('storePay'),
+            cardPointText: this.$t('CardPoint'),
+            chartData: [],
+            resultData: {},
+            tableColumns: [
+                {
+                    key: 'payChannelName',
+                    label: this.$t('payType')
+                },
+                {
+                    key: 'payNum',
+                    label: this.$t('payNumber')
+                },
+                {
+                    key: 'totalAmount',
+                    label: this.$t('payAmount')
+                }
+            ],
+            dayTableColumns: [],
+            random: 0,
+            xAxisData: [],
+            searchParams: {
+                datePicker: timeCount(0, 1),
+                shortcuts: shortcuts.map((item) => ({
+                    label: `${this.$t(item.text)}`,
+                    value: item.value,
+                    time: item.getTime()
+                })),
+                orderWay: [''],
+                mealType: [''],
+                shortValue: 5
+            },
+            searchRandom: 0
+        };
+    },
+    methods: {
+        formatAMPM,
+        noZoneFormatAMPM,
+        resetSearchBtn() {
+            this.searchParams = {
+                datePicker: timeCount(0, 1),
+                shortcuts: shortcuts.map((item) => ({
+                    label: `${this.$t(item.text)}`,
+                    value: item.value,
+                    time: item.getTime()
+                })),
+                orderWay: [''],
+                mealType: [''],
+                shortValue: 5
+            };
+            this.searchRandom = Math.random();
+            setTimeout(() => {
+                this.getPaymentData();
+            }, 500);
         },
-        {
-          key: 'payNum',
-          label: this.$t('payNumber')
+        searchBtnFun() {
+            this.getPaymentData();
         },
-        {
-          key: 'totalAmount',
-          label: this.$t('payAmount')
-        }
-      ],
-      dayTableColumns: [],
-      random: 0,
-      xAxisData: [],
-      searchParams: {
-        datePicker: timeCount(0, 1),
-        shortcuts: shortcuts.map(item => ({
-          label: `${this.$t(item.text)}`,
-          value: item.value,
-          time: item.getTime()
-        })),
-        orderWay: [''],
-        mealType: [''],
-        shortValue: 5
-      },
-      searchRandom: 0
-    };
-  },
-  methods: {
-    formatAMPM,
-    noZoneFormatAMPM,
-    resetSearchBtn() {
-      this.searchParams = {
-        datePicker: timeCount(0, 1),
-        shortcuts: shortcuts.map(item => ({
-          label: `${this.$t(item.text)}`,
-          value: item.value,
-          time: item.getTime()
-        })),
-        orderWay: [''],
-        mealType: [''],
-        shortValue: 5
-      };
-      this.searchRandom = Math.random();
-      setTimeout(() => {
-        this.getPaymentData();
-      }, 500);
-    },
-    searchBtnFun() {
-      this.getPaymentData();
-    },
-    exportPayMethod() {
-      const params = {
-        startTime: this.startTime,
-        endTime: this.endTime,
-        orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
-        merchantId: this.merchantDetail.merchantId,
-        orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
-      };
-      export_report_pay_type(params).then(response => {
-        exportFileFun(response, `${this.$t('paymentMethods')}.xlsx`);
-      });
-    },
-    getPaymentData() {
-      const data = {
-        startTime: this.startTime,
-        endTime: this.endTime,
-        orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
-        merchantId: this.merchantDetail.merchantId,
-        orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
-      };
-      report_pay(data).then(res => {
-        this.getBeforeTime([noZoneFormatAMPM(this.searchParams.datePicker[0], 'yyyy-MM-dd'), noZoneFormatAMPM(this.searchParams.datePicker[1], 'yyyy-MM-dd')]);
-        this.resultData = res.payTypeByDayReport;
-        this.getTableColumn(this.resultData.payMethodByDayReports);
-        this.initTableValue(this.resultData.payTypeInfoReportVOList);
-        this.chartData = res.reportPayTypeChartVOList.map(item => ({
-          ...item,
-          totalAmount: (item.orderAmount / 100).toFixed(2)
-        }));
-        this.random = Math.random();
-      });
-    },
-    rowClass(item, type) {
-      if (!item || type !== 'row') return;
-      if (item.payType === 0) return 'bg-695AFF colorFFFFFF';
-    },
-    //获取table_column
-    getTableColumn(datas) {
-      let array = [];
-      datas.map(item => {
-        array.push({
-          key: item.payMethodName,
-          label: item.payMethodName,
-          sortable: true,
-          total: 0
-        });
-      });
-      this.dayTableColumns = array;
-    },
-    //初始化表格数据
-    initTableValue(data) {
-      this.dayTableColumns.map(target => {
-        data.map(item => {
-          item.posPayTypeInfoReportListVO.map(obj => {
-            if (obj.payMethodName === target.key) {
-              this.$set(item, target.key, obj.amount ? (obj.amount / 100).toFixed(2) : 0);
-              target.total += obj.amount ? Number((obj.amount / 100).toFixed(2)) : 0;
-            }
-          });
-        });
-      });
-    },
-    // value为日期数组，例 ["2022-12-13","2022-12-20"]
-    getBeforeTime(value) {
-      let arr = [];
-      let str_b = value[0].split('-');
-      let str_e = value[1].split('-');
-      let date_b = new Date();
-      date_b.setFullYear(str_b[0], str_b[1] - 1, str_b[2]);
-      let date_e = new Date();
-      date_e.setFullYear(str_e[0], str_e[1] - 1, str_e[2]);
+        exportPayMethod() {
+            const params = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
+                merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
+            };
+            export_report_pay_type(params).then((response) => {
+                exportFileFun(response, `${this.$t('paymentMethods')}.xlsx`);
+            });
+        },
+        getPaymentData() {
+            const data = {
+                startTime: this.startTime,
+                endTime: this.endTime,
+                orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
+                merchantId: this.merchantDetail.merchantId,
+                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
+            };
+            report_pay(data).then((res) => {
+                this.getBeforeTime([noZoneFormatAMPM(this.searchParams.datePicker[0], 'yyyy-MM-dd'), noZoneFormatAMPM(this.searchParams.datePicker[1], 'yyyy-MM-dd')]);
+                this.resultData = res.payTypeByDayReport;
+                this.getTableColumn(this.resultData.payMethodByDayReports);
+                this.initTableValue(this.resultData.payTypeInfoReportVOList);
+                this.chartData = res.reportPayTypeChartVOList.map((item) => ({
+                    ...item,
+                    totalAmount: (item.orderAmount / 100).toFixed(2)
+                }));
+                this.random = Math.random();
+            });
+        },
+        rowClass(item, type) {
+            if (!item || type !== 'row') return;
+            if (item.payType === 0) return 'bg-695AFF colorFFFFFF';
+        },
+        //获取table_column
+        getTableColumn(datas) {
+            let array = [];
+            datas.map((item) => {
+                array.push({
+                    key: item.payMethodName,
+                    label: item.payMethodName,
+                    sortable: true,
+                    total: 0
+                });
+            });
+            this.dayTableColumns = array;
+        },
+        //初始化表格数据
+        initTableValue(data) {
+            this.dayTableColumns.map((target) => {
+                data.map((item) => {
+                    item.posPayTypeInfoReportListVO.map((obj) => {
+                        if (obj.payMethodName === target.key) {
+                            this.$set(item, target.key, obj.amount ? (obj.amount / 100).toFixed(2) : 0);
+                            target.total += obj.amount ? Number((obj.amount / 100).toFixed(2)) : 0;
+                        }
+                    });
+                });
+            });
+        },
+        // value为日期数组，例 ["2022-12-13","2022-12-20"]
+        getBeforeTime(value) {
+            let arr = [];
+            let str_b = value[0].split('-');
+            let str_e = value[1].split('-');
+            let date_b = new Date();
+            date_b.setFullYear(str_b[0], str_b[1] - 1, str_b[2]);
+            let date_e = new Date();
+            date_e.setFullYear(str_e[0], str_e[1] - 1, str_e[2]);
 
-      let unixDb = date_b.getTime() - 24 * 60 * 60 * 1000;
-      let unixDe = date_e.getTime() - 24 * 60 * 60 * 1000;
-      for (let j = unixDb; j <= unixDe; ) {
-        j = j + 24 * 60 * 60 * 1000;
-        arr.push(noZoneFormatAMPM(new Date(parseInt(j)).getTime(), 'yyyy-MM-dd'));
-      }
-      this.xAxisData = [...arr];
+            let unixDb = date_b.getTime() - 24 * 60 * 60 * 1000;
+            let unixDe = date_e.getTime() - 24 * 60 * 60 * 1000;
+            for (let j = unixDb; j <= unixDe; ) {
+                j = j + 24 * 60 * 60 * 1000;
+                arr.push(noZoneFormatAMPM(new Date(parseInt(j)).getTime(), 'yyyy-MM-dd'));
+            }
+            this.xAxisData = [...arr];
+        }
+    },
+    created() {
+        this.$nextTick(() => {
+            this.getPaymentData();
+        });
+    },
+    mixins: [orderAllStatus],
+    computed: {
+        ...mapState('user', ['merchantDetail']),
+        startTime() {
+            return getDateTimeZone(this.searchParams.datePicker[0]);
+        },
+        endTime() {
+            return getDateTimeZone(this.searchParams.datePicker[1]);
+        },
+        mealtype() {
+            let obj = this.newMealTypeOPtions.find((item) => item.label === this.mealType.label);
+            return obj?.value || '';
+        },
+        totals() {
+            let total = 0;
+            this.dayTableColumns.map((item) => {
+                total += item.total;
+            });
+            return total;
+        }
     }
-  },
-  created() {
-    this.$nextTick(() => {
-      this.getPaymentData();
-    });
-  },
-  mixins: [orderAllStatus],
-  computed: {
-    ...mapState('user', ['merchantDetail']),
-    startTime() {
-      return getDateTimeZone(this.searchParams.datePicker[0]);
-    },
-    endTime() {
-      return getDateTimeZone(this.searchParams.datePicker[1]);
-    },
-    mealtype() {
-      let obj = this.newMealTypeOPtions.find(item => item.label === this.mealType.label);
-      return obj?.value || '';
-    },
-    totals() {
-      let total = 0;
-      this.dayTableColumns.map(item => {
-        total += item.total;
-      });
-      return total;
-    }
-  }
 };
 </script>
 
 <style scoped lang="scss">
 .timeTitle {
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: normal;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
 }
 
 .table-title {
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: normal;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
 }
 
 .table-tip {
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  color: #666;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: #666;
 }
 .flex-box {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
 }
 @media screen and (max-width: 576px) {
-  .p-40 {
-    padding: 20px;
-  }
-  .timeTitle {
-    font-size: 16px;
-  }
-  .table-tip {
-    font-size: 12px;
-  }
+    .p-40 {
+        padding: 20px;
+    }
+    .timeTitle {
+        font-size: 16px;
+    }
+    .table-tip {
+        font-size: 12px;
+    }
 }
 </style>

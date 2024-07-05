@@ -12,11 +12,10 @@
             <LineTitle :title="$t('onlineWaitlistSet')"></LineTitle>
             <div class="mt-2 mb-32 pb-36 pt-36 d-flex color333 flex-start border-b">
                 <!--在线等位功能开关-->
-                <span class="mr-1">{{$t('onlineAllelicSwitch')}}</span>
-                <b-form-checkbox v-model="waitSwitch" name="check-button" v-permiss="$route.name" switch inline @change="waitSwitchChange">
-                </b-form-checkbox>
+                <span class="mr-1">{{ $t('onlineAllelicSwitch') }}</span>
+                <b-form-checkbox v-model="waitSwitch" name="check-button" v-permiss="$route.name" switch inline @change="waitSwitchChange"></b-form-checkbox>
             </div>
-            <span class="mr-1">{{$t('onlineWaitlistTimeLimit')}}</span>
+            <span class="mr-1">{{ $t('onlineWaitlistTimeLimit') }}</span>
             <div class="mt-2 color333">
                 <b-row class="mt-2">
                     <b-col>
@@ -36,34 +35,27 @@
             </div>
 
             <!--设置成功后，线上等位的排队取号页面中，客户可以在以上配置的时间段提交等位订单-->
-            <div class="mt-2 font-small-2 color999">{{$t('waitLimitRemark')}}</div>
+            <div class="mt-2 font-small-2 color999">{{ $t('waitLimitRemark') }}</div>
             <!--保存-->
-            <b-button class="w-94 mt-4" variant="primary" @click="saveBusinessBtn">{{$t('save')}}</b-button>
+            <b-button class="w-94 mt-4" variant="primary" @click="saveBusinessBtn">{{ $t('save') }}</b-button>
         </div>
         <!--添加等位页的选项设置-->
         <WaitConfig></WaitConfig>
-
     </div>
 </template>
 
 <script>
-import vSelect from 'vue-select'
-import DaySet from '@/components/BusinessHours/DaySet'
-import WeekSet from '@/components/BusinessHours/WeekSet'
-import IntervalSet from './components/IntervalSet'
-import WaitConfig from './components/WaitConfig'
-import PcSet from './components/pcSet'
-import MobileSet from './components/MobileSet'
-import { dateFormate } from '@/utils/time'
-import { mapState } from 'vuex'
-import {
-    get_wait_base_setting,
-    set_wait_online_open,
-    set_wait_timer,
-    merchant_business,
-    get_wait_setting_party
-} from '@/api/modules/wait'
-import { businessHours } from '@/mixins/businessHours'
+import vSelect from 'vue-select';
+import DaySet from '@/components/BusinessHours/DaySet';
+import WeekSet from '@/components/BusinessHours/WeekSet';
+import IntervalSet from './components/IntervalSet';
+import WaitConfig from './components/WaitConfig';
+import PcSet from './components/pcSet';
+import MobileSet from './components/MobileSet';
+import { dateFormate } from '@/utils/time';
+import { mapState } from 'vuex';
+import { get_wait_base_setting, set_wait_online_open, set_wait_timer, merchant_business, get_wait_setting_party } from '@/api/modules/wait';
+import { businessHours } from '@/mixins/businessHours';
 
 export default {
     components: {
@@ -83,148 +75,152 @@ export default {
             //按天设置
             { value: 1, text: this.$t('dailySetting'), availableType: 1 },
             //按周设置
-            { value: 2, text: this.$t('weeklySetting'), availableType: 2 },
-        ]
+            { value: 2, text: this.$t('weeklySetting'), availableType: 2 }
+        ];
         return {
             waitSwitch: false,
             limitTmeType: 3,
             peopleSet: [
                 { tableName: 'small', serialName: 'A', minNum: 1, maxNum: 2 },
                 { tableName: 'medium', serialName: 'B', minNum: 3, maxNum: 4 },
-                { tableName: 'large', serialName: 'C', minNum: 6, maxNum: 8 },
+                { tableName: 'large', serialName: 'C', minNum: 6, maxNum: 8 }
             ],
             curIndex: 0,
             screenWidth: 0
-        }
+        };
     },
     computed: {
         ...mapState('user', ['userInfo'])
     },
     created() {
-        this.getWaitSetting()
-        this.getPersonSize()
+        this.getWaitSetting();
+        this.getPersonSize();
     },
     methods: {
         saveBusinessBtn() {
-            if (this.$permissionIntercept(this.$route.name)) return
+            if (this.$permissionIntercept(this.$route.name)) return;
             let baseParams = {
                 availableType: this.limitTmeType,
                 merchantId: this.userInfo.merchantId,
                 // reservationInterval
-                type: 2,
-            }
+                type: 2
+            };
             if (this.limitTmeType === 1) {
-
-                this.$refs['DaySet'].checkFrom().then(res => {
-                    this.dayBusiness(baseParams)
-                }).catch(error => {
-                    console.log('按天设置校验失败', error)
-                })
-
+                this.$refs['DaySet']
+                    .checkFrom()
+                    .then((res) => {
+                        this.dayBusiness(baseParams);
+                    })
+                    .catch((error) => {
+                        console.log('按天设置校验失败', error);
+                    });
             } else if (this.limitTmeType === 2) {
-
-                this.$refs['WeekSet'].checkFrom().then(res => {
-                    this.weekBusiness(baseParams)
-                }).catch(error => {
-                    console.log('按周设置校验失败', error)
-                })
+                this.$refs['WeekSet']
+                    .checkFrom()
+                    .then((res) => {
+                        this.weekBusiness(baseParams);
+                    })
+                    .catch((error) => {
+                        console.log('按周设置校验失败', error);
+                    });
             } else if (this.limitTmeType === 3) {
-
-                this.unlimitBusiness(baseParams)
+                this.unlimitBusiness(baseParams);
             }
         },
         //不限制
         unlimitBusiness(baseParams) {
-            let businessTimeList = []
+            let businessTimeList = [];
             let params = {
                 ...baseParams,
                 updateBusinessTime: {
                     businessTimeList
                 }
-            }
-            merchant_business(params).then(res => {
-                this.$message.success()
-            })
+            };
+            merchant_business(params).then((res) => {
+                this.$message.success();
+            });
         },
         //保存按天设置
         dayBusiness(baseParams) {
-            let businessTimeList = this.getDayBusiness()
+            let businessTimeList = this.getDayBusiness();
             let params = {
                 ...baseParams,
                 updateBusinessTime: {
                     businessTimeList
                 }
-            }
-            merchant_business(params).then(res => {
-                this.$message.success()
-            })
+            };
+            merchant_business(params).then((res) => {
+                this.$message.success();
+            });
         },
         //保存按周设置
         weekBusiness(baseParams) {
-            let businessTimeList = this.getWeekBusiness()
+            let businessTimeList = this.getWeekBusiness();
             let params = {
                 ...baseParams,
                 updateBusinessTime: {
                     businessTimeList
                 }
-            }
-            merchant_business(params).then(res => {
-                this.$message.success()
-            })
+            };
+            merchant_business(params).then((res) => {
+                this.$message.success();
+            });
         },
         //获取页面配置
         async getWaitSetting() {
             let params = {
                 merchantId: this.userInfo.merchantId
-            }
-            get_wait_base_setting(params).then(res => {
+            };
+            get_wait_base_setting(params).then((res) => {
                 if (!res) {
-                    return
+                    return;
                 }
-                const { onlineWaitlistOpen, padWaitlistOpen, dayAvailableTimeVO, weekAvailableTimeVO } = res
-                this.waitSwitch = !!onlineWaitlistOpen && !!padWaitlistOpen
+                const { onlineWaitlistOpen, padWaitlistOpen, dayAvailableTimeVO, weekAvailableTimeVO } = res;
+                this.waitSwitch = !!onlineWaitlistOpen && !!padWaitlistOpen;
                 //按天或按周
-                this.limitTmeType = res.availableByType
+                this.limitTmeType = res.availableByType;
                 //按天
                 if (dayAvailableTimeVO?.length) {
-                    this.setDayAvailableTimeVO(dayAvailableTimeVO)
+                    this.setDayAvailableTimeVO(dayAvailableTimeVO);
                 }
 
                 //按周
                 if (weekAvailableTimeVO.hasOwnProperty('1')) {
-                    this.setWeekAvailableTimeVO(weekAvailableTimeVO)
+                    this.setWeekAvailableTimeVO(weekAvailableTimeVO);
                 }
-            })
+            });
         },
         //在线等位开关设置
         waitSwitchChange(val) {
-            if (this.$permissionIntercept(this.$route.name)) return
+            if (this.$permissionIntercept(this.$route.name)) return;
             let params = {
                 merchantId: this.userInfo.merchantId,
                 status: val ? 1 : 0
-            }
-            set_wait_online_open(params).then(res => {
-                this.$message.success()
-            }, (err) => {
-                this.waitSwitch = !val
-            })
+            };
+            set_wait_online_open(params).then(
+                (res) => {
+                    this.$message.success();
+                },
+                (err) => {
+                    this.waitSwitch = !val;
+                }
+            );
         },
         getPersonSize() {
-            this.screenWidth = document.body.clientWidth
+            this.screenWidth = document.body.clientWidth;
             get_wait_setting_party({
                 merchantId: this.userInfo.merchantId
             }).then((res) => {
                 if (res?.length) {
-                    this.peopleSet = res.map(item => {
-                        item.tableName = item.partyTypeName
-                        return item
-                    })
+                    this.peopleSet = res.map((item) => {
+                        item.tableName = item.partyTypeName;
+                        return item;
+                    });
                 }
-            })
+            });
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>

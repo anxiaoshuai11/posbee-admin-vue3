@@ -39,7 +39,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeControlSize = `
 <template>
@@ -81,7 +81,7 @@ export default {
   }),
 }
 </script>
-`
+`;
 
 export const codeMultiple = `
 <template>
@@ -122,7 +122,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeSize = `
 <template>
@@ -162,7 +162,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeStandard = `
 <template>
@@ -199,7 +199,7 @@ export default {
   },
 }
 </script>
-`
+`;
 
 export const codeStates = `
 <template>
@@ -237,4 +237,4 @@ export default {
   },
 }
 </script>
-`
+`;

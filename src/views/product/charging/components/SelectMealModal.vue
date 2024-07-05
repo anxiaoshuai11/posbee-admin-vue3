@@ -1,28 +1,12 @@
 <template>
-    <Modal
-        v-model="visible"
-        :title="$t('selectMeal')"
-        :cancel-text="$t('cancel')"
-        @confirm="confirm"
-        @cancel="close"
-        body-class="custom-modal-body"
-    >
+    <Modal v-model="visible" :title="$t('selectMeal')" :cancel-text="$t('cancel')" @confirm="confirm" @cancel="close" body-class="custom-modal-body">
         <div v-loading="loading">
             <!-- 搜索框 -->
-            <SelectSearchBox
-                v-model="searchText"
-                :placeholder="$t('placeholder.inputMealName')"
-                @keydownEnter="search"
-            ></SelectSearchBox>
+            <SelectSearchBox v-model="searchText" :placeholder="$t('placeholder.inputMealName')" @keydownEnter="search"></SelectSearchBox>
             <!-- 分类列表 -->
             <div class="d-flex">
                 <!-- <OptionList :list="groups" :checkedItems="menuList" :is-count="isCount" @click="optionClick" @change="optionChange"></OptionList> -->
-                <MenuGroup
-                    ref="menuGroup"
-                    :list="groups"
-                    :selectedList="menuList"
-                    @click="optionClick"
-                ></MenuGroup>
+                <MenuGroup ref="menuGroup" :list="groups" :selectedList="menuList" @click="optionClick"></MenuGroup>
                 <!-- 餐品列表 -->
                 <SelectableMealGrid
                     ref="SelectableMealGrid"
@@ -36,30 +20,22 @@
                 ></SelectableMealGrid>
             </div>
             <!-- 已勾选列表 -->
-            <SelectedItemsDisplay
-                :list="menuList"
-                @change="tableDataChange"
-                @empty="empty"
-            ></SelectedItemsDisplay>
+            <SelectedItemsDisplay :list="menuList" @change="tableDataChange" @empty="empty"></SelectedItemsDisplay>
         </div>
     </Modal>
 </template>
 
 <script>
-import SelectMealTable from "@/views/product/components/SelectMealTable.vue";
-import {
-    menu_others_list,
-    meal_others_change_list,
-    menu_others_menu_all_list,
-} from "@/api/modules/product";
-import { mapState } from "vuex";
-import { findMinMaxByKey } from "@/utils/tools";
-import SelectableMealGrid from "@/views/product/charging/components/SelectableMealGrid.vue";
-import MultiLevelCategoryGrid from "@/views/product/charging/components/MultiLevelCategoryGrid.vue";
-import SelectSearchBox from "@/views/printer/components/SelectSearchBox.vue";
-import SelectedItemsDisplay from "@/views/printer/components/SelectedItemsDisplay.vue";
-import OptionList from "@/views/product/charging/components/OptionList.vue";
-import MenuGroup from "@/views/product/charging/components/MenuGroup.vue";
+import SelectMealTable from '@/views/product/components/SelectMealTable.vue';
+import { menu_others_list, meal_others_change_list, menu_others_menu_all_list } from '@/api/modules/product';
+import { mapState } from 'vuex';
+import { findMinMaxByKey } from '@/utils/tools';
+import SelectableMealGrid from '@/views/product/charging/components/SelectableMealGrid.vue';
+import MultiLevelCategoryGrid from '@/views/product/charging/components/MultiLevelCategoryGrid.vue';
+import SelectSearchBox from '@/views/printer/components/SelectSearchBox.vue';
+import SelectedItemsDisplay from '@/views/printer/components/SelectedItemsDisplay.vue';
+import OptionList from '@/views/product/charging/components/OptionList.vue';
+import MenuGroup from '@/views/product/charging/components/MenuGroup.vue';
 
 export default {
     components: {
@@ -69,43 +45,43 @@ export default {
         MultiLevelCategoryGrid,
         SelectableMealGrid,
         SelectMealTable,
-        MenuGroup,
+        MenuGroup
     },
     props: {
         // 菜单类别 1 店内菜单 2 店内菜单LH 3 线上菜单 4 线上LH
         menuType: {
             type: Number,
-            default: 1,
+            default: 1
         },
         // 是否包含删除数据
         isContainDel: {
             type: Boolean,
-            default: false,
+            default: false
         },
         // 表格显示行
         tableColumns: {
             type: Array,
             default: function () {
                 return [
-                    { key: "check", label: "" },
-                    { key: "name", label: this.$t("mealName") },
+                    { key: 'check', label: '' },
+                    { key: 'name', label: this.$t('mealName') },
                     // { key: 'specification', label: this.$t('specification') },
-                    { key: "price", label: this.$t("cost") },
-                    { key: "paths", label: this.$t('menuOrGroupMembership') },
+                    { key: 'price', label: this.$t('cost') },
+                    { key: 'paths', label: this.$t('menuOrGroupMembership') }
                 ];
-            },
+            }
         },
         isCount: {
             type: Boolean,
-            default: false,
-        },
+            default: false
+        }
     },
     data() {
         return {
             visible: false,
             // 搜索框文字
-            searchText: "",
-            activeGroup: "all",
+            searchText: '',
+            activeGroup: 'all',
             // 菜单分组id
             menuId: null,
             groups: [],
@@ -118,23 +94,23 @@ export default {
             // 表格列表加载
             tableLoading: false,
             // 全部餐品列表
-            allMealList: [],
+            allMealList: []
         };
     },
     computed: {
-        ...mapState("user", ["merchantDetail"]),
+        ...mapState('user', ['merchantDetail']),
         showClearIcon() {
             return this.searchText.length;
         },
         // 价格的key
         priceKey() {
-            return this.menuType === 1 ? "price" : "priceLh";
-        },
+            return this.menuType === 1 ? 'price' : 'priceLh';
+        }
     },
     methods: {
         // 确认事件
         confirm() {
-            this.$emit("confirm", this.menuList);
+            this.$emit('confirm', this.menuList);
             this.close();
         },
         // 打开弹框
@@ -142,10 +118,7 @@ export default {
             this.loading = true;
             this.visible = true;
             try {
-                const [res1, res2] = await Promise.allSettled([
-                    this.getMenuOthersList(),
-                    this.getMealOthersChangeList(),
-                ]);
+                const [res1, res2] = await Promise.allSettled([this.getMenuOthersList(), this.getMealOthersChangeList()]);
                 // 保存全部餐品数据
                 this.allMealList = this.handleMeal(res2.value);
 
@@ -156,7 +129,7 @@ export default {
 
                     this.menuList = mealList.map((item) => ({
                         ...item,
-                        check: true,
+                        check: true
                     }));
                     // 处理已经勾选餐品的分类列表
                     this.menuList.forEach((item) => {
@@ -179,8 +152,8 @@ export default {
         close() {
             // 重置分组选中为全部
             this.$refs.menuGroup.resetActive();
-            this.menuId = null
-            this.searchText = "";
+            this.menuId = null;
+            this.searchText = '';
             this.visible = false;
         },
         // 获取分组列表数据
@@ -189,7 +162,7 @@ export default {
                 const data = {
                     menuType: this.menuType,
                     merchantId: this.merchantDetail.merchantId,
-                    isContainDel: this.isContainDel,
+                    isContainDel: this.isContainDel
                 };
                 return await menu_others_menu_all_list(data);
             } catch (error) {
@@ -204,10 +177,10 @@ export default {
                     mealName: this.searchText,
                     menuType: this.menuType,
                     merchantId: this.merchantDetail.merchantId,
-                    isContainDel: this.isContainDel,
+                    isContainDel: this.isContainDel
                 };
                 const res = await meal_others_change_list(data);
-                
+
                 this.meals = this.handleMeal(res);
                 return res;
             } catch (error) {
@@ -241,9 +214,7 @@ export default {
                 // 判断这次是全选还是取消全选
                 this.meals.forEach((item) => {
                     // 选中则添加进入map，取消选中就从map中删除
-                    check
-                        ? mealMap.set(item.id, item)
-                        : mealMap.delete(item.id);
+                    check ? mealMap.set(item.id, item) : mealMap.delete(item.id);
                 });
                 // 更新选中的餐品列表
                 this.menuList = Array.from(mealMap.values());
@@ -256,8 +227,7 @@ export default {
         handleMeal(meal) {
             return meal.map((item) => {
                 // 处理价格和规格
-                const { price, specification } =
-                    this.handlePriceAndSpecification(item, this.priceKey);
+                const { price, specification } = this.handlePriceAndSpecification(item, this.priceKey);
 
                 return {
                     ...item,
@@ -265,31 +235,21 @@ export default {
                     specification,
                     id: item.mealId,
                     check: true,
-                    paths: item.paths[0]?.join("/") ?? "",
+                    paths: item.paths[0]?.join('/') ?? ''
                 };
             });
         },
         // 处理价格和规格
         handlePriceAndSpecification(item, priceKey) {
-            let specification = item.mealSpecificationList
-                .map((spec) => spec.name)
-                .join("");
+            let specification = item.mealSpecificationList.map((spec) => spec.name).join('');
             // 如果只有一个规格，则直接使用单个规格的价格
-            let price = item.mealSpecificationList
-                .map((item) => `$${Number(item[priceKey]) / 100}`)
-                .join("");
+            let price = item.mealSpecificationList.map((item) => `$${Number(item[priceKey]) / 100}`).join('');
 
             if (item.mealSpecificationList.length > 1) {
                 // 如果有多个规格，则找出最小值和最大值的价格
-                const result = findMinMaxByKey(
-                    item.mealSpecificationList,
-                    priceKey
-                );
+                const result = findMinMaxByKey(item.mealSpecificationList, priceKey);
                 const sum = Number(result.min[priceKey]) / 100;
-                price = `$${this.langReplace(
-                    this.$t("priceStartingFrom"),
-                    String(sum)
-                )}`;
+                price = `$${this.langReplace(this.$t('priceStartingFrom'), String(sum))}`;
                 specification = `${result.min.name} ~ ${result.max.name}`;
             }
 
@@ -321,9 +281,7 @@ export default {
             this.groups.splice(index, 1, value);
             let menuIds = [];
             if (this.isChild(value)) {
-                menuIds = child
-                    ? child.map((item) => item.menuId)
-                    : value.childMenuList.map((item) => item.menuId);
+                menuIds = child ? child.map((item) => item.menuId) : value.childMenuList.map((item) => item.menuId);
             } else {
                 menuIds.push(value.menuId);
             }
@@ -341,19 +299,13 @@ export default {
             // 将分类id组成一个新的数组
             const filterIdArr = currentArr.map((item) => item.menuId);
             // 筛选出已选中列表中不是当前分类下的餐品
-            const filterCheck = this.menuList.filter(
-                (item) => !filterIdArr.includes(item.menuId)
-            );
+            const filterCheck = this.menuList.filter((item) => !filterIdArr.includes(item.menuId));
             // 合并筛选出的餐品并筛选出选中餐品
-            this.menuList = filterCheck
-                .concat(currentArr)
-                .filter((item) => item.check);
+            this.menuList = filterCheck.concat(currentArr).filter((item) => item.check);
         },
         // 更新分类选中
         updateGroups(list, changeItem) {
-            const menuIdList = list
-                .filter((item) => item.check)
-                .map((item) => item.menuId);
+            const menuIdList = list.filter((item) => item.check).map((item) => item.menuId);
             // 如果全部取消勾选
             if (menuIdList.length === 0) {
                 this.checkAllMeal(false, []);
@@ -366,44 +318,27 @@ export default {
                     // 处理子分组勾选状态
                     item.childMenuList = item.childMenuList.map((child) => {
                         // 改变项存在并且未匹配直接返回
-                        if (
-                            changeItem &&
-                            !this.changeItemIsMatching(changeItem, child)
-                        ) {
+                        if (changeItem && !this.changeItemIsMatching(changeItem, child)) {
                             return child;
                         }
 
-                        const num = menuIdList.filter(
-                            (menuId) => menuId === child.menuId
-                        ).length;
+                        const num = menuIdList.filter((menuId) => menuId === child.menuId).length;
                         child.check = num === child.mealNum;
-                        child.ind =
-                            !child.check && num > 0 && num < child.mealNum;
+                        child.ind = !child.check && num > 0 && num < child.mealNum;
 
                         return child;
                     });
 
                     // 根据子分组勾选状态处理父级的勾选状态
-                    item.check = item.childMenuList.every(
-                        (child) => child.check
-                    );
-                    item.ind =
-                        !item.check &&
-                        item.childMenuList.some(
-                            (item) => item.check || item.ind
-                        );
+                    item.check = item.childMenuList.every((child) => child.check);
+                    item.ind = !item.check && item.childMenuList.some((item) => item.check || item.ind);
                 } else {
-                    if (
-                        changeItem &&
-                        !this.changeItemIsMatching(changeItem, item)
-                    ) {
+                    if (changeItem && !this.changeItemIsMatching(changeItem, item)) {
                         return item;
                     }
 
                     // 没有子分组，直接处理父级勾选状态
-                    const num = menuIdList.filter(
-                        (menuId) => menuId === item.menuId
-                    ).length;
+                    const num = menuIdList.filter((menuId) => menuId === item.menuId).length;
                     // 更新选中状态
                     item.check = num === item.mealNum;
                     item.ind = !item.check && num > 0 && num < item.mealNum;
@@ -419,9 +354,7 @@ export default {
         // 餐品列表勾选发生改变
         tableDataChange(list, changeItem) {
             // 找到改变项在选中列表中的索引
-            const index = this.menuList.findIndex(
-                (item) => item.id === changeItem.id
-            );
+            const index = this.menuList.findIndex((item) => item.id === changeItem.id);
 
             // 找到相同的餐品就删除
             if (index !== -1) {
@@ -437,8 +370,8 @@ export default {
         // 是否有子级
         isChild(Object) {
             return Object.childMenuList && Object.childMenuList.length > 0;
-        },
-    },
+        }
+    }
 };
 </script>
 

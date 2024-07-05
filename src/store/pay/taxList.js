@@ -1,4 +1,3 @@
-
 /**
  *@author: K
  *@date: 2023-07/27 16:25:54
@@ -10,18 +9,16 @@ export default {
     state: {
         actionPopup: {
             visible: false,
-            taxType:'',
+            taxType: '',
             // 密码验证成功后返回的code
-            verifyCode: '',
-        },
+            verifyCode: ''
+        }
     },
     getters: {},
     mutations: {
         SET_ACTION_POPUP(state, actionPopup) {
-            state.actionPopup = actionPopup
+            state.actionPopup = actionPopup;
         }
     },
-    actions: {
-
-    },
-}
+    actions: {}
+};

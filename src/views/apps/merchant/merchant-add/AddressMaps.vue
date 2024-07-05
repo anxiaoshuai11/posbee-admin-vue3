@@ -1,11 +1,9 @@
 <template>
-    <Modal v-model="visible" size="lg" :title="$t('detailAddress')" @cancel="visible = false"
-        :confirm-text="$t('confirmBtn')" @confirm="handleConfirm">
+    <Modal v-model="visible" size="lg" :title="$t('detailAddress')" @cancel="visible = false" :confirm-text="$t('confirmBtn')" @confirm="handleConfirm">
         <b-row>
             <b-col cols="12">
                 <b-form-group :label="$t('detailAddress')" label-for="address">
-                    <GmapAutocomplete id="pac-input" @place_changed='setPlace' v-model="merAddress"
-                        pac-container="pac-container" @keyup.enter="onKeyup" :placeholder="$t('enterAddress')" />
+                    <GmapAutocomplete id="pac-input" @place_changed="setPlace" v-model="merAddress" pac-container="pac-container" @keyup.enter="onKeyup" :placeholder="$t('enterAddress')" />
                 </b-form-group>
             </b-col>
         </b-row>
@@ -16,11 +14,10 @@
                 </GmapMap>
             </b-col>
         </b-row>
-
     </Modal>
 </template>
 <script>
-import { gmapApi } from 'vue2-google-maps'
+import { gmapApi } from 'vue2-google-maps';
 
 export default {
     props: {
@@ -39,68 +36,63 @@ export default {
     },
     computed: {
         google: gmapApi,
-        merAddress:{
-            get(){
-                return this.address
+        merAddress: {
+            get() {
+                return this.address;
             },
-            set(v){}
+            set(v) {}
         }
     },
     watch: {
         visible(newVal) {
             if (newVal) {
                 setTimeout(() => {
-                    this.initMap()
+                    this.initMap();
                     if (this.address) {
-                        this.getGeocoder()
+                        this.getGeocoder();
                     }
                 }, 50);
-
             }
             if (!newVal) {
-                let pacContainer = document.getElementsByClassName('pac-container')
-                Object.values(pacContainer).forEach(el => {
-                    el.style.zIndex = '-999'
-                    el.style.display = 'none'
-                })
-                Object.assign(this.$data, this.$options.data())
+                let pacContainer = document.getElementsByClassName('pac-container');
+                Object.values(pacContainer).forEach((el) => {
+                    el.style.zIndex = '-999';
+                    el.style.display = 'none';
+                });
+                Object.assign(this.$data, this.$options.data());
             }
         }
     },
-    mounted() {
-
-
-    },
+    mounted() {},
     methods: {
         initMap() {
             const options = {
                 fields: ['formatted_address', 'geometry', 'name', 'address_components'],
                 strictBounds: false,
-                types: ["establisthment", 'geocode', "(cities)"]
-            }
-            this.$refs.mapRef.$mapPromise.then(map => {
+                types: ['establisthment', 'geocode', '(cities)']
+            };
+            this.$refs.mapRef.$mapPromise.then((map) => {
                 this.map = map;
-                const input = document.getElementById('pac-input')
+                const input = document.getElementById('pac-input');
                 setTimeout(() => {
                     input.addEventListener('input', function () {
-                        let pacContainer = document.getElementsByClassName('pac-container pac-logo')
-                        Object.values(pacContainer).forEach(el => {
-                            el.textContent === "" ? '' : el.style.zIndex = '10000'
-                        })
-
-                    })
+                        let pacContainer = document.getElementsByClassName('pac-container pac-logo');
+                        Object.values(pacContainer).forEach((el) => {
+                            el.textContent === '' ? '' : (el.style.zIndex = '10000');
+                        });
+                    });
                 }, 10);
-                const searchBox = new this.google.maps.places.SearchBox(input)
+                const searchBox = new this.google.maps.places.SearchBox(input);
                 searchBox.addListener('places_changed', () => {
                     const places = searchBox.getPlaces();
                     if (places.length == 0) {
                         return;
                     }
-                    this.currentPlace = places[0]
+                    this.currentPlace = places[0];
                     const marker = new this.google.maps.Marker({
                         map: this.map,
                         anchorPoint: new this.google.maps.Point(0, -29)
-                    })
+                    });
                     marker.setVisible(false);
 
                     places.forEach((place) => {
@@ -117,43 +109,38 @@ export default {
                         marker.setPosition(JSON.parse(JSON.stringify(place.geometry.location)));
                         marker.setVisible(true);
                     });
-
-                })
-
-            })
-
+                });
+            });
         },
         setPlace(place) {
-            this.currentPlace = place
+            this.currentPlace = place;
         },
         getGeocoder() {
-            let geocoder = new this.google.maps.Geocoder()
+            let geocoder = new this.google.maps.Geocoder();
             geocoder.geocode({ address: this.address }).then((response, status) => {
                 if (response) {
                     const marker = new this.google.maps.Marker({
                         map: this.map,
                         anchorPoint: new this.google.maps.Point(0, -29)
-                    })
+                    });
                     marker.setVisible(false);
                     this.map.setCenter(JSON.parse(JSON.stringify(response.results[0].geometry.location)));
                     this.map.setZoom(17);
                     marker.setPosition(JSON.parse(JSON.stringify(response.results[0].geometry.location)));
                     marker.setVisible(true);
                 }
-            })
+            });
         },
         handleConfirm() {
-            let input = document.getElementById('pac-input')
-            this.currentPlace = this.currentPlace ? this.currentPlace : input.value
-            this.$emit('handleConfirm', this.currentPlace)
+            let input = document.getElementById('pac-input');
+            this.currentPlace = this.currentPlace ? this.currentPlace : input.value;
+            this.$emit('handleConfirm', this.currentPlace);
         },
         onKeyup(val) {
-            this.initMap()
+            this.initMap();
         }
     }
-}
-
-
+};
 </script>
 <style lang="scss" scoped>
 #map {
@@ -166,7 +153,6 @@ export default {
     height: 3rem;
     outline: #0a0;
 }
-
 
 .pac-container {
     z-index: 10000 !important;

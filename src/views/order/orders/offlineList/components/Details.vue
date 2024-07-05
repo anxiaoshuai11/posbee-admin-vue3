@@ -1,13 +1,11 @@
 <template>
     <div class="detailModal">
         <LineTitle :title="$t('orderDetail')"></LineTitle>
-        <div>
-
-        </div>
+        <div></div>
         <div @submit.prevent class="mt-20 pl-40">
             <div class="attribute">
                 <div class="key-name">{{ $t('number') }}</div>
-                <div class="key-value">{{ orderInfo.orderNo ? orderInfo.orderNo : '-'}}</div>
+                <div class="key-value">{{ orderInfo.orderNo ? orderInfo.orderNo : '-' }}</div>
             </div>
             <div class="attribute">
                 <div class="key-name">{{ $t('eatWay') }}</div>
@@ -19,7 +17,7 @@
             </div>
             <div class="attribute">
                 <div class="key-name">{{ $t('tableNumber') }}</div>
-                <div class="key-value">{{ orderInfo.cardNum ? orderInfo.cardNum : '-'}}</div>
+                <div class="key-value">{{ orderInfo.cardNum ? orderInfo.cardNum : '-' }}</div>
             </div>
             <div class="attribute">
                 <div class="key-name">{{ $t('custmer') }}</div>
@@ -61,26 +59,24 @@
 
         <LineTitle :title="$t('mealDetails')"></LineTitle>
         <div class="table-thead mt-20">
-            <div class="th-td w-70">{{$t('index')}}</div>
-            <div class="th-td w-250">{{$t('dishName')}}</div>
-            <div class="th-td w-70">{{$t('amount')}}</div>
-            <div class="th-td w-70" v-if="!orderInfo.customerId">{{$t('unitPrice')}}</div>
-            <div class="th-td w-70" v-if="orderInfo.customerId">{{$t('totalPrice')}}</div>
-            <div class="th-td w-70" v-if="!orderInfo.customerId">{{$t('price')}}</div>
+            <div class="th-td w-70">{{ $t('index') }}</div>
+            <div class="th-td w-250">{{ $t('dishName') }}</div>
+            <div class="th-td w-70">{{ $t('amount') }}</div>
+            <div class="th-td w-70" v-if="!orderInfo.customerId">{{ $t('unitPrice') }}</div>
+            <div class="th-td w-70" v-if="orderInfo.customerId">{{ $t('totalPrice') }}</div>
+            <div class="th-td w-70" v-if="!orderInfo.customerId">{{ $t('price') }}</div>
         </div>
         <div class="my-1" v-for="(meal, index) in itemInfos" :key="index">
             <div class="d-flex justify-content-between">
                 <div class="w-70">{{ index + 1 }}</div>
                 <div class="w-250">
                     <div class="goods-name">{{ meal.goodsName }}</div>
-                    <div v-for="(item, index) in meal.attrItemNames" :key="index" class="mb-0 color999">
-                        +{{ item }}
-                    </div>
+                    <div v-for="(item, index) in meal.attrItemNames" :key="index" class="mb-0 color999">+{{ item }}</div>
                 </div>
                 <div class="w-70">{{ meal.quantity }}</div>
-                <div class="w-70" v-if="!orderInfo.customerId">${{meal.price}}</div>
-                <div class="th-td w-70" v-if="orderInfo.customerId">{{meal.price}}</div>
-                <div class="w-70" v-if="!orderInfo.customerId">${{meal.sumPrice}}</div>
+                <div class="w-70" v-if="!orderInfo.customerId">${{ meal.price }}</div>
+                <div class="th-td w-70" v-if="orderInfo.customerId">{{ meal.price }}</div>
+                <div class="w-70" v-if="!orderInfo.customerId">${{ meal.sumPrice }}</div>
             </div>
         </div>
         <div class="line mt-1"></div>
@@ -116,7 +112,7 @@
                             </b-tr>
                             <b-tr>
                                 <b-td class="text-right">{{ this.$t('total') }}</b-td>
-                                <b-td class="text-right">{{ subTotalInfo.price ? `$${subTotalInfo.price}` :  '-'}}</b-td>
+                                <b-td class="text-right">{{ subTotalInfo.price ? `$${subTotalInfo.price}` : '-' }}</b-td>
                             </b-tr>
                         </b-table-simple>
                     </b-col>
@@ -126,22 +122,22 @@
     </div>
 </template>
 <script>
-import { orderAllStatus } from '@/mixins/offlineOrderStatus'
-import { formatAMPM, dateFormate } from '@/utils/time'
+import { orderAllStatus } from '@/mixins/offlineOrderStatus';
+import { formatAMPM, dateFormate } from '@/utils/time';
 
 export default {
     props: {
         itemInfos: {
             type: Object,
-            dafault: () => { }
+            dafault: () => {}
         },
         orderInfo: {
             type: Object,
-            dafault: () => { }
+            dafault: () => {}
         },
         subTotalInfo: {
             type: Object,
-            dafault: () => { }
+            dafault: () => {}
         },
         colsMd: {
             type: [Number, String],
@@ -154,13 +150,13 @@ export default {
     },
     methods: {
         setCreatTime(terminalCreatedAt) {
-            if (!terminalCreatedAt) return '-'
-            const hhss = formatAMPM(new Date(terminalCreatedAt).getTime(), "hh:mm:ss am/pm")
-            const year = dateFormate(new Date(terminalCreatedAt).getTime(), "yyyy-MM-dd")
-            return `${year} ${hhss}`
-        },
+            if (!terminalCreatedAt) return '-';
+            const hhss = formatAMPM(new Date(terminalCreatedAt).getTime(), 'hh:mm:ss am/pm');
+            const year = dateFormate(new Date(terminalCreatedAt).getTime(), 'yyyy-MM-dd');
+            return `${year} ${hhss}`;
+        }
     }
-}
+};
 </script>
 
 <style lang="scss" scoped>

@@ -1,23 +1,22 @@
-
 // 全局修改移动端vant样式
-.van-picker__toolbar{
-    border-bottom: #EBEBEB 1px solid;
+.van-picker__toolbar {
+    border-bottom: #ebebeb 1px solid;
     height: 4.6667rem;
-  }
-  .van-picker__cancel{
+}
+.van-picker__cancel {
     color: #333333;
     font-size: 1.1667rem;
-  }
-  .van-picker__confirm{
-    color: #695AFF;
+}
+.van-picker__confirm {
+    color: #695aff;
     font-weight: bold;
     font-size: 1.1667rem;
-  }
-  .van-picker-column__item{
+}
+.van-picker-column__item {
     font-size: 1.1667rem;
-    color: rgba(0,0,0,0.26);
+    color: rgba(0, 0, 0, 0.26);
     font-weight: 500;
-  }
-  .van-picker-column__item--selected{
+}
+.van-picker-column__item--selected {
     color: #333333;
-  }
+}

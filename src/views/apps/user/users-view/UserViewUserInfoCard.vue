@@ -5,8 +5,7 @@
             <b-row class="mt-1">
                 <b-col cols="12" xl="12">
                     <div class="d-flex justify-content-start">
-                        <PUpload :limit="1" :fileList.sync="userData.headImg" cropper autoUpload
-                            @autoUpload="handleAutoLoad" />
+                        <PUpload :limit="1" :fileList.sync="userData.headImg" cropper autoUpload @autoUpload="handleAutoLoad" />
                         <div class="d-flex flex-column ml-3">
                             <div class="mb-1">
                                 <h4 class="mb-1 font-weight-bolder">
@@ -53,8 +52,7 @@
                                 <span class="font-weight-bolder">{{ $t('tags') }}</span>
                             </th>
                             <td class="pb-50">
-                                <b-badge v-for="(item, index) in userData.userTagVOList" :key="index"
-                                    :style="`background-color:${item.color}`" class="mr-1">
+                                <b-badge v-for="(item, index) in userData.userTagVOList" :key="index" :style="`background-color:${item.color}`" class="mr-1">
                                     {{ item.tag }}
                                 </b-badge>
                             </td>
@@ -92,7 +90,6 @@
                                 {{ utc2currTime(userData.lastAct) }}
                             </td>
                         </tr>
-
                     </table>
                 </b-col>
             </b-row>
@@ -108,25 +105,23 @@
                 </b-col>
             </b-row>
             <div v-show="tableVisible">
-                <b-table class="visit-times-table" striped hover :fields="tableColumns" :items="tableData" primary-key="id"
-                    show-empty :empty-text="$t('tableNoData')"></b-table>
+                <b-table class="visit-times-table" striped hover :fields="tableColumns" :items="tableData" primary-key="id" show-empty :empty-text="$t('tableNoData')"></b-table>
                 <!-- Pagination -->
                 <Pagination :tableData="tableData" :totalRows="total" @pagination="getVisitTimeListAjax" />
             </div>
         </div>
 
         <UserEditModal ref="editCustomerModal" :updateId="updateId"></UserEditModal>
-
     </div>
 </template>
 
 <script>
-import UserEditModal from "../users-edit/UsersEdit.vue"
-import { avatarText } from '@core/utils/filter'
-import useUsersList from '../users-list/useUsersList'
-import { mapState, mapActions } from 'vuex'
-import { updateUserAvatar } from '@/api/modules/customer'
-import { formatAMPM } from '@/utils/time'
+import UserEditModal from '../users-edit/UsersEdit.vue';
+import { avatarText } from '@core/utils/filter';
+import useUsersList from '../users-list/useUsersList';
+import { mapState, mapActions } from 'vuex';
+import { updateUserAvatar } from '@/api/modules/customer';
+import { formatAMPM } from '@/utils/time';
 export default {
     components: {
         UserEditModal
@@ -134,7 +129,7 @@ export default {
     props: {
         userData: {
             type: Object,
-            required: true,
+            required: true
         },
         categoryArr: {
             type: Array,
@@ -145,45 +140,45 @@ export default {
     computed: {
         ...mapState('user', ['visitTimeObj', 'merchantDetail']),
         tableData() {
-            return this.visitTimeObj?.list || []
+            return this.visitTimeObj?.list || [];
         },
         total() {
-            return this.visitTimeObj?.total || 0
+            return this.visitTimeObj?.total || 0;
         }
     },
     methods: {
         ...mapActions('user', ['getVisitTimeList']),
         //显示visit Times列表
         getVisitTimeListAjax(val = {}) {
-            let pagination = val || { pageNum: 1, pageSize: 5 }
-            const { userInfo } = this.$store.state.user
+            let pagination = val || { pageNum: 1, pageSize: 5 };
+            const { userInfo } = this.$store.state.user;
             this.getVisitTimeList({
                 ...pagination,
                 userId: this.userData.id,
                 merchantId: userInfo.merchantId
             }).then(() => {
-                this.tableVisible = true
-            })
+                this.tableVisible = true;
+            });
         },
         handleEditUser(id) {
-            this.updateId = id
-            this.$refs.editCustomerModal.getCustomerDetail(id)
-            this.$refs.editCustomerModal.visible = true
+            this.updateId = id;
+            this.$refs.editCustomerModal.getCustomerDetail(id);
+            this.$refs.editCustomerModal.visible = true;
         },
         handleAutoLoad(val) {
             let data = {
                 headImg: this.userData.headImg[0].url,
                 merchantId: this.merchantDetail.merchantId,
                 userId: this.userData.id
-            }
-            updateUserAvatar(data).then(res => {
-                this.$message.success()
-            })
+            };
+            updateUserAvatar(data).then((res) => {
+                this.$message.success();
+            });
         },
         utc2currTime(timestr) {
-            if (!timestr) return ''
-            const date = typeof timestr === 'number' ? Number(timestr) : Date(timestr.replace(/-/g, '/')).getTime()
-            return formatAMPM(date, 'MM/dd/yyyy hh:mm AM/PM')
+            if (!timestr) return '';
+            const date = typeof timestr === 'number' ? Number(timestr) : Date(timestr.replace(/-/g, '/')).getTime();
+            return formatAMPM(date, 'MM/dd/yyyy hh:mm AM/PM');
             // return (timestr) => {
             //     if (!timestr) return ''
             //     const date =
@@ -195,7 +190,7 @@ export default {
             //         dateStyle: 'medium',
             //     }).format(new Date(date + timeZone * 60 * 60 * 1000))
             // }
-        },
+        }
         // selectLable(tag, data) { 根据id返回name
         //         for (let i = 0; i < data.length; i++) {
         //             if (data[i].tagId == tag) {
@@ -208,7 +203,6 @@ export default {
         //             }
         //         }
         // }
-
 
         // startChat() {   //聊天跳转  本期不需要
         //     const contact = {
@@ -230,7 +224,7 @@ export default {
         // },
     },
     setup() {
-        const { resolveUserRoleVariant } = useUsersList()
+        const { resolveUserRoleVariant } = useUsersList();
         return {
             avatarText,
             resolveUserRoleVariant,
@@ -238,7 +232,7 @@ export default {
             tableVisible: false,
             tableColumns: [],
             updateId: null
-        }
+        };
     },
     mounted() {
         this.tableColumns = [
@@ -253,10 +247,10 @@ export default {
             //Start Time
             { key: 'startTime', label: this.$t('startTime') },
             // 活跃次数
-            { key: 'visitNum', label: this.$t('activeNums') },
-        ]
+            { key: 'visitNum', label: this.$t('activeNums') }
+        ];
     }
-}
+};
 </script>
 
 <style lang="scss" scoped>

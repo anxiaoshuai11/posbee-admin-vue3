@@ -4,8 +4,7 @@
             <b-col lg="12" md="12" sm="12">
                 <b-table :items="infoData.failedData" :fields="tableColumns" class="ws-noWrp">
                     <template #cell(reason)="{ item }">
-                        <div v-text="item.reason" class="reasonWrp">
-                        </div>
+                        <div v-text="item.reason" class="reasonWrp"></div>
                     </template>
                 </b-table>
             </b-col>
@@ -17,7 +16,7 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState } from 'vuex';
 export default {
     data() {
         return {
@@ -26,25 +25,24 @@ export default {
                 { key: 'username', label: '客户名称' },
                 { key: 'mobile', label: '手机号码' },
                 { key: 'email', label: '邮箱' },
-                { key: 'reason', label: '失败原因' },
+                { key: 'reason', label: '失败原因' }
             ],
             infodata: []
-        }
+        };
     },
     computed: {
-        ...mapState('user', ['infoData']),
+        ...mapState('user', ['infoData'])
     },
     methods: {
         closeModal() {
-            this.$emit('closeModal')
+            this.$emit('closeModal');
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss" scoped>
-.reasonWrp{
-    white-space:pre-wrap
+.reasonWrp {
+    white-space: pre-wrap;
 }
 </style>

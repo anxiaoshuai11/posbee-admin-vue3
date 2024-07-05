@@ -2,11 +2,11 @@
     <div>
         <div class="header d-flex mb-20 pl-20">
             <!--人数规模名称-->
-            <div class="w-lg-120">{{ $t("namePopulationSize") }}</div>
+            <div class="w-lg-120">{{ $t('namePopulationSize') }}</div>
             <!--规模前缀-->
-            <div class="w-lg-120 ml-lg-48 ml-md-32">{{ $t("scalePrefix") }}</div>
+            <div class="w-lg-120 ml-lg-48 ml-md-32">{{ $t('scalePrefix') }}</div>
             <!--人数范围-->
-            <div class="ml-lg-48 ml-md-32">{{ $t("numberRange") }}</div>
+            <div class="ml-lg-48 ml-md-32">{{ $t('numberRange') }}</div>
         </div>
         <validation-observer ref="partyForm" #default="{ invalid }">
             <div class="setWrp" v-for="(item, index) in peopleArr" :key="index">
@@ -16,8 +16,7 @@
                         <div>
                             <validation-provider #default="{ errors }" :name="$t('namePopulationSize')" rules="max:10">
                                 <!--人数规模名称-->
-                                <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.tableName"
-                                    :placeholder="$t('namePopulationSize')" />
+                                <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.tableName" :placeholder="$t('namePopulationSize')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </div>
@@ -25,112 +24,106 @@
                         <div class="ml-lg-48 ml-md-32">
                             <validation-provider #default="{ errors }" :name="$t('scalePrefix')" rules="max:10">
                                 <!--规模前缀-->
-                                <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.serialName"
-                                    :placeholder="$t('scalePrefix')" />
+                                <b-form-input type="text" class="w-lg-120 w-md-98" v-model="item.serialName" :placeholder="$t('scalePrefix')" />
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </div>
                         <!--人数范围-->
                         <div class="d-flex align-items-center ml-lg-48 ml-md-32">
                             <!--人数范围-->
-                            <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.minNum"
-                                :placeholder="$t('numberRange')" min="0" />
+                            <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.minNum" :placeholder="$t('numberRange')" min="0" />
                             <span class="pl-16 pr-16">—</span>
                             <!--人数范围-->
-                            <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.maxNum"
-                                :placeholder="$t('numberRange')" min="0" />
+                            <b-form-input type="number" class="w-lg-120 w-md-98 font13" v-model="item.maxNum" :placeholder="$t('numberRange')" min="0" />
                         </div>
                         <!--删除-->
-                        <b-button class="p-0 ml-40" variant="flat-danger" @click="deleteScaleFun(index)">{{ $t("delete")
-                        }}</b-button>
+                        <b-button class="p-0 ml-40" variant="flat-danger" @click="deleteScaleFun(index)">{{ $t('delete') }}</b-button>
                     </div>
                 </div>
             </div>
         </validation-observer>
         <div class="mt-20">
             <!--新增规模-->
-            <b-button class="p-0" variant="flat-primary" @click="addScaleFun">+ {{ $t("newScale") }}</b-button>
+            <b-button class="p-0" variant="flat-primary" @click="addScaleFun">+ {{ $t('newScale') }}</b-button>
         </div>
         <div class="mt-40">
             <!--保存-->
-            <b-button class="w-94" variant="primary" @click="saveBtn">{{
-                $t("save")
-            }}</b-button>
+            <b-button class="w-94" variant="primary" @click="saveBtn">{{ $t('save') }}</b-button>
         </div>
     </div>
 </template>
 
 <script>
-import { wait_setting_party } from "@/api/modules/wait";
-import { mapState } from "vuex";
-import error from "@/views/pages/miscellaneous/Error.vue";
+import { wait_setting_party } from '@/api/modules/wait';
+import { mapState } from 'vuex';
+import error from '@/views/pages/miscellaneous/Error.vue';
 export default {
     props: {
         peopleSet: {
             type: Array,
-            default: () => [],
-        },
+            default: () => []
+        }
     },
     data() {
         return {
-            peopleArr: [],
+            peopleArr: []
         };
     },
     computed: {
-        ...mapState("user", ["userInfo"]),
+        ...mapState('user', ['userInfo'])
     },
     watch: {
         peopleSet: {
             handler(newVal) {
                 this.peopleArr = JSON.parse(JSON.stringify(newVal));
             },
-            immediate: true,
-        },
+            immediate: true
+        }
     },
     methods: {
         addScaleFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
             const { peopleArr } = this;
             let obj = {
-                tableName: "",
-                serialName: "",
-                minNum: "",
-                maxNum: "",
+                tableName: '',
+                serialName: '',
+                minNum: '',
+                maxNum: ''
             };
             if (this.peopleArr.length > 0) {
                 let lastObj = this.peopleArr[peopleArr.length - 1];
-                obj.minNum = Number(lastObj.maxNum) ? Number(lastObj.maxNum) + 1 : "";
+                obj.minNum = Number(lastObj.maxNum) ? Number(lastObj.maxNum) + 1 : '';
             }
             this.peopleArr.push(obj);
         },
         deleteScaleFun(index) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.$bus.$emit("confirmModal", {
+            this.$bus.$emit('confirmModal', {
                 visible: true,
-                content: this.$t("confirm.deleteNumberRange"),
+                content: this.$t('confirm.deleteNumberRange'),
                 confirmCallback: ({ hideModal }) => {
                     this.peopleArr = this.peopleArr.filter((item, i) => index !== i);
                     hideModal();
-                },
+                }
             });
         },
         checkFrom() {
             return new Promise((resolve, reject) => {
                 let error = {
                     check: true,
-                    msg: "",
+                    msg: ''
                 };
                 error.check = this.peopleArr.every((item) => {
-                    if (item.minNum === null || item.minNum === "") {
-                        error.msg = this.langReplace(this.$t('peopleRangeErrorText1'), item.tableName)
+                    if (item.minNum === null || item.minNum === '') {
+                        error.msg = this.langReplace(this.$t('peopleRangeErrorText1'), item.tableName);
                         return false;
                     }
                     if (item.maxNum < 0 || item.minNum < 0) {
-                        error.msg = this.langReplace(this.$t('peopleRangeErrorText2'), item.tableName)
+                        error.msg = this.langReplace(this.$t('peopleRangeErrorText2'), item.tableName);
                         return false;
                     }
-                    if (item.maxNum && item.maxNum < item.minNum || item.maxNum === item.minNum) {
-                        error.msg = this.langReplace(this.$t('peopleRangeErrorText3'), item.tableName)
+                    if ((item.maxNum && item.maxNum < item.minNum) || item.maxNum === item.minNum) {
+                        error.msg = this.langReplace(this.$t('peopleRangeErrorText3'), item.tableName);
                         return false;
                     }
                     return true;
@@ -147,11 +140,11 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$refs.partyForm.validate().then((success) => {
                 if (!success) {
-                    return
+                    return;
                 }
                 let params = {
                     merchantId: this.userInfo.merchantId,
-                    partyTypeList: [...this.peopleArr],
+                    partyTypeList: [...this.peopleArr]
                 };
                 this.checkFrom()
                     .then((res) => {
@@ -160,12 +153,11 @@ export default {
                         });
                     })
                     .catch((error) => {
-                        console.log("人数范围校验失败", error);
+                        console.log('人数范围校验失败', error);
                     });
-            })
-
-        },
-    },
+            });
+        }
+    }
 };
 </script>
 
@@ -185,7 +177,7 @@ export default {
     border-radius: 0.28rem;
 }
 
-.setWrp~.setWrp {
+.setWrp ~ .setWrp {
     margin-top: 1.42rem;
 }
 

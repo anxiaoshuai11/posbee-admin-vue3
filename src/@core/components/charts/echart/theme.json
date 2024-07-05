@@ -1,10 +1,5 @@
 {
-    "color": [
-        "#826AF9",
-        "#9F87FF",
-        "#D2B0FF",
-        "#F8D3FF"
-    ],
+    "color": ["#826AF9", "#9F87FF", "#D2B0FF", "#F8D3FF"],
     "backgroundColor": "rgba(0,0,0,0)",
     "textStyle": {},
     "title": {
@@ -168,11 +163,7 @@
         "symbolSize": "10",
         "symbol": "emptyCircle",
         "smooth": true,
-        "color": [
-            "#4ea397",
-            "#22c3aa",
-            "#7bd9a5"
-        ],
+        "color": ["#4ea397", "#22c3aa", "#7bd9a5"],
         "label": {
             "normal": {
                 "textStyle": {
@@ -255,18 +246,13 @@
         "splitLine": {
             "show": true,
             "lineStyle": {
-                "color": [
-                    "#eeeeee"
-                ]
+                "color": ["#eeeeee"]
             }
         },
         "splitArea": {
             "show": false,
             "areaStyle": {
-                "color": [
-                    "rgba(250,250,250,0.3)",
-                    "rgba(200,200,200,0.3)"
-                ]
+                "color": ["rgba(250,250,250,0.3)", "rgba(200,200,200,0.3)"]
             }
         }
     },
@@ -292,18 +278,13 @@
         "splitLine": {
             "show": true,
             "lineStyle": {
-                "color": [
-                    "#eeeeee"
-                ]
+                "color": ["#eeeeee"]
             }
         },
         "splitArea": {
             "show": false,
             "areaStyle": {
-                "color": [
-                    "rgba(250,250,250,0.3)",
-                    "rgba(200,200,200,0.3)"
-                ]
+                "color": ["rgba(250,250,250,0.3)", "rgba(200,200,200,0.3)"]
             }
         }
     },
@@ -329,18 +310,13 @@
         "splitLine": {
             "show": true,
             "lineStyle": {
-                "color": [
-                    "#eeeeee"
-                ]
+                "color": ["#eeeeee"]
             }
         },
         "splitArea": {
             "show": false,
             "areaStyle": {
-                "color": [
-                    "rgba(250,250,250,0.3)",
-                    "rgba(200,200,200,0.3)"
-                ]
+                "color": ["rgba(250,250,250,0.3)", "rgba(200,200,200,0.3)"]
             }
         }
     },
@@ -366,18 +342,13 @@
         "splitLine": {
             "show": true,
             "lineStyle": {
-                "color": [
-                    "#eeeeee"
-                ]
+                "color": ["#eeeeee"]
             }
         },
         "splitArea": {
             "show": false,
             "areaStyle": {
-                "color": [
-                    "rgba(250,250,250,0.3)",
-                    "rgba(200,200,200,0.3)"
-                ]
+                "color": ["rgba(250,250,250,0.3)", "rgba(200,200,200,0.3)"]
             }
         }
     },
@@ -442,11 +413,7 @@
         }
     },
     "visualMap": {
-        "color": [
-            "#d0648a",
-            "#22c3aa",
-            "rgba(123,217,165,0.2)"
-        ]
+        "color": ["#d0648a", "#22c3aa", "rgba(123,217,165,0.2)"]
     },
     "dataZoom": {
         "backgroundColor": "#fff",

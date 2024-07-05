@@ -31,72 +31,72 @@ Vue.use(VueRouter);
 const noAuthRoute = ['auth-login', 'auth-register', 'auth-forgot-password'];
 
 const routes = [
-  { path: '/', redirect: { name: 'home' } },
-  ...apps,
-  ...dashboard,
-  ...formsTable,
-  ...pages,
-  // 主页
-  ...home,
-  // 等位和预约
-  ...waitPre,
-  //订单
-  ...order,
-  //营销
-  ...marketing,
-  // 支付
-  ...pay,
-  // 系统管理
-  ...system,
-  ...customer,
-  ...product,
-  ...report,
-  ...printer,
-  ...coupon,
-  ...organization,
-  {
-    path: '*',
-    redirect: 'error-404'
-  }
+    { path: '/', redirect: { name: 'home' } },
+    ...apps,
+    ...dashboard,
+    ...formsTable,
+    ...pages,
+    // 主页
+    ...home,
+    // 等位和预约
+    ...waitPre,
+    //订单
+    ...order,
+    //营销
+    ...marketing,
+    // 支付
+    ...pay,
+    // 系统管理
+    ...system,
+    ...customer,
+    ...product,
+    ...report,
+    ...printer,
+    ...coupon,
+    ...organization,
+    {
+        path: '*',
+        redirect: 'error-404'
+    }
 ];
 
 const router = new VueRouter({
-  mode: 'hash',
-  base: './',
-  scrollBehavior() {
-    return { x: 0, y: 0 };
-  },
-  routes: routes
+    mode: 'hash',
+    base: './',
+    scrollBehavior() {
+        return { x: 0, y: 0 };
+    },
+    routes: routes
 });
 
 router.beforeEach((to, _, next) => {
-  const { user } = store.state;
+    const { user } = store.state;
 
-  if (noAuthRoute.includes(to.name)) {
-    next();
-  } else if (user.userInfo) {
-    // 没有token，没有visitToken，并且不在登录页面，则回到登录页面
-    if (!user.userInfo.token && !user.visitToken && to.name !== 'auth-login') {
-      next({ name: 'auth-login' });
-    }
-    if (!user.userInfo.merchantId && to.name !== 'apps-merchant-add') {
-      next({ name: 'apps-merchant-add' });
+    if (noAuthRoute.includes(to.name)) {
+        next();
+    } else if (user.userInfo) {
+        // 没有token，没有visitToken，并且不在登录页面，则回到登录页面
+        if (!user.userInfo.token && !user.visitToken && to.name !== 'auth-login') {
+            next({ name: 'auth-login' });
+        }
+        if (!user.userInfo.merchantId && to.name !== 'apps-merchant-add') {
+            next({ name: 'apps-merchant-add' });
+        } else {
+            next();
+        }
     } else {
-      next();
+        next({ name: 'auth-login' });
     }
-  } else {
-    next({ name: 'auth-login' });
-  }
 });
 
 // ? For splash screen
 // Remove afterEach hook if you are not using splash screen
 router.afterEach(() => {
-  // Remove initial loading
-  const appLoading = document.getElementById('loading-bg');
-  if (appLoading) {
-    appLoading.style.display = 'none';
-  }
+    // Remove initial loading
+    const appLoading = document.getElementById('loading-bg');
+    if (appLoading) {
+        appLoading.style.display = 'none';
+    }
 });
 
 export default router;

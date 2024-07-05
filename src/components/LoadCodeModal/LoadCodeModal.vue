@@ -5,15 +5,15 @@
             <div id="qrcode-download" class="code-download"></div>
         </div>
         <div class="footer">
-            <el-button @click="downLoadQR">{{$t('codeDownload')}}</el-button>
+            <el-button @click="downLoadQR">{{ $t('codeDownload') }}</el-button>
         </div>
     </el-dialog>
 </template>
 
 <script>
-import QRCode from "qrcodejs2";
-import { mapState } from "vuex";
-import { domainNameList } from '@/dictionary/domain'
+import QRCode from 'qrcodejs2';
+import { mapState } from 'vuex';
+import { domainNameList } from '@/dictionary/domain';
 export default {
     props: {
         url: {
@@ -26,35 +26,35 @@ export default {
             visible: false,
             url: '',
             qrcode: null
-        }
+        };
     },
     computed: {
-        ...mapState("user", ["merchantDetail"]),
+        ...mapState('user', ['merchantDetail'])
     },
     watch: {
         visible: {
             handler(newVal) {
                 if (newVal) {
                     this.$nextTick(() => {
-                        this.getCode()
-                    })
+                        this.getCode();
+                    });
                 }
             }
         }
     },
     mounted() {
-        let base = 'https://www.fronteats.com'
+        let base = 'https://www.fronteats.com';
         if (process.env.NODE_ENV !== 'production') {
-            let obj = domainNameList.find(item => item.env === process.env.NODE_ENV)
+            let obj = domainNameList.find((item) => item.env === process.env.NODE_ENV);
             if (obj) {
-                base = obj.origin
+                base = obj.origin;
             }
         }
         this.url = `${base}/product/pos/home/home?mid=${this.merchantDetail.mid}`;
     },
     methods: {
         getCode() {
-            if (this.qrcode) return
+            if (this.qrcode) return;
             this.qrcode = new QRCode(document.getElementById('qrcode'), {
                 text: this.url,
                 width: 200,
@@ -71,17 +71,17 @@ export default {
             });
         },
         downLoadQR() {
-            const qrcode = document.getElementById('qrcode-download')
-            const canvas = qrcode.querySelector('canvas')
-            const imgUrl = canvas.toDataURL('image/jpeg', 1.0)
-            const a = document.createElement('a')
-            a.href = imgUrl
-            a.download = `${this.merchantDetail.merchantName}(Online).png`
-            a.click()
-            this.visible = false
+            const qrcode = document.getElementById('qrcode-download');
+            const canvas = qrcode.querySelector('canvas');
+            const imgUrl = canvas.toDataURL('image/jpeg', 1.0);
+            const a = document.createElement('a');
+            a.href = imgUrl;
+            a.download = `${this.merchantDetail.merchantName}(Online).png`;
+            a.click();
+            this.visible = false;
         }
     }
-}
+};
 </script>
 
 <style lang="scss" scoped>

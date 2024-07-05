@@ -1,12 +1,12 @@
-import request from '../index'
+import request from '../index';
 
 //获取销售报表概览 /report/sale/overview
 export function report_sale_overview(data) {
     return request({
         url: 'report/sale/overview',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //导出销售报表概览 /report/export/overview
@@ -16,7 +16,7 @@ export function export_report_overview(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //获取就餐方式-报表 /report/sale/order/type
@@ -24,8 +24,8 @@ export function report_sale_order_type(data) {
     return request({
         url: 'report/sale/order/type',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //获取支付方式-报表 /report/sale/pay
@@ -33,8 +33,8 @@ export function report_sale_pay(data) {
     return request({
         url: 'report/sale/pay',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //获取信用卡类型-报表 /report/sale/card
@@ -42,8 +42,8 @@ export function report_sale_card(data) {
     return request({
         url: 'report/sale/card',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //获取积分-报表 /report/sale/point
@@ -51,16 +51,16 @@ export function report_sale_point(data) {
     return request({
         url: 'report/sale/point',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 export function report_sale_coupon(data) {
     return request({
         url: 'report/sale/coupon',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //获取税-报表 /report/sale/tax
@@ -68,8 +68,8 @@ export function report_sale_tax(data) {
     return request({
         url: 'report/sale/tax',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //获取餐品TOP10-报表 /report/sale/meal/ten
@@ -77,8 +77,8 @@ export function report_sale_meal(data) {
     return request({
         url: 'report/sale/meal/ten',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //获取口味加料库TOP10-报表 /report/sale/modifier/ten
@@ -86,8 +86,8 @@ export function report_sale_modifier(data) {
     return request({
         url: 'report/sale/modifier/ten',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //获取口味加料库TOP10-菜单排行榜 /report/sale/modifier/analysis
@@ -95,8 +95,8 @@ export function report_sale_modifier_analysis(data) {
     return request({
         url: 'report/sale/modifier/analysis',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //获取销售分类TOP10-报表 /report/sale/class/ten
@@ -104,8 +104,8 @@ export function report_sale_class(data) {
     return request({
         url: 'report/sale/class/ten',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //导出销售图表 /report/export/sale/chart
@@ -115,7 +115,7 @@ export function export_report_sale_chart(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //获取销售图表 /report/sale/chart
@@ -123,8 +123,8 @@ export function report_sale_chart(data) {
     return request({
         url: 'report/sale/chart',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //导出菜单排行榜 /report/export/menu/rank
@@ -134,7 +134,7 @@ export function export_report_menu_rank(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //餐品订单明细 /report/meal/info
@@ -142,8 +142,8 @@ export function report_meal_info(params) {
     return request({
         url: `report/meal/info`,
         method: 'get',
-        params,
-    })
+        params
+    });
 }
 
 //导出餐品订单明细 /report/export/single/meal/analysis
@@ -153,7 +153,7 @@ export function export_report_meal_info(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //口味加料订单明细 /report/modifier/single
@@ -161,8 +161,8 @@ export function report_taste_info(params) {
     return request({
         url: `report/modifier/single`,
         method: 'get',
-        params,
-    })
+        params
+    });
 }
 
 //导出口味加料订单明细 /report/export/single/modifier/analysis
@@ -172,7 +172,7 @@ export function export_report_taste_info(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //获取菜单分析-餐品 /report/sale/meal/list
@@ -180,8 +180,8 @@ export function report_sale_meal_list(data) {
     return request({
         url: 'report/sale/meal/list',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //导出菜单分析-餐品 /report/export/meal/analysis
@@ -191,7 +191,7 @@ export function export_report_meal_analysis(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //导出菜单分析-口味加料 /report/export/modifier/analysis
@@ -201,7 +201,7 @@ export function export_report_taste_analysis(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //获取菜单分析-口味加料 /report/modifier/analysis
@@ -209,10 +209,9 @@ export function report_sale_taste_list(data) {
     return request({
         url: 'report/modifier/analysis',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
-
 
 //导出菜单分析-销售分类 /report/export/sale/class
 export function export_report_sale_class_analysis(params) {
@@ -221,7 +220,7 @@ export function export_report_sale_class_analysis(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //获取菜单分析-销售分类 /report/sale/class/analysis
@@ -229,8 +228,8 @@ export function report_sale_class_list(data) {
     return request({
         url: 'report/sale/class/analysis',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //导出支付分析-支付方式 /report/export/pay/type
@@ -240,7 +239,7 @@ export function export_report_pay_type(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //获取支付分析-支付方式 /report/pay
@@ -248,8 +247,8 @@ export function report_pay(data) {
     return request({
         url: 'report/pay',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //导出支付分析-信用卡报告 /report/export/card/type
@@ -259,7 +258,7 @@ export function export_report_card_type(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //获取支付分析-信用卡报告 /report/card
@@ -267,8 +266,8 @@ export function report_card(data) {
     return request({
         url: 'report/card',
         method: 'post',
-        data,
-    })
+        data
+    });
 }
 
 //导出支付分析-客户信用卡报告 /report/export/customer/rank
@@ -278,7 +277,7 @@ export function export_report_customer_card(params) {
         method: 'get',
         params,
         responseType: 'blob'
-    })
+    });
 }
 
 //获取支付分析-客户信用卡报告 /report/card/fifty
@@ -287,7 +286,7 @@ export function report_customer_card(params) {
         url: `report/card/fifty`,
         method: 'get',
         params
-    })
+    });
 }
 
 //获取支付分析-客户信用卡报告明细 /report/card/sale/detail
@@ -296,7 +295,7 @@ export function report_customer_card_detail(params) {
         url: `report/card/sale/detail`,
         method: 'get',
         params
-    })
+    });
 }
 
 //发送支付分析-信用卡报告至邮箱 /report/card/email
@@ -304,6 +303,6 @@ export function send_report_card_email(data) {
     return request({
         url: 'report/card/email',
         method: 'post',
-        data,
-    })
+        data
+    });
 }

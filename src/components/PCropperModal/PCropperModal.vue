@@ -1,15 +1,26 @@
 <template>
-    <Modal v-model="cropperVisible" title="" :confirm-text="$t('confirmBtn')" @confirm="submitFun"
-        @cancel="cropperVisible = false" size="lg" modal-class="copper-modal" id="copperModal">
+    <Modal v-model="cropperVisible" title="" :confirm-text="$t('confirmBtn')" @confirm="submitFun" @cancel="cropperVisible = false" size="lg" modal-class="copper-modal" id="copperModal">
         <b-overlay :show="showLoading" rounded="lg">
             <b-row>
                 <b-col :lg="showMeal ? 8 : 12" md="12" sm="12">
                     <div class="modalWrp" :style="{ height: showMeal ? '46vh' : '60vh' }">
-                        <vueCropper ref="cropper" :img="imgURL" :outputSize="0.5" outputType="jpeg" :fixed="options.fixed"
-                            :centerBox="options.centerBox" autoCrop :autoCropWidth="autoCropWidth"
-                            :autoCropHeight="autoCropHeight" :fixedNumber="options.fixedNumber" :full="options.full"
-                            :high="options.high" @realTime="realPreview" @imgLoad="imgLoad" :infoTrue="options.infoTrue">
-                        </vueCropper>
+                        <vueCropper
+                            ref="cropper"
+                            :img="imgURL"
+                            :outputSize="0.5"
+                            outputType="jpeg"
+                            :fixed="options.fixed"
+                            :centerBox="options.centerBox"
+                            autoCrop
+                            :autoCropWidth="autoCropWidth"
+                            :autoCropHeight="autoCropHeight"
+                            :fixedNumber="options.fixedNumber"
+                            :full="options.full"
+                            :high="options.high"
+                            @realTime="realPreview"
+                            @imgLoad="imgLoad"
+                            :infoTrue="options.infoTrue"
+                        ></vueCropper>
                     </div>
                 </b-col>
                 <b-col lg="4" md="12" sm="12" v-if="showMeal">
@@ -23,8 +34,8 @@
                     </div>
                     <div class="w-100 d-flex flex-column justify-content-center">
                         <span class="mb-1 font-medium-2">{{ $t('iconImgView') }}</span>
-                        <div style="width: 200px;height: 200px;overflow: hidden;zoom: 0.5;">
-                            <img :style="{ backgroundImage: `url(${copperImg})` }" class="copperIcon">
+                        <div style="width: 200px; height: 200px; overflow: hidden; zoom: 0.5">
+                            <img :style="{ backgroundImage: `url(${copperImg})` }" class="copperIcon" />
                         </div>
                     </div>
                 </b-col>
@@ -33,8 +44,7 @@
                 <b-col :lg="showMeal ? 8 : 12" md="12" sm="12">
                     <div class="my-32 d-flex justify-content-center">
                         <b-button class="cancel-btn position-relative" variant="outline-primary">
-                            <input type="file" class="file-input cursor-pointer"
-                                accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp" @change="changeImageFun">
+                            <input type="file" class="file-input cursor-pointer" accept="image/png, image/jpeg, image/gif, image/jpg,image/bmp" @change="changeImageFun" />
                             <span>{{ $t('reselected') }}</span>
                         </b-button>
                         <b-button class="cancel-btn ml-32" variant="outline-primary" @click="flipFun">
@@ -51,8 +61,8 @@
 </template>
 
 <script>
-import { VueCropper } from 'vue-cropper'
-import { common_upload } from '../../api/modules/upload'
+import { VueCropper } from 'vue-cropper';
+import { common_upload } from '../../api/modules/upload';
 
 export default {
     components: {
@@ -80,7 +90,7 @@ export default {
                     fixedNumber: [1, 1],
                     //是否自动上传服务器
                     autoUpload: false
-                }
+                };
             }
         }
     },
@@ -95,75 +105,75 @@ export default {
             autoCropWidth: 250,
             autoCropHeight: 250,
             copperImg: ''
-        }
+        };
     },
     methods: {
         submitFun() {
             if (this.showLoading) {
-                return
+                return;
             }
-            this.showLoading = true
+            this.showLoading = true;
             if (this.needBase64) {
-                this.$refs.cropper.getCropData(base64Url => {
-                    this.base64Url = base64Url
-                    this.getFileFun()
-                })
+                this.$refs.cropper.getCropData((base64Url) => {
+                    this.base64Url = base64Url;
+                    this.getFileFun();
+                });
             } else {
-                this.getFileFun()
+                this.getFileFun();
             }
         },
         getFileFun() {
-            this.$refs.cropper.getCropBlob(blob => {
-                let fileName = `${Date.now()}.jpeg`
-                this.blobToFile(blob, fileName).then(file => {
+            this.$refs.cropper.getCropBlob((blob) => {
+                let fileName = `${Date.now()}.jpeg`;
+                this.blobToFile(blob, fileName).then((file) => {
                     let obj = {
                         name: fileName,
                         file,
                         url: ''
-                    }
+                    };
                     if (this.needBase64) {
-                        obj.base64Url = this.base64Url
+                        obj.base64Url = this.base64Url;
                     }
                     //自动上传服务器
                     if (this.options.autoUpload) {
-                        this.autoUploadFun(obj)
+                        this.autoUploadFun(obj);
                     } else {
-                        this.$emit('submit', obj)
+                        this.$emit('submit', obj);
                     }
-                })
+                });
                 // const formData = new FormData();
                 // formData.append('file', blob, fileName); //将文件添加至表单数据中
                 //上传的文件夹路径
                 // formData.append('folder', this.folder);
-            })
+            });
         },
         autoUploadFun(obj) {
-            common_upload(obj.file, this.folder).then(res => {
-                obj.url = res.Location
-                this.showLoading = false
-                this.cropperVisible = false
+            common_upload(obj.file, this.folder).then((res) => {
+                obj.url = res.Location;
+                this.showLoading = false;
+                this.cropperVisible = false;
 
-                this.$emit('submit', obj)
-                this.$emit('update:imgURL', '')
-            })
+                this.$emit('submit', obj);
+                this.$emit('update:imgURL', '');
+            });
         },
         blobToFile(theBlob, fileName) {
             return new Promise((resolve, reject) => {
                 theBlob.lastModifiedDate = new Date();
                 theBlob.name = fileName;
-                resolve(theBlob)
-            })
+                resolve(theBlob);
+            });
         },
         //从新选择图片
         changeImageFun(e) {
-            this.$emit('update:imgURL', window.URL.createObjectURL(e.target.files[0]))
+            this.$emit('update:imgURL', window.URL.createObjectURL(e.target.files[0]));
         },
         flipFun() {
             const img = new Image();
-            img.src = this.imgURL
+            img.src = this.imgURL;
             img.onload = () => {
                 const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d')
+                const ctx = canvas.getContext('2d');
 
                 // 设置canvas的宽度和高度
                 canvas.width = img.width;
@@ -174,48 +184,46 @@ export default {
                 ctx.scale(-1, 1);
 
                 ctx.drawImage(img, 0, 0, img.width, img.height);
-                this.$emit('update:imgURL', canvas.toDataURL('image/jpeg'))
+                this.$emit('update:imgURL', canvas.toDataURL('image/jpeg'));
             };
         },
         //实时预览
         realPreview(data) {
-            this.previews = data
+            this.previews = data;
             this.preViewStyle1 = {
                 width: data.w + 'px',
                 height: data.h + 'px',
                 overflow: 'hidden',
                 margin: '0',
                 zoom: 230 / data.w
-            }
-            this.$refs.cropper.getCropData(img => {
-                this.copperImg = img
+            };
+            this.$refs.cropper.getCropData((img) => {
+                this.copperImg = img;
                 this.preViewStyle2 = {
                     width: img.h + 'px',
                     height: img.h + 'px',
                     overflow: 'hidden',
                     margin: '0',
                     zoom: 0.5
-                }
-            })
+                };
+            });
         },
         imgLoad() {
             if (this.showMeal) {
-               
                 let cdom = this.$refs.cropper;
                 let w = cdom.trueWidth;
                 let h = cdom.trueHeight;
                 if (w > h) {
-                    this.autoCropWidth = Math.round(h * 3 / 2)
-                    this.autoCropHeight = h
+                    this.autoCropWidth = Math.round((h * 3) / 2);
+                    this.autoCropHeight = h;
                 } else if (w < h) {
-                    this.autoCropWidth = w
-                    this.autoCropHeight = Math.round(w / 3 * 2)
+                    this.autoCropWidth = w;
+                    this.autoCropHeight = Math.round((w / 3) * 2);
                 }
             }
         }
     }
-}
-
+};
 </script>
 
 <style lang="scss">
@@ -232,7 +240,6 @@ export default {
     height: 100%;
     background-size: cover;
 }
-
 
 .modalWrp {
     width: 100%;

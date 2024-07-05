@@ -1,559 +1,557 @@
 //lg
 @media screen and (min-width: 1200px) {
-  .w-lg-90 {
-    width: 6.42rem;
-  }
-
-  .w-lg-94 {
-    width: 6.71rem;
-  }
-
-  .w-lg-98 {
-    width: 7rem;
-  }
-
-  .w-lg-112 {
-    width: 8rem;
-  }
-
-  .w-lg-116 {
-    width: 8.28rem;
-  }
-
-  .w-lg-120 {
-    width: 8.57rem;
-  }
-
-  .w-lg-136 {
-    width: 9.71rem;
-  }
-
-  .w-lg-160 {
-    width: 11.42rem;
-  }
-
-  .w-lg-172 {
-    width: 12.28rem;
-  }
-
-  .w-lg-184 {
-    width: 13.14rem;
-  }
-
-  .w-lg-200 {
-    width: 14.28rem;
-  }
-
-  .w-lg-220 {
-    width: 15.71rem;
-  }
-
-  .w-lg-240 {
-    width: 17.14rem;
-  }
-
-  .w-lg-280 {
-    width: 20rem;
-  }
-
-  .w-lg-300 {
-    width: 21.43rem;
-  }
-
-  .vh-lg-75 {
-    height: 75vh;
-  }
-
-  /*margin-left*/
-  .ml-lg-0,
-  .mx-lg-0 {
-    margin-left: 0;
-  }
-
-  .ml-lg-8,
-  .mx-lg-8 {
-    margin-left: 0.57rem;
-  }
-
-  .ml-lg-12,
-  .mx-lg-12 {
-    margin-left: 0.85rem;
-  }
-
-  .ml-lg-16,
-  .mx-lg-16 {
-    margin-left: 1.14rem;
-  }
-
-  .ml-lg-20,
-  .mx-lg-20 {
-    margin-left: 1.42rem;
-  }
-
-  .ml-lg-24,
-  .mx-lg-24 {
-    margin-left: 1.71rem;
-  }
-
-  .ml-lg-28,
-  .mx-lg-28 {
-    margin-left: 2rem;
-  }
-
-  .ml-lg-32,
-  .mx-lg-32 {
-    margin-left: 2.28rem;
-  }
-
-  .ml-lg-36,
-  .mx-lg-36 {
-    margin-left: 2.57rem;
-  }
-
-  .ml-lg-40,
-  .mx-lg-40 {
-    margin-left: 2.85rem;
-  }
-
-  .ml-lg-44,
-  .mx-lg-44 {
-    margin-left: 3.14rem;
-  }
-
-  .ml-lg-48,
-  .mx-lg-48 {
-    margin-left: 3.42rem;
-  }
-
-  .ml-xl-260 {
-    margin-left: 260px !important;
-  }
-
-  /*margin-right*/
-  .mr-lg-0,
-  .mx-lg-0 {
-    margin-right: 0;
-  }
-
-  .mr-lg-8,
-  .mx-lg-8 {
-    margin-right: 0.57rem;
-  }
-
-  .mr-lg-12,
-  .mx-lg-12 {
-    margin-right: 0.85rem;
-  }
-
-  .mr-lg-16,
-  .mx-lg-16 {
-    margin-right: 1.14rem;
-  }
-
-  .mr-lg-20,
-  .mx-lg-20 {
-    margin-right: 1.42rem;
-  }
-
-  .mr-lg-24,
-  .mx-lg-24 {
-    margin-right: 1.71rem;
-  }
-
-  .mr-lg-28,
-  .mx-lg-28 {
-    margin-right: 2rem;
-  }
-
-  .mr-lg-32,
-  .mx-lg-32 {
-    margin-right: 2.28rem;
-  }
-
-  .mr-lg-36,
-  .mx-lg-36 {
-    margin-right: 2.57rem;
-  }
-
-  .mr-lg-40,
-  .mx-lg-40 {
-    margin-right: 2.85rem;
-  }
-
-  /*margin-top*/
-  .mt-lg-0,
-  .my-lg-0 {
-    margin-top: 0;
-  }
-
-  .mt-lg-8,
-  .my-lg-8 {
-    margin-top: 0.57rem;
-  }
-
-  .mt-lg-12,
-  .my-lg-12 {
-    margin-top: 0.85rem;
-  }
-
-  .mt-lg-16,
-  .my-lg-16 {
-    margin-top: 1.14rem;
-  }
-
-  .mt-lg-20,
-  .my-lg-20 {
-    margin-top: 1.42rem;
-  }
-
-  .mt-lg-24,
-  .my-lg-24 {
-    margin-top: 1.71rem;
-  }
-
-  .mt-lg-28,
-  .my-lg-28 {
-    margin-top: 2rem;
-  }
-
-  .mt-lg-32,
-  .my-lg-32 {
-    margin-top: 2.28rem;
-  }
-
-  .mt-lg-36,
-  .my-lg-36 {
-    margin-top: 2.57rem;
-  }
-
-  .mt-lg-40,
-  .my-lg-40 {
-    margin-top: 2.85rem;
-  }
-
-  /*margin-bottom*/
-  .my-lg-0,
-  .mb-lg-0 {
-    margin-bottom: 0;
-  }
-
-  .my-lg-8,
-  .mb-lg-8 {
-    margin-bottom: 0.57rem;
-  }
-
-  .my-lg-12,
-  .mb-lg-12 {
-    margin-bottom: 0.85rem;
-  }
-
-  .my-lg-16,
-  .mb-lg-16 {
-    margin-bottom: 1.14rem;
-  }
-
-  .my-lg-20,
-  .mb-lg-20 {
-    margin-bottom: 1.42rem;
-  }
-
-  .my-lg-24,
-  .mb-lg-24 {
-    margin-bottom: 1.71rem;
-  }
-
-  .my-lg-28,
-  .mb-lg-28 {
-    margin-bottom: 2rem;
-  }
-
-  .my-lg-32,
-  .mb-lg-32 {
-    margin-bottom: 2.28rem;
-  }
-
-  .my-lg-36,
-  .mb-lg-36 {
-    margin-bottom: 2.57rem;
-  }
-
-  .my-lg-40,
-  .mb-lg-40 {
-    margin-bottom: 2.85rem;
-  }
-
-  /*padding*/
-  .p-lg-0 {
-    padding: 0;
-  }
-
-  .p-lg-8 {
-    padding: 0.57rem;
-  }
-
-  .p-lg-12 {
-    padding: 0.85rem;
-  }
-
-  .p-lg-16 {
-    padding: 1.14rem;
-  }
-
-  .p-lg-20 {
-    padding: 1.42rem;
-  }
-
-  .p-lg-24 {
-    padding: 1.71rem;
-  }
-
-  .p-lg-28 {
-    padding: 2rem;
-  }
-
-  .p-lg-32 {
-    padding: 2.28rem;
-  }
-
-  .p-lg-36 {
-    padding: 2.57rem;
-  }
-
-  .p-lg-40 {
-    padding: 2.85rem;
-  }
-
-  /*padding-left*/
-  .px-lg-0,
-  .pl-lg-0 {
-    padding-left: 0;
-  }
-
-  .px-lg-8,
-  .pl-lg-8 {
-    padding-left: 0.57rem;
-  }
-
-  .px-lg-12,
-  .pl-lg-12 {
-    padding-left: 0.85rem;
-  }
-
-  .px-lg-16,
-  .pl-lg-16 {
-    padding-left: 1.14rem;
-  }
-
-  .px-lg-20,
-  .pl-lg-20 {
-    padding-left: 1.42rem;
-  }
-
-  .px-lg-24,
-  .pl-lg-24 {
-    padding-left: 1.71rem;
-  }
-
-  .px-lg-28,
-  .pl-lg-28 {
-    padding-left: 2rem;
-  }
-
-  .px-lg-32,
-  .pl-lg-32 {
-    padding-left: 2.28rem;
-  }
-
-  .px-lg-36,
-  .pl-lg-36 {
-    padding-left: 2.57rem;
-  }
-
-  .px-lg-40,
-  .pl-lg-40 {
-    padding-left: 2.85rem;
-  }
-
-  .px-lg-64,
-  .pl-lg-64 {
-    padding-left: 4.57rem;
-  }
-
-  /*padding-right*/
-  .px-lg-0,
-  .pr-lg-0 {
-    padding-right: 0;
-  }
-
-  .px-lg-8,
-  .pr-lg-8 {
-    padding-right: 0.57rem;
-  }
-
-  .px-lg-12,
-  .pr-lg-12 {
-    padding-right: 0.85rem;
-  }
-
-  .px-lg-16,
-  .pr-lg-16 {
-    padding-right: 1.14rem;
-  }
-
-  .px-lg-20,
-  .pr-lg-20 {
-    padding-right: 1.42rem;
-  }
-
-  .px-lg-24,
-  .pr-lg-24 {
-    padding-right: 1.71rem;
-  }
-
-  .px-lg-28,
-  .pr-lg-28 {
-    padding-right: 2rem;
-  }
-
-  .px-lg-32,
-  .pr-lg-32 {
-    padding-right: 2.28rem;
-  }
-
-  .px-lg-36,
-  .pr-lg-36 {
-    padding-right: 2.57rem;
-  }
-
-  .px-lg-40,
-  .pr-lg-40 {
-    padding-right: 2.85rem;
-  }
-
-  .px-lg-52,
-  .pr-lg-52 {
-    padding-right: 3.71rem;
-  }
-
-  /*padding-top*/
-  .py-lg-0,
-  .pt-lg-0 {
-    padding-top: 0;
-  }
-
-  .py-lg-8,
-  .pt-lg-8 {
-    padding-top: 0.57rem;
-  }
-
-  .py-lg-12,
-  .pt-lg-12 {
-    padding-top: 0.85rem;
-  }
-
-  .py-lg-16,
-  .pt-lg-16 {
-    padding-top: 1.14rem;
-  }
-
-  .py-lg-20,
-  .pt-lg-20 {
-    padding-top: 1.42rem;
-  }
-
-  .py-lg-24,
-  .pt-lg-24 {
-    padding-top: 1.71rem;
-  }
-
-  .py-lg-28,
-  .pt-lg-28 {
-    padding-top: 2rem;
-  }
-
-  .py-lg-32,
-  .pt-lg-32 {
-    padding-top: 2.28rem;
-  }
-
-  .py-lg-36,
-  .pt-lg-36 {
-    padding-top: 2.57rem;
-  }
-
-  .py-lg-40,
-  .pt-lg-40 {
-    padding-top: 2.85rem;
-  }
-
-  .py-lg-54,
-  .pt-lg-54 {
-    padding-top: 3.85rem;
-  }
-
-
-  /*padding-bottom*/
-  .py-lg-0,
-  .pb-lg-0 {
-    padding-bottom: 0;
-  }
-
-  .py-lg-8,
-  .pb-lg-8 {
-    padding-bottom: 0.57rem;
-  }
-
-  .py-lg-12,
-  .pb-lg-12 {
-    padding-bottom: 0.85rem;
-  }
-
-  .py-lg-16,
-  .pb-lg-16 {
-    padding-bottom: 1.14rem;
-  }
-
-  .py-lg-20,
-  .pb-lg-20 {
-    padding-bottom: 1.42rem;
-  }
-
-  .py-lg-24,
-  .pb-lg-24 {
-    padding-bottom: 1.71rem;
-  }
-
-  .py-lg-28,
-  .pb-lg-28 {
-    padding-bottom: 2rem;
-  }
-
-  .py-lg-32,
-  .pb-lg-32 {
-    padding-bottom: 2.28rem;
-  }
-
-  .py-lg-36,
-  .pb-lg-36 {
-    padding-bottom: 2.57rem;
-  }
-
-  .py-lg-40,
-  .pb-lg-40 {
-    padding-bottom: 2.85rem;
-  }
-
-
-  /*隐藏元素*/
-  .lg-dis-none {
-    display: none;
-  }
-
-  /*显示省略号*/
-  .lg-ellipsis {
-    display: inline-block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+    .w-lg-90 {
+        width: 6.42rem;
+    }
+
+    .w-lg-94 {
+        width: 6.71rem;
+    }
+
+    .w-lg-98 {
+        width: 7rem;
+    }
+
+    .w-lg-112 {
+        width: 8rem;
+    }
+
+    .w-lg-116 {
+        width: 8.28rem;
+    }
+
+    .w-lg-120 {
+        width: 8.57rem;
+    }
+
+    .w-lg-136 {
+        width: 9.71rem;
+    }
+
+    .w-lg-160 {
+        width: 11.42rem;
+    }
+
+    .w-lg-172 {
+        width: 12.28rem;
+    }
+
+    .w-lg-184 {
+        width: 13.14rem;
+    }
+
+    .w-lg-200 {
+        width: 14.28rem;
+    }
+
+    .w-lg-220 {
+        width: 15.71rem;
+    }
+
+    .w-lg-240 {
+        width: 17.14rem;
+    }
+
+    .w-lg-280 {
+        width: 20rem;
+    }
+
+    .w-lg-300 {
+        width: 21.43rem;
+    }
+
+    .vh-lg-75 {
+        height: 75vh;
+    }
+
+    /*margin-left*/
+    .ml-lg-0,
+    .mx-lg-0 {
+        margin-left: 0;
+    }
+
+    .ml-lg-8,
+    .mx-lg-8 {
+        margin-left: 0.57rem;
+    }
+
+    .ml-lg-12,
+    .mx-lg-12 {
+        margin-left: 0.85rem;
+    }
+
+    .ml-lg-16,
+    .mx-lg-16 {
+        margin-left: 1.14rem;
+    }
+
+    .ml-lg-20,
+    .mx-lg-20 {
+        margin-left: 1.42rem;
+    }
+
+    .ml-lg-24,
+    .mx-lg-24 {
+        margin-left: 1.71rem;
+    }
+
+    .ml-lg-28,
+    .mx-lg-28 {
+        margin-left: 2rem;
+    }
+
+    .ml-lg-32,
+    .mx-lg-32 {
+        margin-left: 2.28rem;
+    }
+
+    .ml-lg-36,
+    .mx-lg-36 {
+        margin-left: 2.57rem;
+    }
+
+    .ml-lg-40,
+    .mx-lg-40 {
+        margin-left: 2.85rem;
+    }
+
+    .ml-lg-44,
+    .mx-lg-44 {
+        margin-left: 3.14rem;
+    }
+
+    .ml-lg-48,
+    .mx-lg-48 {
+        margin-left: 3.42rem;
+    }
+
+    .ml-xl-260 {
+        margin-left: 260px !important;
+    }
+
+    /*margin-right*/
+    .mr-lg-0,
+    .mx-lg-0 {
+        margin-right: 0;
+    }
+
+    .mr-lg-8,
+    .mx-lg-8 {
+        margin-right: 0.57rem;
+    }
+
+    .mr-lg-12,
+    .mx-lg-12 {
+        margin-right: 0.85rem;
+    }
+
+    .mr-lg-16,
+    .mx-lg-16 {
+        margin-right: 1.14rem;
+    }
+
+    .mr-lg-20,
+    .mx-lg-20 {
+        margin-right: 1.42rem;
+    }
+
+    .mr-lg-24,
+    .mx-lg-24 {
+        margin-right: 1.71rem;
+    }
+
+    .mr-lg-28,
+    .mx-lg-28 {
+        margin-right: 2rem;
+    }
+
+    .mr-lg-32,
+    .mx-lg-32 {
+        margin-right: 2.28rem;
+    }
+
+    .mr-lg-36,
+    .mx-lg-36 {
+        margin-right: 2.57rem;
+    }
+
+    .mr-lg-40,
+    .mx-lg-40 {
+        margin-right: 2.85rem;
+    }
+
+    /*margin-top*/
+    .mt-lg-0,
+    .my-lg-0 {
+        margin-top: 0;
+    }
+
+    .mt-lg-8,
+    .my-lg-8 {
+        margin-top: 0.57rem;
+    }
+
+    .mt-lg-12,
+    .my-lg-12 {
+        margin-top: 0.85rem;
+    }
+
+    .mt-lg-16,
+    .my-lg-16 {
+        margin-top: 1.14rem;
+    }
+
+    .mt-lg-20,
+    .my-lg-20 {
+        margin-top: 1.42rem;
+    }
+
+    .mt-lg-24,
+    .my-lg-24 {
+        margin-top: 1.71rem;
+    }
+
+    .mt-lg-28,
+    .my-lg-28 {
+        margin-top: 2rem;
+    }
+
+    .mt-lg-32,
+    .my-lg-32 {
+        margin-top: 2.28rem;
+    }
+
+    .mt-lg-36,
+    .my-lg-36 {
+        margin-top: 2.57rem;
+    }
+
+    .mt-lg-40,
+    .my-lg-40 {
+        margin-top: 2.85rem;
+    }
+
+    /*margin-bottom*/
+    .my-lg-0,
+    .mb-lg-0 {
+        margin-bottom: 0;
+    }
+
+    .my-lg-8,
+    .mb-lg-8 {
+        margin-bottom: 0.57rem;
+    }
+
+    .my-lg-12,
+    .mb-lg-12 {
+        margin-bottom: 0.85rem;
+    }
+
+    .my-lg-16,
+    .mb-lg-16 {
+        margin-bottom: 1.14rem;
+    }
+
+    .my-lg-20,
+    .mb-lg-20 {
+        margin-bottom: 1.42rem;
+    }
+
+    .my-lg-24,
+    .mb-lg-24 {
+        margin-bottom: 1.71rem;
+    }
+
+    .my-lg-28,
+    .mb-lg-28 {
+        margin-bottom: 2rem;
+    }
+
+    .my-lg-32,
+    .mb-lg-32 {
+        margin-bottom: 2.28rem;
+    }
+
+    .my-lg-36,
+    .mb-lg-36 {
+        margin-bottom: 2.57rem;
+    }
+
+    .my-lg-40,
+    .mb-lg-40 {
+        margin-bottom: 2.85rem;
+    }
+
+    /*padding*/
+    .p-lg-0 {
+        padding: 0;
+    }
+
+    .p-lg-8 {
+        padding: 0.57rem;
+    }
+
+    .p-lg-12 {
+        padding: 0.85rem;
+    }
+
+    .p-lg-16 {
+        padding: 1.14rem;
+    }
+
+    .p-lg-20 {
+        padding: 1.42rem;
+    }
+
+    .p-lg-24 {
+        padding: 1.71rem;
+    }
+
+    .p-lg-28 {
+        padding: 2rem;
+    }
+
+    .p-lg-32 {
+        padding: 2.28rem;
+    }
+
+    .p-lg-36 {
+        padding: 2.57rem;
+    }
+
+    .p-lg-40 {
+        padding: 2.85rem;
+    }
+
+    /*padding-left*/
+    .px-lg-0,
+    .pl-lg-0 {
+        padding-left: 0;
+    }
+
+    .px-lg-8,
+    .pl-lg-8 {
+        padding-left: 0.57rem;
+    }
+
+    .px-lg-12,
+    .pl-lg-12 {
+        padding-left: 0.85rem;
+    }
+
+    .px-lg-16,
+    .pl-lg-16 {
+        padding-left: 1.14rem;
+    }
+
+    .px-lg-20,
+    .pl-lg-20 {
+        padding-left: 1.42rem;
+    }
+
+    .px-lg-24,
+    .pl-lg-24 {
+        padding-left: 1.71rem;
+    }
+
+    .px-lg-28,
+    .pl-lg-28 {
+        padding-left: 2rem;
+    }
+
+    .px-lg-32,
+    .pl-lg-32 {
+        padding-left: 2.28rem;
+    }
+
+    .px-lg-36,
+    .pl-lg-36 {
+        padding-left: 2.57rem;
+    }
+
+    .px-lg-40,
+    .pl-lg-40 {
+        padding-left: 2.85rem;
+    }
+
+    .px-lg-64,
+    .pl-lg-64 {
+        padding-left: 4.57rem;
+    }
+
+    /*padding-right*/
+    .px-lg-0,
+    .pr-lg-0 {
+        padding-right: 0;
+    }
+
+    .px-lg-8,
+    .pr-lg-8 {
+        padding-right: 0.57rem;
+    }
+
+    .px-lg-12,
+    .pr-lg-12 {
+        padding-right: 0.85rem;
+    }
+
+    .px-lg-16,
+    .pr-lg-16 {
+        padding-right: 1.14rem;
+    }
+
+    .px-lg-20,
+    .pr-lg-20 {
+        padding-right: 1.42rem;
+    }
+
+    .px-lg-24,
+    .pr-lg-24 {
+        padding-right: 1.71rem;
+    }
+
+    .px-lg-28,
+    .pr-lg-28 {
+        padding-right: 2rem;
+    }
+
+    .px-lg-32,
+    .pr-lg-32 {
+        padding-right: 2.28rem;
+    }
+
+    .px-lg-36,
+    .pr-lg-36 {
+        padding-right: 2.57rem;
+    }
+
+    .px-lg-40,
+    .pr-lg-40 {
+        padding-right: 2.85rem;
+    }
+
+    .px-lg-52,
+    .pr-lg-52 {
+        padding-right: 3.71rem;
+    }
+
+    /*padding-top*/
+    .py-lg-0,
+    .pt-lg-0 {
+        padding-top: 0;
+    }
+
+    .py-lg-8,
+    .pt-lg-8 {
+        padding-top: 0.57rem;
+    }
+
+    .py-lg-12,
+    .pt-lg-12 {
+        padding-top: 0.85rem;
+    }
+
+    .py-lg-16,
+    .pt-lg-16 {
+        padding-top: 1.14rem;
+    }
+
+    .py-lg-20,
+    .pt-lg-20 {
+        padding-top: 1.42rem;
+    }
+
+    .py-lg-24,
+    .pt-lg-24 {
+        padding-top: 1.71rem;
+    }
+
+    .py-lg-28,
+    .pt-lg-28 {
+        padding-top: 2rem;
+    }
+
+    .py-lg-32,
+    .pt-lg-32 {
+        padding-top: 2.28rem;
+    }
+
+    .py-lg-36,
+    .pt-lg-36 {
+        padding-top: 2.57rem;
+    }
+
+    .py-lg-40,
+    .pt-lg-40 {
+        padding-top: 2.85rem;
+    }
+
+    .py-lg-54,
+    .pt-lg-54 {
+        padding-top: 3.85rem;
+    }
+
+    /*padding-bottom*/
+    .py-lg-0,
+    .pb-lg-0 {
+        padding-bottom: 0;
+    }
+
+    .py-lg-8,
+    .pb-lg-8 {
+        padding-bottom: 0.57rem;
+    }
+
+    .py-lg-12,
+    .pb-lg-12 {
+        padding-bottom: 0.85rem;
+    }
+
+    .py-lg-16,
+    .pb-lg-16 {
+        padding-bottom: 1.14rem;
+    }
+
+    .py-lg-20,
+    .pb-lg-20 {
+        padding-bottom: 1.42rem;
+    }
+
+    .py-lg-24,
+    .pb-lg-24 {
+        padding-bottom: 1.71rem;
+    }
+
+    .py-lg-28,
+    .pb-lg-28 {
+        padding-bottom: 2rem;
+    }
+
+    .py-lg-32,
+    .pb-lg-32 {
+        padding-bottom: 2.28rem;
+    }
+
+    .py-lg-36,
+    .pb-lg-36 {
+        padding-bottom: 2.57rem;
+    }
+
+    .py-lg-40,
+    .pb-lg-40 {
+        padding-bottom: 2.85rem;
+    }
+
+    /*隐藏元素*/
+    .lg-dis-none {
+        display: none;
+    }
+
+    /*显示省略号*/
+    .lg-ellipsis {
+        display: inline-block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }

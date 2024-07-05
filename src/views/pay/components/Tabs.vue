@@ -11,36 +11,36 @@ export default {
     props: {
         tabs: {
             type: Array,
-            default: () => [],
+            default: () => []
         },
         activeIndex: {
             type: Number,
-            default: 0,
-        },
+            default: 0
+        }
     },
     data() {
         return {
-            active: 0,
-        }
+            active: 0
+        };
     },
     watch: {
         activeIndex: {
             handler(newVal) {
-                this.active = newVal
+                this.active = newVal;
             }
         }
     },
     created() {
-        this.changeActive(this.activeIndex)
+        this.changeActive(this.activeIndex);
     },
     methods: {
         changeActive(index) {
-            this.active = index
-            this.$emit('change', index)
-            this.$emit('update:activeIndex', index)
-        },
-    },
-}
+            this.active = index;
+            this.$emit('change', index);
+            this.$emit('update:activeIndex', index);
+        }
+    }
+};
 </script>
 <style scoped lang="scss">
 .tabs_container {
