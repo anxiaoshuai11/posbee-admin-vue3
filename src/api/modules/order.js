@@ -11,6 +11,24 @@ export function refund_list(data) {
     });
 }
 
+// 获取点餐渠道	/ 支付方式
+export function getFilterMethods(data) {
+    return request({
+        url: `third/select/info`,
+        method: 'POST',
+        data
+    });
+}
+
+// 三方-撤销退款 -修改标记退款
+export function editOrCancleRefund(data) {
+    return request({
+        url: `online/order/refund/update`,
+        method: 'POST',
+        data
+    });
+}
+
 //根据退款id 获取积分记录
 export function refund_points(params) {
     return request({

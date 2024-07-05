@@ -10,11 +10,11 @@
         <!-- 基础设置 -->
         <OrderBaseSet v-show="activeIndex === 0"></OrderBaseSet>
         <!-- 线上点餐设置 -->
-        <OnlineSet v-show="activeIndex === 1"></OnlineSet>
+        <OnlineSet @getFunSwitch="saveFunSwitch" v-show="activeIndex === 1"></OnlineSet>
         <!-- 外卖设置 -->
         <SelfTakeaway v-show="activeIndex === 2"></SelfTakeaway>
         <!-- 三方外卖平台设置 -->
-        <ThirdTakeawy v-show="activeIndex === 3"></ThirdTakeawy>
+        <ThirdTakeawy :funSwitch="funSwitch" v-show="activeIndex === 3"></ThirdTakeawy>
     </div>
 </template>
 <script>
@@ -32,11 +32,17 @@ export default {
     data() {
         return {
             tabArr: [{ text: this.$t('baseSetting') }, { text: this.$t('onlineOrderSet') }, { text: this.$t('takeWaySetting') }, { text: this.$t('thirdTakeAwaySetting') }],
-            activeIndex: 0
+            activeIndex: 0,
+            funSwitch: {}
         };
     },
     created() {
         this.activeIndex = this.$route.params?.tabIndex;
+    },
+    methods: {
+        saveFunSwitch(data) {
+            this.funSwitch = JSON.parse(data);
+        }
     }
 };
 </script>

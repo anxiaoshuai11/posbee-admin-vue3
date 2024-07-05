@@ -60,7 +60,8 @@ export const orderAllStatus = {
             refundOPtions: [
                 { label: this.$t('rebates'), value: '1' },
                 { label: this.$t('fullRefund'), value: '2' },
-                { label: this.$t('refundFailed'), value: '3' }
+                { label: this.$t('refundFailed'), value: '3' },
+                { label: this.$t('canceled'), value: '4' }
             ],
             // 点餐渠道
             orderChanelOptions: [

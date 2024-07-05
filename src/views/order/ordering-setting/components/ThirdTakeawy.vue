@@ -1,6 +1,6 @@
 <template>
     <div class="default-card p-sm-32 p-xs-28 p-40" style="padding-top: 10px">
-        <div>
+        <div v-if="funSwitch.thirdParty">
             <el-alert style="margin-bottom: 10px" :title="$t('closeThirdShopDesc')" type="warning" :closable="false"></el-alert>
             <div class="common-box">
                 <LineTitle :title="$t('menuPush')"></LineTitle>
@@ -10,10 +10,9 @@
             <div class="common-box" v-for="(item, index) in thirdTakeAwayList" :key="index">
                 <div class="flex-bt">
                     <div class="img-box">
-                        <img :src="require(`@/assets/images/takeaway/${item.name}.png`)" alt="" />
                         <div class="flex-column" v-if="item.channelLinkId">
                             <div>
-                                <span class="mr-12">{{ item.name }}</span>
+                                <span class="mr-12 co-title">{{ item.platformName }}</span>
                                 <el-tag class="mr-12" size="small" type="info" effect="plain">{{ $t('yetBind') }}</el-tag>
                                 <el-tag size="small" v-show="!item.isBusy" type="success" effect="plain">
                                     <i class="el-icon-s-shop"></i>
@@ -24,18 +23,14 @@
                                     {{ $t('stopBusines') }}
                                 </el-tag>
                             </div>
-                            <span class="color999 mt-8">{{ $t('shopName') }}： {{ locationName }}</span>
+                            <span class="color999 mt-8">Channel Link ID： {{ item.channelLinkId }}</span>
                             <div class="mt-8" v-show="item.orderUrl">
                                 <span class="color695AFF mr-8" @click="openCheckInUrl(item.orderUrl)">{{ item.orderUrl }}</span>
                                 <span class="color695AFF" @click="copyMethods(item.orderUrl)">{{ $t('copy') }}</span>
                             </div>
                         </div>
-                        <div class="flex-column" v-else>
-                            <span>{{ item.name }}</span>
-                            <span class="color999 mt-8">{{ $t('noBindTip') }}</span>
-                        </div>
                     </div>
-                    <div v-if="item.channelLinkId">
+                    <div v-if="item.channelLinkId" @click="test">
                         <el-button
                             type="danger"
                             v-show="!item.isBusy"
@@ -52,7 +47,7 @@
                 </div>
             </div>
         </div>
-
+        <el-empty :image-size="200" :description="$t('thirdTakewayEmptyTips')"></el-empty>
         <!-- 关店设置 -->
         <Modal v-model="dialogShow" :title="$t('closeSet')" size="lg" :confirm-text="$t('closeCheck')" @confirm="submitFun" @cancel="dialogShow = false">
             <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm" label-position="top">
@@ -83,19 +78,8 @@ export default {
                 { text: this.$t('notAutoAccess'), value: 0 }
             ],
             autoAccept: 1,
-            locationName: '',
             locationId: '',
-            thirdTakeAwayList: [
-                {
-                    name: 'UberEats'
-                },
-                {
-                    name: 'DoorDash'
-                },
-                {
-                    name: 'Grubhub'
-                }
-            ],
+            thirdTakeAwayList: [],
             ruleForm: {
                 resource: ''
             },
@@ -110,6 +94,12 @@ export default {
             currenItem: {}
         };
     },
+    props: {
+        funSwitch: {
+            type: Object,
+            default: {}
+        }
+    },
     computed: {
         ...mapState('user', ['userInfo'])
     },
@@ -121,17 +111,8 @@ export default {
             getMerchantThirdPartyChannel({
                 merchantId: this.userInfo.merchantId
             }).then((data) => {
-                const { uberList, doordashList, grubhubList, locationName, locationId } = data;
-                if (uberList && uberList.length > 0) {
-                    this.$set(this.thirdTakeAwayList, 0, { ...uberList[0], name: 'UberEats' });
-                }
-                if (doordashList && doordashList.length > 0) {
-                    this.$set(this.thirdTakeAwayList, 1, { ...doordashList[0], name: 'DoorDash' });
-                }
-                if (grubhubList && grubhubList.length > 0) {
-                    this.$set(this.thirdTakeAwayList, 2, { ...grubhubList[0], name: 'Grubhub' });
-                }
-                this.locationName = locationName;
+                const { channelLinkList, locationId } = data;
+                this.thirdTakeAwayList = channelLinkList;
                 this.locationId = locationId;
             });
         },
@@ -190,6 +171,10 @@ export default {
     border: 1px solid #ededed;
     border-radius: 10px;
     margin-bottom: 15px;
+    .co-title {
+        font-size: 16px;
+        font-weight: bold;
+    }
     .flex-bt {
         align-items: center;
         .img-box {
