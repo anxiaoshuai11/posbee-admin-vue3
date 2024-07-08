@@ -34,9 +34,7 @@
                     </div>
                     <div class="w-100 d-flex flex-column justify-content-center">
                         <span class="mb-1 font-medium-2">{{ $t('iconImgView') }}</span>
-                        <div style="width: 200px; height: 200px; overflow: hidden; zoom: 0.5">
-                            <img :style="{ backgroundImage: `url(${copperImg})` }" class="copperIcon" />
-                        </div>
+                        <img :src="copperImg" class="copperIcon" />
                     </div>
                 </b-col>
             </b-row>
@@ -236,7 +234,8 @@ export default {
 .copperIcon {
     background-repeat: no-repeat;
     background-position: center center;
-    width: 100%;
+    width: 200px;
+    zoom: 0.5;
     height: 100%;
     background-size: cover;
 }
