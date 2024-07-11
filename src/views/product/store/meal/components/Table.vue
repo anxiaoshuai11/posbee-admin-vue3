@@ -462,7 +462,7 @@ export default {
     /* 表头固定样式 */
     thead {
         position: sticky !important;
-        top: 0 !important;
+        top: -1px !important;
         z-index: 100 !important;
     }
 
