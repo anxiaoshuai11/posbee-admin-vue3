@@ -202,7 +202,7 @@
                                 <b-td class="text-right">{{ this.$t('tip') }}</b-td>
                                 <b-td>{{ '$' + except100(formData.tip) }}</b-td>
                             </b-tr>
-                            <b-tr v-if="!formData.thirdChannelName && formData.serviceFee > 0">
+                            <b-tr v-if="formData.thirdChannelName && formData.serviceFee > 0">
                                 <b-td class="text-right">{{ this.$t('serviceCharge') }}</b-td>
                                 <b-td>{{ '$' + except100(formData.serviceFee) }}</b-td>
                             </b-tr>
