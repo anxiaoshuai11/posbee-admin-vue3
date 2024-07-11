@@ -28,7 +28,7 @@
                         </span>
                     </template>
                     <template #cell(code)="{ item }">
-                        <div class="mb-12" @click="copyCouponCode(item.code)">
+                        <div class="mb-12" @click="$copyFun(item.code)">
                             <span class="color333 font-medium-4">{{ item.code }}</span>
                             <el-tooltip class="item" effect="dark" :content="$t('copyCouponCode')" placement="top">
                                 <i class="el-icon-copy-document ml-12 font-medium-4"></i>
@@ -232,16 +232,6 @@ export default {
             } else {
                 return `${formatAMPM(item.startTime)}  ${this.$t('to')}  ${formatAMPM(item.endTime)}`;
             }
-        },
-        // 复制优惠代码
-        copyCouponCode(code) {
-            this.$copyText(code)
-                .then((res) => {
-                    this.$message.success(this.$t('copyCouponCodeSuccessful'));
-                })
-                .catch(() => {
-                    this.$message.error('复制优惠码失败');
-                });
         },
         // 更新
         updateCoupon(item, type) {

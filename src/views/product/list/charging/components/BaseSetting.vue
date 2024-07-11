@@ -3,7 +3,13 @@
     <div id="menuBaseInfo">
         <b-row>
             <b-col lg="4" md="6" sm="12">
-                <b-form-group class="form-group-required" :label="$t('chargeName')">
+                <b-form-group class="form-group-required">
+                    <template #label>
+                        <div class="charge-name">
+                            <span>{{ $t('chargeName') }}</span>
+                            <span class="color999" v-show="baseForm.pluId" @click="$copyFun(baseForm.pluId)" style="cursor: pointer">PLU: {{ baseForm.pluId }}</span>
+                        </div>
+                    </template>
                     <validation-provider #default="{ errors }" :name="$t('chargeName')" rules="required">
                         <b-form-input v-model="baseForm.name" maxlength="100" :placeholder="$t('modifierNameRequire')" required />
                         <small class="text-danger">{{ errors[0] }}</small>
@@ -54,6 +60,10 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.charge-name {
+    display: flex;
+    justify-content: space-between;
+}
 .colorPicker {
     left: 324px !important;
 }

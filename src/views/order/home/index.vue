@@ -52,15 +52,7 @@ export default {
                 url
             };
             const shortLink = await getGenerateShortLink(params);
-            this.$copyText(shortLink)
-                .then((res) => {
-                    //复制线上点餐网址成功！
-                    this.$message.success(this.$t('copyOnlineOrderUrlSuccess'));
-                })
-                .catch(() => {
-                    //复制线上点餐网址失败，请重试！
-                    this.$message.error(this.$t('copyOnlineOrderUrlFailed'));
-                });
+            this.$copyFun(shortLink, this.$t('copyOnlineOrderUrlSuccess'), this.$t('copyOnlineOrderUrlFailed'));
         },
         openCodeModal() {
             if (this.$permissionIntercept(this.$route.name)) return;

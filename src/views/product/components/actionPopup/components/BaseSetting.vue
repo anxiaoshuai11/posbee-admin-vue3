@@ -10,7 +10,7 @@
                     <template #label>
                         <div class="flex-bt">
                             <span>{{ $t('mealName') }}</span>
-                            <span class="mr-10 color999 cp" @click="copyIt(baseForm.pluId)" v-if="thirdPluChannels">PLU: {{ baseForm.pluId || '-' }}</span>
+                            <span class="mr-10 color999 cp" @click="$copyFun(baseForm.pluId)" v-if="thirdPluChannels">PLU: {{ baseForm.pluId || '-' }}</span>
                         </div>
                     </template>
                     <validation-provider #default="{ errors }" :name="$t('mealName')" rules="required">
@@ -241,17 +241,6 @@ export default {
             if (!val.menuId) {
                 this.selectedOption = this.oldSelectedOption;
                 this.$refs.addGroup.visible = true;
-            }
-        },
-        copyIt(link) {
-            if (link) {
-                this.$copyText(link)
-                    .then(() => {
-                        this.$message.success(this.$t('copySuccess'));
-                    })
-                    .catch((err) => {
-                        this.$message.error(this.$t('copyFailed'));
-                    });
             }
         }
     }

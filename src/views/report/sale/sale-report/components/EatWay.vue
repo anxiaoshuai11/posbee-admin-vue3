@@ -4,45 +4,17 @@
             <span class="table-title">{{ this.$t('eatWay') }}</span>
             <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
         </div>
-        <b-table-simple responsive bordered borderless striped hover>
-            <b-thead>
-                <b-tr>
-                    <b-th class="w-1_3">{{ this.$t('project') }}</b-th>
-                    <b-th class="w-1_3">
-                        <TextPopoverTips :label="this.$t('orderQuantity')" value="orderQuantity" text-tips="orderQuantityTips" />
-                    </b-th>
-                    <b-th class="w-1_3">
-                        <TextPopoverTips :label="this.$t('orderAmount')" value="eatOrderAmount" text-tips="orderAmountEatTips" />
-                    </b-th>
-                </b-tr>
-            </b-thead>
-            <b-tbody v-for="(item, index) in tableData" :key="index">
-                <b-tr>
-                    <b-td>{{ item.mealType }}</b-td>
-                    <b-td>{{ item.orderNum }}</b-td>
-                    <b-td>${{ item.totalAmount }}</b-td>
-                </b-tr>
-                <!-- <b-tr>
-                    <b-td colspan="2">
-                        <div class="pl-20">{{ max }}</div>
-                    </b-td>
-                    <b-td>${{ item.maxAmount }}</b-td>
-                </b-tr>
-                <b-tr>
-                    <b-td colspan="2">
-                        <div class="pl-20">{{ avg }}</div>
-                    </b-td>
-                    <b-td>${{ item.avgAmount }}</b-td>
-                </b-tr> -->
-            </b-tbody>
-            <b-tbody v-show="tableData.length === 0">
-                <b-tr>
-                    <b-td colspan="3">
-                        <div class="empty-table">{{ $t('noMoreData') }}</div>
-                    </b-td>
-                </b-tr>
-            </b-tbody>
-        </b-table-simple>
+        <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
+            <template v-slot:head(orderNum)="data">
+                <TextPopoverTips :label="data.label" value="orderQuantity" text-tips="orderQuantityTips" />
+            </template>
+            <template v-slot:head(totalAmount)="data">
+                <TextPopoverTips :label="data.label" value="eatOrderAmount" text-tips="orderAmountEatTips" />
+            </template>
+            <template v-slot:empty>
+                <div class="empty-table">{{ $t('noMoreData') }}</div>
+            </template>
+        </b-table>
     </div>
 </template>
 
@@ -64,6 +36,20 @@ export default {
     data() {
         return {
             tableData: [],
+            tableColumns: [
+                {
+                    key: 'mealType',
+                    label: this.$t('project')
+                },
+                {
+                    key: 'orderNum',
+                    label: this.$t('orderQuantity')
+                },
+                {
+                    key: 'totalAmount',
+                    label: this.$t('orderAmount')
+                }
+            ],
             max: this.$t('maxSingleAmount'),
             avg: this.$t('averageOrder')
         };
@@ -92,7 +78,7 @@ export default {
             });
         },
         mealtype(value) {
-            let obj = this.newMealTypeOPtions.find((item) => item.value === String(value));
+            let obj = this.newMealTypeOptions.find((item) => item.value === String(value));
             return obj?.label || '';
         }
     },

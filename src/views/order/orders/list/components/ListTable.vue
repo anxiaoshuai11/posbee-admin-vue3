@@ -213,6 +213,7 @@ export default {
             sortBy: 'createTime',
             //默认降序
             sortDesc: true,
+            preDesc: true,
             markRefundShow: false,
             refundAmount: '',
             canRefundAmount: '',
@@ -224,9 +225,20 @@ export default {
         ...mapState('user', ['userInfo'])
     },
     watch: {
+        sortBy(newVal) {
+            // 处理不同排序名称 同升序或降序时不触发调用
+            if (this.preDesc == this.sortDesc) {
+                let orderby = this.sortDesc ? `${newVal} desc` : `${newVal} asc`;
+                this.$bus.$emit('updateOrderList', undefined, orderby);
+            }
+        },
         sortDesc(newVal) {
-            let orderby = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`;
-            this.$bus.$emit('updateOrderList', undefined, orderby);
+            // 处理异步问题 即 从A排序到B排序 传参sortBy为上一次名称
+            setTimeout(() => {
+                let orderby = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`;
+                this.$bus.$emit('updateOrderList', undefined, orderby);
+                this.preDesc = newVal;
+            });
         }
     },
     mounted() {
@@ -361,14 +373,19 @@ export default {
                     merchantId: this.userInfo.merchantId,
                     orderId: this.currentItem.orderId,
                     refundAmount: this.formatBy100(this.refundAmount),
-                    refundChannel: this.currentItem.orderChannel
+                    refundChannel: this.currentItem.orderChannel,
+                    reasonId: 0,
+                    refundText: localStorage.getItem('posbee_lang') == 'en' ? 'Mark Refund' : '手动标记退款'
                 };
-                markRefund(params).then((res) => {
-                    this.$message.success(this.$t('refundSuccess'));
-                    this.markRefundShow = false;
-                    this.$bus.$emit('updateOrderList');
-                    this.save = false;
-                });
+                markRefund(params)
+                    .then((res) => {
+                        this.$message.success(this.$t('refundSuccess'));
+                        this.markRefundShow = false;
+                        this.$bus.$emit('updateOrderList');
+                    })
+                    .finally(() => {
+                        this.save = false;
+                    });
             }
         }
     }

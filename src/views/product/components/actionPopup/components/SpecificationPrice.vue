@@ -51,7 +51,7 @@
                             v-model="item.repertoryNum"
                             :placeholder="$t('quantityInStock')"
                         />
-                        <span class="color999 cp" @click="copyIt(item.pluId)" v-if="thirdPluChannels && sizeList.length > 1">PLU: {{ item.pluId || '-' }}</span>
+                        <span class="color999 cp" @click="$copyFun(item.pluId)" v-if="thirdPluChannels && sizeList.length > 1">PLU: {{ item.pluId || '-' }}</span>
                     </template>
                     <template #cell(actions)="{ item, index }" v-if="sizeList.length > 1">
                         <feather-icon icon="Trash2Icon" size="16" @click="deleteSpecFun(item, index)" />
@@ -216,17 +216,6 @@ export default {
         //判断是否限库存
         isLimitInventory(obj) {
             return obj?.value === this.repertoryOptions[1].value;
-        },
-        copyIt(link) {
-            if (link) {
-                this.$copyText(link)
-                    .then(() => {
-                        this.$message.success(this.$t('copySuccess'));
-                    })
-                    .catch((err) => {
-                        this.$message.error(this.$t('copyFailed'));
-                    });
-            }
         }
     }
 };

@@ -121,14 +121,14 @@
                     <b-td>{{ this.tableData.tipGPriceNum }}</b-td>
                     <b-td style="text-align: right">${{ Number(this.tableData.tipGPrice / 100).toFixed(2) }}</b-td>
                 </b-tr>
-                <!-- <b-tr v-if="showFee === true">
+                <b-tr v-if="showFee === true">
                     <b-td class="w-48 col-one"></b-td>
                     <b-td class="col-two">
                         <TextPopoverTips class="pl-20" :label="this.$t('serviceCharge')" value="serviceFee" text-tips="thirdServiceTips" />
                     </b-td>
                     <b-td>{{ this.tableData.serviceFeeNum }}</b-td>
                     <b-td style="text-align: right">${{ Number(this.tableData.serviceFee / 100).toFixed(2) }}</b-td>
-                </b-tr> -->
+                </b-tr>
                 <b-tr v-if="showFee === true">
                     <b-td class="w-48 col-one"></b-td>
                     <b-td class="col-two">

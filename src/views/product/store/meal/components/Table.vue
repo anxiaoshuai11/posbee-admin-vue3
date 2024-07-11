@@ -69,7 +69,7 @@
                     <div>{{ setPrice(item.mealSpecificationList) }}</div>
                 </template>
                 <template #cell(pluId)="{ item }">
-                    <div @click="copyMethods(item.pluId)">{{ item.pluId }}</div>
+                    <div @click="$copyFun(item.pluId)">{{ item.pluId }}</div>
                 </template>
                 <template #cell(inventory)="{ item }">
                     <div :class="setInventory(item.mealSpecificationList) === $t('outOfStock') && 'red-text'">
@@ -400,15 +400,6 @@ export default {
             console.log('val-------', val);
             // this.tableColumns = val.filter(it => it.key !== 'check')
             this.tableColumns = val;
-        },
-        copyMethods(url) {
-            this.$copyText(url)
-                .then(() => {
-                    this.$message.success(this.$t('copySuccess'));
-                })
-                .catch((err) => {
-                    this.$message.error(this.$t('copyFailed'));
-                });
         }
     }
 };

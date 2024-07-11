@@ -57,6 +57,9 @@
                         </div>
                     </b-link>
                 </template>
+                <template #cell(pluId)="{ item }">
+                    <div @click="$copyFun(item.pluId)">{{ item.pluId }}</div>
+                </template>
                 <template #cell(optionTextArr)="{ item }">
                     <div class="color333" style="width: 40rem">
                         {{ item.optionTextArr.join('、') }}
@@ -112,6 +115,7 @@ export default {
         this.tableColumns = [
             { key: 'check', label: '' },
             { key: 'name', label: this.$t('charge') },
+            { key: 'pluId', label: 'PLU' },
             { key: 'optionTextArr', label: this.$t('modifierName') },
             { key: 'createTime', label: this.$t('createdTime'), sortable: true },
             { key: 'actions', label: this.$t('actions') }
@@ -154,7 +158,6 @@ export default {
     },
     created() {
         this.$bus.$on('materialPageList', this.materialPageList);
-        this.materialPageList();
     },
     beforeDestroy() {
         this.$bus.$off('materialPageList');

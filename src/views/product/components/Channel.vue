@@ -31,6 +31,10 @@ export default {
         initData: {
             type: Object,
             default: () => {}
+        },
+        channelData: {
+            type: Array | null,
+            default: null
         }
     },
     data() {
@@ -67,20 +71,28 @@ export default {
         },
         modeSelected(newVal) {
             this.channelArr = this.channelArr.map((item) => {
-                if (item.list.some((option) => newVal.indexOf(option.id) !== -1)) {
+                if (item.list?.some((option) => newVal.indexOf(option.id) !== -1)) {
                     item.check = true;
                     this.channelSelected.indexOf(item.id) === -1 ? this.channelSelected.push(item.id) : '';
                 }
-                if (item.list.every((option) => newVal.indexOf(option.id) === -1)) {
+                if (item.list?.every((option) => newVal.indexOf(option.id) === -1)) {
                     item.check = false;
                     this.channelSelected = this.channelSelected.filter((v) => v !== item.id);
                 }
                 return item;
             });
+        },
+        channelData(newVal) {
+            if (newVal.length > 0) {
+                this.channelArr = this.channelData;
+                this.modeSelected = this.channelData.flatMap((item) => item.list?.map((option) => option.id));
+            }
         }
     },
     mounted() {
-        this.getChannelList();
+        if (!this.channelData) {
+            this.getChannelList();
+        }
     },
     methods: {
         resetData() {
