@@ -8,9 +8,13 @@ export function permissionIntercept(routeName) {
     } else if (routeName.includes('pre')) {
         if (switchPermission.reservation === 0) isLimit = true;
     } else if (routeName.includes('product')) {
-        if (switchPermission.onlineOrdering === 0) isLimit = true;
+        //菜单
+        const flag = switchPermission.onlineOrdering || switchPermission.posEnable || switchPermission.kioskEnable || switchPermission.thirdParty;
+        if (!flag) isLimit = true;
     } else if (routeName.includes('order')) {
-        if (switchPermission.onlineOrdering === 0) isLimit = true;
+        //订单
+        const flag = switchPermission.onlineOrdering || switchPermission.posEnable || switchPermission.kioskEnable || switchPermission.thirdParty;
+        if (!flag) isLimit = true;
     }
     if (isLimit) {
         this.$message.error(this.$t('unopenTips'));

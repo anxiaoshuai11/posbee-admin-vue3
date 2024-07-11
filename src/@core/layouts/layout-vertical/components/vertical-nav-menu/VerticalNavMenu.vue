@@ -110,6 +110,7 @@ export default {
                 if (this.visitToken && item.title === 'Merchant') {
                     item.route = 'apps-merchant-view';
                 }
+                const flag = switchPermission.onlineOrdering || switchPermission.posEnable || switchPermission.kioskEnable || switchPermission.thirdParty;
                 switch (item.title) {
                     case 'waitAndReservation':
                         if (switchPermission && switchPermission.reservation === 0 && switchPermission.waitList === 0) {
@@ -117,12 +118,12 @@ export default {
                         }
                         break;
                     case 'menu':
-                        if (switchPermission && switchPermission.onlineOrdering === 0) {
+                        if (switchPermission && !flag) {
                             item.title = `${item.title}(unopened)`;
                         }
                         break;
                     case 'order':
-                        if (switchPermission && switchPermission.onlineOrdering === 0) {
+                        if (switchPermission && !flag) {
                             item.title = `${item.title}(unopened)`;
                         }
                         break;
