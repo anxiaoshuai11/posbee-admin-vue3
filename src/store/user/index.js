@@ -79,7 +79,7 @@ export default {
             state.merchantDetail = merchantDetail;
         },
         SET_SWITCH_PERMISSION(state, switchPermission) {
-            state.switchPermission = Object.assign(state.switchPermission, switchPermission);
+            state.switchPermission = switchPermission;
         },
         SET_SELECT_USER(state, selectUser) {
             state.selectUser = selectUser;
