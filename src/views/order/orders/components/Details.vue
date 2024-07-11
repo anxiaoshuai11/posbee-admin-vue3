@@ -95,6 +95,16 @@
                         </div>
                     </b-form-group>
                 </b-col>
+                <b-col cols="12" v-if="formData.thirdChannelName && formData.thirdOrderCourier">
+                    <b-form-group :label="$t('deliveryInfo')" :label-cols-md="colsMd">
+                        <div>
+                            <div class="mt-half">{{ formData.thirdOrderCourier.username ? formData.thirdOrderCourier.username : '-' }}</div>
+                            <div class="mt-half">{{ formData.thirdOrderCourier.mobile ? formData.thirdOrderCourier.mobile : '-' }}</div>
+                            <div class="mt-half">{{ formData.thirdOrderCourier.arrivedTime ? formatAMPM(formData.thirdOrderCourier.arrivedTime) : '-' }}</div>
+                            <div class="mt-half">{{ formData.thirdOrderCourier.status ? getDeliverlyStatus(formData.thirdOrderCourier.status) : '-' }}</div>
+                        </div>
+                    </b-form-group>
+                </b-col>
                 <b-col cols="12" v-if="formData.orderType === 2">
                     <b-form-group :label="$t('estimatedDeliveryTime')" :label-cols-md="colsMd">
                         <b-input-group class="input-group-merge">
@@ -315,6 +325,18 @@ export default {
         },
         sum(arr) {
             return eval(arr.join('+'));
+        },
+        formatAMPM,
+        getDeliverlyStatus(status) {
+            return {
+                1: this.$t('deliveryMsg1'),
+                2: this.$t('deliveryMsg2'),
+                3: this.$t('deliveryMsg3'),
+                4: this.$t('deliveryMsg4'),
+                5: this.$t('deliveryMsg5'),
+                6: this.$t('deliveryMsg6'),
+                7: this.$t('deliveryMsg7')
+            }[status];
         }
     }
 };

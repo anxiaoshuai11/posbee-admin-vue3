@@ -26,11 +26,11 @@
                             <span class="color999 mt-8">Channel Link ID： {{ item.channelLinkId }}</span>
                             <div class="mt-8" v-show="item.orderUrl">
                                 <span class="color695AFF mr-8" @click="openCheckInUrl(item.orderUrl)">{{ item.orderUrl }}</span>
-                                <span class="color695AFF" @click="copyMethods(item.orderUrl)">{{ $t('copy') }}</span>
+                                <span class="color695AFF" @click="$copyFun(item.orderUrl)">{{ $t('copy') }}</span>
                             </div>
                         </div>
                     </div>
-                    <div v-if="item.channelLinkId" @click="test">
+                    <div v-if="item.channelLinkId">
                         <el-button
                             type="danger"
                             v-show="!item.isBusy"
@@ -47,7 +47,7 @@
                 </div>
             </div>
         </div>
-        <el-empty :image-size="200" :description="$t('thirdTakewayEmptyTips')"></el-empty>
+        <el-empty v-else :image-size="200" :description="$t('thirdTakewayEmptyTips')"></el-empty>
         <!-- 关店设置 -->
         <Modal v-model="dialogShow" :title="$t('closeSet')" size="lg" :confirm-text="$t('closeCheck')" @confirm="submitFun" @cancel="dialogShow = false">
             <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm" label-position="top">
@@ -115,15 +115,6 @@ export default {
                 this.thirdTakeAwayList = channelLinkList;
                 this.locationId = locationId;
             });
-        },
-        copyMethods(url) {
-            this.$copyText(url)
-                .then(() => {
-                    this.$message.success(this.$t('copySuccess'));
-                })
-                .catch((err) => {
-                    this.$message.error(this.$t('copyFailed'));
-                });
         },
         openCheckInUrl(url) {
             window.open(url, '_blank');

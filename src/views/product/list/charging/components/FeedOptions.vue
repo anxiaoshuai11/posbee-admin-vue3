@@ -42,6 +42,9 @@
                         <b-form-input type="number" v-model="item.price" @keydown="(event) => priceKeyDownFun(event, item.price)" :placeholder="$t('cost')" />
                     </b-input-group>
                 </template>
+                <template #cell(pluId)="{ item }">
+                    <div @click="$copyFun(item.pluId)">{{ item.pluId }}</div>
+                </template>
                 <template #cell(actions)="{ item, index }">
                     <div class="ws-noWrp">
                         <b-button variant="flat-primary" class="p-0" @click="deleteFun(item, index)">
@@ -117,6 +120,7 @@ export default {
             if (!newVal.optionList) {
                 return;
             }
+            this.tableColumns.splice(this.tableColumns.length - 1, 0, { key: 'pluId', label: 'PLU' });
             this.sortList = newVal.optionList?.map((item) => {
                 item.price = Number(item.price) / 100;
                 item.key = item.id;
@@ -180,6 +184,15 @@ export default {
                 key,
                 operate: 'update'
             });
+        },
+        copyMethods(url) {
+            this.$copyText(url)
+                .then(() => {
+                    this.$message.success(this.$t('copySuccess'));
+                })
+                .catch((err) => {
+                    this.$message.error(this.$t('copyFailed'));
+                });
         }
     }
 };

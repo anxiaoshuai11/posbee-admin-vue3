@@ -147,6 +147,7 @@ export default {
                     value: item.value,
                     time: item.getTime()
                 })),
+                orderWay: [''],
                 mealType: ['']
             };
             this.searchRandom = Math.random();

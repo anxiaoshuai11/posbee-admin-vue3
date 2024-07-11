@@ -21,7 +21,7 @@
                             <AssociatedMeal :class="posClass" id="chargingAssociated" ref="AssociatedMeal" :initData="chargingDetail"></AssociatedMeal>
                         </div>
                         <!--点餐渠道-->
-                        <Channel :class="posClass" v-show="false" id="chargingChannel" ref="Channel" :initData="chargingDetail"></Channel>
+                        <Channel :class="posClass" v-show="false" id="chargingChannel" ref="Channel" :initData="chargingDetail" :channelData="channelDatas"></Channel>
                         <!--打印相关-->
                         <Print :class="posClass" v-show="false" id="chargingPrint" ref="Print" :initData="chargingDetail"></Print>
                     </validation-observer>
@@ -69,7 +69,8 @@ export default {
             //编辑
             chargingDetail: {},
             channelIds: [],
-            loading: false
+            loading: false,
+            channelDatas: null
         };
     },
     computed: {
@@ -257,6 +258,7 @@ export default {
                 const [{ id }] = res;
                 const handleIds = res.flatMap((item) => item.list?.map((option) => option.id));
                 this.channelIds = [id, ...handleIds];
+                this.channelDatas = res;
             });
         },
         // 处理编辑的点餐渠道数据

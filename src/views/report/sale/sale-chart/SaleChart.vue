@@ -247,7 +247,7 @@ export default {
             return getDateTimeZone(this.searchParams.datePicker[1]);
         },
         mealtype() {
-            let obj = this.newMealTypeOPtions.find((item) => item.label === this.mealType.label);
+            let obj = this.newMealTypeOptions.find((item) => item.label === this.mealType.label);
             return obj?.value || '';
         }
     },

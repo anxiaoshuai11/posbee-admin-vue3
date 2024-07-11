@@ -158,14 +158,14 @@
                             <b-form-group :label="$t('refundPrice')" label-cols-md="2">
                                 <div class="flex-box">
                                     <div class="mt-half" v-show="!refundCheck">${{ refundAmount ? refundAmount : refundInfo.refundAmount / 100 }}</div>
-                                    <!-- <el-input
+                                    <el-input
                                         style="width: 200px; margin-right: 20px"
                                         v-show="refundCheck"
                                         v-model="refundAmount"
                                         :placeholder="stringJoint($t('pleaseEnter'), $t('refundPrice'))"
                                         @input="priceInputFun"
                                     ></el-input>
-                                    <img v-if="refundInfo.platformName" src="@/assets/image/common/icon_edit.png" @click="refundCheck = !refundCheck" alt="" /> -->
+                                    <img v-if="refundInfo.platformName && refundInfo.refundStatus != 4" src="@/assets/image/common/icon_edit.png" @click="refundCheck = !refundCheck" alt="" />
                                 </div>
                             </b-form-group>
                         </b-col>
@@ -184,7 +184,7 @@
                                 <div class="mt-half">{{ refundInfo.platformName ? refundInfo.platformName : selectDictLabel(payTypeOption, refundInfo.refundType) }}</div>
                             </b-form-group>
                         </b-col>
-                        <b-col cols="12">
+                        <b-col cols="12" v-if="!refundInfo.platformName">
                             <b-form-group :label="$t('refundStatus')" label-cols-md="2">
                                 <div class="mt-half">{{ selectDictLabel(refundOPtions, refundInfo.refundStatus) }}</div>
                             </b-form-group>
@@ -198,11 +198,6 @@
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
-                            <b-form-group :label="$t('channelNumber')" label-cols-md="2">
-                                <div class="mt-half">{{ refundInfo.channelOrderId }}</div>
-                            </b-form-group>
-                        </b-col>
-                        <b-col cols="12">
                             <b-form-group :label="$t('number')" label-cols-md="2">
                                 <div class="mt-half">#{{ refundInfo.orderSort }}</div>
                             </b-form-group>
@@ -210,6 +205,11 @@
                         <b-col cols="12">
                             <b-form-group :label="$t('orderNumber')" label-cols-md="2">
                                 <div class="mt-half">{{ refundInfo.orderSn }}</div>
+                            </b-form-group>
+                        </b-col>
+                        <b-col cols="12" v-if="refundInfo.platformName">
+                            <b-form-group :label="$t('channelNumber')" label-cols-md="2">
+                                <div class="mt-half">{{ refundInfo.channelOrderId }}</div>
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
@@ -221,8 +221,12 @@
                                 <div class="mt-half" v-else>----</div>
                             </b-form-group>
                         </b-col>
-
-                        <b-col cols="12">
+                        <b-col cols="12" v-if="refundInfo.platformName">
+                            <b-form-group :label="$t('orderWay')" label-cols-md="2">
+                                <div class="mt-half">{{ refundInfo.platformName }}</div>
+                            </b-form-group>
+                        </b-col>
+                        <b-col cols="12" v-if="!refundInfo.platformName">
                             <b-form-group :label="$t('pointDes')" label-cols-md="2">
                                 <div class="mt-half" v-for="(item, index) in refundInfo.points" :key="index">
                                     <div v-if="item.earnType === 1">{{ langReplace($t('rootActionIntegralAdd'), [item.operatorName, item.points, item.note ? item.note : '']) }}</div>
@@ -240,10 +244,12 @@
 
                 <template slot="footer">
                     <div class="footer-btns">
-                        <!-- <b-button v-show="refundInfo.platformName" variant="outline-primary" @click="editOrCancleRefundOrder('repeal')">{{ $t('repealRefund') }}</b-button> -->
+                        <b-button v-show="refundInfo.platformName && refundInfo.refundStatus != 4" variant="outline-primary" @click="editOrCancleRefundOrder('repeal')">
+                            {{ $t('repealRefund') }}
+                        </b-button>
                         <div style="flex: 1; display: flex; justify-content: flex-end">
                             <b-button class="resetBtn ws-noWrp cancel-btn mr-20" variant="outline-primary" @click="visible = false">{{ $t('cancel') }}</b-button>
-                            <!-- <b-button v-if="refundInfo.platformName && refundInfo.refundStatus != 4" variant="primary" @click="editOrCancleRefundOrder('save')">{{ $t('save') }}</b-button> -->
+                            <b-button v-if="refundInfo.platformName && refundInfo.refundStatus != 4" variant="primary" @click="editOrCancleRefundOrder('save')">{{ $t('save') }}</b-button>
                         </div>
                     </div>
                 </template>
@@ -295,7 +301,7 @@ export default {
                 { key: 'createTime', label: this.$t('creatTime'), i18Label: 'creatTime', sortable: true, active: true },
                 { key: 'refundSn', label: this.$t('refundNumber'), i18Label: 'refundNumber', active: false },
                 { key: 'orderSort', label: this.$t('number'), i18Label: 'number', sortable: true, active: true },
-                { key: 'channelNumber', label: this.$t('channelNumber'), i18Label: 'channelNumber', active: true },
+                { key: 'channelOrderId', label: this.$t('channelNumber'), i18Label: 'channelNumber', active: true },
                 { key: 'orderSn', label: this.$t('orderNumber'), i18Label: 'orderNumber', active: false },
                 { key: 'customerInfo', label: this.$t('customerInfo'), i18Label: 'customerInfo', active: true },
                 { key: 'refundAmount', label: this.$t('refundPrice'), i18Label: 'refundPrice', sortable: true, active: true },
@@ -321,6 +327,7 @@ export default {
             sortBy: 'createTime',
             //默认降序
             sortDesc: true,
+            preDesc: true,
             orderBy: 'createTime desc',
             refundCheck: false,
             refundAmount: '',
@@ -369,9 +376,20 @@ export default {
         }
     },
     watch: {
+        sortBy(newVal) {
+            // 处理不同排序名称 同升序或降序时不触发调用
+            if (this.preDesc == this.sortDesc) {
+                this.orderBy = this.sortDesc ? `${newVal} desc` : `${newVal} asc`;
+                this.getList();
+            }
+        },
         sortDesc(newVal) {
-            this.orderBy = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`;
-            this.getList();
+            // 处理异步问题 即 从A排序到B排序 传参sortBy为上一次名称
+            setTimeout(() => {
+                this.orderBy = newVal ? `${this.sortBy} desc` : `${this.sortBy} asc`;
+                this.getList();
+                this.preDesc = newVal;
+            });
         }
     },
     mounted() {
@@ -493,6 +511,7 @@ export default {
             editOrCancleRefund(params).then((res) => {
                 this.$message.success();
                 this.visible = false;
+                this.getList();
             });
         }
     }

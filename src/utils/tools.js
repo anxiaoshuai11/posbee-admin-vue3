@@ -192,3 +192,20 @@ export function deepClone(obj, hash = new WeakMap()) {
     }
     return cloneObj;
 }
+
+/**
+ *@author: Jany
+ *@date: 2023-07-08 16:47:19
+ *@description: 复制文本
+ *@param: succesText, errorText
+ */
+import i18n from '@/libs/i18n';
+export function copyFun(url, succesText, errorText) {
+    this.$copyText(url)
+        .then(() => {
+            this.$message.success(succesText ? succesText : i18n.t('copySuccess'));
+        })
+        .catch((err) => {
+            this.$message.error(errorText ? errorText : i18n.t('copyFailed'));
+        });
+}
