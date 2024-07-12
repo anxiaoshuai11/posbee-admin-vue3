@@ -5,7 +5,7 @@
                 <div class="border-e6e6e6 w-100 mb-16 pt-28 pl-40 pr-40 pb-28 p-xs-24 d-sm-flex justify-content-between align-items-center">
                     <div class="d-flex align-items-center">
                         <b-avatar size="5.71rem" :src="userInfo.headImg" variant="light-primary" class="badge-minimal" style="border: 1px solid #e6e6e6">
-                            <feather-icon v-if="!merchantDetail.logo" icon="UserIcon" size="40" />
+                            <feather-icon v-if="!userInfo.headImg" icon="UserIcon" size="40" />
                         </b-avatar>
                         <div class="ml-28 ml-xs-12">
                             <div>Hello</div>

@@ -238,7 +238,7 @@
                 <b-row>
                     <b-col cols="12" v-show="!formData.thirdChannelName">
                         <b-form-group :label="$t('refundList')" :label-cols-md="colsMd">
-                            <div class="mt-half">{{ formData.orderSn }}</div>
+                            <div class="mt-half">{{ refundVo.refundSn }}</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12">
