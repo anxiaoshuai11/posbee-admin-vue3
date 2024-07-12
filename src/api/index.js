@@ -100,6 +100,7 @@ request.interceptors.request.use(async (config) => {
 // 设置相应拦截器
 request.interceptors.response.use((response) => {
     const { data, headers } = response;
+    console.log('==response====', response);
     if (data.code && String(data.code) === '401') {
         store.commit('user/UPDATE_PREROUTE', router.currentRoute.fullPath);
         Vue.prototype.$bus.$emit('confirmModal', {

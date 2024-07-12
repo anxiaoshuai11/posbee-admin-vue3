@@ -33,7 +33,6 @@ import store from '@/store';
 import { getMerchantDetail, getManageUserVO } from '@/api/modules/merchant';
 import { parseURLParams } from './utils/URL';
 import Modal from './components/Modal/Modal.vue';
-import { get_account_detail } from '@/api/modules/user';
 
 const LayoutVertical = () => import('@/layouts/vertical/LayoutVertical.vue');
 const LayoutHorizontal = () => import('@/layouts/horizontal/LayoutHorizontal.vue');
@@ -84,10 +83,6 @@ export default {
         this.redirectPage();
     },
     mounted() {
-        //更新账号的信息
-        get_account_detail().then((res) => {
-            this.$store.commit('user/UPDATE_USERINFO', res);
-        });
         this.setBodyFontFamily();
         // 定义全局的确认弹窗
         this.$bus.$on('confirmModal', ({ visible, title, content, confirmCallback, cancelCallback, confirmText = '', cancelText }) => {
