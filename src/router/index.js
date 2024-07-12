@@ -69,6 +69,12 @@ const router = new VueRouter({
     routes: routes
 });
 
+//重写路由的push方法
+const VueRouterPush = VueRouter.prototype.push;
+VueRouter.prototype.push = function push(to) {
+    return VueRouterPush.call(this, to).catch((err) => err);
+};
+
 router.beforeEach((to, _, next) => {
     const { user } = store.state;
 
