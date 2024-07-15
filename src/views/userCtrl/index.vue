@@ -9,29 +9,30 @@
             </div>
             <b-button variant="primary" @click="add">{{ $t('addUser') }}</b-button>
         </div>
-        <div v-loading="loading" class="default-card marketBody">
-            <el-table ref="filterTable" :data="list" style="width: 100%" height="680" max-height="680" :header-cell-style="{ background: '#f3f2f7' }" @sort-change="sortChange">
-                <el-table-column :label="$t('employeeName')" prop="name" align="center"></el-table-column>
+        <div class="listTab">
+            <div :class="{ activeTab: tab == 1 }" @click="switchTab(1)">{{ $t('userList') }}</div>
+            <div :class="{ activeTab: tab == 2 }" @click="switchTab(2)">{{ $t('leaveManage') }}</div>
+        </div>
+        <div v-loading="loading">
+            <el-table ref="filterTable" :data="list" style="width: 100%" height="650" max-height="650" :header-cell-style="{ background: '#f3f2f7' }" @sort-change="sortChange">
+                <el-table-column :label="$t('nickName')" prop="nickName" align="center"></el-table-column>
                 <el-table-column :label="$t('employeeRole')" prop="roleName" align="center"></el-table-column>
                 <el-table-column :label="$t('mobile')" prop="mobile" align="center"></el-table-column>
                 <el-table-column :label="$t('email')" prop="email" align="center"></el-table-column>
                 <el-table-column :label="$t('sendState')" align="center">
                     <template slot-scope="scope">
-                        <div>{{ scope.row.status == 1 ? $t('normal') : scope.row.status == 2 ? $t('leaveManage') : $t('notIn') }}</div>
+                        <div>{{ scope.row.status == 1 || scope.row.status == 4 ? $t('normal') : scope.row.status == 2 ? $t('leaveManage') : $t('notIn') }}</div>
                     </template>
                 </el-table-column>
 
                 <el-table-column :label="$t('actions')" align="center">
                     <template slot-scope="scope">
-                        <el-button type="text" @click="edit(scope.row)">{{ scope.row.status == 2 ? $t('view') : $t('edit') }}</el-button>
-                        <el-button type="text" v-if="scope.row.status == 0" @click="sendMsg(scope.row)">{{ $t('SMS') }}</el-button>
-                        <el-button type="text" v-if="scope.row.status == 1 && scope.row.level != 1" @click="resignation(scope.row)">{{ $t('handleResignation') }}</el-button>
-                        <el-button type="text" v-if="scope.row.status == 2 || scope.row.status == 0" @click="delAction(scope.row)">{{ $t('delMsg') }}</el-button>
-                        <el-button type="text" v-if="scope.row.status == 2" @click="sendMsg(scope.row)">{{ $t('reinvite') }}</el-button>
+                        <el-button type="text" @click="edit(scope.row)" v-if="scope.row.status != 2">{{ $t('edit') }}</el-button>
+                        <el-button type="text" v-if="(scope.row.status == 1 || scope.row.status == 4) && scope.row.level != 1" @click="resignation(scope.row)">{{ $t('handleResignation') }}</el-button>
+                        <el-button type="text" v-if="scope.row.status == 2 || scope.row.status == 0 || scope.row.status == 3" @click="delAction(scope.row)">{{ $t('delMsg') }}</el-button>
                     </template>
                 </el-table-column>
             </el-table>
-
             <el-dialog :title="dialog.title" :visible.sync="dialogVisible" width="30%" :before-close="handleClose">
                 <span>{{ dialog.content }}</span>
                 <span slot="footer" class="dialog-footer">
@@ -51,7 +52,6 @@
 
 <script>
 import { get_user_list, send_msg, edit_user, delete_user } from '@/api/modules/employee';
-import { debounceFun } from '@/utils/tools';
 import { mapState } from 'vuex';
 export default {
     data() {
@@ -64,7 +64,8 @@ export default {
                 content: '',
                 type: ''
             },
-            loading: false
+            loading: false,
+            tab: 1
         };
     },
     computed: {
@@ -72,7 +73,7 @@ export default {
     },
     mounted() {
         this.getList();
-        this.$store.dispatch('user/getPinValue');
+
         this.$store.dispatch('user/getRoleList');
     },
     methods: {
@@ -83,7 +84,7 @@ export default {
             this.loading = true;
             get_user_list({
                 merchantId: this.userInfo.merchantId,
-                status: '0,1,2'
+                status: this.tab == 1 ? '0,1,3,4' : '2'
             })
                 .then((res) => {
                     this.list = res;
@@ -154,6 +155,10 @@ export default {
                     this.getList();
                 });
             }
+        },
+        switchTab(type) {
+            this.tab = type;
+            this.getList();
         }
     }
 };
@@ -169,10 +174,27 @@ export default {
     }
 }
 
+.listTab {
+    display: flex;
+    width: 100%;
+    background-color: #fff;
+    padding: 10px;
+    font-size: 16px;
+    div {
+        padding: 10px;
+        cursor: pointer;
+    }
+}
+
 .icon-active {
     width: 32px;
     height: 24px;
     margin-left: 6px;
+}
+
+.activeTab {
+    color: #1684fc;
+    border-bottom: 1px solid #1684fc;
 }
 
 .marketBody {

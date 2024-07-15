@@ -8,31 +8,39 @@
                 <h2 class="title">{{ $t('employeeManagement') }}</h2>
             </div>
         </div>
-        <div class="marketBody" v-if="form.name">
+        <div class="marketBody">
             <el-form ref="form" :model="form" label-width="160px" :rules="rules">
-                <el-form-item :label="$t('employeeName')">
-                    <el-input v-model="form.name" style="width: 30%" disabled></el-input>
+                <el-form-item :label="$t('mobile')" prop="mobile">
+                    <el-input v-model="form.mobile" style="width: 30%" :disabled="form.status != 0 && form.status != 3" maxLength="10"></el-input>
                 </el-form-item>
-                <el-form-item :label="$t('mobile')">
-                    <el-input v-model="form.mobile" style="width: 30%" disabled></el-input>
-                </el-form-item>
-                <el-form-item :label="$t('email')">
+                <el-form-item v-if="form.email" :label="$t('email')">
                     <el-input v-model="form.email" style="width: 30%" disabled></el-input>
                 </el-form-item>
-                <el-form-item :label="$t('pinCode')" prop="pinCode">
-                    <el-input v-model="form.pinCode" style="width: 30%" :disabled="form.status == 2"></el-input>
+                <el-form-item :label="$t('nickName')" prop="nickName">
+                    <el-input v-model="form.nickName" style="width: 30%" maxLength="50"></el-input>
                 </el-form-item>
-                <el-form-item :label="$t('dateOfEntry')" v-if="form.status != 0">
-                    <el-date-picker type="date" v-model="form.entryTime" style="width: 30%" value-format="timestamp" :disabled="form.status == 2"></el-date-picker>
-                </el-form-item>
-                <el-form-item :label="$t('resignationDate')" v-if="form.status == 2">
-                    <el-date-picker type="date" v-model="form.leaveTime" style="width: 30%" value-format="timestamp" disabled></el-date-picker>
-                </el-form-item>
-                <el-form-item :label="$t('employeeRole')">
+                <el-form-item :label="$t('employeeRole')" prop="roleId">
                     <el-input v-if="form.level == 1" v-model="form.roleName" style="width: 30%" disabled></el-input>
-                    <el-select v-else v-model="form.roleId" :disabled="form.status != 1" style="width: 30%">
+                    <el-select v-else v-model="form.roleId" style="width: 30%">
                         <el-option v-for="item in roleList" :label="item.name" :value="item.roleId"></el-option>
                     </el-select>
+                </el-form-item>
+                <el-form-item :label="$t('pinCode')" :key="pinKey" prop="pinCode">
+                    <!-- <el-input v-model="form.pinCode" style="width: 30%"></el-input> -->
+                    <div class="pinCode">
+                        <div class="iptList">
+                            <div v-for="(item, i) in pinValue">
+                                <el-input :ref="'ipt' + i" v-model="pinCodeDefault[i]" style="flex: 1" @input="pinCodeChange($event, i)" maxLength="1"></el-input>
+                            </div>
+                        </div>
+                        <el-button type="text" class="btn" @click="randomPin">{{ $t('randomAppead') }}</el-button>
+                    </div>
+                </el-form-item>
+                <el-form-item :label="$t('dateOfEntry')" v-if="form.status != 0">
+                    <el-date-picker type="date" v-model="form.entryTime" style="width: 30%" value-format="timestamp" format="MM/dd/yyyy" :disabled="form.status == 2"></el-date-picker>
+                </el-form-item>
+                <el-form-item :label="$t('resignationDate')" v-if="form.status == 2">
+                    <el-date-picker type="date" v-model="form.leaveTime" style="width: 30%" value-format="timestamp" format="MM/dd/yyyy" disabled></el-date-picker>
                 </el-form-item>
 
                 <el-form-item v-if="form.status != 2">
@@ -66,15 +74,53 @@ export default {
                         trigger: ['change', 'blur'],
                         required: true
                     }
+                ],
+                mobile: [
+                    {
+                        required: true,
+                        message: this.$t('enterMobile'),
+                        trigger: ['blur', 'change']
+                    },
+                    {
+                        len: 10,
+                        message: this.$t('phoneIncorrect'),
+                        trigger: ['blur', 'change']
+                    }
+                ],
+                nickName: [
+                    {
+                        required: true,
+                        message: this.$t('nickName'),
+                        trigger: ['blur', 'change']
+                    }
+                ],
+                roleId: [
+                    {
+                        validator: (rule, value, callback) => {
+                            if (typeof value == 'number') {
+                                callback();
+                            } else {
+                                callback(new Error(this.$t('selectRole')));
+                            }
+                        },
+                        trigger: ['blur', 'change'],
+                        required: true
+                    }
                 ]
-            }
+            },
+            pinValue: '',
+            pinKey: 'pinKey',
+            pinCodeDefault: []
         };
     },
     computed: {
-        ...mapState('user', ['userInfo', 'selectUser', 'pinValue', 'roleList'])
+        ...mapState('user', ['userInfo', 'selectUser', 'roleList'])
     },
-    created() {
+    async created() {
         this.getDetail(this.selectUser.accountId);
+        const data = await this.$store.dispatch('user/getPinValue');
+        this.pinValue = data?.pinCodeLength;
+        this.pinKey = Math.random();
     },
     mounted() {},
     methods: {
@@ -94,6 +140,7 @@ export default {
                 accountId: id
             }).then((res) => {
                 this.form = res;
+                this.pinCodeDefault = Array.from(res.pinCode);
             });
         },
         onSubmit() {
@@ -102,7 +149,7 @@ export default {
                     let param = Vue.util.extend({}, this.form);
                     param.entryTime = this.form.entryTime ? getDateTimeZone(this.form.entryTime) : null;
                     param.leaveTime = this.form.leaveTime ? getDateTimeZone(this.form.leaveTime) : null;
-                    const { email, leaveTime, mobile, name, roleName, statusName, ...newParam } = param;
+                    const { email, leaveTime, name, roleName, statusName, ...newParam } = param;
                     edit_user({
                         merchantId: this.userInfo.merchantId,
                         ...newParam
@@ -112,11 +159,43 @@ export default {
                     });
                 }
             });
+        },
+        randomPin() {
+            //通过时间戳后六位生成随机数
+            const randomNum = new Date().getTime().toString().slice(-this.pinValue);
+            this.form.pinCode = randomNum;
+            this.pinCodeDefault = Array.from(randomNum);
+        },
+        pinCodeChange(target, i) {
+            const value = this.pinCodeDefault[i];
+            const refIpt = 'ipt' + (i + 1);
+            const beforeIpt = 'ipt' + (i - 1);
+            const pattern = /^[0-9]\d*$/g;
+            if (pattern.test(value)) {
+                if (i < this.pinValue - 1) {
+                    if (value.length == 1) {
+                        this.$refs[refIpt][0].focus();
+                    }
+                }
+            } else {
+                // 输入值不为正整数，则从中提取出数字并拼接为字符串，赋值给model.time
+                if (value.length == 0 && i != 0) {
+                    this.$refs[beforeIpt][0].focus();
+                }
+                const num = value.match(/\d+/g);
+                this.pinCodeDefault[i] = num ? num.join('') : '';
+            }
+            this.form.pinCode = '';
+            for (let a = 0; a <= this.pinValue - 1; a++) {
+                if (this.pinCodeDefault[a]) {
+                    this.form.pinCode += this.pinCodeDefault[a];
+                }
+            }
         }
     }
 };
 </script>
-<style scoped lang="scss">
+<style lang="scss">
 .cursor-pointer {
     display: flex;
 
@@ -135,5 +214,20 @@ export default {
 
 .marketBody {
     margin-top: 100px;
+    .pinCode {
+        display: flex;
+        .iptList {
+            display: flex;
+            width: 30%;
+            .el-input__inner {
+                text-align: center;
+            }
+        }
+
+        .btn {
+            margin-left: 15px;
+            color: #8157e9;
+        }
+    }
 }
 </style>

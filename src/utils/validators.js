@@ -71,7 +71,6 @@ export function codeLimit(value) {
  *@param: key：item的属性
  */
 export function validatorNum(item, key) {
-    console.log('cea', item, key);
     setTimeout(() => {
         let value = item[key].trim();
         // 只允许输入数字和小数点，并且保留两位小数
