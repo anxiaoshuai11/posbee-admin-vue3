@@ -10,19 +10,28 @@
         </div>
         <div class="marketBody">
             <el-form ref="form" :model="form" label-width="160px" :rules="rules">
-                <el-form-item :label="$t('employeeName')" prop="name">
-                    <el-input v-model="form.name" style="width: 30%" maxLength="40"></el-input>
-                </el-form-item>
                 <el-form-item :label="$t('mobile')" prop="mobile">
                     <el-input v-model="form.mobile" style="width: 30%" maxLength="10"></el-input>
                 </el-form-item>
-                <el-form-item :label="$t('pinCode')" prop="pinCode">
-                    <el-input v-model="form.pinCode" style="width: 30%"></el-input>
+                <el-form-item :label="$t('nickName')" prop="nickName">
+                    <el-input v-model="form.nickName" style="width: 30%" maxLength="50"></el-input>
                 </el-form-item>
+
                 <el-form-item :label="$t('employeeRole')" prop="roleId">
                     <el-select v-model="form.roleId" style="width: 30%">
                         <el-option v-for="item in roleList" :label="item.name" :value="item.roleId"></el-option>
                     </el-select>
+                </el-form-item>
+                <el-form-item :label="$t('pinCode')" :key="pinKey" prop="pinCode">
+                    <!-- <el-input v-model="form.pinCode" style="width: 30%"></el-input> -->
+                    <div class="pinCode">
+                        <div class="iptList">
+                            <div v-for="(item, i) in pinValue">
+                                <el-input :ref="'ipt' + i" v-model="pinCodeDefault[i]" style="flex: 1" @input="pinCodeChange($event, i)" maxLength="1"></el-input>
+                            </div>
+                        </div>
+                        <el-button type="text" class="btn" @click="randomPin">{{ $t('randomAppead') }}</el-button>
+                    </div>
                 </el-form-item>
 
                 <el-form-item>
@@ -40,16 +49,17 @@ export default {
     data() {
         return {
             form: {
-                name: '',
+                nickName: '',
                 roleId: '',
                 pinCode: '',
                 mobile: ''
             },
+            pinKey: 'pinKey',
             rules: {
-                name: [
+                nickName: [
                     {
                         required: true,
-                        message: this.$t('enterUser'),
+                        message: this.$t('nickName'),
                         trigger: ['blur', 'change']
                     }
                 ],
@@ -74,9 +84,11 @@ export default {
                                 callback(new Error(this.$t('selectRole')));
                             }
                         },
-                        trigger: ['blur', 'change']
+                        trigger: ['blur', 'change'],
+                        required: true
                     }
                 ],
+                pinValue: 0,
                 pinCode: [
                     {
                         validator: (rule, value, callback) => {
@@ -93,13 +105,18 @@ export default {
                     }
                 ]
             },
-            loading: false
+            loading: false,
+            pinCodeDefault: []
         };
     },
     computed: {
-        ...mapState('user', ['userInfo', 'pinValue', 'roleList'])
+        ...mapState('user', ['userInfo', 'roleList'])
     },
-    created() {},
+    async created() {
+        const data = await this.$store.dispatch('user/getPinValue');
+        this.pinValue = data?.pinCodeLength;
+        this.pinKey = Math.random();
+    },
     mounted() {},
     methods: {
         isNumeric(value) {
@@ -119,7 +136,7 @@ export default {
                         ...param
                     })
                         .then((res) => {
-                            this.$message.success(this.langReplace(this.$t('invitContent'), [this.form.name, this.userInfo.username]));
+                            this.$message.success();
                             this.loading = false;
                             this.goBackFun();
                         })
@@ -131,11 +148,42 @@ export default {
                     return false;
                 }
             });
+        },
+        pinCodeChange(target, i) {
+            const value = this.pinCodeDefault[i];
+            const refIpt = 'ipt' + (i + 1);
+            const beforeIpt = 'ipt' + (i - 1);
+            const pattern = /^[0-9]\d*$/g;
+            if (pattern.test(value)) {
+                if (i < this.pinValue - 1) {
+                    if (value.length == 1) {
+                        this.$refs[refIpt][0].focus();
+                    }
+                }
+            } else {
+                // 输入值不为正整数，则从中提取出数字并拼接为字符串，赋值给model.time
+                if (value.length == 0 && i != 0) {
+                    this.$refs[beforeIpt][0].focus();
+                }
+                const num = value.match(/\d+/g);
+                this.pinCodeDefault[i] = num ? num.join('') : '';
+            }
+            this.form.pinCode = '';
+            for (let a = 0; a <= this.pinValue - 1; a++) {
+                if (this.pinCodeDefault[a]) {
+                    this.form.pinCode += this.pinCodeDefault[a];
+                }
+            }
+        },
+        randomPin() {
+            const randomNum = new Date().getTime().toString().slice(-this.pinValue);
+            this.form.pinCode = randomNum;
+            this.pinCodeDefault = Array.from(randomNum);
         }
     }
 };
 </script>
-<style scoped lang="scss">
+<style lang="scss">
 .cursor-pointer {
     display: flex;
 
@@ -154,5 +202,23 @@ export default {
 
 .marketBody {
     margin-top: 100px;
+
+    .pinCode {
+        display: flex;
+
+        .iptList {
+            display: flex;
+            width: 30%;
+
+            .el-input__inner {
+                text-align: center;
+            }
+        }
+
+        .btn {
+            margin-left: 15px;
+            color: #8157e9;
+        }
+    }
 }
 </style>
