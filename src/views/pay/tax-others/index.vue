@@ -45,61 +45,44 @@
         <!-- 小费 -->
         <div class="default-card p-40 p-xs-28 mt-1">
             <b-row>
-                <b-col lg="6" md="12" sm="12">
+                <b-col lg="12" md="12" sm="12">
                     <div class="d-flex algin-items-center justify-content-between">
                         <div class="d-flex">
                             <LineTitle title="Tip Suggestion"></LineTitle>
                             <b-form-checkbox class="ml-2" v-model="tipEnable" name="check-button" switch inline @change="(val) => waitSwitchChange('tip', val)"></b-form-checkbox>
                         </div>
-                        <div>
-                            <img src="@/assets/image/common/set-primary.svg" alt="" />
-                            <b-button variant="flat-primary" class="p-0" style="margin-left: 0.5rem" @click="toTipModal">
-                                {{ $t('editTip') }}
-                            </b-button>
-                        </div>
                     </div>
                 </b-col>
             </b-row>
             <b-row v-if="!tipEnable">
-                <b-col lg="6" md="12" sm="12">
+                <b-col lg="12" md="12" sm="12">
                     <div class="ml-1 mt-1">{{ $t('tipPopover') }}</div>
                 </b-col>
             </b-row>
             <b-row>
-                <b-col lg="6" md="12" sm="12">
+                <b-col lg="12" md="12" sm="12">
                     <b-table class="w-100 mt-2" fixed bordered :items="tipTable" responsive="lg" :fields="tipTableColumns">
-                        <template #head(dineInRate)>
-                            <div class="text-center">{{ $t('dine') }}</div>
+                        <template #cell(tipOP)="{ item }">
+                            <span v-for="(it, index) in item.tipOP" :key="index">{{ it }}%、</span>
+                            <span>{{ $t('diy') }}</span>
+                            <span v-if="item.enable">、{{ $t('noTip') }}</span>
                         </template>
-                        <template #head(pickupRate)>
-                            <div class="text-center">{{ $t('pickupAndCar') }}</div>
-                        </template>
-                        <template #head(deliveryRate)>
-                            <div class="text-center">{{ $t('delivery') }}</div>
-                        </template>
-                        <template #cell(options)="{ item, index }">
-                            <div v-if="index === 3 || index === 4">{{ item.options }}</div>
-                            <div v-else>{{ item.options }}%</div>
-                        </template>
-                        <template #cell(dineInRate)="{ item }">
-                            <div v-if="item.dineInTip" class="text-center">
-                                <img src="../../../assets/image/svg/yes.svg" />
-                            </div>
-                            <div v-else class="text-center">—</div>
-                        </template>
-                        <template #cell(pickupRate)="{ item }">
-                            <div v-if="item.pickupTip" class="text-center">
-                                <img src="../../../assets/image/svg/yes.svg" alt="" />
-                            </div>
-                            <div v-else class="text-center">—</div>
-                        </template>
-                        <template #cell(deliveryRate)="{ item }">
-                            <div v-if="item.deliveryTip" class="text-center">
-                                <img src="../../../assets/image/svg/yes.svg" alt="" />
-                            </div>
-                            <div v-else class="text-center">—</div>
+                        <template #cell(actions)="{ item }">
+                            <b-button variant="flat-primary" class="p-0" @click="toTipModal(item)">
+                                {{ $t('edit') }}
+                            </b-button>
                         </template>
                     </b-table>
+                    <div class="mt-12 tipTable">
+                        <div class="d-flex mt-28 flex-calculate">
+                            <div class="mr-2 title font-weight-bolder font-medium-2">{{ $t('tipCalu') }}</div>
+                            <b-form-radio v-for="item in modeOptions" v-model="calculateType" class="mr-20" :value="item.value" :key="item.value">
+                                {{ item.text }}
+                                <span class="color999">{{ $t(item.i18n) }}</span>
+                            </b-form-radio>
+                            <b-button style="width: 80px" variant="primary" @click="saveCalculateType">{{ $t('save') }}</b-button>
+                        </div>
+                    </div>
                 </b-col>
             </b-row>
         </div>
@@ -157,7 +140,7 @@
                             <el-input :disabled="!ruleForm.gratuityEnable" style="width: 200px" v-model="ruleForm.gratuityPercent"></el-input>
                         </el-form-item>
                         <div>% {{ $t('gratuity') }}</div>
-                        <b-button :disabled="!ruleForm.gratuityEnable" variant="primary" @click="validGratuity">{{ $t('saveChanges') }}</b-button>
+                        <b-button :disabled="!ruleForm.gratuityEnable" variant="primary" @click="validGratuity">{{ $t('save') }}</b-button>
                     </div>
                 </div>
             </div>
@@ -213,7 +196,7 @@
         <!-- <TaxPopup ref="taxPopup" :taxType.sync="taxType" :verifyCode="verifyCode" ></TaxPopup> -->
         <TaxPopup ref="taxPopup"></TaxPopup>
         <!-- 编辑小费 -->
-        <TipModal ref="tipModal" @confirm="tipModalConfirm"></TipModal>
+        <TipModal ref="tipModal" :tipsDatas="tipsDatas" @confirm="tipModalConfirm"></TipModal>
         <!-- 编辑打包费 -->
         <PackingModal ref="packFee" @confirm="savePackfeeBtn" :formData.sync="packageData"></PackingModal>
     </div>
@@ -242,10 +225,9 @@ export default {
             return callback();
         };
         this.tipTableColumns = [
-            { key: 'options', label: this.$t('tipOP') },
-            { key: 'dineInRate', label: this.$t('dine') },
-            { key: 'pickupRate', label: this.$t('pickupAndCar') },
-            { key: 'deliveryRate', label: this.$t('delivery') }
+            { key: 'eatWay', label: this.$t('eatWay') },
+            { key: 'tipOP', label: this.$t('tipOP') },
+            { key: 'actions', label: this.$t('actions') }
         ];
         this.packTableColumns = [
             { key: 'type', label: this.$t('packageType') },
@@ -261,7 +243,7 @@ export default {
             //税名称
             name: 'Other Fee',
             taxTable: [],
-            tipTable: [{ id: 1, options: '' }],
+            tipTable: [],
             packTable: [{ id: 1, type: '', packfee: '', packFeeType: '' }],
             packFeeEnable: true,
             tipEnable: true,
@@ -289,7 +271,13 @@ export default {
                     { validator: overNumber, trigger: 'blur' }
                 ]
             },
-            packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('afterDiscount')]
+            packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('afterDiscount')],
+            calculateType: 1,
+            modeOptions: [
+                { text: this.$t('beforeTax'), value: 1, i18n: 'calculateTipsBasedOnBill' },
+                { text: this.$t('afterTax'), value: 2, i18n: 'calculateTipsBasedOnTotalAmount' }
+            ],
+            tipsDatas: {}
         };
     },
     computed: {
@@ -317,9 +305,22 @@ export default {
     },
     methods: {
         ...mapActions('pay', ['getList']),
-        toTipModal() {
+        toTipModal(item) {
+            this.tipsDatas = { ...item };
             this.$refs.tipModal.visible = true;
-            this.$refs.tipModal.getSetting();
+        },
+        transformOptions(options) {
+            const parsedOptions = JSON.parse(options);
+            const result = {};
+            for (const key in parsedOptions) {
+                const index = parseInt(key.split('_')[1]);
+                result[index] = key.split('_')[0];
+            }
+            const valuesArray = Object.values(result);
+            const slicedArray = valuesArray.slice(0, 3);
+
+            const resultObject = Object.fromEntries(slicedArray.map((value, index) => [index.toString(), value]));
+            return resultObject;
         },
         //获取页面数据
         getSetting(newVal) {
@@ -340,55 +341,31 @@ export default {
 
             if (tipVO) {
                 this.tipEnable = tipVO.tipEnable === 1;
-                let arr1 = [],
-                    arr2 = [],
-                    arr3 = [];
-                let a = JSON.parse(tipVO.dineInOption);
-                let b = JSON.parse(tipVO.pickupOption);
-                let c = JSON.parse(tipVO.deliveryOption);
-                for (const key in a) {
-                    let obj = {
-                        options: key,
-                        dineInTip: a[key]
-                    };
-                    arr1.push(obj);
-                }
-                for (const key in b) {
-                    let obj = {
-                        options: key,
-                        pickupTip: b[key]
-                    };
-                    arr2.push(obj);
-                }
-                for (const key in c) {
-                    let obj = {
-                        options: key,
-                        deliveryTip: c[key]
-                    };
-                    arr3.push(obj);
-                }
-                let aa = arr1.concat(arr2, arr3);
-                let temp = aa
-                    .map((item, index, aa) => {
-                        const i = aa.find((_item) => item.options === _item.options);
-                        if (i !== item) {
-                            let vv = Object.assign(i, item);
-                            return undefined;
-                        } else {
-                            let cc = Object.assign(i, item);
-                            return cc;
-                        }
-                    })
-                    .filter((item) => item !== undefined);
-                this.tipTable = temp.map((el) => {
-                    el.options = el.options.split('_')[0];
-                    if (el.options.includes('noTip')) {
-                        el.options = this.$t('noTip');
-                    } else if (el.options.includes('diyTip')) {
-                        el.options = this.$t('diyTip');
+                const { dineInOption, pickupOption, deliveryOption, calculateType } = tipVO;
+                this.tipTable = [
+                    {
+                        key: 'dineInTip',
+                        eatWay: this.$t('dine'),
+                        tipOb: this.transformOptions(dineInOption),
+                        tipOP: Object.values(this.transformOptions(dineInOption)).slice(0, 3),
+                        enable: JSON.parse(dineInOption)['noTip_3']
+                    },
+                    {
+                        key: 'deliveryTip',
+                        eatWay: this.$t('delivery'),
+                        tipOb: this.transformOptions(deliveryOption),
+                        tipOP: Object.values(this.transformOptions(deliveryOption)).slice(0, 3),
+                        enable: JSON.parse(deliveryOption)['noTip_3']
+                    },
+                    {
+                        key: 'pickupTip',
+                        eatWay: this.$t('pickupAndCar'),
+                        tipOb: this.transformOptions(pickupOption),
+                        tipOP: Object.values(this.transformOptions(pickupOption)).slice(0, 3),
+                        enable: JSON.parse(pickupOption)['noTip_3']
                     }
-                    return el;
-                });
+                ];
+                this.calculateType = calculateType;
             }
 
             this.packageData = packFeeVO;
@@ -513,19 +490,17 @@ export default {
             }
         },
         //小费
-        tipModalConfirm({ hideModal, showSubmitLoading }, val) {
-            let data = {
-                ...val,
-                tipEnable: this.tipEnable ? 1 : 0,
-                merchantId: this.userInfo.merchantId
-            };
+        tipModalConfirm({ hideModal, showSubmitLoading }, data) {
             showSubmitLoading(true);
-            payment_tip(data).then((res) => {
-                this.$message.success();
-                this.getList({ merchantId: this.userInfo.merchantId });
-                showSubmitLoading(false);
-                hideModal();
-            });
+            payment_tip(data)
+                .then((res) => {
+                    this.$message.success();
+                })
+                .finally(() => {
+                    this.getList({ merchantId: this.userInfo.merchantId });
+                    showSubmitLoading(false);
+                    hideModal();
+                });
         },
         //打包费modal
         toEditPacking() {
@@ -586,6 +561,18 @@ export default {
                     this.$message.success();
                 });
             }
+        },
+        saveCalculateType() {
+            payment_tip({
+                merchantId: this.userInfo.merchantId,
+                calculateType: this.calculateType
+            })
+                .then((res) => {
+                    this.$message.success();
+                })
+                .catch((err) => {
+                    this.calculateType = this.calculateType == 1 ? 2 : 1;
+                });
         }
     }
 };
@@ -600,7 +587,15 @@ export default {
 .text-center {
     text-align: center;
 }
-
+.flex-calculate {
+    flex-direction: column;
+    gap: 20px;
+    border-top: 1px dashed #f1f1f1;
+    padding-top: 20px;
+    .title {
+        font-size: 15px !important;
+    }
+}
 .setting-box {
     margin-top: 30px;
     &-content {
