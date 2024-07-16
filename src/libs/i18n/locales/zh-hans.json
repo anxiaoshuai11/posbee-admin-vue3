@@ -1673,6 +1673,9 @@
     "deliveryMsg6": "已送达",
     "deliveryMsg7": "配送异常",
     "deliveryInfo": "配送信息",
+    "payDetails": "支付详情",
+    "calculateTipsBasedOnBill": "按照菜品金额计算比例",
+    "calculateTipsBasedOnTotalAmount": "按照菜品金额+税金计算比例",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
