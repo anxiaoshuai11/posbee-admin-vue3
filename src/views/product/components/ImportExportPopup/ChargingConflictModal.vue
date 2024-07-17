@@ -61,7 +61,6 @@ export default {
     },
     methods: {
         submitFun({ showSubmitLoading }) {
-            showSubmitLoading(true);
             let list = [];
             //保存当前勾选冲突加料库对应的父rowIndex
             let fatherRowIndex = [];
@@ -76,9 +75,11 @@ export default {
                     });
                 }
             });
+
             if (!list.length) {
                 return;
             }
+            showSubmitLoading(true);
             material_import_update({
                 list,
                 merchantId: this.merchantDetail.merchantId
