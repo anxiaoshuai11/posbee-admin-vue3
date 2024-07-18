@@ -79,6 +79,55 @@
                             </b-form-group>
                         </validation-provider>
                     </b-col>
+                    <b-col cols="12" md="12" lg="12" ref="domainRef">
+                        <validation-provider #default="{ errors }" vid="floor">
+                            <b-form-group class="domain-group">
+                                <div class="d-flex">
+                                    <label>{{ $t('customizeDomain') }}</label>
+                                    <div id="domain-tip-edit" class="popover-icon ml-8"></div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <b-form-input
+                                        class="w-280"
+                                        v-model="form.seoDomain"
+                                        maxlength="30"
+                                        @blur="seoDomainBlurFun"
+                                        :class="errors.length > 0 ? 'is-invalid' : null"
+                                        :placeholder="$t('customizeDomain')"
+                                    />
+                                    <span class="ml-8">.fronteats.com</span>
+                                    <div class="ml-12">
+                                        <div class="d-flex" v-if="domainError.usable">
+                                            <span class="msg-label mr-8">{{ $t('checkAvailability') }}</span>
+                                            <div class="d-flex align-items-center">
+                                                <feather-icon icon="CheckCircleIcon" size="14" class="text-success" />
+                                                <span class="text-success">{{ $t('domainAvailable') }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex" v-if="domainError.repeat">
+                                            <span class="msg-label mr-8">{{ $t('checkAvailability') }}</span>
+                                            <div class="d-flex align-items-center">
+                                                <feather-icon icon="XCircleIcon" size="14" class="text-danger" />
+                                                <span class="text-danger">{{ $t('duplicateDomain') }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex" v-if="domainError.rule">
+                                            <span class="msg-label mr-8">{{ $t('checkAvailability') }}</span>
+                                            <div class="d-flex align-items-center">
+                                                <feather-icon icon="XCircleIcon" size="14" class="text-danger" />
+                                                <span class="text-danger">{{ $t('outOrderInput') }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <b-popover target="domain-tip-edit" triggers="hover" placement="top">
+                                    <div>{{ $t('inputSpecification') }}：</div>
+                                    <div>{{ $t('inputSpecificationTipOne') }}</div>
+                                    <div>{{ $t('inputSpecificationTipTwo') }}</div>
+                                </b-popover>
+                            </b-form-group>
+                        </validation-provider>
+                    </b-col>
                 </b-row>
 
                 <!-- Header: Personal Info -->
@@ -111,35 +160,6 @@
                         <el-input type="textarea" class="mt-2" v-model="form.announcement" maxlength="1000" :rows="5" :placeholder="$t('storeAnnouncement')" show-word-limit></el-input>
                     </b-col>
                 </b-row>
-                <!--高级设置-->
-                <!--  <div class="d-flex align-items-center mt-2" @click="moreSettingsFun">
-                    <feather-icon class="more-settings" icon="SettingsIcon" size="19" />
-                    <h4 class="mb-0 ml-50 more-settings">{{ $t('moreSettings') }}</h4>
-                    <feather-icon class="more-settings" :icon="settingsIconChange" size="19" />
-                </div>
-                <b-row v-show="settingVisible">
-                    <b-col cols="12" lg="6" md="8" sm="14" class="mt-1">
-                        <b-form-group :label="$t('birthdayContent')" label-for="birthdayContent">
-                            <b-input-group>
-                                <b-form-input v-model="birContent" :placeholder="$t('birthdayContent')" />
-                                <!~~Save~~>
-                                <b-input-group-append>
-                                    <b-button variant="primary" @click="saveBirContentBtn" :disabled="!birContent">
-                                        {{ $t('save') }}
-                                    </b-button>
-                                </b-input-group-append>
-                            </b-input-group>
-                        </b-form-group>
-                    </b-col>
-                </b-row>
-                <b-row v-show="settingVisible">
-                    <b-col cols="12" lg="6" md="8" sm="14">
-                        <b-form-group :label="$t('birthdayContentPush')" label-for="openPush">
-                            <b-form-checkbox v-model="openPush" name="check-button" @change="openPushChangeFun" switch>
-                            </b-form-checkbox>
-                        </b-form-group>
-                    </b-col>
-                </b-row>-->
 
                 <b-row class="mt-2">
                     <b-col>
@@ -170,6 +190,7 @@ import state_json from '@/utils/states_titlecase.json';
 import AddressSelectModal from '../merchant-add/AddressMaps.vue';
 import { BFormSelect } from 'bootstrap-vue';
 import { ValidationProvider, ValidationObserver, extend } from 'vee-validate';
+import { merchant_domain_check } from '@/api/modules/merchant';
 
 import flatPickr from 'vue-flatpickr-component';
 import { ref } from '@vue/composition-api';
@@ -207,7 +228,8 @@ export default {
                 state: '',
                 floor: '',
                 saleCode: '',
-                mid: ''
+                mid: '',
+                seoDomain: ''
             },
             //生日的短信文案
             birContent: '',
@@ -219,15 +241,17 @@ export default {
             settingVisible: false,
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
             stateOptions: [],
-            merchantAddress: ''
+            merchantAddress: '',
+            domainError: {
+                usable: false,
+                repeat: false,
+                rule: false
+            }
         };
     },
     computed: {
         ...mapState('merchant', ['birthdayContent']),
-        ...mapState('user', ['visitToken', 'userInfo', 'merchantDetail']),
-        settingsIconChange() {
-            return this.settingVisible ? 'ChevronDownIcon' : 'ChevronUpIcon';
-        }
+        ...mapState('user', ['visitToken', 'userInfo', 'merchantDetail'])
     },
     mounted() {
         extend('phone', {
@@ -260,7 +284,8 @@ export default {
                     floor: res.floor || '',
                     state: res.state || '',
                     announcement: res.announcement || '',
-                    mid: res.mid
+                    mid: res.mid,
+                    seoDomain: res.seoDomain
                 };
                 this.curTimeZone = Number(res.timeZone);
                 if (res.businessTimeType) this.limitTmeType = this.limitTimeTypeOption.find((item) => item.availableType === res.businessTimeType);
@@ -327,17 +352,22 @@ export default {
                 if (!success) {
                     return;
                 }
-                const { limitTmeType } = this;
-                this.curTimeZone = Number(this.form.timeZone);
-                if (limitTmeType.type === 'day') {
-                    this.$refs['DaySet'].checkFrom().then((_) => {
-                        this.dayBusiness();
-                    });
-                } else if (limitTmeType.type === 'week') {
-                    this.$refs['WeekSet'].checkFrom().then((_) => {
-                        this.weekBusiness();
-                    });
-                }
+                this.seoDomainBlurFun().then((data) => {
+                    if (!data) {
+                        return;
+                    }
+                    const { limitTmeType } = this;
+                    this.curTimeZone = Number(this.form.timeZone);
+                    if (limitTmeType.type === 'day') {
+                        this.$refs['DaySet'].checkFrom().then((_) => {
+                            this.dayBusiness();
+                        });
+                    } else if (limitTmeType.type === 'week') {
+                        this.$refs['WeekSet'].checkFrom().then((_) => {
+                            this.weekBusiness();
+                        });
+                    }
+                });
             });
         },
         //按天设置
@@ -399,40 +429,40 @@ export default {
                 }
             });
         },
-        //更多设置
-        moreSettingsFun() {
-            //如果是关闭，则不调用接口
-            if (this.settingVisible) {
-                this.settingVisible = false;
-                return;
-            }
-            let merchantId = this.$router.currentRoute.params.id;
-            this.getBirthdayContent(merchantId).then((res) => {
-                this.birContent = res.content;
-                //0->关闭 1->开启
-                this.openPush = res.openPush === 1;
-                this.settingVisible = !this.settingVisible;
-            });
-        },
-        //保存生日短信的内容
-        saveBirContentBtn() {
-            let params = {
-                content: this.birContent,
-                merchantId: this.$router.currentRoute.params.id
-            };
-            this.updateBirthdayContent(params).then(() => {
-                this.$message.success();
-            });
-        },
-        //是否开启生日消息的推送
-        openPushChangeFun() {
-            let params = {
-                merchantId: this.$router.currentRoute.params.id,
-                //0->关闭 1->开启
-                openPush: this.openPush ? 1 : 0
-            };
-            this.updateBirthdayContent(params).then(() => {
-                this.$message.success();
+        //校验域名
+        seoDomainBlurFun() {
+            return new Promise((resolve, reject) => {
+                this.domainError.usable = false;
+                this.domainError.repeat = false;
+                this.domainError.rule = false;
+                if (!this.form.seoDomain?.trim()) {
+                    resolve(true);
+                    return;
+                }
+                if (/^(?!-)[a-z0-9-]+(?<!-)$/.test(this.form.seoDomain)) {
+                    this.domainError.rule = false;
+                } else {
+                    this.domainError.rule = true;
+                    return;
+                }
+
+                let params = {
+                    merchantId: this.form.merchantId,
+                    seoDomain: this.form.seoDomain.trim()
+                };
+                merchant_domain_check(params)
+                    .then((data) => {
+                        this.domainError.usable = data;
+                        this.domainError.repeat = !data;
+                        if (data) {
+                            resolve(data);
+                        } else {
+                            reject();
+                        }
+                    })
+                    .catch((_) => {
+                        reject();
+                    });
             });
         }
     }
@@ -444,5 +474,20 @@ export default {
 
 .more-settings {
     cursor: pointer;
+}
+.popover-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    background-size: 1rem 1rem;
+    img {
+        width: 1rem;
+        height: 1rem;
+    }
+}
+.domain-group {
+    position: relative;
+    .msg-label {
+        color: #0695d4;
+    }
 }
 </style>

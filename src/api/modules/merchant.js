@@ -112,3 +112,10 @@ export function update_merchant_function(data) {
         data
     });
 }
+//检查域名的可用性
+export function merchant_domain_check(data) {
+    return request({
+        url: `merchant/domain/check?merchantId=${data.merchantId}&seoDomain=${data.seoDomain}`,
+        method: 'get'
+    });
+}
