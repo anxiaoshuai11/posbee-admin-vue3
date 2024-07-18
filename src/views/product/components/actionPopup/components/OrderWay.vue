@@ -25,7 +25,6 @@
 </template>
 
 <script>
-import { menu_channel, menu_detail } from '@/api/modules/product';
 import { mapState } from 'vuex';
 
 export default {
@@ -33,6 +32,10 @@ export default {
         initData: {
             type: Object,
             default: () => {}
+        },
+        channelList: {
+            type: Array,
+            default: () => []
         }
     },
     data() {
@@ -46,8 +49,6 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
-        ...mapState('menuList', ['activeMenuId']),
         ...mapState('app', ['third']),
         //勾选的渠道ids，用于表单提交
         channelIds() {
@@ -74,48 +75,33 @@ export default {
 
             const list2 = channelList[2].child.filter((item) => item.isChange);
             this.selectedWays = list2.map((item) => item.changeChannelOrderingId);
+        },
+        channelList(newVal) {
+            // 用于判断详情编辑页是否展示PLUID
+            const isThird = newVal.filter((item) => this.third.includes(item.changeChannelOrderingId) && item.isChange);
+            this.$store.commit('menuList/SET_THIRD_PLU', Boolean(isThird.length > 0));
+            // 这边不需要显示三方外卖渠道
+            this.channelArr = newVal
+                .filter((it) => !this.third.includes(it.changeChannelOrderingId))
+                .map((item) => {
+                    if (!this.isZhLang) item.name = item.enName;
+                    return item;
+                });
+            this.onlineWays = this.channelArr[2].child.map((item) => {
+                if (!this.isZhLang) item.name = item.enName;
+                return item;
+            });
+
+            const list1 = newVal.filter((item) => item.isChange);
+            this.selectedChannels = list1.map((item) => item.changeChannelOrderingId);
+
+            const list2 = newVal[2].child.filter((item) => item.isChange);
+            this.selectedWays = list2.map((item) => item.changeChannelOrderingId);
         }
-    },
-    mounted() {
-        // this.getChannelList()
-        this.getMenuDetail();
     },
     methods: {
         resetData() {
             Object.assign(this.$data, this.$options.data());
-            // this.getChannelList()
-        },
-        async getChannelList() {
-            await menu_channel(this.merchantDetail.merchantId).then((res) => {
-                this.channelArr = res;
-                this.onlineWays = this.channelArr[2].list;
-            });
-        },
-        //菜单详情
-        getMenuDetail() {
-            menu_detail(this.activeMenuId).then((res) => {
-                const { channelList } = res;
-                // 用于判断详情编辑页是否展示PLUID
-                const isThird = channelList.filter((item) => this.third.includes(item.changeChannelOrderingId) && item.isChange);
-                this.$store.commit('menuList/SET_THIRD_PLU', Boolean(isThird.length > 0));
-                // 这边不需要显示三方外卖渠道
-                this.channelArr = channelList
-                    .filter((it) => !this.third.includes(it.changeChannelOrderingId))
-                    .map((item) => {
-                        if (!this.isZhLang) item.name = item.enName;
-                        return item;
-                    });
-                this.onlineWays = this.channelArr[2].child.map((item) => {
-                    if (!this.isZhLang) item.name = item.enName;
-                    return item;
-                });
-
-                const list1 = channelList.filter((item) => item.isChange);
-                this.selectedChannels = list1.map((item) => item.changeChannelOrderingId);
-
-                const list2 = channelList[2].child.filter((item) => item.isChange);
-                this.selectedWays = list2.map((item) => item.changeChannelOrderingId);
-            });
         }
     }
 };
