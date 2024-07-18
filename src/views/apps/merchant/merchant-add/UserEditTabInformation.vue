@@ -80,6 +80,55 @@
                             </b-form-group>
                         </validation-provider>
                     </b-col>
+                    <b-col cols="12" md="12" lg="12">
+                        <validation-provider #default="{ errors }" vid="floor" rules="">
+                            <b-form-group class="domain-group">
+                                <div class="d-flex">
+                                    <label>{{ $t('customizeDomain') }}</label>
+                                    <div id="domain-tip-create" class="popover-icon ml-8"></div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <b-form-input
+                                        class="w-280"
+                                        v-model="form.seoDomain"
+                                        maxlength="30"
+                                        @blur="seoDomainBlurFun"
+                                        :class="errors.length > 0 ? 'is-invalid' : null"
+                                        :placeholder="$t('customizeDomain')"
+                                    />
+                                    <span class="ml-8">.fronteats.com</span>
+                                    <div class="ml-12">
+                                        <div class="d-flex" v-if="domainError.usable">
+                                            <span class="msg-label mr-8">{{ $t('checkAvailability') }}</span>
+                                            <div class="d-flex align-items-center">
+                                                <feather-icon icon="CheckCircleIcon" size="14" class="text-success" />
+                                                <span class="text-success">{{ $t('domainAvailable') }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex" v-if="domainError.repeat">
+                                            <span class="msg-label mr-8">{{ $t('checkAvailability') }}</span>
+                                            <div class="d-flex align-items-center">
+                                                <feather-icon icon="XCircleIcon" size="14" class="text-danger" />
+                                                <span class="text-danger">{{ $t('duplicateDomain') }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex" v-if="domainError.rule">
+                                            <span class="msg-label mr-8">{{ $t('checkAvailability') }}</span>
+                                            <div class="d-flex align-items-center">
+                                                <feather-icon icon="XCircleIcon" size="14" class="text-danger" />
+                                                <span class="text-danger">{{ $t('outOrderInput') }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <b-popover target="domain-tip-create" triggers="hover" placement="top">
+                                    <div>{{ $t('inputSpecification') }}：</div>
+                                    <div>{{ $t('inputSpecificationTipOne') }}</div>
+                                    <div>{{ $t('inputSpecificationTipTwo') }}</div>
+                                </b-popover>
+                            </b-form-group>
+                        </validation-provider>
+                    </b-col>
                 </b-row>
 
                 <!-- Header: Personal Info -->
@@ -135,6 +184,7 @@ import ToastificationContent from '@core/components/toastification/Toastificatio
 import { getMerchantDetail } from '@/api/modules/merchant';
 import { dateFormate } from '@/utils/time';
 import { businessHours } from '@/mixins/businessHours';
+import { merchant_domain_check } from '@/api/modules/merchant';
 
 export default {
     components: {
@@ -167,16 +217,27 @@ export default {
                 // city: '',
                 // zipCode: '',
                 state: '', // 州
-                floor: '' // 楼层
+                floor: '', // 楼层
+                seoDomain: ''
             },
             timezoneOptions: [],
             weekDayOptions: [],
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
             stateOptions: [],
-            submitLoading: false
+            submitLoading: false,
+            domainError: {
+                usable: false,
+                repeat: false,
+                rule: false
+            }
         };
     },
-    computed: {},
+    computed: {
+        showDomainError() {
+            const { domainError } = this;
+            return domainError.usable || domainError.repeat || domainError.rule;
+        }
+    },
     mounted() {
         extend('phone', {
             validate: (value) => {
@@ -229,14 +290,42 @@ export default {
                 businessTime: [],
                 city: '',
                 zipCode: '',
-                state: ''
+                state: '',
+                seoDomain: ''
             };
         },
         addMerchant() {
-            this.$refs.addForm.validate().then((success) => {
-                if (!success) {
-                    return;
+            const rule_1 = new Promise((resolve, reject) => {
+                this.$refs.addForm.validate().then((success) => {
+                    if (!success) {
+                        reject();
+                        return;
+                    }
+                    resolve();
+                });
+            });
+            const rule_2 = new Promise((resolve, reject) => {
+                this.form.seoDomain = this.form.seoDomain.trim();
+                if (/^(?!-)[a-z0-9-]+(?<!-)$/.test(this.form.seoDomain) || !this.form.seoDomain) {
+                    this.domainError.rule = false;
+                } else {
+                    this.domainError.rule = true;
                 }
+                let params = {
+                    merchantId: '',
+                    seoDomain: this.form.seoDomain
+                };
+                merchant_domain_check(params).then((data) => {
+                    this.domainError.usable = !data;
+                    this.domainError.repeat = !data;
+                    if (this.showDomainError) {
+                        reject();
+                    } else {
+                        resolve();
+                    }
+                });
+            });
+            Promise.all([rule_1, rule_2]).then((_) => {
                 //防止生成多个一样的店铺
                 if (this.submitLoading) {
                     return;
@@ -296,23 +385,34 @@ export default {
         },
         //添加新的店铺
         addNewMerchant(params) {
-            addMerchant(params)
-                .then((res) => {
-                    this.submitLoading = false;
-                    const merchantId = res.id;
-                    this.$message.success();
-                    this.getMerchantDetailAjax(merchantId);
-                    setLastMerchant({ merchantId }).then((_) => {
-                        getMerchantList().then((list) => {
-                            this.$store.commit('user/UPDATE_USERINFO', { merchantId });
-                            this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
-                            this.$router.replace({ name: 'apps-merchant-list' });
+            this.seoDomainBlurFun().then((data) => {
+                if (!data) {
+                    return;
+                }
+                if (!params.seoDomain?.trim()) {
+                    params.seoDomain = params.merchantName
+                        ?.toLowerCase()
+                        ?.replace(/[^a-z0-9-]/g, '')
+                        .replace(/-/g, '');
+                }
+                addMerchant(params)
+                    .then((res) => {
+                        this.submitLoading = false;
+                        const merchantId = res.id;
+                        this.$message.success();
+                        this.getMerchantDetailAjax(merchantId);
+                        setLastMerchant({ merchantId }).then((_) => {
+                            getMerchantList().then((list) => {
+                                this.$store.commit('user/UPDATE_USERINFO', { merchantId });
+                                this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
+                                this.$router.replace({ name: 'apps-merchant-list' });
+                            });
                         });
+                    })
+                    .catch((_) => {
+                        this.submitLoading = false;
                     });
-                })
-                .catch((err) => {
-                    this.submitLoading = false;
-                });
+            });
         },
         //获取新的门店详情
         async getMerchantDetailAjax(merchantId) {
@@ -336,11 +436,67 @@ export default {
                 }
             }
             this.$refs.addressModal.visible = false;
+        },
+        //校验域名
+        seoDomainBlurFun() {
+            return new Promise((resolve, reject) => {
+                this.domainError.usable = false;
+                this.domainError.repeat = false;
+                this.domainError.rule = false;
+                if (!this.form.seoDomain?.trim()) {
+                    resolve(true);
+                    return;
+                }
+                if (/^(?!-)[a-z0-9-]+(?<!-)$/.test(this.form.seoDomain)) {
+                    this.domainError.rule = false;
+                } else {
+                    this.domainError.rule = true;
+                    return;
+                }
+
+                let params = {
+                    merchantId: '',
+                    seoDomain: this.form.seoDomain
+                };
+                merchant_domain_check(params)
+                    .then((data) => {
+                        this.domainError.usable = data;
+                        this.domainError.repeat = !data;
+                        if (data) {
+                            resolve(data);
+                        } else {
+                            reject();
+                        }
+                    })
+                    .catch((_) => {
+                        reject();
+                    });
+            });
         }
     }
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 @import '@core/scss/vue/libs/vue-flatpicker.scss';
+.popover-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    background-size: 1rem 1rem;
+    img {
+        width: 1rem;
+        height: 1rem;
+    }
+}
+.domain-group {
+    position: relative;
+    .error-msg {
+        position: absolute;
+        top: 50%;
+        right: -54%;
+    }
+    .msg-label {
+        color: #0695d4;
+    }
+}
 </style>

@@ -6,26 +6,25 @@
                 <!-- User Avatar & Action Buttons -->
                 <div class="d-flex justify-content-start">
                     <b-avatar :src="userData.logo" :text="avatarText(userData.merchantName)" :variant="`light-primary`" size="104px" rounded />
-                    <div class="d-flex flex-column ml-1">
+                    <div class="d-flex flex-column ml-1 justify-content-between pb-12">
                         <div class="mb-1">
                             <h4 class="mb-0">
                                 {{ userData.merchantName }}
                             </h4>
                             <span class="card-text">{{ userData.concatMobile }}</span>
                         </div>
-                        <div class="d-flex flex-wrap">
-                            <!--Edit-->
-                            <b-button
-                                :to="{
-                                    name: 'apps-merchant-edit',
-                                    params: { id: userData.merchantId }
-                                }"
-                                variant="primary"
-                            >
-                                {{ $t('edit') }}
-                            </b-button>
-                        </div>
+                        <div class="domain" v-show="userData.seoDomain">{{ userData.seoDomain }}.fronteats.com</div>
                     </div>
+                    <b-button
+                        class="my-auto ml-52"
+                        :to="{
+                            name: 'apps-merchant-edit',
+                            params: { id: userData.merchantId }
+                        }"
+                        variant="primary"
+                    >
+                        {{ $t('edit') }}
+                    </b-button>
                 </div>
                 <!-- User Stats -->
             </b-col>
@@ -182,4 +181,11 @@ export default {
 };
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+.domain {
+    color: #0695d4;
+}
+.ml-52 {
+    margin-left: 52px;
+}
+</style>
