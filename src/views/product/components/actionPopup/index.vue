@@ -68,7 +68,7 @@ export default {
         }
     },
     watch: {
-        actionPopup(newVal) {
+        async actionPopup(newVal) {
             if (newVal.visible) {
                 let arr = ['BaseSetting', 'SpecificationPrice', 'Charging', 'OrderWay', 'OtherSettings'];
 
@@ -80,9 +80,9 @@ export default {
                     });
                     this.initPosition();
                 });
-                this.getMenuDetail();
+                await this.getMenuDetail();
                 if (newVal.id) {
-                    meal_detail(newVal.id).then((res) => {
+                    await meal_detail(newVal.id).then((res) => {
                         if (res.printerNums) {
                             res.printerNums = JSON.parse(res.printerNums);
                         }
