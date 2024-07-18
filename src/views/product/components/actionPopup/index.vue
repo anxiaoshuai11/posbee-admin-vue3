@@ -12,7 +12,7 @@
                         <!--口味加料-->
                         <Charging :class="posClass" ref="Charging" :initData="detailData" :specificationList="specificationList"></Charging>
                         <!--线上状态-->
-                        <OrderWay :class="posClass" ref="OrderWay" :initData="detailData"></OrderWay>
+                        <OrderWay :class="posClass" ref="OrderWay" :initData="detailData" :channelList="channelList"></OrderWay>
                         <!--其他设置-->
                         <OtherSettings ref="OtherSettings" :initData="detailData"></OtherSettings>
                     </validation-observer>
@@ -31,7 +31,7 @@ import OrderWay from './components/OrderWay.vue';
 import OtherSettings from './components/OtherSettings.vue';
 import { pagePosition } from '@/mixins/pagePosition';
 import { positiveInteger } from '@/utils/validators';
-import { meal_create, meal_detail, meal_update } from '@/api/modules/product';
+import { meal_create, menu_detail, meal_detail, meal_update } from '@/api/modules/product';
 import { mapState } from 'vuex';
 
 export default {
@@ -54,12 +54,15 @@ export default {
             //编辑
             detailData: {},
             //规格售价
-            specificationList: []
+            specificationList: [],
+            //点餐渠道
+            channelList: []
         };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('mealList', ['actionPopup', 'mealId']),
+        ...mapState('menuList', ['activeMenuId']),
         popupTitle() {
             return this.actionPopup.id ? (!this.actionPopup.copy ? this.$t('editMeal') : this.$t('mealCopy')) : this.$t('addNewMeal');
         }
@@ -77,6 +80,7 @@ export default {
                     });
                     this.initPosition();
                 });
+                this.getMenuDetail();
                 if (newVal.id) {
                     meal_detail(newVal.id).then((res) => {
                         if (res.printerNums) {
@@ -187,6 +191,12 @@ export default {
                 } else {
                     this.mealCreatFun(params, { showSubmitLoading });
                 }
+            });
+        },
+        //菜单详情
+        async getMenuDetail() {
+            await menu_detail(this.activeMenuId).then((res) => {
+                this.channelList = res.channelList;
             });
         },
         mealCreatFun(params, { showSubmitLoading }) {
