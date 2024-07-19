@@ -177,6 +177,12 @@ export default {
             this.sizeList.splice(index, 1);
         },
         handleInput(item, key) {
+            if (item[key] > 999999.99) {
+                setTimeout(() => {
+                    item[key] = 999999.99;
+                }, 0);
+                return;
+            }
             validatorNum(item, key);
         },
         keyDownFun(event, val) {
