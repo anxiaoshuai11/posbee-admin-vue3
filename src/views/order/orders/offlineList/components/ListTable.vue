@@ -13,7 +13,7 @@
                     <div class="color999">{{ setCreatTime(row).year }}</div>
                 </template>
             </el-table-column>
-            <el-table-column prop="cardNum" :label="$t('tableNumber')" width="90" align="center">
+            <el-table-column prop="cardNum" :label="$t('tableNumber')" width="120" align="center">
                 <template slot-scope="{ row }">{{ row.cardNum ? row.cardNum : '-' }}</template>
             </el-table-column>
             <el-table-column prop="customerName" :label="$t('custmer')" width="140" align="center">
