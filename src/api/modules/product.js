@@ -101,6 +101,32 @@ export function menu_list_copy(data) {
     });
 }
 
+//菜单检查
+export function menu_check_sync(data) {
+    return request({
+        url: `/menu/import/check/sync`,
+        method: 'post',
+        data
+    });
+}
+
+//导入统一接口
+export function menu_import_sync(data) {
+    return request({
+        url: `/menu/import/sync`,
+        method: 'post',
+        data
+    });
+}
+
+//轮询导入
+export function menu_import_stage(params) {
+    return request({
+        url: `/menu/import/stage/${params}`,
+        method: 'get'
+    });
+}
+
 //获取支付渠道/payment/setting/tax
 export function paymant_setting_tax(params) {
     return request({

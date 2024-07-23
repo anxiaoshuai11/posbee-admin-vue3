@@ -53,7 +53,7 @@
         <!--口味加料库冲突-->
         <ChargingConflictModal ref="ChargingConflictModal" :conflictTable.sync="conflictTable" @conflictChange="chargingConflictChange" @cancel="chargingCancelFun"></ChargingConflictModal>
         <!--餐品冲突-->
-        <MealConflictModal ref="MealConflictModal" :conflictTable.sync="conflictTable" @conflictChange="mealConflictChange" @cancel="mealCancelFun"></MealConflictModal>
+        <MealConflictModal ref="MealConflictModal" :conflictTable.sync="mealConflictList" @conflictChange="mealConflictChange" @cancel="mealCancelFun"></MealConflictModal>
         <!-- 文件检查 -->
         <FileChecking
             ref="fileChecked"
@@ -76,7 +76,7 @@ import { mapState } from 'vuex';
 import i18n from '@/libs/i18n';
 import FileChecking from '../ImportChecked/Checking';
 import { common_upload } from '@/api/modules/upload';
-import { material_import_update, material_import, meal_import, menu_import, menu_child_import, demand_import } from '@/api/modules/product';
+import { material_import_update, material_import, meal_import, menu_import, menu_child_import, demand_import, menu_import_sync, menu_import_stage, menu_check_sync } from '@/api/modules/product';
 
 export default {
     components: {
@@ -102,6 +102,7 @@ export default {
             importStatus: '',
             //冲突的数组
             conflictTable: [],
+            mealConflictList: [],
             xlsUrl: '',
             // 导入失败的数据集合
             failedTable: [],
@@ -157,7 +158,7 @@ export default {
                 this.$refs.ReplaceModal.visible = false;
             }
             this.progressNum();
-            this.materialImport();
+            this.menuImportSync();
         },
         progressNum() {
             clearInterval(this.progressInter);
@@ -169,6 +170,51 @@ export default {
                     this.importProgress = Number(this.importProgress) + Number(parseInt(Math.random() * 5));
                 }
             }, 150);
+        },
+        //导入统一接口
+        menuImportSync() {
+            menu_import_sync(this.importParams)
+                .then((res) => {
+                    this.menuImportStage();
+                })
+                .catch((err) => {
+                    this.importStatus = 'error';
+                });
+        },
+        //轮询查看状态
+        menuImportStage() {
+            const vm = this;
+            menu_import_stage(this.importParams.merchantId)
+                .then((res) => {
+                    if (res.stage == 2) {
+                        this.conflictTable = res.materialConflictList;
+                        this.mealConflictList = res.mealConflictList;
+                        this.failedTable = [];
+                        for (let i in res.importCheckVOs) {
+                            if (Object.keys(res.importCheckVOs[i].reasonMap).length) {
+                                this.failedTable.push(res.importCheckVOs[i]);
+                            }
+                        }
+                        if (res.materialConflictList.length) {
+                            clearInterval(this.progressInter);
+                            this.$refs.ChargingConflictModal.visible = true;
+                        } else if (res.mealConflictList.length) {
+                            clearInterval(this.progressInter);
+                            this.$refs.MealConflictModal.visible = true;
+                        } else {
+                            this.mealImport();
+                        }
+                    } else if (res.stage == -1) {
+                        this.importStatus = 'error';
+                    } else {
+                        setTimeout(() => {
+                            vm.menuImportStage();
+                        }, 2000);
+                    }
+                })
+                .catch((err) => {
+                    this.importStatus = 'error';
+                });
         },
         //导入口味加料库->分组
         materialImport() {
@@ -242,35 +288,52 @@ export default {
         },
         //导入餐品
         mealImport() {
-            meal_import(this.importParams)
-                .then((res) => {
-                    const { conflictList, importCheckVO } = res;
-                    // 是否有不合法数据
-                    if (Object.keys(importCheckVO.reasonMap).length) {
-                        this.failedTable.push(importCheckVO);
-                    }
-                    if (conflictList.length) {
-                        clearInterval(this.progressInter);
-                        this.conflictTable = conflictList || [];
-                        this.$refs.MealConflictModal.visible = true;
-                    } else {
-                        // this.menuImport()
-                        if (this.failedTable.length) {
-                            this.step = 1;
-                            this.importFailedNums = true;
-                            this.$refs.fileChecked.visible = true;
-                        }
-                        this.importProgress = 100;
-                        setTimeout(() => {
-                            this.importStatus = 'success';
-                            this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null);
-                            this.$store.dispatch('menuList/getMenuTabList');
-                        }, 1000);
-                    }
-                })
-                .catch((err) => {
-                    this.importStatus = 'error';
-                });
+            // meal_import(this.importParams)
+            //     .then((res) => {
+            //         const { conflictList, importCheckVO } = res;
+            //         // 是否有不合法数据
+            //         if (Object.keys(importCheckVO.reasonMap).length) {
+            //             this.failedTable.push(importCheckVO);
+            //         }
+            //         if (conflictList.length) {
+            //             clearInterval(this.progressInter);
+            //             this.conflictTable = conflictList || [];
+            //             this.$refs.MealConflictModal.visible = true;
+            //         } else {
+            //             // this.menuImport()
+            //             if (this.failedTable.length) {
+            //                 this.step = 1;
+            //                 this.importFailedNums = true;
+            //                 this.$refs.fileChecked.visible = true;
+            //             }
+            //             this.importProgress = 100;
+            //             setTimeout(() => {
+            //                 this.importStatus = 'success';
+            //                 this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null);
+            //                 this.$store.dispatch('menuList/getMenuTabList');
+            //             }, 1000);
+            //         }
+            //     })
+            //     .catch((err) => {
+            //         this.importStatus = 'error';
+            //     });
+            if (this.mealConflictList.length) {
+                clearInterval(this.progressInter);
+                this.$refs.MealConflictModal.visible = true;
+            } else {
+                // this.menuImport()
+                if (this.failedTable.length) {
+                    this.step = 1;
+                    this.importFailedNums = true;
+                    this.$refs.fileChecked.visible = true;
+                }
+                this.importProgress = 100;
+                setTimeout(() => {
+                    this.importStatus = 'success';
+                    this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null);
+                    this.$store.dispatch('menuList/getMenuTabList');
+                }, 1000);
+            }
         },
         // 重置文件
         handleReset() {
@@ -296,9 +359,7 @@ export default {
             if (val.length) {
                 return;
             }
-            this.progressNum();
-            this.menuImport();
-            this.$refs.ChargingConflictModal.visible = false;
+            this.chargingCancelFun();
         },
         mealConflictChange(val) {
             this.progressNum();
@@ -327,7 +388,7 @@ export default {
         //跳过口味加料库
         chargingCancelFun() {
             this.progressNum();
-            this.menuImport();
+            this.mealImport();
             this.$refs.ChargingConflictModal.visible = false;
         },
         //跳过餐品

@@ -63,7 +63,7 @@
     </Modal>
 </template>
 <script>
-import { import_check } from '@/api/modules/product';
+import { import_check, menu_check_sync, menu_import_stage } from '@/api/modules/product';
 import { mapState } from 'vuex';
 import i18n from '@/libs/i18n';
 export default {
@@ -119,15 +119,28 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 xlsUrl: this.checkXlsUrl
             };
-            import_check(data).then((res) => {
-                if (res.length) {
-                    this.tableData = this.dataFormat(res);
-                    this.step = 2;
+            menu_check_sync(data).then((res) => {
+                this.menuImportStage();
+            });
+        },
+        menuImportStage() {
+            const vm = this;
+            menu_import_stage(this.merchantDetail.merchantId).then((res) => {
+                console.log('sss', res);
+                if (res.stage == 2) {
+                    if (res.importCheckVOs.length) {
+                        this.tableData = this.dataFormat(res.importCheckVOs);
+                        this.step = 2;
+                    } else {
+                        this.visible = false;
+                        this.$emit('continue');
+                        this.step = 1;
+                        Object.assign(this.$data, this.$options.data());
+                    }
                 } else {
-                    this.visible = false;
-                    this.$emit('continue');
-                    this.step = 1;
-                    Object.assign(this.$data, this.$options.data());
+                    setTimeout(() => {
+                        vm.menuImportStage();
+                    }, 1000);
                 }
             });
         },
