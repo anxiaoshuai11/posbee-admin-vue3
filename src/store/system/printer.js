@@ -84,10 +84,9 @@ export default {
                     for (let type in defaultOptions) {
                         let curOption = defaultOptions[type];
                         for (let key in curOption) {
-                            if (type === 'other') {
+                            //判断如果方案不是最新的缺少字段，则进行补充缺少的字段
+                            if (!res.ticketConfig[type].hasOwnProperty(key) && defaultOptions[type]?.hasOwnProperty(key)) {
                                 res.ticketConfig[type][key] = defaultOptions[type][key];
-                            } else if (!res.ticketConfig[type].hasOwnProperty(key)) {
-                                res.ticketConfig[type][key] = false;
                             }
                         }
                     }
