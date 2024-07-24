@@ -111,9 +111,11 @@ export default {
             getMerchantThirdPartyChannel({
                 merchantId: this.userInfo.merchantId
             }).then((data) => {
-                const { channelLinkList, locationId } = data;
-                this.thirdTakeAwayList = channelLinkList;
-                this.locationId = locationId;
+                if (data) {
+                    const { channelLinkList, locationId } = data;
+                    this.thirdTakeAwayList = channelLinkList;
+                    this.locationId = locationId;
+                }
             });
         },
         openCheckInUrl(url) {
