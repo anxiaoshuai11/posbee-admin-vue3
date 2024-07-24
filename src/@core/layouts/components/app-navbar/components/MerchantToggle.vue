@@ -1,7 +1,10 @@
 <template>
     <b-row>
         <b-col cols="12" v-if="!visitToken">
-            <v-select v-model="merchantName" class="w-lg-200 w-md-200 w-136" :options="merchantList" :clearable="false" />
+            <!-- <v-select v-model="merchantId" class="w-lg-200 w-md-200 w-136" :options="merchantList" :clearable="false" /> -->
+            <el-select v-model="merchantId" class="w-lg-200 w-md-200 w-136">
+                <el-option v-for="item in merchantList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId"></el-option>
+            </el-select>
         </b-col>
     </b-row>
 </template>
@@ -44,17 +47,12 @@ export default {
         merchantList() {
             //新增完店铺之后，切换成新增的店铺
             const { merchantList, userInfo } = this.$store.state.user;
-            if (merchantList.length > 0) {
-                let obj = merchantList.find((item) => item.merchantId === userInfo?.merchantId);
-                if (obj) {
-                    this.merchantName = obj.merchantName;
-                }
-            }
-            return merchantList.map((x) => x.merchantName);
+            this.merchantId = userInfo.merchantId;
+            return merchantList;
         }
     },
     watch: {
-        merchantName(newVal, oldVal) {
+        merchantId(newVal, oldVal) {
             if (oldVal) {
                 //切换商家时，清除菜单推荐页面vuex中的数据，避免影响到新的商家
                 this.$store.commit('recommend/SET_CUR_FIRST_GROUP', {});
@@ -69,10 +67,7 @@ export default {
     },
     methods: {
         initData() {
-            const { merchantList } = this.$store.state.user;
             this.merchantId = this.$store.state.user.userInfo.merchantId;
-            const merchant = merchantList.find((x) => x.merchantId == this.merchantId);
-            this.merchantName = merchant?.merchantName;
             getMerchantDetail({ merchantId: this.merchantId }).then((res) => {
                 console.log('页面刚刚进来时候调用了merchant/detail接口');
 
@@ -86,11 +81,9 @@ export default {
             });
         },
         toggleMerchant() {
-            const { merchantList } = this.$store.state.user;
-            const newmerchantId = merchantList.find((x) => x.merchantName == this.merchantName).merchantId;
-            setLastMerchant({ merchantId: newmerchantId }).then((_) => {
-                this.getMerchantDetailAjax(newmerchantId);
-                this.$store.commit('user/UPDATE_USERINFO', { merchantId: newmerchantId });
+            setLastMerchant({ merchantId: this.merchantId }).then((_) => {
+                this.getMerchantDetailAjax(this.merchantId);
+                this.$store.commit('user/UPDATE_USERINFO', { merchantId: this.merchantId });
             });
         },
         //获取新的门店详情
