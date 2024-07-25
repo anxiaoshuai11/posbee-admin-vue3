@@ -47,7 +47,7 @@ switch (process.env.ENV) {
     case 'test':
     case 'testing':
         ENV = 'test';
-        // process.env.NODE_ENV = "development"
+        process.env.NODE_ENV = 'development';
         break;
     case 'pre':
     case 'production':

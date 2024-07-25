@@ -1,6 +1,6 @@
 <template>
     <!--口味加料库-->
-    <div class="default-card p-40 mt-12" id="Charging">
+    <div class="default-card p-40 mt-12" :id="id">
         <div class="d-flex align-items-center justify-content-between mb-24" style="gap: 36px">
             <div class="color333 font-weight-bolder font-medium-4">
                 {{ $t('modifier') }}
@@ -10,7 +10,7 @@
                 <b-form-checkbox class="ml-8" v-model="switchSpec" name="check-button" switch inline />
             </div>
         </div>
-        <div class="size-tabs" v-show="switchSpec">
+        <div class="size-tabs" v-show="switchSpec && useMaterialAssList.length > 1">
             <div class="tab" :class="{ active: tabIndex === index }" v-for="(item, index) in useMaterialAssList" :key="index" @click="tabIndex = index">
                 {{ item.name }}
             </div>
@@ -52,8 +52,13 @@ export default {
         specificationList: {
             type: Object,
             default: () => []
+        },
+        id: {
+            type: String,
+            default: 'Charging'
         }
     },
+    inject: ['getChargingDatas'],
     data() {
         return {
             tabIndex: 0,
@@ -121,7 +126,9 @@ export default {
             },
             deep: true
         },
-        useMaterialAssList(newVal) {},
+        useMaterialAssList(newVal) {
+            this.getChargingDatas('chargingUseMaterialAssList', newVal);
+        },
         tabIndex: {
             //规格tab切换
             handler(newVal) {
@@ -131,18 +138,23 @@ export default {
         sortList: {
             //添加和假删的口味加料
             handler(newVal) {
+                if (!newVal.length) {
+                    return;
+                }
                 this.useMaterialAssList[this.tabIndex].materialList = newVal;
             }
         },
         switchSpec: {
             //添加和假删的口味加料
             handler(newVal) {
+                console.log('switch');
                 if (newVal) {
                     this.tabIndex = this.oldTabIndex;
                 } else {
                     this.oldTabIndex = this.tabIndex;
                     this.tabIndex = 0;
                 }
+                this.getChargingDatas('chargingSwitchSpec', newVal);
             }
         }
     },

@@ -7,7 +7,7 @@
                         <PDragUpload ref="fileUpload" folder="uploadExcel/product" :fileList.sync="fileList" :limit="2" replace></PDragUpload>
                         <div class="mt-40">
                             <span class="color999">{{ $t('accordTempleteImport') }}</span>
-                            <a href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/20240625/Menu_template.xlsx">{{ $t('downExcelTemplete') }}</a>
+                            <a href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/20240724/Menu_template.xlsx">{{ $t('downExcelTemplete') }}</a>
                         </div>
                         <b-button class="px-40 mt-90" variant="primary" :disabled="nextDisabled" @click="importAndGo">
                             {{ $t('importAndGo') }}
