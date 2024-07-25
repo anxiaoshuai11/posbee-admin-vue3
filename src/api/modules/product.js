@@ -324,6 +324,14 @@ export function meal_update(data) {
     });
 }
 
+// 获取计量单位列表
+export function getWeightUnitList() {
+    return request({
+        url: `meal/weight/unit/list`,
+        method: 'post'
+    });
+}
+
 //自动生成条形码/meal/barcode/create/{merchantId}
 export function meal_barcode_create(merchantId) {
     return request({

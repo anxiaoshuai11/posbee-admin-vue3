@@ -1,80 +1,150 @@
 <!-- 规格售价 -->
 <template>
-    <div class="default-card mt-12 py-40" id="SpecificationPrice">
-        <div class="color333 font-weight-bolder font-medium-4 px-40">
-            {{ $t('specificationAndPrice') }}
-        </div>
-        <b-row class="mx-0" style="padding-left: 26px">
-            <b-col lg="12" md="12" sm="12">
-                <b-table
-                    ref="dragTable"
-                    class="w-100 mt-20 mb-0"
-                    :items="sizeList"
-                    responsive="lg"
-                    :borderless="true"
-                    :fields="priceColumns"
-                    show-empty
-                    primary-key="id"
-                    :empty-text="$t('tableNoData')"
-                >
-                    <template #cell(sort)="{}" v-if="sizeList.length > 1">
-                        <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-12" />
-                    </template>
-                    <template v-slot:head(name)="data" v-if="sizeList.length > 1">
-                        <span class="star">{{ data.label }}</span>
-                    </template>
-                    <template #cell(name)="{ item, index }" v-if="sizeList.length > 1">
-                        <validation-provider #default="{ errors, invalid }" :name="$t('mealStrate') + index" :rules="{ required: true }">
-                            <b-form-input maxlength=" 50" v-model="item.name" :placeholder="$t('sizePlaceholder')" />
-                            <span v-if="invalid && errors[0]" class="danger-text">{{ langReplace($t('cannotEmpty'), $t('mealStrate')) }}</span>
-                        </validation-provider>
-                    </template>
-                    <template v-slot:head(price)="data">
-                        <span class="star">{{ data.label }}</span>
-                    </template>
-                    <template #cell(price)="{ item, index }">
-                        <validation-provider v-slot="{ errors, invalid }" :name="$t('cost') + index" rules="required">
-                            <b-input-group prepend="$" append="" class="input-group-merge">
-                                <b-form-input type="text" v-model="item.price" @input="handleInput(item, 'price')" :placeholder="$t('enterPrice')"></b-form-input>
-                            </b-input-group>
-                            <span v-if="invalid && errors[0]" class="danger-text">{{ langReplace($t('cannotEmpty'), $t('cost')) }}</span>
-                        </validation-provider>
-                    </template>
-                    <template #cell(repertoryType)="{ item }">
-                        <v-select v-model="item.repertoryTypeObj" class="w-lg-200 w-md-200 w-98" :options="repertoryOptions" :clearable="false" />
-                    </template>
-                    <template #cell(repertoryNum)="{ item }">
-                        <b-form-input
-                            v-if="isLimitInventory(item.repertoryTypeObj)"
-                            type="number"
-                            @keydown="(event) => keyDownFun2(event)"
-                            v-model="item.repertoryNum"
-                            :placeholder="$t('quantityInStock')"
-                        />
-                        <span class="color999 cp" @click="$copyFun(item.pluId)" v-if="thirdPluChannels && sizeList.length > 1">PLU: {{ item.pluId || '-' }}</span>
-                    </template>
-                    <template #cell(actions)="{ item, index }" v-if="sizeList.length > 1">
-                        <feather-icon icon="Trash2Icon" size="16" @click="deleteSpecFun(item, index)" />
-                    </template>
-                </b-table>
-                <div class="w-100 h-76 d-flex align-items-center justify-content-start">
-                    <b-button style="min-width: 200px" variant="outline-primary" @click="addSpecFun">{{ $t('addSize') }}</b-button>
+    <div>
+        <div class="default-card mt-12 py-40" id="SpecificationPrice">
+            <div class="color333 font-weight-bolder font-medium-4 px-40 weight-flex">
+                {{ $t('specificationAndPrice') }}
+
+                <div class="weight-flex--items">
+                    <span class="mr-20">{{ $t('weightOrNot') }}</span>
+                    <el-radio-group v-model="weightVegetable" @change="(val) => $emit('getWeightEnable', val)">
+                        <el-radio :label="1">{{ $t('weightVegetable') }}</el-radio>
+                        <el-radio :label="0">{{ $t('noWeightVegetable') }}</el-radio>
+                    </el-radio-group>
                 </div>
-            </b-col>
-        </b-row>
+            </div>
+            <b-row class="mx-0" style="padding-left: 26px">
+                <b-col lg="12" md="12" sm="12">
+                    <!-- 称重菜 -->
+                    <b-table v-if="weightVegetable" class="w-100 mt-20 mb-0" :items="unitList" responsive="lg" :borderless="true" :fields="tableColumns" primary-key="id">
+                        <template v-slot:head(weightUnitId)="data">
+                            <span class="star">{{ data.label }}</span>
+                        </template>
+                        <template #cell(weightUnitId)="{ item }">
+                            <validation-provider v-slot="{ errors, invalid }" :name="$t('measuringUnit')" rules="required">
+                                <el-select v-model="item.weightUnitId" style="width: 100%" :placeholder="stringJoint($t('selectPlease'), ' ', $t('measuringUnit'))">
+                                    <el-option v-for="it in weightUnitList" :key="it.id" :label="it.unit" :value="it.id"></el-option>
+                                </el-select>
+                                <div v-if="invalid && errors[0]" class="danger-box">
+                                    <div class="danger-text">{{ langReplace($t('cannotEmpty'), $t('measuringUnit')) }}</div>
+                                </div>
+                            </validation-provider>
+                        </template>
+                        <template v-slot:head(price)="data">
+                            <span class="star">{{ data.label }}</span>
+                        </template>
+                        <template #cell(price)="{ item, index }">
+                            <validation-provider v-slot="{ errors, invalid }" :name="$t('cost') + index" rules="required">
+                                <b-input-group prepend="$" append="" class="input-group-merge">
+                                    <b-form-input type="text" v-model="item.price" @input="handleInput(item, 'price')" :placeholder="$t('enterPrice')"></b-form-input>
+                                </b-input-group>
+                                <div v-if="invalid && errors[0]" class="danger-box">
+                                    <span class="danger-text">{{ langReplace($t('cannotEmpty'), $t('cost')) }}</span>
+                                </div>
+                            </validation-provider>
+                        </template>
+                        <template #cell(repertoryType)="{ item }">
+                            <el-select v-model="item.repertoryType" class="w-lg-200 w-md-200 w-98">
+                                <el-option v-for="it in repertoryOptions" :key="it.value" :label="it.label" :value="it.value"></el-option>
+                            </el-select>
+                        </template>
+                        <template #cell(repertoryNum)="{ item }">
+                            <b-form-input
+                                v-show="item.repertoryType == 2"
+                                type="number"
+                                @input="(val) => repertoryNumFun(val, item)"
+                                v-model="item.repertoryNum"
+                                :placeholder="$t('quantityInStock')"
+                            />
+                        </template>
+                    </b-table>
+                    <!-- 非称重菜 -->
+                    <b-table
+                        v-else
+                        ref="dragTable"
+                        class="w-100 mt-20 mb-0 priceTable"
+                        :items="sizeList"
+                        responsive="lg"
+                        :borderless="true"
+                        :fields="priceColumns"
+                        show-empty
+                        primary-key="id"
+                        :empty-text="$t('tableNoData')"
+                    >
+                        <template #cell(sort)="{}" v-if="sizeList.length > 1">
+                            <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-12" />
+                        </template>
+                        <template v-slot:head(name)="data" v-if="sizeList.length > 1">
+                            <span class="star">{{ data.label }}</span>
+                        </template>
+                        <template #cell(name)="{ item, index }" v-if="sizeList.length > 1">
+                            <validation-provider #default="{ errors, invalid }" :name="$t('mealStrate') + index" :rules="{ required: true }">
+                                <b-form-input maxlength="50" v-model="item.name" :placeholder="$t('sizePlaceholder')" />
+                                <div v-if="invalid && errors[0]" class="danger-box">
+                                    <span class="danger-text">{{ langReplace($t('cannotEmpty'), $t('mealStrate')) }}</span>
+                                </div>
+                            </validation-provider>
+                        </template>
+                        <template v-slot:head(price)="data">
+                            <span class="star">{{ data.label }}</span>
+                        </template>
+                        <template #cell(price)="{ item, index }">
+                            <validation-provider v-slot="{ errors, invalid }" :name="$t('cost') + index" rules="required">
+                                <b-input-group prepend="$" append="" class="input-group-merge">
+                                    <b-form-input type="text" v-model="item.price" @input="handleInput(item, 'price')" :placeholder="$t('enterPrice')"></b-form-input>
+                                </b-input-group>
+                                <div v-if="invalid && errors[0]" class="danger-box">
+                                    <span class="danger-text">{{ langReplace($t('cannotEmpty'), $t('cost')) }}</span>
+                                </div>
+                            </validation-provider>
+                        </template>
+                        <template #cell(repertoryType)="{ item }">
+                            <v-select v-model="item.repertoryTypeObj" class="w-lg-200 w-md-200 w-98" :options="repertoryOptions" :clearable="false" />
+                        </template>
+                        <template #cell(repertoryNum)="{ item }">
+                            <b-form-input
+                                v-if="isLimitInventory(item.repertoryTypeObj)"
+                                type="number"
+                                @keydown="(event) => keyDownFun2(event)"
+                                v-model="item.repertoryNum"
+                                :placeholder="$t('quantityInStock')"
+                            />
+                        </template>
+                        <template #cell(pluId)="{ item }">
+                            <div class="color999 cp" @click="$copyFun(item.pluId)" v-if="thirdPluChannels && sizeList.length > 1">PLU: {{ item.pluId || '-' }}</div>
+                        </template>
+                        <template #cell(actions)="{ item, index }" v-if="sizeList.length > 1">
+                            <feather-icon icon="Trash2Icon" size="16" @click="deleteSpecFun(item, index)" />
+                        </template>
+                    </b-table>
+                    <div class="w-100 h-76 d-flex align-items-center justify-content-start" v-if="!weightVegetable">
+                        <b-button style="min-width: 200px" variant="outline-primary" @click="addSpecFun">{{ $t('addSize') }}</b-button>
+                    </div>
+                </b-col>
+            </b-row>
+        </div>
+
+        <!--口味加料-->
+        <!-- 称重菜专属 -->
+        <Charging :id="weightVegetable ? 'Charging' : 'Charging1'" v-show="weightVegetable" class="mealAddPos" :initData="initData" :specificationList="specificationList1"></Charging>
+        <!-- 非称重专属 -->
+        <Charging :id="!weightVegetable ? 'Charging' : 'Charging2'" v-show="!weightVegetable" class="mealAddPos" :initData="initData" :specificationList="specificationList2"></Charging>
     </div>
 </template>
 
 <script>
 import i18n from '@/libs/i18n';
 import { mapState } from 'vuex';
-import { positiveIntegerFractionalPart, positiveInteger, validatorNum } from '@/utils/validators';
+import { positiveIntegerFractionalPart, positiveInteger, validatorNum, priceLimit } from '@/utils/validators';
 import draggable from 'vuedraggable';
 import { Sortable } from 'sortablejs';
+import Charging from './Charging';
+import { getWeightUnitList } from '@/api/modules/product';
 
 export default {
     components: {
-        draggable
+        draggable,
+        Charging
     },
     props: {
         initData: {
@@ -90,46 +160,69 @@ export default {
         ];
         this.defaultColumns = [
             { key: 'sort', label: '', thClass: 'custom-table-thead', tdClass: 'p-0' },
-            { key: 'name', label: i18n.t('mealStrate'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
-            { key: 'price', label: i18n.t('cost'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
-            { key: 'repertoryType', label: i18n.t('inventory'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
-            { key: 'repertoryNum', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
-            { key: 'actions', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-td' }
+            { key: 'name', label: i18n.t('mealStrate'), thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' },
+            { key: 'price', label: i18n.t('cost'), thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' },
+            { key: 'repertoryType', label: i18n.t('inventory'), thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' },
+            { key: 'repertoryNum', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' },
+            { key: 'pluId', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' },
+            { key: 'actions', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' }
         ];
         return {
-            tableColumns: [],
+            // 称重菜的table表格排版
+            tableColumns: [
+                { key: 'weightUnitId', label: i18n.t('measuringUnit'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
+                { key: 'price', label: i18n.t('cost'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
+                { key: 'repertoryType', label: i18n.t('inventory'), thClass: 'custom-table-thead', tdClass: 'custom-table-td' },
+                { key: 'repertoryNum', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-td' }
+            ],
             priceColumns: [...this.defaultColumns],
             repertoryOptions: [
                 { label: i18n.t('haveAndNolimit'), value: 1 },
                 { label: i18n.t('haveAndLimit'), value: 2 },
                 { label: i18n.t('outOfStock'), value: 3 }
             ],
-            sizeList: [{ name: 'Small', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 }, fid: Math.random() * new Date().getTime(), materialList: [], sort: 1 }]
+            sizeList: [{ name: 'Small', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 }, fid: Math.random() * new Date().getTime(), materialList: [], sort: 1 }],
+            unitList: [{ price: '', repertoryType: 1, weightUnitId: '', materialList: [] }],
+            weightVegetable: 0,
+            weightUnitList: [], // 计量单位下拉循环数据
+            specificationList1: [],
+            specificationList2: []
         };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('menuList', ['thirdPluChannels']),
         mealSpecificationList() {
-            return this.sizeList;
+            return this.weightVegetable ? this.unitList : this.sizeList;
         }
     },
     created() {
+        this.$emit('getWeightEnable', this.weightVegetable);
         this.$nextTick(() => {
             this.initSort(this.$refs.dragTable);
+            this.getUnitList();
         });
     },
     watch: {
         initData(newVal) {
+            this.weightVegetable = newVal.weightEnable;
+            this.$emit('getWeightEnable', newVal.weightEnable);
             const { mealSpecificationList } = newVal;
-            const list = mealSpecificationList.map((item) => {
+            const unit = [];
+            const list = mealSpecificationList.map((item, index) => {
+                if (index == 0) {
+                    unit.push(item);
+                }
                 //选中的库存
                 item.repertoryTypeObj = this.repertoryOptions.find((i) => i.value === item.repertoryType) || null;
                 if (item.price) item.price /= 100;
+                if (item.repertoryNum && this.weightVegetable) item.repertoryNum /= 100;
+                if (item.weightUnitId == 0) item.weightUnitId = '';
                 item.fid = Math.random() * new Date().getTime(); //生成唯一标识符
                 return item;
             });
             this.sizeList = JSON.parse(JSON.stringify(list));
+            this.unitList = unit;
         },
         sizeList: {
             handler(newVal) {
@@ -142,7 +235,7 @@ export default {
                 });
                 if (newVal.length === 1) {
                     this.priceColumns = this.defaultColumns.filter((item) => {
-                        return !['sort', 'name'].includes(item.key);
+                        return !['sort', 'name', 'pluId'].includes(item.key);
                     });
                 } else {
                     this.priceColumns = [...this.defaultColumns];
@@ -152,7 +245,13 @@ export default {
         },
         mealSpecificationList: {
             handler(newVal) {
-                this.$emit('getSizeForm', newVal);
+                if (this.weightVegetable) {
+                    // 称重
+                    this.getSizeForm(newVal, 'specificationList1');
+                } else {
+                    // 非称重
+                    this.getSizeForm(newVal, 'specificationList2');
+                }
             },
             deep: true
         }
@@ -160,6 +259,11 @@ export default {
     methods: {
         resetData() {
             Object.assign(this.$data, this.$options.data());
+        },
+        getUnitList() {
+            getWeightUnitList().then((data) => {
+                this.weightUnitList = data;
+            });
         },
         //添加规格
         addSpecFun() {
@@ -222,11 +326,28 @@ export default {
         //判断是否限库存
         isLimitInventory(obj) {
             return obj?.value === this.repertoryOptions[1].value;
+        },
+        getSizeForm(sizeForm, key) {
+            //规格售价
+            const sizeList = JSON.parse(JSON.stringify(sizeForm));
+            this[key] = sizeList.map((obj) => {
+                if (obj.price) obj.price *= 100;
+                // 称重处理
+                if (key == 'specificationList1') {
+                    if (obj.repertoryNum) obj.repertoryNum *= 100;
+                }
+                const { repertoryTypeObj, ...rest } = obj; // 使用解构赋值来排除属性
+                return rest; // 返回剩余的属性组成的对象
+            });
+        },
+        repertoryNumFun(val, item) {
+            this.$nextTick(() => {
+                item.repertoryNum = priceLimit(val);
+            });
         }
     }
 };
 </script>
-
 <style lang="scss" scoped>
 .h-76 {
     height: 76px;
@@ -254,13 +375,23 @@ export default {
     position: absolute;
     margin-left: -12px;
 }
+.danger-box {
+    position: relative;
+    .danger-text {
+        color: red;
+        font-size: 12px;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
 
-.danger-text {
-    // position: absolute !important;
-    // bottom: -16px;
-    // right: 0;
-    color: red;
-    font-size: 12px;
+.weight-flex {
+    display: flex;
+    justify-content: space-between;
+    &--items {
+        font-size: 15px;
+    }
 }
 
 .cp {

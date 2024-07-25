@@ -8,9 +8,8 @@
                         <!--基础信息-->
                         <BaseSetting :class="posClass" ref="BaseSetting" :initData="detailData"></BaseSetting>
                         <!--规格售价-->
-                        <SpecificationPrice :class="posClass" ref="SpecificationPrice" :initData="detailData" @getSizeForm="getSizeForm"></SpecificationPrice>
-                        <!--口味加料-->
-                        <Charging :class="posClass" ref="Charging" :initData="detailData" :specificationList="specificationList"></Charging>
+                        <SpecificationPrice :class="posClass" ref="SpecificationPrice" :initData="detailData" @getWeightEnable="getWeightEnable"></SpecificationPrice>
+
                         <!--线上状态-->
                         <OrderWay :class="posClass" ref="OrderWay" :initData="detailData" :channelList="channelList"></OrderWay>
                         <!--其他设置-->
@@ -26,7 +25,6 @@
 import { navOptions } from './nav';
 import BaseSetting from './components/BaseSetting';
 import SpecificationPrice from './components/SpecificationPrice.vue';
-import Charging from './components/Charging';
 import OrderWay from './components/OrderWay.vue';
 import OtherSettings from './components/OtherSettings.vue';
 import { pagePosition } from '@/mixins/pagePosition';
@@ -38,7 +36,6 @@ export default {
     components: {
         BaseSetting,
         SpecificationPrice,
-        Charging,
         OrderWay,
         OtherSettings
     },
@@ -56,7 +53,15 @@ export default {
             //规格售价
             specificationList: [],
             //点餐渠道
-            channelList: []
+            channelList: [],
+            chargingUseMaterialAssList: [],
+            chargingSwitchSpec: false,
+            weightEnable: 0
+        };
+    },
+    provide() {
+        return {
+            getChargingDatas: this.getChargingDatas
         };
     },
     computed: {
@@ -70,7 +75,7 @@ export default {
     watch: {
         async actionPopup(newVal) {
             if (newVal.visible) {
-                let arr = ['BaseSetting', 'SpecificationPrice', 'Charging', 'OrderWay', 'OtherSettings'];
+                let arr = ['BaseSetting', 'SpecificationPrice', 'OrderWay', 'OtherSettings'];
 
                 this.$nextTick(() => {
                     this.$refs.subNav.toPageTopFun();
@@ -113,7 +118,8 @@ export default {
                 let valiArrSId = [
                     { key: this.$t('mealName'), value: 'BaseSetting' },
                     { key: this.$t('mealStrate'), value: 'SpecificationPrice' },
-                    { key: this.$t('cost'), value: 'SpecificationPrice' }
+                    { key: this.$t('cost'), value: 'SpecificationPrice' },
+                    { key: this.$t('measuringUnit'), value: 'SpecificationPrice' }
                 ];
                 let errScrollId = [];
                 Object.keys(errObj).forEach((key) => {
@@ -142,8 +148,8 @@ export default {
                 let { menuId, ...baseForm } = this.$refs.BaseSetting.baseForm;
 
                 //规格售价+口味加料
-                let mealSpecificationList = this.$refs.Charging.useMaterialAssList;
-                const switchSpec = this.$refs.Charging.switchSpec ? 1 : 0;
+                let mealSpecificationList = this.chargingUseMaterialAssList;
+                const switchSpec = this.chargingSwitchSpec ? 1 : 0;
                 if (!switchSpec) {
                     mealSpecificationList.map((item) => {
                         item.materialList = mealSpecificationList[0].materialList;
@@ -178,7 +184,8 @@ export default {
                     ...setForm,
                     priceStrategyType: 2, //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格
                     showSort: this.showSort,
-                    specificationMaterialEnable: switchSpec //根据规格设置口味加料
+                    specificationMaterialEnable: switchSpec, //根据规格设置口味加料
+                    weightEnable: this.weightEnable
                 };
                 //判断是否需要关联到某个分组
                 if (actionPopup?.addMealPath) {
@@ -239,14 +246,11 @@ export default {
         sortKeySortFun(event) {
             positiveInteger(event);
         },
-        getSizeForm(sizeForm) {
-            //规格售价
-            const sizeList = JSON.parse(JSON.stringify(sizeForm));
-            this.specificationList = sizeList.map((obj) => {
-                if (obj.price) obj.price *= 100;
-                const { repertoryTypeObj, ...rest } = obj; // 使用解构赋值来排除属性
-                return rest; // 返回剩余的属性组成的对象
-            });
+        getWeightEnable(val) {
+            this.weightEnable = val;
+        },
+        getChargingDatas(key, val) {
+            this[key] = val;
         }
     }
 };
