@@ -243,6 +243,11 @@
                 <b-form-checkbox v-model="touristOrderEnable" :value="1" :unchecked-value="0" switch inline @change="touristChangeFun"></b-form-checkbox>
             </div>
         </div>
+        <div class="default-card mt-1 p-40 p-sm-32 p-xs-28">
+            <LineTitle :title="$t('takeWaySetting')"></LineTitle>
+            <SelfTakeaway />
+        </div>
+
         <NoticeFailModal ref="OrderNoticeFail" :tableType="tableType" :tableColumns="tableColumns" @confirm="orderNotifyFailTagChange"></NoticeFailModal>
         <AddContactNotificationModal ref="AddContactNotificationModal" @confirm="addOrderNotice"></AddContactNotificationModal>
         <!-- 暂停营业弹框 -->
@@ -274,6 +279,7 @@ import dayjs from '@/utils/dayjs';
 import { formatAMPM } from '@/utils/time';
 import { getFunctionSwitch } from '@/api/modules/permission';
 import AddContactNotificationModal from '@/views/order/ordering-setting/components/AddContactNotificationModal.vue';
+import SelfTakeaway from './SelfTakeaway';
 // import { Draggable } from '@fullcalendar/interaction'
 
 export default {
@@ -285,7 +291,8 @@ export default {
         OrderNotes,
         draggable,
         NoticeFailModal,
-        BusinessStateSwitchModal
+        BusinessStateSwitchModal,
+        SelfTakeaway
         // Draggable
     },
     mixins: [businessHours],

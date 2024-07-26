@@ -98,7 +98,10 @@ export default {
             //餐厅地址
             { key: 'merchant_address', text: this.$t('restaurantAddress'), value: 'xxx' },
             //门店电话
-            { key: 'merchant_phone', text: this.$t('storePhone'), value: 'xxxxxxx' }
+            { key: 'merchant_phone', text: this.$t('storePhone'), value: 'xxxxxxx' },
+            //取餐号/桌号
+            { key: 'merchant_table_number', text: this.$t('tableAndDeliveryNumber'), value: 'xxx' },
+            { key: 'restaurant_name', text: this.$t('restaurantName'), value: 'xxx' }
         ];
         return {
             switchChecked: false,
