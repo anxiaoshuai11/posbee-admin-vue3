@@ -58,7 +58,9 @@ export default {
                 this.$store.commit('recommend/SET_CUR_FIRST_GROUP', {});
                 this.$store.commit('recommend/SET_CUR_SECOND_GROUP', {});
                 this.$store.commit('recommend/SET_CUR_TERTIARY_GROUP', {});
-                this.toggleMerchant();
+                if (newVal) {
+                    this.toggleMerchant();
+                }
             }
         }
     },
