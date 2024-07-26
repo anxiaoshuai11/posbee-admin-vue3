@@ -242,29 +242,10 @@ export default {
                         password: md5(this.password + process.env.VUE_APP_PSW_KEY),
                         username: this.username,
                         ver: this.validateCode
-                    }).then((res) => {
+                    }).then(() => {
                         this.$message.success(this.$t('incoSuccessAndlogin'));
-                        this.$router.replace('/');
+                        this.$router.replace('/login');
                     });
-                    // useJwt
-                    //   .register({
-                    //     username: this.username,
-                    //     email: this.userEmail,
-                    //     password: this.password,
-                    //   })
-                    //   .then((response) => {
-                    //     useJwt.setToken(response.data.accessToken)
-                    //     useJwt.setRefreshToken(response.data.refreshToken)
-                    //     localStorage.setItem(
-                    //       'userData',
-                    //       JSON.stringify(response.data.userData)
-                    //     )
-                    //     this.$ability.update(response.data.userData.ability)
-                    //     this.$router.push('/')
-                    //   })
-                    //   .catch((error) => {
-                    //     this.$refs.registerForm.setErrors(error.response.data.error)
-                    //   })
                 }
             });
         }

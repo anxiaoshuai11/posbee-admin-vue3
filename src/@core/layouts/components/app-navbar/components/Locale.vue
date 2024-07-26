@@ -39,8 +39,6 @@ export default {
                 name: '简体中文'
             }
         ];
-        /* eslint-disable global-require */
-
         return {
             locales
         };

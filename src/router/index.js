@@ -85,11 +85,10 @@ router.beforeEach((to, _, next) => {
         if (!user.userInfo.token && !user.visitToken && to.name !== 'auth-login') {
             next({ name: 'auth-login' });
         }
-        if (!user.userInfo.merchantId && to.name !== 'apps-merchant-add') {
-            next({ name: 'apps-merchant-add' });
-        } else {
-            next();
-        }
+        // if(!user.userInfo.merchantId && to.name !== 'apps-merchant-add') {
+        //     next({name: 'apps-merchant-add'})
+        // }
+        next();
     } else {
         next({ name: 'auth-login' });
     }

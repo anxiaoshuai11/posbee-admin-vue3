@@ -80,17 +80,6 @@
                                 </validation-provider>
                             </b-form-group>
 
-                            <!-- <b-form-group>
-                <b-form-checkbox
-                  id="register-privacy-policy"
-                  v-model="status"
-                  name="checkbox-1"
-                >
-                  I agree to
-                  <b-link>privacy policy & terms</b-link>
-                </b-form-checkbox>
-              </b-form-group> -->
-
                             <b-button variant="primary" block type="submit" :disabled="invalid">
                                 {{ $t('resetPassword') }}
                             </b-button>
@@ -133,6 +122,7 @@ import {
 } from 'bootstrap-vue';
 import { required, email } from '@validations';
 import store from '@/store/index';
+import { getMerchantList, getOtherStoreList } from '@/api/modules/merchant';
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
 
 export default {
@@ -216,7 +206,7 @@ export default {
                         mobile: this.mobile,
                         password: md5(this.password + process.env.VUE_APP_PSW_KEY),
                         ver: this.validateCode
-                    }).then((res) => {
+                    }).then(async () => {
                         this.$toast(
                             {
                                 component: ToastificationContent,
@@ -231,15 +221,13 @@ export default {
                                 position: 'top-center'
                             }
                         );
-                        if (this.fromRoutePath.includes('product') || this.fromRoutePath.includes('pay')) {
+                        if (this.fromRoutePath?.includes('product') || this.fromRoutePath?.includes('pay')) {
                             this.$router.push({
                                 name: 'pay-set',
                                 params: {
                                     tabIndex: 1
                                 }
                             });
-                        } else {
-                            this.$router.replace('/');
                         }
                     });
                 }

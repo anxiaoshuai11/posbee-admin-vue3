@@ -151,10 +151,10 @@
 
                 <b-row class="mt-2">
                     <b-col class="d-flex align-items-center">
-                        <SubmitButton :loading="submitLoading" @click="addMerchant" />
+                        <SubmitButton :text="$route.query.type == 'home' ? $t('saveAndEnterMerchant') : $t('save')" :loading="submitLoading" @click="addMerchant" />
                         <!--Reset-->
-                        <b-button variant="outline-secondary ml-20" :block="$store.getters['app/currentBreakPoint'] === 'xs'" @click="resetForm">
-                            {{ $t('reset') }}
+                        <b-button variant="outline-secondary ml-20" class="w-90" :block="$store.getters['app/currentBreakPoint'] === 'xs'" @click="resetForm">
+                            {{ isEmployee ? $t('cancel') : $t('reset') }}
                         </b-button>
                     </b-col>
                 </b-row>
@@ -185,6 +185,7 @@ import { getMerchantDetail } from '@/api/modules/merchant';
 import { dateFormate } from '@/utils/time';
 import { businessHours } from '@/mixins/businessHours';
 import { merchant_domain_check } from '@/api/modules/merchant';
+import { mapGetters } from 'vuex';
 
 export default {
     components: {
@@ -233,6 +234,7 @@ export default {
         };
     },
     computed: {
+        ...mapGetters('user', ['isEmployee']),
         showDomainError() {
             const { domainError } = this;
             return domainError.usable || domainError.repeat || domainError.rule;
@@ -293,6 +295,9 @@ export default {
                 state: '',
                 seoDomain: ''
             };
+            if (this.isEmployee) {
+                this.$router.go(-1);
+            }
         },
         addMerchant() {
             const rule_1 = new Promise((resolve, reject) => {
@@ -405,7 +410,11 @@ export default {
                             getMerchantList().then((list) => {
                                 this.$store.commit('user/UPDATE_USERINFO', { merchantId });
                                 this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
-                                this.$router.replace({ name: 'apps-merchant-list' });
+                                if (this.$route.query.type == 'home') {
+                                    this.$router.replace({ name: 'home' });
+                                } else {
+                                    this.$router.replace({ name: 'apps-merchant-list' });
+                                }
                             });
                         });
                     })
