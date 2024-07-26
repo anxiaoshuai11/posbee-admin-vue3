@@ -186,6 +186,7 @@ import { dateFormate } from '@/utils/time';
 import { businessHours } from '@/mixins/businessHours';
 import { merchant_domain_check } from '@/api/modules/merchant';
 import { mapGetters } from 'vuex';
+import { getFunctionSwitch } from '@/api/modules/permission';
 
 export default {
     components: {
@@ -406,6 +407,10 @@ export default {
                         const merchantId = res.id;
                         this.$message.success();
                         this.getMerchantDetailAjax(merchantId);
+                        getFunctionSwitch(merchantId).then((res) => {
+                            //保存功能开关权限
+                            this.$store.commit('user/SET_SWITCH_PERMISSION', res);
+                        });
                         setLastMerchant({ merchantId }).then((_) => {
                             getMerchantList().then((list) => {
                                 this.$store.commit('user/UPDATE_USERINFO', { merchantId });
