@@ -288,10 +288,14 @@ window.Date.timeZoneNow = function () {
  *@param:
  */
 window.TimeZoneDate = function (val, zone) {
-    if (typeof val === 'object') {
-        return new Date(setDateTimeZone(val.getTime(), zone));
+    if ($store.state.user.timeZone) {
+        if (typeof val === 'object') {
+            return new Date(setDateTimeZone(val.getTime(), zone));
+        }
+        return new Date(setDateTimeZone(Date.now(), zone));
+    } else {
+        return new Date();
     }
-    return new Date(setDateTimeZone(Date.now(), zone));
 };
 /**
  *@author: Jarvan

@@ -18,6 +18,14 @@ export function getMerchantList(params) {
     });
 }
 
+// 获取门店列表 未创建门店已加入其他门店的门店列表
+export function getOtherStoreList() {
+    return request({
+        url: 'merchant/server',
+        method: 'get'
+    });
+}
+
 // 创建门店
 export function addMerchant(data) {
     return request({

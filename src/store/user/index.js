@@ -6,6 +6,7 @@ export default {
     state: {
         userInfo: {},
         merchantList: [],
+        otherMerchantList: [],
         timeZone: 0,
         // 短信的用量
         sendSmsNum: 0,
@@ -36,6 +37,16 @@ export default {
         merchantName(state) {
             const obj = state.merchantList.find((item) => item.merchantId === state.userInfo.merchantId);
             return obj ? obj.merchantName : '';
+        },
+        //判断是否是员工账号
+        isEmployee(state) {
+            if (state.visitToken || state.merchantList?.length) {
+                return false;
+            } else if (state.merchantList.length === 0 && state.otherMerchantList.length === 0) {
+                return false;
+            } else {
+                return true;
+            }
         }
     },
     mutations: {
@@ -56,6 +67,9 @@ export default {
         },
         UPDATE_MERCHANT_LIST(state, merchantList) {
             state.merchantList = merchantList;
+        },
+        UPDATE_OHTER_MERCHANT_LIST(state, otherMerchant) {
+            state.otherMerchantList = otherMerchant;
         },
         UPDATE_TIMEZONE(state, timeZone) {
             state.timeZone = timeZone;
@@ -95,6 +109,7 @@ export default {
         __resetStoreState({ commit }) {
             commit('UPDATE_USERINFO', {});
             commit('UPDATE_MERCHANT_LIST', []);
+            commit('UPDATE_OTHER_MERCHANT_LIST', []);
             commit('UPDATE_TIMEZONE', 0);
             commit('UPDATE_SENDSMSNUM', 0);
             commit('UPDATA_VISITTIME_LIST', null);

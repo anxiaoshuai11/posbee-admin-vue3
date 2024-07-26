@@ -16,7 +16,7 @@
                 <ul class="nav navbar-nav flex-row">
                     <!-- Logo & Text -->
                     <li class="nav-item mr-auto">
-                        <b-link class="navbar-brand" to="/">
+                        <b-link class="navbar-brand">
                             <div class="admin-logo">
                                 <b-img :src="appLogoImage" alt="appName" />
                             </div>
@@ -49,6 +49,7 @@
         <div :class="{ 'd-block': shallShadowBottom }" class="shadow-bottom" />
         <!--左侧菜单容器-->
         <vue-perfect-scrollbar
+            v-if="visitToken || merchantList.length"
             :settings="perfectScrollbarSettings"
             class="main-menu-content scroll-area menu-wrp"
             tagname="ul"
@@ -100,7 +101,7 @@ export default {
         }
     },
     computed: {
-        ...mapState('user', ['visitToken', 'userInfo', 'switchPermission']),
+        ...mapState('user', ['visitToken', 'userInfo', 'switchPermission', 'merchantList']),
         ...mapState('menu', ['meuns']),
         navMenuItems() {
             const { meuns, switchPermission } = this;

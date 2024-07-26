@@ -180,7 +180,7 @@
 
 <script>
 import { pwdLogin, validateCodeLogin, sendLoginValidateCode } from '@/api/modules/user';
-import { getLastMerchant, getMerchantList } from '@/api/modules/merchant';
+import { getLastMerchant, getMerchantList, getOtherStoreList } from '@/api/modules/merchant';
 /* eslint-disable global-require */
 import { ValidationProvider, ValidationObserver } from 'vee-validate';
 import VuexyLogo from '@core/layouts/components/Logo.vue';
@@ -193,6 +193,7 @@ import { getHomeRouteForLoggedInUser } from '@/auth/utils';
 import md5 from 'js-md5';
 import Locale from '@core/layouts/components/app-navbar/components/Locale.vue';
 import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
+import { mapState } from 'vuex';
 
 export default {
     directives: {
@@ -225,6 +226,7 @@ export default {
         };
     },
     computed: {
+        ...mapState('user', ['merchantList', 'otherMerchantList']),
         sendFlag() {
             return !(this.countdown === 60 && this.mobile.length > 0);
         },
@@ -265,9 +267,19 @@ export default {
         sendValidateCode() {
             sendLoginValidateCode({
                 mobile: this.mobile
-            }).then((res) => {
+            }).then(async () => {
                 this.startCountdown();
             });
+        },
+        //先判断merchant有没有数据，没有再判断是不是员工账号
+        async getMerchantStoreList() {
+            const merchantList = await getMerchantList();
+            this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList);
+            const otherMerchant = await getOtherStoreList();
+            this.$store.commit('user/UPDATE_OHTER_MERCHANT_LIST', otherMerchant);
+            if (this.merchantList.length === 0 && this.otherMerchantList.length === 0) {
+                this.$router.push({ name: 'apps-merchant-add' });
+            }
         },
         login() {
             this.$refs.loginForm.validate().then((success) => {
@@ -279,10 +291,7 @@ export default {
                         })
                             .then(async (userData) => {
                                 this.$store.commit('user/UPDATE_USERINFO', userData);
-                                const merchantList = await getMerchantList();
-                                this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList);
-                                // const lastMerchant = await getLastMerchant()
-
+                                this.getMerchantStoreList();
                                 let curr = store.state.user.preRoute;
                                 if (!curr) {
                                     this.$router.replace('/');
@@ -300,8 +309,7 @@ export default {
                         })
                             .then(async (userData) => {
                                 this.$store.commit('user/UPDATE_USERINFO', userData);
-                                const merchantList = await getMerchantList();
-                                this.$store.commit('user/UPDATE_MERCHANT_LIST', merchantList);
+                                this.getMerchantStoreList();
                                 this.$router.replace('/');
                             })
                             .catch((err) => {
