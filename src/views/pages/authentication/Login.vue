@@ -278,7 +278,7 @@ export default {
             const otherMerchant = await getOtherStoreList();
             this.$store.commit('user/UPDATE_OHTER_MERCHANT_LIST', otherMerchant);
             if (this.merchantList.length === 0 && this.otherMerchantList.length === 0) {
-                this.$router.push({ name: 'apps-merchant-add' });
+                this.$router.replace({ name: 'apps-merchant-add' });
             }
         },
         login() {
