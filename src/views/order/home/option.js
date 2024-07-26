@@ -47,8 +47,8 @@ export const orderOption = [
                 }
             },
             {
-                label: 'onlineOrderSet',
-                remark: 'template.onlineOrderSet',
+                label: 'posOrderSetting',
+                remark: 'posRemark',
                 name: 'order-base-setting',
                 indexID: 1,
                 params: {
@@ -56,14 +56,15 @@ export const orderOption = [
                 }
             },
             {
-                label: 'takeWaySetting',
-                remark: 'template.takeoutSet',
+                label: 'onlineOrderSet',
+                remark: 'template.onlineOrderSet',
                 name: 'order-base-setting',
                 indexID: 2,
                 params: {
                     tabIndex: 2
                 }
             },
+
             {
                 label: 'thirdTakeAwaySetting',
                 remark: 'template.thirdtakeawaySet',
