@@ -66,6 +66,8 @@ export default {
     },
     mounted() {
         this.initData();
+        //跟新账号信息
+        this.$store.dispatch('user/getAccountDetail');
     },
     methods: {
         initData() {
