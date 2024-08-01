@@ -26,18 +26,18 @@
             <b-form-checkbox v-model="item.check" @change="updateChecked(item)"></b-form-checkbox>
         </template>
         <template #cell(name)="{ item }">
-            <el-tooltip class="item" effect="light" :content="item.name" placement="top">
-                <div class="text-omit">{{ item.name }}</div>
+            <el-tooltip class="item" effect="light" :content="item.name" transition="" :open-delay="450" placement="top" :manual="true" :value="item.showNametip">
+                <div class="text-omit" @mouseenter="showTooltip(item, index, 'showNametip')" @mouseleave="hideTooltip(item, index, 'showNametip')">{{ item.name }}</div>
             </el-tooltip>
         </template>
         <template #cell(materialName)="{ item }">
-            <el-tooltip class="item" effect="light" :content="item.materialName" placement="top">
-                <div class="text-omit">{{ item.materialName }}</div>
+            <el-tooltip class="item" effect="light" :content="item.materialName" transition="" :open-delay="450" placement="top" :manual="true" :value="item.showMaterialNametip">
+                <div class="text-omit" @mouseenter="showTooltip(item, index, 'showMaterialNametip')" @mouseleave="hideTooltip(item, index, 'showMaterialNametip')">{{ item.materialName }}</div>
             </el-tooltip>
         </template>
         <template #cell(paths)="{ item }">
-            <el-tooltip class="item" effect="light" :content="item.paths" placement="top">
-                <div class="text-omit">{{ item.paths }}</div>
+            <el-tooltip class="item" effect="light" :content="item.paths" transition="" :open-delay="450" placement="top" :manual="true" :value="item.showPathstip">
+                <div class="text-omit" @mouseenter="showTooltip(item, index, 'showPathstip')" @mouseleave="hideTooltip(item, index, 'showPathstip')">{{ item.paths }}</div>
             </el-tooltip>
         </template>
     </b-table>
@@ -69,7 +69,8 @@ export default {
             // 是否全选
             isCheckAll: false,
             // 表格数据
-            newTableData: []
+            newTableData: [],
+            tooltipTimeouts: {} // 用来存储 setTimeout 引用
         };
     },
     watch: {
@@ -123,6 +124,17 @@ export default {
                 this.newTableData.filter((item) => item.check),
                 changeItem
             );
+        },
+        showTooltip(item, index, name) {
+            const timeoutKey = `${index}-${name}`;
+            this.tooltipTimeouts[timeoutKey] = setTimeout(() => {
+                this.$set(item, name, true);
+            }, 500);
+        },
+        hideTooltip(item, index, name) {
+            const timeoutKey = `${index}-${name}`;
+            clearTimeout(this.tooltipTimeouts[timeoutKey]);
+            this.$set(item, name, false);
         }
     }
 };
@@ -146,5 +158,9 @@ export default {
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1; /* 这里是超出几行省略 */
     overflow: hidden;
+}
+/* 自定义 Tooltip 过渡效果，确保立即隐藏 */
+.el-tooltip__popper {
+    transition: opacity 0s !important;
 }
 </style>

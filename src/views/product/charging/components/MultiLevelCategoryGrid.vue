@@ -6,8 +6,8 @@
                 <div @click.stop>
                     <b-form-checkbox v-model="treeData.check" :indeterminate="treeData.ind" @change="firstClassChange" />
                 </div>
-                <el-tooltip class="item" effect="light" :content="treeData.name" placement="top">
-                    <div class="groups-name">
+                <el-tooltip class="item" effect="light" :content="treeData.name" transition="" :open-delay="450" placement="top" :manual="true" :value="treeData.showTooltip">
+                    <div class="groups-name" @mouseenter="showTooltip(treeData, treeData.id, 'showTooltip')" @mouseleave="hideTooltip(treeData, treeData.id, 'showTooltip')">
                         {{ treeData.name }}
                     </div>
                 </el-tooltip>
@@ -38,8 +38,8 @@
                         "
                     />
                 </div>
-                <el-tooltip class="item" effect="light" :content="child.name" placement="top">
-                    <div class="groups-name">
+                <el-tooltip class="item" effect="light" :content="child.name" transition="" :open-delay="450" placement="top" :manual="true" :value="child.showNametip">
+                    <div class="groups-name" @mouseenter="showTooltip(child, child.menuId, 'showNametip')" @mouseleave="hideTooltip(child, child.menuId, 'showNametip')">
                         {{ child.name }}
                     </div>
                 </el-tooltip>
@@ -71,7 +71,8 @@ export default {
             // 深拷贝后的树形数据
             treeData: {},
             // 子级列表
-            childData: []
+            childData: [],
+            tooltipTimeouts: {} // 用来存储 setTimeout 引用
         };
     },
     computed: {
@@ -167,6 +168,17 @@ export default {
         },
         handleNum(meal) {
             return this.isCount ? `${meal.checkNum}/${meal.mealNum}` : meal.mealNum;
+        },
+        showTooltip(item, index, name) {
+            const timeoutKey = `${index}-${name}`;
+            this.tooltipTimeouts[timeoutKey] = setTimeout(() => {
+                this.$set(item, name, true);
+            }, 500);
+        },
+        hideTooltip(item, index, name) {
+            const timeoutKey = `${index}-${name}`;
+            clearTimeout(this.tooltipTimeouts[timeoutKey]);
+            this.$set(item, name, false);
         }
     }
 };
