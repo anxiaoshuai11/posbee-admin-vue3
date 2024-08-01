@@ -262,7 +262,9 @@ export default {
         },
         addNewTagFun() {
             //添加新的标签
-            this.addMealLabelAjax();
+            this.debounceFun(() => {
+                this.addMealLabelAjax();
+            }, 600)();
         },
         tagSelectFocusFun() {
             this.tagOptions = this.defaultTagOptions;

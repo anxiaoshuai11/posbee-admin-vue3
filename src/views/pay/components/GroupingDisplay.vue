@@ -18,7 +18,7 @@
                     @mouseleave="active = -1"
                 >
                     <div>
-                        <span class="text-truncate">{{ item.name }}</span>
+                        <span class="text-truncate item-name">{{ item.name }}</span>
                         <div class="color999" v-show="type == 'specification'">{{ item.specification }}</div>
                     </div>
                     <b-img src="@assets/image/common/icon-close-violet.svg" v-show="active === index" style="width: 15px; cursor: pointer" @click.stop="removeGroup(item.id)"></b-img>
@@ -100,6 +100,20 @@ export default {
         &.active {
             border-color: #6b5aff;
             box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+        }
+
+        .item-name {
+            width: 190px; /* 固定宽度 */
+            overflow: hidden; /* 溢出隐藏 */
+            text-overflow: ellipsis; /* 溢出显示省略号 */
+            display: -webkit-box; /* 使用 flexbox 的弹性盒子模型 */
+            -webkit-box-orient: vertical; /* 设置为垂直排列 */
+            -webkit-line-clamp: 2; /* 最多显示两行 */
+            white-space: normal; /* 正常换行 */
+            word-break: normal; /* 强制断行 */
+            overflow-wrap: break-word; /* 当行太长时进行断行 */
+            line-height: 1.2em; /* 设置行高，保证两行后内容被隐藏 */
+            max-height: 2.4em; /* 设置最大高度为两行的高度 */
         }
     }
 }

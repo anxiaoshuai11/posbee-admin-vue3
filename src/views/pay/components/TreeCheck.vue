@@ -3,8 +3,8 @@
         <div class="meal-box d-flex align-items-center">
             <i class="el-icon-caret-right icon mr-12" :class="{ rotate90: copyTreeData.show }" @click="copyTreeData.show = !copyTreeData.show"></i>
             <b-form-checkbox v-model="copyTreeData.check" class="mr-12" @change="nodeChange($event, copyTreeData.level, copyTreeData)" />
-            <el-tooltip class="item" effect="light" :content="copyTreeData.name" placement="top">
-                <div class="text-omit">{{ copyTreeData.name }}</div>
+            <el-tooltip class="item" effect="light" :content="copyTreeData.name" :open-delay="450" placement="top" :manual="true" :value="copyTreeData.showTooltip">
+                <div class="text-omit" @mouseenter="showTooltip(copyTreeData, 1, 'showTooltip')" @mouseleave="hideTooltip(copyTreeData, 1, 'showTooltip')">{{ copyTreeData.name }}</div>
             </el-tooltip>
         </div>
         <div v-show="copyTreeData.show">
@@ -12,15 +12,15 @@
                 <div class="first-box d-flex align-items-center">
                     <i v-if="hasChildren(child)" class="el-icon-caret-right icon mr-12" :class="{ rotate90: child.show }" @click="child.show = !child.show"></i>
                     <b-form-checkbox v-model="child.check" class="mr-12" @change="nodeChange($event, child.level, child)" />
-                    <el-tooltip class="item" effect="light" :content="child.name" placement="top">
-                        <div class="text-omit">{{ child.name }}</div>
+                    <el-tooltip class="item" effect="light" :content="child.name" transition="" :open-delay="450" placement="top" :manual="true" :value="child.showNametip">
+                        <div class="text-omit" @mouseenter="showTooltip(child, index, 'showNametip')" @mouseleave="hideTooltip(child, index, 'showNametip')">{{ child.name }}</div>
                     </el-tooltip>
                 </div>
                 <div v-show="child.show">
                     <div class="second-box d-flex align-items-center" v-for="subChild in child.childMenuList" :key="subChild.id">
                         <b-form-checkbox v-model="subChild.check" class="mr-12" @change="nodeChange($event, subChild.level, child)" />
-                        <el-tooltip class="item" effect="light" :content="child.name" placement="top">
-                            <div class="text-omit">{{ subChild.name }}</div>
+                        <el-tooltip class="item" effect="light" :content="child.name" transition="" :open-delay="450" placement="top" :manual="true" :value="subChild.showSubNametip">
+                            <div class="text-omit" @mouseenter="showTooltip(subChild, index, 'showSubNametip')" @mouseleave="hideTooltip(subChild, index, 'showSubNametip')">{{ subChild.name }}</div>
                         </el-tooltip>
                     </div>
                 </div>
@@ -40,7 +40,8 @@ export default {
     },
     data() {
         return {
-            copyTreeData: {}
+            copyTreeData: {},
+            tooltipTimeouts: {} // 用来存储 setTimeout 引用
         };
     },
     watch: {
@@ -112,6 +113,17 @@ export default {
             const childNum = value.childMenuList.length;
             // 选中数量等于总数量代表分组已经全选
             return checkNum === childNum;
+        },
+        showTooltip(item, index, name) {
+            const timeoutKey = `${index}-${name}`;
+            this.tooltipTimeouts[timeoutKey] = setTimeout(() => {
+                this.$set(item, name, true);
+            }, 500);
+        },
+        hideTooltip(item, index, name) {
+            const timeoutKey = `${index}-${name}`;
+            clearTimeout(this.tooltipTimeouts[timeoutKey]);
+            this.$set(item, name, false);
         }
     }
 };
