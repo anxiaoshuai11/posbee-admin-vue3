@@ -8,13 +8,24 @@
         </div>
         <div class="color999 mt-1 mb-2">{{ $t('quickNoteTip') }}</div>
         <b-form-tags v-show="fastNoteEnable" v-model="fastNoteOption" class="mb-2 w-560 w-xl-560" :tag-validator="validator" @tag-state="onTagState" :placeholder="$t('enterBackspace')"></b-form-tags>
-
         <!-- 单品备注 -->
-        <div class="mt-2 d-flex color333 flex-start">
-            <span class="mr-1">{{ $t('itemNotes') }}</span>
-            <b-form-checkbox v-model="itemNoteEnable" :value="1" :unchecked-value="0" switch inline></b-form-checkbox>
-        </div>
-        <div class="color999 mt-1">{{ $t('singleNotes') }}</div>
+        <b-row>
+            <b-col lg="3">
+                <div class="mt-2 d-flex color333 flex-start">
+                    <span class="mr-1">{{ $t('itemNotes') }}</span>
+                    <b-form-checkbox v-model="itemNoteEnable" :value="1" :unchecked-value="0" switch inline></b-form-checkbox>
+                </div>
+                <div class="color999 mt-1">{{ $t('singleNotes') }}</div>
+            </b-col>
+            <b-col>
+                <div class="mt-2 d-flex color333 flex-start">
+                    <span class="mr-1">{{ $t('orderRemark') }}</span>
+                    <b-form-checkbox v-model="orderNoteEnable" :value="1" :unchecked-value="0" switch inline></b-form-checkbox>
+                </div>
+                <div class="color999 mt-1">{{ $t('orderRemarkTips') }}</div>
+            </b-col>
+        </b-row>
+
         <b-button class="w-94 mt-2" variant="primary" @click="saveNoteBtn" :disabled="isDisabled">{{ $t('save') }}</b-button>
     </div>
 </template>
@@ -29,7 +40,9 @@ export default {
             fastNoteOption: [],
             itemNoteEnable: 0,
             fastNoteOptionVOList: [],
-            isDisabled: false
+            isDisabled: false,
+            //订单备注是否开启
+            orderNoteEnable: 0
         };
     },
 
@@ -49,6 +62,7 @@ export default {
                 this.fastNoteEnable = fastNoteEnable;
                 this.itemNoteEnable = itemNoteEnable;
                 this.fastNoteOptionVOList = fastNoteOptionVOList;
+                this.orderNoteEnable = res.onlineOrderBaseSettingVO?.orderNoteEnable;
                 this.fastNoteOption = this.fastNoteOptionVOList.map((item) => item.name);
             });
         },
@@ -71,11 +85,12 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 fastNoteEnable: this.fastNoteEnable,
                 itemNoteEnable: this.itemNoteEnable,
+                orderNoteEnable: this.orderNoteEnable,
                 updateQuickTabsDTOList: tags
             };
             order_online_base_post({
                 ...params
-            }).then((res) => {
+            }).then(() => {
                 this.$message.success();
                 this.getNotes();
             });

@@ -1669,7 +1669,6 @@
     "deliveryMsg4": "正在配送",
     "deliveryMsg5": "已到达配送地点",
     "deliveryMsg6": "已送达",
-    "tableAndDeliveryNumber": "取餐号/桌号",
     "deliveryMsg7": "配送异常",
     "deliveryInfo": "配送信息",
     "payDetails": "支付详情",
@@ -1677,7 +1676,6 @@
     "calculateTipsBasedOnTotalAmount": "按照菜品金额+税金计算比例",
     "customizeDomain": "自定义域名",
     "inputSpecification": "输入规范",
-    "restaurantName": "门店名称",
     "inputSpecificationTipOne": "最长30个字符，只允许使用小写字母、数字和短横线，并且不能以短横线开头或结尾。",
     "inputSpecificationTipTwo": "*注意：修改域名后，谷歌搜索权重会重新计算。",
     "checkAvailability": "检查可用性",
@@ -1693,7 +1691,6 @@
     "thirdPartyDelivery": "三方外卖",
     "weightOrNot": "是否称重",
     "weightVegetable": "称重菜",
-    "posRemark": "提供POS点餐开关、短信等相关设置",
     "noWeightVegetable": "非称重菜",
     "measuringUnit": "计量单位",
     "posOrderSetting": "POS订单设置",
@@ -1704,13 +1701,22 @@
     "payStatus": "付款状态",
     "tableAndDeliveryNumber": "取餐号/桌号",
     "viewHours": "查看时间",
-    "statusOpen": "",
-    "statusClose": "",
     "joinMerchantYet": "您已加入门店",
     "accountInPos": "本账号可在门店POS终端登录",
     "hasOrNoMerchant": "还没有门店？",
     "createMerchant": "创建门店",
     "saveAndEnterMerchant": "保存并进入门店",
+    "restaurantName": "门店名称",
+    "posRemark": "提供POS点餐开关、短信等相关设置",
+    "orderTicket": "订单小票",
+    "kitchenTicket": "厨房小票",
+    "labelReceipt": "标签小票",
+    "delivery_2": "外送",
+    "fontSizeAdjustment": "字体大小调整",
+    "lineSpacing": "行间距",
+    "receiptTypes": "小票种类",
+    "orderRemark": "订单备注",
+    "orderRemarkTips": "开启后，顾客可以针对订单的特殊要求或需求进行备注",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -1880,8 +1886,7 @@
         "storeMenuManage": "一站式管理全部菜单",
         "onlineMenuManage": "调整线上菜单，设置个性化分类、线上售价、口味加料等",
         "taxSwitchToolTipNew": "{xxx}开关关闭后，菜单、分组或者餐品中如果有使用到{xxx}选项，则税选项中的{xxx}配置将会被移除。请谨慎操作。",
-        "posOrderRecord": "可以查看、管理所有POS点餐订单记录",
-        "measuringUnit": "设置菜单高级属性，例如称重计量单位等"
+        "posOrderRecord": "可以查看、管理所有POS点餐订单记录"
     },
     "position": {
         "takeNum": "排队取号消息",
@@ -1917,9 +1922,16 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
-    "recoverbusiness": { "tipText": "需要手动恢复营业" },
-    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
+    "onlineorder": {
+        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
+    },
+    "recoverbusiness": {
+        "tipText": "需要手动恢复营业"
+    },
+    "stopbusines": {
+        "halfHour": "暂停营业，半小时恢复",
+        "nextDay": "暂停营业，第二天恢复"
+    },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -1929,6 +1941,11 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": { "title": "新订单通知" },
-    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" }
+    "newOrderNotification": {
+        "title": "新订单通知"
+    },
+    "input": {
+        "voicePhoneNumber": "请输入语音电话",
+        "phoneNumber": "请输入电话"
+    }
 }
