@@ -272,7 +272,7 @@ export default {
                     confirmCallback: ({ hideModal, showSubmitLoading }) => {
                         showSubmitLoading(true);
                         //POS端单笔支付退款
-                        if (Number(this.formData.payType) === 11) {
+                        if (Number(this.formData.payType) >= 11 && Number(this.formData.payType) !== 12) {
                             //判断是否是全部退款,全部退款状态给7,部分状态给当前订单状态
                             if (Number(data.refundAmount) + this.refunInfo.orderRefundAmoun === this.formData.subTotal) {
                                 data.orderStatus = 7;
