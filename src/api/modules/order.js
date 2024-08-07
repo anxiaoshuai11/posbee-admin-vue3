@@ -330,3 +330,11 @@ export function markRefund(data) {
         data
     });
 }
+//POS端退款
+export function order_online_order_pos_refund(data) {
+    return request({
+        url: `order/online/order/pos/refund`,
+        method: 'POST',
+        data
+    });
+}

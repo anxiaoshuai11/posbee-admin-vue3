@@ -124,7 +124,9 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('paymentMethods')" :label-cols-md="colsMd">
-                        <div class="mt-half" v-if="formData.payStatus != 1">{{ formData.thirdChannelName ? formData.thirdChannelName : selectDictLabel(payTypeOption, formData.payType) }}</div>
+                        <div class="mt-half" v-if="formData.payStatus != 1">
+                            {{ formData.thirdChannelName ? formData.thirdChannelName : selectDictLabel([...payTypeOption, ...posPayTypeOption], formData.payType) }}
+                        </div>
                         <div v-else class="mt-half">----</div>
                     </b-form-group>
                 </b-col>
@@ -232,6 +234,24 @@
             </b-form>
         </div>
         <div class="line mt-1 mb-1"></div>
+        <div v-show="formData.payType >= 11 && formData.payType !== 12">
+            <LineTitle :title="$t('payDetails')"></LineTitle>
+            <b-form @submit.prevent class="mt-1">
+                <b-row v-for="(item, index) in formData.paymentVOS" :key="index">
+                    <b-col cols="12">
+                        <b-form-group :label-cols-md="colsMd">
+                            <template #label>
+                                <span>{{ item.payMethodTitle }}</span>
+                                <span v-show="item.payMethod === 6">(****{{ item.cardLastNum }})</span>
+                            </template>
+                            <div class="mt-half">${{ except100(item.userPaidAmount) }}</div>
+                        </b-form-group>
+                    </b-col>
+                </b-row>
+            </b-form>
+            <div class="line mt-1 mb-1"></div>
+        </div>
+
         <div v-if="formData.orderRefundVO && formData.orderRefundVO.length !== 0">
             <LineTitle :title="$t('refundDetails')"></LineTitle>
             <b-form @submit.prevent class="mt-1" v-for="(refundVo, index) in formData.orderRefundVO" :key="index">

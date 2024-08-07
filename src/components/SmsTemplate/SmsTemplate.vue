@@ -100,7 +100,7 @@ export default {
             //门店电话
             { key: 'merchant_phone', text: this.$t('storePhone'), value: 'xxxxxxx' },
             //取餐号/桌号
-            { key: 'merchant_table_number', text: this.$t('tableAndDeliveryNumber'), value: 'xxx' },
+            { key: 'merchant_table_number', text: this.$t('orderPickupVariable'), value: 'xxx' },
             { key: 'restaurant_name', text: this.$t('restaurantName'), value: 'xxx' }
         ];
         return {
