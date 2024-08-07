@@ -67,7 +67,7 @@
     </Modal>
 </template>
 <script>
-import { order_list_detail, order_refund_post, order_refund_info } from '@/api/modules/order';
+import { order_list_detail, order_refund_post, order_refund_info, order_online_order_pos_refund } from '@/api/modules/order';
 import { mapState } from 'vuex';
 import vSelect from 'vue-select';
 import showTipCallBack from './RefundToolTip.vue';
@@ -119,6 +119,13 @@ export default {
             return obj?.value || '';
         }
     },
+    watch: {
+        visible(newVal) {
+            if (newVal && this.formData?.payType >= 11 && this.formData?.payType !== 12) {
+                this.modeOption = this.modeOption.filter((item) => item.value === 1);
+            }
+        }
+    },
     mounted() {
         this.getReason();
         this.$extend('pricelimit', {
@@ -144,7 +151,7 @@ export default {
                 .then((res) => {
                     if (res) {
                         this.formData = this.transObjValue(res);
-                        if (res.payType == 1) {
+                        if ([1, 12].includes(res.payType)) {
                             let obj = { label: this.$t('money'), value: 1 };
                             this.refundChannel = JSON.parse(JSON.stringify(obj));
                             this.modeOption = [JSON.parse(JSON.stringify(obj))];
@@ -183,10 +190,7 @@ export default {
             positiveIntegerFractionalPart(e, this.refundAmount);
 
             setTimeout(() => {
-                const reg = /^\d{1,6}(\.\d{1,2})?$/; //  /^\d{1,5}(\.\d{0,3})?$/
-
-                // ^[1-9]\\d{0,11}(\\.\\d{1,2})?$|^0(\\.\\d{1,2})?$ // 允许12位整数，2位小数的金额 不能输入以0开头
-                // /^\d{1,9}$|^\d{1,9}[.]\d{1,2}$/ ， /^\d{1,9}(\.\d{1,2})?$/   小数点前9位 小数点后2位 不允许负数
+                const reg = /^\d{1,6}(\.\d{1,2})?$/;
                 let price = this.refundAmount + '';
                 if (!reg.test(price)) {
                     this.refundAmount = this.refundAmount.slice(0, 6);
@@ -236,7 +240,6 @@ export default {
         },
         //退款
         onSubmit() {
-            const _this = this;
             if (!this.refundReason) {
                 this.$message.show({
                     title: this.$t('selectRefundReason'),
@@ -259,6 +262,7 @@ export default {
                     reasonId: this.refundReason.id,
                     refundText: this.refundReason.name === this.$t('otherReason') ? this.otherRefundReason : this.refundReason.name
                 };
+
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     content:
@@ -267,20 +271,43 @@ export default {
                             : this.langReplace(this.$t('refundConfirmText'), this.refundChannel.label),
                     confirmCallback: ({ hideModal, showSubmitLoading }) => {
                         showSubmitLoading(true);
-                        order_refund_post(data)
-                            .then((res) => {
-                                showSubmitLoading(false);
-                                hideModal();
-                                this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res });
-                                this.$bus.$emit('updateOrderList');
-                                this.onClose();
-                            })
-                            .catch((err) => {
-                                showSubmitLoading(false);
-                                this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} });
-                                hideModal();
-                                this.onClose();
-                            });
+                        //POS端单笔支付退款
+                        if (Number(this.formData.payType) === 11) {
+                            //判断是否是全部退款,全部退款状态给7,部分状态给当前订单状态
+                            if (Number(data.refundAmount) + this.refunInfo.orderRefundAmoun === this.formData.subTotal) {
+                                data.orderStatus = 7;
+                            } else {
+                                data.orderStatus = this.formData.orderStatus;
+                            }
+                            data.paymentRecordId = this.formData?.paymentVOS[0]?.id;
+                            order_online_order_pos_refund(data)
+                                .then((res) => {
+                                    this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res });
+                                    this.$bus.$emit('updateOrderList');
+                                })
+                                .catch(() => {
+                                    this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} });
+                                })
+                                .finally(() => {
+                                    showSubmitLoading(false);
+                                    hideModal();
+                                    this.onClose();
+                                });
+                        } else {
+                            order_refund_post(data)
+                                .then((res) => {
+                                    this.$store.commit('order/SET_infoData_POPUP', { visible: true, info: res });
+                                    this.$bus.$emit('updateOrderList');
+                                })
+                                .catch(() => {
+                                    this.$store.commit('order/SET_infoData_POPUP', { visible: false, info: {} });
+                                })
+                                .finally(() => {
+                                    showSubmitLoading(false);
+                                    hideModal();
+                                    this.onClose();
+                                });
+                        }
                     }
                 });
             });

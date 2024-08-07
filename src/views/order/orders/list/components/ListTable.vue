@@ -65,43 +65,24 @@
             </template>
             <template #cell(payType)="data">
                 <div v-if="data.item.payStatus != 1">
-                    {{ data.item.thirdChannelName ? data.item.thirdChannelName : selectDictLabel(payTypeOption, data.item.payType) }}
+                    {{ data.item.thirdChannelName ? data.item.thirdChannelName : selectDictLabel([...payTypeOption, ...posPayTypeOption], data.item.payType) }}
                 </div>
                 <div v-else>----</div>
             </template>
             <template #cell(actions)="{ item }">
                 <div class="ws-noWrp">
-                    <!-- 详情 -->
                     <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(item)">{{ $t('details') }}</b-button>
-                    <!-- 更多 -->
-                    <b-dropdown
-                        variant="flat-primary"
-                        id="dropdown-1"
-                        :text="$t('more')"
-                        v-if="[1, 3, 4, 5, 6].includes(item.orderStatus) || [2, 3, 4].includes(item.payStatus) || item.refundStatus == 3"
-                    >
+                    <b-dropdown variant="flat-primary" id="dropdown-1" :text="$t('more')" v-if="showMoreAction(item)">
                         <!-- 接单 -->
                         <b-dropdown-item v-if="item.orderStatus === 1" @click="receiveOrderBtn(item.orderId)">
                             {{ $t('received') }}
                         </b-dropdown-item>
-                        <!-- 退款 item.payStatus === 2  || item.payStatus === 3 || item.payStatus === 4-->
-                        <b-dropdown-item
-                            v-if="
-                                (!item.thirdChannelName && item.orderStatus !== 1 && [2, 3, 4].includes(item.payStatus)) ||
-                                (!item.thirdChannelName && item.payStatus === 6 && item.refundAmount !== item.totalAmount)
-                            "
-                            @click="refundBtn(item)"
-                        >
+                        <!-- 退款-->
+                        <b-dropdown-item v-if="showRefundFun(item)" @click="refundBtn(item)">
                             {{ $t('refunded') }}
                         </b-dropdown-item>
-                        <!-- 退款 item.payStatus === 2  || item.payStatus === 3 || item.payStatus === 4-->
-                        <b-dropdown-item
-                            v-if="
-                                (item.thirdChannelName && item.orderStatus !== 1 && [2, 3, 4].includes(item.payStatus)) ||
-                                (item.thirdChannelName && item.payStatus === 6 && item.refundAmount !== item.totalAmount)
-                            "
-                            @click="markRefundFun(item)"
-                        >
+                        <!-- 退款-->
+                        <b-dropdown-item v-if="showMarkRefundFun(item)" @click="markRefundFun(item)">
                             {{ $t('markRefund') }}
                         </b-dropdown-item>
                         <!-- 退款重试 -> 退款失败才会显示 -->
@@ -387,6 +368,29 @@ export default {
                         this.save = false;
                     });
             }
+        },
+        showRefundFun(item) {
+            //组合支付不显示退款
+            if (item.payType === 11) {
+                return false;
+            }
+            //POS端的订单单笔支付允许退款
+            if (item.payType >= 21) {
+                return true;
+            }
+            return (
+                (!item.thirdChannelName && item.orderStatus !== 1 && [2, 3, 4].includes(item.payStatus)) || (!item.thirdChannelName && item.payStatus === 6 && item.refundAmount !== item.totalAmount)
+            );
+        },
+        showMarkRefundFun(item) {
+            return (item.thirdChannelName && item.orderStatus !== 1 && [2, 3, 4].includes(item.payStatus)) || (item.thirdChannelName && item.payStatus === 6 && item.refundAmount !== item.totalAmount);
+        },
+        showMoreAction(item) {
+            //组合支付
+            if (item.payType === 11) {
+                return false;
+            }
+            return [1, 3, 4, 5, 6].includes(item.orderStatus) || [2, 3, 4].includes(item.payStatus) || item.refundStatus == 3;
         }
     }
 };
