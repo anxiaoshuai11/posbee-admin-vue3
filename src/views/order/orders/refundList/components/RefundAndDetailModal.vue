@@ -262,7 +262,6 @@ export default {
                     reasonId: this.refundReason.id,
                     refundText: this.refundReason.name === this.$t('otherReason') ? this.otherRefundReason : this.refundReason.name
                 };
-
                 this.$bus.$emit('confirmModal', {
                     visible: true,
                     content:
@@ -274,7 +273,7 @@ export default {
                         //POS端单笔支付退款
                         if (Number(this.formData.payType) >= 11 && Number(this.formData.payType) !== 12) {
                             //判断是否是全部退款,全部退款状态给7,部分状态给当前订单状态
-                            if (Number(data.refundAmount) + this.refunInfo.orderRefundAmoun === this.formData.subTotal) {
+                            if (this.refunInfo?.balanceAmount - Number(data.refundAmount) <= 0) {
                                 data.orderStatus = 7;
                             } else {
                                 data.orderStatus = this.formData.orderStatus;

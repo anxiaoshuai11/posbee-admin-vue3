@@ -299,7 +299,6 @@
 <script>
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { formatAMPM } from '@/utils/time';
-import { mapState } from 'vuex';
 
 export default {
     props: {
@@ -329,7 +328,7 @@ export default {
     },
     methods: {
         smallAmount(formData) {
-            let price = formData.mealAmount + formData.modifierAmount;
+            let price = Number(formData.mealAmount) + Number(formData.modifierAmount);
             return this.except100(price);
         },
         // 单品总价 单餐品+总加料项
