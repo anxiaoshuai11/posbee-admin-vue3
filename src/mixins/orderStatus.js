@@ -35,7 +35,7 @@ export const orderAllStatus = {
             posPayTypeOption: [
                 { label: this.$t('money'), value: '21' },
                 { label: this.$t('other'), value: '24' },
-                { label: this.$t('bankCard'), value: '26' },
+                { label: this.$t('bankCard_2'), value: '26' },
                 { label: this.$t('free'), value: '27' }
             ],
             //支付状态
