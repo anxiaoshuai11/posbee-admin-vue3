@@ -1726,6 +1726,7 @@
     "multiplePayments": "Multiple Payments",
     "orderPickupVariable": "Order Number / Pickup Number",
     "free": "Free",
+    "bankCard_2": "Card",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -1829,7 +1830,7 @@
         "orderBaseSet": "Provide basic settings such as appointment time for order pickup, merchant order receiving method, order number management, etc.",
         "onlineOrderSet": "Provide On/Off switch, language setting, business hours, order SMS and other related settings.",
         "takeoutSet": "Provide Delivery(Self-Operated) minimum order, delivery area, delivery fee and other settings.",
-        "thirdtakeawaySet": "Manage the stores of the tripartite delivery platform，For example, UberEats, DoorDash, Grubhub, etc.",
+        "thirdtakeawaySet": "Manage the stores of the third party delivery platform，For example, UberEats, DoorDash, Grubhub, etc.",
         "numberManageTip": "Customize the starting order number for the day, with the input range of 1-999.",
         "onlineLangTip": "*If the multi-language switching feature is enabled, the ordering page will provide a language switching functionality.",
         "orderSuccess": "Automatic notification message sent to customers after successful order placement.",
