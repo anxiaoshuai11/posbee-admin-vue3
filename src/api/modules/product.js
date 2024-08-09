@@ -658,6 +658,14 @@ export function menu_others_update(data) {
         data
     });
 }
+// 移动分组
+export function menu_others_menu_move(data) {
+    return request({
+        url: 'menu/others/menu/move',
+        method: 'post',
+        data
+    });
+}
 //移除菜单分组 [店内菜单管理][线上菜单管理][3.1.2]
 export function menu_others_remove(data) {
     return request({

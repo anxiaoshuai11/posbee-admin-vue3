@@ -50,10 +50,12 @@ import './assets/font/index.css';
 // 全局引入自定义指令
 import './directive/index';
 
-import { langReplace, debounceFun, throttleFun, selectDictLabel, formatBy100, except100, deepClone, stringJoint, copyFun } from './utils/tools';
+import { langReplace, langReplaceColor, debounceFun, throttleFun, selectDictLabel, formatBy100, except100, deepClone, stringJoint, copyFun } from './utils/tools';
+import { copyMultipleTimes } from './utils/common';
 import { permissionIntercept } from './utils/permission';
 
 Vue.prototype.langReplace = langReplace;
+Vue.prototype.langReplaceColor = langReplaceColor;
 Vue.prototype.deepClone = deepClone;
 Vue.prototype.debounceFun = debounceFun;
 Vue.prototype.throttleFun = throttleFun;
@@ -64,6 +66,7 @@ Vue.prototype.$permissionIntercept = permissionIntercept;
 Vue.prototype.$confirm = MessageBox.confirm;
 Vue.prototype.stringJoint = stringJoint;
 Vue.prototype.$copyFun = copyFun;
+Vue.prototype.$copyMultipleTimes = copyMultipleTimes;
 // BSV Plugin Registration
 Vue.use(ToastPlugin);
 Vue.use(ModalPlugin);

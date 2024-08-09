@@ -13,6 +13,21 @@ export function langReplace(text, variable) {
     }
 }
 
+//多语言替换{xxx}，例如：确认取消{customer_name}的预约？  ==>加颜色标注
+export function langReplaceColor(text, variable) {
+    if (typeof variable === 'string') {
+        return text.replace(/{[^>]+?}/, `<text class="internal-text">${variable}</text>`);
+    }
+    //如果是数组则要替换多个
+    if (variable instanceof Array) {
+        let str = text;
+        variable.map((item) => {
+            str = str.replace(/{[^>]+?}/, `<text class="internal-text">${item}</text>`);
+        });
+        return str;
+    }
+}
+
 // 多语言字符串拼接
 // 一般用于输入框：‘请输入’ 与 labelName ‘xxx’ 拼接
 export function stringJoint(text1 = '', text2 = '', text3 = '') {

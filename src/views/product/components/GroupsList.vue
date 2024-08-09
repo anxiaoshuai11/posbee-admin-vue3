@@ -36,7 +36,7 @@
                             <div class="d-flex align-items-center" style="gap: 12px">
                                 <div
                                     v-show="group.childMenuList.length"
-                                    style="pointerevents: auto"
+                                    :style="{ pointerEvents: 'auto' }"
                                     class="triangle"
                                     :class="group.expand && 'triangle-expand'"
                                     @click.stop="group.expand = !group.expand"
@@ -49,6 +49,8 @@
                                 :style="{ pointerEvents: 'auto' }"
                                 @rename="renameGroup(group)"
                                 :showEditIcon="false"
+                                :showCopyIcon="false"
+                                :showMoveIcon="false"
                                 :showAddIcon="false"
                                 :showDelIcon="false"
                             />
@@ -56,6 +58,8 @@
                                 v-else
                                 :style="{ pointerEvents: 'auto' }"
                                 @edit="fristEditGroup(group)"
+                                @copy="copyGroup(group)"
+                                @move="moveGroup(group)"
                                 @add="openSecondAddGroup(group.name, group.level, group.menuId)"
                                 @delete="deleteGroup(group.menuId, group.name)"
                                 :showRenameIcon="false"
@@ -72,7 +76,14 @@
                                 }"
                             >
                                 {{ child.name }}({{ child.mealNum }})
-                                <MoreIconDropdown @edit="secondEditGroup(group.name, child)" @delete="deleteGroup(child.menuId, child.name)" :showRenameIcon="false" :showAddIcon="false" />
+                                <MoreIconDropdown
+                                    @edit="secondEditGroup(group.name, child)"
+                                    @delete="deleteGroup(child.menuId, child.name)"
+                                    :showCopyIcon="false"
+                                    :showMoveIcon="false"
+                                    :showRenameIcon="false"
+                                    :showAddIcon="false"
+                                />
                             </div>
                         </div>
                     </div>
@@ -91,6 +102,8 @@
         <RemoveGroupModal ref="removeGroupModal" :menuName="menuName" @confirm="removeMenu" />
         <!-- 重命名 -->
         <RenameModal ref="renameModal" :menu="groupInfo" @confirm="editGroup" />
+        <!-- 移动分组 -->
+        <MoveGroupModal ref="moveGroupModal" :group="groupInfo" />
     </div>
 </template>
 
@@ -101,6 +114,7 @@ import AddGroup from '@/views/product/components/AddGroup.vue';
 import GroupSortModal from '@/views/product/components/GroupSortModal.vue';
 import RemoveGroupModal from '@/views/product/components/RemoveGroupModal.vue';
 import RenameModal from '@/views/product/components/RenameModal.vue';
+import MoveGroupModal from '@/views/product/components/MoveGroupModal.vue';
 import cloneDeep from 'lodash/cloneDeep';
 import { mapState } from 'vuex';
 export default {
@@ -109,7 +123,8 @@ export default {
         AddGroup,
         MoreIconDropdown,
         RemoveGroupModal,
-        RenameModal
+        RenameModal,
+        MoveGroupModal
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
@@ -185,6 +200,7 @@ export default {
                 menuType: this.menuType, //1店内菜单 2店内菜单LH 3线上菜单 4线上LH
                 name: obj.name,
                 description: obj.description,
+                copyAllId: obj.copyAllId || null,
                 level: this.level,
                 pid: this.pid
             };
@@ -291,6 +307,23 @@ export default {
             this.isChild = true;
             this.$store.commit('menuList/SET_PARENT_GROUP_NAME', parentName);
             this.openAddGroup(group);
+        },
+        //打开复制分组框
+        copyGroup(group) {
+            this.pid = this.activeMenuId;
+            this.popTitle = this.$t('copyGroup');
+            this.groupTitle = this.$t('groupName');
+            this.desTitle = this.$t('groupDes');
+            this.isChild = false;
+            this.openAddGroup(group);
+        },
+        //打开移动分组框
+        async moveGroup(group) {
+            this.menuId = group.menuId;
+            await this.groupDetail();
+            this.groupInfo.mealNum = group.mealNum;
+            this.$refs.moveGroupModal.visible = true;
+            this.popTitle = this.$t('moveGroup');
         },
         //打开分组框
         openAddGroup(group) {

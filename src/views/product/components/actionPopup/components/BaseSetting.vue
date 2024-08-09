@@ -139,16 +139,7 @@ export default {
             let { name, id, menuId, image, description, lunchHourEnable, pluId } = newVal;
             if (this.actionPopup.copy) {
                 // 匹配最后一个 "copy" 后的数字并加一
-                const match = name.match(/copy(\d+)$/);
-                let copyCount = 1;
-                if (match) {
-                    copyCount = parseInt(match[1]) + 1;
-                    // 移除原始名称中的 "copyn" 部分
-                    name = name.replace(/ copy\d+$/, '');
-                }
-
-                // 构建新的餐品名称
-                name = `${name} copy${copyCount}`;
+                name = this.$copyMultipleTimes(name, 'copy');
             }
             this.baseForm = {
                 name,

@@ -5,13 +5,12 @@
                 <div :class="activeMenuId === item.id && 'active-font'" class="tab-item" @click="$emit('updateActiveTab', item)">
                     <span class="tab-name">{{ item.name }}</span>
                     <feather-icon icon="MoreVerticalIcon" size="20" style="color: #4f4f4f" @click.stop="(event) => showMore(event, item)" />
-                    <!-- <MoreIconDropdown @edit="openRename(tab)" @delete="deleteMenu(tab)" :showRenameIcon="false" :showAddIcon="false" /> -->
                 </div>
                 <div :class="activeMenuId === item.id && 'active-show'"></div>
             </div>
         </div>
-        <MoreDropdown ref="MoreDropdown" :offsetX="offsetX" @edit="openEdit" @delete="deleteMenu"></MoreDropdown>
-        <AddMenu ref="addMenu" :title="$t('editMenu')"></AddMenu>
+        <MoreDropdown ref="MoreDropdown" :offsetX="offsetX" @edit="openEdit($t('editMenu'))" @copy="openEdit($t('copyMenu'))" @delete="deleteMenu"></MoreDropdown>
+        <AddMenu ref="addMenu" :title="title"></AddMenu>
     </div>
 </template>
 
@@ -33,7 +32,8 @@ export default {
     },
     data() {
         return {
-            offsetX: [] //位置偏移量
+            offsetX: [], //位置偏移量
+            title: ''
         };
     },
     mounted() {
@@ -80,7 +80,8 @@ export default {
             });
         },
         //打开重命名弹窗
-        openEdit() {
+        openEdit(title) {
+            this.title = title;
             this.$refs.addMenu.visible = true;
             this.$refs.MoreDropdown.visible = false;
         },
