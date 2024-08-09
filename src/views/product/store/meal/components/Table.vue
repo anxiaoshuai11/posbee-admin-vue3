@@ -6,21 +6,19 @@
                 <span v-show="mealList.length">({{ mealTotal }})</span>
             </span>
             <div class="d-flex" style="gap: 12px">
-                <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="batchDelete">
-                    {{ $t('delete') }}
-                </b-button>
-                <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="clickEdit">
-                    {{ $t('updatePrice') }}
-                </b-button>
-                <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="clickUpdateDes">
-                    {{ $t('updateDes') }}
-                </b-button>
-                <b-button v-show="deleteType === 2" variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="$refs.addChargingModal.visible = true">
-                    {{ $t('setModifier') }}
-                </b-button>
-                <!-- <b-button variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 align-items-center text-nowrap" @click="$refs.selectMealModal.visible = true">
-                    {{ $t("selectMeal") }}
-                </b-button> -->
+                <el-dropdown trigger="click" @visible-change="handleVisibleChange" ref="dropdown">
+                    <el-button style="padding-right: 10px">
+                        {{ $t('batchActions') }}
+                        <i class="el-icon-caret-bottom"></i>
+                    </el-button>
+                    <el-dropdown-menu slot="dropdown">
+                        <el-dropdown-item @click.native="moveFun">{{ $t('move') }}</el-dropdown-item>
+                        <el-dropdown-item @click.native="batchDelete">{{ $t('delete') }}</el-dropdown-item>
+                        <el-dropdown-item @click.native="clickEdit">{{ $t('updatePrice') }}</el-dropdown-item>
+                        <el-dropdown-item @click.native="clickUpdateDes">{{ $t('updateDes') }}</el-dropdown-item>
+                        <el-dropdown-item @click.native="$refs.addChargingModal.visible = true">{{ $t('setModifier') }}</el-dropdown-item>
+                    </el-dropdown-menu>
+                </el-dropdown>
                 <b-button variant="primary" @click="addMealFun" v-if="groupsList.length">
                     <feather-icon icon="PlusIcon" size="16" />
                     {{ $t('addNewMeal') }}
@@ -97,7 +95,7 @@
             </b-table>
         </div>
         <Pagination :tableData="mealList" :totalRows="mealTotal" @pagination="paginationFun" />
-        <!--移动分组-->
+        <!--移动餐品-->
         <MoveMealModal ref="moveMealModal" :meals="meals" />
         <!--修改价格-->
         <ChangePriceModal ref="changePriceModal" />
@@ -122,6 +120,7 @@ import AddChargingModal from '@/views/product/store/meal/components/AddChargingM
 import ChangePriceModal from '@/views/product/components/ChangePriceModal.vue';
 import UpdateDesModal from '@/views/product/components/UpdateDesModal.vue';
 import Pagination from '@/views/product/components/Pagination/index.vue';
+import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
 import { mapState } from 'vuex';
 
 export default {
@@ -137,7 +136,7 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('menuList', ['groupsList', 'menuType', 'activeGroupId']),
-        ...mapState('mealList', ['mealList', 'mealTotal', 'selectedMenuName', 'mealIds', 'deleteType', 'mealKeyword'])
+        ...mapState('mealList', ['mealList', 'mealTotal', 'selectedMenuName', 'mealIds', 'deleteType', 'mealKeyword', 'selectedMeals'])
     },
     mixins: [tableCheck],
     data() {
@@ -216,11 +215,19 @@ export default {
             this.$store.dispatch('mealList/getMealList');
         }
     },
-    mounted() {
+
+    created() {
         this.defaultColumns = this.tableColumns;
     },
 
     methods: {
+        handleVisibleChange(visible) {
+            // 检查条件是否满足，不满足则阻止弹出菜单
+            if (this.deleteType === 1 && visible) {
+                this.$refs.dropdown.hide();
+                this.$message.error(this.$t('selectMealFirst'));
+            }
+        },
         //新建餐品
         addMealFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
@@ -314,7 +321,7 @@ export default {
         //移动
         moveFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
-            this.meals = [item];
+            this.meals = this.selectedMeals.length ? this.selectedMeals : [item];
             this.$refs.moveMealModal.visible = true;
         },
         //规格名称
@@ -397,7 +404,6 @@ export default {
         },
         //表头改变了
         tableHeaderChange(val) {
-            console.log('val-------', val);
             // this.tableColumns = val.filter(it => it.key !== 'check')
             this.tableColumns = val;
         }
@@ -454,7 +460,7 @@ export default {
     thead {
         position: sticky !important;
         top: -1px !important;
-        z-index: 100 !important;
+        z-index: 5 !important;
     }
 
     .table td {

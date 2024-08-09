@@ -73,8 +73,10 @@ export default {
         editMenuId: null,
         //菜单、分组、餐品列表接口中
         listLoading: false,
-        // 三方外卖plu支持
-        thirdPluChannels: false
+        //三方外卖plu支持
+        thirdPluChannels: false,
+        //移动分组ID
+        movedGroupId: null
     },
     getters: {},
     mutations: {
@@ -141,6 +143,9 @@ export default {
         },
         SET_THIRD_PLU(state, thirdPluChannels) {
             state.thirdPluChannels = thirdPluChannels;
+        },
+        SET_MOVED_GROUP_ID(state, movedGroupId) {
+            state.movedGroupId = movedGroupId;
         }
     },
     actions: {

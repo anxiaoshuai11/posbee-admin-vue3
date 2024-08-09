@@ -10,6 +10,18 @@
                     <span class="icon-text">{{ $t('edit') }}</span>
                 </div>
             </b-dropdown-item>
+            <b-dropdown-item v-if="showCopyIcon" @click.stop="$emit('copy')" style="line-height: 32px">
+                <div class="d-flex align-items-center">
+                    <feather-icon icon="CopyIcon" size="16" />
+                    <span class="icon-text">{{ $t('copy') }}</span>
+                </div>
+            </b-dropdown-item>
+            <b-dropdown-item v-if="showMoveIcon" @click.stop="$emit('move')" style="line-height: 32px">
+                <div class="d-flex align-items-center">
+                    <feather-icon icon="MoveIcon" size="16" />
+                    <span class="icon-text">{{ $t('move') }}</span>
+                </div>
+            </b-dropdown-item>
             <b-dropdown-item v-if="showAddIcon" @click.stop="$emit('add')" style="line-height: 32px">
                 <div class="d-flex align-items-center">
                     <feather-icon icon="FolderPlusIcon" size="16" />
@@ -47,6 +59,16 @@ export default {
         },
         //是否显示编辑
         showEditIcon: {
+            type: Boolean,
+            default: true
+        },
+        //是否显示复制
+        showCopyIcon: {
+            type: Boolean,
+            default: true
+        },
+        //是否显示移动
+        showMoveIcon: {
             type: Boolean,
             default: true
         },

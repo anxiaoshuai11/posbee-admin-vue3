@@ -5,6 +5,10 @@
                 <feather-icon icon="Edit3Icon" size="16" />
                 <span class="icon-text">{{ $t('edit') }}</span>
             </div>
+            <div class="item" @click.stop="$emit('copy')" v-if="menuType === 1">
+                <feather-icon icon="CopyIcon" size="16" />
+                <span class="icon-text">{{ $t('copy') }}</span>
+            </div>
             <div class="item" @click.stop="$emit('delete')">
                 <feather-icon icon="Trash2Icon" size="16" />
                 <span class="icon-text">{{ $t('delete') }}</span>
@@ -16,6 +20,7 @@
 <script>
 import { mapState } from 'vuex';
 export default {
+    name: 'MoreDropdown',
     props: {
         //偏移量
         offsetX: {

@@ -84,7 +84,7 @@
         <Pagination :tableData="tableList" :totalRows="mealTotal" @pagination="paginationFun" />
 
         <!--移动分组-->
-        <MoveMealModal ref="moveMealModal" :meals="meals"></MoveMealModal>
+        <MoveOnlineMealModal ref="moveMealModal" :meals="meals"></MoveOnlineMealModal>
         <!--修改价格-->
         <ChangePriceModal ref="changePriceModal" />
         <!--修改描述-->
@@ -104,7 +104,7 @@
 import { tableCheck } from '@/mixins/tableCheck';
 import { meal_detail, meal_channel_enable } from '@/api/modules/product.js';
 import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
-import MoveMealModal from '@/views/product/components/MoveMealModal';
+import MoveOnlineMealModal from '@/views/product/components/MoveOnlineMealModal';
 import MealSortModal from '@/views/product/components/MealSortModal.vue';
 import UpDownModal from './UpDownModal.vue';
 import AddChargingModal from './AddChargingModal.vue';
@@ -116,7 +116,7 @@ import { mapState } from 'vuex';
 export default {
     components: {
         SelectMealModal,
-        MoveMealModal,
+        MoveOnlineMealModal,
         ChangePriceModal,
         UpdateDesModal,
         AddChargingModal,
@@ -235,7 +235,7 @@ export default {
             this.$store.dispatch('mealList/getMealList');
         }
     },
-    mounted() {
+    created() {
         this.defaultColumns = this.tableColumns;
     },
 
@@ -416,7 +416,7 @@ export default {
     thead {
         position: sticky !important;
         top: -1px !important;
-        z-index: 100 !important;
+        z-index: 5 !important;
     }
     .table td {
         // white-space: nowrap; /* 禁止换行 */

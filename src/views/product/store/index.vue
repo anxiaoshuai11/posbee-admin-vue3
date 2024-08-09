@@ -161,7 +161,7 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('menuList', ['groupsList', 'tabList', 'menuType', 'showSearch', 'menuSetDetail', 'publiceTime', 'activeGroupId', 'activeMenuId', 'listLoading']),
+        ...mapState('menuList', ['groupsList', 'tabList', 'menuType', 'showSearch', 'menuSetDetail', 'publiceTime', 'activeGroupId', 'movedGroupId', 'activeMenuId', 'listLoading']),
         ...mapState('mealList', ['mealList', 'searchParams', 'mealNotaxCount']),
         noGroups() {
             return this.groupsList.length === 0 && this.mealKeyword === '' && !this.showSearch;
@@ -201,7 +201,8 @@ export default {
                         { column: 'id', asc: true }
                     ]
                 });
-                this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null);
+                //如果在移动分组，则选中分组为移动的分组，反之重置
+                this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', this.movedGroupId || null);
             }
         },
         menuSetDetail: {
@@ -258,7 +259,8 @@ export default {
                 this.$store.commit('mealList/SET_SELECTED_MENU_NAME', '');
                 return;
             }
-            if (this.activeGroupId === group?.menuId) return;
+            if (this.activeGroupId === group?.menuId && !this.movedGroupId) return;
+            if (this.movedGroupId) this.$store.commit('menuList/SET_MOVED_GROUP_ID', null);
             //分组名称
             this.$store.commit('mealList/SET_SELECTED_MENU_NAME', group?.name);
             //分组名称

@@ -79,23 +79,41 @@ export default {
     watch: {
         defaultColumns: {
             handler(newVal) {
-                //需要过滤的数组
-                this.filterArrFun(newVal).then((result) => {
-                    result = result.map((item) => {
-                        item.label = this.$t(item.i18Label);
-                        return item;
-                    });
-                    this.columnsArr = JSON.parse(JSON.stringify(result));
-                    this.filterColumns = JSON.parse(JSON.stringify(result));
-                    if (!this.headerType) {
-                        return;
-                    }
-                    this.getTableHeaderFun();
-                });
+                // if (newVal.length) {
+                //     //需要过滤的数组
+                //     this.filterArrFun(newVal).then((result) => {
+                //         result = result.map((item) => {
+                //             item.label = this.$t(item.i18Label);
+                //             return item;
+                //         });
+                //         this.columnsArr = JSON.parse(JSON.stringify(result));
+                //         this.filterColumns = JSON.parse(JSON.stringify(result));
+                //         if (!this.headerType) {
+                //             return;
+                //         }
+                //         this.getTableHeaderFun();
+                //     });
+                // }
             },
             deep: true
             // immediate: true
         }
+    },
+    mounted() {
+        this.$nextTick(() => {
+            this.filterArrFun(this.defaultColumns).then((result) => {
+                result = result.map((item) => {
+                    item.label = this.$t(item.i18Label);
+                    return item;
+                });
+                this.columnsArr = JSON.parse(JSON.stringify(result));
+                this.filterColumns = JSON.parse(JSON.stringify(result));
+                if (!this.headerType) {
+                    return;
+                }
+                this.getTableHeaderFun();
+            });
+        });
     },
     methods: {
         getTableHeaderFun() {

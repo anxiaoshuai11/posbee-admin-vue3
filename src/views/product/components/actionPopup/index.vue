@@ -226,6 +226,19 @@ export default {
                 ...params
             })
                 .then((res) => {
+                    this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', params.assMealDTO.menuId);
+                    //保存查询参数修改
+                    this.$store.commit('mealList/SET_SEARCH_PARAMS', {
+                        menuId: params.assMealDTO.menuId,
+                        pagination: {
+                            pageSize: 25,
+                            pageNum: 1
+                        },
+                        orders: [
+                            { column: 'sort', asc: true },
+                            { column: 'id', asc: true }
+                        ]
+                    });
                     this.$store.dispatch('menuList/getGroupsList');
                     this.$store.dispatch('mealList/getMealList');
                     showSubmitLoading(false);

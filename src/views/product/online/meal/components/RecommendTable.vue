@@ -287,7 +287,7 @@ export default {
     thead {
         position: sticky !important;
         top: -1px !important;
-        z-index: 100 !important;
+        z-index: 5 !important;
     }
     .table td {
         word-wrap: break-word;

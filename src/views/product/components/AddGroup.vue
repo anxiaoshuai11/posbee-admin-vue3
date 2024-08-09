@@ -3,18 +3,6 @@
         <div class="py-40 px-32">
             <div class="pb-16 font-weight-bolder" v-if="isChild">{{ parentGroupName }}</div>
             <validation-observer ref="form" tag="form">
-                <!-- <b-form-group class="form-group-required" :label="$t('selectMenu')">
-                    <validation-provider #default="{ errors }" :name="$t('selectMenu')" vid="classification" rules="required">
-                        <v-select v-model="selectedMenu" :options="tabList" label="name" :clearable="false" :placeholder="$t('placeholder.selectmenu')" :selectable="(option) => !option.disabled"></v-select>
-                        <small class="text-danger">{{ errors[0] }}</small>
-                    </validation-provider>
-                </b-form-group> -->
-                <!-- <b-form-group class="form-group-required" :label="$t('selectCategory')" v-if="isChild">
-                    <validation-provider #default="{ errors }" :name="$t('selectCategory')" vid="classification" rules="required">
-                        <v-select v-model="selectedGroup" :options="groupsList" label="name" :clearable="false" :placeholder="$t('placeholder.selectCategory')" :selectable="(option) => !option.disabled"></v-select>
-                        <small class="text-danger">{{ errors[0] }}</small>
-                    </validation-provider>
-                </b-form-group> -->
                 <b-form-group class="form-group-required" :label="groupTitle">
                     <validation-provider #default="{ errors }" :name="groupTitle" vid="classification" rules="required">
                         <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
@@ -23,10 +11,6 @@
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
                 </b-form-group>
-
-                <!-- <div class="ml-12 mr-8 mb-8">{{desTitle}}</div>
-                <b-form-textarea v-model="form.description" :placeholder="desTitle" rows="3" maxlength="800" /> -->
-
                 <div class="cursor-pointer" @click="showDescription = !showDescription" style="color: #696aff; padding-bottom: 16px">
                     <feather-icon icon="Edit3Icon" size="16" />
                     <span class="ml-12 mr-8">{{ desTitle }}</span>
@@ -92,23 +76,12 @@ export default {
     watch: {
         groupInfo: {
             handler(newVal) {
+                if (this.title === this.$t('copyGroup')) {
+                    newVal.name = this.$copyMultipleTimes(newVal.name, 'copy');
+                }
                 this.form = newVal;
             }
         }
-        // selectedMenu: {
-        //     handler(newVal) {
-        //         if (newVal?.menuId) {
-        //             this.form.pid = newVal.pid || null
-        //         }
-        //     },
-        // },
-        // selectedGroup: {
-        //     handler(newVal) {
-        //         if (newVal?.menuId) {
-        //             this.form.menuId = newVal.menuId || null
-        //         }
-        //     },
-        // }
     },
     methods: {
         resetData() {
@@ -117,9 +90,15 @@ export default {
         confirm() {
             this.$refs.form.validate().then((success) => {
                 if (!success) return;
+                //判断新建和编辑
                 if (this.groupInfo.menuId) {
-                    //判断是新建还是编辑
-                    this.$emit('confirm', this.form, 2);
+                    //判断复制和编辑
+                    if (this.title === this.$t('copyGroup')) {
+                        let { menuId, ...params } = this.form;
+                        this.$emit('confirm', { copyAllId: menuId, ...params }, 1);
+                    } else {
+                        this.$emit('confirm', this.form, 2);
+                    }
                 } else {
                     this.$emit('confirm', this.form, 1);
                 }

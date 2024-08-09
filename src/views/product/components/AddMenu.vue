@@ -124,6 +124,10 @@ export default {
         getMenuDetail() {
             menu_detail(this.editMenuId).then((res) => {
                 let { name, description, salesTimeType, salesTime, channelList } = res;
+                if (this.title === this.$t('copyMenu')) {
+                    // 匹配最后一个 "copy" 后的数字并加一
+                    name = this.$copyMultipleTimes(name, 'copy');
+                }
                 this.form = { name, description };
                 this.salesTimeType = salesTimeType;
                 salesTime = JSON.parse(salesTime);
@@ -142,9 +146,14 @@ export default {
             this.$refs.form.validate().then((success) => {
                 if (!success) return;
                 showSubmitLoading(true);
+                //判断是新建还是编辑
                 if (this.editMenuId) {
-                    //判断是新建还是编辑
-                    this.editMenu(showSubmitLoading);
+                    //判断是复制还是编辑
+                    if (this.title === this.$t('copyMenu')) {
+                        this.createMenu(showSubmitLoading);
+                    } else {
+                        this.editMenu(showSubmitLoading);
+                    }
                 } else {
                     this.createMenu(showSubmitLoading);
                 }
@@ -165,6 +174,7 @@ export default {
                 salesTimeType: this.salesTimeType,
                 salesTime: JSON.stringify(salesTime),
                 merchantId: this.merchantDetail.merchantId,
+                copyAllId: this.editMenuId || null,
                 level: 0,
                 pid: 0
             };
