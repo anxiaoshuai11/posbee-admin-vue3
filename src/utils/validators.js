@@ -83,3 +83,19 @@ export function validatorNum(item, key) {
         item[key] = value;
     }, 0);
 }
+
+// 正整数 不包含0
+export function intergerNum(value) {
+    if (isNaN(value) || !value) {
+        return '';
+    }
+    if (value < 0) {
+        value = Math.abs(value);
+    }
+    if (Number.isInteger(value)) {
+        // 如果是整数，直接返回
+        return value;
+    } else {
+        return parseInt(value);
+    }
+}

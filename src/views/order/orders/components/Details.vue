@@ -200,8 +200,11 @@
                                     <b-td>{{ '$' + except100(formData.taxFee) }}</b-td>
                                 </template>
                             </template>
-                            <b-tr v-if="(formData.thirdChannelName && formData.tip > 0) || !formData.thirdChannelName">
-                                <b-td class="text-right">{{ this.$t('tip') }}</b-td>
+                            <b-tr>
+                                <b-td class="text-right">
+                                    {{ this.$t('tip') }}
+                                    <span v-if="formData.tipPercent">({{ formData.tipPercent }}%)</span>
+                                </b-td>
                                 <b-td>{{ '$' + except100(formData.tip) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.thirdChannelName && formData.serviceFee > 0">
