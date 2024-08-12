@@ -63,9 +63,16 @@
                 <b-col lg="12" md="12" sm="12">
                     <b-table class="w-100 mt-2" fixed bordered :items="tipTable" responsive="lg" :fields="tipTableColumns">
                         <template #cell(tipOP)="{ item }">
-                            <span v-for="(it, index) in item.tipOP" :key="index">{{ it }}%、</span>
+                            <span v-for="(it, index) in item.tipOP" :key="index">
+                                <span v-show="!isNaN(it.value)">
+                                    <span v-show="it.type == 2">$</span>
+                                    <span>{{ it.value }}</span>
+                                    <span v-show="it.type == 1">%</span>
+                                    、
+                                </span>
+                                <span v-show="it.value == 'noTip' && it.open">{{ $t('noTip') }}、</span>
+                            </span>
                             <span>{{ $t('diy') }}</span>
-                            <span v-if="item.enable">、{{ $t('noTip') }}</span>
                         </template>
                         <template #cell(actions)="{ item }">
                             <b-button variant="flat-primary" class="p-0" @click="toTipModal(item)">
@@ -313,14 +320,22 @@ export default {
             const parsedOptions = JSON.parse(options);
             const result = {};
             for (const key in parsedOptions) {
-                const index = parseInt(key.split('_')[1]);
-                result[index] = key.split('_')[0];
+                // 1_0_2  1为值（类型为金额传分，百分比为整数），0 为排序， 2为类型 （ 1为百分比，2为金额）
+                const _first_value = key.split('_')[0];
+                const _second_index = key.split('_')[1];
+                const _third_type = key.split('_')[2];
+                const index = parseInt(_second_index);
+                result[index] = {
+                    // 固定金额存分 所以要除以100
+                    value: _third_type == 2 ? Number(_first_value) / 100 : _first_value,
+                    // 为兼容之前没有这个字段默认为1 noTip 跟 diyTip 为 null
+                    type: _third_type ? _third_type : isNaN(_first_value) ? null : '1'
+                };
+                if (_first_value.includes('noTip')) {
+                    result[index].open = parsedOptions[`noTip_${index}`];
+                }
             }
-            const valuesArray = Object.values(result);
-            const slicedArray = valuesArray.slice(0, 3);
-
-            const resultObject = Object.fromEntries(slicedArray.map((value, index) => [index.toString(), value]));
-            return resultObject;
+            return result;
         },
         //获取页面数据
         getSetting(newVal) {
@@ -341,28 +356,22 @@ export default {
 
             if (tipVO) {
                 this.tipEnable = tipVO.tipEnable === 1;
-                const { dineInOption, pickupOption, deliveryOption, calculateType } = tipVO;
+                let { dineInOption, pickupOption, deliveryOption, calculateType } = tipVO;
                 this.tipTable = [
                     {
                         key: 'dineInTip',
                         eatWay: this.$t('dine'),
-                        tipOb: this.transformOptions(dineInOption),
-                        tipOP: Object.values(this.transformOptions(dineInOption)).slice(0, 3),
-                        enable: JSON.parse(dineInOption)['noTip_3']
+                        tipOP: this.transformOptions(dineInOption)
                     },
                     {
                         key: 'deliveryTip',
                         eatWay: this.$t('delivery'),
-                        tipOb: this.transformOptions(deliveryOption),
-                        tipOP: Object.values(this.transformOptions(deliveryOption)).slice(0, 3),
-                        enable: JSON.parse(deliveryOption)['noTip_3']
+                        tipOP: this.transformOptions(deliveryOption)
                     },
                     {
                         key: 'pickupTip',
                         eatWay: this.$t('pickupAndCar'),
-                        tipOb: this.transformOptions(pickupOption),
-                        tipOP: Object.values(this.transformOptions(pickupOption)).slice(0, 3),
-                        enable: JSON.parse(pickupOption)['noTip_3']
+                        tipOP: this.transformOptions(pickupOption)
                     }
                 ];
                 this.calculateType = calculateType;
@@ -372,7 +381,6 @@ export default {
             this.packFeeEnable = packFeeVO.packFeeEnable === 1;
             this.packTable[0].type = packFeeVO.packFeeType;
             this.packTable[0].packFeeType = packFeeVO.packFeeType;
-
             this.packTable[0].packfee = packFeeVO.packFeeType === 1 ? '$' + this.except100(packFeeVO.packFeeCents) : this.formatBy100(packFeeVO.packFeePercent) + '%';
         },
         // 税名称 - 保存
