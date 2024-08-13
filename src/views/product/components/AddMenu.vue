@@ -22,7 +22,7 @@
             </b-form-radio-group>
             <TimeTable :showPrice="false" v-if="salesTimeType === 2 && timeTable.length" :tableData="timeTable" @edit="editTimeFun" @delete="deleteTimeFun"></TimeTable>
             <!-- 点餐渠道改版 -->
-            <div class="option-title">{{ $t('orderWay') }}</div>
+            <div class="option-title">{{ $t('orderingChannelsDishes') }}</div>
             <el-select class="mb-16 w-full orderWaySelect" v-model="selectedChannels" multiple :placeholder="$t('selectPlease')">
                 <el-option :disabled="item.id == 5" v-for="item in channelArr" :key="item.id" :label="item.name" :value="item.id"></el-option>
             </el-select>

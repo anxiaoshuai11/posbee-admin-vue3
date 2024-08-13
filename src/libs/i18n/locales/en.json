@@ -1727,6 +1727,7 @@
     "orderPickupVariable": "Order Number / Pickup Number",
     "free": "Free",
     "bankCard_2": "Card",
+    "orderingChannelsDishes": "Available Ordering Channels For Items",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
