@@ -80,7 +80,7 @@
                 {{ selectDictLabel(earnTypeOPtions, item.earnType) }}
             </template>
             <template #cell(points)="{ item }">
-                <div v-if="item.earnType === 1 || item.earnType === 3 || item.earnType === 6">{{ item.points > 0 ? '+' + item.points : item.points }}</div>
+                <div v-if="[1, 3, 6, 8, 11].includes(item.earnType)">{{ item.points > 0 ? '+' + item.points : item.points }}</div>
                 <div v-else>{{ item.points > 0 ? '-' + item.points : item.points }}</div>
             </template>
             <template #cell(operationDetails)="{ item }">
@@ -90,8 +90,11 @@
                 <div v-else-if="item.earnType === 4">{{ langReplace($t('orderDCF'), [item.operatorName, item.points]) }}</div>
                 <div v-else-if="item.earnType === 5">{{ langReplace($t('orderRefund'), [item.operatorName, item.points]) }}</div>
                 <div v-else-if="item.earnType === 6">{{ langReplace($t('orderDCFRefund'), [item.operatorName, item.points]) }}</div>
-
                 <div v-else-if="item.earnType === 7">{{ langReplace($t('pointPast'), [item.points]) }}</div>
+                <div v-else-if="item.earnType === 8">{{ langReplace($t('pos_automaticallyBased'), [item.operatorName]) }}</div>
+                <div v-else-if="item.earnType === 9">{{ langReplace($t('pos_deductedAmountRedemption'), [item.operatorName]) }}</div>
+                <div v-else-if="item.earnType === 10">{{ langReplace($t('pos_backRefundUsing'), [item.operatorName]) }}</div>
+                <div v-else-if="item.earnType === 11">{{ langReplace($t('pos_inceasedDue'), [item.operatorName]) }}</div>
             </template>
         </b-table>
         <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
@@ -131,14 +134,30 @@ export default {
                 { key: 'operationDetails', label: this.$t('operationDetails') }
             ],
             earnTypeOPtions: [
-                { label: this.$t('allTypes'), value: 0 }, // 所有类型
-                { label: this.$t('rootAdd'), value: 1 }, // 系统增加
-                { label: this.$t('rootCut'), value: 2 }, // 系统减少
-                { label: this.$t('orderACQ'), value: 3 }, // 下单赠送积分
-                { label: this.$t('orderUse'), value: 4 }, // 下单积分抵现
-                { label: this.$t('refundGet'), value: 5 }, // 获取积分扣除
-                { label: this.$t('orderUseBack'), value: 6 }, // 抵现积分退回
-                { label: this.$t('pastDue'), value: 7 } // 过期
+                // 所有类型
+                { label: this.$t('allTypes'), value: 0 },
+                // 系统增加
+                { label: this.$t('rootAdd'), value: 1 },
+                // 系统减少
+                { label: this.$t('rootCut'), value: 2 },
+                // 下单赠送积分
+                { label: this.$t('orderACQ'), value: 3 },
+                // 下单积分抵现
+                { label: this.$t('orderUse'), value: 4 },
+                // 获取积分扣除
+                { label: this.$t('refundGet'), value: 5 },
+                // 抵现积分退回
+                { label: this.$t('orderUseBack'), value: 6 },
+                // 过期
+                { label: this.$t('pastDue'), value: 7 },
+                //POS消费积分增加 value-3
+                { label: this.$t('pos_spendingPointsIncrease'), value: 8 },
+                //POS使用积分抵扣 value-4
+                { label: this.$t('pos_deductPoints'), value: 9 },
+                //POS获得积分因退款减少的积分value-5
+                { label: this.$t('pos_refundIncreasedUsingPoints'), value: 10 },
+                //POS取消抵扣积分增加value-6
+                { label: this.$t('pos_deductionPointsIncrease'), value: 11 }
             ]
         };
     },
