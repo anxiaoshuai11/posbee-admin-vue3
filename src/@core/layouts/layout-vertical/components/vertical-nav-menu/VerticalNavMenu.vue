@@ -51,7 +51,7 @@
         <vue-perfect-scrollbar
             v-if="visitToken || merchantList.length"
             :settings="perfectScrollbarSettings"
-            class="main-menu-content scroll-area menu-wrp"
+            class="main-menu-content scroll-area"
             tagname="ul"
             @ps-scroll-y="
                 (evt) => {
@@ -61,8 +61,6 @@
         >
             <!--菜单-->
             <vertical-nav-menu-items :items="navMenuItems" class="navigation navigation-main" />
-            <!--短信用量Dosage of SMS-->
-            <SmsProgress />
         </vue-perfect-scrollbar>
     </div>
 </template>
@@ -76,7 +74,6 @@ import useAppConfig from '@core/app-config/useAppConfig';
 import { $themeConfig } from '@themeConfig';
 import VerticalNavMenuItems from './components/vertical-nav-menu-items/VerticalNavMenuItems.vue';
 import useVerticalNavMenu from './useVerticalNavMenu';
-import SmsProgress from './components/sms-progress/SmsProgress';
 import { mapState } from 'vuex';
 
 /*
@@ -87,8 +84,7 @@ export default {
         VuePerfectScrollbar,
         VerticalNavMenuItems,
         BLink,
-        BImg,
-        SmsProgress
+        BImg
     },
     props: {
         isVerticalMenuActive: {
@@ -179,12 +175,6 @@ export default {
 
 <style lang="scss">
 @import '~@core/scss/base/core/menu/menu-types/vertical-menu.scss';
-
-.menu-wrp {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
 
 .admin-logo {
     width: 114px;
