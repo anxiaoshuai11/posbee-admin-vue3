@@ -11,15 +11,15 @@
                 <b-row>
                     <b-col cols="12" md="3">
                         <!--单号-->
-                        <b-form-group :label="$t('number')" label-for="input-default">
-                            <b-form-input v-model="orderNo" :placeholder="$t('placeholder.enterTrackingNumber')" />
+                        <b-form-group :label="$t('numNamePhone')" label-for="input-default">
+                            <b-form-input v-model="orderNo" :placeholder="$t('numNamePhone')" />
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="3">
                         <!--订单状态-->
                         <b-form-group :label="$t('orderStatus')" label-for="input-default">
                             <el-select v-model="orderStatus" multiple collapse-tags style="width: 100%">
-                                <el-option v-for="item in orderStatusOPtions" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                                <el-option v-for="item in orderStatusOPtions" :key="item.id" :label="item.label" :value="item.id"></el-option>
                             </el-select>
                         </b-form-group>
                     </b-col>
@@ -27,7 +27,7 @@
                         <!--就餐方式-->
                         <b-form-group :label="$t('eatWay')" label-for="input-default">
                             <el-select v-model="mealType" multiple style="width: 100%">
-                                <el-option v-for="item in mealTypeOPtions" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                                <el-option v-for="item in diningMethodsOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
                             </el-select>
                         </b-form-group>
                     </b-col>
@@ -51,7 +51,7 @@
                         <!--服务生-->
                         <b-form-group :label="$t('waiter')" label-for="input-default">
                             <el-select v-model="waiter" clearable style="width: 100%">
-                                <el-option v-for="item in waitersList" :key="item.accountId" :label="item.name" :value="item.name"></el-option>
+                                <el-option v-for="item in waitersList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></el-option>
                             </el-select>
                         </b-form-group>
                     </b-col>
@@ -128,7 +128,8 @@ export default {
             orderChannel: [],
             waitersList: [],
             //服务生
-            waiter: []
+            waiter: [],
+            paymentStatuses: []
         };
     },
     computed: {
@@ -150,11 +151,35 @@ export default {
         },
         //订单状态
         statuses() {
-            return this.orderStatus.length === this.orderStatusOPtions.length ? [] : this.orderStatus;
+            let list = JSON.parse(JSON.stringify(this.orderStatus));
+            this.paymentStatuses = [];
+            if (list.length === this.orderStatusOPtions.length) {
+                return [];
+            } else {
+                list = list.filter((item) => {
+                    //部分结账
+                    if (item === 3) {
+                        this.paymentStatuses.push(2);
+                        return false; // 从数组中移除该项
+                    }
+                    //部分退款
+                    if (item === 5) {
+                        this.paymentStatuses.push(3);
+                        return false; // 从数组中移除该项
+                    }
+                    // 已退款
+                    if (item === 2) {
+                        this.paymentStatuses.push(4);
+                        return false; // 从数组中移除该项
+                    }
+                    return true;
+                });
+                return list;
+            }
         },
         //就餐方式
         types() {
-            return this.mealType.length === this.mealTypeOPtions.length ? [] : this.mealType;
+            return this.mealType.length === this.diningMethodsOptions.length ? [] : this.mealType;
         },
         //支付方式
         payMethodTitles() {
@@ -187,7 +212,8 @@ export default {
         getWaitersList() {
             let params = {
                 merchantId: this.userInfo.merchantId,
-                status: 1
+                status: '1,2,4',
+                leaveMonth: 3
             };
             account_employee_list(params).then((res) => {
                 if (res) {
@@ -204,6 +230,7 @@ export default {
             let params = {
                 orderChannels: this.orderChannels,
                 statuses: this.statuses,
+                paymentStatuses: this.paymentStatuses,
                 types: this.types,
                 payMethodTitles: this.payMethodTitles,
 
@@ -259,15 +286,15 @@ export default {
             let params = {
                 orderChannels: this.orderChannels,
                 statuses: this.statuses,
+                paymentStatuses: this.paymentStatuses,
                 types: this.types,
                 payMethodTitles: this.payMethodTitles,
 
-                lang: this.lang,
                 endTime: this.endTime,
+                orderNo: this.orderNo,
                 shopId: this.userInfo.merchantId,
                 userName: this.waiter,
-                startTime: this.startTime,
-                ...this.pagination
+                startTime: this.startTime
             };
             offline_order_export(params).then((response) => {
                 exportFileFun(response, 'Order.xlsx');

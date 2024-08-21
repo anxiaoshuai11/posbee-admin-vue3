@@ -28,7 +28,7 @@ export const orderAllStatus = {
                 { label: this.$t('money'), value: '1' },
                 { label: this.$t('CardPoint'), value: '2' },
                 { label: 'Apple Pay', value: '6' },
-                { label: this.$t('multiplePayments'), value: '11' },
+                { label: this.$t('multiplePay'), value: '11' },
                 { label: this.$t('bankCard_2'), value: '12' }
             ],
             //POS端的支付方式

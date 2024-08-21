@@ -1,59 +1,51 @@
 <template>
     <div class="detailModal">
         <LineTitle :title="$t('orderDetail')"></LineTitle>
-        <div></div>
         <div @submit.prevent class="mt-20 pl-40">
             <div class="attribute">
                 <div class="key-name">{{ $t('number') }}</div>
-                <div class="key-value">{{ orderInfo.orderNo ? orderInfo.orderNo : '-' }}</div>
+                <div class="key-value">{{ orderInfo.orderNo ? `#${orderInfo.orderNo}` : '-' }}</div>
             </div>
             <div class="attribute">
-                <div class="key-name">{{ $t('eatWay') }}</div>
-                <div class="key-value">{{ selectDictLabel(returMmealTypeOPtions, orderInfo.type) }}</div>
+                <div class="key-name">{{ $t('eatWay') }}/{{ $t('channel') }}</div>
+                <div class="key-value">{{ selectDictLabel(returMmealTypeOPtions, orderInfo.type) }}/{{ selectDictLabel(orderChanelOptions, orderInfo.orderChannel) }}</div>
             </div>
-            <div class="attribute">
-                <div class="key-name">{{ $t('timeofOrder') }}</div>
-                <div class="key-value">{{ setCreatTime(orderInfo.terminalCreatedAt) }}</div>
-            </div>
+
             <div class="attribute">
                 <div class="key-name">{{ $t('tableNumber') }}</div>
                 <div class="key-value">{{ orderInfo.cardNum ? orderInfo.cardNum : '-' }}</div>
-            </div>
-            <div class="attribute">
-                <div class="key-name">{{ $t('custmer') }}</div>
-                <div class="key-value">{{ orderInfo.customerName }}</div>
-            </div>
-            <div class="attribute">
-                <div class="key-name">{{ $t('phoneNumber') }}</div>
-                <div class="key-value">{{ orderInfo.customerMobile }}</div>
-            </div>
-            <div class="attribute" v-if="orderInfo.deliveryAddress">
-                <div class="key-name">{{ $t('deliveryAddress') }}</div>
-                <div class="key-value">{{ orderInfo.deliveryAddress ? orderInfo.deliveryAddress : '-' }}</div>
-            </div>
-            <div class="attribute">
-                <div class="key-name">{{ $t('waiter') }}</div>
-                <div class="key-value">{{ orderInfo.username }}</div>
-            </div>
-            <div class="attribute">
-                <div class="key-name">{{ $t('tip') }}</div>
-                <div class="key-value">${{ orderInfo.tipPrice }}</div>
-            </div>
-            <div class="attribute">
-                <div class="key-name">{{ $t('totalAmount') }}</div>
-                <div class="key-value">${{ orderInfo.price }}</div>
-            </div>
-            <div class="attribute">
-                <div class="key-name">{{ $t('paymentMethods') }}</div>
-                <div class="key-value">{{ selectDictLabel(payTypeOption, orderInfo.payMethodTitle) || '-' }}</div>
             </div>
             <div class="attribute">
                 <div class="key-name">{{ $t('orderStatus') }}</div>
                 <div class="key-value">{{ selectDictLabel(returnOrderStatusOPtions, orderInfo.status) }}</div>
             </div>
             <div class="attribute">
-                <div class="key-name">{{ $t('payTime') }}</div>
-                <div class="key-value">{{ setCreatTime(orderInfo.payTime) }}</div>
+                <div class="key-name">{{ $t('timeofOrder') }}</div>
+                <div class="key-value">{{ setCreatTime(orderInfo.terminalCreatedAt) }}</div>
+            </div>
+            <div class="attribute">
+                <div class="key-name">{{ $t('orderRemark') }}</div>
+                <div class="key-value">{{ orderInfo.note ? orderInfo.note : '-' }}</div>
+            </div>
+            <div class="attribute">
+                <div class="key-name">{{ $t('waiter') }}</div>
+                <div class="key-value">{{ orderInfo.username }}</div>
+            </div>
+            <div class="line mt-1 mb-1"></div>
+            <div class="attribute">
+                <div class="key-name">{{ $t('pickupTime') }}</div>
+                <div class="key-value">{{ $t('immediatelyPickup') }}</div>
+            </div>
+            <div class="attribute">
+                <div class="key-name">{{ $t('customerInfo') }}</div>
+                <div class="key-value">{{ orderInfo.customerName ? orderInfo.customerName : '-' }}{{ orderInfo.customerMobile ? ` +1 ${orderInfo.customerMobile}` : '-' }}</div>
+            </div>
+            <div class="attribute" v-if="orderInfo.deliveryAddress">
+                <div class="key-name">{{ $t('deliveryAddress') }}</div>
+                <div class="key-value">
+                    <span>{{ orderInfo.deliveryAddress }}</span>
+                    <span v-if="orderInfo.clientSupplementAddress">({{ orderInfo.clientSupplementAddress }})</span>
+                </div>
             </div>
         </div>
 
@@ -70,8 +62,11 @@
             <div class="d-flex justify-content-between">
                 <div class="w-70">{{ index + 1 }}</div>
                 <div class="w-250">
-                    <div class="goods-name">{{ meal.goodsName }}</div>
-                    <div v-for="(item, index) in meal.attrItemNames" :key="index" class="mb-0 color999">+{{ item }}</div>
+                    <div class="goods-name">
+                        {{ meal.goodsName }}
+                        <span v-show="meal.skuName">({{ meal.skuName }})</span>
+                    </div>
+                    <div v-for="(item, index) in meal.attrItems" :key="index" class="mb-0 color999">{{ `+${item.num} * ${item.name}` }}</div>
                 </div>
                 <div class="w-70">{{ meal.quantity }}</div>
                 <div class="w-70" v-if="!orderInfo.customerId">${{ meal.price }}</div>
@@ -86,38 +81,119 @@
                     <b-col cols="12" lg="4" md="4" sm="12"></b-col>
                     <b-col cols="12" lg="8" md="8" sm="12">
                         <b-table-simple class="group-table" responsive="lg" borderless>
-                            <b-tr>
-                                <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
-                                <b-td class="text-right">${{ subTotalInfo.subTotal }}</b-td>
-                            </b-tr>
-                            <b-tr>
-                                <b-td class="text-right">{{ this.$t('discountMoney') }}</b-td>
-                                <b-td class="text-right">-${{ subTotalInfo.discountPrice }}</b-td>
-                            </b-tr>
-                            <b-tr v-if="subTotalInfo.packagePrice">
-                                <b-td class="text-right">{{ this.$t('packagePrice') }}</b-td>
-                                <b-td class="text-right">${{ subTotalInfo.packagePrice }}</b-td>
-                            </b-tr>
-                            <b-tr v-if="subTotalInfo.deliveryPrice">
-                                <b-td class="text-right">{{ this.$t('deliveryFee') }}</b-td>
-                                <b-td class="text-right">${{ subTotalInfo.deliveryPrice }}</b-td>
-                            </b-tr>
-                            <b-tr>
-                                <b-td class="text-right">{{ this.$t('tax') }}</b-td>
-                                <b-td class="text-right">${{ subTotalInfo.taxPrice }}</b-td>
-                            </b-tr>
-                            <b-tr>
-                                <b-td class="text-right">{{ this.$t('tip') }}</b-td>
-                                <b-td class="text-right">${{ subTotalInfo.tipPrice }}</b-td>
-                            </b-tr>
-                            <b-tr>
-                                <b-td class="text-right">{{ this.$t('total') }}</b-td>
-                                <b-td class="text-right">{{ subTotalInfo.price ? `$${subTotalInfo.price}` : '-' }}</b-td>
-                            </b-tr>
+                            <div>
+                                <b-tr>
+                                    <b-td class="text-right">{{ this.$t('subtotal') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.subTotal }}</b-td>
+                                </b-tr>
+                                <b-tr v-if="subTotalInfo.pointDeductPrice">
+                                    <b-td class="text-right">{{ this.$t('equalPoints') }}</b-td>
+                                    <b-td class="text-right">-${{ subTotalInfo.pointDeductPrice }}</b-td>
+                                </b-tr>
+                                <b-tr v-if="subTotalInfo.discountPrice">
+                                    <b-td class="text-right">{{ this.$t('discountMoney') }}</b-td>
+                                    <b-td class="text-right">-${{ subTotalInfo.discountPrice }}</b-td>
+                                </b-tr>
+                                <b-tr>
+                                    <b-td class="text-right">{{ this.$t('tax') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.taxPrice }}</b-td>
+                                </b-tr>
+                                <b-tr v-if="subTotalInfo.tipGPrice">
+                                    <b-td class="text-right">G-tip</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.tipGPrice }}</b-td>
+                                </b-tr>
+                                <b-tr v-if="hasCheckout">
+                                    <b-td class="text-right">{{ this.$t('tip') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.tipPrice }}</b-td>
+                                </b-tr>
+                                <b-tr v-if="subTotalInfo.packagePrice">
+                                    <b-td class="text-right">{{ this.$t('package') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.packagePrice }}</b-td>
+                                </b-tr>
+                                <b-tr v-if="subTotalInfo.deliveryPrice">
+                                    <b-td class="text-right">{{ this.$t('deliveryFee') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.deliveryPrice }}</b-td>
+                                </b-tr>
+                                <b-tr v-if="subTotalInfo.totalCardFee">
+                                    <b-td class="text-right">{{ this.$t('displayNamePopover') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.totalCardFee }}</b-td>
+                                </b-tr>
+                                <b-tr v-if="orderInfo.status === 2 || orderInfo.status === 10">
+                                    <b-td class="text-right">{{ $t('orderAmount_2') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.price }}</b-td>
+                                </b-tr>
+                                <b-tr v-else>
+                                    <b-td class="text-right">{{ this.$t('total') }}</b-td>
+                                    <b-td class="text-right">${{ hasCheckout ? subTotalInfo.actualPrice : subTotalInfo.price }}</b-td>
+                                </b-tr>
+                            </div>
+                            <div v-if="isPartyPay">
+                                <b-tr>
+                                    <b-td class="text-right">{{ $t('cardPrice') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.cardPrice }}</b-td>
+                                </b-tr>
+                                <b-tr>
+                                    <b-td class="text-right">{{ $t('cashPrice') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.cashPrice }}</b-td>
+                                </b-tr>
+                                <b-tr>
+                                    <b-td class="text-right">{{ $t('remainingCardPrice') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.remainingCardPrice }}</b-td>
+                                </b-tr>
+                                <b-tr>
+                                    <b-td class="text-right">{{ $t('remainingCashPrice') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.remainingCashPrice }}</b-td>
+                                </b-tr>
+                            </div>
                         </b-table-simple>
                     </b-col>
                 </b-row>
             </b-form>
+        </div>
+        <div v-if="paymentInfos.length">
+            <LineTitle :title="$t('paymentDetail')"></LineTitle>
+            <div class="table-thead mt-20">
+                <div class="th-td w-172 pl-12">{{ $t('paymentMethods') }}</div>
+                <div class="th-td w-136">{{ $t('payAmount') }}</div>
+                <div class="th-td w-90">{{ $t('dayTime') }}</div>
+                <div class="th-td w-116">{{ $t('operator') }}</div>
+                <div class="th-td w-136">{{ $t('remark') }}</div>
+            </div>
+            <div class="my-1" v-for="(item, index) in paymentInfos" :key="index">
+                <div class="d-flex justify-content-between" :class="{ refund: item.type === 2, void: item.type === 3 }">
+                    <div class="w-172 pl-12" :class="{ refund: false, void: false }">
+                        <span>{{ selectDictLabel(payTypeOption, item.payMethodTitle) || '-' }}</span>
+                        <span v-show="item.cardLastNum">(****{{ item.cardLastNum }})</span>
+                        <el-tag size="mini" type="danger" v-show="item.type === 2">{{ $t('refunded') }}</el-tag>
+                    </div>
+                    <div class="w-136">
+                        <span v-show="item.type === 2">-</span>
+                        ${{ item.payPrice }}
+                    </div>
+                    <div class="w-90">{{ setCreatTime(item.terminalCreatedAt) }}</div>
+                    <div class="w-116">{{ item.username }}</div>
+                    <div class="w-136">{{ item.refundReason ? item.refundReason : '-' }}</div>
+                </div>
+            </div>
+        </div>
+        <div v-if="orderInfo.status === 10">
+            <div class="line mt-1 mb-1"></div>
+            <LineTitle :title="$t('cancellationInfo')"></LineTitle>
+            <div @submit.prevent class="mt-20 pl-40">
+                <div class="attribute">
+                    <div class="key-name">{{ $t('reasonCancellation') }}</div>
+                    <div class="key-value">{{ orderInfo.backNote ? orderInfo.backNote : '-' }}</div>
+                </div>
+                <div class="attribute">
+                    <div class="key-name">{{ $t('cancellationTime') }}</div>
+                    <div class="key-value">{{ setCreatTime(orderInfo.backTime) }}</div>
+                </div>
+
+                <div class="attribute">
+                    <div class="key-name">{{ $t('operator') }}</div>
+                    <div class="key-value">{{ orderInfo.backUsername ? orderInfo.backUsername : '-' }}</div>
+                </div>
+            </div>
         </div>
     </div>
 </template>
@@ -139,12 +215,24 @@ export default {
             type: Object,
             dafault: () => {}
         },
+        paymentInfos: {
+            type: Object,
+            dafault: () => {}
+        },
         colsMd: {
             type: [Number, String],
             default: 2
         }
     },
     mixins: [orderAllStatus],
+    computed: {
+        isPartyPay() {
+            return (this.orderInfo.status === -11 || this.orderInfo.status === -12) && this.subTotalInfo.posTransactionFeeEnable;
+        },
+        hasCheckout() {
+            return this.orderInfo.status === 1;
+        }
+    },
     data() {
         return {};
     },
@@ -152,7 +240,7 @@ export default {
         setCreatTime(terminalCreatedAt) {
             if (!terminalCreatedAt) return '-';
             const hhss = formatAMPM(new Date(terminalCreatedAt).getTime(), 'hh:mm:ss am/pm');
-            const year = dateFormate(new Date(terminalCreatedAt).getTime(), 'yyyy-MM-dd');
+            const year = dateFormate(new Date(terminalCreatedAt).getTime(), 'MM/dd/yyyy');
             return `${year} ${hhss}`;
         }
     }
@@ -164,8 +252,18 @@ export default {
     width: 70px;
     text-align: center;
 }
+.w-125 {
+    width: 125px;
+}
 .w-250 {
     width: 250px;
+}
+.refund {
+    color: #f55a56;
+}
+.void {
+    color: #f55a56;
+    text-decoration: line-through;
 }
 .goods-name {
     margin-bottom: 20px;
