@@ -1,7 +1,7 @@
 <template>
     <div class="position-relative">
         <el-table :data="tableData" style="width: 100%" row-key="id" lazy :header-cell-style="headerStyle" :load="load" :tree-props="{ children: 'children', hasChildren: 'splitOrderShow' }">
-            <el-table-column prop="orderNo" :label="$t('number')" width="120" align="right">
+            <el-table-column prop="orderNo" :label="$t('number')" width="120" align="left">
                 <template slot-scope="{ row }">#{{ row.orderNo }}</template>
             </el-table-column>
             <el-table-column prop="type" :label="$t('eatWay')" width="90" align="center">
@@ -16,23 +16,27 @@
             <el-table-column prop="cardNum" :label="$t('tableNumber')" width="120" align="center">
                 <template slot-scope="{ row }">{{ row.cardNum ? row.cardNum : '-' }}</template>
             </el-table-column>
-            <el-table-column prop="customerName" :label="$t('custmer')" width="140" align="center">
-                <template slot-scope="{ row }">{{ row.customerName ? row.customerName : '-' }}</template>
-            </el-table-column>
-            <el-table-column prop="customerMobile" :label="$t('phoneNumber')" width="150" align="center">
-                <template slot-scope="{ row }">{{ row.customerMobile ? row.customerMobile : '-' }}</template>
+            <el-table-column prop="customerName" :label="$t('customerInfo')" width="140" align="center">
+                <template slot-scope="{ row }">
+                    <span>
+                        {{ row.customerName ? row.customerName : '-' }}
+                    </span>
+                    <span>
+                        {{ row.customerMobile ? ` +1 ${row.customerMobile}` : '-' }}
+                    </span>
+                </template>
             </el-table-column>
             <el-table-column prop="username" :label="$t('waiter')" width="140" align="center">
                 <template slot-scope="{ row }">{{ row.username ? row.username : '-' }}</template>
             </el-table-column>
             <el-table-column prop="tipPrice" :label="$t('tip')" width="140" align="center">
-                <template slot-scope="{ row }">${{ row.tipPrice }}</template>
+                <template slot-scope="{ row }">{{ isClosedOrder(row) ? `$${row.tipPrice}` : '-' }}</template>
             </el-table-column>
-            <el-table-column prop="price" :label="$t('totalAmount')" width="140" align="center">
-                <template slot-scope="{ row }">${{ row.price }}</template>
+            <el-table-column :label="$t('total')" width="140" align="center">
+                <template slot-scope="{ row }">{{ showTotal(row) }}</template>
             </el-table-column>
             <el-table-column prop="payMethodTitle" :label="$t('paymentMethods')" width="140" align="center">
-                <template slot-scope="{ row }">{{ selectDictLabel(payTypeOption, row.payMethodTitle) || '-' }}</template>
+                <template slot-scope="{ row }">{{ selectDictLabel(payTypeListOption, row.payMethodTitle) || '-' }}</template>
             </el-table-column>
             <el-table-column prop="status" :label="$t('orderStatus')" width="120" align="center">
                 <template slot-scope="{ row }">{{ selectDictLabel(returnOrderStatusOPtions, row.status) }}</template>
@@ -99,7 +103,7 @@ export default {
         setCreatTime(item) {
             return {
                 hhss: formatAMPM(new Date(item.terminalCreatedAt).getTime(), 'hh:mm:ss am/pm'),
-                year: dateFormate(new Date(item.terminalCreatedAt).getTime(), 'yyyy-MM-dd')
+                year: dateFormate(new Date(item.terminalCreatedAt).getTime(), 'MM/dd/yyyy')
             };
         },
         // 详情
@@ -115,6 +119,18 @@ export default {
         },
         load(tree, treeNode, resolve) {
             this.$emit('addChildren', tree, resolve);
+        },
+        isClosedOrder(row) {
+            return row.status === 1 || row.status === 2;
+        },
+        showTotal(row) {
+            if (row.status === 1) {
+                return `$${row.actualPrice}`;
+            } else if (row.status === 2) {
+                return '-';
+            } else {
+                return `$${row.price}`;
+            }
         }
     }
 };

@@ -2,7 +2,7 @@
     <b-row>
         <b-col cols="12" v-if="!visitToken">
             <!-- <v-select v-model="merchantId" class="w-lg-200 w-md-200 w-136" :options="merchantList" :clearable="false" /> -->
-            <el-select v-model="merchantId" class="w-lg-200 w-md-200 w-136">
+            <el-select v-model="merchantId" class="w-lg-200 w-md-200 w-136" filterable>
                 <el-option v-for="item in merchantList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId"></el-option>
             </el-select>
         </b-col>
