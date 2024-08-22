@@ -2,11 +2,13 @@
     <div class="default-card p-sm-32 p-xs-28 p-40" style="padding-top: 10px">
         <div v-if="funSwitch.thirdParty">
             <el-alert style="margin-bottom: 10px" :title="$t('closeThirdShopDesc')" type="warning" :closable="false"></el-alert>
+            <!-- 菜单推送 -->
             <div class="common-box">
                 <LineTitle :title="$t('menuPush')"></LineTitle>
                 <b-button style="margin: 20px 0" variant="primary" @click="saveAutoAccept">{{ $t('immediateUpdateMenu') }}</b-button>
                 <div class="color999">{{ $t('menuPushTips') }}</div>
             </div>
+            <!-- 渠道列表 -->
             <div class="common-box" v-for="(item, index) in thirdTakeAwayList" :key="index">
                 <div class="flex-bt">
                     <div class="img-box">
@@ -46,6 +48,42 @@
                     </div>
                 </div>
             </div>
+
+            <!-- 订单通知 -->
+            <div>
+                <LineTitle :title="$t('orderNotice')"></LineTitle>
+                <div class="common-box mt-16">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="mr-1">{{ $t('noticeCancelOrder.title') }}</span>
+                            <b-form-checkbox disabled v-model="yes" switch></b-form-checkbox>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <b-form-checkbox disabled v-model="yes" class="mr-40">{{ $t('voicePhone') }}</b-form-checkbox>
+                            <b-form-checkbox disabled v-model="yes" class="mr-40">{{ $t('SMS') }}</b-form-checkbox>
+                            <b-form-checkbox disabled v-model="yes" class="mr-20">{{ $t('email') }}</b-form-checkbox>
+                        </div>
+                    </div>
+                    <div class="mt-16 color999">
+                        {{ $t('noticeCancelOrder.desc') }}
+                    </div>
+                </div>
+                <div class="common-box mt-16">
+                    <div class="color999">{{ $t('notificationMethods') }}：</div>
+                    <div class="notice-method">
+                        <span>{{ $t('voicePhone') }}</span>
+                        <addTags @confirm="(val) => addTags('noticeCallPhone', val)" :datas="noticeMethods.noticeCallPhone" />
+                    </div>
+                    <div class="notice-method">
+                        <span>{{ $t('SMS') }}</span>
+                        <addTags @confirm="(val) => addTags('noticeMobile', val)" :datas="noticeMethods.noticeMobile" />
+                    </div>
+                    <div class="notice-method">
+                        <span>{{ $t('email') }}</span>
+                        <addTags isEmail @confirm="(val) => addTags('noticeEmail', val)" :datas="noticeMethods.noticeEmail" />
+                    </div>
+                </div>
+            </div>
         </div>
         <el-empty v-else :image-size="200" :description="$t('thirdTakewayEmptyTips')"></el-empty>
         <!-- 关店设置 -->
@@ -67,7 +105,8 @@
     </div>
 </template>
 <script>
-import { pushMeal, getMerchantThirdPartyChannel, thirdSetting } from '@/api/modules/order';
+import { pushMeal, getMerchantThirdPartyChannel, thirdSetting, thirdSettingCancel, getThirdSettingCancel } from '@/api/modules/order';
+import addTags from './addTags';
 import { mapState } from 'vuex';
 export default {
     data() {
@@ -80,6 +119,7 @@ export default {
             autoAccept: 1,
             locationId: '',
             thirdTakeAwayList: [],
+            yes: true,
             ruleForm: {
                 resource: ''
             },
@@ -91,8 +131,16 @@ export default {
                     }
                 ]
             },
-            currenItem: {}
+            currenItem: {},
+            noticeMethods: {
+                noticeCallPhone: [],
+                noticeMobile: [],
+                noticeEmail: []
+            }
         };
+    },
+    components: {
+        addTags
     },
     props: {
         funSwitch: {
@@ -105,6 +153,7 @@ export default {
     },
     mounted() {
         this.getThirdList();
+        this.getThirdCancel();
     },
     methods: {
         getThirdList() {
@@ -115,6 +164,21 @@ export default {
                     const { channelLinkList, locationId } = data;
                     this.thirdTakeAwayList = channelLinkList;
                     this.locationId = locationId;
+                }
+            });
+        },
+        getThirdCancel() {
+            // 三方外卖取消
+            getThirdSettingCancel({
+                merchantId: this.userInfo.merchantId
+            }).then((data) => {
+                if (data) {
+                    const { noticeCallPhone, noticeMobile, noticeEmail } = data;
+                    this.noticeMethods = {
+                        noticeCallPhone: noticeCallPhone ? JSON.parse(noticeCallPhone).map((item) => item.mobile) : [],
+                        noticeMobile: noticeMobile ? JSON.parse(noticeMobile).map((item) => item.mobile) : [],
+                        noticeEmail: noticeEmail ? JSON.parse(noticeEmail).map((item) => item.email) : []
+                    };
                 }
             });
         },
@@ -151,6 +215,20 @@ export default {
             pushMeal({ merchantId: this.userInfo.merchantId }).then((res) => {
                 this.$message.success();
             });
+        },
+        addTags(type, val) {
+            const params = {
+                merchantId: this.userInfo.merchantId,
+                [type]: JSON.stringify(val.map((item) => ({ [type == 'noticeEmail' ? 'email' : 'mobile']: item })))
+            };
+            thirdSettingCancel(params)
+                .then((res) => {
+                    this.$message.success();
+                })
+                .catch(() => {
+                    this.$message.error();
+                    this.getThirdCancel();
+                });
         }
     }
 };
@@ -180,6 +258,17 @@ export default {
             .color695AFF {
                 cursor: pointer;
             }
+        }
+    }
+
+    .notice-method {
+        display: flex;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid #ededed;
+        span {
+            display: inline-block;
+            width: 130px;
         }
     }
 }
