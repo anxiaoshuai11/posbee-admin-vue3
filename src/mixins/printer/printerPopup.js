@@ -52,7 +52,7 @@ export const printerPopup = {
                             this.errorPrintModal();
                         }
                     })
-                    .catch((err) => {
+                    .catch((_) => {
                         this.errorPrintModal();
                     });
             });

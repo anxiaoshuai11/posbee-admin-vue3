@@ -38,8 +38,8 @@
 </template>
 
 <script>
-import CollapseHeader from './CollapseHeader';
-import { blankOptions } from '@/dictionary/printer';
+import CollapseHeader from '../components/CollapseHeader';
+import { blankOptions } from '@/dictionary/kitchenPrinter';
 import { mapState } from 'vuex';
 export default {
     components: {

@@ -3,7 +3,9 @@ export function kitchenTicket() {
         other: {
             font: 'default',
             showMealPrice0: true,
-            slider_all: 50
+            slider_all: 50,
+            //行间距
+            lineSpacing: 3
         },
         merchant: {
             type: 'merchant',
@@ -105,7 +107,9 @@ export function kitchenTicket() {
             payStatus: false,
             payType: false,
             barCode: false,
+            tipSuggestions: false,
             size_1_0: 16,
+            size_2_0: 20,
             default_size_1_0: 16,
             slider_0: 50
         },
@@ -120,6 +124,10 @@ export function kitchenTicket() {
             printerTime: true,
             printerName: false,
             orderType: true,
+
+            customerCopy: false,
+            merchantCopy: false,
+            checkOut: false,
 
             size_1_0: 16,
             size_2_0: 20,
