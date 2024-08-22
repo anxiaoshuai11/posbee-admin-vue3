@@ -15,7 +15,7 @@
         <OnlineSet @getFunSwitch="saveFunSwitch" v-show="activeIndex === 2"></OnlineSet>
 
         <!-- 三方外卖平台设置 -->
-        <ThirdTakeawy :funSwitch="funSwitch" v-show="activeIndex === 3"></ThirdTakeawy>
+        <ThirdTakeawy :funSwitch="funSwitch" v-if="activeIndex === 3"></ThirdTakeawy>
     </div>
 </template>
 <script>

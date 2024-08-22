@@ -338,3 +338,21 @@ export function order_online_order_pos_refund(data) {
         data
     });
 }
+
+// 保存三方外卖平台设置
+export function thirdSettingCancel(data) {
+    return request({
+        url: `third/order/setting`,
+        method: 'POST',
+        data
+    });
+}
+
+// 查询三方外卖平台设置
+export function getThirdSettingCancel(params) {
+    return request({
+        url: `third/order/setting`,
+        method: 'GET',
+        params
+    });
+}
