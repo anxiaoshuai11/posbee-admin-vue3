@@ -352,7 +352,7 @@ import { formatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
 import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
 import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
-import { kitchenTicketLogic } from '@/mixins/printer/kitchenTicketLogic';
+import { ticketLogic } from '@/mixins/printer/ticketLogic';
 import Draggable from 'vuedraggable';
 
 export default {
@@ -362,7 +362,7 @@ export default {
     filters: {
         formatAMPM
     },
-    mixins: [kitchenTicketLogic],
+    mixins: [ticketLogic],
     data() {
         return {
             language: null,

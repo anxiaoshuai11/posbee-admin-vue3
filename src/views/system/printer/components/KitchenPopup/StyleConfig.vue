@@ -28,11 +28,11 @@
 </template>
 
 <script>
-import Merchant from '../KitchenStyleConfig/Merchant';
-import Contact from '../KitchenStyleConfig/Contact';
-import Meal from '../KitchenStyleConfig/Meal';
-import Order from '../KitchenStyleConfig/Order';
-import Footer from '../KitchenStyleConfig/Footer';
+import Merchant from '../StyleConfig/Merchant';
+import Contact from '../StyleConfig/Contact';
+import Meal from '../StyleConfig/Meal';
+import Order from '../StyleConfig/Order';
+import Footer from '../StyleConfig/Footer';
 import { fontOption } from '@/dictionary/printer';
 
 export default {

@@ -7,6 +7,12 @@
             <b-row class="p-20 bg-FAFAFA mt-20">
                 <b-col cols="12">
                     <div>
+                        <b-form-checkbox v-model="isCheckAllOrder" :indeterminate="indeterminateOrder" @change="checkAllOrderInfo">{{ $t('orderInformation') }}</b-form-checkbox>
+                        <div class="d-flex flex-wrap mt-20 mb-40">
+                            <b-form-checkbox class="ml-40" v-for="(item, index) in orderOptions" v-model="orderChecked" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
+                        </div>
+                    </div>
+                    <div>
                         <b-form-checkbox v-model="isCheckAllPrice" :indeterminate="indeterminatePrice" @change="checkAllPriceFun">{{ $t('priceInformation') }}</b-form-checkbox>
                         <div class="d-flex flex-wrap mb-40">
                             <b-form-checkbox class="ml-40 mt-20" v-for="(item, index) in priceOptions" v-model="priceChecked" :value="item.value" :key="index">
@@ -17,9 +23,7 @@
                             </b-form-checkbox>
                         </div>
                     </div>
-                    <div>
-                        <b-form-checkbox v-for="(item, index) in tipsOptions" v-model="tipChecked" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
-                    </div>
+                    <b-form-checkbox v-for="(item, index) in barCodeOptions" v-model="barCodeChecked" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
                 </b-col>
                 <b-popover target="service-free-tip" placement="top">
                     <span>{{ $t('onlyDeliveryOrdersTip') }}</span>
@@ -30,8 +34,8 @@
 </template>
 
 <script>
-import CollapseHeader from '../components/CollapseHeader';
-import { orderOptions, priceOptions, tipsOptions } from '@/dictionary/printer';
+import CollapseHeader from './CollapseHeader';
+import { orderOptions, priceOptions, barCodeOptions } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 
 export default {
@@ -41,11 +45,11 @@ export default {
     data() {
         this.orderOptions = orderOptions;
         this.priceOptions = priceOptions;
-        this.tipsOptions = tipsOptions;
+        this.barCodeOptions = barCodeOptions;
         //默认选中的值
         this.defaultOrder = orderOptions.map((item) => item.value);
         this.defaultPrice = priceOptions.map((item) => item.value);
-        this.defaultTipSuggetions = tipsOptions.map((item) => item.value);
+        this.defaultBarCode = barCodeOptions.map((item) => item.value);
         return {
             contraction: true,
             defaultVisible: true,
@@ -53,8 +57,8 @@ export default {
             orderChecked: [],
             //价格信息
             priceChecked: [],
-            // 交易/小费信息
-            tipChecked: []
+            //订单条形码
+            barCodeChecked: []
         };
     },
     computed: {
@@ -97,17 +101,21 @@ export default {
                 if (newVal.type === 1) {
                     this.orderChecked = this.defaultOrder;
                     this.priceChecked = this.defaultPrice;
-                    this.tipChecked = this.defaultTipSuggetions;
+                    this.barCodeChecked = this.defaultBarCode;
                 } else {
+                    this.orderChecked = ['orderNote'];
                     this.priceChecked = [];
-                    this.tipChecked = [];
+                    this.barCodeChecked = [];
                 }
                 return;
             }
             const { ticketConfig } = newVal;
-            if (ticketConfig.pay) {
+            if (ticketConfig.pay || ticketConfig.note) {
                 let orderDetail = [];
                 this.orderOptions.map((item) => {
+                    if (item.value === 'orderNote' && ticketConfig.note.orderNote) {
+                        orderDetail.push(item.value);
+                    }
                     let bool = ticketConfig.pay[item.value];
                     if (typeof bool === 'boolean' && bool && item.value !== 'showPart') {
                         orderDetail.push(item.value);
@@ -115,14 +123,14 @@ export default {
                 });
 
                 this.orderChecked = orderDetail;
-                const tipDetail = [];
-                this.tipsOptions.map((item) => {
+                let codeDetail = [];
+                this.barCodeOptions.map((item) => {
                     let bool = ticketConfig.pay[item.value];
-                    if (typeof bool === 'boolean' && bool && item.value === 'tipSuggestions') {
-                        tipDetail.push(item.value);
+                    if (typeof bool === 'boolean' && bool && item.value === 'barCode') {
+                        codeDetail.push(item.value);
                     }
                 });
-                this.tipChecked = tipDetail;
+                this.barCodeChecked = codeDetail;
             }
             if (ticketConfig.expense) {
                 let check = [];
@@ -135,7 +143,7 @@ export default {
                 this.priceChecked = check;
             }
 
-            if (!this.orderChecked.length && !this.priceChecked.length && !this.tipChecked.length) {
+            if (!this.orderChecked.length && !this.priceChecked.length && !this.barCodeChecked.length) {
                 this.contraction = false;
                 this.defaultVisible = false;
             }
@@ -150,6 +158,9 @@ export default {
                 showPart: newVal.length !== 0,
                 ...obj
             });
+            this.$bus.$emit('updateTicketConfig', 'note', {
+                orderNote: newVal.includes('orderNote')
+            });
         },
         priceChecked(newVal) {
             //是否显示其他订单信息
@@ -162,9 +173,9 @@ export default {
                 ...obj
             });
         },
-        tipChecked(newVal) {
+        barCodeChecked(newVal) {
             let obj = {};
-            this.defaultTipSuggetions.map((key) => {
+            this.defaultBarCode.map((key) => {
                 obj[key] = newVal.includes(key);
             });
             this.$bus.$emit('updateTicketConfig', 'pay', {

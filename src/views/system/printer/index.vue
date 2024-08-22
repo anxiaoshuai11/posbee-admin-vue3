@@ -39,11 +39,11 @@
 </template>
 
 <script>
-import Search from './Search';
-import ActionModal from './ActionModal';
-import ForegroundPopup from './ForegroundPopup/index';
-import KitchenPopup from './KitchenPopup/index';
-import TagPopup from './TagPopup/index';
+import Search from './components/Search';
+import ActionModal from './components/ActionModal';
+import ForegroundPopup from './components/ForegroundPopup/index';
+import KitchenPopup from './components/KitchenPopup/index';
+import TagPopup from './components/TagPopup/index';
 import { mapState } from 'vuex';
 import { printing_list, printing_remove, printing_copy } from '@/api/modules/printer';
 import { typeOption, diningStyleOption } from '@/dictionary/printer';

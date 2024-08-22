@@ -14,7 +14,7 @@
 </template>
 
 <script>
-import CollapseHeader from '../components/CollapseHeader';
+import CollapseHeader from './CollapseHeader';
 import { userOptions } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 export default {

@@ -20,8 +20,7 @@ export function foregroundTicket() {
             default_size_1_0: 16,
             default_size_2_0: 28,
             slider_0: 50,
-            topBlank: 0,
-            lineSpacing: 3
+            topBlank: 0
         },
         order: {
             type: 'order',
@@ -38,8 +37,7 @@ export function foregroundTicket() {
             default_size_1_0: 16,
             default_size_2_0: 28,
 
-            slider_0: 50,
-            lineSpacing: 3
+            slider_0: 50
         },
         user: {
             type: 'user',
@@ -53,8 +51,7 @@ export function foregroundTicket() {
             default_size_1_0: 20,
             size_2_0: 24,
             default_size_2_0: 24,
-            slider_0: 50,
-            lineSpacing: 3
+            slider_0: 50
         },
         meal: {
             type: 'meal',
@@ -75,16 +72,14 @@ export function foregroundTicket() {
             default_size_2_0: 20,
 
             slider_0: 50,
-            slider_note_0: 50,
-            lineSpacing: 3
+            slider_note_0: 50
         },
         note: {
             type: 'note',
             orderNote: true,
             size_1_0: 20,
             default_size_1_0: 20,
-            slider_0: 50,
-            lineSpacing: 3
+            slider_0: 50
         },
         expense: {
             type: 'expense',
@@ -107,21 +102,19 @@ export function foregroundTicket() {
             default_size_1_0: 16,
             default_size_2_0: 20,
 
-            slider_0: 50,
-            lineSpacing: 3
+            slider_0: 50
         },
         pay: {
             type: 'pay',
             showPart: true,
+            orderSn: true,
             payStatus: true,
             payType: true,
-            tipSuggestions: true,
+            barCode: true,
+
             size_1_0: 16,
-            size_2_0: 20,
             default_size_1_0: 16,
-            default_size_2_0: 20,
-            slider_0: 50,
-            lineSpacing: 3
+            slider_0: 50
         },
         footer: {
             type: 'footer',
@@ -134,22 +127,13 @@ export function foregroundTicket() {
             printerTime: true,
             printerName: true,
 
-            customerCopy: true,
-            merchantCopy: false,
-            checkOut: true,
-            orderSn: true,
-            barCode: false,
-
             size_1_0: 16,
             size_2_0: 20,
-            size_3_0: 14,
             default_size_1_0: 16,
             default_size_2_0: 20,
-            default_size_3_0: 14,
 
             bottomBlank: 0,
-            slider_0: 50,
-            lineSpacing: 3
+            slider_0: 50
         }
     };
 }

@@ -1705,8 +1705,6 @@
     "payStatus": "Payment Status",
     "tableAndDeliveryNumber": "Pickup Number/Table Number",
     "viewHours": "View hours",
-    "statusOpen": "OPEN",
-    "statusClose": "CLOSED",
     "joinMerchantYet": "You Have Joined the Following Stores",
     "accountInPos": "This account can log in at store POS terminals.",
     "hasOrNoMerchant": "Don't have a store?",
