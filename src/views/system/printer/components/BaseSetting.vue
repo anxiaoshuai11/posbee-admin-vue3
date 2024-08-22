@@ -10,7 +10,7 @@
                 </b-form-group>
             </b-col>
             <b-col lg="6" md="6" sm="12">
-                <b-form-group :label="$t('receiptTypes')">
+                <b-form-group :label="$t('planType')">
                     <v-select
                         v-model="schemeType"
                         :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -100,7 +100,7 @@
         </validation-provider>
 
         <b-row>
-            <div class="d-flex align-items-center mr-28 mt-32 pl-16" v-if="schemeType && schemeType.value === 1">
+            <div class="d-flex align-items-center mr-28 mt-32" v-if="schemeType && schemeType.value === 1">
                 <div>{{ $t('printOrderOnline') }}</div>
                 <div id="online-print-order-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox class="ml-20" checked="true" name="online-order" switch inline v-model="orderOnlinePrinter" @change="orderOnlinePrinterChange"></b-form-checkbox>
@@ -244,11 +244,8 @@ export default {
             });
             //获取ticket样式的就餐方式多语言配置
             this.$store.dispatch('printer/languageDetailMapKey', this.diningStyle[0].value);
-
-            this.cueTone = cueToneOption.find((item) => newVal.extendJson.cueTone?.value === item.value);
-
-            this.copies = copiesOption.find((item) => newVal.extendJson.copies.value === item.value);
-
+            this.cueTone = newVal.extendJson.cueTone;
+            this.copies = newVal.extendJson.copies;
             this.receiptIds = newVal.extendJson.receiptIds;
             if (newVal?.languageIds) {
                 newVal.languageIds.map((id) => {
@@ -414,8 +411,5 @@ export default {
     border-radius: 8px;
     padding: 12px 12px 12px 22px;
     box-sizing: border-box;
-}
-::v-deep .vs__selected-options {
-    flex-wrap: wrap !important;
 }
 </style>

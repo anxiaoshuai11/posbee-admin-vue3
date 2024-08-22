@@ -39,8 +39,8 @@
 
 <script>
 import { mapState } from 'vuex';
-import CollapseHeader from '../components/CollapseHeader';
-import { storeInfoOptions, merchantOther_1, merchantOther_2, blankOptions } from '@/dictionary/kitchenPrinter';
+import CollapseHeader from './CollapseHeader';
+import { storeInfoOptions, merchantOther_1, merchantOther_2, blankOptions } from '@/dictionary/printer';
 export default {
     components: {
         CollapseHeader

@@ -1,15 +1,15 @@
 <template>
-    <PSidebar style="background-color: #f2f2f2" :visible.sync="visible" :title="sliderTitle" @confirm="submitFun">
-        <b-row class="d-flex justify-content-center mt-12 h-100 mr-20">
-            <b-col lg="5" md="10" sm="12" @click="$refs.Ticket.clickContainerElement()">
-                <Ticket ref="Ticket" class="mx-auto"></Ticket>
-            </b-col>
-            <b-col lg="7" md="10" sm="12" class="config-options">
+    <PSidebar style="background-color: #ffffff" :visible.sync="visible" :title="sliderTitle" @confirm="submitFun" @containerClick="clickSidebarElementFun">
+        <b-row class="d-flex justify-content-center mt-12">
+            <b-col lg="10" md="10" sm="12">
                 <Tab :tabArr.sync="tabArr" removePaddingX :activeIndex.sync="activeIndex" class="mt-12"></Tab>
-                <b-row class="mt-12">
-                    <b-col lg="12" md="12" sm="12" class="px-40" v-show="activeIndex !== 2">
+                <b-row class="mt-40">
+                    <b-col lg="8" md="12" sm="12" class="pr-10vw" v-show="activeIndex !== 2">
                         <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
+                    </b-col>
+                    <b-col lg="4" md="12" sm="12" v-show="activeIndex !== 2">
+                        <Ticket ref="Ticket"></Ticket>
                     </b-col>
                     <b-col lg="12" md="12" sm="12" v-show="activeIndex === 2">
                         <ChargingSelect ref="ChargingSelect"></ChargingSelect>
@@ -87,6 +87,9 @@ export default {
                     this.$message.success();
                 });
             });
+        },
+        clickSidebarElementFun() {
+            this.$refs['Ticket']?.clickContainerElement();
         }
     }
 };
@@ -96,8 +99,5 @@ export default {
 .pr-10vw {
     padding-right: 10vw;
     box-sizing: border-box;
-}
-.config-options {
-    background-color: #ffffff;
 }
 </style>

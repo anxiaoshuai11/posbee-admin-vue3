@@ -19,15 +19,7 @@ export default {
         //当前编辑弹窗默认的activeIndex
         defaultActiveIndex: 0,
         //小票的就餐方式多语言
-        orderTypeLanguage: {},
-        //当前选中的小票语言列表
-        ticketLanguage: [],
-        //当前设置小票样式的语言
-        language: null,
-        //小票字号的滑块
-        sliderValue: 50,
-        //行间距
-        lineSpacing: 3
+        orderTypeLanguage: {}
     },
     getters: {},
     mutations: {
@@ -55,18 +47,6 @@ export default {
         },
         ORDER_TYPE_LANGUAGE(state, orderTypeLanguage) {
             state.orderTypeLanguage = orderTypeLanguage;
-        },
-        SET_TICKET_LANGUAGE(state, ticketLanguage) {
-            state.ticketLanguage = ticketLanguage;
-        },
-        SET_LANGUAGE(state, language) {
-            state.language = language;
-        },
-        SET_SLIDER_VALUE(state, sliderValue) {
-            state.sliderValue = sliderValue;
-        },
-        SET_LINE_SPACING(state, lineSpacing) {
-            state.lineSpacing = lineSpacing;
         }
     },
     actions: {
