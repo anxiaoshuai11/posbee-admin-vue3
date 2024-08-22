@@ -1705,6 +1705,8 @@
     "payStatus": "付款状态",
     "tableAndDeliveryNumber": "取餐号/桌号",
     "viewHours": "查看时间",
+    "statusOpen": "",
+    "statusClose": "",
     "joinMerchantYet": "您已加入门店",
     "accountInPos": "本账号可在门店POS终端登录",
     "hasOrNoMerchant": "还没有门店？",

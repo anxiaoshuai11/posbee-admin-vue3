@@ -104,8 +104,8 @@
             <!--保存-->
             <b-button class="w-94 mt-2" variant="primary" @click="saveIntervalBtn">{{ $t('save') }}</b-button>
         </div>
-        <!--订单退款自动扣除客户积分-->
-        <div class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
+        <!--订单退款自动扣除客户积分,2024/08/20需求要求去掉该功能-->
+        <div v-if="false" class="default-card mt-12 p-lg-40 p-md-40 p-sm-40 p-xs-28">
             <div class="d-flex color333 flex-start">
                 <LineTitle :title="$t('refundAutoCheck')"></LineTitle>
                 <b-form-checkbox class="ml-1" v-model="orderRefundDeductEnable" switch inline @change="pointsSwitchChange(3, orderRefundDeductEnable)"></b-form-checkbox>
