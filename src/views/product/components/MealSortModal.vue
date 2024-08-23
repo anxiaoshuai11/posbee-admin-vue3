@@ -130,7 +130,6 @@ export default {
             deep: true
         }
     },
-    created() {},
     methods: {
         positiveInteger,
         //获取餐品列表
