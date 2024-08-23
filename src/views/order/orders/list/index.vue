@@ -24,7 +24,7 @@
                     <b-col cols="12" md="3">
                         <!--订单状态-->
                         <b-form-group :label="$t('orderStatus')" label-for="input-default">
-                            <v-select v-model="orderStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="orderStatusOPtions" :clearable="false" />
+                            <v-select v-model="orderStatus" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="selectOrderStatusOptions" :clearable="false" />
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="3">
@@ -173,7 +173,7 @@ export default {
             return null;
         },
         orderstatus() {
-            let obj = this.orderStatusOPtions.find((item) => item.label === this.orderStatus.label);
+            let obj = this.selectOrderStatusOptions.find((item) => item.label === this.orderStatus.label);
             return obj?.value || '';
         },
         mealtype() {

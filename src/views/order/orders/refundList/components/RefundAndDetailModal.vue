@@ -165,6 +165,8 @@ export default {
                             let obj = { label: 'Apple Pay', value: 6 };
                             this.refundChannel = JSON.parse(JSON.stringify(obj));
                             this.modeOption = [JSON.parse(JSON.stringify(obj))];
+                        } else if (res.payType == 13) {
+                            this.modeOption = [{ label: this.$t('money'), value: 1 }];
                         }
                     }
                 })
@@ -271,7 +273,7 @@ export default {
                     confirmCallback: ({ hideModal, showSubmitLoading }) => {
                         showSubmitLoading(true);
                         //POS端单笔支付退款
-                        if (Number(this.formData.payType) >= 11 && Number(this.formData.payType) !== 12) {
+                        if (this.formData.isPos) {
                             //判断是否是全部退款,全部退款状态给7,部分状态给当前订单状态
                             if (this.refunInfo?.balanceAmount - Number(data.refundAmount) <= 0) {
                                 data.orderStatus = 7;

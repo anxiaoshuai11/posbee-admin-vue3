@@ -50,7 +50,7 @@
                 </div>
                 <div v-else>
                     <div>
-                        {{ selectDictLabel(orderStatusOPtions, data.item.orderStatus) }}
+                        {{ getOrderStatus(orderStatusOPtions, data.item) }}
                     </div>
                     <div>
                         {{ selectDictLabel(payStatusOptions, data.item.payStatus) }}
@@ -65,7 +65,7 @@
             </template>
             <template #cell(payType)="data">
                 <div v-if="data.item.payStatus != 1">
-                    {{ data.item.thirdChannelName ? data.item.thirdChannelName : selectDictLabel([...payTypeOption, ...posPayTypeOption], data.item.payType) }}
+                    {{ getPayType([...payTypeOption, ...posPayTypeOption], data.item) }}
                 </div>
                 <div v-else>----</div>
             </template>
@@ -91,7 +91,7 @@
                         </b-dropdown-item>
                         <!-- 取消接单 -->
                         <b-dropdown-item v-if="[1, 3, 4, 5, 6].includes(item.orderStatus)" @click="cancelOrderBtn(item)">
-                            {{ $t('cancelReceive') }}
+                            {{ item.thirdChannelName ? $t('cancelReceiveThird') : $t('cancelReceive') }}
                         </b-dropdown-item>
                     </b-dropdown>
                 </div>
@@ -370,10 +370,6 @@ export default {
             }
         },
         showRefundFun(item) {
-            //组合支付不显示退款
-            if (item.payType === 11) {
-                return false;
-            }
             //POS端的订单单笔支付允许退款
             if (item.payType >= 21) {
                 return true;
@@ -387,10 +383,23 @@ export default {
         },
         showMoreAction(item) {
             //组合支付
-            if (item.payType === 11) {
+            if (item.isPos) {
                 return false;
             }
             return [1, 3, 4, 5, 6].includes(item.orderStatus) || [2, 3, 4].includes(item.payStatus) || item.refundStatus == 3;
+        },
+        getOrderStatus(options, orderInfo) {
+            if (orderInfo.orderStatus == 9 && orderInfo.thirdChannelName) {
+                return this.$t('cancelledThirdOrder');
+            }
+            return this.selectDictLabel(options, orderInfo.orderStatus);
+        },
+        getPayType(options, orderInfo) {
+            // 三方外卖支付
+            if (orderInfo.thirdChannelName) {
+                return orderInfo.thirdChannelName;
+            }
+            return this.selectDictLabel(options, orderInfo.payType);
         }
     }
 };

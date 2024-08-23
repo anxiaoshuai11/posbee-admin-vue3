@@ -17,9 +17,23 @@ export const orderAllStatus = {
                 { label: this.$t('inProduct'), value: '4' }, // 制作中
                 { label: this.$t('waitMeal'), value: '5' }, // 待取餐
                 { label: this.$t('delivered'), value: '6' }, // 已取餐
-                { label: this.$t('closed'), value: '7' }, // 已关闭
+                { label: this.$t('closed'), value: '7' }, // 已关闭  改为 已退款
                 { label: this.$t('completed'), value: '8' }, // 已完成
                 { label: this.$t('cancelled'), value: '9' }, // 已取消
+                { label: this.$t('inhand'), value: '10' } // 处理中
+            ],
+            // 在线订单查询的订单状态  已取消 英文翻译不同
+            selectOrderStatusOptions: [
+                { label: this.$t('allStates'), value: '' }, // 全部
+                { label: this.$t('pendingOrder'), value: '1' }, // 待接单
+                { label: this.$t('receiveOrder'), value: '2' }, // 已接单
+                { label: this.$t('bebooked'), value: '3' }, // 已预定
+                { label: this.$t('inProduct'), value: '4' }, // 制作中
+                { label: this.$t('waitMeal'), value: '5' }, // 待取餐
+                { label: this.$t('delivered'), value: '6' }, // 已取餐
+                { label: this.$t('closed'), value: '7' }, // 已关闭 改为 已退款
+                { label: this.$t('completed'), value: '8' }, // 已完成
+                { label: this.$t('cancelledSelect'), value: '9' }, // 已取消
                 { label: this.$t('inhand'), value: '10' } // 处理中
             ],
             //支付方式
@@ -29,7 +43,8 @@ export const orderAllStatus = {
                 { label: this.$t('CardPoint'), value: '2' },
                 { label: 'Apple Pay', value: '6' },
                 { label: this.$t('multiplePay'), value: '11' },
-                { label: this.$t('bankCard_2'), value: '12' }
+                { label: this.$t('bankCard_2'), value: '12' },
+                { label: this.$t('other'), value: '13' }
             ],
             //POS端的支付方式
             posPayTypeOption: [
@@ -43,6 +58,7 @@ export const orderAllStatus = {
                 { label: this.$t('allStates'), value: '' },
                 { label: this.$t('unpaid'), value: '1' },
                 { label: this.$t('paid'), value: '2' },
+                { label: this.$t('partSettle'), value: '7' },
                 { label: this.$t('refunding'), value: '3' },
                 { label: this.$t('rebates'), value: '4' },
                 { label: this.$t('fullRefund'), value: '5' },

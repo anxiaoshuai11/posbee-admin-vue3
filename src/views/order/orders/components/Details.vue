@@ -39,7 +39,7 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('orderStatus')" :label-cols-md="colsMd">
-                        <div class="mt-half">{{ selectDictLabel(orderStatusOPtions, formData.orderStatus) }}</div>
+                        <div class="mt-half">{{ getOrderStatus(orderStatusOPtions, formData) }}</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12" v-if="formData.orderStatus === 9 && cancelDetail.reason">
@@ -125,7 +125,7 @@
                 <b-col cols="12">
                     <b-form-group :label="$t('paymentMethods')" :label-cols-md="colsMd">
                         <div class="mt-half" v-if="formData.payStatus != 1">
-                            {{ formData.thirdChannelName ? formData.thirdChannelName : selectDictLabel([...payTypeOption, ...posPayTypeOption], formData.payType) }}
+                            {{ getPayType([...payTypeOption, ...posPayTypeOption], formData) }}
                         </div>
                         <div v-else class="mt-half">----</div>
                     </b-form-group>
@@ -237,7 +237,7 @@
             </b-form>
         </div>
         <div class="line mt-1 mb-1"></div>
-        <div v-show="formData.payType >= 11 && formData.payType !== 12">
+        <div v-show="formData.isPos">
             <LineTitle :title="$t('payDetails')"></LineTitle>
             <b-form @submit.prevent class="mt-1">
                 <b-row v-for="(item, index) in formData.paymentVOS" :key="index">
@@ -359,6 +359,27 @@ export default {
                 6: this.$t('deliveryMsg6'),
                 7: this.$t('deliveryMsg7')
             }[status];
+        },
+        getOrderStatus(options, orderInfo) {
+            if (orderInfo.orderStatus == 9 && orderInfo.thirdChannelName) {
+                return this.$t('cancelledThirdOrder');
+            }
+            return this.selectDictLabel(options, orderInfo.orderStatus);
+        },
+        getPayType(options, orderInfo) {
+            // 三方外卖支付
+            if (orderInfo.thirdChannelName) {
+                return orderInfo.thirdChannelName;
+            }
+            // 标记支付为 pad的其他
+            if (orderInfo.payType == 13) {
+                return orderInfo.paymentMethod;
+            }
+            // 标记支付为 pos的其他
+            if (orderInfo.payType == 24 && orderInfo.paymentVOS) {
+                return orderInfo.paymentVOS[0].payMethodTitle;
+            }
+            return this.selectDictLabel(options, orderInfo.payType);
         }
     }
 };
