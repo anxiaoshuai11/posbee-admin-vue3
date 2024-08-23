@@ -288,35 +288,6 @@ export default {
         },
         //导入餐品
         mealImport() {
-            // meal_import(this.importParams)
-            //     .then((res) => {
-            //         const { conflictList, importCheckVO } = res;
-            //         // 是否有不合法数据
-            //         if (Object.keys(importCheckVO.reasonMap).length) {
-            //             this.failedTable.push(importCheckVO);
-            //         }
-            //         if (conflictList.length) {
-            //             clearInterval(this.progressInter);
-            //             this.conflictTable = conflictList || [];
-            //             this.$refs.MealConflictModal.visible = true;
-            //         } else {
-            //             // this.menuImport()
-            //             if (this.failedTable.length) {
-            //                 this.step = 1;
-            //                 this.importFailedNums = true;
-            //                 this.$refs.fileChecked.visible = true;
-            //             }
-            //             this.importProgress = 100;
-            //             setTimeout(() => {
-            //                 this.importStatus = 'success';
-            //                 this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null);
-            //                 this.$store.dispatch('menuList/getMenuTabList');
-            //             }, 1000);
-            //         }
-            //     })
-            //     .catch((err) => {
-            //         this.importStatus = 'error';
-            //     });
             if (this.mealConflictList.length) {
                 clearInterval(this.progressInter);
                 this.$refs.MealConflictModal.visible = true;
@@ -402,6 +373,8 @@ export default {
             this.importProgress = 100;
             setTimeout(() => {
                 this.importStatus = 'success';
+                this.$store.commit('menuList/SET_ACTIVE_MENU_ID', null);
+                this.$store.dispatch('menuList/getMenuTabList');
             }, 1000);
             this.$refs.MealConflictModal.visible = false;
         }

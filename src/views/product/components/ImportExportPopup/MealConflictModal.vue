@@ -13,10 +13,9 @@
                                 {{ table[column.key] }}
                             </div>
                         </div>
-                        <div class="px-20 my-12">
-                            <div class="promptWrp px-20 py-12">
-                                <span class="text-danger">{{ $t('updateMealYouWant') }}</span>
-                            </div>
+                        <div class="px-20 my-12 d-flex justify-content-between tips-wrp">
+                            <span>{{ setGroupPath(table) }}</span>
+                            <span class="text-danger">{{ $t('updateMealYouWant') }}</span>
                         </div>
                         <div class="conflict-item" v-for="(item, liIndex) in table.conflictList" :key="liIndex">
                             <div class="px-20" v-for="(column, columnI) in tableColumns" :key="columnI" :style="`width:${column.width}`">
@@ -114,6 +113,16 @@ export default {
         },
         showDefaultColumnFun(column) {
             return !['rowIndex', 'taxNames'].some((key) => key === column.key);
+        },
+        setGroupPath(table) {
+            let text = table.menuName;
+            if (table.categoriesName) {
+                text = `${text} > ${table.categoriesName}`;
+            }
+            if (table.subcategoriesName) {
+                text = `${text} > ${table.subcategoriesName}`;
+            }
+            return text;
         }
     }
 };
@@ -136,7 +145,10 @@ export default {
         color: #999999;
     }
 }
-
+.tips-wrp {
+    background-color: #fef4f2;
+    padding: 10px 20px;
+}
 .table-itemWrp {
     border: 1px solid #e6e6e6;
     margin-top: 20px !important;
@@ -161,11 +173,6 @@ export default {
         align-items: center;
         word-wrap: break-word;
         word-break: normal;
-    }
-
-    .promptWrp {
-        width: 100%;
-        background-color: #fff7f7;
     }
 
     .conflict-item {
