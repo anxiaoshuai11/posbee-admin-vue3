@@ -168,11 +168,17 @@ export default {
         }
     },
     created() {
-        this.$store.commit('mealList/SET_SEARCH_PARAMS', { mealName: '' });
         this.$store.commit('mealList/SET_MEAL_KEYWORD', '');
         this.$store.commit('mealList/SET_DELETE_TYPE', 1);
         this.$store.commit('menuList/SET_MENU_TYPE', 1);
-        this.$store.commit('mealList/SET_SEARCH_PARAMS', { menuType: 1 });
+        this.$store.commit('mealList/SET_SEARCH_PARAMS', {
+            mealName: '',
+            menuType: 1,
+            pagination: {
+                pageSize: 25,
+                pageNum: 1
+            }
+        });
         this.$store.dispatch('menuList/getMenuTabList');
         // .then((res) => {
         //     this.$store.commit('menuList/SET_ACTIVE_MENU_ID', res[0].id)
@@ -193,7 +199,7 @@ export default {
                 this.$store.commit('mealList/SET_SEARCH_PARAMS', {
                     menuType: this.menuType,
                     pagination: {
-                        pageSize: 25,
+                        pageSize: this.searchParams.pagination.pageSize ? this.searchParams.pagination.pageSize : 25,
                         pageNum: 1
                     },
                     orders: [
@@ -273,7 +279,7 @@ export default {
             this.$store.commit('mealList/SET_SEARCH_PARAMS', {
                 menuId: group?.menuId,
                 pagination: {
-                    pageSize: 25,
+                    pageSize: this.searchParams.pagination.pageSize ? this.searchParams.pagination.pageSize : 25,
                     pageNum: 1
                 },
                 orders: [

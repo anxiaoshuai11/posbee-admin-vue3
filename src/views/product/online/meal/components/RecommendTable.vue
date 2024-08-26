@@ -68,7 +68,7 @@
                 <b-button variant="flat-primary" class="p-0 ml-24" @click="deleteSingle(item)">{{ $t('remove') }}</b-button>
             </template>
         </b-table>
-        <Pagination :tableData="mealList" :totalRows="mealTotal" @pagination="paginationFun" />
+        <Pagination :initPageSize="searchParams.pagination.pageSize" :tableData="mealList" :totalRows="mealTotal" @pagination="paginationFun" />
 
         <!--选择餐品-->
         <SelectMealModal ref="selectMealModal" :propsMenuType="3" />
@@ -95,7 +95,7 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('menuList', ['menuType', 'activeGroupId']),
-        ...mapState('mealList', ['mealList', 'mealTotal', 'selectedMenuName', 'mealIds', 'deleteType', 'mealKeyword'])
+        ...mapState('mealList', ['mealList', 'mealTotal', 'searchParams', 'selectedMenuName', 'mealIds', 'deleteType', 'mealKeyword'])
     },
     data() {
         return {
@@ -121,12 +121,10 @@ export default {
             this.$store.dispatch('mealList/getMealList');
         }
     },
-
     methods: {
         //翻页
         paginationFun(pagination) {
             this.$store.commit('mealList/SET_SEARCH_PARAMS', { pagination });
-            this.$store.dispatch('mealList/getMealList');
         },
         //单个删除
         deleteSingle(item) {

@@ -81,7 +81,7 @@
                 <b-button variant="flat-primary" class="p-0 ml-24" @click="moveFun(item)">{{ $t('move') }}</b-button>
             </template>
         </b-table>
-        <Pagination :tableData="tableList" :totalRows="mealTotal" @pagination="paginationFun" />
+        <Pagination :initPageSize="searchParams.pagination.pageSize" :tableData="tableList" :totalRows="mealTotal" @pagination="paginationFun" />
 
         <!--移动分组-->
         <MoveOnlineMealModal ref="moveMealModal" :meals="meals"></MoveOnlineMealModal>
@@ -127,7 +127,7 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('menuList', ['activeGroupId', 'menuChannels']),
-        ...mapState('mealList', ['mealList', 'mealTotal', 'selectedMenuName', 'mealIds', 'deleteType', 'mealKeyword', 'selectedMeals'])
+        ...mapState('mealList', ['mealList', 'mealTotal', 'selectedMenuName', 'searchParams', 'mealIds', 'deleteType', 'mealKeyword', 'selectedMeals'])
     },
     mixins: [tableCheck],
     data() {

@@ -31,6 +31,10 @@ export default {
         totalRows: {
             type: [String, Number],
             default: 0
+        },
+        initPageSize: {
+            type: Number,
+            default: 25
         }
     },
     components: {
@@ -75,6 +79,10 @@ export default {
                 }
             },
             deep: true
+        },
+        initPageSize(newVal) {
+            let name = this.pageOptions.find((item) => item.value == newVal);
+            this.curPageSize = name.text;
         },
         curPageSize(newVal) {
             let obj = this.pageOptions.find((item) => item.text === newVal);
