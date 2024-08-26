@@ -39,6 +39,7 @@
                     :sort-by.sync="sortBy"
                     :sort-desc.sync="sortDesc"
                     no-local-sorting
+                    no-sort-reset
                     @sort-changed="sortingChanged"
                 >
                     <template v-slot:cell(index)="data">

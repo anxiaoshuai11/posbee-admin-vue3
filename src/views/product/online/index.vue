@@ -158,7 +158,7 @@ export default {
                 this.$store.commit('mealList/SET_SEARCH_PARAMS', {
                     menuType: this.menuType,
                     pagination: {
-                        pageSize: 25,
+                        pageSize: this.searchParams.pagination.pageSize ? this.searchParams.pagination.pageSize : 25,
                         pageNum: 1
                     },
                     orders: [
@@ -177,10 +177,16 @@ export default {
         }
     },
     created() {
-        this.$store.commit('mealList/SET_SEARCH_PARAMS', { mealName: '' }); //清空搜索
         this.$store.commit('mealList/SET_MEAL_KEYWORD', '');
         this.$store.commit('menuList/SET_MENU_TYPE', 3);
-        this.$store.commit('mealList/SET_SEARCH_PARAMS', { menuType: 3 });
+        this.$store.commit('mealList/SET_SEARCH_PARAMS', {
+            mealName: '',
+            menuType: 3,
+            pagination: {
+                pageSize: 25,
+                pageNum: 1
+            }
+        }); //清空搜索
         this.$store.commit('mealList/SET_DELETE_TYPE', 1);
         this.$store.dispatch('menuList/getMenuTabList');
         // .then((res) => {
@@ -250,7 +256,7 @@ export default {
             this.$store.commit('mealList/SET_SEARCH_PARAMS', {
                 menuId: group?.menuId,
                 pagination: {
-                    pageSize: 25,
+                    pageSize: this.searchParams.pagination.pageSize ? this.searchParams.pagination.pageSize : 25,
                     pageNum: 1
                 },
                 orders: [
