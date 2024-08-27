@@ -53,7 +53,7 @@ export const languageFun = {
                     keyType: keyType,
                     languageId: header.id,
                     merchantId: this.userInfo.merchantId,
-                    value: val
+                    value: val ?? ''
                 };
                 langue_cell_create(data).then((res) => {
                     // this.getList();// 新建后需刷新更新id  局部赋值

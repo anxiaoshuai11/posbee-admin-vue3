@@ -146,7 +146,7 @@ export default {
                     keyType: 9, // 退款原因和快速备注都是9
                     languageId: colId,
                     merchantId: this.userInfo.merchantId,
-                    value: val
+                    value: val ?? ''
                 };
                 langue_cell_create(data).then((res) => {
                     let obj = {
