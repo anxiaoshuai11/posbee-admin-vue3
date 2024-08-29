@@ -187,6 +187,7 @@ export default {
     },
     methods: {
         submit(form, type) {
+            console.log('this', form);
             if (type === 1) {
                 this.createGroup(form);
             } else if (type === 2) {

@@ -185,7 +185,8 @@ export default {
                     priceStrategyType: 2, //价格策略类型 1:单规格价格 2:多规格价格 3:指定时间价格
                     showSort: this.showSort,
                     specificationMaterialEnable: switchSpec, //根据规格设置口味加料
-                    weightEnable: this.weightEnable
+                    weightEnable: this.weightEnable,
+                    copyMealId: actionPopup.copy ? actionPopup.id : null
                 };
                 //判断是否需要关联到某个分组
                 if (actionPopup?.addMealPath) {
