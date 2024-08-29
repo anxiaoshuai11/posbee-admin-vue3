@@ -205,6 +205,7 @@ export default {
         },
         // 复制口味加料
         copyFun(item) {
+            console.log('item', item);
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('chargingList/SET_ACTION_POPUP', {
                 visible: true,

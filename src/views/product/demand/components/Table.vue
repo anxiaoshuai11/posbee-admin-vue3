@@ -155,7 +155,8 @@ export default {
                 .then(() => {
                     groupDelete({
                         ids: [row.id],
-                        merchantId: this.$store.state.user.userInfo.merchantId
+                        merchantId: this.$store.state.user.userInfo.merchantId,
+                        type: 1
                     }).then((res) => {
                         this.$message.success();
                         this.getList();

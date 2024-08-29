@@ -204,7 +204,8 @@ export default {
                     assMaterialDTO,
                     ...baseForm,
                     ...optionForm,
-                    merchantId: this.merchantDetail.merchantId
+                    merchantId: this.merchantDetail.merchantId,
+                    copyId: this.actionPopup.copy ? this.actionPopup.id : null
                 };
                 if (this.actionPopup.id && !this.actionPopup.copy) {
                     this.materialUpdateFun(params, { showSubmitLoading });
