@@ -8,7 +8,6 @@ import { order_list_detail, order_cancel_reason_detail } from '@/api/modules/ord
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { formatAMPM } from '@/utils/time';
-
 import Details from '../../components/Details';
 
 export default {
@@ -24,7 +23,8 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['userInfo']),
+        ...mapState('app', ['systemLanguage'])
     },
     filters: {
         formatAMPM
@@ -35,7 +35,10 @@ export default {
                 merchantId: this.userInfo.merchantId,
                 orderId: val.orderId
             };
-            order_list_detail(data).then((res) => {
+            let headers = {
+                languageId: this.systemLanguage.id
+            };
+            order_list_detail(headers, data).then((res) => {
                 this.formData = res;
                 if (res.orderStatus === 9) {
                     this.orderCancelReasonDetail(res.orderId);
