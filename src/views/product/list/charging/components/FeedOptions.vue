@@ -104,7 +104,7 @@ export default {
                         id: item.id || null,
                         isDelete: 0,
                         merchantId: this.merchantDetail.merchantId,
-                        price: parseInt((Number(item.price) * 10000000) / 100000),
+                        price: item.price * 100,
                         materialId: this.actionPopup?.id || null,
                         name: item.name,
                         kitchenName: item.kitchenName || '',
