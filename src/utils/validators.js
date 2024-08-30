@@ -17,7 +17,7 @@ export function positiveIntegerFractionalPart(event, val) {
         event.stopPropagation();
     }
     // 只允许一个小数点且小数点后不超过两位,, 且如果光标在小数点后再阻止事件传播
-    let decimalIndex = val.indexOf('.'); // 小数点的位置
+    let decimalIndex = String(val)?.indexOf('.'); // 小数点的位置
     let selectionStart = event.srcElement.selectionStart; // 光标起始位置
     let selectionEnd = event.srcElement.selectionEnd; // 光标结束位置
     if (key === '.' && val.includes('.')) {
