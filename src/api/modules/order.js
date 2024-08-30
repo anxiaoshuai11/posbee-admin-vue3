@@ -105,11 +105,12 @@ export function export_order_list(params) {
 }
 
 //获取订单详情
-export function order_list_detail(params) {
+export function order_list_detail(headers, params) {
     return request({
         url: 'order/info',
         method: 'get',
-        params
+        params,
+        headers
     });
 }
 

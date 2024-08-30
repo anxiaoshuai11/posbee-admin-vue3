@@ -13,6 +13,8 @@
 
 <script>
 import { BNavItemDropdown, BDropdownItem } from 'bootstrap-vue';
+import { language_list } from '@/api/modules/language';
+import { mapState } from 'vuex';
 
 export default {
     components: {
@@ -21,27 +23,38 @@ export default {
     },
     // ! Need to move this computed property to comp function once we get to Vue 3
     computed: {
+        ...mapState('user', ['userInfo']),
         currentLocale() {
             return this.locales.find((l) => l.locale === this.$i18n.locale);
         }
     },
     setup() {
         /* eslint-disable global-require */
-        const locales = [
-            {
-                locale: 'en',
-                img: require('@/assets/image/lang/en.png'),
-                name: 'English'
-            },
-            {
-                locale: 'zh-hans',
-                img: require('@/assets/image/lang/china.png'),
-                name: '简体中文'
-            }
-        ];
         return {
-            locales
+            locales: [
+                {
+                    locale: 'en',
+                    img: require('@/assets/image/lang/en.png'),
+                    name: 'English'
+                },
+                {
+                    locale: 'zh-hans',
+                    img: require('@/assets/image/lang/china.png'),
+                    name: '简体中文'
+                }
+            ]
         };
+    },
+    mounted() {
+        //获取语言列表，匹配当前对应的语言,用于详情页显示餐品的语言
+        language_list(this.userInfo.merchantId).then((data) => {
+            this.locales.map((item) => {
+                let obj = data.find((lang) => item.locale === lang.code);
+                if (obj) {
+                    item.id = obj.id;
+                }
+            });
+        });
     },
     methods: {
         changeI18Fun(localeObj) {
@@ -49,9 +62,10 @@ export default {
             if (curLocale === localeObj.locale) {
                 return;
             }
+
+            this.$store.commit('app/SYSTEM_LANGUAGE', localeObj);
             localStorage.setItem('posbee_lang', localeObj.locale);
             this.$i18n.locale = localeObj.locale;
-            // this.$router.go(0)
             window.location.reload();
         }
     }

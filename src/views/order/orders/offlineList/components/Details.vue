@@ -63,8 +63,8 @@
                 <div class="w-70">{{ index + 1 }}</div>
                 <div class="w-250">
                     <div class="goods-name">
-                        {{ meal.goodsName }}
-                        <span v-show="meal.skuName">({{ meal.skuName }})</span>
+                        <span>{{ setMealName(meal) }}</span>
+                        <span v-show="meal.skuName">({{ setSkuName(meal) }})</span>
                     </div>
                     <div v-for="(item, index) in meal.attrItems" :key="index" class="mb-0 color999">{{ `+${item.num} * ${item.name}` }}</div>
                 </div>
@@ -200,6 +200,7 @@
 <script>
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 import { formatAMPM, dateFormate } from '@/utils/time';
+import { mapState } from 'vuex';
 
 export default {
     props: {
@@ -226,6 +227,7 @@ export default {
     },
     mixins: [orderAllStatus],
     computed: {
+        ...mapState('app', ['systemLanguage']),
         isPartyPay() {
             return (this.orderInfo.status === -11 || this.orderInfo.status === -12) && this.subTotalInfo.posTransactionFeeEnable;
         },
@@ -234,7 +236,9 @@ export default {
         }
     },
     data() {
-        return {};
+        return {
+            langCode: localStorage.getItem('posbee_lang')
+        };
     },
     methods: {
         setCreatTime(terminalCreatedAt) {
@@ -242,6 +246,18 @@ export default {
             const hhss = formatAMPM(new Date(terminalCreatedAt).getTime(), 'hh:mm:ss am/pm');
             const year = dateFormate(new Date(terminalCreatedAt).getTime(), 'MM/dd/yyyy');
             return `${year} ${hhss}`;
+        },
+        setMealName(meal) {
+            if (this.langCode === 'zh-hans') {
+                return meal.enName || meal.goodsName;
+            }
+            return meal.goodsName;
+        },
+        setSkuName(meal) {
+            if (this.langCode === 'zh-hans') {
+                return meal.skuCnName || meal.skuName;
+            }
+            return meal.skuName;
         }
     }
 };

@@ -6,7 +6,9 @@ export default {
         windowWidth: 0,
         windowHeight: 0,
         shallShowOverlay: false,
-        third: [8, 9, 10]
+        third: [8, 9, 10],
+        //切换系统语言
+        systemLanguage: {}
     },
     getters: {
         currentBreakPoint: (state) => {
@@ -27,6 +29,9 @@ export default {
         },
         TOGGLE_OVERLAY(state, val) {
             state.shallShowOverlay = val !== undefined ? val : !state.shallShowOverlay;
+        },
+        SYSTEM_LANGUAGE(state, val) {
+            state.systemLanguage = val;
         }
     },
     actions: {}
