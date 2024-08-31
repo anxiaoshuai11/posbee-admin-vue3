@@ -47,14 +47,16 @@ export default {
     },
     mounted() {
         //获取语言列表，匹配当前对应的语言,用于详情页显示餐品的语言
-        language_list(this.userInfo.merchantId).then((data) => {
-            this.locales.map((item) => {
-                let obj = data.find((lang) => item.locale === lang.code);
-                if (obj) {
-                    item.id = obj.id;
-                }
+        if (this.userInfo.merchantId) {
+            language_list(this.userInfo.merchantId).then((data) => {
+                this.locales.map((item) => {
+                    let obj = data.find((lang) => item.locale === lang.code);
+                    if (obj) {
+                        item.id = obj.id;
+                    }
+                });
             });
-        });
+        }
     },
     methods: {
         changeI18Fun(localeObj) {
