@@ -581,7 +581,7 @@
     "liftPrice": "Minimum Delivery Order Amount",
     "maxRange": "Maximum Delivery Distance",
     "deliverArea": "Delivery Range",
-    "deliveryFee": "Delivery Fee",
+    "deliveryFee": "Delivery Tips",
     "deliveryTime": "Estimated Delivery Time",
     "pay": "Payment",
     "taxAndother": "Tax & Other Fees",
@@ -967,13 +967,13 @@
     "seeMore": "View More",
     "payAmount": "Payment Amount",
     "amount": "Quantity",
-    "saleAmount": "Sales Amount",
+    "saleAmount": "Amount",
     "saleList": "Sales List",
     "sumOrderAmount": "Total Order Amount",
     "sumOrderQuantity": "Total Number of Orders",
     "sumSaleQuantity": "Total Sales Volume",
     "saleQuantity": "Sales Volume",
-    "sumSalesTips": "The gross sales of menu items, including the price of modifier, for completed orders within the given time period. Includes discounts and refunds. Does not include non-income expenses such as tips, gratuity, service charge, packaging fees, delivery fees, and taxes.\nGross Sales = Menu Item Price * Quantity + Total Modifier Price",
+    "sumSalesTips": "Gross Sales: The total sum of item sales during the reporting period, excluding tips, gratuities, service charges, packaging fees, delivery fees, taxes, and other additional fees.",
     "totalDiscountTips": "The total discount amount for completed orders within the given time period.\nTotal Discount = Coupon Amount + Point Redemption + Discount Amount + Free Amount",
     "salesTaxTips": "Total tax collected from orders within the selected time range.",
     "feeTips": "Total tips collected from orders within the selected time range.",
@@ -1618,7 +1618,7 @@
     "printerStatus": "IP Address",
     "duplicate": "Duplicate",
     "filterMobile": "Filter",
-    "showContentMobile": "Show",
+    "showExportMobile": "Export Filter",
     "associatePrinter": "Associated Printer",
     "disassociate": "Disconnect",
     "printerIpAddress": "Please enter the printer IP address.",
@@ -1750,9 +1750,55 @@
     "cashPrice": "Cash Price",
     "remainingCardPrice": "Remaining CardPrice",
     "remainingCashPrice": "Remaining CashPrice",
+    "orderAmount_2": "Order Amount",
     "serviceSetup": "Business Settings",
     "payFirstSetting": "Pay First Setting",
     "payFirstSettingTips": "After enabling this switch, the selected order type will use the pay-first, order-later mode.",
+    "roleCtrl": "Role Management",
+    "roleCtrlLabel": "Manage Store Roles and Permissions",
+    "addRole": "Add Role",
+    "userCount": "Number of Employees",
+    "roleName": "Role Name",
+    "gotIt": "got It",
+    "incomeReport": "",
+    "orderSource": "",
+    "cardEquipReport": "",
+    "cashReport": "Cash Report",
+    "unPaidReport": "",
+    "totalAccount": "Discounts",
+    "netSales": "Net Sales",
+    "netSalesTips": "Net Sales: The total actual sales amount of items during the reporting period, after deducting discounts and refunds, excluding tips, taxes, and other additional fees.",
+    "reallyAmount": "Amount Collected",
+    "name": "",
+    "orderCount": "Closed Orders",
+    "count": "Quantity",
+    "accountAmount": "Discounts",
+    "cardRefund": "Card Refunds",
+    "cashRefund": "Cash Refunds",
+    "onlineRefund": "Online Payment Refunds",
+    "abountRefunding": "Including Refunds",
+    "GrantuityTips": "Total amount of all automatically collected service fees in the orders within the reporting period, excluding refunded portions.",
+    "strokeCount": "Count",
+    "packageFee": "Packaging Fee",
+    "SentFee": "Delivery Fee",
+    "serviceFee": "Service Charge",
+    "otherFee": "Other Fees",
+    "editRole": "edit Role",
+    "refundFee": "Refund",
+    "payTotalAmount": "",
+    "cashBoxAmount": "House Cash",
+    "cardPaymentAmount": "Card Collected",
+    "cashPaymentAmount": "Cash Collected",
+    "onlinePaymentAmount": "Online Collected",
+    "otherPaymentAmount": "Other Collected",
+    "validOrder": "Valid Orders",
+    "completeNum": "Closed Orders",
+    "cancelNum": "Canceled Orders",
+    "refundNum": "Refunded Orders",
+    "unCompleteNum": "Voided Orders",
+    "takeOutDeliveryFee": "Delivery Fees",
+    "deliveryTip": "Delivery Tips",
+    "deliveryTotal": "Delivery Tips Total",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -1960,16 +2006,9 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
+    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
+    "recoverbusiness": { "tipText": "Need to resume business manually" },
+    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -1979,15 +2018,7 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
-    }
+    "newOrderNotification": { "title": "New order notification" },
+    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
+    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." }
 }

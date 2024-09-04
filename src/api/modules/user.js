@@ -87,3 +87,29 @@ export function get_account_detail() {
         method: 'post'
     });
 }
+
+//新增角色
+export function add_role(data) {
+    return request({
+        url: 'merchant/account/role/create',
+        method: 'post',
+        data
+    });
+}
+
+//删除角色
+export function del_role(data) {
+    return request({
+        url: `merchant/account/role/delete/${data}`,
+        method: 'post'
+    });
+}
+
+//检查角色名字重复
+export function check_role_name(params) {
+    return request({
+        url: `merchant/account/role/name/valid`,
+        method: 'get',
+        params
+    });
+}

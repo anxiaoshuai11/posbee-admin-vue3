@@ -581,7 +581,7 @@
     "liftPrice": "起送价",
     "maxRange": "配送范围最大距离",
     "deliverArea": "配送范围",
-    "deliveryFee": "配送费",
+    "deliveryFee": "配送费用",
     "deliveryTime": "配送时长",
     "pay": "支付",
     "taxAndother": "税&其他费用",
@@ -967,13 +967,13 @@
     "seeMore": "查看更多",
     "payAmount": "支付金额",
     "amount": "数量",
-    "saleAmount": "销售金额",
+    "saleAmount": "销售额",
     "saleList": "销售列表",
     "sumOrderAmount": "总下单金额",
     "sumOrderQuantity": "总订单量",
     "sumSaleQuantity": "总销售量",
     "saleQuantity": "销售数量",
-    "sumSalesTips": "在统计时间范围内，订单的餐品销售总金额，包括口味加料金额。包含优惠金额、退款金额。不包含小费、Gratuity、服务费、打包费、配送费、税等非收入项目费用\n总销售额=餐品单价*数量+口味加料总价格",
+    "sumSalesTips": "统计时间内，订单餐品金额的合计，不包含小费、Gratuity、服务费、打包费、配送费、税等非收入项目。",
     "totalDiscountTips": "在统计时间范围内，订单优惠金额。\n折扣总额=优惠券金额+积分抵现+打折的折扣金额+免单金额",
     "salesTaxTips": "在统计时间范围内，订单中含有的税费的统计",
     "feeTips": "在统计时间范围内，订单中含有的小费的统计",
@@ -1618,7 +1618,7 @@
     "printerStatus": "打印机关联状态",
     "duplicate": "复制",
     "filterMobile": "筛选条件",
-    "showContentMobile": "显示内容",
+    "showExportMobile": "导出筛选",
     "associatePrinter": "关联打印机",
     "disassociate": "解除关联",
     "printerIpAddress": "请输入打印机IP地址",
@@ -1750,9 +1750,55 @@
     "cashPrice": "现金价格",
     "remainingCardPrice": "剩余银行卡价格",
     "remainingCashPrice": "剩余现金价格",
+    "orderAmount_2": "订单合计",
     "serviceSetup": "业务设置",
     "payFirstSetting": "先支付再下单设置",
     "payFirstSettingTips": "开启本开关后，选中的订单类型将采用先付款，后下单的模式。",
+    "roleCtrl": "角色管理",
+    "roleCtrlLabel": "管理门店角色及权限信息",
+    "addRole": "添加角色",
+    "userCount": "员工数量",
+    "roleName": "角色名称",
+    "gotIt": "知道了",
+    "incomeReport": "收入报表",
+    "orderSource": "订单来源",
+    "cardEquipReport": "刷卡设备报表",
+    "cashReport": "现金报表",
+    "unPaidReport": "未付款报表",
+    "totalAccount": "总折扣",
+    "netSales": "净销售额",
+    "netSalesTips": "统计时间内，订单中餐品的实际销售总金额（扣除折扣、退款），不包含小费、税等其他费用。",
+    "reallyAmount": "实收金额",
+    "name": "名称",
+    "orderCount": "订单量",
+    "count": "数量",
+    "accountAmount": "优惠金额",
+    "cardRefund": "刷卡退款",
+    "cashRefund": "现金退款",
+    "onlineRefund": "线上支付退款",
+    "abountRefunding": "含退款中",
+    "GrantuityTips": "统计时间内，订单中所有自动收取的服务费的合计，不含已退款部分。",
+    "strokeCount": "笔数",
+    "packageFee": "打包费",
+    "SentFee": "配送费",
+    "serviceFee": "服务费",
+    "otherFee": "其他费用",
+    "editRole": "编辑角色",
+    "refundFee": "退款金额",
+    "payTotalAmount": "支付总额",
+    "cashBoxAmount": "钱箱金额",
+    "cardPaymentAmount": "刷卡支付金额",
+    "cashPaymentAmount": "现金支付金额",
+    "onlinePaymentAmount": "线上支付金额",
+    "otherPaymentAmount": "其他支付金额",
+    "validOrder": "有效订单",
+    "completeNum": "完成订单数",
+    "cancelNum": "已取消订单数",
+    "refundNum": "已退款订单数",
+    "unCompleteNum": "未完成订单数",
+    "takeOutDeliveryFee": "外卖配送费",
+    "deliveryTip": "配送小费",
+    "deliveryTotal": "配送小费合计",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -1960,16 +2006,9 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
+    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
+    "recoverbusiness": { "tipText": "需要手动恢复营业" },
+    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -1979,15 +2018,7 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
-    }
+    "newOrderNotification": { "title": "新订单通知" },
+    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
+    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" }
 }

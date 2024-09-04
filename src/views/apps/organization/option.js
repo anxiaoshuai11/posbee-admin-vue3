@@ -20,6 +20,13 @@ export function getMarketing() {
             remark: 'userCtrlLabel',
             name: 'userCtrl',
             path: '/organization/userCtrl'
+        },
+        {
+            id: 4,
+            label: 'roleCtrl',
+            remark: 'roleCtrlLabel',
+            name: 'roleCtrl',
+            path: '/organization/roleCtrl'
         }
     ];
     return list;

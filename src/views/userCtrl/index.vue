@@ -14,9 +14,14 @@
             <div :class="{ activeTab: tab == 2 }" @click="switchTab(2)">{{ $t('leaveManage') }}</div>
         </div>
         <div v-loading="loading">
-            <el-table ref="filterTable" :data="list" style="width: 100%" height="650" max-height="650" :header-cell-style="{ background: '#f3f2f7' }" @sort-change="sortChange">
+            <el-table ref="filterTable" :data="list" style="width: 100%" max-height="650" :header-cell-style="{ background: '#f3f2f7' }" @sort-change="sortChange">
                 <el-table-column :label="$t('nickName')" prop="nickName" align="center"></el-table-column>
-                <el-table-column :label="$t('employeeRole')" prop="roleName" align="center"></el-table-column>
+                <el-table-column :label="$t('employeeRole')" align="center">
+                    <template slot-scope="scope">
+                        {{ scope.row.roleName }}
+                        <i class="el-icon-warning-outline" @click="openDialog(scope.row)"></i>
+                    </template>
+                </el-table-column>
                 <el-table-column :label="$t('mobile')" prop="mobile" align="center"></el-table-column>
                 <el-table-column :label="$t('email')" prop="email" align="center"></el-table-column>
                 <el-table-column :label="$t('sendState')" align="center">
@@ -46,6 +51,13 @@
                     :page-size.sync="searchParam.pageSize" @current-change="search"
                     @size-change="search"></el-pagination>
             </div> -->
+            <!-- 查看权限 -->
+            <el-dialog :title="selectedRoleName + ' ' + $t('Permissions')" :visible.sync="roleDialog" width="800px">
+                <Role disabled :roleList="selectedList" :boxStyle="{ background: 'none', margin: 0, padding: 0, width: '100%' }" />
+                <span slot="footer" class="dialog-footer">
+                    <el-button type="primary" @click="roleDialog = false">{{ $t('gotIt') }}</el-button>
+                </span>
+            </el-dialog>
         </div>
     </div>
 </template>
@@ -53,7 +65,11 @@
 <script>
 import { get_user_list, send_msg, edit_user, delete_user } from '@/api/modules/employee';
 import { mapState } from 'vuex';
+import Role from './components/role.vue';
 export default {
+    components: {
+        Role
+    },
     data() {
         return {
             list: [],
@@ -65,13 +81,17 @@ export default {
                 type: ''
             },
             loading: false,
-            tab: 1
+            tab: 1,
+            roleDialog: false,
+            selectedList: [],
+            selectedRoleName: ''
         };
     },
     computed: {
-        ...mapState('user', ['userInfo'])
+        ...mapState('user', ['userInfo', 'permissionList', 'roleList'])
     },
     mounted() {
+        this.$store.dispatch('user/getPermissionList');
         this.getList();
 
         this.$store.dispatch('user/getRoleList');
@@ -159,6 +179,27 @@ export default {
         switchTab(type) {
             this.tab = type;
             this.getList();
+        },
+        openDialog(row) {
+            // 这传row.xxx
+            this.selectedRoleName = row.roleName;
+            const target = this.roleList.filter((item) => {
+                return item.roleId == row.roleId;
+            })[0];
+            try {
+                let array = [];
+                let rule = JSON.parse(target.rule);
+                Object.keys(rule).forEach((key, value) => {
+                    if (rule[key]) {
+                        let value = this.permissionList.filter((item) => item.value == key)[0];
+                        array.push(value.label);
+                    }
+                });
+                this.selectedList = array;
+            } catch (e) {
+                this.selectedList = [];
+            }
+            this.roleDialog = true;
         }
     }
 };
@@ -180,6 +221,7 @@ export default {
     background-color: #fff;
     padding: 10px;
     font-size: 16px;
+    margin-top: 20px;
     div {
         padding: 10px;
         cursor: pointer;
@@ -199,5 +241,12 @@ export default {
 
 .marketBody {
     margin-top: 10px;
+}
+
+.role-icon {
+    color: #7367f0;
+    cursor: pointer;
+    font-size: 18px;
+    margin-left: 3px;
 }
 </style>

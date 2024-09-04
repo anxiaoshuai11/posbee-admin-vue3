@@ -1,6 +1,7 @@
 import { getVisitTimeList, batchSend, get_account_detail } from '@/api/modules/user';
 import { getCustomerList } from '@/api/modules/customer';
 import { get_pin_value, get_role_list } from '@/api/modules/employee';
+import { getDict } from '@/api/modules/common';
 export default {
     namespaced: true,
     state: {
@@ -31,7 +32,8 @@ export default {
         selectUser: {},
         //获取pin值
         pinValue: 4,
-        roleList: []
+        roleList: [],
+        permissionList: []
     },
     getters: {
         merchantName(state) {
@@ -103,6 +105,9 @@ export default {
         },
         SET_ROLE_LIST(state, roleList) {
             state.roleList = roleList;
+        },
+        SET_PERMISSION_LIST(state, permissionList) {
+            state.permissionList = permissionList;
         }
     },
     actions: {
@@ -191,10 +196,21 @@ export default {
         getRoleList({ state, commit }) {
             return new Promise(async (resolve, reject) => {
                 get_role_list({
-                    merchantId: state.userInfo.merchantId
+                    merchantId: state.userInfo.merchantId,
+                    showOwner: 1
                 }).then((res) => {
                     commit('SET_ROLE_LIST', res);
                     resolve(res);
+                });
+            });
+        },
+        getPermissionList({ state, commit }) {
+            return new Promise(async (resolve, reject) => {
+                getDict({
+                    code: 'MERCHANT_POWER'
+                }).then((res) => {
+                    commit('SET_PERMISSION_LIST', res.codeValue);
+                    resolve(res.codeValue);
                 });
             });
         }

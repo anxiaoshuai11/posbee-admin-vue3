@@ -21,15 +21,16 @@
                 </el-form-item>
                 <el-form-item :label="$t('employeeRole')" prop="roleId">
                     <el-input v-if="form.level == 1" v-model="form.roleName" style="width: 30%" disabled></el-input>
-                    <el-select v-else v-model="form.roleId" style="width: 30%">
-                        <el-option v-for="item in roleList" :label="item.name" :value="item.roleId"></el-option>
+                    <el-select v-else v-model="form.roleId" style="width: 30%" @change="getPermission">
+                        <el-option v-for="item in noOwerRoleList" :label="item.name" :value="item.roleId" :key="item.roleId"></el-option>
                     </el-select>
+                    <Role disabled :roleList="selectedList" :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }" />
                 </el-form-item>
                 <el-form-item :label="$t('pinCode')" :key="pinKey" prop="pinCode">
                     <!-- <el-input v-model="form.pinCode" style="width: 30%"></el-input> -->
                     <div class="pinCode">
                         <div class="iptList">
-                            <div v-for="(item, i) in pinValue">
+                            <div v-for="(item, i) in pinValue" :key="i">
                                 <el-input :ref="'ipt' + i" v-model="pinCodeDefault[i]" style="flex: 1" @input="pinCodeChange($event, i)" maxLength="1"></el-input>
                             </div>
                         </div>
@@ -55,6 +56,7 @@
 import { get_role_list, get_user_detail, edit_user } from '@/api/modules/employee';
 import { getDateTimeZone } from '@/utils/time.js';
 import { mapState } from 'vuex';
+import Role from './role.vue';
 export default {
     data() {
         return {
@@ -110,13 +112,21 @@ export default {
             },
             pinValue: '',
             pinKey: 'pinKey',
-            pinCodeDefault: []
+            pinCodeDefault: [],
+            selectedList: []
         };
     },
+    components: {
+        Role
+    },
     computed: {
-        ...mapState('user', ['userInfo', 'selectUser', 'roleList'])
+        ...mapState('user', ['userInfo', 'selectUser', 'roleList', 'permissionList']),
+        noOwerRoleList() {
+            return this.roleList.filter((item) => item.level != 1);
+        }
     },
     async created() {
+        await this.$store.dispatch('user/getPermissionList');
         this.getDetail(this.selectUser.accountId);
         const data = await this.$store.dispatch('user/getPinValue');
         this.pinValue = data?.pinCodeLength;
@@ -127,13 +137,6 @@ export default {
         goBackFun() {
             this.$router.go(-1);
         },
-        getRoleList() {
-            get_role_list({
-                merchantId: this.userInfo.merchantId
-            }).then((res) => {
-                this.roleList = res;
-            });
-        },
         getDetail(id) {
             get_user_detail({
                 merchantId: this.userInfo.merchantId,
@@ -141,6 +144,7 @@ export default {
             }).then((res) => {
                 this.form = res;
                 this.pinCodeDefault = Array.from(res.pinCode);
+                this.getPermission();
             });
         },
         onSubmit() {
@@ -191,11 +195,30 @@ export default {
                     this.form.pinCode += this.pinCodeDefault[a];
                 }
             }
+        },
+        getPermission() {
+            const target = this.roleList.filter((item) => {
+                return item.roleId == this.form.roleId;
+            })[0];
+
+            try {
+                let array = [];
+                let rule = JSON.parse(target.rule);
+                Object.keys(rule).forEach((key, value) => {
+                    if (rule[key]) {
+                        let value = this.permissionList.filter((item) => item.value == key)[0];
+                        array.push(value.label);
+                    }
+                });
+                this.selectedList = array;
+            } catch (e) {
+                this.selectedList = [];
+            }
         }
     }
 };
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .cursor-pointer {
     display: flex;
 
@@ -213,7 +236,9 @@ export default {
 }
 
 .marketBody {
-    margin-top: 100px;
+    margin-top: 20px;
+    background: #fff;
+    padding: 50px 0;
     .pinCode {
         display: flex;
         .iptList {
