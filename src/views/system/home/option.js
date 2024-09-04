@@ -33,6 +33,20 @@ export const systemOption = [
     {
         menus: {
             id: 2,
+            type: 'businessSetting',
+            label: 'serviceSetup'
+        },
+        list: [
+            {
+                label: 'serviceSetup',
+                remark: 'template.serviceSetup',
+                name: 'business'
+            }
+        ]
+    },
+    {
+        menus: {
+            id: 3,
             type: 'equipment',
             label: 'deviceSetting'
         },
@@ -46,7 +60,7 @@ export const systemOption = [
     },
     {
         menus: {
-            id: 3,
+            id: 4,
             type: 'multilingual',
             label: 'multilang'
         },

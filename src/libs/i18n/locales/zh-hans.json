@@ -1750,6 +1750,9 @@
     "cashPrice": "现金价格",
     "remainingCardPrice": "剩余银行卡价格",
     "remainingCashPrice": "剩余现金价格",
+    "serviceSetup": "业务设置",
+    "payFirstSetting": "先支付再下单设置",
+    "payFirstSettingTips": "开启本开关后，选中的订单类型将采用先付款，后下单的模式。",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -1920,7 +1923,8 @@
         "storeMenuManage": "一站式管理全部菜单",
         "onlineMenuManage": "调整线上菜单，设置个性化分类、线上售价、口味加料等",
         "taxSwitchToolTipNew": "{xxx}开关关闭后，菜单、分组或者餐品中如果有使用到{xxx}选项，则税选项中的{xxx}配置将会被移除。请谨慎操作。",
-        "posOrderRecord": "可以查看、管理所有POS点餐订单记录"
+        "posOrderRecord": "可以查看、管理所有POS点餐订单记录",
+        "serviceSetup": "店铺业务模式的相关设置"
     },
     "position": {
         "takeNum": "排队取号消息",
