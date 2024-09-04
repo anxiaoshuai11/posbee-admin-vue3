@@ -40,5 +40,21 @@ export default [
         meta: {
             resource: 'userCtrl'
         }
+    },
+    {
+        path: '/organization/roleCtrl',
+        name: 'roleCtrl',
+        component: () => import('@/views/roleCtrl/index.vue'),
+        meta: {
+            resource: 'roleCtrl'
+        }
+    },
+    {
+        path: '/organization/roleCtrl/edit',
+        name: 'roleCtrl',
+        component: () => import('@/views/roleCtrl/components/edit.vue'),
+        meta: {
+            resource: 'roleCtrl'
+        }
     }
 ];

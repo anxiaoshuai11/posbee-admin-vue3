@@ -18,9 +18,10 @@
                 </el-form-item>
 
                 <el-form-item :label="$t('employeeRole')" prop="roleId">
-                    <el-select v-model="form.roleId" style="width: 30%">
-                        <el-option v-for="item in roleList" :label="item.name" :value="item.roleId"></el-option>
+                    <el-select v-model="form.roleId" style="width: 30%" @change="getPermission">
+                        <el-option v-for="item in noOwerRoleList" :label="item.name" :value="item.roleId"></el-option>
                     </el-select>
+                    <Role disabled :roleList="selectedList" :boxStyle="{ background: '#fff', margin: '20px 0 0 0', padding: '10px', width: '60%' }" />
                 </el-form-item>
                 <el-form-item :label="$t('pinCode')" :key="pinKey" prop="pinCode">
                     <!-- <el-input v-model="form.pinCode" style="width: 30%"></el-input> -->
@@ -45,7 +46,11 @@
 <script>
 import { get_role_list, add_user } from '@/api/modules/employee';
 import { mapState } from 'vuex';
+import Role from './role.vue';
 export default {
+    components: {
+        Role
+    },
     data() {
         return {
             form: {
@@ -106,17 +111,23 @@ export default {
                 ]
             },
             loading: false,
-            pinCodeDefault: []
+            pinCodeDefault: [],
+            selectedList: []
         };
     },
     computed: {
-        ...mapState('user', ['userInfo', 'roleList'])
+        ...mapState('user', ['userInfo', 'roleList', 'permissionList']),
+        noOwerRoleList() {
+            return this.roleList.filter((item) => item.level != 1);
+        }
     },
     async created() {
         const data = await this.$store.dispatch('user/getPinValue');
+        this.$store.dispatch('user/getPermissionList');
         this.pinValue = data?.pinCodeLength;
         this.pinKey = Math.random();
     },
+    watch: {},
     mounted() {},
     methods: {
         isNumeric(value) {
@@ -179,11 +190,29 @@ export default {
             const randomNum = new Date().getTime().toString().slice(-this.pinValue);
             this.form.pinCode = randomNum;
             this.pinCodeDefault = Array.from(randomNum);
+        },
+        getPermission() {
+            const target = this.roleList.filter((item) => {
+                return item.roleId == this.form.roleId;
+            })[0];
+            try {
+                let array = [];
+                let rule = JSON.parse(target.rule);
+                Object.keys(rule).forEach((key, value) => {
+                    if (rule[key]) {
+                        let value = this.permissionList.filter((item) => item.value == key)[0];
+                        array.push(value.label);
+                    }
+                });
+                this.selectedList = array;
+            } catch (e) {
+                this.selectedList = [];
+            }
         }
     }
 };
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .cursor-pointer {
     display: flex;
 
