@@ -1750,6 +1750,9 @@
     "cashPrice": "Cash Price",
     "remainingCardPrice": "Remaining CardPrice",
     "remainingCashPrice": "Remaining CashPrice",
+    "serviceSetup": "Business Settings",
+    "payFirstSetting": "Pay First Setting",
+    "payFirstSettingTips": "After enabling this switch, the selected order type will use the pay-first, order-later mode.",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -1920,7 +1923,8 @@
         "storeMenuManage": "Manage all menus in one place.",
         "onlineMenuManage": "Adjust online menu, set personalized categories, online prices, online modifiers, etc.",
         "taxSwitchToolTipNew": "After disabled the {xxx} switch, if the {xxx} option is used in the menu, category or item, the configuration of {xxx} in the tax option will be removed. Please be careful.",
-        "posOrderRecord": "You can view and manage all POS order history"
+        "posOrderRecord": "You can view and manage all POS order history",
+        "serviceSetup": "Settings for the store business model."
     },
     "position": {
         "takeNum": "Quene number message",

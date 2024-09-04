@@ -37,6 +37,14 @@ export default [
             action: 'read',
             contentClass: 'bg-f5f5f5'
         }
+    },
+    {
+        path: '/business',
+        name: 'business',
+        component: () => import('@/views/system/business/index.vue'),
+        meta: {
+            resource: 'business'
+        }
     }
     // {
     //     path: '/printer',
