@@ -2,17 +2,38 @@
     <div>
         <SubTitle :title="$t('serviceSetup')" class="mb-2"></SubTitle>
         <b-row>
-            <b-col lg="6" md="12" sm="12" class="d-flex">
-                <div>
-                    <div class="label pl-28">{{ $t('payFirstSetting') }}</div>
-                    <div class="tips pl-28">{{ $t('payFirstSettingTips') }}</div>
+            <b-col lg="6" md="12" sm="12">
+                <div class="d-flex align-items-center">
+                    <div class="label pl-28 mr-36">{{ $t('payFirstSetting') }}</div>
+                    <b-form-checkbox v-model="payFirstEnable" name="check-button" switch inline></b-form-checkbox>
                 </div>
-                <b-form-checkbox v-model="payFirstEnable" name="check-button" switch inline></b-form-checkbox>
+                <div class="d-flex align-items-center mt-12">
+                    <div class="tips pl-28 mr-36">{{ $t('compatibleOrderingMode') }}</div>
+                    <b-form-checkbox v-model="payfirstManualOrderEnable" name="check-button" switch inline></b-form-checkbox>
+                </div>
             </b-col>
         </b-row>
-        <b-row class="mt-32">
+        <b-row class="mt-12">
             <b-col lg="6" md="12" sm="12" class="pl-28">
                 <b-form-checkbox-group v-model="checked" class="pl-12" :disabled="!payFirstEnable">
+                    <div v-for="item in checkOptions" :key="item.value" class="mt-12">
+                        <b-form-checkbox :value="item.value">{{ item.label }}</b-form-checkbox>
+                    </div>
+                </b-form-checkbox-group>
+            </b-col>
+        </b-row>
+        <b-row class="mt-40">
+            <b-col lg="6" md="12" sm="12" class="d-flex">
+                <div>
+                    <div class="label pl-28 mr-36">{{ $t('orderInfoPageSettings') }}</div>
+                    <div class="tips pl-28 mr-36">{{ $t('selectedOrderPageOrders') }}</div>
+                </div>
+                <b-form-checkbox v-model="orderEnterEnable" name="check-button" switch inline></b-form-checkbox>
+            </b-col>
+        </b-row>
+        <b-row class="mt-12">
+            <b-col lg="6" md="12" sm="12" class="pl-28">
+                <b-form-checkbox-group v-model="orderChecked" class="pl-12" :disabled="!orderEnterEnable">
                     <div v-for="item in checkOptions" :key="item.value" class="mt-12">
                         <b-form-checkbox :value="item.value">{{ item.label }}</b-form-checkbox>
                     </div>
@@ -35,18 +56,24 @@ export default {
     data() {
         return {
             payFirstEnable: false,
+            payfirstManualOrderEnable: false,
             //已被选中
             checked: [],
             checkOptions: [],
-            submitLoading: false
+            submitLoading: false,
+            //订单
+            orderEnterEnable: false,
+            orderChecked: []
         };
     },
     computed: {
         ...mapState('user', ['merchantDetail'])
     },
     watch: {
-        checked(newVal) {
-            console.log('=====nbewVAL', newVal);
+        payFirstEnable(newVal) {
+            if (!newVal) {
+                this.payfirstManualOrderEnable = false;
+            }
         }
     },
     created() {
@@ -62,10 +89,20 @@ export default {
             };
             merchantPosSettingPayFirst(params).then((res) => {
                 let payFirstSetting = res.payFirstSetting ? JSON.parse(res.payFirstSetting) : res.payFirstSetting;
+                let orderEnterSetting = res.orderEnterSetting ? JSON.parse(res.orderEnterSetting) : res.orderEnterSetting;
                 this.payFirstEnable = res.payFirstEnable === 1;
+                this.payfirstManualOrderEnable = res.payfirstManualOrderEnable === 1;
+                this.orderEnterEnable = res.orderEnterEnable === 1;
                 for (let key in payFirstSetting) {
                     if (payFirstSetting[key]) {
                         this.checked.push(key);
+                    }
+                }
+                //订单
+                console.log('orderEnterSetting====', orderEnterSetting);
+                for (let key in orderEnterSetting) {
+                    if (orderEnterSetting[key]) {
+                        this.orderChecked.push(key);
                     }
                 }
             });
@@ -76,13 +113,18 @@ export default {
             }
             this.submitLoading = true;
             let payFirstSetting = {};
+            let orderEnterSetting = {};
             this.checkOptions.map((item) => {
                 payFirstSetting[item.value] = this.checked.includes(item.value);
+                orderEnterSetting[item.value] = this.orderChecked.includes(item.value);
             });
             let data = {
                 merchantId: this.merchantDetail.merchantId,
                 payFirstEnable: this.payFirstEnable ? 1 : 0,
-                payFirstSetting: JSON.stringify(payFirstSetting)
+                payFirstSetting: JSON.stringify(payFirstSetting),
+                payfirstManualOrderEnable: this.payfirstManualOrderEnable ? 1 : 0,
+                orderEnterEnable: this.orderEnterEnable ? 1 : 0,
+                orderEnterSetting: JSON.stringify(orderEnterSetting)
             };
 
             saveMerchantPosSettingPayFirst(data)
@@ -104,7 +146,7 @@ export default {
     font-weight: bolder;
 }
 .tips {
-    font-size: 14px;
+    font-size: 15px;
     margin-top: 10px;
 }
 </style>
