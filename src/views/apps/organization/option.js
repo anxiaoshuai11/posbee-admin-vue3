@@ -1,12 +1,12 @@
 export function getMarketing() {
     const list = [
-        {
-            id: 1,
-            label: 'brandCtrl',
-            remark: 'brandCtrlLabel',
-            name: 'brandCtrl',
-            path: ''
-        },
+        // {
+        //     id: 1,
+        //     label: 'brandCtrl',
+        //     remark: 'brandCtrlLabel',
+        //     name: 'brandCtrl',
+        //     path: ''
+        // },
         {
             id: 2,
             label: 'merchantCtrl',
