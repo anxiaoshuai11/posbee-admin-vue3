@@ -93,15 +93,19 @@ export default {
             { key: 'customer_num', text: this.$t('numberOfGuests'), value: 'xxx' },
             //提醒时间
             { key: 'time', text: this.$t('reminderTime'), isTime: true, value: 'xxxx-xx-xx xx:xx' },
-            //收货人
-            { key: 'consignee', text: this.$t('consignee'), value: 'xxx' },
+            //收货人(客户名称)
+            { key: 'consignee', text: this.$t('customerName'), value: 'xxx' },
             //餐厅地址
             { key: 'merchant_address', text: this.$t('restaurantAddress'), value: 'xxx' },
             //门店电话
             { key: 'merchant_phone', text: this.$t('storePhone'), value: 'xxxxxxx' },
             //取餐号/桌号
-            { key: 'merchant_table_number', text: this.$t('orderPickupVariable'), value: 'xxx' },
-            { key: 'restaurant_name', text: this.$t('restaurantName'), value: 'xxx' }
+            { key: 'merchant_table_number', text: this.$t('orderNumber'), value: 'xxx' },
+            { key: 'restaurant_name', text: this.$t('restaurantName'), value: 'xxx' },
+            //点餐地址
+            { key: 'online_url', text: this.$t('orderReceiptLink'), value: 'https://xxxxx' },
+            //订单号
+            { key: 'order_number', text: this.$t('orderNumber'), value: 'xxxxxxxxx' }
         ];
         return {
             switchChecked: false,

@@ -8,7 +8,7 @@
             :defaultSwitch="orderSuccessSwitch"
             :defaultHTML="SMSsetting.confirmSmsContent"
             :title="$t('template.orderSuccess')"
-            :defaultVariable="['merchant_name', 'consignee']"
+            :defaultVariable="['merchant_name', 'consignee', 'online_url']"
             @saveBtn="(val) => saveBtn(val, 'orderSuccess')"
             @switchChange="(val) => switchChange(val, 'orderSuccess')"
         ></SmsTemplate>
@@ -20,7 +20,7 @@
             :defaultSwitch="orderReadySwitch"
             :defaultHTML="SMSsetting.pickupReadySmsContent"
             :title="$t('template.orderReady')"
-            :defaultVariable="['merchant_name', 'consignee']"
+            :defaultVariable="['merchant_name', 'consignee', 'order_number']"
             @saveBtn="(val) => saveBtn(val, 'orderReady')"
             @switchChange="(val) => switchChange(val, 'orderReady')"
         ></SmsTemplate>
