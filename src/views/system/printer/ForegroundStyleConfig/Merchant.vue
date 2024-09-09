@@ -12,12 +12,13 @@
                             {{ item.label }}
                         </b-form-checkbox>
                     </div>
-                    <div class="d-flex flex-wrap">
+                    <b-form-checkbox v-model="orderShowPart" @change="orderSetFunc">{{ $t('orderInformation') }}</b-form-checkbox>
+                    <!-- <div class="d-flex flex-wrap">
                         <b-form-checkbox class="mr-40 mb-20" v-model="otherChecked" v-for="(item, index) in merchantOther_1" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
                     </div>
                     <div class="d-flex flex-wrap">
                         <b-form-checkbox class="mr-40 mb-20" v-model="otherChecked" v-for="(item, index) in merchantOther_2" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
-                    </div>
+                    </div> -->
                     <div class="d-flex align-items-center pt-20">
                         <span class="mr-20">{{ $t('topBlank') }}</span>
                         <v-select
@@ -39,7 +40,7 @@
 
 <script>
 import { mapState } from 'vuex';
-import CollapseHeader from './CollapseHeader';
+import CollapseHeader from '../components/CollapseHeader';
 import { storeInfoOptions, merchantOther_1, merchantOther_2, blankOptions } from '@/dictionary/printer';
 export default {
     components: {
@@ -61,7 +62,8 @@ export default {
             //顶部留白
             topBlank: this.blankOptions[0],
             contraction: true,
-            defaultVisible: true
+            defaultVisible: true,
+            orderShowPart: true
         };
     },
     computed: {
@@ -127,6 +129,7 @@ export default {
                     }
                 }
                 this.otherChecked = check;
+                this.orderShowPart = ticketConfig.order.showPart;
             }
             //全部不勾选默认折叠
             if (!this.storeInfo.length && !this.otherChecked?.length) {
@@ -164,6 +167,11 @@ export default {
         topBlankFun(val) {
             this.$bus.$emit('updateTicketConfig', 'merchant', {
                 topBlank: val.value
+            });
+        },
+        orderSetFunc() {
+            this.$bus.$emit('updateTicketConfig', 'order', {
+                showPart: this.orderShowPart
             });
         }
     }

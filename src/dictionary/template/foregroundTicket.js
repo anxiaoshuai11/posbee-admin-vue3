@@ -20,7 +20,8 @@ export function foregroundTicket() {
             default_size_1_0: 16,
             default_size_2_0: 28,
             slider_0: 50,
-            topBlank: 0
+            topBlank: 0,
+            lineSpacing: 3
         },
         order: {
             type: 'order',
@@ -37,7 +38,8 @@ export function foregroundTicket() {
             default_size_1_0: 16,
             default_size_2_0: 28,
 
-            slider_0: 50
+            slider_0: 50,
+            lineSpacing: 3
         },
         user: {
             type: 'user',
@@ -51,7 +53,8 @@ export function foregroundTicket() {
             default_size_1_0: 20,
             size_2_0: 24,
             default_size_2_0: 24,
-            slider_0: 50
+            slider_0: 50,
+            lineSpacing: 3
         },
         meal: {
             type: 'meal',
@@ -72,14 +75,16 @@ export function foregroundTicket() {
             default_size_2_0: 20,
 
             slider_0: 50,
-            slider_note_0: 50
+            slider_note_0: 50,
+            lineSpacing: 3
         },
         note: {
             type: 'note',
             orderNote: true,
             size_1_0: 20,
             default_size_1_0: 20,
-            slider_0: 50
+            slider_0: 50,
+            lineSpacing: 3
         },
         expense: {
             type: 'expense',
@@ -102,38 +107,54 @@ export function foregroundTicket() {
             default_size_1_0: 16,
             default_size_2_0: 20,
 
-            slider_0: 50
+            slider_0: 50,
+            lineSpacing: 3
         },
         pay: {
             type: 'pay',
             showPart: true,
-            orderSn: true,
             payStatus: true,
             payType: true,
-            barCode: true,
-
+            tipSuggestions: true,
+            //兼容v3.1.28之前的版本
+            orderSn: true,
             size_1_0: 16,
+            size_2_0: 20,
             default_size_1_0: 16,
-            slider_0: 50
+            default_size_2_0: 20,
+            slider_0: 50,
+            lineSpacing: 3
         },
         footer: {
             type: 'footer',
+            //底部图片
             ticketImage: true,
+            //底部图片文案
             imageInstructions: null,
             imageUrl: null,
+            //底部描述
             bottomText: true,
             bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
 
             printerTime: true,
             printerName: true,
 
+            customerCopy: true,
+            merchantCopy: false,
+            checkOut: true,
+            orderSn: true,
+            barCode: false,
+
             size_1_0: 16,
             size_2_0: 20,
+            size_3_0: 14,
             default_size_1_0: 16,
             default_size_2_0: 20,
+            default_size_3_0: 14,
 
             bottomBlank: 0,
-            slider_0: 50
+            slider_0: 50,
+            lineSpacing: 3
         }
     };
 }

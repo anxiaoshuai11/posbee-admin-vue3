@@ -1,15 +1,15 @@
 <template>
-    <PSidebar style="background-color: #ffffff" :visible.sync="visible" :title="sliderTitle" :confirm-button-text="confirmButtonText" @confirm="submitFun" @containerClick="clickSidebarElementFun">
-        <b-row class="d-flex justify-content-center mt-12">
-            <b-col lg="10" md="10" sm="12">
-                <Tab :tabArr.sync="tabArr" removePaddingX :activeIndex.sync="activeIndex"></Tab>
-                <b-row class="mt-40">
-                    <b-col lg="8" md="12" sm="12" class="pr-10vw" v-show="activeIndex !== 2">
+    <PSidebar style="background-color: #f2f2f2" :visible.sync="visible" :title="sliderTitle" :confirm-button-text="confirmButtonText" @confirm="submitFun">
+        <b-row class="d-flex justify-content-center mt-12 h-100 mr-20">
+            <b-col lg="5" md="10" sm="12" @click="$refs.Ticket.clickContainerElement()" v-show="[0, 1].includes(activeIndex)">
+                <Ticket ref="Ticket" class="mx-auto"></Ticket>
+            </b-col>
+            <b-col lg="7" md="10" sm="12" class="config-options">
+                <Tab :tabArr.sync="tabArr" removePaddingX :activeIndex.sync="activeIndex" class="mt-12"></Tab>
+                <b-row class="mt-12">
+                    <b-col lg="12" md="12" sm="12" class="px-40" v-show="activeIndex !== 2">
                         <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
-                    </b-col>
-                    <b-col lg="4" md="12" sm="12" v-show="activeIndex === 0 || activeIndex === 1">
-                        <Ticket ref="Ticket"></Ticket>
                     </b-col>
                     <b-col lg="12" md="12" sm="12" v-show="activeIndex === 2">
                         <MealSelect ref="MealSelect"></MealSelect>
@@ -29,20 +29,20 @@
 <script>
 import BaseSetting from '../BaseSetting';
 import StyleConfig from './StyleConfig';
-import MealSelect from '../MealSelect';
 import ChargingSelect from '../ChargingSelect';
 import Ticket from './Ticket';
 import { printing_update } from '@/api/modules/printer';
 import { printerPopup } from '@/mixins/printer/printerPopup';
 import { mapState } from 'vuex';
+import MealSelect from '../MealSelect';
 
 export default {
     components: {
         BaseSetting,
         StyleConfig,
-        MealSelect,
         ChargingSelect,
-        Ticket
+        Ticket,
+        MealSelect
     },
     mixins: [printerPopup],
     data() {
@@ -52,7 +52,6 @@ export default {
             tabArr: [
                 { text: this.$t('baseConfigure') },
                 { text: this.$t('styleCongigure') }
-                // { text: this.$t('mealSelection')},
                 // { text: this.$t('dosingSelection')}
             ],
             isCreate: false
@@ -104,9 +103,6 @@ export default {
                     });
                 });
             });
-        },
-        clickSidebarElementFun() {
-            this.$refs['Ticket']?.clickContainerElement();
         }
     }
 };
@@ -116,5 +112,8 @@ export default {
 .pr-10vw {
     padding-right: 10vw;
     box-sizing: border-box;
+}
+.config-options {
+    background-color: #ffffff;
 }
 </style>

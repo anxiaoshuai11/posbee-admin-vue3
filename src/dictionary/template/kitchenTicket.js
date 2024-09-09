@@ -7,6 +7,7 @@ export function kitchenTicket() {
         },
         merchant: {
             type: 'merchant',
+            //是否显示门店信息
             showPart: false,
             logo: false,
             name: false,
@@ -17,7 +18,8 @@ export function kitchenTicket() {
             default_size_1_0: 16,
             default_size_2_0: 28,
             slider_0: 50,
-            topBlank: 0
+            topBlank: 0,
+            lineSpacing: 3
         },
         order: {
             type: 'order',
@@ -27,12 +29,15 @@ export function kitchenTicket() {
             orderType: true,
             channel: true,
             createTime: true,
+
             size_1_0: 16,
             size_2_0: 28,
 
             default_size_1_0: 16,
             default_size_2_0: 28,
-            slider_0: 50
+
+            slider_0: 50,
+            lineSpacing: 3
         },
         user: {
             type: 'user',
@@ -46,7 +51,8 @@ export function kitchenTicket() {
             default_size_1_0: 20,
             size_2_0: 24,
             default_size_2_0: 24,
-            slider_0: 50
+            slider_0: 50,
+            lineSpacing: 3
         },
         meal: {
             type: 'meal',
@@ -55,8 +61,9 @@ export function kitchenTicket() {
             mealName: true,
             mealPrice: false,
             note: true,
-            partingLine: false,
+            partingLine: true,
             sortList: ['note', 'modifier'],
+
             size_1_0: 16,
             size_2_0: 20,
             note_size: 16,
@@ -66,14 +73,16 @@ export function kitchenTicket() {
             default_size_2_0: 20,
 
             slider_0: 50,
-            slider_note_0: 50
+            slider_note_0: 50,
+            lineSpacing: 3
         },
         note: {
             type: 'note',
             orderNote: true,
             size_1_0: 20,
             default_size_1_0: 20,
-            slider_0: 50
+            slider_0: 50,
+            lineSpacing: 3
         },
         expense: {
             type: 'expense',
@@ -96,37 +105,65 @@ export function kitchenTicket() {
             default_size_1_0: 16,
             default_size_2_0: 20,
 
-            slider_0: 50
+            slider_0: 50,
+            lineSpacing: 3
         },
         pay: {
             type: 'pay',
             showPart: false,
-            orderSn: false,
             payStatus: false,
             payType: false,
-            barCode: false,
-            size_1_0: 16,
-            default_size_1_0: 16,
-            slider_0: 50
-        },
-        footer: {
-            type: 'footer',
-            ticketImage: false,
-            imageInstructions: '扫描二维码下载App 官网地址：http://POSBEE.com',
-            imageUrl: null,
-            bottomText: false,
-            bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
-
-            printerTime: true,
-            printerName: false,
-            orderType: true,
-
+            tipSuggestions: false,
+            //兼容v3.1.28之前的版本
+            orderSn: false,
             size_1_0: 16,
             size_2_0: 20,
             default_size_1_0: 16,
             default_size_2_0: 20,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        footer: {
+            type: 'footer',
+            //底部图片
+            ticketImage: false,
+            //底部图片文案
+            imageInstructions: null,
+            imageUrl: null,
+            //底部描述
+            bottomText: false,
+            bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
+
+            printerTime: true,
+            //v3.1.28（20240902）版本之后，这个字段单独一个模块
+            printerName: true,
+
+            customerCopy: false,
+            merchantCopy: false,
+            checkOut: false,
+            orderSn: false,
+            barCode: false,
+            //后厨多一个就餐方式
+            orderType: true,
+
+            size_1_0: 16,
+            size_2_0: 20,
+            size_3_0: 14,
+            default_size_1_0: 16,
+            default_size_2_0: 20,
+            default_size_3_0: 14,
 
             bottomBlank: 0,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //方案名称
+        printName: {
+            type: 'printName',
+            showPart: true,
+            size_1_0: 20,
+            default_size_1_0: 20,
+            lineSpacing: 3,
             slider_0: 50
         }
     };

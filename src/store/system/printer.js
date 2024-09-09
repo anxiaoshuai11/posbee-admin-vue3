@@ -19,7 +19,15 @@ export default {
         //当前编辑弹窗默认的activeIndex
         defaultActiveIndex: 0,
         //小票的就餐方式多语言
-        orderTypeLanguage: {}
+        orderTypeLanguage: {},
+        //当前选中的小票语言列表
+        ticketLanguage: [],
+        //当前设置小票样式的语言
+        language: null,
+        //小票字号的滑块
+        sliderValue: 50,
+        //行间距
+        lineSpacing: 3
     },
     getters: {},
     mutations: {
@@ -47,6 +55,18 @@ export default {
         },
         ORDER_TYPE_LANGUAGE(state, orderTypeLanguage) {
             state.orderTypeLanguage = orderTypeLanguage;
+        },
+        SET_TICKET_LANGUAGE(state, ticketLanguage) {
+            state.ticketLanguage = ticketLanguage;
+        },
+        SET_LANGUAGE(state, language) {
+            state.language = language;
+        },
+        SET_SLIDER_VALUE(state, sliderValue) {
+            state.sliderValue = sliderValue;
+        },
+        SET_LINE_SPACING(state, lineSpacing) {
+            state.lineSpacing = lineSpacing;
         }
     },
     actions: {
@@ -83,10 +103,15 @@ export default {
 
                     for (let type in defaultOptions) {
                         let curOption = defaultOptions[type];
-                        for (let key in curOption) {
-                            //判断如果方案不是最新的缺少字段，则进行补充缺少的字段
-                            if (!res.ticketConfig[type].hasOwnProperty(key) && defaultOptions[type]?.hasOwnProperty(key)) {
-                                res.ticketConfig[type][key] = defaultOptions[type][key];
+                        //判断是否有这个模块，没有的话则新增
+                        if (!res.ticketConfig.hasOwnProperty(type)) {
+                            res.ticketConfig[type] = defaultOptions[type];
+                        } else {
+                            for (let key in curOption) {
+                                //判断如果方案不是最新的缺少字段，则进行补充缺少的字段
+                                if (!res.ticketConfig[type]?.hasOwnProperty(key) && defaultOptions[type]?.hasOwnProperty(key)) {
+                                    res.ticketConfig[type][key] = defaultOptions[type][key];
+                                }
                             }
                         }
                     }

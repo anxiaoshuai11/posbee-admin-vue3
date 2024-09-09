@@ -15,17 +15,19 @@ export const receiptList = [
 ];
 //方案名称
 export const typeOption = [
-    { label: i18n.t('onstagePrintePlan'), value: 1 },
-    { label: i18n.t('kitchPrintePlan'), value: 2 },
-    { label: i18n.t('tagPrintePlan'), value: 3 }
+    { label: i18n.t('orderTicket'), value: 1 },
+    { label: i18n.t('kitchenTicket'), value: 2 },
+    { label: i18n.t('labelReceipt'), value: 3 }
+    // { label: '交易小票', value: 4 }
 ];
 
 //就餐方式
 export const diningStyleOption = [
-    { label: i18n.t('delivery'), value: 2 },
+    { label: i18n.t('delivery_2'), value: 2 },
     { label: i18n.t('pickup'), value: 3 },
     { label: i18n.t('carPickUp'), value: 4 },
-    { label: i18n.t('dine'), value: 1 }
+    { label: i18n.t('dine'), value: 1 },
+    { label: i18n.t('walkIn'), value: 12 }
 ];
 //提示音
 export const cueToneOption = [
@@ -74,6 +76,7 @@ export const blankOptions = [
     { label: i18n.t('9line'), value: 9 },
     { label: i18n.t('10line'), value: 10 }
 ];
+
 //联系人信息
 export const userOptions = [
     { label: i18n.t('contactPeople'), value: 'userName' },
@@ -88,14 +91,14 @@ export const mealOptions = [
     { label: i18n.t('mealName'), value: 'mealName' },
     { label: i18n.t('mealsPrices'), value: 'mealPrice' },
     { label: i18n.t('itemNotes'), value: 'note' },
-    { label: i18n.t('divingLine'), value: 'partingLine' }
+    { label: i18n.t('divingLine'), value: 'partingLine' },
+    { label: i18n.t('orderNotes'), value: 'orderNote' }
 ];
 //订单信息
 export const orderOptions = [
     { label: i18n.t('orderNumber'), value: 'orderSn' },
-    { label: i18n.t('paymentStatus'), value: 'payStatus' },
-    { label: i18n.t('paymentMethods'), value: 'payType' },
-    { label: i18n.t('orderNotes'), value: 'orderNote' }
+    { label: i18n.t('payStatus'), value: 'payStatus' },
+    { label: i18n.t('paymentMethods'), value: 'payType' }
 ];
 //价格信息
 export const priceOptions = [
@@ -112,8 +115,10 @@ export const priceOptions = [
     { label: i18n.t('total'), value: 'subTotal' },
     { label: i18n.t('cardCashPrice'), value: 'cardCashPrice' }
 ];
-//订单条形码
+// 订单条形码
 export const barCodeOptions = [{ label: i18n.t('orderBarcode'), value: 'barCode' }];
+// 交易及小费信息
+export const tipsOptions = [{ label: i18n.t('tipSuggestions'), value: 'tipSuggestions' }];
 //餐品价格为0
 export const hideMealPriceOption = [
     { label: i18n.t('notHideMeals'), value: true },
