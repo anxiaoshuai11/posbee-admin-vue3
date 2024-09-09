@@ -80,11 +80,11 @@
     </div>
 </template>
 <script>
-import ActionModal from '@/views/system/printer/components/ActionModal.vue';
-import TagPopup from '@/views/system/printer/components/TagPopup/index.vue';
-import Search from '@/views/system/printer/components/Search.vue';
-import KitchenPopup from '@/views/system/printer/components/KitchenPopup/index.vue';
-import ForegroundPopup from '@/views/system/printer/components/ForegroundPopup/index.vue';
+import ActionModal from '@/views/system/printer/ActionModal.vue';
+import TagPopup from '@/views/system/printer/TagPopup/index.vue';
+import Search from '@/views/system/printer/Search.vue';
+import KitchenPopup from '@/views/system/printer/KitchenPopup/index.vue';
+import ForegroundPopup from '@/views/system/printer/ForegroundPopup/index.vue';
 import { diningStyleOption, typeOption } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 import { printing_copy_new, printing_list, printing_remove, printing_unbind } from '@/api/modules/printer';

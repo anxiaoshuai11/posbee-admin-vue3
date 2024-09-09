@@ -14,11 +14,17 @@
                     <PUpload class="mt-20" :limit="1" :fileList.sync="fileList" cropper folder="product" :cropperOptions="cropperOptions" />
                     <b-form-checkbox class="mt-40" v-model="bottomTextObj.checked">{{ $t('bottomCopyWriting') }}</b-form-checkbox>
                     <b-form-textarea class="mt-20" v-model="bottomTextObj.instructions" :placeholder="$t('placeholder.copyWritingContent')" rows="4" maxlength="300" />
+                    <div class="d-flex flex-wrap">
+                        <b-form-checkbox class="mr-40 mt-40" value="barCode" v-model="footerChecked">{{ $t('orderBarcode') }}</b-form-checkbox>
+                        <b-form-checkbox class="mr-40 mt-40" value="orderSn" v-model="footerChecked">{{ $t('orderNumber') }}</b-form-checkbox>
+                        <b-form-checkbox class="mr-40 mt-40" value="payStatus" v-model="footerChecked">{{ $t('payStatus') }}</b-form-checkbox>
+                        <b-form-checkbox class="mr-40 mt-40" value="checkOut" v-model="footerChecked">{{ $t('checkOut') }}</b-form-checkbox>
+                    </div>
                     <div class="d-flex mt-40">
                         <b-form-checkbox class="mr-20" v-if="schemeDetail.type === 2" v-model="printed.orderType">{{ $t('eatWay') }}</b-form-checkbox>
                         <b-form-checkbox v-model="printed.printerTime">{{ $t('printTime') }}</b-form-checkbox>
-                        <b-form-checkbox class="ml-20" v-model="printed.printerName">{{ $t('printerName') }}</b-form-checkbox>
                     </div>
+                    <b-form-checkbox class="mt-32" v-model="printerName">{{ $t('printerName') }}</b-form-checkbox>
                     <div class="d-flex align-items-center pt-20">
                         <span class="mr-20">{{ $t('bottomBlank') }}</span>
                         <v-select
@@ -38,15 +44,21 @@
 </template>
 
 <script>
-import CollapseHeader from './CollapseHeader';
-import { blankOptions } from '@/dictionary/printer';
+import CollapseHeader from '../components/CollapseHeader';
+import { orderOptions, barCodeOptions, blankOptions } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 export default {
     components: {
         CollapseHeader
     },
     data() {
+        this.orderOptions = orderOptions;
         this.blankOptions = blankOptions;
+        this.barCodeOptions = barCodeOptions;
+        //默认选中的值
+        this.defaultOrder = orderOptions.map((item) => item.value);
+        this.defaultBarCode = barCodeOptions.map((item) => item.value);
+        this.defaultFooterCheckList = ['barCode', 'orderSn', 'payStatus', 'checkOut'];
         return {
             contraction: true,
             defaultVisible: true,
@@ -65,11 +77,13 @@ export default {
             printed: {
                 //打印时间
                 printerTime: true,
-                //打印机名称
-                printerName: true,
                 //就餐方式
                 orderType: true
             },
+            //打印机名称
+            printerName: true,
+            // 底部相关控制
+            footerChecked: [],
             //底部留白
             bottomBlank: this.blankOptions[0],
             cropperOptions: {
@@ -108,8 +122,6 @@ export default {
                 this.printed = {
                     //打印时间
                     printerTime: footer.printerTime,
-                    //打印机名称
-                    printerName: footer.printerName,
                     //就餐方式
                     orderType
                 };
@@ -119,6 +131,7 @@ export default {
             const { receiptImageObj, bottomTextObj, printed } = this;
             let visible = true;
             if (newVal.type === 1) {
+                this.footerChecked = JSON.parse(JSON.stringify(this.defaultFooterCheckList));
                 if (printed.printerName || printed.printerTime) {
                     visible = false;
                 }
@@ -134,6 +147,50 @@ export default {
                 this.contraction = false;
                 this.defaultVisible = false;
             }
+            if (ticketConfig.footer?.checkOut) {
+                if (!this.footerChecked.includes('checkOut')) {
+                    this.footerChecked.push('checkOut');
+                }
+            } else {
+                this.footerChecked = this.footerChecked.filter((val) => val !== 'checkOut');
+            }
+            //条形码数据
+            if (ticketConfig.footer?.barCode) {
+                if (!this.footerChecked.includes('barCode')) {
+                    this.footerChecked.push('barCode');
+                }
+            } else {
+                this.footerChecked = this.footerChecked.filter((val) => val !== 'barCode');
+            }
+            //订单号
+            if (ticketConfig.footer?.orderSn) {
+                if (!this.footerChecked.includes('orderSn')) {
+                    this.footerChecked.push('orderSn');
+                }
+            } else {
+                this.footerChecked = this.footerChecked.filter((val) => val !== 'orderSn');
+            }
+            if (ticketConfig.pay?.payStatus) {
+                if (!this.footerChecked.includes('payStatus')) {
+                    this.footerChecked.push('payStatus');
+                }
+            } else {
+                this.footerChecked = this.footerChecked.filter((val) => val !== 'payStatus');
+            }
+        },
+        footerChecked(newVal) {
+            //将页脚选项配置分发到各个模块
+            this.defaultFooterCheckList.map((key) => {
+                if (['payStatus'].includes(key)) {
+                    this.$bus.$emit('updateTicketConfig', 'pay', {
+                        [key]: newVal.includes(key)
+                    });
+                } else if (['customerCopy', 'merchantCopy', 'barCode', 'orderSn', 'checkOut'].includes(key)) {
+                    this.$bus.$emit('updateTicketConfig', 'footer', {
+                        [key]: newVal.includes(key)
+                    });
+                }
+            });
         },
         fileList(newVal) {
             this.receiptImageObj.imageUrl = newVal.length ? newVal[0].url : '';
@@ -181,6 +238,11 @@ export default {
         bottomBlank(newVal) {
             this.$bus.$emit('updateTicketConfig', 'footer', {
                 bottomBlank: newVal.value
+            });
+        },
+        printerName(newVal) {
+            this.$bus.$emit('updateTicketConfig', 'printName', {
+                showPart: newVal
             });
         }
     },
