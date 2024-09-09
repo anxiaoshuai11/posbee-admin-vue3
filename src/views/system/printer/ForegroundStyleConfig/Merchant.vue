@@ -91,7 +91,6 @@ export default {
                 obj[key] = newVal.includes(key);
             });
             this.$bus.$emit('updateTicketConfig', 'order', {
-                showPart: newVal.length !== 0,
                 ...obj
             });
         },
