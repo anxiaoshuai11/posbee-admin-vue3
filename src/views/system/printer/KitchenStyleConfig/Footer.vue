@@ -78,7 +78,8 @@ export default {
                 //打印时间
                 printerTime: true,
                 //就餐方式
-                orderType: true
+                orderType: true,
+                printerName: true
             },
             //打印机名称
             printerName: true,
@@ -123,9 +124,13 @@ export default {
                     //打印时间
                     printerTime: footer.printerTime,
                     //就餐方式
-                    orderType
+                    orderType,
+                    printerName: ticketConfig.printName.showPart
                 };
                 this.bottomBlank = this.blankOptions.find((item) => item.value === footer.bottomBlank);
+            }
+            if (ticketConfig.printName?.type) {
+                this.printerName = ticketConfig.printName.showPart;
             }
             //判断是否需要折叠
             const { receiptImageObj, bottomTextObj, printed } = this;
@@ -241,8 +246,12 @@ export default {
             });
         },
         printerName(newVal) {
+            this.printed.printerName = newVal;
             this.$bus.$emit('updateTicketConfig', 'printName', {
                 showPart: newVal
+            });
+            this.$bus.$emit('updateTicketConfig', 'footer', {
+                printerName: newVal
             });
         }
     },
