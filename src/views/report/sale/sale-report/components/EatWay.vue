@@ -38,7 +38,7 @@ export default {
             tableData: [],
             tableColumns: [
                 {
-                    key: 'mealType',
+                    key: 'orderTypeName',
                     label: this.$t('project')
                 },
                 {
