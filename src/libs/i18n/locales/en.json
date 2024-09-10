@@ -1705,8 +1705,6 @@
     "payStatus": "Payment Status",
     "tableAndDeliveryNumber": "Pickup Number/Table Number",
     "viewHours": "View hours",
-    "statusOpen": "OPEN",
-    "statusClose": "CLOSED",
     "joinMerchantYet": "You Have Joined the Following Stores",
     "accountInPos": "This account can log in at store POS terminals.",
     "hasOrNoMerchant": "Don't have a store?",
@@ -1714,9 +1712,9 @@
     "saveAndEnterMerchant": "Save and Enter Store",
     "restaurantName": "Restaurant Name",
     "posRemark": "Provide POS Ordering Switch, SMS, and Other Related Settings.",
-    "orderTicket": "Order receipt",
-    "kitchenTicket": "Kitchen receipt",
-    "labelReceipt": "Label receipt",
+    "orderTicket": "Receipt Printer",
+    "kitchenTicket": "Kitchen Printer",
+    "labelReceipt": "Label Printer",
     "delivery_2": "Delivery",
     "fontSizeAdjustment": "Font size adjustment",
     "lineSpacing": "Line spacing",
@@ -1766,12 +1764,12 @@
     "orderReport": "Order Report",
     "cardEquipReport": "Card Device Report",
     "cashReport": "Cash Report",
-    "unPaidReport": "",
+    "unPaidReport": "Unpaid Report",
     "totalAccount": "Discounts",
     "netSales": "Net Sales",
     "netSalesTips": "Net Sales: The total actual sales amount of items during the reporting period, after deducting discounts and refunds, excluding tips, taxes, and other additional fees.",
     "reallyAmount": "Amount Collected",
-    "name": "",
+    "name": "Name",
     "orderCount": "Closed Orders",
     "count": "Quantity",
     "accountAmount": "Discounts",
@@ -1781,6 +1779,8 @@
     "abountRefunding": "Including Refunds",
     "GrantuityTips": "Total amount of all automatically collected service fees in the orders within the reporting period, excluding refunded portions.",
     "strokeCount": "Count",
+    "arriveShopCardFee": "In-Store Credit Fees",
+    "onlineCardFee": "Online Credit Fees",
     "packageFee": "Packaging Fee",
     "SentFee": "Delivery Fee",
     "serviceFee": "Service Charge",
@@ -2017,16 +2017,9 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
+    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
+    "recoverbusiness": { "tipText": "Need to resume business manually" },
+    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2036,15 +2029,7 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
-    }
+    "newOrderNotification": { "title": "New order notification" },
+    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
+    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." }
 }

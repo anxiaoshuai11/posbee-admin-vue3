@@ -1705,8 +1705,6 @@
     "payStatus": "付款状态",
     "tableAndDeliveryNumber": "取餐号/桌号",
     "viewHours": "查看时间",
-    "statusOpen": "",
-    "statusClose": "",
     "joinMerchantYet": "您已加入门店",
     "accountInPos": "本账号可在门店POS终端登录",
     "hasOrNoMerchant": "还没有门店？",
@@ -1766,7 +1764,7 @@
     "orderReport": "订单报表",
     "cardEquipReport": "刷卡设备报表",
     "cashReport": "现金报表",
-    "unPaidReport": "未付款报表",
+    "unPaidReport": "未支付报表",
     "totalAccount": "总折扣",
     "netSales": "净销售额",
     "netSalesTips": "统计时间内，订单中餐品的实际销售总金额（扣除折扣、退款），不包含小费、税等其他费用。",
@@ -1781,6 +1779,8 @@
     "abountRefunding": "含退款中",
     "GrantuityTips": "统计时间内，订单中所有自动收取的服务费的合计，不含已退款部分。",
     "strokeCount": "笔数",
+    "arriveShopCardFee": "到店刷卡费",
+    "onlineCardFee": "线上刷卡费",
     "packageFee": "打包费",
     "SentFee": "配送费",
     "serviceFee": "服务费",
@@ -2017,16 +2017,9 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
+    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
+    "recoverbusiness": { "tipText": "需要手动恢复营业" },
+    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2036,15 +2029,7 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
-    }
+    "newOrderNotification": { "title": "新订单通知" },
+    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
+    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" }
 }
