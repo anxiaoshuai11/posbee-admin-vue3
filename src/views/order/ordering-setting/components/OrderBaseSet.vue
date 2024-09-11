@@ -4,7 +4,7 @@
         <div class="default-card p-40 p-sm-32 p-xs-28">
             <validation-observer #default="{ invalid }">
                 <LineTitle :title="$t('estimatedPickupTime')"></LineTitle>
-                <validation-provider #default="{ errors }" vid="estimatesTime" :name="$t('estimatesTime')" rules="required|positive|integer">
+                <validation-provider #default="{ errors }" vid="estimatesTime" :name="$t('pickupTime')" rules="required|positive|integer">
                     <div>
                         <b-input-group :append="$t('minutes')" class="input-group-merge w-128 mt-2">
                             <!--时长-->
