@@ -63,7 +63,7 @@
                                 @add="openSecondAddGroup(group.name, group.level, group.menuId)"
                                 @delete="deleteGroup(group.menuId, group.name)"
                                 :showRenameIcon="false"
-                                :showAddIcon="menuType === 1 || menuType === 3"
+                                :showAddIcon="false"
                             />
                         </div>
                     </div>
