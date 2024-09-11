@@ -99,8 +99,9 @@
             <small class="text-danger">{{ errors[0] }}</small>
         </validation-provider>
 
-        <b-row>
-            <div class="d-flex align-items-center mr-28 mt-32 pl-16" v-if="schemeType && schemeType.value === 1">
+        <!--去掉线上打印订单和图片模式开关-->
+        <b-row v-if="false">
+            <div class="d-flex align-items-center mr-28 mt-32 pl-16">
                 <div>{{ $t('printOrderOnline') }}</div>
                 <div id="online-print-order-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox class="ml-20" checked="true" name="online-order" switch inline v-model="orderOnlinePrinter" @change="orderOnlinePrinterChange"></b-form-checkbox>
@@ -116,34 +117,6 @@
                     <div>{{ $t('selectImgTips') }}</div>
                 </b-popover>
             </div>
-            <!--<div class="d-flex align-items-center mr-28 mt-32" v-if="schemeType && schemeType.value === 2">
-                <div>{{$t('singlePrinter')}}</div>
-                <div id="single-print-tip" class="popover-icon ml-8"></div>
-                <b-form-checkbox
-                        class="ml-20"
-                        v-model="singlePrint"
-                        switch
-                        inline
-                >
-                </b-form-checkbox>
-                <b-popover
-                        target="single-print-tip"
-                        triggers="hover"
-                        placement="top"
-                >
-                    <div>{{ $t('singlePrintTips') }}</div>
-                </b-popover>
-            </div>
-            <div class="d-flex align-items-center mr-28 mt-32" v-if="singlePrint && schemeType.value === 2">
-                <div>{{$t('onePortion')}}</div>
-                <b-form-checkbox
-                    class="ml-20"
-                    v-model="onePortion"
-                    switch
-                    inline
-                >
-                </b-form-checkbox>
-            </div>-->
         </b-row>
         <b-row v-if="schemeType && schemeType.value === 2">
             <div class="d-flex align-items-center pt-20">
@@ -195,14 +168,12 @@ export default {
             receiptIds: [1, 2],
             receiptOptions: [],
             //线上打印订单
-            orderOnlinePrinter: false,
+            orderOnlinePrinter: true,
             //图片模式
             pictureMode: true,
             //单品打印
-            // singlePrint: false,
             printSizeOptions: [],
             diningStyleDisabled: false,
-            // onePortion: false,
             printMethodObj: this.printMethodOption[0]
         };
     },
