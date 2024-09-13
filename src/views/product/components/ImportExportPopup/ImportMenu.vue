@@ -7,7 +7,7 @@
                         <PDragUpload ref="fileUpload" folder="uploadExcel/product" :fileList.sync="fileList" :limit="2" replace></PDragUpload>
                         <div class="mt-40">
                             <span class="color999">{{ $t('accordTempleteImport') }}</span>
-                            <a href="https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/20240724/Menu_template.xlsx">{{ $t('downExcelTemplete') }}</a>
+                            <a :href="downExcelAddress">{{ $t('downExcelTemplete') }}</a>
                         </div>
                         <b-button class="px-40 mt-90" variant="primary" :disabled="nextDisabled" @click="importAndGo">
                             {{ $t('importAndGo') }}
@@ -129,6 +129,13 @@ export default {
                 type: this.importType,
                 xlsUrl: this.xlsUrl
             };
+        },
+        downExcelAddress() {
+            if (process.env.VUE_APP_BASE_ENV !== 'production') {
+                return 'https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/test/Menu_template.xlsx';
+            } else {
+                return 'https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/Menu_template.xlsx';
+            }
         }
     },
     methods: {
