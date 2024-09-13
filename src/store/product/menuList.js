@@ -51,6 +51,8 @@ export default {
         menuDetail: {},
         //菜单支持的点餐渠道
         menuChannels: [],
+        //分组支持的点餐渠道
+        groupChannels: [],
         //菜单设置详情
         menuSetDetail: {},
         //父级分组名称
@@ -107,6 +109,9 @@ export default {
         },
         SET_MENU_CHANNELS(state, menuChannels) {
             state.menuChannels = menuChannels;
+        },
+        SET_GROUP_CHANNELS(state, groupChannels) {
+            state.groupChannels = groupChannels;
         },
         SET_MENU_SET_DETAIL(state, menuSetDetail) {
             state.menuSetDetail = menuSetDetail;

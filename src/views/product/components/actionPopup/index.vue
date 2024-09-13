@@ -67,7 +67,7 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('mealList', ['actionPopup', 'mealId']),
-        ...mapState('menuList', ['activeMenuId']),
+        ...mapState('menuList', ['activeGroupId']),
         popupTitle() {
             return this.actionPopup.id ? (!this.actionPopup.copy ? this.$t('editMeal') : this.$t('mealCopy')) : this.$t('addNewMeal');
         }
@@ -203,7 +203,7 @@ export default {
         },
         //菜单详情
         async getMenuDetail() {
-            await menu_detail(this.activeMenuId).then((res) => {
+            await menu_detail(this.activeGroupId).then((res) => {
                 this.channelList = res.channelList;
             });
         },

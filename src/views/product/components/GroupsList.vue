@@ -187,7 +187,6 @@ export default {
     },
     methods: {
         submit(form, type) {
-            console.log('this', form);
             if (type === 1) {
                 this.createGroup(form);
             } else if (type === 2) {
@@ -201,6 +200,7 @@ export default {
                 menuType: this.menuType, //1店内菜单 2店内菜单LH 3线上菜单 4线上LH
                 name: obj.name,
                 description: obj.description,
+                assMealMenu: obj.assMealMenu || null,
                 copyAllId: obj.copyAllId || null,
                 level: this.level,
                 pid: this.pid
@@ -225,6 +225,7 @@ export default {
                 menuId: this.menuId,
                 name: obj.name,
                 description: obj.description,
+                assMealMenu: obj.assMealMenu || null,
                 level: this.level
             };
             menu_others_update(params)
@@ -266,8 +267,8 @@ export default {
                 menuType: this.menuType,
                 merchantId: this.merchantDetail.merchantId
             };
-            const { name, description, menuId } = await menu_others_detail(params);
-            this.groupInfo = { name, description, menuId };
+            const { name, description, menuId, channelList, pid } = await menu_others_detail(params);
+            this.groupInfo = { name, description, menuId, channelList, pid };
         },
         //打开添加一级分组框
         openFirstAddGroup(level, pid) {
@@ -282,7 +283,7 @@ export default {
         },
         //打开添加二级分组框
         openSecondAddGroup(name, level, pid) {
-            this.groupInfo = {};
+            this.groupInfo = { pid };
             this.level = level + 1;
             this.pid = pid;
             this.popTitle = this.$t('addChildGroup');
@@ -327,9 +328,9 @@ export default {
             this.popTitle = this.$t('moveGroup');
         },
         //打开分组框
-        openAddGroup(group) {
+        async openAddGroup(group) {
             this.menuId = group.menuId;
-            this.groupDetail();
+            await this.groupDetail();
             this.$refs.addGroup.visible = true;
         },
         //重命名
