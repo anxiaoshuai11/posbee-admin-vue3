@@ -93,6 +93,7 @@ export default {
         };
     },
     computed: {
+        ...mapState('app', ['third']),
         ...mapState('user', ['merchantDetail']),
         ...mapState('menuList', ['menuType', 'parentGroupName', 'activeMenuId']),
         //勾选的渠道ids，用于表单提交
@@ -120,7 +121,7 @@ export default {
                 if (newVal.menuId) {
                     const { channelList, ...form } = newVal;
                     this.form = form;
-                    const list1 = channelList.filter((item) => item.isChange);
+                    const list1 = channelList.filter((item) => item.isChange && !this.third.includes(item.changeChannelOrderingId));
                     this.selectedChannels = list1.map((item) => item.changeChannelOrderingId);
                     const list2 = channelList[2].child.filter((item) => item.isChange);
                     this.selectedWays = list2.map((item) => item.changeChannelOrderingId);
@@ -150,20 +151,22 @@ export default {
             if (res) {
                 this.loading = false;
                 let { channelList } = res;
-                this.channelArr = channelList.map((item) => {
-                    item.id = item.changeChannelOrderingId;
-                    if (!this.isZhLang) item.name = item.enName;
-                    return item;
-                });
+                this.channelArr = channelList
+                    .filter((item) => !this.third.includes(item.changeChannelOrderingId))
+                    .map((item) => {
+                        item.id = item.changeChannelOrderingId;
+                        if (!this.isZhLang) item.name = item.enName;
+                        return item;
+                    });
                 this.onlineWays = this.channelArr[2].child.map((item) => {
                     item.id = item.changeChannelOrderingId;
                     if (!this.isZhLang) item.name = item.enName;
                     return item;
                 });
                 if (!this.groupInfo.menuId) {
-                    const list1 = channelList.filter((item) => item.isChange);
+                    const list1 = this.channelArr.filter((item) => item.isChange);
                     this.selectedChannels = list1.map((item) => item.changeChannelOrderingId);
-                    const list2 = channelList[2].child.filter((item) => item.isChange);
+                    const list2 = this.channelArr[2].child.filter((item) => item.isChange);
                     this.selectedWays = list2.map((item) => item.changeChannelOrderingId);
                 }
             }
