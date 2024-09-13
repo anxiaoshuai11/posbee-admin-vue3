@@ -1093,7 +1093,7 @@
     "printNumberCopies": "Print Copies",
     "langIncludes": "Language (items, dining options)",
     "supportsToggleLang": "Selected language, long press to switch language position",
-    "printOrderOnline": "Print Online Order",
+    "printOrderOnline": "Automatically print online orders",
     "openOnlinePrinteTips": "Once the online order printing is activated, the associated printer(s) will be able to print the online orders.",
     "pictureMode": "Picture Mode",
     "selectImgTips": "If there are garbled characters or font size deformation when printing the receipt, you can choose picture mode.",

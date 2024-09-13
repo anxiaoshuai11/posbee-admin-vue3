@@ -100,7 +100,7 @@
         </validation-provider>
 
         <!--去掉线上打印订单和图片模式开关-->
-        <b-row v-if="false">
+        <b-row v-if="schemeType && schemeType.value === 1">
             <div class="d-flex align-items-center mr-28 mt-32 pl-16">
                 <div>{{ $t('printOrderOnline') }}</div>
                 <div id="online-print-order-tip" class="popover-icon ml-8"></div>
@@ -109,7 +109,7 @@
                     <div>{{ $t('openOnlinePrinteTips') }}</div>
                 </b-popover>
             </div>
-            <div class="d-flex align-items-center mr-28 mt-32">
+            <div class="d-flex align-items-center mr-28 mt-32" v-if="false">
                 <div>{{ $t('pictureMode') }}</div>
                 <div id="print-image-tip" class="popover-icon ml-8"></div>
                 <b-form-checkbox class="ml-20" checked="true" name="print-image" switch inline v-model="pictureMode" @change="pictureModeChange"></b-form-checkbox>
