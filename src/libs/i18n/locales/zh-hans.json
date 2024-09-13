@@ -1093,7 +1093,7 @@
     "printNumberCopies": "打印份数",
     "langIncludes": "语言（餐品、就餐方式）",
     "supportsToggleLang": "已选择的语言，长按后支持切换语言的位置",
-    "printOrderOnline": "线上打印订单",
+    "printOrderOnline": "自动打印线上订单",
     "openOnlinePrinteTips": "启动线上订单打印后，该打印方案关联的打印机将可以打印线上订单。",
     "pictureMode": "图片模式",
     "selectImgTips": "如果您打印出来会出现乱码或者字体大小出现变形等，可以选择图片模式。",
