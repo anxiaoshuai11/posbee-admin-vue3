@@ -1,6 +1,6 @@
 <template>
     <Modal v-model="visible" :title="title" :cancel-text="$t('cancel')" size="md" @confirm="confirm" @cancel="cancel">
-        <div class="py-40 px-32">
+        <div class="py-40 px-32" v-loading="loading">
             <div class="pb-16 font-weight-bolder" v-if="isChild">{{ parentGroupName }}</div>
             <validation-observer ref="form" tag="form">
                 <b-form-group class="form-group-required" :label="groupTitle">
@@ -20,11 +20,27 @@
                     <b-form-textarea v-if="showDescription" v-model="form.description" :placeholder="desTitle" rows="3" maxlength="800" />
                 </transition>
             </validation-observer>
+            <!-- 点餐渠道 -->
+            <div v-if="menuType === 1">
+                <div class="option-title">{{ $t('orderWay') }}</div>
+                <el-select class="mb-16 w-full orderWaySelect" v-model="selectedChannels" multiple :placeholder="$t('selectPlease')">
+                    <el-option :disabled="!item.isChange || item.id == 5" v-for="item in channelArr" :key="item.id" :label="item.name" :value="item.id"></el-option>
+                </el-select>
+                <div v-show="hasOnline" class="option-title">{{ $t('onlineOrderSupportBusiness') }}</div>
+                <div class="order-way" v-show="hasOnline">
+                    <b-form-checkbox-group v-model="selectedWays">
+                        <b-form-checkbox class="mr-40" v-for="item in onlineWays" :key="item.id" :value="item.id" :disabled="!item.isChange">
+                            {{ item.name }}
+                        </b-form-checkbox>
+                    </b-form-checkbox-group>
+                </div>
+            </div>
         </div>
     </Modal>
 </template>
 
 <script>
+import { menu_channel, menu_detail } from '@/api/modules/product.js';
 import i18n from '@/libs/i18n';
 import { mapState } from 'vuex';
 export default {
@@ -67,19 +83,59 @@ export default {
                 TabId: null,
                 name: '',
                 description: ''
-            }
+            },
+            //服务端返回的渠道数据
+            channelArr: [],
+            selectedChannels: [],
+            onlineWays: [],
+            selectedWays: [],
+            loading: false
         };
     },
     computed: {
-        ...mapState('menuList', ['groupsList', 'tabList', 'parentGroupName'])
+        ...mapState('user', ['merchantDetail']),
+        ...mapState('menuList', ['menuType', 'parentGroupName', 'activeMenuId']),
+        //勾选的渠道ids，用于表单提交
+        channelIds() {
+            if (this.hasOnline) {
+                return [...this.selectedChannels, ...this.selectedWays];
+            } else {
+                return [...this.selectedChannels];
+            }
+        },
+        hasOnline() {
+            return this.selectedChannels.includes(1);
+        },
+        isZhLang() {
+            const curLocale = localStorage.getItem('posbee_lang');
+            return curLocale === 'zh-hans';
+        }
     },
     watch: {
         groupInfo: {
-            handler(newVal) {
+            async handler(newVal) {
                 if (this.title === this.$t('copyGroup')) {
                     newVal.name = this.$copyMultipleTimes(newVal.name, 'copy');
                 }
-                this.form = newVal;
+                if (newVal.menuId) {
+                    const { channelList, ...form } = newVal;
+                    this.form = form;
+                    const list1 = channelList.filter((item) => item.isChange);
+                    this.selectedChannels = list1.map((item) => item.changeChannelOrderingId);
+                    const list2 = channelList[2].child.filter((item) => item.isChange);
+                    this.selectedWays = list2.map((item) => item.changeChannelOrderingId);
+                }
+            }
+        },
+        visible: {
+            async handler(newVal) {
+                if (!newVal) return;
+                if (this.menuType === 3) return;
+                let menuGroupId = this.activeMenuId;
+                if (this.isChild && this.groupInfo.pid) {
+                    menuGroupId = this.groupInfo.pid;
+                }
+                await this.getMenuDetail(menuGroupId);
             }
         }
     },
@@ -87,9 +143,39 @@ export default {
         resetData() {
             Object.assign(this.$data, this.$options.data());
         },
+        //菜单/分组详情（获取当前分组的渠道）
+        async getMenuDetail(groupId) {
+            this.loading = true;
+            const res = await menu_detail(groupId);
+            if (res) {
+                this.loading = false;
+                let { channelList } = res;
+                this.channelArr = channelList.map((item) => {
+                    item.id = item.changeChannelOrderingId;
+                    if (!this.isZhLang) item.name = item.enName;
+                    return item;
+                });
+                this.onlineWays = this.channelArr[2].child.map((item) => {
+                    item.id = item.changeChannelOrderingId;
+                    if (!this.isZhLang) item.name = item.enName;
+                    return item;
+                });
+                if (!this.groupInfo.menuId) {
+                    const list1 = channelList.filter((item) => item.isChange);
+                    this.selectedChannels = list1.map((item) => item.changeChannelOrderingId);
+                    const list2 = channelList[2].child.filter((item) => item.isChange);
+                    this.selectedWays = list2.map((item) => item.changeChannelOrderingId);
+                }
+            }
+        },
         confirm() {
             this.$refs.form.validate().then((success) => {
                 if (!success) return;
+                if (this.menuType === 1) {
+                    this.form.assMealMenu = {
+                        channelIds: this.channelIds
+                    };
+                }
                 //判断新建和编辑
                 if (this.groupInfo.menuId) {
                     //判断复制和编辑
@@ -128,5 +214,21 @@ export default {
 .des-fade-enter-to,
 .des-fade-leave {
     transform: scale(100%);
+}
+.option-title {
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+.order-way {
+    padding: 10px 15px;
+    background-color: #6a59fc2f;
+}
+.orderWaySelect {
+    ::v-deep .el-tag:nth-of-type(1) .el-tag__close {
+        display: none;
+    }
+}
+::v-deep .col-form-label {
+    font-weight: bold;
 }
 </style>

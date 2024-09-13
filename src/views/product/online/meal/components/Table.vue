@@ -102,7 +102,7 @@
 
 <script>
 import { tableCheck } from '@/mixins/tableCheck';
-import { meal_detail, meal_channel_enable } from '@/api/modules/product.js';
+import { menu_detail, meal_channel_enable } from '@/api/modules/product.js';
 import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import MoveOnlineMealModal from '@/views/product/components/MoveOnlineMealModal';
 import MealSortModal from '@/views/product/components/MealSortModal.vue';
@@ -126,7 +126,7 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('menuList', ['activeGroupId', 'menuChannels']),
+        ...mapState('menuList', ['activeGroupId', 'groupChannels']),
         ...mapState('mealList', ['mealList', 'mealTotal', 'selectedMenuName', 'searchParams', 'mealIds', 'deleteType', 'mealKeyword', 'selectedMeals'])
     },
     mixins: [tableCheck],
@@ -164,18 +164,19 @@ export default {
     },
     watch: {
         mealList: {
-            handler(newVal) {
+            async handler(newVal) {
                 this.currentListId = newVal.map((item) => item.mealId);
                 this.tableChecked = this.allTableChceked.filter((mealId) => this.currentListId.includes(mealId));
                 let list = JSON.parse(JSON.stringify(newVal));
+                await this.getMenuDetail();
                 list.map((item) => {
                     item.pickup = false;
                     item.carPickUp = false;
                     item.delivery = false;
 
-                    item.pickupDisabled = this.menuChannels.indexOf(3) === -1;
-                    item.carPickUpDisabled = this.menuChannels.indexOf(4) === -1;
-                    item.deliveryDisabled = this.menuChannels.indexOf(2) === -1;
+                    item.pickupDisabled = this.groupChannels.indexOf(3) === -1;
+                    item.carPickUpDisabled = this.groupChannels.indexOf(4) === -1;
+                    item.deliveryDisabled = this.groupChannels.indexOf(2) === -1;
 
                     item.channelIds.map((id) => {
                         switch (id) {
@@ -197,7 +198,7 @@ export default {
         },
         activeGroupId: {
             handler(newVal) {
-                //切换分组时，所有选中数据清零
+                //切换分组时，所有选中数据重置
                 this.allTableChceked = [];
                 this.currentListId = [];
                 this.tableChecked = [];
@@ -240,6 +241,14 @@ export default {
     },
 
     methods: {
+        //获取菜单详情
+        async getMenuDetail() {
+            const res = await menu_detail(this.activeGroupId);
+            if (res) {
+                const channels = res.channelList[2].child.filter((item) => item.isChange).map((item) => item.changeChannelOrderingId);
+                this.$store.commit('menuList/SET_GROUP_CHANNELS', channels);
+            }
+        },
         //打开上下架
         openUpDown(val) {
             this.upDownType = val;

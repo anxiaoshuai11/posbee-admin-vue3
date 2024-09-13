@@ -171,7 +171,7 @@
                         ${{ item.payPrice }}
                     </div>
                     <div class="w-90">{{ setCreatTime(item.terminalCreatedAt) }}</div>
-                    <div class="w-116">{{ item.username }}</div>
+                    <div class="w-116 tr-td">{{ item.username }}</div>
                     <div class="w-136">{{ item.refundReason ? item.refundReason : '-' }}</div>
                 </div>
             </div>
@@ -322,5 +322,10 @@ export default {
     .th-td {
         line-height: 50px;
     }
+}
+.tr-td {
+    white-space: normal;
+    word-break: break-all;
+    overflow-wrap: break-word;
 }
 </style>
