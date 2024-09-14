@@ -371,6 +371,9 @@
                                 <span>Total: $70.00</span>
                             </div>
                         </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                        </svg>
                     </div>
                 </div>
                 <div class="canvas--footer" :class="activeFun(footer)" @click="selectPartFun('footer')">
@@ -382,13 +385,11 @@
                             fill="#333333"
                         />
                     </svg>
-                    <div class="canvas--orderSn mt-12" v-show="footer.orderSn" :style="setFontSize(footer[`size_1_${defaultLangId}`], footer)">
-                        <div class="mr-12">Order Number:</div>
-                        <div>202212310835001</div>
-                    </div>
-                    <div class="canvas--orderSn" v-show="footer.orderSn && orderMsgType == 3" :style="setFontSize(footer[`size_1_${defaultLangId}`], footer)">
-                        <div class="mr-12">Channel Order Number:</div>
-                        <div>202212310835001</div>
+                    <div class="canvas--payWrp--item mt-12" v-show="footer.orderSn" :style="setFontSize(footer[`size_1_${defaultLangId}`], footer)">
+                        <div>Order Number:</div>
+                        <div class="text-right">
+                            <span>202212310835001</span>
+                        </div>
                     </div>
                     <div v-show="footer.ticketImage">
                         <div class="canvas--footer-text" :style="setFontSize(footer.size_1_0, footer)">
