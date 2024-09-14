@@ -63,7 +63,7 @@ export function foregroundTicket() {
             mealName: true,
             mealPrice: true,
             note: true,
-            partingLine: true,
+            partingLine: false,
             sortList: ['note', 'modifier'],
 
             size_1_0: 16,
