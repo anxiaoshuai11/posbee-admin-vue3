@@ -3,11 +3,13 @@
         <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
-                <SubTitle :title="$t('paymentMethods')" back-router="report"></SubTitle>
+                <SubTitle :title="$t('paymentMethods')"></SubTitle>
                 <el-button type="success" @click="exportPayMethod">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
-            <FilterSearch ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
+            <div class="bg-ffffff">
+                <FilterSearch ref="filterSearch" :key="'filterSearch' + searchRandom" typeName="SaleReport" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
+            </div>
             <div class="default-card p-40 w-full mt-16">
                 <div class="flex-row align-items-end">
                     <div class="timeTitle">
@@ -256,6 +258,7 @@ export default {
         }
     },
     created() {
+        document.documentElement.scrollTop = 0;
         this.$nextTick(() => {
             this.getPaymentData();
         });
@@ -312,7 +315,7 @@ export default {
     gap: 20px;
     margin-bottom: 20px;
 }
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 750px) {
     .p-40 {
         padding: 20px;
     }

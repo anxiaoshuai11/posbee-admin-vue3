@@ -213,7 +213,7 @@ export default {
     line-height: normal;
     color: #666;
 }
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 750px) {
     .timeTitle {
         font-size: 16px !important;
     }

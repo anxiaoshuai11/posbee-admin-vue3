@@ -10,12 +10,21 @@ export function report_sale_overview(data) {
 }
 
 //导出销售报表概览 /report/export/overview
-export function export_report_overview(params) {
+export function export_report_overview(data) {
     return request({
-        url: `report/export/overview`,
-        method: 'get',
-        params,
+        url: `report/export/overview/new`,
+        method: 'post',
+        data,
         responseType: 'blob'
+    });
+}
+
+// 报表实收金额&&有效订单&&配送费用
+export function getSaleCounts(data) {
+    return request({
+        url: `report/new/sale/overview`,
+        method: 'POST',
+        data
     });
 }
 
@@ -41,6 +50,96 @@ export function report_sale_pay(data) {
 export function report_sale_card(data) {
     return request({
         url: 'report/sale/card',
+        method: 'post',
+        data
+    });
+}
+
+// 刷卡设备信息
+export function getCardEquipMsg(data) {
+    return request({
+        url: 'report/new/revenue/pay',
+        method: 'post',
+        data
+    });
+}
+
+// 订单报表
+export function getOrderReport(data) {
+    return request({
+        url: 'report/new/revenue/channel',
+        method: 'post',
+        data
+    });
+}
+
+// 销售概览/收入报表
+export function getOverView(data) {
+    return request({
+        url: 'report/new/revenue',
+        method: 'post',
+        data
+    });
+}
+
+// 现金金额报表
+export function getRevenueCash(data) {
+    return request({
+        url: 'report/new/revenue/cash',
+        method: 'post',
+        data
+    });
+}
+
+// 获取未付报表
+export function getUnpaidList(data) {
+    return request({
+        url: 'report/new/revenue/unpaid',
+        method: 'post',
+        data
+    });
+}
+
+// 刷卡费详情
+export function getCardDetail(data) {
+    return request({
+        url: 'report/new/revenue/card',
+        method: 'post',
+        data
+    });
+}
+
+// 折扣详情
+export function getDiscountDetail(data) {
+    return request({
+        url: 'report/new/revenue/discount',
+        method: 'post',
+        data
+    });
+}
+
+// 其他费用详情
+export function getOtherDetail(data) {
+    return request({
+        url: 'report/new/revenue/other',
+        method: 'post',
+        data
+    });
+}
+
+// 退款详情
+export function getRefundDetail(data) {
+    return request({
+        url: 'report/new/revenue/refund',
+        method: 'post',
+        data
+    });
+}
+
+// 小费详情
+export function getTipDetail(data) {
+    return request({
+        url: 'report/new/revenue/tip',
         method: 'post',
         data
     });

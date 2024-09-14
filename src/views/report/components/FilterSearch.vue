@@ -54,7 +54,7 @@
                         selectionShow = false;
                     "
                 >
-                    {{ $t('showContentMobile') }}
+                    {{ $t('showExportMobile') }}
                     <van-icon v-show="!showContent" name="arrow-up" color="#B9B9C3" />
                     <van-icon v-show="showContent" name="arrow-down" color="#B9B9C3" />
                 </div>
@@ -84,18 +84,18 @@
                     <slot name="selection"></slot>
                 </div>
                 <div class="footer-btn">
-                    <div @click="$emit('reset')" class="btns">{{ $t('reset') }}</div>
+                    <div @click="showContent ? (showContent = false) : $emit('reset')" class="btns">{{ showContent ? $t('cancel') : $t('reset') }}</div>
                     <div
                         style="background-color: #695aff"
                         @click="
                             $refs.pickerMobile.updateTime();
-                            $emit('search');
+                            selectionShow ? $emit('search') : $emit('export');
                             selectionShow = false;
                             showContent = false;
                         "
                         class="btns"
                     >
-                        {{ $t('query') }}
+                        {{ showContent ? $t('export') : $t('query') }}
                     </div>
                 </div>
             </div>
@@ -161,6 +161,15 @@ export default {
             showContent: false
         };
     },
+    watch: {
+        showContent: {
+            handler(newVal) {
+                if (!newVal) {
+                    this.$emit('default');
+                }
+            }
+        }
+    },
     methods: {
         changeMealType(val) {
             this.searchParams.mealType = val[val.length - 1] ? this.searchParams.mealType.filter((item) => item) : [''];
@@ -202,7 +211,7 @@ export default {
 .mobile-filter {
     display: none;
 }
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 750px) {
     .pc-filter {
         display: none;
     }

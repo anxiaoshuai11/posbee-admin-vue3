@@ -4,7 +4,7 @@
         <div class="default-card w-full">
             <div @touchmove.prevent>
                 <div class="export-header w-full">
-                    <SubTitle :title="$t('cardReport')" back-router="report"></SubTitle>
+                    <SubTitle :title="$t('cardReport')"></SubTitle>
                 </div>
                 <Tab :tabArr.sync="tabArr" :activeIndex.sync="activeIndex">
                     <template slot="right" v-if="activeIndex === 0">
@@ -269,7 +269,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 750px) {
     .p-40 {
         padding: 20px;
     }

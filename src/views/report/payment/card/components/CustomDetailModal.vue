@@ -126,7 +126,7 @@ export default {
 .detail-box {
     padding: 1rem 2rem;
 }
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 750px) {
     .detail-box {
         padding: 0 !important;
     }
