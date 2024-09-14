@@ -1839,7 +1839,7 @@
     "editArea": "编辑区域",
     "payWay": "支付方式",
     "thirdMark": "三方外卖标记退款",
-    "reallyAmountTips": "统计时间内，实际收到的金额；\n实收金额 = 净销售额 + 税 + 小费 + 刷卡费 + Grantuity + 其他费用",
+    "reallyAmountTips": "统计时间内，实际收到的金额；\n实收金额 = 净销售额 + 税 + 小费 + 刷卡费 + Gratuity + 其他费用",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
