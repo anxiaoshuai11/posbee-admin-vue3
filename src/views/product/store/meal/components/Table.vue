@@ -17,6 +17,7 @@
                         <el-dropdown-item @click.native="clickEdit">{{ $t('updatePrice') }}</el-dropdown-item>
                         <el-dropdown-item @click.native="clickUpdateDes">{{ $t('updateDes') }}</el-dropdown-item>
                         <el-dropdown-item @click.native="$refs.addChargingModal.visible = true">{{ $t('setModifier') }}</el-dropdown-item>
+                        <el-dropdown-item @click.native="clickModifyChan">{{ $t('modifyChannel') }}</el-dropdown-item>
                     </el-dropdown-menu>
                 </el-dropdown>
                 <b-button variant="primary" @click="addMealFun" v-if="groupsList.length">
@@ -103,6 +104,8 @@
         <UpdateDesModal ref="updateDesModal" />
         <!--设置口味加料-->
         <AddChargingModal ref="addChargingModal" />
+        <!--修改渠道-->
+        <ModifyChannels ref="modifyChannelsModal" :channelList="channelList" @batchUpDown="batchUpDown" />
         <!--餐品排序-->
         <MealSortModal ref="mealSortModal" @updateTableData="updateTableData" />
         <!--选择餐品-->
@@ -111,7 +114,7 @@
 </template>
 
 <script>
-import { meal_others_remove } from '@/api/modules/product';
+import { menu_detail, meal_others_remove, meal_channel_update_batch } from '@/api/modules/product';
 import { tableCheck } from '@/mixins/tableCheck';
 import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import MoveMealModal from '@/views/product/components/MoveMealModal';
@@ -120,7 +123,7 @@ import AddChargingModal from '@/views/product/store/meal/components/AddChargingM
 import ChangePriceModal from '@/views/product/components/ChangePriceModal.vue';
 import UpdateDesModal from '@/views/product/components/UpdateDesModal.vue';
 import Pagination from '@/views/product/components/Pagination/index.vue';
-import ToastificationContent from '@core/components/toastification/ToastificationContent.vue';
+import ModifyChannels from '@/views/product/components/ModifyChannels.vue';
 import { mapState } from 'vuex';
 
 export default {
@@ -131,6 +134,7 @@ export default {
         UpdateDesModal,
         AddChargingModal,
         MealSortModal,
+        ModifyChannels,
         Pagination
     },
     computed: {
@@ -159,7 +163,9 @@ export default {
                 { key: 'pluId', label: 'PLU', i18Label: 'PLU', active: true },
                 { key: 'tax', label: this.$t('tax'), i18Label: 'tax', active: true },
                 { key: 'actions', label: this.$t('actions'), i18Label: 'actions' }
-            ]
+            ],
+            //点餐渠道
+            channelList: []
         };
     },
     watch: {
@@ -171,7 +177,7 @@ export default {
             immediate: true
         },
         activeGroupId: {
-            handler(newVal) {
+            async handler(newVal) {
                 //切换分组时，所有选中数据清零
                 this.allTableChceked = [];
                 this.currentListId = [];
@@ -323,6 +329,28 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.meals = this.selectedMeals.length ? this.selectedMeals : [item];
             this.$refs.moveMealModal.visible = true;
+        },
+        //批量修改渠道
+        clickModifyChan() {
+            // 获取点餐渠道
+            menu_detail(this.activeGroupId).then((res) => {
+                this.channelList = res.channelList;
+                this.$refs.modifyChannelsModal.visible = true;
+            });
+        },
+        //保存批量修改渠道
+        batchUpDown(orderingChannelIds, type) {
+            const params = {
+                mealIds: this.mealIds,
+                merchantId: this.merchantDetail.merchantId,
+                orderingChannelIds,
+                type
+            };
+            meal_channel_update_batch(params).then(() => {
+                this.$message.success();
+                this.$store.dispatch('mealList/getMealList');
+                this.$refs.modifyChannelsModal.visible = false;
+            });
         },
         //规格名称
         setSpecification(list) {
