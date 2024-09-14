@@ -145,7 +145,7 @@ export default {
     line-height: normal;
 }
 
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 750px) {
     .table-title {
         font-size: 16px;
     }

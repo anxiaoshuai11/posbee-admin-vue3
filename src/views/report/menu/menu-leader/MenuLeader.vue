@@ -138,7 +138,7 @@ export default {
     color: #666;
 }
 
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 750px) {
     .p-40 {
         padding: 20px;
     }

@@ -1,5 +1,5 @@
 <template>
-    <e-charts :style="mobile ? 'height: 300px;width: 100%' : 'height: 400px;width: 100%'" ref="pie" autoresize :options="option" auto-resize />
+    <e-charts class="echart-box" ref="pie" autoresize :options="option" auto-resize />
 </template>
 
 <script>
@@ -7,7 +7,6 @@ import ECharts from 'vue-echarts';
 import 'echarts/lib/component/tooltip';
 import 'echarts/lib/component/legend';
 import 'echarts/lib/chart/pie';
-import { mapGetters } from 'vuex';
 export default {
     components: {
         ECharts
@@ -15,14 +14,8 @@ export default {
     props: {
         data: Array
     },
-    computed: {
-        ...mapGetters('app', ['currentBreakPoint']),
-        mobile() {
-            return this.currentBreakPoint == 'xs';
-        }
-    },
     mounted() {
-        if (this.mobile) {
+        if (window.innerWidth <= 750) {
             this.option = {
                 tooltip: {
                     trigger: 'item',
@@ -102,4 +95,16 @@ export default {
 };
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.echart-box {
+    height: 400px;
+    width: 100%;
+}
+
+@media screen and (max-width: 750px) {
+    .echart-box {
+        height: 300px !important;
+        width: 100% !important;
+    }
+}
+</style>

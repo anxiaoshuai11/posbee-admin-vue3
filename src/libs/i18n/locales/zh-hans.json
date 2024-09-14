@@ -1828,14 +1828,18 @@
     "seats": "座位数",
     "tableSearch": "桌台搜索",
     "batchCreateTable": "批量新建桌台",
-    "createTable": "创建桌台",
+    "createTable": "新建桌台",
     "tableCodeDownload": "桌台码下载",
     "noTable": "暂无桌台",
-    "createArea": "创建区域",
+    "createArea": "新建区域",
     "startCreateAreaTable": "开始创建您的区域和桌台吧",
     "tableName": "桌台名称",
+    "selectTableNum": "已选择{xxx}个桌台",
+    "confirmDelSelectTable": "确认要删除已选择的桌台？",
+    "editArea": "编辑区域",
     "payWay": "支付方式",
     "thirdMark": "三方外卖标记退款",
+    "reallyAmountTips": "统计时间内，实际收到的金额；\n实收金额 = 净销售额 + 税 + 小费 + 刷卡费 + Grantuity + 其他费用",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2044,9 +2048,16 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
-    "recoverbusiness": { "tipText": "需要手动恢复营业" },
-    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
+    "onlineorder": {
+        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
+    },
+    "recoverbusiness": {
+        "tipText": "需要手动恢复营业"
+    },
+    "stopbusines": {
+        "halfHour": "暂停营业，半小时恢复",
+        "nextDay": "暂停营业，第二天恢复"
+    },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2056,7 +2067,15 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": { "title": "新订单通知" },
-    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
-    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" }
+    "newOrderNotification": {
+        "title": "新订单通知"
+    },
+    "input": {
+        "voicePhoneNumber": "请输入语音电话",
+        "phoneNumber": "请输入电话"
+    },
+    "noticeCancelOrder": {
+        "title": "订单取消通知",
+        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
+    }
 }

@@ -1,105 +1,50 @@
 <template>
-    <div>
-        <div class="py-16">
-            <span class="table-title">{{ this.$t('eatWay') }}</span>
-            <span class="table-tip ml-8">{{ this.$t('orderTimeStatistics') }}</span>
+    <div class="mobile-box">
+        <Title :title="$t('eatWay')" />
+        <b-table-simple responsive outlined borderless :style="tableData.length <= 0 ? 'margin: 0' : ''">
+            <b-thead>
+                <b-tr>
+                    <b-th class="col-two th-font w-33">{{ $t('project') }}</b-th>
+                    <b-th class="alignCenter th-font w-33">{{ $t('orderQuantity') }}</b-th>
+                    <b-th class="alignRight th-font w-33">{{ $t('reallyAmount') }}</b-th>
+                </b-tr>
+            </b-thead>
+            <b-tbody>
+                <b-tr v-for="(item, index) in tableData" :key="index" class="tr-style" :class="['Total', '合计'].includes(item.orderTypeName) ? 'bold-tr' : ''">
+                    <b-td class="col-two w-33">
+                        {{ item.orderTypeName }}
+                    </b-td>
+                    <b-td class="alignCenter w-33">
+                        {{ item.orderNum }}
+                    </b-td>
+                    <b-td class="alignRight w-33">${{ divide100(item.totalAmount) }}</b-td>
+                </b-tr>
+            </b-tbody>
+        </b-table-simple>
+        <div v-if="tableData.length <= 0 || !tableData" class="no-data">
+            <img src="@/assets/image/report/nodata.svg" alt="" />
+            {{ $t('noMoreData') }}
         </div>
-        <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
-            <template v-slot:head(orderNum)="data">
-                <TextPopoverTips :label="data.label" value="orderQuantity" text-tips="orderQuantityTips" />
-            </template>
-            <template v-slot:head(totalAmount)="data">
-                <TextPopoverTips :label="data.label" value="eatOrderAmount" text-tips="orderAmountEatTips" />
-            </template>
-            <template v-slot:empty>
-                <div class="empty-table">{{ $t('noMoreData') }}</div>
-            </template>
-        </b-table>
     </div>
 </template>
 
 <script>
-import { report_sale_order_type } from '@/api/modules/report';
-import { mapState } from 'vuex';
-import { orderAllStatus } from '@/mixins/orderStatus';
-import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
-
+import Title from './common/Title.vue';
+import { divide100 } from '@/utils/calculate.js';
 export default {
     props: {
-        startTime: Number,
-        endTime: Number,
-        orderType: Array,
-        orderChannel: Array
-    },
-    components: { TextPopoverTips },
-    mixins: [orderAllStatus],
-    data() {
-        return {
-            tableData: [],
-            tableColumns: [
-                {
-                    key: 'orderTypeName',
-                    label: this.$t('project')
-                },
-                {
-                    key: 'orderNum',
-                    label: this.$t('orderQuantity')
-                },
-                {
-                    key: 'totalAmount',
-                    label: this.$t('orderAmount')
-                }
-            ],
-            max: this.$t('maxSingleAmount'),
-            avg: this.$t('averageOrder')
-        };
-    },
-    computed: {
-        ...mapState('user', ['merchantDetail'])
-    },
-    methods: {
-        getSaleOrderType() {
-            const data = {
-                startTime: this.startTime,
-                endTime: this.endTime,
-                orderType: this.orderType && this.orderType.length ? this.orderType.join(',') : '',
-                merchantId: this.merchantDetail.merchantId,
-                orderChannel: this.orderChannel && this.orderChannel.length ? this.orderChannel.join(',') : ''
-            };
-            report_sale_order_type(data).then((res) => {
-                this.tableData = res.map((item) => ({
-                    ...item,
-                    mealType: this.mealtype(item.orderType),
-                    totalAmount: (item.totalAmount / 100).toFixed(2),
-                    avgAmount: (item.avgAmount / 100).toFixed(2),
-                    maxAmount: (item.maxAmount / 100).toFixed(2),
-                    orderChannel: this.orderChannel.join(',')
-                }));
-            });
-        },
-        mealtype(value) {
-            let obj = this.newMealTypeOptions.find((item) => item.value === String(value));
-            return obj?.label || '';
+        tableData: {
+            type: Array,
+            default: []
         }
     },
-    created() {
-        this.getSaleOrderType();
+    components: { Title },
+    methods: {
+        divide100
     }
 };
 </script>
 
 <style scoped lang="scss">
-.table-title {
-    font-size: 18px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-.table-tip {
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    color: #666;
-}
+@import '../scss/common.scss';
 </style>

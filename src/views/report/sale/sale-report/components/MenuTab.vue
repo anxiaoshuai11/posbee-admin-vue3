@@ -3,7 +3,7 @@
         <div v-for="(item, index) in options" :key="index">
             <div class="flex-box">
                 <div class="title">
-                    <div @click="openTest">{{ $t(item.name) }}</div>
+                    <div>{{ $t(item.name) }}</div>
                     <div v-if="item.name === 'all'">
                         <b-form-checkbox id="allCheck" :indeterminate="isIndeterminate" :checked="checkAll" @change="changeAllCheck" />
                     </div>
@@ -16,13 +16,17 @@
                 </div>
             </div>
         </div>
-        <TimePickerMobile :show="show" :currentDate="currentDate" @confirm="confirmBtn" @cancel="show = false" />
     </div>
 </template>
 
 <script>
-import { shortcuts } from '@/views/report/option.js';
 export default {
+    props: {
+        defaultChoose: {
+            type: null | Array,
+            default: null
+        }
+    },
     data() {
         return {
             show: false,
@@ -30,83 +34,112 @@ export default {
             selectArr: [],
             isIndeterminate: false,
             isClick: false,
-            currentDate: shortcuts[2].getTime()[0],
             options: [
                 {
                     name: 'all',
                     list: [
                         {
-                            id: 2,
+                            id: '0',
                             type: 'item',
-                            label: 'overview',
-                            tip: 'orderTimeStatistics'
+                            label: 'saleOverview' // 销售概览
                         },
                         {
-                            id: 3,
+                            id: '1',
                             type: 'item',
-                            label: 'eatWay',
-                            tip: 'orderTimeStatistics'
-                        }
-                    ]
-                },
-                {
-                    name: 'paymentRelated',
-                    list: [
-                        {
-                            id: 5,
-                            type: 'item',
-                            label: 'paymentMethods',
-                            tip: 'payTimeStatistics'
+                            label: 'orderReport' // 订单报表
                         },
                         {
-                            id: 6,
+                            id: '2',
                             type: 'item',
-                            label: 'cardType',
-                            tip: 'payTimeStatistics'
+                            label: 'eatWay' // 就餐方式
                         },
                         {
-                            id: 7,
+                            id: '3',
                             type: 'item',
-                            label: 'integral',
-                            tip: 'orderTimeStatistics'
+                            label: 'paymentMethods' // 支付方式
                         },
                         {
-                            id: 13,
+                            id: '4',
                             type: 'item',
-                            label: 'couponD',
-                            tip: 'orderTimeStatistics'
+                            label: 'cardType' // 信用卡类型
                         },
                         {
-                            id: 8,
+                            id: '5',
                             type: 'item',
-                            label: 'tax',
-                            tip: 'orderTimeStatistics'
-                        }
-                    ]
-                },
-                {
-                    name: 'menuAbout',
-                    list: [
-                        {
-                            id: 10,
-                            type: 'item',
-                            label: 'meal',
-                            tip: 'orderTimeStatistics'
+                            label: 'cardEquipReport' // 刷卡设备
                         },
                         {
-                            id: 11,
+                            id: '6',
                             type: 'item',
-                            label: 'charge',
-                            tip: 'orderTimeStatistics'
+                            label: 'cashReport' // 现金报表
                         },
                         {
-                            id: 12,
+                            id: '7',
                             type: 'item',
-                            label: 'saleClass',
-                            tip: 'orderTimeStatistics'
+                            label: 'tax' // 税
+                        },
+                        {
+                            id: '8',
+                            type: 'item',
+                            label: 'unPaidReport' // 未付报表
                         }
                     ]
                 }
+                // {
+                //     name: 'paymentRelated',
+                //     list: [
+                //         {
+                //             id: 5,
+                //             type: 'item',
+                //             label: 'paymentMethods'
+                //         },
+                //         {
+                //             id: 6,
+                //             type: 'item',
+                //             label: 'cardType'
+                //         },
+                //         {
+                //             id: 7,
+                //             type: 'item',
+                //             label: 'integral'
+                //         },
+                //         {
+                //             id: 13,
+                //             type: 'item',
+                //             label: 'couponD',
+                //             tip: 'orderTimeStatistics'
+                //         },
+                //         {
+                //             id: 8,
+                //             type: 'item',
+                //             label: 'tax',
+                //             tip: 'orderTimeStatistics'
+                //         }
+                //     ]
+                // },
+                // {
+                //     name: 'menuAbout',
+                //     list: [
+                //         {
+                //             id: 10,
+                //             type: 'item',
+                //             label: 'meal',
+                //             tip: 'orderTimeStatistics'
+                //         },
+                //         {
+                //             id: 11,
+                //             type: 'item',
+                //             label: 'charge',
+                //             tip: 'orderTimeStatistics'
+                //         },
+                //         {
+                //             id: 12,
+                //             type: 'item',
+                //             label: 'saleClass',
+                //             tip: 'orderTimeStatistics'
+                //         }
+                //     ]
+                // }
             ]
         };
     },
@@ -122,9 +155,15 @@ export default {
                     }
                 });
             });
-            console.log('sendArr,', sendArr);
             //发送勾选的数组
             this.$emit('change', sendArr);
+        },
+        defaultChoose: {
+            handler(newVal) {
+                if (newVal) {
+                    this.selectArr = newVal;
+                }
+            }
         }
     },
     methods: {
@@ -154,13 +193,6 @@ export default {
             });
             this.checkAll = arr.length === optionsLength;
             this.isIndeterminate = arr.length < optionsLength && arr.length > 0;
-        },
-        openTest() {
-            console.log('test!!');
-            this.show = true;
-        },
-        confirmBtn(value) {
-            console.log('value----', value);
         }
     },
     created() {

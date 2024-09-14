@@ -290,7 +290,7 @@ export default {
     }
 }
 
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 750px) {
     .wrapper {
         padding: 0 !important;
         padding-bottom: 150px !important;

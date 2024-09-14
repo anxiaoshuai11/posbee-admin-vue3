@@ -1,99 +1,136 @@
 <template>
-    <div>
-        <div class="py-16 flex-row align-items-center justify-content-between">
-            <div>
-                <span class="table-title">{{ this.$t('cardType') }}</span>
-                <span class="table-tip ml-8">{{ this.$t('payTimeStatistics') }}</span>
-            </div>
-            <el-button @click="goRouter">{{ this.$t('seeMore') }}</el-button>
+    <div class="mobile-box">
+        <div class="flex-row align-items-center justify-content-between header">
+            <Title :title="$t('cardType')" />
+            <el-button class="btn-mobile" @click="goRouter">{{ this.$t('seeMore') }}</el-button>
         </div>
-        <b-table bordered borderless responsive striped hover :items="tableData" :fields="tableColumns" show-empty>
-            <template v-slot:head(orderNum)="data">
-                <TextPopoverTips :label="data.label" value="cardOrderQuantity" text-tips="cardOrderQuantityTips" />
-            </template>
-            <template v-slot:head(totalAmount)="data">
-                <TextPopoverTips :label="data.label" value="payAmountCard" text-tips="payAmountCardTips" />
-            </template>
-            <template #cell(totalAmount)="{ item }">${{ Number(item.totalAmount / 100).toFixed(2) }}</template>
-            <template v-slot:empty>
-                <div class="empty-table">{{ $t('noMoreData') }}</div>
-            </template>
-        </b-table>
+        <div class="pc-show">
+            <b-table-simple responsive outlined borderless :style="tableData.length <= 0 ? 'margin: 0' : ''">
+                <b-thead>
+                    <b-tr>
+                        <b-th v-for="(it, index) in titleList" :key="index" class="th-font w-20" :class="index == 0 ? 'col-two' : index + 1 == titleList.length ? 'alignRight' : 'alignCenter'">
+                            {{ it.title }}
+                        </b-th>
+                    </b-tr>
+                </b-thead>
+                <b-tbody>
+                    <!--总销售额-->
+                    <b-tr v-for="(item, index) in tableData" :key="index" class="tr-style" :class="['Total', '合计'].includes(item.cardType) ? 'bold-tr' : ''">
+                        <b-td class="col-two w-20">
+                            {{ item.cardType }}
+                        </b-td>
+                        <b-td class="alignCenter w-20">
+                            {{ item.orderNum }}
+                        </b-td>
+                        <b-td class="alignCenter w-20">${{ divide100(item.totalAmount) }}</b-td>
+                        <b-td class="alignCenter w-20">${{ divide100(item.refundAmount) }}</b-td>
+                        <b-td class="alignRight w-20">${{ divide100(item.actualAmount) }}</b-td>
+                    </b-tr>
+                </b-tbody>
+            </b-table-simple>
+        </div>
+        <div class="mobile-show mobile-tb" v-if="tableData && tableData.length > 0">
+            <el-table :data="mobileData" style="width: 100%" :show-header="false">
+                <el-table-column class-name="tb-name" fixed prop="title"></el-table-column>
+                <el-table-column v-for="(item, index) in tableData" :key="index" :prop="`item${index}`" :class-name="getClass(index)"></el-table-column>
+            </el-table>
+        </div>
+        <div v-if="tableData.length <= 0 || !tableData" class="no-data border-none">
+            <img src="@/assets/image/report/nodata.svg" alt="" />
+            {{ $t('noMoreData') }}
+        </div>
     </div>
 </template>
 
 <script>
-import { report_sale_card } from '@/api/modules/report';
-import { mapState } from 'vuex';
-import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
+import Title from './common/Title.vue';
+import { divide100 } from '@/utils/calculate.js';
 
 export default {
-    components: { TextPopoverTips },
+    components: { Title },
     props: {
-        startTime: Number,
-        endTime: Number,
-        orderType: Array,
-        orderChannel: Array
+        tableData: {
+            type: Array,
+            default: []
+        }
+    },
+    watch: {
+        tableData: {
+            handler(newVal) {
+                this.transChange();
+            }
+        }
     },
     data() {
         return {
-            tableData: [],
-            tableColumns: [
-                {
-                    key: 'cardType',
-                    label: this.$t('project')
-                },
-                {
-                    key: 'orderNum',
-                    label: this.$t('payNumber')
-                },
-                {
-                    key: 'totalAmount',
-                    label: this.$t('payAmount')
-                }
-            ]
+            mobileData: [],
+            titleList: [{ title: this.$t('project') }, { title: this.$t('strokeCount') }, { title: this.$t('payTotalAmount') }, { title: this.$t('refundFee') }, { title: this.$t('reallyAmount') }]
         };
     },
-    computed: {
-        ...mapState('user', ['merchantDetail'])
-    },
     methods: {
-        getSaleCard() {
-            const data = {
-                startTime: this.startTime,
-                endTime: this.endTime,
-                orderType: this.orderType && this.orderType.length ? this.orderType.join(',') : '',
-                merchantId: this.merchantDetail.merchantId,
-                orderChannel: this.orderChannel && this.orderChannel.length ? this.orderChannel.join(',') : ''
-            };
-            report_sale_card(data).then((res) => {
-                this.tableData = res;
-            });
-        },
+        divide100,
         goRouter() {
             this.$router.push({
                 name: 'pay-card'
             });
+        },
+        // 转换表格
+        transChange() {
+            const list = JSON.parse(JSON.stringify(this.titleList));
+            this.tableData.map((item, index) => {
+                list[0][`item${index}`] = item.cardType;
+                list[1][`item${index}`] = item.orderNum;
+                list[2][`item${index}`] = '$' + this.divide100(item.totalAmount);
+                list[3][`item${index}`] = '$' + this.divide100(item.refundAmount);
+                list[4][`item${index}`] = '$' + this.divide100(item.caractualAmountdType);
+            });
+            this.mobileData = list;
+        },
+        getClass(index) {
+            // 是否为合计
+            const findIndex = this.tableData.findIndex((item) => ['合计', 'Total'].includes(String(item.cardType).trim()));
+            const isLast = this.tableData.length == index + 1;
+            if (index == findIndex && isLast) {
+                return 'bold-column textRight';
+            } else if (index == findIndex && index != 0) {
+                return 'bold-column textCenter';
+            } else if (isLast) {
+                return 'textRight';
+            } else if (index != 0) {
+                return 'textCenter';
+            }
         }
-    },
-    created() {
-        this.getSaleCard();
     }
 };
 </script>
-
+<style lang="scss">
+.mobile-tb {
+    .tb-name {
+        background: #f5f5fa;
+        border-right: gray;
+    }
+    .textCenter {
+        text-align: center;
+    }
+    .bold-column {
+        font-weight: 700;
+    }
+    .textRight {
+        text-align: right;
+    }
+}
+</style>
 <style scoped lang="scss">
-.table-title {
-    font-size: 18px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-}
-.table-tip {
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    color: #666;
-}
+@import '../scss/common.scss';
+
+// @media screen and (max-width: 750px) {
+//     .header{
+//         .btn{
+//             width: 5.6364rem;
+//             height: 2.3636rem;
+//             font-size: 0.9rem;
+//             border: 1px solid red;
+//         }
+//     }
+// }
 </style>

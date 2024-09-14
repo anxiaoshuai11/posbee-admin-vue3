@@ -13,11 +13,11 @@
                     <div class="line-active" :style="`width: ${item.width}px;`" v-if="item.active"></div>
                 </div>
             </b-col>
-            <b-col v-if="$slots.right && pc" lg="4" md="3" sm="0" class="d-flex justify-content-end mt-md-20 flex-nowrap align-items-md-end pl-0" :class="removePaddingXClass">
+            <b-col v-if="$slots.right" lg="4" md="3" sm="0" class="pc-show d-flex justify-content-end mt-md-20 flex-nowrap align-items-md-end pl-0" :class="removePaddingXClass">
                 <slot name="right"></slot>
             </b-col>
         </b-row>
-        <div v-if="mobile" class="mobile-slot-box">
+        <div class="mobile-slot-box">
             <slot name="right"></slot>
         </div>
     </div>
@@ -49,12 +49,6 @@ export default {
         ...mapGetters('app', ['currentBreakPoint']),
         removePaddingXClass() {
             return this.removePaddingX ? 'px-0' : '';
-        },
-        mobile() {
-            return this.currentBreakPoint == 'xs';
-        },
-        pc() {
-            return this.currentBreakPoint == 'sm' || this.currentBreakPoint == 'md' || this.currentBreakPoint == 'lg' || this.currentBreakPoint == 'xl';
         }
     },
     watch: {
@@ -118,14 +112,25 @@ export default {
     left: 0;
 }
 
-@media screen and (max-width: 576px) {
+.mobile-slot-box {
+    display: none;
+}
+.pc-show {
+    display: block;
+}
+
+@media screen and (max-width: 750px) {
     .tabWrp {
         padding-left: 0;
         padding-right: 0;
     }
     .mobile-slot-box {
+        display: block;
         padding: 20px 10px;
         border-bottom: 1px solid #ebebeb;
+    }
+    .pc-show {
+        display: none;
     }
 }
 </style>
