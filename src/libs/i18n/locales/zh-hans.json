@@ -1837,6 +1837,11 @@
     "selectTableNum": "已选择{xxx}个桌台",
     "confirmDelSelectTable": "确认要删除已选择的桌台？",
     "editArea": "编辑区域",
+    "areaName": "区域名称",
+    "areaSort": "区域排序",
+    "delArea": "删除区域",
+    "reportTax": "税",
+    "confirmDelArea": "确认要将该区域删除？",
     "payWay": "支付方式",
     "thirdMark": "三方外卖标记退款",
     "reallyAmountTips": "统计时间内，实际收到的金额；\n实收金额 = 净销售额 + 税 + 小费 + 刷卡费 + Gratuity + 其他费用",
@@ -1892,7 +1897,8 @@
         "notFilledNotLimit": "未填写则不限制使用次数",
         "newMemberDes": "新会员：在平台上注册后，尚未进行第一次订单的用户",
         "demandName": "请输入特殊要求名称",
-        "enterNumNamePhone": "请输入单号/顾客姓名/手机"
+        "enterNumNamePhone": "请输入单号/顾客姓名/手机",
+        "areaName": "必填，15个字符以内"
     },
     "confirm": {
         "signIn": "是否确认签到？",

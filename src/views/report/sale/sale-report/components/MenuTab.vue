@@ -56,7 +56,7 @@ export default {
                         {
                             id: '3',
                             type: 'item',
-                            label: 'paymentMethods' // 支付方式
+                            label: 'payWay' // 支付方式
                         },
                         {
                             id: '4',
@@ -76,7 +76,7 @@ export default {
                         {
                             id: '7',
                             type: 'item',
-                            label: 'tax' // 税
+                            label: 'reportTax' // 税
                         },
                         {
                             id: '8',
