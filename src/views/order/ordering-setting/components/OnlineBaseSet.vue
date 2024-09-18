@@ -765,7 +765,8 @@ export default {
             } else if (!this.langSwitchEnable && this.language) {
                 langObj = {
                     id: this.language.id,
-                    sort: this.language.sort
+                    sort: this.language.sort,
+                    isDefault: 1
                 };
                 langObj = JSON.stringify(langObj);
             } else {
