@@ -143,7 +143,7 @@
     "billingEmailSetup": "Billing Email Settings",
     "price": "Price",
     "status": "Status",
-    "paymentMethods": "Paid by",
+    "paymentMethods": "Payment Method",
     "downloadBill": "Download Statement",
     "orderDetail": "Order Details",
     "total": "Total",
@@ -1836,7 +1836,12 @@
     "tableName": "Table Name",
     "selectTableNum": "{xx} table(s) selected",
     "confirmDelSelectTable": "Are you sure you want to delete the selected table?",
-    "editArea": "",
+    "editArea": "Edit Area",
+    "areaName": "Area Name",
+    "areaSort": "Area sorting",
+    "delArea": "Delete Area",
+    "reportTax": "Taxes",
+    "confirmDelArea": "Are you sure you want to delete this area?",
     "payWay": "Payment Method",
     "thirdMark": "Third-Party Marked Refund",
     "reallyAmountTips": "Total Amount Collected During Reporting Period;\nAmount Collected = Net Sales + Tax + Tips + Credit Fee + Gratuity + Other Fees",
@@ -1892,7 +1897,8 @@
         "notFilledNotLimit": "Not specified means unlimited usage",
         "newMemberDes": "New members: Users who have registered on the platform but have not placed their first order",
         "demandName": "Please enter the special requests name",
-        "enterNumNamePhone": "Please enter order no. / customer/ phone"
+        "enterNumNamePhone": "Please enter order no. / customer/ phone",
+        "areaName": "Required, within 15 characters"
     },
     "confirm": {
         "signIn": "Confirm Check-In",

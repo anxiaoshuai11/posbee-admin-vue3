@@ -94,7 +94,7 @@
                 <!-- 税 -->
                 <b-tr class="tr-style">
                     <b-td class="col-two">
-                        <span v-if="taxDetail.length == 0">{{ $t('tax') }}</span>
+                        <span v-if="taxDetail.length == 0">{{ $t('reportTax') }}</span>
                         <TextPopper v-else :title="$t('tax')">
                             <div class="w-500">
                                 <div v-for="(item, index) in taxDetail" :key="index">
