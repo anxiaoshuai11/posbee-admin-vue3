@@ -14,9 +14,9 @@ export function kitchenTicket() {
             address: false,
             mobile: false,
             size_1_0: 16,
-            size_2_0: 28,
+            size_2_0: 25,
             default_size_1_0: 16,
-            default_size_2_0: 28,
+            default_size_2_0: 25,
             slider_0: 50,
             topBlank: 0,
             lineSpacing: 3
@@ -31,10 +31,10 @@ export function kitchenTicket() {
             createTime: true,
 
             size_1_0: 16,
-            size_2_0: 28,
+            size_2_0: 23,
 
             default_size_1_0: 16,
-            default_size_2_0: 28,
+            default_size_2_0: 23,
 
             slider_0: 50,
             lineSpacing: 3
@@ -49,8 +49,8 @@ export function kitchenTicket() {
 
             size_1_0: 20,
             default_size_1_0: 20,
-            size_2_0: 24,
-            default_size_2_0: 24,
+            size_2_0: 20,
+            default_size_2_0: 20,
             slider_0: 50,
             lineSpacing: 3
         },
