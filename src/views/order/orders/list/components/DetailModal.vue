@@ -38,7 +38,7 @@ export default {
             let headers = {
                 languageId: this.systemLanguage.id
             };
-            order_list_detail(headers, data).then((res) => {
+            order_list_detail(data, headers).then((res) => {
                 this.formData = res;
                 if (res.orderStatus === 9) {
                     this.orderCancelReasonDetail(res.orderId);
