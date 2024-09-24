@@ -281,7 +281,7 @@
                     </b-col>
                     <b-col cols="12" v-show="!formData.thirdChannelName">
                         <b-form-group :label="$t('refundWay')" :label-cols-md="colsMd">
-                            <div class="mt-half">{{ selectDictLabel(payTypeOption, refundVo.refundType) }}</div>
+                            <div class="mt-half">{{ refundVo.refundType === 11 ? selectDictLabel(posRefundTypeOption, refundVo.payMethod) : selectDictLabel(payTypeOption, refundVo.refundType) }}</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" v-show="!formData.thirdChannelName">
