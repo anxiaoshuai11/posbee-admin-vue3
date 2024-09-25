@@ -53,6 +53,13 @@ export const orderAllStatus = {
                 { label: this.$t('bankCard_2'), value: '26' },
                 { label: this.$t('free'), value: '27' }
             ],
+            //POS端的退款方式
+            posRefundTypeOption: [
+                { label: this.$t('money'), value: '1' },
+                { label: this.$t('other'), value: '4' },
+                { label: this.$t('bankCard_2'), value: '6' },
+                { label: this.$t('free'), value: '7' }
+            ],
             //支付状态
             payStatusOptions: [
                 { label: this.$t('allStates'), value: '' },
