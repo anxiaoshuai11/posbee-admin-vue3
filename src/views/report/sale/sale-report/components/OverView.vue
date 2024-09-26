@@ -289,12 +289,9 @@ export default {
     computed: {
         ...mapState('user', ['merchantDetail'])
     },
-    created() {
-        this.getPagesData();
-    },
     methods: {
         dealPrice,
-        getPagesData() {
+        async getPagesData() {
             const params = {
                 startTime: this.params.startTime,
                 endTime: this.params.endTime,
@@ -302,48 +299,23 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.params.orderWay.join(',')
             };
-            // 销售概览
-            getOverView(params).then((res) => {
-                if (res) {
-                    this.saleDatas = res;
-                }
-            });
-            // 税详情
-            report_sale_tax(params).then((res) => {
-                if (res) {
-                    this.taxDetail = res;
-                }
-            });
-            // 刷卡费详情
-            getCardDetail(params).then((res) => {
-                if (res) {
-                    this.cardDetail = res;
-                }
-            });
-            // 小费详情
-            getTipDetail(params).then((res) => {
-                if (res) {
-                    this.tipDetail = res;
-                }
-            });
-            // 折扣详情
-            getDiscountDetail(params).then((res) => {
-                if (res) {
-                    this.discountDetail = res;
-                }
-            });
-            // 其他费用详情
-            getOtherDetail(params).then((res) => {
-                if (res) {
-                    this.otherFeeDetail = res;
-                }
-            });
-            // 退款信息详情
-            getRefundDetail(params).then((res) => {
-                if (res) {
-                    this.refundDetail = res;
-                }
-            });
+            const saleDatas = await getOverView(params); // 销售概览
+
+            this.saleDatas = saleDatas ?? {};
+            console.log('this.saleDatas---', this.saleDatas);
+            const taxDetail = await report_sale_tax(params); // 税详情
+            this.taxDetail = taxDetail ?? [];
+            const cardDetail = await getCardDetail(params); // 刷卡费详情
+            this.cardDetail = cardDetail ?? [];
+            const tipDetail = await getTipDetail(params); // 小费详情
+            this.tipDetail = tipDetail ?? {};
+            const discountDetail = await getDiscountDetail(params); // 折扣详情
+            this.discountDetail = discountDetail ?? [];
+            const otherFeeDetail = await getOtherDetail(params); // 其他费用详情
+            if (otherFeeDetail) this.otherFeeDetail = otherFeeDetail;
+            const refundDetail = getRefundDetail(params); // 退款信息详情
+            this.refundDetail = refundDetail ?? {};
+            this.$emit('nextGo', params); // 继续走外面下面的接口
         }
     }
 };
