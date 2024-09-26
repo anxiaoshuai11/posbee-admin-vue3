@@ -54,6 +54,7 @@
                                 endTime,
                                 ...searchParams
                             }"
+                            @nextGo="getOtherDatas"
                         />
                         <!-- 订单来源 -->
                         <OrderReport :tableData="orderReport" />
@@ -189,67 +190,41 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
             };
-
+            // 报表实收金额&&有效订单&&配送费用
+            getSaleCounts(params)
+                .then((res) => {
+                    if (res) {
+                        this.saleCounts = res;
+                    }
+                })
+                .finally(() => {
+                    // 销售概览 ---这个页面接口太多了 我挪进去
+                    this.$nextTick(() => {
+                        this.$refs.overViewComponents.getPagesData();
+                    });
+                });
+        },
+        async getOtherDatas(params) {
             // 非pos kiosk隐藏现金、刷卡设备报表
             const channel = this.searchParams.orderWay.join(',');
             this.modulesShow = channel.includes('2') || channel.includes('3') || !channel;
-
-            // 销售概览 ---这个页面接口太多了 我挪进去
-            this.$refs.overViewComponents && this.$refs.overViewComponents.getPagesData();
-
-            // 报表实收金额&&有效订单&&配送费用
-            getSaleCounts(params).then((res) => {
-                if (res) {
-                    this.saleCounts = res;
-                }
-            });
-
-            // 订单报表
-            getOrderReport(params).then((res) => {
-                if (res) {
-                    this.orderReport = res;
-                }
-            });
-
-            // 就餐方式
-            report_sale_order_type(params).then((res) => {
-                if (res) {
-                    this.dineWay = res;
-                }
-            });
-            // 支付方式
-            report_sale_pay(params).then((res) => {
-                if (res) {
-                    this.payMethods = res;
-                }
-            });
-            // 信用卡类型
-            report_sale_card(params).then((res) => {
-                if (res) {
-                    this.cardType = res;
-                }
-            });
+            const orderReport = await getOrderReport(params); // 订单报表
+            this.orderReport = orderReport ?? [];
+            const dineWay = await report_sale_order_type(params); // 就餐方式
+            this.dineWay = dineWay ?? [];
+            const payMethods = await report_sale_pay(params); // 支付方式
+            this.payMethods = payMethods ?? [];
+            const cardType = await report_sale_card(params); // 信用卡类型
+            this.cardType = cardType ?? [];
+            // 非pos kiosk隐藏现金、刷卡设备报表 不做请求
             if (this.modulesShow) {
-                // 刷卡设备信息
-                getCardEquipMsg(params).then((res) => {
-                    if (res) {
-                        this.CardEquipMsg = res;
-                    }
-                });
-
-                // 现金金额报表
-                getRevenueCash(params).then((res) => {
-                    if (res) {
-                        this.CashReport = this.filterCashDatas(res);
-                    }
-                });
+                const CardEquipMsg = await getCardEquipMsg(params); // 刷卡设备信息
+                this.CardEquipMsg = CardEquipMsg ?? [];
+                const CashReport = await getRevenueCash(params); // 现金金额报表
+                this.CashReport = CashReport ? this.filterCashDatas(CashReport) : [];
             }
-            // 获取未付报表
-            getUnpaidList(params).then((res) => {
-                if (res) {
-                    this.UnpaidList = res;
-                }
-            });
+            const UnpaidList = await getUnpaidList(params); // 获取未付报表
+            this.UnpaidList = UnpaidList ?? [];
         },
         resetSearchBtn() {
             this.searchParams = {
