@@ -11,9 +11,6 @@
                         <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
-                    <b-col lg="12" md="12" sm="12" v-show="activeIndex === 2">
-                        <ChargingSelect ref="ChargingSelect"></ChargingSelect>
-                    </b-col>
                 </b-row>
             </b-col>
         </b-row>
@@ -26,7 +23,6 @@
 <script>
 import BaseSetting from '../BaseSetting';
 import StyleConfig from './StyleConfig';
-import ChargingSelect from '../ChargingSelect';
 import Ticket from './Ticket';
 import { printing_update } from '@/api/modules/printer';
 import { printerPopup } from '@/mixins/printer/printerPopup';
@@ -36,7 +32,6 @@ export default {
     components: {
         BaseSetting,
         StyleConfig,
-        ChargingSelect,
         Ticket
     },
     mixins: [printerPopup],

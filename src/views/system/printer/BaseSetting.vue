@@ -60,7 +60,8 @@
                 </b-form-group>
             </b-col>
         </b-row>
-        <validation-provider #default="{ errors }" :name="$t('language')" rules="selectRequired">
+        <!--多语言-->
+        <validation-provider #default="{ errors }" :name="$t('language')" rules="selectRequired" v-if="schemeType && schemeType.value !== 3">
             <b-row>
                 <b-col lg="6" md="6" sm="12">
                     <div class="d-flex">
@@ -72,8 +73,13 @@
                         <div>{{ $t('supportsToggleLang') }}</div>
                     </b-popover>
                 </b-col>
+                <b-col lg="6" md="12" sm="12" v-if="schemeType.value !== 3">
+                    <b-form-group label="打印速度">
+                        <v-select v-model="printSpeed" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="speedOptions" :placeholder="$t('printerTone')" :clearable="false" />
+                    </b-form-group>
+                </b-col>
             </b-row>
-            <b-row class="mt-20" v-show="language.length">
+            <b-row class="mt-20" v-if="language.length">
                 <b-col cols="12" class="d-flex align-items-center">
                     <div class="mr-20">{{ $t('hasSelected') }}</div>
                     <draggable
@@ -131,6 +137,36 @@
                 />
             </div>
         </b-row>
+        <b-row>
+            <b-col lg="6" md="12" sm="12">
+                <b-form-group :label="$t('offset')" v-if="schemeType && schemeType.value === 3">
+                    <b-row>
+                        <b-col lg="6" md="12" sm="12">
+                            <validation-provider #default="{ errors }" :name="$t('offset')" rules="required">
+                                <b-input-group class="input-group-merge" :prepend="$t('up')" append="mm">
+                                    <b-form-input
+                                        type="number"
+                                        v-model="upperOffset"
+                                        @input="upperOffsetInput"
+                                        @keydown="(event) => limitOffsetFun(event, 'upperOffset')"
+                                        :placeholder="$t('offset')"
+                                    />
+                                </b-input-group>
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </validation-provider>
+                        </b-col>
+                        <b-col lg="6" md="12" sm="12">
+                            <validation-provider #default="{ errors }" :name="$t('offset')" rules="required">
+                                <b-input-group class="input-group-merge" :prepend="$t('left')" append="mm">
+                                    <b-form-input type="number" v-model="leftOffset" @input="leftOffsetInput" @keydown="(event) => limitOffsetFun(event, 'leftOffset')" :placeholder="$t('offset')" />
+                                </b-input-group>
+                                <small class="text-danger">{{ errors[0] }}</small>
+                            </validation-provider>
+                        </b-col>
+                    </b-row>
+                </b-form-group>
+            </b-col>
+        </b-row>
     </validation-observer>
 </template>
 
@@ -139,7 +175,17 @@ import draggable from 'vuedraggable';
 import { mapState } from 'vuex';
 import { receiptList } from '@/dictionary/printer';
 import i18n from '@/libs/i18n';
-import { typeOption, diningStyleOption, cueToneOption, copiesOption, foregroundPageSizeOptions, kitchenPageSizeOptions, tagPageSizeOptions, printMethodOptionFun } from '@/dictionary/printer';
+import {
+    speedOptions,
+    typeOption,
+    diningStyleOption,
+    cueToneOption,
+    copiesOption,
+    foregroundPageSizeOptions,
+    kitchenPageSizeOptions,
+    tagPageSizeOptions,
+    printMethodOptionFun
+} from '@/dictionary/printer';
 import { forReceiptImageOptions, forBottomTextOptions, forPrintedOptions } from '@/dictionary/template/foregroundTicket';
 import { kitReceiptImageOptions, kitBottomTextOptions, kitPrintedOptions } from '@/dictionary/template/kitchenTicket';
 
@@ -153,6 +199,7 @@ export default {
         this.cueToneOption = cueToneOption;
         this.copiesOption = copiesOption;
         this.printMethodOption = printMethodOptionFun();
+        this.speedOptions = speedOptions();
         return {
             //方案名称
             schemeName: null,
@@ -174,7 +221,11 @@ export default {
             //单品打印
             printSizeOptions: [],
             diningStyleDisabled: false,
-            printMethodObj: this.printMethodOption[0]
+            printMethodObj: this.printMethodOption[0],
+            upperOffset: 3,
+            leftOffset: 2,
+            //打印速度
+            printSpeed: this.speedOptions[0]
         };
     },
     computed: {
@@ -185,6 +236,20 @@ export default {
         }
     },
     watch: {
+        upperOffset() {
+            //调用ticket组件方法修改UI
+            this.$bus.$emit('tagCanvasStyle', {
+                upperOffset: this.upperOffset,
+                leftOffset: this.leftOffset
+            });
+        },
+        leftOffset() {
+            //调用ticket组件方法修改UI
+            this.$bus.$emit('tagCanvasStyle', {
+                upperOffset: this.upperOffset,
+                leftOffset: this.leftOffset
+            });
+        },
         schemeType(newVal) {
             if (!newVal) {
                 return;
@@ -243,6 +308,17 @@ export default {
                     this.printMethodObj = this.printMethodOption.find((item) => item.value === 3);
                 }
             }
+            //标签小票有偏移量
+            if (newVal.extendJson.hasOwnProperty('upperOffset')) {
+                this.upperOffset = newVal.extendJson.upperOffset;
+            }
+            if (newVal.extendJson.hasOwnProperty('leftOffset')) {
+                this.leftOffset = newVal.extendJson.leftOffset;
+            }
+            //打印速度
+            if (newVal.extendJson.hasOwnProperty('printSpeed')) {
+                this.printSpeed = newVal.extendJson.printSpeed;
+            }
 
             this.diningStyleDisabled = this.orderOnlinePrinter;
         },
@@ -271,13 +347,33 @@ export default {
                 }
                 let extendJson = this.submitParams?.extendJson || {};
                 extendJson.cueTone = this.cueTone;
+                extendJson.type = this.schemeType?.value;
                 extendJson.copies = this.copies;
                 extendJson.printSize = this.printSize;
-                extendJson.receiptOptions = [];
-                extendJson.type = this.schemeType?.value;
-                extendJson.orderOnlinePrinter = this.orderOnlinePrinter;
-                extendJson.pictureMode = this.pictureMode;
-                extendJson.printMethod = this.printMethodObj?.value || 1;
+                extendJson.printSpeed = this.printSpeed;
+                // extendJson.pictureMode = this.pictureMode;
+                // extendJson.receiptOptions = [];
+
+                //后厨小票才有打印方式
+                if (extendJson.type === 2) {
+                    extendJson.printMethod = this.printMethodObj?.value || 1;
+                }
+                //订单小票才有线上打印开关
+                if (extendJson.type === 1) {
+                    extendJson.orderOnlinePrinter = this.orderOnlinePrinter;
+                }
+
+                let languageIds = [];
+                //标签打印才有偏移量
+                if (extendJson.type === 3) {
+                    extendJson.upperOffset = this.upperOffset;
+                    extendJson.leftOffset = this.leftOffset;
+                } else {
+                    //标签小票以外的才有多语言
+                    languageIds = this.language.map((item) => {
+                        return item.id;
+                    });
+                }
 
                 if (!this.isEdit) {
                     //新建的时候提交默认值
@@ -297,9 +393,7 @@ export default {
                 let dingStyleIds = this.diningStyle?.map((item) => {
                     return item.value;
                 });
-                let languageIds = this.language.map((item) => {
-                    return item.id;
-                });
+
                 let params = {
                     id: this.schemeDetail.id,
                     //就餐方式ids
@@ -341,7 +435,7 @@ export default {
             if (this.diningStyleDisabled) {
                 this.diningStyle = [...diningStyleOption];
             }
-            if (val[0].value) {
+            if (val[0]?.value) {
                 //获取ticket样式的就餐方式多语言配置
                 this.$store.dispatch('printer/languageDetailMapKey', val[0].value);
             }
@@ -355,6 +449,44 @@ export default {
         },
         schemeTypeChangeFun() {
             this.diningStyleDisabled = false;
+        },
+        limitOffsetFun(event, type) {
+            const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', '-'];
+
+            // 允许负号、数字、退格、删除、左右箭头键
+            if (!/^[0-9]$/.test(event.key) && !allowedKeys.includes(event.key)) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            // 防止负号出现在数字中间，确保负号只能作为第一个字符
+            if (event.key === '-' && this[type] !== null && this[type].toString().length > 0) {
+                event.preventDefault();
+            }
+        },
+        upperOffsetInput() {
+            // 如果输入的值不在 -10 到 10 之间，修正为边界值
+            this.$nextTick(() => {
+                if (this.upperOffset !== null) {
+                    if (this.upperOffset < -10) {
+                        this.upperOffset = -10;
+                    } else if (this.upperOffset > 10) {
+                        this.upperOffset = 10;
+                    }
+                }
+            });
+        },
+        leftOffsetInput() {
+            // 如果输入的值不在 -10 到 10 之间，修正为边界值
+            this.$nextTick(() => {
+                if (this.leftOffset !== null) {
+                    if (this.leftOffset < -10) {
+                        this.leftOffset = -10;
+                    } else if (this.leftOffset > 10) {
+                        this.leftOffset = 10;
+                    }
+                }
+            });
         }
     }
 };

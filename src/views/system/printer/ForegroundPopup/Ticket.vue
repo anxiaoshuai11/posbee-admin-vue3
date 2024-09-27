@@ -517,15 +517,6 @@ export default {
             },
             deep: true
         }
-    },
-    methods: {
-        //获取打印的内容
-        getTestPrinterInfoFun() {
-            return {
-                ticketLanguage: this.selectLanguageList,
-                orderTypeList: this.orderTypeList
-            };
-        }
     }
 };
 </script>

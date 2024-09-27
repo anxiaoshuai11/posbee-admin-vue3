@@ -1,6 +1,7 @@
 export function kitchenTicket() {
     return {
         other: {
+            type: 'other',
             font: 'default',
             showMealPrice0: true,
             slider_all: 50

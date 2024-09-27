@@ -23,10 +23,10 @@ export const typeOption = [
 
 //就餐方式
 export const diningStyleOption = [
-    { label: i18n.t('delivery_2'), value: 2 },
-    { label: i18n.t('pickup'), value: 3 },
-    { label: i18n.t('carPickUp'), value: 4 },
     { label: i18n.t('dine'), value: 1 },
+    { label: i18n.t('pickup'), value: 3 },
+    { label: i18n.t('delivery_2'), value: 2 },
+    { label: i18n.t('carPickUp'), value: 4 },
     { label: i18n.t('walkIn'), value: 12 }
 ];
 //提示音
@@ -124,26 +124,21 @@ export const hideMealPriceOption = [
     { label: i18n.t('notHideMeals'), value: true },
     { label: i18n.t('hideMeals'), value: false }
 ];
-//标签打印的配置
-export const tagTicketOptions = [
-    { type: 'merchant', label: i18n.t('contactPeople'), value: 'userName' },
-    { type: 'merchant', label: i18n.t('phoneTailNumber'), value: 'userMobileEnd' },
-    { type: 'merchant', label: i18n.t('merchantName'), value: 'merchantName' },
-    { type: 'merchant', label: i18n.t('storePhone'), value: 'merchantMobile' },
-    { type: 'merchant', label: i18n.t('storeAddress'), value: 'merchantAddress' },
-    { type: 'order', label: i18n.t('number'), value: 'orderSort' },
-    { type: 'order', label: i18n.t('eatWay'), value: 'orderType' },
-    { type: 'order', label: i18n.t('timeofOrder'), value: 'createTime' },
-    { type: 'meal', label: i18n.t('mealName'), value: 'mealName' },
-    { type: 'meal', label: i18n.t('mealsPrices'), value: 'mealPrice' },
-    { type: 'meal', label: i18n.t('mealNotes'), value: 'mealNote' }
-];
+
 //前台打印尺寸
 export const foregroundPageSizeOptions = [{ label: "3 1/8'' X 230'" }];
 //后厨打印尺寸
 export const kitchenPageSizeOptions = [{ label: "3 1/8'' X 230'" }];
 //小票打印
-export const tagPageSizeOptions = [{ label: "2 1/4'' X 1 1/4''" }];
+export const tagPageSizeOptions = [
+    {
+        label: "2 1/4'' X 2''",
+        width: 57,
+        height: 51,
+        widthPX: 410,
+        heightPX: 400
+    }
+];
 export function printMethodOptionFun() {
     return [
         { label: i18n.t('printOrderCombined'), value: 1 },
@@ -152,5 +147,19 @@ export function printMethodOptionFun() {
         { label: i18n.t('printIndividualDishOrder'), value: 3 },
         //原来的一菜一单
         { label: i18n.t('printIndividualItemOrder'), value: 4 }
+    ];
+}
+//打印速度
+export function speedOptions() {
+    return [
+        //1k数据等待200ms
+        { id: 1, label: 'Max', data: 0, time: 0 },
+        { id: 2, label: '5cm/s', data: 5, time: 200 },
+        { id: 3, label: '10cm/s', data: 10, time: 200 },
+        { id: 4, label: '15cm/s', data: 15, time: 200 },
+        { id: 5, label: '20cm/s', data: 20, time: 200 },
+        { id: 6, label: '25cm/s', data: 25, time: 200 },
+        { id: 7, label: '30cm/s', data: 30, time: 200 },
+        { id: 8, label: '50cm/s', data: 20, time: 0 }
     ];
 }
