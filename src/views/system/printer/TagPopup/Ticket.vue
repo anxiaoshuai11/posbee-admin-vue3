@@ -1,62 +1,94 @@
 <template>
     <div class="ticket" @click.stop>
-        <v-select
-            v-model="language"
-            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-            label="name"
-            :options="ticketLanguage"
-            :placeholder="$t('selectLangPlease')"
-            :clearable="false"
-            @input="langSelectFun"
-        />
-        <div class="ticket--slider mt-32">
-            <vue-slider v-model="sliderValue" :min="1" @change="sliderChangeFun" :max="100" direction="ltr" />
-        </div>
-        <div class="ticket-instructions">{{ $t('textAdjustmentTips') }}</div>
-        <vue-perfect-scrollbar :settings="{ maxScrollbarLength: 150 }" class="mt-28" style="height: 61vh">
-            <div class="canvas cursor-pointer">
-                <div class="canvas--merchant" @click="selectPartFun('merchant')" :class="activeFun(merchant.type)">
-                    <div class="canvas--merchant--titleWrp">
-                        <div class="canvas--merchant--titleWrp-name" :style="setFontSize(merchant.size_1_0)">
-                            <span v-show="merchant.merchantName">{{ merchantDetail.merchantName }}</span>
-                        </div>
-                        <div class="canvas--merchant--titleWrp-user">
-                            <span v-if="merchant.userName" :style="setFontSize(merchant.size_2_0)">Hi, Anna</span>
-                            <span v-if="merchant.userMobileEnd" :style="setFontSize(merchant.size_2_0)">(8888)</span>
-                        </div>
-                    </div>
-                    <div class="canvas--merchant--text" v-if="merchant.merchantMobile" :style="setFontSize(merchant.size_1_0)">{{ merchantDetail.concatMobile }}</div>
-                    <div class="canvas--merchant--text" v-if="merchant.merchantAddress" :style="setFontSize(merchant.size_1_0)">{{ merchantDetail.address }}</div>
+        <div class="canvas cursor-pointer" :style="canvasStyle">
+            <div class="d-flex justify-content-between">
+                <div class="border-line d-flex align-items-center" :style="setFontSize(ticketConfig.merchantName.size_1_0, ticketConfig.merchantName)" :class="activeFun(ticketConfig.merchantName)">
+                    <span v-show="ticketConfig.merchantName.showPart" @click="selectPartFun(ticketConfig.merchantName)">{{ merchantDetail.merchantName }}</span>
                 </div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                    <path d="M0 1.00003L380 0.999997" stroke="#999999" stroke-dasharray="4 4" />
-                </svg>
-                <div class="canvas--order" @click="selectPartFun('order')" :class="activeFun(order.type)">
-                    <div class="canvas--order-orderSort" v-if="order.orderSort" :style="setFontSize(order.size_1_0)">#1</div>
-                    <div class="canvas--order-orderType" v-show="order.orderType">
-                        <span v-for="(way, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_1_${way.id}`])">{{ way.label }}</span>
-                    </div>
-                    <div class="canvas--order-canvasNum" :style="setFontSize(order.size_1_0)">1/3</div>
-                    <div class="canvas--order-time" v-if="order.createTime" :style="setFontSize(order.size_1_0)">12/8/2022 7:58 AM</div>
-                </div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                    <path d="M0 1.00003L380 0.999997" stroke="#999999" stroke-dasharray="4 4" />
-                </svg>
-                <div class="canvas--mealWrp" @click="selectPartFun('meal')" :class="activeFun(meal.type)">
-                    <div class="canvas--mealWrp--meal">
-                        <div class="mealName" v-show="meal.mealName">
-                            <div v-for="(item, index) in mealNameList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{ item.mealName }}</div>
-                        </div>
-                        <div class="mealPrice" v-if="meal.mealPrice" :style="setFontSize(meal.size_1_0)">$30.99</div>
-                    </div>
-                    <div class="canvas--mealWrp-other" v-if="meal.mealName" :style="setFontSize(meal.size_1_0)">
-                        <span>Large + 1*</span>
-                        <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`])">{{ item.specName }}</span>
-                    </div>
-                    <div v-if="meal.mealNote" :style="setFontSize(meal.size_1_0)">Note：no spice</div>
+                <div
+                    class="border-line d-flex align-items-center"
+                    v-if="ticketConfig.mealQuantity.showPart"
+                    :style="setFontSize(ticketConfig.mealQuantity.size_1_0, ticketConfig.mealQuantity)"
+                    :class="activeFun(ticketConfig.mealQuantity)"
+                    @click="selectPartFun(ticketConfig.mealQuantity)"
+                >
+                    1/3
                 </div>
             </div>
-        </vue-perfect-scrollbar>
+            <div
+                class="border-line"
+                :style="setFontSize(ticketConfig.userInfo.size_1_0, ticketConfig.userInfo)"
+                v-if="ticketConfig.userInfo.showPart"
+                :class="activeFun(ticketConfig.userInfo)"
+                @click="selectPartFun(ticketConfig.userInfo)"
+            >
+                {{ userInfoSampleText }}
+            </div>
+            <div class="d-flex align-items-center">
+                <div
+                    :style="setFontSize(ticketConfig.orderSort.size_1_0, ticketConfig.orderSort)"
+                    v-if="ticketConfig.orderSort.showPart"
+                    class="mr-10 border-line d-inline-block"
+                    :class="activeFun(ticketConfig.orderSort)"
+                    @click="selectPartFun(ticketConfig.orderSort)"
+                >
+                    #8
+                </div>
+                <div
+                    v-if="ticketConfig.orderType.showPart"
+                    :class="activeFun(ticketConfig.orderType)"
+                    class="border-line d-inline-block one-line align-content-center"
+                    style="font-weight: bolder; height: 40px"
+                    @click="selectPartFun(ticketConfig.orderType)"
+                >
+                    <span v-for="item in ticketConfig.orderType.languageIds" :key="item.id" :style="setFontSize(ticketConfig.orderType[`size_1_${item.id}`], ticketConfig.orderType)">
+                        {{ item.sampleText || '' }}
+                    </span>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between">
+                <div
+                    :style="setFontSize(ticketConfig.createTime.size_1_0, ticketConfig.createTime)"
+                    v-if="ticketConfig.createTime.showPart"
+                    class="border-line ws-noWrp"
+                    :class="activeFun(ticketConfig.createTime)"
+                    @click="selectPartFun(ticketConfig.createTime)"
+                >
+                    08/18 7:58AM
+                </div>
+                <div
+                    :style="setFontSize(ticketConfig.orderChannel.size_1_0, ticketConfig.orderChannel, 1)"
+                    v-if="ticketConfig.orderChannel.showPart"
+                    class="border-line one-line"
+                    :class="activeFun(ticketConfig.orderChannel)"
+                    @click="selectPartFun(ticketConfig.orderChannel)"
+                >
+                    [{{ ticketConfig.orderChannel.sampleText }}]
+                </div>
+            </div>
+
+            <div v-if="ticketConfig.mealName.showPart" class="border-line ellipsis-text" :class="activeFun(ticketConfig.mealName)" @click="selectPartFun(ticketConfig.mealName)">
+                <span v-for="item in ticketConfig.mealName.languageIds" :key="item.id" :style="setFontSize(ticketConfig.mealName[`size_1_${item.id}`], ticketConfig.mealName)">
+                    {{ item.sampleText || '' }}
+                </span>
+            </div>
+            <div v-if="ticketConfig.modifier.showPart" class="border-line ellipsis-text" :style="modifierStyle" :class="activeFun(ticketConfig.modifier)" @click="selectPartFun(ticketConfig.modifier)">
+                <span v-if="showBrackets(ticketConfig.modifier.languageIds)">[</span>
+                <span v-for="item in ticketConfig.modifier.languageIds" :key="item.id" :style="setFontSize(ticketConfig.modifier[`size_1_${item.id}`], ticketConfig.modifier)">
+                    {{ item.sampleText || '' }}
+                </span>
+                <span v-if="showBrackets(ticketConfig.modifier.languageIds)">]</span>
+            </div>
+            <div
+                :style="setFontSize(ticketConfig.orderNote.size_1_0, ticketConfig.orderNote)"
+                v-if="ticketConfig.orderNote.showPart"
+                class="border-line"
+                :class="activeFun(ticketConfig.orderNote)"
+                @click="selectPartFun(ticketConfig.orderNote)"
+            >
+                备注: {{ ticketConfig.orderNote.sampleText }}
+            </div>
+        </div>
     </div>
 </template>
 
@@ -71,67 +103,37 @@ export default {
     },
     data() {
         return {
-            language: null,
-            sliderValue: 50,
+            ticketConfig: tagTicket(),
             curPart: null,
-            ticketConfig: JSON.parse(JSON.stringify(tagTicket())),
-            ticketLanguage: [],
-            defaultLangId: null,
-            oldSliderVal: 50
+            canvasStyle: ''
         };
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
         ...mapState('printer', ['submitParams', 'schemeDetail', 'orderTypeLanguage']),
-        merchant() {
-            return this.ticketConfig.merchant;
+        userInfoSampleText() {
+            //显示手机号后四位
+            let userInfo = this.ticketConfig.userInfo;
+            if (userInfo?.rule?.value === 1 && userInfo.sampleText) {
+                const lastStr = userInfo.sampleText.slice(-4);
+                const remainingChars = userInfo.sampleText.slice(0, -4);
+                if (/^\d+$/.test(lastStr)) {
+                    return `${remainingChars}(${lastStr})`;
+                }
+            }
+            return userInfo.sampleText;
         },
-        order() {
-            return this.ticketConfig.order;
-        },
-        meal() {
-            return this.ticketConfig.meal;
-        },
-        selectLanguageList() {
-            //过滤掉全部语言
-            return this.ticketLanguage.filter((item) => item.id !== 0);
-        },
-        mealNameList() {
-            return this.selectLanguageList.map((item) => {
-                return {
-                    ...item,
-                    mealName: item.code === 'zh_hans' ? '热白巧克力摩卡' : 'Hot Chocolate Mocha'
-                };
-            });
-        },
-        //就餐方式
-        orderTypeList() {
-            return this.selectLanguageList.map((item) => {
-                return {
-                    ...item,
-                    label: this.orderTypeLanguage[item.id]
-                };
-            });
-        },
-        coffeeJelly() {
-            return this.selectLanguageList.map((item) => {
-                return {
-                    ...item,
-                    specName: item.code === 'zh_hans' ? '咖啡冻' : 'coffee jelly'
-                };
-            });
+        modifierStyle() {
+            return this.ticketConfig.orderNote?.showPart ? '-webkit-line-clamp: 2;' : '-webkit-line-clamp: 3;';
         }
     },
     watch: {
         schemeDetail: {
             handler(newVal) {
-                if (newVal.ticketConfig) {
-                    this.ticketConfig = JSON.parse(JSON.stringify(newVal.ticketConfig));
-                    this.setLangSizeFun();
+                if (!newVal.ticketConfig) {
+                    return;
                 }
-                this.$store.commit('printer/SUBMIT_PARAMS', {
-                    ticketConfig: this.ticketConfig
-                });
+                this.ticketConfig = newVal.ticketConfig;
             },
             deep: true
         },
@@ -145,166 +147,159 @@ export default {
         }
     },
     created() {
-        //全局挂载修改小票配置的方法
-        this.$bus.$on('updateTagTicketConfig', (type, config) => {
+        //全局挂载修改小票配置的方法(styleConfig页面调用)
+        this.$bus.$on('tagTicketConfigUpdate', (config) => {
+            let partConfig = this.ticketConfig[config.type];
             for (let key in config) {
-                this.ticketConfig[type][key] = config[key];
+                if (key === 'type') {
+                    continue;
+                }
+
+                if (config.languageIds) {
+                    config.languageIds.map((item) => {
+                        //判断模块中是否有该语言对应的字号
+                        if (config.type === 'orderType') {
+                            if (!partConfig[`size_1_${item.id}`]) {
+                                this.$set(this.ticketConfig[config.type], `size_1_${item.id}`, 20);
+                                this.$set(this.ticketConfig[config.type], `default_size_1_${item.id}`, 20);
+                            }
+                        } else if (config.type === 'mealName') {
+                            if (!partConfig[`size_1_${item.id}`]) {
+                                this.$set(this.ticketConfig[config.type], `size_1_${item.id}`, 18);
+                                this.$set(this.ticketConfig[config.type], `default_size_1_${item.id}`, 18);
+                            }
+                        } else if (config.type === 'modifier') {
+                            if (!partConfig[`size_1_${item.id}`]) {
+                                this.$set(this.ticketConfig[config.type], `size_1_${item.id}`, 14);
+                                this.$set(this.ticketConfig[config.type], `default_size_1_${item.id}`, 14);
+                            }
+                        }
+                    });
+                }
+                this.$set(this.ticketConfig[config.type], key, config[key]);
             }
         });
-        //挂载修改语言的方法
-        this.$bus.$on('updateTicketLanguage', this.updateTicketLanguage);
+        //滑块
+        this.$bus.$on('tagSliderChange', this.tagSliderChange);
+        this.$bus.$on('tagCanvasStyle', this.tagCanvasStyle);
     },
     beforeDestroy() {
-        this.$bus.$off('updateTagTicketConfig');
-        this.$bus.$off('updateTicketLanguage');
+        this.$bus.$off('tagTicketConfigUpdate');
+        this.$bus.$off('tagSliderChange', this.tagSliderChange);
+        this.$bus.$off('tagCanvasStyle', this.tagCanvasStyle);
     },
     methods: {
-        //获取打印的内容
-        getTestPrinterInfoFun() {
-            return {
-                ticketLanguage: this.selectLanguageList,
-                orderTypeList: this.orderTypeList
-            };
+        tagCanvasStyle(val) {
+            this.canvasStyle = `top: ${val.upperOffset}px; left: ${val.leftOffset}px;`;
         },
-        activeFun(type) {
-            if (type === this.curPart?.type) {
-                return 'part-active';
-            }
-            return '';
+        showBrackets(languageIds) {
+            return languageIds.some((item) => item.sampleText);
         },
-        selectPartFun(type) {
-            this.curPart = this.ticketConfig[type];
-            this.oldSliderVal = this.sliderValue = this.curPart[`slider_${this.language?.id}`];
-
-            this.setDefaultSizeFun(type, this.curPart);
-        },
-        setDefaultSizeFun(type, curPart) {
-            if (type === 'other') {
-                return;
-            }
-            const { language } = this;
-            curPart = curPart || this.curPart;
-            if (language?.code === 'all') {
-                this.ticketLanguage.map((item) => {
-                    if (curPart.size_1_0 && curPart[`size_1_${item.id}`]) {
-                        this.ticketConfig[type][`default_size_1_${item.id}`] = curPart[`size_1_${item.id}`];
-                    }
-                    if (curPart.size_2_0 && curPart[`size_1_${item.id}`]) {
-                        this.ticketConfig[type][`default_size_2_${item.id}`] = curPart[`size_2_${item.id}`];
-                    }
-                });
+        tagSliderChange(val) {
+            if (this.curPart?.type) {
+                this.ticketConfig[this.curPart.type].slider_0 = val.sliderValue;
             } else {
-                if (curPart.size_1_0 && curPart[`size_1_${language.id}`]) {
-                    this.ticketConfig[type][`default_size_1_${language.id}`] = curPart[`size_1_${language.id}`];
-                }
-                if (curPart.size_2_0 && curPart[`size_2_${language.id}`]) {
-                    this.ticketConfig[type][`default_size_2_${language.id}`] = curPart[`size_2_${language.id}`];
-                }
+                this.ticketConfig.other.slider_all = val.sliderValue;
             }
-        },
-        setFontSize(val) {
-            let size = Number(val).toFixed(2);
-            return `font-size: ${size}px;`;
-        },
-        sliderChangeFun(val) {
-            let changeVal = ((Number(val) - Number(this.oldSliderVal)) / 100 + 1).toFixed(2);
-            if (this.curPart) {
-                this.ticketConfig[this.curPart.type][`slider_${this.language?.id}`] = val;
-                this.partSizeChange(val, changeVal);
-            } else {
-                this.ticketConfig.other.slider_all = val;
-                for (let type in this.ticketConfig) {
-                    if (type !== 'other') {
-                        this.partSizeChange(val, changeVal, this.ticketConfig[type]);
+            let changeVal = ((Number(val.sliderValue) - Number(val.oldSliderVal)) / 100 + 1).toFixed(2);
+            if (val.language?.code === 'all') {
+                if (this.curPart) {
+                    if (this.curPart?.languageIds) {
+                        this.curPart.languageIds?.map((item) => {
+                            this.ticketConfig[this.curPart.type][`size_1_${item.id}`] = this.curPart[`default_size_1_${item.id}`] * changeVal;
+                        });
+                    } else {
+                        this.ticketConfig[this.curPart.type].size_1_0 = this.curPart.default_size_1_0 * changeVal;
                     }
-                }
-            }
-        },
-        partSizeChange(val, changeVal, curPart) {
-            const { language } = this;
-            curPart = curPart || this.curPart;
-            let langKeyList = ['meal', 'order'];
-            if (language?.code === 'all') {
-                if (curPart.size_1_0) {
-                    this.ticketConfig[curPart.type].size_1_0 = curPart.default_size_1_0 * changeVal;
-                }
-                if (curPart.size_2_0) {
-                    this.ticketConfig[curPart.type].size_2_0 = curPart.default_size_2_0 * changeVal;
-                }
-
-                if (!langKeyList.includes(curPart.type)) {
                     return;
                 }
-                this.selectLanguageList.map((item) => {
-                    this.ticketConfig[curPart.type][`size_1_${item.id}`] = curPart[`default_size_1_${item.id}`] * changeVal;
-                });
-            } else {
-                if (!langKeyList.includes(curPart.type)) {
-                    return;
-                }
-                if (curPart.size_1_0) {
-                    this.ticketConfig[curPart.type][`size_1_${language.id}`] = curPart[`default_size_1_${language.id}`] * changeVal;
-                }
-                if (curPart.size_2_0) {
-                    this.ticketConfig[curPart.type][`size_2_${language.id}`] = curPart[`default_size_2_${language.id}`] * changeVal;
-                }
-            }
-        },
-        updateTicketLanguage(val) {
-            if (!val.length) {
-                return;
-            }
-            let list = val.map((item) => {
-                //将zh-hans转为zh_hans
-                item.code = item.code.replaceAll('-', '_');
-                return item;
-            });
-            this.defaultLangId = val[0]?.id;
-            this.ticketLanguage = [
-                {
-                    id: 0,
-                    code: 'all',
-                    name: '全部语言'
-                },
-                ...list
-            ];
-            this.language = this.ticketLanguage[0];
-            this.setLangSizeFun();
-        },
-        setLangSizeFun() {
-            for (let key in this.ticketConfig) {
-                //往配置中插入对应语言的slider初始值
-                this.selectLanguageList.map((item) => {
-                    if (key !== 'other') {
-                        this.ticketConfig[key][`slider_${item.id}`] = 50;
-                    }
-                    //初始化语言对应的字号
-                    if (['meal', 'order'].includes(key)) {
-                        this.ticketConfig[key][`size_1_${item.id}`] = 14;
-                        this.ticketConfig[key][`default_size_1_${item.id}`] = 14;
-                    }
-                });
-            }
-        },
-        langSelectFun(val) {
-            if (this.curPart) {
-                this.selectPartFun(this.curPart.type);
-                this.sliderValue = this.curPart[`slider_${val.id}`];
-                this.setDefaultSizeFun(this.curPart.type, this.curPart);
-            } else {
+                //整张小票
                 for (let type in this.ticketConfig) {
-                    if (type !== 'other') {
-                        this.setDefaultSizeFun(type, this.ticketConfig[type]);
+                    if (type === 'other') {
+                        continue;
+                    }
+                    let curPart = this.ticketConfig[type];
+                    if (curPart?.languageIds) {
+                        curPart.languageIds?.map((item) => {
+                            this.$set(this.ticketConfig[type], `size_1_${item.id}`, curPart[`default_size_1_${item.id}`] * changeVal);
+                        });
+                    } else {
+                        this.ticketConfig[type].size_1_0 = curPart.default_size_1_0 * changeVal;
                     }
                 }
+            } else {
+                if (this.curPart?.type) {
+                    const { curPart } = this;
+                    //只针对某个模块进行调整
+                    if (curPart.languageIds) {
+                        curPart?.languageIds?.map((item) => {
+                            if (item.id === val.language?.id) {
+                                this.$set(this.ticketConfig[curPart.type], `size_1_${item.id}`, curPart[`default_size_1_${item.id}`] * changeVal);
+                            }
+                        });
+                    }
+                } else {
+                    //选中一种语言进行调整
+                    for (let type in this.ticketConfig) {
+                        if (type === 'other') {
+                            continue;
+                        }
+                        let configPart = this.ticketConfig[type];
+                        if (configPart.languageIds) {
+                            configPart?.languageIds?.map((item) => {
+                                if (item.id === val.language?.id) {
+                                    this.$set(this.ticketConfig[type], `size_1_${item.id}`, configPart[`default_size_1_${item.id}`] * changeVal);
+                                    console.log('=val.language?.id==', this.ticketConfig[type]);
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+        },
+        activeFun(val) {
+            return val.type === this.curPart?.type ? 'part-active' : '';
+        },
+        selectPartFun(config) {
+            this.curPart = config;
+            this.$bus.$emit('setCurPart', config);
+        },
+        setFontSize(val, config, line) {
+            let space = null;
+            if (config?.hasOwnProperty('lineSpacing')) {
+                space = (val * (Number(config.lineSpacing) / 6 + 1.2)).toFixed(2);
+            }
+            space = space || val * 1.7;
+            let styleText = `font-size: ${Number(val).toFixed(2)}px;font-weight: ${config.bold};line-height: ${space}px;`;
+            if (line) {
+                return styleText + `height: ${space}px`;
+            } else {
+                return `font-size: ${Number(val).toFixed(2)}px;font-weight: ${config.bold};line-height: ${space}px;`;
             }
         },
         clickContainerElement() {
             this.curPart = null;
-            this.oldSliderVal = this.sliderValue = this.ticketConfig.other.slider_all;
+
+            this.$bus.$emit('setCurPart', this.ticketConfig.other);
             for (let type in this.ticketConfig) {
-                this.setDefaultSizeFun(type, this.ticketConfig[type]);
+                if (type === 'other') {
+                    continue;
+                }
+                this.setDefaultSizeFun(this.ticketConfig[type]);
             }
+        },
+        setDefaultSizeFun(curPart) {
+            if (curPart.default_size_1_0) {
+                this.ticketConfig[curPart.type].default_size_1_0 = curPart.size_1_0;
+            }
+            if (!curPart.languageIds?.length) {
+                return;
+            }
+            curPart.languageIds?.map((item) => {
+                if (curPart[`default_size_1_${item.id}`]) {
+                    this.ticketConfig[curPart.type][`default_size_1_${item.id}`] = curPart[`size_1_${item.id}`];
+                }
+            });
         }
     }
 };
@@ -313,16 +308,7 @@ export default {
 <style lang="scss" scoped>
 .ticket {
     width: 440px;
-
-    &--slider {
-        width: 100%;
-        height: 30px;
-    }
-
-    &-instructions {
-        font-size: 16px;
-        color: #999999;
-    }
+    background-color: #ffffff;
 }
 
 .canvas {
@@ -332,83 +318,26 @@ export default {
     background-color: #fafafa;
     font-family: DIN-Regular;
     color: #333333;
-
-    &--merchant {
-        width: 100%;
-        font-size: 14px;
+    position: relative;
+    .border-line {
         border: 2px solid #fafafa;
-
-        &--titleWrp {
-            display: flex;
-            align-items: center;
-
-            &-name {
-                width: 60%;
-                font-weight: bold;
-            }
-
-            &-user {
-                width: 40%;
-                font-weight: bold;
-                font-size: 16px;
-                text-align: right;
-            }
-        }
-
-        &--text {
-            margin-top: 6px;
-        }
     }
-
-    &--order {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        border: 2px solid #fafafa;
-        &-orderSort {
-            width: 15%;
-            font-weight: bold;
-        }
-
-        &-orderType {
-            width: 30%;
-        }
-
-        &-canvasNum {
-            width: 25%;
-            text-align: center;
-        }
-
-        &-time {
-            width: 40%;
-            text-align: right;
-        }
+    .part-active {
+        border: 2px solid #695aff;
+        background-color: #ffffff;
     }
-
-    &--mealWrp {
-        width: 100%;
-        border: 2px solid #fafafa;
-        &--meal {
-            display: flex;
-            align-items: center;
-
-            .mealName {
-                width: 80%;
-            }
-
-            .mealPrice {
-                width: 20%;
-                text-align: right;
-            }
-        }
-        &-other {
-            color: #999999;
-        }
+    .ellipsis-text {
+        display: -webkit-box;
+        word-break: break-all;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
-}
-
-.part-active {
-    border: 2px solid #695aff;
-    background-color: #ffffff;
+    .one-line {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }
 </style>

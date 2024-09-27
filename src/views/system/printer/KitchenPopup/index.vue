@@ -11,12 +11,6 @@
                         <BaseSetting v-show="activeIndex === 0" ref="BaseSetting"></BaseSetting>
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
-                    <b-col lg="12" md="12" sm="12" v-show="activeIndex === 2">
-                        <MealSelect ref="MealSelect"></MealSelect>
-                    </b-col>
-                    <b-col lg="12" md="12" sm="12" v-show="activeIndex === 3">
-                        <ChargingSelect ref="ChargingSelect"></ChargingSelect>
-                    </b-col>
                 </b-row>
             </b-col>
         </b-row>
@@ -29,20 +23,16 @@
 <script>
 import BaseSetting from '../BaseSetting';
 import StyleConfig from './StyleConfig';
-import ChargingSelect from '../ChargingSelect';
 import Ticket from './Ticket';
 import { printing_update } from '@/api/modules/printer';
 import { printerPopup } from '@/mixins/printer/printerPopup';
 import { mapState } from 'vuex';
-import MealSelect from '../MealSelect';
 
 export default {
     components: {
         BaseSetting,
         StyleConfig,
-        ChargingSelect,
-        Ticket,
-        MealSelect
+        Ticket
     },
     mixins: [printerPopup],
     data() {
@@ -82,25 +72,23 @@ export default {
     },
     methods: {
         submitFun() {
-            this.$refs['MealSelect'].checkPrinterExtendEnable(() => {
-                this.$refs['BaseSetting'].validate(() => {
-                    let params = JSON.parse(JSON.stringify(this.submitParams));
-                    if (params.type === 2 && params.extendJson.hasOwnProperty('orderOnlinePrinter')) {
-                        delete params.extendJson.orderOnlinePrinter;
-                    }
-                    //将配置项转为json进行存储
-                    params.dingStyleIds = JSON.stringify(params.dingStyleIds);
-                    params.languageIds = JSON.stringify(params.languageIds);
-                    params.extendJson = JSON.stringify(params.extendJson);
-                    params.ticketConfig = JSON.stringify(params.ticketConfig);
-                    // 关联id置空
-                    params.assPrintingDTO = null;
-                    printing_update(params).then((res) => {
-                        this.$bus.$emit('productPrintingList');
-                        this.visible = false;
-                        this.$message.success();
-                        this.$emit('confirm', this.isCreate, this.schemeDetail);
-                    });
+            this.$refs['BaseSetting'].validate(() => {
+                let params = JSON.parse(JSON.stringify(this.submitParams));
+                if (params.type === 2 && params.extendJson.hasOwnProperty('orderOnlinePrinter')) {
+                    delete params.extendJson.orderOnlinePrinter;
+                }
+                //将配置项转为json进行存储
+                params.dingStyleIds = JSON.stringify(params.dingStyleIds);
+                params.languageIds = JSON.stringify(params.languageIds);
+                params.extendJson = JSON.stringify(params.extendJson);
+                params.ticketConfig = JSON.stringify(params.ticketConfig);
+                // 关联id置空
+                params.assPrintingDTO = null;
+                printing_update(params).then((res) => {
+                    this.$bus.$emit('productPrintingList');
+                    this.visible = false;
+                    this.$message.success();
+                    this.$emit('confirm', this.isCreate, this.schemeDetail);
                 });
             });
         }

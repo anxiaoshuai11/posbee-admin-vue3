@@ -26,7 +26,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('printer', ['submitParams'])
+        ...mapState('printer', ['submitParams', 'languageList'])
     },
     watch: {
         visible(newVal) {
@@ -46,18 +46,33 @@ export default {
                 let ticket = null;
                 //在ticketConfig中添加选中语言的默认字号
                 if (params.type === 3) {
+                    //新建标签方案，默认的语言使用英文
+                    let defaultLang = this.languageList?.find((item) => item.code === 'en');
+                    if (!defaultLang && this.languageList?.length) {
+                        //如果没有英文则使用第一个语言
+                        defaultLang = this.languageList[0];
+                    }
                     ticket = JSON.parse(JSON.stringify(tagTicket()));
                     for (let key in ticket) {
-                        //往配置中插入对应语言的slider初始值
-                        params.languageIds.map((langId) => {
-                            if (key !== 'other') {
-                                ticket[key][`slider_${langId}`] = 50;
+                        if (!ticket[key].languageIds || key === 'other') {
+                            continue;
+                        }
+                        ticket[key].languageIds = [defaultLang].map((item) => {
+                            //初始化对应语言的字号大小
+                            if (key === 'orderType') {
+                                ticket[key][`size_1_${item.id}`] = 20;
+                                ticket[key][`default_size_1_${item.id}`] = 20;
+                            } else if (key === 'mealName') {
+                                ticket[key][`size_1_${item.id}`] = 18;
+                                ticket[key][`default_size_1_${item.id}`] = 18;
+                            } else if (key === 'modifier') {
+                                ticket[key][`size_1_${item.id}`] = 14;
+                                ticket[key][`default_size_1_${item.id}`] = 14;
                             }
-                            //初始化语言对应的字号
-                            if (['meal', 'order'].includes(key)) {
-                                ticket[key][`size_1_${langId}`] = 14;
-                                ticket[key][`default_size_1_${langId}`] = 14;
-                            }
+                            return {
+                                ...item,
+                                sampleText: ticket[key].defaultSampleText
+                            };
                         });
                     }
                 } else {

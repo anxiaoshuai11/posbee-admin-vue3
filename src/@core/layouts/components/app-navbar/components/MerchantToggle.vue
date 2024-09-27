@@ -71,7 +71,10 @@ export default {
     },
     methods: {
         initData() {
-            this.merchantId = this.$store.state.user.userInfo.merchantId;
+            this.merchantId = this.$store.state.user.userInfo?.merchantId;
+            if (!this.merchantId) {
+                return;
+            }
             getMerchantDetail({ merchantId: this.merchantId }).then((res) => {
                 console.log('页面刚刚进来时候调用了merchant/detail接口');
 

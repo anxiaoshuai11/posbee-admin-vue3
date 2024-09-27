@@ -3,6 +3,7 @@ import i18n from '@/libs/i18n';
 export function foregroundTicket() {
     return {
         other: {
+            type: 'other',
             font: 'default',
             showMealPrice0: true,
             slider_all: 50

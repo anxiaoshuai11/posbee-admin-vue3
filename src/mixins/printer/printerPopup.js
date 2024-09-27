@@ -41,16 +41,22 @@ export const printerPopup = {
                     schemeId: this.schemeDetail.id,
                     ticketConfig: JSON.stringify({
                         ...res,
-                        ticketConfig: this.submitParams.ticketConfig,
-                        testPrinterInfo: this.$refs['Ticket'].getTestPrinterInfoFun()
+                        ticketConfig: this.submitParams.ticketConfig
                     })
                 };
                 //订单小票
-                if ([1, 2].includes(res.type)) {
+                if (res.type === 3) {
+                    params.labelTicketTemplate = this.tagTemplate(res, this.submitParams.ticketConfig);
+                    params.labelTicketTemplate.ticketConfig = this.submitParams.ticketConfig;
+                    params.labelTicketTemplate.type = this.schemeDetail.type;
+                    params.labelTicketTemplate.extendJson = this.submitParams.extendJson;
+                } else {
+                    //订单小票和后厨小票
                     params.orderTicketTemplate = this.getForegroundTemplate(res, this.submitParams.ticketConfig);
                     params.orderTicketTemplate.ticketConfig = this.submitParams.ticketConfig;
                     params.orderTicketTemplate.type = this.schemeDetail.type;
                 }
+
                 order_test_print_receipt(params)
                     .then((res) => {
                         if (res) {
@@ -103,7 +109,170 @@ export const printerPopup = {
                 }
             });
         },
-        //订单小票的测试单
+        //客户信息
+        getUserInfoText(userInfo) {
+            //显示手机号后四位
+            if (userInfo?.rule?.value === 1 && userInfo.sampleText) {
+                const lastStr = userInfo.sampleText.slice(-4);
+                if (/^\d+$/.test(lastStr)) {
+                    return `${userInfo.sampleText.slice(0, -4)}(${lastStr})`;
+                }
+            }
+            return userInfo.sampleText;
+        },
+        //标签小票的测试单数据
+        tagTemplate(baseSet, config) {
+            let orderTypeDom = '';
+            let mealNameDom = '';
+            let modifierDom = '';
+            config.orderType?.languageIds?.map((item) => {
+                let fontSize = this.fontSizeFun(config.orderType[`size_1_${item.id}`]);
+                orderTypeDom = orderTypeDom + `<span style="font-size: ${fontSize}px;">${item.sampleText}</span>`;
+            });
+            config.mealName?.languageIds?.map((item) => {
+                let fontSize = this.fontSizeFun(config.mealName[`size_1_${item.id}`]);
+                mealNameDom = mealNameDom + `<span style="font-size: ${fontSize}px;">${item.sampleText}</span>`;
+            });
+            config.modifier?.languageIds?.map((item) => {
+                let fontSize = this.fontSizeFun(config.modifier[`size_1_${item.id}`]);
+                modifierDom = modifierDom + `<span style="font-size: ${fontSize}px;">${item.sampleText}</span>`;
+            });
+            modifierDom = modifierDom ? `[${modifierDom}]` : '';
+            let orderChannelSampleText = config.orderChannel.sampleText ? `[${config.orderChannel.sampleText}]` : '';
+            return {
+                merchantNameInfo: {
+                    block: {
+                        lineSpace: config.merchantName.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: [this.merchantDetail.merchantName],
+                            fontSize: this.fontSizeFun(config.merchantName.size_1_0),
+                            bold: config.merchantName.bold,
+                            child: []
+                        }
+                    ]
+                },
+                mealQuantityInfo: {
+                    block: {
+                        lineSpace: config.mealQuantity.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: ['1/3'],
+                            fontSize: this.fontSizeFun(config.mealQuantity.size_1_0),
+                            bold: config.mealQuantity.bold,
+                            child: []
+                        }
+                    ]
+                },
+                userInfo: {
+                    block: {
+                        lineSpace: config.userInfo.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: [this.getUserInfoText(config.userInfo)],
+                            fontSize: this.fontSizeFun(config.userInfo.size_1_0),
+                            bold: config.userInfo.bold,
+                            child: []
+                        }
+                    ]
+                },
+                orderSortInfo: {
+                    block: {
+                        lineSpace: config.orderSort.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: ['#8'],
+                            fontSize: this.fontSizeFun(config.orderSort.size_1_0),
+                            bold: config.orderSort.bold,
+                            child: []
+                        }
+                    ]
+                },
+                createTimeInfo: {
+                    block: {
+                        lineSpace: config.createTime.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: ['08/18 7:58AM'],
+                            fontSize: this.fontSizeFun(config.createTime.size_1_0),
+                            bold: config.createTime.bold,
+                            child: []
+                        }
+                    ]
+                },
+                orderTypeInfo: {
+                    block: {
+                        lineSpace: config.orderType.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: [orderTypeDom],
+                            fontSize: this.fontSizeFun(config.orderType.size_1_0),
+                            bold: config.orderType.bold,
+                            child: []
+                        }
+                    ]
+                },
+                orderChannelInfo: {
+                    block: {
+                        lineSpace: config.orderChannel.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: [orderChannelSampleText],
+                            fontSize: this.fontSizeFun(config.orderChannel.size_1_0),
+                            bold: config.orderChannel.bold,
+                            child: []
+                        }
+                    ]
+                },
+                mealNameInfo: {
+                    block: {
+                        lineSpace: config.mealName.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: [mealNameDom],
+                            fontSize: this.fontSizeFun(config.mealName.size_1_0),
+                            bold: config.mealName.bold,
+                            child: []
+                        }
+                    ]
+                },
+                modifierInfo: {
+                    block: {
+                        lineSpace: config.modifier.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: [modifierDom],
+                            fontSize: this.fontSizeFun(config.modifier.size_1_0),
+                            bold: config.modifier.bold,
+                            child: []
+                        }
+                    ]
+                },
+                orderNoteInfo: {
+                    block: {
+                        lineSpace: config.orderNote.lineSpacing
+                    },
+                    contentList: [
+                        {
+                            content: [config.orderNote.sampleText],
+                            fontSize: this.fontSizeFun(config.orderNote.size_1_0),
+                            bold: config.orderNote.bold,
+                            child: []
+                        }
+                    ]
+                }
+            };
+        },
+        //订单小票和后厨小票的测试单数据
         getForegroundTemplate(baseSet, config) {
             const { merchant, order, user, meal, note, expense, pay, footer } = config;
             const { merchantDetail } = this;
