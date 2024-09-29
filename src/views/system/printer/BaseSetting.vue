@@ -368,6 +368,14 @@ export default {
                 if (extendJson.type === 3) {
                     extendJson.upperOffset = this.upperOffset;
                     extendJson.leftOffset = this.leftOffset;
+                    //标签小票没有全局语言，设置默认值
+                    let obj = this.languageList?.filter((item) => item.code === 'en');
+                    if (obj?.id) {
+                        languageIds = [obj.id];
+                    } else {
+                        let firstLang = this.languageList[0];
+                        languageIds = firstLang?.id ? [firstLang.id] : [];
+                    }
                 } else {
                     //标签小票以外的才有多语言
                     languageIds = this.language.map((item) => {

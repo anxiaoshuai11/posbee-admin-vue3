@@ -44,7 +44,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail', 'defaultActiveIndex']),
+        ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail', 'defaultActiveIndex', 'languageList']),
         sliderTitle() {
             return this.schemeDetail?.name || '';
         },
@@ -74,6 +74,15 @@ export default {
                     //将配置项转为json进行存储
                     params.dingStyleIds = JSON.stringify(params.dingStyleIds);
                     params.languageIds = JSON.stringify(params.languageIds);
+                    //标签小票没有全局语言，设置默认值
+                    let obj = this.languageList?.filter((item) => item.code === 'en');
+                    if (obj?.id) {
+                        params.languageIds = JSON.stringify([obj.id]);
+                    } else {
+                        let firstLang = this.languageList[0];
+                        params.languageIds = firstLang?.id ? JSON.stringify([firstLang.id]) : JSON.stringify([]);
+                    }
+
                     params.extendJson = JSON.stringify(params.extendJson);
                     params.ticketConfig = JSON.stringify(params.ticketConfig);
                     // 关联id置空
