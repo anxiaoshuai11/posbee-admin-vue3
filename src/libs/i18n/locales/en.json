@@ -1871,6 +1871,7 @@
     "orderChannel": "Order channel",
     "up": "Up",
     "left": "Left",
+    "printingSpeed": "Printing speed",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
