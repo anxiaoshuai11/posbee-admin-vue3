@@ -60,9 +60,9 @@
                 </b-form-group>
             </b-col>
         </b-row>
-        <!--多语言-->
         <validation-provider #default="{ errors }" :name="$t('language')" rules="selectRequired" v-if="schemeType && schemeType.value !== 3">
             <b-row>
+                <!--多语言-->
                 <b-col lg="6" md="6" sm="12">
                     <div class="d-flex">
                         <label class="font-small-4">{{ $t('langIncludes') }}</label>
@@ -73,8 +73,9 @@
                         <div>{{ $t('supportsToggleLang') }}</div>
                     </b-popover>
                 </b-col>
+                <!--打印速度-->
                 <b-col lg="6" md="12" sm="12" v-if="schemeType.value !== 3">
-                    <b-form-group label="打印速度">
+                    <b-form-group :label="$t('printingSpeed')">
                         <v-select v-model="printSpeed" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="speedOptions" :placeholder="$t('printerTone')" :clearable="false" />
                     </b-form-group>
                 </b-col>

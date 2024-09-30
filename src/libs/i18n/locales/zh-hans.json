@@ -1871,6 +1871,7 @@
     "orderChannel": "订单渠道",
     "up": "上",
     "left": "左",
+    "printingSpeed": "打印速度",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
