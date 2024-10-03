@@ -48,10 +48,12 @@ export default {
                 if (params.type === 3) {
                     //新建标签方案，默认的语言使用英文
                     let defaultLang = this.languageList?.find((item) => item.code === 'en');
-                    if (!defaultLang && this.languageList?.length) {
+
+                    if (!defaultLang.id && this.languageList?.length) {
                         //如果没有英文则使用第一个语言
                         defaultLang = this.languageList[0];
                     }
+                    params.languageIds = [defaultLang.id];
                     ticket = JSON.parse(JSON.stringify(tagTicket()));
                     for (let key in ticket) {
                         if (!ticket[key].languageIds || key === 'other') {

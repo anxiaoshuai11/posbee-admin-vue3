@@ -581,7 +581,7 @@
     "liftPrice": "Minimum Delivery Order Amount",
     "maxRange": "Maximum Delivery Distance",
     "deliverArea": "Delivery Range",
-    "deliveryFee": "Delivery Tips",
+    "deliveryFee": "Delivery Fee",
     "deliveryTime": "Estimated Delivery Time",
     "pay": "Payment",
     "taxAndother": "Tax & Other Fees",
