@@ -104,7 +104,7 @@ export default {
                     for (let type in defaultOptions) {
                         let curOption = defaultOptions[type];
                         //判断是否有这个模块，没有的话则新增
-                        if (!res.ticketConfig.hasOwnProperty(type)) {
+                        if (!res.ticketConfig?.hasOwnProperty(type)) {
                             res.ticketConfig[type] = defaultOptions[type];
                         } else {
                             for (let key in curOption) {

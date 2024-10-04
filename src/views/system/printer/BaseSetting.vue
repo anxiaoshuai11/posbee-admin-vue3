@@ -60,7 +60,7 @@
                 </b-form-group>
             </b-col>
         </b-row>
-        <validation-provider #default="{ errors }" :name="$t('language')" rules="selectRequired" v-if="schemeType && schemeType.value !== 3">
+        <validation-provider #default="{ errors }" :name="$t('language')" rules="selectRequired">
             <b-row>
                 <!--多语言-->
                 <b-col lg="6" md="6" sm="12">
@@ -74,7 +74,7 @@
                     </b-popover>
                 </b-col>
                 <!--打印速度-->
-                <b-col lg="6" md="12" sm="12" v-if="schemeType.value !== 3">
+                <b-col lg="6" md="12" sm="12" v-if="schemeType && schemeType.value !== 3">
                     <b-form-group :label="$t('printingSpeed')">
                         <v-select v-model="printSpeed" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="speedOptions" :placeholder="$t('printerTone')" :clearable="false" />
                     </b-form-group>
@@ -364,25 +364,23 @@ export default {
                     extendJson.orderOnlinePrinter = this.orderOnlinePrinter;
                 }
 
-                let languageIds = [];
                 //标签打印才有偏移量
                 if (extendJson.type === 3) {
                     extendJson.upperOffset = this.upperOffset;
                     extendJson.leftOffset = this.leftOffset;
                     //标签小票没有全局语言，设置默认值
-                    let obj = this.languageList?.filter((item) => item.code === 'en');
-                    if (obj?.id) {
-                        languageIds = [obj.id];
-                    } else {
-                        let firstLang = this.languageList[0];
-                        languageIds = firstLang?.id ? [firstLang.id] : [];
-                    }
-                } else {
-                    //标签小票以外的才有多语言
-                    languageIds = this.language.map((item) => {
-                        return item.id;
-                    });
+                    // let obj = this.languageList?.filter((item) => item.code === 'en');
+                    // if (obj?.id) {
+                    //     languageIds = [obj.id];
+                    // } else {
+                    //     let firstLang = this.languageList[0];
+                    //     languageIds = firstLang?.id ? [firstLang.id] : [];
+                    // }
                 }
+                //标签小票以外的才有多语言
+                let languageIds = this.language.map((item) => {
+                    return item.id;
+                });
 
                 if (!this.isEdit) {
                     //新建的时候提交默认值

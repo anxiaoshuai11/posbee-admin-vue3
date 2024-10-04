@@ -53,7 +53,6 @@ export default {
                         //如果没有英文则使用第一个语言
                         defaultLang = this.languageList[0];
                     }
-                    params.languageIds = [defaultLang.id];
                     ticket = JSON.parse(JSON.stringify(tagTicket()));
                     for (let key in ticket) {
                         if (!ticket[key].languageIds || key === 'other') {
