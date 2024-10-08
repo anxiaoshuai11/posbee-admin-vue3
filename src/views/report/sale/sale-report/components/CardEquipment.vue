@@ -18,10 +18,10 @@
                         <b-td class="col-two w-20">
                             {{ item.deviceSn }}
                         </b-td>
-                        <b-td class="alignCenter w-20">${{ divide100(item.orderAmount) }}</b-td>
-                        <b-td class="alignCenter w-20">${{ divide100(item.refundAmount) }}</b-td>
-                        <b-td class="alignCenter w-20">${{ divide100(item.tipAmount) }}</b-td>
-                        <b-td class="alignRight w-20">${{ divide100(item.paidAmount) }}</b-td>
+                        <b-td class="alignCenter w-20">{{ dealPrice(item.orderAmount) }}</b-td>
+                        <b-td class="alignCenter w-20">{{ dealPrice(item.refundAmount) }}</b-td>
+                        <b-td class="alignCenter w-20">{{ dealPrice(item.tipAmount) }}</b-td>
+                        <b-td class="alignRight w-20">{{ dealPrice(item.paidAmount) }}</b-td>
                     </b-tr>
                 </b-tbody>
             </b-table-simple>
@@ -42,7 +42,7 @@
 <script>
 import { mapState } from 'vuex';
 import Title from './common/Title.vue';
-import { divide100 } from '@/utils/calculate.js';
+import { dealPrice } from '@/utils/calculate.js';
 
 export default {
     components: { Title },
@@ -70,16 +70,16 @@ export default {
         ...mapState('user', ['merchantDetail'])
     },
     methods: {
-        divide100,
+        dealPrice,
         // 转换表格
         transChange() {
             const list = JSON.parse(JSON.stringify(this.titleList));
             this.tableData.map((item, index) => {
                 list[0][`item${index}`] = item.deviceSn;
                 list[1][`item${index}`] = item.orderAmount;
-                list[2][`item${index}`] = '$' + this.divide100(item.refundAmount);
-                list[3][`item${index}`] = '$' + this.divide100(item.tipAmount);
-                list[4][`item${index}`] = '$' + this.divide100(item.paidAmount);
+                list[2][`item${index}`] = this.dealPrice(item.refundAmount);
+                list[3][`item${index}`] = this.dealPrice(item.tipAmount);
+                list[4][`item${index}`] = this.dealPrice(item.paidAmount);
             });
             this.mobileData = list;
         },

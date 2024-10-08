@@ -261,7 +261,6 @@ export default {
             const params = {
                 startTime: this.startTime,
                 endTime: this.endTime,
-                lang: localStorage.getItem('posbee_lang'),
                 exportIndexs: filterData,
                 orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
                 merchantId: this.merchantDetail.merchantId,
