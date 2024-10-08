@@ -71,12 +71,13 @@ export default {
     },
     methods: {
         dealPrice,
+        dealPrice,
         // 转换表格
         transChange() {
             const list = JSON.parse(JSON.stringify(this.titleList));
             this.tableData.map((item, index) => {
                 list[0][`item${index}`] = item.deviceSn;
-                list[1][`item${index}`] = item.orderAmount;
+                list[1][`item${index}`] = this.dealPrice(item.orderAmount);
                 list[2][`item${index}`] = this.dealPrice(item.refundAmount);
                 list[3][`item${index}`] = this.dealPrice(item.tipAmount);
                 list[4][`item${index}`] = this.dealPrice(item.paidAmount);
