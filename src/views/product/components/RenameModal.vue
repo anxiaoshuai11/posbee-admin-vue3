@@ -40,8 +40,9 @@ export default {
         }
     },
     methods: {
-        confirm() {
-            this.$emit('confirm', this.obj);
+        confirm({ showSubmitLoading }) {
+            showSubmitLoading(true);
+            this.$emit('confirm', this.obj, showSubmitLoading);
         },
         cancel() {
             this.reset();
