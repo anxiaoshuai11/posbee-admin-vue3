@@ -107,6 +107,11 @@
                 <b-form-checkbox v-model="orderAheadEnable" switch inline @change="preOrderSwitchChange"></b-form-checkbox>
             </div>
             <div class="color999 mt-2">{{ $t('preOrderTip') }}</div>
+
+            <div class="mt-2 d-flex color333">
+                <span class="mr-1">{{ $t('preOrderPrintNow') }}</span>
+                <b-form-checkbox v-model="preOrderPrintNowEnable" switch inline @change="printNowSwitchChange"></b-form-checkbox>
+            </div>
         </div>
         <!-- 背景图 -->
         <div class="default-card mt-12 p-40 p-sm-32 p-xs-28">
@@ -320,6 +325,7 @@ export default {
             homeFileList: [],
             orderFileList: [],
             orderAheadEnable: false,
+            preOrderPrintNowEnable: false,
             langSwitchEnable: false,
             // 0 语音电话 1 短信 2 邮箱
             tableType: 0,
@@ -422,13 +428,25 @@ export default {
             };
             online_setting_get(params)
                 .then((res) => {
-                    let { deliveryEnable, driveThruPickupEnable, pickupEnable, orderAheadEnable, langSwitchEnable, langOption, homePageImg, orderPageImg, pauseBusinessType, recoverBusinessTime } =
-                        res.onlineOrderBaseSettingVO;
+                    let {
+                        deliveryEnable,
+                        driveThruPickupEnable,
+                        pickupEnable,
+                        orderAheadEnable,
+                        preOrderPrintNowEnable,
+                        langSwitchEnable,
+                        langOption,
+                        homePageImg,
+                        orderPageImg,
+                        pauseBusinessType,
+                        recoverBusinessTime
+                    } = res.onlineOrderBaseSettingVO;
                     let { dayAvailableTimeVO, weekAvailableTimeVO, availableType } = res.businessTimeSettingVO;
                     this.tableList[0].deliveryEnable = deliveryEnable === 1;
                     this.tableList[0].pickupEnable = pickupEnable === 1;
                     this.tableList[0].curbsideEnable = driveThruPickupEnable === 1;
                     this.orderAheadEnable = orderAheadEnable === 1;
+                    this.preOrderPrintNowEnable = preOrderPrintNowEnable === 1;
                     this.langSwitchEnable = langSwitchEnable === 1;
                     this.homeFileList = homePageImg ? [{ url: homePageImg }] : [];
                     this.orderFileList = orderPageImg ? [{ url: orderPageImg }] : [];
@@ -717,6 +735,21 @@ export default {
                 })
                 .catch((err) => {
                     this.orderAheadEnable = !val;
+                });
+        },
+        //预约单立即打印
+        printNowSwitchChange(val) {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            let params = {
+                preOrderPrintNowEnable: val ? 1 : 0,
+                merchantId: this.userInfo.merchantId
+            };
+            order_online_base_post(params)
+                .then((res) => {
+                    this.$message.success();
+                })
+                .catch((err) => {
+                    this.preOrderPrintNowEnable = !val;
                 });
         },
         //线上点餐开关
