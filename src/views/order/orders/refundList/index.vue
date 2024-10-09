@@ -181,9 +181,8 @@
                         </b-col>
                         <b-col cols="12">
                             <b-form-group :label="$t('refundWay')" label-cols-md="2">
-                                <div class="mt-half" v-if="refundInfo.platformName">{{ refundInfo.platformName }}</div>
-                                <div class="mt-half" v-else>
-                                    {{ refundInfo.refundType === 11 ? selectDictLabel(posRefundTypeOption, refundVo.payMethod) : selectDictLabel(payTypeOption, refundInfo.refundType) }}
+                                <div class="mt-half">
+                                    {{ refundInfo.platformName ? refundInfo.platformName : selectDictLabel(payTypeOption, refundInfo.refundType) }}
                                 </div>
                             </b-form-group>
                         </b-col>
