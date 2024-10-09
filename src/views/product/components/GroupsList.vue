@@ -186,15 +186,15 @@ export default {
         this.$store.commit('menuList/SET_GROUPS_LIST', []);
     },
     methods: {
-        submit(form, type) {
+        submit(form, type, showSubmitLoading) {
             if (type === 1) {
-                this.createGroup(form);
+                this.createGroup(form, showSubmitLoading);
             } else if (type === 2) {
-                this.editGroup(form);
+                this.editGroup(form, showSubmitLoading);
             }
         },
         //添加分组
-        createGroup(obj) {
+        createGroup(obj, showSubmitLoading) {
             const params = {
                 merchantId: this.merchantDetail.merchantId,
                 menuType: this.menuType, //1店内菜单 2店内菜单LH 3线上菜单 4线上LH
@@ -214,10 +214,13 @@ export default {
                 .catch((error) => {
                     console.log(error.msg);
                     this.$refs.addGroup.cancel();
+                })
+                .finally(() => {
+                    showSubmitLoading(false);
                 });
         },
         //编辑分组
-        editGroup(obj) {
+        editGroup(obj, showSubmitLoading) {
             if (obj.name === '') return;
             const params = {
                 merchantId: this.merchantDetail.merchantId,
@@ -239,6 +242,9 @@ export default {
                     console.log(error.msg);
                     this.$refs.addGroup.cancel();
                     this.$refs.renameModal.visible = false;
+                })
+                .finally(() => {
+                    showSubmitLoading(false);
                 });
         },
         //移除菜单（分组）

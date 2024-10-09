@@ -171,9 +171,10 @@ export default {
                 }
             }
         },
-        confirm() {
+        confirm({ showSubmitLoading }) {
             this.$refs.form.validate().then((success) => {
                 if (!success) return;
+                showSubmitLoading(true);
                 if (this.menuType === 1) {
                     this.form.assMealMenu = {
                         channelIds: this.channelIds
@@ -184,12 +185,12 @@ export default {
                     //判断复制和编辑
                     if (this.title === this.$t('copyGroup')) {
                         let { menuId, ...params } = this.form;
-                        this.$emit('confirm', { copyAllId: menuId, ...params }, 1);
+                        this.$emit('confirm', { copyAllId: menuId, ...params }, 1, showSubmitLoading);
                     } else {
-                        this.$emit('confirm', this.form, 2);
+                        this.$emit('confirm', this.form, 2, showSubmitLoading);
                     }
                 } else {
-                    this.$emit('confirm', this.form, 1);
+                    this.$emit('confirm', this.form, 1, showSubmitLoading);
                 }
             });
         },
