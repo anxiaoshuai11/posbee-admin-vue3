@@ -76,7 +76,7 @@
                 <svg v-if="order.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
-                <div class="canvas--userInfo" :class="activeFun(user)" v-if="user.showPart && orderMsgType != 1" @click="selectPartFun('user')">
+                <div class="canvas--userInfo" :class="activeFun(user)" v-if="user.showPart" @click="selectPartFun('user')">
                     <div class="canvas--userInfo-text" v-show="user.mealPickupTime" :style="setFontSize(user.size_1_0, user)">
                         <span v-if="defaultLangId === zh_hans_id">顾客取餐时间</span>
                         <span v-else>Customer PickUp Time</span>
@@ -101,7 +101,7 @@
                         <span v-show="orderMsgType == 3">(Extra Address Info)</span>
                     </div>
                 </div>
-                <svg v-if="user.showPart && orderMsgType != 1" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                <svg v-if="user.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
                 <div class="canvas--mealInfo" :class="activeFun(meal)" v-if="meal.showPart" @click="selectPartFun('meal')">
