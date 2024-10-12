@@ -1873,7 +1873,7 @@
     "left": "Left",
     "manualPrint": "Manual print",
     "autoPrint": "Automatic print",
-    "transactionPrinter": "Transaction printer",
+    "transactionPrinter": "Transaction Printer",
     "printingSpeed": "Printing speed",
     "paymentMethod": "Payment method",
     "cardSwipe": "Card swipe",
@@ -1889,7 +1889,7 @@
     "printMoment1": "Print when placing an order",
     "printMoment2": "Print after completing payment",
     "printMoment3": "Print for both order and payment",
-    "packagePrinter": "Packing Printer",
+    "packagePrinter": "Packer Printer",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
