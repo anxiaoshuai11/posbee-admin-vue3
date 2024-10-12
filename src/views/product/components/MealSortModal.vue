@@ -38,7 +38,7 @@
                 </div>
             </b-col>
         </b-row>
-        <Pagination :tableData="showList" :totalRows="mealTotal" @pagination="paginationFun" />
+        <Pagination :tableData="showList" :totalRows="mealTotal" :initPageSize="100" @pagination="paginationFun" />
     </Modal>
 </template>
 
@@ -86,7 +86,7 @@ export default {
                 { column: 'id', asc: true }
             ],
             pagination: {
-                pageSize: 25,
+                pageSize: 100,
                 pageNum: 1
             },
             visible: false
@@ -226,7 +226,7 @@ export default {
             }
             let newIndex = Number(e.target.value) - 1;
             let newList = [...this.sortList];
-            this.sortList = [];
+            // this.sortList = [];
             let temp = newList[oldIndex];
             newList.splice(oldIndex, 1);
             newList.splice(newIndex, 0, temp);
@@ -310,12 +310,7 @@ export default {
     height: 60vh;
 }
 .table-container {
-    max-height: 500px; /* 设置容器的固定高度 */
+    max-height: 55vh; /* 设置容器的固定高度 */
     overflow-y: auto; /* 添加垂直滚动条 */
-}
-.sort-table-class {
-    [aria-label='Sort'] {
-        width: 70px;
-    }
 }
 </style>
