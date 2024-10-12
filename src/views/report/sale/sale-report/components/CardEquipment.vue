@@ -71,7 +71,6 @@ export default {
     },
     methods: {
         dealPrice,
-        dealPrice,
         // 转换表格
         transChange() {
             const list = JSON.parse(JSON.stringify(this.titleList));

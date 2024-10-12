@@ -17,8 +17,9 @@ export const receiptList = [
 export const typeOption = [
     { label: i18n.t('orderTicket'), value: 1 },
     { label: i18n.t('kitchenTicket'), value: 2 },
-    { label: i18n.t('labelReceipt'), value: 3 }
-    // { label: '交易小票', value: 4 }
+    { label: i18n.t('labelReceipt'), value: 3 },
+    { label: i18n.t('transactionPrinter'), value: 4 },
+    { label: i18n.t('packagePrinter'), value: 5 }
 ];
 
 //就餐方式
@@ -29,6 +30,50 @@ export const diningStyleOption = [
     { label: i18n.t('carPickUp'), value: 4 },
     { label: i18n.t('walkIn'), value: 12 }
 ];
+// 订单渠道
+export const orderChannelOption = [
+    { label: 'Front Station', value: 2 },
+    { label: i18n.t('onlineOrder_2'), value: 1 },
+    { label: i18n.t('thirdPartyDelivery'), value: 8 }
+];
+
+// 打印方式
+export const printMethod = [
+    { label: i18n.t('autoPrint'), value: 0 },
+    { label: i18n.t('manualPrint'), value: 1 }
+];
+
+// 打印时机
+export const momentOption = [
+    { label: i18n.t('printMoment1'), value: 1 },
+    { label: i18n.t('printMoment2'), value: 2 },
+    { label: i18n.t('printMoment3'), value: 3 }
+];
+
+// 默认打印配置
+export const defaultPrintSetting = [
+    {
+        orderChannel: 2, //  station
+        type: { label: i18n.t('autoPrint'), value: 0 },
+        copies: { label: i18n.t('1serving'), value: 1 }
+    },
+    {
+        orderChannel: 3, //  kiosk
+        type: { label: i18n.t('autoPrint'), value: 0 },
+        copies: { label: i18n.t('1serving'), value: 1 }
+    },
+    {
+        orderChannel: 1, //  online
+        type: { label: i18n.t('autoPrint'), value: 0 },
+        copies: { label: i18n.t('1serving'), value: 1 }
+    },
+    {
+        orderChannel: 8, //  third
+        type: { label: i18n.t('autoPrint'), value: 0 },
+        copies: { label: i18n.t('1serving'), value: 1 }
+    }
+];
+
 //提示音
 export const cueToneOption = [
     { label: i18n.t('noTone'), value: 0 },
@@ -161,5 +206,13 @@ export function speedOptions() {
         { id: 6, label: '25cm/s', data: 25, time: 200 },
         { id: 7, label: '30cm/s', data: 30, time: 200 },
         { id: 8, label: '50cm/s', data: 20, time: 0 }
+    ];
+}
+//付款方式
+export function paymentMethod() {
+    return [
+        { label: i18n.t('all'), value: 0 },
+        { label: i18n.t('cardSwipe'), value: 1 },
+        { label: i18n.t('nonSwipe'), value: 2 }
     ];
 }

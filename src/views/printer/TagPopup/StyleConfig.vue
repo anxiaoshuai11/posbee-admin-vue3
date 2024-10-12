@@ -1,6 +1,6 @@
 <template>
     <b-row class="m-0">
-        <b-col lg="12" md="10" sm="12">
+        <b-col lg="12" md="10" sm="12" class="p-0">
             <b-row class="mb-20 px-16">
                 <b-col lg="6" md="12" sm="12" class="p-0">
                     <v-select v-model="language" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="name" :options="ticketLanguage" :placeholder="$t('selectLangPlease')" :clearable="false" />

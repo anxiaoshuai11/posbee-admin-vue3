@@ -44,17 +44,16 @@ export const printerPopup = {
                         ticketConfig: this.submitParams.ticketConfig
                     })
                 };
-                //订单小票
-                if (res.type === 3) {
-                    params.labelTicketTemplate = this.tagTemplate(res, this.submitParams.ticketConfig);
-                    params.labelTicketTemplate.ticketConfig = this.submitParams.ticketConfig;
-                    params.labelTicketTemplate.type = this.schemeDetail.type;
-                    params.labelTicketTemplate.extendJson = this.submitParams.extendJson;
-                } else {
+                if ([1, 2, 5].includes(res.type)) {
                     //订单小票和后厨小票
                     params.orderTicketTemplate = this.getForegroundTemplate(res, this.submitParams.ticketConfig);
                     params.orderTicketTemplate.ticketConfig = this.submitParams.ticketConfig;
                     params.orderTicketTemplate.type = this.schemeDetail.type;
+                } else if (res.type === 3) {
+                    params.labelTicketTemplate = this.tagTemplate(res, this.submitParams.ticketConfig);
+                    params.labelTicketTemplate.ticketConfig = this.submitParams.ticketConfig;
+                    params.labelTicketTemplate.type = this.schemeDetail.type;
+                    params.labelTicketTemplate.extendJson = this.submitParams.extendJson;
                 }
 
                 order_test_print_receipt(params)

@@ -2,7 +2,7 @@ export default [
     {
         path: '/printer',
         name: 'printer',
-        component: () => import('@/views/printer/homo/index.vue'),
+        component: () => import('@/views/printer/index.vue'),
         meta: {
             resource: 'printer',
             action: 'read',

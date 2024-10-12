@@ -47,16 +47,63 @@
                     <v-select v-model="printSize" label="label" :options="printSizeOptions" :placeholder="$t('printSize')" :clearable="false" disabled />
                 </b-form-group>
             </b-col>
-        </b-row>
-        <b-row>
             <b-col lg="6" md="6" sm="12">
                 <b-form-group :label="$t('printerTone')">
                     <v-select v-model="cueTone" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="cueToneOption" :placeholder="$t('printerTone')" :clearable="false" />
                 </b-form-group>
             </b-col>
-            <b-col lg="6" md="6" sm="12">
+            <b-col lg="6" md="6" sm="12" v-if="schemeType && ![1, 5].includes(schemeType.value)">
                 <b-form-group :label="$t('printNumberCopies')">
                     <v-select v-model="copies" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="copiesOption" :placeholder="$t('printNumberCopies')" :clearable="false" />
+                </b-form-group>
+            </b-col>
+            <!-- 订单渠道 -->
+            <b-col lg="6" md="6" sm="12" v-else>
+                <b-form-group :label="$t('orderChannel')">
+                    <validation-provider #default="{ errors }" :name="$t('orderChannel')" rules="selectRequired">
+                        <v-select
+                            v-model="orderChannel"
+                            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                            label="label"
+                            :options="orderChannelOption"
+                            :placeholder="$t('orderChannel')"
+                            multiple
+                            @input="orderChannelChange"
+                        />
+                        <small class="text-danger">{{ errors[0] }}</small>
+                    </validation-provider>
+                </b-form-group>
+            </b-col>
+        </b-row>
+        <b-row>
+            <!--打印速度-->
+            <b-col lg="6" md="12" sm="12" v-if="schemeType && schemeType.value !== 3">
+                <b-form-group :label="$t('printingSpeed')">
+                    <v-select v-model="printSpeed" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="speedOptions" :placeholder="$t('printerTone')" :clearable="false" />
+                </b-form-group>
+            </b-col>
+            <!--付款方式-->
+            <b-col lg="6" md="6" sm="12" v-if="schemeType && schemeType.value === 4">
+                <div class="d-flex">
+                    <label class="font-small-4">{{ $t('paymentMethod') }}</label>
+                    <div id="pay-method-tip" class="popover-icon ml-8"></div>
+                </div>
+                <v-select
+                    v-model="paymentMethod"
+                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                    label="label"
+                    :options="paymentMethodOptions"
+                    :placeholder="$t('paymentMethod')"
+                    :clearable="false"
+                />
+                <b-popover target="pay-method-tip" triggers="hover" placement="top">
+                    <div>{{ $t('ticketPaymentMethodTip') }}</div>
+                </b-popover>
+            </b-col>
+            <!-- 打印时机 -->
+            <b-col lg="6" md="12" sm="12" v-if="schemeType && schemeType.value == 1 && printMomentShow">
+                <b-form-group :label="$t('printMoment')">
+                    <v-select v-model="printMoment" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="momentOption" :placeholder="$t('planType')" :clearable="false" />
                 </b-form-group>
             </b-col>
         </b-row>
@@ -73,14 +120,8 @@
                         <div>{{ $t('supportsToggleLang') }}</div>
                     </b-popover>
                 </b-col>
-                <!--打印速度-->
-                <b-col lg="6" md="12" sm="12" v-if="schemeType && schemeType.value !== 3">
-                    <b-form-group :label="$t('printingSpeed')">
-                        <v-select v-model="printSpeed" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="speedOptions" :placeholder="$t('printerTone')" :clearable="false" />
-                    </b-form-group>
-                </b-col>
             </b-row>
-            <b-row class="mt-20" v-if="language.length">
+            <b-row class="mt-8" v-if="language.length">
                 <b-col cols="12" class="d-flex align-items-center">
                     <div class="mr-20">{{ $t('hasSelected') }}</div>
                     <draggable
@@ -106,25 +147,35 @@
             <small class="text-danger">{{ errors[0] }}</small>
         </validation-provider>
 
-        <!--去掉线上打印订单和图片模式开关-->
-        <b-row v-if="schemeType && schemeType.value === 1">
-            <div class="d-flex align-items-center mr-28 mt-32 pl-16">
-                <div>{{ $t('printOrderOnline') }}</div>
-                <div id="online-print-order-tip" class="popover-icon ml-8"></div>
-                <b-form-checkbox class="ml-20" checked="true" name="online-order" switch inline v-model="orderOnlinePrinter" @change="orderOnlinePrinterChange"></b-form-checkbox>
-                <b-popover target="online-print-order-tip" triggers="hover" placement="top">
-                    <div>{{ $t('openOnlinePrinteTips') }}</div>
-                </b-popover>
-            </div>
-            <div class="d-flex align-items-center mr-28 mt-32" v-if="false">
-                <div>{{ $t('pictureMode') }}</div>
-                <div id="print-image-tip" class="popover-icon ml-8"></div>
-                <b-form-checkbox class="ml-20" checked="true" name="print-image" switch inline v-model="pictureMode" @change="pictureModeChange"></b-form-checkbox>
-                <b-popover target="print-image-tip" triggers="hover" placement="top">
-                    <div>{{ $t('selectImgTips') }}</div>
-                </b-popover>
-            </div>
-        </b-row>
+        <!-- 订单小票 打印方式/份数 配置 -->
+        <div v-if="schemeType && [1, 5].includes(schemeType.value)" class="setting-box">
+            <b-row style="margin-top: 20px" v-for="item in printSetting" :key="item.orderChannel">
+                <b-col lg="3" md="3" sm="6">
+                    <div style="margin-top: 12px">{{ getName(item.orderChannel) }} {{ $t('order') }}</div>
+                </b-col>
+                <b-col lg="3" md="3" sm="6">
+                    <v-select
+                        v-model="item.type"
+                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                        label="label"
+                        :options="printMethod"
+                        :placeholder="$t('printingMethod')"
+                        :clearable="false"
+                        @input="(val) => printTypeChange(val, item)"
+                    />
+                </b-col>
+                <b-col lg="6" md="6" sm="12" v-if="item.type.value == 0">
+                    <v-select
+                        v-model="item.copies"
+                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                        label="label"
+                        :options="copiesOption"
+                        :placeholder="$t('printNumberCopies')"
+                        :clearable="false"
+                    />
+                </b-col>
+            </b-row>
+        </div>
         <b-row v-if="schemeType && schemeType.value === 2">
             <div class="d-flex align-items-center pt-20">
                 <span class="mr-20">{{ $t('printingMethod') }}</span>
@@ -179,13 +230,18 @@ import i18n from '@/libs/i18n';
 import {
     speedOptions,
     typeOption,
+    momentOption,
     diningStyleOption,
+    orderChannelOption,
     cueToneOption,
     copiesOption,
+    printMethod,
+    defaultPrintSetting,
     foregroundPageSizeOptions,
     kitchenPageSizeOptions,
     tagPageSizeOptions,
-    printMethodOptionFun
+    printMethodOptionFun,
+    paymentMethod
 } from '@/dictionary/printer';
 import { forReceiptImageOptions, forBottomTextOptions, forPrintedOptions } from '@/dictionary/template/foregroundTicket';
 import { kitReceiptImageOptions, kitBottomTextOptions, kitPrintedOptions } from '@/dictionary/template/kitchenTicket';
@@ -197,10 +253,14 @@ export default {
     data() {
         this.typeOption = typeOption;
         this.diningStyleOption = diningStyleOption;
+        this.orderChannelOption = orderChannelOption;
         this.cueToneOption = cueToneOption;
         this.copiesOption = copiesOption;
+        this.printMethod = printMethod;
+        this.momentOption = momentOption;
         this.printMethodOption = printMethodOptionFun();
         this.speedOptions = speedOptions();
+        this.paymentMethodOptions = paymentMethod();
         return {
             //方案名称
             schemeName: null,
@@ -208,6 +268,8 @@ export default {
             schemeType: null,
             //就餐方式
             diningStyle: null,
+            // 订单渠道
+            orderChannel: null,
             printSize: null,
             cueTone: { label: i18n.t('noTone'), value: 0 },
             copies: { label: i18n.t('1serving'), value: 1 },
@@ -216,7 +278,7 @@ export default {
             receiptIds: [1, 2],
             receiptOptions: [],
             //线上打印订单
-            orderOnlinePrinter: true,
+            // orderOnlinePrinter: true,
             //图片模式
             pictureMode: true,
             //单品打印
@@ -225,8 +287,14 @@ export default {
             printMethodObj: this.printMethodOption[0],
             upperOffset: 3,
             leftOffset: 2,
+            printSetting: JSON.parse(JSON.stringify(defaultPrintSetting)),
+            // 打印时机
+            printMoment: { label: i18n.t('printMoment1'), value: 1 },
+            printMomentShow: true,
             //打印速度
-            printSpeed: this.speedOptions[0]
+            printSpeed: this.speedOptions[0],
+            //付款方式
+            paymentMethod: this.paymentMethodOptions[0]
         };
     },
     computed: {
@@ -256,12 +324,15 @@ export default {
                 return;
             }
             if (newVal.value === 1) {
+                //订单小票
                 this.printSizeOptions = foregroundPageSizeOptions;
                 this.printSize = foregroundPageSizeOptions[0];
             } else if (newVal.value === 2) {
+                //后厨小票
                 this.printSizeOptions = kitchenPageSizeOptions;
                 this.printSize = kitchenPageSizeOptions[0];
             } else if (newVal.value === 3) {
+                //交易小票
                 this.printSizeOptions = tagPageSizeOptions;
                 this.printSize = tagPageSizeOptions[0];
             }
@@ -275,16 +346,35 @@ export default {
             this.language = [];
             this.schemeName = newVal.name;
             this.schemeType = typeOption.find((item) => item.value == newVal.type);
-
             this.diningStyle = diningStyleOption.filter((item) => {
                 return newVal.dingStyleIds.includes(item.value);
             });
+            // 回显
+            if (newVal.extendJson?.orderChannels) {
+                this.orderChannel = orderChannelOption?.filter((item) => {
+                    return newVal.extendJson?.orderChannels?.includes(item?.value);
+                });
+                this.printMomentShow = newVal.extendJson.orderChannels.includes(2);
+                this.$emit('channelChange', this.orderChannel);
+            }
+            // 打印设置 回显 转换回来
+            if (newVal.extendJson?.printSetting) {
+                this.printSetting = newVal.extendJson?.printSetting?.map((it) => ({
+                    orderChannel: it.orderChannel,
+                    type: printMethod.find((p) => p.value == it.type),
+                    copies: copiesOption.find((c) => c.value == it.copies)
+                }));
+            }
+            // 打印时机 回显
+            if (newVal.extendJson?.printMoment) {
+                this.printMoment = momentOption.find((item) => newVal.extendJson.printMoment === item.value);
+            }
             //获取ticket样式的就餐方式多语言配置
             this.$store.dispatch('printer/languageDetailMapKey', this.diningStyle[0].value);
 
             this.cueTone = cueToneOption.find((item) => newVal.extendJson.cueTone?.value === item.value);
 
-            this.copies = copiesOption.find((item) => newVal.extendJson.copies.value === item.value);
+            this.copies = copiesOption.find((item) => newVal.extendJson.copies?.value === item.value);
 
             this.receiptIds = newVal.extendJson.receiptIds;
             if (newVal?.languageIds) {
@@ -297,7 +387,7 @@ export default {
             } else {
                 this.language = this.languageList.filter((item, index) => index === 0);
             }
-            this.orderOnlinePrinter = newVal.extendJson.orderOnlinePrinter;
+            // this.orderOnlinePrinter = newVal.extendJson.orderOnlinePrinter;
             this.pictureMode = newVal.extendJson.pictureMode;
 
             if (newVal.extendJson.hasOwnProperty('printMethod')) {
@@ -320,8 +410,12 @@ export default {
             if (newVal.extendJson.hasOwnProperty('printSpeed')) {
                 this.printSpeed = newVal.extendJson.printSpeed;
             }
+            //交易小票才有付款方式
+            if (newVal.extendJson.hasOwnProperty('paymentMethod')) {
+                this.paymentMethod = paymentMethod().find((item) => item.value === newVal.extendJson.paymentMethod?.value);
+            }
 
-            this.diningStyleDisabled = this.orderOnlinePrinter;
+            // this.diningStyleDisabled = this.orderOnlinePrinter;
         },
         language(newVal) {
             if (!newVal.length) {
@@ -337,6 +431,7 @@ export default {
             Object.assign(this.$data, this.$options.data());
             this.schemeType = this.typeOption[0];
             this.diningStyle = JSON.parse(JSON.stringify(this.diningStyleOption));
+            this.orderChannel = JSON.parse(JSON.stringify(this.orderChannelOption));
             if (type === 'create' && this.languageList?.length) {
                 this.language = this.languageList.filter((item, index) => index === 0);
             }
@@ -349,42 +444,75 @@ export default {
                 let extendJson = this.submitParams?.extendJson || {};
                 extendJson.cueTone = this.cueTone;
                 extendJson.type = this.schemeType?.value;
-                extendJson.copies = this.copies;
+                if (extendJson.type !== 1) {
+                    extendJson.copies = this.copies;
+                }
                 extendJson.printSize = this.printSize;
                 extendJson.printSpeed = this.printSpeed;
-                // extendJson.pictureMode = this.pictureMode;
-                // extendJson.receiptOptions = [];
+
+                //交易小票才有付款方式
+                if (extendJson.type === 4) {
+                    extendJson.paymentMethod = this.paymentMethod;
+                }
 
                 //后厨小票才有打印方式
                 if (extendJson.type === 2) {
                     extendJson.printMethod = this.printMethodObj?.value || 1;
                 }
                 //订单小票才有线上打印开关
-                if (extendJson.type === 1) {
-                    extendJson.orderOnlinePrinter = this.orderOnlinePrinter;
+                if ([1, 5].includes(extendJson.type)) {
+                    //订单小票和打包单有自动打印和手动打印的设置
+                    extendJson.orderChannels = this.orderChannel.map((it) => it.value);
+                    // 有front station 塞个 kiosk
+                    if (extendJson.orderChannels.includes(2)) {
+                        extendJson.orderChannels.push(3);
+                    }
+                    // 打印设置
+                    extendJson.printSetting = this.printSetting.map((it) => ({
+                        orderChannel: it.orderChannel,
+                        type: it.type.value,
+                        copies: it.copies.value
+                    }));
+                    //只有订单小票才需要打印时机和数据兼容
+                    if (extendJson.type === 1) {
+                        // 打印时机
+                        extendJson.printMoment = this.printMoment.value;
+                        // 旧数据兼容
+                        const oldOnlineSet = this.printSetting.filter((it) => it.orderChannel == 1 || it.orderChannel == 8);
+                        extendJson.copies = { label: i18n.t('1serving'), value: 1 };
+                        extendJson.orderOnlinePrinter = false;
+                        if (oldOnlineSet.length > 0) {
+                            extendJson.copies = oldOnlineSet.sort((a, b) => {
+                                return b.copies.value - a.copies.value;
+                            })[0].copies;
+                            extendJson.orderOnlinePrinter = oldOnlineSet.length > 1 ? oldOnlineSet[0].type.value == 0 || oldOnlineSet[1].type.value == 0 : oldOnlineSet[0].type.value == 0;
+                        }
+                    }
                 }
 
+                let languageIds = [];
                 //标签打印才有偏移量
                 if (extendJson.type === 3) {
                     extendJson.upperOffset = this.upperOffset;
                     extendJson.leftOffset = this.leftOffset;
                     //标签小票没有全局语言，设置默认值
-                    // let obj = this.languageList?.filter((item) => item.code === 'en');
-                    // if (obj?.id) {
-                    //     languageIds = [obj.id];
-                    // } else {
-                    //     let firstLang = this.languageList[0];
-                    //     languageIds = firstLang?.id ? [firstLang.id] : [];
-                    // }
+                    let obj = this.languageList?.filter((item) => item.code === 'en');
+                    if (obj?.id) {
+                        languageIds = [obj.id];
+                    } else {
+                        let firstLang = this.languageList[0];
+                        languageIds = firstLang?.id ? [firstLang.id] : [];
+                    }
+                } else {
+                    //标签小票以外的才有多语言
+                    languageIds = this.language.map((item) => {
+                        return item.id;
+                    });
                 }
-                //标签小票以外的才有多语言
-                let languageIds = this.language.map((item) => {
-                    return item.id;
-                });
-
+                //新建方案
                 if (!this.isEdit) {
                     //新建的时候提交默认值
-                    if (extendJson.type === 1) {
+                    if ([1, 5].includes(extendJson.type)) {
                         //前台页脚默认配置
                         extendJson.receiptImageObj = forReceiptImageOptions;
                         extendJson.bottomTextObj = forBottomTextOptions;
@@ -400,7 +528,6 @@ export default {
                 let dingStyleIds = this.diningStyle?.map((item) => {
                     return item.value;
                 });
-
                 let params = {
                     id: this.schemeDetail.id,
                     //就餐方式ids
@@ -421,20 +548,6 @@ export default {
         deleteLanguageFun(index) {
             this.language.splice(index, 1);
         },
-        orderOnlinePrinterChange(val) {
-            //线上订单打印：开启后就餐方式选项为全选且样式变为禁用的状态。线上订单，前台小票将会通知该打印机打印出来
-            let extendJson = this.submitParams?.extendJson || {};
-            extendJson.orderOnlinePrinter = val;
-            this.$store.commit('printer/SUBMIT_PARAMS', {
-                extendJson
-            });
-            if (val) {
-                this.diningStyle = [...diningStyleOption];
-                this.diningStyleDisabled = true;
-            } else {
-                this.diningStyleDisabled = false;
-            }
-        },
         selectableFun() {
             return !this.diningStyleDisabled;
         },
@@ -446,13 +559,6 @@ export default {
                 //获取ticket样式的就餐方式多语言配置
                 this.$store.dispatch('printer/languageDetailMapKey', val[0].value);
             }
-        },
-        pictureModeChange(val) {
-            let extendJson = this.submitParams?.extendJson || {};
-            extendJson.pictureMode = val;
-            this.$store.commit('printer/SUBMIT_PARAMS', {
-                extendJson
-            });
         },
         schemeTypeChangeFun() {
             this.diningStyleDisabled = false;
@@ -494,6 +600,57 @@ export default {
                     }
                 }
             });
+        },
+        isShow(channel) {
+            let channels = this.orderChannel.map((it) => it.value);
+            if (channels.includes(2)) {
+                channels.push(3);
+            }
+            return channels.includes(channel);
+        },
+        getName(type) {
+            return {
+                1: 'Online',
+                2: 'Station',
+                3: 'Kiosk',
+                8: this.$t('thirdPartyDelivery')
+            }[type];
+        },
+        orderChannelChange(val) {
+            this.$emit('channelChange', val);
+            // 当前setting项的值
+            const values = this.printSetting.map((it) => it.orderChannel);
+            // 当前订单渠道的筛选项
+            const channels = val.map((c) => c.value);
+            if (channels.includes(2)) {
+                channels.push(3);
+            }
+            this.printMomentShow = channels.includes(2);
+            if (this.printSetting.length < channels.length) {
+                //  新增
+                channels.map((channel) => {
+                    if (!values.includes(channel)) {
+                        // 缺少这一条 去默认setting里找到这条
+                        const addItem = defaultPrintSetting.find((d) => d.orderChannel == channel);
+                        this.printSetting.push(addItem);
+                    }
+                });
+            } else {
+                // 删除
+                values.map((set, index) => {
+                    if (!channels.includes(set) && set != 3) {
+                        // 删除这一条
+                        this.printSetting.splice(index, 1);
+                        if (set == 2) {
+                            const findIndex = this.printSetting.findIndex((p) => p.orderChannel == 3);
+                            this.printSetting.splice(findIndex, 1);
+                        }
+                    }
+                });
+            }
+        },
+        printTypeChange(val, item) {
+            item.copies = { label: this.$t('1serving'), value: 1 };
         }
     }
 };
@@ -506,6 +663,11 @@ export default {
     align-items: center;
     border: 1px solid #695aff;
     border-radius: 4px;
+}
+.setting-box {
+    border-top: 1px solid #ededed;
+    margin-top: 20px;
+    margin-bottom: 20px;
 }
 .r_wrapper {
     width: 214px;

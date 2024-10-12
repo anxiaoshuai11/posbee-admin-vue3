@@ -14,9 +14,9 @@
                 </b-row>
             </b-col>
         </b-row>
-        <div slot="customBtn" class="mr-20">
+        <!--<div slot="customBtn" class="mr-20">
             <SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" :text="$t('testPrintOrder')" />
-        </div>
+        </div>-->
     </PSidebar>
 </template>
 
@@ -39,11 +39,7 @@ export default {
         return {
             visible: false,
             activeIndex: 0,
-            tabArr: [
-                { text: this.$t('baseConfigure') },
-                { text: this.$t('styleCongigure') }
-                // { text: this.$t('dosingSelection')}
-            ]
+            tabArr: [{ text: this.$t('baseConfigure') }, { text: this.$t('styleCongigure') }]
         };
     },
     computed: {
