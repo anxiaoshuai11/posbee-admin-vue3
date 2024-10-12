@@ -80,9 +80,12 @@ export default {
             },
             deep: true
         },
-        initPageSize(newVal) {
-            let name = this.pageOptions.find((item) => item.value == newVal);
-            this.curPageSize = name.text;
+        initPageSize: {
+            handler(newVal) {
+                let name = this.pageOptions.find((item) => item.value == newVal);
+                this.curPageSize = name.text;
+            },
+            immediate: true
         },
         curPageSize(newVal) {
             let obj = this.pageOptions.find((item) => item.text === newVal);
