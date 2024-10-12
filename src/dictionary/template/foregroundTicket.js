@@ -1,5 +1,4 @@
 //前台打印模板
-import i18n from '@/libs/i18n';
 export function foregroundTicket() {
     return {
         other: {

@@ -1,7 +1,7 @@
 <template>
     <Modal v-model="visible" :title="$t('addNewPrintePlan')" size="lg" :confirm-text="$t('saveAndNextStep')" @confirm="submitFun" @cancel="visible = false">
-        <b-row class="d-flex justify-content-center mt-20 mb-40">
-            <b-col lg="11" md="11" sm="12">
+        <b-row class="d-flex justify-content-center mt-20 mb-8">
+            <b-col lg="11" md="11" sm="12" style="height: 70vh; overflow-y: scroll">
                 <BaseSetting ref="BaseSetting"></BaseSetting>
             </b-col>
         </b-row>
@@ -13,7 +13,9 @@ import BaseSetting from './BaseSetting';
 import { printing_create } from '@/api/modules/printer';
 import { mapState } from 'vuex';
 import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
+import { transactionTicket } from '@/dictionary/template/transactionTicket';
 import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
+import { packagingTicket } from '@/dictionary/template/packagingTicket';
 import { tagTicket } from '@/dictionary/template/tagTicket';
 
 export default {
@@ -77,7 +79,16 @@ export default {
                         });
                     }
                 } else {
-                    ticket = params.type === 1 ? foregroundTicket() : kitchenTicket();
+                    if (params.type === 1) {
+                        ticket = foregroundTicket();
+                    } else if (params.type === 2) {
+                        ticket = kitchenTicket();
+                    } else if (params.type === 4) {
+                        //交易小票
+                        ticket = transactionTicket();
+                    } else if (params.type === 5) {
+                        ticket = packagingTicket();
+                    }
                     for (let key in ticket) {
                         params.languageIds.map((langId) => {
                             //往配置中插入对应语言的slider初始值
@@ -99,6 +110,7 @@ export default {
                         });
                     }
                 }
+                //后厨小票不需要线上点餐的开关
                 if (params.type === 2 && params.extendJson.hasOwnProperty('orderOnlinePrinter')) {
                     delete params.extendJson.orderOnlinePrinter;
                 }

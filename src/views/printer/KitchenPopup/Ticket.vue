@@ -1,7 +1,7 @@
 <template>
     <div class="ticket" @click.stop>
         <el-radio-group class="mb-12" v-model.number="orderMsgType">
-            <el-radio-button label="1">{{ $t('dine') }}</el-radio-button>
+            <el-radio-button label="1">Front Station</el-radio-button>
             <el-radio-button label="2">{{ $t('onlineOrder_2') }}</el-radio-button>
             <el-radio-button label="3">{{ $t('thirdPartyDelivery') }}</el-radio-button>
         </el-radio-group>
@@ -186,7 +186,7 @@
                 <div class="canvas-note" :class="activeFun(note)" v-if="note.orderNote" @click="selectPartFun('note')" :style="setFontSize(note.size_1_0, note)">
                     Note：no utensil needed, thank you.
                 </div>
-                <svg v-if="note.orderNote" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                <svg v-if="showOrderNoteLine(note, pay, footer)" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
                 <div class="canvas--expense" :class="activeFun(expense)" @click="selectPartFun('expense')" v-if="expense.showPart">
@@ -336,7 +336,7 @@
                     </div>
                     <div v-if="expense.showPart && expense.cardCashPrice && orderMsgType == 2">============================================</div>
                 </div>
-                <svg v-if="(expense.showPart && !expense.cardCashPrice) || [1, 3].includes(orderMsgType)" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                <svg v-if="expense.showPart && !expense.cardCashPrice" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
                 <div class="canvas--payWrp" :class="activeFun(pay)" @click="selectPartFun('pay')">
@@ -385,7 +385,6 @@
                             fill="#333333"
                         />
                     </svg>
-
                     <div class="canvas--payWrp--item mt-12" v-show="footer.orderSn" :style="setFontSize(footer[`size_1_${defaultLangId}`], footer)">
                         <div>Order Number:</div>
                         <div class="text-right">
@@ -412,6 +411,14 @@
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                         </svg>
                     </div>
+                    <div class="orderType-wrp" v-if="footer.orderType">
+                        <svg class="orderType-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                        </svg>
+                        <div class="orderType-text" v-if="orderTypeList.length > 0">
+                            <span v-for="(way, index) in orderTypeList" :key="index" :style="setFontSize(footer[`size_2_${way.id}`])">{{ way.label }}</span>
+                        </div>
+                    </div>
                     <div class="canvas--footer-link" :style="setFontSize(footer.size_2_0, footer)">
                         <span v-show="footer.merchantCopy">
                             <span>Merchant Copy</span>
@@ -429,8 +436,10 @@
                     <div class="canvas--footer-printed" :style="setFontSize(footer.size_3_0, footer)" v-if="footer.printerTime || footer.printerName">
                         <span>PRINTED:</span>
                         <span v-show="footer.printerTime">{{ Date.now() | formatAMPM() }}</span>
-                        <span v-show="footer.printerName">term</span>
                     </div>
+                </div>
+                <div class="printName-wrp" :class="activeFun(printName)" @click="selectPartFun('printName')" v-show="printName.showPart" :style="setFontSize(printName.size_1_0, printName)">
+                    Kitchen
                 </div>
             </div>
         </vue-perfect-scrollbar>
@@ -440,9 +449,8 @@
 <script>
 import { formatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
-import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
-import { ticketLogic } from '@/mixins/printer/ticketLogic';
 import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
+import { ticketLogic } from '@/mixins/printer/ticketLogic';
 import Draggable from 'vuedraggable';
 
 export default {
@@ -456,7 +464,7 @@ export default {
     data() {
         return {
             curPart: null,
-            ticketConfig: foregroundTicket(),
+            ticketConfig: kitchenTicket(),
             orderMsgType: 1
         };
     },
@@ -488,14 +496,13 @@ export default {
         schemeDetail(newVal) {
             if (newVal.ticketConfig) {
                 let config = JSON.parse(JSON.stringify(newVal.ticketConfig));
-
                 //处理存量数据，sortList为boolean的时候
-                let foreground = foregroundTicket();
+                let kitchen = kitchenTicket();
                 if (!config.meal.hasOwnProperty('sortList') || (config.meal.hasOwnProperty('sortList') && typeof config.meal.sortList === 'boolean')) {
-                    config.meal.sortList = foreground.meal.sortList;
+                    config.meal.sortList = kitchen.meal.sortList;
                 }
                 if (!config.meal.hasOwnProperty('note_size') || (config.meal.hasOwnProperty('note_size') && typeof config.meal.note_size === 'boolean')) {
-                    config.meal.note_size = foreground.meal.note_size;
+                    config.meal.note_size = kitchen.meal.note_size;
                 }
                 this.ticketConfig = config;
                 //全局的字号大小的滑块
@@ -504,10 +511,6 @@ export default {
                 }
                 this.setLangSizeFun();
             }
-
-            this.$store.commit('printer/SUBMIT_PARAMS', {
-                ticketConfig: this.ticketConfig
-            });
         },
         ticketConfig: {
             handler(newVal) {
@@ -517,6 +520,11 @@ export default {
             },
             deep: true
         }
+    },
+    methods: {
+        showOrderNoteLine(note, pay, footer) {
+            return (note.orderNote && !pay.payStatus && !footer.orderType) || footer.orderSn;
+        }
     }
 };
 </script>
@@ -524,7 +532,6 @@ export default {
 <style lang="scss" scoped>
 .ticket {
     width: 440px;
-    line-height: 1;
 
     &--slider {
         width: 100%;
@@ -765,6 +772,34 @@ export default {
             border: 2px solid #fafafa;
         }
     }
+    .orderType-wrp {
+        width: 100%;
+        height: fit-content;
+        display: flex;
+        justify-content: center;
+        position: relative;
+
+        .orderType-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        .orderType-text {
+            max-width: 220px;
+            padding: 0 20px;
+            box-sizing: border-box;
+            background-color: #fafafa;
+            font-size: 22px;
+            z-index: 1;
+        }
+
+        .orderType-active {
+            background-color: #ffffff;
+        }
+    }
 
     .bold-text {
         font-weight: bold;
@@ -774,7 +809,12 @@ export default {
         color: #695aff;
     }
 }
-
+.printName-wrp {
+    width: 100%;
+    text-align: center;
+    font-weight: bolder;
+    border: 2px solid #fafafa;
+}
 .part-active {
     border: 2px solid #695aff;
     background-color: #ffffff;

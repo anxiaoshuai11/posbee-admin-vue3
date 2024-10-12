@@ -43,7 +43,13 @@
                 </template>
                 <template #cell(actions)="{ item }">
                     <div class="ws-noWrp">
-                        <b-button variant="flat-primary" :disabled="item.type === 1" :class="{ color333: item.type === 1 }" class="p-0" @click="openSelectUseScopeModal(item)">
+                        <b-button
+                            variant="flat-primary"
+                            :disabled="[1, 4, 5].includes(item.type)"
+                            :class="{ color333: [1, 4, 5].includes(item.type) }"
+                            class="p-0"
+                            @click="openSelectUseScopeModal(item)"
+                        >
                             {{ $t('printRange') }}
                         </b-button>
                         <b-button variant="flat-primary" class="p-0 ml-24" @click="copyFun(item.id)">
@@ -74,22 +80,28 @@
         <KitchenPopup ref="KitchenPopup" @confirm="openPrintRangeDialogIfNeeded"></KitchenPopup>
         <!--标签打印方案-->
         <TagPopup ref="TagPopup" @confirm="openPrintRangeDialogIfNeeded"></TagPopup>
+        <!--交易小票-->
+        <TransactionPopup ref="TransactionPopup"></TransactionPopup>
+        <!--交易小票-->
+        <PackagingPopup ref="PackagingPopup"></PackagingPopup>
         <!--使用范围-->
         <SelectUseScopeModal ref="SelectUseScopeModal"></SelectUseScopeModal>
         <AssociatedPrinterModal ref="AssociatedPrinterModal" :id="schemeId"></AssociatedPrinterModal>
     </div>
 </template>
 <script>
-import ActionModal from '@/views/system/printer/ActionModal.vue';
-import TagPopup from '@/views/system/printer/TagPopup/index.vue';
-import Search from '@/views/system/printer/Search.vue';
-import KitchenPopup from '@/views/system/printer/KitchenPopup/index.vue';
-import ForegroundPopup from '@/views/system/printer/ForegroundPopup/index.vue';
+import ActionModal from './ActionModal.vue';
+import TagPopup from './TagPopup/index.vue';
+import Search from './Search.vue';
+import KitchenPopup from './KitchenPopup/index.vue';
+import ForegroundPopup from './ForegroundPopup/index.vue';
+import TransactionPopup from './TransactionPopup/index.vue';
+import PackagingPopup from './PackagingPopup/index.vue';
 import { diningStyleOption, typeOption } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 import { printing_copy_new, printing_list, printing_remove, printing_unbind } from '@/api/modules/printer';
-import SelectUseScopeModal from '@/views/printer/components/SelectUseScopeModal.vue';
-import AssociatedPrinterModal from '../components/AssociatedPrinterModal.vue';
+import SelectUseScopeModal from './components/SelectUseScopeModal.vue';
+import AssociatedPrinterModal from './components/AssociatedPrinterModal.vue';
 
 export default {
     name: 'printer',
@@ -100,7 +112,9 @@ export default {
         Search,
         TagPopup,
         ActionModal,
-        AssociatedPrinterModal
+        AssociatedPrinterModal,
+        TransactionPopup,
+        PackagingPopup
     },
     data() {
         this.tableColumns = [
@@ -245,6 +259,10 @@ export default {
                 this.$refs['KitchenPopup'].visible = true;
             } else if (val.type === 3) {
                 this.$refs['TagPopup'].visible = true;
+            } else if (val.type === 4) {
+                this.$refs['TransactionPopup'].visible = true;
+            } else if (val.type === 5) {
+                this.$refs['PackagingPopup'].visible = true;
             }
         },
         editFun(val) {

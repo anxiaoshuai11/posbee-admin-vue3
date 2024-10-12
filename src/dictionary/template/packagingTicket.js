@@ -1,0 +1,173 @@
+//前台打印模板
+export function packagingTicket() {
+    return {
+        other: {
+            type: 'other',
+            font: 'default',
+            showMealPrice0: true,
+            slider_all: 50
+        },
+        merchant: {
+            type: 'merchant',
+            //是否显示门店信息
+            showPart: true,
+            logo: true,
+            name: true,
+            address: true,
+            mobile: true,
+            size_1_0: 16,
+            size_2_0: 25,
+            default_size_1_0: 16,
+            default_size_2_0: 25,
+            slider_0: 50,
+            topBlank: 0,
+            lineSpacing: 3
+        },
+        order: {
+            type: 'order',
+            showPart: true,
+            orderSort: true,
+            ticketNum: true,
+            orderType: true,
+            channel: true,
+            createTime: true,
+
+            size_1_0: 16,
+            size_2_0: 23,
+
+            default_size_1_0: 16,
+            default_size_2_0: 23,
+
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        user: {
+            type: 'user',
+            showPart: true,
+            userName: true,
+            address: true,
+            mobile: true,
+            mealPickupTime: true,
+
+            size_1_0: 20,
+            default_size_1_0: 20,
+            size_2_0: 20,
+            default_size_2_0: 20,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        meal: {
+            type: 'meal',
+            showPart: true,
+            quantity: true,
+            mealName: true,
+            mealPrice: true,
+            note: true,
+            partingLine: false,
+            sortList: ['note', 'modifier'],
+
+            size_1_0: 16,
+            size_2_0: 20,
+            note_size: 16,
+            default_note_size: 16,
+
+            default_size_1_0: 16,
+            default_size_2_0: 20,
+
+            slider_0: 50,
+            slider_note_0: 50,
+            lineSpacing: 3
+        },
+        note: {
+            type: 'note',
+            orderNote: true,
+            size_1_0: 20,
+            default_size_1_0: 20,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        expense: {
+            type: 'expense',
+            showPart: true,
+            discountAmount: true,
+            couponDiscountPrice: true,
+            smallTotal: true,
+            subTotal: true,
+            tax: true,
+            tip: true,
+            transactionFee: true,
+            convFee: true,
+            boxFee: true,
+            serviceFee: true,
+            deliveryFee: true,
+            cardCashPrice: true,
+            size_1_0: 16,
+            size_2_0: 20,
+
+            default_size_1_0: 16,
+            default_size_2_0: 20,
+
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        pay: {
+            type: 'pay',
+            showPart: true,
+            payStatus: true,
+            payType: true,
+            tipSuggestions: true,
+            //兼容v3.1.28之前的版本
+            orderSn: true,
+            size_1_0: 16,
+            size_2_0: 20,
+            default_size_1_0: 16,
+            default_size_2_0: 20,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        footer: {
+            type: 'footer',
+            //底部图片
+            ticketImage: true,
+            //底部图片文案
+            imageInstructions: null,
+            imageUrl: null,
+            //底部描述
+            bottomText: true,
+            bottomTextInstructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.',
+
+            printerTime: true,
+            printerName: true,
+
+            customerCopy: true,
+            merchantCopy: false,
+            checkOut: true,
+            orderSn: true,
+            barCode: false,
+
+            size_1_0: 16,
+            size_2_0: 20,
+            size_3_0: 14,
+            default_size_1_0: 16,
+            default_size_2_0: 20,
+            default_size_3_0: 14,
+
+            bottomBlank: 0,
+            slider_0: 50,
+            lineSpacing: 3
+        }
+    };
+}
+export const forReceiptImageOptions = {
+    checked: true,
+    instructions: null,
+    imageUrl: null
+};
+export const forBottomTextOptions = {
+    checked: true,
+    instructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.'
+};
+export const forPrintedOptions = {
+    printerTime: true,
+    printerName: true
+};

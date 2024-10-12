@@ -1,0 +1,180 @@
+<template>
+    <AppCollapse>
+        <AppCollapseItem :isVisible.sync="defaultVisible" @visible="visibleChange">
+            <template slot="header">
+                <CollapseHeader :title="$t('pageHeader')" :contraction="contraction"></CollapseHeader>
+            </template>
+            <b-row class="p-20 bg-FAFAFA mt-20">
+                <b-col cols="12">
+                    <b-form-checkbox v-model="isCheckAll" :indeterminate="indeterminate" @change="MerchantAllChange">{{ $t('merchantInformation') }}</b-form-checkbox>
+                    <div class="d-flex flex-wrap mt-20 mb-40">
+                        <b-form-checkbox class="ml-40" v-for="(item, index) in storeInfoOptions" v-model="storeInfo" :value="item.value" :key="index" @change="merchantInfoChangeFun">
+                            {{ item.label }}
+                        </b-form-checkbox>
+                    </div>
+                    <b-form-checkbox v-model="orderShowPart" @change="orderSetFunc">{{ $t('orderInformation') }}</b-form-checkbox>
+                    <!-- <div class="d-flex flex-wrap">
+                        <b-form-checkbox class="mr-40 mb-20" v-model="otherChecked" v-for="(item, index) in merchantOther_1" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
+                    </div>
+                    <div class="d-flex flex-wrap">
+                        <b-form-checkbox class="mr-40 mb-20" v-model="otherChecked" v-for="(item, index) in merchantOther_2" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
+                    </div> -->
+                    <div class="d-flex align-items-center pt-20">
+                        <span class="mr-20">{{ $t('topBlank') }}</span>
+                        <v-select
+                            style="background-color: #ffffff"
+                            class="w-160"
+                            v-model="topBlank"
+                            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                            label="label"
+                            :options="blankOptions"
+                            :clearable="false"
+                            @input="topBlankFun"
+                        />
+                    </div>
+                </b-col>
+            </b-row>
+        </AppCollapseItem>
+    </AppCollapse>
+</template>
+
+<script>
+import { mapState } from 'vuex';
+import CollapseHeader from '../components/CollapseHeader';
+import { storeInfoOptions, merchantOther_1, merchantOther_2, blankOptions } from '@/dictionary/printer';
+export default {
+    components: {
+        CollapseHeader
+    },
+    data() {
+        this.storeInfoOptions = storeInfoOptions;
+        this.merchantOther_1 = merchantOther_1;
+        this.merchantOther_2 = merchantOther_2;
+        this.blankOptions = blankOptions;
+        //全部
+        this.merchantChecked = storeInfoOptions.map((item) => item.value);
+        this.merchantOtherChecked = [...merchantOther_1.map((item) => item.value), ...merchantOther_2.map((item) => item.value)];
+        return {
+            //门店信息
+            storeInfo: [],
+            //订单其他信息
+            otherChecked: [],
+            //顶部留白
+            topBlank: this.blankOptions[0],
+            contraction: true,
+            defaultVisible: true,
+            orderShowPart: true
+        };
+    },
+    computed: {
+        ...mapState('printer', ['submitParams', 'schemeDetail']),
+        isCheckAll: {
+            get() {
+                const { storeInfo, storeInfoOptions } = this;
+                return storeInfo.length === storeInfoOptions.length;
+            },
+            set(val) {
+                if (val) {
+                    this.storeInfo = this.merchantChecked;
+                }
+            }
+        },
+        indeterminate() {
+            const { storeInfo, storeInfoOptions } = this;
+            return Boolean(storeInfo.length && storeInfo.length < storeInfoOptions.length);
+        }
+    },
+    watch: {
+        otherChecked(newVal) {
+            let obj = {};
+            this.merchantOtherChecked.map((key) => {
+                obj[key] = newVal.includes(key);
+            });
+            this.$bus.$emit('updateTicketConfig', 'order', {
+                ...obj
+            });
+        },
+        schemeDetail(newVal) {
+            //数据回填
+            if (!newVal.ticketConfig) {
+                //没有数据时使用默认数据
+                if (newVal.type === 1) {
+                    this.storeInfo = this.merchantChecked;
+                    this.otherChecked = this.merchantOtherChecked;
+                } else if (newVal.type === 2) {
+                    this.storeInfo = [];
+                    this.otherChecked = ['orderSort', 'orderType', 'ticketNum', 'createTime'];
+                }
+                return;
+            }
+            const { ticketConfig } = newVal;
+            if (ticketConfig.merchant) {
+                this.topBlank = this.blankOptions.find((item) => item.value === ticketConfig.merchant.topBlank);
+                let check = [];
+                for (let key in ticketConfig.merchant) {
+                    let bool = ticketConfig.merchant[key];
+                    if (bool && typeof bool === 'boolean' && key !== 'showPart') {
+                        check.push(key);
+                    }
+                }
+                this.storeInfo = check;
+            }
+            if (ticketConfig.order) {
+                let check = [];
+                for (let key in ticketConfig.order) {
+                    let bool = ticketConfig.order[key];
+                    if (typeof bool === 'boolean' && bool && key !== 'showPart') {
+                        check.push(key);
+                    }
+                }
+                this.otherChecked = check;
+                this.orderShowPart = ticketConfig.order.showPart;
+            }
+            //全部不勾选默认折叠
+            if (!this.storeInfo.length && !this.otherChecked?.length) {
+                this.defaultVisible = false;
+                this.contraction = false;
+            }
+        }
+    },
+    methods: {
+        visibleChange(val) {
+            this.contraction = val;
+        },
+        MerchantAllChange(val) {
+            if (!val) {
+                this.storeInfo = [];
+            }
+            let obj = {};
+            this.merchantChecked.map((key) => {
+                obj[key] = val;
+            });
+            this.$bus.$emit('updateTicketConfig', 'merchant', {
+                showPart: val,
+                ...obj
+            });
+        },
+        merchantInfoChangeFun(val) {
+            this.$bus.$emit('updateTicketConfig', 'merchant', {
+                showPart: val.length !== 0,
+                logo: val.includes('logo'),
+                name: val.includes('name'),
+                address: val.includes('address'),
+                mobile: val.includes('mobile')
+            });
+        },
+        topBlankFun(val) {
+            this.$bus.$emit('updateTicketConfig', 'merchant', {
+                topBlank: val.value
+            });
+        },
+        orderSetFunc() {
+            this.$bus.$emit('updateTicketConfig', 'order', {
+                showPart: this.orderShowPart
+            });
+        }
+    }
+};
+</script>
+
+<style lang="scss" scoped></style>
