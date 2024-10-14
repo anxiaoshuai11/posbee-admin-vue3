@@ -131,10 +131,12 @@ export default {
             };
         },
         downExcelAddress() {
-            if (process.env.VUE_APP_BASE_ENV !== 'production') {
-                return 'https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/test/Menu_template.xlsx';
-            } else {
+            if (process.env.VUE_APP_BASE_ENV === 'production') {
                 return 'https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/Menu_template.xlsx';
+            } else if (process.env.VUE_APP_BASE_ENV === 'pre') {
+                return 'https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/pre/Menu_template.xlsx';
+            } else {
+                return 'https://s3.us-east-2.amazonaws.com/www.posbee.com/uploadExcel/template/test/Menu_template.xlsx';
             }
         }
     },
