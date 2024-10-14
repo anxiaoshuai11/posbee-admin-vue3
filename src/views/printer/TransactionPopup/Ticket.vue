@@ -33,23 +33,35 @@
                 </svg>
                 <div v-if="tranId.showPart || tranTime.showPart || tranPayMethod.showPart">
                     <div class="d-flex justify-content-between" v-if="tranId.showPart" :class="activeFun(tranId)" @click="selectPartFun('tranId')">
-                        <div :style="setFontSize(tranId[`size_1_${defaultLangId}`], tranId)">
-                            <span v-if="zh_hans_id === defaultLangId">交易ID</span>
-                            <span v-else>AID</span>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(tranId[`size_1_${zh_hans_id}`], tranId)">交易ID</span>
+                            <span v-if="english || diy" :style="setFontSize(tranId[`size_1_${expense_diy_id}`], tranId)">AID</span>
+                        </div>
+                        <div v-else>
+                            <span v-if="english || diy" :style="setFontSize(tranId[`size_1_${expense_diy_id}`], tranId)">AID</span>
+                            <span v-if="zhHans" :style="setFontSize(tranId[`size_1_${zh_hans_id}`], tranId)">交易ID</span>
                         </div>
                         <div :style="setFontSize(tranId.size_1_0, tranId)">A000000031010</div>
                     </div>
                     <div class="d-flex justify-content-between" v-if="tranTime.showPart" :class="activeFun(tranTime)" @click="selectPartFun('tranTime')">
-                        <div :style="setFontSize(tranTime[`size_1_${defaultLangId}`], tranTime)">
-                            <span v-if="zh_hans_id === defaultLangId">交易时间</span>
-                            <span v-else>Trans Time</span>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(tranTime[`size_1_${zh_hans_id}`], tranTime)">交易时间</span>
+                            <span v-if="english || diy" :style="setFontSize(tranTime[`size_1_${expense_diy_id}`], tranTime)">Trans Time</span>
+                        </div>
+                        <div v-else>
+                            <span v-if="english || diy" :style="setFontSize(tranTime[`size_1_${expense_diy_id}`], tranTime)">Trans Time</span>
+                            <span v-if="zhHans" :style="setFontSize(tranTime[`size_1_${zh_hans_id}`], tranTime)">交易时间</span>
                         </div>
                         <div :style="setFontSize(tranTime.size_1_0, tranTime)">09/25/2024 10:37 AM</div>
                     </div>
                     <div class="d-flex justify-content-between" v-if="tranPayMethod.showPart" :class="activeFun(tranPayMethod)" @click="selectPartFun('tranPayMethod')">
-                        <div :style="setFontSize(tranPayMethod[`size_1_${defaultLangId}`], tranPayMethod)">
-                            <span v-if="zh_hans_id === defaultLangId">支付方式</span>
-                            <span v-else>Payment Method</span>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(tranPayMethod[`size_1_${zh_hans_id}`], tranPayMethod)">支付方式</span>
+                            <span v-if="english || diy" :style="setFontSize(tranPayMethod[`size_1_${expense_diy_id}`], tranPayMethod)">Payment Method</span>
+                        </div>
+                        <div v-else>
+                            <span v-if="english || diy" :style="setFontSize(tranPayMethod[`size_1_${expense_diy_id}`], tranPayMethod)">Payment Method</span>
+                            <span v-if="zhHans" :style="setFontSize(tranPayMethod[`size_1_${zh_hans_id}`], tranPayMethod)">支付方式</span>
                         </div>
                         <div :style="setFontSize(tranPayMethod.size_1_0, tranPayMethod)">Card</div>
                     </div>
@@ -59,27 +71,53 @@
                 </div>
                 <div v-if="tranAmount.showPart" :class="activeFun(tranAmount)" @click="selectPartFun('tranAmount')">
                     <div class="d-flex justify-content-between font-weight-bolder">
-                        <div :style="setFontSize(tranAmount[`size_1_${defaultLangId}`], tranAmount)">
-                            <span v-if="zh_hans_id === defaultLangId">小计</span>
-                            <span v-else>Amount</span>
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">小计</span>
+                            <span v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
+                        </div>
+                        <div v-else>
+                            <span v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
+                            <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">小计</span>
                         </div>
                         <div :style="setFontSize(tranAmount.size_1_0, tranAmount)">$42.20</div>
                     </div>
                     <svg v-if="tranAmount.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                     </svg>
-                    <div v-if="tranAmount.showPart" :style="setFontSize(tranAmount[`size_1_${defaultLangId}`], tranAmount)">
+                    <div v-if="tranAmount.showPart">
                         <div class="font-weight-bolder">
-                            <span v-if="zh_hans_id === defaultLangId">刷卡信息</span>
-                            <span v-else>Card details</span>
+                            <div v-if="defaultLangCode === 'zh_hans'" class="d-flex">
+                                <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">刷卡信息</div>
+                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card details</div>
+                            </div>
+                            <div v-else class="d-flex">
+                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card details</div>
+                                <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">刷卡信息</div>
+                            </div>
                         </div>
                         <div>
-                            <span v-if="zh_hans_id === defaultLangId">卡号: ****8797</span>
-                            <span v-else>Card #: ****8797</span>
+                            <div v-if="defaultLangCode === 'zh_hans'" class="d-flex">
+                                <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">卡号</div>
+                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card #</div>
+                                <div class="align-content-center">:****8797</div>
+                            </div>
+                            <div v-else class="d-flex">
+                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">Card #</div>
+                                <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">卡号</div>
+                                <div class="align-content-center" :style="setFontSize(tranAmount.size_1_0, tranAmount)">:****8797</div>
+                            </div>
                         </div>
                         <div>
-                            <span v-if="zh_hans_id === defaultLangId">授权码: 02455R</span>
-                            <span v-else>AuthCode: 02455R</span>
+                            <div v-if="defaultLangCode === 'zh_hans'" class="d-flex">
+                                <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">授权码</div>
+                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">AuthCode</div>
+                                <div class="align-content-center" :style="setFontSize(tranAmount.size_1_0, tranAmount)">: 02455R</div>
+                            </div>
+                            <div v-else class="d-flex">
+                                <div v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)" class="align-content-center">AuthCode</div>
+                                <div v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)" class="align-content-center">授权码</div>
+                                <div class="align-content-center" :style="setFontSize(tranAmount.size_1_0, tranAmount)">: 02455R</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -238,6 +276,18 @@ export default {
         },
         orderLineShow() {
             return this.order.showPart && (this.tranId.showPart || this.tranTime.showPart || this.tranPayMethod.showPart || this.tranAmount.showPart);
+        },
+        english() {
+            let obj = this.selectLanguageList.find((item) => item.code === 'en');
+            return Boolean(obj);
+        },
+        zhHans() {
+            let obj = this.selectLanguageList.find((item) => item.code === 'zh_hans');
+            return Boolean(obj);
+        },
+        diy() {
+            let obj = this.selectLanguageList.find((item) => item.code === 'diy');
+            return Boolean(obj);
         }
     },
     watch: {

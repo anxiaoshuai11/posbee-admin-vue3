@@ -22,17 +22,17 @@
                 </div>
             </b-col>
         </b-row>
-        <vue-perfect-scrollbar ref="styleScrollbar" :settings="{ maxScrollbarLength: 150 }" style="height: 58vh">
-            <b-row class="m-0">
-                <b-col lg="12" md="12" sm="12" class="p-0">
+        <b-row class="m-0">
+            <b-col lg="12" md="12" sm="12" class="p-0">
+                <vue-perfect-scrollbar ref="styleScrollbar" :settings="{ maxScrollbarLength: 150 }" style="height: calc(100vh - 390px)">
                     <!--页眉-->
                     <AppCollapse id="transaction-merchant-option">
                         <AppCollapseItem :isVisible.sync="merchantVisible" @visible="merchantVisibleChange">
                             <template slot="header">
                                 <CollapseHeader :title="$t('pageHeader')" :contraction="merchantContraction"></CollapseHeader>
                             </template>
-                            <b-row class="p-20 bg-FAFAFA mt-20">
-                                <b-col cols="12">
+                            <b-row class="p-0 bg-FAFAFA mx-0 mt-20">
+                                <b-col cols="12" class="p-20 mx-0">
                                     <b-form-checkbox v-model="isCheckAll" :indeterminate="indeterminate" @change="MerchantAllChange">{{ $t('merchantInformation') }}</b-form-checkbox>
                                     <div class="d-flex flex-wrap mt-20 mb-40">
                                         <b-form-checkbox class="ml-40" v-for="(item, index) in storeInfoOptions" v-model="storeInfo" :value="item.value" :key="index" @change="merchantInfoChangeFun">
@@ -63,8 +63,8 @@
                             <template slot="header">
                                 <CollapseHeader :title="$t('tipInformation')" :contraction="tranContraction"></CollapseHeader>
                             </template>
-                            <b-row class="p-20 bg-FAFAFA mt-20">
-                                <b-col cols="12" class="d-flex">
+                            <b-row class="p-0 bg-FAFAFA mx-0 mt-20">
+                                <b-col cols="12" class="d-flex p-20 m-0">
                                     <!--交易ID-->
                                     <b-form-checkbox class="mr-40" v-model="tranIdCheck" value="tranId">{{ $t('transactionID') }}</b-form-checkbox>
                                     <!--交易时间-->
@@ -85,8 +85,8 @@
                             <template slot="header">
                                 <CollapseHeader :title="$t('pagefooter')" :contraction="footerContraction"></CollapseHeader>
                             </template>
-                            <b-row class="px-20 pt-20 pb-40 bg-FAFAFA mt-20">
-                                <b-col cols="12">
+                            <b-row class="p-0 pt-20 pb-40 bg-FAFAFA mx-0 mt-20">
+                                <b-col cols="12" class="p-20 m-0">
                                     <div>
                                         <b-form-checkbox class="" v-model="bottomTextCheck" value="bottomText">{{ $t('bottomCopyWriting') }}</b-form-checkbox>
                                         <b-form-textarea class="mt-20" v-model="bottomTextInstructions" :placeholder="$t('placeholder.copyWritingContent')" rows="4" maxlength="300" />
@@ -118,9 +118,9 @@
                             </b-row>
                         </AppCollapseItem>
                     </AppCollapse>
-                </b-col>
-            </b-row>
-        </vue-perfect-scrollbar>
+                </vue-perfect-scrollbar>
+            </b-col>
+        </b-row>
     </div>
 </template>
 

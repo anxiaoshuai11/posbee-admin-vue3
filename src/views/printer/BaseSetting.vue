@@ -490,24 +490,13 @@ export default {
                     }
                 }
 
-                let languageIds = [];
+                let languageIds = this.language.map((item) => {
+                    return item.id;
+                });
                 //标签打印才有偏移量
                 if (extendJson.type === 3) {
                     extendJson.upperOffset = this.upperOffset;
                     extendJson.leftOffset = this.leftOffset;
-                    //标签小票没有全局语言，设置默认值
-                    let obj = this.languageList?.filter((item) => item.code === 'en');
-                    if (obj?.id) {
-                        languageIds = [obj.id];
-                    } else {
-                        let firstLang = this.languageList[0];
-                        languageIds = firstLang?.id ? [firstLang.id] : [];
-                    }
-                } else {
-                    //标签小票以外的才有多语言
-                    languageIds = this.language.map((item) => {
-                        return item.id;
-                    });
                 }
                 //新建方案
                 if (!this.isEdit) {
@@ -562,6 +551,15 @@ export default {
         },
         schemeTypeChangeFun() {
             this.diningStyleDisabled = false;
+            //判断是否是交易小票，是则清空语言，默认设置成英文（2024/10/14，产品需求）
+            if (this.language?.length > 1) {
+                return;
+            }
+            if (this.schemeType?.value === 4 && this.languageList?.some((item) => item.code === 'en')) {
+                this.language = [this.languageList.find((item) => item.code === 'en')];
+            } else {
+                this.language = this.languageList[0];
+            }
         },
         limitOffsetFun(event, type) {
             const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', '-'];
