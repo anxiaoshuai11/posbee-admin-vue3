@@ -17,7 +17,7 @@
             </b-row>
             <!--配置项目-->
             <validation-observer ref="tagPrinterFrom" tag="form">
-                <vue-perfect-scrollbar ref="styleScrollbar" :settings="settings" style="height: 58vh">
+                <vue-perfect-scrollbar ref="styleScrollbar" :settings="settings" style="height: calc(100vh - 370px)">
                     <div class="d-flex align-items-center mb-20">
                         <span class="mr-20">{{ $t('topBlank') }}</span>
                         <v-select

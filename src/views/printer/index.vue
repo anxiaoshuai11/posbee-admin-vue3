@@ -70,7 +70,7 @@
                     </div>
                 </template>
             </b-table>
-            <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+            <!--<Pagination :tableData="tableData" :totalRows="tableData.length" @pagination="paginationFun" />-->
         </div>
         <!--新建打印方案-->
         <ActionModal ref="ActionModal"></ActionModal>
@@ -121,8 +121,6 @@ export default {
             { key: 'name', label: this.$t('printPlanName'), sortable: true },
             { key: 'typeText', label: this.$t('planType') },
             { key: 'printerIp', label: this.$t('printerStatus') },
-            // { key: 'dingStyleIdsText', label: this.$t('eatWay') },
-            // {key: 'receiptText', label: this.$t('involvedReceipts')},
             { key: 'actions', label: this.$t('actions') }
         ];
         this.typeOption = typeOption;
@@ -130,8 +128,7 @@ export default {
         return {
             tableData: [],
             searchForm: {},
-            totalRows: 0,
-            sortBy: 'name',
+            sortBy: '',
             sortDesc: true,
             loading: false,
             schemeId: null

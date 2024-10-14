@@ -4,8 +4,8 @@
             <template slot="header">
                 <CollapseHeader :title="$t('orderInformation')" :contraction="contraction"></CollapseHeader>
             </template>
-            <b-row class="p-20 bg-FAFAFA mt-20">
-                <b-col cols="12">
+            <b-row class="p-0 bg-FAFAFA mx-0 mt-20">
+                <b-col cols="12" class="p-20 mx-0">
                     <div>
                         <b-form-checkbox v-model="isCheckAllPrice" :indeterminate="indeterminatePrice" @change="checkAllPriceFun">{{ $t('priceInformation') }}</b-form-checkbox>
                         <div class="d-flex flex-wrap mb-40">

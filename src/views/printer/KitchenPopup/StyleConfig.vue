@@ -22,10 +22,10 @@
                 </div>
             </b-col>
         </b-row>
-        <vue-perfect-scrollbar ref="styleScrollbar" :settings="{ maxScrollbarLength: 150 }" style="height: 58vh">
-            <b-row class="m-0">
-                <b-col lg="12" md="12" sm="12" class="p-0">
-                    <b-row>
+        <vue-perfect-scrollbar ref="styleScrollbar" :settings="{ maxScrollbarLength: 150 }" style="height: calc(100vh - 390px)">
+            <b-row class="p-0 m-0">
+                <b-col lg="12" md="12" sm="12" class="p-0 m-0">
+                    <b-row class="p-0 m-0">
                         <b-col lg="6" md="6" sm="12">
                             <b-form-group :label="$t('font')">
                                 <v-select

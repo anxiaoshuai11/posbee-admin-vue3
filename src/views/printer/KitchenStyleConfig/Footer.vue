@@ -4,8 +4,8 @@
             <template slot="header">
                 <CollapseHeader :title="$t('pagefooter')" :contraction="contraction"></CollapseHeader>
             </template>
-            <b-row class="p-20 bg-FAFAFA mt-20">
-                <b-col cols="12">
+            <b-row class="p-0 bg-FAFAFA mx-0 mt-20">
+                <b-col cols="12" class="p-20 mx-0">
                     <b-form-checkbox v-model="receiptImageObj.checked">
                         <div>{{ $t('receiptImg') }}</div>
                         <div class="color999">{{ $t('pagefooterImgSize') }}</div>

@@ -4,8 +4,8 @@
             <template slot="header">
                 <CollapseHeader :title="$t('mealInformation')" :contraction="contraction"></CollapseHeader>
             </template>
-            <b-row class="p-20 bg-FAFAFA mt-20">
-                <b-col cols="12">
+            <b-row class="p-0 bg-FAFAFA mx-0 mt-20">
+                <b-col cols="12" class="p-20 mx-0">
                     <b-form-checkbox v-model="isCheckAll" :indeterminate="indeterminate" @change="checkAllChange">{{ $t('mealInformation') }}</b-form-checkbox>
                     <div class="d-flex flex-wrap mb-40">
                         <b-form-checkbox class="ml-40 mt-20" v-for="(item, index) in mealOptions" v-model="mealChecked" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
