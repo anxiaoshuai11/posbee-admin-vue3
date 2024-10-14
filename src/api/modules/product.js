@@ -208,7 +208,23 @@ export function menu_update(data) {
 //导出菜单[批量处理-导出导入]/menu/product/menu/export/{merchantId}
 export function menu_product_export(merchantId) {
     return request({
-        url: `menu/export/new/${merchantId}`,
+        url: `menu/export/sync/${merchantId}`,
+        method: 'get'
+    });
+}
+
+//导出菜单 获取状态
+export function menu_export_stage(merchantId) {
+    return request({
+        url: `menu/export/stage/${merchantId}`,
+        method: 'get'
+    });
+}
+
+//导出菜单 获取xls文件
+export function menu_export_result(merchantId) {
+    return request({
+        url: `menu/export/result/${merchantId}`,
         method: 'get',
         responseType: 'blob'
     });
