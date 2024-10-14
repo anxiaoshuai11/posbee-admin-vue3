@@ -489,8 +489,7 @@ export default {
                         }
                     }
                 }
-
-                let languageIds = this.language.map((item) => {
+                let languageIds = this.language?.map((item) => {
                     return item.id;
                 });
                 //标签打印才有偏移量
@@ -558,7 +557,7 @@ export default {
             if (this.schemeType?.value === 4 && this.languageList?.some((item) => item.code === 'en')) {
                 this.language = [this.languageList.find((item) => item.code === 'en')];
             } else {
-                this.language = this.languageList[0];
+                this.language = [this.languageList[0]];
             }
         },
         limitOffsetFun(event, type) {
