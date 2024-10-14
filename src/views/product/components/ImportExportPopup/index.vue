@@ -18,7 +18,7 @@
 import ImportMenu from './ImportMenu';
 import ImportMealImage from './ImportMealImage';
 import { mapState } from 'vuex';
-import { menu_product_export } from '@/api/modules/product';
+import { menu_product_export, menu_export_stage, menu_export_result } from '@/api/modules/product';
 import { exportFileFun } from '@/utils/export';
 import i18n from '@/libs/i18n';
 
@@ -32,7 +32,8 @@ export default {
             visible: false,
             tabArr: [{ text: i18n.t('importMenu') }, { text: i18n.t('importMenuImg') }],
             activeIndex: 0,
-            exportLoading: false
+            exportLoading: false,
+            pollingInterval: null //轮询定时器
         };
     },
     computed: {
@@ -57,13 +58,46 @@ export default {
             this.$bus.$emit('getMenuChildList');
             this.$bus.$emit('materialPageList');
         },
-        menuExportFun() {
+        async menuExportFun() {
             const { merchantId } = this.merchantDetail;
             this.exportLoading = true;
-
-            menu_product_export(merchantId)
+            await menu_product_export(merchantId)
                 .then((response) => {
-                    exportFileFun(response, `Menu_export_${this.merchantDetail.merchantName}.xlsx`);
+                    this.getMenuExportStageFun();
+                    // exportFileFun(response, `Menu_export_${this.merchantDetail.merchantName}.xlsx`);
+                })
+                .catch((err) => {
+                    this.exportLoading = false;
+                });
+        },
+        //获取状态
+        getMenuExportStageFun() {
+            const { merchantId } = this.merchantDetail;
+            menu_export_stage(merchantId)
+                .then((data) => {
+                    if (data === -1) {
+                        //导出失败
+                        this.exportLoading = false;
+                        this.$message.error('System error');
+                    } else if (data === 2) {
+                        //完成
+                        this.getMenuExportResultFun();
+                    } else {
+                        setTimeout(() => {
+                            this.getMenuExportStageFun();
+                        }, 2000);
+                    }
+                })
+                .catch((err) => {
+                    this.exportLoading = false;
+                });
+        },
+        //获取文件加
+        getMenuExportResultFun() {
+            const { merchantId } = this.merchantDetail;
+            menu_export_result(merchantId)
+                .then((res) => {
+                    exportFileFun(res, `Menu_export_${this.merchantDetail.merchantName}.xlsx`);
                     this.exportLoading = false;
                 })
                 .catch((err) => {
