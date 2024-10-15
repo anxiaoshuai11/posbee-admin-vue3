@@ -42,6 +42,7 @@
 <script>
 import { mapState, mapActions } from 'vuex';
 import { validatorNum, intergerNum } from '@/utils/validators';
+import { multiply100 } from '@/utils/calculate.js';
 export default {
     props: {
         tipsDatas: {
@@ -104,7 +105,7 @@ export default {
                         if (item.type) {
                             if (item.type == 2) {
                                 // 固定金额存分 需要乘以100
-                                valObj = Object.assign(valObj, { [`${Number(item.value) * 100}_${index}_${item.type}`]: true });
+                                valObj = Object.assign(valObj, { [`${multiply100(Number(item.value))}_${index}_${item.type}`]: true });
                             } else {
                                 valObj = Object.assign(valObj, { [`${item.value}_${index}_${item.type}`]: true });
                             }
