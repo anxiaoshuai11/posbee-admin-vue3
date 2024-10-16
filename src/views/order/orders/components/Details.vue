@@ -244,7 +244,7 @@
                     <b-col cols="12">
                         <b-form-group :label-cols-md="colsMd">
                             <template #label>
-                                <span>{{ item.payMethodTitle }}</span>
+                                <span>{{ item.payType === 11 ? item.payMethodTitle : selectDictLabel(payTypeOption, item.payType) }}</span>
                                 <span v-show="item.payMethod === 6">(****{{ item.cardLastNum }})</span>
                             </template>
                             <div class="mt-half">${{ except100(item.userPaidAmount) }}</div>
