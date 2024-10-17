@@ -46,7 +46,6 @@
                 <div class="w-full bg-ffffff pb-20 w-100 pl-24 pr-24">
                     <div class="d-flex flex-column">
                         <!-- 收入报表 -->
-                        <!-- <OverView v-if="Object.keys(this.popData).length >= 4" :saleDatas="saleDatas" :popData="popData" /> -->
                         <OverView
                             ref="overViewComponents"
                             :params="{
@@ -65,9 +64,9 @@
                         <!-- 信用卡类型 -->
                         <CardType :tableData="cardType" />
                         <!-- 刷卡设备列表 -->
-                        <CardEquipment v-if="modulesShow" :tableData="CardEquipMsg" />
+                        <CardEquipment :tableData="CardEquipMsg" />
                         <!-- 现金报表 -->
-                        <Cash v-if="modulesShow" :tableData="CashReport" />
+                        <Cash :tableData="CashReport" />
                         <!-- 未付报表 -->
                         <UnPaid :tableData="UnpaidList" />
                     </div>
@@ -129,8 +128,7 @@ export default {
             CardEquipMsg: [], // 刷卡设备信息
             CashReport: [], // 现金报表
             UnpaidList: [], // 未付报表
-            popData: {},
-            modulesShow: true
+            popData: {}
         };
     },
     created() {
@@ -205,9 +203,6 @@ export default {
                 });
         },
         async getOtherDatas(params) {
-            // 非pos kiosk隐藏现金、刷卡设备报表
-            const channel = this.searchParams.orderWay.join(',');
-            this.modulesShow = channel.includes('2') || channel.includes('3') || !channel;
             const orderReport = await getOrderReport(params); // 订单报表
             this.orderReport = orderReport ?? [];
             const dineWay = await report_sale_order_type(params); // 就餐方式
@@ -216,13 +211,10 @@ export default {
             this.payMethods = payMethods ?? [];
             const cardType = await report_sale_card(params); // 信用卡类型
             this.cardType = cardType ?? [];
-            // 非pos kiosk隐藏现金、刷卡设备报表 不做请求
-            if (this.modulesShow) {
-                const CardEquipMsg = await getCardEquipMsg(params); // 刷卡设备信息
-                this.CardEquipMsg = CardEquipMsg ?? [];
-                const CashReport = await getRevenueCash(params); // 现金金额报表
-                this.CashReport = CashReport ? this.filterCashDatas(CashReport) : [];
-            }
+            const CardEquipMsg = await getCardEquipMsg(params); // 刷卡设备信息
+            this.CardEquipMsg = CardEquipMsg ?? [];
+            const CashReport = await getRevenueCash(params); // 现金金额报表
+            this.CashReport = CashReport ? this.filterCashDatas(CashReport) : [];
             const UnpaidList = await getUnpaidList(params); // 获取未付报表
             this.UnpaidList = UnpaidList ?? [];
         },
