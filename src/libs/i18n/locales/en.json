@@ -1890,6 +1890,7 @@
     "printMoment2": "Print after completing payment",
     "printMoment3": "Print for both order and payment",
     "packagePrinter": "Packer Printer",
+    "customerPay": "Customer Paid",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",

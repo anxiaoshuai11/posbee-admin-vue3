@@ -1890,6 +1890,7 @@
     "printMoment2": "结账完成时打印",
     "printMoment3": "下单和结账完成时都打印",
     "packagePrinter": "打包单",
+    "customerPay": "顾客实付",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",

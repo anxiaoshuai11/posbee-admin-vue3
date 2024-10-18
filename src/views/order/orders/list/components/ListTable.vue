@@ -31,7 +31,7 @@
                 </div>
             </template>
             <template #cell(orderSort)="{ item }">#{{ item.orderSort }}</template>
-            <template #cell(totalAmount)="{ item }">${{ except100(item.totalAmount) }}</template>
+            <template #cell(totalAmount)="{ item }">{{ item.payStatus == 5 || !item.paymentAmount || item.paymentAmount <= 0 ? '-' : dealPrice(item.paymentAmount) }}</template>
             <template #cell(userInfo)="data">
                 <div>
                     {{ data.item.accountUsername ? data.item.accountUsername : '--' }}
@@ -137,7 +137,7 @@ import { formatAMPM, dateFormate } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import CancelOrderModal from './CancelOrderModal.vue';
 import { priceLimit } from '@/utils/validators';
-
+import { dealPrice } from '@/utils/calculate';
 export default {
     components: {
         DetailModal,
@@ -227,6 +227,7 @@ export default {
         this.$store.commit('order/SET_infoData_POPUP', { visible: false });
     },
     methods: {
+        dealPrice,
         setCreatTime(item) {
             return formatAMPM(new Date(item.createTime).getTime());
         },
