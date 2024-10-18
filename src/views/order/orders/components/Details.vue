@@ -231,6 +231,10 @@
                                 <b-td class="text-right">{{ this.$t('total') }}</b-td>
                                 <b-td>{{ '$' + except100(formData.subTotal) }}</b-td>
                             </b-tr>
+                            <b-tr v-if="formData.paymentAmount && formData.paymentAmount > 0 && formData.payStatus != 5">
+                                <b-td class="text-right">{{ this.$t('customerPay') }}</b-td>
+                                <b-td>{{ '$' + except100(formData.paymentAmount) }}</b-td>
+                            </b-tr>
                         </b-table-simple>
                     </b-col>
                 </b-row>
