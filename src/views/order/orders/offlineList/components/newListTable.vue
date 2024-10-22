@@ -1,0 +1,370 @@
+<template>
+    <div class="position-relative">
+        <el-table :data="tableData" style="width: 100%" row-key="id" lazy :header-cell-style="headerStyle" :load="load" :tree-props="{ children: 'children', hasChildren: 'splitOrderShow' }">
+            <el-table-column v-for="item in columnList" :label="$t(item.label)" :width="item.width ? item.width : 'auto'" v-if="item.active" align="left">
+                <template slot-scope="{ row }">
+                    <div v-if="item.keyHtml" v-html="item.keyHtml(row)"></div>
+                </template>
+            </el-table-column>
+            <!-- <el-table-column prop="orderNo" :label="$t('number')" width="120" align="left">
+                <template slot-scope="{ row }">#{{ row.orderNo }}</template>
+            </el-table-column>
+            <el-table-column prop="type" :label="$t('eatWay')" width="90" align="center">
+                <template slot-scope="{ row }">{{ selectDictLabel(returMmealTypeOPtions, row.type) }}</template>
+            </el-table-column>
+            <el-table-column prop="terminalCreatedAt" :label="$t('timeofOrder')" width="110" align="center">
+                <template slot-scope="{ row }">
+                    <div class="color333">{{ setCreatTime(row).hhss }}</div>
+                    <div class="color999">{{ setCreatTime(row).year }}</div>
+                </template>
+            </el-table-column>
+            <el-table-column prop="cardNum" :label="$t('tableNumber')" width="120" align="center">
+                <template slot-scope="{ row }">{{ row.cardNum ? row.cardNum : '-' }}</template>
+            </el-table-column>
+            <el-table-column prop="customerName" :label="$t('customerInfo')" width="140" align="center">
+                <template slot-scope="{ row }">
+                    <span>
+                        {{ row.customerName ? row.customerName : '-' }}
+                    </span>
+                    <span>
+                        {{ row.customerMobile ? ` +1 ${row.customerMobile}` : '-' }}
+                    </span>
+                </template>
+            </el-table-column>
+            <el-table-column prop="username" :label="$t('waiter')" width="140" align="center">
+                <template slot-scope="{ row }">{{ row.username ? row.username : '-' }}</template>
+            </el-table-column>
+            <el-table-column prop="tipPrice" :label="$t('tip')" width="140" align="center">
+                <template slot-scope="{ row }">{{ isClosedOrder(row) ? `$${row.tipPrice}` : '-' }}</template>
+            </el-table-column>
+            <el-table-column :label="$t('total')" width="140" align="center">
+                <template slot-scope="{ row }">{{ showTotal(row) }}</template>
+            </el-table-column>
+            <el-table-column prop="payMethodTitle" :label="$t('paymentMethods')" width="140" align="center">
+                <template slot-scope="{ row }">{{ selectDictLabel(payTypeListOption, row.payMethodTitle) || '-' }}</template>
+            </el-table-column>
+            <el-table-column prop="status" :label="$t('orderStatus')" width="120" align="center">
+                <template slot-scope="{ row }">{{ selectDictLabel(returnOrderStatusOPtions, row.status) }}</template>
+            </el-table-column> -->
+            <el-table-column :label="$t('actions')" align="left">
+                <template slot-scope="{ row }">
+                    <div class="ws-noWrp">
+                        <b-button variant="flat-primary" class="p-0 mr-1" @click="detailBtn(row)">{{ $t('details') }}</b-button>
+                    </div>
+                </template>
+            </el-table-column>
+        </el-table>
+        <Pagination :tableData="tableData" :totalRows="totalRows" @pagination="paginationFun" />
+        <div class="position-absolute d-flex align-items-center px-2 right-0 top-0" style="border-top: 1px solid #ebe9f1; background-color: #f3f2f7; height: 38.5px">
+            <TableSet :headerType="12" :defaultColumns="defaultColumns" @change="changeHeader"></TableSet>
+        </div>
+        <!-- 详情弹层 -->
+        <DetailModal ref="detailModal"></DetailModal>
+    </div>
+</template>
+
+<script>
+import DetailModal from './DetailModal.vue';
+import { mapState } from 'vuex';
+import { tableCheck } from '@/mixins/tableCheck';
+import { formatAMPM, dateFormate } from '@/utils/time';
+import { orderAllStatus } from '@/mixins/offlineOrderStatus';
+import { deepClone } from '@/utils/tools';
+import { get_table_header } from '@/api/modules/tableSet';
+export default {
+    components: {
+        DetailModal
+    },
+    props: {
+        tableData: {
+            type: Array,
+            default: () => []
+        },
+        totalRows: {
+            type: [Number, String],
+            default: 0
+        }
+    },
+    mixins: [orderAllStatus, tableCheck],
+    data() {
+        return {
+            pagination: {
+                pageSize: 10,
+                pageNum: 1
+            },
+            headerStyle: {
+                background: '#f3f2f7',
+                'border-top': '1px solid #ebe9f1',
+                'word-wrap': 'break-word' /* 允许长单词换行 */,
+                'overflow-wrap': 'break-word' /* 对应的现代属性 */
+                // 'white-space': 'normal', /* 保持正常的空白处理 */
+            },
+            columnList: [
+                {
+                    key: 'number',
+                    label: 'number',
+                    i18Label: 'number',
+                    align: 'left',
+                    sortable: true,
+                    active: true
+                },
+                {
+                    key: 'eatWay',
+                    label: 'eatWay',
+                    i18Label: 'eatWay',
+                    align: 'center',
+                    sortable: true,
+                    active: true
+                },
+                {
+                    key: 'timeofOrder',
+                    label: 'timeofOrder',
+                    i18Label: 'timeofOrder',
+                    width: 110,
+                    align: 'center',
+                    sortable: true,
+                    active: true
+                },
+                {
+                    key: 'tableNumber',
+                    label: 'tableNumber',
+                    i18Label: 'tableNumber',
+                    width: 120,
+                    align: 'center',
+                    sortable: true,
+                    active: true
+                },
+                {
+                    key: 'customerInfo',
+                    label: 'customerInfo',
+                    i18Label: 'customerInfo',
+                    align: 'center',
+                    sortable: true,
+                    active: false
+                },
+                {
+                    key: 'waiter',
+                    label: 'waiter',
+                    i18Label: 'waiter',
+                    width: 120,
+                    align: 'center',
+                    sortable: true,
+                    active: true
+                },
+
+                {
+                    key: 'tip',
+                    label: 'tip',
+                    i18Label: 'tip',
+                    width: 120,
+                    align: 'center',
+                    sortable: true,
+                    active: true
+                },
+                {
+                    key: 'total',
+                    label: 'total',
+                    i18Label: 'total',
+                    width: 120,
+                    align: 'center',
+                    sortable: true,
+                    active: true
+                },
+                {
+                    key: 'paymentMethods',
+                    label: 'paymentMethods',
+                    i18Label: 'paymentMethods',
+                    width: 160,
+                    align: 'center',
+                    sortable: true,
+                    active: true
+                },
+                {
+                    key: 'paymentDetail',
+                    label: 'paymentDetail',
+                    i18Label: 'paymentDetail',
+                    width: 140,
+                    align: 'center',
+                    sortable: true,
+                    active: true
+                },
+
+                {
+                    key: 'orderStatus',
+                    label: 'orderStatus',
+                    i18Label: 'orderStatus',
+                    width: 120,
+                    align: 'center',
+                    sortable: true,
+                    active: true
+                }
+            ],
+            defaultColumns: []
+        };
+    },
+    computed: {
+        ...mapState('user', ['userInfo'])
+    },
+    watch: {},
+    mounted() {
+        this.defaultColumns = deepClone(this.columnList);
+        this.getColumnList();
+    },
+    methods: {
+        async getColumnList() {
+            const vm = this;
+
+            await get_table_header({
+                merchantId: this.userInfo.merchantId,
+                type: 12
+            }).then((res) => {
+                if (res) {
+                    this.columnList = JSON.parse(res)
+                        .map((item) => {
+                            item.label = this.$t(item.i18Label);
+                            return item;
+                        })
+                        .filter((item) => item.active);
+                    console.log('test', this.columnList);
+                }
+            });
+            this.setFunc();
+        },
+        setFunc() {
+            const vm = this;
+            const list = [
+                {
+                    key: 'number',
+                    keyHtml: function (row) {
+                        return `<div>#${row.orderNo}</div>`;
+                    }
+                },
+                {
+                    key: 'eatWay',
+                    keyHtml: function (row) {
+                        return `<div>${vm.selectDictLabel(vm.returMmealTypeOPtions, row.type)}</div>`;
+                    }
+                },
+                {
+                    key: 'timeofOrder',
+                    keyHtml: function (row) {
+                        return `<div>
+                                      <div class="color333">${vm.setCreatTime(row).hhss}</div>
+                                      <div class="color999">${vm.setCreatTime(row).year}</div>
+                                </div>`;
+                    }
+                },
+                {
+                    key: 'tableNumber',
+                    keyHtml: function (row) {
+                        return `<div>${row.cardNum ? row.cardNum : '-'}</div>`;
+                    }
+                },
+                {
+                    key: 'customerInfo',
+                    keyHtml: function (row) {
+                        return `<div><span>${row.customerName ? row.customerName : '-'}</span>
+                                     <span>${row.customerMobile ? ` +1 ${row.customerMobile}` : '-'}</span>
+                                </div>`;
+                    }
+                },
+                {
+                    key: 'waiter',
+                    keyHtml: function (row) {
+                        return `<div>${row.username ? row.username : '-'}</div>`;
+                    }
+                },
+
+                {
+                    key: 'tip',
+                    keyHtml: function (row) {
+                        return `<div>${vm.isClosedOrder(row) ? row.tipPrice : '-'}</div>`;
+                    }
+                },
+                {
+                    key: 'total',
+                    keyHtml: function (row) {
+                        return `<div>${vm.showTotal(row)}</div>`;
+                    }
+                },
+                {
+                    key: 'paymentDetail',
+                    keyHtml: function (row) {
+                        return `<div>${row.cardLastNum && row.cardLastNum.length ? vm.selectDictLabel(vm.payTypeListOption, row.payMethodTitle) + `(****${row.cardLastNum})` : '-'}</div>`;
+                    }
+                },
+                {
+                    key: 'paymentMethods',
+                    keyHtml: function (row) {
+                        return `<div>${vm.selectDictLabel(vm.payTypeListOption, row.payMethodTitle) || '-'}</div>`;
+                    }
+                },
+                {
+                    key: 'orderStatus',
+                    keyHtml: function (row) {
+                        if (row.status == 4) {
+                            return `<div class="text-danger">${vm.selectDictLabel(vm.returnOrderStatusOPtions, row.status)}</div>`;
+                        } else {
+                            return `<div>${vm.selectDictLabel(vm.returnOrderStatusOPtions, row.status)}</div>`;
+                        }
+                    }
+                }
+            ];
+            this.columnList.map((item) => {
+                const func = list.filter((target) => item.key == target.key)[0];
+                if (func.keyHtml) {
+                    item.keyHtml = func.keyHtml;
+                }
+            });
+        },
+        setCreatTime(item) {
+            return {
+                hhss: formatAMPM(new Date(item.terminalCreatedAt).getTime(), 'hh:mm:ss am/pm'),
+                year: dateFormate(new Date(item.terminalCreatedAt).getTime(), 'MM/dd/yyyy')
+            };
+        },
+        // 详情
+        detailBtn(item) {
+            this.$refs.detailModal.getForm(item);
+            setTimeout(() => {
+                this.$refs.detailModal.visible = true;
+            }, 1000);
+        },
+        paginationFun(val) {
+            this.pagination = val;
+            this.$bus.$emit('updateOfflineOrderList', val);
+        },
+        load(tree, treeNode, resolve) {
+            this.$emit('addChildren', tree, resolve);
+        },
+        isClosedOrder(row) {
+            return row.status === 1 || row.status === 2;
+        },
+        showTotal(row) {
+            if (row.status === 1) {
+                return `$${row.actualPrice}`;
+            } else if (row.status === 2) {
+                return '-';
+            } else {
+                return `$${row.price}`;
+            }
+        },
+        changeHeader(val) {
+            this.columnList = val;
+            this.setFunc();
+            console.log('testa', val);
+        }
+    }
+};
+</script>
+
+<style lang="scss" scoped>
+.headerStyle {
+    background: #f3f2f7;
+    border-top: 1px solid #ebe9f1;
+}
+::v-deep .el-table th .cell {
+    word-break: break-word; /* 允许长单词换行 */
+    display: flex;
+}
+</style>
