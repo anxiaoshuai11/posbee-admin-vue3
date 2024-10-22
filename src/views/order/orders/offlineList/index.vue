@@ -95,7 +95,7 @@
 
 <script>
 import { offline_order_list, offline_order_split_list, account_employee_list, offline_order_export } from '@/api/modules/order';
-import AllistTable from './components/ListTable.vue';
+import AllistTable from './components/newListTable.vue';
 import TableSet from '@/components/TableSet/TableSet';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
