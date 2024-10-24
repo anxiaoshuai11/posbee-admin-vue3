@@ -119,9 +119,9 @@ export default {
     data() {
         this.tableColumns = [
             { key: 'name', label: this.$t('printPlanName'), sortable: true },
-            { key: 'typeText', label: this.$t('planType') },
+            { key: 'typeText', label: this.$t('planType_2') },
             { key: 'printerIp', label: this.$t('printerStatus') },
-            { key: 'actions', label: this.$t('actions') }
+            { key: 'actions', label: this.$t('operation') }
         ];
         this.typeOption = typeOption;
         this.diningStyleOption = diningStyleOption;
