@@ -1104,7 +1104,7 @@
     "importChecked": "Import check",
     "fileChecking": "File check in progress, please wait patiently…",
     "errorNums": "Errors detected ({xxx} lines):",
-    "sheetName": "Table name",
+    "sheetName": "Sheet name",
     "rowIndex": "Row",
     "failReason": "Failure reason",
     "ignoreAndContinue": "Ignore and Continue",
