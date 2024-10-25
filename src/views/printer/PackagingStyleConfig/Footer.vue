@@ -20,8 +20,8 @@
                         <b-form-checkbox class="mr-40 mt-40" value="payStatus" v-model="footerChecked">{{ $t('payStatus') }}</b-form-checkbox>
                     </div>
                     <div class="d-flex flex-wrap">
-                        <b-form-checkbox class="mr-40 mt-40" value="customerCopy" v-model="footerChecked">{{ $t('customerCopy') }}</b-form-checkbox>
-                        <b-form-checkbox class="mr-40 mt-40" value="merchantCopy" v-model="footerChecked">{{ $t('merchantCopy') }}</b-form-checkbox>
+                        <!--<b-form-checkbox class="mr-40 mt-40" value="customerCopy" v-model="footerChecked">{{ $t('customerCopy') }}</b-form-checkbox>-->
+                        <!--<b-form-checkbox class="mr-40 mt-40" value="merchantCopy" v-model="footerChecked">{{ $t('merchantCopy') }}</b-form-checkbox>-->
                         <b-form-checkbox class="mr-40 mt-40" value="checkOut" v-model="footerChecked">{{ $t('checkOut') }}</b-form-checkbox>
                     </div>
                     <div class="d-flex mt-40">
@@ -154,28 +154,28 @@ export default {
                 this.defaultVisible = false;
             }
             //顾客联
-            if (ticketConfig.footer?.customerCopy) {
-                if (!this.footerChecked.includes('customerCopy')) {
-                    this.footerChecked?.push('customerCopy');
-                }
-            } else {
-                this.footerChecked = this.footerChecked.filter((val) => val !== 'customerCopy');
-            }
+            // if (ticketConfig.footer?.customerCopy) {
+            //     if (!this.footerChecked.includes('customerCopy')) {
+            //         this.footerChecked?.push('customerCopy');
+            //     }
+            // } else {
+            //     this.footerChecked = this.footerChecked.filter((val) => val !== 'customerCopy');
+            // }
             //商家连
-            if (ticketConfig.footer?.merchantCopy) {
-                if (!this.footerChecked.includes('merchantCopy')) {
-                    this.footerChecked.push('merchantCopy');
-                }
-            } else {
-                this.footerChecked = this.footerChecked.filter((val) => val !== 'merchantCopy');
-            }
-            if (ticketConfig.footer?.checkOut) {
-                if (!this.footerChecked.includes('checkOut')) {
-                    this.footerChecked.push('checkOut');
-                }
-            } else {
-                this.footerChecked = this.footerChecked.filter((val) => val !== 'checkOut');
-            }
+            // if (ticketConfig.footer?.merchantCopy) {
+            //     if (!this.footerChecked.includes('merchantCopy')) {
+            //         this.footerChecked.push('merchantCopy');
+            //     }
+            // } else {
+            //     this.footerChecked = this.footerChecked.filter((val) => val !== 'merchantCopy');
+            // }
+            // if (ticketConfig.footer?.checkOut) {
+            //     if (!this.footerChecked.includes('checkOut')) {
+            //         this.footerChecked.push('checkOut');
+            //     }
+            // } else {
+            //     this.footerChecked = this.footerChecked.filter((val) => val !== 'checkOut');
+            // }
             //条形码数据
             if (ticketConfig.footer?.barCode) {
                 if (!this.footerChecked.includes('barCode')) {
