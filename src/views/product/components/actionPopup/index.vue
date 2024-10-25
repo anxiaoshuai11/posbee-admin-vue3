@@ -231,10 +231,6 @@ export default {
                     //保存查询参数修改
                     this.$store.commit('mealList/SET_SEARCH_PARAMS', {
                         menuId: params.assMealDTO.menuId,
-                        pagination: {
-                            pageSize: 25,
-                            pageNum: 1
-                        },
                         orders: [
                             { column: 'sort', asc: true },
                             { column: 'id', asc: true }

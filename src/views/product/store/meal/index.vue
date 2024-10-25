@@ -1,6 +1,6 @@
 <template>
     <div class="meal">
-        <div v-if="!mealList.length && !mealKeyword && activeGroupId" class="meal-empty-area">
+        <div v-show="showTable" class="meal-empty-area">
             <div class="content-box">
                 <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path opacity="0.6" d="M25 44H75L89 58H11L25 44Z" fill="#8C929A" />
@@ -24,7 +24,7 @@
                 </b-button>
             </div>
         </div>
-        <Table v-else></Table>
+        <Table v-show="!showTable"></Table>
     </div>
 </template>
 
@@ -39,7 +39,10 @@ export default {
     },
     computed: {
         ...mapState('mealList', ['mealList', 'mealKeyword']),
-        ...mapState('menuList', ['activeGroupId'])
+        ...mapState('menuList', ['activeGroupId']),
+        showTable() {
+            return !this.mealList.length && !this.mealKeyword && this.activeGroupId;
+        }
     },
     data() {
         return {};

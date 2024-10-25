@@ -56,5 +56,13 @@ export default [
         meta: {
             resource: 'roleCtrl'
         }
+    },
+    {
+        path: '/organization/userAttendanceTable',
+        name: 'userAttendanceTable',
+        component: () => import('@/views/userAttendanceTable/index.vue'),
+        meta: {
+            resource: 'userAttendanceTable'
+        }
     }
 ];
