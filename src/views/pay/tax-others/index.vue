@@ -577,7 +577,7 @@ export default {
         },
         validGratuity() {
             let isPass = 0;
-            this.$refs['ruleForm'].validateField(['gratuityNumber', 'gratuityPercent'], (valid) => {
+            this.$refs['ruleForm'].validateField(['gratuityNumber', 'gratuityPercent', 'gratuityAlias'], (valid) => {
                 if (valid) {
                     isPass = 1;
                 }
