@@ -11,18 +11,10 @@
                     <!--Add Customer-->
                     <span class="text-nowrap">{{ $t('addCustomer') }}</span>
                 </b-button>
-
-                <b-dropdown id="dropdown-1" right no-caret variant="outline-primary" toggle-class="px-12" class="py-0 ml-8 lg-dis-none">
-                    <template v-slot:button-content>
-                        <feather-icon icon="ChevronDownIcon" size="16" />
-                    </template>
-                    <b-dropdown-item @click="$refs.ImportUserPopup.visible = true">{{ $t('import') }}</b-dropdown-item>
-                    <b-dropdown-item @click="exportFun">{{ $t('export') }}</b-dropdown-item>
-                </b-dropdown>
-                <b-dropdown id="dropdown-1" :text="$t('batchActions')" class="m-md-2 xs-dis-none sm-dis-none md-dis-none" variant="primary">
-                    <b-dropdown-item @click="$refs.ImportUserPopup.visible = true">{{ $t('import') }}</b-dropdown-item>
-                    <b-dropdown-item @click="exportFun">{{ $t('export') }}</b-dropdown-item>
-                </b-dropdown>
+                <b-button variant="primary" @click="$refs.useraddModal.visible = true">
+                    <!--Add Customer-->
+                    <span class="text-nowrap">{{ $t('export') }}</span>
+                </b-button>
             </div>
         </div>
         <div class="default-card pb-24 mt-1">

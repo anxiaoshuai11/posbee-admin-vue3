@@ -35,6 +35,10 @@ export default {
         initPageSize: {
             type: Number,
             default: 25
+        },
+        pageNum: {
+            type: Number,
+            default: 1
         }
     },
     components: {
@@ -86,6 +90,11 @@ export default {
                 this.curPageSize = name.text;
             },
             immediate: true
+        },
+        pageNum: {
+            handler(newVal) {
+                this.pagination.pageNum = newVal;
+            }
         },
         curPageSize(newVal) {
             let obj = this.pageOptions.find((item) => item.text === newVal);

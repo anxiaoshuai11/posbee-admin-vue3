@@ -80,3 +80,49 @@ export function get_pin_value(params) {
         params
     });
 }
+
+//获取考勤列表
+export function get_account_clock_list(data) {
+    return request({
+        url: 'merchant/account/clock/list',
+        method: 'POST',
+        data
+    });
+}
+
+//考勤添加
+export function clock_add(data) {
+    return request({
+        url: 'merchant/account/clock/add',
+        method: 'POST',
+        data
+    });
+}
+
+//考勤修改
+export function clock_edit(data) {
+    return request({
+        url: 'merchant/account/clock/mod',
+        method: 'POST',
+        data
+    });
+}
+
+//考勤删除
+export function clock_del(data) {
+    return request({
+        url: 'merchant/account/clock/del',
+        method: 'POST',
+        data
+    });
+}
+
+//考勤导出
+export function clock_export(data) {
+    return request({
+        url: 'merchant/account/clock/export',
+        method: 'POST',
+        responseType: 'blob',
+        data
+    });
+}

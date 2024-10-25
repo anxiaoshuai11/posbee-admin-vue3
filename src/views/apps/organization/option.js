@@ -27,6 +27,13 @@ export function getMarketing() {
             remark: 'roleCtrlLabel',
             name: 'roleCtrl',
             path: '/organization/roleCtrl'
+        },
+        {
+            id: 5,
+            label: 'userAttendanceTable',
+            remark: 'userAttendanceTableLabel',
+            name: 'userAttendanceTable',
+            path: '/organization/userAttendanceTable'
         }
     ];
     return list;
