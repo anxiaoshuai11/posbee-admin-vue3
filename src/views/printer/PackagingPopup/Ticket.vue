@@ -412,14 +412,14 @@
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                         </svg>
                     </div>
-                    <div class="canvas--footer-link" :style="setFontSize(footer.size_2_0, footer)">
+                    <!--<div class="canvas&#45;&#45;footer-link" :style="setFontSize(footer.size_2_0, footer)">
                         <span v-show="footer.merchantCopy">
                             <span>Merchant Copy</span>
                         </span>
                         <span v-show="footer.customerCopy && !footer.merchantCopy">
                             <span>Customer Copy</span>
                         </span>
-                    </div>
+                    </div>-->
                     <div class="canvas--footer-printed" v-show="footer.checkOut">
                         <span :style="setFontSize(footer.size_1_0, footer)">
                             <span>CHECK OUT:</span>

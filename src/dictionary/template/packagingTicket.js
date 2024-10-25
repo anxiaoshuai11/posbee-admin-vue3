@@ -139,7 +139,7 @@ export function packagingTicket() {
             printerTime: true,
             printerName: true,
 
-            customerCopy: true,
+            customerCopy: false,
             merchantCopy: false,
             checkOut: true,
             orderSn: true,
