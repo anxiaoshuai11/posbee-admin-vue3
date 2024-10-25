@@ -62,7 +62,7 @@ export default {
         //默认选中的值
         this.defaultOrder = orderOptions.map((item) => item.value);
         this.defaultBarCode = barCodeOptions.map((item) => item.value);
-        this.defaultFooterCheckList = ['barCode', 'orderSn', 'payStatus', 'customerCopy', 'merchantCopy', 'checkOut'];
+        this.defaultFooterCheckList = ['barCode', 'orderSn', 'payStatus', 'checkOut'];
         return {
             contraction: true,
             defaultVisible: true,
@@ -208,7 +208,7 @@ export default {
                     this.$bus.$emit('updateTicketConfig', 'pay', {
                         [key]: newVal.includes(key)
                     });
-                } else if (['customerCopy', 'merchantCopy', 'barCode', 'orderSn', 'checkOut'].includes(key)) {
+                } else if (['barCode', 'orderSn', 'checkOut'].includes(key)) {
                     this.$bus.$emit('updateTicketConfig', 'footer', {
                         [key]: newVal.includes(key)
                     });
