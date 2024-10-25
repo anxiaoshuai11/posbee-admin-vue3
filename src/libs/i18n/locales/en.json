@@ -1914,6 +1914,8 @@
     "reportPrinter": "Report Printer",
     "reportPrinterTip": "Printable Sales Reports, Batch Slips, Table Transfer Notices, Reminder Slips for Menus, and other slips.",
     "operation": "Operation",
+    "gratuityAliasPopover": "Display name is for reporting statistics only.",
+    "reportDisplayName": "Report Display Name",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
