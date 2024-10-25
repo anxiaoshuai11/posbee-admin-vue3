@@ -147,8 +147,17 @@
                             <el-input :disabled="!ruleForm.gratuityEnable" style="width: 200px" v-model="ruleForm.gratuityPercent"></el-input>
                         </el-form-item>
                         <div>% {{ $t('gratuity') }}</div>
-                        <b-button :disabled="!ruleForm.gratuityEnable" variant="primary" @click="validGratuity">{{ $t('save') }}</b-button>
                     </div>
+                    <div class="d-flex align-items-center my-28">
+                        <div class="d-flex align-items-center">
+                            <div>{{ $t('reportDisplayName') }}</div>
+                            <div id="gratuityAlias-popover" class="popover-icon ml-8"></div>
+                        </div>
+                        <el-form-item style="margin: 0 10px" label="" prop="gratuityAlias">
+                            <el-input :disabled="!ruleForm.gratuityEnable" style="width: 200px" v-model="ruleForm.gratuityAlias"></el-input>
+                        </el-form-item>
+                    </div>
+                    <b-button class="ml-0" :disabled="!ruleForm.gratuityEnable" variant="primary" @click="validGratuity">{{ $t('save') }}</b-button>
                 </div>
             </div>
         </el-form>
@@ -191,6 +200,10 @@
                 </b-col>
             </b-row>
         </div>
+        <b-popover target="gratuityAlias-popover" triggers="hover" placement="top">
+            <!--展示名称仅用于报表统计-->
+            <span>{{ $t('gratuityAliasPopover') }}</span>
+        </b-popover>
 
         <b-popover target="displayName-popover" triggers="hover" placement="top">
             <!--信用卡手续费-->
@@ -225,9 +238,15 @@ export default {
         TaxTable
     },
     data() {
-        var overNumber = (rule, value, callback) => {
+        const overNumber = (rule, value, callback) => {
             if (value > 1000) {
                 return callback(new Error(this.$t('overNumError')));
+            }
+            return callback();
+        };
+        const gratuityAliasCheck = (rule, value, callback) => {
+            if (String(value)?.length > 30) {
+                return callback(new Error('最多30个字符'));
             }
             return callback();
         };
@@ -259,7 +278,9 @@ export default {
                 gratuityEnable: false,
                 cardTipPercent: '',
                 gratuityNumber: '',
-                gratuityPercent: ''
+                gratuityPercent: '',
+                //报表展示名称
+                gratuityAlias: ''
             },
             rules: {
                 cardTipPercent: [
@@ -276,7 +297,8 @@ export default {
                     { required: true, message: this.$t('required'), trigger: 'blur' },
                     { pattern: /^[0-9]*[1-9][0-9]*$/, message: this.$t('positiveInteger'), trigger: 'blur' },
                     { validator: overNumber, trigger: 'blur' }
-                ]
+                ],
+                gratuityAlias: [{ validator: gratuityAliasCheck, trigger: ['blur', 'change'] }]
             },
             packFeeStatus: [' ', '-', this.$t('beforeDiscount'), this.$t('afterDiscount')],
             calculateType: 1,
@@ -564,8 +586,9 @@ export default {
                 save_gratuity({
                     merchantId: this.userInfo.merchantId,
                     number: this.ruleForm.gratuityNumber,
-                    percent: this.ruleForm.gratuityPercent
-                }).then((res) => {
+                    percent: this.ruleForm.gratuityPercent,
+                    gratuityAlias: this.ruleForm.gratuityAlias
+                }).then(() => {
                     this.$message.success();
                 });
             }

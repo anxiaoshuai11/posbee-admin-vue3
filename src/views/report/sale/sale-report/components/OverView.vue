@@ -173,7 +173,7 @@
                 <!--Grantuity-->
                 <b-tr class="tr-style">
                     <b-td class="col-two">
-                        <TextPopper :title="'Gratuity'">
+                        <TextPopper :title="gratuityAlias">
                             <div class="w-600">{{ $t('GrantuityTips') }}</div>
                         </TextPopper>
                     </b-td>
@@ -243,7 +243,8 @@
 import Liner from './common/Line.vue';
 import TextPopper from './common/textPopper.vue';
 import Title from './common/Title.vue';
-import { dealPrice } from '@/utils/calculate.js';
+import { dealPrice } from '@/utils/calculate';
+import { get_gratuity_setting } from '@/api/modules/pay';
 import { getOverView, report_sale_tax, getCardDetail, getTipDetail, getDiscountDetail, getOtherDetail, getRefundDetail } from '@/api/modules/report';
 import { mapState } from 'vuex';
 export default {
@@ -283,7 +284,8 @@ export default {
                 }
             },
             taxDetail: [],
-            tipDetail: {}
+            tipDetail: {},
+            gratuityAlias: 'Gratuity'
         };
     },
     computed: {
@@ -292,6 +294,12 @@ export default {
     methods: {
         dealPrice,
         async getPagesData() {
+            //获取Gratuity name的自定义名称
+            get_gratuity_setting({ merchantId: this.merchantDetail.merchantId }).then((res) => {
+                if (res?.gratuityAlias) {
+                    this.gratuityAlias = res?.gratuityAlias;
+                }
+            });
             const params = {
                 startTime: this.params.startTime,
                 endTime: this.params.endTime,
@@ -300,9 +308,7 @@ export default {
                 orderChannel: this.params.orderWay.join(',')
             };
             const saleDatas = await getOverView(params); // 销售概览
-
             this.saleDatas = saleDatas ?? {};
-            console.log('this.saleDatas---', this.saleDatas);
             const taxDetail = await report_sale_tax(params); // 税详情
             this.taxDetail = taxDetail ?? [];
             const cardDetail = await getCardDetail(params); // 刷卡费详情
