@@ -45,8 +45,8 @@
                     <div class="ws-noWrp">
                         <b-button
                             variant="flat-primary"
-                            :disabled="[1, 4, 5].includes(item.type)"
-                            :class="{ color333: [1, 4, 5].includes(item.type) }"
+                            :disabled="[1, 4, 5, 6].includes(item.type)"
+                            :class="{ color333: [1, 4, 5, 6].includes(item.type) }"
                             class="p-0"
                             @click="openSelectUseScopeModal(item)"
                         >
@@ -84,6 +84,8 @@
         <TransactionPopup ref="TransactionPopup"></TransactionPopup>
         <!--交易小票-->
         <PackagingPopup ref="PackagingPopup"></PackagingPopup>
+        <!--报表小票-->
+        <ReportPopup ref="ReportPopup"></ReportPopup>
         <!--使用范围-->
         <SelectUseScopeModal ref="SelectUseScopeModal"></SelectUseScopeModal>
         <AssociatedPrinterModal ref="AssociatedPrinterModal" :id="schemeId"></AssociatedPrinterModal>
@@ -97,6 +99,7 @@ import KitchenPopup from './KitchenPopup/index.vue';
 import ForegroundPopup from './ForegroundPopup/index.vue';
 import TransactionPopup from './TransactionPopup/index.vue';
 import PackagingPopup from './PackagingPopup/index.vue';
+import ReportPopup from './ReportPopup/index.vue';
 import { diningStyleOption, typeOption } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 import { printing_copy_new, printing_list, printing_remove, printing_unbind } from '@/api/modules/printer';
@@ -114,7 +117,8 @@ export default {
         ActionModal,
         AssociatedPrinterModal,
         TransactionPopup,
-        PackagingPopup
+        PackagingPopup,
+        ReportPopup
     },
     data() {
         this.tableColumns = [
@@ -260,6 +264,8 @@ export default {
                 this.$refs['TransactionPopup'].visible = true;
             } else if (val.type === 5) {
                 this.$refs['PackagingPopup'].visible = true;
+            } else if (val.type === 6) {
+                this.$refs['ReportPopup'].visible = true;
             }
         },
         editFun(val) {
