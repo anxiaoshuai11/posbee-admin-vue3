@@ -1,8 +1,8 @@
 <template>
-    <Modal v-model="visible" :title="$t('addNewPrintePlan')" size="lg" :confirm-text="$t('saveAndNextStep')" @confirm="submitFun" @cancel="visible = false">
+    <Modal v-model="visible" :title="$t('addNewPrintePlan')" size="lg" :confirm-text="confirmText" @confirm="submitFun" @cancel="visible = false">
         <b-row class="d-flex justify-content-center mt-20 mb-8">
             <b-col lg="11" md="11" sm="12" style="height: 70vh; overflow-y: scroll">
-                <BaseSetting ref="BaseSetting"></BaseSetting>
+                <BaseSetting ref="BaseSetting" @schemeTypeFun="schemeTypeFun"></BaseSetting>
             </b-col>
         </b-row>
     </Modal>
@@ -24,7 +24,8 @@ export default {
     },
     data() {
         return {
-            visible: false
+            visible: false,
+            confirmText: this.$t('saveAndNextStep')
         };
     },
     computed: {
@@ -42,6 +43,10 @@ export default {
         }
     },
     methods: {
+        //监听
+        schemeTypeFun(val) {
+            this.confirmText = val?.value === 6 ? this.$t('saveChanges') : this.$t('saveAndNextStep');
+        },
         submitFun({ showSubmitLoading }) {
             this.$refs['BaseSetting'].validate((params) => {
                 showSubmitLoading(true);
@@ -88,6 +93,8 @@ export default {
                         ticket = transactionTicket();
                     } else if (params.type === 5) {
                         ticket = packagingTicket();
+                    } else if (params.type === 6) {
+                        ticket = null;
                     }
                     for (let key in ticket) {
                         params.languageIds.map((langId) => {
@@ -128,10 +135,12 @@ export default {
                         this.visible = false;
                         this.$store.commit('printer/DEFAULT_ACTIVE_INDEX', 1);
                         //打开对应的样式配置弹窗
-                        this.$bus.$emit('openTicketPopup', {
-                            id: res,
-                            type: params.type
-                        });
+                        if (params.type !== 6) {
+                            this.$bus.$emit('openTicketPopup', {
+                                id: res,
+                                type: params.type
+                            });
+                        }
                     })
                     .catch(() => {
                         showSubmitLoading(false);

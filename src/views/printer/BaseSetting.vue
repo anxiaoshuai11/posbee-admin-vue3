@@ -21,11 +21,10 @@
                         :disabled="isEdit"
                         @input="schemeTypeChangeFun"
                     />
+                    <div v-if="schemeType && schemeType.value === 6" class="type-tip">{{ $t('reportPrinterTip') }}</div>
                 </b-form-group>
             </b-col>
-        </b-row>
-        <b-row>
-            <b-col lg="6" md="6" sm="12">
+            <b-col lg="6" md="6" sm="12" v-if="schemeType && schemeType.value !== 6">
                 <b-form-group :label="$t('eatWay')">
                     <validation-provider #default="{ errors }" :name="$t('eatWay')" rules="selectRequired">
                         <v-select
@@ -58,7 +57,7 @@
                 </b-form-group>
             </b-col>
             <!-- 订单渠道 -->
-            <b-col lg="6" md="6" sm="12" v-else>
+            <b-col lg="6" md="6" sm="12" v-if="schemeType && [1, 5].includes(schemeType.value)">
                 <b-form-group :label="$t('orderChannel')">
                     <validation-provider #default="{ errors }" :name="$t('orderChannel')" rules="selectRequired">
                         <v-select
@@ -74,10 +73,8 @@
                     </validation-provider>
                 </b-form-group>
             </b-col>
-        </b-row>
-        <b-row>
             <!--打印速度-->
-            <b-col lg="6" md="12" sm="12" v-if="schemeType && schemeType.value !== 3">
+            <b-col lg="6" md="12" sm="12" v-if="schemeType && ![2, 3, 5].includes(schemeType.value)">
                 <b-form-group :label="$t('printingSpeed')">
                     <v-select v-model="printSpeed" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="speedOptions" :placeholder="$t('printerTone')" :clearable="false" />
                 </b-form-group>
@@ -106,117 +103,150 @@
                     <v-select v-model="printMoment" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="momentOption" :placeholder="$t('planType')" :clearable="false" />
                 </b-form-group>
             </b-col>
-        </b-row>
-        <validation-provider #default="{ errors }" :name="$t('language')" rules="selectRequired">
-            <b-row>
+            <b-col lg="12" md="12" sm="12">
                 <!--多语言-->
-                <b-col lg="6" md="6" sm="12">
-                    <div class="d-flex">
-                        <label class="font-small-4">{{ $t('langIncludes') }}</label>
-                        <div id="language-select-tip" class="popover-icon ml-8"></div>
-                    </div>
-                    <v-select v-model="language" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="name" :options="languageList" :placeholder="$t('selectLangPlease')" multiple />
-                    <b-popover target="language-select-tip" triggers="hover" placement="top">
-                        <div>{{ $t('supportsToggleLang') }}</div>
-                    </b-popover>
-                </b-col>
-            </b-row>
-            <b-row class="mt-8" v-if="language.length">
-                <b-col cols="12" class="d-flex align-items-center">
-                    <div class="mr-20">{{ $t('hasSelected') }}</div>
-                    <draggable
-                        v-model="language"
-                        class="d-flex flex-wrap"
-                        group="categoryArr"
-                        animation="300"
-                        dragClass="dragClass"
-                        ghostClass="ghostClass"
-                        chosenClass="chosenClass"
-                        filter=".disableDrag"
-                    >
-                        <div class="language-item mr-20 cursor-pointer" v-for="(item, index) in language" :key="index">
-                            <div class="text-primary font-small-2">
-                                <span>{{ item.name }}</span>
-                                <span v-if="index === 0">（{{ $t('default') }}）</span>
-                            </div>
-                            <feather-icon icon="XIcon" class="text-primary ml-12" size="16" @click="deleteLanguageFun(index)" />
-                        </div>
-                    </draggable>
-                </b-col>
-            </b-row>
-            <small class="text-danger">{{ errors[0] }}</small>
-        </validation-provider>
-
-        <!-- 订单小票 打印方式/份数 配置 -->
-        <div v-if="schemeType && [1, 5].includes(schemeType.value)" class="setting-box">
-            <b-row style="margin-top: 20px" v-for="item in printSetting" :key="item.orderChannel">
-                <b-col lg="3" md="3" sm="6">
-                    <div style="margin-top: 12px">{{ getName(item.orderChannel) }} {{ $t('order') }}</div>
-                </b-col>
-                <b-col lg="3" md="3" sm="6">
-                    <v-select
-                        v-model="item.type"
-                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                        label="label"
-                        :options="printMethod"
-                        :placeholder="$t('printingMethod')"
-                        :clearable="false"
-                        @input="(val) => printTypeChange(val, item)"
-                    />
-                </b-col>
-                <b-col lg="6" md="6" sm="12" v-if="item.type.value == 0">
-                    <v-select
-                        v-model="item.copies"
-                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                        label="label"
-                        :options="copiesOption"
-                        :placeholder="$t('printNumberCopies')"
-                        :clearable="false"
-                    />
-                </b-col>
-            </b-row>
-        </div>
-        <b-row v-if="schemeType && schemeType.value === 2">
-            <div class="d-flex align-items-center pt-20">
-                <span class="mr-20">{{ $t('printingMethod') }}</span>
-                <v-select
-                    style="background-color: #ffffff; width: 360px"
-                    v-model="printMethodObj"
-                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                    label="label"
-                    :options="printMethodOption"
-                    :clearable="false"
-                />
-            </div>
-        </b-row>
-        <b-row>
-            <b-col lg="6" md="12" sm="12">
-                <b-form-group :label="$t('offset')" v-if="schemeType && schemeType.value === 3">
+                <validation-provider #default="{ errors }" :name="$t('language')" rules="selectRequired">
                     <b-row>
                         <b-col lg="6" md="12" sm="12">
-                            <validation-provider #default="{ errors }" :name="$t('offset')" rules="required">
-                                <b-input-group class="input-group-merge" :prepend="$t('up')" append="mm">
-                                    <b-form-input
-                                        type="number"
-                                        v-model="upperOffset"
-                                        @input="upperOffsetInput"
-                                        @keydown="(event) => limitOffsetFun(event, 'upperOffset')"
-                                        :placeholder="$t('offset')"
-                                    />
-                                </b-input-group>
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </validation-provider>
+                            <div class="d-flex">
+                                <label class="font-small-4">{{ $t('langIncludes') }}</label>
+                                <div id="language-select-tip" class="popover-icon ml-8"></div>
+                            </div>
+                            <v-select
+                                v-if="schemeType && schemeType.value === 6"
+                                v-model="language"
+                                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                label="name"
+                                :options="reportLanguageOptions"
+                                :placeholder="$t('selectLangPlease')"
+                                multiple
+                            />
+                            <v-select
+                                v-else
+                                v-model="language"
+                                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                label="name"
+                                :options="languageList"
+                                :placeholder="$t('selectLangPlease')"
+                                multiple
+                            />
+                            <b-popover target="language-select-tip" triggers="hover" placement="top">
+                                <div>{{ $t('supportsToggleLang') }}</div>
+                            </b-popover>
                         </b-col>
-                        <b-col lg="6" md="12" sm="12">
-                            <validation-provider #default="{ errors }" :name="$t('offset')" rules="required">
-                                <b-input-group class="input-group-merge" :prepend="$t('left')" append="mm">
-                                    <b-form-input type="number" v-model="leftOffset" @input="leftOffsetInput" @keydown="(event) => limitOffsetFun(event, 'leftOffset')" :placeholder="$t('offset')" />
-                                </b-input-group>
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </validation-provider>
+                        <!--打印速度-->
+                        <b-col lg="6" md="12" sm="12" v-if="schemeType && [2, 5].includes(schemeType.value)">
+                            <b-form-group :label="$t('printingSpeed')">
+                                <v-select
+                                    v-model="printSpeed"
+                                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                    label="label"
+                                    :options="speedOptions"
+                                    :placeholder="$t('printerTone')"
+                                    :clearable="false"
+                                />
+                            </b-form-group>
                         </b-col>
                     </b-row>
+                    <b-row class="mt-8" v-if="language.length">
+                        <b-col cols="12" class="d-flex align-items-center">
+                            <div class="mr-20">{{ $t('hasSelected') }}</div>
+                            <draggable
+                                v-model="language"
+                                class="d-flex flex-wrap"
+                                group="categoryArr"
+                                animation="300"
+                                dragClass="dragClass"
+                                ghostClass="ghostClass"
+                                chosenClass="chosenClass"
+                                filter=".disableDrag"
+                            >
+                                <div class="language-item mr-20 cursor-pointer" v-for="(item, index) in language" :key="index">
+                                    <div class="text-primary font-small-2">
+                                        <span>{{ item.name }}</span>
+                                        <span v-if="index === 0">（{{ $t('default') }}）</span>
+                                    </div>
+                                    <feather-icon icon="XIcon" class="text-primary ml-12" size="16" @click="deleteLanguageFun(index)" />
+                                </div>
+                            </draggable>
+                        </b-col>
+                    </b-row>
+                    <small class="text-danger">{{ errors[0] }}</small>
+                </validation-provider>
+            </b-col>
+            <b-col lg="12" md="12" sm="12" v-if="schemeType && [1, 5].includes(schemeType.value)">
+                <!-- 订单小票 打印方式/份数 配置 -->
+                <div class="setting-box">
+                    <b-row style="margin-top: 20px" v-for="item in printSetting" :key="item.orderChannel">
+                        <b-col lg="3" md="3" sm="6">
+                            <div style="margin-top: 12px">{{ getName(item.orderChannel) }} {{ $t('order') }}</div>
+                        </b-col>
+                        <b-col lg="3" md="3" sm="6">
+                            <v-select
+                                v-model="item.type"
+                                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                label="label"
+                                :options="printMethod"
+                                :placeholder="$t('printingMethod')"
+                                :clearable="false"
+                                @input="(val) => printTypeChange(val, item)"
+                            />
+                        </b-col>
+                        <b-col lg="6" md="6" sm="12" v-if="item.type.value == 0">
+                            <v-select
+                                v-model="item.copies"
+                                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                label="label"
+                                :options="copiesOption"
+                                :placeholder="$t('printNumberCopies')"
+                                :clearable="false"
+                            />
+                        </b-col>
+                    </b-row>
+                </div>
+            </b-col>
+            <b-col lg="6" md="12" sm="12" v-if="schemeType && schemeType.value === 2" class="mt-12">
+                <b-form-group :label="$t('printingMethod')">
+                    <v-select v-model="printMethodObj" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="printMethodOption" :clearable="false" />
                 </b-form-group>
+            </b-col>
+            <b-col lg="12" md="12" sm="12" v-if="schemeType && schemeType.value === 3" class="mt-12">
+                <b-row>
+                    <b-col lg="6" md="12" sm="12">
+                        <b-form-group :label="$t('offset')">
+                            <b-row>
+                                <b-col lg="6" md="12" sm="12">
+                                    <validation-provider #default="{ errors }" :name="$t('offset')" rules="required">
+                                        <b-input-group class="input-group-merge" :prepend="$t('up')" append="mm">
+                                            <b-form-input
+                                                type="number"
+                                                v-model="upperOffset"
+                                                @input="upperOffsetInput"
+                                                @keydown="(event) => limitOffsetFun(event, 'upperOffset')"
+                                                :placeholder="$t('offset')"
+                                            />
+                                        </b-input-group>
+                                        <small class="text-danger">{{ errors[0] }}</small>
+                                    </validation-provider>
+                                </b-col>
+                                <b-col lg="6" md="12" sm="12">
+                                    <validation-provider #default="{ errors }" :name="$t('offset')" rules="required">
+                                        <b-input-group class="input-group-merge" :prepend="$t('left')" append="mm">
+                                            <b-form-input
+                                                type="number"
+                                                v-model="leftOffset"
+                                                @input="leftOffsetInput"
+                                                @keydown="(event) => limitOffsetFun(event, 'leftOffset')"
+                                                :placeholder="$t('offset')"
+                                            />
+                                        </b-input-group>
+                                        <small class="text-danger">{{ errors[0] }}</small>
+                                    </validation-provider>
+                                </b-col>
+                            </b-row>
+                        </b-form-group>
+                    </b-col>
+                </b-row>
             </b-col>
         </b-row>
     </validation-observer>
@@ -261,6 +291,7 @@ export default {
         this.printMethodOption = printMethodOptionFun();
         this.speedOptions = speedOptions();
         this.paymentMethodOptions = paymentMethod();
+
         return {
             //方案名称
             schemeName: null,
@@ -294,7 +325,12 @@ export default {
             //打印速度
             printSpeed: this.speedOptions[0],
             //付款方式
-            paymentMethod: this.paymentMethodOptions[0]
+            paymentMethod: this.paymentMethodOptions[0],
+            //报表的语言配置
+            reportLanguageOptions: [
+                { id: 1, code: 'en', name: 'English' },
+                { id: 2, code: 'zh-hans', name: '简体中文' }
+            ]
         };
     },
     computed: {
@@ -338,11 +374,15 @@ export default {
             }
             this.receiptOptions = receiptList.filter((item) => item.schemeType === newVal.value);
             this.receiptIds = this.receiptOptions.map((item) => item.value);
+            //修改父组件的方案类型
+            this.$emit('schemeTypeFun', newVal);
         },
         schemeDetail(newVal) {
             if (!newVal.id) {
                 return;
             }
+            console.log('newVal===', newVal);
+
             this.language = [];
             this.schemeName = newVal.name;
             this.schemeType = typeOption.find((item) => item.value == newVal.type);
@@ -377,15 +417,17 @@ export default {
             this.copies = copiesOption.find((item) => newVal.extendJson.copies?.value === item.value);
 
             this.receiptIds = newVal.extendJson.receiptIds;
+            //报表小票
+            let optionList = newVal.type === 6 ? this.reportLanguageOptions : this.languageList;
             if (newVal?.languageIds) {
                 newVal.languageIds.map((id) => {
-                    let obj = this.languageList.find((item) => item.id === id);
+                    let obj = optionList.find((item) => item.id === id);
                     if (obj) {
                         this.language.push(obj);
                     }
                 });
             } else {
-                this.language = this.languageList.filter((item, index) => index === 0);
+                this.language = [optionList[0]];
             }
             // this.orderOnlinePrinter = newVal.extendJson.orderOnlinePrinter;
             this.pictureMode = newVal.extendJson.pictureMode;
@@ -551,10 +593,9 @@ export default {
         schemeTypeChangeFun() {
             this.diningStyleDisabled = false;
             //判断是否是交易小票，是则清空语言，默认设置成英文（2024/10/14，产品需求）
-            if (this.language?.length > 1) {
-                return;
-            }
-            if (this.schemeType?.value === 4 && this.languageList?.some((item) => item.code === 'en')) {
+            if (this.schemeType?.value === 6) {
+                this.language = [this.reportLanguageOptions[0]];
+            } else if (this.schemeType?.value === 4 && this.languageList?.some((item) => item.code === 'en')) {
                 this.language = [this.languageList.find((item) => item.code === 'en')];
             } else {
                 this.language = [this.languageList[0]];
@@ -654,6 +695,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.type-tip {
+    font-size: 12px;
+    color: #a6a6a6;
+    margin-top: 8px;
+}
 .language-item {
     display: flex;
     padding: 6px 8px;

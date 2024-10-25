@@ -19,7 +19,8 @@ export const typeOption = [
     { label: i18n.t('kitchenTicket'), value: 2 },
     { label: i18n.t('labelReceipt'), value: 3 },
     { label: i18n.t('transactionPrinter'), value: 4 },
-    { label: i18n.t('packagePrinter'), value: 5 }
+    { label: i18n.t('packagePrinter'), value: 5 },
+    { label: i18n.t('reportPrinter'), value: 6 }
 ];
 
 //就餐方式
