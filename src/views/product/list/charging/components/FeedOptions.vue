@@ -45,6 +45,9 @@
                 <template #cell(pluId)="{ item }">
                     <div @click="$copyFun(item.pluId)">{{ item.pluId }}</div>
                 </template>
+                <template #cell(isAvailable)="{ item }">
+                    <v-select v-model="item.isAvailable" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="repertoryOptions" :clearable="false" />
+                </template>
                 <template #cell(actions)="{ item, index }">
                     <div class="ws-noWrp">
                         <b-button variant="flat-primary" class="p-0" @click="deleteFun(item, index)">
@@ -85,12 +88,17 @@ export default {
             { key: 'name', label: i18n.t('option') },
             { key: 'kitchenName', label: i18n.t('tableKitchenName') },
             { key: 'price', label: i18n.t('cost') },
+            { key: 'isAvailable', label: i18n.t('inventory') },
             { key: 'actions', label: i18n.t('actions') }
         ];
         return {
             sortList: [],
             //删除的口味加料库
-            deleteList: []
+            deleteList: [],
+            repertoryOptions: [
+                { label: i18n.t('haveStock'), value: 1 },
+                { label: i18n.t('outOfStock'), value: 0 }
+            ]
         };
     },
     computed: {
@@ -109,7 +117,8 @@ export default {
                         name: item.name,
                         kitchenName: item.kitchenName || '',
                         key: item.key,
-                        sort
+                        sort,
+                        isAvailable: item.isAvailable.value
                     };
                 })
             ];
@@ -120,10 +129,12 @@ export default {
             if (!newVal.optionList) {
                 return;
             }
+            console.log('newVal---', newVal);
             this.tableColumns.splice(this.tableColumns.length - 1, 0, { key: 'pluId', label: 'PLU' });
             this.sortList = newVal.optionList?.map((item) => {
                 item.price = Number(item.price) / 100;
                 item.key = item.id;
+                item.isAvailable = this.repertoryOptions.find((it) => it.value == item.isAvailable);
                 return item;
             });
         }
@@ -149,7 +160,8 @@ export default {
                 price: '',
                 isDelete: 0,
                 key: uuidv4(),
-                isFocus: true
+                isFocus: true,
+                isAvailable: { label: i18n.t('haveStock'), value: 1 }
                 // merchantId: this.merchantDetail.merchantId
                 // materialId: ''
                 // id
@@ -166,6 +178,7 @@ export default {
                 this.deleteList.push({
                     ...val,
                     price: val.price * 100,
+                    isAvailable: val.isAvailable.value,
                     isDelete: 1
                 });
             }
