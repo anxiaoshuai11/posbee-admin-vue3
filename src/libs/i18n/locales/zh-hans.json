@@ -2125,9 +2125,16 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
-    "recoverbusiness": { "tipText": "需要手动恢复营业" },
-    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
+    "onlineorder": {
+        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
+    },
+    "recoverbusiness": {
+        "tipText": "需要手动恢复营业"
+    },
+    "stopbusines": {
+        "halfHour": "暂停营业，半小时恢复",
+        "nextDay": "暂停营业，第二天恢复"
+    },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",

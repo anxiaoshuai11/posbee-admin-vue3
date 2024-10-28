@@ -2125,9 +2125,16 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
-    "recoverbusiness": { "tipText": "Need to resume business manually" },
-    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
+    "onlineorder": {
+        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
+    },
+    "recoverbusiness": {
+        "tipText": "Need to resume business manually"
+    },
+    "stopbusines": {
+        "halfHour": "Suspended, resumed in half an hour",
+        "nextDay": "Suspended, resumed the next day"
+    },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
