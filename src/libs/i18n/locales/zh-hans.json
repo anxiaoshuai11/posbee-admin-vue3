@@ -1121,7 +1121,7 @@
     "peopleRangeErrorText3": "【{xx}】的人数范围最大值小于最小值",
     "enterYourPws": "请输入您的密码",
     "allTypes": "所有类型",
-    "mealImgFormat": "支持图片格式：JPG、JPEG、PNG，文件大小：5MB以下。图片推荐比例3:2；分辨率推荐高于1500*1000。",
+    "mealImgFormat": "支持图片格式：JPG、JPEG、PNG，文件大小：5MB以下。图片推荐比例1:1；分辨率推荐高于1500*1000。",
     "detailImgView": "详情页预览",
     "iconImgView": "图标预览",
     "importFailResult": "导入失败结果",
@@ -1907,6 +1907,7 @@
     "delClockTips": "删除打卡记录",
     "confirmDelClockTips": "是否确认删除打卡记录？",
     "notClock": "未打卡",
+    "missed": "缺卡",
     "clockRecord": "打卡记录",
     "userAttendanceTable": "成员考勤表",
     "userAttendanceTableLabel": "管理门店成员的考勤打卡信息",
@@ -1916,6 +1917,12 @@
     "operation": "操作",
     "gratuityAliasPopover": "展示名称仅用于报表统计",
     "reportDisplayName": "报表展示名称",
+    "itemDiscount": "单品折扣",
+    "overallDiscount": "整单折扣",
+    "tipGratuity": "小费&Gratuity",
+    "oneOptionPerLine": "每个选项一行",
+    "tipGroupInPrint": "已选餐品/Modiher所在的分组已支持当前打印方案，无需单独设置",
+    "notPrint": "不打印",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2125,16 +2132,9 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
+    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
+    "recoverbusiness": { "tipText": "需要手动恢复营业" },
+    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2144,15 +2144,7 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
-    }
+    "newOrderNotification": { "title": "新订单通知" },
+    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
+    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" }
 }

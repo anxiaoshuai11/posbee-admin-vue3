@@ -1121,7 +1121,7 @@
     "peopleRangeErrorText3": "The maximum value of the population range for [{xx}] is smaller than the minimum value.",
     "enterYourPws": "Please enter your password",
     "allTypes": "All Types",
-    "mealImgFormat": "Support image formats: JPG, JPEG, PNG, file size: 5MB or less. Image recommendation ratio 3:2; The recommended resolution is higher than 1500 * 1000.",
+    "mealImgFormat": "Support image formats: JPG, JPEG, PNG, file size: 5MB or less. Image recommendation ratio 1:1; The recommended resolution is higher than 1500 * 1000.",
     "detailImgView": "Background image preview",
     "iconImgView": "Icon preview",
     "importFailResult": "Import Failure Result",
@@ -1907,6 +1907,7 @@
     "delClockTips": "Delete Clock-in Record",
     "confirmDelClockTips": "Are you sure you want to delete the clock-in record?",
     "notClock": "Missed",
+    "missed": "Missed",
     "clockRecord": "Time Cards",
     "userAttendanceTable": "Employee Attendance Report",
     "userAttendanceTableLabel": "Manage Employee Clock-in/Clock-out Records.",
@@ -1916,6 +1917,12 @@
     "operation": "Operation",
     "gratuityAliasPopover": "Display name is for reporting statistics only.",
     "reportDisplayName": "Report Display Name",
+    "itemDiscount": "Single item discount",
+    "overallDiscount": "Overall discount",
+    "tipGratuity": "Tip&Gratuity",
+    "oneOptionPerLine": "One option per line",
+    "tipGroupInPrint": "The selected item's group already supports this print setup; no extra settings needed.",
+    "notPrint": "Not print",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2125,16 +2132,9 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
+    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
+    "recoverbusiness": { "tipText": "Need to resume business manually" },
+    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2144,15 +2144,7 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
-    }
+    "newOrderNotification": { "title": "New order notification" },
+    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
+    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." }
 }

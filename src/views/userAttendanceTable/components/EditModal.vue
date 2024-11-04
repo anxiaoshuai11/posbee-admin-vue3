@@ -35,6 +35,7 @@
                                     v-model="item.clockInTime"
                                     type="datetime"
                                     format="MM/dd/yyyy hh:mm A"
+                                    :defaultValue="new Date(firstClockInTime).setHours(0, 0, 0, 0)"
                                     :placeholder="$t('clockInTime')"
                                     :picker-options="pickerOptions()"
                                 ></el-date-picker>
@@ -50,13 +51,7 @@
                                 <span>{{ $t('clockOut') }}</span>
                             </div>
                             <validation-provider #default="{ errors }" :name="$t('clockOutTime')" :vid="`clockOut${index}`" :rules="index !== form.clockTimeListVOS.length - 1 ? 'required' : ''">
-                                <el-date-picker
-                                    v-model="item.clockOutTime"
-                                    type="datetime"
-                                    format="MM/dd/yyyy hh:mm A"
-                                    :placeholder="$t('clockOutTime')"
-                                    :picker-options="pickerOptions()"
-                                ></el-date-picker>
+                                <el-date-picker v-model="item.clockOutTime" type="datetime" format="MM/dd/yyyy hh:mm A" :placeholder="$t('clockOutTime')"></el-date-picker>
                                 <div class="danger-box">
                                     <small class="text-danger">{{ errors[0] }}</small>
                                 </div>
@@ -83,7 +78,7 @@
 </template>
 
 <script>
-import { getDateTimeZone, formatAMPM } from '@/utils/time';
+import { getDateTimeZone, formatAMPM, isToday } from '@/utils/time';
 export default {
     props: {
         item: {
@@ -105,9 +100,15 @@ export default {
                 if (newVal) {
                     const copyItem = JSON.parse(JSON.stringify(this.item));
                     copyItem.clockTimeListVOS.map((item) => {
-                        (item.clockInTime = formatAMPM(item.clockInTime)), (item.clockOutTime = formatAMPM(item.clockOutTime));
+                        item.clockInTime = formatAMPM(item.clockInTime);
+                        if (!item.clockOutTime || item.clockType === 3) {
+                            item.clockOutTime = null;
+                        } else {
+                            item.clockOutTime = formatAMPM(item.clockOutTime);
+                        }
                     });
                     this.form = copyItem;
+                    this.firstClockInTime = this.form.clockTimeListVOS[0].clockInTime;
                 }
             }
         }
@@ -115,7 +116,8 @@ export default {
     data() {
         return {
             visible: false,
-            form: {}
+            form: {},
+            firstClockInTime: null
         };
     },
     methods: {
@@ -206,7 +208,7 @@ export default {
         },
         // 禁用日期
         pickerOptions() {
-            const dateTime = this.form.clockTimeListVOS[0].clockInTime;
+            const dateTime = this.firstClockInTime;
             return {
                 disabledDate(time) {
                     if (!dateTime) return false;

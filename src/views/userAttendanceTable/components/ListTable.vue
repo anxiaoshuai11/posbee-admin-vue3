@@ -21,8 +21,10 @@
                 <div class="ws-noWrp" v-for="(clockTimeItem, index) in item.clockTimeListVOS" :key="index">
                     <span>{{ setClockTime(clockTimeItem.clockInTime) }}</span>
                     -
-                    <span :class="{ red: !clockTimeItem.clockOutTime }">{{ setClockTime(clockTimeItem.clockOutTime) }}</span>
-                    <span v-show="clockTimeItem.clockOutTime && item.clockTimeListVOS.length > 1">（{{ formatHoursMinutes(clockTimeItem.minutes) }}）</span>
+                    <span v-show="clockTimeItem.clockOutTime && clockTimeItem.clockType !== 3">{{ setClockTime(clockTimeItem.clockOutTime) }}</span>
+                    <span v-show="clockTimeItem.clockType === 3" class="red">{{ $t('missed') }}</span>
+                    <span v-show="!clockTimeItem.clockOutTime" class="red">{{ $t('notClock') }}</span>
+                    <span v-show="clockTimeItem.clockOutTime && clockTimeItem.clockType !== 3 && item.clockTimeListVOS.length > 1">（{{ formatHoursMinutes(clockTimeItem.minutes) }}）</span>
                 </div>
             </template>
 
