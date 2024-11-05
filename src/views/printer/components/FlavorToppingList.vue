@@ -84,6 +84,8 @@ export default {
             this.$emit('click', this.active);
         },
         onChange(val, item) {
+            this.active = item.id ?? null;
+            this.$set(item, 'check', val);
             this.$emit('change', val, item);
         },
         handleNum(val, index) {

@@ -20,6 +20,7 @@
     "preManagement": "预约管理",
     "waitList": "等位订单",
     "baseSetting": "基础设置",
+    "tipGroupInPrint": "已选餐品/Modiher所在的分组已支持当前打印方案，无需单独设置",
     "smsInfoSet": "SMS信息设置",
     "manualTransmission": "手动发送信息设置",
     "populationSize": "人数规模设置",

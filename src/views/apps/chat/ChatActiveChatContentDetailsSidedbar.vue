@@ -19,7 +19,7 @@
         </header>
 
         <!-- User Details -->
-        <vue-perfect-scrollbar :settings="perfectScrollbarSettings" class="user-profile-sidebar-area scroll-area">
+        <vu e-perfect-scrollbar :settings="perfectScrollbarSettings" class="user-profile-sidebar-area scroll-area">
             <!-- About -->
             <h6 class="section-label mb-1">
                 {{ $t('about') }}
@@ -78,7 +78,7 @@
                     </li>
                 </ul>
             </div>
-        </vue-perfect-scrollbar>
+        </vu>
     </div>
 </template>
 
