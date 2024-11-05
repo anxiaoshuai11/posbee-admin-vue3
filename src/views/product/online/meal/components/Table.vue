@@ -168,7 +168,10 @@ export default {
                 this.currentListId = newVal.map((item) => item.mealId);
                 this.tableChecked = this.allTableChceked.filter((mealId) => this.currentListId.includes(mealId));
                 let list = JSON.parse(JSON.stringify(newVal));
-                await this.getMenuDetail();
+                if (newVal && newVal.length) {
+                    await this.getMenuDetail();
+                }
+
                 list.map((item) => {
                     item.pickup = false;
                     item.carPickUp = false;
