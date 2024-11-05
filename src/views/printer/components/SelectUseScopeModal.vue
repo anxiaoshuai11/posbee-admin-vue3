@@ -70,11 +70,12 @@
             @confirm="flavorGroupingList = $event"
         ></SelectGroupingModal>
         <!-- 选择餐品弹框 -->
-        <SelectMealModal ref="selectMealModal" :is-count="true" :is-contain-del="true" :type="'specification'" @confirm="mealList = $event"></SelectMealModal>
+        <SelectMealModal ref="selectMealModal" :is-count="true" :is-contain-del="true" :type="'specification'" :showMealGroupingList="mealGroupingList" @confirm="mealList = $event"></SelectMealModal>
         <!-- 选择口味加料项 -->
-        <FlavorSelectionModal ref="flavorSelectionModal" :is-count="true" @confirm="flavorList = $event"></FlavorSelectionModal>
+        <FlavorSelectionModal ref="flavorSelectionModal" :flavorGroupingList="flavorGroupingList" :is-count="true" @confirm="flavorList = $event"></FlavorSelectionModal>
     </Modal>
 </template>
+
 <script>
 import Tabs from '@/views/product/list/charging/components/Tabs.vue';
 import GroupingDisplay from '@/views/pay/components/GroupingDisplay.vue';

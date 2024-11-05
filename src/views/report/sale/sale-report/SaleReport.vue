@@ -128,7 +128,8 @@ export default {
             CardEquipMsg: [], // 刷卡设备信息
             CashReport: [], // 现金报表
             UnpaidList: [], // 未付报表
-            popData: {}
+            popData: {},
+            modulesShow: true
         };
     },
     created() {
@@ -203,6 +204,9 @@ export default {
                 });
         },
         async getOtherDatas(params) {
+            // 非pos kiosk隐藏现金、刷卡设备报表
+            const channel = this.searchParams.orderWay.join(',');
+            this.modulesShow = channel.includes('2') || channel.includes('3') || !channel;
             const orderReport = await getOrderReport(params); // 订单报表
             this.orderReport = orderReport ?? [];
             const dineWay = await report_sale_order_type(params); // 就餐方式
@@ -211,10 +215,13 @@ export default {
             this.payMethods = payMethods ?? [];
             const cardType = await report_sale_card(params); // 信用卡类型
             this.cardType = cardType ?? [];
-            const CardEquipMsg = await getCardEquipMsg(params); // 刷卡设备信息
-            this.CardEquipMsg = CardEquipMsg ?? [];
-            const CashReport = await getRevenueCash(params); // 现金金额报表
-            this.CashReport = CashReport ? this.filterCashDatas(CashReport) : [];
+            // 非pos kiosk隐藏现金、刷卡设备报表 不做请求
+            if (this.modulesShow) {
+                const CardEquipMsg = await getCardEquipMsg(params); // 刷卡设备信息
+                this.CardEquipMsg = CardEquipMsg ?? [];
+                const CashReport = await getRevenueCash(params); // 现金金额报表
+                this.CashReport = CashReport ? this.filterCashDatas(CashReport) : [];
+            }
             const UnpaidList = await getUnpaidList(params); // 获取未付报表
             this.UnpaidList = UnpaidList ?? [];
         },

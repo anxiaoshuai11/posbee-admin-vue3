@@ -21,6 +21,9 @@
             </div>
             <!-- 已勾选列表 -->
             <SelectedItemsDisplay :list="menuList" @change="tableDataChange" @empty="empty"></SelectedItemsDisplay>
+            <div class="toasts" v-if="isShowToast">
+                {{ $t('tipGroupInPrint') }}
+            </div>
         </div>
     </Modal>
 </template>
@@ -77,6 +80,10 @@ export default {
         type: {
             type: String,
             defaut: ''
+        },
+        showMealGroupingList: {
+            type: Object,
+            default: []
         }
     },
     created() {
@@ -118,6 +125,18 @@ export default {
         // 价格的key
         priceKey() {
             return this.menuType === 1 ? 'price' : 'priceLh';
+        },
+        isShowToast() {
+            let num = 0;
+            this.menuList.map((item) => {
+                this.showMealGroupingList.map((target) => {
+                    const data = target.childMenuList.filter((obj) => obj.id == item.menuId);
+                    if (data.length) {
+                        num++;
+                    }
+                });
+            });
+            return num != 0;
         }
     },
     methods: {
@@ -414,4 +433,10 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.toasts {
+    background-color: #fef9ee;
+    line-height: 40px;
+    text-align: center;
+}
+</style>

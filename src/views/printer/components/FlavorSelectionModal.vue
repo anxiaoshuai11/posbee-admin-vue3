@@ -20,6 +20,10 @@
             </div>
             <!-- 已勾选列表 -->
             <SelectedItemsDisplay :list="checkList" @change="checkListChange" @empty="empty"></SelectedItemsDisplay>
+
+            <div class="toasts" v-if="isShowToast">
+                {{ $t('tipGroupInPrint') }}
+            </div>
         </div>
     </Modal>
 </template>
@@ -39,6 +43,10 @@ export default {
         isCount: {
             type: Boolean,
             default: false
+        },
+        flavorGroupingList: {
+            type: Object,
+            default: []
         }
     },
     data() {
@@ -70,7 +78,17 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail'])
+        ...mapState('user', ['merchantDetail']),
+        isShowToast() {
+            let num = 0;
+            this.checkList.map((item) => {
+                const data = this.flavorGroupingList.filter((obj) => obj.id == item.materialId);
+                if (data.length) {
+                    num++;
+                }
+            });
+            return num != 0;
+        }
     },
     methods: {
         async open(checkList, isInitAllCheck = true) {
@@ -189,15 +207,14 @@ export default {
 
             this.materialItemList = this.materialItemList.map((item) => {
                 const num = childChecks.filter((id) => id === item.id).length;
-
                 // 更新选中状态
                 item.check = item.num > 0 && num === item.num;
                 item.indeterminate = !item.check && num > 0 && num < item.num;
-
                 return item;
             });
         },
-        updateCheckList(check, current) {
+        async updateCheckList(check, current) {
+            await this.handleItemClick(current.id);
             const currentArr = this.allMaterialOptionPrintingList
                 // 筛选出分类下的餐品
                 .filter((item) => item.materialId === current.id)
@@ -239,4 +256,10 @@ export default {
     }
 };
 </script>
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.toasts {
+    background-color: #fef9ee;
+    line-height: 40px;
+    text-align: center;
+}
+</style>

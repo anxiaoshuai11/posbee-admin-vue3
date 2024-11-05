@@ -17,6 +17,7 @@
     "packageContent": "Service Plan Details",
     "waitAndReservation": "Waitlist & Reservation",
     "waitManagement": "Waitlist",
+    "tipGroupInPrint": "The selected item's group already supports this print setup; no extra settings needed.",
     "preManagement": "Reservation",
     "waitList": "Waitlist Order",
     "baseSetting": "General",
