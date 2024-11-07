@@ -93,7 +93,7 @@ export default {
             cropperOptions: {
                 centerBox: true,
                 fixed: true,
-                fixedNumber: [3, 2],
+                fixedNumber: [1, 1],
                 infoTrue: true,
                 full: true
             }

@@ -1122,6 +1122,7 @@
     "peopleRangeErrorText3": "The maximum value of the population range for [{xx}] is smaller than the minimum value.",
     "enterYourPws": "Please enter your password",
     "allTypes": "All Types",
+    "changeMealName": "Modify Item name",
     "mealImgFormat": "Support image formats: JPG, JPEG, PNG, file size: 5MB or less. Image recommendation ratio 1:1; The recommended resolution is higher than 1500 * 1000.",
     "detailImgView": "Background image preview",
     "iconImgView": "Icon preview",
