@@ -1291,6 +1291,7 @@
     "mustSelectWhenOrdering": "点餐时必选",
     "applicableMealAndFlavorings": "适用餐品及口味加料",
     "applicableRange": "适用范围",
+    "changeMealName": "修改餐品名称",
     "selectApplicableRange": "选择适用范围",
     "selectPrintableMealGroup": "请选择支持打印的餐品分组",
     "otherPrintableMealItems": "除以上分组外，其他支持打印的餐品",

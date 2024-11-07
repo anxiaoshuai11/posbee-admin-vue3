@@ -16,7 +16,7 @@
                         <el-dropdown-item @click.native="batchDelete">{{ $t('delete') }}</el-dropdown-item>
                         <el-dropdown-item @click.native="clickEdit">{{ $t('updatePrice') }}</el-dropdown-item>
                         <el-dropdown-item @click.native="clickUpdateDes">{{ $t('updateDes') }}</el-dropdown-item>
-                        <el-dropdown-item @click.native="$refs.addChargingModal.visible = true">{{ $t('setModifier') }}</el-dropdown-item>
+                        <el-dropdown-item @click.native="closePopup(), ($refs.addChargingModal.visible = true)">{{ $t('setModifier') }}</el-dropdown-item>
                         <el-dropdown-item @click.native="clickModifyChan">{{ $t('modifyChannel') }}</el-dropdown-item>
                     </el-dropdown-menu>
                 </el-dropdown>
@@ -27,7 +27,7 @@
                 <b-button variant="outline-primary" class="btn-icon resetBtn ws-noWrp cancel-btn">
                     <TableSetMeal :headerType="7" :defaultColumns="defaultColumns" size="16" @change="tableHeaderChange"></TableSetMeal>
                 </b-button>
-                <b-button variant="outline-primary" class="btn-icon resetBtn ws-noWrp cancel-btn custom-button" @click="$refs.mealSortModal.visible = true">
+                <b-button variant="outline-primary" class="btn-icon resetBtn ws-noWrp cancel-btn custom-button" @click="closePopup(), ($refs.mealSortModal.visible = true)">
                     <svg width="16" height="16" viewBox="0 0 40 40" fill="none" stroke="#000000" xmlns="http://www.w3.org/2000/svg">
                         <path d="M25.5 34V6L30.5 10.322" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
                         <path d="M15.5 6V34L10.5 29.678" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -35,7 +35,7 @@
                 </b-button>
             </div>
         </div>
-        <div class="table-container">
+        <div class="table-container" @scroll="handleScroll" ref="tableContainer">
             <b-table
                 class="my-table"
                 :items="mealList"
@@ -47,6 +47,7 @@
                 primary-key="id"
                 no-sort-reset
                 no-local-sorting
+                ref="table"
                 hover
                 :empty-text="$t('tableNoData')"
             >
@@ -62,7 +63,33 @@
                     <div>{{ setSpecification(item.mealSpecificationList) }}</div>
                 </template> -->
                 <template #cell(image)="{ item }">
-                    <img class="picture" :src="item.image" alt="" />
+                    <div class="pictureMain" :class="{ setBg: item.image }">
+                        <img class="picture" mode="aspectFit" :src="item.image" alt="" />
+                    </div>
+                </template>
+                <template #cell(name)="{ item }">
+                    <!-- <div  style="min-width: 200px;">
+                      
+                       
+                    </div> -->
+                    <el-popover placement="top" v-model="item.popupVisible" trigger="manual" width="300">
+                        <div class="editModal">
+                            <div class="title">
+                                {{ $t('changeMealName') }}
+                            </div>
+                            <div class="ipt">
+                                <el-input v-model="editTarge.name" style="width: 100%" />
+                            </div>
+                            <div class="editBtnList">
+                                <b-button variant="outline-primary" class="resetBtn ws-noWrp cancel-btn" @click="closeInput(item)">{{ $t('cancel') }}</b-button>
+                                <b-button variant="primary" class="ml-24" @click="confirmName">{{ $t('confirmBtn') }}</b-button>
+                            </div>
+                        </div>
+                        <div @click="onpenEditModal(item)" slot="reference" @mouseenter="moveSeenter(item)" @mouseleave="moveOut(item)">
+                            {{ item.name }}
+                            <img v-if="item.active" class="img" src="../../../../../assets/image/common/name_edit.png" />
+                        </div>
+                    </el-popover>
                 </template>
                 <template #cell(price)="{ item }">
                     <div>{{ setPrice(item.mealSpecificationList) }}</div>
@@ -114,7 +141,7 @@
 </template>
 
 <script>
-import { menu_detail, meal_others_remove, meal_channel_update_batch } from '@/api/modules/product';
+import { menu_detail, meal_others_remove, meal_channel_update_batch, meal_update_name } from '@/api/modules/product';
 import { tableCheck } from '@/mixins/tableCheck';
 import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import MoveMealModal from '@/views/product/components/MoveMealModal';
@@ -165,7 +192,10 @@ export default {
                 { key: 'actions', label: this.$t('actions'), i18Label: 'actions' }
             ],
             //点餐渠道
-            channelList: []
+            channelList: [],
+            //当个名称编辑对象
+            editTarge: {},
+            popupVisible: false
         };
     },
     watch: {
@@ -227,6 +257,12 @@ export default {
     },
 
     methods: {
+        //关闭弹窗
+        closePopup() {
+            this.mealList.map((item) => {
+                this.$set(item, 'popupVisible', false);
+            });
+        },
         handleVisibleChange(visible) {
             // 检查条件是否满足，不满足则阻止弹出菜单
             if (this.deleteType === 1 && visible) {
@@ -236,6 +272,7 @@ export default {
         },
         //新建餐品
         addMealFun() {
+            this.closePopup();
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true
@@ -253,18 +290,21 @@ export default {
         },
         //单个删除
         deleteSingle(item) {
+            this.closePopup();
             this.$store.commit('mealList/SET_MEAL_IDS', [item.mealId]);
             this.$store.commit('mealList/SET_DELETE_TYPE', 1);
             this.deleteFun();
         },
         //批量删除
         batchDelete() {
+            this.closePopup();
             this.$store.commit('mealList/SET_DELETE_TYPE', 2);
             this.deleteFun();
         },
         //删除
         deleteFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
+
             let content = '';
             if (this.deleteType === 1) {
                 //单个删除
@@ -299,16 +339,19 @@ export default {
         //点击批量修改价格按钮
         clickEdit() {
             if (this.$permissionIntercept(this.$route.name)) return;
+            this.closePopup();
             this.$refs.changePriceModal.visible = true;
         },
         //点击修改描述按钮
         clickUpdateDes() {
             if (this.$permissionIntercept(this.$route.name)) return;
+            this.closePopup();
             this.$refs.updateDesModal.visible = true;
         },
         //编辑
         editFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
+            this.closePopup();
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.mealId,
@@ -318,6 +361,7 @@ export default {
         //复制
         copyFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
+            this.closePopup();
             this.$store.commit('mealList/SET_ACTION_POPUP', {
                 visible: true,
                 id: item.mealId,
@@ -327,12 +371,14 @@ export default {
         //移动
         moveFun(item) {
             if (this.$permissionIntercept(this.$route.name)) return;
+            this.closePopup();
             this.meals = this.selectedMeals.length ? this.selectedMeals : [item];
             this.$refs.moveMealModal.visible = true;
         },
         //批量修改渠道
         clickModifyChan() {
             // 获取点餐渠道
+            this.closePopup();
             menu_detail(this.activeGroupId).then((res) => {
                 this.channelList = res.channelList;
                 this.$refs.modifyChannelsModal.visible = true;
@@ -434,6 +480,55 @@ export default {
         tableHeaderChange(val) {
             // this.tableColumns = val.filter(it => it.key !== 'check')
             this.tableColumns = val;
+        },
+        //鼠标移入事件
+        moveSeenter(item) {
+            this.$set(item, 'active', true);
+        },
+        //鼠标移出事件
+        moveOut(item) {
+            this.$set(item, 'active', false);
+        },
+        //打开编辑模态框
+        onpenEditModal(item) {
+            this.editTarge = this.deepClone(item);
+            const vm = this;
+            this.mealList.map((target) => {
+                vm.$set(target, 'popupVisible', target.mealId == item.mealId);
+            });
+        },
+        //确认修改名字
+        confirmName() {
+            const param = {
+                id: this.editTarge.mealId,
+                name: this.editTarge.name
+            };
+            meal_update_name(param).then((res) => {
+                this.$message.success();
+                this.$store.dispatch('mealList/getMealList');
+            });
+        },
+        //关闭按钮
+        closeInput(item) {
+            this.$set(item, 'popupVisible', false);
+        },
+        handleScroll(event) {
+            // 获取所有tr滚动位置
+            const rows = this.$refs.table.$el.querySelectorAll('tbody > tr');
+            //获取容器
+            const div = this.$refs.tableContainer.getBoundingClientRect();
+
+            let index = this.mealList.findIndex((item) => item.mealId == this.editTarge.mealId);
+
+            // 使用 getBoundingClientRect 获取行的位置
+            const rect = rows[index].getBoundingClientRect();
+
+            // 判断行是否在可视范围内
+            const isInViewport = rect.top >= div.top && rect.bottom <= div.bottom;
+
+            if (!isInViewport) {
+                this.$set(this.mealList[index], 'popupVisible', false);
+            }
         }
     }
 };
@@ -473,15 +568,81 @@ export default {
     text-overflow: ellipsis;
     overflow: hidden;
 }
-.picture {
-    height: 25px;
+.pictureMain {
+    height: 36px;
+    width: 36px;
+    display: flex;
+    align-items: center;
+    .picture {
+        width: 36px;
+        border-radius: 2px;
+    }
 }
+
+.setBg {
+    background-color: #efeff2;
+}
+
 .table-container {
     max-height: 490px; /* 设置最大高度 */
     overflow-y: auto; /* 垂直滚动 */
 }
 .red-text {
     color: red;
+}
+
+.img {
+    width: 16px;
+    height: 16px;
+}
+.editDiv {
+    display: flex;
+    .btnList {
+        display: flex;
+        min-width: 64px;
+        img {
+            width: 38px;
+            height: 38px;
+        }
+    }
+    .sure {
+        width: 32px;
+        height: 32px;
+        background-color: #7d44f6;
+        border: 0;
+        color: #fff;
+    }
+    .btnClose {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #d2d2d2;
+        background-color: #fff;
+        color: #333;
+    }
+}
+.editModal {
+    padding: 10px;
+    .ipt {
+        margin-top: 9px;
+        width: 100%;
+    }
+    .editBtnList {
+        margin-top: 20px;
+        text-align: right;
+    }
+}
+
+.editModal::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #fff;
 }
 ::v-deep .my-table {
     /* 表头固定样式 */

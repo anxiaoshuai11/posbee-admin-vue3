@@ -340,6 +340,14 @@ export function meal_update(data) {
     });
 }
 
+//修改单个餐品名字
+export function meal_update_name(data) {
+    return request({
+        url: '/meal/list/update',
+        method: 'put',
+        data
+    });
+}
 // 获取计量单位列表
 export function getWeightUnitList() {
     return request({

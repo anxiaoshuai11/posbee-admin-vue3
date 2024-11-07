@@ -163,11 +163,12 @@ export default {
     display: none !important;
 }
 ::v-deep .el-upload-list__item {
-    width: auto !important;
-    height: auto !important;
+    width: 114px !important;
+    height: 114px !important;
+    background-color: red;
 }
 ::v-deep .el-upload-list__item-thumbnail {
     width: 114px !important;
-    height: auto !important;
+    height: 114px !important;
 }
 </style>
