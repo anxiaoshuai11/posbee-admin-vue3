@@ -59,7 +59,7 @@
             <div class="th-td w-70" v-if="!orderInfo.customerId">{{ $t('price') }}</div>
         </div>
         <div class="my-1" v-for="(meal, index) in itemInfos" :key="index">
-            <div class="d-flex justify-content-between">
+            <div class="d-flex justify-content-between" :class="{ returnedMeal: meal.dishType === 1 }">
                 <div class="w-70">{{ index + 1 }}</div>
                 <div class="w-250">
                     <div class="goods-name">
@@ -72,6 +72,14 @@
                 <div class="w-70" v-if="!orderInfo.customerId">${{ meal.price }}</div>
                 <div class="th-td w-70" v-if="orderInfo.customerId">{{ meal.price }}</div>
                 <div class="w-70" v-if="!orderInfo.customerId">${{ meal.sumPrice }}</div>
+            </div>
+            <div class="discount" v-show="meal.foodDiscountSumPrice">
+                <span>
+                    <span class="mr-20">{{ meal.foodDiscountPercent }}%OFF</span>
+                    <span>{{ meal.foodDiscountReason }}</span>
+                </span>
+
+                <span>-${{ meal.foodDiscountSumPrice }}</span>
             </div>
         </div>
         <div class="line mt-1"></div>
@@ -150,28 +158,34 @@
                 </b-row>
             </b-form>
         </div>
+        <!-- 付款详情 -->
         <div v-if="paymentInfos.length">
             <LineTitle :title="$t('paymentDetail')"></LineTitle>
             <div class="table-thead mt-20">
                 <div class="th-td w-172 pl-12">{{ $t('paymentMethods') }}</div>
-                <div class="th-td w-136">{{ $t('payAmount') }}</div>
+                <div class="th-td w-90">{{ $t('payAmount_2') }}</div>
+                <div class="th-td w-90">{{ $t('tip') }}</div>
                 <div class="th-td w-90">{{ $t('dayTime') }}</div>
-                <div class="th-td w-116">{{ $t('operator') }}</div>
+                <div class="th-td w-90">{{ $t('operator') }}</div>
                 <div class="th-td w-136">{{ $t('remark') }}</div>
             </div>
             <div class="my-1" v-for="(item, index) in paymentInfos" :key="index">
                 <div class="d-flex justify-content-between" :class="{ refund: item.type === 2, void: item.type === 3 }">
                     <div class="w-172 pl-12" :class="{ refund: false, void: false }">
-                        <span>{{ selectDictLabel(payTypeOption, item.payMethodTitle) || '-' }}</span>
+                        <span>{{ payMethod(item) || '-' }}</span>
                         <span v-show="item.cardLastNum">(****{{ item.cardLastNum }})</span>
                         <el-tag size="mini" type="danger" v-show="item.type === 2">{{ $t('refunded') }}</el-tag>
                     </div>
-                    <div class="w-136">
+                    <div class="w-90">
                         <span v-show="item.type === 2">-</span>
                         ${{ item.payPrice }}
                     </div>
+                    <div class="w-90">
+                        <span v-if="item.type === 1 && item.cardLastNum">${{ item.tipPrice }}</span>
+                        <span v-else>--</span>
+                    </div>
                     <div class="w-90">{{ setCreatTime(item.terminalCreatedAt) }}</div>
-                    <div class="w-116 tr-td">{{ item.username }}</div>
+                    <div class="w-90 tr-td">{{ item.username }}</div>
                     <div class="w-136">{{ item.refundReason ? item.refundReason : '-' }}</div>
                 </div>
             </div>
@@ -258,6 +272,15 @@ export default {
                 return meal.skuCnName || meal.skuName;
             }
             return meal.skuName;
+        },
+        payMethod(item) {
+            if (this.selectDictLabel(this.payTypeListOption, item.payMethodTitle) === this.$t('bankCard_2')) {
+                // 类型为银行卡
+                return item.cardType;
+            } else {
+                // 类型不为银行卡
+                return this.selectDictLabel(this.payTypeListOption, item.payMethodTitle);
+            }
         }
     }
 };
@@ -273,6 +296,11 @@ export default {
 }
 .w-250 {
     width: 250px;
+}
+
+.returnedMeal {
+    color: #999999;
+    text-decoration: line-through;
 }
 .refund {
     color: #f55a56;
@@ -313,7 +341,15 @@ export default {
         }
     }
 }
-
+.discount {
+    margin-left: 98px;
+    padding: 5px 10px 5px 20px;
+    display: flex;
+    justify-content: space-between;
+    color: #d18f3b;
+    background: #fff5e0;
+    border-radius: 5px;
+}
 .table-thead {
     height: 50px;
     display: flex;
