@@ -63,6 +63,11 @@
             <template #cell(orderType)="data">
                 <div>{{ selectDictLabel(mealTypeOPtions, data.item.orderType) }}</div>
             </template>
+            <template #cell(paymentDetail)="{ item }">
+                <div>
+                    {{ item.cardLastNum ? `${item.cardType}(****${item.cardLastNum})` : '----' }}
+                </div>
+            </template>
             <template #cell(payType)="data">
                 <div v-if="data.item.payStatus != 1">
                     {{ getPayType([...payTypeOption, ...posPayTypeOption], data.item) }}
@@ -174,6 +179,7 @@ export default {
                 { key: 'orderType', label: this.$t('eatWay'), i18Label: 'eatWay', active: true },
                 { key: 'orderWay', label: this.$t('orderWay'), i18Label: 'orderWay', active: true },
                 { key: 'orderStatus', label: this.$t('orderStatus'), i18Label: 'orderStatus', active: true },
+                { key: 'paymentDetail', label: this.$t('paymentDetail'), i18Label: 'paymentDetail', active: true },
                 { key: 'payType', label: this.$t('paymentMethods'), i18Label: 'paymentMethods', active: true },
                 { key: 'note', label: this.$t('remark'), i18Label: 'remark', active: false },
                 { key: 'actions', label: this.$t('actions'), i18Label: 'actions' }

@@ -9,54 +9,7 @@
         <div class="default-card mt-1">
             <b-form class="px-40 px-xs-20 pt-20">
                 <b-row>
-                    <b-col cols="12" md="3">
-                        <!--单号-->
-                        <b-form-group :label="$t('numNamePhone')" label-for="input-default">
-                            <b-form-input v-model="orderNo" :placeholder="$t('numNamePhone')" />
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="3">
-                        <!--订单状态-->
-                        <b-form-group :label="$t('orderStatus')" label-for="input-default">
-                            <el-select v-model="orderStatus" multiple collapse-tags style="width: 100%">
-                                <el-option v-for="item in orderStatusOPtions" :key="item.id" :label="item.label" :value="item.id"></el-option>
-                            </el-select>
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="3">
-                        <!--就餐方式-->
-                        <b-form-group :label="$t('eatWay')" label-for="input-default">
-                            <el-select v-model="mealType" multiple style="width: 100%">
-                                <el-option v-for="item in diningMethodsOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                            </el-select>
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="3">
-                        <!--支付方式-->
-                        <b-form-group :label="$t('paymentMethods')" label-for="input-default">
-                            <el-select v-model="payMethod" multiple collapse-tags style="width: 100%">
-                                <el-option v-for="item in payTypeOption" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                            </el-select>
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="3">
-                        <!--点餐渠道-->
-                        <b-form-group :label="$t('orderWay')" label-for="input-default">
-                            <el-select v-model="orderChannel" multiple style="width: 100%">
-                                <el-option v-for="item in orderChanelOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
-                            </el-select>
-                        </b-form-group>
-                    </b-col>
-                    <b-col cols="12" md="3">
-                        <!--服务生-->
-                        <b-form-group :label="$t('waiter')" label-for="input-default">
-                            <el-select v-model="waiter" clearable style="width: 100%">
-                                <el-option v-for="item in waitersList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></el-option>
-                            </el-select>
-                        </b-form-group>
-                    </b-col>
-
-                    <b-col cols="12" md="4" sm="12" class="d-flex align-items-center flex-wrap">
+                    <b-col cols="12" md="2" sm="12" class="d-flex align-items-center flex-wrap">
                         <MobileDatePicker ref="MobileDatePicker" class="d-none" @change="mobileDateChange"></MobileDatePicker>
                         <!--提交时间-->
                         <b-form-group :label="$t('timeofOrder')" label-for="input-default" class="xs-dis-none w-100">
@@ -71,6 +24,68 @@
                                 format="yyyy-MM-dd hh:mm:ss A"
                                 :default-time="['00:00:00', '23:59:59']"
                             ></el-date-picker>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="2">
+                        <!--客户信息-->
+                        <b-form-group :label="$t('customerInfoPhone')" label-for="input-default">
+                            <b-form-input v-model="keyword" :placeholder="$t('placeholder.nameMobile')" />
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="2">
+                        <!--订单状态-->
+                        <b-form-group :label="$t('orderStatus')" label-for="input-default">
+                            <el-select v-model="orderStatus" multiple collapse-tags style="width: 100%">
+                                <el-option v-for="item in orderStatusOPtions" :key="item.id" :label="item.label" :value="item.id"></el-option>
+                            </el-select>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="2">
+                        <!--就餐方式-->
+                        <b-form-group :label="$t('eatWay')" label-for="input-default">
+                            <el-select v-model="mealType" multiple style="width: 100%">
+                                <el-option v-for="item in diningMethodsOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                            </el-select>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="2">
+                        <!--支付方式-->
+                        <b-form-group :label="$t('paymentMethods')" label-for="input-default">
+                            <el-select v-model="payMethod" multiple collapse-tags style="width: 100%">
+                                <el-option v-for="item in payTypeOption" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                            </el-select>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="2">
+                        <!--点餐渠道-->
+                        <b-form-group :label="$t('orderWay')" label-for="input-default">
+                            <el-select v-model="orderChannel" multiple style="width: 100%">
+                                <el-option v-for="item in orderChanelOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                            </el-select>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="2">
+                        <!--服务生-->
+                        <b-form-group :label="$t('waiter')" label-for="input-default">
+                            <el-select v-model="waiter" clearable style="width: 100%">
+                                <el-option v-for="item in waitersList" :key="item.accountId" :label="item.nickName" :value="item.accountId"></el-option>
+                            </el-select>
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="2">
+                        <!--订单号/银行卡号-->
+                        <b-form-group :label="$t('orderNumCard')" label-for="input-default">
+                            <b-form-input v-model="orderNo" :placeholder="$t('placeholder.enterOrderNumCard')" />
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="2">
+                        <!--订单金额-->
+                        <b-form-group :label="$t('orderAmount_3')" label-for="input-default">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <b-form-input v-model="minPrice" :placeholder="$t('minAmount')" @input="handleInput(minPrice, 'minPrice')" />
+                                <span class="ml-8 mr-8">~</span>
+                                <b-form-input v-model="maxPrice" :placeholder="$t('maxAmount')" @input="handleInput(maxPrice, 'maxPrice')" />
+                            </div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12" md="2" sm="12">
@@ -95,6 +110,7 @@
 
 <script>
 import { offline_order_list, offline_order_split_list, account_employee_list, offline_order_export } from '@/api/modules/order';
+import { validatorNum } from '@/utils/validators';
 import AllistTable from './components/newListTable.vue';
 import TableSet from '@/components/TableSet/TableSet';
 import { mapState } from 'vuex';
@@ -124,11 +140,16 @@ export default {
             },
             // 搜索
             orderNo: '',
+            keyword: '',
             //点餐渠道
             orderChannel: [],
             waitersList: [],
             //服务生
             waiter: [],
+            // 最小金额
+            minPrice: null,
+            // 最大金额
+            maxPrice: null,
             paymentStatuses: []
         };
     },
@@ -236,9 +257,12 @@ export default {
 
                 endTime: this.endTime,
                 orderNo: this.orderNo,
+                keyword: this.keyword,
                 shopId: this.userInfo.merchantId,
                 userName: this.waiter,
                 startTime: this.startTime,
+                minPrice: this.minPrice,
+                maxPrice: this.maxPrice,
                 ...this.pagination
             };
             this.tableData = [];
@@ -279,6 +303,9 @@ export default {
             this.orderChannel = [];
             this.waiter = '';
             this.orderNo = '';
+            this.keyword = '';
+            this.minPrice = null;
+            this.maxPrice = null;
             this.datePicker = [];
         },
         handleExport() {
@@ -292,6 +319,9 @@ export default {
 
                 endTime: this.endTime,
                 orderNo: this.orderNo,
+                keyword: this.keyword,
+                minPrice: this.minPrice,
+                maxPrice: this.maxPrice,
                 shopId: this.userInfo.merchantId,
                 userName: this.waiter,
                 startTime: this.startTime
@@ -299,6 +329,15 @@ export default {
             offline_order_export(params).then((response) => {
                 exportFileFun(response, 'Order.xlsx');
             });
+        },
+        handleInput(value, key) {
+            if (value > 999999.99) {
+                setTimeout(() => {
+                    this[key] = 999999.99;
+                }, 0);
+                return;
+            }
+            validatorNum(this, key);
         }
     }
 };

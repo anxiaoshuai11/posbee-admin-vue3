@@ -290,7 +290,7 @@ export default {
                 {
                     key: 'paymentDetail',
                     keyHtml: function (row) {
-                        return `<div>${row.cardLastNum && row.cardLastNum.length ? vm.selectDictLabel(vm.payTypeListOption, row.payMethodTitle) + `(****${row.cardLastNum})` : '-'}</div>`;
+                        return `<div>${row.cardLastNum && row.cardLastNum.length ? vm.payMethod(row) + `(****${row.cardLastNum})` : '-'}</div>`;
                     }
                 },
                 {
@@ -353,6 +353,15 @@ export default {
             this.columnList = val;
             this.setFunc();
             console.log('testa', val);
+        },
+        payMethod(row) {
+            if (this.selectDictLabel(this.payTypeListOption, row.payMethodTitle) === this.$t('bankCard_2')) {
+                // 类型为银行卡
+                return row.cardType;
+            } else {
+                // 类型不为银行卡
+                this.selectDictLabel(this.payTypeListOption, row.payMethodTitle);
+            }
         }
     }
 };

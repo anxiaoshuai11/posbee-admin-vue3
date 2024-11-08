@@ -248,8 +248,8 @@
                     <b-col cols="12">
                         <b-form-group :label-cols-md="colsMd">
                             <template #label>
-                                <span>{{ item.payType === 11 ? item.payMethodTitle : selectDictLabel(payTypeOption, item.payType) }}</span>
-                                <span v-show="item.payMethod === 6">(****{{ item.cardLastNum }})</span>
+                                <span>{{ payMethod(item) }}</span>
+                                <span v-show="item.cardLastNum">(****{{ item.cardLastNum }})</span>
                             </template>
                             <div class="mt-half">${{ except100(item.userPaidAmount) }}</div>
                         </b-form-group>
@@ -384,6 +384,15 @@ export default {
                 return orderInfo.paymentVOS[0].payMethodTitle;
             }
             return this.selectDictLabel(options, orderInfo.payType);
+        },
+        payMethod(item) {
+            if (item.cardLastNum) {
+                // 类型为银行卡
+                return item.cardType;
+            } else {
+                // 类型不为银行卡
+                return this.selectDictLabel(this.payTypeOption, item.payType);
+            }
         }
     }
 };
