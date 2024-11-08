@@ -69,7 +69,6 @@
                 </template>
                 <template #cell(name)="{ item }">
                     <!-- <div  style="min-width: 200px;">
-                      
                        
                     </div> -->
                     <el-popover placement="top" v-model="item.popupVisible" trigger="manual" width="300">
@@ -569,8 +568,6 @@ export default {
     overflow: hidden;
 }
 .pictureMain {
-    height: 36px;
-    width: 36px;
     display: flex;
     align-items: center;
     .picture {
@@ -580,6 +577,8 @@ export default {
 }
 
 .setBg {
+    height: 36px;
+    width: 36px;
     background-color: #efeff2;
 }
 
