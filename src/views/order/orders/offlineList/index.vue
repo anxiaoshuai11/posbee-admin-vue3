@@ -17,7 +17,7 @@
                             <el-date-picker
                                 v-model="datePicker"
                                 type="datetimerange"
-                                align="right"
+                                align="left"
                                 class="w-100"
                                 :start-placeholder="$t('startDate')"
                                 :end-placeholder="$t('endDate')"
