@@ -213,8 +213,12 @@ export default {
                 this.tableChecked = [];
             }
         },
-        allTableChceked(newVal) {
-            this.$store.commit('mealList/SET_MEAL_IDS', newVal);
+        allTableChceked: {
+            handler(newVal, oldVal) {
+                if (JSON.stringify(newVal) === JSON.stringify(oldVal)) return;
+                this.$store.commit('mealList/SET_MEAL_IDS', newVal);
+            },
+            deep: true
         },
         // 监听 tableChecked 的变化
         tableChecked(newVal) {
@@ -316,7 +320,12 @@ export default {
                 visible: true,
                 content: content,
                 confirmCallback: ({ hideModal, showSubmitLoading }) => {
+                    if (!this.mealIds.length) {
+                        this.$message.error(this.$t('noFound'));
+                        return;
+                    }
                     showSubmitLoading(true);
+
                     meal_others_remove({
                         mealIds: this.mealIds,
                         menuType: this.menuType,
