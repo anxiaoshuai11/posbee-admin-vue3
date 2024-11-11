@@ -84,6 +84,7 @@ export const cueToneOption = [
 ];
 //打印份数
 export const copiesOption = [
+    { label: i18n.t('notPrint'), value: 0 },
     { label: i18n.t('1serving'), value: 1 },
     { label: i18n.t('2serving'), value: 2 },
     { label: i18n.t('3serving'), value: 3 }
@@ -98,15 +99,15 @@ export const storeInfoOptions = [
     { label: i18n.t('storePhone'), value: 'mobile' }
 ];
 //门店信息其他配置
-export const merchantOther_1 = [
+export const orderInfoOptions = [
     { label: i18n.t('number'), value: 'orderSort' },
-    { label: i18n.t('eatWay'), value: 'orderType' },
-    { label: i18n.t('foodCode'), value: 'ticketNum' }
-];
-//门店信息其他配置
-export const merchantOther_2 = [
-    { label: i18n.t('orderWay'), value: 'channel' },
-    { label: i18n.t('timeofOrder'), value: 'createTime' }
+    { label: i18n.t('orderType'), value: 'orderType' },
+    { label: i18n.t('orderChannel_2'), value: 'channel' },
+    { label: i18n.t('foodCode'), value: 'ticketNum' },
+    { label: i18n.t('timeofOrder'), value: 'createTime' },
+    { label: i18n.t('server'), value: 'server' },
+    { label: i18n.t('diningTable'), value: 'table' },
+    { label: i18n.t('customersNumber'), value: 'customers' }
 ];
 //底部留白
 export const blankOptions = [
@@ -136,6 +137,8 @@ export const mealOptions = [
     { label: i18n.t('mealsNumber'), value: 'quantity' },
     { label: i18n.t('mealName'), value: 'mealName' },
     { label: i18n.t('mealsPrices'), value: 'mealPrice' },
+    //单品折扣
+    { label: i18n.t('itemDiscount'), value: 'itemDiscount' },
     { label: i18n.t('itemNotes'), value: 'note' },
     { label: i18n.t('divingLine'), value: 'partingLine' },
     { label: i18n.t('orderNotes'), value: 'orderNote' }
@@ -151,8 +154,10 @@ export const priceOptions = [
     { label: i18n.t('subtotal'), value: 'smallTotal' },
     { label: i18n.t('creditForPoint'), value: 'discountAmount' },
     { label: i18n.t('couponText'), value: 'couponDiscountPrice' },
+    //整单折扣
+    { label: i18n.t('overallDiscount'), value: 'overallDiscount' },
     { label: i18n.t('tax'), value: 'tax' },
-    { label: i18n.t('tip'), value: 'tip' },
+    { label: i18n.t('tipGratuity'), value: 'tip' },
     { label: i18n.t('displayNamePopover'), value: 'transactionFee' },
     { label: i18n.t('convFee'), value: 'convFee' },
     { label: i18n.t('package'), value: 'boxFee' },

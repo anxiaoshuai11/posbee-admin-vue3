@@ -39,7 +39,20 @@
                                             {{ item.label }}
                                         </b-form-checkbox>
                                     </div>
-                                    <b-form-checkbox v-model="orderShowPart" @change="orderSetFunc">{{ $t('orderInformation') }}</b-form-checkbox>
+                                    <!--订单信息-->
+                                    <b-form-checkbox v-model="orderInfoCheckAll" :indeterminate="orderInfoIndeterminate" @change="orderAllChange">{{ $t('orderInformation') }}</b-form-checkbox>
+                                    <div class="d-flex flex-wrap mt-20 mb-12">
+                                        <b-form-checkbox
+                                            class="ml-40 mb-20"
+                                            v-for="(item, index) in orderInfoOptions"
+                                            v-model="otherChecked"
+                                            :value="item.value"
+                                            :key="index"
+                                            @change="orderInfoChange"
+                                        >
+                                            {{ item.label }}
+                                        </b-form-checkbox>
+                                    </div>
                                     <div class="d-flex align-items-center pt-20">
                                         <span class="mr-20">{{ $t('topBlank') }}</span>
                                         <v-select
@@ -128,7 +141,7 @@
 import { BFormSpinbutton } from 'bootstrap-vue';
 import { mapState } from 'vuex';
 import CollapseHeader from '../components/CollapseHeader';
-import { storeInfoOptions, blankOptions } from '@/dictionary/printer';
+import { storeInfoOptions, orderInfoOptions, blankOptions } from '@/dictionary/printer';
 
 export default {
     components: {
@@ -137,12 +150,16 @@ export default {
     },
     data() {
         this.storeInfoOptions = storeInfoOptions;
+        this.orderInfoOptions = orderInfoOptions;
         this.blankOptions = blankOptions;
         //全部
         this.merchantChecked = storeInfoOptions.map((item) => item.value);
+        this.orderInfoChecked = orderInfoOptions.map((item) => item.value);
         return {
             //门店信息
             storeInfo: [],
+            //订单其他信息
+            otherChecked: [],
             //交易ID
             tranIdCheck: [],
             //交易时间
@@ -155,7 +172,6 @@ export default {
             tipInfoCheck: [],
             //顶部留白
             topBlank: this.blankOptions[0],
-            orderShowPart: true,
             //底部文案
             bottomTextCheck: [],
             bottomTextInstructions: null,
@@ -193,9 +209,33 @@ export default {
         indeterminate() {
             const { storeInfo, storeInfoOptions } = this;
             return Boolean(storeInfo.length && storeInfo.length < storeInfoOptions.length);
+        },
+        orderInfoCheckAll: {
+            get() {
+                const { otherChecked, orderInfoOptions } = this;
+                return otherChecked.length === orderInfoOptions.length;
+            },
+            set(val) {
+                if (val) {
+                    this.otherChecked = this.orderInfoChecked;
+                }
+            }
+        },
+        orderInfoIndeterminate() {
+            const { otherChecked, orderInfoOptions } = this;
+            return Boolean(otherChecked.length && otherChecked.length < orderInfoOptions.length);
         }
     },
     watch: {
+        otherChecked(newVal) {
+            let obj = {};
+            this.orderInfoChecked.map((key) => {
+                obj[key] = newVal.includes(key);
+            });
+            this.$bus.$emit('updateTicketConfig', 'order', {
+                ...obj
+            });
+        },
         schemeDetail: {
             handler(newVal) {
                 if (!newVal.ticketConfig) {
@@ -213,6 +253,11 @@ export default {
                     }
                     this.storeInfo = check;
                 }
+                //订单信息
+                if (ticketConfig?.order.showPart) {
+                    this.otherChecked = JSON.parse(JSON.stringify(this.orderInfoChecked));
+                }
+
                 if (ticketConfig.other?.topBlank) {
                     this.topBlank = this.blankOptions.find((item) => item.value === ticketConfig.other?.topBlank);
                 }
@@ -220,7 +265,6 @@ export default {
                     this.bottomBlank = this.blankOptions.find((item) => item.value === ticketConfig.other?.bottomBlank);
                 }
 
-                this.orderShowPart = ticketConfig.order.showPart;
                 ticketConfig.tranId?.showPart && this.tranIdCheck.push('tranId');
                 ticketConfig.tranTime?.showPart && this.tranTimeCheck.push('tranTime');
                 ticketConfig.tranPayMethod?.showPart && this.tranPayMethodCheck.push('tranPayMethod');
@@ -375,9 +419,30 @@ export default {
                 bottomBlank: val.value
             });
         },
-        orderSetFunc() {
+        orderInfoChange(val) {
             this.$bus.$emit('updateTicketConfig', 'order', {
-                showPart: this.orderShowPart
+                showPart: val.length !== 0,
+                orderSort: val.includes('orderSort'),
+                ticketNum: val.includes('ticketNum'),
+                orderType: val.includes('orderType'),
+                channel: val.includes('channel'),
+                createTime: val.includes('createTime'),
+                server: val.includes('server'),
+                table: val.includes('table'),
+                customers: val.includes('customers')
+            });
+        },
+        orderAllChange(val) {
+            if (!val) {
+                this.otherChecked = [];
+            }
+            let obj = {};
+            this.orderInfoChecked.map((key) => {
+                obj[key] = val;
+            });
+            this.$bus.$emit('updateTicketConfig', 'order', {
+                showPart: val,
+                ...obj
             });
         }
     }

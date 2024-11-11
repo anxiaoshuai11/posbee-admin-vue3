@@ -25,11 +25,22 @@ export function kitchenTicket() {
         order: {
             type: 'order',
             showPart: true,
+            //订单号
             orderSort: true,
+            //取餐码
             ticketNum: true,
+            //订单类型
             orderType: true,
+            //下单渠道
             channel: true,
+            //下单时间
             createTime: true,
+            //服务员（20241104新增）
+            server: true,
+            //桌台（20241104新增）
+            table: true,
+            //顾客人数（20241104新增）
+            customers: true,
 
             size_1_0: 16,
             size_2_0: 23,
@@ -63,6 +74,8 @@ export function kitchenTicket() {
             mealPrice: false,
             note: true,
             partingLine: false,
+            //单品折扣(20241105新增)
+            itemDiscount: false,
             sortList: ['note', 'modifier'],
 
             size_1_0: 16,
@@ -100,6 +113,8 @@ export function kitchenTicket() {
             serviceFee: false,
             deliveryFee: false,
             cardCashPrice: false,
+            //整单折扣(20241105新增)
+            overallDiscount: false,
             size_1_0: 16,
             size_2_0: 20,
 

@@ -13,7 +13,7 @@ export default {
         };
     },
     mounted() {
-        this.initWebSocket();
+        // this.initWebSocket();
     },
     beforeDestroy() {
         clearInterval(this.timmer);

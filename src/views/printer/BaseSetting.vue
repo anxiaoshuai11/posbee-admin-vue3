@@ -79,8 +79,8 @@
                     <v-select v-model="printSpeed" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="speedOptions" :placeholder="$t('printerTone')" :clearable="false" />
                 </b-form-group>
             </b-col>
-            <!--付款方式-->
-            <b-col lg="6" md="6" sm="12" v-if="schemeType && schemeType.value === 4">
+            <!--付款方式/20241105需求: 隐藏不显示-->
+            <b-col lg="6" md="6" sm="12" v-if="false">
                 <div class="d-flex">
                     <label class="font-small-4">{{ $t('paymentMethod') }}</label>
                     <div id="pay-method-tip" class="popover-icon ml-8"></div>
@@ -181,7 +181,7 @@
                         <b-col lg="3" md="3" sm="6">
                             <div style="margin-top: 12px">{{ getName(item.orderChannel) }} {{ $t('order') }}</div>
                         </b-col>
-                        <b-col lg="3" md="3" sm="6">
+                        <b-col lg="5" md="5" sm="6">
                             <v-select
                                 v-model="item.type"
                                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -192,7 +192,7 @@
                                 @input="(val) => printTypeChange(val, item)"
                             />
                         </b-col>
-                        <b-col lg="6" md="6" sm="12" v-if="item.type.value == 0">
+                        <b-col lg="4" md="4" sm="12" v-if="item.type.value == 0">
                             <v-select
                                 v-model="item.copies"
                                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -325,7 +325,7 @@ export default {
             //打印速度
             printSpeed: this.speedOptions[0],
             //付款方式
-            paymentMethod: this.paymentMethodOptions[0],
+            paymentMethod: this.paymentMethodOptions[1],
             //报表的语言配置
             reportLanguageOptions: [
                 { id: 1, code: 'en', name: 'English' },
@@ -381,7 +381,6 @@ export default {
             if (!newVal.id) {
                 return;
             }
-            console.log('newVal===', newVal);
 
             this.language = [];
             this.schemeName = newVal.name;
@@ -558,6 +557,10 @@ export default {
                 let dingStyleIds = this.diningStyle?.map((item) => {
                     return item.value;
                 });
+                //堂食兼容，1和14
+                if (dingStyleIds.includes(1)) {
+                    dingStyleIds.push(14);
+                }
                 let params = {
                     id: this.schemeDetail.id,
                     //就餐方式ids
