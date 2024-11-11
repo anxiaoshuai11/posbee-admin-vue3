@@ -20,14 +20,34 @@
                 </svg>
                 <div v-if="order.showPart" :class="activeFun(order)" @click="selectPartFun('order')">
                     <div class="d-flex justify-content-between align-items-center">
-                        <div :style="setFontSize(order.size_2_0, order)" class="font-weight-bolder">#1</div>
-                        <div :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="font-weight-bolder">DINEIN</div>
+                        <div v-if="order.orderSort" :style="setFontSize(order.size_2_0, order)" class="font-weight-bolder">#1</div>
+                        <div v-if="order.channel" :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="font-weight-bolder">DINEIN</div>
                     </div>
                     <div :style="setFontSize(order.size_1_0, order)" class="d-flex justify-content-between align-items-center">
-                        <div>12/8/2022 7:58:11 AM</div>
-                        <div style="text-align: right">Server: TomTom</div>
+                        <div v-if="order.createTime">12/8/2022 7:58:11 AM</div>
+                        <div v-if="order.server" style="text-align: right">Server: TomTom</div>
+                    </div>
+                    <div v-if="order.table || order.customers">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                        </svg>
+                        <div :style="setFontSize(order.size_2_0, order)" class="font-weight-bolder" style="text-align: center">
+                            <span v-if="order.table && order.customers">
+                                <span v-if="defaultLangId === zh_hans_id">桌台号 - 顾客数:1</span>
+                                <span v-else>TableS2 - Guests:1</span>
+                            </span>
+                            <span v-if="order.table && !order.customers">
+                                <span v-if="defaultLangId === zh_hans_id">桌台号</span>
+                                <span v-else>TableS2</span>
+                            </span>
+                            <span v-if="!order.table && order.customers">
+                                <span v-if="defaultLangId === zh_hans_id">顾客数:1</span>
+                                <span v-else>Guests:1</span>
+                            </span>
+                        </div>
                     </div>
                 </div>
+
                 <svg v-if="orderLineShow" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>

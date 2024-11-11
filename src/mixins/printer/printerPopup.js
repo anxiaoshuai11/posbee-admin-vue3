@@ -287,6 +287,7 @@ export const printerPopup = {
 
             let expenseZhHans = `font-size:${this.fontSizeFun(expense[`size_1_${zh_hans_id}`])}px`;
             let expenseDiy = `font-size:${this.fontSizeFun(expense[`size_1_${expense_diy_id}`])}px`;
+            //就餐方式
             let diningOptionDom = '';
             //底部的就餐方式DOM
             let footerDiningDom = '';
@@ -294,11 +295,17 @@ export const printerPopup = {
             orderTypeList.map((item) => {
                 let fontSize = this.fontSizeFun(order[`size_1_${item.id}`]);
                 diningOptionDom = diningOptionDom + `<span style="font-size:${fontSize}px">${item.label}</span>`;
-                if (config?.printName) {
-                    let size = this.fontSizeFun(config?.printName.size_1_0);
+                if (config?.footer) {
+                    let size = this.fontSizeFun(config?.footer.size_2_0);
                     footerDiningDom = footerDiningDom + `<span style="font-size:${size}px">${item.label}</span>`;
                 }
             });
+            if (!diningOptionDom) {
+                diningOptionDom = `<span style="font-size:${this.fontSizeFun(order[`size_1_${expense_diy_id}`])}px">Delivery</span>`;
+            }
+            if (!footerDiningDom) {
+                footerDiningDom = `<span style="font-size:${this.fontSizeFun(config.footer.size_2_0)}px">Delivery</span>`;
+            }
             //小计
             let subtotal = '';
             let redeem = '';
@@ -573,7 +580,7 @@ export const printerPopup = {
                     {
                         content: [footerDiningDom],
                         fontSize: this.fontSizeFun(config.printName.size_1_0),
-                        bold: 400
+                        bold: 700
                     }
                 ];
             }
@@ -633,7 +640,6 @@ export const printerPopup = {
                     },
                     //就餐方式
                     diningOption: {
-                        //这个地方有点问题
                         content: [diningOptionDom],
                         fontSize: this.fontSizeFun(order[`size_1_${defaultLangId}`]),
                         bold: 400

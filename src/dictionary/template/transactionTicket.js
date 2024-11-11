@@ -26,6 +26,23 @@ export function transactionTicket() {
         order: {
             type: 'order',
             showPart: true,
+            //订单号（20241104新增）
+            orderSort: true,
+            //取餐码（20241104新增）
+            ticketNum: true,
+            //订单类型（20241104新增）
+            orderType: true,
+            //下单渠道（20241104新增）
+            channel: true,
+            //下单时间（20241104新增）
+            createTime: true,
+            //服务员（20241104新增）
+            server: true,
+            //桌台（20241104新增）
+            table: true,
+            //顾客人数（20241104新增）
+            customers: true,
+
             size_1_0: 16,
             size_2_0: 23,
             default_size_1_0: 16,

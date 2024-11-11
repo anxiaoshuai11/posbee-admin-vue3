@@ -12,13 +12,13 @@
                             {{ item.label }}
                         </b-form-checkbox>
                     </div>
-                    <b-form-checkbox v-model="orderShowPart" @change="orderSetFunc">{{ $t('orderInformation') }}</b-form-checkbox>
-                    <!-- <div class="d-flex flex-wrap">
-                        <b-form-checkbox class="mr-40 mb-20" v-model="otherChecked" v-for="(item, index) in merchantOther_1" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
+                    <!--订单信息-->
+                    <b-form-checkbox v-model="orderInfoCheckAll" :indeterminate="orderInfoIndeterminate" @change="orderAllChange">{{ $t('orderInformation') }}</b-form-checkbox>
+                    <div class="d-flex flex-wrap mt-20 mb-12">
+                        <b-form-checkbox class="ml-40 mb-20" v-for="(item, index) in orderInfoOptions" v-model="otherChecked" :value="item.value" :key="index" @change="orderInfoChange">
+                            {{ item.label }}
+                        </b-form-checkbox>
                     </div>
-                    <div class="d-flex flex-wrap">
-                        <b-form-checkbox class="mr-40 mb-20" v-model="otherChecked" v-for="(item, index) in merchantOther_2" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
-                    </div> -->
                     <div class="d-flex align-items-center pt-20">
                         <span class="mr-20">{{ $t('topBlank') }}</span>
                         <v-select
@@ -41,19 +41,18 @@
 <script>
 import { mapState } from 'vuex';
 import CollapseHeader from '../components/CollapseHeader';
-import { storeInfoOptions, merchantOther_1, merchantOther_2, blankOptions } from '@/dictionary/printer';
+import { storeInfoOptions, orderInfoOptions, blankOptions } from '@/dictionary/printer';
 export default {
     components: {
         CollapseHeader
     },
     data() {
         this.storeInfoOptions = storeInfoOptions;
-        this.merchantOther_1 = merchantOther_1;
-        this.merchantOther_2 = merchantOther_2;
+        this.orderInfoOptions = orderInfoOptions;
         this.blankOptions = blankOptions;
         //全部
         this.merchantChecked = storeInfoOptions.map((item) => item.value);
-        this.merchantOtherChecked = [...merchantOther_1.map((item) => item.value), ...merchantOther_2.map((item) => item.value)];
+        this.orderInfoChecked = orderInfoOptions.map((item) => item.value);
         return {
             //门店信息
             storeInfo: [],
@@ -62,8 +61,7 @@ export default {
             //顶部留白
             topBlank: this.blankOptions[0],
             contraction: true,
-            defaultVisible: true,
-            orderShowPart: true
+            defaultVisible: true
         };
     },
     computed: {
@@ -82,12 +80,27 @@ export default {
         indeterminate() {
             const { storeInfo, storeInfoOptions } = this;
             return Boolean(storeInfo.length && storeInfo.length < storeInfoOptions.length);
+        },
+        orderInfoCheckAll: {
+            get() {
+                const { otherChecked, orderInfoOptions } = this;
+                return otherChecked.length === orderInfoOptions.length;
+            },
+            set(val) {
+                if (val) {
+                    this.otherChecked = this.orderInfoChecked;
+                }
+            }
+        },
+        orderInfoIndeterminate() {
+            const { otherChecked, orderInfoOptions } = this;
+            return Boolean(otherChecked.length && otherChecked.length < orderInfoOptions.length);
         }
     },
     watch: {
         otherChecked(newVal) {
             let obj = {};
-            this.merchantOtherChecked.map((key) => {
+            this.orderInfoChecked.map((key) => {
                 obj[key] = newVal.includes(key);
             });
             this.$bus.$emit('updateTicketConfig', 'order', {
@@ -100,7 +113,7 @@ export default {
                 //没有数据时使用默认数据
                 if (newVal.type === 1) {
                     this.storeInfo = this.merchantChecked;
-                    this.otherChecked = this.merchantOtherChecked;
+                    this.otherChecked = this.orderInfoChecked;
                 } else if (newVal.type === 2) {
                     this.storeInfo = [];
                     this.otherChecked = ['orderSort', 'orderType', 'ticketNum', 'createTime'];
@@ -128,7 +141,6 @@ export default {
                     }
                 }
                 this.otherChecked = check;
-                this.orderShowPart = ticketConfig.order.showPart;
             }
             //全部不勾选默认折叠
             if (!this.storeInfo.length && !this.otherChecked?.length) {
@@ -163,14 +175,35 @@ export default {
                 mobile: val.includes('mobile')
             });
         },
+        orderInfoChange(val) {
+            this.$bus.$emit('updateTicketConfig', 'order', {
+                showPart: val.length !== 0,
+                orderSort: val.includes('orderSort'),
+                ticketNum: val.includes('ticketNum'),
+                orderType: val.includes('orderType'),
+                channel: val.includes('channel'),
+                createTime: val.includes('createTime'),
+                server: val.includes('server'),
+                table: val.includes('table'),
+                customers: val.includes('customers')
+            });
+        },
         topBlankFun(val) {
             this.$bus.$emit('updateTicketConfig', 'merchant', {
                 topBlank: val.value
             });
         },
-        orderSetFunc() {
+        orderAllChange(val) {
+            if (!val) {
+                this.otherChecked = [];
+            }
+            let obj = {};
+            this.orderInfoChecked.map((key) => {
+                obj[key] = val;
+            });
             this.$bus.$emit('updateTicketConfig', 'order', {
-                showPart: this.orderShowPart
+                showPart: val,
+                ...obj
             });
         }
     }

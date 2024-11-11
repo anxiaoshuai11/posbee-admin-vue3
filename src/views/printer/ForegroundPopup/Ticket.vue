@@ -23,54 +23,65 @@
                 <div class="canvas--order" :class="activeFun(order)" v-if="order.showPart" @click="selectPartFun('order')">
                     <div class="canvas--order--daneIn" v-show="orderMsgType == 1">
                         <div class="canvas--order--flex">
-                            <div :style="setFontSize(order.size_2_0, order)" class="bold">#1</div>
-                            <div :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="bold">DINEIN</div>
+                            <div v-if="order.orderSort" :style="setFontSize(order.size_2_0, order)" class="font-weight-bold">#1</div>
+                            <div :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="font-weight-bold" v-if="order.channel">DINEIN</div>
                         </div>
                         <div :style="setFontSize(order.size_1_0, order)" class="canvas--order--flex">
-                            <div>12/8/2022 7:58:11 AM</div>
-                            <div>Server: TomTom</div>
+                            <div v-if="order.createTime">12/8/2022 7:58:11 AM</div>
+                            <div v-if="order.server">Server: TomTom</div>
                         </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <svg v-if="order.table || order.customers" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                         </svg>
-                        <div :style="setFontSize(order.size_2_0, order)" class="bold" style="text-align: center">
-                            <span v-if="defaultLangId === zh_hans_id">桌台号 - 顾客数</span>
-                            <span v-else>TableS2 - Guests</span>
-                            <span>:1</span>
+                        <div :style="setFontSize(order.size_2_0, order)" class="font-weight-bold" style="text-align: center" v-if="order.table || order.customers">
+                            <span v-if="order.table && order.customers">
+                                <span v-if="defaultLangId === zh_hans_id">桌台号 - 顾客数:1</span>
+                                <span v-else>TableS2 - Guests:1</span>
+                            </span>
+                            <span v-if="order.table && !order.customers">
+                                <span v-if="defaultLangId === zh_hans_id">桌台号</span>
+                                <span v-else>TableS2</span>
+                            </span>
+                            <span v-if="!order.table && order.customers">
+                                <span v-if="defaultLangId === zh_hans_id">顾客数:1</span>
+                                <span v-else>Guests:1</span>
+                            </span>
                         </div>
                     </div>
                     <div class="canvas--order--online" v-show="orderMsgType == 2">
                         <div class="canvas--order--flex">
-                            <div :style="setFontSize(order.size_2_0, order)" class="bold">#1</div>
-                            <div v-if="defaultLangId === zh_hans_id" :style="setFontSize(order[`size_2_${zh_hans_id}`], order)" class="bold">在线点餐</div>
-                            <div v-else :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="bold">Online</div>
+                            <div v-if="order.orderSort" :style="setFontSize(order.size_2_0, order)" class="font-weight-bold">#1</div>
+                            <div v-if="order.orderType">
+                                <div v-if="defaultLangId === zh_hans_id" :style="setFontSize(order[`size_2_${zh_hans_id}`], order)" class="font-weight-bold">在线点餐</div>
+                                <div v-else :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="font-weight-bold">Online</div>
+                            </div>
                         </div>
                         <div class="canvas--order--flex">
-                            <div>
+                            <div v-if="order.channel">
                                 <span v-if="orderTypeList.length">
                                     <span v-for="(item, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_1_${item.id}`], order)">{{ item.label }}</span>
                                 </span>
-                                <span v-else :style="setFontSize(order[`size_2_${expense_diy_id}`], order)">Delivery</span>
+                                <span v-else :style="setFontSize(order[`size_1_${expense_diy_id}`], order)">Delivery</span>
                             </div>
-                            <div :style="setFontSize(order.size_2_0, order)" class="bold">P0001</div>
+                            <div v-if="order.ticketNum" :style="setFontSize(order.size_2_0, order)" class="font-weight-bold">P0001</div>
                         </div>
-                        <div :style="setFontSize(order.size_1_0, order)">12/8/2022 7:58:11 AM</div>
+                        <div v-if="order.createTime" :style="setFontSize(order.size_1_0, order)">12/8/2022 7:58:11 AM</div>
                     </div>
                     <div class="canvas--order--delivery" v-show="orderMsgType == 3">
                         <div class="canvas--order--flex">
-                            <div :style="setFontSize(order.size_2_0, order)" class="bold">#1</div>
-                            <div :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="bold">UberEats</div>
+                            <div :style="setFontSize(order.size_2_0, order)" class="font-weight-bold" v-if="order.orderSort">#1</div>
+                            <div :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="font-weight-bold" v-if="order.orderType">UberEats</div>
                         </div>
                         <div class="canvas--order--flex">
-                            <div :style="setFontSize(order[`size_1_0`], order)">
+                            <div v-if="order.channel">
                                 <span v-if="orderTypeList.length">
                                     <span v-for="(item, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_1_${item.id}`], order)">{{ item.label }}</span>
                                 </span>
-                                <span v-else>Delivery</span>
+                                <span v-else :style="setFontSize(order[`size_1_${expense_diy_id}`], order)">Delivery</span>
                             </div>
-                            <div :style="setFontSize(order.size_2_0, order)" class="bold">U032321</div>
+                            <div :style="setFontSize(order.size_2_0, order)" class="font-weight-bold" v-if="order.ticketNum">U032321</div>
                         </div>
-                        <div :style="setFontSize(order.size_1_0, order)">12/8/2022 7:58:11 AM</div>
+                        <div :style="setFontSize(order.size_1_0, order)" v-if="order.createTime">12/8/2022 7:58:11 AM</div>
                     </div>
                 </div>
                 <svg v-if="order.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
@@ -81,7 +92,7 @@
                         <span v-if="defaultLangId === zh_hans_id">顾客取餐时间</span>
                         <span v-else>Customer PickUp Time</span>
                     </div>
-                    <div class="canvas--userInfo-text bold-text" v-show="user.mealPickupTime" :style="setFontSize(user.size_2_0, user)">12/8/24 7:58 PM</div>
+                    <div class="canvas--userInfo-text font-weight-bold" v-show="user.mealPickupTime" :style="setFontSize(user.size_2_0, user)">12/8/24 7:58 PM</div>
                     <div class="canvas--userInfo-text" v-show="user.userName" :style="setFontSize(user.size_1_0, user)">
                         Chance Smith
                         <span v-show="orderMsgType == 3">(Customer Note)</span>
@@ -153,7 +164,7 @@
                         <div v-for="name in ticketConfig.meal.sortList" :key="name">
                             <div v-if="name === 'note' && meal.note" class="modifier-wrapper">
                                 <div class="quantity" v-show="meal.quantity"></div>
-                                <div class="note bold-text" :class="activeFun({ type: 'meal.note' })" @click.stop="selectPartFun('meal.note')" :style="setFontSize(meal.note_size, meal)">
+                                <div class="note font-weight-bold" :class="activeFun({ type: 'meal.note' })" @click.stop="selectPartFun('meal.note')" :style="setFontSize(meal.note_size, meal)">
                                     Note：no spice
                                 </div>
                             </div>
@@ -227,6 +238,17 @@
                     <div class="canvas--expense--item" v-show="expense.tax">
                         <div :style="setFontSize(expense[`size_1_${en_id}`])">{{ orderMsgType == 2 ? 'Tax1(8%)' : defaultLangId === zh_hans_id ? '税' : 'Tax' }}</div>
                         <div class="text-right" :style="setFontSize(expense.size_1_0, expense)">$1.68</div>
+                    </div>
+                    <div class="canvas--expense--item" v-show="expense.overallDiscount">
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`], expense)">折扣</span>
+                            <span v-if="english || diy" :style="setFontSize(expense[`size_1_${expense_diy_id}`], expense)">Discount</span>
+                        </div>
+                        <div v-else>
+                            <span v-if="english || diy" :style="setFontSize(expense[`size_1_${expense_diy_id}`], expense)">Discount</span>
+                            <span v-if="zhHans" :style="setFontSize(expense[`size_1_${zh_hans_id}`], expense)">折扣</span>
+                        </div>
+                        <div class="text-right" :style="setFontSize(expense.size_1_0, expense)">$1.20</div>
                     </div>
                     <div class="canvas--expense--item" v-show="expense.tip">
                         <div v-if="defaultLangCode === 'zh_hans'">
@@ -323,7 +345,7 @@
                                 <span v-if="defaultLangId === zh_hans_id" :style="setFontSize(expense[`size_2_${zh_hans_id}`], expense)">刷卡价</span>
                                 <span v-else :style="setFontSize(expense[`size_2_${expense_diy_id}`], expense)">Card Price</span>
                             </div>
-                            <div class="bold-text" :style="setFontSize(expense.size_2_0, expense)">$42.20</div>
+                            <div class="font-weight-bold" :style="setFontSize(expense.size_2_0, expense)">$42.20</div>
                         </div>
                         <div>/</div>
                         <div class="itemWrp">
@@ -331,7 +353,7 @@
                                 <span v-if="defaultLangId === zh_hans_id" :style="setFontSize(expense[`size_2_${zh_hans_id}`], expense)">现金价</span>
                                 <span v-else :style="setFontSize(expense[`size_2_${expense_diy_id}`], expense)">Cash Price</span>
                             </div>
-                            <div class="bold-text" :style="setFontSize(expense.size_2_0, expense)">$42.20</div>
+                            <div class="font-weight-bold" :style="setFontSize(expense.size_2_0, expense)">$42.20</div>
                         </div>
                     </div>
                     <div v-if="expense.showPart && expense.cardCashPrice && orderMsgType == 2">============================================</div>
@@ -588,9 +610,6 @@ export default {
             justify-content: space-between;
             align-items: center;
         }
-        .bold {
-            font-weight: bold;
-        }
     }
 
     &--userInfo {
@@ -770,10 +789,6 @@ export default {
             text-align: center;
             border: 2px solid #fafafa;
         }
-    }
-
-    .bold-text {
-        font-weight: bold;
     }
 
     .sortable-chosen {
