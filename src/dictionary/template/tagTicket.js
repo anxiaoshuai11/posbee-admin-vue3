@@ -95,7 +95,9 @@ export function tagTicket() {
             lineSpacing: 1,
             defaultSampleText: 'No ice, Low Sugar, No Bitter',
             bold: 400,
-            languageIds: []
+            languageIds: [],
+            //每个项目一行
+            isLineShow: false
         },
         orderNote: {
             type: 'orderNote',

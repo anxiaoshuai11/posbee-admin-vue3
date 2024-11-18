@@ -1,6 +1,7 @@
 <template>
     <div class="ticket" @click.stop>
-        <div class="canvas cursor-pointer" :style="canvasStyle">
+        <div id="label-canvas" class="canvas cursor-pointer" :style="canvasStyle">
+            <div class="exceed-line" v-show="exceedLineShow"></div>
             <div class="d-flex justify-content-between">
                 <div class="border-line d-flex align-items-center" :style="setFontSize(ticketConfig.merchantName.size_1_0, ticketConfig.merchantName)" :class="activeFun(ticketConfig.merchantName)">
                     <span v-show="ticketConfig.merchantName.showPart" @click="selectPartFun(ticketConfig.merchantName)">{{ merchantDetail.merchantName }}</span>
@@ -23,6 +24,15 @@
                 @click="selectPartFun(ticketConfig.userInfo)"
             >
                 {{ userInfoSampleText }}
+            </div>
+            <div
+                :style="setFontSize(ticketConfig.orderNote.size_1_0, ticketConfig.orderNote)"
+                v-if="ticketConfig.orderNote.showPart"
+                class="border-line"
+                :class="activeFun(ticketConfig.orderNote)"
+                @click="selectPartFun(ticketConfig.orderNote)"
+            >
+                备注: {{ ticketConfig.orderNote.sampleText }}
             </div>
             <div class="d-flex align-items-center">
                 <div
@@ -72,21 +82,20 @@
                     {{ item.sampleText || '' }}
                 </span>
             </div>
-            <div v-if="ticketConfig.modifier.showPart" class="border-line ellipsis-text" :style="modifierStyle" :class="activeFun(ticketConfig.modifier)" @click="selectPartFun(ticketConfig.modifier)">
-                <span v-if="showBrackets(ticketConfig.modifier.languageIds)">[</span>
-                <span v-for="item in ticketConfig.modifier.languageIds" :key="item.id" :style="setFontSize(ticketConfig.modifier[`size_1_${item.id}`], ticketConfig.modifier)">
-                    {{ item.sampleText || '' }}
-                </span>
-                <span v-if="showBrackets(ticketConfig.modifier.languageIds)">]</span>
-            </div>
-            <div
-                :style="setFontSize(ticketConfig.orderNote.size_1_0, ticketConfig.orderNote)"
-                v-if="ticketConfig.orderNote.showPart"
-                class="border-line"
-                :class="activeFun(ticketConfig.orderNote)"
-                @click="selectPartFun(ticketConfig.orderNote)"
-            >
-                备注: {{ ticketConfig.orderNote.sampleText }}
+            <div v-if="ticketConfig.modifier.showPart" class="border-line" :style="modifierStyle" :class="activeFun(ticketConfig.modifier)" @click="selectPartFun(ticketConfig.modifier)">
+                <div v-if="!ticketConfig.modifier.isLineShow">
+                    <span v-if="showBrackets(ticketConfig.modifier.languageIds)">[</span>
+                    <span v-for="item in isLineShowList" :key="item.id" :style="setFontSize(ticketConfig.modifier[`size_1_${item.id}`], ticketConfig.modifier)">
+                        {{ item.modifierText }}
+                    </span>
+                    <span v-if="showBrackets(ticketConfig.modifier.languageIds)">]</span>
+                </div>
+                <!--每项一行-->
+                <div v-if="ticketConfig.modifier.isLineShow">
+                    <div v-for="item in isLineShowList" :key="item.id" :style="setFontSize(ticketConfig.modifier[`size_1_${item.id}`], ticketConfig.modifier)">
+                        {{ item.modifierText }}
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -105,7 +114,11 @@ export default {
         return {
             ticketConfig: tagTicket(),
             curPart: null,
-            canvasStyle: ''
+            canvasStyle: '',
+            //每个选项一行
+            isLineShowList: [],
+            //显示超出线
+            exceedLineShow: false
         };
     },
     computed: {
@@ -182,13 +195,61 @@ export default {
         //滑块
         this.$bus.$on('tagSliderChange', this.tagSliderChange);
         this.$bus.$on('tagCanvasStyle', this.tagCanvasStyle);
+        this.$bus.$on('modifierInputBlur', this.modifierInputBlur);
+    },
+    mounted() {
+        this.mutationObserver();
     },
     beforeDestroy() {
         this.$bus.$off('tagTicketConfigUpdate');
         this.$bus.$off('tagSliderChange', this.tagSliderChange);
         this.$bus.$off('tagCanvasStyle', this.tagCanvasStyle);
+        this.$bus.$off('modifierInputBlur', this.modifierInputBlur);
     },
     methods: {
+        //canvas的高度监听
+        mutationObserver() {
+            const targetElement = document.getElementById('label-canvas');
+            const mutationObserver = new MutationObserver(() => {
+                this.exceedLineShow = targetElement.offsetHeight > 330;
+            });
+            // 开始观察目标元素
+            mutationObserver.observe(targetElement, { childList: true, subtree: true });
+        },
+
+        //口味加料输入框失去焦点
+        modifierInputBlur() {
+            //口味加料每项一行
+            let modifier = JSON.parse(JSON.stringify(this.ticketConfig.modifier));
+            let languageIds = modifier.languageIds?.filter((item) => item.sampleText);
+            //根据逗号拆分是否有多个口味加料
+            languageIds.map((item) => {
+                //先根据，拆分，再根据,
+                let splitList = item.sampleText?.includes('，') ? item.sampleText?.split('，') : item.sampleText?.split(',');
+                item.sampleList = splitList?.map((name) => {
+                    return {
+                        ...item,
+                        langSampleName: name
+                    };
+                });
+            });
+            const longestSampleList = languageIds.reduce((longest, current) => {
+                return current.sampleList.length > longest.sampleList.length ? current : longest;
+            });
+            this.isLineShowList = longestSampleList.sampleList.map((item, index) => {
+                let list = languageIds
+                    .map((obj) => {
+                        return obj.sampleList[index]?.langSampleName;
+                    })
+                    .filter((name) => name);
+                //多个语言用逗号隔开
+                let modifierText = list?.length > 1 ? list.join(',') : list.join('');
+                return {
+                    ...item,
+                    modifierText: modifierText + ';'
+                };
+            });
+        },
         tagCanvasStyle(val) {
             this.canvasStyle = `top: ${val.upperOffset}px; left: ${val.leftOffset}px;`;
         },
@@ -249,7 +310,6 @@ export default {
                             configPart?.languageIds?.map((item) => {
                                 if (item.id === val.language?.id) {
                                     this.$set(this.ticketConfig[type], `size_1_${item.id}`, configPart[`default_size_1_${item.id}`] * changeVal);
-                                    console.log('=val.language?.id==', this.ticketConfig[type]);
                                 }
                             });
                         }
@@ -319,6 +379,17 @@ export default {
     font-family: DIN-Regular;
     color: #333333;
     position: relative;
+    .exceed-line {
+        width: 480px;
+        border-bottom: 2px solid transparent;
+        background-image: linear-gradient(to right, #c7372a 50%, transparent 50%);
+        /* 8px 控制点宽度，2px 控制线的高度 */
+        background-size: 18px 2px;
+        position: absolute;
+        left: 50%;
+        top: 328px;
+        transform: translateX(-50%);
+    }
     .border-line {
         border: 2px solid #fafafa;
     }

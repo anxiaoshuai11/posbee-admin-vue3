@@ -131,23 +131,26 @@
                         </div>
                     </div>
                     <div class="check-card d-flex align-items-start" ref="modifierRef">
-                        <div class="d-flex align-items-center">
+                        <div class="d-flex">
+                            <b-form-checkbox class="w-184 mt-12" value="modifier" v-model="modifier.checked">{{ $t('flavorAdditions') }}</b-form-checkbox>
                             <div>
-                                <b-form-checkbox class="w-184" value="modifier" v-model="modifier.checked">{{ $t('flavorAdditions') }}</b-form-checkbox>
+                                <validation-provider ref="modifierFromRef" #default="{ errors }" :name="$t('language')" rules="selectRequired">
+                                    <v-select
+                                        class="w-280 mr-20"
+                                        style="background-color: #ffffff"
+                                        v-model="modifier.languageIds"
+                                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
+                                        label="name"
+                                        :options="JSON.parse(JSON.stringify(languageList))"
+                                        :clearable="false"
+                                        multiple
+                                    />
+                                    <small class="text-danger">{{ errors[0] }}</small>
+                                </validation-provider>
+                                <div class="mt-12">
+                                    <b-form-checkbox value="isLineShow" v-model="modifier.isLineShow">{{ $t('oneOptionPerLine') }}</b-form-checkbox>
+                                </div>
                             </div>
-                            <validation-provider ref="modifierFromRef" #default="{ errors }" :name="$t('language')" rules="selectRequired">
-                                <v-select
-                                    class="w-280 mr-20"
-                                    style="background-color: #ffffff"
-                                    v-model="modifier.languageIds"
-                                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                                    label="name"
-                                    :options="JSON.parse(JSON.stringify(languageList))"
-                                    :clearable="false"
-                                    multiple
-                                />
-                                <small class="text-danger">{{ errors[0] }}</small>
-                            </validation-provider>
                         </div>
                         <div>
                             <div v-for="(item, index) in modifier.languageIds" :class="index > 0 ? 'mt-20' : ''" :key="item.id" class="w-100 d-flex align-items-center">
@@ -224,7 +227,9 @@ export default {
             },
             modifier: {
                 checked: ['modifier'],
-                languageIds: []
+                languageIds: [],
+                //每个选项一行
+                isLineShow: []
             },
             orderNote: {
                 checked: ['orderNote'],
@@ -293,9 +298,13 @@ export default {
                             this[key].checked = [];
                         }
                     }
+                    //用户信息的显示规则
                     let rule = ticketConfig.userInfo.rule;
                     if (rule) {
                         this.userInfo.rule = this.userInfoRuleOptions?.find((item) => item.value === rule.value);
+                    }
+                    if (key === 'modifier' && ticketConfig[key]?.isLineShow) {
+                        this.modifier.isLineShow = ['isLineShow'];
                     }
                 }
             },
@@ -371,8 +380,13 @@ export default {
                 this.$bus.$emit('tagTicketConfigUpdate', {
                     type: 'modifier',
                     showPart: newVal.checked.length === 1,
-                    languageIds: newVal.languageIds
+                    languageIds: newVal.languageIds,
+                    isLineShow: newVal.isLineShow.length === 1
                 });
+                clearTimeout(this.modifierInputBlurTimeOut);
+                this.modifierInputBlurTimeOut = setTimeout(() => {
+                    this.$bus.$emit('modifierInputBlur');
+                }, 1200);
             },
             deep: true
         },

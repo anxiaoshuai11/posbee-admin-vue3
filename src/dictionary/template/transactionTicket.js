@@ -97,8 +97,8 @@ export function transactionTicket() {
             merchantCopy: true,
             customerCopy: true,
             //底部文案
-            bottomText: true,
-            bottomTextInstructions: 'I AGREE TO PAY THE ABOVE TOTAL AMOUNT ACCORDING TO CARD ISSUER AGREEMENT.',
+            bottomText: false,
+            bottomTextInstructions: '',
             //交易类型
             tradingType: true,
             printerTime: true,

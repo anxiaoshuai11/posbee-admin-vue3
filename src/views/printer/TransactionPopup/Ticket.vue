@@ -51,8 +51,8 @@
                 <svg v-if="orderLineShow" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
-                <div v-if="tranId.showPart || tranTime.showPart || tranPayMethod.showPart">
-                    <div class="d-flex justify-content-between" v-if="tranId.showPart" :class="activeFun(tranId)" @click="selectPartFun('tranId')">
+                <div v-if="tranId.showPart || tranTime.showPart || tranPayMethod.showPart" :class="activeFun(tranId)" @click="selectPartFun('tranId')">
+                    <div class="d-flex justify-content-between" v-if="tranId.showPart">
                         <div v-if="defaultLangCode === 'zh_hans'">
                             <span v-if="zhHans" :style="setFontSize(tranId[`size_1_${zh_hans_id}`], tranId)">交易ID</span>
                             <span v-if="english || diy" :style="setFontSize(tranId[`size_1_${expense_diy_id}`], tranId)">AID</span>
@@ -63,7 +63,7 @@
                         </div>
                         <div :style="setFontSize(tranId.size_1_0, tranId)">A000000031010</div>
                     </div>
-                    <div class="d-flex justify-content-between" v-if="tranTime.showPart" :class="activeFun(tranTime)" @click="selectPartFun('tranTime')">
+                    <div class="d-flex justify-content-between" v-if="tranTime.showPart">
                         <div v-if="defaultLangCode === 'zh_hans'">
                             <span v-if="zhHans" :style="setFontSize(tranTime[`size_1_${zh_hans_id}`], tranTime)">交易时间</span>
                             <span v-if="english || diy" :style="setFontSize(tranTime[`size_1_${expense_diy_id}`], tranTime)">Trans Time</span>
@@ -74,7 +74,7 @@
                         </div>
                         <div :style="setFontSize(tranTime.size_1_0, tranTime)">09/25/2024 10:37 AM</div>
                     </div>
-                    <div class="d-flex justify-content-between" v-if="tranPayMethod.showPart" :class="activeFun(tranPayMethod)" @click="selectPartFun('tranPayMethod')">
+                    <div class="d-flex justify-content-between" v-if="tranPayMethod.showPart">
                         <div v-if="defaultLangCode === 'zh_hans'">
                             <span v-if="zhHans" :style="setFontSize(tranPayMethod[`size_1_${zh_hans_id}`], tranPayMethod)">支付方式</span>
                             <span v-if="english || diy" :style="setFontSize(tranPayMethod[`size_1_${expense_diy_id}`], tranPayMethod)">Payment Method</span>
@@ -145,48 +145,54 @@
                 <svg v-if="!tipInfo.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
-                <div class="tips-wrp" v-if="tipInfo.showPart" :class="activeFun(tipInfo)" @click="selectPartFun('tipInfo')">
-                    <div class="label" :style="setFontSize(tipInfo.size_1_0, tipInfo)">ADD TIPS</div>
-                    <div>
-                        <div class="d-flex justify-content-center" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
-                            <div class="w-50 pr-8 d-flex justify-content-end align-items-center">
-                                <div class="check-wrp"></div>
-                                <div>18% Tip: $20</div>
-                            </div>
-                            <div class="w-50 pl-8">Total: $60.00</div>
-                        </div>
-                        <div class="d-flex justify-content-center" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
-                            <div class="w-50 pr-8 d-flex justify-content-end align-items-center">
-                                <div class="check-wrp"></div>
-                                <div>20% Tip: $26</div>
-                            </div>
-                            <div class="w-50 pl-8">Total: $66.00</div>
-                        </div>
-                        <div class="d-flex justify-content-center" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
-                            <div class="w-50 pr-8 d-flex justify-content-end align-items-center">
-                                <div class="check-active">√</div>
-                                <div>22% Tip: $30</div>
-                            </div>
-                            <div class="w-50 pl-8">Total: $70.00</div>
-                        </div>
-                        <div class="d-flex justify-content-center mb-20">
-                            <div class="w-50 pr-8 d-flex flex-column align-items-end" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
-                                <div class="d-flex align-items-center">
+                <div v-if="tipInfo.showPart" :class="activeFun(tipInfo)" @click="selectPartFun('tipInfo')">
+                    <div class="tips-wrp">
+                        <div class="label" :style="setFontSize(tipInfo.size_1_0, tipInfo)">ADD TIPS</div>
+                        <div>
+                            <div class="d-flex justify-content-center" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
+                                <div class="w-50 pr-8 d-flex justify-content-end align-items-center">
                                     <div class="check-wrp"></div>
-                                    <div>___________</div>
+                                    <div>18% Tip: $20</div>
                                 </div>
-                                <div class="font-weight-bolder pr-32">TIPS</div>
+                                <div class="w-50 pl-8">Total: $60.00</div>
                             </div>
-                            <div class="w-50 pl-8 d-flex flex-column" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
-                                <div>__________</div>
-                                <div class="font-weight-bolder pl-20">TOTAL</div>
+                            <div class="d-flex justify-content-center" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
+                                <div class="w-50 pr-8 d-flex justify-content-end align-items-center">
+                                    <div class="check-wrp"></div>
+                                    <div>20% Tip: $26</div>
+                                </div>
+                                <div class="w-50 pl-8">Total: $66.00</div>
+                            </div>
+                            <div class="d-flex justify-content-center" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
+                                <div class="w-50 pr-8 d-flex justify-content-end align-items-center">
+                                    <div class="check-wrp"></div>
+                                    <div>22% Tip: $30</div>
+                                </div>
+                                <div class="w-50 pl-8">Total: $70.00</div>
+                            </div>
+                            <div class="d-flex justify-content-center mb-20">
+                                <div class="w-50 pr-8 d-flex flex-column align-items-end" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
+                                    <div class="d-flex align-items-center">
+                                        <div class="check-wrp"></div>
+                                        <div>___________</div>
+                                    </div>
+                                    <div class="font-weight-bolder pr-32">TIPS</div>
+                                </div>
+                                <div class="w-50 pl-8 d-flex flex-column" :style="setFontSize(tipInfo.size_1_0, tipInfo)">
+                                    <div>__________</div>
+                                    <div class="font-weight-bolder pl-20">TOTAL</div>
+                                </div>
                             </div>
                         </div>
                     </div>
+                    <div class="w-100 d-flex justify-content-center mb-28" v-if="tipInfo.showPart">
+                        <span class="font-weight-bolder mt-24">X:____________________________</span>
+                    </div>
+                    <div class="w-100 text-center mb-28" :style="setFontSize(tipInfo.size_1_0, tipInfo)" v-if="tipInfo.showPart">
+                        I AGREE TO PAY THE ABOVE TOTAL AMOUNT ACCORDING TO CARD ISSUER AGREEMENT.
+                    </div>
                 </div>
-                <div class="w-100 d-flex justify-content-center mb-28" v-if="tipInfo.showPart">
-                    <span class="font-weight-bolder mt-24">X:____________________________</span>
-                </div>
+
                 <div class="footer-wrp" :class="activeFun(footer)" @click="selectPartFun('footer')">
                     <div class="instructions" :style="setFontSize(footer.size_1_0, footer)" v-show="footer.bottomText">
                         {{ footer.bottomTextInstructions }}
@@ -336,6 +342,11 @@ export default {
         lineSpacing(newVal) {
             if (this.curPart?.type) {
                 this.$set(this.ticketConfig[this.curPart.type], 'lineSpacing', newVal);
+                //设置滑块的值(tranId跟tranTime,tranPayMethod是同步的)
+                if (this.curPart.type === 'tranId') {
+                    this.$set(this.ticketConfig.tranTime, 'lineSpacing', newVal);
+                    this.$set(this.ticketConfig.tranPayMethod, 'lineSpacing', newVal);
+                }
             }
         }
     },
@@ -435,6 +446,13 @@ export default {
             if (curPart) {
                 //设置滑块的值
                 this.$set(this.ticketConfig[curPart.type], `slider_${this.language.id}`, val);
+                if (curPart.type === 'tranId') {
+                    //设置滑块的值(tranId跟tranTime,tranPayMethod是同步的)
+                    this.$set(this.ticketConfig.tranTime, `slider_${this.language.id}`, val);
+                    this.partSizeChange(val, changeVal, this.ticketConfig.tranTime);
+                    this.$set(this.ticketConfig.tranPayMethod, `slider_${this.language.id}`, val);
+                    this.partSizeChange(val, changeVal, this.ticketConfig.tranPayMethod);
+                }
                 this.partSizeChange(val, changeVal);
             } else {
                 this.ticketConfig.other.slider_all = val;

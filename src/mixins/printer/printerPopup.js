@@ -123,7 +123,8 @@ export const printerPopup = {
         tagTemplate(baseSet, config) {
             let orderTypeDom = '';
             let mealNameDom = '';
-            let modifierDom = '';
+            let orderChannelSampleText = '';
+
             config.orderType?.languageIds?.map((item) => {
                 let fontSize = this.fontSizeFun(config.orderType[`size_1_${item.id}`]);
                 orderTypeDom = orderTypeDom + `<span style="font-size: ${fontSize}px;">${item.sampleText}</span>`;
@@ -132,12 +133,35 @@ export const printerPopup = {
                 let fontSize = this.fontSizeFun(config.mealName[`size_1_${item.id}`]);
                 mealNameDom = mealNameDom + `<span style="font-size: ${fontSize}px;">${item.sampleText}</span>`;
             });
-            config.modifier?.languageIds?.map((item) => {
-                let fontSize = this.fontSizeFun(config.modifier[`size_1_${item.id}`]);
-                modifierDom = modifierDom + `<span style="font-size: ${fontSize}px;">${item.sampleText}</span>`;
-            });
-            modifierDom = modifierDom ? `[${modifierDom}]` : '';
-            let orderChannelSampleText = config.orderChannel.sampleText ? `[${config.orderChannel.sampleText}]` : '';
+
+            //口味加料
+            let modifierContentList = [];
+            if (config.modifier?.isLineShow && this.$refs['Ticket']?.isLineShowList) {
+                //口味加料每个项目一行
+                this.$refs['Ticket']?.isLineShowList?.map((item) => {
+                    modifierContentList.push({
+                        content: [item.modifierText],
+                        fontSize: this.fontSizeFun(config.modifier[`size_1_${item.id}`]),
+                        bold: config.modifier.bold,
+                        child: []
+                    });
+                });
+            } else {
+                let modifierDom = '';
+                this.$refs['Ticket']?.isLineShowList?.map((item) => {
+                    let fontSize = this.fontSizeFun(config.modifier[`size_1_${item.id}`]);
+                    modifierDom = modifierDom + `<span style="font-size: ${fontSize}px;">${item.modifierText}</span>`;
+                });
+                modifierContentList.push({
+                    content: [modifierDom],
+                    fontSize: this.fontSizeFun(config.modifier.size_1_0),
+                    bold: config.modifier.bold,
+                    child: []
+                });
+            }
+            //就餐方式
+            orderChannelSampleText = config.orderChannel.sampleText ? `[${config.orderChannel.sampleText}]` : '';
+
             return {
                 merchantNameInfo: {
                     block: {
@@ -247,14 +271,7 @@ export const printerPopup = {
                     block: {
                         lineSpace: config.modifier.lineSpacing
                     },
-                    contentList: [
-                        {
-                            content: [modifierDom],
-                            fontSize: this.fontSizeFun(config.modifier.size_1_0),
-                            bold: config.modifier.bold,
-                            child: []
-                        }
-                    ]
+                    contentList: modifierContentList
                 },
                 orderNoteInfo: {
                     block: {

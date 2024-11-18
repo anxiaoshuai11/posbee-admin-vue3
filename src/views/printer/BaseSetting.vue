@@ -52,7 +52,7 @@
                 </b-form-group>
             </b-col>
             <b-col lg="6" md="6" sm="12" v-if="schemeType && ![1, 5].includes(schemeType.value)">
-                <b-form-group :label="$t('printNumberCopies')">
+                <b-form-group :label="printNumberCopiesText">
                     <v-select v-model="copies" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="copiesOption" :placeholder="$t('printNumberCopies')" :clearable="false" />
                 </b-form-group>
             </b-col>
@@ -181,7 +181,7 @@
                         <b-col lg="3" md="3" sm="6">
                             <div style="margin-top: 12px">{{ getName(item.orderChannel) }} {{ $t('order') }}</div>
                         </b-col>
-                        <b-col lg="5" md="5" sm="6">
+                        <b-col lg="5" md="5" sm="6" v-if="false">
                             <v-select
                                 v-model="item.type"
                                 :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
@@ -209,6 +209,20 @@
                 <b-form-group :label="$t('printingMethod')">
                     <v-select v-model="printMethodObj" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="printMethodOption" :clearable="false" />
                 </b-form-group>
+            </b-col>
+            <b-col lg="6" md="6" sm="12" v-if="schemeType && schemeType.value === 2" class="align-content-end">
+                <b-form-group :label="$t('returnMenu')">
+                    <v-select v-model="returnMenu" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="copiesOption" :clearable="false" />
+                </b-form-group>
+            </b-col>
+            <!--退菜单-->
+            <b-col lg="12" md="12" sm="12" v-if="schemeType && schemeType.value === 2" class="d-flex">
+                <span>{{ $t('shouldReferencesPrinted') }}</span>
+                <div id="references-tip" class="popover-icon ml-8"></div>
+                <b-form-checkbox class="ml-12" v-model="isPrintReferences" switch></b-form-checkbox>
+                <b-popover target="references-tip" triggers="hover" placement="top">
+                    <div>{{ $t('shouldReferencesPrintedTip') }}</div>
+                </b-popover>
             </b-col>
             <b-col lg="12" md="12" sm="12" v-if="schemeType && schemeType.value === 3" class="mt-12">
                 <b-row>
@@ -247,6 +261,25 @@
                         </b-form-group>
                     </b-col>
                 </b-row>
+            </b-col>
+        </b-row>
+        <b-row v-if="schemeType && [1, 5].includes(schemeType.value)">
+            <!--订单小票退单-->
+            <b-col lg="6" md="6" sm="12">
+                <b-form-group :label="$t('orderCancellation')">
+                    <v-select v-model="returnOrder" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="copiesOption" :clearable="false" />
+                </b-form-group>
+            </b-col>
+        </b-row>
+        <b-row class="pb-40" v-if="returnOrder && returnOrder.value && schemeType && [1, 5].includes(schemeType.value)">
+            <!--是否打印已退餐品, 退单打印有份数的时候才显示-->
+            <b-col lg="12" md="12" sm="12" class="d-flex">
+                <span>{{ $t('whetherPrintReturnedItems') }}</span>
+                <div id="return-order-tip" class="popover-icon ml-8"></div>
+                <b-form-checkbox class="ml-12" v-model="returnOrderMenuPrint" switch></b-form-checkbox>
+                <b-popover target="return-order-tip" triggers="hover" placement="top">
+                    <div>{{ $t('whetherPrintReturnedItemsTips') }}</div>
+                </b-popover>
             </b-col>
         </b-row>
     </validation-observer>
@@ -330,7 +363,15 @@ export default {
             reportLanguageOptions: [
                 { id: 1, code: 'en', name: 'English' },
                 { id: 2, code: 'zh-hans', name: '简体中文' }
-            ]
+            ],
+            //退菜单
+            returnMenu: { label: i18n.t('1serving'), value: 1 },
+            //是否打印References
+            isPrintReferences: false,
+            //订单小票的退单
+            returnOrder: { label: i18n.t('1serving'), value: 1 },
+            //是否打印已退餐品(打包单默认true)
+            returnOrderMenuPrint: false
         };
     },
     computed: {
@@ -338,6 +379,9 @@ export default {
         ...mapState('printer', ['languageList', 'submitParams', 'schemeDetail']),
         isEdit() {
             return !!this.schemeDetail?.id;
+        },
+        printNumberCopiesText() {
+            return this.schemeType?.value === 2 ? this.$t('kitchenProductionOrder') : this.$t('printNumberCopies');
         }
     },
     watch: {
@@ -455,6 +499,21 @@ export default {
             if (newVal.extendJson.hasOwnProperty('paymentMethod')) {
                 this.paymentMethod = paymentMethod().find((item) => item.value === newVal.extendJson.paymentMethod?.value);
             }
+            //后厨小票才有是否打印References
+            if (newVal.extendJson.hasOwnProperty('isPrintReferences')) {
+                this.isPrintReferences = newVal.extendJson.isPrintReferences;
+            }
+            //是否打印已退餐品
+            if (newVal.extendJson.hasOwnProperty('returnOrderMenuPrint')) {
+                this.returnOrderMenuPrint = newVal.extendJson.returnOrderMenuPrint;
+            }
+            if (newVal.extendJson.hasOwnProperty('returnOrder')) {
+                this.returnOrder = this.copiesOption.find((item) => Number(item.value) === Number(newVal.extendJson.returnOrder));
+            }
+            //退菜单
+            if (newVal.extendJson.hasOwnProperty('returnMenu')) {
+                this.returnMenu = this.copiesOption.find((item) => Number(item.value) === Number(newVal.extendJson.returnMenu));
+            }
 
             // this.diningStyleDisabled = this.orderOnlinePrinter;
         },
@@ -490,15 +549,25 @@ export default {
                 }
                 extendJson.printSize = this.printSize;
                 extendJson.printSpeed = this.printSpeed;
+                //订单小票才有退单和是否打印已退餐品
+                if ([1, 5].includes(extendJson.type)) {
+                    extendJson.returnOrder = this.returnOrder?.value;
+                    extendJson.returnOrderMenuPrint = this.returnOrderMenuPrint;
+                }
 
                 //交易小票才有付款方式
                 if (extendJson.type === 4) {
                     extendJson.paymentMethod = this.paymentMethod;
                 }
 
-                //后厨小票才有打印方式
+                //后厨小票才有
                 if (extendJson.type === 2) {
+                    //打印方式
                     extendJson.printMethod = this.printMethodObj?.value || 1;
+                    //退菜单子
+                    extendJson.returnMenu = this.returnMenu?.value;
+                    //是否打印References
+                    extendJson.isPrintReferences = this.isPrintReferences;
                 }
                 //订单小票才有线上打印开关
                 if ([1, 5].includes(extendJson.type)) {
@@ -538,6 +607,7 @@ export default {
                     extendJson.upperOffset = this.upperOffset;
                     extendJson.leftOffset = this.leftOffset;
                 }
+
                 //新建方案
                 if (!this.isEdit) {
                     //新建的时候提交默认值
@@ -595,6 +665,9 @@ export default {
         },
         schemeTypeChangeFun() {
             this.diningStyleDisabled = false;
+            //“是否显示已退的菜”这个开关，前台小票模板下默认关闭，在打包单模板下默认开启
+            this.returnOrderMenuPrint = this.schemeType?.value === 5;
+
             //判断是否是交易小票，是则清空语言，默认设置成英文（2024/10/14，产品需求）
             if (this.schemeType?.value === 6) {
                 this.language = [this.reportLanguageOptions[0]];

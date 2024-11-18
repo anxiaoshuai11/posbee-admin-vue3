@@ -190,16 +190,17 @@
                             </div>
                         </div>
                     </Draggable>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
                 </div>
-                <svg v-if="meal.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                    <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                </svg>
-                <div class="canvas-note" :class="activeFun(note)" v-if="note.orderNote" @click="selectPartFun('note')" :style="setFontSize(note.size_1_0, note)">
-                    Note：no utensil needed, thank you.
+
+                <div v-if="note.orderNote">
+                    <div class="canvas-note" :class="activeFun(note)" @click="selectPartFun('note')" :style="setFontSize(note.size_1_0, note)">Note：no utensil needed, thank you.</div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
                 </div>
-                <svg v-if="note.orderNote" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                    <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                </svg>
                 <div class="canvas--expense" :class="activeFun(expense)" @click="selectPartFun('expense')" v-if="expense.showPart">
                     <div class="canvas--expense--item" v-show="expense.smallTotal">
                         <div v-if="defaultLangCode === 'zh_hans'">
@@ -357,46 +358,48 @@
                         </div>
                     </div>
                     <div v-if="expense.showPart && expense.cardCashPrice && orderMsgType == 2">============================================</div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
                 </div>
-                <svg v-if="(expense.showPart && !expense.cardCashPrice) || [1, 3].includes(orderMsgType)" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                    <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                </svg>
-                <div class="canvas--payWrp" :class="activeFun(pay)" @click="selectPartFun('pay')">
-                    <div v-show="pay.tipSuggestions">
-                        <div class="canvas--payWrp--item" :style="setFontSize(pay[`size_1_${defaultLangId}`], pay)">
+                <div v-show="trading.showPart" class="canvas--payWrp">
+                    <div :class="activeFun(trading)" @click="selectPartFun('trading')">
+                        <div class="canvas--payWrp--item" :style="setFontSize(trading.size_1_0, trading)">
                             <div>Card(****9087)</div>
                             <div class="text-right">
                                 <span>$25.00</span>
                             </div>
                         </div>
-                        <div class="canvas--payWrp--item" :style="setFontSize(pay[`size_1_${defaultLangId}`], pay)">
+                        <div class="canvas--payWrp--item" :style="setFontSize(trading.size_1_0, trading)">
                             <div>Cash</div>
                             <div class="text-right">
                                 <span>$30.00</span>
                             </div>
                         </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                        </svg>
-                        <div class="canvas--payWrp--tips">
-                            <div class="canvas--payWrp--tips--title" :style="setFontSize(pay.size_2_0, pay)">Tip Suggestions</div>
-                            <div :style="setFontSize(pay.size_1_0, pay)" class="mt-8">
-                                <span class="mr-20">18% Tip: $20</span>
-                                <span>Total: $60.00</span>
-                            </div>
-                            <div :style="setFontSize(pay.size_1_0, pay)">
-                                <span class="mr-20">20% Tip: $26</span>
-                                <span>Total: $66.00</span>
-                            </div>
-                            <div :style="setFontSize(pay.size_1_0, pay)">
-                                <span class="mr-20">22% Tip: $30</span>
-                                <span>Total: $70.00</span>
-                            </div>
-                        </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                        </svg>
                     </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
+                </div>
+                <div v-show="tipSuggestions.showPart" class="canvas--payWrp">
+                    <div class="canvas--payWrp--tips" :class="activeFun(tipSuggestions)" @click="selectPartFun('tipSuggestions')">
+                        <div class="canvas--payWrp--tips--title" :style="setFontSize(tipSuggestions.size_2_0, tipSuggestions)">Tip Suggestions</div>
+                        <div :style="setFontSize(tipSuggestions.size_1_0, tipSuggestions)" class="mt-8">
+                            <span class="mr-20">18% Tip: $20</span>
+                            <span>Total: $60.00</span>
+                        </div>
+                        <div :style="setFontSize(tipSuggestions.size_1_0, tipSuggestions)">
+                            <span class="mr-20">20% Tip: $26</span>
+                            <span>Total: $66.00</span>
+                        </div>
+                        <div :style="setFontSize(tipSuggestions.size_1_0, tipSuggestions)">
+                            <span class="mr-20">22% Tip: $30</span>
+                            <span>Total: $70.00</span>
+                        </div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
                 </div>
                 <div class="canvas--footer" :class="activeFun(footer)" @click="selectPartFun('footer')">
                     <svg v-if="footer.barCode" class="bar-code" xmlns="http://www.w3.org/2000/svg" width="380" height="74" viewBox="0 0 380 74" fill="none">
@@ -464,7 +467,6 @@ import { formatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
 import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
 import { ticketLogic } from '@/mixins/printer/ticketLogic';
-import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
 import Draggable from 'vuedraggable';
 
 export default {

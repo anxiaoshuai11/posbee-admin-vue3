@@ -17,11 +17,11 @@
                         {{ merchantDetail.concatMobile }}
                     </div>
                 </div>
-                <svg v-if="merchant.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                <svg class="print-line" v-if="merchant.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
                 <div class="canvas--order" :class="activeFun(order)" v-if="order.showPart" @click="selectPartFun('order')">
-                    <div class="canvas--order--daneIn" v-show="orderMsgType == 1">
+                    <div class="canvas--order--daneIn" v-if="orderMsgType == 1">
                         <div class="canvas--order--flex">
                             <div :style="setFontSize(order.size_2_0, order)" class="bold" v-if="order.orderSort">#1</div>
                             <div :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="bold" v-if="order.channel">DINEIN</div>
@@ -30,7 +30,7 @@
                             <div v-if="order.createTime">12/8/2022 7:58:11 AM</div>
                             <div v-if="order.server">Server: TomTom</div>
                         </div>
-                        <svg v-if="order.table || order.customers" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <svg class="print-line" v-if="order.table || order.customers" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                         </svg>
                         <div v-if="order.table || order.customers" :style="setFontSize(order.size_2_0, order)" class="bold" style="text-align: center">
@@ -48,7 +48,7 @@
                             </span>
                         </div>
                     </div>
-                    <div class="canvas--order--online" v-show="orderMsgType == 2">
+                    <div class="canvas--order--online" v-if="orderMsgType == 2">
                         <div class="canvas--order--flex">
                             <div :style="setFontSize(order.size_2_0, order)" class="bold" v-if="order.orderSort">#1</div>
                             <div v-if="order.orderType">
@@ -67,7 +67,7 @@
                         </div>
                         <div v-if="order.createTime" :style="setFontSize(order.size_1_0, order)">12/8/2022 7:58:11 AM</div>
                     </div>
-                    <div class="canvas--order--delivery" v-show="orderMsgType == 3">
+                    <div class="canvas--order--delivery" v-if="orderMsgType == 3">
                         <div class="canvas--order--flex">
                             <div :style="setFontSize(order.size_2_0, order)" class="bold" v-if="order.orderSort">#1</div>
                             <div :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="bold" v-if="order.orderType">UberEats</div>
@@ -84,7 +84,7 @@
                         <div :style="setFontSize(order.size_1_0, order)" v-if="order.createTime">12/8/2022 7:58:11 AM</div>
                     </div>
                 </div>
-                <svg v-if="order.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                <svg v-if="order.showPart" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
                 <div class="canvas--userInfo" :class="activeFun(user)" v-if="user.showPart" @click="selectPartFun('user')">
@@ -112,7 +112,7 @@
                         <span v-show="orderMsgType == 3">(Extra Address Info)</span>
                     </div>
                 </div>
-                <svg v-if="user.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                <svg v-if="user.showPart" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
                 <div class="canvas--mealInfo" :class="activeFun(meal)" v-if="meal.showPart" @click="selectPartFun('meal')">
@@ -127,7 +127,7 @@
                         </div>
                         <div class="price" v-show="meal.mealPrice" :style="setFontSize(meal.size_2_0, meal)">$14.50</div>
                     </div>
-                    <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                    <svg v-if="meal.partingLine" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                     </svg>
                     <div class="canvas--mealInfo--meal">
@@ -147,7 +147,7 @@
                         </div>
                         <div v-show="meal.mealPrice" :style="setFontSize(meal.size_1_0, meal)">$0.50</div>
                     </div>
-                    <svg v-if="meal.partingLine" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                    <svg v-if="meal.partingLine" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                     </svg>
                     <div class="canvas--mealInfo--meal">
@@ -190,16 +190,16 @@
                             </div>
                         </div>
                     </Draggable>
+                    <svg v-if="meal.showPart" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
                 </div>
-                <svg v-if="meal.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                    <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                </svg>
-                <div class="canvas-note" :class="activeFun(note)" v-if="note.orderNote" @click="selectPartFun('note')" :style="setFontSize(note.size_1_0, note)">
-                    Note：no utensil needed, thank you.
+                <div v-if="note.orderNote">
+                    <div class="canvas-note" :class="activeFun(note)" @click="selectPartFun('note')" :style="setFontSize(note.size_1_0, note)">Note：no utensil needed, thank you.</div>
+                    <svg v-if="note.orderNote" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
                 </div>
-                <svg v-if="showOrderNoteLine(note, pay, footer)" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                    <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                </svg>
                 <div class="canvas--expense" :class="activeFun(expense)" @click="selectPartFun('expense')" v-if="expense.showPart">
                     <div class="canvas--expense--item" v-show="expense.smallTotal">
                         <div v-if="defaultLangCode === 'zh_hans'">
@@ -357,46 +357,48 @@
                         </div>
                     </div>
                     <div v-if="expense.showPart && expense.cardCashPrice && orderMsgType == 2">============================================</div>
+                    <svg v-if="expense.showPart" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
                 </div>
-                <svg v-if="expense.showPart && !expense.cardCashPrice" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                    <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                </svg>
-                <div class="canvas--payWrp" :class="activeFun(pay)" @click="selectPartFun('pay')">
-                    <div v-show="pay.tipSuggestions">
-                        <div class="canvas--payWrp--item" :style="setFontSize(pay[`size_1_${defaultLangId}`], pay)">
+                <div v-if="trading.showPart" class="canvas--payWrp">
+                    <div :class="activeFun(trading)" @click="selectPartFun('trading')">
+                        <div class="canvas--payWrp--item" :style="setFontSize(trading.size_1_0, trading)">
                             <div>Card(****9087)</div>
                             <div class="text-right">
                                 <span>$25.00</span>
                             </div>
                         </div>
-                        <div class="canvas--payWrp--item" :style="setFontSize(pay[`size_1_${defaultLangId}`], pay)">
+                        <div class="canvas--payWrp--item" :style="setFontSize(trading.size_1_0, trading)">
                             <div>Cash</div>
                             <div class="text-right">
                                 <span>$30.00</span>
                             </div>
                         </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                        </svg>
-                        <div class="canvas--payWrp--tips">
-                            <div class="canvas--payWrp--tips--title" :style="setFontSize(pay.size_2_0, pay)">Tip Suggestions</div>
-                            <div :style="setFontSize(pay.size_1_0, pay)" class="mt-8">
-                                <span class="mr-20">18% Tip: $20</span>
-                                <span>Total: $60.00</span>
-                            </div>
-                            <div :style="setFontSize(pay.size_1_0, pay)">
-                                <span class="mr-20">20% Tip: $26</span>
-                                <span>Total: $66.00</span>
-                            </div>
-                            <div :style="setFontSize(pay.size_1_0, pay)">
-                                <span class="mr-20">22% Tip: $30</span>
-                                <span>Total: $70.00</span>
-                            </div>
-                        </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                            <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                        </svg>
                     </div>
+                    <svg class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
+                </div>
+                <div v-if="tipSuggestions.showPart" class="canvas--payWrp">
+                    <div class="canvas--payWrp--tips" :class="activeFun(tipSuggestions)" @click="selectPartFun('tipSuggestions')">
+                        <div class="canvas--payWrp--tips--title" :style="setFontSize(tipSuggestions.size_2_0, tipSuggestions)">Tip Suggestions</div>
+                        <div :style="setFontSize(tipSuggestions.size_1_0, tipSuggestions)" class="mt-8">
+                            <span class="mr-20">18% Tip: $20</span>
+                            <span>Total: $60.00</span>
+                        </div>
+                        <div :style="setFontSize(tipSuggestions.size_1_0, tipSuggestions)">
+                            <span class="mr-20">20% Tip: $26</span>
+                            <span>Total: $66.00</span>
+                        </div>
+                        <div :style="setFontSize(tipSuggestions.size_1_0, tipSuggestions)">
+                            <span class="mr-20">22% Tip: $30</span>
+                            <span>Total: $70.00</span>
+                        </div>
+                    </div>
+                    <svg v-if="tipSuggestions.showPart" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
                 </div>
                 <div class="canvas--footer" :class="activeFun(footer)" @click="selectPartFun('footer')">
                     <svg v-if="footer.barCode" class="bar-code" xmlns="http://www.w3.org/2000/svg" width="380" height="74" viewBox="0 0 380 74" fill="none">
@@ -539,16 +541,24 @@ export default {
         },
         ticketConfig: {
             handler(newVal) {
+                //判断订单条形码,订单号,付款状态,结账时间是否开启，不开启则隐藏虚线
+                this.$nextTick(() => {
+                    let domList = document.querySelectorAll('.print-line');
+                    if (!(newVal.footer?.barCode || newVal.footer?.orderSn || newVal.footer?.checkOut || newVal.pay?.payStatus)) {
+                        Array.from(domList).map((item, index) => {
+                            item.style = index === domList.length - 1 ? 'display: none;' : 'display: block;';
+                        });
+                    } else {
+                        Array.from(domList).map((item) => {
+                            item.style = 'display: block;';
+                        });
+                    }
+                });
                 this.$store.commit('printer/SUBMIT_PARAMS', {
                     ticketConfig: newVal
                 });
             },
             deep: true
-        }
-    },
-    methods: {
-        showOrderNoteLine(note, pay, footer) {
-            return (note.orderNote && !pay.payStatus && !footer.orderType) || footer.orderSn;
         }
     }
 };

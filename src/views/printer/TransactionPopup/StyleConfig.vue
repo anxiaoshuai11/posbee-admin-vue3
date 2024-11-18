@@ -254,8 +254,12 @@ export default {
                     this.storeInfo = check;
                 }
                 //订单信息
-                if (ticketConfig?.order.showPart) {
-                    this.otherChecked = JSON.parse(JSON.stringify(this.orderInfoChecked));
+                if (ticketConfig?.order) {
+                    for (let key in ticketConfig.order) {
+                        if (typeof ticketConfig.order[key] === 'boolean' && key !== 'showPart' && ticketConfig.order[key]) {
+                            this.otherChecked.push(key);
+                        }
+                    }
                 }
 
                 if (ticketConfig.other?.topBlank) {

@@ -17,8 +17,9 @@
                             </b-form-checkbox>
                         </div>
                     </div>
-                    <div>
-                        <b-form-checkbox v-for="(item, index) in tipsOptions" v-model="tipChecked" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
+                    <div class="d-flex">
+                        <b-form-checkbox v-model="trading" value="trading">{{ $t('transactionInformation') }}</b-form-checkbox>
+                        <b-form-checkbox class="ml-28" v-model="tipSuggestions" value="tipSuggestions">{{ $t('tipInformation') }}</b-form-checkbox>
                     </div>
                 </b-col>
                 <b-popover target="service-free-tip" placement="top">
@@ -31,7 +32,7 @@
 
 <script>
 import CollapseHeader from '../components/CollapseHeader';
-import { orderOptions, priceOptions, tipsOptions } from '@/dictionary/printer';
+import { orderOptions, priceOptions } from '@/dictionary/printer';
 import { mapState } from 'vuex';
 
 export default {
@@ -41,11 +42,9 @@ export default {
     data() {
         this.orderOptions = orderOptions;
         this.priceOptions = priceOptions;
-        this.tipsOptions = tipsOptions;
         //默认选中的值
         this.defaultOrder = orderOptions.map((item) => item.value);
         this.defaultPrice = priceOptions.map((item) => item.value);
-        this.defaultTipSuggetions = tipsOptions.map((item) => item.value);
         return {
             contraction: true,
             defaultVisible: true,
@@ -53,8 +52,10 @@ export default {
             orderChecked: [],
             //价格信息
             priceChecked: [],
-            // 交易/小费信息
-            tipChecked: []
+            // 交易
+            trading: [],
+            //小费信息
+            tipSuggestions: []
         };
     },
     computed: {
@@ -97,10 +98,8 @@ export default {
                 if (newVal.type === 1) {
                     this.orderChecked = this.defaultOrder;
                     this.priceChecked = this.defaultPrice;
-                    this.tipChecked = this.defaultTipSuggetions;
                 } else {
                     this.priceChecked = [];
-                    this.tipChecked = [];
                 }
                 return;
             }
@@ -113,17 +112,13 @@ export default {
                         orderDetail.push(item.value);
                     }
                 });
-
                 this.orderChecked = orderDetail;
-                const tipDetail = [];
-                this.tipsOptions.map((item) => {
-                    let bool = ticketConfig.pay[item.value];
-                    if (typeof bool === 'boolean' && bool && item.value === 'tipSuggestions') {
-                        tipDetail.push(item.value);
-                    }
-                });
-                this.tipChecked = tipDetail;
             }
+            //交易信息
+            this.trading = ticketConfig.trading?.showPart ? ['trading'] : [];
+            //小费信息
+            this.tipSuggestions = ticketConfig.tipSuggestions?.showPart ? ['tipSuggestions'] : [];
+
             if (ticketConfig.expense) {
                 let check = [];
                 for (let key in ticketConfig.expense) {
@@ -135,7 +130,7 @@ export default {
                 this.priceChecked = check;
             }
 
-            if (!this.orderChecked.length && !this.priceChecked.length && !this.tipChecked.length) {
+            if (!this.orderChecked.length && !this.priceChecked.length) {
                 this.contraction = false;
                 this.defaultVisible = false;
             }
@@ -162,13 +157,14 @@ export default {
                 ...obj
             });
         },
-        tipChecked(newVal) {
-            let obj = {};
-            this.defaultTipSuggetions.map((key) => {
-                obj[key] = newVal.includes(key);
+        trading(newVal) {
+            this.$bus.$emit('updateTicketConfig', 'trading', {
+                showPart: newVal.length > 0
             });
-            this.$bus.$emit('updateTicketConfig', 'pay', {
-                ...obj
+        },
+        tipSuggestions(newVal) {
+            this.$bus.$emit('updateTicketConfig', 'tipSuggestions', {
+                showPart: newVal.length > 0
             });
         }
     },

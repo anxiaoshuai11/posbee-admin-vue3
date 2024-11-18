@@ -37,6 +37,12 @@ export const ticketLogic = {
         pay() {
             return this.ticketConfig.pay;
         },
+        tipSuggestions() {
+            return this.ticketConfig.tipSuggestions;
+        },
+        trading() {
+            return this.ticketConfig.trading;
+        },
         footer() {
             return this.ticketConfig.footer;
         },
@@ -271,7 +277,7 @@ export const ticketLogic = {
         setDefaultSizeFun(type, curPart) {
             const { language } = this;
             curPart = curPart || this.curPart;
-            let langKeyList = ['order', 'meal', 'expense', 'footer', 'pay'];
+            let langKeyList = ['order', 'meal', 'expense', 'footer', 'pay', 'trading', 'tipSuggestions'];
             if (language?.code !== 'all' || !langKeyList.includes(type)) {
                 if (curPart.size_1_0 && curPart[`size_1_${language.id}`]) {
                     this.$set(this.ticketConfig[type], `default_size_1_${language.id}`, curPart[`size_1_${language.id}`]);
@@ -349,7 +355,7 @@ export const ticketLogic = {
                 return;
             }
             //需要处理多语言的模块
-            let langKeyList = ['merchant', 'order', 'meal', 'expense', 'footer', 'pay'];
+            let langKeyList = ['merchant', 'order', 'meal', 'expense', 'footer', 'pay', 'trading', 'tipSuggestions'];
             if (language?.code === 'all') {
                 if (curPart.size_1_0) {
                     this.$set(this.ticketConfig[curPart.type], 'size_1_0', curPart.default_size_1_0 * changeVal);
