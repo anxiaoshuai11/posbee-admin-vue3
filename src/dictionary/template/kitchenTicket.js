@@ -130,7 +130,7 @@ export function kitchenTicket() {
             payStatus: false,
             payType: false,
             //(该字段废弃，已拆分成trading和tipSuggestions模块)
-            tipSuggestions: true,
+            tipSuggestions: false,
             //兼容v3.1.28之前的版本
             orderSn: false,
             size_1_0: 16,
