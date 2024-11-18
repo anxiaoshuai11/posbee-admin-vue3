@@ -110,6 +110,8 @@
 
         <!-- 详情弹层 -->
         <DetailModal ref="detailModal" :formData="list"></DetailModal>
+        <!-- pos详情弹层 -->
+        <POSDetailModal ref="posDetailModal"></POSDetailModal>
         <!-- 退款 和 详情 -->
         <RefundModal ref="refundModal" :formData="list" :refundtype.sync="refundtype" :orderId.sync="orderId"></RefundModal>
 
@@ -134,6 +136,7 @@
 <script>
 import { order_status_update, order_list_detail, order_retry_batch, order_refund_info, markRefund } from '@/api/modules/order';
 import DetailModal from './DetailModal.vue';
+import POSDetailModal from '../../offlineList/components/DetailModal.vue';
 import RefundModal from '../../refundList/components/RefundAndDetailModal.vue';
 import showTipCallBack from '../../refundList/components/RefundToolTip.vue';
 import { mapState } from 'vuex';
@@ -146,6 +149,7 @@ import { dealPrice } from '@/utils/calculate';
 export default {
     components: {
         DetailModal,
+        POSDetailModal,
         RefundModal,
         showTipCallBack,
         CancelOrderModal
@@ -239,10 +243,17 @@ export default {
         },
         // 详情
         detailBtn(item) {
-            this.$refs.detailModal.getForm(item);
-            setTimeout(() => {
-                this.$refs.detailModal.visible = true;
-            }, 1000);
+            if (item.originType == 0) {
+                this.$refs.posDetailModal.getForm(item);
+                setTimeout(() => {
+                    this.$refs.posDetailModal.visible = true;
+                }, 1000);
+            } else {
+                this.$refs.detailModal.getForm(item);
+                setTimeout(() => {
+                    this.$refs.detailModal.visible = true;
+                }, 1000);
+            }
         },
 
         //接单

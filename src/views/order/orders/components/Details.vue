@@ -183,6 +183,10 @@
                                 <b-td class="text-right">{{ this.$t('discountAmount') }}</b-td>
                                 <b-td>-{{ '$' + except100(formData.discountAmount) }}</b-td>
                             </b-tr>
+                            <b-tr v-if="formData.orderDiscount">
+                                <b-td class="text-right">{{ this.$t('discountAmount') }}</b-td>
+                                <b-td>-{{ '$' + except100(formData.orderDiscount) }}</b-td>
+                            </b-tr>
                             <b-tr v-if="formData.couponDiscountPrice">
                                 <b-td class="text-right">{{ this.$t('couponText') }}</b-td>
                                 <b-td>-{{ '$' + except100(formData.couponDiscountPrice) }}</b-td>
@@ -205,7 +209,7 @@
                                     {{ this.$t('tip') }}
                                     <span v-if="formData.tipPercent">({{ formData.tipPercent }}%)</span>
                                 </b-td>
-                                <b-td>{{ '$' + except100(formData.tip) }}</b-td>
+                                <b-td>{{ '$' + except100(formData.otherTipFee) }}</b-td>
                             </b-tr>
                             <b-tr v-if="formData.thirdChannelName && formData.serviceFee > 0">
                                 <b-td class="text-right">{{ this.$t('serviceCharge') }}</b-td>
