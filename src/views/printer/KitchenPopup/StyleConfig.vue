@@ -111,7 +111,7 @@ export default {
                 top = document.getElementById(`kit-contact-option`).offsetTop;
             } else if (['meal', 'note'].includes(type)) {
                 top = document.getElementById(`kit-meal-option`).offsetTop;
-            } else if (['expense', 'pay'].includes(type)) {
+            } else if (['expense', 'pay', 'trading', 'tipSuggestions'].includes(type)) {
                 top = document.getElementById(`kit-order-option`).offsetTop;
             } else if (['footer', 'printName'].includes(type)) {
                 top = document.getElementById(`kit-footer-option`).offsetTop;

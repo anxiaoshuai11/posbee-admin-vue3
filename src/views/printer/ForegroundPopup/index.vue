@@ -7,8 +7,10 @@
             <b-col lg="7" md="10" sm="12" class="config-options">
                 <Tab :tabArr.sync="tabArr" removePaddingX :activeIndex.sync="activeIndex" class="mt-12"></Tab>
                 <b-row class="mt-12">
-                    <b-col lg="12" md="12" sm="12" class="px-40" v-show="activeIndex !== 2">
-                        <BaseSetting v-show="activeIndex === 0" ref="BaseSetting" @channelChange="channelChange"></BaseSetting>
+                    <b-col lg="12" md="12" sm="12" class="px-40">
+                        <vue-perfect-scrollbar class="scrollbar-container" v-show="activeIndex === 0" :settings="{ maxScrollbarLength: 150 }">
+                            <BaseSetting ref="BaseSetting" @channelChange="channelChange"></BaseSetting>
+                        </vue-perfect-scrollbar>
                         <StyleConfig v-show="activeIndex === 1" ref="StyleConfig"></StyleConfig>
                     </b-col>
                 </b-row>
@@ -98,5 +100,11 @@ export default {
 }
 .config-options {
     background-color: #ffffff;
+}
+.scrollbar-container {
+    ::v-deep .ps__rail-x {
+        display: none !important;
+    }
+    height: calc(100vh - 180px);
 }
 </style>

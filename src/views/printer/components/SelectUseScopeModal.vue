@@ -212,6 +212,8 @@ export default {
                 const res = await printing_detail(id);
                 const { changedMenuIds, changedSpecificationIds, changedMaterialIds, changedMaterialOptionsIds } = res;
                 this.printerDetail = res;
+                //标签小票的打印范围不需要显示口味加料
+                this.tabList = this.printerDetail.type === 3 ? [this.$t('meal')] : [this.$t('meal'), this.$t('flavorAdditions')];
 
                 // 进行赋值
                 this.mealGroupingList = changedMenuIds;

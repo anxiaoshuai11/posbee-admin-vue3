@@ -127,7 +127,7 @@ export default {
                 top = document.getElementById(`package-contact-option`).offsetTop;
             } else if (['meal', 'note'].includes(type)) {
                 top = document.getElementById(`package-meal-option`).offsetTop;
-            } else if (['expense', 'pay'].includes(type)) {
+            } else if (['expense', 'pay', 'trading', 'tipSuggestions'].includes(type)) {
                 top = document.getElementById(`package-order-option`).offsetTop;
             } else if (['footer'].includes(type)) {
                 top = document.getElementById(`package-footer-option`).offsetTop;

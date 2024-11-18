@@ -4,6 +4,8 @@ import $store from '@/store/index';
 import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
 import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
 import { tagTicket } from '@/dictionary/template/tagTicket';
+import { transactionTicket } from '@/dictionary/template/transactionTicket';
+import { packagingTicket } from '@/dictionary/template/packagingTicket';
 
 export default {
     namespaced: true,
@@ -99,18 +101,23 @@ export default {
                         defaultOptions = kitchenTicket();
                     } else if (res?.type === 3) {
                         defaultOptions = tagTicket();
+                    } else if (res?.type === 4) {
+                        defaultOptions = transactionTicket();
+                    } else if (res?.type === 5) {
+                        defaultOptions = packagingTicket();
                     }
-
-                    for (let type in defaultOptions) {
-                        let curOption = defaultOptions[type];
-                        //判断是否有这个模块，没有的话则新增
-                        if (!res.ticketConfig?.hasOwnProperty(type)) {
-                            res.ticketConfig[type] = defaultOptions[type];
-                        } else {
-                            for (let key in curOption) {
-                                //判断如果方案不是最新的缺少字段，则进行补充缺少的字段
-                                if (!res.ticketConfig[type]?.hasOwnProperty(key) && defaultOptions[type]?.hasOwnProperty(key)) {
-                                    res.ticketConfig[type][key] = defaultOptions[type][key];
+                    if (defaultOptions) {
+                        for (let type in defaultOptions) {
+                            let curOption = defaultOptions[type];
+                            //判断是否有这个模块，没有的话则新增
+                            if (!res.ticketConfig?.hasOwnProperty(type)) {
+                                res.ticketConfig[type] = defaultOptions[type];
+                            } else {
+                                for (let key in curOption) {
+                                    //判断如果方案不是最新的缺少字段，则进行补充缺少的字段
+                                    if (!res.ticketConfig[type]?.hasOwnProperty(key) && defaultOptions[type]?.hasOwnProperty(key)) {
+                                        res.ticketConfig[type][key] = defaultOptions[type][key];
+                                    }
                                 }
                             }
                         }

@@ -129,9 +129,30 @@ export function kitchenTicket() {
             showPart: false,
             payStatus: false,
             payType: false,
-            tipSuggestions: false,
+            //(该字段废弃，已拆分成trading和tipSuggestions模块)
+            tipSuggestions: true,
             //兼容v3.1.28之前的版本
             orderSn: false,
+            size_1_0: 16,
+            size_2_0: 20,
+            default_size_1_0: 16,
+            default_size_2_0: 20,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //交易信息20241114新增
+        trading: {
+            type: 'trading',
+            showPart: false,
+            size_1_0: 16,
+            default_size_1_0: 16,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //新增加小费信息20241113
+        tipSuggestions: {
+            type: 'tipSuggestions',
+            showPart: false,
             size_1_0: 16,
             size_2_0: 20,
             default_size_1_0: 16,
