@@ -528,6 +528,8 @@ export default {
     methods: {
         //重置data数据
         resetData(type) {
+            //重置vuex中submitParams的值
+            this.$store.commit('printer/SUBMIT_PARAMS', {});
             Object.assign(this.$data, this.$options.data());
             this.schemeType = this.typeOption[0];
             this.diningStyle = JSON.parse(JSON.stringify(this.diningStyleOption));
@@ -542,6 +544,7 @@ export default {
                     return;
                 }
                 let extendJson = this.submitParams?.extendJson || {};
+
                 extendJson.cueTone = this.cueTone;
                 extendJson.type = this.schemeType?.value;
                 if (extendJson.type !== 1) {
@@ -612,14 +615,14 @@ export default {
                 if (!this.isEdit) {
                     //新建的时候提交默认值
                     if ([1, 5].includes(extendJson.type)) {
-                        //前台页脚默认配置
-                        extendJson.receiptImageObj = forReceiptImageOptions;
-                        extendJson.bottomTextObj = forBottomTextOptions;
+                        //前台页脚默认配置(该配置已经改成读取ticketConfig中footer模块)
+                        // extendJson.receiptImageObj = forReceiptImageOptions;
+                        // extendJson.bottomTextObj = forBottomTextOptions;
                         extendJson.printed = forPrintedOptions;
                     } else if (extendJson.type === 2) {
                         //后厨页脚默认配置
-                        extendJson.receiptImageObj = kitReceiptImageOptions;
-                        extendJson.bottomTextObj = kitBottomTextOptions;
+                        // extendJson.receiptImageObj = kitReceiptImageOptions;
+                        // extendJson.bottomTextObj = kitBottomTextOptions;
                         extendJson.printed = kitPrintedOptions;
                     }
                 }
@@ -630,10 +633,6 @@ export default {
                 //堂食兼容，1和14
                 if (dingStyleIds.includes(1)) {
                     dingStyleIds.push(14);
-                }
-                //如果是后厨小票，删除printSetting字段
-                if (extendJson.type === 2 && extendJson.hasOwnProperty('printSetting')) {
-                    delete extendJson.printSetting;
                 }
 
                 let params = {
