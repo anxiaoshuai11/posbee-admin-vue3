@@ -631,6 +631,11 @@ export default {
                 if (dingStyleIds.includes(1)) {
                     dingStyleIds.push(14);
                 }
+                //如果是后厨小票，删除printSetting字段
+                if (extendJson.type === 2 && extendJson.hasOwnProperty('printSetting')) {
+                    delete extendJson.printSetting;
+                }
+
                 let params = {
                     id: this.schemeDetail.id,
                     //就餐方式ids
