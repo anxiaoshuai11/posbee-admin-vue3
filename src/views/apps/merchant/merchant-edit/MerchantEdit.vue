@@ -62,7 +62,7 @@
                     </b-col>
 
                     <b-col cols="12" md="6" lg="4">
-                        <validation-provider #default="{ errors }" :name="$t('floor')" vid="floor" rules="required">
+                        <validation-provider #default="{ errors }" :name="$t('timezone')" vid="timezone" rules="required">
                             <b-form-group :label="$t('timezone')" label-for="timezone">
                                 <b-form-select id="timezone" v-model="form.timeZone" :options="timezoneOptions" aria-required="true" />
                                 <small class="text-danger">{{ errors[0] }}</small>
@@ -409,7 +409,7 @@ export default {
         },
         updateCurMerchant(params) {
             updateMerchant(params).then(async (res) => {
-                if (params.updateBusinessInfoDTO.merchantId === this.merchantDetail?.merchantId) {
+                if (params.updateBusinessInfoDTO.merchantId == this.merchantDetail?.merchantId) {
                     this.$store.commit('user/UPDATE_TIMEZONE', Number(params.timeZone));
                 }
                 this.$message.success();
