@@ -1433,6 +1433,7 @@
     "multiSelectEnabled": "口味加料选项需要大于等于必选数量",
     "mandatoryCountMinimum": "必选数量需要大于或等于1",
     "inputOptionName": "请输入选项名称",
+    "optionName": "选项名称",
     "newOrderCustomerPreparationReminder": "每当有新的订单时提醒客户准备，预约单会在预约时间进行提示",
     "printFailureNotification": "打印失败通知",
     "orderNotificationMethodsSendOnFailure": "当订单超过5分钟未能打印成功（因为设备离线等原因）系统会根据您的设置发送语音电话、SMS和邮件提醒。",
