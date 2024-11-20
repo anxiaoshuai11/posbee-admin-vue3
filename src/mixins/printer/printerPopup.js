@@ -696,6 +696,12 @@ export const printerPopup = {
                         content: [orderingChannelText],
                         fontSize: this.fontSizeFun(order[`size_2_${expense_diy_id}`]),
                         bold: 700
+                    },
+                    // 如果orderingChannel为空，则取该字段(非三方外卖显示用餐方式)
+                    orderingChannelDiningOption: {
+                        content: [],
+                        fontSize: this.fontSizeFun(order.size_2_0),
+                        bold: 700
                     }
                 },
                 customerInfo: {
