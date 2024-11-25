@@ -109,7 +109,7 @@ export default {
                 top = document.getElementById(`kit-merchant-option`).offsetTop;
             } else if (['user'].includes(type)) {
                 top = document.getElementById(`kit-contact-option`).offsetTop;
-            } else if (['meal', 'note'].includes(type)) {
+            } else if (['meal', 'note', 'totalItems'].includes(type)) {
                 top = document.getElementById(`kit-meal-option`).offsetTop;
             } else if (['expense', 'pay', 'trading', 'tipSuggestions'].includes(type)) {
                 top = document.getElementById(`kit-order-option`).offsetTop;

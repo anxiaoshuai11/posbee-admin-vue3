@@ -1942,6 +1942,10 @@
     "whetherPrintReturnedItemsTips": "关闭后，小票上不打印已退餐品",
     "orderCancellation": "退单",
     "payAmount_2": "支付金额",
+    "mealTotalPrice": "餐品总价",
+    "modifierPrice": "Modifier单价",
+    "totalItems": "数量合计",
+    "mealMoidifierSearch": "餐品/Moidifier搜索",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",

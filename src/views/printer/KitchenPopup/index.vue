@@ -84,7 +84,7 @@ export default {
                 params.ticketConfig = JSON.stringify(params.ticketConfig);
                 // 关联id置空
                 params.assPrintingDTO = null;
-                printing_update(params).then((res) => {
+                printing_update(params).then(() => {
                     this.$bus.$emit('productPrintingList');
                     this.visible = false;
                     this.$message.success();

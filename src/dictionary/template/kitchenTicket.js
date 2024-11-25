@@ -76,6 +76,8 @@ export function kitchenTicket() {
             partingLine: false,
             //单品折扣(20241105新增)
             itemDiscount: false,
+            //modifier单价
+            modifierPrice: true,
             sortList: ['note', 'modifier'],
 
             size_1_0: 16,
@@ -88,6 +90,15 @@ export function kitchenTicket() {
 
             slider_0: 50,
             slider_note_0: 50,
+            lineSpacing: 3
+        },
+        //数量合计(20241121新增)
+        totalItems: {
+            type: 'totalItems',
+            showPart: true,
+            size_1_0: 20,
+            default_size_1_0: 20,
+            slider_0: 50,
             lineSpacing: 3
         },
         note: {
