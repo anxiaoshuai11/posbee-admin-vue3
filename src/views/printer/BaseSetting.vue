@@ -630,10 +630,10 @@ export default {
                 let dingStyleIds = this.diningStyle?.map((item) => {
                     return item.value;
                 });
-                //堂食兼容，1和14
-                if (dingStyleIds.includes(1)) {
-                    dingStyleIds.push(14);
-                }
+                //堂食兼容，1和14(2024/11/25暂时注释)
+                // if (dingStyleIds.includes(1)) {
+                //     dingStyleIds.push(14);
+                // }
 
                 let params = {
                     id: this.schemeDetail.id,
