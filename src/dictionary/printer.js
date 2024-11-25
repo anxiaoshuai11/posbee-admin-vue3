@@ -136,7 +136,7 @@ export const userOptions = [
 export const mealOptions = [
     { label: i18n.t('mealsNumber'), value: 'quantity' },
     { label: i18n.t('mealName'), value: 'mealName' },
-    { label: i18n.t('mealsPrices'), value: 'mealPrice' },
+    { label: i18n.t('mealTotalPrice'), value: 'mealPrice' },
     //单品折扣
     { label: i18n.t('itemDiscount'), value: 'itemDiscount' },
     { label: i18n.t('itemNotes'), value: 'note' },

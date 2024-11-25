@@ -175,6 +175,7 @@
                                     <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`], meal)">
                                         {{ item.specName + ' ' }}
                                     </span>
+                                    <span v-if="meal.modifierPrice" :style="setFontSize(meal.size_1_0, meal)">($3)</span>
                                 </div>
                                 <div v-show="meal.mealPrice" :style="setFontSize(meal.size_1_0, meal)">$0.50</div>
                             </div>
@@ -185,6 +186,7 @@
                                     <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`], meal)">
                                         {{ item.specName + ' ' }}
                                     </span>
+                                    <span v-if="meal.modifierPrice" :style="setFontSize(meal.size_1_0, meal)">($3)</span>
                                 </div>
                                 <div :style="setFontSize(meal.size_1_0, meal)" v-show="meal.mealPrice">$1.00</div>
                             </div>
@@ -196,7 +198,24 @@
                 </div>
                 <div v-if="note.orderNote">
                     <div class="canvas-note" :class="activeFun(note)" @click="selectPartFun('note')" :style="setFontSize(note.size_1_0, note)">Note：no utensil needed, thank you.</div>
-                    <svg v-if="note.orderNote" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                    <svg class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
+                </div>
+                <div v-if="totalItems.showPart">
+                    <div :class="activeFun(totalItems)" @click="selectPartFun('totalItems')" :style="setFontSize(totalItems.size_1_0, totalItems)">
+                        <div class="font-weight-bolder" v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(totalItems[`size_1_${zh_hans_id}`], totalItems)">数量合计</span>
+                            <span v-if="english || diy" :style="setFontSize(totalItems[`size_1_${expense_diy_id}`], totalItems)">Total Items</span>
+                            <span>: 6</span>
+                        </div>
+                        <div class="font-weight-bolder" v-else>
+                            <span v-if="english || diy" :style="setFontSize(totalItems[`size_1_${expense_diy_id}`], totalItems)">Total Items</span>
+                            <span v-if="zhHans" :style="setFontSize(totalItems[`size_1_${zh_hans_id}`], totalItems)">数量合计</span>
+                            <span>: 6</span>
+                        </div>
+                    </div>
+                    <svg class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                     </svg>
                 </div>
@@ -477,7 +496,7 @@
 import { formatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
 import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
-import { ticketLogic } from '@/mixins/printer/ticketLogic';
+import { kitchenTicketLogic } from '@/mixins/printer/kitchenTicketLogic';
 import Draggable from 'vuedraggable';
 
 export default {
@@ -487,7 +506,7 @@ export default {
     filters: {
         formatAMPM
     },
-    mixins: [ticketLogic],
+    mixins: [kitchenTicketLogic],
     data() {
         return {
             curPart: null,

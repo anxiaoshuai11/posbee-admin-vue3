@@ -290,7 +290,7 @@ export const printerPopup = {
         },
         //订单小票和后厨小票的测试单数据
         getForegroundTemplate(baseSet, config) {
-            const { merchant, order, user, meal, note, expense, pay, footer } = config;
+            const { merchant, order, user, meal, note, expense, pay, footer, totalItems } = config;
             const { merchantDetail } = this;
             let defaultLangId = baseSet.languageIds[0];
             //堂食,在线订单,三方外卖
@@ -335,6 +335,8 @@ export const printerPopup = {
             let total = '';
             let service = '';
             let processingFee = '';
+            //后厨小票的数量总计
+            let totalItemsText = '';
 
             selectLanguageList.map((item, index) => {
                 if (index > 1) {
@@ -357,6 +359,9 @@ export const printerPopup = {
                     otherFee = otherFee + `<span style="${expenseZhHans}">信用卡手续费</span>`;
                     total = total + `<span style="font-size:${this.fontSizeFun(expense[`size_2_${zh_hans_id}`])}px;font-weight: 700;">总计</span>`;
                     processingFee = processingFee + `<span style="${expenseZhHans}">POS刷卡手续费</span>`;
+                    if (baseSet.type === 2) {
+                        totalItemsText = totalItemsText + `<span style="font-size:${this.fontSizeFun(totalItems[`size_1_${zh_hans_id}`])}px;font-weight: 700;">数量合计</span>`;
+                    }
                 } else {
                     subtotal = subtotal + `<span style="${expenseDiy}">subtotal</span>`;
                     redeem = redeem + `<span style="${expenseDiy}">Redeem Points</span>`;
@@ -373,8 +378,22 @@ export const printerPopup = {
                     otherFee = otherFee + `<span style="${expenseDiy}">Total</span>`;
                     total = total + `<span style="font-size:${this.fontSizeFun(expense[`size_2_${expense_diy_id}`])}px;font-weight: 700;">Total</span>`;
                     processingFee = processingFee + `<span style="${expenseZhHans}">Processing Fee</span>`;
+                    if (baseSet.type === 2) {
+                        totalItemsText = totalItemsText + `<span style="font-size:${this.fontSizeFun(totalItems[`size_1_${expense_diy_id}`])}px;font-weight: 700;">Total Items</span>`;
+                    }
                 }
             });
+            //数量合计
+            let totalItemsContentList = null;
+            if (totalItems?.showPart && baseSet.type === 2) {
+                totalItemsContentList = [
+                    {
+                        content: [totalItemsText + `<span style="font-size:${this.fontSizeFun(totalItems.size_1_0)}px;font-weight: 700;">:6</span>`],
+                        fontSize: this.fontSizeFun(totalItems.size_1_0),
+                        bold: 700
+                    }
+                ];
+            }
 
             let orderChannel = 1;
             let customerContentList = null;
@@ -704,6 +723,13 @@ export const printerPopup = {
                         bold: 700
                     }
                 },
+                //后厨小票才有数量总计
+                totalItemsInfo: {
+                    block: {
+                        lineSpace: totalItems?.lineSpacing || 3
+                    },
+                    contentList: totalItemsContentList
+                },
                 customerInfo: {
                     block: {
                         lineSpace: user.lineSpacing
@@ -940,6 +966,10 @@ export const printerPopup = {
                                         text = text + `<span style="font-size:${this.fontSizeFun(meal[`size_1_${lang.id}`])}px">${modifier.en}</span>`;
                                     }
                                 });
+                                //是否开启modifier单价
+                                if (meal.modifierPrice) {
+                                    text = text + `<span style="font-size:${this.fontSizeFun(meal.size_1_0)}px">($3)</span>`;
+                                }
                                 child.push({
                                     content: ['', text, `${modifier.price}`],
                                     fontSize: this.fontSizeFun(meal.size_1_0),

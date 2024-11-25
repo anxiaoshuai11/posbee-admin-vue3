@@ -1942,6 +1942,10 @@
     "whetherPrintReturnedItemsTips": "Turn on to include voided items on the receipt. Turn off to exclude them.",
     "orderCancellation": "Order Cancellation",
     "payAmount_2": "Amount",
+    "mealTotalPrice": "Total Price of Items",
+    "modifierPrice": "Modifier Unit Price",
+    "totalItems": "Total Items",
+    "mealMoidifierSearch": "Items/Modifier Search",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",

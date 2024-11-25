@@ -104,15 +104,18 @@ export default {
                             }
                             //初始化语言对应的字号
                             if (key === 'order') {
-                                ticket[key][`size_1_${langId}`] = 16;
-                                ticket[key][`size_2_${langId}`] = 28;
-                                ticket[key][`default_size_1_${langId}`] = 16;
-                                ticket[key][`default_size_2_${langId}`] = 28;
+                                ticket.order[`size_1_${langId}`] = 16;
+                                ticket.order[`size_2_${langId}`] = 28;
+                                ticket.order[`default_size_1_${langId}`] = 16;
+                                ticket.order[`default_size_2_${langId}`] = 28;
                             } else if (['meal', 'expense'].includes(key)) {
                                 ticket[key][`size_1_${langId}`] = 16;
                                 ticket[key][`size_2_${langId}`] = 20;
                                 ticket[key][`default_size_1_${langId}`] = 16;
                                 ticket[key][`default_size_2_${langId}`] = 20;
+                            } else if (key === 'totalItems') {
+                                ticket.totalItems[`size_1_${langId}`] = 20;
+                                ticket.totalItems[`default_size_1_${langId}`] = 20;
                             }
                         });
                     }
