@@ -759,7 +759,7 @@
     "refundNumber": "退款单号",
     "preOrderSet": "线上提前点餐设置",
     "supportPreOrder": "支持提前点餐",
-    "preOrderTip": "如果开启支持提前点餐功能，则客户将可以提前下单未来一周内的订单，如果关闭，则仅营业中的时候支持下单",
+    "preOrderTip": "如果开启支持提前点餐功能，则客户将可以提前下单未来两月内的订单，如果关闭，则仅营业中的时候支持下单",
     "consignee": "收货人",
     "pendingOrder": "待接单",
     "receiveOrder": "已接单",
