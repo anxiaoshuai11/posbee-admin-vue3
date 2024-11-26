@@ -26,7 +26,7 @@
                     <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
                 </template>
                 <template #cell(name)="{ item }">
-                    <validation-provider #default="{ errors }" rules="required">
+                    <validation-provider #default="{ errors }" :name="$t('optionName')" vid="validateCode" rules="required">
                         <b-form-input v-model="item.name" maxlength="100" :autofocus="item.isFocus" @change="(val) => updateOptionName(val, item.key)" :placeholder="$t('enterOptions')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
@@ -141,13 +141,13 @@ export default {
     },
     mounted() {
         this.initSort(this.$refs.dragTable);
-        this.$extend('required', {
-            validate: (val) => {
-                return Boolean(val);
-            },
-            //最大值不能为0  ===>  修改 最大值可以为0
-            message: this.$t('inputOptionName')
-        });
+        // this.$extend('required', {
+        //     validate: (val) => {
+        //         return Boolean(val);
+        //     },
+        //     //最大值不能为0  ===>  修改 最大值可以为0
+        //     message: this.$t('inputOptionName')
+        // });
     },
     methods: {
         resetData() {
