@@ -245,7 +245,7 @@ import TextPopper from './common/textPopper.vue';
 import Title from './common/Title.vue';
 import { dealPrice } from '@/utils/calculate';
 import { get_gratuity_setting } from '@/api/modules/pay';
-import { getOverView, report_sale_tax, getCardDetail, getTipDetail, getDiscountDetail, getOtherDetail, getRefundDetail } from '@/api/modules/report';
+import { getOverView, replaceAboutLocalZone, report_sale_tax, getCardDetail, getTipDetail, getDiscountDetail, getOtherDetail, getRefundDetail } from '@/api/modules/report';
 import { mapState } from 'vuex';
 export default {
     components: { Title, TextPopper, Liner },
