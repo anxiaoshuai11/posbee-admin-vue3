@@ -405,3 +405,12 @@ export function send_report_card_email(data) {
         data
     });
 }
+
+// 时区转换
+export function replaceAboutLocalZone(data) {
+    return request({
+        url: 'common/dst/get',
+        method: 'post',
+        data
+    });
+}

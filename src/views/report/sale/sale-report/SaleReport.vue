@@ -49,8 +49,8 @@
                         <OverView
                             ref="overViewComponents"
                             :params="{
-                                startTime,
-                                endTime,
+                                startTime: replaceTimes[startTime],
+                                endTime: replaceTimes[endTime],
                                 ...searchParams
                             }"
                             @nextGo="getOtherDatas"
@@ -79,10 +79,22 @@
 <script>
 import { shortcuts, reportOption, tapOptions } from '../../option';
 import MenuTab from './components/MenuTab.vue';
-import { formatAMPM, timeCount, getDateTimeZone, noZoneFormatAMPM } from '@/utils/time';
+import { formatAMPM, timeCount, getDateTimeZone, noZoneFormatAMPM, timeStamp } from '@/utils/time';
 import { mapState, mapGetters } from 'vuex';
 import { exportFileFun } from '@/utils/export';
-import { getSaleCounts, getOrderReport, report_sale_order_type, report_sale_pay, report_sale_card, getCardEquipMsg, getRevenueCash, getUnpaidList, export_report_overview } from '@/api/modules/report';
+import {
+    getSaleCounts,
+    replaceAboutLocalZone,
+    getOrderReport,
+    report_sale_order_type,
+    report_sale_pay,
+    report_sale_card,
+    getCardEquipMsg,
+    getRevenueCash,
+    getUnpaidList,
+    export_report_overview,
+    replace_local_zone
+} from '@/api/modules/report';
 import OverView from './components/OverView.vue';
 import OrderReport from './components/OrderReport.vue';
 import PayMethod from './components/PayMethod.vue';
@@ -129,7 +141,8 @@ export default {
             CashReport: [], // 现金报表
             UnpaidList: [], // 未付报表
             popData: {},
-            modulesShow: true
+            modulesShow: true,
+            replaceTimes: []
         };
     },
     created() {
@@ -181,10 +194,14 @@ export default {
             return list;
         },
         // 报表数据
-        updateTableData() {
+        async updateTableData() {
+            this.replaceTimes = await replaceAboutLocalZone({
+                timeZone: -(new Date().getTimezoneOffset() / 60),
+                timestamps: [this.startTime, this.endTime]
+            });
             const params = {
-                startTime: this.startTime,
-                endTime: this.endTime,
+                startTime: this.replaceTimes[this.startTime],
+                endTime: this.replaceTimes[this.endTime],
                 orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : ''
@@ -258,8 +275,8 @@ export default {
                 this.getExportFilter();
             });
             const params = {
-                startTime: this.startTime,
-                endTime: this.endTime,
+                startTime: this.replaceTimes[this.startTime],
+                endTime: this.replaceTimes[this.endTime],
                 exportIndexs: filterData,
                 orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
                 merchantId: this.merchantDetail.merchantId,
