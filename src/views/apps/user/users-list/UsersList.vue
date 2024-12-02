@@ -67,7 +67,6 @@
                             ></el-date-picker>
                         </b-form-group>
                     </b-col>
-
                     <b-col cols="12" md="4" class="d-flex flex-wrap">
                         <!-- 积分 -->
                         <b-form-group :label="$t('integral')" label-for="input-default" class="xs-dis-none">
@@ -136,15 +135,34 @@
                         </b-link>
                     </b-media>
                 </template>
+                <template #cell(sex)="{ item }">
+                    <div style="min-width: 50px">
+                        {{ sexType(item) }}
+                    </div>
+                </template>
+                <template #cell(birthday)="{ item }">
+                    <div style="min-width: 70px">
+                        {{ birthdayFormat(item) }}
+                    </div>
+                </template>
                 <template #cell(type)="{ item }">
                     {{ selectDictLabel(typeOPtions, item.type) }}
                 </template>
-                <template #cell(firstActive)="data">
-                    {{ utc2currTime(data.item.firstActive) }}
+                <template #cell(createTime)="data">
+                    <div style="width: 70px">
+                        {{ utc2currTime(data.item.createTime) }}
+                    </div>
+                </template>
+                <template #cell(firstOrderTime)="data">
+                    <div style="width: 70px">
+                        {{ utc2currTime(data.item.firstOrderTime) }}
+                    </div>
                 </template>
 
-                <template #cell(lastActive)="data">
-                    {{ utc2currTime(data.item.lastActive) }}
+                <template #cell(lastOrderTime)="data">
+                    <div style="width: 70px">
+                        {{ utc2currTime(data.item.lastOrderTime) }}
+                    </div>
                 </template>
 
                 <!-- Column: Actions -->
@@ -232,34 +250,38 @@ export default {
                 mixPoints: '',
                 maxPoints: ''
             },
-            type: '',
             firstdatePicker: [],
             lastdatePicker: [],
             totalUsers: 0,
             tableData: [],
+            type: '',
+            typeOPtions: [
+                { label: this.$t('commomCust'), value: 1 },
+                { label: this.$t('registerMember'), value: 2 }
+            ],
             tableChecked: [],
             tableColumns: [
                 { key: 'check', label: '', width: '50px' },
                 //Name
                 { key: 'username', label: this.$t('userName'), sortable: true },
                 //Mobile
+                { key: 'sex', label: this.$t('gender') },
+                { key: 'birthday', label: this.$t('birthday') },
                 { key: 'mobile', label: this.$t('mobile') },
                 { key: 'type', label: this.$t('customerType') },
                 { key: 'email', label: this.$t('email') },
                 { key: 'totalPoints', label: this.$t('integral'), sortable: true },
                 //Visit Nums
-                { key: 'visitNum', label: this.$t('activeNums'), sortable: true },
+                { key: 'orderNum', label: this.$t('orderNums'), sortable: false },
+                { key: 'createTime', label: this.$t('registrationTime'), sortable: false },
                 //First Active Time
-                { key: 'firstActive', label: this.$t('firstActiveTime'), sortable: true },
+                { key: 'firstOrderTime', label: this.$t('firstTimeofOrder'), sortable: false },
                 //Last Active Time
-                { key: 'lastActive', label: this.$t('lastActiveTime'), sortable: true },
+                { key: 'lastOrderTime', label: this.$t('latelyTimeofOrder'), sortable: false },
                 //actions
                 { key: 'actions', label: this.$t('actions') }
             ],
-            typeOPtions: [
-                { label: this.$t('commomCust'), value: 1 },
-                { label: this.$t('registerMember'), value: 2 }
-            ],
+
             updateId: null,
             //排序类型
             sortBy: 'username',
@@ -280,6 +302,10 @@ export default {
                 to: this.queryParams.pageVO.pageSize * (this.queryParams.pageVO.pageNum - 1) + localItemsCount,
                 of: this.totalUsers
             };
+        },
+        userType() {
+            let obj = this.typeOPtions.find((item) => item.label === this.type?.label);
+            return obj?.value || '';
         },
         firstActStart() {
             if (this.firstdatePicker?.length) {
@@ -305,10 +331,7 @@ export default {
             }
             return '';
         },
-        userType() {
-            let obj = this.typeOPtions.find((item) => item.label === this.type?.label);
-            return obj?.value || '';
-        },
+
         listParams() {
             const { queryParams } = this;
             let isOpenSms = 2;
@@ -324,13 +347,13 @@ export default {
                 firstActEnd: this.firstActEnd,
                 lastActBegin: this.lastActStart,
                 lastActEnd: this.lastActEnd,
-                type: this.userType,
                 merchantId: this.merchantDetail?.merchantId,
                 info: this.queryParams.info,
                 isOpenSms,
                 maxPoints: this.queryParams.maxPoints,
                 mixPoints: this.queryParams.mixPoints,
-                orderType: this.orderType
+                orderType: this.orderType,
+                type: this.userType
             };
         },
         orderby() {
@@ -400,6 +423,7 @@ export default {
         },
         resetSearchBtn() {
             this.$refs['MobileDatePicker'].clearDate();
+
             (this.firstdatePicker = []),
                 (this.lastdatePicker = []),
                 (this.type = null),
@@ -434,6 +458,12 @@ export default {
             this.updateId = id;
             this.$refs.editCustomerModal.getCustomerDetail(id);
             this.$refs.editCustomerModal.visible = true;
+        },
+        sexType(item) {
+            return item.sex ? (item.sex == 1 ? this.$t('maleAbbreviation') : item.sex == 2 ? this.$t('femaleAbbreviation') : '') : '';
+        },
+        birthdayFormat(item) {
+            return formatAMPM(item.birthday, 'MM/dd/yyyy');
         }
     }
 };
