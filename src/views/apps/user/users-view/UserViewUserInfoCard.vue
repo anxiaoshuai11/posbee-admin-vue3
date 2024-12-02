@@ -41,6 +41,14 @@
                         </tr>
                         <tr>
                             <th class="pb-50">
+                                <span class="font-weight-bolder">{{ $t('gender') }}</span>
+                            </th>
+                            <td class="pb-50 text-capitalize">
+                                {{ userData.sex ? (userData.sex == 1 ? $t('maleAbbreviation') : userData.sex == 2 ? $t('femaleAbbreviation') : '') : '' }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="pb-50">
                                 <span class="font-weight-bolder">{{ $t('birthday') }}</span>
                             </th>
                             <td class="pb-50 text-capitalize">
@@ -67,27 +75,34 @@
                         </tr>
                         <tr>
                             <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('activeNums') }}</span>
+                                <span class="font-weight-bolder">{{ $t('orderNums') }}</span>
                             </th>
                             <td class="pb-50">
-                                {{ userData.visitNum }}
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('firstActiveTime') }}</span>
-                            </th>
-                            <td class="pb-50 text-capitalize">
-                                {{ utc2currTime(userData.firstAct) }}
+                                {{ userData.orderNum }}
                             </td>
                         </tr>
                         <tr>
                             <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('lastActiveTime') }}</span>
+                                <span class="font-weight-bolder">{{ $t('registrationTime') }}</span>
                             </th>
                             <td class="pb-50 text-capitalize">
-                                {{ utc2currTime(userData.lastAct) }}
+                                {{ utc2currTime(userData.createTime) }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="pb-50">
+                                <span class="font-weight-bolder">{{ $t('firstTimeofOrder') }}</span>
+                            </th>
+                            <td class="pb-50 text-capitalize">
+                                {{ utc2currTime(userData.firstOrderTime) }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="pb-50">
+                                <span class="font-weight-bolder">{{ $t('latelyTimeofOrder') }}</span>
+                            </th>
+                            <td class="pb-50 text-capitalize">
+                                {{ utc2currTime(userData.lastOrderTime) }}
                             </td>
                         </tr>
                     </table>
