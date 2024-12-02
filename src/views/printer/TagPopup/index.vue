@@ -25,7 +25,7 @@ import BaseSetting from '../BaseSetting';
 import StyleConfig from './StyleConfig';
 import Ticket from './Ticket';
 import { printing_update } from '@/api/modules/printer';
-import { printerPopup } from '@/mixins/printer/printerPopup';
+import { tagTest } from '@/mixins/printer/tagTest';
 import { mapState } from 'vuex';
 
 export default {
@@ -34,7 +34,7 @@ export default {
         StyleConfig,
         Ticket
     },
-    mixins: [printerPopup],
+    mixins: [tagTest],
     data() {
         return {
             visible: false,
@@ -74,14 +74,6 @@ export default {
                     //将配置项转为json进行存储
                     params.dingStyleIds = JSON.stringify(params.dingStyleIds);
                     params.languageIds = JSON.stringify(params.languageIds);
-                    //标签小票没有全局语言，设置默认值
-                    // let obj = this.languageList?.find((item) => item.code === 'en');
-                    // if (obj?.id) {
-                    //     params.languageIds = JSON.stringify([obj.id]);
-                    // } else {
-                    //     let firstLang = this.languageList[0];
-                    //     params.languageIds = firstLang?.id ? JSON.stringify([firstLang.id]) : JSON.stringify([]);
-                    // }
 
                     params.extendJson = JSON.stringify(params.extendJson);
                     params.ticketConfig = JSON.stringify(params.ticketConfig);

@@ -89,6 +89,9 @@ export default {
             this.sortList.splice(index, 1);
         },
         selectLanguageFun(option, rowIndex) {
+            console.log('option====', option);
+            console.log('rowIndex====', rowIndex);
+
             let curItem = this.sortList[rowIndex];
             //判断是否已经添加过该语言
             let already = this.sortList.some((item) => {
@@ -104,10 +107,6 @@ export default {
                     title: this.$t('hasAddLang'),
                     icon: 'none',
                     variant: 'secondary'
-                });
-                this.$set(this.sortList, rowIndex, {
-                    ...curItem,
-                    code: ''
                 });
             } else {
                 this.$set(this.sortList, rowIndex, {

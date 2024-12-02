@@ -43,11 +43,78 @@ export function kitchenTicket() {
             customers: true,
 
             size_1_0: 16,
-            size_2_0: 23,
+            size_2_0: 28,
 
             default_size_1_0: 16,
-            default_size_2_0: 23,
+            default_size_2_0: 28,
 
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //订单号
+        orderSort: {
+            type: 'orderSort',
+            showPart: true,
+            size_2_0: 28,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //取餐码
+        ticketNum: {
+            type: 'ticketNum',
+            showPart: true,
+            size_2_0: 28,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //订单类型
+        orderType: {
+            type: 'orderType',
+            showPart: true,
+            size_2_0: 28,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //下单渠道
+        channel: {
+            type: 'channel',
+            showPart: true,
+            size_1_0: 16,
+            size_2_0: 28,
+            default_size_1_0: 16,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //下单时间
+        createTime: {
+            type: 'createTime',
+            showPart: true,
+            size_1_0: 16,
+            default_size_1_0: 16,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //服务员
+        server: {
+            type: 'server',
+            showPart: true,
+            size_1_0: 16,
+            default_size_1_0: 16,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //桌台和顾客人数
+        tableInfo: {
+            type: 'tableInfo',
+            showPart: true,
+            table: true,
+            customers: true,
+            size_2_0: 28,
+            default_size_2_0: 28,
             slider_0: 50,
             lineSpacing: 3
         },
@@ -197,9 +264,12 @@ export function kitchenTicket() {
             size_1_0: 16,
             size_2_0: 20,
             size_3_0: 14,
+            //size_4_0有多语言
+            size_4_0: 24,
             default_size_1_0: 16,
             default_size_2_0: 20,
             default_size_3_0: 14,
+            default_size_4_0: 24,
 
             bottomBlank: 0,
             slider_0: 50,

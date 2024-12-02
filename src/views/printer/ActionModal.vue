@@ -96,26 +96,44 @@ export default {
                     } else if (params.type === 6) {
                         ticket = null;
                     }
+                    //需要进行多语言处理的模块
+                    const LANGUAGE_LIST = ['order', 'meal', 'expense', 'totalItems', 'orderType', 'channel', 'tranAmount'];
                     for (let key in ticket) {
                         params.languageIds.map((langId) => {
                             //往配置中插入对应语言的slider初始值
                             if (key !== 'other') {
                                 ticket[key][`slider_${langId}`] = 50;
                             }
+                            //（特殊）后厨小票的footer模块中有就餐方式，需要使用size_4_0的多语言
+                            if (key === 'footer' && params.type === 2) {
+                                if (ticket[key].size_4_0) {
+                                    ticket[key][`size_4_${langId}`] = ticket[key].size_4_0;
+                                }
+                                if (ticket[key].default_size_4_0) {
+                                    ticket[key][`default_size_4_${langId}`] = ticket[key].default_size_4_0;
+                                }
+                            }
                             //初始化语言对应的字号
-                            if (key === 'order') {
-                                ticket.order[`size_1_${langId}`] = 16;
-                                ticket.order[`size_2_${langId}`] = 28;
-                                ticket.order[`default_size_1_${langId}`] = 16;
-                                ticket.order[`default_size_2_${langId}`] = 28;
-                            } else if (['meal', 'expense'].includes(key)) {
-                                ticket[key][`size_1_${langId}`] = 16;
-                                ticket[key][`size_2_${langId}`] = 20;
-                                ticket[key][`default_size_1_${langId}`] = 16;
-                                ticket[key][`default_size_2_${langId}`] = 20;
-                            } else if (key === 'totalItems') {
-                                ticket.totalItems[`size_1_${langId}`] = 20;
-                                ticket.totalItems[`default_size_1_${langId}`] = 20;
+                            if (LANGUAGE_LIST.includes(key)) {
+                                //是否有size_1_0, 有的话就进行多语言处理
+                                if (ticket[key].size_1_0) {
+                                    ticket[key][`size_1_${langId}`] = ticket[key].size_1_0;
+                                }
+                                if (ticket[key].size_2_0) {
+                                    ticket[key][`size_2_${langId}`] = ticket[key].size_2_0;
+                                }
+                                if (ticket[key].size_3_0) {
+                                    ticket[key][`size_3_${langId}`] = ticket[key].size_3_0;
+                                }
+                                if (ticket[key].default_size_1_0) {
+                                    ticket[key][`default_size_1_${langId}`] = ticket[key].default_size_1_0;
+                                }
+                                if (ticket[key].default_size_2_0) {
+                                    ticket[key][`default_size_2_${langId}`] = ticket[key].default_size_2_0;
+                                }
+                                if (ticket[key].default_size_3_0) {
+                                    ticket[key][`default_size_3_${langId}`] = ticket[key].default_size_3_0;
+                                }
                             }
                         });
                     }

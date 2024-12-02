@@ -27,7 +27,7 @@ import BaseSetting from '../BaseSetting';
 import StyleConfig from './StyleConfig';
 import Ticket from './Ticket';
 import { printing_update } from '@/api/modules/printer';
-import { printerPopup } from '@/mixins/printer/printerPopup';
+import { foregroundTest } from '@/mixins/printer/foregroundTest';
 import { mapState } from 'vuex';
 
 export default {
@@ -36,7 +36,7 @@ export default {
         StyleConfig,
         Ticket
     },
-    mixins: [printerPopup],
+    mixins: [foregroundTest],
     data() {
         return {
             visible: false,

@@ -235,6 +235,39 @@ export default {
             this.$bus.$emit('updateTicketConfig', 'order', {
                 ...obj
             });
+            this.$bus.$emit('updateTicketConfig', 'order', {
+                ...obj
+            });
+            //订单号
+            this.$bus.$emit('updateTicketConfig', 'orderSort', {
+                showPart: newVal.includes('orderSort')
+            });
+            //取餐码
+            this.$bus.$emit('updateTicketConfig', 'ticketNum', {
+                showPart: newVal.includes('ticketNum')
+            });
+            //订单类型
+            this.$bus.$emit('updateTicketConfig', 'orderType', {
+                showPart: newVal.includes('orderType')
+            });
+            //订单类型
+            this.$bus.$emit('updateTicketConfig', 'channel', {
+                showPart: newVal.includes('channel')
+            });
+            //下单时间
+            this.$bus.$emit('updateTicketConfig', 'createTime', {
+                showPart: newVal.includes('createTime')
+            });
+            //服务员
+            this.$bus.$emit('updateTicketConfig', 'server', {
+                showPart: newVal.includes('server')
+            });
+            //桌台和顾客人数
+            this.$bus.$emit('updateTicketConfig', 'tableInfo', {
+                showPart: newVal.includes('table') || newVal.includes('customers'),
+                table: newVal.includes('table'),
+                customers: newVal.includes('customers')
+            });
         },
         schemeDetail: {
             handler(newVal) {
@@ -254,13 +287,21 @@ export default {
                     this.storeInfo = check;
                 }
                 //订单信息
-                if (ticketConfig?.order) {
-                    for (let key in ticketConfig.order) {
-                        if (typeof ticketConfig.order[key] === 'boolean' && key !== 'showPart' && ticketConfig.order[key]) {
-                            this.otherChecked.push(key);
-                        }
-                    }
-                }
+                ticketConfig.orderSort?.showPart && this.otherChecked.push('orderSort');
+                ticketConfig.ticketNum?.showPart && this.otherChecked.push('ticketNum');
+                ticketConfig.orderType?.showPart && this.otherChecked.push('orderType');
+                ticketConfig.channel?.showPart && this.otherChecked.push('channel');
+                ticketConfig.createTime?.showPart && this.otherChecked.push('createTime');
+                ticketConfig.server?.showPart && this.otherChecked.push('server');
+                ticketConfig.tableInfo?.table && this.otherChecked.push('table');
+                ticketConfig.tableInfo?.customers && this.otherChecked.push('customers');
+                // if (ticketConfig?.order) {
+                //     for (let key in ticketConfig.order) {
+                //         if (typeof ticketConfig.order[key] === 'boolean' && key !== 'showPart' && ticketConfig.order[key]) {
+                //             this.otherChecked.push(key);
+                //         }
+                //     }
+                // }
 
                 if (ticketConfig.other?.topBlank) {
                     this.topBlank = this.blankOptions.find((item) => item.value === ticketConfig.other?.topBlank);

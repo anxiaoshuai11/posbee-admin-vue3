@@ -44,9 +44,76 @@ export function transactionTicket() {
             customers: true,
 
             size_1_0: 16,
-            size_2_0: 23,
+            size_2_0: 28,
             default_size_1_0: 16,
-            default_size_2_0: 23,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //订单号
+        orderSort: {
+            type: 'orderSort',
+            showPart: true,
+            size_2_0: 28,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //取餐码
+        ticketNum: {
+            type: 'ticketNum',
+            showPart: true,
+            size_2_0: 28,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //订单类型
+        orderType: {
+            type: 'orderType',
+            showPart: true,
+            size_2_0: 28,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //下单渠道
+        channel: {
+            type: 'channel',
+            showPart: true,
+            size_1_0: 16,
+            size_2_0: 28,
+            default_size_1_0: 16,
+            default_size_2_0: 28,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //下单时间
+        createTime: {
+            type: 'createTime',
+            showPart: true,
+            size_1_0: 16,
+            default_size_1_0: 16,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //服务员
+        server: {
+            type: 'server',
+            showPart: true,
+            size_1_0: 16,
+            default_size_1_0: 16,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        //桌台和顾客人数
+        tableInfo: {
+            type: 'tableInfo',
+            showPart: true,
+            table: true,
+            customers: true,
+            size_2_0: 28,
+            default_size_2_0: 28,
             slider_0: 50,
             lineSpacing: 3
         },
@@ -79,7 +146,10 @@ export function transactionTicket() {
             type: 'tranAmount',
             showPart: true,
             size_1_0: 16,
+            //给已付金额和未付金额使用
+            size_2_0: 20,
             default_size_1_0: 16,
+            default_size_2_0: 20,
             slider_0: 50,
             lineSpacing: 3
         },
@@ -105,7 +175,9 @@ export function transactionTicket() {
             printerName: true,
             slider_0: 50,
             size_1_0: 16,
+            size_4_0: 24,
             default_size_1_0: 16,
+            default_size_4_0: 24,
             lineSpacing: 3
         }
     };
