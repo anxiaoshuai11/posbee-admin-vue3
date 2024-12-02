@@ -33,7 +33,10 @@ export function tagTicket() {
             sampleText: 'Tom(1234)',
             bold: 700,
             //规则
-            rule: null
+            rule: {
+                label: 'Name + Last 4 digits',
+                value: 1
+            }
         },
         orderSort: {
             type: 'orderSort',

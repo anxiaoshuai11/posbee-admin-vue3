@@ -25,7 +25,7 @@ import BaseSetting from '../BaseSetting';
 import StyleConfig from './StyleConfig';
 import Ticket from './Ticket';
 import { printing_update } from '@/api/modules/printer';
-import { printerPopup } from '@/mixins/printer/printerPopup';
+import { kitchenTest } from '@/mixins/printer/kitchenTest';
 import { mapState } from 'vuex';
 
 export default {
@@ -34,7 +34,7 @@ export default {
         StyleConfig,
         Ticket
     },
-    mixins: [printerPopup],
+    mixins: [kitchenTest],
     data() {
         return {
             visible: false,

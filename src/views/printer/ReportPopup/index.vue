@@ -15,14 +15,12 @@
 <script>
 import BaseSetting from '../BaseSetting';
 import { printing_update } from '@/api/modules/printer';
-import { printerPopup } from '@/mixins/printer/printerPopup';
 import { mapState } from 'vuex';
 
 export default {
     components: {
         BaseSetting
     },
-    mixins: [printerPopup],
     data() {
         return {
             visible: false

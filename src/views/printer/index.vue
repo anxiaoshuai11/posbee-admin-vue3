@@ -70,7 +70,6 @@
                     </div>
                 </template>
             </b-table>
-            <!--<Pagination :tableData="tableData" :totalRows="tableData.length" @pagination="paginationFun" />-->
         </div>
         <!--新建打印方案-->
         <ActionModal ref="ActionModal"></ActionModal>

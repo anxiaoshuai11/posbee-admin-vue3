@@ -20,29 +20,46 @@
                 <svg class="print-line" v-if="merchant.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
-                <div class="canvas--order" :class="activeFun(order)" v-if="order.showPart" @click="selectPartFun('order')">
+                <div v-if="order.showPart" class="canvas--order">
                     <div class="canvas--order--daneIn" v-if="orderMsgType == 1">
                         <div class="canvas--order--flex">
-                            <div :style="setFontSize(order.size_2_0, order)" class="bold" v-if="order.orderSort">#1</div>
-                            <div :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="bold" v-if="order.channel">DINEIN</div>
+                            <div>
+                                <div v-if="orderSort.showPart" :style="setFontSize(orderSort.size_2_0, orderSort)" class="bold" :class="activeFun(orderSort)" @click="selectPartFun('orderSort')">
+                                    #1
+                                </div>
+                            </div>
+                            <div v-if="channel.showPart" :style="setFontSize(channel[`size_2_${expense_diy_id}`], channel)" class="bold" :class="activeFun(channel)" @click="selectPartFun('channel')">
+                                DINEIN
+                            </div>
                         </div>
-                        <div :style="setFontSize(order.size_1_0, order)" class="canvas--order--flex">
-                            <div v-if="order.createTime">12/8/2022 7:58:11 AM</div>
-                            <div v-if="order.server">Server: TomTom</div>
+                        <div class="canvas--order--flex">
+                            <div>
+                                <div v-if="createTime.showPart" :style="setFontSize(createTime.size_1_0, createTime)" :class="activeFun(createTime)" @click="selectPartFun('createTime')">
+                                    12/8/2022 7:58:11 AM
+                                </div>
+                            </div>
+                            <div v-if="server.showPart" :style="setFontSize(server.size_1_0, server)" :class="activeFun(server)" @click="selectPartFun('server')">Server: TomTom</div>
                         </div>
                         <svg class="print-line" v-if="order.table || order.customers" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                         </svg>
-                        <div v-if="order.table || order.customers" :style="setFontSize(order.size_2_0, order)" class="bold" style="text-align: center">
-                            <span v-if="order.table && order.customers">
+                        <div
+                            v-if="tableInfo.table || tableInfo.customers"
+                            :style="setFontSize(tableInfo.size_2_0, tableInfo)"
+                            class="bold"
+                            style="text-align: center"
+                            :class="activeFun(tableInfo)"
+                            @click="selectPartFun('tableInfo')"
+                        >
+                            <span v-if="tableInfo.table && tableInfo.customers">
                                 <span v-if="defaultLangId === zh_hans_id">桌台号 - 顾客数:1</span>
                                 <span v-else>TableS2 - Guests:1</span>
                             </span>
-                            <span v-if="order.table && !order.customers">
+                            <span v-if="tableInfo.table && !tableInfo.customers">
                                 <span v-if="defaultLangId === zh_hans_id">桌台号</span>
                                 <span v-else>TableS2</span>
                             </span>
-                            <span v-if="!order.table && order.customers">
+                            <span v-if="!tableInfo.table && tableInfo.customers">
                                 <span v-if="defaultLangId === zh_hans_id">顾客数:1</span>
                                 <span v-else>Guests:1</span>
                             </span>
@@ -50,38 +67,62 @@
                     </div>
                     <div class="canvas--order--online" v-if="orderMsgType == 2">
                         <div class="canvas--order--flex">
-                            <div :style="setFontSize(order.size_2_0, order)" class="bold" v-if="order.orderSort">#1</div>
-                            <div v-if="order.orderType">
-                                <div v-if="defaultLangId === zh_hans_id" :style="setFontSize(order[`size_2_${zh_hans_id}`], order)" class="bold">在线点餐</div>
-                                <div v-else :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="bold">Online</div>
+                            <div>
+                                <div v-if="orderSort.showPart" :style="setFontSize(orderSort.size_2_0, orderSort)" class="bold" :class="activeFun(orderSort)" @click="selectPartFun('orderSort')">
+                                    #1
+                                </div>
+                            </div>
+                            <div v-if="orderType.showPart" :class="activeFun(orderType)" @click="selectPartFun('orderType')">
+                                <div v-if="defaultLangId === zh_hans_id" :style="setFontSize(orderType[`size_2_${zh_hans_id}`], orderType)" class="bold">在线点餐</div>
+                                <div v-else :style="setFontSize(orderType[`size_2_${expense_diy_id}`], orderType)" class="bold">Online</div>
                             </div>
                         </div>
                         <div class="canvas--order--flex">
-                            <div v-if="order.channel">
+                            <div v-if="channel.showPart" :class="activeFun(channel)" @click="selectPartFun('channel')">
                                 <span v-if="orderTypeList.length">
-                                    <span v-for="(item, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_1_${item.id}`], order)">{{ item.label }}</span>
+                                    <span v-for="(item, index) in orderTypeList" :key="index" :style="setFontSize(channel[`size_1_${item.id}`], channel)">{{ item.label }}</span>
                                 </span>
-                                <span v-else :style="setFontSize(order[`size_1_${expense_diy_id}`], order)">Delivery</span>
+                                <span v-else :style="setFontSize(channel[`size_1_${expense_diy_id}`], channel)">Delivery</span>
                             </div>
-                            <div v-if="order.ticketNum" :style="setFontSize(order.size_2_0, order)" class="bold">P0001</div>
+                            <div v-if="ticketNum.showPart" :style="setFontSize(ticketNum.size_2_0, ticketNum)" class="bold" :class="activeFun(ticketNum)" @click="selectPartFun('ticketNum')">
+                                P0001
+                            </div>
                         </div>
-                        <div v-if="order.createTime" :style="setFontSize(order.size_1_0, order)">12/8/2022 7:58:11 AM</div>
+                        <div v-if="createTime.showPart" :style="setFontSize(createTime.size_1_0, createTime)" :class="activeFun(createTime)" @click="selectPartFun('createTime')">
+                            12/8/2022 7:58:11 AM
+                        </div>
                     </div>
                     <div class="canvas--order--delivery" v-if="orderMsgType == 3">
                         <div class="canvas--order--flex">
-                            <div :style="setFontSize(order.size_2_0, order)" class="bold" v-if="order.orderSort">#1</div>
-                            <div :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="bold" v-if="order.orderType">UberEats</div>
+                            <div>
+                                <div v-if="orderSort.showPart" :style="setFontSize(orderSort.size_2_0, orderSort)" class="bold" :class="activeFun(orderSort)" @click="selectPartFun('orderSort')">
+                                    #1
+                                </div>
+                            </div>
+                            <div
+                                v-if="orderType.showPart"
+                                :style="setFontSize(orderType[`size_2_${expense_diy_id}`], orderType)"
+                                class="bold"
+                                :class="activeFun(orderType)"
+                                @click="selectPartFun('orderType')"
+                            >
+                                UberEats
+                            </div>
                         </div>
                         <div class="canvas--order--flex">
-                            <div v-if="order.channel">
+                            <div v-if="channel.showPart" :class="activeFun(channel)" @click="selectPartFun('channel')">
                                 <span v-if="orderTypeList.length">
-                                    <span v-for="(item, index) in orderTypeList" :key="index" :style="setFontSize(order[`size_1_${item.id}`], order)">{{ item.label }}</span>
+                                    <span v-for="(item, index) in orderTypeList" :key="index" :style="setFontSize(channel[`size_1_${item.id}`], channel)">{{ item.label }}</span>
                                 </span>
-                                <span v-else :style="setFontSize(order[`size_1_${expense_diy_id}`], order)">Delivery</span>
+                                <span v-else :style="setFontSize(channel[`size_1_${expense_diy_id}`], channel)">Delivery</span>
                             </div>
-                            <div :style="setFontSize(order.size_2_0, order)" class="bold" v-if="order.ticketNum">U032321</div>
+                            <div v-if="ticketNum.showPart" :style="setFontSize(ticketNum.size_2_0, ticketNum)" class="bold" :class="activeFun(ticketNum)" @click="selectPartFun('ticketNum')">
+                                U032321
+                            </div>
                         </div>
-                        <div :style="setFontSize(order.size_1_0, order)" v-if="order.createTime">12/8/2022 7:58:11 AM</div>
+                        <div v-if="createTime.showPart" :style="setFontSize(createTime.size_1_0, createTime)" :class="activeFun(createTime)" @click="selectPartFun('createTime')">
+                            12/8/2022 7:58:11 AM
+                        </div>
                     </div>
                 </div>
                 <svg v-if="order.showPart" class="print-line" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
@@ -447,7 +488,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="35%" height="2" viewBox="0 0 160 2" fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                         </svg>
-                        <div class="canvas--footer-payStatus" :style="setFontSize(footer.size_2_0, footer)">
+                        <div class="canvas--footer-payStatus" :style="setFontSize(footer.size_4_0, footer)">
                             <span>PAID</span>
                         </div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="35%" height="2" viewBox="0 0 160 2" fill="none">
@@ -459,9 +500,9 @@
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                         </svg>
                         <div class="orderType-text" v-if="orderTypeList.length > 0">
-                            <span v-for="(way, index) in orderTypeList" :key="index" :style="setFontSize(footer[`size_2_${way.id}`])">{{ way.label }}</span>
+                            <span v-for="(way, index) in orderTypeList" :key="index" :style="setFontSize(footer[`size_4_${way.id}`])">{{ way.label }}</span>
                         </div>
-                        <div class="orderType-text" v-else :style="setFontSize(footer.size_2_0)">
+                        <div class="orderType-text" v-else :style="setFontSize(footer.size_4_0)">
                             <span>Delivery</span>
                         </div>
                     </div>
@@ -496,7 +537,7 @@
 import { formatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
 import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
-import { kitchenTicketLogic } from '@/mixins/printer/kitchenTicketLogic';
+import { kitchenLogic } from '@/mixins/printer/kitchenLogic';
 import Draggable from 'vuedraggable';
 
 export default {
@@ -506,7 +547,7 @@ export default {
     filters: {
         formatAMPM
     },
-    mixins: [kitchenTicketLogic],
+    mixins: [kitchenLogic],
     data() {
         return {
             curPart: null,

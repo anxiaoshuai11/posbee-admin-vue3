@@ -5,13 +5,16 @@
  *@param:
  */
 import { mapState } from 'vuex';
-export const kitchenTicketLogic = {
+import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
+export const kitchenLogic = {
     data() {
         return {
             defaultLangId: null,
             defaultLangCode: null,
             oldSliderVal: 50,
-            curPart: null
+            curPart: null,
+            //需要多语言的模块
+            langKeyList: ['order', 'meal', 'expense', 'footer', 'pay', 'trading', 'totalItems', 'orderType', 'channel']
         };
     },
     computed: {
@@ -21,6 +24,27 @@ export const kitchenTicketLogic = {
         },
         order() {
             return this.ticketConfig.order;
+        },
+        channel() {
+            return this.ticketConfig.channel;
+        },
+        createTime() {
+            return this.ticketConfig.createTime;
+        },
+        server() {
+            return this.ticketConfig.server;
+        },
+        orderSort() {
+            return this.ticketConfig.orderSort;
+        },
+        orderType() {
+            return this.ticketConfig.orderType;
+        },
+        ticketNum() {
+            return this.ticketConfig.ticketNum;
+        },
+        tableInfo() {
+            return this.ticketConfig.tableInfo;
         },
         user() {
             return this.ticketConfig.user;
@@ -170,23 +194,19 @@ export const kitchenTicketLogic = {
             this.setLangSizeFun();
         },
         setLangSizeFun() {
+            let initOptions = kitchenTicket();
             for (let key in this.ticketConfig) {
                 this.selectLanguageList.map((item) => {
                     if (key !== 'other' && !this.ticketConfig[key][`slider_${item.id}`]) {
                         this.ticketConfig[key][`slider_${item.id}`] = 50;
                     }
-                    if (key === 'order') {
-                        if (!this.ticketConfig[key][`size_1_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `size_1_${item.id}`, 16);
+                    if (key === 'footer') {
+                        //后厨的footer模块有就餐方式的多语言用的是size_4_0
+                        if (!this.ticketConfig[key][`size_4_${item.id}`] && initOptions[key].size_4_0) {
+                            this.$set(this.ticketConfig[key], `size_4_${item.id}`, initOptions[key].size_4_0);
                         }
-                        if (!this.ticketConfig[key][`size_2_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `size_2_${item.id}`, 28);
-                        }
-                        if (!this.ticketConfig[key][`default_size_1_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `default_size_1_${item.id}`, 16);
-                        }
-                        if (!this.ticketConfig[key][`default_size_2_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `default_size_2_${item.id}`, 28);
+                        if (!this.ticketConfig[key][`default_size_4_${item.id}`] && initOptions[key].default_size_4_0) {
+                            this.$set(this.ticketConfig[key], `default_size_4_${item.id}`, initOptions[key].default_size_4_0);
                         }
                     } else if (key === 'expense' && ['diy', 'en'].includes(item.code)) {
                         let langCode = item.code === 'en' ? 'diy' : 'en';
@@ -208,34 +228,18 @@ export const kitchenTicketLogic = {
                             let diySize = this.ticketConfig[key][`slider_${obj.id}`];
                             this.$set(this.ticketConfig[key], `slider_${item.id}`, diySize || 50);
                         }
-                    } else if (['meal', 'expense', 'footer', 'pay'].includes(key)) {
-                        if (!this.ticketConfig[key][`size_1_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `size_1_${item.id}`, 16);
+                    } else if (['order', 'meal', 'expense', 'footer', 'pay', 'totalItems', 'orderType', 'channel'].includes(key)) {
+                        if (!this.ticketConfig[key][`size_1_${item.id}`] && initOptions[key].size_1_0) {
+                            this.$set(this.ticketConfig[key], `size_1_${item.id}`, initOptions[key].size_1_0);
                         }
-                        if (!this.ticketConfig[key][`size_2_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `size_2_${item.id}`, 20);
+                        if (!this.ticketConfig[key][`size_2_${item.id}`] && initOptions[key].size_2_0) {
+                            this.$set(this.ticketConfig[key], `size_2_${item.id}`, initOptions[key].size_2_0);
                         }
-                        if (!this.ticketConfig[key][`default_size_1_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `default_size_1_${item.id}`, 16);
+                        if (!this.ticketConfig[key][`default_size_1_${item.id}`] && initOptions[key].default_size_1_0) {
+                            this.$set(this.ticketConfig[key], `default_size_1_${item.id}`, initOptions[key].default_size_1_0);
                         }
-                        if (!this.ticketConfig[key][`default_size_2_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `default_size_2_${item.id}`, 20);
-                        }
-                        //目前只有footer模块有size_3
-                        if (key === 'footer') {
-                            if (!this.ticketConfig[key][`size_3_${item.id}`]) {
-                                this.$set(this.ticketConfig[key], `size_3_${item.id}`, 14);
-                            }
-                            if (!this.ticketConfig[key][`default_size_3_${item.id}`]) {
-                                this.$set(this.ticketConfig[key], `default_size_3_${item.id}`, 14);
-                            }
-                        }
-                    } else if (key === 'totalItems') {
-                        if (!this.ticketConfig.totalItems[`size_1_${item.id}`]) {
-                            this.$set(this.ticketConfig.totalItems, `size_1_${item.id}`, 20);
-                        }
-                        if (!this.ticketConfig[key][`default_size_1_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `default_size_1_${item.id}`, 20);
+                        if (!this.ticketConfig[key][`default_size_2_${item.id}`] && initOptions[key].default_size_2_0) {
+                            this.$set(this.ticketConfig[key], `default_size_2_${item.id}`, initOptions[key].default_size_2_0);
                         }
                     }
                 });
@@ -287,8 +291,7 @@ export const kitchenTicketLogic = {
         setDefaultSizeFun(type, curPart) {
             const { language } = this;
             curPart = curPart || this.curPart;
-            let langKeyList = ['order', 'meal', 'expense', 'footer', 'pay', 'trading', 'tipSuggestions', 'totalItems'];
-            if (language?.code !== 'all' || !langKeyList.includes(type)) {
+            if (language?.code !== 'all' || !this.langKeyList.includes(type)) {
                 if (curPart.size_1_0 && curPart[`size_1_${language.id}`]) {
                     this.$set(this.ticketConfig[type], `default_size_1_${language.id}`, curPart[`size_1_${language.id}`]);
                 }
@@ -297,6 +300,10 @@ export const kitchenTicketLogic = {
                 }
                 if (curPart.size_3_0 && curPart[`size_3_${language.id}`]) {
                     this.$set(this.ticketConfig[type], `default_size_3_${language.id}`, curPart[`size_3_${language.id}`]);
+                }
+                //footer中的就餐方式需要多语言
+                if (curPart.size_4_0 && curPart[`size_4_${language.id}`]) {
+                    this.$set(this.ticketConfig[type], `default_size_4_${language.id}`, curPart[`size_4_${language.id}`]);
                 }
             } else {
                 this.ticketLanguage.map((item) => {
@@ -308,6 +315,10 @@ export const kitchenTicketLogic = {
                     }
                     if (curPart.size_3_0 && curPart[`size_3_${item.id}`]) {
                         this.$set(this.ticketConfig[type], `default_size_3_${item.id}`, curPart[`size_3_${item.id}`]);
+                    }
+                    //footer中的就餐方式需要多语言
+                    if (curPart.size_4_0 && curPart[`size_4_${item.id}`]) {
+                        this.$set(this.ticketConfig[type], `default_size_4_${item.id}`, curPart[`size_4_${item.id}`]);
                     }
                 });
                 if (curPart.note_size) {
@@ -344,7 +355,7 @@ export const kitchenTicketLogic = {
         changeMealNoteSizeFun(val, changeVal) {
             if (this.language?.code === 'all') {
                 this.ticketConfig.meal.slider_note_0 = val;
-                this.ticketConfig.meal.note_size = this.curPart.default_note_size * changeVal;
+                this.ticketConfig.meal.note_size = Number((this.curPart.default_note_size * changeVal).toFixed(2));
             }
         },
         clickContainerElement() {
@@ -365,54 +376,61 @@ export const kitchenTicketLogic = {
                 return;
             }
             //需要处理多语言的模块
-            let langKeyList = ['merchant', 'order', 'meal', 'expense', 'footer', 'pay', 'trading', 'totalItems'];
             if (language?.code === 'all') {
                 if (curPart.size_1_0) {
-                    this.$set(this.ticketConfig[curPart.type], 'size_1_0', curPart.default_size_1_0 * changeVal);
+                    this.$set(this.ticketConfig[curPart.type], 'size_1_0', Number((curPart.default_size_1_0 * changeVal).toFixed(2)));
                 }
                 if (curPart.size_2_0) {
-                    this.$set(this.ticketConfig[curPart.type], 'size_2_0', curPart.default_size_2_0 * changeVal);
+                    this.$set(this.ticketConfig[curPart.type], 'size_2_0', Number((curPart.default_size_2_0 * changeVal).toFixed(2)));
                 }
                 if (curPart.size_3_0) {
-                    this.$set(this.ticketConfig[curPart.type], 'size_3_0', curPart.default_size_3_0 * changeVal);
+                    this.$set(this.ticketConfig[curPart.type], 'size_3_0', Number((curPart.default_size_3_0 * changeVal).toFixed(2)));
+                }
+                //footer模块中有size_4_0
+                if (curPart.size_4_0) {
+                    this.$set(this.ticketConfig[curPart.type], 'size_4_0', Number((curPart.default_size_4_0 * changeVal).toFixed(2)));
                 }
                 if (curPart.note_size) {
-                    this.$set(this.ticketConfig.meal, 'note_size', curPart.default_note_size * changeVal);
+                    this.$set(this.ticketConfig.meal, 'note_size', Number((curPart.default_note_size * changeVal).toFixed(2)));
                 }
 
-                if (!langKeyList.includes(curPart.type)) {
+                if (!this.langKeyList.includes(curPart.type)) {
                     return;
                 }
                 this.selectLanguageList.map((item) => {
                     if (this.ticketConfig[curPart.type][`size_1_${item.id}`]) {
-                        this.$set(this.ticketConfig[curPart.type], `size_1_${item.id}`, curPart[`default_size_1_${item.id}`] * changeVal);
+                        this.$set(this.ticketConfig[curPart.type], `size_1_${item.id}`, Number((curPart[`default_size_1_${item.id}`] * changeVal).toFixed(2)));
                     }
                     if (this.ticketConfig[curPart.type][`size_2_${item.id}`]) {
-                        this.$set(this.ticketConfig[curPart.type], `size_2_${item.id}`, curPart[`default_size_2_${item.id}`] * changeVal);
+                        this.$set(this.ticketConfig[curPart.type], `size_2_${item.id}`, Number((curPart[`default_size_2_${item.id}`] * changeVal).toFixed(2)));
                     }
                     if (this.ticketConfig[curPart.type][`size_3_${item.id}`]) {
-                        this.$set(this.ticketConfig[curPart.type], `size_3_${item.id}`, curPart[`default_size_3_${item.id}`] * changeVal);
+                        this.$set(this.ticketConfig[curPart.type], `size_3_${item.id}`, Number((curPart[`default_size_3_${item.id}`] * changeVal).toFixed(2)));
+                    }
+                    //footer模块中有size_4_0多语言
+                    if (this.ticketConfig[curPart.type][`size_4_${item.id}`]) {
+                        this.$set(this.ticketConfig[curPart.type], `size_4_${item.id}`, Number((curPart[`default_size_4_${item.id}`] * changeVal).toFixed(2)));
                     }
                     if (curPart.note_size) {
-                        this.$set(this.ticketConfig.meal, 'note_size', curPart.default_note_size * changeVal);
+                        this.$set(this.ticketConfig.meal, 'note_size', Number((curPart.default_note_size * changeVal).toFixed(2)));
                     }
                 });
             } else {
-                if (!langKeyList.includes(curPart.type)) {
+                if (!this.langKeyList.includes(curPart.type)) {
                     return;
                 }
                 //diy===en
                 if (curPart.type === 'expense' && ['diy', 'en'].includes(language.code)) {
                     this.enDiyLanguageList.map((item) => {
                         if (curPart.size_1_0) {
-                            let s_result_1 = curPart[`default_size_1_${item.id}`] * changeVal;
+                            let s_result_1 = Number((curPart[`default_size_1_${item.id}`] * changeVal).toFixed(2));
                             this.$set(this.ticketConfig[curPart.type], `size_1_${item.id}`, s_result_1);
                             if (item.id !== this.expense_diy_id) {
                                 this.$set(this.ticketConfig[curPart.type], `size_1_${this.expense_diy_id}`, s_result_1);
                             }
                         }
                         if (curPart.size_2_0) {
-                            let s_result_2 = curPart[`default_size_2_${item.id}`] * changeVal;
+                            let s_result_2 = Number((curPart[`default_size_2_${item.id}`] * changeVal).toFixed(2));
                             this.$set(this.ticketConfig[curPart.type], `size_2_${item.id}`, s_result_2);
                             if (item.id !== this.expense_diy_id) {
                                 this.$set(this.ticketConfig[curPart.type], `size_2_${this.expense_diy_id}`, s_result_2);
@@ -421,13 +439,16 @@ export const kitchenTicketLogic = {
                     });
                 } else {
                     if (curPart.size_1_0) {
-                        this.$set(this.ticketConfig[curPart.type], `size_1_${language.id}`, curPart[`default_size_1_${language.id}`] * changeVal);
+                        this.$set(this.ticketConfig[curPart.type], `size_1_${language.id}`, Number((curPart[`default_size_1_${language.id}`] * changeVal).toFixed(2)));
                     }
                     if (curPart.size_2_0) {
-                        this.$set(this.ticketConfig[curPart.type], `size_2_${language.id}`, curPart[`default_size_2_${language.id}`] * changeVal);
+                        this.$set(this.ticketConfig[curPart.type], `size_2_${language.id}`, Number((curPart[`default_size_2_${language.id}`] * changeVal).toFixed(2)));
                     }
                     if (curPart.size_3_0) {
-                        this.$set(this.ticketConfig[curPart.type], `size_3_${language.id}`, curPart[`default_size_3_${language.id}`] * changeVal);
+                        this.$set(this.ticketConfig[curPart.type], `size_3_${language.id}`, Number((curPart[`default_size_3_${language.id}`] * changeVal).toFixed(2)));
+                    }
+                    if (curPart.size_4_0) {
+                        this.$set(this.ticketConfig[curPart.type], `size_4_${language.id}`, Number((curPart[`default_size_4_${language.id}`] * changeVal).toFixed(2)));
                     }
                 }
             }

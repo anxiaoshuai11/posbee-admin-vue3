@@ -7,7 +7,7 @@
 import { order_test_print_receipt } from '@/api/modules/printer';
 import { mapState } from 'vuex';
 
-export const printerPopup = {
+export const kitchenTest = {
     data() {
         return {
             testLoading: false
@@ -44,17 +44,10 @@ export const printerPopup = {
                         ticketConfig: this.submitParams.ticketConfig
                     })
                 };
-                if ([1, 2, 5].includes(res.type)) {
-                    //订单小票和后厨小票
-                    params.orderTicketTemplate = this.getForegroundTemplate(res, this.submitParams.ticketConfig);
-                    params.orderTicketTemplate.ticketConfig = this.submitParams.ticketConfig;
-                    params.orderTicketTemplate.type = this.schemeDetail.type;
-                } else if (res.type === 3) {
-                    params.labelTicketTemplate = this.tagTemplate(res, this.submitParams.ticketConfig);
-                    params.labelTicketTemplate.ticketConfig = this.submitParams.ticketConfig;
-                    params.labelTicketTemplate.type = this.schemeDetail.type;
-                    params.labelTicketTemplate.extendJson = this.submitParams.extendJson;
-                }
+                //订单小票和后厨小票
+                params.orderTicketTemplate = this.getForegroundTemplate(res, this.submitParams.ticketConfig);
+                params.orderTicketTemplate.ticketConfig = this.submitParams.ticketConfig;
+                params.orderTicketTemplate.type = this.schemeDetail.type;
 
                 order_test_print_receipt(params)
                     .then((res) => {
@@ -108,186 +101,6 @@ export const printerPopup = {
                 }
             });
         },
-        //客户信息
-        getUserInfoText(userInfo) {
-            //显示手机号后四位
-            if (userInfo?.rule?.value === 1 && userInfo.sampleText) {
-                const lastStr = userInfo.sampleText.slice(-4);
-                if (/^\d+$/.test(lastStr)) {
-                    return `${userInfo.sampleText.slice(0, -4)}(${lastStr})`;
-                }
-            }
-            return userInfo.sampleText;
-        },
-        //标签小票的测试单数据
-        tagTemplate(baseSet, config) {
-            let orderTypeDom = '';
-            let mealNameDom = '';
-            let orderChannelSampleText = '';
-
-            config.orderType?.languageIds?.map((item) => {
-                let fontSize = this.fontSizeFun(config.orderType[`size_1_${item.id}`]);
-                orderTypeDom = orderTypeDom + `<span style="font-size: ${fontSize}px;">${item.sampleText}</span>`;
-            });
-            config.mealName?.languageIds?.map((item) => {
-                let fontSize = this.fontSizeFun(config.mealName[`size_1_${item.id}`]);
-                mealNameDom = mealNameDom + `<span style="font-size: ${fontSize}px;">${item.sampleText}</span>`;
-            });
-
-            //口味加料
-            let modifierContentList = [];
-            if (config.modifier?.isLineShow && this.$refs['Ticket']?.isLineShowList) {
-                //口味加料每个项目一行
-                this.$refs['Ticket']?.isLineShowList?.map((item) => {
-                    modifierContentList.push({
-                        content: [item.modifierText],
-                        fontSize: this.fontSizeFun(config.modifier[`size_1_${item.id}`]),
-                        bold: config.modifier.bold,
-                        child: []
-                    });
-                });
-            } else {
-                let modifierDom = '';
-                this.$refs['Ticket']?.isLineShowList?.map((item) => {
-                    let fontSize = this.fontSizeFun(config.modifier[`size_1_${item.id}`]);
-                    modifierDom = modifierDom + `<span style="font-size: ${fontSize}px;">${item.modifierText}</span>`;
-                });
-                modifierContentList.push({
-                    content: [modifierDom],
-                    fontSize: this.fontSizeFun(config.modifier.size_1_0),
-                    bold: config.modifier.bold,
-                    child: []
-                });
-            }
-            //就餐方式
-            orderChannelSampleText = config.orderChannel.sampleText ? `[${config.orderChannel.sampleText}]` : '';
-
-            return {
-                merchantNameInfo: {
-                    block: {
-                        lineSpace: config.merchantName.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            content: [this.merchantDetail.merchantName],
-                            fontSize: this.fontSizeFun(config.merchantName.size_1_0),
-                            bold: config.merchantName.bold,
-                            child: []
-                        }
-                    ]
-                },
-                mealQuantityInfo: {
-                    block: {
-                        lineSpace: config.mealQuantity.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            content: ['1/3'],
-                            fontSize: this.fontSizeFun(config.mealQuantity.size_1_0),
-                            bold: config.mealQuantity.bold,
-                            child: []
-                        }
-                    ]
-                },
-                userInfo: {
-                    block: {
-                        lineSpace: config.userInfo.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            content: [this.getUserInfoText(config.userInfo)],
-                            fontSize: this.fontSizeFun(config.userInfo.size_1_0),
-                            bold: config.userInfo.bold,
-                            child: []
-                        }
-                    ]
-                },
-                orderSortInfo: {
-                    block: {
-                        lineSpace: config.orderSort.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            content: ['#8'],
-                            fontSize: this.fontSizeFun(config.orderSort.size_1_0),
-                            bold: config.orderSort.bold,
-                            child: []
-                        }
-                    ]
-                },
-                createTimeInfo: {
-                    block: {
-                        lineSpace: config.createTime.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            content: ['08/18 7:58AM'],
-                            fontSize: this.fontSizeFun(config.createTime.size_1_0),
-                            bold: config.createTime.bold,
-                            child: []
-                        }
-                    ]
-                },
-                orderTypeInfo: {
-                    block: {
-                        lineSpace: config.orderType.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            content: [orderTypeDom],
-                            fontSize: this.fontSizeFun(config.orderType.size_1_0),
-                            bold: config.orderType.bold,
-                            child: []
-                        }
-                    ]
-                },
-                orderChannelInfo: {
-                    block: {
-                        lineSpace: config.orderChannel.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            content: [orderChannelSampleText],
-                            fontSize: this.fontSizeFun(config.orderChannel.size_1_0),
-                            bold: config.orderChannel.bold,
-                            child: []
-                        }
-                    ]
-                },
-                mealNameInfo: {
-                    block: {
-                        lineSpace: config.mealName.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            content: [mealNameDom],
-                            fontSize: this.fontSizeFun(config.mealName.size_1_0),
-                            bold: config.mealName.bold,
-                            child: []
-                        }
-                    ]
-                },
-                modifierInfo: {
-                    block: {
-                        lineSpace: config.modifier.lineSpacing
-                    },
-                    contentList: modifierContentList
-                },
-                orderNoteInfo: {
-                    block: {
-                        lineSpace: config.orderNote.lineSpacing
-                    },
-                    contentList: [
-                        {
-                            content: [config.orderNote.sampleText],
-                            fontSize: this.fontSizeFun(config.orderNote.size_1_0),
-                            bold: config.orderNote.bold,
-                            child: []
-                        }
-                    ]
-                }
-            };
-        },
         //订单小票和后厨小票的测试单数据
         getForegroundTemplate(baseSet, config) {
             const { merchant, order, user, meal, note, expense, pay, footer, totalItems } = config;
@@ -317,7 +130,7 @@ export const printerPopup = {
                     footerDiningDom = footerDiningDom + `<span style="font-size:${size}px">${item.label}</span>`;
                 }
             });
-            if (!diningOptionDom) {
+            if (!diningOptionDom && orderMsgType !== 1) {
                 diningOptionDom = `<span style="font-size:${this.fontSizeFun(order[`size_1_${expense_diy_id}`])}px">Delivery</span>`;
             }
             if (!footerDiningDom) {
@@ -359,9 +172,7 @@ export const printerPopup = {
                     otherFee = otherFee + `<span style="${expenseZhHans}">信用卡手续费</span>`;
                     total = total + `<span style="font-size:${this.fontSizeFun(expense[`size_2_${zh_hans_id}`])}px;font-weight: 700;">总计</span>`;
                     processingFee = processingFee + `<span style="${expenseZhHans}">POS刷卡手续费</span>`;
-                    if (baseSet.type === 2) {
-                        totalItemsText = totalItemsText + `<span style="font-size:${this.fontSizeFun(totalItems[`size_1_${zh_hans_id}`])}px;font-weight: 700;">数量合计</span>`;
-                    }
+                    totalItemsText = totalItemsText + `<span style="font-size:${this.fontSizeFun(totalItems[`size_1_${zh_hans_id}`])}px;font-weight: 700;">数量合计</span>`;
                 } else {
                     subtotal = subtotal + `<span style="${expenseDiy}">subtotal</span>`;
                     redeem = redeem + `<span style="${expenseDiy}">Redeem Points</span>`;
@@ -378,14 +189,12 @@ export const printerPopup = {
                     otherFee = otherFee + `<span style="${expenseDiy}">Total</span>`;
                     total = total + `<span style="font-size:${this.fontSizeFun(expense[`size_2_${expense_diy_id}`])}px;font-weight: 700;">Total</span>`;
                     processingFee = processingFee + `<span style="${expenseZhHans}">Processing Fee</span>`;
-                    if (baseSet.type === 2) {
-                        totalItemsText = totalItemsText + `<span style="font-size:${this.fontSizeFun(totalItems[`size_1_${expense_diy_id}`])}px;font-weight: 700;">Total Items</span>`;
-                    }
+                    totalItemsText = totalItemsText + `<span style="font-size:${this.fontSizeFun(totalItems[`size_1_${expense_diy_id}`])}px;font-weight: 700;">Total Items</span>`;
                 }
             });
             //数量合计
             let totalItemsContentList = null;
-            if (totalItems?.showPart && baseSet.type === 2) {
+            if (totalItems?.showPart) {
                 totalItemsContentList = [
                     {
                         content: [totalItemsText + `<span style="font-size:${this.fontSizeFun(totalItems.size_1_0)}px;font-weight: 700;">:6</span>`],
@@ -610,16 +419,13 @@ export const printerPopup = {
                 ];
             }
             //底部就餐方式
-            let diningList = [];
-            if (baseSet.type === 2) {
-                diningList = [
-                    {
-                        content: [footerDiningDom],
-                        fontSize: this.fontSizeFun(config.printName.size_1_0),
-                        bold: 700
-                    }
-                ];
-            }
+            let diningList = [
+                {
+                    content: [footerDiningDom],
+                    fontSize: this.fontSizeFun(config.printName.size_1_0),
+                    bold: 700
+                }
+            ];
             //渠道名称
             let orderingChannelText = null;
             if (orderChannel === 55) {
@@ -665,61 +471,61 @@ export const printerPopup = {
                     orderChannel: orderChannel,
                     orderTime: {
                         content: ['12/8/2022 7:58:11 AM'],
-                        fontSize: this.fontSizeFun(order.size_1_0),
+                        fontSize: this.fontSizeFun(config.createTime.size_1_0),
                         bold: 400
                     },
                     //单号
                     orderNumber: {
                         content: ['#1'],
-                        fontSize: this.fontSizeFun(order.size_2_0),
+                        fontSize: this.fontSizeFun(config.orderSort.size_2_0),
                         bold: 700
                     },
                     //就餐方式
                     diningOption: {
                         content: [diningOptionDom],
-                        fontSize: this.fontSizeFun(order[`size_1_${defaultLangId}`]),
+                        fontSize: this.fontSizeFun(config.orderType[`size_1_${defaultLangId}`]),
                         bold: 400
                     },
                     //服务员
                     server: {
                         content: ['TomTom'],
-                        fontSize: this.fontSizeFun(order.size_1_0),
+                        fontSize: this.fontSizeFun(config.server.size_1_0),
                         bold: 400
                     },
                     //就餐人数
                     guests: {
                         content: ['1'],
-                        fontSize: this.fontSizeFun(order.size_2_0),
+                        fontSize: this.fontSizeFun(config.tableInfo.size_2_0),
                         bold: 700
                     },
                     //桌号
                     table: {
                         content: ['S2'],
-                        fontSize: this.fontSizeFun(order.size_2_0),
+                        fontSize: this.fontSizeFun(config.tableInfo.size_2_0),
                         bold: 700
                     },
                     //台牌号
                     plate: {
                         content: ['台牌号'],
-                        fontSize: this.fontSizeFun(order.size_2_0),
+                        fontSize: this.fontSizeFun(config.tableInfo.size_2_0),
                         bold: 700
                     },
                     //取餐码
                     confirmationNumber: {
                         content: [orderMsgType === 3 ? 'U032321' : 'P0001'],
-                        fontSize: this.fontSizeFun(order.size_2_0),
+                        fontSize: this.fontSizeFun(config.ticketNum.size_2_0),
                         bold: 700
                     },
                     //渠道名称
                     orderingChannel: {
                         content: [orderingChannelText],
-                        fontSize: this.fontSizeFun(order[`size_2_${expense_diy_id}`]),
+                        fontSize: this.fontSizeFun(config.channel[`size_2_${expense_diy_id}`]),
                         bold: 700
                     },
                     // 如果orderingChannel为空，则取该字段(非三方外卖显示用餐方式)
                     orderingChannelDiningOption: {
                         content: [],
-                        fontSize: this.fontSizeFun(order.size_2_0),
+                        fontSize: this.fontSizeFun(config.orderType.size_2_0),
                         bold: 700
                     }
                 },
@@ -854,7 +660,7 @@ export const printerPopup = {
                         },
                         {
                             content: ['PAID'],
-                            fontSize: this.fontSizeFun(footer.size_2_0),
+                            fontSize: this.fontSizeFun(footer.size_4_0),
                             bold: 400
                         },
                         ...merchantCustomerList,
@@ -873,19 +679,17 @@ export const printerPopup = {
                 }
             };
             //后厨
-            if (baseSet.type === 2) {
-                const { printName } = config;
-                mockData.printerNameInfo = {
-                    block: printName.lineSpacing,
-                    contentList: [
-                        {
-                            content: ['Kitchen'],
-                            fontSize: this.fontSizeFun(printName.size_1_0),
-                            bold: 700
-                        }
-                    ]
-                };
-            }
+            const { printName } = config;
+            mockData.printerNameInfo = {
+                block: printName.lineSpacing,
+                contentList: [
+                    {
+                        content: ['Kitchen'],
+                        fontSize: this.fontSizeFun(printName.size_1_0),
+                        bold: 700
+                    }
+                ]
+            };
             return mockData;
         },
         mealContentList(languageList, meal, defaultLangId) {

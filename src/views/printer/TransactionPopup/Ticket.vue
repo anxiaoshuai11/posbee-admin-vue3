@@ -18,29 +18,53 @@
                 <svg v-if="merchant.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
-                <div v-if="order.showPart" :class="activeFun(order)" @click="selectPartFun('order')">
+                <div v-if="order.showPart">
                     <div class="d-flex justify-content-between align-items-center">
-                        <div v-if="order.orderSort" :style="setFontSize(order.size_2_0, order)" class="font-weight-bolder">#1</div>
-                        <div v-if="order.channel" :style="setFontSize(order[`size_2_${expense_diy_id}`], order)" class="font-weight-bolder">DINEIN</div>
+                        <div>
+                            <div
+                                v-if="orderSort.showPart"
+                                :style="setFontSize(orderSort.size_2_0, orderSort)"
+                                class="font-weight-bolder"
+                                :class="activeFun(orderSort)"
+                                @click="selectPartFun('orderSort')"
+                            >
+                                #1
+                            </div>
+                        </div>
+                        <div
+                            v-if="channel.showPart"
+                            :style="setFontSize(channel[`size_2_${expense_diy_id}`], channel)"
+                            class="font-weight-bolder"
+                            :class="activeFun(channel)"
+                            @click="selectPartFun('channel')"
+                        >
+                            DINEIN
+                        </div>
                     </div>
-                    <div :style="setFontSize(order.size_1_0, order)" class="d-flex justify-content-between align-items-center">
-                        <div v-if="order.createTime">12/8/2022 7:58:11 AM</div>
-                        <div v-if="order.server" style="text-align: right">Server: TomTom</div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div v-if="createTime.showPart" :style="setFontSize(createTime.size_1_0, createTime)" :class="activeFun(createTime)" @click="selectPartFun('createTime')">
+                                12/8/2022 7:58:11 AM
+                            </div>
+                        </div>
+                        <div v-if="server.showPart" style="text-align: right" :style="setFontSize(server.size_1_0, server)" :class="activeFun(server)" @click="selectPartFun('server')">
+                            Server: TomTom
+                        </div>
                     </div>
-                    <div v-if="order.table || order.customers">
+                    <div v-if="tableInfo.table || tableInfo.customers">
                         <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                         </svg>
-                        <div :style="setFontSize(order.size_2_0, order)" class="font-weight-bolder" style="text-align: center">
-                            <span v-if="order.table && order.customers">
+                        <div :style="setFontSize(tableInfo.size_2_0, tableInfo)" class="font-weight-bolder text-center" :class="activeFun(tableInfo)" @click="selectPartFun('tableInfo')">
+                            <span v-if="tableInfo.table && tableInfo.customers">
                                 <span v-if="defaultLangId === zh_hans_id">桌台号 - 顾客数:1</span>
                                 <span v-else>TableS2 - Guests:1</span>
                             </span>
-                            <span v-if="order.table && !order.customers">
+                            <span v-if="tableInfo.table && !tableInfo.customers">
                                 <span v-if="defaultLangId === zh_hans_id">桌台号</span>
                                 <span v-else>TableS2</span>
                             </span>
-                            <span v-if="!order.table && order.customers">
+                            <span v-if="!tableInfo.table && tableInfo.customers">
                                 <span v-if="defaultLangId === zh_hans_id">顾客数:1</span>
                                 <span v-else>Guests:1</span>
                             </span>
@@ -92,14 +116,14 @@
                 <div v-if="tranAmount.showPart" :class="activeFun(tranAmount)" @click="selectPartFun('tranAmount')">
                     <div class="d-flex justify-content-between font-weight-bolder">
                         <div v-if="defaultLangCode === 'zh_hans'">
-                            <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">小计</span>
+                            <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">总金额</span>
                             <span v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
                         </div>
                         <div v-else>
                             <span v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
-                            <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">小计</span>
+                            <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">总金额</span>
                         </div>
-                        <div :style="setFontSize(tranAmount.size_1_0, tranAmount)">$42.20</div>
+                        <div :style="setFontSize(tranAmount.size_1_0, tranAmount)">$50.00</div>
                     </div>
                     <svg v-if="tranAmount.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                         <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
@@ -201,7 +225,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="35%" height="2" viewBox="0 0 160 2" fill="none">
                             <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                         </svg>
-                        <div class="type-wrp" :style="setFontSize(footer.size_1_0, footer)">
+                        <div class="type-wrp" :style="setFontSize(footer.size_4_0, footer)">
                             <span>PAID</span>
                         </div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="35%" height="2" viewBox="0 0 160 2" fill="none">
@@ -249,7 +273,9 @@ export default {
             defaultLangId: null,
             //默认语言的code
             defaultLangCode: null,
-            oldSliderVal: 50
+            oldSliderVal: 50,
+            //多语言模块
+            langKeyList: ['order']
         };
     },
     computed: {
@@ -263,6 +289,27 @@ export default {
         },
         order() {
             return this.ticketConfig.order;
+        },
+        channel() {
+            return this.ticketConfig.channel;
+        },
+        createTime() {
+            return this.ticketConfig.createTime;
+        },
+        server() {
+            return this.ticketConfig.server;
+        },
+        orderSort() {
+            return this.ticketConfig.orderSort;
+        },
+        orderType() {
+            return this.ticketConfig.orderType;
+        },
+        ticketNum() {
+            return this.ticketConfig.ticketNum;
+        },
+        tableInfo() {
+            return this.ticketConfig.tableInfo;
         },
         footer() {
             return this.ticketConfig.footer;
@@ -421,8 +468,7 @@ export default {
         setDefaultSizeFun(type, curPart) {
             const { language } = this;
             curPart = curPart || this.curPart;
-            let langKeyList = ['order'];
-            if (language?.code !== 'all' || !langKeyList.includes(type)) {
+            if (language?.code !== 'all' || !this.langKeyList.includes(type)) {
                 if (curPart.size_1_0 && curPart[`size_1_${language.id}`]) {
                     this.$set(this.ticketConfig[type], `default_size_1_${language.id}`, curPart[`size_1_${language.id}`]);
                 }
@@ -469,54 +515,58 @@ export default {
             //需要处理多语言的模块
             if (language?.code === 'all') {
                 if (curPart.size_1_0) {
-                    this.$set(this.ticketConfig[curPart.type], 'size_1_0', curPart.default_size_1_0 * changeVal);
+                    this.$set(this.ticketConfig[curPart.type], 'size_1_0', Number((curPart.default_size_1_0 * changeVal).toFixed(2)));
                 }
                 if (curPart.size_2_0) {
-                    this.$set(this.ticketConfig[curPart.type], 'size_2_0', curPart.default_size_2_0 * changeVal);
+                    this.$set(this.ticketConfig[curPart.type], 'size_2_0', Number((curPart.default_size_2_0 * changeVal).toFixed(2)));
+                }
+                //footer模块中有size_4_0
+                if (curPart.size_4_0) {
+                    this.$set(this.ticketConfig[curPart.type], 'size_4_0', Number((curPart.default_size_4_0 * changeVal).toFixed(2)));
                 }
                 this.selectLanguageList?.map((item) => {
                     if (this.ticketConfig[curPart.type][`size_1_${item.id}`]) {
-                        this.$set(this.ticketConfig[curPart.type], `size_1_${item.id}`, curPart[`default_size_1_${item.id}`] * changeVal);
+                        this.$set(this.ticketConfig[curPart.type], `size_1_${item.id}`, Number((curPart[`default_size_1_${item.id}`] * changeVal).toFixed(2)));
                     }
                     if (this.ticketConfig[curPart.type][`size_2_${item.id}`]) {
-                        this.$set(this.ticketConfig[curPart.type], `size_2_${item.id}`, curPart[`default_size_2_${item.id}`] * changeVal);
+                        this.$set(this.ticketConfig[curPart.type], `size_2_${item.id}`, Number((curPart[`default_size_2_${item.id}`] * changeVal).toFixed(2)));
                     }
                 });
             } else {
                 //diy===en
                 if (curPart.size_1_0) {
-                    this.$set(this.ticketConfig[curPart.type], `size_1_${language.id}`, curPart[`default_size_1_${language.id}`] * changeVal);
+                    this.$set(this.ticketConfig[curPart.type], `size_1_${language.id}`, Number((curPart[`default_size_1_${language.id}`] * changeVal).toFixed(2)));
                 }
                 if (curPart.size_2_0) {
-                    this.$set(this.ticketConfig[curPart.type], `size_2_${language.id}`, curPart[`default_size_2_${language.id}`] * changeVal);
+                    this.$set(this.ticketConfig[curPart.type], `size_2_${language.id}`, Number((curPart[`default_size_2_${language.id}`] * changeVal).toFixed(2)));
+                }
+                if (curPart.size_4_0) {
+                    this.$set(this.ticketConfig[curPart.type], `size_4_${language.id}`, Number((curPart[`default_size_4_${language.id}`] * changeVal).toFixed(2)));
                 }
             }
         },
         setLangSizeFun() {
+            //需要多语言的模块
+            const LANGUAGE_LIST = ['order', 'tranAmount'];
             for (let key in this.ticketConfig) {
                 this.selectLanguageList.map((item) => {
                     if (key !== 'other' && !this.ticketConfig[key][`slider_${item.id}`]) {
                         this.ticketConfig[key][`slider_${item.id}`] = 50;
                     }
-                    if (key === 'order') {
-                        if (!this.ticketConfig[key][`size_1_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `size_1_${item.id}`, 16);
+                    //初始化语言对应的字号
+                    if (LANGUAGE_LIST.includes(key)) {
+                        //是否有size_1_0, 有的话就进行多语言处理
+                        if (this.ticketConfig[key].size_1_0) {
+                            this.ticketConfig[key][`size_1_${item.id}`] = this.ticketConfig[key].size_1_0;
                         }
-                        if (!this.ticketConfig[key][`size_2_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `size_2_${item.id}`, 23);
+                        if (this.ticketConfig[key].size_2_0) {
+                            this.ticketConfig[key][`size_2_${item.id}`] = this.ticketConfig[key].size_2_0;
                         }
-                        if (!this.ticketConfig[key][`default_size_1_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `default_size_1_${item.id}`, 16);
+                        if (this.ticketConfig[key].default_size_1_0) {
+                            this.ticketConfig[key][`default_size_1_${item.id}`] = this.ticketConfig[key].default_size_1_0;
                         }
-                        if (!this.ticketConfig[key][`default_size_2_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `default_size_2_${item.id}`, 23);
-                        }
-                    } else {
-                        if (!this.ticketConfig[key][`size_1_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `size_1_${item.id}`, 16);
-                        }
-                        if (!this.ticketConfig[key][`default_size_1_${item.id}`]) {
-                            this.$set(this.ticketConfig[key], `default_size_1_${item.id}`, 16);
+                        if (this.ticketConfig[key].default_size_2_0) {
+                            this.ticketConfig[key][`default_size_2_${item.id}`] = this.ticketConfig[key].default_size_2_0;
                         }
                     }
                 });
