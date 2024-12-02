@@ -215,7 +215,7 @@ export default {
                     }
                     showSubmitLoading(true);
                     updateCustomer({
-                        birthday: this.form.birthday,
+                        birthday: `${this.form.birthday} 12:00:00`,
                         isOpen: this.form.isOpenSms,
                         userId: this.updateId,
                         userName: this.form.username,
