@@ -122,7 +122,7 @@
                                             <b-input-group prepend="$" class="w-120 mx-8">
                                                 <b-form-input v-model="minAmount" @input="minAmountInputFun"></b-form-input>
                                             </b-input-group>
-                                            <div class="text-nowrap" v-if="showLang">时可以使用</div>
+                                            <div class="text-nowrap">{{ $t('addCouponAboutlang') }}</div>
                                         </div>
                                         <small class="text-danger">{{ errors[0] }}</small>
                                     </validation-provider>
@@ -224,9 +224,6 @@ export default {
         timezoneNumber() {
             let obj = this.timezoneOptions.find((it) => it.value == this.merchantDetail.timeZone);
             return obj?.value;
-        },
-        showLang() {
-            return localStorage.getItem('posbee_lang') === 'zh-hans';
         },
         title() {
             return this.couponId ? this.$t('editCoupon') : this.$t('addCoupon');

@@ -1312,6 +1312,7 @@
     "curCategoryNotBeDel": "当前菜品分类下有菜品，不允许删除!",
     "meal_name_exist": "餐品名称不允许重复",
     "onePortion": "一份一单",
+    "addCouponAboutlang": "时可以使用",
     "taxFreeByDefaultIfNotSet": "未设置时默认免税",
     "noFlavorToppingsLibraryAvailable": "暂无口味加料库",
     "relatedFlavorToppingsRepository": "所属口味加料库",
