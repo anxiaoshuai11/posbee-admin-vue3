@@ -1312,6 +1312,7 @@
     "curCategoryNotBeDel": "The category contains items and cannot be deleted!",
     "meal_name_exist": "Item name must be unique.",
     "onePortion": "Print each item separately",
+    "addCouponAboutlang": "",
     "taxFreeByDefaultIfNotSet": "Tax not set, default tax-exempt",
     "noFlavorToppingsLibraryAvailable": "No Modifier",
     "relatedFlavorToppingsRepository": "Modifier Group",
