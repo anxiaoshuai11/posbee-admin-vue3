@@ -1,5 +1,5 @@
 <template>
-    <PSidebar style="background-color: #f2f2f2" :visible.sync="visible" :title="sliderTitle" @confirm="submitFun">
+    <PSidebar style="background-color: #f2f2f2" :visible.sync="visible" :title="sliderTitle" :confirm-button-text="confirmButtonText" @confirm="submitFun">
         <b-row class="d-flex justify-content-center mt-12 h-100 mr-20">
             <b-col lg="5" md="10" sm="12" @click="$refs.Ticket.clickContainerElement()">
                 <Ticket ref="Ticket" class="mx-auto" :channelChoose="channelChoose"></Ticket>
@@ -46,13 +46,17 @@ export default {
                 { text: this.$t('styleCongigure') }
                 // { text: this.$t('dosingSelection')}
             ],
-            channelChoose: [2, 1, 8]
+            channelChoose: [2, 1, 8],
+            isCreate: false
         };
     },
     computed: {
         ...mapState('printer', ['submitParams', 'schemeId', 'schemeDetail', 'defaultActiveIndex']),
         sliderTitle() {
             return this.schemeDetail?.name || '';
+        },
+        confirmButtonText() {
+            return this.isCreate ? this.$t('saveAndSetPrintRange') : this.$t('save');
         }
     },
     watch: {
@@ -61,6 +65,7 @@ export default {
                 return;
             }
             this.activeIndex = this.defaultActiveIndex;
+            this.isCreate = !!this.defaultActiveIndex;
             if (this.schemeId) {
                 this.$store.dispatch('printer/printingDetail').then(() => {
                     this.$refs['BaseSetting'].resetData();
@@ -83,6 +88,7 @@ export default {
                     this.$bus.$emit('productPrintingList');
                     this.visible = false;
                     this.$message.success();
+                    this.$emit('confirm', this.isCreate, this.schemeDetail);
                 });
             });
         },
