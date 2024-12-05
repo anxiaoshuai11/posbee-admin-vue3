@@ -45,8 +45,8 @@
                     <div class="ws-noWrp">
                         <b-button
                             variant="flat-primary"
-                            :disabled="[1, 4, 5, 6].includes(item.type)"
-                            :class="{ color333: [1, 4, 5, 6].includes(item.type) }"
+                            :disabled="[1, 4, 6].includes(item.type)"
+                            :class="{ color333: [1, 4, 6].includes(item.type) }"
                             class="p-0"
                             @click="openSelectUseScopeModal(item)"
                         >
@@ -81,8 +81,8 @@
         <TagPopup ref="TagPopup" @confirm="openPrintRangeDialogIfNeeded"></TagPopup>
         <!--交易小票-->
         <TransactionPopup ref="TransactionPopup"></TransactionPopup>
-        <!--交易小票-->
-        <PackagingPopup ref="PackagingPopup"></PackagingPopup>
+        <!--打包单-->
+        <PackagingPopup ref="PackagingPopup" @confirm="openPrintRangeDialogIfNeeded"></PackagingPopup>
         <!--报表小票-->
         <ReportPopup ref="ReportPopup"></ReportPopup>
         <!--使用范围-->
