@@ -3,7 +3,7 @@
         <h2 class="mt-12">{{ printDets && printDets.name }}</h2>
         <div class="header-box">
             <Tabs :tabs="tabList" :active-index.sync="active"></Tabs>
-            <div class="tip">
+            <div class="tip" v-if="printDets && printDets.type == 5">
                 <div class="text" v-show="tipShow">{{ $t('printRangeTips') }}</div>
                 <i class="el-icon-warning-outline" @click="tipShow = !tipShow"></i>
             </div>
