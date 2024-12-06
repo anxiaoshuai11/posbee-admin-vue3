@@ -1,7 +1,13 @@
 <template>
     <Modal v-model="visible" :title="$t('setPrintRange')" @confirm="confirm" @cancel="visible = false">
         <h2 class="mt-12">{{ printDets && printDets.name }}</h2>
-        <Tabs :tabs="tabList" :active-index.sync="active"></Tabs>
+        <div class="header-box">
+            <Tabs :tabs="tabList" :active-index.sync="active"></Tabs>
+            <div class="tip">
+                <div class="text" v-show="tipShow">{{ $t('printRangeTips') }}</div>
+                <i class="el-icon-warning-outline" @click="tipShow = !tipShow"></i>
+            </div>
+        </div>
         <!-- 餐品 -->
         <template v-if="active === 0">
             <!-- 餐品分组 -->
@@ -100,7 +106,7 @@ export default {
     data() {
         return {
             visible: false,
-            tabList: [this.$t('meal'), this.$t('flavorAdditions')],
+            tabList: [this.$t('meal')],
             active: 0,
             item: {},
             // 餐品分组列表
@@ -116,7 +122,8 @@ export default {
             // 打印机详情
             printerDetail: {},
             // 分组菜单选中状态
-            activeName: 0
+            activeName: 0,
+            tipShow: false
         };
     },
     computed: {
@@ -213,7 +220,7 @@ export default {
                 const { changedMenuIds, changedSpecificationIds, changedMaterialIds, changedMaterialOptionsIds } = res;
                 this.printerDetail = res;
                 //标签小票的打印范围不需要显示口味加料
-                this.tabList = this.printerDetail.type === 3 ? [this.$t('meal')] : [this.$t('meal'), this.$t('flavorAdditions')];
+                this.tabList = this.printerDetail.type == 2 ? [this.$t('meal'), this.$t('flavorAdditions')] : [this.$t('meal')];
 
                 // 进行赋值
                 this.mealGroupingList = changedMenuIds;
@@ -357,4 +364,25 @@ export default {
     }
 };
 </script>
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.header-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .tip {
+        display: flex;
+        align-items: center;
+        .text {
+            padding: 3px 10px;
+            border-radius: 5px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            margin-right: 5px;
+        }
+        .el-icon-warning-outline {
+            font-size: 20px;
+            cursor: pointer;
+        }
+    }
+}
+</style>
