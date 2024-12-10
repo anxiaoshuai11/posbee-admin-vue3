@@ -123,6 +123,7 @@
                                                 <b-form-input v-model="minAmount" @input="minAmountInputFun"></b-form-input>
                                             </b-input-group>
                                             <div class="text-nowrap">{{ $t('addCouponAboutlang') }}</div>
+                                            <div class="color999">{{ $t('noJoinMinAskTip') }}</div>
                                         </div>
                                         <small class="text-danger">{{ errors[0] }}</small>
                                     </validation-provider>
