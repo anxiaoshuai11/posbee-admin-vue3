@@ -35,11 +35,11 @@
                                 </div>
                             </div>
                             <div
-                                :style="setFontSize(channel[`size_2_${expense_diy_id}`], channel)"
+                                :style="setFontSize(orderType[`size_2_${expense_diy_id}`], orderType)"
                                 class="font-weight-bold"
-                                v-if="channel.showPart"
-                                :class="activeFun(channel)"
-                                @click="selectPartFun('channel')"
+                                v-if="orderType.showPart"
+                                :class="activeFun(orderType)"
+                                @click="selectPartFun('orderType')"
                             >
                                 DINEIN
                             </div>
