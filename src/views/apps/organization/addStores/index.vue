@@ -57,7 +57,7 @@ export default {
             submitLoading: false,
             tableColumns: [
                 { key: 'merchantName', label: this.$t('merName'), i18Label: 'merName' },
-                { key: 'merchantId', label: this.$t('merID'), i18Label: 'merID' },
+                { key: 'mid', label: this.$t('merID'), i18Label: 'merID' },
                 { key: 'concatMobile', label: this.$t('contactMobile'), i18Label: 'contactMobile' },
                 { key: 'address', label: this.$t('address'), i18Label: 'address' },
                 { key: 'actions', label: this.$t('actions'), i18Label: 'actions' }
