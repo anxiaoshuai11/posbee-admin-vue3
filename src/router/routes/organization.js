@@ -64,5 +64,21 @@ export default [
         meta: {
             resource: 'userAttendanceTable'
         }
+    },
+    {
+        path: '/organization/organizationManagement',
+        name: 'organizationManagement',
+        component: () => import('@/views/apps/organization/organizationManagement/index.vue'),
+        meta: {
+            resource: 'organizationManagement'
+        }
+    },
+    {
+        path: '/organization/organizationEdit',
+        name: 'organizationEdit',
+        component: () => import('@/views/apps/organization/organizationEdit/index.vue'),
+        meta: {
+            resource: 'organizationEdit'
+        }
     }
 ];

@@ -8,6 +8,13 @@ export function getMarketing() {
         //     path: ''
         // },
         {
+            id: 1,
+            label: 'organizationManagement',
+            remark: 'organizationManagementLabel',
+            name: 'organizationManagement',
+            path: '/organization/organizationManagement'
+        },
+        {
             id: 2,
             label: 'merchantCtrl',
             remark: 'merchantCtrlLabel',
