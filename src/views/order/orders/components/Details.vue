@@ -34,7 +34,7 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('eatWay')" :label-cols-md="colsMd">
-                        <div class="mt-half">{{ selectDictLabel(mealTypeOPtions, formData.orderType) }}</div>
+                        <div class="mt-half">{{ selectDictLabel(returMealTypeOPtions, formData.orderType) }}</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
@@ -70,7 +70,7 @@
                         </b-input-group>
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" v-if="formData.orderType === 3 || formData.orderType === 4">
+                <b-col cols="12" v-if="formData.orderType === 3 || formData.orderType === 4 || formData.orderType === 14">
                     <b-form-group :label="$t('cancatInfo')" :label-cols-md="colsMd">
                         <div class="mt-half" v-if="formData.username || formData.mobile">
                             {{ formData.username }}

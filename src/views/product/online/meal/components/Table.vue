@@ -68,6 +68,9 @@
             <template #cell(tax)="{ item }">
                 <div :class="!item.taxNames && 'red-text'">{{ setTax(item.taxNames) }}</div>
             </template>
+            <template #cell(dineIn)="{ item }">
+                <b-form-checkbox v-model="item.dineIn" name="check-button" :disabled="item.dineInDisabled" switch inline @change="switchChange(14, item.mealId)" />
+            </template>
             <template #cell(pickup)="{ item }">
                 <b-form-checkbox v-model="item.pickup" name="check-button" :disabled="item.pickupDisabled" switch inline @change="switchChange(3, item.mealId)" />
             </template>
@@ -155,6 +158,7 @@ export default {
                 { key: 'price', label: this.$t('cost'), i18Label: 'cost', active: true },
                 { key: 'inventory', label: this.$t('inventory'), i18Label: 'inventory', active: true },
                 { key: 'tax', label: this.$t('tax'), i18Label: 'tax', active: true },
+                { key: 'dineIn', label: this.$t('dine'), i18Label: 'dine', active: true },
                 { key: 'pickup', label: this.$t('pickup'), i18Label: 'pickup', active: true },
                 { key: 'carPickUp', label: this.$t('carPickUp'), i18Label: 'carPickUp', active: true },
                 { key: 'delivery', label: this.$t('delivery'), i18Label: 'delivery', active: true },
@@ -173,16 +177,21 @@ export default {
                 }
 
                 list.map((item) => {
+                    item.dineIn = false;
                     item.pickup = false;
                     item.carPickUp = false;
                     item.delivery = false;
 
+                    item.dineInDisabled = this.groupChannels.indexOf(14) === -1;
                     item.pickupDisabled = this.groupChannels.indexOf(3) === -1;
                     item.carPickUpDisabled = this.groupChannels.indexOf(4) === -1;
                     item.deliveryDisabled = this.groupChannels.indexOf(2) === -1;
 
                     item.channelIds.map((id) => {
                         switch (id) {
+                            case 14:
+                                item.dineIn = true;
+                                break;
                             case 2:
                                 item.delivery = true;
                                 break;

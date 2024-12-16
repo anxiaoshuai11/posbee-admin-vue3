@@ -110,7 +110,7 @@ export default {
 <style lang="scss" scoped>
 .order-way {
     padding: 10px 15px;
-    width: 400px;
+    width: 510px;
     background-color: #6a59fc2f;
 }
 </style>

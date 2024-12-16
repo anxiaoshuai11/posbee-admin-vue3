@@ -77,7 +77,7 @@ export default {
             channelArr: [],
             selectedChannels: [],
             onlineWays: [],
-            selectedWays: [2, 3, 4]
+            selectedWays: [2, 3, 4, 14]
         };
     },
     computed: {

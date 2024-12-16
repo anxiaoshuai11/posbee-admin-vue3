@@ -133,7 +133,7 @@
         <!--修改渠道-->
         <ModifyChannels ref="modifyChannelsModal" :channelList="channelList" @batchUpDown="batchUpDown" />
         <!--餐品排序-->
-        <MealSortModal ref="mealSortModal" @updateTableData="updateTableData" />
+        <MealSortModal ref="mealSortModal" />
         <!--选择餐品-->
         <SelectMealModal ref="selectMealModal" :propsMenuType="1" />
     </section>

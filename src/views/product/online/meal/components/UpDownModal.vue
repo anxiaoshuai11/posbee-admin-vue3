@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="visible" :title="title" :cancel-text="$t('cancel')" size="md" @confirm="batchUpDown" @cancel="visible = false">
+    <Modal v-model="visible" :title="title" :cancel-text="$t('cancel')" size="lg" @confirm="batchUpDown" @cancel="visible = false">
         <div class="py-40 px-32">
             <span>{{ contentTitle }}</span>
             <b-row class="m-0 p-0">
@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import { meal_channel_update_batch } from '@/api/modules/product';
+import { menu_channel, meal_channel_update_batch } from '@/api/modules/product';
 import { mapState } from 'vuex';
 export default {
     props: {
@@ -37,21 +37,8 @@ export default {
             contentTitle: '',
             visible: false,
             //服务端返回的渠道数据
-            channelArr: [
-                {
-                    id: 3,
-                    name: this.$t('pickup')
-                },
-                {
-                    id: 4,
-                    name: this.$t('carPickUp')
-                },
-                {
-                    id: 2,
-                    name: this.$t('delivery')
-                }
-            ],
-            orderingChannelIds: [2, 3, 4]
+            channelArr: [],
+            orderingChannelIds: [2, 3, 4, 14]
         };
     },
     computed: {
@@ -60,7 +47,8 @@ export default {
         ...mapState('menuList', ['menuDetail', 'menuChannels'])
     },
     watch: {
-        visible(newVal) {
+        async visible(newVal) {
+            await this.getChannelList();
             if (newVal) {
                 this.orderingChannelIds = this.menuChannels;
                 this.channelArr = this.channelArr.map((item) => {
@@ -87,6 +75,12 @@ export default {
     },
 
     methods: {
+        //点餐渠道
+        async getChannelList() {
+            await menu_channel(this.merchantDetail.merchantId).then((res) => {
+                this.channelArr = res[2].list;
+            });
+        },
         batchUpDown() {
             const params = {
                 mealIds: this.mealIds,

@@ -1,5 +1,5 @@
 <template>
-    <Modal v-model="visible" :title="title" :cancel-text="$t('cancel')" size="md" @confirm="confirm" @cancel="cancel">
+    <Modal v-model="visible" :title="title" :cancel-text="$t('cancel')" size="lg" @confirm="confirm" @cancel="cancel">
         <div class="py-40 px-32" v-loading="loading">
             <div class="pb-16 font-weight-bolder" v-if="isChild">{{ parentGroupName }}</div>
             <validation-observer ref="form" tag="form">

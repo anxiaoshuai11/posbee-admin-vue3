@@ -84,6 +84,24 @@ export function validatorNum(item, key) {
     }, 0);
 }
 
+/**
+ *@author: Lanny
+ *@date: 2024-09-18 16
+ *@description: 限制input只能输入正整数
+ *@param: val:校验内容
+ */
+export function validatorInterger(val) {
+    let value = val.trim();
+
+    // 过滤掉所有非数字字符
+    value = value.replace(/[^\d]/g, '');
+    // 过滤掉所有0开头的字符串
+    value = value.replace(/^0+/, '');
+
+    // 如果输入为空，返回空字符串，否则返回过滤后的值
+    return value;
+}
+
 // 正整数 不包含0
 export function intergerNum(value) {
     if (isNaN(value) || !value) {
