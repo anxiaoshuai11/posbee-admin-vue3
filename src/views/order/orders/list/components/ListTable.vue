@@ -61,7 +61,7 @@
                 <div class="mealClass">{{ item.mealName }}</div>
             </template>
             <template #cell(orderType)="data">
-                <div>{{ selectDictLabel(mealTypeOPtions, data.item.orderType) }}</div>
+                <div>{{ selectDictLabel(returMealTypeOPtions, data.item.orderType) }}</div>
             </template>
             <template #cell(paymentDetail)="{ item }">
                 <div>

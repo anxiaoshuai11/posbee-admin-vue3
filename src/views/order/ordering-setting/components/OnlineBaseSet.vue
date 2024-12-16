@@ -312,11 +312,12 @@ export default {
             limitTmeType: { type: 'day', title: this.$t('dailySetting'), availableType: 1, active: true },
             fields: [
                 { key: 'name', label: this.$t('taxName') },
+                { key: 'dineinEnable', label: this.$t('dine') },
                 { key: 'pickupEnable', label: this.$t('pickup') },
                 { key: 'curbsideEnable', label: this.$t('carPickUp') },
                 { key: 'deliveryEnable', label: this.$t('delivery') }
             ],
-            tableList: [{ pickupEnable: false, curbsideEnable: false, deliveryEnable: false }],
+            tableList: [{ dineinEnable: true, pickupEnable: false, curbsideEnable: false, deliveryEnable: false }],
             langueOptions: [], // 语言下拉框
             langOption: [], // 选中的需要展示的标签语言
             // ---------
@@ -429,6 +430,7 @@ export default {
             online_setting_get(params)
                 .then((res) => {
                     let {
+                        dineinEnable,
                         deliveryEnable,
                         driveThruPickupEnable,
                         pickupEnable,
@@ -442,6 +444,7 @@ export default {
                         recoverBusinessTime
                     } = res.onlineOrderBaseSettingVO;
                     let { dayAvailableTimeVO, weekAvailableTimeVO, availableType } = res.businessTimeSettingVO;
+                    this.tableList[0].dineinEnable = dineinEnable === 1;
                     this.tableList[0].deliveryEnable = deliveryEnable === 1;
                     this.tableList[0].pickupEnable = pickupEnable === 1;
                     this.tableList[0].curbsideEnable = driveThruPickupEnable === 1;
@@ -757,6 +760,7 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             order_online_base_post({
                 curbsideEnable: this.tableList[0].curbsideEnable ? 1 : 0,
+                dineinEnable: this.tableList[0].dineinEnable ? 1 : 0,
                 pickupEnable: this.tableList[0].pickupEnable ? 1 : 0,
                 deliveryEnable: this.tableList[0].deliveryEnable ? 1 : 0,
                 merchantId: this.userInfo.merchantId
@@ -773,8 +777,8 @@ export default {
             if (this.$permissionIntercept(this.$route.name)) return;
             let data = {
                 merchantId: this.userInfo.merchantId,
-                homePageImg: this.homeFileList[0].url,
-                orderPageImg: this.orderFileList[0].url
+                homePageImg: this.homeFileList[0]?.url || '',
+                orderPageImg: this.orderFileList[0]?.url || ''
             };
             order_online_base_post(data).then((res) => {
                 this.$message.success();

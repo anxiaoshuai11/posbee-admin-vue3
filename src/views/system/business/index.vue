@@ -1,56 +1,60 @@
 <template>
     <div>
         <SubTitle :title="$t('serviceSetup')" class="mb-2"></SubTitle>
-        <b-row>
-            <b-col lg="6" md="12" sm="12">
-                <div class="d-flex align-items-center">
-                    <div class="label pl-28 mr-36">{{ $t('payFirstSetting') }}</div>
-                    <b-form-checkbox v-model="payFirstEnable" name="check-button" switch inline></b-form-checkbox>
-                </div>
-                <div class="d-flex align-items-center mt-12">
-                    <div class="tips pl-28 mr-36">{{ $t('compatibleOrderingMode') }}</div>
-                    <b-form-checkbox v-model="payfirstManualOrderEnable" name="check-button" switch inline></b-form-checkbox>
-                </div>
-            </b-col>
-        </b-row>
-        <b-row class="mt-12">
-            <b-col lg="6" md="12" sm="12" class="pl-28">
-                <b-form-checkbox-group v-model="checked" class="pl-12" :disabled="!payFirstEnable">
-                    <div v-for="item in checkOptions" :key="item.value" class="mt-12">
-                        <b-form-checkbox :value="item.value">{{ item.label }}</b-form-checkbox>
+        <b-card>
+            <b-row>
+                <b-col lg="6" md="12" sm="12">
+                    <div class="d-flex align-items-center">
+                        <div class="label pl-28 mr-36">{{ $t('payFirstSetting') }}</div>
+                        <b-form-checkbox v-model="payFirstEnable" name="check-button" switch inline></b-form-checkbox>
                     </div>
-                </b-form-checkbox-group>
-            </b-col>
-        </b-row>
-        <b-row class="mt-40">
-            <b-col lg="6" md="12" sm="12" class="d-flex">
-                <div>
-                    <div class="label pl-28 mr-36">{{ $t('orderInfoPageSettings') }}</div>
-                    <div class="tips pl-28 mr-36">{{ $t('selectedOrderPageOrders') }}</div>
-                </div>
-                <b-form-checkbox v-model="orderEnterEnable" name="check-button" switch inline></b-form-checkbox>
-            </b-col>
-        </b-row>
-        <b-row class="mt-12">
-            <b-col lg="6" md="12" sm="12" class="pl-28">
-                <b-form-checkbox-group v-model="orderChecked" class="pl-12" :disabled="!orderEnterEnable">
-                    <div v-for="item in checkOptions" :key="item.value" class="mt-12">
-                        <b-form-checkbox :value="item.value">{{ item.label }}</b-form-checkbox>
+                    <div class="d-flex align-items-center mt-12">
+                        <div class="tips pl-28 mr-36">{{ $t('compatibleOrderingMode') }}</div>
+                        <b-form-checkbox v-model="payfirstManualOrderEnable" name="check-button" switch inline></b-form-checkbox>
                     </div>
-                </b-form-checkbox-group>
-            </b-col>
-        </b-row>
-        <b-row class="mt-32 pl-28">
-            <b-col>
-                <SubmitButton class="px-32" variant="primary" :loading="submitLoading" @click="submitFun" text="保存" />
-            </b-col>
-        </b-row>
+                </b-col>
+            </b-row>
+
+            <b-row class="mt-12">
+                <b-col lg="6" md="12" sm="12" class="pl-28">
+                    <b-form-checkbox-group v-model="checked" class="pl-12" :disabled="!payFirstEnable">
+                        <div v-for="item in checkOptions" :key="item.value" class="mt-12">
+                            <b-form-checkbox :value="item.value">{{ item.label }}</b-form-checkbox>
+                        </div>
+                    </b-form-checkbox-group>
+                </b-col>
+            </b-row>
+            <b-row class="mt-40">
+                <b-col lg="6" md="12" sm="12" class="d-flex">
+                    <div>
+                        <div class="label pl-28 mr-36">{{ $t('orderInfoPageSettings') }}</div>
+                        <div class="tips pl-28 mr-36">{{ $t('selectedOrderPageOrders') }}</div>
+                    </div>
+                    <b-form-checkbox v-model="orderEnterEnable" name="check-button" switch inline></b-form-checkbox>
+                </b-col>
+            </b-row>
+            <b-row class="mt-12">
+                <b-col lg="6" md="12" sm="12" class="pl-28">
+                    <b-form-checkbox-group v-model="orderChecked" class="pl-12" :disabled="!orderEnterEnable">
+                        <div v-for="item in checkOptions" :key="item.value" class="mt-12">
+                            <b-form-checkbox :value="item.value">{{ item.label }}</b-form-checkbox>
+                        </div>
+                    </b-form-checkbox-group>
+                </b-col>
+            </b-row>
+            <b-row class="mt-32 pl-28">
+                <b-col>
+                    <SubmitButton class="px-32" variant="primary" :loading="submitLoading" @click="submitFun" text="保存" />
+                </b-col>
+            </b-row>
+        </b-card>
     </div>
 </template>
 
 <script>
 import { merchantPosSettingPayFirst, saveMerchantPosSettingPayFirst } from '@/api/modules/business';
 import { getDict } from '@/api/modules/common';
+import { BCard } from 'bootstrap-vue';
 import { mapState } from 'vuex';
 export default {
     data() {

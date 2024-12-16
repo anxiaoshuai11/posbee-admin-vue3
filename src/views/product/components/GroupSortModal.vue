@@ -2,26 +2,28 @@
     <Modal :title="$t('groupSort')" v-model="visible" size="md" :confirm-text="$t('save')" :cancel-text="$t('closeBtn')" @confirm="submitFun" @cancel="visible = false">
         <b-row class="p-20">
             <b-col>
-                <b-table
-                    v-show="sortList.length"
-                    ref="dragTable"
-                    class="border-e6e6e6 w-100"
-                    :items="sortList"
-                    responsive="lg"
-                    :fields="tableColumns"
-                    show-empty
-                    primary-key="id"
-                    no-sort-reset
-                    hover
-                    :empty-text="$t('tableNoData')"
-                >
-                    <template #cell(sort)="{ item }">
-                        <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
-                    </template>
-                    <template #cell(sortNum)="{ item, index }">
-                        <span>{{ item.sort }}</span>
-                    </template>
-                </b-table>
+                <div class="table-container">
+                    <b-table
+                        v-show="sortList.length"
+                        ref="dragTable"
+                        class="border-e6e6e6 w-100"
+                        :items="sortList"
+                        responsive="lg"
+                        :fields="tableColumns"
+                        show-empty
+                        primary-key="id"
+                        no-sort-reset
+                        hover
+                        :empty-text="$t('tableNoData')"
+                    >
+                        <template #cell(sort)="{ item }">
+                            <feather-icon icon="ListIcon" size="24" class="cursor-pointer" />
+                        </template>
+                        <template #cell(sortNum)="{ item, index }">
+                            <span>{{ item.sort }}</span>
+                        </template>
+                    </b-table>
+                </div>
             </b-col>
         </b-row>
     </Modal>
@@ -153,7 +155,10 @@ export default {
 .h-24vh {
     height: 60vh;
 }
-
+.table-container {
+    max-height: 55vh; /* 设置容器的固定高度 */
+    overflow-y: auto; /* 添加垂直滚动条 */
+}
 .sort-table-class {
     [aria-label='Sort'] {
         width: 70px;

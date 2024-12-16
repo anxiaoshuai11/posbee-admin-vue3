@@ -29,6 +29,10 @@
                 <div v-if="item.enable" class="d-flex align-items-center selected-box">
                     <span>{{ $t('usageScenarioSelection') }}</span>
                     <div class="channel-box">
+                        <span class="mr-8">{{ $t('dine') }}</span>
+                        <el-switch v-model="item.dineInEnable" active-color="#13ce66" :active-value="1" :inactive-value="0"></el-switch>
+                    </div>
+                    <div class="channel-box">
                         <span class="mr-8">{{ $t('pickup') }}</span>
                         <el-switch v-model="item.pickupEnable" active-color="#13ce66" :active-value="1" :inactive-value="0"></el-switch>
                     </div>
@@ -80,6 +84,7 @@ export default {
                     payChannelName: this.$t('storePay'),
                     paymentChannelId: 1,
                     type: 1,
+                    dineInEnable: 0,
                     pickupEnable: 0,
                     driveThruEnable: 0,
                     deliveryEnable: 0
@@ -91,6 +96,7 @@ export default {
                     payChannelName: this.$t('cardPoint'),
                     paymentChannelId: 2,
                     type: 1,
+                    dineInEnable: 0,
                     pickupEnable: 0,
                     driveThruEnable: 0,
                     deliveryEnable: 0
@@ -102,6 +108,7 @@ export default {
                     payChannelName: 'Apple Pay',
                     paymentChannelId: 2,
                     type: 1,
+                    dineInEnable: 0,
                     pickupEnable: 0,
                     driveThruEnable: 0,
                     deliveryEnable: 0
