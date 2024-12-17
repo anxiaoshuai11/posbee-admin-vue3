@@ -36,7 +36,7 @@ export default {
             enableTime: true,
             dateFormat: 'm/d/Y h:i K',
             allowInput: true,
-            defaultDate: Date.timeZoneNow(),
+            defaultDate: '',
             minDate: Date.timeZoneNow(),
             //最大时间为当前时间 + 3个月
             maxDate: threeMonthsLater
@@ -67,6 +67,10 @@ export default {
             }
             if (this.effect.value === 1 && this.publiceTime === '') {
                 this.effectDate = Date.now();
+            }
+            if (this.effect.value === 2 && !this.effectDate) {
+                this.$message.error(this.$t('selectTime'));
+                return;
             }
             const params = {
                 merchantId: this.merchantDetail.merchantId,
