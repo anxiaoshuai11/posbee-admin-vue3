@@ -22,7 +22,7 @@ export const tagTest = {
             if (this.testLoading) {
                 return;
             }
-            this.$refs['BaseSetting'].validate((res) => {
+            this.$refs['BaseSetting'].saveBaseSettingData((res) => {
                 this.testLoading = true;
                 //判断是否关联了打印机
                 if (!this.schemeDetail.printerIp) {

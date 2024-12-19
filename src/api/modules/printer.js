@@ -122,3 +122,67 @@ export function printing_unbind(id) {
         method: 'get'
     });
 }
+
+//新建打印机
+export function printing_printer_create(data) {
+    return request({
+        url: 'printing/printer/create',
+        method: 'post',
+        data
+    });
+}
+//获取打印机分页列表
+export function printing_printer_page(data) {
+    return request({
+        url: `printing/printer/page`,
+        method: 'post',
+        data
+    });
+}
+//获取商家绑定的设备列表
+export function device_app_names_by_types(data) {
+    return request({
+        url: `device/app/names/by/types`,
+        method: 'post',
+        data
+    });
+}
+//查询打印机详情
+export function printing_printer_detail(id) {
+    return request({
+        url: `printing/printer/${id}`,
+        method: 'get'
+    });
+}
+//修改打印机详情
+export function printing_printer_update(data) {
+    return request({
+        url: `printing/printer/update`,
+        method: 'put',
+        data
+    });
+}
+//复制打印机
+export function printing_printer_copy(data) {
+    return request({
+        url: `printing/printer/copy`,
+        method: 'post',
+        data
+    });
+}
+//删除打印机
+export function printing_printer_remove(data) {
+    return request({
+        url: `printing/printer/remove`,
+        method: 'delete',
+        data
+    });
+}
+//打印机设备关联检查
+export function printing_printer_check_device_ass(data) {
+    return request({
+        url: `printing/printer/check/device/ass`,
+        method: 'post',
+        data
+    });
+}

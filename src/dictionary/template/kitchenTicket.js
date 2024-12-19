@@ -1,3 +1,5 @@
+import { foregroundTicket } from './foregroundTicket';
+
 export function kitchenTicket() {
     return {
         other: {
@@ -286,17 +288,51 @@ export function kitchenTicket() {
         }
     };
 }
-export const kitReceiptImageOptions = {
-    checked: false,
-    instructions: null,
-    imageUrl: null
-};
-export const kitBottomTextOptions = {
-    checked: false,
-    instructions: null
-};
+
 export const kitPrintedOptions = {
     printerTime: true,
     printerName: false,
     orderType: true
 };
+//初始化基础配置数据
+export function kitchenSettingInit() {
+    return {
+        type: 2,
+        dingStyleIds: [1, 3, 2, 4, 12],
+        extendJson: {
+            cueTone: {
+                label: 'No sound notification',
+                value: 0
+            },
+            type: 2,
+            printSize: {
+                label: "3 1/8'' X 230'"
+            },
+            printSpeed: {
+                id: 1,
+                label: 'Max',
+                data: 0,
+                time: 0
+            },
+            copies: {
+                label: '1 copy',
+                value: 1
+            },
+            printMethod: 1,
+            returnMenu: 1,
+            isPrintReferences: false,
+            printed: {
+                printerTime: true,
+                printerName: false,
+                orderType: true
+            }
+        },
+        //动态填充
+        languageIds: null,
+        //动态填充
+        merchantId: null,
+        name: '',
+        printerType: null,
+        ticketConfig: kitchenTicket()
+    };
+}

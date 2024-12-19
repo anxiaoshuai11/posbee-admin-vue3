@@ -548,7 +548,7 @@
     "onlineOrderSet": "线上点餐设置",
     "takeWaySetting": "自营外卖设置",
     "thirdTakeAwaySetting": "三方外卖平台设置",
-    "undefined": "该门店没有组织，请添加组织再进行礼品卡操作！",
+    "undefined": "类型",
     "pointDes": "积分说明",
     "estimatedPickupTime": "预计取餐时间（自提/车道自提）",
     "merchantsTakeOrdersMethods": "商家接单方式",
@@ -2008,6 +2008,12 @@
     "pleaseSelectCashRegisterDevice": "请选择所在的收银设备",
     "receiptTypeQuantity": "票据类型及份数",
     "receiptCheckout": "结账小票",
+    "pleaseEnterPrinterName": "请输入打印机名称",
+    "maxCreateScheme": "最多可创建20个方案",
+    "returnReceipt": "退单小票",
+    "modifierStyles": "Modifier样式",
+    "displayHierarchy": "按层级显示",
+    "pattern_1": "样式1",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2219,9 +2225,16 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
-    "recoverbusiness": { "tipText": "需要手动恢复营业" },
-    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
+    "onlineorder": {
+        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
+    },
+    "recoverbusiness": {
+        "tipText": "需要手动恢复营业"
+    },
+    "stopbusines": {
+        "halfHour": "暂停营业，半小时恢复",
+        "nextDay": "暂停营业，第二天恢复"
+    },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2231,7 +2244,15 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": { "title": "新订单通知" },
-    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
-    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" }
+    "newOrderNotification": {
+        "title": "新订单通知"
+    },
+    "input": {
+        "voicePhoneNumber": "请输入语音电话",
+        "phoneNumber": "请输入电话"
+    },
+    "noticeCancelOrder": {
+        "title": "订单取消通知",
+        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
+    }
 }

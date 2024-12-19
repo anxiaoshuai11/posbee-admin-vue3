@@ -22,7 +22,11 @@ export const kitchenTest = {
             if (this.testLoading) {
                 return;
             }
-            this.$refs['BaseSetting'].validate((res) => {
+            this.$refs['BaseSetting'].saveBaseSettingData((res) => {
+                if (!res) {
+                    this.$message.error(this.$t('pleaseSetCurrentScheme'));
+                    return;
+                }
                 this.testLoading = true;
                 //判断是否关联了打印机
                 if (!this.schemeDetail.printerIp) {

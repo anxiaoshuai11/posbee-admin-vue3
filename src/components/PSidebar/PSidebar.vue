@@ -3,8 +3,11 @@
         <b-row class="d-flex justify-content-center" style="background-color: #ffffff; box-shadow: 0px -1px 0px 0px rgba(0, 0, 0, 0.1) inset">
             <b-col class="headerWrpSpace">
                 <div class="headerWrp d-flex align-items-center">
-                    <div class="titleWrp font-large-1 font-weight-bolder">{{ title }}</div>
-                    <div class="ml-20">{{ router }}</div>
+                    <div v-if="!$slots.title">
+                        <div class="titleWrp font-large-1 font-weight-bolder">{{ title }}</div>
+                        <div class="ml-20">{{ router }}</div>
+                    </div>
+                    <slot name="title"></slot>
                     <div class="buttonWrp">
                         <slot name="footer"></slot>
                         <div v-if="pSideBarType === 'default' && !$slots.footer">

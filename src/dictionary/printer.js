@@ -176,20 +176,6 @@ export const hideMealPriceOption = [
     { label: i18n.t('hideMeals'), value: false }
 ];
 
-//前台打印尺寸
-export const foregroundPageSizeOptions = [{ label: "3 1/8'' X 230'" }];
-//后厨打印尺寸
-export const kitchenPageSizeOptions = [{ label: "3 1/8'' X 230'" }];
-//小票打印
-export const tagPageSizeOptions = [
-    {
-        label: "2 1/4'' X 2''",
-        width: 57,
-        height: 51,
-        widthPX: 410,
-        heightPX: 400
-    }
-];
 export function printMethodOptionFun() {
     return [
         { label: i18n.t('printOrderCombined'), value: 1 },
@@ -220,5 +206,42 @@ export function paymentMethod() {
         { label: i18n.t('all'), value: 0 },
         { label: i18n.t('cardSwipe'), value: 1 },
         { label: i18n.t('nonSwipe'), value: 2 }
+    ];
+}
+
+//打印机连接方式
+export function printerConnectionMethodOption() {
+    return [
+        //网络打印机
+        { label: i18n.t('networkPrinter'), value: 1 },
+        //内置打印机
+        { label: i18n.t('builtInPrinter'), value: 2 }
+    ];
+}
+//打印机类型
+export function printerTypeOption() {
+    return [
+        //前台打印机
+        { label: i18n.t('frontDeskPrinter'), value: 1 },
+        //厨房打印机
+        { label: i18n.t('kitchenPrinter'), value: 2 },
+        //标签打印机
+        { label: i18n.t('labelPrinter'), value: 3 }
+    ];
+}
+//打印尺寸
+export function printerSizeOptions() {
+    return [{ label: "3 1/8'' X 230'" }];
+}
+//小票打印
+export function labelSizeOptions() {
+    return [
+        {
+            label: "2 1/4'' X 2''",
+            width: 57,
+            height: 51,
+            widthPX: 410,
+            heightPX: 400
+        }
     ];
 }

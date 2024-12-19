@@ -1,4 +1,6 @@
 //前台打印模板
+import { foregroundTicket } from './foregroundTicket';
+
 export function packagingTicket() {
     return {
         other: {
@@ -263,16 +265,57 @@ export function packagingTicket() {
         }
     };
 }
-export const forReceiptImageOptions = {
-    checked: true,
-    instructions: null,
-    imageUrl: null
-};
-export const forBottomTextOptions = {
-    checked: true,
-    instructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.'
-};
+
 export const forPrintedOptions = {
     printerTime: true,
     printerName: true
 };
+//初始化基础配置数据
+export function packerSettingInit() {
+    return {
+        type: 5,
+        dingStyleIds: [1, 3, 2, 4, 12],
+        extendJson: {
+            cueTone: {
+                label: 'No sound notification',
+                value: 0
+            },
+            type: 5,
+            printSize: {
+                label: "3 1/8'' X 230'"
+            },
+            printSpeed: {
+                id: 1,
+                label: 'Max',
+                data: 0,
+                time: 0
+            },
+            returnOrder: 1,
+            returnOrderMenuPrint: false,
+            orderChannels: [2, 1, 8, 3],
+            printSetting: [
+                { orderChannel: 2, type: 0, copies: 1 },
+                { orderChannel: 3, type: 0, copies: 1 },
+                { orderChannel: 1, type: 0, copies: 1 },
+                { orderChannel: 8, type: 0, copies: 1 }
+            ],
+            printMoment: 1,
+            copies: {
+                label: '1 copy',
+                value: 1
+            },
+            orderOnlinePrinter: true,
+            printed: {
+                printerTime: true,
+                printerName: true
+            }
+        },
+        //动态填充
+        languageIds: null,
+        //动态填充
+        merchantId: null,
+        name: '',
+        printerType: null,
+        ticketConfig: packagingTicket()
+    };
+}

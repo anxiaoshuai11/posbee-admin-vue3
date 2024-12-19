@@ -224,7 +224,7 @@ export default {
                         //v1.0.1新增
                         merchantId: this.userInfo.merchantId,
                         email: this.form.email
-                    }).then((res) => {
+                    }).then(() => {
                         this.$message.success();
                         showSubmitLoading(false);
                         if (curPage.includes('list')) {
