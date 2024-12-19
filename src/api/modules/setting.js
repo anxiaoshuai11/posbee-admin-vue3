@@ -115,3 +115,30 @@ export function send_device(params) {
         data: params
     });
 }
+
+//获取设备分页列表
+export function device_app_page(data) {
+    return request({
+        url: 'device/app/page',
+        method: 'post',
+        data
+    });
+}
+
+//编辑设备
+export function device_app_edit(data) {
+    return request({
+        url: 'device/app/edit',
+        method: 'put',
+        data
+    });
+}
+
+//删除设备
+export function device_app_del(data) {
+    return request({
+        url: `device/app/del/${data.id}`,
+        method: 'delete',
+        data
+    });
+}

@@ -1947,6 +1947,7 @@
     "mealTotalPrice": "Total Price of Items",
     "modifierPrice": "Modifier Unit Price",
     "totalItems": "Total Items",
+    "outOfTime": "Unused for 30+ days.",
     "mealMoidifierSearch": "Items/Modifier option search",
     "selectSpecifications": "Selected {xx} sizes",
     "selectModifierGroups": "Selected {xx} Modifier Groups",

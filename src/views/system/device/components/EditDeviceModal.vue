@@ -3,10 +3,8 @@
     <Modal v-model="visible" :title="$t('editingEquipment')" size="lg" :confirm-text="$t('save')" @confirm="submitFun" @cancel="visible = false">
         <validation-observer ref="deviceRules" tag="form">
             <b-row class="d-flex justify-content-center mt-20">
-                <b-col :lg="curItem.isBind === 0 ? 9 : 6" md="12" sm="12">
-                    <b-col :lg="curItem.isBind === 0 ? 7 : 12" md="12" sm="12" class="p-0">
-                        <!--设备信息-->
-                        <div class="color333 font-weight-bolder mb-20">{{ $t('deviceInfo') }}</div>
+                <b-col :lg="9" md="12" sm="12">
+                    <b-col :lg="9" md="12" sm="12" class="p-0">
                         <!--设备名称-->
                         <b-form-group :label="$t('deviceName')">
                             <AppendInput
@@ -20,27 +18,10 @@
                                 :append-val="appendVal"
                             />
                         </b-form-group>
-                        <!--设备类型-->
-                        <b-form-group :label="$t('product')">
-                            <v-select v-model="deviceForm.deviceType" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="productTypeOption" :clearable="false" disabled />
-                        </b-form-group>
-                        <!--备注-->
-                        <b-form-group :label="$t('remark')">
-                            <b-form-textarea id="textarea-default" v-model="deviceForm.remark" :placeholder="$t('remark')" rows="3" />
-                        </b-form-group>
                     </b-col>
-                    <!--设备码-->
-                    <DeviceCode v-if="curItem.isBind === 0" class="mt-32" :deviceCode="curItem.deviceCode"></DeviceCode>
                 </b-col>
             </b-row>
         </validation-observer>
-        <b-row v-if="curItem.isBind === 0" class="d-flex justify-content-center mt-32 mb-40">
-            <b-col lg="9" md="12" sm="12">
-                <!--下载POS App-->
-                <DownloadApp :deviceType="deviceForm.deviceType"></DownloadApp>
-            </b-col>
-        </b-row>
-        <SendDeviceCode v-if="curItem.isBind === 0" :deviceType="deviceForm.deviceType" :deviceInfo="curItem"></SendDeviceCode>
     </Modal>
 </template>
 
@@ -50,7 +31,7 @@ import SendDeviceCode from './SendDeviceCode';
 import DownloadApp from './DownloadApp';
 import DeviceCode from './DeviceCode';
 import { mapState } from 'vuex';
-import { update_device } from '@/api/modules/setting';
+import { device_app_edit } from '@/api/modules/setting';
 
 export default {
     components: {
@@ -59,13 +40,7 @@ export default {
         DownloadApp,
         DeviceCode
     },
-    props: {
-        // 产品
-        productTypeOption: {
-            type: Array,
-            default: () => []
-        }
-    },
+    props: {},
     data() {
         return {
             visible: false,
@@ -74,8 +49,7 @@ export default {
                 deviceType: {},
                 remark: ''
             },
-            merchantDeviceId: '',
-            curItem: {}
+            merchantDeviceId: ''
         };
     },
     computed: {
@@ -84,9 +58,6 @@ export default {
             const { deviceName } = this.deviceForm;
             return `${deviceName?.length}/30`;
         }
-        // bRowClass() {
-        //   return this.curItem.isBind === 1 ? 'd-flex justify-content-center' : ''
-        // }
     },
     watch: {
         'deviceForm.deviceName': function (newVal) {
@@ -95,23 +66,13 @@ export default {
                     this.deviceForm.deviceName = newVal.substring(0, 30);
                 });
             }
-        },
-        productTypeOption: {
-            handler(newVal) {
-                this.deviceForm.deviceType = newVal[0];
-            },
-            immediate: true
         }
     },
     mounted() {
         // 编辑
         this.$bus.$on('editDeviceModal', (row) => {
-            this.curItem = row;
-            this.merchantDeviceId = row.merchantDeviceId;
-            this.deviceForm.deviceName = row.deviceName;
-            this.deviceForm.remark = row.remark;
-            this.deviceForm.deviceType = this.productTypeOption.find((obj) => obj.value === row.deviceType);
-
+            this.merchantDeviceId = row.id;
+            this.deviceForm.deviceName = row.realDeviceName;
             this.visible = true;
         });
     },
@@ -126,12 +87,10 @@ export default {
                 }
                 const { deviceForm } = this;
                 const params = {
-                    deviceName: deviceForm.deviceName,
-                    merchantDeviceId: this.merchantDeviceId,
-                    merchantId: this.userInfo.merchantId,
-                    remark: deviceForm.remark
+                    realDeviceName: deviceForm.deviceName,
+                    id: this.merchantDeviceId
                 };
-                update_device(params).then(() => {
+                device_app_edit(params).then(() => {
                     this.visible = false;
                     this.$bus.$emit('updateDeviceList');
                     this.$message.success();
