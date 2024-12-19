@@ -86,7 +86,8 @@ export default {
             let params = { ...this.createData, id: this.printerId };
             //如果改成内置打印机，则将ip清空
             if (params.printerType === 2) {
-                params.printerIp = '';
+                //内置打印机默认设置127.0.0.1
+                params.printerIp = '127.0.0.1';
             }
             printing_printer_update(params)
                 .then((res) => {

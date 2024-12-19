@@ -70,6 +70,11 @@ export default {
         },
         assConfirmFun({ hideModal, showSubmitLoading }) {
             showSubmitLoading(true);
+            //如果改成内置打印机，则将ip清空
+            if (this.createData?.printerType === 2) {
+                //内置打印机默认设置127.0.0.1
+                this.createData.printerIp = '127.0.0.1';
+            }
             printing_printer_create(this.createData)
                 .then((res) => {
                     this.$message.success();

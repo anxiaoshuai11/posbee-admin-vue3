@@ -690,13 +690,13 @@ export default {
             }
             this.schemeList = this.schemeList?.map((item) => {
                 //将打印机的数据同步到方案
-                if (row.cueToneJson) {
+                if (row.cueToneJson && item.extendJson) {
                     item.extendJson.cueTone = row.cueToneJson;
                 }
-                if (row.sizeJson) {
+                if (row.sizeJson && item.extendJson) {
                     item.extendJson.printSize = row.sizeJson;
                 }
-                if (row.speedJson) {
+                if (row.speedJson && item.extendJson) {
                     item.extendJson.printSpeed = row.speedJson;
                 }
                 item.printerIp = row.printerIp;
