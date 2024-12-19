@@ -6,15 +6,10 @@
                 <b-col cols="12" lg="3" md="4">
                     <!--设备信息-->
                     <b-form-group :label="$t('deviceInfo')" label-for="input-default">
-                        <b-form-input v-model="form.keyword" :placeholder="$t('placeholder.enterDeviceCode')" />
+                        <b-form-input v-model="form.keyword" :placeholder="$t('merchantNameAndSn')" />
                     </b-form-group>
                 </b-col>
-                <b-col cols="12" lg="3" md="4">
-                    <!--使用状态-->
-                    <b-form-group :label="$t('userStatus')" label-for="input-default">
-                        <v-select v-model="form.status" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="userStatusOptions" :clearable="false" />
-                    </b-form-group>
-                </b-col>
+
                 <b-col cols="12" lg="3" md="4" class="d-flex align-items-start pt-24">
                     <!--查询-->
                     <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="w-94" @click="queryList">
@@ -35,7 +30,7 @@
 import vSelect from 'vue-select';
 import Table from './components/Table';
 import { mapState } from 'vuex';
-import { device_list } from '@/api/modules/setting';
+import { device_app_page } from '@/api/modules/setting';
 
 export default {
     components: {
@@ -85,10 +80,18 @@ export default {
     },
     methods: {
         getDeviceList() {
-            device_list({
-                keyword: this.form.keyword,
-                merchantId: this.userInfo.merchantId,
-                status: this.deviceStatus,
+            device_app_page({
+                condition: {
+                    deviceKeyword: this.form.keyword,
+                    merchantId: this.userInfo.merchantId
+                },
+
+                orders: [
+                    {
+                        asc: false,
+                        column: 'lastLoginTime'
+                    }
+                ],
                 ...this.pagination
             }).then((res) => {
                 this.tableData = res.list;
@@ -101,9 +104,9 @@ export default {
         },
         resetForm() {
             this.form = {
-                keyword: '',
-                status: { label: this.$t('allStates'), value: '' }
+                keyword: ''
             };
+            this.getDeviceList();
         }
     }
 };
