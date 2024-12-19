@@ -1,7 +1,18 @@
 <template>
-    <b-modal :id="id" v-model="visible" :no-close-on-backdrop="noCloseOnBackdrop" centered :size="size" :modal-class="modalClass" :body-class="modalBodyClass">
+    <b-modal
+        :id="id"
+        v-model="visible"
+        :no-close-on-backdrop="noCloseOnBackdrop"
+        centered
+        :size="size"
+        :header-class="modalHeaderClass"
+        :footer-class="modalFooterClass"
+        :modal-class="modalClass"
+        :body-class="modalBodyClass"
+    >
         <template v-slot:modal-header>
-            <div class="d-flex w-100 justify-content-between align-items-center">
+            <slot name="header"></slot>
+            <div v-if="!$slots.header" class="d-flex w-100 justify-content-between align-items-center">
                 <div class="font-weight-bolder color333">
                     {{ modalTitle }}
                 </div>
@@ -111,6 +122,12 @@ export default {
         },
         modalBodyClass() {
             return this.paddingZero ? 'p-0' : this.bodyClass;
+        },
+        modalHeaderClass() {
+            return !this.modalType && this.$slots.header ? 'bg-fff' : '';
+        },
+        modalFooterClass() {
+            return !this.modalType && this.$slots.footer ? 'border-none' : '';
         }
     },
     watch: {
@@ -142,22 +159,27 @@ export default {
 </script>
 
 <style lang="scss">
+.bg-fff {
+    background-color: #ffffff !important;
+}
+.border-none {
+    border: none !important;
+}
 .close-btn {
     width: 2rem;
     height: 2rem;
     cursor: pointer;
 }
-
 /*  .modal-class{
         .modal-lg{
           max-width: 1200px !important;
         }
       }*/
-.modal-class2 {
+/*.modal-class2 {
     .modal-lg {
         max-width: 1000px !important;
     }
-}
+}*/
 .text {
     word-break: break-all;
 }

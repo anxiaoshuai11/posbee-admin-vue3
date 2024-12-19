@@ -200,15 +200,7 @@ export const kitchenLogic = {
                     if (key !== 'other' && !this.ticketConfig[key][`slider_${item.id}`]) {
                         this.ticketConfig[key][`slider_${item.id}`] = 50;
                     }
-                    if (key === 'footer') {
-                        //后厨的footer模块有就餐方式的多语言用的是size_4_0
-                        if (!this.ticketConfig[key][`size_4_${item.id}`] && initOptions[key].size_4_0) {
-                            this.$set(this.ticketConfig[key], `size_4_${item.id}`, initOptions[key].size_4_0);
-                        }
-                        if (!this.ticketConfig[key][`default_size_4_${item.id}`] && initOptions[key].default_size_4_0) {
-                            this.$set(this.ticketConfig[key], `default_size_4_${item.id}`, initOptions[key].default_size_4_0);
-                        }
-                    } else if (key === 'expense' && ['diy', 'en'].includes(item.code)) {
+                    if (key === 'expense' && ['diy', 'en'].includes(item.code)) {
                         let langCode = item.code === 'en' ? 'diy' : 'en';
 
                         let obj = this.selectLanguageList.find((diy) => diy.code === langCode);
@@ -228,18 +220,30 @@ export const kitchenLogic = {
                             let diySize = this.ticketConfig[key][`slider_${obj.id}`];
                             this.$set(this.ticketConfig[key], `slider_${item.id}`, diySize || 50);
                         }
-                    } else if (['order', 'meal', 'expense', 'footer', 'pay', 'totalItems', 'orderType', 'channel'].includes(key)) {
+                    } else if (['order', 'meal', 'expense', 'footer', 'pay', 'totalItems', 'orderType', 'channel', 'footer'].includes(key)) {
                         if (!this.ticketConfig[key][`size_1_${item.id}`] && initOptions[key].size_1_0) {
                             this.$set(this.ticketConfig[key], `size_1_${item.id}`, initOptions[key].size_1_0);
                         }
                         if (!this.ticketConfig[key][`size_2_${item.id}`] && initOptions[key].size_2_0) {
                             this.$set(this.ticketConfig[key], `size_2_${item.id}`, initOptions[key].size_2_0);
                         }
+                        if (!this.ticketConfig[key][`size_3_${item.id}`] && initOptions[key].size_3_0) {
+                            this.$set(this.ticketConfig[key], `size_3_${item.id}`, initOptions[key].size_3_0);
+                        }
+                        if (!this.ticketConfig[key][`size_4_${item.id}`] && initOptions[key].size_4_0) {
+                            this.$set(this.ticketConfig[key], `size_4_${item.id}`, initOptions[key].size_4_0);
+                        }
                         if (!this.ticketConfig[key][`default_size_1_${item.id}`] && initOptions[key].default_size_1_0) {
                             this.$set(this.ticketConfig[key], `default_size_1_${item.id}`, initOptions[key].default_size_1_0);
                         }
                         if (!this.ticketConfig[key][`default_size_2_${item.id}`] && initOptions[key].default_size_2_0) {
                             this.$set(this.ticketConfig[key], `default_size_2_${item.id}`, initOptions[key].default_size_2_0);
+                        }
+                        if (!this.ticketConfig[key][`default_size_3_${item.id}`] && initOptions[key].default_size_3_0) {
+                            this.$set(this.ticketConfig[key], `default_size_3_${item.id}`, initOptions[key].default_size_3_0);
+                        }
+                        if (!this.ticketConfig[key][`default_size_4_${item.id}`] && initOptions[key].default_size_4_0) {
+                            this.$set(this.ticketConfig[key], `default_size_4_${item.id}`, initOptions[key].default_size_4_0);
                         }
                     }
                 });

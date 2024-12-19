@@ -22,7 +22,11 @@ export const foregroundTest = {
             if (this.testLoading) {
                 return;
             }
-            this.$refs['BaseSetting'].validate((res) => {
+            this.$refs['BaseSetting'].saveBaseSettingData((res) => {
+                if (!res) {
+                    this.$message.error(this.$t('pleaseSetCurrentScheme'));
+                    return;
+                }
                 this.testLoading = true;
                 //判断是否关联了打印机
                 if (!this.schemeDetail.printerIp) {
@@ -68,7 +72,7 @@ export const foregroundTest = {
             let interval = null;
             interval = setInterval(() => {
                 count++;
-                if (count > 4) {
+                if (count > 5) {
                     this.testLoading = false;
                     this.errorPrintModal();
                     interval && clearInterval(interval);

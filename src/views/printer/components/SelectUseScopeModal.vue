@@ -16,7 +16,6 @@
                 :button-text="`+ ${$t('addGroup')}`"
                 :empty-text="$t('noGroups')"
                 :groups="showMealGroupingList"
-                :loading="loading"
                 key="mealGrouping"
                 @addGroup="openAddMealGroupingModal"
                 @removeGroup="removeMealGroupingList"
@@ -34,7 +33,6 @@
                 :button-text="`+ ${$t('addMealItem')}`"
                 :empty-text="$t('noMealItems')"
                 :groups="mealList"
-                :loading="loading"
                 @addGroup="openSelectMealModal"
                 @removeGroup="removeMealList"
             ></GroupingDisplay>
@@ -47,7 +45,6 @@
                 :button-text="`+ ${$t('createNewFlavorAdditionGroup')}`"
                 :empty-text="$t('noFlavorToppingsLibraryAvailable')"
                 :groups="flavorGroupingList"
-                :loading="loading"
                 key="flavorGrouping"
                 @addGroup="openAddFlavorGroupingModal"
                 @removeGroup="removeFlavorGroupingList"
@@ -58,7 +55,6 @@
                 :button-text="`+ ${$t('addFlavorAddition')}`"
                 :empty-text="$t('noFlavorAdditions')"
                 :groups="flavorList"
-                :loading="loading"
                 @addGroup="openFlavorModal"
                 @removeGroup="removeFlavorList"
             ></GroupingDisplay>
@@ -117,8 +113,6 @@ export default {
             flavorGroupingList: [],
             // 口味加料列表
             flavorList: [],
-            // 加载状态
-            loading: true,
             // 打印机详情
             printerDetail: {},
             // 分组菜单选中状态
@@ -139,39 +133,17 @@ export default {
         }
     },
     methods: {
-        async confirm({ showSubmitLoading }) {
-            showSubmitLoading(true);
-            // 获取菜单下分组的id集合
-            const menuIds = this.mealGroupingList.flatMap((item) => {
-                return item.childMenuList.map((val) => val.id);
-            });
-            const assPrintingDTO = {
-                // 选中的菜单分组ids
-                menuIds,
-                // 选中的餐品ids
-                mealIds: [...new Set(this.mealList.map((item) => item.mealId))],
-                // 选中的餐品规格ids
-                specificationIds: this.mealList.map((item) => item.id),
-                // 选中的口味加料库ids
-                materialIds: this.flavorGroupingList.map((item) => item.id),
-                // 选中的口味加料库选项ids
-                materialOptionsIds: this.flavorList.map((item) => item.id)
+        confirm() {
+            const printerRange = {
+                mealGroupingList: this.mealGroupingList,
+                mealList: this.mealList,
+                flavorGroupingList: this.flavorGroupingList,
+                flavorList: this.flavorList
             };
-
-            try {
-                await this.updatePrint(assPrintingDTO);
-                this.$message.success();
-            } catch (error) {
-                this.$message.error();
-                console.log(error);
-            } finally {
-                showSubmitLoading(false);
-            }
-
-            this.$emit('confirm', assPrintingDTO);
+            this.$emit('confirm', printerRange);
             this.visible = false;
         },
-        open(printDets, isSelectAll) {
+        openModal(printDets, isSelectAll) {
             this.printDets = printDets;
 
             // 重置数据
@@ -182,17 +154,20 @@ export default {
 
             //打开弹框
             this.visible = true;
-
-            this.initData(printDets, isSelectAll);
-        },
-        // 初始化数据 主要处理异步任务
-        async initData(printDets, isSelectAll) {
-            // 获取打印详情
-            await this.getPrintingDetail(printDets.id);
-
-            if (isSelectAll) {
-                this.selectAllGroups();
+            this.printerDetail = printDets;
+            //标签小票的打印范围不需要显示口味加料
+            this.tabList = this.printerDetail.type == 2 ? [this.$t('meal'), this.$t('flavorAdditions')] : [this.$t('meal')];
+            if (printDets.printerRange) {
+                this.mealGroupingList = printDets.printerRange?.mealGroupingList || [];
+                this.mealList = printDets.printerRange?.mealList || [];
+                this.flavorGroupingList = printDets.printerRange?.flavorGroupingList || [];
+                this.flavorList = printDets.printerRange?.flavorList || [];
             }
+            // 初始化选中项
+            this.activeName = this.mealGroupingList[0]?.id;
+            // if (isSelectAll) {
+            //     this.selectAllGroups();
+            // }
         },
         // 根据规格拆分
         dealMealForSpec(meal) {
@@ -208,39 +183,6 @@ export default {
                 }
             });
             return meals;
-        },
-        // 获取打印详情
-        async getPrintingDetail(id) {
-            try {
-                // 开启loading
-                this.loading = true;
-
-                // 发送请求
-                const res = await printing_detail(id);
-                const { changedMenuIds, changedSpecificationIds, changedMaterialIds, changedMaterialOptionsIds } = res;
-                this.printerDetail = res;
-                //标签小票的打印范围不需要显示口味加料
-                this.tabList = this.printerDetail.type == 2 ? [this.$t('meal'), this.$t('flavorAdditions')] : [this.$t('meal')];
-
-                // 进行赋值
-                this.mealGroupingList = changedMenuIds;
-                this.mealList = changedSpecificationIds.map(({ mealId, mealSpecificationId, mealName, name, menuId }) => ({
-                    mealId,
-                    menuId,
-                    id: mealSpecificationId,
-                    name: mealName,
-                    specification: name
-                }));
-                this.flavorGroupingList = changedMaterialIds;
-                this.flavorList = changedMaterialOptionsIds;
-
-                // 初始化选中项
-                this.activeName = changedMenuIds[0]?.id;
-            } catch (error) {
-                console.log(error);
-            } finally {
-                this.loading = false;
-            }
         },
         // 全选所有分组
         selectAllGroups() {
@@ -261,23 +203,6 @@ export default {
             });
             this.getFlavorGroupingData().then(() => {
                 this.flavorGroupingList = this.flavorGrouping;
-            });
-        },
-        // 修改打印机适用范围
-        updatePrint(assPrintingDTO) {
-            const data = {
-                assPrintingDTO,
-                id: this.printDets.id,
-                merchantId: this.merchantDetail.merchantId
-            };
-            return new Promise((resolve, reject) => {
-                printing_update(data)
-                    .then((res) => {
-                        resolve(res);
-                    })
-                    .catch((error) => {
-                        reject(error);
-                    });
             });
         },
         recursionList(arr) {

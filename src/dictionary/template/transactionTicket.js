@@ -1,4 +1,6 @@
 //订单打印模板
+import { foregroundTicket } from './foregroundTicket';
+
 export function transactionTicket() {
     return {
         other: {
@@ -182,16 +184,47 @@ export function transactionTicket() {
         }
     };
 }
-export const forReceiptImageOptions = {
-    checked: true,
-    instructions: null,
-    imageUrl: null
-};
-export const forBottomTextOptions = {
-    checked: true,
-    instructions: 'To provide customers with more newer, fresher and higher quality delicious experiences.'
-};
+
 export const forPrintedOptions = {
     printerTime: true,
     printerName: true
 };
+
+//初始化基础配置数据
+export function transactionSettingInit() {
+    return {
+        type: 4,
+        dingStyleIds: [1, 3, 2, 4, 12],
+        extendJson: {
+            cueTone: {
+                label: 'No sound notification',
+                value: 0
+            },
+            type: 4,
+            copies: {
+                label: '1 copy',
+                value: 1
+            },
+            printSize: {
+                label: "3 1/8'' X 230'"
+            },
+            printSpeed: {
+                id: 1,
+                label: 'Max',
+                data: 0,
+                time: 0
+            },
+            paymentMethod: {
+                label: 'Card swipe',
+                value: 1
+            }
+        },
+        //动态填充
+        languageIds: null,
+        //动态填充
+        merchantId: null,
+        name: '',
+        printerType: null,
+        ticketConfig: transactionTicket()
+    };
+}

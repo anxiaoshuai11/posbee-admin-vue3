@@ -3,7 +3,7 @@ import { printing_detail, language_detail_map_key, order_test_print } from '@/ap
 import $store from '@/store/index';
 import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
 import { kitchenTicket } from '@/dictionary/template/kitchenTicket';
-import { tagTicket } from '@/dictionary/template/tagTicket';
+import { labelTicket } from '@/dictionary/template/labelTicket';
 import { transactionTicket } from '@/dictionary/template/transactionTicket';
 import { packagingTicket } from '@/dictionary/template/packagingTicket';
 
@@ -82,51 +82,54 @@ export default {
                 });
             });
         },
-        printingDetail({ state, commit }) {
-            printing_detail(state.schemeId).then((res) => {
-                if (res.extendJson) {
-                    res.extendJson = JSON.parse(res.extendJson);
-                }
-                if (res.dingStyleIds) {
-                    res.dingStyleIds = JSON.parse(res.dingStyleIds);
-                }
-                if (res.ticketConfig) {
-                    res.ticketConfig = JSON.parse(res.ticketConfig);
-
-                    //判断当前的方案中是否有缺失的字段，有缺就进行补充
-                    let defaultOptions = null;
-                    if (res?.type === 1) {
-                        defaultOptions = foregroundTicket();
-                    } else if (res?.type === 2) {
-                        defaultOptions = kitchenTicket();
-                    } else if (res?.type === 3) {
-                        defaultOptions = tagTicket();
-                    } else if (res?.type === 4) {
-                        defaultOptions = transactionTicket();
-                    } else if (res?.type === 5) {
-                        defaultOptions = packagingTicket();
+        printingDetail({ state, commit }, schemeId) {
+            return new Promise((resolve) => {
+                printing_detail(schemeId).then((res) => {
+                    if (res.extendJson) {
+                        res.extendJson = JSON.parse(res.extendJson);
                     }
-                    if (defaultOptions) {
-                        for (let type in defaultOptions) {
-                            let curOption = defaultOptions[type];
-                            //判断是否有这个模块，没有的话则新增
-                            if (!res.ticketConfig?.hasOwnProperty(type)) {
-                                res.ticketConfig[type] = defaultOptions[type];
-                            } else {
-                                for (let key in curOption) {
-                                    //判断如果方案不是最新的缺少字段，则进行补充缺少的字段
-                                    if (!res.ticketConfig[type]?.hasOwnProperty(key) && defaultOptions[type]?.hasOwnProperty(key)) {
-                                        res.ticketConfig[type][key] = defaultOptions[type][key];
+                    if (res.dingStyleIds) {
+                        res.dingStyleIds = JSON.parse(res.dingStyleIds);
+                    }
+                    if (res.ticketConfig) {
+                        res.ticketConfig = JSON.parse(res.ticketConfig);
+
+                        //判断当前的方案中是否有缺失的字段，有缺就进行补充
+                        let defaultOptions = null;
+                        if (res?.type === 1) {
+                            defaultOptions = foregroundTicket();
+                        } else if (res?.type === 2) {
+                            defaultOptions = kitchenTicket();
+                        } else if (res?.type === 3) {
+                            defaultOptions = labelTicket();
+                        } else if (res?.type === 4) {
+                            defaultOptions = transactionTicket();
+                        } else if (res?.type === 5) {
+                            defaultOptions = packagingTicket();
+                        }
+                        if (defaultOptions) {
+                            for (let type in defaultOptions) {
+                                let curOption = defaultOptions[type];
+                                //判断是否有这个模块，没有的话则新增
+                                if (!res.ticketConfig?.hasOwnProperty(type)) {
+                                    res.ticketConfig[type] = defaultOptions[type];
+                                } else {
+                                    for (let key in curOption) {
+                                        //判断如果方案不是最新的缺少字段，则进行补充缺少的字段
+                                        if (!res.ticketConfig[type]?.hasOwnProperty(key) && defaultOptions[type]?.hasOwnProperty(key)) {
+                                            res.ticketConfig[type][key] = defaultOptions[type][key];
+                                        }
                                     }
                                 }
                             }
                         }
                     }
-                }
-                if (res.languageIds) {
-                    res.languageIds = JSON.parse(res.languageIds);
-                }
-                commit('SCHEME_DETAIL', res);
+                    if (res.languageIds) {
+                        res.languageIds = JSON.parse(res.languageIds);
+                    }
+                    resolve(res);
+                    // commit('SCHEME_DETAIL', res);
+                });
             });
         },
         //获取商家的配置的多语言信息
