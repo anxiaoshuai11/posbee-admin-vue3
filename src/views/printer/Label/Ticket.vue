@@ -255,12 +255,11 @@ export default {
             let changeVal = ((Number(val.sliderValue) - Number(val.oldSliderVal)) / 100 + 1).toFixed(2);
             if (val.language?.code === 'all') {
                 if (this.curPart) {
+                    this.ticketConfig[this.curPart.type].size_1_0 = this.curPart.default_size_1_0 * changeVal;
                     if (this.curPart?.languageIds) {
                         this.curPart.languageIds?.map((item) => {
                             this.ticketConfig[this.curPart.type][`size_1_${item.id}`] = this.curPart[`default_size_1_${item.id}`] * changeVal;
                         });
-                    } else {
-                        this.ticketConfig[this.curPart.type].size_1_0 = this.curPart.default_size_1_0 * changeVal;
                     }
                     return;
                 }
@@ -270,12 +269,11 @@ export default {
                         continue;
                     }
                     let curPart = this.ticketConfig[type];
+                    this.ticketConfig[type].size_1_0 = curPart.default_size_1_0 * changeVal;
                     if (curPart?.languageIds) {
                         curPart.languageIds?.map((item) => {
                             this.$set(this.ticketConfig[type], `size_1_${item.id}`, curPart[`default_size_1_${item.id}`] * changeVal);
                         });
-                    } else {
-                        this.ticketConfig[type].size_1_0 = curPart.default_size_1_0 * changeVal;
                     }
                 }
             } else {
