@@ -387,10 +387,13 @@ export default {
             if (orderInfo.payType == 24 && orderInfo.paymentVOS) {
                 return orderInfo.paymentVOS[0].payMethodTitle;
             }
+            console.log('tests', options, orderInfo.payType);
             return this.selectDictLabel(options, orderInfo.payType);
         },
         payMethod(item) {
-            if (item.cardLastNum) {
+            if (item.payType == 11) {
+                return item.payMethodTitle;
+            } else if (item.cardLastNum) {
                 // 类型为银行卡
                 return item.cardType;
             } else {

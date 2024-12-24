@@ -1865,7 +1865,7 @@
     "confirmDelArea": "确认要将该区域删除？",
     "payWay": "支付方式",
     "thirdMark": "三方外卖标记退款",
-    "reallyAmountTips": "统计时间内，实际收到的金额；\n实收金额 = 净销售额 + 税 + 小费 + 刷卡费 + Gratuity + 其他费用",
+    "reallyAmountTips": "统计时间内，实际收到的金额；\n实收金额 = 净销售额 + 礼品卡收入 + 税 + 小费 + 刷卡费 + Gratuity + 其他费用",
     "offset": "偏移量",
     "nameLastPhone": "姓名+电话后四位",
     "nameFullPhone": "姓名+完整电话",
@@ -2014,6 +2014,51 @@
     "modifierStyles": "Modifier样式",
     "displayHierarchy": "按层级显示",
     "pattern_1": "样式1",
+    "giftCard": "礼品卡",
+    "giftCardTips": "统计时间内，礼品卡购买和充值金额合计，不含已退款部分",
+    "giftCardPayment": "礼品卡支付金额",
+    "giftCardRevenue": "礼品卡收入",
+    "addTip": "加小费",
+    "signatureArea": "签字区",
+    "extraTip": "订单整笔支付时，在已选小费的基础上可额外添加小费;",
+    "addressInfo": "地址信息",
+    "addressLine1": "地址第一行",
+    "addressLine2": "地址第二行",
+    "city": "城市",
+    "stateProvince": "州/省",
+    "zipPostalCode": "邮编",
+    "country2": "国家",
+    "customerInfoImport": "顾客信息导入",
+    "maybeQuestion": "您上传的文件可能存在问题",
+    "fileCheckin": "文件检查中...",
+    "wrongFileTitle": "文件标题行不正确， 请检查您的文件， 修改后重试",
+    "duplicateCustomerInfo": "顾客信息重复",
+    "duplicateCustomerInfoTips": "重复顾客导入后会完全替换已有顾客信息（包括积分）",
+    "totalNItems": "共{xxx}条",
+    "waitInfoImport": "顾客信息导入中，可能需要一段时间，请耐心等待",
+    "viewImportInfo": "查看导入的顾客信息",
+    "totalImportItems": "共导入{xxx}条顾客数据",
+    "numNotImport": "{xxx}名顾客未导入",
+    "infoNotImport": "以下为未导入的顾客信息，以及错误详细信息，修改后可尝试再次导入",
+    "giftCardLabel": "提供礼品卡、余额、交易记录查询等",
+    "createCardTime": "开卡时间",
+    "giftCardNum": "礼品卡号",
+    "createCardStore": "开卡门店",
+    "cardCount": "卡余额",
+    "currentBalance": "当前余额",
+    "cumulativeTotalUsage": "累计使用总额",
+    "totalAccumulatedRecharge": "累计充值总额",
+    "lastUseTime": "最后使用时间",
+    "giftCardDetail": "礼品卡详情",
+    "rechargeRecord": "充值记录",
+    "useRecord": "使用记录",
+    "rechargeTtime": "充值时间",
+    "rechargeCount": "充值金额",
+    "amountGift": "赠送金额",
+    "cardBalance": "卡内余额",
+    "useTime": "使用时间",
+    "useAmount": "使用金额",
+    "associatedorder": "关联订单号",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
@@ -2225,16 +2270,9 @@
         "merchantCancellation": "商家取消预约提示",
         "prepareDate": "选择日期"
     },
-    "onlineorder": {
-        "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提"
-    },
-    "recoverbusiness": {
-        "tipText": "需要手动恢复营业"
-    },
-    "stopbusines": {
-        "halfHour": "暂停营业，半小时恢复",
-        "nextDay": "暂停营业，第二天恢复"
-    },
+    "onlineorder": { "openTipText": "开启后，顾客可以通过线上点餐，外送到家或到店自提" },
+    "recoverbusiness": { "tipText": "需要手动恢复营业" },
+    "stopbusines": { "halfHour": "暂停营业，半小时恢复", "nextDay": "暂停营业，第二天恢复" },
     "coupon": {
         "not_empty": "折扣代码不能为空",
         "is_exist": "折扣代码不可重复",
@@ -2244,15 +2282,7 @@
         "not_available": "优惠券暂时无法使用，请检查",
         "not_exist": "您输入的优惠券码不存在，请检查后重试"
     },
-    "newOrderNotification": {
-        "title": "新订单通知"
-    },
-    "input": {
-        "voicePhoneNumber": "请输入语音电话",
-        "phoneNumber": "请输入电话"
-    },
-    "noticeCancelOrder": {
-        "title": "订单取消通知",
-        "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒"
-    }
+    "newOrderNotification": { "title": "新订单通知" },
+    "input": { "voicePhoneNumber": "请输入语音电话", "phoneNumber": "请输入电话" },
+    "noticeCancelOrder": { "title": "订单取消通知", "desc": "当顾客取消三方外卖订单时根据您的设置发送语音电话、SMS和邮件提醒" }
 }

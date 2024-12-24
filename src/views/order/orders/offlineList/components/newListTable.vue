@@ -225,7 +225,6 @@ export default {
                             return item;
                         })
                         .filter((item) => item.active);
-                    console.log('test', this.columnList);
                 }
             });
             this.setFunc();
@@ -290,7 +289,7 @@ export default {
                 {
                     key: 'paymentDetail',
                     keyHtml: function (row) {
-                        return `<div>${row.cardLastNum && row.cardLastNum.length ? vm.payMethod(row) + `(****${row.cardLastNum})` : '-'}</div>`;
+                        return `<div>${row.cardLastNum && row.cardLastNum.length && row.payMethodTitle != '&_&_Gift_Card' ? vm.payMethod(row) + `(****${row.cardLastNum})` : '-'}</div>`;
                     }
                 },
                 {
@@ -352,7 +351,6 @@ export default {
         changeHeader(val) {
             this.columnList = val;
             this.setFunc();
-            console.log('testa', val);
         },
         payMethod(row) {
             if (this.selectDictLabel(this.payTypeListOption, row.payMethodTitle) === this.$t('bankCard_2')) {
@@ -360,7 +358,7 @@ export default {
                 return row.cardType;
             } else {
                 // 类型不为银行卡
-                this.selectDictLabel(this.payTypeListOption, row.payMethodTitle);
+                return this.selectDictLabel(this.payTypeListOption, row.payMethodTitle);
             }
         }
     }
