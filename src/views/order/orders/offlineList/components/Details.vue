@@ -181,7 +181,7 @@
                         ${{ item.payPrice }}
                     </div>
                     <div class="w-90">
-                        <span v-if="item.type === 1 && item.cardLastNum">${{ item.tipPrice }}</span>
+                        <span v-if="item.type === 1 && item.cardLastNum && item.payMethod != 8">${{ item.tipPrice }}</span>
                         <span v-else>--</span>
                     </div>
                     <div class="w-90">{{ setCreatTime(item.terminalCreatedAt) }}</div>
