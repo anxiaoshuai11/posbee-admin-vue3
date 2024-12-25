@@ -15,7 +15,7 @@
                         {{ item.orderTypeName }}
                     </b-td>
                     <b-td class="alignCenter w-33">
-                        {{ item.orderNum }}
+                        {{ item.orderNum != null && item.orderNum !== -1 ? item.orderNum : '-' }}
                     </b-td>
                     <b-td class="alignRight w-33">${{ divide100(item.totalAmount) }}</b-td>
                 </b-tr>
