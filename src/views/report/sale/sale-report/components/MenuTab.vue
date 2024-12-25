@@ -79,6 +79,11 @@ export default {
                             label: 'reportTax' // 税
                         },
                         {
+                            id: '9',
+                            type: 'item',
+                            label: 'giftCard' // 未付报表
+                        },
+                        {
                             id: '8',
                             type: 'item',
                             label: 'unPaidReport' // 未付报表

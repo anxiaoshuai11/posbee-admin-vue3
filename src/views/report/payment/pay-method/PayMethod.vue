@@ -64,20 +64,7 @@
                             {{ noZoneFormatAMPM(row.createTime, 'yyyy-MM-dd') }}
                         </template>
                     </el-table-column>
-                    <el-table-column
-                        v-for="(item, index) in dayTableColumns"
-                        :key="index"
-                        :label="item.label"
-                        sortable
-                        min-width="130"
-                        :sort-method="
-                            (a, b) => {
-                                const targetA = a[item.label] || 0;
-                                const targetB = b[item.label] || 0;
-                                return targetA - targetB;
-                            }
-                        "
-                    >
+                    <el-table-column v-for="(item, index) in dayTableColumns" :key="index" :label="item.label" sortable min-width="130" :sort-method="(a, b) => dayTableSortMethod(a, b, index)">
                         <template slot-scope="scope">
                             {{ scope.row[item.label] || 0 }}
                         </template>
@@ -255,6 +242,12 @@ export default {
                 arr.push(noZoneFormatAMPM(new Date(parseInt(j)).getTime(), 'yyyy-MM-dd'));
             }
             this.xAxisData = [...arr];
+        },
+        dayTableSortMethod(a, b, index) {
+            let row = this.dayTableColumns[index];
+            const targetA = a[row.label] || 0;
+            const targetB = b[row.label] || 0;
+            return targetA - targetB;
         }
     },
     created() {

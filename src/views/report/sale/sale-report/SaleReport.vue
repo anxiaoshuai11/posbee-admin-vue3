@@ -67,7 +67,9 @@
                         <CardEquipment :tableData="CardEquipMsg" />
                         <!-- 现金报表 -->
                         <Cash :tableData="CashReport" />
-                        <!-- 未付报表 -->
+                        <!-- 礼品卡 -->
+                        <GiftCard :tableData="giftCardList" v-if="showGiftCard" />
+                        <!-- 未完成报表 -->
                         <UnPaid :tableData="UnpaidList" />
                     </div>
                 </div>
@@ -93,6 +95,7 @@ import {
     getRevenueCash,
     getUnpaidList,
     export_report_overview,
+    report_sale_giftcard,
     replace_local_zone
 } from '@/api/modules/report';
 import OverView from './components/OverView.vue';
@@ -103,12 +106,13 @@ import CardType from './components/CardType.vue';
 import CardEquipment from './components/CardEquipment.vue';
 import Cash from './components/Cash.vue';
 import UnPaid from './components/Unpaid.vue';
+import GiftCard from './components/GiftCard.vue';
 import MealSaleTop from '@/views/report/menu/menu-leader/components/MealSaleTop.vue';
 import FilterSearch from '@/views/report/components/FilterSearch';
 import HeaderCount from './components/HeaderCount.vue';
 import { get_table_header, update_table_header } from '@/api/modules/tableSet';
 export default {
-    components: { FilterSearch, MealSaleTop, MenuTab, HeaderCount, OverView, PayMethod, OrderReport, EatWay, CardType, CardEquipment, Cash, UnPaid },
+    components: { FilterSearch, MealSaleTop, MenuTab, HeaderCount, OverView, PayMethod, OrderReport, EatWay, CardType, CardEquipment, Cash, UnPaid, GiftCard },
     data() {
         return {
             showMask: false,
@@ -142,7 +146,8 @@ export default {
             UnpaidList: [], // 未付报表
             popData: {},
             modulesShow: true,
-            replaceTimes: []
+            replaceTimes: [],
+            giftCardList: [] // 礼品卡列表
         };
     },
     created() {
@@ -164,6 +169,9 @@ export default {
         },
         endTime() {
             return getDateTimeZone(this.searchParams.datePicker[1]);
+        },
+        showGiftCard() {
+            return this.searchParams.orderWay?.some((val) => val === '' || val == 2);
         }
     },
     methods: {
@@ -239,6 +247,8 @@ export default {
                 const CashReport = await getRevenueCash(params); // 现金金额报表
                 this.CashReport = CashReport ? this.filterCashDatas(CashReport) : [];
             }
+            const giftCard = await report_sale_giftcard(params);
+            this.giftCardList = giftCard ?? [];
             const UnpaidList = await getUnpaidList(params); // 获取未付报表
             this.UnpaidList = UnpaidList ?? [];
         },

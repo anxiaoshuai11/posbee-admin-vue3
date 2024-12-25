@@ -12,6 +12,10 @@
                     <span>{{ dealPrice(saleCounts.paidAmountVO.cashAmount) }}</span>
                 </div>
                 <div class="flex-bt mb-20">
+                    <span>{{ $t('giftCardPayment') }}</span>
+                    <span>{{ dealPrice(saleCounts.paidAmountVO.giftCardAmount) }}</span>
+                </div>
+                <div class="flex-bt mb-20">
                     <span>{{ $t('onlinePaymentAmount') }}</span>
                     <span>{{ dealPrice(saleCounts.paidAmountVO.onlineAmount) }}</span>
                 </div>
@@ -19,7 +23,7 @@
                     <span>{{ $t('thirdPaymentAmount') }}</span>
                     <span>{{ dealPrice(saleCounts.paidAmountVO.thirdAmount) }}</span>
                 </div>
-                <div class="flex-bt">
+                <div class="flex-bt mb-20">
                     <span>{{ $t('otherPaymentAmount') }}</span>
                     <span>{{ dealPrice(saleCounts.paidAmountVO.otherAmount) }}</span>
                 </div>
@@ -91,7 +95,7 @@ export default {
     props: {
         saleCounts: {
             type: Object,
-            default: {}
+            default: () => {}
         }
     },
     methods: {

@@ -91,6 +91,15 @@
                     </b-td>
                     <b-td class="alignRight">{{ dealPrice(saleDatas.netSalesFee) }}</b-td>
                 </b-tr>
+                <!--礼品卡-->
+                <b-tr class="tr-style" v-show="showGiftCard">
+                    <b-td class="col-two">
+                        <TextPopper :title="$t('giftCard')">
+                            <div class="w-400">{{ $t('giftCardTips') }}</div>
+                        </TextPopper>
+                    </b-td>
+                    <b-td class="alignRight">{{ dealPrice(saleDatas.giftCardAmount) }}</b-td>
+                </b-tr>
                 <!-- 税 -->
                 <b-tr class="tr-style">
                     <b-td class="col-two">
@@ -289,7 +298,10 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail'])
+        ...mapState('user', ['merchantDetail']),
+        showGiftCard() {
+            return this.params.orderWay.some((val) => val === '' || val === 2);
+        }
     },
     methods: {
         dealPrice,

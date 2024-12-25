@@ -414,3 +414,12 @@ export function replaceAboutLocalZone(data) {
         data
     });
 }
+
+// 礼品卡报表 /report/sale/giftcard
+export function report_sale_giftcard(data) {
+    return request({
+        url: 'report/sale/giftcard',
+        method: 'post',
+        data
+    });
+}
