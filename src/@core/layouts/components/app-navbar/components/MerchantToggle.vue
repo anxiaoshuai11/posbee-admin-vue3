@@ -6,6 +6,11 @@
                 <el-option v-for="item in merchantList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId"></el-option>
             </el-select>
         </b-col>
+        <b-col cols="12" v-else>
+            <div class="ipt">
+                {{ merchantDetail.merchantName }}
+            </div>
+        </b-col>
     </b-row>
 </template>
 
@@ -38,7 +43,8 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['visitToken']),
+        ...mapState('user', ['visitToken', 'merchantDetail', 'merchantList']),
+
         merchantList() {
             //新增完店铺之后，切换成新增的店铺
             const { merchantList, userInfo } = this.$store.state.user;
@@ -174,5 +180,11 @@ p {
     ::v-deep .vs__selected {
         width: 100px;
     }
+}
+
+.ipt {
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 5px 10px;
 }
 </style>
