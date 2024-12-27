@@ -2059,6 +2059,7 @@
     "useTime": "使用时间",
     "useAmount": "使用金额",
     "associatedorder": "关联订单号",
+    "closeModals": "关闭",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",

@@ -2059,6 +2059,7 @@
     "useTime": "Date",
     "useAmount": "Amount",
     "associatedorder": "Order Number",
+    "closeModals": "Close",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
