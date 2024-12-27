@@ -24,5 +24,13 @@ export default [
         meta: {
             resource: 'groupSending'
         }
+    },
+    {
+        path: '/marketing/giftCard',
+        name: 'giftCard',
+        component: () => import('@/views/marketing/card/index.vue'),
+        meta: {
+            resource: 'giftCard'
+        }
     }
 ];

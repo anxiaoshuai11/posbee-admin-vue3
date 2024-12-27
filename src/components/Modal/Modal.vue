@@ -9,6 +9,7 @@
         :footer-class="modalFooterClass"
         :modal-class="modalClass"
         :body-class="modalBodyClass"
+        style="z-index: 9999"
     >
         <template v-slot:modal-header>
             <slot name="header"></slot>
