@@ -331,7 +331,7 @@ export default {
             this.discountDetail = discountDetail ?? [];
             const otherFeeDetail = await getOtherDetail(params); // 其他费用详情
             if (otherFeeDetail) this.otherFeeDetail = otherFeeDetail;
-            const refundDetail = getRefundDetail(params); // 退款信息详情
+            const refundDetail = await getRefundDetail(params); // 退款信息详情
             this.refundDetail = refundDetail ?? {};
             this.$emit('nextGo', params); // 继续走外面下面的接口
         }
