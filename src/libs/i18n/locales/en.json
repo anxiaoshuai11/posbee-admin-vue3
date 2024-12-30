@@ -2002,7 +2002,7 @@
     "saveSuccessful": "Saved successfully",
     "saveFailed": "Save failed",
     "pleaseSetCurrentScheme": "Please set the current scheme first",
-    "schemesSavedSuccessfully": "{xxx} schemes saved successfully.",
+    "schemesSavedSuccessfully": "{xxx} schemes saved successfully",
     "schemesFailedToSave": "{xxx} schemes failed to save",
     "printRangeTips": "Selected items will print along with their modifiers and options.",
     "pleaseSelectCashRegisterDevice": "Select the associated device",
