@@ -200,7 +200,11 @@ export default {
         },
         //就餐方式
         types() {
-            return this.mealType.length === this.diningMethodsOptions.length ? [] : this.mealType;
+            const mealList = this.deepClone(this.mealType);
+            if (this.mealType.includes(2)) {
+                mealList.push(13);
+            }
+            return this.mealType.length === this.diningMethodsOptions.length ? [] : mealList;
         },
         //支付方式
         payMethodTitles() {

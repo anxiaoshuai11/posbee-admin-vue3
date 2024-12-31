@@ -40,7 +40,8 @@ export const orderAllStatus = {
                 { label: this.$t('pickup'), value: 4 }, // 门店自提（临时点餐）
                 { label: this.$t('pickup'), value: 10 },
                 { label: this.$t('walkIn'), value: 11 },
-                { label: this.$t('delivery'), value: 12 }
+                { label: this.$t('delivery'), value: 12 },
+                { label: this.$t('dine'), value: 13 }
             ],
             //支付方式
             payTypeOption: [
