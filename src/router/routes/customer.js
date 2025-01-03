@@ -13,7 +13,8 @@ export default [
         name: 'apps-users-list',
         component: () => import('@/views/apps/user/users-list/UsersList.vue'),
         meta: {
-            contentClass: 'bg-f5f5f5'
+            contentClass: 'bg-f5f5f5',
+            keepAlive: true
         }
     },
     {
@@ -22,14 +23,6 @@ export default [
         component: () => import('@/views/apps/user/users-view/UsersView.vue'),
         meta: {
             // pageTitle: 'customer',
-        }
-    },
-    {
-        path: '/apps/users/group',
-        name: 'apps-users-group',
-        component: () => import('@/views/apps/user/group-message/index.vue'),
-        meta: {
-            pageTitle: 'customer'
         }
     },
     {

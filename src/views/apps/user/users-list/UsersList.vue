@@ -3,37 +3,35 @@
         <div class="w-100 d-flex justify-content-between">
             <SubTitle :title="$t('customerManagement')"></SubTitle>
             <div class="d-flex align-items-center justify-content-end">
-                <!--群发消息-->
-                <!-- <b-button class="mr-2" variant="primary" @click="groupMsgBtn">
-                  <span class="text-nowrap">{{ $t('groupMessage') }}</span>
-                </b-button> -->
-                <b-button variant="primary" @click="$refs.useraddModal.visible = true">
+                <b-button class="mr-2" style="background: #fff" variant="outline-primary" @click="$refs.CustomerInfoImportModal.visible = true">
+                    <span class="text-nowrap">{{ $t('customerInfoImport') }}</span>
+                </b-button>
+                <b-button variant="primary" @click="handleAddUser">
                     <!--Add Customer-->
                     <span class="text-nowrap">{{ $t('addCustomer') }}</span>
                 </b-button>
-                <b-button variant="primary" @click="$refs.useraddModal.visible = true">
-                    <!--Add Customer-->
+                <!-- <b-button variant="primary" @click="$refs.useraddModal.visible = true">
                     <span class="text-nowrap">{{ $t('export') }}</span>
-                </b-button>
+                </b-button> -->
             </div>
         </div>
         <div class="default-card pb-24 mt-1">
             <!-- search form -->
             <b-form class="px-40 pt-20">
                 <b-row>
-                    <b-col cols="12" md="4">
+                    <b-col cols="12" md="3">
                         <!--客户信息-->
                         <b-form-group :label="$t('customerInfo')" label-for="input-default">
                             <b-form-input v-model="queryParams.info" :placeholder="$t('placeholder.integralInput')" />
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="4">
+                    <b-col cols="12" md="3">
                         <!--客户类型-->
                         <b-form-group :label="$t('customerType')" label-for="input-default">
                             <v-select v-model="type" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="typeOPtions" :clearable="false" :placeholder="$t('customerType')" />
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="4">
+                    <b-col cols="12" md="3">
                         <MobileDatePicker ref="MobileDatePicker" class="d-none" @change="mobileDateChange"></MobileDatePicker>
                         <!--首次活跃时间-->
                         <b-form-group :label="$t('firstActiveTime')" label-for="input-default" class="xs-dis-none">
@@ -49,9 +47,7 @@
                             ></el-date-picker>
                         </b-form-group>
                     </b-col>
-                </b-row>
-                <b-row>
-                    <b-col cols="12" md="4">
+                    <b-col cols="12" md="3">
                         <MobileDatePicker ref="MobileDatePicker" class="d-none" @change="mobileDateChange"></MobileDatePicker>
                         <!--最近活跃时间-->
                         <b-form-group :label="$t('lastActiveTime')" label-for="input-default" class="xs-dis-none">
@@ -67,18 +63,39 @@
                             ></el-date-picker>
                         </b-form-group>
                     </b-col>
-                    <b-col cols="12" md="4" class="d-flex flex-wrap">
+                    <b-col cols="12" md="3">
+                        <!--创建时间-->
+                        <b-form-group :label="$t('createdTime')" label-for="input-default" class="xs-dis-none">
+                            <el-date-picker
+                                class="w-100"
+                                v-model="createdatePicker"
+                                type="datetimerange"
+                                align="right"
+                                :start-placeholder="$t('startDate')"
+                                :end-placeholder="$t('endDate')"
+                                format="yyyy-MM-dd hh:mm:ss A"
+                                :default-time="['12:00:00', '08:00:00']"
+                            ></el-date-picker>
+                        </b-form-group>
+                    </b-col>
+                    <!--地址-->
+                    <b-col cols="12" md="3">
+                        <b-form-group :label="$t('address')" label-for="input-default">
+                            <b-form-input v-model="queryParams.address" :placeholder="$t('address')" />
+                        </b-form-group>
+                    </b-col>
+                    <b-col cols="12" md="3" class="d-flex flex-wrap">
                         <!-- 积分 -->
                         <b-form-group :label="$t('integral')" label-for="input-default" class="xs-dis-none">
                             <div class="d-flex align-items-center mt-xs-12">
-                                <b-form-input v-model.number="queryParams.mixPoints" type="number" class="w-lg-112 w-md-90 w-sm-90 w-xs-90 flex-fill" :placeholder="$t('minNumber')" />
+                                <b-form-input v-model.number="queryParams.mixPoints" type="number" :placeholder="$t('minNumber')" />
                                 <span class="color333 mr-1 ml-1 mx-md-8">-</span>
-                                <b-form-input v-model.number="queryParams.maxPoints" type="number" class="w-lg-112 w-md-90 w-sm-90 w-xs-90 flex-fill" :placeholder="$t('maxNumber')" />
+                                <b-form-input v-model.number="queryParams.maxPoints" type="number" :placeholder="$t('maxNumber')" />
                             </div>
                         </b-form-group>
                     </b-col>
 
-                    <b-col cols="12" md="4" class="d-flex justify-content-end justify-content-lg-start align-items-start pt-24">
+                    <b-col cols="12" md="3" class="d-flex justify-content-end justify-content-lg-start align-items-start pt-24">
                         <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-md-16 px-lg-16" @click="queryList">
                             {{ $t('query') }}
                         </b-button>
@@ -104,38 +121,27 @@
                 :sort-desc.sync="sortDesc"
                 no-local-sorting
             >
-                <template v-slot:head(check)="{ item }">
+                <!-- <template v-slot:head(check)="{ item }">
                     <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
-                </template>
-                <template #cell(check)="{ item }">
+                </template> -->
+                <!-- <template #cell(check)="{ item }">
                     <b-form-checkbox v-model="tableChecked" :value="item.userId"></b-form-checkbox>
+                </template> -->
+                <template #cell(num)="{ index }">
+                    {{ index + 1 + (queryParams.pageVO.pageNum - 1) * queryParams.pageVO.pageSize }}
                 </template>
                 <!-- Column: User -->
-                <template #cell(username)="data">
+                <template #cell(username)="{ item }">
                     <b-media vertical-align="center" style="align-items: center">
                         <template #aside>
-                            <b-avatar
-                                size="32"
-                                :src="data.item.headImg"
-                                variant="light-primary"
-                                :to="{
-                                    name: 'apps-users-view',
-                                    params: { id: data.item.userId }
-                                }"
-                            />
+                            <b-avatar size="32" :src="item.headImg" variant="light-primary" @click="toDetail(item)" />
                         </template>
-                        <b-link
-                            :to="{
-                                name: 'apps-users-view',
-                                params: { id: data.item.userId }
-                            }"
-                            class="font-weight-bold d-block text-nowrap"
-                        >
-                            {{ data.item.username }}
+                        <b-link @click="toDetail(item)" class="font-weight-bold d-block text-nowrap">
+                            {{ item.username }}
                         </b-link>
                     </b-media>
                 </template>
-                <template #cell(sex)="{ item }">
+                <!-- <template #cell(sex)="{ item }">
                     <div style="min-width: 50px">
                         {{ sexType(item) }}
                     </div>
@@ -144,9 +150,11 @@
                     <div style="min-width: 70px">
                         {{ birthdayFormat(item) }}
                     </div>
-                </template>
+                </template> -->
                 <template #cell(type)="{ item }">
-                    {{ selectDictLabel(typeOPtions, item.type) }}
+                    <div style="min-width: 70px">
+                        {{ selectDictLabel(typeOPtions, item.type) }}
+                    </div>
                 </template>
                 <template #cell(createTime)="data">
                     <div style="width: 70px">
@@ -166,60 +174,36 @@
                 </template>
 
                 <!-- Column: Actions -->
-                <template #cell(actions)="data">
-                    <b-dropdown variant="link" no-caret :right="$store.state.appConfig.isRTL">
-                        <template #button-content>
-                            <feather-icon icon="MoreVerticalIcon" size="16" class="align-middle text-body" />
-                        </template>
-                        <b-dropdown-item
-                            :to="{
-                                name: 'apps-users-view',
-                                params: { id: data.item.userId }
-                            }"
-                        >
-                            <feather-icon icon="FileTextIcon" />
-                            <!--Details-->
-                            <span class="align-middle ml-50">{{ $t('details') }}</span>
-                        </b-dropdown-item>
-
-                        <b-dropdown-item @click="handleEditUser(data.item.userId)">
-                            <!-- params: { id: data.item.userId }, -->
-                            <feather-icon icon="EditIcon" />
-                            <span class="align-middle ml-50">{{ $t('edit') }}</span>
-                        </b-dropdown-item>
-                    </b-dropdown>
+                <template #cell(actions)="{ item }">
+                    <div style="width: 80px">
+                        <b-button variant="flat-primary" class="p-0" @click="toDetail(item)">{{ $t('details') }}</b-button>
+                        <b-button variant="flat-primary" class="p-0 ml-8" @click="handleEditUser(item.userId)">{{ $t('edit') }}</b-button>
+                    </div>
                 </template>
             </b-table>
 
             <Pagination :tableData="tableData" :totalRows="totalUsers" @pagination="paginationFun" />
 
-            <ImportUserPopup ref="ImportUserPopup"></ImportUserPopup>
-
-            <UserAddModal ref="useraddModal"></UserAddModal>
-            <UserEditModal ref="editCustomerModal" :updateId="updateId"></UserEditModal>
+            <UserChangeModal ref="UserChangeModal" :title="userChangeTitle" :userId="userId" @confirm="getCustomerList"></UserChangeModal>
+            <CustomerInfoImportModal ref="CustomerInfoImportModal"></CustomerInfoImportModal>
         </div>
     </div>
 </template>
 
 <script>
-import ImportUserPopup from '@/views/apps/user/users-list/components/ImportUserPopup.vue';
-import UserAddModal from '../users-add/UsersAdd.vue';
-import UserEditModal from '../users-edit/UsersEdit.vue';
+import CustomerInfoImportModal from './components/CustomerInfoImportModal.vue';
+import UserChangeModal from './components/UserChangeModal.vue';
 import { getCustomerList, user_export } from '@/api/modules/customer';
-import UsersListFilters from './UsersListFilters.vue';
-import UserListAddNew from './UserListAddNew.vue';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { tableCheck } from '@/mixins/tableCheck';
 import { formatAMPM, getDateTimeZone } from '@/utils/time';
 
 export default {
+    name: 'apps-users-list',
     components: {
-        UsersListFilters,
-        UserListAddNew,
-        ImportUserPopup,
-        UserAddModal,
-        UserEditModal
+        CustomerInfoImportModal,
+        UserChangeModal
     },
     mixins: [tableCheck],
     data() {
@@ -248,10 +232,12 @@ export default {
                 },
                 info: '',
                 mixPoints: '',
-                maxPoints: ''
+                maxPoints: '',
+                address: ''
             },
             firstdatePicker: [],
             lastdatePicker: [],
+            createdatePicker: [],
             totalUsers: 0,
             tableData: [],
             type: '',
@@ -261,19 +247,19 @@ export default {
             ],
             tableChecked: [],
             tableColumns: [
-                { key: 'check', label: '', width: '50px' },
+                { key: 'num', label: '#', width: '50px' },
                 //Name
-                { key: 'username', label: this.$t('userName'), sortable: true },
+                { key: 'username', label: this.$t('customerName'), sortable: true },
                 //Mobile
-                { key: 'sex', label: this.$t('gender') },
-                { key: 'birthday', label: this.$t('birthday') },
+                // { key: 'sex', label: this.$t('gender') },
+                // { key: 'birthday', label: this.$t('birthday') },
                 { key: 'mobile', label: this.$t('mobile') },
-                { key: 'type', label: this.$t('customerType') },
                 { key: 'email', label: this.$t('email') },
+                { key: 'type', label: this.$t('customerType') },
                 { key: 'totalPoints', label: this.$t('integral'), sortable: true },
                 //Visit Nums
                 { key: 'orderNum', label: this.$t('orderNums'), sortable: false },
-                { key: 'createTime', label: this.$t('registrationTime'), sortable: false },
+                { key: 'createTime', label: this.$t('createdTime'), sortable: false },
                 //First Active Time
                 { key: 'firstOrderTime', label: this.$t('firstTimeofOrder'), sortable: false },
                 //Last Active Time
@@ -284,10 +270,12 @@ export default {
 
             updateId: null,
             //排序类型
-            sortBy: 'username',
+            sortBy: 'userId',
             //默认降序
             sortDesc: true,
-            orderType: 3
+            orderType: 14,
+            userChangeTitle: this.$t('addCustomer'),
+            userId: null
         };
     },
     computed: {
@@ -331,7 +319,18 @@ export default {
             }
             return '';
         },
-
+        startTime() {
+            if (this.createdatePicker?.length) {
+                return getDateTimeZone(this.createdatePicker[0]?.getTime());
+            }
+            return '';
+        },
+        endTime() {
+            if (this.createdatePicker?.length) {
+                return getDateTimeZone(this.createdatePicker[1]?.getTime());
+            }
+            return '';
+        },
         listParams() {
             const { queryParams } = this;
             let isOpenSms = 2;
@@ -347,9 +346,12 @@ export default {
                 firstActEnd: this.firstActEnd,
                 lastActBegin: this.lastActStart,
                 lastActEnd: this.lastActEnd,
+                createStartTime: this.startTime,
+                createEndTime: this.endTime,
                 merchantId: this.merchantDetail?.merchantId,
                 info: this.queryParams.info,
                 isOpenSms,
+                address: this.queryParams.address,
                 maxPoints: this.queryParams.maxPoints,
                 mixPoints: this.queryParams.mixPoints,
                 orderType: this.orderType,
@@ -377,8 +379,14 @@ export default {
         this.getCustomerList();
         this.$bus.$on('customerList', this.getCustomerList);
     },
-    beforeDestroy() {
-        this.$bus.$off('customerList');
+    // activated() {
+    //     this.getCustomerList();
+    // },
+    beforeRouteLeave(to, from, next) {
+        if (to.name != 'apps-users-view') {
+            this.$bus.$off('customerList');
+        }
+        next();
     },
     methods: {
         utc2currTime(timestr) {
@@ -407,13 +415,9 @@ export default {
                 this.tableData = res.list;
             });
         },
-        //群发消息
-        groupMsgBtn() {
-            this.$router.push({
-                path: '/apps/users/group'
-            });
-        },
+
         queryList() {
+            this.queryParams.pageVO.pageNum = 1;
             this.getCustomerList();
         },
         mobileDateChange(val) {
@@ -423,21 +427,21 @@ export default {
         },
         resetSearchBtn() {
             this.$refs['MobileDatePicker'].clearDate();
-
-            (this.firstdatePicker = []),
-                (this.lastdatePicker = []),
-                (this.type = null),
-                (this.queryParams = {
-                    isOpenSms: this.$t('all'),
-                    merchantId: this.$store.state.user.userInfo.merchantId,
-                    pageVO: {
-                        pageNum: 1,
-                        pageSize: 10
-                    },
-                    info: '',
-                    mixPoints: '',
-                    maxPoints: ''
-                });
+            this.firstdatePicker = [];
+            this.lastdatePicker = [];
+            this.createdatePicker = [];
+            this.type = null;
+            this.queryParams = {
+                isOpenSms: this.$t('all'),
+                merchantId: this.$store.state.user.userInfo.merchantId,
+                pageVO: {
+                    pageNum: 1,
+                    pageSize: 10
+                },
+                info: '',
+                mixPoints: '',
+                maxPoints: ''
+            };
             this.getCustomerList();
         },
         checkboxChangeFun() {},
@@ -454,16 +458,25 @@ export default {
                 exportFileFun(response, 'Customer.xlsx');
             });
         },
-        handleEditUser(id) {
-            this.updateId = id;
-            this.$refs.editCustomerModal.getCustomerDetail(id);
-            this.$refs.editCustomerModal.visible = true;
+        handleAddUser() {
+            this.userId = null;
+            this.userChangeTitle = this.$t('addCustomer');
+            this.$refs.UserChangeModal.visible = true;
+        },
+        handleEditUser(userId) {
+            this.userId = userId;
+            this.userChangeTitle = this.$t('editCustomer');
+            this.$refs.UserChangeModal.visible = true;
         },
         sexType(item) {
             return item.sex ? (item.sex == 1 ? this.$t('maleAbbreviation') : item.sex == 2 ? this.$t('femaleAbbreviation') : '') : '';
         },
         birthdayFormat(item) {
             return formatAMPM(item.birthday, 'MM/dd/yyyy');
+        },
+        toDetail(item) {
+            this.$store.commit('menu/PUSH_KEEP_ALIVE_LIST', 'apps-users-list');
+            this.$router.push({ name: 'apps-users-view', params: { id: item.userId } });
         }
     }
 };

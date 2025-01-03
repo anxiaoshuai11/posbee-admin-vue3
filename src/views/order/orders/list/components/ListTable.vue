@@ -233,6 +233,9 @@ export default {
         }
     },
     mounted() {
+        if (this.$route.params?.orderId) {
+            this.detailBtn(this.$route.params);
+        }
         this.defaultColumns = this.tableColumns;
         this.$store.commit('order/SET_infoData_POPUP', { visible: false });
     },

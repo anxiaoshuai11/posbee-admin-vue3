@@ -14,6 +14,7 @@
                 <div class="w-100 d-flex justify-content-center" v-for="(item, index) in fileList" :key="index">
                     {{ item.name }}
                 </div>
+                <div v-if="clear" @click="$emit('update:fileList', [])" class="mr-24"><i class="el-icon-delete"></i></div>
             </div>
         </el-upload>
     </div>
@@ -66,6 +67,10 @@ export default {
         },
         // limit为1时 是否是允许替换
         replace: {
+            type: Boolean,
+            default: false
+        },
+        clear: {
             type: Boolean,
             default: false
         }

@@ -80,6 +80,39 @@ export function user_import(data) {
     });
 }
 
+// 导入客户信息前校验Excel文件
+export function userImportExcelVerify(data) {
+    return request({
+        url: 'user/import/excel/verify',
+        method: 'post',
+        data
+    });
+}
+// 导入客户信息Excel文件
+export function userImportExcel(data) {
+    return request({
+        url: 'user/import/excel',
+        method: 'post',
+        data
+    });
+}
+// 导入客户信息Excel文件进度
+export function userImportExcelProgress(data) {
+    return request({
+        url: 'user/import/excel/progress',
+        method: 'post',
+        data
+    });
+}
+// 删除导入客户信息Excel文件进度
+export function deleteImportExcelProgress(data) {
+    return request({
+        url: 'user/import/excel/progress',
+        method: 'delete',
+        data
+    });
+}
+
 // =================================== 客户 黑名单
 
 // 用户黑名单列表

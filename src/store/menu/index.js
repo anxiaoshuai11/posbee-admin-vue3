@@ -3,6 +3,7 @@ import i18n from '@/libs/i18n';
 export default {
     namespaced: true,
     state: {
+        keepAliveList: [],
         meuns: [
             {
                 //主页
@@ -124,6 +125,12 @@ export default {
         // UPDATE_CHAT_TAG(state, tag) {
         //     state.meuns[3].tag = tag
         // },
+        PUSH_KEEP_ALIVE_LIST(state, routeName) {
+            state.keepAliveList.push(routeName);
+        },
+        REMOVE_KEEP_ALIVE_LIST(state, routeName) {
+            state.keepAliveList = state.keepAliveList.filter((item) => item !== routeName);
+        }
     },
     actions: {}
 };
