@@ -7,15 +7,13 @@
                     <div class="d-flex justify-content-start">
                         <PUpload :limit="1" :fileList.sync="userData.headImg" cropper autoUpload @autoUpload="handleAutoLoad" />
                         <div class="d-flex flex-column ml-3">
-                            <div class="mb-1">
-                                <h4 class="mb-1 font-weight-bolder">
-                                    {{ userData.username }}
-                                </h4>
-                                <span class="card-text text-muted">{{ userData.mobile }}</span>
-                            </div>
+                            <h4 class="mb-8 fw-600 w-full">
+                                {{ userData.username }}
+                            </h4>
+                            <div class="mb-16 card-text text-muted">{{ userData.mobile }}</div>
                             <div class="d-flex flex-wrap">
                                 <!-- :to="{ name: 'apps-users-edit', params: { id: userData.userId } }" -->
-                                <b-button variant="primary" size="sm" @click="handleEditUser(userData.userId)">
+                                <b-button variant="primary" size="sm" @click="handleEditUser">
                                     {{ $t('edit') }}
                                 </b-button>
 
@@ -25,161 +23,165 @@
                             </div>
                         </div>
                     </div>
-                    <hr class="invoice-spacing mt-lg-40 mt-md-24 mb-lg-40 mb-md-24" />
+                    <!-- <hr class="invoice-spacing mt-lg-40 mt-md-24 mb-lg-40 mb-md-24" /> -->
                 </b-col>
             </b-row>
-            <b-row>
-                <b-col cols="12" xl="3" md="4" lg="6">
-                    <table class="mt-2 mt-xl-0 w-100 usertable">
-                        <tr>
-                            <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('email') }}</span>
-                            </th>
-                            <td class="pb-50">
-                                {{ userData.email }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('gender') }}</span>
-                            </th>
-                            <td class="pb-50 text-capitalize">
-                                {{ userData.sex ? (userData.sex == 1 ? $t('maleAbbreviation') : userData.sex == 2 ? $t('femaleAbbreviation') : '') : '' }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('birthday') }}</span>
-                            </th>
-                            <td class="pb-50 text-capitalize">
-                                {{ userData.birthday }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('tags') }}</span>
-                            </th>
-                            <td class="pb-50">
+            <b-tabs v-model="tabIndex" class="mt-lg-40">
+                <b-tab>
+                    <template #title>
+                        <span class="d-none d-sm-inline">{{ $t('customerInfo') }}</span>
+                    </template>
+                    <div class="mt-2 mt-xl-0 w-100 usertable">
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('email') }}</div>
+                            <div class="ml-20">{{ userData.email }}</div>
+                        </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('address') }}</div>
+                            <div class="ml-20">{{ addressFormat() }}</div>
+                        </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('remark') }}</div>
+                            <div class="ml-20">{{ userData.note }}</div>
+                        </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">Private Note</div>
+                            <div class="ml-20">{{ userData.privateNote }}</div>
+                        </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('gender') }}</div>
+                            <div class="ml-20">{{ userData.sex ? (userData.sex == 1 ? $t('maleAbbreviation') : userData.sex == 2 ? $t('femaleAbbreviation') : $t('secrecy')) : $t('secrecy') }}</div>
+                        </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('birthday') }}</div>
+                            <div class="ml-20">{{ userData.birthday }}</div>
+                        </div>
+                        <!-- <div class="pb-50">
+                            <span class="font-weight-bolder">{{ $t('tags') }}</span>
+                            <span class="ml-20"> 
                                 <b-badge v-for="(item, index) in userData.userTagVOList" :key="index" :style="`background-color:${item.color}`" class="mr-1">
                                     {{ item.tag }}
-                                </b-badge>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('SMSOpen') }}</span>
-                            </th>
-                            <td class="pb-50">
-                                {{ userData.smsOpen === 1 ? $t('Yes') : $t('No') }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('orderNums') }}</span>
-                            </th>
-                            <td class="pb-50">
-                                {{ userData.orderNum }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('registrationTime') }}</span>
-                            </th>
-                            <td class="pb-50 text-capitalize">
-                                {{ utc2currTime(userData.createTime) }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('firstTimeofOrder') }}</span>
-                            </th>
-                            <td class="pb-50 text-capitalize">
-                                {{ utc2currTime(userData.firstOrderTime) }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="pb-50">
-                                <span class="font-weight-bolder">{{ $t('latelyTimeofOrder') }}</span>
-                            </th>
-                            <td class="pb-50 text-capitalize">
-                                {{ utc2currTime(userData.lastOrderTime) }}
-                            </td>
-                        </tr>
-                    </table>
-                </b-col>
-            </b-row>
-            <hr class="invoice-spacing mt-lg-40 mt-md-24 mb-lg-40 mb-md-24" />
-            <b-row>
-                <b-col cols="12" lg="1">
-                    <div>{{ $t('ordering') }}</div>
-                </b-col>
-                <b-col cols="12" lg="1">
-                    <b-link :to="{ name: 'order-list', params: { mobile: userData.mobile } }">
-                        <div class="color695AFF">{{ $t('lookOrder') }}</div>
-                    </b-link>
-                </b-col>
-            </b-row>
-            <div v-show="tableVisible">
-                <b-table class="visit-times-table" striped hover :fields="tableColumns" :items="tableData" primary-key="id" show-empty :empty-text="$t('tableNoData')"></b-table>
-                <!-- Pagination -->
-                <Pagination :tableData="tableData" :totalRows="total" @pagination="getVisitTimeListAjax" />
-            </div>
-        </div>
+                                </b-badge>    
+                            </span>
+                        </div> -->
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('SMSOpen') }}</div>
+                            <div class="ml-20">{{ userData.smsOpen === 1 ? $t('Yes') : $t('No') }}</div>
+                        </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('orderNums') }}</div>
+                            <div class="ml-20">{{ userData.orderNum }}</div>
+                        </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('integral') }}</div>
+                            <div class="ml-20">{{ userData.totalPoints }}</div>
+                        </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('createdTime') }}</div>
+                            <div class="ml-20">{{ utc2currTime(userData.createTime) }}</div>
+                        </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('firstTimeofOrder') }}</div>
+                            <div class="ml-20">{{ utc2currTime(userData.firstOrderTime) }}</div>
+                        </div>
+                        <div class="pb-50 d-flex">
+                            <div class="font-weight-bolder">{{ $t('latelyTimeofOrder') }}</div>
+                            <div class="ml-20">{{ utc2currTime(userData.lastOrderTime) }}</div>
+                        </div>
+                    </div>
+                </b-tab>
+                <b-tab>
+                    <template #title>
+                        <span class="d-none d-sm-inline">{{ $t('orderDetail') }}</span>
+                    </template>
 
-        <UserEditModal ref="editCustomerModal" :updateId="updateId"></UserEditModal>
+                    <b-table striped hover :fields="tableColumns" :items="tableData">
+                        <template #cell(num)="{ index }">
+                            {{ index + 1 + (queryParams.pageVO.pageNum - 1) * queryParams.pageVO.pageSize }}
+                        </template>
+                        <template #cell(createTime)="{ item }">
+                            {{ utc2currTime(item.createTime) }}
+                        </template>
+                        <template #cell(totalAmount)="{ item }">
+                            {{ dealPrice(item.totalAmount) }}
+                        </template>
+                        <template #cell(actions)="{ item }">
+                            <b-button variant="flat-primary" class="p-0" :to="{ name: 'order-list', params: { orderId: item.orderId } }">{{ $t('details') }}</b-button>
+                        </template>
+                    </b-table>
+                    <Pagination :tableData="tableData" :totalRows="orderTotal" @pagination="paginationFun" />
+                </b-tab>
+            </b-tabs>
+        </div>
+        <UserChangeModal ref="UserChangeModal" :title="$t('editCustomer')" :userId="userData.id" @confirm="$bus.$emit('customerDetail')"></UserChangeModal>
     </div>
 </template>
 
 <script>
-import UserEditModal from '../users-edit/UsersEdit.vue';
-import { avatarText } from '@core/utils/filter';
-import useUsersList from '../users-list/useUsersList';
+import { userIdOrderList } from '@/api/modules/order';
+import UserChangeModal from '../users-list/components/UserChangeModal.vue';
 import { mapState, mapActions } from 'vuex';
 import { updateUserAvatar } from '@/api/modules/customer';
 import { formatAMPM } from '@/utils/time';
+import { dealPrice } from '@/utils/calculate';
 export default {
-    components: {
-        UserEditModal
-    },
+    components: { UserChangeModal },
     props: {
         userData: {
             type: Object,
             required: true
-        },
-        categoryArr: {
-            type: Array,
-            required: true,
-            default: () => []
         }
+    },
+    data() {
+        return {
+            tabIndex: 0,
+            tableColumns: [
+                { key: 'num', label: this.$t('number') },
+                { key: 'createTime', label: this.$t('timeofOrder') },
+                { key: 'totalAmount', label: this.$t('total') },
+                //actions
+                { key: 'actions', label: this.$t('actions') }
+            ],
+            queryParams: {
+                userId: this.$router.currentRoute.params.id,
+                orderType: null,
+                pageVO: {
+                    pageNum: 1,
+                    pageSize: 10
+                }
+            },
+            tableData: [{ orderNum: 1 }],
+            orderTotal: 0
+        };
     },
     computed: {
-        ...mapState('user', ['visitTimeObj', 'merchantDetail']),
-        tableData() {
-            return this.visitTimeObj?.list || [];
-        },
-        total() {
-            return this.visitTimeObj?.total || 0;
-        }
+        ...mapState('user', ['merchantDetail'])
+    },
+    mounted() {
+        this.getOrderList();
     },
     methods: {
-        ...mapActions('user', ['getVisitTimeList']),
-        //显示visit Times列表
-        getVisitTimeListAjax(val = {}) {
-            let pagination = val || { pageNum: 1, pageSize: 5 };
-            const { userInfo } = this.$store.state.user;
-            this.getVisitTimeList({
-                ...pagination,
-                userId: this.userData.id,
-                merchantId: userInfo.merchantId
-            }).then(() => {
-                this.tableVisible = true;
+        dealPrice,
+        //订单列表
+        getOrderList() {
+            userIdOrderList({
+                merchantId: this.merchantDetail.merchantId,
+                ...this.queryParams
+            }).then((res) => {
+                this.orderTotal = res.total;
+                this.tableData = res.list;
             });
         },
-        handleEditUser(id) {
-            this.updateId = id;
-            this.$refs.editCustomerModal.getCustomerDetail(id);
-            this.$refs.editCustomerModal.visible = true;
+        //切页
+        paginationFun(val) {
+            this.queryParams.pageVO = val;
+            this.getOrderList();
         },
+        //编辑
+        handleEditUser() {
+            this.$refs.UserChangeModal.visible = true;
+        },
+        //上传头像
         handleAutoLoad(val) {
             let data = {
                 headImg: this.userData.headImg[0].url,
@@ -194,76 +196,15 @@ export default {
             if (!timestr) return '';
             const date = typeof timestr === 'number' ? Number(timestr) : Date(timestr.replace(/-/g, '/')).getTime();
             return formatAMPM(date, 'MM/dd/yyyy hh:mm AM/PM');
-            // return (timestr) => {
-            //     if (!timestr) return ''
-            //     const date =
-            //         typeof timestr === 'number'
-            //             ? timestr
-            //             : new Date(timestr.replace(/-/g, '/')).getTime()
-            //     const { timeZone } = this.$store.state.user
-            //     return new Intl.DateTimeFormat('en-US', {
-            //         dateStyle: 'medium',
-            //     }).format(new Date(date + timeZone * 60 * 60 * 1000))
-            // }
+        },
+        addressFormat() {
+            const address1 = this.userData.streetAddressOne ? `${this.userData.streetAddressOne} ` : '';
+            const address2 = this.userData.streetAddressTwo ? `${this.userData.streetAddressTwo} ` : '';
+            const city = this.userData.city ? `${this.userData.city} ` : '';
+            const state = this.userData.state ? `${this.userData.state} ` : '';
+            const zip = this.userData.zip ? `${this.userData.zip}` : '';
+            return `${address1}${address2}${city}${state}${zip}`;
         }
-        // selectLable(tag, data) { 根据id返回name
-        //         for (let i = 0; i < data.length; i++) {
-        //             if (data[i].tagId == tag) {
-        //                 return data[i].tagName
-        //             } else if (data[i].tagList && data[i].tagList.length > 0) {
-        //                 let dd = this.selectLable(tag, data[i].tagList)
-        //                 if (dd) {
-        //                     return dd
-        //                 }
-        //             }
-        //         }
-        // }
-
-        // startChat() {   //聊天跳转  本期不需要
-        //     const contact = {
-        //         content: '',
-        //         createTime: '',
-        //         headImg: '',
-        //         merchantId: this.$store.state.user.userInfo.merchantId,
-        //         unRead: 0,
-        //         userId: this.userData.id,
-        //         userMobile: this.userData.mobile,
-        //         username: this.userData.username,
-        //     }
-        //     const { contacts } = this.$store.state.im
-        //     if (!contacts.some((x) => x.userId == contact.userId)) {
-        //         this.$store.commit('im/UPDATE_CONTACTS', [contact, ...contacts])
-        //     }
-        //     this.$store.commit('im/UPDATE_CURR_CONTACT', contact.userId)
-        //     this.$router.push({ name: 'apps-chat' })
-        // },
-    },
-    setup() {
-        const { resolveUserRoleVariant } = useUsersList();
-        return {
-            avatarText,
-            resolveUserRoleVariant,
-            //是否显示table
-            tableVisible: false,
-            tableColumns: [],
-            updateId: null
-        };
-    },
-    mounted() {
-        this.tableColumns = [
-            //email
-            { key: 'email', label: this.$t('email') },
-            //isopensms
-            { key: 'smsOpen', label: this.$t('SMSOpen') },
-            //Birthday
-            { key: 'birthday', label: this.$t('birthday') },
-            //Mobile
-            { key: 'mobile', label: this.$t('mobile') },
-            //Start Time
-            { key: 'startTime', label: this.$t('startTime') },
-            // 活跃次数
-            { key: 'visitNum', label: this.$t('activeNums') }
-        ];
     }
 };
 </script>
@@ -279,6 +220,11 @@ export default {
 
 .usertable {
     line-height: 2.5rem;
+}
+
+.font-weight-bolder {
+    width: 200px;
+    flex-shrink: 0;
 }
 
 ::v-deep .el-upload--picture-card {

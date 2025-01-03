@@ -498,6 +498,7 @@
     "importMenuImg": "Import Menu Item Images",
     "importAndGo": "Upload and Continue",
     "accordTempleteImport": "Please import the menu based on the template format.",
+    "accordTempleteImport2": "Please import the customer based on the template format.",
     "downExcelTemplete": "Download the Excel template",
     "fileName": "File name:",
     "importWay": "Import method",
@@ -1109,6 +1110,7 @@
     "sheetName": "Sheet name",
     "rowIndex": "Row",
     "failReason": "Failure reason",
+    "repeatedReason": "Repeated reason",
     "ignoreAndContinue": "Ignore and Continue",
     "changeAndReanew": "I have made the modifications, re-upload the file",
     "ignoreTips": "If you choose to ignore the above errors and continue uploading, there may be partial data import failures or differences in the content of the Excel table.",
@@ -2060,13 +2062,14 @@
     "useAmount": "Amount",
     "associatedorder": "Order Number",
     "closeModals": "Close",
-    "batchAutoPrint": "",
-    "mealSaleTotalAmountTips": "",
-    "mealSaleTotalCountTips": "",
-    "mealSale": "",
-    "collspaceOpen": "",
-    "collspaceClose": "",
-    "mealModifierPlaceholder": "",
+    "batchAutoPrint": "Auto Print Summary After Batch",
+    "mealSaleTotalAmountTips": "Product sales during the period, including modifiers. Pre-discount, pre-refund, excludes tax and tips.",
+    "mealSaleTotalCountTips": "Number of items sold, including refunded ones.",
+    "mealSale": "Item Sales",
+    "collspaceOpen": "Expand All",
+    "collspaceClose": "Collapse All",
+    "mealModifierPlaceholder": "Items/Modifiers",
+    "specOrModifier": "Variants/Modifiers",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",
@@ -2278,16 +2281,9 @@
         "merchantCancellation": "Merchant Cancellation",
         "prepareDate": "Select date"
     },
-    "onlineorder": {
-        "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store"
-    },
-    "recoverbusiness": {
-        "tipText": "Need to resume business manually"
-    },
-    "stopbusines": {
-        "halfHour": "Suspended, resumed in half an hour",
-        "nextDay": "Suspended, resumed the next day"
-    },
+    "onlineorder": { "openTipText": "Once opened, customers can order food online and have it delivered to home or pick up at the store" },
+    "recoverbusiness": { "tipText": "Need to resume business manually" },
+    "stopbusines": { "halfHour": "Suspended, resumed in half an hour", "nextDay": "Suspended, resumed the next day" },
     "coupon": {
         "not_empty": "Coupon code cannot be empty.",
         "is_exist": "Coupon code cannot be repeated.",
@@ -2297,15 +2293,7 @@
         "not_available": "The discount code is not available.",
         "not_exist": "Invalid coupon code, please check and try again."
     },
-    "newOrderNotification": {
-        "title": "New order notification"
-    },
-    "input": {
-        "voicePhoneNumber": "Phone Number",
-        "phoneNumber": "Phone Number"
-    },
-    "noticeCancelOrder": {
-        "title": "Order Cancellation Notice",
-        "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings."
-    }
+    "newOrderNotification": { "title": "New order notification" },
+    "input": { "voicePhoneNumber": "Phone Number", "phoneNumber": "Phone Number" },
+    "noticeCancelOrder": { "title": "Order Cancellation Notice", "desc": "Customer cancels third-party delivery order. Alerts will be sent based on your settings." }
 }

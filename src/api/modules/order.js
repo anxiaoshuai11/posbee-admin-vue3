@@ -357,3 +357,12 @@ export function getThirdSettingCancel(params) {
         params
     });
 }
+
+// 根据userId获取订单列表
+export function userIdOrderList(params) {
+    return request({
+        url: 'order/user/list',
+        method: 'GET',
+        params
+    });
+}
