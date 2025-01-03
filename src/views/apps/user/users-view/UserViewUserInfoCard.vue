@@ -113,7 +113,15 @@
                 </b-tab>
             </b-tabs>
         </div>
-        <UserChangeModal ref="UserChangeModal" :title="$t('editCustomer')" :userId="userData.id" @confirm="$bus.$emit('customerDetail')"></UserChangeModal>
+        <UserChangeModal
+            ref="UserChangeModal"
+            :title="$t('editCustomer')"
+            :userId="userData.id"
+            @confirm="
+                $bus.$emit('customerDetail');
+                $bus.$emit('customerList');
+            "
+        ></UserChangeModal>
     </div>
 </template>
 
