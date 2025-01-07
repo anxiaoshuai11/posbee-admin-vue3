@@ -1,12 +1,12 @@
-import { foregroundTicket } from './foregroundTicket';
-
 export function kitchenTicket() {
     return {
         other: {
             type: 'other',
             font: 'default',
             showMealPrice0: true,
-            slider_all: 50
+            slider_all: 50,
+            //2024-12-23之后，将会替代slider_all字段，slider_all将废弃
+            slider_0: 50
         },
         merchant: {
             type: 'merchant',
@@ -148,14 +148,18 @@ export function kitchenTicket() {
             //modifier单价
             modifierPrice: true,
             sortList: ['note', 'modifier'],
+            //特殊要求20241213
+            specialRequirements: 0,
+            //modifier样式20241213
+            modifierStyles: 0,
 
-            size_1_0: 16,
-            size_2_0: 20,
-            note_size: 16,
-            default_note_size: 16,
+            size_1_0: 24,
+            size_2_0: 28,
+            note_size: 24,
+            default_note_size: 24,
 
-            default_size_1_0: 16,
-            default_size_2_0: 20,
+            default_size_1_0: 24,
+            default_size_2_0: 28,
 
             slider_0: 50,
             slider_note_0: 50,

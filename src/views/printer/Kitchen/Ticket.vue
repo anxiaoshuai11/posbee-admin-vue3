@@ -8,7 +8,7 @@
         <vue-perfect-scrollbar :settings="{ maxScrollbarLength: 150 }" style="height: calc(100vh - 200px)">
             <div class="canvas cursor-pointer" :style="canvasStyle">
                 <div class="canvas--merchant" :class="activeFun(merchant)" v-if="merchant.showPart" @click="selectPartFun('merchant')">
-                    <img class="canvas--merchant-logo" v-if="merchant.logo" :src="merchantDetail.logo" alt="" />
+                    <img class="canvas--merchant-logo" v-if="merchant.logo" :src="merchantLogo" alt="" />
                     <div class="canvas--merchant-name" :style="setFontSize(merchant.size_2_0, merchant)" v-show="merchant.name">
                         {{ merchantDetail.merchantName }}
                     </div>
@@ -188,9 +188,11 @@
                     </div>
                     <div class="modifier-wrapper">
                         <div class="quantity" v-show="meal.quantity"></div>
-                        <div class="modifier">
-                            <span :style="setFontSize(meal.size_1_0, meal)">+1*</span>
-                            <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`], meal)">{{ item.specName + ' ' }}</span>
+                        <div class="w-100" :class="setModifierStyle">
+                            <div class="modifier">
+                                <span :style="setFontSize(meal.size_1_0, meal)">+1*</span>
+                                <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`], meal)">{{ item.specName + ' ' }}</span>
+                            </div>
                         </div>
                         <div v-show="meal.mealPrice" :style="setFontSize(meal.size_1_0, meal)">$0.50</div>
                     </div>
@@ -217,25 +219,46 @@
                             </div>
                             <div v-if="name === 'modifier'" class="modifier-wrapper">
                                 <div class="quantity" v-show="meal.quantity"></div>
-                                <div class="modifier">
-                                    <span :style="setFontSize(meal.size_1_0, meal)">+1*</span>
-                                    <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`], meal)">
-                                        {{ item.specName + ' ' }}
-                                    </span>
-                                    <span v-if="meal.modifierPrice" :style="setFontSize(meal.size_1_0, meal)">($3)</span>
+                                <div :class="setModifierStyle" class="d-flex justify-content-between w-100">
+                                    <div class="modifier">
+                                        <span :style="setFontSize(meal.size_1_0, meal)">+1*</span>
+                                        <span v-for="(item, index) in soyMilkList" :key="index" :style="setFontSize(meal[`size_1_${item.id}`], meal)">
+                                            {{ item.specName + ' ' }}
+                                        </span>
+                                        <span v-if="meal.modifierPrice" :style="setFontSize(meal.size_1_0, meal)">($3)</span>
+                                    </div>
+                                    <div v-show="meal.mealPrice" :style="setFontSize(meal.size_1_0, meal)">$0.50</div>
                                 </div>
-                                <div v-show="meal.mealPrice" :style="setFontSize(meal.size_1_0, meal)">$0.50</div>
                             </div>
                             <div v-if="name === 'modifier'" class="modifier-wrapper">
                                 <div class="quantity" v-show="meal.quantity"></div>
-                                <div class="modifier">
-                                    <span :style="setFontSize(meal.size_1_0, meal)">+2*</span>
-                                    <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`], meal)">
-                                        {{ item.specName + ' ' }}
-                                    </span>
-                                    <span v-if="meal.modifierPrice" :style="setFontSize(meal.size_1_0, meal)">($3)</span>
+                                <div :class="setModifierStyle" class="w-100">
+                                    <div class="d-flex justify-content-between">
+                                        <div class="modifier">
+                                            <div v-if="ticketConfig.meal.specialRequirements === 1">
+                                                <div>
+                                                    <span :style="setFontSize(meal.size_1_0, meal)">+2*</span>
+                                                    <span v-for="(item, index) in coffeeJelly" :key="index" :style="setFontSize(meal[`size_1_${item.id}`], meal)">
+                                                        {{ item.specName + ' ' }}
+                                                    </span>
+                                                    <span v-if="meal.modifierPrice" :style="setFontSize(meal.size_1_0, meal)">($3)</span>
+                                                </div>
+                                            </div>
+                                            <div v-else>
+                                                <span :style="setFontSize(meal.size_1_0, meal)">+2*</span>
+                                                <span v-html="setModifierDom(meal)"></span>
+                                            </div>
+                                        </div>
+                                        <div :style="setFontSize(meal.size_1_0, meal)" v-show="meal.mealPrice">$1.00</div>
+                                    </div>
+                                    <div v-if="ticketConfig.meal.specialRequirements === 1" class="d-flex justify-content-between">
+                                        <div class="pl-24">
+                                            <span :style="setFontSize(meal.size_1_0, meal)">+2*</span>
+                                            <span v-html="setSpecialRequirementsDom(meal)"></span>
+                                        </div>
+                                        <div :style="setFontSize(meal.size_1_0, meal)" v-show="meal.mealPrice">$1.00</div>
+                                    </div>
                                 </div>
-                                <div :style="setFontSize(meal.size_1_0, meal)" v-show="meal.mealPrice">$1.00</div>
                             </div>
                         </div>
                     </Draggable>
@@ -570,8 +593,8 @@ export default {
         },
         canvasStyle() {
             const { ticketConfig } = this;
-            let topBlank = ticketConfig?.merchant.topBlank || 0;
-            let bottomBlank = ticketConfig?.footer.bottomBlank || 0;
+            let topBlank = ticketConfig?.merchant.topBlank + 1 || 1;
+            let bottomBlank = ticketConfig?.footer.bottomBlank + 1 || 1;
             return `padding-top: ${topBlank * 20}px;padding-bottom: ${bottomBlank * 20}px`;
         },
         //就餐方式
@@ -583,6 +606,12 @@ export default {
                 };
             });
             return list.filter((item) => item.label);
+        },
+        setModifierStyle() {
+            return this.ticketConfig.meal?.modifierStyles === 1 ? 'modifier-style-1' : '';
+        },
+        merchantLogo() {
+            return this.merchantDetail?.logo || require('@/assets/images/logo/ticket_merchant_default_logo.png');
         }
     },
     watch: {
@@ -600,8 +629,9 @@ export default {
                     }
                     this.ticketConfig = config;
                     //全局的字号大小的滑块
-                    if (this.ticketConfig?.other?.slider_all) {
-                        this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig.other.slider_all);
+                    if (this.ticketConfig?.other) {
+                        let sliderVal = this.ticketConfig?.other?.slider_0 || this.ticketConfig?.other?.slider_all;
+                        this.$store.commit('printer/SET_SLIDER_VALUE', sliderVal);
                     }
                     this.setLangSizeFun();
                 }
@@ -628,6 +658,34 @@ export default {
                 });
             },
             deep: true
+        }
+    },
+    methods: {
+        setModifierDom(meal) {
+            let dom = '';
+            //去重
+            this.coffeeJelly?.map((item) => {
+                dom = dom + `<span style="${this.setFontSize(meal[`size_1_${item.id}`], meal)}">${item.specName + ' '}($3) </span>`;
+                if (item.id === this.zh_hans_id) {
+                    dom = dom + `<span style="${this.setFontSize(meal.size_1_0, meal)}"> /+2* </span>`;
+                    dom = dom + `<span style="${this.setFontSize(meal[`size_1_${item.id}`], meal)}">特殊要求 </span>`;
+                } else {
+                    dom = dom + `<span style="${this.setFontSize(meal.size_1_0, meal)}"> /+2* </span>`;
+                    dom = dom + `<span style="${this.setFontSize(meal[`size_1_${item.id}`], meal)}">Special Request </span>`;
+                }
+            });
+            return dom;
+        },
+        setSpecialRequirementsDom(meal) {
+            let dom = '';
+            this.coffeeJelly?.map((item) => {
+                if (item.id === this.zh_hans_id) {
+                    dom = dom + `<span style="${this.setFontSize(meal[`size_1_${item.id}`], meal)}"> 特殊要求 </span>`;
+                } else {
+                    dom = dom + `<span style="${this.setFontSize(meal[`size_1_${item.id}`], meal)}"> Special Request </span>`;
+                }
+            });
+            return dom;
         }
     }
 };
@@ -744,7 +802,13 @@ export default {
                 margin-left: 2px;
             }
         }
-
+        .modifier-style-1 {
+            background-color: #333333;
+            color: #ffffff;
+            .modifier {
+                color: #ffffff;
+            }
+        }
         &-note {
             border: 2px solid #fafafa;
             font-size: 16px;

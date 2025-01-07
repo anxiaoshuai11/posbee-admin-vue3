@@ -8,7 +8,7 @@
         <vue-perfect-scrollbar :settings="{ maxScrollbarLength: 150 }" style="height: calc(100vh - 210px)">
             <div class="canvas cursor-pointer" :style="canvasStyle">
                 <div class="canvas--merchant" :class="activeFun(merchant)" v-if="merchant.showPart" @click="selectPartFun('merchant')">
-                    <img class="canvas--merchant-logo" v-if="merchant.logo" :src="merchantDetail.logo" alt="" />
+                    <img class="canvas--merchant-logo" v-if="merchant.logo" :src="merchantLogo" alt="" />
                     <div class="canvas--merchant-name" :style="setFontSize(merchant.size_2_0, merchant)" v-show="merchant.name">
                         {{ merchantDetail.merchantName }}
                     </div>
@@ -564,8 +564,8 @@ export default {
         },
         canvasStyle() {
             const { ticketConfig } = this;
-            let topBlank = ticketConfig?.merchant.topBlank || 0;
-            let bottomBlank = ticketConfig?.footer.bottomBlank || 0;
+            let topBlank = ticketConfig?.merchant.topBlank + 1 || 1;
+            let bottomBlank = ticketConfig?.footer.bottomBlank + 1 || 1;
             return `padding-top: ${topBlank * 20}px;padding-bottom: ${bottomBlank * 20}px`;
         },
         //就餐方式
@@ -577,6 +577,9 @@ export default {
                 };
             });
             return list.filter((item) => item.label);
+        },
+        merchantLogo() {
+            return this.merchantDetail?.logo || require('@/assets/images/logo/ticket_merchant_default_logo.png');
         }
     },
     watch: {
@@ -595,8 +598,9 @@ export default {
                     }
                     this.ticketConfig = config;
                     //全局的字号大小的滑块
-                    if (this.ticketConfig?.other?.slider_all) {
-                        this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig.other.slider_all);
+                    if (this.ticketConfig?.other) {
+                        let sliderVal = this.ticketConfig?.other?.slider_0 || this.ticketConfig?.other?.slider_all;
+                        this.$store.commit('printer/SET_SLIDER_VALUE', sliderVal);
                     }
                     this.setLangSizeFun();
                 }

@@ -12,29 +12,31 @@
                 <div class="tag ml-12">{{ $t('bindCashRegisterDevice') }}: {{ (detail.deviceAppVersionIdList && detail.deviceAppVersionIdList.length) || 0 }}</div>
             </div>
         </div>
-        <div class="scheme-wrp d-flex align-items-center">
-            <div class="d-flex align-items-center item-scheme" :class="itemSchemeFunActive(item)" v-for="(item, index) in schemeList" :key="index">
-                <div class="mr-8 item-text" @click.stop="changeSchemeFun(item)">{{ setTypeName(item) }}</div>
-                <b-dropdown variant="link" no-caret toggle-class="p-0" right no-flip class="p-0" boundary="viewport" :right="$store.state.appConfig.isRTL" @click.stop="">
-                    <template #button-content>
-                        <feather-icon icon="MoreVerticalIcon" size="18" :style="setIconColor(item)" />
-                    </template>
-                    <b-dropdown-item @click="copySchemeFun(item)">{{ $t('copy') }}</b-dropdown-item>
-                    <b-dropdown-item @click="deleteSchemeFun(item)">{{ $t('delete') }}</b-dropdown-item>
-                </b-dropdown>
+        <div style="display: flex; flex-direction: column; height: 100%">
+            <div class="scheme-wrp d-flex align-items-center">
+                <div class="d-flex align-items-center item-scheme" :class="itemSchemeFunActive(item)" v-for="(item, index) in schemeList" :key="index">
+                    <div class="mr-8 item-text" @click.stop="changeSchemeFun(item)">{{ setTypeName(item) }}</div>
+                    <b-dropdown variant="link" no-caret toggle-class="p-0" right no-flip class="p-0" boundary="viewport" :right="$store.state.appConfig.isRTL" @click.stop="">
+                        <template #button-content>
+                            <feather-icon icon="MoreVerticalIcon" size="18" :style="setIconColor(item)" />
+                        </template>
+                        <b-dropdown-item @click="copySchemeFun(item)">{{ $t('copy') }}</b-dropdown-item>
+                        <b-dropdown-item @click="deleteSchemeFun(item)">{{ $t('delete') }}</b-dropdown-item>
+                    </b-dropdown>
+                </div>
+                <div class="w-116">
+                    <b-button class="cancel-btn d-flex align-items-center justify-content-center w-full" style="height: 36px; width: 116px" @click="createSchemeFun" variant="outline-primary">
+                        <feather-icon icon="PlusIcon" size="18" />
+                    </b-button>
+                </div>
             </div>
-            <div class="w-116">
-                <b-button class="cancel-btn d-flex align-items-center justify-content-center w-full" style="height: 36px; width: 116px" @click="createSchemeFun" variant="outline-primary">
-                    <feather-icon icon="PlusIcon" size="18" />
-                </b-button>
-            </div>
+            <Foreground ref="Foreground" v-if="currentScheme && currentScheme.type === 1"></Foreground>
+            <Kitchen ref="Kitchen" v-if="currentScheme && currentScheme.type === 2" @rangeModalBtn="showRangeModal"></Kitchen>
+            <Label ref="Label" v-if="currentScheme && currentScheme.type === 3" @rangeModalBtn="showRangeModal"></Label>
+            <Transaction ref="Transaction" v-if="currentScheme && currentScheme.type === 4"></Transaction>
+            <Packer ref="Packer" v-if="currentScheme && currentScheme.type === 5" @rangeModalBtn="showRangeModal"></Packer>
+            <Report ref="Report" v-if="currentScheme && currentScheme.type === 6"></Report>
         </div>
-        <Foreground ref="Foreground" v-if="currentScheme && currentScheme.type === 1"></Foreground>
-        <Kitchen ref="Kitchen" v-if="currentScheme && currentScheme.type === 2" @rangeModalBtn="showRangeModal"></Kitchen>
-        <Label ref="Label" v-if="currentScheme && currentScheme.type === 3" @rangeModalBtn="showRangeModal"></Label>
-        <Transaction ref="Transaction" v-if="currentScheme && currentScheme.type === 4"></Transaction>
-        <Packer ref="Packer" v-if="currentScheme && currentScheme.type === 5" @rangeModalBtn="showRangeModal"></Packer>
-        <Report ref="Report" v-if="currentScheme && currentScheme.type === 6"></Report>
         <!--保存方案的弹窗-->
         <SaveModal
             ref="SaveModal"
@@ -425,7 +427,12 @@ export default {
             }
         },
         createSchemeModalConfirmFun(type) {
-            let languageIds = this.languageList?.length > 0 ? [this.languageList[0]?.id] : [];
+            let enLang = this.languageList?.find((item) => item.code === 'en');
+            if (!enLang?.id && this.languageList?.length) {
+                //如果没有英文则使用第一个语言
+                enLang = this.languageList[0];
+            }
+            let languageIds = this.languageList?.length > 0 ? [enLang.id] : [];
             let initSetting = null;
             if (type === 1) {
                 initSetting = {
@@ -442,20 +449,20 @@ export default {
                     ...labelSettingInit(),
                     languageIds: languageIds
                 };
-                //新建标签方案，默认的语言使用英文
-                let defaultLang = this.languageList?.find((item) => item.code === 'en');
-
-                if (!defaultLang.id && this.languageList?.length) {
-                    //如果没有英文则使用第一个语言
-                    defaultLang = this.languageList[0];
-                }
                 let languageList = ['orderType', 'mealName', 'modifier'];
                 let labelOptions = labelTicket();
                 for (let key in initSetting.ticketConfig) {
-                    if (!initSetting.ticketConfig[key].languageIds || key === 'other') {
+                    if (key === 'other') {
+                        //other模块需要多语言的slider_滑块
+                        [enLang].map((item) => {
+                            initSetting.ticketConfig.other[`slider_${item.id}`] = 50;
+                        });
                         continue;
                     }
-                    initSetting.ticketConfig[key].languageIds = [defaultLang].map((item) => {
+                    if (!initSetting.ticketConfig[key].languageIds) {
+                        continue;
+                    }
+                    initSetting.ticketConfig[key].languageIds = [enLang].map((item) => {
                         //初始化对应语言的字号大小
                         if (languageList.includes(key)) {
                             initSetting.ticketConfig[key][`size_1_${item.id}`] = labelOptions[key].size_1_0;
@@ -508,6 +515,7 @@ export default {
                         this.$message.error(this.$t('pleaseSetCurrentScheme'));
                         return;
                     }
+
                     let data = {
                         ...params,
                         ticketConfig: this.submitParams.ticketConfig
@@ -538,9 +546,7 @@ export default {
             for (let key in ticket) {
                 languageIds.map((langId) => {
                     //往配置中插入对应语言的slider初始值
-                    if (key !== 'other') {
-                        ticket[key][`slider_${langId}`] = 50;
-                    }
+                    ticket[key][`slider_${langId}`] = 50;
                     //初始化语言对应的字号
                     if (LANGUAGE_LIST.includes(key)) {
                         //是否有size_1_0, 有的话就进行多语言处理

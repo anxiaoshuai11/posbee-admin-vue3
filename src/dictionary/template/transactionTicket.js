@@ -8,13 +8,15 @@ export function transactionTicket() {
             font: 'default',
             slider_all: 50,
             topBlank: 0,
-            bottomBlank: 0
+            bottomBlank: 0,
+            //2024-12-23之后，将会替代slider_all字段，slider_all将废弃
+            slider_0: 50
         },
         merchant: {
             type: 'merchant',
             //是否显示门店信息
             showPart: true,
-            logo: true,
+            logo: false,
             name: true,
             address: true,
             mobile: true,
@@ -158,6 +160,22 @@ export function transactionTicket() {
         //小费信息
         tipInfo: {
             type: 'tipInfo',
+            showPart: true,
+            size_1_0: 16,
+            default_size_1_0: 16,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        extraTip: {
+            type: 'extraTip',
+            showPart: true,
+            size_1_0: 16,
+            default_size_1_0: 16,
+            slider_0: 50,
+            lineSpacing: 3
+        },
+        signatureArea: {
+            type: 'signatureArea',
             showPart: true,
             size_1_0: 16,
             default_size_1_0: 16,

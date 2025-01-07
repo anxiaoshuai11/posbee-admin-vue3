@@ -1,9 +1,9 @@
 <template>
     <b-row class="d-flex pt-12">
-        <b-col lg="5" md="10" sm="12" class="d-flex justify-content-center" @click="$refs.Ticket.clickContainerElement()">
+        <b-col lg="5" md="12" sm="12" class="d-flex justify-content-center" @click="$refs.Ticket.clickContainerElement()">
             <Ticket ref="Ticket"></Ticket>
         </b-col>
-        <b-col lg="6" md="10" sm="12" class="bg-ffffff pt-12">
+        <b-col lg="6" md="12" sm="12" class="bg-ffffff pt-12">
             <div class="d-flex justify-content-between">
                 <div class="font-medium-4 font-weight-bolder">{{ $t('transactionPrinter') }}</div>
                 <!--<SubmitButton class="cancel-btn" variant="outline-primary" :loading="testLoading" @click="orderTestPrintFun" :text="$t('testPrintOrder')" />-->
@@ -40,19 +40,6 @@ export default {
         sliderTitle() {
             return this.schemeDetail?.name || '';
         }
-    },
-    watch: {
-        // visible(newVal) {
-        //     if (!newVal) {
-        //         return;
-        //     }
-        //     this.activeIndex = this.defaultActiveIndex;
-        //     if (this.schemeId) {
-        //         this.$store.dispatch('printer/printingDetail').then(() => {
-        //             this.$refs['BaseSetting'].resetData();
-        //         });
-        //     }
-        // }
     },
     methods: {
         submitFun() {

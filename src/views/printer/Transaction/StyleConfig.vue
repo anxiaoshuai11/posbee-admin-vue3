@@ -77,17 +77,27 @@
                                 <CollapseHeader :title="$t('tipInformation')" :contraction="tranContraction"></CollapseHeader>
                             </template>
                             <b-row class="p-0 bg-FAFAFA mx-0 mt-20">
-                                <b-col cols="12" class="d-flex p-20 m-0">
+                                <b-col cols="12" class="d-flex pl-20 pr-20 pt-20 m-0 flex-wrap">
                                     <!--交易ID-->
-                                    <b-form-checkbox class="mr-40" v-model="tranIdCheck" value="tranId">{{ $t('transactionID') }}</b-form-checkbox>
+                                    <b-form-checkbox class="mr-40 mb-20" v-model="tranIdCheck" value="tranId">{{ $t('transactionID') }}</b-form-checkbox>
                                     <!--交易时间-->
-                                    <b-form-checkbox class="mr-40" v-model="tranTimeCheck" value="tranTime">{{ $t('transactionTime') }}</b-form-checkbox>
+                                    <b-form-checkbox class="mr-40 mb-20" v-model="tranTimeCheck" value="tranTime">{{ $t('transactionTime') }}</b-form-checkbox>
                                     <!--支付方式-->
-                                    <b-form-checkbox class="mr-40" v-model="tranPayMethodCheck" value="tranPayMethod">{{ $t('paymentMethods') }}</b-form-checkbox>
+                                    <b-form-checkbox class="mr-40 mb-20" v-model="tranPayMethodCheck" value="tranPayMethod">{{ $t('paymentMethods') }}</b-form-checkbox>
                                     <!--金额信息-->
-                                    <b-form-checkbox class="mr-40" v-model="tranAmountCheck" value="tranAmount">{{ $t('amountInformation') }}</b-form-checkbox>
+                                    <b-form-checkbox class="mr-40 mb-20" v-model="tranAmountCheck" value="tranAmount">{{ $t('amountInformation') }}</b-form-checkbox>
                                     <!--小费信息-->
-                                    <b-form-checkbox class="mr-40" v-model="tipInfoCheck" value="tipInfo">{{ $t('tipInformation') }}</b-form-checkbox>
+                                    <b-form-checkbox class="mr-40 mb-20" v-model="tipInfoCheck" value="tipInfo">{{ $t('addTip') }}</b-form-checkbox>
+                                    <b-form-checkbox class="mr-40 mb-20" v-model="extraTipCheck" value="extraTip">
+                                        <div class="d-flex align-items-center">
+                                            <span>Extra Tip</span>
+                                            <div id="extra-tip" class="popover-icon ml-8"></div>
+                                        </div>
+                                    </b-form-checkbox>
+                                    <b-form-checkbox class="mr-40 mb-20" v-model="signatureAreaCheck" value="signatureArea">{{ $t('signatureArea') }}</b-form-checkbox>
+                                    <b-popover target="extra-tip" triggers="hover" placement="top">
+                                        <div>{{ $t('extraTip') }}</div>
+                                    </b-popover>
                                 </b-col>
                             </b-row>
                         </AppCollapseItem>
@@ -170,6 +180,8 @@ export default {
             tranAmountCheck: [],
             //小费信息
             tipInfoCheck: [],
+            extraTipCheck: [],
+            signatureAreaCheck: [],
             //顶部留白
             topBlank: this.blankOptions[0],
             //底部文案
@@ -274,6 +286,7 @@ export default {
                 if (!newVal.ticketConfig) {
                     return;
                 }
+                Object.assign(this.$data, this.$options.data());
                 this.storeInfo = this.merchantChecked;
                 const { ticketConfig } = newVal;
                 if (ticketConfig.merchant) {
@@ -308,6 +321,10 @@ export default {
                 ticketConfig.tranPayMethod?.showPart && this.tranPayMethodCheck.push('tranPayMethod');
                 ticketConfig.tranAmount?.showPart && this.tranAmountCheck.push('tranAmount');
                 ticketConfig.tipInfo?.showPart && this.tipInfoCheck.push('tipInfo');
+
+                ticketConfig.extraTip?.showPart && this.extraTipCheck.push('extraTip');
+                ticketConfig.signatureArea?.showPart && this.signatureAreaCheck.push('signatureArea');
+
                 ticketConfig.footer?.customerCopy && this.customerCopyCheck.push('customerCopy');
                 ticketConfig.footer?.merchantCopy && this.merchantCopyChecked.push('merchantCopy');
                 ticketConfig.footer?.tradingType && this.tradingTypeCheck.push('tradingType');
@@ -347,6 +364,16 @@ export default {
         },
         tipInfoCheck(newVal) {
             this.$bus.$emit('updateTicketConfig', 'tipInfo', {
+                showPart: newVal.length > 0
+            });
+        },
+        signatureAreaCheck(newVal) {
+            this.$bus.$emit('updateTicketConfig', 'signatureArea', {
+                showPart: newVal.length > 0
+            });
+        },
+        extraTipCheck(newVal) {
+            this.$bus.$emit('updateTicketConfig', 'extraTip', {
                 showPart: newVal.length > 0
             });
         },

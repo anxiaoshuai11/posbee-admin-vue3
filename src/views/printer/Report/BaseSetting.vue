@@ -56,6 +56,10 @@
                     <small class="text-danger">{{ errors[0] }}</small>
                 </validation-provider>
             </b-col>
+            <b-col lg="12" md="12" sm="12" class="mt-24">
+                <div>{{ $t('batchAutoPrint') }}</div>
+                <b-form-checkbox class="mt-12" v-model="batchAutoPrint" switch></b-form-checkbox>
+            </b-col>
         </b-row>
     </validation-observer>
 </template>
@@ -88,7 +92,8 @@ export default {
             reportLanguageOptions: [
                 { id: 1, code: 'en', name: 'English' },
                 { id: 2, code: 'zh-hans', name: '简体中文' }
-            ]
+            ],
+            batchAutoPrint: true
         };
     },
     computed: {
@@ -121,6 +126,9 @@ export default {
                 this.schemeName = newVal.name;
 
                 this.copies = copiesOption.find((item) => newVal.extendJson.copies?.value === item.value);
+                if (newVal.extendJson?.hasOwnProperty('batchAutoPrint')) {
+                    this.batchAutoPrint = newVal.extendJson.batchAutoPrint;
+                }
 
                 //报表小票
                 let optionList = newVal.type === 6 ? this.reportLanguageOptions : this.languageList;
@@ -179,6 +187,7 @@ export default {
                 if (extendJson.type !== 1) {
                     extendJson.copies = this.copies;
                 }
+                extendJson.batchAutoPrint = this.batchAutoPrint;
 
                 let languageIds = this.language?.map((item) => {
                     return item.id;

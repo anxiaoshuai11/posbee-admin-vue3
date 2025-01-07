@@ -3,7 +3,7 @@
         <b-col lg="12" md="10" sm="12" class="p-0">
             <b-row class="mb-20 px-16">
                 <b-col lg="6" md="12" sm="12" class="p-0">
-                    <v-select v-model="language" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="name" :options="ticketLanguage" :placeholder="$t('selectLangPlease')" :clearable="false" />
+                    <v-select v-model="language" label="name" :options="ticketLanguage" @input="langSelectFun" :placeholder="$t('selectLangPlease')" :clearable="false" />
                     <div class="ticket--slider mt-20">
                         <div class="mb-12 font-weight-bolder">{{ $t('fontSizeAdjustment') }}</div>
                         <vue-slider v-model="sliderValue" :min="1" @change="sliderChangeFun" :max="100" direction="ltr" />
@@ -20,16 +20,7 @@
                 <vue-perfect-scrollbar ref="styleScrollbar" :settings="settings" style="height: calc(100vh - 480px)">
                     <div class="d-flex align-items-center mb-20">
                         <span class="mr-20">{{ $t('topBlank') }}</span>
-                        <v-select
-                            style="background-color: #ffffff"
-                            class="w-160"
-                            v-model="topBlank"
-                            :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                            label="label"
-                            :options="blankOptions"
-                            :clearable="false"
-                            @input="topBlankFun"
-                        />
+                        <v-select style="background-color: #ffffff" class="w-160" v-model="topBlank" label="label" :options="blankOptions" :clearable="false" @input="topBlankFun" />
                     </div>
                     <div class="check-card d-flex align-items-center" ref="quantityCard">
                         <b-form-checkbox class="w-184" value="merchantName" v-model="merchantName">{{ $t('storeName') }}</b-form-checkbox>
@@ -42,15 +33,7 @@
                             <b-form-checkbox class="w-184" value="userInfo" v-model="userInfo.checked">{{ $t('customerNameAndPhone') }}</b-form-checkbox>
                         </div>
                         <div>
-                            <v-select
-                                class="w-280 mr-20"
-                                style="background-color: #ffffff"
-                                v-model="userInfo.rule"
-                                :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                                label="label"
-                                :options="userInfoRuleOptions"
-                                :clearable="false"
-                            />
+                            <v-select class="w-280 mr-20" style="background-color: #ffffff" v-model="userInfo.rule" label="label" :options="userInfoRuleOptions" :clearable="false" />
                         </div>
 
                         <div class="w-100 d-flex align-items-center">
@@ -76,7 +59,6 @@
                                         class="w-280 mr-20"
                                         style="background-color: #ffffff"
                                         v-model="orderType.languageIds"
-                                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                                         label="name"
                                         :options="JSON.parse(JSON.stringify(languageList))"
                                         :clearable="false"
@@ -114,7 +96,6 @@
                                     class="w-280 mr-20"
                                     style="background-color: #ffffff"
                                     v-model="mealName.languageIds"
-                                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                                     label="name"
                                     :options="JSON.parse(JSON.stringify(languageList))"
                                     :clearable="false"
@@ -139,7 +120,6 @@
                                         class="w-280 mr-20"
                                         style="background-color: #ffffff"
                                         v-model="modifier.languageIds"
-                                        :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                                         label="name"
                                         :options="JSON.parse(JSON.stringify(languageList))"
                                         :clearable="false"
@@ -294,7 +274,9 @@ export default {
                         if (['merchantName', 'mealQuantity', 'orderSort', 'createTime'].includes(key)) {
                             this[key] = [];
                         } else {
-                            this[key].checked = [];
+                            if (this[key]) {
+                                this[key].checked = [];
+                            }
                         }
                     }
                     //用户信息的显示规则
@@ -408,13 +390,13 @@ export default {
         this.$bus.$on('setCurPart', (config) => {
             if (config.type === 'other') {
                 this.curPart = null;
-                this.sliderValue = config.slider_all;
-                this.oldSliderVal = config.slider_all;
+                this.sliderValue = config[`slider_${this.language.id}`];
+                this.oldSliderVal = config[`slider_${this.language.id}`];
             } else {
                 this.curPart = config;
                 this.lineSpacing = config.lineSpacing;
-                this.sliderValue = config.slider_0;
-                this.oldSliderVal = config.slider_0;
+                this.sliderValue = config[`slider_${this.language.id}`];
+                this.oldSliderVal = config[`slider_${this.language.id}`];
                 //定位到对应的模块
                 if (['merchantName', 'mealQuantity', 'userInfo'].includes(config.type)) {
                     this.$refs['styleScrollbar'].$el.scrollTo({
@@ -434,14 +416,23 @@ export default {
     },
     mounted() {
         this.$bus.$on('labelStyleConfigValidate', this.validateFun);
+        this.$bus.$on('setStyleConfigLanguageSlider', this.setStyleConfigLanguageSlider);
     },
     beforeDestroy() {
         //清空方案详情
         this.$store.commit('printer/SCHEME_DETAIL', {});
         this.$bus.$off('setCurPart');
         this.$bus.$off('labelStyleConfigValidate', this.validateFun);
+        this.$bus.$off('setStyleConfigLanguageSlider', this.setStyleConfigLanguageSlider);
     },
     methods: {
+        langSelectFun(val) {
+            this.$bus.$emit('labelLanguageSelect', val);
+        },
+        setStyleConfigLanguageSlider(val) {
+            this.sliderValue = val;
+            this.oldSliderVal = val;
+        },
         topBlankFun(val) {
             if (!val) {
                 return;

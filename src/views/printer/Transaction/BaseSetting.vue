@@ -66,12 +66,6 @@
                     <div>{{ $t('ticketPaymentMethodTip') }}</div>
                 </b-popover>
             </b-col>
-            <!-- 打印时机 -->
-            <!--<b-col lg="6" md="12" sm="12" v-if="schemeType == 1 && printMomentShow">
-                <b-form-group :label="$t('printMoment')">
-                    <v-select v-model="printMoment" :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'" label="label" :options="momentOption" :placeholder="$t('planType')" :clearable="false" />
-                </b-form-group>
-            </b-col>-->
             <b-col lg="6" md="6" sm="12">
                 <!--多语言-->
                 <validation-provider #default="{ errors }" :name="$t('language')" rules="selectRequired">

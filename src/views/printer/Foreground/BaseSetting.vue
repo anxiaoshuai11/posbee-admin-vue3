@@ -171,11 +171,6 @@ export default {
             // 打印时机
             printMoment: { label: i18n.t('printMoment1'), value: 1 },
             printMomentShow: true,
-            //报表的语言配置
-            reportLanguageOptions: [
-                { id: 1, code: 'en', name: 'English' },
-                { id: 2, code: 'zh-hans', name: '简体中文' }
-            ],
             //订单小票的退单
             returnOrder: { label: i18n.t('1serving'), value: 1 },
             //是否打印已退餐品(打包单默认true)
@@ -244,7 +239,8 @@ export default {
 
                 this.receiptIds = newVal.extendJson.receiptIds;
                 //报表小票
-                let optionList = newVal.type === 6 ? this.reportLanguageOptions : this.languageList;
+                let optionList = this.languageList;
+
                 if (newVal?.languageIds) {
                     newVal.languageIds.map((id) => {
                         let obj = optionList.find((item) => item.id === id);
@@ -293,7 +289,7 @@ export default {
             Object.assign(this.$data, this.$options.data());
             this.diningStyle = JSON.parse(JSON.stringify(this.diningStyleOption));
             this.orderChannel = JSON.parse(JSON.stringify(this.orderChannelOption));
-            if (type === 'create' && this.languageList?.length) {
+            if (type === 'create' && this.languageListlanguageList?.length) {
                 this.language = this.languageList.filter((item, index) => index === 0);
             }
         },

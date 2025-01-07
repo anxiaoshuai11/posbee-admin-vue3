@@ -63,6 +63,7 @@ export default {
                     }
                     return;
                 }
+                Object.assign(this.$data, this.$options.data());
                 const { ticketConfig } = newVal;
                 this.defaultMeal.map((val) => {
                     if (ticketConfig.meal[val]) {

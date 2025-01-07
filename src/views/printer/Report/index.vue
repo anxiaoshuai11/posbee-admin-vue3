@@ -1,6 +1,6 @@
 <template>
     <b-row class="d-flex justify-content-center" style="height: 100%">
-        <b-col lg="6" md="10" sm="12" class="config-options px-40">
+        <b-col lg="6" md="12" sm="12" class="config-options px-40">
             <div class="font-medium-4 font-weight-bolder mb-20">{{ $t('reportPrinter') }}</div>
             <BaseSetting ref="BaseSetting"></BaseSetting>
         </b-col>

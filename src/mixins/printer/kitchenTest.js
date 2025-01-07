@@ -487,7 +487,7 @@ export const kitchenTest = {
                     //就餐方式
                     diningOption: {
                         content: [diningOptionDom],
-                        fontSize: this.fontSizeFun(config.orderType[`size_1_${defaultLangId}`]),
+                        fontSize: this.fontSizeFun(config.orderType[`size_1_${defaultLangId}`]) || 24,
                         bold: 400
                     },
                     //服务员
@@ -742,8 +742,17 @@ export const kitchenTest = {
             let returnList = [];
             mealList.map((obj) => {
                 let mealName = languageList[0].code === 'zh_hans' ? `${languageList[0].mealName}(大份)` : `${languageList[0].mealName}(Large)`;
-                let content = [`<span style="font-size: ${this.fontSizeFun(meal.size_2_0)}px;">2</span>`, mealName, obj.price];
+                let content = [];
                 let child = [];
+                if (meal.quantity) {
+                    content.push(`<span style="font-size: ${this.fontSizeFun(meal.size_2_0)}px;">2</span>`);
+                }
+                if (meal.mealName) {
+                    content.push(mealName);
+                }
+                if (meal.mealPrice) {
+                    content.push(obj.price);
+                }
 
                 languageList.map((lang, index) => {
                     if (index > 0) {
@@ -765,23 +774,76 @@ export const kitchenTest = {
                     } else if (sort === 'modifier') {
                         //口味加料
                         if (obj.modifierList?.length) {
-                            obj.modifierList.map((modifier) => {
+                            let specialRequirementsText = '';
+                            obj.modifierList.map((modifier, modIndex) => {
                                 let text = `<span style="font-size:${this.fontSizeFun(meal.size_1_0)}px">+ ${modifier.quantity} *</span>`;
                                 languageList.map((lang) => {
                                     if (lang.code === 'zh_hans') {
                                         text = text + `<span style="font-size:${this.fontSizeFun(meal[`size_1_${lang.id}`])}px">${modifier.zhHans}</span>`;
+                                        //最后一个口味加料
+                                        if (modIndex === obj.modifierList.length - 1) {
+                                            //特殊需求是否按层级
+                                            if (meal.specialRequirements === 1) {
+                                                if (!specialRequirementsText) {
+                                                    specialRequirementsText = `<span style="font-size:${this.fontSizeFun(meal[`size_1_${lang.id}`])}px">+ 2 *特殊要求</span>`;
+                                                } else {
+                                                    specialRequirementsText =
+                                                        specialRequirementsText + `<span style="font-size:${this.fontSizeFun(meal[`size_1_${lang.id}`])}px"> / +2*特殊要求</span>`;
+                                                }
+                                            } else {
+                                                text = text + `<span style="font-size:${this.fontSizeFun(meal[`size_1_${lang.id}`])}px"> / +2*特殊要求</span>`;
+                                            }
+                                        }
                                     } else {
                                         text = text + `<span style="font-size:${this.fontSizeFun(meal[`size_1_${lang.id}`])}px">${modifier.en}</span>`;
+                                        //最后一个口味加料
+                                        if (modIndex === obj.modifierList.length - 1) {
+                                            //特殊需求是否按层级
+                                            if (meal.specialRequirements === 1) {
+                                                if (!specialRequirementsText) {
+                                                    specialRequirementsText = `<span style="font-size:${this.fontSizeFun(meal[`size_1_${lang.id}`])}px">+ 2 *Special Request</span>`;
+                                                } else {
+                                                    specialRequirementsText =
+                                                        specialRequirementsText + `<span style="font-size:${this.fontSizeFun(meal[`size_1_${lang.id}`])}px"> / +2*Special Request</span>`;
+                                                }
+                                            } else {
+                                                text = text + `<span style="font-size:${this.fontSizeFun(meal[`size_1_${lang.id}`])}px"> / +2*Special Request</span>`;
+                                            }
+                                        }
                                     }
                                 });
                                 //是否开启modifier单价
                                 if (meal.modifierPrice) {
                                     text = text + `<span style="font-size:${this.fontSizeFun(meal.size_1_0)}px">($3)</span>`;
                                 }
+                                let modifierChild = null;
+                                //特殊需求是否按层级
+                                if (modIndex === obj.modifierList.length - 1) {
+                                    if (meal.specialRequirements === 1) {
+                                        let specRequireContent = [];
+                                        if (meal.quantity) {
+                                            specRequireContent.push(specialRequirementsText);
+                                        }
+                                        if (meal.mealPrice) {
+                                            specRequireContent.push('$1.00');
+                                        }
+                                        modifierChild = [
+                                            {
+                                                content: specRequireContent,
+                                                fontSize: this.fontSizeFun(meal.size_1_0),
+                                                bold: meal.modifierStyles === 1 ? 700 : 400,
+                                                backgroundColor: meal.modifierStyles
+                                            }
+                                        ];
+                                    }
+                                }
+
                                 child.push({
                                     content: ['', text, `${modifier.price}`],
                                     fontSize: this.fontSizeFun(meal.size_1_0),
-                                    bold: 400
+                                    bold: meal.modifierStyles === 1 ? 700 : 400,
+                                    backgroundColor: meal.modifierStyles,
+                                    child: modifierChild
                                 });
                             });
                         }
@@ -797,6 +859,7 @@ export const kitchenTest = {
             return returnList;
         },
         fontSizeFun(size) {
+            size = size || 20;
             return parseInt(size * 1.5);
         }
     }

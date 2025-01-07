@@ -105,6 +105,7 @@ export default {
                 if (!newVal.ticketConfig) {
                     return;
                 }
+                Object.assign(this.$data, this.$options.data());
                 const { ticketConfig } = newVal;
                 if (ticketConfig.footer) {
                     const { footer } = ticketConfig;

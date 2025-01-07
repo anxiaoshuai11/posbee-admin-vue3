@@ -47,6 +47,7 @@ export default {
                     }
                     return;
                 }
+                Object.assign(this.$data, this.$options.data());
                 const { ticketConfig } = newVal;
                 if (ticketConfig.user) {
                     let check = [];

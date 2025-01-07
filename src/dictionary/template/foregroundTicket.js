@@ -5,13 +5,15 @@ export function foregroundTicket() {
             type: 'other',
             font: 'default',
             showMealPrice0: true,
-            slider_all: 50
+            slider_all: 50,
+            //2024-12-23之后，将会替代slider_all字段，slider_all将废弃
+            slider_0: 50
         },
         merchant: {
             type: 'merchant',
             //是否显示门店信息
             showPart: true,
-            logo: true,
+            logo: false,
             name: true,
             address: true,
             mobile: true,

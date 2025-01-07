@@ -3,7 +3,9 @@ export function labelTicket() {
         other: {
             type: 'other',
             slider_all: 50,
-            topBlank: 0
+            topBlank: 0,
+            //2024-12-23之后，将会替代slider_all字段，slider_all将废弃
+            slider_0: 50
         },
         merchantName: {
             type: 'merchantName',
