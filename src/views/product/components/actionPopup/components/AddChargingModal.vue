@@ -6,7 +6,7 @@
                     <b-form-group :label="$t('chargeName')" class="w-100 p-0">
                         <b-row class="p-0 m-0">
                             <b-col lg="6" md="6" sm="12" class="p-0">
-                                <b-form-input v-model="keyword" @keydown.enter.native="searchFun" :placeholder="$t('placeholder.inputchargeName')" />
+                                <b-form-input v-trim v-model="keyword" @keydown.enter.native="searchFun" :placeholder="$t('placeholder.inputchargeName')" />
                             </b-col>
                             <b-col lg="6" md="6" sm="12" class="pl-16 pr-0">
                                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-34" @click="searchFun">{{ $t('query') }}</b-button>
@@ -60,7 +60,7 @@
                                 </div>
                             </b-popover>
                         </template>
-                        <template #cell(check)="{ item, rowSelected, index }">
+                        <template #cell(check)="{ item }">
                             <b-form-checkbox-group v-model="tableChecked">
                                 <b-form-checkbox :value="item.id"></b-form-checkbox>
                             </b-form-checkbox-group>
@@ -68,15 +68,23 @@
                         <template #cell(optionListText)="{ item }">
                             <div class="optionWrp">{{ item.optionListText }}</div>
                         </template>
+                        <template #cell(actions)="{ item }">
+                            <div class="w-48">
+                                <b-button variant="flat-primary" class="p-0" @click="editFun(item)">{{ $t('edit') }}</b-button>
+                            </div>
+                        </template>
                     </b-table>
                 </b-col>
             </b-row>
         </validation-observer>
+        <!--新建口味加料库-->
+        <ChargingActionPopup ref="ChargingActionPopup" @confirm="getListAjax"></ChargingActionPopup>
     </Modal>
 </template>
 
 <script>
-import { material_all, material_batch_update } from '@/api/modules/product';
+import { material_all } from '@/api/modules/product';
+import ChargingActionPopup from '@/views/product/list/charging/components/ChargingActionPopup.vue';
 import { mapState } from 'vuex';
 import { langReplace } from '@/utils/tools';
 import i18n from '@/libs/i18n';
@@ -92,11 +100,13 @@ export default {
             default: () => []
         }
     },
+    components: { ChargingActionPopup },
     data() {
         this.tableColumns = [
             { key: 'check', label: '' },
             { key: 'name', label: i18n.t('chargeName') },
-            { key: 'optionListText', label: i18n.t('modifierName') }
+            { key: 'optionListText', label: i18n.t('modifierName') },
+            { key: 'actions', label: i18n.t('actions') }
         ];
         return {
             visible: false,
@@ -182,6 +192,10 @@ export default {
                         if (!this.initData.length && this.keyword === '') {
                             this.initData = this.tableData;
                         }
+                        this.initData = this.initData.map((initItem) => {
+                            const match = this.tableData.find((newItem) => newItem.id === initItem.id);
+                            return match ? { ...initItem, ...match } : initItem;
+                        });
                         this.tableChecked = this.historyChecked.filter((id) => this.tableData.some((item) => item.id === id));
                         resolve();
                     })
@@ -193,7 +207,15 @@ export default {
         async searchFun() {
             await this.getListAjax();
         },
-
+        // 修改口味加料信息
+        editFun(item) {
+            if (this.$permissionIntercept(this.$route.name)) return;
+            this.$store.commit('chargingList/SET_ACTION_POPUP', {
+                visible: true,
+                id: item.id,
+                copy: false
+            });
+        },
         //全选
         checkAllChange(val) {
             if (val) {

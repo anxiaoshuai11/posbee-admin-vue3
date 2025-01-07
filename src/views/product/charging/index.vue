@@ -17,7 +17,7 @@
                     </b-button>
                     <b-form @submit="searchFun">
                         <div class="d-flex">
-                            <b-form-input v-model="chargeName" class="search" trim ref="searchInput" :placeholder="$t('placeholder.inputchargeName')" />
+                            <b-form-input v-trim v-model="chargeName" class="search" trim ref="searchInput" :placeholder="$t('placeholder.inputchargeName')" />
                             <b-button class="search-btn" variant="primary" type="submit">
                                 <feather-icon icon="SearchIcon" style="color: #d9d9d9" />
                             </b-button>
@@ -90,7 +90,7 @@
             <Pagination :tableData="tableData" :totalRows="totalRows" :pageSize="pagination.pageSize" @pagination="paginationFun" />
         </div>
         <!--新建口味加料库-->
-        <ChargingActionPopup ref="ChargingActionPopup"></ChargingActionPopup>
+        <ChargingActionPopup ref="ChargingActionPopup" @confirm="materialPageList"></ChargingActionPopup>
         <!--    使用情况弹框    -->
         <UsageModal ref="UsageModal" usageType="charging" :curItem="curItem"></UsageModal>
     </div>
@@ -219,6 +219,7 @@ export default {
         },
         // 搜索口味加料
         searchFun() {
+            this.chargeName = this.chargeName.trim();
             this.pagination.pageNum = 1;
             this.materialPageList();
         },

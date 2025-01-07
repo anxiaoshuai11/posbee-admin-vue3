@@ -3,10 +3,11 @@
         <div class="w-100 d-flex justify-content-between">
             <SubTitle :title="$t('specialDemand')"></SubTitle>
             <div>
-                <el-button type="primary" @click="createFun">
+                <!-- <el-button type="primary" @click="createFun">
                     <feather-icon icon="PlusIcon" style="color: #ffffff" />
                     <span class="ml-8">{{ $t('addDemand') }}</span>
-                </el-button>
+                </el-button> -->
+                <b-button variant="primary" @click="createFun">+ {{ $t('addDemand') }}</b-button>
             </div>
         </div>
         <NoDate v-show="tableData.isNodata" class="default-card pb-40 mt-1" style="height: 65vh" @create="createFun"></NoDate>
@@ -14,10 +15,18 @@
             <div class="bodyHeader">
                 <div class="title">{{ $t('all') }}({{ tableData.total }})</div>
                 <div class="action">
-                    <el-button type="defalut" @click="openSortTable">{{ $t('groupSort') }}</el-button>
-                    <el-input :placeholder="$t('demandPlaceholder')" style="width: 20vw" v-model="kewords" class="input-with-select">
+                    <el-button class="mr-8" type="defalut" @click="openSortTable">{{ $t('groupSort') }}</el-button>
+                    <!-- <el-input v-trim :placeholder="$t('demandPlaceholder')" style="width: 20vw" v-model="kewords" class="input-with-select">
                         <el-button type="primary" slot="append" icon="el-icon-search" style="background-color: #8157e9; color: #fff" @click="getList"></el-button>
-                    </el-input>
+                    </el-input> -->
+                    <b-form @submit="getList">
+                        <div class="d-flex">
+                            <b-form-input v-trim v-model="kewords" class="search" ref="searchInput" :placeholder="$t('demandPlaceholder')" />
+                            <b-button class="search-btn" variant="primary" type="submit">
+                                <feather-icon icon="SearchIcon" style="color: #d9d9d9" />
+                            </b-button>
+                        </div>
+                    </b-form>
                 </div>
             </div>
 
@@ -47,8 +56,7 @@ export default {
             tableData: {
                 list: [],
                 total: 0
-            },
-            kewords: ''
+            }
         };
     },
     computed: {},
@@ -70,7 +78,10 @@ export default {
             console.log(this.tableData);
         },
         getList() {
-            this.$refs.tables.getList();
+            this.kewords = this.kewords.trim();
+            this.$nextTick(() => {
+                this.$refs.tables.getList();
+            });
         },
         openSortTable() {
             this.$refs.sortTable.visible = true;

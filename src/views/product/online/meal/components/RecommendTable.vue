@@ -20,9 +20,10 @@
             primary-key="id"
             no-sort-reset
             no-local-sorting
+            sticky-header
+            no-border-collapse
             hover
             :empty-text="$t('tableNoData')"
-            style="width: 100%; height: 500px; overflow-y: auto"
         >
             <template #empty>
                 <div class="meal-empty-area">
@@ -279,25 +280,20 @@ export default {
     height: 30px;
 }
 ::v-deep .my-table {
-    max-height: 480px; /* 根据需要调整高度 */
+    height: calc(100vh - 450px); /* 根据需要调整高度 */
     overflow-y: auto;
     /* 表头固定样式 */
-    thead {
-        position: sticky !important;
-        top: -1px !important;
-        z-index: 5 !important;
-    }
+
     .table td {
         word-wrap: break-word;
         min-width: 60px !important;
         max-width: 150px !important;
     }
     .meal-empty-area {
-        // width: 220px;
         height: 100%;
         margin: 0 auto;
         .content-box {
-            height: 400px;
+            height: calc(100vh - 550px);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -307,5 +303,9 @@ export default {
             }
         }
     }
+}
+
+::v-deep .b-table-sticky-header {
+    max-height: calc(100% - 20px); /* 根据需要调整高度 */
 }
 </style>

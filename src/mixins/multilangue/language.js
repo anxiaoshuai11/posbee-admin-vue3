@@ -41,7 +41,7 @@ export const languageFun = {
                     keyType: keyType,
                     languageId: header.id,
                     merchantId: this.userInfo.merchantId,
-                    value: val
+                    value: val.trim()
                 };
                 langue_cell_update(data).then((res) => {
                     // this.getList();

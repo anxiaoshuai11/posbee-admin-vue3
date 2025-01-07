@@ -145,8 +145,7 @@ export default {
                 }
                 const { actionPopup } = this;
                 //基础信息
-                let { menuId, ...baseForm } = this.$refs.BaseSetting.baseForm;
-
+                let { menuId, altName, ...baseForm } = this.$refs.BaseSetting.baseForm;
                 //规格售价+口味加料
                 let mealSpecificationList = this.chargingUseMaterialAssList;
                 const switchSpec = this.chargingSwitchSpec ? 1 : 0;
@@ -176,7 +175,8 @@ export default {
                         channelIds,
                         materilalAddList: [],
                         mealSpecificationList,
-                        menuId
+                        menuId,
+                        altName
                         //menuPId,
                     },
                     merchantId: this.merchantDetail.merchantId,

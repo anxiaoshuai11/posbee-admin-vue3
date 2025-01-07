@@ -16,7 +16,7 @@
                     <b-input-group-prepend is-text>
                         <feather-icon icon="SearchIcon" size="16" style="color: #9a9a9a" />
                     </b-input-group-prepend>
-                    <b-form-input style="height: 40px" v-model="mealKeyword" :placeholder="$t('mealSearch')" @keyup.enter="searchMeal" />
+                    <b-form-input v-trim style="height: 40px" v-model="mealKeyword" :placeholder="$t('mealSearch')" @keyup.enter="searchMeal" />
                 </b-input-group>
                 <b-button variant="outline-primary" style="border: 1px solid #e6e6e6 !important; color: #000000; background-color: #ffffff" @click="ImportExport">
                     {{ $t('importAndExport') }}
@@ -223,6 +223,7 @@ export default {
 
         //餐品搜索
         searchMeal() {
+            this.mealKeyword = this.mealKeyword.trim();
             this.$store.commit('mealList/SET_MEAL_KEYWORD', this.mealKeyword);
             this.$store.commit('mealList/SET_SEARCH_PARAMS', { mealName: this.mealKeyword });
             this.$store.commit('menuList/SET_ACTIVE_GROUP_ID', null);
@@ -237,7 +238,8 @@ export default {
         addMealFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
-                visible: true
+                visible: true,
+                offline: true
             });
         },
         //发布更新

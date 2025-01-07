@@ -11,9 +11,14 @@
                         </div>
                     </template>
                     <validation-provider #default="{ errors }" :name="$t('chargeName')" rules="required">
-                        <b-form-input v-model="baseForm.name" maxlength="100" :placeholder="$t('modifierNameRequire')" required />
+                        <b-form-input v-trim v-model="baseForm.name" maxlength="100" :placeholder="$t('modifierNameRequire')" required />
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
+                </b-form-group>
+            </b-col>
+            <b-col lg="4" md="6" sm="12">
+                <b-form-group :label="$t('Alt Name') + `（${firstLanguageName}）`">
+                    <b-form-input v-trim v-model="baseForm.altName" :placeholder="$t('Alt Name')" maxlength="100" />
                 </b-form-group>
             </b-col>
         </b-row>
@@ -31,12 +36,16 @@
 </template>
 
 <script>
+import { mapState } from 'vuex';
 export default {
     props: {
         initData: {
             type: Object,
             default: () => {}
         }
+    },
+    computed: {
+        ...mapState('user', ['firstLanguageName'])
     },
     data() {
         return {

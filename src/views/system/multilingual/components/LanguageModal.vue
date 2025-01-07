@@ -37,7 +37,7 @@
     </Modal>
 </template>
 <script>
-import { language_create, language_remove, language_list } from '@/api/modules/language';
+import { language_create, getFirstLanguageDetail, language_remove, language_list } from '@/api/modules/language';
 import draggable from 'vuedraggable';
 import { mapState, mapActions } from 'vuex';
 
@@ -145,7 +145,12 @@ export default {
                 .then((res) => {
                     showSubmitLoading(false);
                     this.visible = false;
-                    this.$store.dispatch('system/getLanguageList', this.merchantDetail.merchantId);
+                    this.$store.dispatch('system/getLanguageList', this.merchantDetail.merchantId).then(() => {
+                        getFirstLanguageDetail({ merchantId: this.merchantDetail.merchantId }).then((res2) => {
+                            const { name } = res2;
+                            this.$store.commit('user/SET_FIRST_LANGUAGE_NAME', name);
+                        });
+                    });
                 })
                 .catch((err) => {
                     showSubmitLoading(false);

@@ -43,9 +43,10 @@
             primary-key="id"
             no-sort-reset
             no-local-sorting
+            sticky-header
+            no-border-collapse
             hover
             :empty-text="$t('tableNoData')"
-            style="width: 100%; height: 500px; overflow-y: auto"
         >
             <template v-slot:head(check)="{ item }">
                 <b-form-checkbox v-model="isCheckAll" @change="checkAllChange"></b-form-checkbox>
@@ -92,8 +93,6 @@
         <ChangePriceModal ref="changePriceModal" />
         <!--修改描述-->
         <UpdateDesModal ref="updateDesModal" />
-        <!--设置口味加料-->
-        <AddChargingModal ref="addChargingModal" />
         <!--餐品排序-->
         <MealSortModal ref="mealSortModal" />
         <!--上下架-->
@@ -110,7 +109,6 @@ import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import MoveOnlineMealModal from '@/views/product/components/MoveOnlineMealModal';
 import MealSortModal from '@/views/product/components/MealSortModal.vue';
 import UpDownModal from './UpDownModal.vue';
-import AddChargingModal from './AddChargingModal.vue';
 import ChangePriceModal from '@/views/product/components/ChangePriceModal';
 import UpdateDesModal from '@/views/product/components/UpdateDesModal.vue';
 import Pagination from '@/views/product/components/Pagination/index.vue';
@@ -122,7 +120,6 @@ export default {
         MoveOnlineMealModal,
         ChangePriceModal,
         UpdateDesModal,
-        AddChargingModal,
         MealSortModal,
         UpDownModal,
         Pagination
@@ -431,14 +428,9 @@ export default {
     color: red;
 }
 ::v-deep .my-table {
-    max-height: 480px; /* 根据需要调整高度 */
+    height: calc(100vh - 450px); /* 根据需要调整高度 */
     overflow-y: auto;
-    /* 表头固定样式 */
-    thead {
-        position: sticky !important;
-        top: -1px !important;
-        z-index: 5 !important;
-    }
+
     .table td {
         // white-space: nowrap; /* 禁止换行 */
         // overflow: hidden; /* 隐藏溢出部分 */
@@ -447,5 +439,8 @@ export default {
         min-width: 60px !important;
         max-width: 150px !important;
     }
+}
+::v-deep .b-table-sticky-header {
+    max-height: calc(100% - 20px); /* 根据需要调整高度 */
 }
 </style>

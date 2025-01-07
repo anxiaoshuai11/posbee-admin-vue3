@@ -340,8 +340,8 @@ export function meal_update(data) {
     });
 }
 
-//修改单个餐品名字
-export function meal_update_name(data) {
+//修改单个餐品名字/Alt Name
+export function mealUpdateNameAlt(data) {
     return request({
         url: '/meal/list/update',
         method: 'put',

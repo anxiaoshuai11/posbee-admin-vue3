@@ -6,7 +6,7 @@
             <b-table
                 v-show="sortList && sortList.length"
                 ref="dragTable"
-                class="border-e6e6e6 w-100"
+                class="border-e6e6e6 w-100 my-table"
                 :items="sortList"
                 responsive="lg"
                 :fields="tableColumns"
@@ -30,6 +30,9 @@
                         <b-form-input v-model="item.name" maxlength="100" :autofocus="item.isFocus" @change="(val) => updateOptionName(val, item.key)" :placeholder="$t('enterOptions')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
+                </template>
+                <template #cell(altName)="{ item }">
+                    <b-form-input v-model="item.altName" maxlength="100" />
                 </template>
                 <template #cell(kitchenName)="{ item }">
                     <validation-provider #default="{ errors }">
@@ -86,6 +89,7 @@ export default {
         this.tableColumns = [
             { key: 'sort', label: '' },
             { key: 'name', label: i18n.t('option') },
+            { key: 'altName', label: 'Alt Name' },
             { key: 'kitchenName', label: i18n.t('tableKitchenName') },
             { key: 'price', label: i18n.t('cost') },
             { key: 'isAvailable', label: i18n.t('inventory') },
@@ -115,6 +119,7 @@ export default {
                         price: item.price * 100,
                         materialId: this.actionPopup?.id || null,
                         name: item.name,
+                        altName: item.altName,
                         kitchenName: item.kitchenName || '',
                         key: item.key,
                         sort,
@@ -129,7 +134,6 @@ export default {
             if (!newVal.optionList) {
                 return;
             }
-            console.log('newVal---', newVal);
             this.tableColumns.splice(this.tableColumns.length - 1, 0, { key: 'pluId', label: 'PLU' });
             this.sortList = newVal.optionList?.map((item) => {
                 item.price = Number(item.price) / 100;
@@ -211,4 +215,13 @@ export default {
 };
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+.my-table {
+    ::v-deep td {
+        padding: 10px;
+    }
+    ::v-deep th {
+        padding: 10px;
+    }
+}
+</style>
