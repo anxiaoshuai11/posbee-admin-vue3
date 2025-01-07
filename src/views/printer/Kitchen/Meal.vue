@@ -7,9 +7,19 @@
             <b-row class="p-0 bg-FAFAFA mx-0 mt-20">
                 <b-col cols="12" class="p-20 mx-0">
                     <b-form-checkbox v-model="isCheckAll" :indeterminate="indeterminate" @change="checkAllChange">{{ $t('mealInformation') }}</b-form-checkbox>
-                    <div class="d-flex flex-wrap mb-40">
+                    <div class="d-flex flex-wrap mb-20">
                         <b-form-checkbox class="ml-40 mt-20" v-for="(item, index) in mealOptions" v-model="mealChecked" :value="item.value" :key="index">{{ item.label }}</b-form-checkbox>
                     </div>
+                </b-col>
+            </b-row>
+            <b-row class="bg-FAFAFA mx-0 pb-20">
+                <b-col lg="6" md="12" sm="12" class="d-flex align-items-center">
+                    <div class="ws-noWrp mr-10">{{ $t('specialDemand') }}</div>
+                    <v-select class="w-100 bg-ffffff" v-model="specialRequirements" label="label" :options="specialRequirementsOptions" :placeholder="$t('selectPlease')" :clearable="false" />
+                </b-col>
+                <b-col lg="6" md="12" sm="12" class="d-flex align-items-center">
+                    <div class="ws-noWrp mr-10">{{ $t('modifierStyles') }}</div>
+                    <v-select class="w-100 bg-ffffff" v-model="modifierStyles" label="label" :options="modifierStylesOptions" :placeholder="$t('selectPlease')" :clearable="false" />
                 </b-col>
             </b-row>
         </AppCollapseItem>
@@ -39,10 +49,21 @@ export default {
             { label: this.$t('totalItems'), value: 'totalItems' }
         ];
         this.defaultMeal = this.mealOptions.map((item) => item.value);
+        this.specialRequirementsOptions = [
+            { label: this.$t('defaul'), value: 0 },
+            { label: this.$t('displayHierarchy'), value: 1 }
+        ];
+        this.modifierStylesOptions = [
+            { label: this.$t('defaul'), value: 0 },
+            { label: this.$t('pattern_1'), value: 1 }
+        ];
         return {
             contraction: true,
             defaultVisible: true,
-            mealChecked: []
+            mealChecked: [],
+            //特殊要求
+            specialRequirements: this.specialRequirementsOptions[0],
+            modifierStyles: this.modifierStylesOptions[0]
         };
     },
     computed: {
@@ -99,6 +120,13 @@ export default {
                     this.mealChecked.push('totalItems');
                 }
 
+                if (ticketConfig.meal?.specialRequirements === 1) {
+                    console.log('ticketConfig.meal?.specialRequirements====', ticketConfig.meal?.specialRequirements);
+                    this.specialRequirements = this.specialRequirementsOptions?.find((item) => item.value === ticketConfig.meal.specialRequirements);
+                }
+                if (ticketConfig.meal?.modifierStyles === 1) {
+                    this.modifierStyles = this.modifierStylesOptions?.find((item) => item.value === ticketConfig.meal?.modifierStyles);
+                }
                 if (!this.mealChecked.length) {
                     this.defaultVisible = false;
                     this.contraction = false;
@@ -115,13 +143,22 @@ export default {
                 showPart: newVal.length !== 0,
                 ...obj
             });
-            //整单备注
             this.$bus.$emit('updateTicketConfig', 'note', {
                 orderNote: newVal.includes('orderNote')
             });
             //数量合计
             this.$bus.$emit('updateTicketConfig', 'totalItems', {
                 showPart: newVal.includes('totalItems')
+            });
+        },
+        specialRequirements(newVal) {
+            this.$bus.$emit('updateTicketConfig', 'meal', {
+                specialRequirements: newVal.value
+            });
+        },
+        modifierStyles(newVal) {
+            this.$bus.$emit('updateTicketConfig', 'meal', {
+                modifierStyles: newVal.value
             });
         }
     },

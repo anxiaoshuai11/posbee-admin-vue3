@@ -42,7 +42,9 @@ export default {
                 state.submitParams = {};
             } else {
                 for (let key in submitParams) {
-                    state.submitParams[key] = submitParams[key];
+                    if (submitParams[key]) {
+                        state.submitParams[key] = JSON.parse(JSON.stringify(submitParams[key]));
+                    }
                 }
             }
         },
@@ -115,8 +117,11 @@ export default {
                                     res.ticketConfig[type] = defaultOptions[type];
                                 } else {
                                     for (let key in curOption) {
-                                        //判断如果方案不是最新的缺少字段，则进行补充缺少的字段
-                                        if (!res.ticketConfig[type]?.hasOwnProperty(key) && defaultOptions[type]?.hasOwnProperty(key)) {
+                                        //other比较特殊兼容旧数据，如果没有slider_0值，则将slider_all赋值给slider_0
+                                        if (type === 'other' && !res.ticketConfig[type]?.hasOwnProperty('slider_0')) {
+                                            res.ticketConfig.other.slider_0 = res.ticketConfig.other.slider_all;
+                                        } else if (!res.ticketConfig[type]?.hasOwnProperty(key) && defaultOptions[type]?.hasOwnProperty(key)) {
+                                            //判断如果方案不是最新的缺少字段，则进行补充缺少的字段
                                             res.ticketConfig[type][key] = defaultOptions[type][key];
                                         }
                                     }

@@ -170,12 +170,20 @@ export default {
                 if (key === 'type') {
                     continue;
                 }
-                if (config.languageIds) {
+                if (config.languageIds && languageList.includes(config.type)) {
                     config.languageIds.map((item) => {
                         //判断模块中是否有该语言对应的字号
-                        if (!partConfig[`size_1_${item.id}`] && languageList.includes(config.type)) {
+                        if (!partConfig[`size_1_${item.id}`]) {
                             this.$set(this.ticketConfig[config.type], `size_1_${item.id}`, labelOptions[config.type].size_1_0);
                             this.$set(this.ticketConfig[config.type], `default_size_1_${item.id}`, labelOptions[config.type].default_size_1_0);
+                        }
+                        //设置多语言滑块的默认值
+                        if (!partConfig[`slider_${item.id}`]) {
+                            this.$set(this.ticketConfig[config.type], `slider_${item.id}`, 50);
+                        }
+                        //给other添加slider多语言
+                        if (!this.ticketConfig.other?.[`slider_${item.id}`]) {
+                            this.$set(this.ticketConfig.other, `slider_${item.id}`, 50);
                         }
                     });
                 }
@@ -186,6 +194,7 @@ export default {
         this.$bus.$on('tagSliderChange', this.tagSliderChange);
         this.$bus.$on('tagCanvasStyle', this.tagCanvasStyle);
         this.$bus.$on('modifierInputBlur', this.modifierInputBlur);
+        this.$bus.$on('labelLanguageSelect', this.labelLanguageSelect);
     },
     mounted() {
         this.mutationObserver();
@@ -195,8 +204,22 @@ export default {
         this.$bus.$off('tagSliderChange', this.tagSliderChange);
         this.$bus.$off('tagCanvasStyle', this.tagCanvasStyle);
         this.$bus.$off('modifierInputBlur', this.modifierInputBlur);
+        this.$bus.$off('labelLanguageSelect', this.labelLanguageSelect);
     },
     methods: {
+        labelLanguageSelect(val) {
+            let sliderVal = 0;
+            if (this.curPart) {
+                sliderVal = this.ticketConfig[`${this.curPart.type}`][`slider_${val.id}`];
+            } else {
+                if (!this.ticketConfig?.other[`slider_${val.id}`]) {
+                    this.ticketConfig.other[`slider_${val.id}`] = 50;
+                }
+                sliderVal = this.ticketConfig?.other[`slider_${val.id}`] || 50;
+            }
+            //设置stylesConfig中的字号滑块
+            this.$bus.$emit('setStyleConfigLanguageSlider', sliderVal);
+        },
         //canvas的高度监听
         mutationObserver() {
             const targetElement = document.getElementById('label-canvas');
@@ -226,7 +249,7 @@ export default {
             const longestSampleList = languageIds.reduce((longest, current) => {
                 return current.sampleList.length > longest.sampleList.length ? current : longest;
             });
-            this.isLineShowList = longestSampleList.sampleList.map((item, index) => {
+            this.isLineShowList = longestSampleList?.sampleList.map((item, index) => {
                 let list = languageIds
                     .map((obj) => {
                         return obj.sampleList[index]?.langSampleName;
@@ -248,9 +271,9 @@ export default {
         },
         tagSliderChange(val) {
             if (this.curPart?.type) {
-                this.ticketConfig[this.curPart.type].slider_0 = val.sliderValue;
+                this.ticketConfig[this.curPart.type][`slider_${val.language.id}`] = val.sliderValue;
             } else {
-                this.ticketConfig.other.slider_all = val.sliderValue;
+                this.ticketConfig.other[`slider_${val.language.id}`] = val.sliderValue;
             }
             let changeVal = ((Number(val.sliderValue) - Number(val.oldSliderVal)) / 100 + 1).toFixed(2);
             if (val.language?.code === 'all') {
@@ -327,7 +350,6 @@ export default {
         },
         clickContainerElement() {
             this.curPart = null;
-
             this.$bus.$emit('setCurPart', this.ticketConfig.other);
             for (let type in this.ticketConfig) {
                 if (type === 'other') {

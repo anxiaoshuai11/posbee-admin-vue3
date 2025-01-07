@@ -1,9 +1,9 @@
 <template>
     <b-row class="d-flex pt-12">
-        <b-col lg="5" md="10" sm="12" class="d-flex justify-content-center" @click="$refs.Ticket.clickContainerElement()">
+        <b-col lg="5" md="12" sm="12" class="d-flex justify-content-center" @click="$refs.Ticket.clickContainerElement()">
             <Ticket ref="Ticket"></Ticket>
         </b-col>
-        <b-col lg="6" md="10" sm="12" class="bg-ffffff pt-12">
+        <b-col lg="6" md="12" sm="12" class="bg-ffffff pt-12">
             <div class="d-flex justify-content-between">
                 <div class="font-medium-4 font-weight-bolder">{{ $t('kitchenTicket') }}</div>
                 <div>

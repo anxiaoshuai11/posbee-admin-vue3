@@ -248,6 +248,8 @@ export const foregroundLogic = {
                 this.$store.commit('printer/SET_SLIDER_VALUE', this.curPart[`slider_${val.id}`]);
                 this.setDefaultSizeFun(this.curPart.type, this.curPart);
             } else {
+                let sliderVal = this.ticketConfig.other[`slider_${val.id}`] || 50;
+                this.$store.commit('printer/SET_SLIDER_VALUE', sliderVal);
                 for (let type in this.ticketConfig) {
                     if (type !== 'other') {
                         this.setDefaultSizeFun(type, this.ticketConfig[type]);
@@ -269,13 +271,14 @@ export const foregroundLogic = {
                     ...this.ticketConfig.meal,
                     type
                 };
+                this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig.meal[`slider_note_0`]);
                 return;
             }
 
             //需要处理多语言的模块
             this.curPart = this.ticketConfig[type];
 
-            this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig.meal[`slider_note_0`]);
+            this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig[type][`slider_${language.id}`]);
             this.oldSliderVal = this.curPart[`slider_${language.id}`];
             //设置行间距
             if (this.ticketConfig[type]) {
@@ -332,7 +335,7 @@ export const foregroundLogic = {
                 }
                 this.partSizeChange(val, changeVal);
             } else {
-                this.ticketConfig.other.slider_all = val;
+                this.ticketConfig.other[`slider_${this.language.id}`] = val;
                 for (let type in this.ticketConfig) {
                     if (type !== 'other') {
                         this.partSizeChange(val, changeVal, this.ticketConfig[type]);
@@ -348,8 +351,9 @@ export const foregroundLogic = {
         },
         clickContainerElement() {
             this.curPart = null;
-            this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig.other.slider_all);
-            this.oldSliderVal = this.ticketConfig.other.slider_all;
+            let sliderVal = this.ticketConfig.other[`slider_${this.language.id}`];
+            this.$store.commit('printer/SET_SLIDER_VALUE', sliderVal);
+            this.oldSliderVal = sliderVal;
             for (let type in this.ticketConfig) {
                 if (type !== 'other') {
                     this.setDefaultSizeFun(type, this.ticketConfig[type]);

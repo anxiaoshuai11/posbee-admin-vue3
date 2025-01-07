@@ -50,7 +50,7 @@
                                     v-model="deviceAppVersion"
                                     :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
                                     label="realDeviceName"
-                                    :options="deviceAppVersionOption"
+                                    :options="hasInnerPrintOption"
                                     :placeholder="$t('pleaseSelectCashRegisterDevice')"
                                     :clearable="true"
                                 />
@@ -148,6 +148,8 @@ export default {
             deviceAppVersionIds: [],
             //所在的收银设备列表
             deviceAppVersionOption: [],
+            //内置收银设备列表
+            hasInnerPrintOption: [],
             //内置
             deviceAppVersion: null
         };
@@ -202,6 +204,7 @@ export default {
                     }
                     return item;
                 });
+                this.hasInnerPrintOption = this.deviceAppVersionOption.filter((item) => item.hasInnerPrint === 1);
                 //如果绑定收银设备只有一台，则进行默认绑定
                 if (this.deviceAppVersionOption?.length === 1) {
                     this.deviceAppVersionIds.push(res[0].id);

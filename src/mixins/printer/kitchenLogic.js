@@ -127,7 +127,8 @@ export const kitchenLogic = {
             return this.selectLanguageList.map((item) => {
                 return {
                     ...item,
-                    specName: item.code === 'zh_hans' ? '咖啡冻' : 'coffee jelly'
+                    specName: item.code === 'zh_hans' ? '咖啡冻' : 'coffee jelly',
+                    specialRequirements: 'Special Request'
                 };
             });
         }
@@ -141,6 +142,25 @@ export const kitchenLogic = {
     },
     mounted() {
         this.$bus.$on('updateTicketConfig', (type, config) => {
+            if (type === 'meal') {
+                //Modifier样式1
+                if (config?.modifierStyles === 1) {
+                    //口味加料的字号大小要跟餐品一致
+                    for (let key in this.ticketConfig.meal) {
+                        if (key.includes('size_1_')) {
+                            this.$set(this.ticketConfig.meal, key, this.ticketConfig.meal.size_2_0);
+                        }
+                    }
+                } else if (config?.modifierStyles === 0) {
+                    //初始化口味加料的字号
+                    let mealOption = kitchenTicket().meal;
+                    for (let key in this.ticketConfig.meal) {
+                        if (key.includes('size_1_')) {
+                            this.$set(this.ticketConfig.meal, key, mealOption.size_1_0);
+                        }
+                    }
+                }
+            }
             for (let key in config) {
                 this.$set(this.ticketConfig[type], key, config[key]);
             }
@@ -252,10 +272,11 @@ export const kitchenLogic = {
         langSelectFun(val) {
             if (this.curPart) {
                 this.selectPartFun(this.curPart.type);
-                //设置滑块
                 this.$store.commit('printer/SET_SLIDER_VALUE', this.curPart[`slider_${val.id}`]);
                 this.setDefaultSizeFun(this.curPart.type, this.curPart);
             } else {
+                let sliderVal = this.ticketConfig.other[`slider_${val.id}`] || 50;
+                this.$store.commit('printer/SET_SLIDER_VALUE', sliderVal);
                 for (let type in this.ticketConfig) {
                     if (type !== 'other') {
                         this.setDefaultSizeFun(type, this.ticketConfig[type]);
@@ -277,13 +298,14 @@ export const kitchenLogic = {
                     ...this.ticketConfig.meal,
                     type
                 };
+                this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig.meal[`slider_note_0`]);
                 return;
             }
 
             //需要处理多语言的模块
             this.curPart = this.ticketConfig[type];
 
-            this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig.meal[`slider_note_0`]);
+            this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig[type][`slider_${language.id}`]);
             this.oldSliderVal = this.curPart[`slider_${language.id}`];
             //设置行间距
             if (this.ticketConfig[type]) {
@@ -348,7 +370,7 @@ export const kitchenLogic = {
                 }
                 this.partSizeChange(val, changeVal);
             } else {
-                this.ticketConfig.other.slider_all = val;
+                this.ticketConfig.other[`slider_${this.language.id}`] = val;
                 for (let type in this.ticketConfig) {
                     if (type !== 'other') {
                         this.partSizeChange(val, changeVal, this.ticketConfig[type]);
@@ -364,8 +386,9 @@ export const kitchenLogic = {
         },
         clickContainerElement() {
             this.curPart = null;
-            this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig.other.slider_all);
-            this.oldSliderVal = this.ticketConfig.other.slider_all;
+            let sliderVal = this.ticketConfig.other[`slider_${this.language.id}`];
+            this.$store.commit('printer/SET_SLIDER_VALUE', sliderVal);
+            this.oldSliderVal = sliderVal;
             for (let type in this.ticketConfig) {
                 if (type !== 'other') {
                     this.setDefaultSizeFun(type, this.ticketConfig[type]);

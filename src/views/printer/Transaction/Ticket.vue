@@ -2,9 +2,9 @@
     <div class="ticket" @click.stop>
         <vue-perfect-scrollbar :settings="{ maxScrollbarLength: 150 }" style="height: calc(100vh - 160px)">
             <div class="canvas cursor-pointer">
-                <div :style="`height: ${other.topBlank * 20}px`"></div>
+                <div :style="`height: ${(other.topBlank + 1) * 20}px`"></div>
                 <div class="canvas--merchant" :class="activeFun(merchant)" v-if="merchant.showPart" @click="selectPartFun('merchant')">
-                    <img class="canvas--merchant-logo" v-if="merchant.logo" :src="merchantDetail.logo" alt="" />
+                    <img class="canvas--merchant-logo" v-if="merchant.logo" :src="merchantLogo" alt="" />
                     <div class="canvas--merchant-name" :style="setFontSize(merchant.size_2_0, merchant)" v-show="merchant.name">
                         {{ merchantDetail.merchantName }}
                     </div>
@@ -114,20 +114,6 @@
                     </svg>
                 </div>
                 <div v-if="tranAmount.showPart" :class="activeFun(tranAmount)" @click="selectPartFun('tranAmount')">
-                    <div class="d-flex justify-content-between font-weight-bolder">
-                        <div v-if="defaultLangCode === 'zh_hans'">
-                            <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">总金额</span>
-                            <span v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
-                        </div>
-                        <div v-else>
-                            <span v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
-                            <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">总金额</span>
-                        </div>
-                        <div :style="setFontSize(tranAmount.size_1_0, tranAmount)">$50.00</div>
-                    </div>
-                    <svg v-if="tranAmount.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
-                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
-                    </svg>
                     <div v-if="tranAmount.showPart">
                         <div class="font-weight-bolder">
                             <div v-if="defaultLangCode === 'zh_hans'" class="d-flex">
@@ -164,8 +150,21 @@
                             </div>
                         </div>
                     </div>
+                    <svg v-if="tranAmount.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
+                        <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
+                    </svg>
+                    <div class="d-flex justify-content-between font-weight-bolder">
+                        <div v-if="defaultLangCode === 'zh_hans'">
+                            <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">总金额</span>
+                            <span v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
+                        </div>
+                        <div v-else>
+                            <span v-if="english || diy" :style="setFontSize(tranAmount[`size_1_${expense_diy_id}`], tranAmount)">Amount</span>
+                            <span v-if="zhHans" :style="setFontSize(tranAmount[`size_1_${zh_hans_id}`], tranAmount)">总金额</span>
+                        </div>
+                        <div :style="setFontSize(tranAmount.size_1_0, tranAmount)">$50.00</div>
+                    </div>
                 </div>
-                <div v-if="tipInfo.showPart">===================================================</div>
                 <svg v-if="!tipInfo.showPart" xmlns="http://www.w3.org/2000/svg" width="100%" height="2" viewBox="0 0 380 2" fill="none">
                     <path d="M0 1L380 0.999967" stroke="#999999" stroke-dasharray="4 4" />
                 </svg>
@@ -209,12 +208,12 @@
                             </div>
                         </div>
                     </div>
-                    <div class="w-100 d-flex justify-content-center mb-28" v-if="tipInfo.showPart">
+                </div>
+                <div v-if="signatureArea.showPart" :class="activeFun(signatureArea)" @click="selectPartFun('signatureArea')">
+                    <div class="w-100 d-flex justify-content-center mb-28">
                         <span class="font-weight-bolder mt-24">X:____________________________</span>
                     </div>
-                    <div class="w-100 text-center mb-28" :style="setFontSize(tipInfo.size_1_0, tipInfo)" v-if="tipInfo.showPart">
-                        I AGREE TO PAY THE ABOVE TOTAL AMOUNT ACCORDING TO CARD ISSUER AGREEMENT.
-                    </div>
+                    <div class="w-100 text-center mb-28" :style="setFontSize(signatureArea.size_1_0, signatureArea)">I AGREE TO PAY THE ABOVE TOTAL AMOUNT ACCORDING TO CARD ISSUER AGREEMENT.</div>
                 </div>
 
                 <div class="footer-wrp" :class="activeFun(footer)" @click="selectPartFun('footer')">
@@ -329,6 +328,12 @@ export default {
         tipInfo() {
             return this.ticketConfig.tipInfo;
         },
+        extraTip() {
+            return this.ticketConfig.extraTip;
+        },
+        signatureArea() {
+            return this.ticketConfig.signatureArea;
+        },
         enDiyLanguageList() {
             return this.ticketLanguage?.filter((item) => ['diy', 'en'].includes(item.code));
         },
@@ -361,6 +366,9 @@ export default {
         diy() {
             let obj = this.selectLanguageList.find((item) => item.code === 'diy');
             return Boolean(obj);
+        },
+        merchantLogo() {
+            return this.merchantDetail?.logo || require('@/assets/images/logo/ticket_merchant_default_logo.png');
         }
     },
     watch: {
@@ -369,8 +377,9 @@ export default {
                 if (newVal.ticketConfig) {
                     this.ticketConfig = JSON.parse(JSON.stringify(newVal.ticketConfig));
                     //全局的字号大小的滑块
-                    if (this.ticketConfig?.other?.slider_all) {
-                        this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig.other.slider_all);
+                    if (this.ticketConfig?.other) {
+                        let sliderVal = this.ticketConfig?.other?.slider_0 || this.ticketConfig?.other?.slider_all;
+                        this.$store.commit('printer/SET_SLIDER_VALUE', sliderVal);
                     }
                     this.setLangSizeFun();
                 }
@@ -504,7 +513,7 @@ export default {
                 }
                 this.partSizeChange(val, changeVal);
             } else {
-                this.ticketConfig.other.slider_all = val;
+                this.ticketConfig.other[`slider_${this.language.id}`] = val;
                 for (let type in this.ticketConfig) {
                     if (type !== 'other') {
                         this.partSizeChange(val, changeVal, this.ticketConfig[type]);
@@ -550,7 +559,7 @@ export default {
         },
         setLangSizeFun() {
             //需要多语言的模块
-            const LANGUAGE_LIST = ['order', 'tranAmount'];
+            const LANGUAGE_LIST = ['order', 'tranAmount', 'channel'];
             for (let key in this.ticketConfig) {
                 this.selectLanguageList.map((item) => {
                     if (key !== 'other' && !this.ticketConfig[key][`slider_${item.id}`]) {
@@ -560,16 +569,16 @@ export default {
                     if (LANGUAGE_LIST.includes(key)) {
                         //是否有size_1_0, 有的话就进行多语言处理
                         if (this.ticketConfig[key].size_1_0) {
-                            this.ticketConfig[key][`size_1_${item.id}`] = this.ticketConfig[key].size_1_0;
+                            this.$set(this.ticketConfig[key], `size_1_${item.id}`, this.ticketConfig[key].size_1_0);
                         }
                         if (this.ticketConfig[key].size_2_0) {
-                            this.ticketConfig[key][`size_2_${item.id}`] = this.ticketConfig[key].size_2_0;
+                            this.$set(this.ticketConfig[key], `size_2_${item.id}`, this.ticketConfig[key].size_2_0);
                         }
                         if (this.ticketConfig[key].default_size_1_0) {
-                            this.ticketConfig[key][`default_size_1_${item.id}`] = this.ticketConfig[key].default_size_1_0;
+                            this.$set(this.ticketConfig[key], `default_size_1_${item.id}`, this.ticketConfig[key].default_size_1_0);
                         }
                         if (this.ticketConfig[key].default_size_2_0) {
-                            this.ticketConfig[key][`default_size_2_${item.id}`] = this.ticketConfig[key].default_size_2_0;
+                            this.$set(this.ticketConfig[key], `default_size_2_${item.id}`, this.ticketConfig[key].default_size_2_0);
                         }
                     }
                 });
@@ -582,6 +591,8 @@ export default {
                 this.$store.commit('printer/SET_SLIDER_VALUE', this.curPart[`slider_${val.id}`]);
                 this.setDefaultSizeFun(this.curPart.type, this.curPart);
             } else {
+                let sliderVal = this.ticketConfig.other[`slider_${val.id}`] || 50;
+                this.$store.commit('printer/SET_SLIDER_VALUE', sliderVal);
                 for (let type in this.ticketConfig) {
                     if (type !== 'other') {
                         this.setDefaultSizeFun(type, this.ticketConfig[type]);
@@ -591,8 +602,9 @@ export default {
         },
         clickContainerElement() {
             this.curPart = null;
-            this.$store.commit('printer/SET_SLIDER_VALUE', this.ticketConfig.other.slider_all);
-            this.oldSliderVal = this.ticketConfig.other.slider_all;
+            let sliderVal = this.ticketConfig.other[`slider_${this.language.id}`];
+            this.$store.commit('printer/SET_SLIDER_VALUE', sliderVal);
+            this.oldSliderVal = sliderVal;
             for (let type in this.ticketConfig) {
                 if (type !== 'other') {
                     this.setDefaultSizeFun(type, this.ticketConfig[type]);

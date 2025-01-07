@@ -151,6 +151,7 @@ export default {
                     }
                     return;
                 }
+                Object.assign(this.$data, this.$options.data());
                 const { ticketConfig } = newVal;
                 if (ticketConfig.merchant) {
                     this.topBlank = this.blankOptions.find((item) => item.value === ticketConfig.merchant.topBlank);
