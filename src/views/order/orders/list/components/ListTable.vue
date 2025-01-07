@@ -420,6 +420,10 @@ export default {
             if (orderInfo.thirdChannelName) {
                 return orderInfo.thirdChannelName;
             }
+            // 组合支付特殊处理
+            if (orderInfo.payType == 11 && orderInfo.multiplePayType != 0) {
+                return this.selectDictLabel(options, orderInfo.multiplePayType);
+            }
             return this.selectDictLabel(options, orderInfo.payType);
         }
     }

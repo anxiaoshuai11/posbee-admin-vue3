@@ -49,6 +49,7 @@ export const orderAllStatus = {
                 { label: this.$t('money'), value: '&_&_Cash' },
                 { label: this.$t('free'), value: '&_&_Free' },
                 { label: this.$t('other'), value: '&_&_Other' },
+                { label: this.$t('multiplePay'), value: '&_&_Combination' },
                 { label: this.$t('giftCard'), value: '&_&_Gift_Card' }
             ],
             //支付方式

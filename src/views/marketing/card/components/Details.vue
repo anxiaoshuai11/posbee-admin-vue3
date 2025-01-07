@@ -386,6 +386,10 @@ export default {
             if (orderInfo.payType == 24 && orderInfo.paymentVOS) {
                 return orderInfo.paymentVOS[0].payMethodTitle;
             }
+            // 组合支付特殊处理
+            if (orderInfo.payType == 11 && orderInfo.multiplePayType != 0) {
+                return this.selectDictLabel(options, orderInfo.multiplePayType);
+            }
             return this.selectDictLabel(options, orderInfo.payType);
         },
         payMethod(item) {
