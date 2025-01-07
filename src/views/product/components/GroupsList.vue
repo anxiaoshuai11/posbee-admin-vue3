@@ -1,6 +1,6 @@
 <template>
     <div class="group">
-        <div>
+        <div style="height: calc(100% - 100px)">
             <transition name="group-fade" @after-leave="showSearch = true">
                 <div class="w-100 group-title d-flex justify-content-between" v-if="showGroup">
                     {{ $t('group') }}({{ groups.length }})
@@ -16,7 +16,7 @@
                         <b-input-group-prepend is-text>
                             <feather-icon icon="SearchIcon" size="20" style="color: #9a9a9a" />
                         </b-input-group-prepend>
-                        <b-form-input v-model="searchGroupName" :placeholder="$t('searchGroup')" />
+                        <b-form-input v-trim v-model="searchGroupName" :placeholder="$t('searchGroup')" />
                         <b-input-group-append is-text>
                             <feather-icon icon="XCircleIcon" size="20" class="cursor-pointer" @click="closeSearch" style="color: #9a9a9a" />
                         </b-input-group-append>
@@ -273,8 +273,9 @@ export default {
                 menuType: this.menuType,
                 merchantId: this.merchantDetail.merchantId
             };
-            const { name, description, menuId, channelList, pid } = await menu_others_detail(params);
+            const { name, description, menuId, channelList, pid, altName } = await menu_others_detail(params);
             this.groupInfo = { name, description, menuId, channelList, pid };
+            if (altName) this.groupInfo.altName = altName;
         },
         //打开添加一级分组框
         openFirstAddGroup(level, pid) {
@@ -412,7 +413,7 @@ export default {
 <style scoped lang="scss">
 .group {
     width: 240px;
-    height: 610px;
+    height: calc(100vh - 290px);
     border-right: 1px solid #e6e6e6;
     display: flex;
     flex-direction: column;
@@ -448,7 +449,7 @@ export default {
     }
     .scroll {
         overflow-y: auto;
-        height: 465px;
+        height: calc(100% - 40px);
     }
     ::-webkit-scrollbar {
         width: 5px; /* 设置滚动条的宽度 */

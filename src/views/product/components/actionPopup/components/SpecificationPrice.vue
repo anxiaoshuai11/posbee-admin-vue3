@@ -74,17 +74,26 @@
                         <template #cell(sort)="{}" v-if="sizeList.length > 1">
                             <feather-icon icon="ListIcon" size="24" class="cursor-pointer mr-12" />
                         </template>
+                        <!-- 商品规格名称 -->
                         <template v-slot:head(name)="data" v-if="sizeList.length > 1">
                             <span class="star">{{ data.label }}</span>
                         </template>
                         <template #cell(name)="{ item, index }" v-if="sizeList.length > 1">
                             <validation-provider #default="{ errors, invalid }" :name="$t('mealStrate') + index" :rules="{ required: true }">
-                                <b-form-input maxlength="50" v-model="item.name" :placeholder="$t('sizePlaceholder')" />
+                                <b-form-input v-trim maxlength="50" v-model="item.name" :placeholder="$t('sizePlaceholder')" />
                                 <div v-if="invalid && errors[0]" class="danger-box">
                                     <span class="danger-text">{{ langReplace($t('cannotEmpty'), $t('mealStrate')) }}</span>
                                 </div>
                             </validation-provider>
                         </template>
+                        <!-- Alt Name -->
+                        <template v-slot:head(altName)="data">
+                            <span class="star">{{ data.label + `（${firstLanguageName}）` }}</span>
+                        </template>
+                        <template #cell(altName)="{ item }">
+                            <b-form-input v-trim maxlength="50" v-model="item.altName" placeholder="Alt Name" />
+                        </template>
+                        <!-- 售价 -->
                         <template v-slot:head(price)="data">
                             <span class="star">{{ data.label }}</span>
                         </template>
@@ -98,9 +107,11 @@
                                 </div>
                             </validation-provider>
                         </template>
+                        <!-- 库存 -->
                         <template #cell(repertoryType)="{ item }">
                             <v-select v-model="item.repertoryTypeObj" class="w-lg-200 w-md-200 w-98" :options="repertoryOptions" :clearable="false" />
                         </template>
+                        <!-- 库存数量 -->
                         <template #cell(repertoryNum)="{ item }">
                             <b-form-input
                                 v-if="isLimitInventory(item.repertoryTypeObj)"
@@ -161,6 +172,7 @@ export default {
         this.defaultColumns = [
             { key: 'sort', label: '', thClass: 'custom-table-thead', tdClass: 'p-0' },
             { key: 'name', label: i18n.t('mealStrate'), thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' },
+            { key: 'altName', label: 'Alt Name', thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' },
             { key: 'price', label: i18n.t('cost'), thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' },
             { key: 'repertoryType', label: i18n.t('inventory'), thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' },
             { key: 'repertoryNum', label: '', thClass: 'custom-table-thead', tdClass: 'custom-table-error-td' },
@@ -190,7 +202,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail', 'firstLanguageName']),
         ...mapState('menuList', ['thirdPluChannels']),
         mealSpecificationList() {
             return this.weightVegetable ? this.unitList : this.sizeList;

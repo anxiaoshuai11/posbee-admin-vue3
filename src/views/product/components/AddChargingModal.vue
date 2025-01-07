@@ -6,7 +6,7 @@
                     <b-form-group :label="$t('chargeName')" class="w-100 p-0">
                         <b-row class="p-0 m-0">
                             <b-col lg="6" md="6" sm="12" class="p-0">
-                                <b-form-input v-model="keyword" @keydown.enter.native="searchFun" :placeholder="$t('placeholder.inputchargeName')" />
+                                <b-form-input v-trim v-model="keyword" @keydown.enter.native="searchFun" :placeholder="$t('placeholder.inputchargeName')" />
                             </b-col>
                             <b-col lg="6" md="6" sm="12" class="pl-16 pr-0">
                                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-34" @click="searchFun">{{ $t('query') }}</b-button>

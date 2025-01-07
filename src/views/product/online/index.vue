@@ -12,7 +12,7 @@
                     <b-input-group-prepend is-text>
                         <feather-icon icon="SearchIcon" size="16" style="color: #9a9a9a" />
                     </b-input-group-prepend>
-                    <b-form-input style="height: 40px" v-model="mealKeyword" :placeholder="$t('mealSearch')" @keyup.enter="searchMeal" />
+                    <b-form-input v-trim style="height: 40px" v-model="mealKeyword" :placeholder="$t('mealSearch')" @keyup.enter="searchMeal" />
                 </b-input-group>
                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="danger" class="ml-20" @click.stop="releaseFun">
                     <div>
@@ -214,7 +214,8 @@ export default {
         addMealFun() {
             if (this.$permissionIntercept(this.$route.name)) return;
             this.$store.commit('mealList/SET_ACTION_POPUP', {
-                visible: true
+                visible: true,
+                offline: false
             });
         },
         //发布更新

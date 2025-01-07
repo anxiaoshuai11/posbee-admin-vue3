@@ -147,7 +147,6 @@ export default {
         switchSpec: {
             //添加和假删的口味加料
             handler(newVal) {
-                console.log('switch');
                 if (newVal) {
                     this.tabIndex = this.oldTabIndex;
                 } else {
@@ -202,10 +201,17 @@ export default {
                     });
                 });
             }
-            const unchangedList = this.sortList.filter((oldObj) => selectedList.some((newObj) => oldObj.materialId === newObj.materialId));
+            const unchangedList = selectedList.filter((oldObj) => this.sortList.some((newObj) => oldObj.materialId === newObj.materialId));
             const newList = selectedList.filter((newObj) => !this.sortList.some((oldObj) => oldObj.materialId === newObj.materialId));
             this.sortList = unchangedList.concat(newList);
             this.sortList.map((item, index) => (item.sort = index + 1));
+            //更新所有口味加料表
+            this.useMaterialAssList.map((listItem) => {
+                listItem.materialList = listItem.materialList.map((item) => {
+                    const match = selectedList.find((newItem) => newItem.id === item.id);
+                    return match ? { ...item, ...match } : item;
+                });
+            });
         },
         //初始化排序方法
         initSort1(element) {

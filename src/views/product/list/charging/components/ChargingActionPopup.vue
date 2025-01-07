@@ -126,7 +126,6 @@ export default {
         processString(input) {
             // 使用正则表达式查找 'copy' 后面跟着的数字（如果存在）
             let match = input.match(/copy(\d+)?$/);
-            console.log(match);
             if (match) {
                 let numberAfterCopy = match[1]; // 获取匹配的数字部分
 
@@ -175,6 +174,7 @@ export default {
 
                 if (this.actionPopup.copy) {
                     assMaterialDTO = {
+                        altName: baseForm.altName,
                         //勾选的渠道ids
                         channelIds,
                         // 关联的餐品规格
@@ -188,6 +188,7 @@ export default {
                     };
                 } else {
                     assMaterialDTO = {
+                        altName: baseForm.altName,
                         //勾选的渠道ids
                         channelIds,
                         // 关联的餐品规格
@@ -220,7 +221,7 @@ export default {
                 .then((res) => {
                     showSubmitLoading(false);
                     //更新列表
-                    this.$bus.$emit('materialPageList');
+                    this.$emit('confirm');
                     this.$store.commit('chargingList/SET_ACTION_POPUP', {
                         visible: false
                     });
@@ -238,7 +239,7 @@ export default {
                 id: this.actionPopup.id
             })
                 .then((res) => {
-                    this.$bus.$emit('materialPageList');
+                    this.$emit('confirm');
                     this.cancelFun();
                     this.$message.success();
                     this.$store.commit('chargingList/ACTION_POPUP_IS_CLOSE', true);

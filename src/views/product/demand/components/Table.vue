@@ -4,6 +4,7 @@
             <el-table-column prop="indexs" :label="$t('index')" width="100"></el-table-column>
             <el-table-column prop="name" :label="$t('groupName')"></el-table-column>
             <el-table-column prop="optionName" :label="$t('demandName')"></el-table-column>
+            <el-table-column prop="altName" :label="$t('Alt Name') + `（${firstLanguageName}）`"></el-table-column>
             <el-table-column :label="$t('cost')" width="200">
                 <template slot-scope="scope">${{ scope.row.price }}</template>
             </el-table-column>
@@ -39,6 +40,7 @@ export default {
         this.tableColumns = [
             { key: 'check', label: '' },
             { key: 'name', label: this.$t('saleClass') },
+            { key: 'altName', label: this.$t('altName') },
             { key: 'description', label: this.$t('describle') },
             { key: 'createTime', label: this.$t('createdTime') },
             { key: 'actions', label: this.$t('actions') }
@@ -54,7 +56,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail', 'firstLanguageName']),
         ...mapState('demand', ['loading']),
         normalTable() {
             return this.TreeToObj(this.tableData);
@@ -120,6 +122,7 @@ export default {
                     array.push({
                         id: item.id,
                         name: item.name,
+                        altName: target.altName,
                         optionName: target.name,
                         price: target.price,
                         indexs: index + 1,
@@ -132,7 +135,7 @@ export default {
 
         // 默认接受四个值 { 当前行的值, 当前列的值, 行的下标, 列的下标 }
         objectSpanMethod({ row, column, rowIndex, columnIndex }) {
-            const columnList = [0, 1, 4];
+            const columnList = [0, 1, 5];
 
             for (let i in columnList) {
                 if (columnIndex === columnList[i]) {

@@ -19,6 +19,8 @@ export default {
         allCustomerObj: {},
         // 门店详情
         merchantDetail: {},
+        // 第一语言
+        firstLanguageName: '',
         // 功能开关权限
         switchPermission: {},
         //客户导入失败的数据
@@ -93,6 +95,9 @@ export default {
         },
         SET_MERCHANT_DETAIL(state, merchantDetail) {
             state.merchantDetail = merchantDetail;
+        },
+        SET_FIRST_LANGUAGE_NAME(state, firstLanguageName) {
+            state.firstLanguageName = firstLanguageName;
         },
         SET_SWITCH_PERMISSION(state, switchPermission) {
             state.switchPermission = switchPermission;

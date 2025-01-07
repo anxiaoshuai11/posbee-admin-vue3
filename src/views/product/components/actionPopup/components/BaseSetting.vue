@@ -14,7 +14,7 @@
                         </div>
                     </template>
                     <validation-provider #default="{ errors }" :name="$t('mealName')" rules="required">
-                        <b-form-input v-model="baseForm.name" maxlength="100" :placeholder="$t('mealNameRequire')" />
+                        <b-form-input v-trim v-model="baseForm.name" maxlength="100" :placeholder="$t('mealNameRequire')" />
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
                 </b-form-group>
@@ -35,12 +35,15 @@
                                 <span :class="optionClassFun(level)">{{ name }}</span>
                             </template>
                         </v-select>
-                        <!-- <b-button variant="outline-primary" class="resetBtn cancel-btn py-0 h-32 d-lg-flex d-none align-items-center text-nowrap" @click="$refs.groupModal.visible = true">
-                                <feather-icon icon="PlusIcon" size="16" />
-                                {{ $t("createdCategory") }}
-                            </b-button> -->
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
+                </b-form-group>
+            </b-col>
+        </b-row>
+        <b-row class="mt-20">
+            <b-col lg="6" md="12" sm="12">
+                <b-form-group :label="$t('Alt Name') + `（${firstLanguageName}）`">
+                    <b-form-input v-trim v-model="baseForm.altName" :placeholder="$t('Alt Name')" maxlength="100" />
                 </b-form-group>
             </b-col>
         </b-row>
@@ -65,7 +68,7 @@
 </template>
 
 <script>
-import { menu_create, meal_copy_name, menu_others_list } from '@/api/modules/product.js';
+import { menu_create } from '@/api/modules/product.js';
 import AddGroup from '@/views/product/components/AddGroup.vue';
 import { mapState } from 'vuex';
 export default {
@@ -87,7 +90,8 @@ export default {
                 menuId: null,
                 image: '',
                 description: '',
-                lunchHourEnable: 0
+                lunchHourEnable: 0,
+                altName: ''
             },
             fileList: [],
             cropperOptions: {
@@ -100,7 +104,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail', 'firstLanguageName']),
         ...mapState('menuList', ['groupsList', 'activeGroupId', 'menuType', 'activeMenuId', 'thirdPluChannels']),
         ...mapState('mealList', ['actionPopup'])
     },
@@ -136,7 +140,7 @@ export default {
             this.baseForm.image = newVal[0]?.url || '';
         },
         async initData(newVal) {
-            let { name, id, menuId, image, description, lunchHourEnable, pluId } = newVal;
+            let { name, id, menuId, image, description, lunchHourEnable, pluId, altName } = newVal;
             if (this.actionPopup.copy) {
                 // 匹配最后一个 "copy" 后的数字并加一
                 name = this.$copyMultipleTimes(name, 'copy');
@@ -147,7 +151,8 @@ export default {
                 pluId,
                 image,
                 description,
-                lunchHourEnable
+                lunchHourEnable,
+                altName
             };
             if (newVal.image) {
                 this.fileList = [
@@ -170,13 +175,6 @@ export default {
         },
         //获取菜单列表
         getMenuList() {
-            const params = {
-                merchantId: this.merchantDetail.merchantId,
-                menuType: 1, //1店内菜单 2店内菜单LH 3线上菜单 4线上LH
-                name: '',
-                mealName: ''
-            };
-            // let res = await menu_others_list(params)
             let res = JSON.parse(JSON.stringify(this.groupsList));
 
             res.push({
@@ -193,6 +191,7 @@ export default {
                 menuType: this.menuType, //1店内菜单 2店内菜单LH 3线上菜单 4线上LH
                 name: obj.name,
                 description: obj.description,
+                altName: obj.altName,
                 level: 1,
                 pid: this.activeMenuId
             };

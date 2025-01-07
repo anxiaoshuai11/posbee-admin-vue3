@@ -27,6 +27,15 @@ export function language_list(merchantId) {
     });
 }
 
+// 第一语言详情
+export function getFirstLanguageDetail(params) {
+    return request({
+        url: 'language/merchant/first',
+        method: 'get',
+        params
+    });
+}
+
 // 管理语言  --删除商家语言
 export function language_remove(data) {
     return request({

@@ -6,10 +6,13 @@
                 <b-form-group class="form-group-required" :label="groupTitle">
                     <validation-provider #default="{ errors }" :name="groupTitle" vid="classification" rules="required">
                         <b-input-group :class="errors.length > 0 ? 'is-invalid' : null">
-                            <b-form-input v-model="form.name" :placeholder="$t('menuGroupNameRequire')" maxlength="100" />
+                            <b-form-input v-trim v-model="form.name" :placeholder="$t('menuGroupNameRequire')" maxlength="100" />
                         </b-input-group>
                         <small class="text-danger">{{ errors[0] }}</small>
                     </validation-provider>
+                </b-form-group>
+                <b-form-group :label="$t('Alt Name') + `（${firstLanguageName}）`" v-if="menuType === 1">
+                    <b-form-input v-trim v-model="form.altName" :placeholder="$t('Alt Name')" maxlength="100" />
                 </b-form-group>
                 <div class="cursor-pointer" @click="showDescription = !showDescription" style="color: #696aff; padding-bottom: 16px">
                     <feather-icon icon="Edit3Icon" size="16" />
@@ -94,7 +97,7 @@ export default {
     },
     computed: {
         ...mapState('app', ['third']),
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail', 'firstLanguageName']),
         ...mapState('menuList', ['menuType', 'parentGroupName', 'activeMenuId']),
         //勾选的渠道ids，用于表单提交
         channelIds() {
@@ -175,9 +178,11 @@ export default {
             this.$refs.form.validate().then((success) => {
                 if (!success) return;
                 showSubmitLoading(true);
+
                 if (this.menuType === 1) {
                     this.form.assMealMenu = {
-                        channelIds: this.channelIds
+                        channelIds: this.channelIds,
+                        altName: this.form.altName
                     };
                 }
                 //判断新建和编辑

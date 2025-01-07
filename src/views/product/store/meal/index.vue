@@ -56,7 +56,7 @@ export default {
 
 <style scoped lang="scss">
 .meal {
-    width: calc(100% - 240px);
+    width: calc(100% - 280px);
     margin: 0 24px 0 40px;
 
     &-group-title {

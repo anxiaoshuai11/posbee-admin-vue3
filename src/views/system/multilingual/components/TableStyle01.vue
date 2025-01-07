@@ -30,7 +30,7 @@
                     <template v-for="(header, index) in tableColumns">
                         <td v-if="header.name !== $t('defalutContent')">
                             <validation-provider #default="{ errors, invalid }" name="field" :vid="item[header.id]" rules="max:100">
-                                <b-form-input class="widthandBreak" v-model="item[header.id]" @blur="onKeyup(item, header, invalid, 1)"></b-form-input>
+                                <b-form-input class="widthandBreak" v-trim v-model="item[header.id]" @blur="onKeyup(item, header, invalid, 1)"></b-form-input>
                                 <small class="text-danger">{{ errors[0] }}</small>
                             </validation-provider>
                         </td>

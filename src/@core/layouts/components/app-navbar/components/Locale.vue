@@ -13,7 +13,7 @@
 
 <script>
 import { BNavItemDropdown, BDropdownItem } from 'bootstrap-vue';
-import { language_list } from '@/api/modules/language';
+import { language_list, getFirstLanguageDetail } from '@/api/modules/language';
 import { mapState } from 'vuex';
 
 export default {
@@ -54,6 +54,10 @@ export default {
                     if (obj) {
                         item.id = obj.id;
                     }
+                });
+                getFirstLanguageDetail({ merchantId: this.userInfo.merchantId }).then((res) => {
+                    const { name } = res;
+                    this.$store.commit('user/SET_FIRST_LANGUAGE_NAME', name);
                 });
             });
         }
