@@ -135,7 +135,8 @@ export default {
                 this.font = fontOption.find((item) => item.value === newVal.ticketConfig.other.font);
                 this.price0 = hideMealPriceOption.find((item) => item.value === newVal.ticketConfig.other.showMealPrice0);
             },
-            deep: true
+            deep: true,
+            immediate: true
         }
     },
     mounted() {
