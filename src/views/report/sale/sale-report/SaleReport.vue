@@ -81,7 +81,7 @@
 <script>
 import { shortcuts, reportOption, tapOptions } from '../../option';
 import MenuTab from './components/MenuTab.vue';
-import { formatAMPM, timeCount, getDateTimeZone, noZoneFormatAMPM, timeStamp } from '@/utils/time';
+import { timeCount, getDateTimeZone, noZoneFormatAMPM, timeStamp } from '@/utils/time';
 import { mapState, mapGetters } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import {
@@ -174,7 +174,6 @@ export default {
         }
     },
     methods: {
-        formatAMPM,
         noZoneFormatAMPM,
         getSelectArr(arr) {
             this.showTableArr = arr;

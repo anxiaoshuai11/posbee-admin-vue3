@@ -134,7 +134,7 @@ import MenusList from '@/views/product/components/MenusList.vue';
 import GroupsList from '@/views/product/components/GroupsList.vue';
 import MenuMeals from '@/views/product/store/meal/index.vue';
 import { langReplace } from '@/utils/tools';
-import { formatAMPM, noZoneFormatAMPM } from '@/utils/time';
+import { noZoneFormatAMPM } from '@/utils/time';
 import ImportExportPopup from '@/views/product/components/ImportExportPopup/index.vue';
 import SelectMealModal from '@/views/product/components/SelectMealModal.vue';
 import { mapState } from 'vuex';
@@ -342,8 +342,8 @@ export default {
                     .join('、');
                 const daysCount = dates.length;
                 if (daysCount) {
-                    const startTimeText = noZoneFormatAMPM(dates[0].startTime, 'hh:mmAM/PM');
-                    const endTimeText = noZoneFormatAMPM(dates[0].endTime, 'hh:mmAM/PM');
+                    const startTimeText = noZoneFormatAMPM(dates[0].startTime, 'hh:mm AM/PM');
+                    const endTimeText = noZoneFormatAMPM(dates[0].endTime, 'hh:mm AM/PM');
                     if (daysCount === 7) {
                         arr.push(`${this.$t('everyDay')} ${startTimeText} ~ ${endTimeText}`);
                     } else {

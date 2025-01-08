@@ -20,7 +20,7 @@
 import { BAvatar, BBadge } from 'bootstrap-vue';
 import { formatDateToMonthShort } from '@core/utils/filter';
 import useChat from './useChat';
-import { isToday, formatAMPM } from '@/utils/time';
+import { isToday } from '@/utils/time';
 
 export default {
     components: {
@@ -58,11 +58,11 @@ export default {
             const date = typeof timestr === 'number' ? timestr : new Date(timestr.replace(/-/g, '/')).getTime();
             //是否是今天
             if (isToday(timestr)) {
-                return formatAMPM(date, 'hh:mm AM/PM');
+                return Date.intlDateTimeFormat({ timestamp: date, format: 'hh:mm a' });
             } else if (new Date().getFullYear() === new Date(date).getFullYear()) {
-                return formatAMPM(date, 'MM/dd');
+                return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/dd' });
             } else {
-                return formatAMPM(date, 'MM/dd/yyyy');
+                return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/dd/yyyy' });
             }
             // const { timeZone } = this.$store.state.user
             // return new Intl.DateTimeFormat('en-US', {

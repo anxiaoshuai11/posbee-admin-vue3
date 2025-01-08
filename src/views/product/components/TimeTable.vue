@@ -12,7 +12,9 @@
             <b-tr v-for="(item, index) in table" :key="index">
                 <b-th rowspan="999" v-if="item.dateOfWeek === 'day' && index === 0">{{ $t('everyDay') }}</b-th>
                 <b-th :rowspan="item.rowspan || 1" v-if="showWeekFun(item)">{{ item.title }}</b-th>
-                <b-td v-show="item.status === 1">{{ item.startTime | formatAMPM('hh:mm AM/PM') }} - {{ item.endTime | formatAMPM('hh:mm AM/PM') }}</b-td>
+                <b-td v-show="item.status === 1">
+                    {{ Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'hh:mm a' }) }} - {{ Date.intlDateTimeFormat({ timestamp: item.endTime, format: 'hh:mm a' }) }}
+                </b-td>
                 <b-td v-show="item.status === 0">{{ $t('duringRest') }}</b-td>
                 <b-td v-if="showPrice">{{ `$ ${Number(item.price)}` }}</b-td>
                 <b-th rowspan="999" v-if="index === 0">
@@ -27,8 +29,6 @@
 </template>
 
 <script>
-import { formatAMPM } from '@/utils/time';
-
 export default {
     props: {
         tableData: {
@@ -39,9 +39,6 @@ export default {
             type: Boolean,
             default: true
         }
-    },
-    filters: {
-        formatAMPM
     },
     data() {
         return {

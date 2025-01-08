@@ -67,7 +67,7 @@
                 </template>
                 <template #cell(createTime)="{ item }">
                     <div class="ws-noWrp">
-                        <div class="color333 ws-noWrp">{{ item.createTime | formatAMPM }}</div>
+                        <div class="color333 ws-noWrp">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
                     </div>
                 </template>
                 <template #cell(actions)="{ item }">
@@ -102,15 +102,11 @@ import { material_page, material_remove } from '@/api/modules/product';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import UsageModal from '@/views/product/components/UsageModal.vue';
-import { formatAMPM } from '@/utils/time';
 
 export default {
     name: 'Charging',
     components: { UsageModal, ChargingActionPopup },
     mixins: [tableCheck],
-    filters: {
-        formatAMPM
-    },
     data() {
         this.tableColumns = [
             { key: 'check', label: '' },

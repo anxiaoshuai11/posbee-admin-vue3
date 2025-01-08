@@ -49,7 +49,7 @@
                 </b-col>
                 <b-col cols="12" v-if="formData.orderStatus === 9">
                     <b-form-group :label="$t('cancellationTime')" :label-cols-md="colsMd">
-                        <div class="mt-half" v-if="cancelDetail">{{ cancelDetail.createTime | formatAMPM() }}</div>
+                        <div class="mt-half" v-if="cancelDetail">{{ Date.intlDateTimeFormat({ timestamp: cancelDetail.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
                     </b-form-group>
                 </b-col>
                 <b-col cols="12">
@@ -65,7 +65,7 @@
                                 <div id="popover-time" class="popover-icon ml-8"></div>
                             </b-input-group-prepend>
                             <div class="mt-half" v-if="formData.estimatesTime">
-                                {{ formData.estimatesTime | formatAMPM() }}
+                                {{ Date.intlDateTimeFormat({ timestamp: formData.estimatesTime, format: 'MM/dd/yyyy hh:mm a' }) }}
                             </div>
                         </b-input-group>
                     </b-form-group>
@@ -100,7 +100,9 @@
                         <div>
                             <div class="mt-half">{{ formData.thirdOrderCourier.username ? formData.thirdOrderCourier.username : '-' }}</div>
                             <div class="mt-half">{{ formData.thirdOrderCourier.mobile ? formData.thirdOrderCourier.mobile : '-' }}</div>
-                            <div class="mt-half">{{ formData.thirdOrderCourier.arrivedTime ? formatAMPM(formData.thirdOrderCourier.arrivedTime) : '-' }}</div>
+                            <div class="mt-half">
+                                {{ formData.thirdOrderCourier.arrivedTime ? Date.intlDateTimeFormat({ timestamp: formData.thirdOrderCourier.arrivedTime, format: 'MM/dd/yyyy hh:mm a' }) : '-' }}
+                            </div>
                             <div class="mt-half">{{ formData.thirdOrderCourier.status ? getDeliverlyStatus(formData.thirdOrderCourier.status) : '-' }}</div>
                         </div>
                     </b-form-group>
@@ -112,7 +114,7 @@
                                 <div id="popover-time" class="popover-icon ml-8"></div>
                             </b-input-group-prepend>
                             <div class="mt-half" v-if="formData.estimatesTime">
-                                {{ formData.estimatesTime | formatAMPM() }}
+                                {{ Date.intlDateTimeFormat({ timestamp: formData.estimatesTime, format: 'MM/dd/yyyy hh:mm a' }) }}
                             </div>
                         </b-input-group>
                     </b-form-group>
@@ -132,7 +134,7 @@
                 </b-col>
                 <b-col cols="12">
                     <b-form-group :label="$t('timeofOrder')" :label-cols-md="colsMd">
-                        <div class="mt-half">{{ formData.createTime | formatAMPM() }}</div>
+                        <div class="mt-half">{{ Date.intlDateTimeFormat({ timestamp: formData.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
                     </b-form-group>
                 </b-col>
             </b-row>
@@ -274,7 +276,7 @@
                     </b-col>
                     <b-col cols="12">
                         <b-form-group :label="$t('creatTime')" :label-cols-md="colsMd">
-                            <div class="mt-half">{{ refundVo.createTime | formatAMPM() }}</div>
+                            <div class="mt-half">{{ Date.intlDateTimeFormat({ timestamp: refundVo.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
                         </b-form-group>
                     </b-col>
                     <b-col cols="12">
@@ -303,13 +305,12 @@
         </div>
 
         <b-popover target="popover-time" triggers="hover" placement="top">
-            <span>{{ $t('originalTime') }}{{ formData.oldEstimatesTime | formatAMPM() }}</span>
+            <span>{{ $t('originalTime') }}{{ Date.intlDateTimeFormat({ timestamp: formData.oldEstimatesTime, format: 'MM/dd/yyyy hh:mm a' }) }}</span>
         </b-popover>
     </div>
 </template>
 <script>
 import { orderAllStatus } from '@/mixins/orderStatus';
-import { formatAMPM } from '@/utils/time';
 
 export default {
     props: {
@@ -334,9 +335,6 @@ export default {
     data() {
         return {};
     },
-    filters: {
-        formatAMPM
-    },
     methods: {
         smallAmount(formData) {
             let price = Number(formData.mealAmount) + Number(formData.modifierAmount);
@@ -356,7 +354,6 @@ export default {
         sum(arr) {
             return eval(arr.join('+'));
         },
-        formatAMPM,
         getDeliverlyStatus(status) {
             return {
                 1: this.$t('deliveryMsg1'),

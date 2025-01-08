@@ -8,7 +8,9 @@
                         <div class="mealName">{{ resultData.optionName }} ({{ resultData.groupName }})</div>
                         <div class="timeDay color999 py-12">
                             {{ mealType }}
-                            {{ formatAMPM(tasteDetail.startTime, 'yyyy/MM/dd hh:mm AM/PM') }}-{{ formatAMPM(tasteDetail.endTime, 'yyyy/MM/dd hh:mm AM/PM') }}
+                            {{ Date.intlDateTimeFormat({ timestamp: tasteDetail.startTime, format: 'yyyy/MM/dd hh:mm a' }) }}-{{
+                                Date.intlDateTimeFormat({ timestamp: tasteDetail.endTime, format: 'yyyy/MM/dd hh:mm a' })
+                            }}
                         </div>
                         <div class="price">
                             <TextPopoverTips :label="`$${Number(this.resultData.currentPrice / 100).toFixed(2)}`" value="currentPriceTaste" text-tips="newCostTips" />
@@ -31,7 +33,7 @@
                         {{ data.index + 1 }}
                     </template>
                     <template #cell(createTime)="{ item }">
-                        {{ formatAMPM(item.createTime, 'yyyy/MM/dd hh:mm AM/PM') }}
+                        {{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'yyyy/MM/dd hh:mm a' }) }}
                     </template>
                     <template v-slot:head(unitPrice)="data">
                         <TextPopoverTips :label="data.label" value="tasteUnitPriceTips" text-tips="tasteUnitPriceTips" />
@@ -71,7 +73,6 @@
 import { mapState } from 'vuex';
 import { export_report_taste_info, report_taste_info } from '@/api/modules/report';
 import { exportFileFun } from '@/utils/export';
-import { formatAMPM } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
 
@@ -127,7 +128,6 @@ export default {
     },
     mixins: [orderAllStatus],
     methods: {
-        formatAMPM,
         cancelFun() {
             this.$store.commit('report/SET_TASTE_DETAIL', {
                 visible: false

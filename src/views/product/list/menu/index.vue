@@ -51,7 +51,6 @@
 <script>
 import { menu_page, menu_remove, menu_parents, menu_sort } from '@/api/modules/product';
 import { mapState } from 'vuex';
-import { formatAMPM } from '@/utils/time';
 import { tableCheck } from '@/mixins/tableCheck';
 
 export default {
@@ -139,7 +138,7 @@ export default {
                 this.totalRows = res.total;
                 this.tableData =
                     res?.list.map((item) => {
-                        item.createTime = formatAMPM(item.createTime);
+                        item.createTime = Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' });
                         return item;
                     }) || [];
             });

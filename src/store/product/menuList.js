@@ -20,7 +20,6 @@ export function addProps(data, level) {
 }
 
 import { menu_others_list, menu_list, menu_detail, menu_setting_detail, publish_updates_detail } from '@/api/modules/product';
-import { formatAMPM } from '@/utils/time';
 import $store from '../index.js';
 export default {
     namespaced: true,
@@ -233,7 +232,7 @@ export default {
                 const res = await publish_updates_detail($store.state.user.merchantDetail.merchantId);
                 if (res) {
                     if (res.publishTime) {
-                        commit('SET_PUBLISH_TIME', formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM'));
+                        commit('SET_PUBLISH_TIME', Date.intlDateTimeFormat({ timestamp: res.publishTime, format: 'MM/dd hh:mm a' }));
                     } else {
                         commit('SET_PUBLISH_TIME', '');
                     }

@@ -36,7 +36,7 @@
                 </template>
                 <template #cell(createTime)="{ item }">
                     <div class="ws-noWrp">
-                        <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+                        <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
                     </div>
                 </template>
                 <!-- Column: Actions -->
@@ -54,7 +54,6 @@
 <script>
 import AddModal from './components/Add.vue';
 import { customer_list, customer_black_add, customer_black_update, customer_black_delete } from '@/api/modules/customer';
-import { formatAMPM } from '@/utils/time';
 import { tableCheck } from '@/mixins/tableCheck';
 import { mapState } from 'vuex';
 export default {
@@ -83,9 +82,6 @@ export default {
             },
             totalRows: 0
         };
-    },
-    filters: {
-        formatAMPM
     },
     computed: {
         ...mapState('user', ['userInfo', 'merchantList'])

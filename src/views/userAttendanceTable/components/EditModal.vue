@@ -78,7 +78,7 @@
 </template>
 
 <script>
-import { getDateTimeZone, formatAMPM, isToday } from '@/utils/time';
+import { getDateTimeZone, isToday } from '@/utils/time';
 export default {
     props: {
         item: {
@@ -100,11 +100,11 @@ export default {
                 if (newVal) {
                     const copyItem = JSON.parse(JSON.stringify(this.item));
                     copyItem.clockTimeListVOS.map((item) => {
-                        item.clockInTime = formatAMPM(item.clockInTime);
+                        item.clockInTime = Date.intlDateTimeFormat({ timestamp: item.clockInTime, format: 'MM/dd/yyyy hh:mm a' });
                         if (!item.clockOutTime || item.clockType === 3) {
                             item.clockOutTime = null;
                         } else {
-                            item.clockOutTime = formatAMPM(item.clockOutTime);
+                            item.clockOutTime = Date.intlDateTimeFormat({ timestamp: item.clockOutTime, format: 'MM/dd/yyyy hh:mm a' });
                         }
                     });
                     this.form = copyItem;

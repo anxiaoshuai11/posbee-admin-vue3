@@ -5,7 +5,7 @@
  *@param:
  */
 
-import { formatAMPM } from '@/utils/time';
+import { intlDateTimeFormat } from '@/utils/time';
 
 export const businessText = {
     data() {
@@ -46,11 +46,11 @@ export const businessText = {
             let timeList = [];
             let business = '';
             businessTime.map((obj, index) => {
-                let time = formatAMPM(obj.startTime, 'hh:mm:ss am/pm', this.curTimeZone);
+                let time = intlDateTimeFormat({ timestamp: obj.startTime, format: 'hh:mm:ss a', zone: this.curTimeZone });
                 if (index === businessTime.length - 1) {
-                    business = `${business} ${time} - ${formatAMPM(obj.endTime, 'hh:mm:ss am/pm', this.curTimeZone)}`;
+                    business = `${business} ${time} - ${intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}`;
                 } else {
-                    business = `${business} ${time} - ${formatAMPM(obj.endTime, 'hh:mm:ss am/pm', this.curTimeZone)} /`;
+                    business = `${business} ${time} - ${intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })} /`;
                 }
             });
             this.weekArr.map((item) => {
@@ -80,11 +80,11 @@ export const businessText = {
                 } else {
                     //正常营业
                     businessTimeList[key].map((obj, index) => {
-                        let time = formatAMPM(obj.startTime, 'hh:mm:ss am/pm', this.curTimeZone);
+                        let time = intlDateTimeFormat({ timestamp: obj.startTime, format: 'hh:mm:ss a', zone: this.curTimeZone });
                         if (index === businessTimeList[key].length - 1) {
-                            business = `${business} ${time} - ${formatAMPM(obj.endTime, 'hh:mm:ss am/pm', this.curTimeZone)}`;
+                            business = `${business} ${time} - ${intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}`;
                         } else {
-                            business = `${business} ${time} - ${formatAMPM(obj.endTime, 'hh:mm:ss am/pm', this.curTimeZone)}/`;
+                            business = `${business} ${time} - ${intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm:ss a', zone: this.curTimeZone })}/`;
                         }
                     });
                     timeList.push({

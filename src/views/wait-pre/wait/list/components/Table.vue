@@ -33,8 +33,8 @@
             </template>
             <template #cell(createTime)="{ item }">
                 <div class="ws-noWrp">
-                    <div class="color333">{{ setCreatTime(item).hhss }}</div>
-                    <div class="color999">{{ setCreatTime(item).year }}</div>
+                    <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'hh:mm:ss a' }) }}</div>
+                    <div class="color999">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'yyyy-MM-dd' }) }}</div>
                 </div>
             </template>
             <!-- <template #cell(waitTime)="{item}">
@@ -76,7 +76,7 @@ import ArrivalModal from './ArrivalModal';
 import EstimatedTimeModal from './EstimatedTimeModal';
 import ActionDropdown from './ActionDropdown';
 import { mapState } from 'vuex';
-import { formatAMPM, dateFormate, formatSeconds } from '@/utils/time';
+import { dateFormate, formatSeconds } from '@/utils/time';
 import { update_wait_status, update_wait_remark } from '@/api/modules/wait';
 
 export default {
@@ -233,12 +233,6 @@ export default {
                 return '';
             }
             return `${item.ticketNum || '-'} (${item.customerNum || '-'})`;
-        },
-        setCreatTime(item) {
-            return {
-                hhss: formatAMPM(item.createTime, 'hh:mm:ss am/pm'),
-                year: formatAMPM(item.createTime, 'yyyy-MM-dd')
-            };
         },
         startTimeReduceFun(item) {
             let obj = {

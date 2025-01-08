@@ -70,7 +70,7 @@
                 </template>
                 <template #cell(createTime)="{ item }">
                     <div class="ws-noWrp">
-                        <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+                        <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
                     </div>
                 </template>
 
@@ -102,7 +102,6 @@
 <script>
 import EditTaxModal from './components/EditTaxModal';
 import EditDescriptionModal from './components/EditDescriptionModal';
-import { formatAMPM } from '@/utils/time';
 import { tableCheck } from '@/mixins/tableCheck';
 import UsageModal from '../../components/UsageModal';
 import { mapState } from 'vuex';
@@ -115,9 +114,6 @@ export default {
         EditDescriptionModal
     },
     mixins: [tableCheck],
-    filters: {
-        formatAMPM
-    },
     data() {
         this.strategyOption = [
             { label: this.$t('allOptions'), value: 0 },

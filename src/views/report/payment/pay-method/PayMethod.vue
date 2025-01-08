@@ -77,7 +77,7 @@
 
 <script>
 import { shortcuts, reportOption } from '../../option';
-import { formatAMPM, timeCount, getDateTimeZone, noZoneFormatAMPM } from '@/utils/time';
+import { timeCount, getDateTimeZone, noZoneFormatAMPM } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
@@ -141,7 +141,6 @@ export default {
         };
     },
     methods: {
-        formatAMPM,
         noZoneFormatAMPM,
         resetSearchBtn() {
             this.searchParams = {

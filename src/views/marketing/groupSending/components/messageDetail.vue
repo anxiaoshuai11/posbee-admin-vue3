@@ -22,7 +22,7 @@
                     <template slot="label">
                         {{ $t('creatTime') }}
                     </template>
-                    {{ formatTime(msgDetail.createTime) }}
+                    {{ Date.intlDateTimeFormat({ timestamp: msgDetail.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">
@@ -34,7 +34,7 @@
                     <template slot="label">
                         {{ $t('sendTime') }}
                     </template>
-                    {{ formatTime(msgDetail.sendTime) }}
+                    {{ Date.intlDateTimeFormat({ timestamp: msgDetail.sendTime, format: 'MM/dd/yyyy hh:mm a' }) }}
                 </el-descriptions-item>
                 <el-descriptions-item>
                     <template slot="label">
@@ -57,7 +57,7 @@
                         <el-popconfirm :title="$t('是否进行失败补发')">
                             <el-button type="text"  slot="reference">{{$t('failedPart')}}</el-button>
                         </el-popconfirm>
-                        
+
                     </div>
                 </el-descriptions-item> -->
             </el-descriptions>
@@ -66,7 +66,6 @@
 </template>
 <script>
 import { mapState } from 'vuex';
-import { formatAMPM } from '@/utils/time';
 import { get_member_ship_Scope } from '@/api/modules/message';
 export default {
     computed: {
@@ -75,8 +74,7 @@ export default {
     },
     data() {
         return {
-            total: 0,
-            formatTime: formatAMPM
+            total: 0
         };
     },
     created() {

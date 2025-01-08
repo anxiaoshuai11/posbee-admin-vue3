@@ -197,7 +197,7 @@ import { getCustomerList, user_export } from '@/api/modules/customer';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import { tableCheck } from '@/mixins/tableCheck';
-import { formatAMPM, getDateTimeZone } from '@/utils/time';
+import { getDateTimeZone } from '@/utils/time';
 
 export default {
     name: 'apps-users-list',
@@ -392,19 +392,7 @@ export default {
         utc2currTime(timestr) {
             if (!timestr) return '';
             const date = typeof timestr === 'number' ? timestr : Date(timestr.replace(/-/g, '/')).getTime();
-            return formatAMPM(date, 'MM/dd/yyyy hh:mm AM/PM');
-            // return (timestr) => {
-            //     if (!timestr) return ''
-            //     const date =
-            //         typeof timestr === 'number'
-            //             ? timestr
-            //             : new Date(timestr.replace(/-/g, '/')).getTime()
-            //     const { timeZone } = this.$store.state.user
-            //     return new Intl.DateTimeFormat('en-US', {
-            //         dateStyle: 'short',
-            //         timeStyle: 'short',
-            //     }).format(new Date(date + timeZone * 60 * 60 * 1000))
-            // }
+            return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/dd/yyyy hh:mm a' });
         },
         getCustomerList() {
             getCustomerList({
@@ -472,7 +460,7 @@ export default {
             return item.sex ? (item.sex == 1 ? this.$t('maleAbbreviation') : item.sex == 2 ? this.$t('femaleAbbreviation') : '') : '';
         },
         birthdayFormat(item) {
-            return formatAMPM(item.birthday, 'MM/dd/yyyy');
+            return Date.intlDateTimeFormat({ timestamp: item.birthday, format: 'MM/dd/yyyy' });
         },
         toDetail(item) {
             this.$store.commit('menu/PUSH_KEEP_ALIVE_LIST', 'apps-users-list');

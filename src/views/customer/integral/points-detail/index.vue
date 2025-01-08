@@ -73,7 +73,7 @@
             </template>
             <template #cell(createTime)="{ item }">
                 <div class="ws-noWrp">
-                    <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+                    <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
                 </div>
             </template>
             <template #cell(earnType)="{ item }">
@@ -105,7 +105,7 @@ import vSelect from 'vue-select';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { point_merchant_list } from '@/api/modules/customer';
-import { formatAMPM } from '@/utils/time';
+
 export default {
     components: {
         vSelect
@@ -160,9 +160,6 @@ export default {
                 { label: this.$t('pos_deductionPointsIncrease'), value: 11 }
             ]
         };
-    },
-    filters: {
-        formatAMPM
     },
     computed: {
         ...mapState('user', ['userInfo']),

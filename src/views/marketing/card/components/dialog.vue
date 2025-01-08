@@ -126,7 +126,7 @@
 <script>
 import { giftDetail, giftPayPage, giftTransactionPage } from '@/api/modules/giftCard.js';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
-import { formatAMPM, getDateTimeZone } from '@/utils/time';
+import { getDateTimeZone } from '@/utils/time';
 import DetailModal from './DetailModal.vue';
 import POSDetailModal from './posDetailModal.vue';
 export default {
@@ -202,7 +202,7 @@ export default {
             });
         },
         formatTime(time) {
-            return formatAMPM(time, 'hh:mm AM/PM MM/dd/yyyy');
+            return Date.intlDateTimeFormat({ timestamp: time, format: 'hh:mm a MM/dd/yyyy' });
         },
         //获取充值列表
         getPayPage(id) {

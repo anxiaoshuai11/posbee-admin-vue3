@@ -54,7 +54,7 @@
 </template>
 
 <script>
-import { noZoneDateFormate, formatAMPM } from '@/utils/time';
+import { noZoneDateFormate } from '@/utils/time';
 
 export default {
     name: 'timePicker',

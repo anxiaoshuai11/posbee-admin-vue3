@@ -102,14 +102,10 @@
 </template>
 
 <script>
-import { formatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
 import { labelTicket } from '@/dictionary/template/labelTicket';
 
 export default {
-    filters: {
-        formatAMPM
-    },
     data() {
         return {
             ticketConfig: labelTicket(),

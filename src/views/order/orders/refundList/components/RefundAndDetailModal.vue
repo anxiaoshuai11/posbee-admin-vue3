@@ -73,7 +73,6 @@ import vSelect from 'vue-select';
 import showTipCallBack from './RefundToolTip.vue';
 import { quick_online_post } from '@/api/modules/pay';
 import { orderAllStatus } from '@/mixins/orderStatus';
-import { formatAMPM } from '@/utils/time';
 import { positiveIntegerFractionalPart } from '@/utils/validators';
 
 import Details from '../../components/Details';
@@ -85,9 +84,6 @@ export default {
         Details
     },
     mixins: [orderAllStatus],
-    filters: {
-        formatAMPM
-    },
     data() {
         return {
             visible: false,

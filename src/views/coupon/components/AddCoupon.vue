@@ -172,7 +172,6 @@ import { coupon_code, coupon_detail } from '@/api/modules/coupon.js';
 import { mapState } from 'vuex';
 import { timeStamp, getDateTimeZone, setDateTimeZone } from '@/utils/time.js';
 import { priceLimit, codeLimit } from '@/utils/validators';
-import { formatAMPM } from '@/utils/time';
 import moment from 'moment';
 export default {
     name: 'AddCoupon',
@@ -247,10 +246,10 @@ export default {
                     Object.assign(this.$data, res);
                     this.isForever = res.isForever === 1;
                     this.pointsShareEnable = res.pointsShareEnable === 1;
-                    this.startDate = formatAMPM(res.startTime);
-                    this.endDate = formatAMPM(res.endTime);
-                    this.startTime = formatAMPM(res.startTime);
-                    this.endTime = formatAMPM(res.endTime);
+                    this.startDate = Date.intlDateTimeFormat({ timestamp: res.startTime, format: 'MM/dd/yyyy hh:mm a' });
+                    this.endDate = Date.intlDateTimeFormat({ timestamp: res.endTime, format: 'MM/dd/yyyy hh:mm a' });
+                    this.startTime = Date.intlDateTimeFormat({ timestamp: res.startTime, format: 'MM/dd/yyyy hh:mm a' });
+                    this.endTime = Date.intlDateTimeFormat({ timestamp: res.endTime, format: 'MM/dd/yyyy hh:mm a' });
                     this.discountPercent = this.formatBy100(res.discountPercent);
                     this.discountAmount = this.except100(res.discountAmount);
                     this.minAmount = this.except100(res.minAmount);

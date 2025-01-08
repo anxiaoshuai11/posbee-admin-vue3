@@ -34,7 +34,7 @@
 import { device_app_del, unbind_device } from '@/api/modules/setting';
 import ActionDropdown from './ActionDropdown';
 import EditDeviceModal from './EditDeviceModal';
-import { formatAMPM } from '@/utils/time.js';
+
 export default {
     components: {
         ActionDropdown,
@@ -129,7 +129,7 @@ export default {
             });
         },
         formatTime(time) {
-            return formatAMPM(time);
+            return Date.intlDateTimeFormat({ timestamp: time, format: 'MM/dd/yyyy hh:mm a' });
         },
         isOutTime(item) {
             const now = Date.now(); // 当前时间戳

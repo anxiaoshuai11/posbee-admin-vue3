@@ -513,12 +513,12 @@
                     <div class="canvas--footer-printed" v-show="footer.checkOut">
                         <span :style="setFontSize(footer.size_1_0, footer)">
                             <span>CHECK OUT:</span>
-                            {{ Date.now() | formatAMPM() }}
+                            <span>{{ Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'MM/dd/yyyy hh:mm a' }) }}</span>
                         </span>
                     </div>
                     <div class="canvas--footer-printed" :style="setFontSize(footer.size_3_0, footer)" v-if="footer.printerTime || footer.printerName">
                         <span>PRINTED:</span>
-                        <span v-show="footer.printerTime">{{ Date.now() | formatAMPM() }}</span>
+                        <span v-show="footer.printerTime">{{ Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'MM/dd/yyyy hh:mm a' }) }}</span>
                         <span v-show="footer.printerName">term</span>
                     </div>
                 </div>
@@ -528,7 +528,6 @@
 </template>
 
 <script>
-import { formatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
 import { foregroundTicket } from '@/dictionary/template/foregroundTicket';
 import { foregroundLogic } from '@/mixins/printer/foregroundLogic';
@@ -543,9 +542,6 @@ export default {
             type: Array,
             default: [2, 1, 8]
         }
-    },
-    filters: {
-        formatAMPM
     },
     mixins: [foregroundLogic],
     data() {

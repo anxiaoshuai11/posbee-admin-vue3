@@ -116,7 +116,7 @@
                     </template>
                     <template #cell(createTime)="{ item }">
                         <div class="ws-noWrp">
-                            <div class="color333">{{ item.createTime | formatAMPM() }}</div>
+                            <div class="color333">{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
                         </div>
                     </template>
                     <template #cell(orderSort)="{ item }">#{{ item.orderSort }}</template>
@@ -171,7 +171,7 @@
                         </b-col>
                         <b-col cols="12">
                             <b-form-group :label="$t('creatTime')" label-cols-md="2">
-                                <div class="mt-half">{{ refundInfo.createTime | formatAMPM() }}</div>
+                                <div class="mt-half">{{ Date.intlDateTimeFormat({ timestamp: refundInfo.createTime, format: 'MM/dd/yyyy hh:mm a' }) }}</div>
                             </b-form-group>
                         </b-col>
                         <b-col cols="12">
@@ -265,7 +265,6 @@
 <script>
 import { refund_list, refund_retry, order_refund_info, refund_points, getFilterMethods, editOrCancleRefund } from '@/api/modules/order';
 import { mapState } from 'vuex';
-import { formatAMPM } from '@/utils/time';
 import vSelect from 'vue-select';
 import showTipCallBack from './components/RefundToolTip.vue';
 import { orderAllStatus } from '@/mixins/orderStatus';
@@ -275,9 +274,6 @@ export default {
     components: {
         vSelect,
         showTipCallBack
-    },
-    filters: {
-        formatAMPM
     },
     mixins: [orderAllStatus, tableCheck],
     data() {

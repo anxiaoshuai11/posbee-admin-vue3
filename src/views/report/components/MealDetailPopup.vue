@@ -20,7 +20,9 @@
                         </div>
                         <div class="timeDay color999 py-12">
                             {{ mealType }}
-                            {{ formatAMPM(this.mealDetail.startTime, 'yyyy/MM/dd hh:mm AM/PM') }}-{{ formatAMPM(this.mealDetail.endTime, 'yyyy/MM/dd hh:mm AM/PM') }}
+                            {{ Date.intlDateTimeFormat({ timestamp: this.mealDetail.startTime, format: 'yyyy/MM/dd hh:mm a' }) }}-{{
+                                Date.intlDateTimeFormat({ timestamp: this.mealDetail.endTime, format: 'yyyy/MM/dd hh:mm a' })
+                            }}
                         </div>
                         <div class="price">
                             <TextPopoverTips :label="resultData.currentPrice" value="currentPrice" text-tips="costTips" />
@@ -43,7 +45,7 @@
                         {{ data.index + 1 }}
                     </template>
                     <template #cell(createTime)="{ item }">
-                        {{ formatAMPM(item.createTime, 'yyyy/MM/dd hh:mm AM/PM') }}
+                        {{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'yyyy/MM/dd hh:mm a' }) }}
                     </template>
                     <template v-slot:head(unitPrice)="data">
                         <TextPopoverTips :label="data.label" value="unitPrice" text-tips="unitPriceTips" />
@@ -89,7 +91,6 @@
 import { mapState } from 'vuex';
 import { export_report_meal_info, report_meal_info } from '@/api/modules/report';
 import { exportFileFun } from '@/utils/export';
-import { formatAMPM } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
 import { langReplace } from '../../../utils/tools';
@@ -159,7 +160,6 @@ export default {
     mixins: [orderAllStatus],
     methods: {
         langReplace,
-        formatAMPM,
         cancelFun() {
             this.$store.commit('report/SET_MEAL_DETAIL', {
                 visible: false

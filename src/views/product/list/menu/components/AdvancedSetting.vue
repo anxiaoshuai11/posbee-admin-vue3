@@ -47,7 +47,6 @@ import AddTimeModal from '../../../components/AddTimeModal';
 import ActionsModal from '../../../sales/components/ActionsModal';
 import TimeTable from '../../../components/TimeTable';
 import { mapState } from 'vuex';
-import { formatAMPM } from '@/utils/time';
 import i18n from '@/libs/i18n';
 
 export default {
@@ -62,9 +61,6 @@ export default {
             type: Object,
             default: () => {}
         }
-    },
-    filters: {
-        formatAMPM
     },
     data() {
         this.timeOptions = [

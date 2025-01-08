@@ -67,7 +67,7 @@
 import DetailModal from './DetailModal.vue';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
-import { formatAMPM, dateFormate } from '@/utils/time';
+import { dateFormate } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/offlineOrderStatus';
 import { deepClone } from '@/utils/tools';
 import { get_table_header } from '@/api/modules/tableSet';
@@ -318,8 +318,8 @@ export default {
         },
         setCreatTime(item) {
             return {
-                hhss: formatAMPM(new Date(item.terminalCreatedAt).getTime(), 'hh:mm:ss am/pm'),
-                year: dateFormate(new Date(item.terminalCreatedAt).getTime(), 'MM/dd/yyyy')
+                hhss: Date.intlDateTimeFormat({ timestamp: new Date(item.terminalCreatedAt).getTime(), format: 'hh:mm:ss a' }),
+                year: Date.intlDateTimeFormat({ timestamp: new Date(item.terminalCreatedAt).getTime(), format: 'MM/dd/yyyy' })
             };
         },
         // 详情

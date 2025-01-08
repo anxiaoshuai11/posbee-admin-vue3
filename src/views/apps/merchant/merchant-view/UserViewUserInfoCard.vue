@@ -158,7 +158,7 @@ export default {
         userData: {
             handler(newVal) {
                 if (newVal) {
-                    this.curTimeZone = this.timeZone;
+                    this.curTimeZone = Number(this.timeZone);
                     this.businessTimeList = this.showBusinessTextFun(newVal);
                 }
             },

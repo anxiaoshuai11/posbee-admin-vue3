@@ -241,7 +241,7 @@
                     </div>
                     <div class="printed-text" :style="setFontSize(footer.size_1_0, footer)" v-if="footer.printerTime || footer.printerName">
                         <span>PRINTED:</span>
-                        <span v-if="footer.printerTime">{{ Date.now() | formatAMPM() }}</span>
+                        <span v-if="footer.printerTime">{{ Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'MM/dd/yyyy hh:mm a' }) }}</span>
                         <span v-if="footer.printerName">term</span>
                     </div>
                 </div>
@@ -252,7 +252,6 @@
 </template>
 
 <script>
-import { formatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
 import { transactionTicket } from '@/dictionary/template/transactionTicket';
 import Draggable from 'vuedraggable';
@@ -260,9 +259,6 @@ import Draggable from 'vuedraggable';
 export default {
     components: {
         Draggable
-    },
-    filters: {
-        formatAMPM
     },
     data() {
         return {

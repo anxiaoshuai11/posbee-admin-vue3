@@ -5,7 +5,7 @@
  *@param:
  */
 
-import { dateFormate, getDateTimeZone, setDateTimeZone } from '@/utils/time';
+import { getDateTimeZone } from '@/utils/time';
 
 export const businessHours = {
     data() {
@@ -90,9 +90,8 @@ export const businessHours = {
                 return;
             }
             this.daySetTimeArr = dayAvailableTimeVO?.map((item) => {
-                let startTime = dateFormate(item.startTime, 'hh:mm', this.curTimeZone);
-                let endTime = dateFormate(item.endTime, 'hh:mm', this.curTimeZone);
-
+                let startTime = Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'hh:mm', hour12: false, zone: this.curTimeZone });
+                let endTime = Date.intlDateTimeFormat({ timestamp: item.endTime, format: 'hh:mm', hour12: false, zone: this.curTimeZone });
                 return {
                     ...item,
                     startTime,
@@ -123,9 +122,8 @@ export const businessHours = {
                 }
                 //时间的数组
                 week.timeArr = weekAvailableTimeVO[week.dayNum]?.map((obj) => {
-                    let startTime = dateFormate(obj.startTime, 'hh:mm', this.curTimeZone);
-                    let endTime = dateFormate(obj.endTime, 'hh:mm', this.curTimeZone);
-
+                    let startTime = Date.intlDateTimeFormat({ timestamp: obj.startTime, format: 'hh:mm', hour12: false, zone: this.curTimeZone });
+                    let endTime = Date.intlDateTimeFormat({ timestamp: obj.endTime, format: 'hh:mm', hour12: false, zone: this.curTimeZone });
                     return {
                         ...obj,
                         startTime,
@@ -141,7 +139,7 @@ export const businessHours = {
         //按天
         getDayBusiness() {
             const { daySetTimeArr } = this;
-            let today = dateFormate(new Date(), 'yyyy/MM/dd');
+            let today = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'yyyy/MM/dd' });
             return daySetTimeArr.map((item) => {
                 let startTime = getDateTimeZone(new Date(`${today} ${item.startTime}`).getTime(), this.curTimeZone);
                 let endTime = getDateTimeZone(new Date(`${today} ${item.endTime}`).getTime(), this.curTimeZone);
@@ -157,7 +155,7 @@ export const businessHours = {
         },
         getWeekBusiness() {
             const { weekSetTimeArr } = this;
-            let today = dateFormate(new Date(), 'yyyy/MM/dd');
+            let today = Date.intlDateTimeFormat({ timestamp: Date.now(), format: 'yyyy/MM/dd' });
             let businessTimeList = [];
 
             weekSetTimeArr.map((obj) => {

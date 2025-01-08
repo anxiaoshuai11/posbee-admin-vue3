@@ -49,7 +49,6 @@ import { exportFileFun } from '@/utils/export';
 import { mapState } from 'vuex';
 import EffectiveDate from '../../product/components/EffectiveDate.vue';
 import { publish_updates_detail } from '@/api/modules/product';
-import { formatAMPM } from '@/utils/time';
 
 export default {
     components: {
@@ -107,7 +106,7 @@ export default {
         getPubilceTime() {
             publish_updates_detail(this.merchantDetail.merchantId).then((res) => {
                 if (res.publishTime) {
-                    this.publiceTime = formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM');
+                    this.publiceTime = Date.intlDateTimeFormat({ timestamp: res.publishTime, format: 'MM/dd hh:mm a' });
                 }
             });
         }

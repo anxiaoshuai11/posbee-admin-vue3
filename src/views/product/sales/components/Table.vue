@@ -9,9 +9,9 @@
             </template>
             <template #cell(createTime)="{ item }">
                 <div>
-                    <div>{{ item.createTime | formatAMPM('hh:mm:ss AM/PM') }}</div>
+                    <div>{{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'hh:mm:ss a' }) }}</div>
                     <div class="color999">
-                        {{ item.createTime | formatAMPM('yyyy-MM-dd') }}
+                        {{ Date.intlDateTimeFormat({ timestamp: item.createTime, format: 'yyyy-MM-dd' }) }}
                     </div>
                 </div>
             </template>
@@ -28,7 +28,6 @@
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { sales_class_page, salesclass_remove } from '@/api/modules/product';
-import { formatAMPM } from '@/utils/time';
 
 export default {
     props: {
@@ -38,9 +37,6 @@ export default {
         }
     },
     mixins: [tableCheck],
-    filters: {
-        formatAMPM
-    },
     data() {
         this.tableColumns = [
             { key: 'check', label: '' },
