@@ -49,7 +49,6 @@
 
 <script>
 import { mapState } from 'vuex';
-import { formatAMPM } from '@/utils/time';
 import { businessText } from '@/mixins/businessText';
 
 export default {

@@ -44,7 +44,7 @@
 <script>
 import { clock_edit, clock_del } from '@/api/modules/employee.js';
 import EditModal from './EditModal';
-import { formatAMPM, getDateTimeZone } from '@/utils/time';
+import { getDateTimeZone } from '@/utils/time';
 import { mapState } from 'vuex';
 
 export default {
@@ -190,7 +190,7 @@ export default {
         },
         //格式化AM/PM
         setClockTime(stamp) {
-            if (stamp) return formatAMPM(stamp);
+            if (stamp) return Date.intlDateTimeFormat({ timestamp: stamp, format: 'MM/dd/yyyy hh:mm a' });
             return this.$t('notClock');
         },
         paginationFun(val) {

@@ -96,7 +96,7 @@
 <script>
 import SendAdd from './components/sendAdd.vue';
 import MessageDetail from './components/messageDetail.vue';
-import { formatAMPM, getDateTimeZone } from '@/utils/time';
+import { getDateTimeZone } from '@/utils/time';
 import { getRandomKey } from '@/utils/tools';
 import { mapState } from 'vuex';
 export default {
@@ -229,7 +229,7 @@ export default {
         },
         //格式化时间
         fordata(row) {
-            return formatAMPM(row.sendTime);
+            return Date.intlDateTimeFormat({ timestamp: row.sendTime, format: 'MM/dd/yyyy hh:mm a' });
         },
         sortChange(val) {
             this.searchParam.orderBy = val.order == 'ascending' ? 'send_time asc' : 'send_time desc';

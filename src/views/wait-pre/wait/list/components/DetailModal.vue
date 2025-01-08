@@ -108,7 +108,7 @@
 
 <script>
 import { get_wait_detail } from '@/api/modules/wait';
-import { formatAMPM, dateFormate, formatSeconds } from '@/utils/time';
+import { dateFormate, formatSeconds } from '@/utils/time';
 import { mapState, mapGetters } from 'vuex';
 export default {
     props: {
@@ -173,8 +173,8 @@ export default {
                 return '—';
             }
             return {
-                hhss: formatAMPM(new Date(time).getTime(), 'hh:mm:ss am/pm'),
-                year: dateFormate(new Date(time).getTime(), 'yyyy-MM-dd')
+                hhss: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'hh:mm:ss a' }),
+                year: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'yyyy-MM-dd' })
             };
         },
         startTimeReduceFun(item) {

@@ -281,7 +281,6 @@ import { language_online_list } from '@/api/modules/language';
 import NoticeFailModal from './NoticeFailModal.vue';
 import BusinessStateSwitchModal from './BusinessStateSwitchModal.vue';
 import dayjs from '@/utils/dayjs';
-import { formatAMPM } from '@/utils/time';
 import { getFunctionSwitch } from '@/api/modules/permission';
 import AddContactNotificationModal from '@/views/order/ordering-setting/components/AddContactNotificationModal.vue';
 import SelfTakeaway from './SelfTakeaway';
@@ -396,10 +395,10 @@ export default {
         //  恢复营业时间文本
         recoverBusinessTimeText() {
             if (this.pauseBusinessType === 2) {
-                return formatAMPM(this.recoverBusinessTime, 'hh:mm AM/PM');
+                return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'hh:mm a' });
             }
             if (this.pauseBusinessType === 3) {
-                return formatAMPM(this.recoverBusinessTime, 'MM/dd hh:mm AM/PM');
+                return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'MM/dd hh:mm a' });
             }
             return '';
         }

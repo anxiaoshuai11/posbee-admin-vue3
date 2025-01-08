@@ -1,8 +1,66 @@
 import $store from '@/store/index';
+import { intlTimeZonesOptions } from '../dictionary/timeZone';
+/**
+ *@author: Jarvan
+ *@date: 2025-01-07 13:55:51
+ *@description: 时间戳按店铺时区显示（默认是12小时制）开发中统一使用该方法，其他方法即将废弃
+ *@param:
+ */
+export function intlDateTimeFormat({ timestamp, format = 'MM/dd/yyyy hh:mm:ss a', hour12 = true, zone }) {
+    if (!timestamp) {
+        return;
+    }
+    zone = zone || Number($store.state.user.timeZone);
+    let timeZone = intlTimeZonesOptions.find((item) => item.offset === zone)?.label;
+    const options = {
+        timeZone: timeZone,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: hour12
+    };
+    const formatter = new Intl.DateTimeFormat('en-US', options);
+    const formattedDate = formatter.format(new Date(timestamp));
+    if (hour12) {
+        // 使用正则表达式提取格式化日期中的各个部分
+        const [month, day, year, hour, minute, second, ampm] = formattedDate.match(/(\d{2})\/(\d{2})\/(\d{4}), (\d{2}):(\d{2}):(\d{2}) (\w{2})/).slice(1); // 提取出的部分
+        // 组合成格式映射
+        const formatMap = {
+            yyyy: year,
+            MM: month,
+            dd: day,
+            hh: hour,
+            mm: minute,
+            ss: second,
+            a: ampm
+        };
+        // 用传入的 format 字符串进行替换
+        return format.replace(/yyyy|MM|dd|hh|mm|ss|a/g, (match) => formatMap[match]);
+    } else {
+        // 24小时制的处理，不需要AM/PM部分
+        const [month, day, year, hour, minute, second] = formattedDate.match(/(\d{2})\/(\d{2})\/(\d{4}), (\d{2}):(\d{2}):(\d{2})/).slice(1);
+        // 组合成格式映射（24小时制，不需要AM/PM）
+        const formatMap = {
+            yyyy: year,
+            MM: month,
+            dd: day,
+            hh: hour,
+            mm: minute,
+            ss: second
+        };
+        // 用传入的 format 字符串进行替换
+        return format.replace(/yyyy|MM|dd|hh|mm|ss/g, (match) => formatMap[match]);
+    }
+}
+window.Date.intlDateTimeFormat = intlDateTimeFormat;
+
 /**
  *@author: Jarvan
  *@date: 2023-03-16 11:08:49
- *@description: 时间格式化：12h制,会将设备时区转为商户时区(开发中统一使用该方法，其他方法即将废弃)
+ *@description:（废弃请勿使用） 时间格式化：12h制,会将设备时区转为商户时区，该方法已经被intlDateTimeFormat取代，已经废弃
  *@param:
  */
 export function formatAMPM(timestamp, format = 'MM/dd/yyyy hh:mm AM/PM', zone) {
@@ -263,7 +321,9 @@ window.Date.getDateTimeZone = getDateTimeZone;
  *@author: Jarvan
  *@date: 2024-02-04 17:32:44
  *@description: 将服务端的时间/当前时间戳转为商户所在时区
- *@param:
+ *@param:有个场景可能存在问题，在夏令时的时候设置了一个营业时间，
+ * 等到冬令时的时候，同样的时间戳在不同的时区显示的结果不一样，
+ * 比如时间戳1730131200000，建议解析服务端时间戳的时候使用 最新的 intlDateTimeFormat 方法
  */
 export function setDateTimeZone(stamp, zone) {
     let timeZone = zone ? zone : Number($store.state.user.timeZone);

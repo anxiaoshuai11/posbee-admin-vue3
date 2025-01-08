@@ -40,7 +40,7 @@
 import { mapState } from 'vuex';
 import { getshortUrl } from '@/api/modules/message.js';
 import { domainNameList } from '@/dictionary/domain';
-import { getDateTimeZone, formatAMPM, timeStamp, dateFormate, noZoneDateFormate } from '@/utils/time';
+import { getDateTimeZone, timeStamp, dateFormate, noZoneDateFormate } from '@/utils/time';
 export default {
     computed: {
         ...mapState('message', ['info']),

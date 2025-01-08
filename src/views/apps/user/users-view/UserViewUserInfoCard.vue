@@ -58,10 +58,10 @@
                         </div>
                         <!-- <div class="pb-50">
                             <span class="font-weight-bolder">{{ $t('tags') }}</span>
-                            <span class="ml-20"> 
+                            <span class="ml-20">
                                 <b-badge v-for="(item, index) in userData.userTagVOList" :key="index" :style="`background-color:${item.color}`" class="mr-1">
                                     {{ item.tag }}
-                                </b-badge>    
+                                </b-badge>
                             </span>
                         </div> -->
                         <div class="pb-50 d-flex">
@@ -130,7 +130,6 @@ import { userIdOrderList } from '@/api/modules/order';
 import UserChangeModal from '../users-list/components/UserChangeModal.vue';
 import { mapState, mapActions } from 'vuex';
 import { updateUserAvatar } from '@/api/modules/customer';
-import { formatAMPM } from '@/utils/time';
 import { dealPrice } from '@/utils/calculate';
 export default {
     components: { UserChangeModal },
@@ -203,7 +202,7 @@ export default {
         utc2currTime(timestr) {
             if (!timestr) return '';
             const date = typeof timestr === 'number' ? Number(timestr) : Date(timestr.replace(/-/g, '/')).getTime();
-            return formatAMPM(date, 'MM/dd/yyyy hh:mm AM/PM');
+            return Date.intlDateTimeFormat({ timestamp: date, format: 'MM/dd/yyyy hh:mm a' });
         },
         addressFormat() {
             const address1 = this.userData.streetAddressOne ? `${this.userData.streetAddressOne} ` : '';

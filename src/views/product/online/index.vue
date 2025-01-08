@@ -118,7 +118,7 @@ import SetLunchHourModal from '@/views/product/components/SetLunchHourModal.vue'
 import MenuPreviewModal from '@/views/product/components/MenuPreviewModal.vue';
 
 import { langReplace } from '@/utils/tools';
-import { formatAMPM, noZoneFormatAMPM } from '@/utils/time';
+import { noZoneFormatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
 
 export default {

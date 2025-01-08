@@ -71,7 +71,6 @@
 </template>
 <script>
 import AddCoupon from '@/views/coupon/components/AddCoupon.vue';
-import { formatAMPM } from '@/utils/time';
 import { coupon_list, add_coupon, update_coupon, del_coupon } from '@/api/modules/coupon.js';
 import { mapState } from 'vuex';
 import moment from 'moment';
@@ -228,9 +227,11 @@ export default {
         // 处理生效时间
         handleLifeTime(item) {
             if (item.isForever === 1) {
-                return formatAMPM(item.startTime);
+                return Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'MM/dd/yyyy hh:mm a' });
             } else {
-                return `${formatAMPM(item.startTime)}  ${this.$t('to')}  ${formatAMPM(item.endTime)}`;
+                let startTime = Date.intlDateTimeFormat({ timestamp: item.startTime, format: 'MM/dd/yyyy hh:mm a' });
+                let endTime = Date.intlDateTimeFormat({ timestamp: item.endTime, format: 'MM/dd/yyyy hh:mm a' });
+                return `${startTime}  ${this.$t('to')}  ${endTime}`;
             }
         },
         // 更新

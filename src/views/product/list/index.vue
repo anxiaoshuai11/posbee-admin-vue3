@@ -136,7 +136,6 @@ import EffectiveDate from '../components/EffectiveDate';
 import ImportExportPopup from '../components/ImportExportPopup/index';
 import { publish_updates_detail } from '@/api/modules/product';
 import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue';
-import { formatAMPM } from '@/utils/time';
 import { mapState, mapActions } from 'vuex';
 
 export default {

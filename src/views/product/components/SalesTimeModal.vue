@@ -34,7 +34,6 @@
 </template>
 
 <script>
-import { formatAMPM } from '@/utils/time';
 export default {
     props: {
         timeTable: {
@@ -65,7 +64,9 @@ export default {
             this.$emit('delete');
         },
         formatTime(stamp1, stamp2) {
-            return `${formatAMPM(stamp1, 'hh:mm AM/PM')} - ${formatAMPM(stamp2, 'hh:mm AM/PM')}`;
+            let one = Date.intlDateTimeFormat({ timestamp: stamp1, format: 'hh:mm a' });
+            let two = Date.intlDateTimeFormat({ timestamp: stamp2, format: 'hh:mm a' });
+            return `${one} - ${two}`;
         }
     }
 };

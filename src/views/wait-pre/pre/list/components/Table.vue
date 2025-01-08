@@ -86,7 +86,7 @@ import ArrivalModal from './ArrivalModal';
 // import EstimatedTimeModal from './EstimatedTimeModal'
 import ActionDropdown from './ActionDropdown';
 import { mapState } from 'vuex';
-import { formatAMPM, dateFormate, formatSeconds } from '@/utils/time';
+import { dateFormate, formatSeconds } from '@/utils/time';
 import { update_wait_status } from '@/api/modules/wait';
 import { update_reservation_status, send_reservation_sms_remind, reservation_update_remark } from '@/api/modules/pre';
 
@@ -287,8 +287,8 @@ export default {
         },
         setTime(time) {
             return {
-                hhss: formatAMPM(new Date(time).getTime(), 'hh:mm:ss am/pm'),
-                year: dateFormate(new Date(time).getTime(), 'yyyy-MM-dd')
+                hhss: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'hh:mm:ss a' }),
+                year: Date.intlDateTimeFormat({ timestamp: new Date(time).getTime(), format: 'yyyy-MM-dd' })
             };
         },
         setSource(item) {

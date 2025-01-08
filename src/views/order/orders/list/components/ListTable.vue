@@ -141,7 +141,6 @@ import RefundModal from '../../refundList/components/RefundAndDetailModal.vue';
 import showTipCallBack from '../../refundList/components/RefundToolTip.vue';
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
-import { formatAMPM, dateFormate } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import CancelOrderModal from './CancelOrderModal.vue';
 import { priceLimit } from '@/utils/validators';
@@ -242,7 +241,7 @@ export default {
     methods: {
         dealPrice,
         setCreatTime(item) {
-            return formatAMPM(new Date(item.createTime).getTime());
+            return Date.intlDateTimeFormat({ timestamp: new Date(item.createTime).getTime(), format: 'MM/dd/yyyy hh:mm a' });
         },
         // 详情
         detailBtn(item) {

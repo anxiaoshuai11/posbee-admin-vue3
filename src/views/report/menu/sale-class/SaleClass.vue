@@ -61,7 +61,7 @@
 
 <script>
 import { shortcuts, reportOption } from '../../option';
-import { formatAMPM, timeCount, getDateTimeZone } from '@/utils/time';
+import { timeCount, getDateTimeZone } from '@/utils/time';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
@@ -130,7 +130,6 @@ export default {
         };
     },
     methods: {
-        formatAMPM,
         resetSearchBtn() {
             this.sortBy = 'totalAmount';
             this.sortDesc = true;

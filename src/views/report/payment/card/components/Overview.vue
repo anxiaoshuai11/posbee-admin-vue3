@@ -6,7 +6,8 @@
                     {{ merchantDetail.merchantName }}
                 </div>
                 <div style="display: flex; align-items: center; justify-content: center; font-size: 24px; font-style: normal; font-weight: 400; line-height: normal; padding-top: 12px">
-                    {{ formatAMPM(startTime, 'yyyy-MM-dd hh:mm AM/PM') }} - {{ formatAMPM(endTime, 'yyyy-MM-dd hh:mm AM/PM') }} {{ this.$t('cardReport') }}
+                    {{ Date.intlDateTimeFormat({ timestamp: startTime, format: 'yyyy-MM-dd hh:mm a' }) }} - {{ Date.intlDateTimeFormat({ timestamp: endTime, format: 'yyyy-MM-dd hh:mm a' }) }}
+                    {{ this.$t('cardReport') }}
                 </div>
                 <div style="display: flex; flex-direction: row; padding: 40px 0 16px 0; font-size: 22px">
                     <div>
@@ -101,7 +102,9 @@
         </div>
         <div class="flex-row align-items-end py-12" style="flex-wrap: wrap">
             <div class="timeTitle">
-                {{ this.$t('cardType') }}{{ this.$t('paySituation') }} ({{ formatAMPM(startTime, 'yyyy-MM-dd hh:mm AM/PM') }} -{{ formatAMPM(endTime, 'yyyy-MM-dd hh:mm AM/PM') }})
+                {{ this.$t('cardType') }}{{ this.$t('paySituation') }} ({{ Date.intlDateTimeFormat({ timestamp: startTime, format: 'yyyy-MM-dd hh:mm a' }) }} -{{
+                    Date.intlDateTimeFormat({ timestamp: endTime, format: 'yyyy-MM-dd hh:mm a' })
+                }})
             </div>
             <span class="table-tip ml-8">({{ this.$t('payTimeStatistics') }})</span>
         </div>
@@ -161,7 +164,6 @@
 
 <script>
 import CardPie from '@/views/report/payment/card/components/CardPie.vue';
-import { formatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
 
@@ -181,9 +183,6 @@ export default {
             refundedText: this.$t('refunded'),
             processing: this.$t('refundProcessing')
         };
-    },
-    methods: {
-        formatAMPM
     },
     computed: {
         ...mapState('user', ['merchantDetail'])

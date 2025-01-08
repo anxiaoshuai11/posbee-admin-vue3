@@ -76,7 +76,7 @@ import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { export_report_sale_chart, report_sale_chart } from '@/api/modules/report';
 import { exportFileFun } from '@/utils/export';
-import { formatAMPM, timeCount, noZoneFormatAMPM, getDateTimeZone } from '@/utils/time';
+import { timeCount, noZoneFormatAMPM, getDateTimeZone } from '@/utils/time';
 import ColumnAndLine from './components/ColumnAndLine.vue';
 import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
 import FilterSearch from '@/views/report/components/FilterSearch.vue';
@@ -138,7 +138,6 @@ export default {
         };
     },
     methods: {
-        formatAMPM,
         noZoneFormatAMPM,
         getNowMouth() {
             const nowMonth = new Date().getMonth(); // 当前月
@@ -176,7 +175,7 @@ export default {
             report_sale_chart(data).then((res) => {
                 this.chartData = res.saleChartInfoVOList?.list.map((item) => ({
                     ...item,
-                    time: formatAMPM(item.orderDay, 'yyyy-MM-dd'),
+                    time: Date.intlDateTimeFormat({ timestamp: item.orderDay, format: 'yyyy-MM-dd' }),
                     totalAmount: (item.totalAmount / 100).toFixed(2)
                 }));
                 this.getBeforeTime([noZoneFormatAMPM(this.searchParams.datePicker[0], 'yyyy-MM-dd'), noZoneFormatAMPM(this.searchParams.datePicker[1], 'yyyy-MM-dd')]);
@@ -216,7 +215,7 @@ export default {
         getTableData() {
             this.tableData = this.resultData.saleChartInfoVOList?.list.map((item) => ({
                 ...item,
-                time: formatAMPM(item.orderDay, 'yyyy-MM-dd'),
+                time: Date.intlDateTimeFormat({ timestamp: item.orderDay, format: 'yyyy-MM-dd' }),
                 totalAmount: (item.totalAmount / 100).toFixed(2)
             }));
         },

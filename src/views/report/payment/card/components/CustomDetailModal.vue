@@ -13,7 +13,7 @@
             <div class="tableBody">
                 <b-table responsive bordered borderless striped hover :items="tableData" :fields="tableColumns" show-empty>
                     <template #cell(payTime)="{ item }">
-                        {{ formatAMPM(item.payTime, 'yyyy-MM-dd hh:mm:ss') }}
+                        {{ Date.intlDateTimeFormat({ timestamp: item.payTime, format: 'yyyy-MM-dd hh:mm:ss' }) }}
                     </template>
                     <template #cell(payAmount)="{ item }">${{ Number(item.payAmount / 100).toFixed(2) }}</template>
                     <template v-slot:empty>
@@ -35,7 +35,6 @@
 <script>
 import { mapState } from 'vuex';
 import { report_customer_card_detail } from '@/api/modules/report';
-import { formatAMPM } from '@/utils/time';
 
 export default {
     data() {
@@ -66,7 +65,6 @@ export default {
         ...mapState('report', ['customReportDetail'])
     },
     methods: {
-        formatAMPM,
         cancelFun() {
             this.$store.commit('report/SET_CUSTOM_DETAIL', {
                 visible: false,

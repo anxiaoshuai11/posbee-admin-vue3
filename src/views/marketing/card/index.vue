@@ -122,7 +122,7 @@
     </div>
 </template>
 <script>
-import { formatAMPM, getDateTimeZone } from '@/utils/time';
+import { getDateTimeZone } from '@/utils/time';
 import { getRandomKey } from '@/utils/tools';
 import { mapState } from 'vuex';
 import { organizationMerchantList } from '@/api/modules/organization';
@@ -223,7 +223,7 @@ export default {
             });
         },
         formatTime(time) {
-            return formatAMPM(time, 'hh:mm AM/PM MM/dd/yyyy');
+            return Date.intlDateTimeFormat({ timestamp: time, format: 'hh:mm a MM/dd/yyyy' });
         },
         sortChange(val) {
             this.form.orders[0].asc = val.order == 'ascending';

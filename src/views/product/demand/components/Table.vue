@@ -23,7 +23,6 @@
 import { mapState } from 'vuex';
 import { tableCheck } from '@/mixins/tableCheck';
 import { salesclass_remove } from '@/api/modules/product';
-import { formatAMPM } from '@/utils/time';
 import { groupDelete } from '@/api/modules/demand';
 export default {
     props: {
@@ -33,9 +32,6 @@ export default {
         }
     },
     mixins: [tableCheck],
-    filters: {
-        formatAMPM
-    },
     data() {
         this.tableColumns = [
             { key: 'check', label: '' },

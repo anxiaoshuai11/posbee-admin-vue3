@@ -6,7 +6,7 @@
  */
 import { publish_updates_detail } from '@/api/modules/product';
 import $store from '../index.js';
-import { formatAMPM } from '@/utils/time';
+
 export default {
     namespaced: true,
     state: {
@@ -56,7 +56,7 @@ export default {
                 const res = await publish_updates_detail($store.state.user.merchantDetail.merchantId);
                 if (res) {
                     if (res.publishTime) {
-                        commit('SET_PUBLISH_TIME', formatAMPM(res.publishTime, 'MM/dd hh:mm AM/PM'));
+                        commit('SET_PUBLISH_TIME', Date.intlDateTimeFormat({ timestamp: res.publishTime, format: 'MM/dd hh:mm a' }));
                     } else {
                         commit('SET_PUBLISH_TIME', '');
                     }

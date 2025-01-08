@@ -117,7 +117,7 @@
 
 <script>
 import vSelect from 'vue-select';
-import { timeStamp, format24AMPM, formatAMPM, noZoneFormatAMPM } from '@/utils/time';
+import { timeStamp, format24AMPM, noZoneFormatAMPM } from '@/utils/time';
 import { mapState } from 'vuex';
 import { point_setting_post, point_setting_get } from '@/api/modules/customer';
 import { businessHours } from '@/mixins/businessHours';
@@ -183,7 +183,7 @@ export default {
                 this.earnNum = res.earnNum ? res.earnNum / 100 : res.earnNum;
                 this.redeemNum = res.redeemNum;
                 this.expireType = JSON.stringify(res.expireType);
-                this.expireTime = res.expireTime == null ? '' : formatAMPM(res.expireTime, 'yyyy-MM-dd hh:mm:ss');
+                this.expireTime = res.expireTime == null ? '' : Date.intlDateTimeFormat({ timestamp: res.expireTime, format: 'yyyy-MM-dd hh:mm:ss' });
                 this.orderRefundDeductEnable = res.orderRefundDeductEnable === 1;
             });
         },

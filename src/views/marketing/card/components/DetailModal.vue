@@ -7,7 +7,6 @@
 import { order_list_detail, order_cancel_reason_detail } from '@/api/modules/order';
 import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
-import { formatAMPM } from '@/utils/time';
 import Details from './Details.vue';
 
 export default {
@@ -25,9 +24,6 @@ export default {
     computed: {
         ...mapState('user', ['userInfo']),
         ...mapState('app', ['systemLanguage'])
-    },
-    filters: {
-        formatAMPM
     },
     methods: {
         getForm(val) {

@@ -89,7 +89,6 @@ import CopyMealModal from '../components/CopyMealModal';
 import TaxPopup from '@/views/pay/tax-others/components/TaxPopup.vue';
 import { mapState, mapGetters, mapActions } from 'vuex';
 import { meal_list_recommend_menu, meal_menu_ass_create_update, meal_menu_sort, menu_list_recommend, menu_detail, publish_updates_detail } from '@/api/modules/product';
-import { formatAMPM } from '@/utils/time';
 
 export default {
     components: {
