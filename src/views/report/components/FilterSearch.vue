@@ -5,11 +5,6 @@
             <el-form-item :label="$t('dayTime')" class="formItemNone">
                 <ShortcutDatePicker ref="shortcutDatePicker" :shortValue.sync="searchParams.shortValue" :date-picker.sync="searchParams.datePicker" :shortcuts="searchParams.shortcuts" />
             </el-form-item>
-            <template v-for="(item, idx) in searchParams.normalInputList">
-                <el-form-item :label="$t(item.label)" :key="idx" class="formItemNone">
-                    <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
-                </el-form-item>
-            </template>
             <el-form-item :label="$t('orderWay')" class="formItemNone" v-if="searchParams.orderWay">
                 <el-select class="mb-16 w-full" v-model="searchParams.orderWay" multiple collapse-tags @change="changeOrderWay">
                     <el-option v-for="item in orderWayList" :key="item.value" :label="item.label" :value="item.value"></el-option>
@@ -20,6 +15,11 @@
                     <el-option v-for="item in mealTypeOPtions" :key="item.value" :label="item.label" :value="item.value"></el-option>
                 </el-select>
             </el-form-item>
+            <template v-for="(item, idx) in searchParams.normalInputList">
+                <el-form-item :label="$t(item.label)" :key="idx" class="formItemNone">
+                    <el-input class="mb-16 w-full" v-model="item.value" :placeholder="$t(item.placeholder)" />
+                </el-form-item>
+            </template>
             <el-form-item class="search-box">
                 <!--查询-->
                 <b-button v-ripple.400="'rgba(255, 255, 255, 0.15)'" variant="primary" class="px-24" @click="$emit('search')">

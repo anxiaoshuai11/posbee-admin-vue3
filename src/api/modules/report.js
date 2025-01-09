@@ -277,18 +277,18 @@ export function export_report_taste_info(params) {
 //获取菜单分析-餐品 /report/sale/meal/list
 export function report_sale_meal_list(data) {
     return request({
-        url: 'report/sale/meal/list',
+        url: 'report/new/meal/page',
         method: 'post',
         data
     });
 }
 
 //导出菜单分析-餐品 /report/export/meal/analysis
-export function export_report_meal_analysis(params) {
+export function export_report_meal_analysis(data) {
     return request({
-        url: `report/export/meal/analysis`,
-        method: 'get',
-        params,
+        url: `report/export/meal/sale/new`,
+        method: 'post',
+        data,
         responseType: 'blob'
     });
 }

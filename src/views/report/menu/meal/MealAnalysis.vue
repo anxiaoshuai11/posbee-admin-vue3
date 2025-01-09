@@ -3,73 +3,108 @@
         <MaskMenu :options="menuOptions" />
         <div class="w-full">
             <div class="default-card export-header w-full flex-row align-content-center justify-content-between" @touchmove.prevent>
-                <SubTitle :title="$t('mealAnalysis')" back-router="report"></SubTitle>
+                <SubTitle :title="$t('mealSale')" back-router="report"></SubTitle>
                 <el-button type="success" @click="exportMealAnalysis">{{ $t('export') }}</el-button>
             </div>
             <div class="line"></div>
             <FilterSearch class="default-card" ref="filterSearch" :key="'filterSearch' + searchRandom" :searchParams="searchParams" @search="searchBtnFun" @reset="resetSearchBtn" />
             <div class="default-card p-40 w-full">
-                <div class="flex-row pb-16">
-                    <div>
-                        <span>{{ this.$t('sumSales') }}</span>
-                        <span class="color695AFF pl-8">${{ Number(this.resultData.totalAmount / 100).toFixed(2) }}</span>
-                    </div>
-                    <div class="pl-20">
-                        <span>{{ this.$t('sumSaleQuantity') }}</span>
-                        <span class="color695AFF pl-8">{{ this.resultData.totalSaleNum }}</span>
-                    </div>
-                </div>
-                <b-table
-                    bordered
-                    borderless
-                    responsive
-                    :items="tableData"
-                    :fields="tableColumns"
-                    show-empty
-                    :sort-by.sync="sortBy"
-                    :sort-desc.sync="sortDesc"
-                    no-local-sorting
-                    no-sort-reset
-                    @sort-changed="sortingChanged"
-                >
-                    <template v-slot:cell(index)="data">
-                        {{ data.index + 1 }}
-                    </template>
-                    <template v-slot:head(unitPrice)="data">
-                        <TextPopoverTips :label="data.label" value="cost" text-tips="costTips" />
-                    </template>
-                    <template v-slot:head(saleNum)="data">
-                        <TextPopoverTips :label="data.label" value="mealOrderQuantity" text-tips="mealOrderQuantityTips" />
-                    </template>
-                    <template v-slot:head(totalAmount)="data">
-                        <TextPopoverTips :label="data.label" value="mealSaleAmount" text-tips="mealSaleAmountTips" />
-                    </template>
-                    <template v-slot:cell(name)="{ item }">
-                        <div style="min-width: 100px">
-                            <span>{{ item.name }}</span>
-                            <b-img v-if="item.isDel !== 1" :id="`meal-${item.mealId}`" src="@/assets/image/report/tips.svg" />
-                            <b-popover :target="`meal-${item.mealId}`" triggers="hover" placement="top">
-                                <div>
-                                    {{ langReplace($t('mealGroupTips'), [item.menuPathName.length]) }}
-                                    <div v-for="(item2, index) in item.menuPathName" :key="index">
-                                        {{ item2 }}
-                                        <br />
-                                    </div>
-                                </div>
-                            </b-popover>
-                            <span v-if="item.isDel === 1" class="color999">({{ $t('deleted') }})</span>
+                <div class="flex-bt pb-16">
+                    <div class="flex-row">
+                        <div>
+                            <span>{{ this.$t('sumSales') }}</span>
+                            <span class="color695AFF pl-8">{{ dealPrice(resultData.totalAmount) }}</span>
                         </div>
-                    </template>
-                    <template #cell(totalAmount)="{ item }">${{ Number(item.totalAmount / 100).toFixed(2) }}</template>
-                    <template #cell(actions)="{ item }">
-                        <b-button variant="flat-primary" class="p-0" @click="openDetail(item)">
-                            {{ $t('detail') }}
-                        </b-button>
-                    </template>
-                    <template v-slot:empty>
-                        <div class="empty-table">{{ $t('noMoreData') }}</div>
-                    </template>
-                </b-table>
+                        <div class="pl-20">
+                            <span>{{ this.$t('sumSaleQuantity') }}</span>
+                            <span class="color695AFF pl-8">{{ resultData.totalNum }}</span>
+                        </div>
+                    </div>
+                    <el-select v-model="collapseStatus" @change="collapseChange">
+                        <el-option :label="$t('collspaceOpen')" :value="true"></el-option>
+                        <el-option :label="$t('collspaceClose')" :value="false"></el-option>
+                    </el-select>
+                </div>
+                <div class="table">
+                    <div class="table-th table-tr">
+                        <div class="column-1">#</div>
+                        <div class="column-2">{{ $t('mealName') }}</div>
+                        <div class="column-3">
+                            <TextPopper :title="$t('sumSales')" direction="bottom">
+                                <div class="w-600">{{ $t('mealSaleTotalAmountTips') }}</div>
+                            </TextPopper>
+                            <img
+                                v-show="orders.find((it) => it.column == 'totalAmount') && orders.find((it) => it.column == 'totalAmount').asc"
+                                @click="ascClick('totalAmount', null)"
+                                class="icon"
+                                src="@/assets/image/common/sort_up.svg"
+                                alt=""
+                            />
+                            <img
+                                v-show="orders.find((it) => it.column == 'totalAmount') && !orders.find((it) => it.column == 'totalAmount').asc"
+                                @click="ascClick('totalAmount', true)"
+                                class="icon"
+                                src="@/assets/image/common/sort_down.svg"
+                                alt=""
+                            />
+                            <img v-show="!orders.find((it) => it.column == 'totalAmount')" @click="ascClick('totalAmount', false)" class="icon" src="@/assets/image/common/sort_default.svg" alt="" />
+                        </div>
+                        <div class="column-4">
+                            <TextPopper :title="$t('count')" direction="bottom">
+                                <div class="w-600">{{ $t('mealSaleTotalCountTips') }}</div>
+                            </TextPopper>
+                            <img
+                                v-show="orders.find((it) => it.column == 'totalNum') && orders.find((it) => it.column == 'totalNum').asc"
+                                @click="ascClick('totalNum', null)"
+                                class="icon"
+                                src="@/assets/image/common/sort_up.svg"
+                                alt=""
+                            />
+                            <img
+                                v-show="orders.find((it) => it.column == 'totalNum') && !orders.find((it) => it.column == 'totalNum').asc"
+                                @click="ascClick('totalNum', true)"
+                                class="icon"
+                                src="@/assets/image/common/sort_down.svg"
+                                alt=""
+                            />
+                            <img v-show="!orders.find((it) => it.column == 'totalNum')" @click="ascClick('totalNum', false)" class="icon" src="@/assets/image/common/sort_default.svg" alt="" />
+                        </div>
+                        <div class="column-5">
+                            <div class="column-title">{{ $t('specOrModifier') }}</div>
+                            <div class="column-item">
+                                <div class="item-1">{{ $t('name') }}</div>
+                                <div class="item-2">{{ $t('count') }}</div>
+                                <div class="item-3">{{ $t('reportAmount') }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-tr" v-for="(item, index) in tableData" :key="index">
+                        <div class="column-1" @click="item.open = !item.open">
+                            <i v-show="!item.open && item.mealSubReportPageVOList.length > 0" class="el-icon-caret-right icon"></i>
+                            <i v-show="item.open && item.mealSubReportPageVOList.length > 0" class="el-icon-caret-bottom icon"></i>
+                            <span>{{ index + 1 + (pagination.pageNum - 1) * pagination.pageSize }}</span>
+                        </div>
+                        <div class="column-2">
+                            {{ item.mealName }}
+                            <span v-show="item.isDelete" style="color: #ff3a3a">({{ $t('haveDelete') }})</span>
+                        </div>
+                        <div class="column-3">{{ dealPrice(item.totalAmount) }}</div>
+                        <div class="column-4">{{ item.totalNum }}</div>
+                        <div class="column-5">
+                            <div v-show="item.open && item.mealSubReportPageVOList.length > 0">
+                                <div class="column-item" v-for="child in item.mealSubReportPageVOList" :key="child.id">
+                                    <div class="item-1">
+                                        {{ child.name }}
+                                        <span v-show="child.isDelete" style="color: #ff3a3a">({{ $t('haveDelete') }})</span>
+                                    </div>
+                                    <div class="item-2">{{ child.num }}</div>
+                                    <div class="item-3">{{ dealPrice(child.totalAmount) }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="no-data" v-if="tableData.length == 0">{{ $t('noMoreData') }}</div>
+                </div>
                 <div class="table-paganations">
                     <span class="demonstration">{{ langReplace($t('totalRowsText'), String(total)) }}</span>
                     <el-pagination
@@ -85,7 +120,7 @@
                     ></el-pagination>
                 </div>
             </div>
-            <MealDetailPopup />
+            <!-- <MealDetailPopup /> -->
         </div>
     </div>
 </template>
@@ -97,7 +132,7 @@ import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 import { exportFileFun } from '@/utils/export';
 import CardType from '@/views/report/sale/sale-report/components/CardType.vue';
-import MealDetailPopup from '@/views/report/components/MealDetailPopup.vue';
+// import MealDetailPopup from '@/views/report/components/MealDetailPopup.vue';
 import TasteDetailPopup from '@/views/report/components/TasteDetailPopup.vue';
 import SaleClassTop from '@/views/report/menu/menu-leader/components/SaleClassTop.vue';
 import TasteSaleTop from '@/views/report/menu/menu-leader/components/TasteSaleTop.vue';
@@ -106,12 +141,15 @@ import TextPopoverTips from '@/views/report/components/TextPopoverTips.vue';
 import { export_report_meal_analysis, report_sale_meal_list } from '@/api/modules/report';
 import { langReplace } from '@/utils/tools';
 import FilterSearch from '@/views/report/components/FilterSearch.vue';
+import { dealPrice } from '@/utils/calculate';
+import TextPopper from '../../sale/sale-report/components/common/textPopper.vue';
 export default {
     components: {
         FilterSearch,
         TextPopoverTips,
         TasteDetailPopup,
-        MealDetailPopup,
+        // MealDetailPopup,
+        TextPopper,
         CardType,
         SaleClassTop,
         TasteSaleTop,
@@ -165,10 +203,12 @@ export default {
                     }
                 }
             ],
-            sortBy: 'totalAmount',
-            //默认降序
-            sortDesc: true,
-            orderBy: 'totalAmount desc',
+            orders: [
+                {
+                    asc: false,
+                    column: 'totalAmount'
+                }
+            ],
             pagination: {
                 pageNum: 1,
                 pageSize: 10
@@ -183,28 +223,34 @@ export default {
                 })),
                 orderWay: [''],
                 mealType: [''],
-                normalInputList: [{ key: 'keyword', label: 'mealName', value: '', placeholder: 'placeholder.inputMealName' }]
+                normalInputList: [{ key: 'keyword', label: 'mealModifierPlaceholder', value: '', placeholder: 'mealModifierPlaceholder' }]
             },
-            searchRandom: 0
+            searchRandom: 0,
+            collapseStatus: true
         };
     },
     methods: {
         langReplace,
+        dealPrice,
         resetSearchBtn() {
-            this.sortBy = 'totalAmount';
-            this.sortDesc = true;
-            this.orderBy = 'totalAmount desc';
-            (this.searchParams = {
-                datePicker: timeCount(0, 1),
-                shortcuts: shortcuts.map((item) => ({
-                    label: `${this.$t(item.text)}`,
-                    value: item.value,
-                    time: item.getTime()
-                })),
-                orderWay: [''],
-                mealType: [''],
-                normalInputList: [{ key: 'keyword', label: 'mealName', value: '', placeholder: 'placeholder.inputMealName' }]
-            }),
+            (this.orders = [
+                {
+                    asc: false,
+                    column: 'totalAmount'
+                }
+            ](
+                (this.searchParams = {
+                    datePicker: timeCount(0, 1),
+                    shortcuts: shortcuts.map((item) => ({
+                        label: `${this.$t(item.text)}`,
+                        value: item.value,
+                        time: item.getTime()
+                    })),
+                    orderWay: [''],
+                    mealType: [''],
+                    normalInputList: [{ key: 'keyword', label: 'mealName', value: '', placeholder: 'placeholder.inputMealName' }]
+                })
+            )),
                 (this.searchRandom = Math.random());
             setTimeout(() => {
                 this.getSaleMeal();
@@ -222,7 +268,8 @@ export default {
                 orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
-                keyword: this.keyword
+                keyword: this.keyword,
+                orders: this.orders
             };
             export_report_meal_analysis(params).then((response) => {
                 exportFileFun(response, `${this.$t('mealAnalysis')}.xlsx`);
@@ -236,34 +283,37 @@ export default {
                 merchantId: this.merchantDetail.merchantId,
                 orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
                 keyword: this.keyword,
-                orderBy: this.orderBy,
-                pageVO: this.pagination
+                orders: this.orders,
+                ...this.pagination
             };
             report_sale_meal_list(data).then((res) => {
                 this.resultData = res;
-                this.tableData = res.mealReportPage.list;
-                this.total = res.mealReportPage.total;
+                this.tableData = res.page.list.map((item) => ({ ...item, open: this.collapseStatus }));
+                this.total = res.page.total;
             });
         },
         paginationFun(val, a) {
             this.pagination.pageNum = 1;
             this.getSaleMeal();
         },
-        openDetail(item) {
-            this.$store.commit('report/SET_MEAL_DETAIL', {
-                visible: true,
-                mealId: item.mealId,
-                orderType: this.searchParams.mealType && this.searchParams.mealType.length ? this.searchParams.mealType.join(',') : '',
-                merchantId: this.merchantDetail.merchantId,
-                orderChannel: this.searchParams.orderWay && this.searchParams.orderWay.length ? this.searchParams.orderWay.join(',') : '',
-                startTime: this.startTime,
-                endTime: this.endTime
-            });
+        collapseChange() {
+            this.tableData = this.tableData.map((item) => ({ ...item, open: this.collapseStatus }));
         },
-        //当表格排序发生更改时触发
-        sortingChanged(ctx) {
-            if (ctx.sortDesc) this.orderBy = ctx.sortBy + ' desc';
-            if (!ctx.sortDesc) this.orderBy = ctx.sortBy + ' asc';
+        ascClick(column, asc) {
+            // const index = this.orders.findIndex((it) => it.column == column);
+            if (asc != null) {
+                this.orders = [{ column, asc }];
+                // if (index != -1) {
+                //     this.orders.splice(index, 1, { column, asc });
+                // } else {
+                //     this.orders.push({ column, asc });
+                // }
+            } else {
+                this.orders = [];
+                // if (index != -1) {
+                //     this.orders.splice(index, 1);
+                // }
+            }
             this.getSaleMeal();
         }
     },
@@ -302,6 +352,80 @@ export default {
 .flex-box {
     display: flex;
     flex-wrap: wrap;
+}
+
+.table {
+    .table-th {
+        background-color: #f3f2f7;
+        color: #666;
+    }
+    .table-tr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: #dededf 1px solid;
+        min-height: 50px;
+        .column-1 {
+            width: 5%;
+            text-align: center;
+            position: relative;
+            .icon {
+                position: absolute;
+                left: 0;
+                top: 5px;
+            }
+        }
+        .column-2 {
+            width: 18%;
+        }
+        .column-3,
+        .column-4 {
+            display: flex;
+            .icon {
+                margin-left: 10px;
+            }
+        }
+        .column-3 {
+            width: 12%;
+        }
+        .column-4 {
+            width: 11%;
+        }
+        .column-5 {
+            width: 50%;
+            .column-title {
+                padding: 10px 0;
+                border-bottom: #dededf 1px solid;
+                display: flex;
+                justify-content: center;
+            }
+            .column-item {
+                display: flex;
+                justify-content: space-between;
+                border-bottom: #dededf 1px solid;
+                padding: 10px 0;
+                &:nth-last-of-type(1) {
+                    border-bottom: none;
+                }
+                .item-1 {
+                    width: 46%;
+                }
+                .item-2 {
+                    width: 22%;
+                }
+                .item-3 {
+                    width: 26%;
+                }
+            }
+        }
+    }
+    .no-data {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 200px;
+        background-color: #fafafc;
+    }
 }
 
 .table-tip {

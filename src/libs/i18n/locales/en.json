@@ -2065,7 +2065,7 @@
     "closeModals": "Close",
     "batchAutoPrint": "Auto Print Summary After Batch",
     "mealSaleTotalAmountTips": "Product sales during the period, including modifiers. Pre-discount, pre-refund, excludes tax and tips.",
-    "mealSaleTotalCountTips": "Number of items sold, including refunded ones.",
+    "mealSaleTotalCountTips": "Number of Items Sold (Excludes Refunded Items).",
     "mealSale": "Item Sales",
     "collspaceOpen": "Expand All",
     "collspaceClose": "Collapse All",

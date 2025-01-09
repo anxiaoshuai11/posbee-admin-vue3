@@ -2065,7 +2065,7 @@
     "closeModals": "关闭",
     "batchAutoPrint": "Batch完成后自动打印交易汇总",
     "mealSaleTotalAmountTips": "统计时间内商品的销售总额，包含Modifier。即折扣和退款前的小计总额，不包含税、小费等额外费用",
-    "mealSaleTotalCountTips": "统计时间内商品的销售数量，包含已退的数量",
+    "mealSaleTotalCountTips": "统计时间内商品的销售数量，不含退款的商品",
     "mealSale": "餐品销售",
     "collspaceOpen": "展开全部",
     "collspaceClose": "收起全部",
