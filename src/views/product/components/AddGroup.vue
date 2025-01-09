@@ -87,6 +87,7 @@ export default {
                 name: '',
                 description: ''
             },
+            thirdPatyChannel: [],
             //服务端返回的渠道数据
             channelArr: [],
             selectedChannels: [],
@@ -102,9 +103,9 @@ export default {
         //勾选的渠道ids，用于表单提交
         channelIds() {
             if (this.hasOnline) {
-                return [...this.selectedChannels, ...this.selectedWays];
+                return [...this.selectedChannels, ...this.thirdPatyChannel, ...this.selectedWays];
             } else {
-                return [...this.selectedChannels];
+                return [...this.selectedChannels, ...this.thirdPatyChannel];
             }
         },
         hasOnline() {
@@ -154,6 +155,8 @@ export default {
             if (res) {
                 this.loading = false;
                 let { channelList } = res;
+                this.thirdPatyChannel = channelList.filter((item) => this.third.includes(item.changeChannelOrderingId) && item.isChange).map((item) => item.changeChannelOrderingId);
+                console.log('this.thirdPatyChannel', this.thirdPatyChannel);
                 this.channelArr = channelList
                     .filter((item) => !this.third.includes(item.changeChannelOrderingId))
                     .map((item) => {
