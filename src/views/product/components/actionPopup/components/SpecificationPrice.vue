@@ -87,10 +87,10 @@
                             </validation-provider>
                         </template>
                         <!-- Alt Name -->
-                        <template v-slot:head(altName)="data">
-                            <span class="star">{{ data.label + `（${firstLanguageName}）` }}</span>
+                        <template v-slot:head(altName)="data" v-if="sizeList.length > 1">
+                            <span>{{ data.label + `（${firstLanguageName}）` }}</span>
                         </template>
-                        <template #cell(altName)="{ item }">
+                        <template #cell(altName)="{ item }" v-if="sizeList.length > 1">
                             <b-form-input v-trim maxlength="50" v-model="item.altName" placeholder="Alt Name" />
                         </template>
                         <!-- 售价 -->
@@ -193,7 +193,9 @@ export default {
                 { label: i18n.t('haveAndLimit'), value: 2 },
                 { label: i18n.t('outOfStock'), value: 3 }
             ],
-            sizeList: [{ name: 'Small', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 }, fid: Math.random() * new Date().getTime(), materialList: [], sort: 1 }],
+            sizeList: [
+                { name: 'Small', altName: '', price: '', repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 }, fid: Math.random() * new Date().getTime(), materialList: [], sort: 1 }
+            ],
             unitList: [{ price: '', repertoryType: 1, weightUnitId: '', materialList: [] }],
             weightVegetable: 0,
             weightUnitList: [], // 计量单位下拉循环数据
@@ -247,7 +249,7 @@ export default {
                 });
                 if (newVal.length === 1) {
                     this.priceColumns = this.defaultColumns.filter((item) => {
-                        return !['sort', 'name', 'pluId'].includes(item.key);
+                        return !['sort', 'name', 'altName', 'pluId'].includes(item.key);
                     });
                 } else {
                     this.priceColumns = [...this.defaultColumns];
@@ -281,6 +283,7 @@ export default {
         addSpecFun() {
             this.sizeList.push({
                 name: '',
+                altName: '',
                 price: '',
                 repertoryTypeObj: { label: i18n.t('haveAndNolimit'), value: 1 },
                 fid: Math.random() * new Date().getTime(),
