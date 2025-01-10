@@ -9,7 +9,9 @@
                 <div class="tag">{{ printerTypeText }}</div>
                 <div class="tag ml-12" v-if="detail.printerIp && detail.printerType === 1">IP: {{ detail.printerIp }}</div>
                 <div class="tag ml-12" v-if="detail.realDeviceName && detail.printerType === 2">{{ $t('builtInPrinter') }}:{{ detail.realDeviceName }}</div>
-                <div class="tag ml-12">{{ $t('bindCashRegisterDevice') }}: {{ (detail.deviceAppVersionIdList && detail.deviceAppVersionIdList.length) || 0 }}</div>
+                <div class="tag ml-12" v-if="detail.printerType === 1 && detail.type === 1">
+                    {{ $t('bindCashRegisterDevice') }}: {{ (detail.deviceAppVersionIdList && detail.deviceAppVersionIdList.length) || 0 }}
+                </div>
             </div>
         </div>
         <div style="display: flex; flex-direction: column; height: 100%">
