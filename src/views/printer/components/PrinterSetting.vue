@@ -23,19 +23,19 @@
                         </b-col>
                         <b-col lg="6" md="6" sm="12">
                             <b-form-group :label="$t('printerConnectionMethod')">
-                                <v-select v-model="connectionMethod" label="label" :options="printerConnectionMethodOption" :placeholder="$t('printerConnectionMethod')" :clearable="false" />
+                                <v-select
+                                    v-model="connectionMethod"
+                                    label="label"
+                                    :options="printerConnectionMethodOption"
+                                    @input="connectionMethodChange"
+                                    :placeholder="$t('printerConnectionMethod')"
+                                    :clearable="false"
+                                />
                             </b-form-group>
                         </b-col>
                         <b-col lg="6" md="6" sm="12">
                             <b-form-group :label="$t('printerTone')">
-                                <v-select
-                                    v-model="cueTone"
-                                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                                    label="label"
-                                    :options="cueToneOption"
-                                    :placeholder="$t('printerTone')"
-                                    :clearable="false"
-                                />
+                                <v-select v-model="cueTone" label="label" :options="cueToneOption" :placeholder="$t('printerTone')" :clearable="false" />
                             </b-form-group>
                         </b-col>
                         <b-col lg="6" md="6" sm="12" v-if="connectionMethod.value === 1">
@@ -46,41 +46,19 @@
                         <!--所在的收银设备-->
                         <b-col lg="6" md="6" sm="12" v-if="connectionMethod.value === 2">
                             <b-form-group :label="$t('cashRegisterDevice')">
-                                <v-select
-                                    v-model="deviceAppVersion"
-                                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                                    label="realDeviceName"
-                                    :options="hasInnerPrintOption"
-                                    :placeholder="$t('pleaseSelectCashRegisterDevice')"
-                                    :clearable="true"
-                                />
+                                <v-select v-model="deviceAppVersion" label="realDeviceName" :options="hasInnerPrintOption" :placeholder="$t('pleaseSelectCashRegisterDevice')" :clearable="true" />
                             </b-form-group>
                         </b-col>
                         <!--打印速度-->
                         <b-col lg="6" md="12" sm="12">
                             <b-form-group :label="$t('printingSpeed')">
-                                <v-select
-                                    v-model="printSpeed"
-                                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                                    label="label"
-                                    :options="speedOptions"
-                                    :placeholder="$t('printingSpeed')"
-                                    :clearable="false"
-                                />
+                                <v-select v-model="printSpeed" label="label" :options="speedOptions" :placeholder="$t('printingSpeed')" :clearable="false" />
                             </b-form-group>
                         </b-col>
                         <!--打印机类型-->
                         <b-col lg="6" md="12" sm="12">
                             <b-form-group :label="$t('printerType')">
-                                <v-select
-                                    v-model="printerType"
-                                    :dir="$store.state.appConfig.isRTL ? 'rtl' : 'ltr'"
-                                    label="label"
-                                    :options="printerTypeOption"
-                                    :placeholder="$t('printerType')"
-                                    :clearable="false"
-                                    @input="changePrintTypeFun"
-                                />
+                                <v-select v-model="printerType" label="label" :options="typeOptionList" :placeholder="$t('printerType')" :clearable="false" @input="changePrintTypeFun" />
                             </b-form-group>
                         </b-col>
                     </b-row>
@@ -156,7 +134,13 @@ export default {
     },
     computed: {
         ...mapState('user', ['merchantDetail']),
-        ...mapState('printer', ['languageList', 'submitParams'])
+        ...mapState('printer', ['languageList', 'submitParams']),
+        typeOptionList() {
+            if (this.connectionMethod?.value === 2) {
+                return printerTypeOption()?.filter((item) => item.value !== 3);
+            }
+            return printerTypeOption();
+        }
     },
     watch: {
         printerDetail: {
@@ -192,6 +176,13 @@ export default {
         }
     },
     methods: {
+        connectionMethodChange(val) {
+            if (val.value === 2 && this.printerType?.value === 3) {
+                //标签
+                this.printerType = this.printerTypeOption[0];
+                this.printSize = this.printerSizeOptions[0];
+            }
+        },
         getOptions() {
             let params = {
                 appTypes: [1],
