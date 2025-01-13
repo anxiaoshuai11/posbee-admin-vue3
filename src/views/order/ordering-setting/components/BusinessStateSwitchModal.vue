@@ -24,7 +24,7 @@
 </template>
 <script>
 import dayjs from '@/utils/dayjs';
-
+import { getweekday, noZoneDateFormate, getDateTimeZone, noZoneFormatAMPM } from '@/utils/time';
 export default {
     name: 'BusinessStateSwitchModal',
     props: {
@@ -55,7 +55,7 @@ export default {
     computed: {
         // 格式化明天的营业时间
         tomorrowBusinessTimeText() {
-            return Date.intlDateTimeFormat({ timestamp: this.tomorrowBusinessTime.$d.getTime(), format: 'MM/dd hh:mm a' });
+            return noZoneFormatAMPM(this.tomorrowBusinessTime.$d.getTime(), 'MM/dd hh:mm AM/PM');
         },
         // 格式化半个小时后的营业时间
         halfHourBusinessTimeText() {
@@ -79,7 +79,7 @@ export default {
                 // 暂停营业半个小时
                 2: this.halfHourBusinessTime.valueOf(),
                 // 暂停营业一天
-                3: this.tomorrowBusinessTime.valueOf()
+                3: Date.getDateTimeZone(this.tomorrowBusinessTime.valueOf())
             };
             const data = {
                 pauseBusinessType: type,
@@ -102,15 +102,14 @@ export default {
         // 获取下一个营业
         getNextBusinessTime(businessTime, count) {
             const [first = {}] = businessTime;
-            const firstDate = dayjs.unix(first.startTime / 1000);
-
+            const dates = Date.intlDateTimeFormat({ timestamp: first.startTime, format: 'hh:mm', hour12: false });
+            const [hourStr, minuteStr] = dates.split(':');
             // 获取营业时间的分钟和小时
-            const minute = firstDate.minute();
-            const hour = firstDate.hour();
+            const minute = Number(minuteStr);
+            const hour = Number(hourStr);
 
             // 获取明天的营业时间
-            let nextBusinessTime = dayjs().add(1, 'day');
-
+            let nextBusinessTime = dayjs(TimeZoneDate().getTime() + 24 * 60 * 60 * 1000);
             // 如果传入的是星期数组，设置时间为目标星期
             if (first.dayNum) {
                 nextBusinessTime = nextBusinessTime.isoWeekday(first.dayNum);
@@ -119,7 +118,6 @@ export default {
             if (count > 0) {
                 nextBusinessTime = nextBusinessTime.add(count, 'week');
             }
-
             return nextBusinessTime.set('minute', minute).set('hour', hour);
         },
         // 获取下一个每周营业时间
