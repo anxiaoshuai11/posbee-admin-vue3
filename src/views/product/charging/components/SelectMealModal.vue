@@ -236,23 +236,23 @@ export default {
             this.groups = this.setInitialCheckAll(this.groups, check);
 
             // 判断是否选择分组
-            if (this.menuId) {
-                // 使用map保存已经选中的餐品列表
-                const mealMap = new Map();
-                this.menuList.forEach((item) => {
-                    mealMap.set(item.id, item);
-                });
-                // 判断这次是全选还是取消全选
-                this.meals.forEach((item) => {
-                    // 选中则添加进入map，取消选中就从map中删除
-                    check ? mealMap.set(item.id, item) : mealMap.delete(item.id);
-                });
-                // 更新选中的餐品列表
-                this.menuList = Array.from(mealMap.values());
-            } else {
-                // 没有选择分组直接使用传入的列表数据
-                this.menuList = list;
-            }
+            // if (this.menuId) {
+            // 使用map保存已经选中的餐品列表
+            const mealMap = new Map();
+            this.menuList.forEach((item) => {
+                mealMap.set(item.id, item);
+            });
+            // 判断这次是全选还是取消全选
+            this.meals.forEach((item) => {
+                // 选中则添加进入map，取消选中就从map中删除
+                check ? mealMap.set(item.id, item) : mealMap.delete(item.id);
+            });
+            // 更新选中的餐品列表
+            this.menuList = Array.from(mealMap.values());
+            // } else {
+            //     // 没有选择分组直接使用传入的列表数据
+            //     this.menuList = list;
+            // }
         },
         // 根据规格拆分
         dealMealForSpec(meal) {
