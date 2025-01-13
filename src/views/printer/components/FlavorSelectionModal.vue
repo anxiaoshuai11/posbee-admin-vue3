@@ -164,25 +164,30 @@ export default {
         // 全选口味加料或取消全选口味加料
         checkAllList(check, list) {
             // 是否选中分组
-            if (this.materialId) {
-                const newList = this.checkList.filter((item) => item.materialId !== this.materialId);
-                // 全选添加到新的列表中
-                if (check) {
-                    newList.push(...list);
-                }
-                this.checkList = newList;
-                // 找到对应的分组修改选中状态
-                this.materialItemList = this.materialItemList.map((item) => {
-                    if (item.id === this.materialId) {
-                        return { ...item, check, indeterminate: false };
-                    }
-                    return item;
-                });
+            // if (this.materialId) {
+            let newList = this.checkList.filter((item) => item.materialId !== this.materialId);
+            // 全选添加到新的列表中
+            if (check) {
+                newList.push(...list);
             } else {
-                // 没有选中分组，直接使用口味加料项列表
-                this.materialItemList = this.materialItemList.map((item) => ({ ...item, check, indeterminate: false }));
-                this.checkList = list;
+                newList = newList.filter((newItem) => !this.materialOptionPrintingList.some((item) => item.materialId === newItem.materialId));
             }
+            this.checkList = Array.from(new Set(newList));
+            this.updateMaterialItemList(this.checkList);
+            // 找到对应的分组修改选中状态
+            // this.materialItemList = this.materialItemList.map((item) => {
+            //     const flag = this.checkList.some((checkItem) => item.id === checkItem.materialId);
+            //     // if (flag) {
+            //     //     return { ...item, check, indeterminate: false };
+            //     // }
+            //     return item;
+            // });
+
+            // } else {
+            //     // 没有选中分组，直接使用口味加料项列表
+            //     this.materialItemList = this.materialItemList.map((item) => ({ ...item, check, indeterminate: false }));
+            //     this.checkList = list;
+            // }
         },
         // 清空选中的口味加料
         empty() {
