@@ -1,25 +1,33 @@
 <template>
     <Modal v-model="visible" size="md" :paddingZero="true" :title="$t('selectCancelOrderReason')" :confirmText="$t('confirmCancel')" @confirm="submitFun" @cancel="visible = false">
-        <div>
-            <div class="p-40">
-                <b-form-radio v-for="item in options" v-model="reasonType" name="some-radios" :value="item.id" :key="item.id" @change="typeChangeFun" style="margin-bottom: 20px">
-                    {{ item.name }}
-                </b-form-radio>
-                <b-form-textarea v-show="reasonType === 0" v-model="reason" id="textarea-default" maxLength="200" :placeholder="$t('enterCancelReason')" rows="3" />
-                <small class="text-danger" v-show="showFromRule">{{ $t('reasonRequired') }}</small>
+        <div class="p-40">
+            <div class="mb-20">
+                <span class="mr-32 fw-600 fs-24">#{{ orderInfo.orderSort }}</span>
             </div>
-            <div class="w-100 text-center tips py-12">
-                <span>{{ $t('orderCancelTips') }}</span>
+            <div class="mb-20">
+                <span class="mr-32">{{ selectDictLabel(returMealTypeOPtions, orderInfo.orderType) }}</span>
+                <span>{{ $t('timeofOrder') }}：{{ setCreatTime(orderInfo.createTime) }}</span>
             </div>
+            <div class="mb-20 border-dashed"></div>
+            <b-form-radio v-for="item in options" v-model="reasonType" name="some-radios" :value="item.id" :key="item.id" @change="typeChangeFun" style="margin-bottom: 20px">
+                {{ item.name }}
+            </b-form-radio>
+            <b-form-textarea v-show="reasonType === 0" v-model="reason" id="textarea-default" maxLength="200" :placeholder="$t('enterCancelReason')" rows="3" />
+            <small class="text-danger" v-show="showFromRule">{{ $t('reasonRequired') }}</small>
+        </div>
+        <div class="w-100 text-center tips py-12">
+            <span>{{ $t('orderCancelTips') }}</span>
         </div>
     </Modal>
 </template>
 
 <script>
 import { order_status_update, order_cancel_reason_list } from '@/api/modules/order';
+import { orderAllStatus } from '@/mixins/orderStatus';
 import { mapState } from 'vuex';
 
 export default {
+    mixins: [orderAllStatus],
     data() {
         return {
             visible: false,
@@ -27,7 +35,7 @@ export default {
             options: [],
             reason: null,
             showFromRule: false,
-            orderId: null
+            orderInfo: {}
         };
     },
     computed: {
@@ -58,7 +66,7 @@ export default {
                 const data = {
                     cancelReason: this.reasonType === 0 ? this.reason : String(this.reasonType),
                     merchantId: this.userInfo.merchantId,
-                    orderId: this.orderId,
+                    orderId: this.orderInfo.orderId,
                     cancelType: this.$store.state.user.visitToken ? 2 : 1,
                     cancelReasonType: this.reasonType === 0 ? 2 : 1,
                     status: 9
@@ -79,6 +87,9 @@ export default {
             if (val !== 3) {
                 this.showFromRule = false;
             }
+        },
+        setCreatTime(createTime) {
+            return Date.intlDateTimeFormat({ timestamp: new Date(createTime).getTime(), format: 'MM/dd/yyyy hh:mm a' });
         }
     }
 };
@@ -87,6 +98,9 @@ export default {
 <style lang="scss" scoped>
 ::v-deep .modal-body {
     position: relative;
+}
+.border-dashed {
+    border-bottom: 1px dashed #ebe9f1;
 }
 .tips {
     background-color: #fdf2e6;

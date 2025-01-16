@@ -27,7 +27,7 @@
             </template>
             <template #cell(createTime)="{ item }">
                 <div class="ws-noWrp">
-                    <div class="color333">{{ setCreatTime(item) }}</div>
+                    <div class="color333">{{ setCreatTime(item.createTime) }}</div>
                 </div>
             </template>
             <template #cell(orderSort)="{ item }">#{{ item.orderSort }}</template>
@@ -240,8 +240,8 @@ export default {
     },
     methods: {
         dealPrice,
-        setCreatTime(item) {
-            return Date.intlDateTimeFormat({ timestamp: new Date(item.createTime).getTime(), format: 'MM/dd/yyyy hh:mm a' });
+        setCreatTime(createTime) {
+            return Date.intlDateTimeFormat({ timestamp: new Date(createTime).getTime(), format: 'MM/dd/yyyy hh:mm a' });
         },
         // 详情
         detailBtn(item) {
@@ -306,7 +306,7 @@ export default {
                 });
             } else {
                 this.$refs.CancelOrderModal.visible = true;
-                this.$refs.CancelOrderModal.orderId = val.orderId;
+                this.$refs.CancelOrderModal.orderInfo = val;
             }
         },
         //退款
