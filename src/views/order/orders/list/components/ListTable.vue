@@ -283,31 +283,8 @@ export default {
         },
         //取消订单
         cancelOrderBtn(val) {
-            if (val.orderStatus === 1) {
-                if (this.$permissionIntercept(this.$route.name)) return;
-                let data = {
-                    merchantId: this.userInfo.merchantId,
-                    orderId: val.orderId,
-                    status: 9
-                };
-                this.$bus.$emit('confirmModal', {
-                    visible: true,
-                    // 是否取消订单
-                    content: this.$t('template.confirmCancelOrder'),
-                    confirmCallback: ({ hideModal, showSubmitLoading }) => {
-                        showSubmitLoading(true);
-                        order_status_update(data).then((_) => {
-                            showSubmitLoading(false);
-                            this.$message.success();
-                            this.$bus.$emit('updateOrderList');
-                            hideModal();
-                        });
-                    }
-                });
-            } else {
-                this.$refs.CancelOrderModal.visible = true;
-                this.$refs.CancelOrderModal.orderInfo = val;
-            }
+            this.$refs.CancelOrderModal.visible = true;
+            this.$refs.CancelOrderModal.orderInfo = val;
         },
         //退款
         refundBtn(item) {
