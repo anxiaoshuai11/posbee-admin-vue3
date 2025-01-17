@@ -57,7 +57,7 @@
                 @sort-change="sortChange"
                 style="width: 100%; height: 60vh; overflow: auto"
             >
-                <el-table-column label="#" type="index" width="50"></el-table-column>
+                <el-table-column label="#" type="index" width="60"></el-table-column>
                 <el-table-column property="giftCardNum" :label="$t('giftCardNum')" width="300"></el-table-column>
                 <el-table-column :label="$t('currentBalance')" sortable="custom">
                     <template slot-scope="scope">
@@ -252,7 +252,7 @@ export default {
             const sums = [];
             columns.forEach((column, index) => {
                 if (index === 0) {
-                    sums[index] = this.$t('couponTotal');
+                    sums[index] = this.$t('total');
                     return;
                 }
                 if (index === 2) {
