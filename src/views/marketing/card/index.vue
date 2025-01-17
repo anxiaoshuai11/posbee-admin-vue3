@@ -246,7 +246,6 @@ export default {
             }
             this.search();
         },
-        changeMerchant(item) {},
         getSummaries(param) {
             const { columns, data } = param;
             const sums = [];
