@@ -47,9 +47,9 @@ export default {
         return {
             visible: false,
             // 半个小时后的营业时间
-            halfHourBusinessTime: dayjs(),
+            halfHourBusinessTime: dayjs(TimeZoneDate()),
             // 明天的营业时间
-            tomorrowBusinessTime: dayjs()
+            tomorrowBusinessTime: dayjs(TimeZoneDate())
         };
     },
     computed: {
@@ -59,14 +59,14 @@ export default {
         },
         // 格式化半个小时后的营业时间
         halfHourBusinessTimeText() {
-            return Date.intlDateTimeFormat({ timestamp: this.halfHourBusinessTime.$d.getTime(), format: 'hh:mm a' });
+            return noZoneFormatAMPM(this.halfHourBusinessTime.$d.getTime(), 'hh:mm AM/PM');
         }
     },
     methods: {
         open() {
             this.visible = true;
             // 获取当前时间加半个小时后的时间
-            this.halfHourBusinessTime = dayjs().add(30, 'minute');
+            this.halfHourBusinessTime = dayjs(TimeZoneDate()).add(30, 'minute');
             // 获取明天的营业时间
             this.tomorrowBusinessTime = this.getTomorrowBusinessTime();
         },
@@ -123,7 +123,7 @@ export default {
         // 获取下一个每周营业时间
         getNextWeekBusinessTime(businessTime, getBusinessTime, week = 1, maxWeeks = 7) {
             // 当前星期数，不能超过7
-            let currentWeek = dayjs().isoWeekday() + week;
+            let currentWeek = dayjs(TimeZoneDate()).isoWeekday() + week;
             // 记录超过多少周了
             let count = 0;
 
@@ -150,7 +150,7 @@ export default {
         // 获取半个小时后的营业时间
         getHalfHourBusinessTime(businessTime, currentIndex = 0, nextIndex = 1) {
             // 获取当前时间加半小时
-            const currentTime = dayjs().add(30, 'minute');
+            const currentTime = dayjs(TimeZoneDate()).add(30, 'minute');
             const currentItem = businessTime[currentIndex];
             const nextItem = businessTime[nextIndex];
 

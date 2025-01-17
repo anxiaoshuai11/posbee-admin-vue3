@@ -284,7 +284,7 @@ import dayjs from '@/utils/dayjs';
 import { getFunctionSwitch } from '@/api/modules/permission';
 import AddContactNotificationModal from '@/views/order/ordering-setting/components/AddContactNotificationModal.vue';
 import SelfTakeaway from './SelfTakeaway';
-// import { Draggable } from '@fullcalendar/interaction'
+import { noZoneFormatAMPM } from '@/utils/time';
 
 export default {
     components: {
@@ -297,7 +297,6 @@ export default {
         NoticeFailModal,
         BusinessStateSwitchModal,
         SelfTakeaway
-        // Draggable
     },
     mixins: [businessHours],
     data() {
@@ -395,7 +394,7 @@ export default {
         //  恢复营业时间文本
         recoverBusinessTimeText() {
             if (this.pauseBusinessType === 2) {
-                return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'hh:mm a' });
+                return noZoneFormatAMPM(this.recoverBusinessTime, 'hh:mm AM/PM');
             }
             if (this.pauseBusinessType === 3) {
                 return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'MM/dd hh:mm a' });
@@ -490,9 +489,6 @@ export default {
                                 }
                             }
                         }
-                        // abc.sort((a, b) => {
-                        //     return a.sort - b.sort
-                        // })
                         this.langOption = abc;
                     }
 
@@ -685,8 +681,10 @@ export default {
                     businessTimeList
                 }
             };
-            merchant_business(params).then((res) => {
+            merchant_business(params).then(() => {
                 this.$message.success();
+                //刷新配置数据
+                this.getOnlineBaseSet();
             });
         },
         //保存按周设置
@@ -698,8 +696,10 @@ export default {
                     businessTimeList
                 }
             };
-            merchant_business(params).then((res) => {
+            merchant_business(params).then(() => {
                 this.$message.success();
+                //刷新配置数据
+                this.getOnlineBaseSet();
             });
         },
         //获取默认语言
