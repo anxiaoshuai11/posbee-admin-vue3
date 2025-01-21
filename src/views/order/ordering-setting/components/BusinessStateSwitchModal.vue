@@ -47,7 +47,7 @@ export default {
         return {
             visible: false,
             // 半个小时后的营业时间
-            halfHourBusinessTime: dayjs(TimeZoneDate()),
+            halfHourBusinessTime: Date.zoneDate(),
             // 明天的营业时间
             tomorrowBusinessTime: dayjs(TimeZoneDate())
         };
@@ -59,14 +59,14 @@ export default {
         },
         // 格式化半个小时后的营业时间
         halfHourBusinessTimeText() {
-            return noZoneFormatAMPM(this.halfHourBusinessTime.$d.getTime(), 'hh:mm AM/PM');
+            return Date.intlDateTimeFormat({ timestamp: this.halfHourBusinessTime.valueOf(), format: 'hh:mm a' });
         }
     },
     methods: {
         open() {
             this.visible = true;
             // 获取当前时间加半个小时后的时间
-            this.halfHourBusinessTime = dayjs(TimeZoneDate()).add(30, 'minute');
+            this.halfHourBusinessTime = Date.zoneDate().add(30, 'minute');
             // 获取明天的营业时间
             this.tomorrowBusinessTime = this.getTomorrowBusinessTime();
         },

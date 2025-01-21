@@ -394,7 +394,7 @@ export default {
         //  恢复营业时间文本
         recoverBusinessTimeText() {
             if (this.pauseBusinessType === 2) {
-                return noZoneFormatAMPM(this.recoverBusinessTime, 'hh:mm AM/PM');
+                return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'hh:mm a' });
             }
             if (this.pauseBusinessType === 3) {
                 return Date.intlDateTimeFormat({ timestamp: this.recoverBusinessTime, format: 'MM/dd hh:mm a' });
