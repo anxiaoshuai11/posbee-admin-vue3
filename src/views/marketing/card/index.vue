@@ -22,7 +22,7 @@
                 <span class="sendfont">{{ $t('giftCardNum') }}</span>
                 <el-input v-model="form.giftCardNum" :placeholder="$t('giftCardNum')" />
             </div>
-            <div class="item">
+            <div class="item" v-if="!visitToken">
                 <span class="sendfont">{{ $t('createCardStore') }}</span>
                 <el-select v-model="form.merchantId" @change="getEmployeeList">
                     <el-option v-for="item in storeList" :key="item.merchantId" :label="item.merchantName" :value="item.merchantId"></el-option>
@@ -88,7 +88,7 @@
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column property="merchantName" :label="$t('merchant')" width="200"></el-table-column>
+                <el-table-column v-if="!visitToken" property="merchantName" :label="$t('merchant')" width="200"></el-table-column>
                 <el-table-column property="userName" :label="$t('employee')" width="120"></el-table-column>
                 <el-table-column :label="$t('actions')" width="80">
                     <template slot-scope="scope">
@@ -167,7 +167,7 @@ export default {
         };
     },
     computed: {
-        ...mapState('user', ['merchantDetail']),
+        ...mapState('user', ['merchantDetail', 'visitToken']),
         sendTime: {
             get() {
                 return [this.form.cardCreateBeginTime, this.form.cardCreateEndTime];
@@ -183,7 +183,13 @@ export default {
     },
 
     mounted() {
-        this.getStoreList();
+        //免密登录不需要调用门店列表接口，已经固定了门店
+        if (this.visitToken) {
+            console.log('this.merchantDetail====', this.merchantDetail);
+            this.form.merchantId = this.merchantDetail.merchantId;
+        } else {
+            this.getStoreList();
+        }
     },
     methods: {
         getStoreList() {
