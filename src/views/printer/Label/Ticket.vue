@@ -85,7 +85,7 @@
             <div v-if="ticketConfig.modifier.showPart" class="border-line" :style="modifierStyle" :class="activeFun(ticketConfig.modifier)" @click="selectPartFun(ticketConfig.modifier)">
                 <div v-if="!ticketConfig.modifier.isLineShow">
                     <span v-if="showBrackets(ticketConfig.modifier.languageIds)">[</span>
-                    <span v-for="item in isLineShowList" :key="item.id" :style="setFontSize(ticketConfig.modifier[`size_1_${item.id}`], ticketConfig.modifier)">
+                    <span v-for="(item, index) in isLineShowList" :key="index" :style="setFontSize(ticketConfig.modifier[`size_1_${item.id}`], ticketConfig.modifier)">
                         {{ item.modifierText }}
                     </span>
                     <span v-if="showBrackets(ticketConfig.modifier.languageIds)">]</span>
@@ -242,6 +242,9 @@ export default {
                     };
                 });
             });
+            if (!languageIds.length) {
+                return;
+            }
             const longestSampleList = languageIds.reduce((longest, current) => {
                 return current.sampleList.length > longest.sampleList.length ? current : longest;
             });

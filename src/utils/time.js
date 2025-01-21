@@ -1,5 +1,12 @@
 import $store from '@/store/index';
 import { intlTimeZonesOptions } from '../dictionary/timeZone';
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+
+// 加载插件
+dayjs.extend(utc);
+dayjs.extend(timezone);
 /**
  *@author: Jarvan
  *@date: 2025-01-07 13:55:51
@@ -56,6 +63,19 @@ export function intlDateTimeFormat({ timestamp, format = 'MM/dd/yyyy hh:mm:ss a'
     }
 }
 window.Date.intlDateTimeFormat = intlDateTimeFormat;
+
+/**
+ *@author: Jarvan
+ *@date: 2025-01-21 14:29:50
+ *@description: 获取当前店铺时区的当前时间
+ *@param:
+ */
+export function zoneDate(zone) {
+    zone = zone || Number($store.state.user.timeZone);
+    let timeZone = intlTimeZonesOptions.find((item) => item.offset === zone)?.label;
+    return dayjs().tz(timeZone);
+}
+window.Date.zoneDate = zoneDate;
 
 /**
  *@author: Jarvan
@@ -335,7 +355,7 @@ window.Date.setDateTimeZone = setDateTimeZone;
 /**
  *@author: Jarvan
  *@date: 2024-02-05 14:08:59
- *@description: 获取商户当前时区的时间
+ *@description: 获取商户当前时区的时间（该方法已经废弃，已被 zoneDate 方法替代）
  *@param:
  */
 window.Date.timeZoneNow = function () {
