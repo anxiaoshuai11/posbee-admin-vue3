@@ -185,8 +185,8 @@ export default {
     mounted() {
         //免密登录不需要调用门店列表接口，已经固定了门店
         if (this.visitToken) {
-            console.log('this.merchantDetail====', this.merchantDetail);
             this.form.merchantId = this.merchantDetail.merchantId;
+            this.search();
         } else {
             this.getStoreList();
         }
