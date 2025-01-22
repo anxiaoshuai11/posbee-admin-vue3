@@ -114,6 +114,10 @@
                                     <b-td class="text-right">{{ this.$t('tip') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.tipPrice }}</b-td>
                                 </b-tr>
+                                <b-tr v-if="subTotalInfo.convFee">
+                                    <b-td class="text-right">{{ this.$t('platformFee') }}</b-td>
+                                    <b-td class="text-right">${{ subTotalInfo.convFee }}</b-td>
+                                </b-tr>
                                 <b-tr v-if="subTotalInfo.packagePrice">
                                     <b-td class="text-right">{{ this.$t('package') }}</b-td>
                                     <b-td class="text-right">${{ subTotalInfo.packagePrice }}</b-td>
