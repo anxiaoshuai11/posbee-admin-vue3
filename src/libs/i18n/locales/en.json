@@ -1049,7 +1049,7 @@
     "involvedReceipts": "Receipts",
     "delPrintPlanConfirm": "Confirm to delete this printer?",
     "copyPrintPlanConfirm": "Confirm to duplicate this printer?",
-    "notRelated": "Not Connected",
+    "notRelated": "Not Set",
     "bussinessUnit": "Merchant’s copy",
     "customUnit": "Customer’s copy",
     "kitchMenuTicket": "Kitchen Receipt",

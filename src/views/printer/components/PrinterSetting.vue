@@ -26,7 +26,7 @@
                                 <v-select
                                     v-model="connectionMethod"
                                     label="label"
-                                    :options="printerConnectionMethodOption"
+                                    :options="filterConnectionMethodOption"
                                     @input="connectionMethodChange"
                                     :placeholder="$t('printerConnectionMethod')"
                                     :clearable="false"
@@ -58,7 +58,15 @@
                         <!--打印机类型-->
                         <b-col lg="6" md="12" sm="12">
                             <b-form-group :label="$t('printerType')">
-                                <v-select v-model="printerType" label="label" :options="typeOptionList" :placeholder="$t('printerType')" :clearable="false" @input="changePrintTypeFun" />
+                                <v-select
+                                    v-model="printerType"
+                                    label="label"
+                                    :disabled="printerDetail"
+                                    :options="typeOptionList"
+                                    :placeholder="$t('printerType')"
+                                    :clearable="false"
+                                    @input="changePrintTypeFun"
+                                />
                             </b-form-group>
                         </b-col>
                     </b-row>
@@ -107,7 +115,6 @@ export default {
         this.printerSizeOptions = printerSizeOptions();
         this.cueToneOption = cueToneOption;
         this.speedOptions = speedOptions();
-        this.printerConnectionMethodOption = printerConnectionMethodOption();
         this.printerTypeOption = printerTypeOption();
         return {
             printerName: null,
@@ -117,7 +124,7 @@ export default {
             //打印速度
             printSpeed: this.speedOptions[0],
             //打印机连接方式
-            connectionMethod: this.printerConnectionMethodOption[0],
+            connectionMethod: printerConnectionMethodOption()[0],
             //打印机IP
             printerIp: '',
             //打印机类型
@@ -140,6 +147,13 @@ export default {
                 return printerTypeOption()?.filter((item) => item.value !== 3);
             }
             return printerTypeOption();
+        },
+        filterConnectionMethodOption() {
+            //标签打印机，连接方式不显示标签打印机
+            if (this.printerType?.value === 3) {
+                return printerConnectionMethodOption().filter((item) => item.value === 1);
+            }
+            return printerConnectionMethodOption();
         }
     },
     watch: {
@@ -163,7 +177,7 @@ export default {
                     let printSpeed = typeof newVal.speedJson === 'string' ? JSON.parse(newVal.speedJson) : newVal.speedJson;
                     this.printSpeed = this.speedOptions?.find((item) => item.id === printSpeed.id);
                 }
-                this.connectionMethod = this.printerConnectionMethodOption?.find((item) => item.value === newVal.printerType);
+                this.connectionMethod = printerConnectionMethodOption()?.find((item) => item.value === newVal.printerType);
                 if (newVal.deviceAppVersionIdList?.length) {
                     this.deviceAppVersionIds = newVal.deviceAppVersionIdList;
                     if (this.connectionMethod?.value === 2) {
@@ -200,6 +214,11 @@ export default {
                 if (this.deviceAppVersionOption?.length === 1) {
                     this.deviceAppVersionIds.push(res[0].id);
                 }
+                //打印机详情和获取绑定设备是异步的接口，
+                if (this.printerDetail && !this.deviceAppVersion && this.connectionMethod?.value === 2) {
+                    //内置打印机
+                    this.deviceAppVersion = this.deviceAppVersionOption?.find((item) => item.id === this.printerDetail.deviceAppVersionIdList[0]);
+                }
             });
         },
         //重置data数据
@@ -207,9 +226,6 @@ export default {
             //重置vuex中submitParams的值
             this.$store.commit('printer/SUBMIT_PARAMS', {});
             Object.assign(this.$data, this.$options.data());
-            if (type === 'create' && this.languageList?.length) {
-                // this.language = this.languageList.filter((item, index) => index === 0);
-            }
         },
         printerSettingValidate(callback) {
             this.$refs['newPrint'].validate().then((success) => {
