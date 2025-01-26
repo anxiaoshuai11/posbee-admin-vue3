@@ -87,8 +87,8 @@
                 </div>
             </div>
             <span slot="footer" class="dialog-footer">
-                <el-button @click="sendAgainDialog = false">{{ $t('cancel') }}</el-button>
-                <el-button type="primary" @click="confirmSend">{{ $t('confirmBtn') }}</el-button>
+                <b-button class="resetBtn ws-noWrp cancel-btn" variant="outline-primary" @click="sendAgainDialog = false">{{ $t('cancel') }}</b-button>
+                <SubmitButton class="ml-12" :loading="submitLoading" :text="$t('confirmBtn')" @click="confirmSend" />
             </span>
         </el-dialog>
     </div>
@@ -125,7 +125,8 @@ export default {
                 { id: 1, label: this.$t('all'), name: this.$t('all'), memberNum: 0 },
                 { id: 2, label: this.$t('havePoint'), name: this.$t('havePoint'), memberNum: 0 },
                 { id: 3, label: this.$t('noPoint'), name: this.$t('noPoint'), memberNum: 0 }
-            ]
+            ],
+            submitLoading: false
         };
     },
     computed: {
@@ -177,6 +178,7 @@ export default {
         async sendAgains(item) {
             this.itemObj = item;
             await this.getMemberNum();
+            this.submitLoading = false;
             this.sendAgainDialog = true;
         },
         //获取会员范围人数
@@ -211,7 +213,12 @@ export default {
             this.loading = false;
         },
         async confirmSend() {
+            if (this.submitLoading) {
+                return;
+            }
+            this.submitLoading = true;
             await this.$store.dispatch('message/sendAgain', this.itemObj.taskId);
+            this.submitLoading = false;
             this.$message.success();
             this.sendAgainDialog = false;
             this.dialogVisible = false;
