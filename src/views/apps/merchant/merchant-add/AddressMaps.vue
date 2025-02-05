@@ -31,7 +31,8 @@ export default {
             visible: false,
             center: { lat: 40.71643, lng: -74.00666 },
             currentPlace: '',
-            map: null
+            map: null,
+            lnglat: { lat: 40.71643, lng: -74.00666 }
         };
     },
     computed: {
@@ -107,6 +108,7 @@ export default {
                             this.map.setZoom(17);
                         }
                         marker.setPosition(JSON.parse(JSON.stringify(place.geometry.location)));
+                        this.lnglat = JSON.parse(JSON.stringify(place.geometry.location));
                         marker.setVisible(true);
                     });
                 });
@@ -127,6 +129,7 @@ export default {
                     this.map.setCenter(JSON.parse(JSON.stringify(response.results[0].geometry.location)));
                     this.map.setZoom(17);
                     marker.setPosition(JSON.parse(JSON.stringify(response.results[0].geometry.location)));
+                    this.lnglat = JSON.parse(JSON.stringify(response.results[0].geometry.location));
                     marker.setVisible(true);
                 }
             });
@@ -134,7 +137,43 @@ export default {
         handleConfirm() {
             let input = document.getElementById('pac-input');
             this.currentPlace = this.currentPlace ? this.currentPlace : input.value;
-            this.$emit('handleConfirm', this.currentPlace);
+            let geocoder = new this.google.maps.Geocoder();
+            let obj = {};
+            const _this = this;
+            // 使用Geocoder进行逆地理编码
+            geocoder.geocode({ location: this.lnglat }, function (results, status) {
+                if (status === 'OK') {
+                    if (results[0]) {
+                        // 输出结果
+                        var address = results[0].formatted_address;
+                        var city, state, zipCode;
+                        // 解析地址组件
+                        for (var i = 0; i < results[0].address_components.length; i++) {
+                            var component = results[0].address_components[i];
+                            // 获取城市
+                            if (component.types.indexOf('locality') !== -1) {
+                                city = component.long_name;
+                            }
+                            // 获取州
+                            if (component.types.indexOf('administrative_area_level_1') !== -1) {
+                                state = component.short_name;
+                            }
+                            // 获取邮政编码
+                            if (component.types.indexOf('postal_code') !== -1) {
+                                zipCode = component.long_name;
+                            }
+                        }
+                        // 打印获取到的信息
+                        obj = { city, state, zipCode };
+                    }
+                }
+                _this.$emit('handleConfirm', {
+                    ...obj,
+                    address: _this.currentPlace.formatted_address ? _this.currentPlace.formatted_address : _this.currentPlace,
+                    longitude: _this.lnglat.lng,
+                    latitude: _this.lnglat.lat
+                });
+            });
         },
         onKeyup(val) {
             this.initMap();

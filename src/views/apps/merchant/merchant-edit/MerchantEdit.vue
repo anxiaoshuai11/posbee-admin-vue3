@@ -164,7 +164,8 @@
                 <b-row class="mt-2">
                     <b-col>
                         <!--Save-->
-                        <b-button type="submit" variant="primary" class="mb-1 mb-sm-0 mr-0 mr-sm-1" :block="$store.getters['app/currentBreakPoint'] === 'xs'">
+                        <b-button :disabled="loading" type="submit" variant="primary" class="mb-1 mb-sm-0 mr-0 mr-sm-1" :block="$store.getters['app/currentBreakPoint'] === 'xs'">
+                            <b-spinner v-show="loading" class="mr-12" small />
                             {{ $t('save') }}
                         </b-button>
                         <b-button variant="outline-secondary" :block="$store.getters['app/currentBreakPoint'] === 'xs'" @click="getMerchantDetail">
@@ -198,7 +199,7 @@ import vSelect from 'vue-select';
 import { mapState, mapActions } from 'vuex';
 import { dateFormate } from '@/utils/time';
 import { businessHours } from '@/mixins/businessHours';
-
+import axios from 'axios';
 export default {
     components: {
         BFormSelect,
@@ -246,7 +247,8 @@ export default {
                 usable: false,
                 repeat: false,
                 rule: false
-            }
+            },
+            loading: false
         };
     },
     computed: {
@@ -340,11 +342,7 @@ export default {
             this.$refs.addressModal.visible = true;
         },
         handleConfirm(val) {
-            this.form.address = val.formatted_address ? val.formatted_address : val;
-            let obj = val.address_components ? val.address_components.find((e) => e.types[0] == 'administrative_area_level_1') : undefined;
-            if (obj != undefined) {
-                this.form.state = obj.short_name;
-            }
+            this.form = { ...this.form, ...val };
             this.$refs.addressModal.visible = false;
         },
         submitFun() {
@@ -358,6 +356,7 @@ export default {
                     }
                     const { limitTmeType } = this;
                     this.curTimeZone = Number(this.form.timeZone);
+                    this.loading = true;
                     if (limitTmeType.type === 'day') {
                         this.$refs['DaySet'].checkFrom().then((_) => {
                             this.dayBusiness();
@@ -407,27 +406,71 @@ export default {
             };
             this.updateCurMerchant(params);
         },
-        updateCurMerchant(params) {
-            updateMerchant(params).then(async (res) => {
-                if (params.updateBusinessInfoDTO.merchantId == this.merchantDetail?.merchantId) {
-                    this.$store.commit('user/UPDATE_TIMEZONE', Number(params.timeZone));
-                }
-                this.$message.success();
-                //静默登录不需要回到列表页面
-                if (this.visitToken) {
-                    this.$router.go(-1);
-                } else {
-                    //非静默登录
-                    const detail = await getMerchantDetail({ merchantId: this.$router.currentRoute.params.id });
-                    if (detail) {
-                        this.$store.commit('user/SET_MERCHANT_DETAIL', detail);
+        async updateCurMerchant(params) {
+            // 为处理存量数据 没有经纬度 但想要这个数据 又不想打开地图 只能走接口获取了
+            if (!params.longitude && !params.latitude && params.address) {
+                // 地址转经纬度
+                try {
+                    const apiKey = 'AIzaSyDUeQ5qx5kojkQaHv6TtBV3fPwzEc98tro';
+                    const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(params.address)}&key=${apiKey}`;
+                    const response = await axios.get(url, { timeout: 5000 });
+                    if (response.data?.results[0]?.geometry?.location) {
+                        const location = response.data.results[0].geometry.location;
+                        // 经纬度解析 获取详细信息
+                        const getOther = `https://maps.googleapis.com/maps/api/geocode/json?latlng=${location.lat},${location.lng}&key=${apiKey}`;
+                        const res = await axios.get(getOther, { timeout: 5000 });
+                        const results = res.data.results;
+                        var city, state, zipCode;
+                        // 解析地址组件
+                        for (var i = 0; i < results[0].address_components.length; i++) {
+                            var component = results[0].address_components[i];
+                            // 获取城市
+                            if (component.types.indexOf('locality') !== -1) {
+                                city = component.long_name;
+                            }
+                            // 获取州
+                            if (component.types.indexOf('administrative_area_level_1') !== -1) {
+                                state = component.short_name;
+                            }
+                            // 获取邮政编码
+                            if (component.types.indexOf('postal_code') !== -1) {
+                                zipCode = component.long_name;
+                            }
+                        }
+                        params = { ...params, city, state, zipCode, longitude: location.lng, latitude: location.lat };
                     }
-                    getMerchantList().then((list) => {
-                        this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
-                        this.$router.replace({ name: 'apps-merchant-list' });
-                    });
+                } catch (err) {
+                    this.$message.error(this.$t('getLatLongError'));
                 }
-            });
+            }
+            updateMerchant(params)
+                .then(async (res) => {
+                    if (params.updateBusinessInfoDTO.merchantId == this.merchantDetail?.merchantId) {
+                        this.$store.commit('user/UPDATE_TIMEZONE', Number(params.timeZone));
+                    }
+                    this.$message.success();
+                    //静默登录不需要回到列表页面
+                    if (this.visitToken) {
+                        this.$router.go(-1);
+                    } else {
+                        //非静默登录
+                        const detail = await getMerchantDetail({ merchantId: this.$router.currentRoute.params.id });
+                        if (detail) {
+                            this.$store.commit('user/SET_MERCHANT_DETAIL', detail);
+                        }
+                        getMerchantList()
+                            .then((list) => {
+                                this.$store.commit('user/UPDATE_MERCHANT_LIST', list);
+                                this.$router.replace({ name: 'apps-merchant-list' });
+                            })
+                            .finally(() => {
+                                this.loading = false;
+                            });
+                    }
+                })
+                .catch(() => {
+                    this.loading = false;
+                });
         },
         //校验域名
         seoDomainBlurFun() {
