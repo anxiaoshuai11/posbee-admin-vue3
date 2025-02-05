@@ -2071,6 +2071,7 @@
     "collspaceClose": "Collapse All",
     "mealModifierPlaceholder": "Items/Modifiers",
     "specOrModifier": "Variants/Modifiers",
+    "getLatLongError": "Unable to obtain latitude and longitude",
     "placeholder": {
         "nameAndMobile": "Customer's name or phone number",
         "startAndEndTime": "Please select start time ~ end time",

@@ -441,14 +441,7 @@ export default {
             this.$refs.addressModal.visible = true;
         },
         handleConfirm(val) {
-            if (val) {
-                this.form.address = val.formatted_address ? val.formatted_address : val;
-
-                let obj = val.address_components ? val.address_components.find((e) => e.types[0] == 'administrative_area_level_1') : undefined;
-                if (obj != undefined) {
-                    this.form.state = obj.short_name;
-                }
-            }
+            this.form = { ...this.form, ...val };
             this.$refs.addressModal.visible = false;
         },
         //校验域名

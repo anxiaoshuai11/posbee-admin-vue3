@@ -2071,6 +2071,7 @@
     "collspaceClose": "收起全部",
     "mealModifierPlaceholder": "餐品/口味加料",
     "specOrModifier": "规格/口味加料",
+    "getLatLongError": "无法获取经纬度",
     "placeholder": {
         "nameAndMobile": "客户名称/电话",
         "startAndEndTime": "请选择开始时间 ~ 结束时间",
